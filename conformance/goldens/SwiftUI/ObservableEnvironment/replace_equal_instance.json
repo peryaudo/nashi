@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/replace_equal_instance",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "owner": [""],
+        "reader": ["old"]
+      }
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["old", "old"]
+      }
+    },
+    {
+      "key": "oldChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["old", "old", "stale"]
+      }
+    },
+    {
+      "key": "newChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["old", "old", "stale"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eac62ae03e994a77af3a840436f74a6ca64cd5cd5b62f193f56235cf27eb2207"
+}

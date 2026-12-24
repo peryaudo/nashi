@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/bindable_inline_init",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "editor": [""],
+        "watch": ["s"]
+      }
+    },
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": {
+        "editor": ["", ""],
+        "watch": ["s", "s+inline"]
+      }
+    },
+    {
+      "key": "labeled",
+      "kind": "value",
+      "value": {
+        "editor": ["", "", ""],
+        "watch": ["s", "s+inline", "s+inline+labeled"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d89e653a819d1fe54715948830e79999781fd0b79afcf0994af38274e7e2f4d"
+}

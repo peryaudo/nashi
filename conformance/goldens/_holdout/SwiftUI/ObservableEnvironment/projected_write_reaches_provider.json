@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/projected_write_reaches_provider",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "display": ["plain/0"],
+        "writer": [""]
+      }
+    },
+    {
+      "key": "bumped",
+      "kind": "value",
+      "value": {
+        "display": ["plain/0", "plain/3"],
+        "writer": ["", ""]
+      }
+    },
+    {
+      "key": "renamed",
+      "kind": "value",
+      "value": {
+        "display": ["plain/0", "plain/3", "renamed/3"],
+        "writer": ["", "", ""]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "revision": ["3"],
+        "title": ["renamed"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8958d01368d9a2bccb7a02b46023ca45022999d0cb18eee4d2a5189e5ffb4ab9"
+}

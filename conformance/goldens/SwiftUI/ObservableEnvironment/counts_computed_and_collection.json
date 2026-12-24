@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/counts_computed_and_collection",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "computed": ["x1"],
+        "first": ["a"]
+      }
+    },
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": {
+        "computed": ["x1", "x2"],
+        "first": ["a", "a"]
+      }
+    },
+    {
+      "key": "unitChanged",
+      "kind": "value",
+      "value": {
+        "computed": ["x1", "x2", "y2"],
+        "first": ["a", "a"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0219d675009d872bc3df3d59d5a8553a449646dbe789b9570fa85a735d1ab00d"
+}

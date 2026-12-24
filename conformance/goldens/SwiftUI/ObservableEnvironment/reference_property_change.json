@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/reference_property_change",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "owner": [""],
+        "plain": ["first"],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "plain": ["first", "second"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "oldChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "plain": ["first", "second", "second"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "newChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "plain": ["first", "second", "second", "fresh"],
+        "silent": ["", ""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fd71790f32a86db6a3af4a06354413d3710e43717888ec477f1ce6e769c9c7b"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/counts_read_property",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a"]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b"]
+      }
+    },
+    {
+      "key": "changedAgain",
+      "kind": "value",
+      "value": {
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93d9661d6db89f657f92716d0ab886603a7e3f9f4b7fdf52cb697411b1dce77f"
+}

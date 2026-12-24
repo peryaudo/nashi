@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/counts_multiple_writes",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "pair": ["a0"]
+      }
+    },
+    {
+      "key": "twoProperties",
+      "kind": "value",
+      "value": {
+        "pair": ["a0", "b1"]
+      }
+    },
+    {
+      "key": "sameProperty",
+      "kind": "value",
+      "value": {
+        "pair": ["a0", "b1", "e1"]
+      }
+    },
+    {
+      "key": "backAndForth",
+      "kind": "value",
+      "value": {
+        "pair": ["a0", "b1", "e1", "e1"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6951e47e72fcb49cf2b6523372da2f93b68f8f41c26031b3004a0cdb4da73759"
+}

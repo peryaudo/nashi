@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/bindable_body_local_write",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "editor": [""],
+        "watch": ["start"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "editor": ["", ""],
+        "watch": ["start", "written"]
+      }
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": {
+        "editor": ["", "", ""],
+        "watch": ["start", "written", "external"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "binding": ["external"],
+        "object": ["written"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d06a2f56969382f733bae9bd68494dd316fb5353fc5fce3b8f0d9ae219b243a9"
+}

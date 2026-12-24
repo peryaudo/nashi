@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/compile_environment_object",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e86f9b39cbd2dd131dff55b9eea857b3f2a24126e651763d7a67a54668ccd32d"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/two_types_side_by_side",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "both": ["m,s"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec2b66055a3e92fa88c5796fa516cddc03aeab5b7d01bc216f19fda551a9ad61"
+}

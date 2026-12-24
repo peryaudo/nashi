@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/read_in_onAppear",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "appearing": [""]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "appearing": [""]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "appear": ["at-appear"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "173659978084cc165ef1cc1a3dc10af4877320c7f40319212884456afbc46ab0"
+}

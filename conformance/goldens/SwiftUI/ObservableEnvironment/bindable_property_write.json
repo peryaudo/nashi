@@ -1,0 +1,42 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/bindable_property_write",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "editor": [""],
+        "owner": [""],
+        "watch": ["0"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "editor": ["", ""],
+        "owner": [""],
+        "watch": ["0", "5"]
+      }
+    },
+    {
+      "key": "writtenAgain",
+      "kind": "value",
+      "value": {
+        "editor": ["", "", ""],
+        "owner": [""],
+        "watch": ["0", "5", "10"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "object": ["5", "10"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ad006244c54c90d649e1056576be675a85874e088a683998227f81cfd63ae41"
+}

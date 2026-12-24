@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/unrelated_refresh_keeps_provider",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "cabinet": ["x"],
+        "tile": ["opal"]
+      }
+    },
+    {
+      "key": "relabeled",
+      "kind": "value",
+      "value": {
+        "cabinet": ["x", "xx"],
+        "tile": ["opal", "opal"]
+      }
+    },
+    {
+      "key": "relabeledAgain",
+      "kind": "value",
+      "value": {
+        "cabinet": ["x", "xx", "xxx"],
+        "tile": ["opal", "opal"]
+      }
+    },
+    {
+      "key": "retitled",
+      "kind": "value",
+      "value": {
+        "cabinet": ["x", "xx", "xxx"],
+        "tile": ["opal", "opal", "onyx"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2a636b98ff4fb4e146afc014fefcd561ecd8383b512f0a0c2f890a30cf6ea2"
+}

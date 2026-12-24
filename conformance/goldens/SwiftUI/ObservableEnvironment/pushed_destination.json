@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/pushed_destination",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": {
+        "pushed": ["a"]
+      }
+    },
+    {
+      "key": "pushedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "pushed": ["a", "b"]
+      }
+    },
+    {
+      "key": "changedPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9a41a8ba0710bbce49b262321b9405ed505473a64ff243d9fdf41ced8b09e01"
+}

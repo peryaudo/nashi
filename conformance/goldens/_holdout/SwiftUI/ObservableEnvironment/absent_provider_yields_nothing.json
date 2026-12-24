@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/absent_provider_yields_nothing",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "left": ["present"],
+        "right": ["nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "866c363ba0919000dae1eb9df14fe0bc649f4e942be137ea75b984290a253247"
+}

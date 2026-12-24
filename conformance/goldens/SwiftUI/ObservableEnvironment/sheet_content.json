@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/sheet_content",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": {
+        "modal": ["a"]
+      }
+    },
+    {
+      "key": "openedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "modal": ["a", "b"]
+      }
+    },
+    {
+      "key": "changedPresented",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c21c8fe28960d53ca4bc92d097037d97edbaae12398be13971230fd32696698"
+}

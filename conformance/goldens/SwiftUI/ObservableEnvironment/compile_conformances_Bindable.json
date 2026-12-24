@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable",
+  "records": [
+    {
+      "key": "sendableOfSendable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sendableOfPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifiableOfIdentifiable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifiableOfPlain",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937b7b8e5d60dd0c50ff3119adfb1c0fe8ab1749355f53d35d6c035d7d72b937"
+}

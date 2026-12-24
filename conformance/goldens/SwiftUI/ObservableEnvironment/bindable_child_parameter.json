@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/bindable_child_parameter",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "child": ["start"],
+        "parent": [""]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "child": ["start", "from-child"],
+        "parent": [""]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "object": ["from-child"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49dec6bf903b4595891daba51b2ab53bae05512d4af4c3571f5c85727970fdca"
+}

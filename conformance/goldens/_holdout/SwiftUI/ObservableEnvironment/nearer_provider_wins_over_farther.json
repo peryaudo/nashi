@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/nearer_provider_wins_over_farther",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "deepest": ["third"],
+        "shallow": ["first"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c4c5936ea7e4b1bc35e71db7fd40149c6d4af25ad28da3c72f8d4b2fe1e1c5"
+}

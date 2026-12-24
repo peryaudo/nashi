@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/counts_custom_equal_write",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "folded": ["a"],
+        "loose": ["a"]
+      }
+    },
+    {
+      "key": "comparesEqual",
+      "kind": "value",
+      "value": {
+        "folded": ["a"],
+        "loose": ["a"]
+      }
+    },
+    {
+      "key": "notEquatableSame",
+      "kind": "value",
+      "value": {
+        "folded": ["a"],
+        "loose": ["a", "a"]
+      }
+    },
+    {
+      "key": "comparesDifferent",
+      "kind": "value",
+      "value": {
+        "folded": ["a", "b"],
+        "loose": ["a", "a"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33ca5a8c1270807ada7a0cb5dcbde5ea7f3a590fb65796f79bb3d3528338c38"
+}

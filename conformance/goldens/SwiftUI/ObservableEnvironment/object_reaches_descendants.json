@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/object_reaches_descendants",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "child": ["inside"],
+        "deep": ["inside"],
+        "sibling": ["nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ef808cf1ebb772c99b94d53aa5582631c1690f24cae547b5e28d23878414af9"
+}

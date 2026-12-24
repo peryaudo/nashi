@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/explicit_nil_layer_hides_provider",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "below": ["nil"],
+        "restored": ["again"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a311cac0517e15cf9b05ac0c906c426098ae7779947b9af6ed861d39dd3e228d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/bindable_id",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 41
+    },
+    {
+      "key": "afterChange",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "objectIdentifierMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reassigned",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42715edf8c4c51ec811137282c11eb00be4f5a43de9b24d86ef576e4c91b185a"
+}

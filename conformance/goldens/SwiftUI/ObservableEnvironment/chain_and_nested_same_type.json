@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/chain_and_nested_same_type",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "chain": ["nearer"],
+        "innerLevel": ["inner"],
+        "outerLevel": ["outer"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6ca71baa8ca3d24076c3fef79c903c69be64c8333759ea756104462d24c006e"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/modal_tile_finds_provider",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": {
+        "inSheet": ["quartz"]
+      }
+    },
+    {
+      "key": "openedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retitled",
+      "kind": "value",
+      "value": {
+        "inSheet": ["quartz", "flint"]
+      }
+    },
+    {
+      "key": "retitledPresented",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f10957eb63e9ec01dadbf47a13382e88fb744a84d7d2a2c8875f3f40bcfc00"
+}

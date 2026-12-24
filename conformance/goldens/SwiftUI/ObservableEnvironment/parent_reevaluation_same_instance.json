@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/parent_reevaluation_same_instance",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "owner": ["0"],
+        "reader": ["a"],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "firstTick",
+      "kind": "value",
+      "value": {
+        "owner": ["0", "1"],
+        "reader": ["a", "a"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "secondTick",
+      "kind": "value",
+      "value": {
+        "owner": ["0", "1", "2"],
+        "reader": ["a", "a"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "thirdTick",
+      "kind": "value",
+      "value": {
+        "owner": ["0", "1", "2", "3"],
+        "reader": ["a", "a"],
+        "silent": ["", ""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca2a7cc31426b6bd07bef504f893afc58b3314b15172718e9daa7e6cfbcdb370"
+}

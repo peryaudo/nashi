@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/counts_stored_closure",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "closure": ["a"],
+        "container": [""],
+        "geometry": ["a"],
+        "writer": [""]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "closure": ["a", "b"],
+        "container": ["", ""],
+        "geometry": ["a", "b"],
+        "writer": [""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2712a20b5f7366ecbf114f747463d1667bfb2d40ebde487c644a8968e2f67091"
+}

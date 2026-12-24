@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/several_edits_land_together",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "summary": ["one#0"]
+      }
+    },
+    {
+      "key": "burst",
+      "kind": "value",
+      "value": {
+        "summary": ["one#0", "two#6"]
+      }
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": {
+        "summary": ["one#0", "two#6"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ee47a83207a22823a52868622188c6ec5bd753f74adc68e716605eca9b49d1b"
+}

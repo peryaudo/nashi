@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/swapped_provider_reaches_tiles",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "deck": ["0"],
+        "tile": ["ace"]
+      }
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": {
+        "deck": ["0", "1"],
+        "tile": ["ace", "king"]
+      }
+    },
+    {
+      "key": "staleEdit",
+      "kind": "value",
+      "value": {
+        "deck": ["0", "1"],
+        "tile": ["ace", "king", "king"]
+      }
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": {
+        "deck": ["0", "1", "2"],
+        "tile": ["ace", "king", "king", "queen"]
+      }
+    },
+    {
+      "key": "liveEdit",
+      "kind": "value",
+      "value": {
+        "deck": ["0", "1", "2"],
+        "tile": ["ace", "king", "king", "queen", "jack"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07cb77479afccdc1a05b65f124747fb5d09979862280a48d0adbe9356b0a3209"
+}

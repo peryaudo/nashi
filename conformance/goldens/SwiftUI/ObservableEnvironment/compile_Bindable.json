@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/compile_Bindable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2eefd081fba405ae8f55afc80e79102ff65a8a69f2f47a34db0a7b64b05e0c6"
+}

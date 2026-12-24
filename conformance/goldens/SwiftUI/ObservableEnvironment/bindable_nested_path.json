@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/bindable_nested_path",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "editor": [""],
+        "watch": ["a"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "editor": ["", ""],
+        "watch": ["a", "b"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "object": ["b"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebbd22fe603c6603c336441f4069b5badbac1f8a689b71a8283d40670f1a6976"
+}

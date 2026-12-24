@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/projection_dependency",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "field": ["a"],
+        "maker": [""]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "field": ["a", "b"],
+        "maker": ["", ""]
+      }
+    },
+    {
+      "key": "changedAgain",
+      "kind": "value",
+      "value": {
+        "field": ["a", "b", "c"],
+        "maker": ["", "", ""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e964099bbf4ff38373661ccf33ce1b4f91cdd65edc1764cdf17d2deea1de062"
+}

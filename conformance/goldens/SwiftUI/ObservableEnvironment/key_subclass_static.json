@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/key_subclass_static",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "alone": ["nil,sub"],
+        "overBase": ["under,sub"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca373ef11fb4de086d04660551a0f3546da0bacd7d400f40854d71a01cf8db1b"
+}

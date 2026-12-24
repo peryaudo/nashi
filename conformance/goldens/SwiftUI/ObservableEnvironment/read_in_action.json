@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/read_in_action",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "actor": [""],
+        "owner": [""]
+      }
+    },
+    {
+      "key": "readBefore",
+      "kind": "value",
+      "value": {
+        "actor": [""],
+        "owner": [""]
+      }
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": {
+        "actor": ["", ""],
+        "owner": ["", ""]
+      }
+    },
+    {
+      "key": "readAfter",
+      "kind": "value",
+      "value": {
+        "actor": ["", ""],
+        "owner": ["", ""]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "action": ["original", "replacement"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ce1d5fdebcb9ae85fdee4f5ea5f8c0a7e0616792cf1aecabf061949f44ad7f9"
+}

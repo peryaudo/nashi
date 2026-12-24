@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/wrapper_identity_follows_object",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "alpha"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "beta"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "beta"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c77ea9fb94294e9cc2846eff04429478f57003e3797a28a066ce51b84caf2e75"
+}

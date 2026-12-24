@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/untouched_field_edit_stays_quiet",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "shelf": [""],
+        "tile": ["jade"]
+      }
+    },
+    {
+      "key": "revised",
+      "kind": "value",
+      "value": {
+        "shelf": [""],
+        "tile": ["jade"]
+      }
+    },
+    {
+      "key": "revisedAgain",
+      "kind": "value",
+      "value": {
+        "shelf": [""],
+        "tile": ["jade"]
+      }
+    },
+    {
+      "key": "retitled",
+      "kind": "value",
+      "value": {
+        "shelf": [""],
+        "tile": ["jade", "coral"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce9e65aec817d3dda3ef13c62c6a2d65aad20dde719873090981d44a10cdb98f"
+}

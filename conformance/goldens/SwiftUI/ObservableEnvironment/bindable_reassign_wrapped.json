@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/bindable_reassign_wrapped",
+  "records": [
+    {
+      "key": "wrappedIsSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeReads",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "afterReads",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "projectedSameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copySameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "through-before"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "through-copy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3deb2a49023b101ed0c6b5bffeafc7959af785bcceaebd8a0e79f0174b368389"
+}

@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/parent_reevaluation_bindable_property",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "bound": ["a"],
+        "owner": ["0"],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "firstTick",
+      "kind": "value",
+      "value": {
+        "bound": ["a"],
+        "owner": ["0", "1"],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "secondTick",
+      "kind": "value",
+      "value": {
+        "bound": ["a"],
+        "owner": ["0", "1", "2"],
+        "silent": [""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6de2698eaa4d7dbd53c55d38ea565791d130f91faf009a34acc0e49d9081459c"
+}

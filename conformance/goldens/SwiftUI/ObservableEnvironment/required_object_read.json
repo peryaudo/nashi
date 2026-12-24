@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/required_object_read",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "required": ["first"]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "required": ["first", "second"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b1332a46d77e559077f817f6c4271380c6856abab89c7334a10faebbdc52ddb"
+}

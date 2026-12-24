@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/optional_object_arrives",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "owner": [""],
+        "reader": ["nil"]
+      }
+    },
+    {
+      "key": "given",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["nil", "arrived"]
+      }
+    },
+    {
+      "key": "taken",
+      "kind": "value",
+      "value": {
+        "owner": ["", "", ""],
+        "reader": ["nil", "arrived", "nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d6b3760218124b891c5262714e1a4b64fc075f0064a59a2297483206259c6d9"
+}

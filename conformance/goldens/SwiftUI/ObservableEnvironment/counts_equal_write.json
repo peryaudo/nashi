@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/counts_equal_write",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "number": ["1"],
+        "text": ["a"],
+        "token": [""]
+      }
+    },
+    {
+      "key": "sameText",
+      "kind": "value",
+      "value": {
+        "number": ["1"],
+        "text": ["a"],
+        "token": [""]
+      }
+    },
+    {
+      "key": "sameNumber",
+      "kind": "value",
+      "value": {
+        "number": ["1"],
+        "text": ["a"],
+        "token": [""]
+      }
+    },
+    {
+      "key": "sameToken",
+      "kind": "value",
+      "value": {
+        "number": ["1"],
+        "text": ["a"],
+        "token": [""]
+      }
+    },
+    {
+      "key": "newToken",
+      "kind": "value",
+      "value": {
+        "number": ["1"],
+        "text": ["a"],
+        "token": ["", ""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a44d271279e398b6113903f393c303a530799be592f69a47d952afbb4e748a2"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/nil_clears_inner",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "cleared": ["nil"],
+        "kept": ["outer"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bb68879701b8c151a5873b01cdeb16fca6c074f0369effbc9a3155f108a8d55"
+}

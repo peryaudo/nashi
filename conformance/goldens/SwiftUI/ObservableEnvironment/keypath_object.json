@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/keypath_object",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "keyReader": ["first"],
+        "typeReader": ["nil"]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "keyReader": ["first", "second"],
+        "typeReader": ["nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba3cc73a10da967c8cfd0d45306c1aaff2c2f1f81ceab0b256202382c21912a"
+}

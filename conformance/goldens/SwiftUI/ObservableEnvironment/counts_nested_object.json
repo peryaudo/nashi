@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/counts_nested_object",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "deep": ["a"],
+        "shallow": [""]
+      }
+    },
+    {
+      "key": "innerValue",
+      "kind": "value",
+      "value": {
+        "deep": ["a", "b"],
+        "shallow": [""]
+      }
+    },
+    {
+      "key": "innerReplaced",
+      "kind": "value",
+      "value": {
+        "deep": ["a", "b", "z"],
+        "shallow": ["", ""]
+      }
+    },
+    {
+      "key": "oldValue",
+      "kind": "value",
+      "value": {
+        "deep": ["a", "b", "z"],
+        "shallow": ["", ""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98c8d97d18c7104a62f070c9ca5170e7a7d36479a2719fb0f5301b859908631f"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/sheet_outside_modifier",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": {
+        "modal": ["nil"]
+      }
+    },
+    {
+      "key": "openedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "modal": ["nil"]
+      }
+    },
+    {
+      "key": "changedPresented",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eafdcf893c9d237e131967ccea2a216134552e2599b5d105050817842e7dad6"
+}
