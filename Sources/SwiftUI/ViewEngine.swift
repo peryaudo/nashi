@@ -108,6 +108,7 @@ internal struct SafeArea {
     private var listUpdateActions: [() -> Void] = []
     private var removalActions: [() -> Void] = []
     var departures: [@MainActor () -> Void] = []
+    var drawEffects: [DrawEffect] = []
     private var deliveryActions: [() -> Void] = []
     private var isMeasuringNavigationTransition = false
     var isRendering: Bool { rendering && !isMeasuringListRow && !isMeasuringNavigationTransition }
@@ -525,7 +526,7 @@ internal struct SafeArea {
     func withOpacity(_ opacity: Double, _ draw: () -> Preferences) -> Preferences {
         let start = colorLayers.count, controlStart = formViews.count, indicatorStart = indicatorViews.count
         let fieldStart = textEntry.drawnCount
-        let preferences = draw()
+        let preferences = noting({ self.withOpacity(opacity, $0) }, draw)
         let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
         for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
         // Views fade through their containers, so a control keeps its own alpha.
@@ -575,7 +576,7 @@ internal struct SafeArea {
         let hostSubviews = host.subviews.map(ObjectIdentifier.init)
         let destinationSubviews = destination.subviews.map(ObjectIdentifier.init)
         let start = colorLayers.count
-        let preferences = draw()
+        let preferences = noting({ self.withBlur(radius, opaque: opaque, in: rect, $0) }, draw)
         let layers = Array(colorLayers.dropFirst(start))
         let frame = destination.convert(rect, from: host.window)
         if destinationRevision != drawingDestinationRevision || hostSubviews != host.subviews.map(ObjectIdentifier.init)

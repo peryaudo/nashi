@@ -450,7 +450,7 @@ extension ViewEngine {
         // What is not a layer of this pass stays where it is, so a scale over it is not drawn.
         let placed = [placedViews, dragRegions.count, searchInputRegions.count]
         let views = host.subviews.map(ObjectIdentifier.init)
-        let preferences = draw()
+        let preferences = noting({ self.withScale(x: x, y: y, anchor: anchor, $0) }, draw)
         guard placed == [placedViews, dragRegions.count, searchInputRegions.count],
               views == host.subviews.map(ObjectIdentifier.init) else { nashiUnimplemented("View.scaleEffect of UIKit content") }
         func scaled(_ rect: CGRect, about point: CGPoint) -> CGRect {

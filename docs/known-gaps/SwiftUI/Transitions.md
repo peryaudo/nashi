@@ -49,3 +49,5 @@ Left failing: `animation_by_transaction`, `animation_inside_branch`, `animation_
 - Rows of a `List` or `Form` appear and disappear at once.
 - A view leaving inside a scroll view or a navigation root with no stack, overlay or background around it is drawn at the back of the window.
 - A scale transition of UIKit content traps as `scaleEffect` of it does.
+- A leaving view keeps the opacity, scale and blur around it as they were when it was last drawn; a change of them during its removal does not reach it.
+- `ignoresSafeArea`, as under a color `background`, takes the screen's edge for the edge of a view moved past it, which shows under a scale around the view.

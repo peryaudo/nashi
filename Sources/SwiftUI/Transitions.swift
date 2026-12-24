@@ -98,6 +98,19 @@ extension VStack: TransitionBarrier {}
 extension HStack: TransitionBarrier {}
 extension ZStack: TransitionBarrier {}
 
+/// An effect on what is drawn, as of a modifier around it, that can be put around another drawing.
+internal typealias DrawEffect = @MainActor (@MainActor () -> Preferences) -> Preferences
+
+/// The last drawing of a view: all a leaving one shows, with what was around it then.
+private struct Drawing {
+    let layout: ViewLayout
+    let rect: CGRect
+    let proposal: CGSize
+    let effects: [DrawEffect]
+    let offset: CGPoint
+    let pass: Int
+}
+
 /// One view of a container as it comes, stays or goes.
 @MainActor private final class TransitionMember {
     var entering: Bool
@@ -105,8 +118,9 @@ extension ZStack: TransitionBarrier {}
     /// Where the animated values of the effects are kept, and for which effects.
     private var values: ViewNode?
     private var slotNames: [Int] = []
-    /// What was last drawn: all a leaving view shows.
-    var drawn: (layout: ViewLayout, rect: CGRect, proposal: CGSize)?
+    var drawn: Drawing?
+    /// The animation of the change that removed the view: it is drawn where that one is not in force.
+    var removal: Animation?
 
     init(entering: Bool) { self.entering = entering }
 
@@ -179,7 +193,8 @@ extension ZStack: TransitionBarrier {}
             entering = false
         }
         let target = state(leaving ? true : nil)
-        let shown = engine.animation.shown(target, of: node, engine: engine)
+        let animation = leaving ? removal : engine.animation.transaction.animation
+        let shown = engine.animation.drawing(with: animation) { engine.animation.shown(target, of: node, engine: engine) }
 
         // At rest the view is drawn as it is.
         if shown == state(nil) { return layout.render(in: rect, proposal: proposal) }
@@ -245,7 +260,7 @@ extension ZStack: TransitionBarrier {}
     /// which of them came and which went.
     func layouts(_ layouts: [ViewLayout], of children: [Child], in node: ViewNode, engine: ViewEngine,
                  environment: EnvironmentValues) -> [ViewLayout] {
-        if engine.isRendering { reconcile(children.map(\.key), animated: engine.animation.transaction.animation != nil) }
+        if engine.isRendering { reconcile(children.map(\.key), animation: engine.animation.transaction.animation) }
         for entry in departing {
             // A view on its way out stays mounted: it has not disappeared yet.
             _ = node.child(entry.key)
@@ -257,13 +272,17 @@ extension ZStack: TransitionBarrier {}
         }
     }
 
-    private func reconcile(_ keys: [AnyHashable], animated: Bool) {
+    private func reconcile(_ keys: [AnyHashable], animation: Animation?) {
+        let animated = animation != nil
         let now = Set(keys)
         for key in order where !now.contains(key) {
             guard let members = present.removeValue(forKey: key) else { continue }
             let drawn = members.filter { $0.value.drawn != nil }
             guard animated, !drawn.isEmpty else { continue }
-            for member in drawn.values { member.leaving = true }
+            for member in drawn.values {
+                member.leaving = true
+                member.removal = animation
+            }
             departing.append((key, drawn))
         }
         for key in keys where present[key] == nil {
@@ -293,8 +312,13 @@ extension ZStack: TransitionBarrier {}
             let member = member(index, of: key)
             var result = layout
             result.draw = { rect, proposal in
-                guard engine.isRendering, !HiddenLayout.active else { return layout.render(in: rect, proposal: proposal) }
-                member.drawn = (layout, rect, proposal)
+                guard engine.isRendering, !HiddenLayout.active else {
+                    // Content that is now hidden has nothing to show as it leaves.
+                    if engine.isRendering && member.drawn?.pass != engine.animation.pass { member.drawn = nil }
+                    return layout.render(in: rect, proposal: proposal)
+                }
+                member.drawn = Drawing(layout: layout, rect: rect, proposal: proposal, effects: engine.drawEffects,
+                                       offset: engine.animation.offset, pass: engine.animation.pass)
                 return member.draw(layout, in: rect, proposal: proposal, engine: engine, environment: environment)
             }
             // `draw` ran the layout's own `finish`.
@@ -316,7 +340,9 @@ extension ZStack: TransitionBarrier {}
             _ = engine.measureUnpresentedScreen {
                 for member in members {
                     guard let drawn = member.drawn else { continue }
-                    _ = member.draw(drawn.layout, in: drawn.rect, proposal: drawn.proposal, engine: engine, environment: environment)
+                    _ = engine.replaying(drawn.effects, movedBy: drawn.offset) {
+                        member.draw(drawn.layout, in: drawn.rect, proposal: drawn.proposal, engine: engine, environment: environment)
+                    }
                 }
                 return [:]
             }
@@ -351,6 +377,24 @@ extension ViewEngine {
         let transitions = node.transitions ?? ContainerTransitions()
         node.transitions = transitions
         return transitions.layouts(layouts, of: children, in: node, engine: self, environment: environment)
+    }
+
+    /// Draws under an effect that a view leaving from inside it keeps.
+    func noting(_ effect: @escaping DrawEffect, _ draw: () -> Preferences) -> Preferences {
+        drawEffects.append(effect)
+        defer { drawEffects.removeLast() }
+        return draw()
+    }
+
+    /// Draws a leaving view under the effects and offsets that stood between it and what draws it now.
+    func replaying(_ effects: [DrawEffect], movedBy offset: CGPoint, _ draw: @escaping @MainActor () -> Preferences) -> Preferences {
+        var run = draw
+        for effect in effects.dropFirst(drawEffects.count).reversed() {
+            let inner = run
+            run = { effect(inner) }
+        }
+        let distance = CGSize(width: offset.x - animation.offset.x, height: offset.y - animation.offset.y)
+        return animation.drawing(movedBy: distance, run)
     }
 
     /// The transition of a view is its own, or that of the single view it is around.
