@@ -3961,7 +3961,12 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 compile_resources([assets], bundle, {})
 
     def test_named_images_match_the_recorded_launch(self):
-        app = REPOSITORY / "Tests/NamedImagesApp"
+        self.assert_launch_log_is_recorded(REPOSITORY / "Tests/NamedImagesApp")
+
+    def test_asset_images_match_the_recorded_launch(self):
+        self.assert_launch_log_is_recorded(REPOSITORY / "Tests/AssetImagesApp")
+
+    def assert_launch_log_is_recorded(self, app):
         recorded = json.loads((app / "recorded-launch.json").read_bytes())["lines"]
         with tempfile.TemporaryDirectory(prefix="nashi-named-images-") as scratch:
             source = Path(scratch) / "src"

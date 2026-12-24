@@ -151,9 +151,19 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
 
 ## Unspecified: confirm with a probe
 
-The answers above settle what they name. What is left of A1 to A4 waits for the recording of `Tests/AssetImagesApp`;
-until then the target looks only for an image set of the exact name, takes the variant of the environment's color
-scheme, and of its scales the largest.
+The launch of `Tests/AssetImagesApp` (`recorded-launch.json`) records the lookup in the app's bundle, on a screen of
+scale 3:
+
+- A1: an image set is found by its exact name. `name.png` does not find it, unlike `UIImage(named:)`. A set in a folder
+  without a namespace is found by its own name only, in one with a namespace by the path only. Loose PNG files of the
+  app's bundle are not found, by any name; a set and a loose file of one name give the set. This contradicts D3 for
+  files of the bundle.
+- A2: a set of one scale, 1x or 2x, has its pixels over that scale as size. Of 1x, 2x and 3x the 3x file is taken.
+- A3: a light and dark set follows `colorScheme(.dark)` on a subtree of a light app.
+- A4: `nil` and `.main` find the app's set; asked with another bundle that lacks it, nothing is found.
+- A14, sets: the template intent draws in the foreground style, and as it is under `.original` or `nil`; the original
+  intent and no intent draw as they are, the original one in the foreground style under `.template`.
+- A12: a template's color reads as through half floats (0.1 as 25 of 255, 0.7 as 179).
 
 ### Lookup by name
 

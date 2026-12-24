@@ -81,7 +81,7 @@ extension Image {
         let template = content.renderingMode.map { $0 == .template } ?? (image.renderingMode == .alwaysTemplate)
         if template {
             guard let color = foregroundPaint(environment).color else { nashiUnimplemented("View.tint(_:)") }
-            shown = image.withTintColor(color, renderingMode: .alwaysOriginal)
+            shown = image.withTintColor(Self.halfPrecision(color), renderingMode: .alwaysOriginal)
         } else if image.renderingMode == .alwaysTemplate {
             shown = image.withRenderingMode(.alwaysOriginal)
         }
@@ -95,6 +95,17 @@ extension Image {
             return engine.drawImage(shown, in: rect)
         }
         resample(shown, in: rect, engine: engine)
+    }
+
+    // A template's color goes through half floats, as a fill's does: 0.1 reads 25 of 255 and 0.7 reads 179
+    // (`Tests/AssetImagesApp`).
+    private static func halfPrecision(_ color: UIColor) -> UIColor {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else {
+            nashiUnimplemented("Image.renderingMode(_:) template color")
+        }
+        func half(_ value: CGFloat) -> CGFloat { CGFloat(Float16(value)) }
+        return UIColor(red: half(red), green: half(green), blue: half(blue), alpha: half(alpha))
     }
 
     // An image that does not lie pixel on pixel is sampled here: bilinear between source pixel centers,
