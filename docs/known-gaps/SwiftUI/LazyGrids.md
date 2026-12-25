@@ -51,3 +51,5 @@ frames and built cells match.
 The column a `LazyHGrid` mounts last after a long jump: of the columns cut by the far edge, the recorded ones mount one
 with 20 or 30 points showing and leave out one with 10 (150 long, jump of 500). Jumps that cut the far column by 5 to 30
 points, at several lengths, could settle it.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:641: ScrollViewReader scrollTo with two scroll views under one reader, the first holding a LazyVGrid of a ForEach of Sections not all reached and the target id in the second.
