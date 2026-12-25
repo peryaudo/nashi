@@ -122,24 +122,31 @@ Count the evaluations of each `body`, one action at a time.
 
 ### Open inputs that a probe can reach
 
-These are the entries of "Not probed" and of the gaps file that a view reaches. Each is asked with a default and optional where the input has both.
+Inputs a view reaches that have no recorded answer yet; each names the probes that ask it, with a default and optional where the input has both.
 An evaluation "for another reason" below is one caused by a `@State` change of the same view.
 
 - U29. A dotted key changed through another store object that was given to a property, or changed in another store: is the reader evaluated, and
   what does it show? Also two views of one suite, each with its own `store` object, on one dotted key, written through one view's property and
   through its store object: which views are evaluated and what each shows.
+  Asked by `dotted_key_through_another_given_object`, `dotted_key_changed_in_another_store`, `two_objects_on_one_dotted_key`,
+  `two_objects_on_one_dotted_key_optional`.
 - U30. A key with no dot after `register(defaults:)`, `setPersistentDomain` or `removePersistentDomain` through an object never given to a
   property: evaluated or not, and the value shown at an evaluation for another reason. Also a write through the object of a suite added to
   `standard` with `addSuite(named:)`, for a reader of `standard`.
+  Asked by `unheard_registration_of_a_plain_key`, `unheard_persistent_domain_of_a_plain_key`, `added_suite_write_of_a_plain_key`.
 - U31. A `Date` whose time interval is NaN written over itself, through the property and through the store: an evaluation or none.
+  Asked by `nan_date_rewritten_through_the_property`, `nan_date_rewritten_through_the_store`.
 - U32. A write inside `withAnimation` that changes a size or an opacity of the dependent content: does `body` show intermediate values over time,
   or the end value at once? Compare with the same change of a `@State`, for a write through the property and through the store.
+  Asked by `animated_size_written_through_the_property`, `animated_size_written_through_the_store`.
 - U33. A property that is not mounted, with a value registered for its key: after a write through it, or through another property, and then `nil`
   written through an optional property, what each form (new, and already read before the write) and the store's `object(forKey:)` give at each
   step: the registered value, the value last written, or the default.
+  Asked by `unmounted_removal_over_a_registered_value`.
 - U34. A key that starts with `"@"` and has no dot, changed with `set` on the property's own store, and a dotted key changed through an object
   never given to a property, each followed by an evaluation for another reason: the new value or the one read before. Then the earlier value
   written back through the property's store: how many evaluations, and what shows.
+  Asked by `at_key_changed_before_another_evaluation`, `unheard_dotted_key_then_earlier_value`.
 
 ## Domain of the rules
 
@@ -159,7 +166,7 @@ others. It states no answer.
 - Readers: in `body`, through a binding in a child, only in an action, not at all, several on one key; a parent evaluated again; a changed key.
 - Sequences: a change that nothing evaluated for, then another evaluation, then a write back of the earlier value.
 
-The entries of "Not probed" that a view can reach belong to this domain too.
+The inputs under "Open inputs that a probe can reach" belong to this domain too.
 
 ## Compile probes named by the API entries
 
@@ -268,15 +275,3 @@ How a change is heard depends on the key:
 - A change made by another process or an app extension sharing an app group: needs two processes on one store.
 - U26: a probe cannot record a diagnostic, and one that does not compile stops the oracle run of the whole area. The declarations have only the
   `Int` and `String` initializers, after D3.
-- A dotted key when another store object that was given to a property, or another store, changes: the target evaluates only for a changed value of
-  its key or a post of its own store object.
-- A key with no dot when `register(defaults:)`, `setPersistentDomain` or `removePersistentDomain` goes through an object never given to a
-  property: only `setPersistentDomain` is recorded as unheard, and the target hears none of them. A write through the object of an added suite to
-  such a key on `standard`: the target does not hear it.
-- A `Date` NaN written twice: the target counts it as equal.
-- A write inside `withAnimation`: whether the dependent content animates.
-- A property that is not mounted, after it or another property wrote its key and the key was then removed by writing `nil` through an optional
-  property over a registered value: the target reads the store each time, so it gives the registered value. Reading both forms of an unmounted
-  property after each of those steps would settle it.
-- A key that starts with `"@"` and has no dot, or a dotted key after a write through an object never given to a property, when the view is
-  evaluated for another reason: the target shows the value it last read. A view with a `@State` beside the property would settle both.
