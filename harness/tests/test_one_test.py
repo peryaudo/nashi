@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 from hang_limit import HANG_LIMIT
 
 COPIED = ("Makefile", "tools/build", "harness/env.sh", "harness/limited", "harness/checkout_env.py",
-          "harness/check_details.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION",
+          "harness/check_details.py", "harness/target_modules.py", "harness/build_units.py", "toolchain/SWIFT_VERSION",
           "Tests/NashiBuildTests/run_tests.py")
 
 PACKAGE = """// swift-tools-version: 6.0
@@ -91,6 +91,10 @@ class OneTest(unittest.TestCase):
         inventory = runpy.run_path(str(ROOT / "harness/target_modules.py"))
         for executable in inventory["TARGET_EXECUTABLES"]:
             cls.write(".build/nashi-target/bin/" + executable, "")
+        # A record of every unit (harness/target-reuse.md): without one the unit is made again.
+        for unit in ("frameworks", "QuartzCore", "UIKit", *inventory["TARGET_SWIFT_MODULES"], *inventory["TARGET_EXECUTABLES"]):
+            cls.write(".build/nashi-target/records/%s.json" % unit,
+                      json.dumps(dict(version=1, inputs="", read={}, outputs={}, interface="")))
         cls.write(".build/nashi-target/flags.json", json.dumps(dict(
             version=1, triple="stand-in", swiftc="/bin/true", clang="/bin/true",
             swiftc_flags=[], clang_flags=[], link_flags=[])))
