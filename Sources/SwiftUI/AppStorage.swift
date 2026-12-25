@@ -180,7 +180,8 @@ private final class GivenStores: @unchecked Sendable {
             RunLoop.main.perform { [weak self] in self?.reload() }
             return readers.values.compactMap { $0.value }
         }
-        for reader in targets { reader.deliverExternalChange() }
+        // A setting's change carries no transaction, and no property is at the empty path.
+        for reader in targets { reader.deliverExternalChange(at: []) }
     }
 
     private func reload() {
