@@ -679,11 +679,19 @@ internal struct ScrollRequest {
         case read(AnyHashable, UnitPoint?)
         case offset(CGPoint)
         case edge(Edge)
+        /// The rows that showed stay where they were: `shown` are the targets of the last picture, of which
+        /// `first` was the first on screen.
+        case keep(shown: [(tag: ScrollTag, rect: CGRect)], first: Int)
     }
     var kind: Kind
     var behavior: (any ScrollTargetBehavior)?
     var environment = EnvironmentValues()
     var animation: Animation?
+
+    var keepsPlace: Bool {
+        if case .keep = kind { return true }
+        return false
+    }
 
     /// The offset asked for, from `start`; nil when the view asked for is not there.
     @MainActor func offset(from start: CGPoint, targets: [(tag: ScrollTag, rect: CGRect)], pass: ScrollPass,
@@ -694,6 +702,8 @@ internal struct ScrollRequest {
             result = point
         case .edge(let edge):
             result = pass.isAt(edge)
+        case .keep(let shown, let first):
+            return pass.clamped(keptPlace(from: start, shown: shown, first: first, targets: targets))
         case .view(let id, let anchor), .read(let id, let anchor):
             var covering = false
             if case .view = kind { covering = true }
@@ -715,6 +725,29 @@ internal struct ScrollRequest {
     }
 }
 
+/// A row as one picture and the next tell it: views may share an identity, so its node is told apart too.
+private struct RowKey: Hashable {
+    let node: ObjectIdentifier
+    let id: AnyHashable
+    init(_ tag: ScrollTag) { (node, id) = (tag.node, tag.id) }
+}
+
+/// `start` moved by as much as the first row that showed, and is still there, has moved, when rows came
+/// or went before it (lazy_rows_inserted_before_with_one_height, lazy_rows_removed_before_with_one_height).
+private func keptPlace(from start: CGPoint, shown: [(tag: ScrollTag, rect: CGRect)], first: Int,
+                       targets: [(tag: ScrollTag, rect: CGRect)]) -> CGPoint {
+    let old = shown.map { RowKey($0.tag) }, new = targets.map { RowKey($0.tag) }
+    guard Set(old) != Set(new) else { return start }
+    let places = Dictionary(new.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+    for index in old.indices.dropFirst(first) {
+        guard let place = places[old[index]] else { continue }
+        guard Set(old[..<index]) != Set(new[..<place]) else { break }
+        return CGPoint(x: start.x + targets[place].rect.minX - shown[index].rect.minX,
+                       y: start.y + targets[place].rect.minY - shown[index].rect.minY)
+    }
+    return start
+}
+
 /// The frames of the views no other identified view holds: a target layout's own.
 @MainActor private func outermost(_ targets: [(tag: ScrollTag, rect: CGRect)]) -> [(tag: ScrollTag, rect: CGRect)] {
     // In the order their frames start, only those not yet passed can hold the next.
@@ -734,9 +767,9 @@ internal struct ScrollRequest {
 /// The offset `behavior` makes of `offset`, which it sees as the target of a scroll.
 @MainActor private func scrollSettled(_ offset: CGPoint, by behavior: any ScrollTargetBehavior, pass: ScrollPass,
                                       targets: [(tag: ScrollTag, rect: CGRect)],
-                                      environment: EnvironmentValues) -> CGPoint {
+                                      environment: EnvironmentValues, anchor: UnitPoint? = .topLeading) -> CGPoint {
     let origin = CGPoint(x: offset.x + pass.insets.left, y: offset.y + pass.insets.top)
-    var target = ScrollTarget(rect: CGRect(origin: origin, size: pass.region), anchor: .topLeading)
+    var target = ScrollTarget(rect: CGRect(origin: origin, size: pass.region), anchor: anchor)
     let context = ScrollTargetBehaviorContext(originalTarget: target, velocity: .zero, contentSize: pass.content,
                                               containerSize: pass.region, axes: pass.axes, environment: environment,
                                               views: outermost(targets).map(\.rect))
@@ -808,7 +841,15 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
         } else {
             if changed, let previous {
                 result = kept(offset, old: old.offset, previous: previous, pass: pass)
-                if lazy, case .edge(let edge) = bound?.place { result = pass.isAt(edge) }
+                if lazy {
+                    switch bound?.place {
+                    case .edge(let edge): result = pass.isAt(edge)
+                    // The point is now taken as the offset itself (lazy_point_position_after_appending_rows).
+                    case .point(let point): if previous.content != pass.content { result = pass.clamped(point) }
+                    default:
+                        if previous.content != pass.content { asked = rowsShown(at: old.offset, in: pass) }
+                    }
+                }
             }
             if let bound, bound != position {
                 if case .view(let id, _) = bound.place {
@@ -826,15 +867,32 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
         if let asked {
             let behavior = settings.behavior
             // At first only alignment to views acts (paging_and_aligned_initial_place).
-            request = ScrollRequest(kind: asked, behavior: !first || behavior is ViewAlignedScrollTargetBehavior ? behavior : nil,
-                                    environment: environment, animation: first ? nil : animation)
+            var made = ScrollRequest(kind: asked, environment: environment)
+            if !made.keepsPlace {
+                made.behavior = !first || behavior is ViewAlignedScrollTargetBehavior ? behavior : nil
+                made.animation = first ? nil : animation
+            }
+            request = made
         } else if first, settings.behavior is ViewAlignedScrollTargetBehavior {
             request = ScrollRequest(kind: .offset(result), behavior: settings.behavior, environment: environment)
-        } else if changed, let behavior = settings.behavior, !(behavior is any SystemScrollBehavior) {
-            // A change of size asks a behavior for a target, at the content's start.
-            _ = scrollSettled(pass.rest, by: behavior, pass: pass, targets: [], environment: environment)
+        }
+        // A change of the view's size asks a behavior for a target at the content's start
+        // (custom_target_calls_for_height_change).
+        if !first, previous?.viewport != pass.viewport, let behavior = settings.behavior,
+           !(behavior is any SystemScrollBehavior) {
+            _ = scrollSettled(pass.rest, by: behavior, pass: pass, targets: [], environment: environment, anchor: nil)
         }
         return result
+    }
+
+    /// The request that keeps the rows on screen in place, for a view scrolled away from its start.
+    private func rowsShown(at offset: CGPoint, in pass: ScrollPass) -> ScrollRequest.Kind? {
+        let horizontal = pass.axes == .horizontal
+        let start = horizontal ? offset.x + pass.insets.left : offset.y + pass.insets.top
+        guard start > 0, let first = shown.targets.firstIndex(where: {
+            (horizontal ? $0.rect.maxX : $0.rect.maxY) > start
+        }) else { return nil }
+        return .keep(shown: shown.targets, first: first)
     }
 
     private func target(of position: ScrollPosition, in pass: ScrollPass) -> ScrollRequest.Kind? {

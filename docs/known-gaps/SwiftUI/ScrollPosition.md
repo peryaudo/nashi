@@ -27,15 +27,33 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ScrollPosition
 ## A lazy stack's estimate
 
 The content size of a lazy stack, and every place that depends on it, comes from the stack's estimate
-([ScrollContainers](../../spec/SwiftUI/ScrollContainers.md)), which these recordings do not follow: the oracle's content
-of 60 rows of 44, 60, 36, 72 and 52 points is 3120 (60 times the mean of the first two) where the target has 3135, and
-of 200 such rows 10400 against 10640. Taking the first two rows' mean for every unbuilt row in the content's length
-made no failing probe of this area or of ScrollContainers pass. Recordings of the content size and offset of lazy stacks with other first two heights,
-read before and after a scroll builds further rows, could settle it. Failing for this:
+([ScrollContainers](../../spec/SwiftUI/ScrollContainers.md)), which these recordings do not follow, and no rule found
+gives all of them. At first layout, on a screen whose 874 points start 62 below the top:
+
+| Row heights, repeating | Rows | Recorded | Target |
+|---|---|---|---|
+| 44, 60, 36, 72, 52 | 60 and 200 | 3120 and 10400 | 3135 and 10640 |
+| 30, 40, 90, 100, 65 | 60 and 200 | 3808 and 12628 | 3900 and more |
+| 96, 84, 40, 36, 44 | 60 and 200 | 3875 and 12975 | 5406 and more |
+
+The last two are the built rows' own heights and, for every other row, the mean, rounded up, of those that start above
+the bottom inset. The first is 52 for every row, which that reading does not give. Scrolling changes none of them;
+`scrollTo(edge: .bottom)` changes them again. Recordings of further row sets at other view heights, with each row's
+appearance logged, could settle which rows the mean is taken over. Failing for this:
 
 | Probe | Recorded | Target |
 |---|---|---|
-| `default_anchor_first_rows_of_lazy_stack` | centered offset 4749, content 10400 | 4869, 10640 |
+| `lazy_content_size_with_short_leading_rows` | content 3808, 3888 after the end is shown | 3900, 3960 |
+| `lazy_content_size_with_tall_leading_rows` | content 3875, 3732 after the end is shown | 5406 |
+| `lazy_content_size_while_building_short_leading_rows` | content 3808 | 3900 |
+| `lazy_content_size_while_building_tall_leading_rows` | content 3875 | 5406 |
+| `lazy_rows_inserted_before_with_mixed_heights` | offset 1006 after three rows | 994.333 |
+| `lazy_rows_removed_before_with_mixed_heights` | offset 802 after one row | 742 |
+| `lazy_point_position_after_appending_rows` | content 1560 at point 430 | 1582 |
+| `rows_appended_to_lazy_stack` | offset at the end 1570 | 1536 |
+| `rows_inserted_before_visible` (lazy) | 946 and 406 | 901 and 394.333 |
+| `rows_removed_and_reordered` (lazy) | 622 and 82 | 604 and 98 |
+| `default_anchor_first_rows_of_lazy_stack` | centered offset 4749 | 4869 |
 | `default_anchor_growth_of_lazy_stack` | offset at the end 752 | 771 |
 | `geometry_action_at_appearance` (lazy) | content 3120 | 3135 |
 | `id_binding_value_at_first` (center, lazy) | 843 | 891 |
@@ -48,20 +66,12 @@ read before and after a scroll builds further rows, could settle it. Failing for
 | `scroll_to_points_and_coordinates` (lazy end) | 2328 | 2292 |
 | `view_aligned_with_program_scroll` (id, lazy) | 246 | 306 |
 
-## A lazy stack that changes before what shows
-
-- `rows_inserted_before_visible` and `rows_removed_and_reordered`: the oracle keeps the first visible row of a lazy stack
-  in place when rows before it are inserted or removed, moving the offset by 168 for three inserted rows and -156 for
-  three removed, whatever their heights. The target keeps the offset. Recordings with rows of one height, and with one,
-  three and ten rows inserted or removed, could settle what a row not built counts.
-- `rows_appended_to_lazy_stack`: besides the estimate (1570 against 1536 at the bottom), a point position is at offset
-  510, its y without the top inset, after rows are appended, where the target keeps 448. An eager stack keeps 448. A
-  second point, and a view without a top inset, could settle it.
-
 ## Other failing probes
 
-- `custom_target_calls` records calls of `updateTarget` the target does not make: three for one program scroll to a point
-  where the target makes one, and none when a horizontal view's content grows where the target makes one.
+- `custom_target_calls` records, beside the calls the four `custom_target_calls_for_*` probes record, a call with a
+  target at the content's start when the content grows, when a program sets the offset, and between the two of a program
+  scroll. The target calls only for a scroll to a position and for a change of the view's size, as those four record.
+  Its height change was recorded with one such call in one run and two in the next.
 - `keyboard_focus_while_program_scrolls` (lazy): the oracle's field stays first responder after its row has left the
   view, while its `FocusState` turns false. The target resigns the field with the row.
 - `geometry_of_list` (four rows): a `List` whose rows do not fill it keeps an offset set by `setContentOffset`; the

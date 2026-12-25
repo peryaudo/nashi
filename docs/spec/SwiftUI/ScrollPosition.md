@@ -181,8 +181,14 @@ nothing) and D8 (a program's change of offset writes no binding).
   velocity (the `phase_*` probes).
 - `.paging` and `.viewAligned` move a position's scroll, not `setContentOffset`. On first layout only `.viewAligned`
   moves the content (`paging_with_program_scroll`, `view_aligned_with_program_scroll`,
-  `paging_and_aligned_initial_place`). A custom behavior is not called on first layout, and is called with a target at
-  the start when a vertical view's size or content changes (`custom_target_calls`).
+  `paging_and_aligned_initial_place`). A custom behavior is not called on first layout, for `setContentOffset` or for a
+  content change; it is called twice for a scroll to a point, and once, with a target at the content's start and no
+  anchor, when the view's size changes (the `custom_target_calls_for_*` probes). `custom_target_calls` records further
+  calls of the last kind.
+- When rows are inserted or removed before the ones showing, a lazy stack keeps those where they were
+  (`lazy_rows_inserted_before_with_one_height`, `lazy_rows_removed_before_with_one_height`); an eager stack keeps the
+  offset (`rows_inserted_before_visible`). When a lazy stack's content changes, a point position is taken again as the
+  offset itself, without the top inset (`lazy_point_position_after_appending_rows`, `rows_appended_to_lazy_stack`).
 - A program's scroll keeps the keyboard in every mode (`keyboard_focus_while_program_scrolls`).
 - The modes, the roles and the phases are equal only to themselves (`value_equality_and_phase_descriptions`).
 

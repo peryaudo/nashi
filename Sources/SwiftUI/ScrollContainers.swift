@@ -586,7 +586,7 @@ extension ScrollView: LayoutView {
                     if next == offset { break }
                     offset = next
                 }
-                scroll.draggedByFinger = false
+                if !pending.keepsPlace { scroll.draggedByFinger = false }
                 scroll.contentSize = content
                 scroll.contentOffset = offset
                 scroll.settleTitle()
