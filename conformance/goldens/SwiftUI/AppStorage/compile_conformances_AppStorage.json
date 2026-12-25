@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AppStorage/compile_conformances_AppStorage",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d3ea6462d2d1f85e8b5e70c7cc431dc453274e6181ee8b73931d37c54c7a505"
+}
