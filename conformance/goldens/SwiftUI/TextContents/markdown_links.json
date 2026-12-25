@@ -153,9 +153,45 @@
       "key": "image.1.matches",
       "kind": "value",
       "value": [0]
+    },
+    {
+      "key": "destination.0.size",
+      "kind": "geometry",
+      "value": [104.666667, 22.666667]
+    },
+    {
+      "key": "destination.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [104.666667, 22.666667],
+        [104.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "destination.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "destination.1.size",
+      "kind": "geometry",
+      "value": [110.0, 20.0]
+    },
+    {
+      "key": "destination.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [110.0, 20.0],
+        [110.0, 20.0]
+      ]
+    },
+    {
+      "key": "destination.1.matches",
+      "kind": "value",
+      "value": [0, 1]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1dbff54093a5889e8e0c6a3d88d5955390c935d1fd5c31f627798b03b3501f2a"
+  "source_sha256": "512716072f3e35488eff6aa72b76744f854dbce9efda20d807fcb64b333ecacd"
 }
