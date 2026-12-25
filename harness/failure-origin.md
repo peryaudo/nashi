@@ -18,14 +18,15 @@ fields. Each array is sorted and may be empty.
 The command checks the item branch and recognizes the commands of
 `tools/check` before running them. Each failed command (but a
 [build that is not replayed](#a-build-that-is-not-replayed)) runs once (a probe run
-[by its areas](#narrow-replay-of-a-probe-run)) in the
+[by its areas](#narrow-replay-of-a-probe-run), test cases
+[by themselves](#narrow-replay-of-test-cases)) in the
 item worktree without a rebase or repair, and once in a new detached
 worktree of `refs/heads/main`. Each replay loads and runs that checkout’s
 `tools/check` in a separate process using the
 [checkout worker protocol, version 1](preland-lints.md#checkout-worker-protocol-version-1).
 The command builds main first with
 `tools/build --build-tests`, counting that as the replay if the build
-itself failed. It repeats a script mode check by inspecting the file.
+itself failed, unless all it runs on main are test cases by themselves. It repeats a script mode check by inspecting the file.
 It removes the temporary worktree even after a failed build. Replay
 output stays in memory.
 
@@ -159,17 +160,54 @@ run whole, is replaced, and is reported in `record_error` with the prefix
 `replay record: `, as is a failure to write it, which also removes the
 older file.
 
-## Narrow replay of Python tests
+## Narrow replay of test cases
 
-The units of a `check-suites` command that are Python test IDs
-([check signature](check-signature.md#python-tests-of-testswiftpmbuildcommand))
-are replayed by themselves, with `run_tests.py --only` on each tree, when both
-the item and the root checkout have the runner. The whole command also runs if
-it has other units, and then its result for the named tests is ignored. A test
-that a narrow replay called varying at the item's previous landing runs with
-the whole command instead, as for a probe's area. A replay run that ends
-with a status other than 0 or 1, or with 1 and no completion line, is
-unavailable.
+The units of a `check-suites` command are replayed by themselves when every one of them that is not
+[listed](#listed-units) is a named Swift case (`<Suite>.<test>`, with or without its module) or a
+Python test ID ([check signature](check-signature.md#python-tests-of-testswiftpmbuildcommand)). Each
+tree runs `tools/build --test --only <names>`, the command of `make test ONLY=`, which builds the
+Nashi target and only the test programs that hold the cases. `harness/replay_cases.py`, taken from the
+checkout it replays in, reads the log that the command's last line names. Where main runs nothing but
+cases, it is not built whole first.
+
+The whole command is replayed instead, on both trees, when:
+
+- its exit status was not 1;
+- its output in the report was cut or holds a crash (a signal, a `Fatal error:`, a test run that
+  ended with a status other than 1) or a traceback. A traceback beside the line that says the Python
+  tests account for `testSwiftPMBuildCommand` is a named test's own report and does not count;
+- a suite ended without naming its failing case, or left no result;
+- a unit is of another kind;
+- a unit was called varying by a narrow replay at the item's previous landing;
+- the item tree or the root checkout has no `harness/replay_cases.py`, or the
+  [replay record](#narrow-replay-of-a-probe-run) cannot be read;
+- the run of the cases gave no verdict in either tree: a named case is missing there, a build or the
+  run ended with a status other than 0 or 1, a named Swift case did not end, or a test run failed
+  without naming a case;
+- a case that failed alone on the item and passed alone on main failed in a whole run of the last
+  seven days, so that its run alone is not enough to call it the item's. A ledger that cannot be read
+  has the same effect and is reported in `record_error`.
+
+The last rule reads the [ledger](#unit-test-observations-version-1): a row of the case whose
+`time_ns` is at most seven days old, from any item, is a whole run on a tree of main (with that item's
+change) that had it failing. The nightly runs probes and no unit test, so its results, the ledger's
+`nightly` rows, name areas and never a case.
+
+A case that fails alone on the item and passes on main alone is otherwise the item's. A case that
+passes alone on the item is `varying` and named in `seen_alone`, and the replay record holds it, so
+that the next failure of it in this item runs whole.
+
+### What a replay gave the verdict
+
+An answer of replays has `"replayed": {"narrow": [...], "whole": [...]}`, which partitions the units
+that were replayed by what decided them: `narrow` for a run of the areas of a probe run or of the
+cases alone, `whole` for the command as reported, including one that ran whole after a narrow run.
+Units of `without_replay` and `listed` are in neither. `seen_alone`, absent when empty, lists the
+`varying` units that a narrow replay called so. An `unavailable` answer has neither field, and an
+answer that replayed nothing has none.
+
+A replay of one case took SECONDS_ONE on an item tree that is built and SECONDS_FRESH on a fresh tree
+of main; the whole command takes WHOLE_TIME.
 
 ## Classification
 

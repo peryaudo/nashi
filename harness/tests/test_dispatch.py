@@ -41,7 +41,7 @@ from hang_limit import HANG_LIMIT
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
+COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/land_trial.py", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/adr-purpose",
@@ -4386,44 +4386,103 @@ if {trigger} and not listing.exists():
                              text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
         self.assertEqual(json.loads(ran.stdout),
-                         {"item": [], "main": [[self.command, ITEM + "/shared"]], "varying": []})
+                         {"item": [], "main": [[self.command, ITEM + "/shared"]], "varying": [],
+                          "replayed": {"narrow": [], "whole": [[self.command, ITEM + "/shared"]]}})
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.build, self.command])
 
-    def test_a_failed_python_test_is_replayed_alone_and_observed_under_its_id(self):
-        suites = self.load_script("tools/check").SUITES
-        case = "test_x (test_build.BuildTests.test_x)"
-        runner = "Tests/NashiBuildTests/run_tests.py"
-        write(self.path / runner, """import os, sys
+    def one_test_stand_ins(self):
+        """`tools/build --only` and check-suites as harness/replay_cases.py reads them. The cases
+        each tree fails, lacks or crashes in come from <SIDE>_CASES, _MISSING and _CRASH, and
+        those the whole command fails from <SIDE>_WHOLE, separated by semicolons."""
+        write(self.path / "tools/build", r'''#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import os, sys
+from pathlib import Path
+args = sys.argv[1:]
 with open(os.environ["REPLAYS"], "a") as log:
-    log.write(" ".join(sys.argv) + "\\n")
-if os.path.basename(os.path.dirname(os.getcwd())) == ".worktrees" and os.environ["ITEM_FAILURES"]:
-    print("nashi-python-tests: failed test_x (test_build.BuildTests.test_x)")
-    print("nashi-python-tests: complete: 1 failed, each named")
-    sys.exit(1)
-""")
-        write(self.path / suites.split()[0], '#!/bin/sh\necho whole >> "$REPLAYS"\n', 0o755)
-        git(self.root, "add", "--", runner, suites.split()[0])
-        git(self.root, "commit", "-qm", "stand-ins for the Python tests")
+    log.write(f"{os.getcwd()}|tools/build {' '.join(args)}\n")
+if "--only" not in args:
+    sys.exit(int(os.environ["BUILD_STATUS"]))
+side = "main" if Path.cwd().name == "main" else "item"
+said = lambda name: os.environ.get(f"{side.upper()}_{name}", "").split(";")
+names = args[args.index("--only") + 1].split(",")
+if set(names) & set(said("MISSING")):
+    print("tools/build: error: no XCTest test has the name " + names[0])
+    sys.exit(2)
+log, failed = [], False
+swift = [name for name in names if "/" in name]
+python = [name for name in names if "/" not in name]
+if swift:
+    command = "/b/SomeTests-test-runner " + ",".join(swift)
+    log.append("$ " + command)
+    status = 0
+    for name in swift:
+        case = name.replace("/", ".")
+        log.append(f"Test Case '{case}' started at 12:00")
+        if name in said("CRASH"):
+            status = -11
+            break
+        result = "failed" if name in said("CASES") else "passed"
+        status = status or int(result == "failed")
+        log.append(f"Test Case '{case}' {result} (0.1 seconds)")
+    if status:
+        failed = True
+        log.append(f"tools/build: error: {command} ended with status {status}")
+if python:
+    command = "python3 -B Tests/NashiBuildTests/run_tests.py --only " + " ".join(python)
+    log.append("$ " + command)
+    bad = [name for name in python if name in said("CASES")]
+    if bad:
+        failed = True
+        log += [f"nashi-python-tests: failed {name.rsplit('.', 1)[1]} ({name})" for name in bad]
+        log.append(f"nashi-python-tests: complete: {len(bad)} failed, each named")
+        log.append(f"tools/build: error: {command} ended with status 1")
+path = Path.cwd() / ".build/logs/one.log"
+path.parent.mkdir(parents=True, exist_ok=True)
+path.write_text("\n".join(log) + "\n")
+print(f"tools/build: {'tests failed' if failed else 'ok'} (0 errors, 0 warnings; log {path}); only")
+sys.exit(int(failed))
+''', 0o755)
+        suites = self.load_script("tools/check").SUITES
+        write(self.path / suites.split()[0], r'''#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import os, sys
+from pathlib import Path
+with open(os.environ["REPLAYS"], "a") as log:
+    log.write("whole\n")
+side = "MAIN" if Path.cwd().name == "main" else "ITEM"
+failed = [name for name in os.environ.get(side + "_WHOLE", "").split(";") if name]
+for name in failed:
+    print("check-suites: failed test case " + name)
+sys.exit(int(bool(failed)))
+''', 0o755)
+        git(self.root, "add", "--", "tools/build", suites.split()[0])
+        git(self.root, "commit", "-qm", "stand-ins for one test and the suites")
         subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        return suites
+
+    def test_a_failed_python_test_is_replayed_alone_and_observed_under_its_id(self):
+        suites = self.one_test_stand_ins()
+        case = "test_x (test_build.BuildTests.test_x)"
+        name = "test_build.BuildTests.test_x"
         ledger = self.path / "harness/state/flaky/observations.jsonl"
-        alone = f"{runner} --only test_build.BuildTests.test_x"
+        alone = f"tools/build --test --only {name}"
         # The last landing follows one that called the test varying, so the whole command runs.
-        for failing, expected, run in (("x", "item", alone), ("", "varying", alone), ("", "varying", "whole")):
-            with self.subTest(failing=failing, run=run):
+        for failing, expected, runs in ((name, "item", [alone, alone]), ("", "varying", [alone, alone]),
+                                        ("", "varying", ["whole", self.build, "whole"])):
+            with self.subTest(failing=failing, runs=runs):
                 self.log.unlink(missing_ok=True)
                 write(self.wt / ".build/check.out",
                       CheckSignatureTest.check([(suites, "check-suites: failed test case " + case)]))
-                env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES=failing,
-                           MAIN_FAILURES="")
+                env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_CASES=failing)
                 ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
                                      text=True, env=env, timeout=HANG_LIMIT)
                 self.assertEqual((ran.returncode, ran.stderr), (0, ""))
                 answer = json.loads(ran.stdout)
                 self.assertEqual({key: answer[key] for key in ("item", "main", "varying")},
                                  dict(dict(item=[], main=[], varying=[]), **{expected: [[suites, case]]}))
-                replays = [line.split("|")[-1] for line in self.log.read_text().splitlines()]
-                self.assertEqual(replays, [run, self.build, run])
+                self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()], runs)
         rows = [json.loads(line) for line in ledger.read_text().splitlines()]
         self.assertEqual([(row["command"], row["case"]) for row in rows], [(suites, case)] * 2)
 
@@ -4594,7 +4653,8 @@ if os.path.basename(os.path.dirname(os.getcwd())) == ".worktrees" and os.environ
                             branch=git(self.wt, "rev-parse", "HEAD").strip(),
                             main=git(self.root, "rev-parse", "main").strip())
             self.assertEqual(answer, {"item": [], "main": [], "varying": [[command, case]],
-                                      "observations": [expected]})
+                                      "observations": [expected],
+                                      "replayed": {"narrow": [], "whole": [[command, case]]}})
 
         origin(r"^flaky observations: .*observations\.jsonl[':]")
         self.assertTrue(ledger.is_dir())
@@ -4651,6 +4711,7 @@ exec "$REAL_GIT" "$@"
                                            "unavailable": "checkout or replay unavailable"})
         write(report, CheckSignatureTest.check([(self.build, "build failed")]))
         self.assertEqual(origin(env), {"item": [], "main": [], "varying": [[self.build, "build failed"]],
+                                       "replayed": {"narrow": [], "whole": [[self.build, "build failed"]]},
                                        "unobserved": [{"unit": [self.build, "build failed"],
                                                        "reason": "failure has no case or probe identifier"}]})
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
@@ -4779,7 +4840,17 @@ sys.exit(1 if failed or diverged else 0)
         answer = json.loads(ran.stdout)
         for key in ("observations", "unobserved"):
             answer.pop(key, None)
-        return answer, [json.loads(line) for line in self.ran.read_text().splitlines()]
+        runs = [json.loads(line) for line in self.ran.read_text().splitlines()]
+        replayed = answer.pop("replayed")
+        units = sorted(answer["item"] + answer["main"] + answer["varying"])
+        self.assertEqual(sorted(replayed["narrow"] + replayed["whole"]), units)
+        conform = [unit for unit in units if unit[0] == self.command]
+        narrow = any(run[1] == "--smoke" for run in runs)
+        self.assertEqual([unit for unit in replayed["narrow"] if unit[0] == self.command],
+                         conform if narrow else [])
+        self.assertEqual(answer.pop("seen_alone", []),
+                         [unit for unit in answer["varying"] if unit in replayed["narrow"]])
+        return answer, runs
 
     demo = ["Foundation/Demo/p", "Foundation/Demo/q", "Foundation/Demo/zz_beside"]
     sealed = ["Foundation/Sealed/zz_sealed"]
@@ -4995,6 +5066,170 @@ sys.exit(1 if failed or diverged else 0)
                          (False, [["main", "--changed", self.whole]], ""))
 
 
+class NarrowCasesTest(FailureOriginTest.__base__):
+    """failure-origin.md, "Narrow replay of test cases"."""
+    one_test_stand_ins = FailureOriginTest.one_test_stand_ins
+    swift, other = "Suite.testOne", "Suite.testTwo"
+    python = "test_x (test_build.BuildTests.test_x)"
+
+    def setUp(self):
+        super().setUp()
+        self.suites = self.one_test_stand_ins()
+
+    def only(self, *selectors):
+        return "tools/build --test --only " + ",".join(selectors)
+
+    def units(self, *cases):
+        return [[self.suites, case] for case in cases]
+
+    def origin(self, *cases, extra=(), status=1, **trees):
+        lines = [*("check-suites: failed test case " + case for case in cases), *extra]
+        report = CheckSignatureTest.check([(self.suites, "\n".join(lines))])
+        write(self.wt / ".build/check.out",
+              report.replace(f"(status 1): {self.suites}", f"(status {status}): {self.suites}"))
+        self.log.unlink(missing_ok=True)
+        env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", **trees)
+        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                             text=True, env=env, timeout=HANG_LIMIT)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        answer = json.loads(ran.stdout)
+        answer.pop("observations", None)
+        answer.pop("unobserved", None)
+        return answer, [line.split("|")[-1] for line in self.log.read_text().splitlines()]
+
+    def answer(self, item=(), main=(), varying=(), narrow=(), whole=(), **more):
+        answer = dict(item=self.units(*item), main=self.units(*main), varying=self.units(*varying),
+                      replayed=dict(narrow=self.units(*narrow), whole=self.units(*whole)), **more)
+        if set(varying) & set(narrow):
+            answer["seen_alone"] = self.units(*sorted(set(varying) & set(narrow)))
+        return answer
+
+    @property
+    def whole_runs(self):
+        return ["whole", self.build, "whole"]
+
+    def failed_before(self, case, days):
+        row = dict(time_ns=time.time_ns() - days * 86400 * 10**9, item="Demo/other", branch="a" * 40,
+                   main="b" * 40, command=self.suites, case=case)
+        write(self.path / "harness/state/flaky/observations.jsonl", json.dumps(row) + "\n")
+
+    def test_a_case_of_the_items_own_is_judged_by_runs_of_it_alone_without_a_whole_build(self):
+        self.assertEqual(self.origin(self.swift, ITEM_CASES="Suite/testOne"),
+                         (self.answer(item=[self.swift], narrow=[self.swift]), [self.only("Suite/testOne")] * 2))
+
+    def test_a_case_main_has_too_is_mains(self):
+        self.assertEqual(
+            self.origin("Module." + self.swift, ITEM_CASES="Suite/testOne", MAIN_CASES="Suite/testOne"),
+            (self.answer(main=["Module." + self.swift], narrow=["Module." + self.swift]),
+             [self.only("Suite/testOne")] * 2))
+
+    def test_a_case_seen_alone_is_varying_and_runs_whole_when_it_fails_again(self):
+        self.assertEqual(self.origin(self.swift),
+                         (self.answer(varying=[self.swift], narrow=[self.swift]), [self.only("Suite/testOne")] * 2))
+        self.assertEqual(self.origin(self.swift, ITEM_WHOLE=self.swift),
+                         (self.answer(item=[self.swift], whole=[self.swift]), self.whole_runs))
+
+    def test_a_case_a_whole_run_had_failing_this_week_is_decided_by_whole_runs(self):
+        self.failed_before(self.swift, 6)
+        narrow = [self.only("Suite/testOne")] * 2
+        # It fails alone on the item alone, and in the whole run on both trees.
+        self.assertEqual(
+            self.origin(self.swift, ITEM_CASES="Suite/testOne", ITEM_WHOLE=self.swift, MAIN_WHOLE=self.swift),
+            (self.answer(main=[self.swift], whole=[self.swift]), narrow + self.whole_runs))
+
+    def test_the_ledger_speaks_only_of_the_case_and_of_the_last_seven_days(self):
+        for case, days in ((self.swift, 8), (self.other, 1)):
+            with self.subTest(case=case, days=days):
+                (self.path / "harness/state/failure-origin" / (self.wt.name + ".json")).unlink(missing_ok=True)
+                self.failed_before(case, days)
+                self.assertEqual(self.origin(self.swift, ITEM_CASES="Suite/testOne"),
+                                 (self.answer(item=[self.swift], narrow=[self.swift]),
+                                  [self.only("Suite/testOne")] * 2))
+
+    def test_an_unreadable_ledger_is_not_read_as_no_failure(self):
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        write(ledger, "{}\n")
+        answer, runs = self.origin(self.swift, ITEM_CASES="Suite/testOne", ITEM_WHOLE=self.swift,
+                                   MAIN_WHOLE=self.swift)
+        self.assertRegex(answer.pop("record_error"), r"^flaky observations: .*observations\.jsonl:1: ")
+        self.assertEqual((answer, runs), (self.answer(main=[self.swift], whole=[self.swift]),
+                                          [self.only("Suite/testOne")] * 2 + self.whole_runs))
+
+    def test_swift_and_python_cases_run_together_and_are_laid_apart(self):
+        both = self.only("Suite/testOne", "test_build.BuildTests.test_x")
+        self.assertEqual(
+            self.origin(self.swift, self.python, extra=["check-suites: python tests account for "
+                                                        "NashiBuildTests.testSwiftPMBuildCommand",
+                                                        "Traceback (most recent call last):"],
+                        ITEM_CASES="Suite/testOne;test_build.BuildTests.test_x",
+                        MAIN_CASES="test_build.BuildTests.test_x"),
+            (self.answer(item=[self.swift], main=[self.python], narrow=[self.swift, self.python]), [both, both]))
+
+    def test_a_listed_case_is_left_out_of_the_runs_of_the_one_beside_it(self):
+        write(self.path / "harness/flaky-tests.txt", f"{self.suites}\t{self.other}\tharness/flaky-Suite\n")
+        git(self.root, "commit", "-qm", "list a case", "--", "harness/flaky-tests.txt")
+        answer, runs = self.origin(self.swift, self.other, ITEM_CASES="Suite/testOne")
+        self.assertEqual((answer, runs), (self.answer(item=[self.swift], narrow=[self.swift],
+                                                      listed=self.units(self.other)),
+                                          [self.only("Suite/testOne")] * 2))
+
+    def test_a_report_that_may_leave_a_failure_out_runs_the_whole_command(self):
+        reports = dict(
+            status=dict(status=3),
+            cut=dict(extra=["make check: ... earlier output omitted ..."]),
+            crash=dict(extra=["tools/build: error: /b/x-test-runner ended with status -11"]),
+            signal=dict(extra=["error: Exited with unexpected signal code 4: received signal"]),
+            traceback=dict(extra=["Traceback (most recent call last):"]),
+            unended=dict(extra=["check-suites: the build log shows no result for the suite Suite; is it there?"]))
+        for name, change in reports.items():
+            with self.subTest(name):
+                (self.path / "harness/state/failure-origin" / (self.wt.name + ".json")).unlink(missing_ok=True)
+                answer, runs = self.origin(self.swift, ITEM_WHOLE=self.swift, **change)
+                if name == "status":
+                    # A replayed status 1 beside a reported status 3 is still the case's.
+                    self.assertEqual(runs, self.whole_runs)
+                else:
+                    self.assertEqual((answer, runs),
+                                     (self.answer(item=[self.swift], whole=[self.swift]), self.whole_runs))
+
+    def test_a_suite_without_a_named_case_runs_the_whole_command(self):
+        answer, runs = self.origin(self.swift, extra=["check-suites: the suite Silent did not pass (log /x)"],
+                                   ITEM_WHOLE=self.swift)
+        self.assertEqual(runs, self.whole_runs)
+        self.assertEqual(answer["replayed"], dict(narrow=[], whole=self.units("Silent", self.swift)))
+
+    def test_a_run_of_the_cases_without_a_verdict_is_followed_by_whole_runs(self):
+        narrow = [self.only("Suite/testOne")] * 2
+        for name, trees in (("missing on the item", dict(ITEM_MISSING="Suite/testOne")),
+                            ("missing on main", dict(MAIN_MISSING="Suite/testOne", ITEM_CASES="Suite/testOne")),
+                            ("crash on the item", dict(ITEM_CRASH="Suite/testOne")),
+                            ("crash on main", dict(MAIN_CRASH="Suite/testOne", ITEM_CASES="Suite/testOne"))):
+            with self.subTest(name):
+                self.assertEqual(self.origin(self.swift, ITEM_WHOLE=self.swift, **trees),
+                                 (self.answer(item=[self.swift], whole=[self.swift]), narrow + self.whole_runs))
+
+    def test_a_tree_without_the_narrow_replay_runs_the_whole_command(self):
+        git(self.wt, "rm", "-q", "--", "harness/replay_cases.py")
+        git(self.wt, "commit", "-qm", "an older tree", "--", "harness/replay_cases.py")
+        self.assertEqual(self.origin(self.swift, ITEM_WHOLE=self.swift),
+                         (self.answer(item=[self.swift], whole=[self.swift]), self.whole_runs))
+
+    def test_a_run_is_judged_only_when_every_case_ended_and_every_failure_is_named(self):
+        cases = self.load_script("harness/replay_cases.py")
+        ran = "$ /b/T-test-runner Suite/testOne"
+        failed = "Test Case 'Suite.testOne' failed (0.1 seconds)"
+        passed = "Test Case 'Suite.testOne' passed (0.1 seconds)"
+        ended = "tools/build: error: /b/T-test-runner Suite/testOne ended with status "
+        self.assertEqual(cases.judge([self.swift], 1, [ran, failed, ended + "1"]), ({self.swift}, None))
+        self.assertEqual(cases.judge([self.swift], 0, [ran, passed]), (set(), None))
+        for status, lines in ((0, [ran]), (1, [ran, passed, ended + "1"]), (1, [ran, failed, ended + "-4"]),
+                              (0, [ran, failed]), (1, [ran, passed])):
+            with self.subTest(status=status, lines=lines):
+                failures, why = cases.judge([self.swift], status, lines)
+                self.assertIsNone(failures)
+                self.assertTrue(why)
+
+
 class ListedWhileLandingTest(FailureOriginFixture):
     """failure-origin.md, "Listed units", through the real landing and failure-origin."""
     case = "test_example (__main__.Runner)"
@@ -5046,7 +5281,11 @@ sys.exit(bool(cases))
                              text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
         replays = self.log.read_text().splitlines() if self.log.exists() else []
-        return json.loads(ran.stdout), sum(line.endswith("|test") for line in replays)
+        answer = json.loads(ran.stdout)
+        if "replayed" in answer:
+            self.assertEqual(answer.pop("replayed"),
+                             dict(narrow=[], whole=sorted(answer["item"] + answer["main"] + answer["varying"])))
+        return answer, sum(line.endswith("|test") for line in replays)
 
     def units(self, *cases):
         return [[self.command, case] for case in cases]

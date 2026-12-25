@@ -103,7 +103,11 @@ it reads a JSON object mapping each command in report order to its diagnostic li
 array of distinct areas. The object may also have `"overfit"`, one of those
 areas, which the run holds to the overfit rule. The worker then runs the probes of those areas alone
 ([narrow replay](failure-origin.md#narrow-replay-of-a-probe-run)) and returns the row under the
-requested command. The worker validates replay
+requested command. For the `conformance/ProbeKit/check-suites` command of `tools/check` the value may
+instead be `{"cases": ["<name>", ...]}`, a nonempty array of distinct Swift cases and Python test IDs.
+The worker then runs those alone ([narrow replay](failure-origin.md#narrow-replay-of-test-cases)). A
+row of such a run has status 0 or 1 as the whole command would, or 2 where the run gave no verdict. A
+`main` request whose every value is `cases` runs no build of its own before. The worker validates replay
 commands before executing any of them. It writes one UTF-8 JSON object on
 one stdout line and exits 0 with empty stderr for each defined answer.
 Replay uses the target checkout's [flaky test list](check-signature.md#flaky-test-list).

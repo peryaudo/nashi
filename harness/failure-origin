@@ -8,23 +8,27 @@ import re
 import runpy
 import subprocess
 import sys
+import time
 
 sys.dont_write_bytecode = True
 import built_main
 from built_main import BUILD
-from check_details import (AREA, CHECK_SUITES, CUT, ESCAPES, HOLDOUT_RATCHET, PYTHON_ID, PYTHON_RUNNER,
-                           REDACTED_PROBE, details)
+from check_details import AREA, CHECK_SUITES, CUT, ESCAPES, HOLDOUT_RATCHET, REDACTED_PROBE, details
 from check_worker import CHANGED_PROBES, Unavailable, unique_fields, worker
-from flaky_observations import append as record, eligible, landing_rows, regular as regular_stream
+from flaky_observations import (append as record, eligible, landing_rows, ledger, observations,
+                                regular as regular_stream)
 from flaky_tests import ITEM_ID, listed_on_main
 from holdout_names import HoldoutNames, fail
 from origin_worktrees import cleanup, main_tree as owned_main_tree
+import replay_cases
 
 ROOT = Path(__file__).resolve().parent.parent
 # The replays rest on the full build (harness/build-kinds.md).
 if __name__ == "__main__":
     os.environ["NASHI_BUILD_KIND"] = "full"
 MEMORY = Path("harness/state/failure-origin")
+# How long a failed whole run of a case speaks against a verdict from its run alone.
+SEEN_FAILING_NS = 7 * 24 * 3600 * 10**9
 PUBLIC_RATCHET = re.compile(rf"RATCHET (({AREA})/[A-Za-z0-9_]+) is listed in PASSING\.txt and is now ")
 # Lines of `tools/conform --changed` whose failure belongs to no single area.
 NO_AREA = (CUT, "FAIL regression ", "Traceback ", "conform: no probes match the filter ")
@@ -239,6 +243,28 @@ def recheck(revision, units, item=None):
                and (len(unit) > 1 or unit[0] not in failures) for unit in wanted)
 
 
+def cases_alone(command, units, previous, wt, report):
+    """The cases that stand in for a check-suites command, or None where the whole command must run
+    (failure-origin.md, "Narrow replay of test cases")."""
+    if (not CHECK_SUITES.fullmatch(command) or previous is None
+            or not all((tree / "harness/replay_cases.py").is_file() for tree in (wt, ROOT))
+            or not replay_cases.report_is_whole(command, report)):
+        return None
+    if not all(len(unit) == 2 and replay_cases.is_case(unit[1]) and unit[1] not in previous for unit in units):
+        return None
+    return sorted(unit[1] for unit in units) or None
+
+
+def seen_failing():
+    """The cases that a whole run had failing in the last seven days, by the ledger."""
+    with ledger(ROOT, missing_ok=True) as stream:
+        rows, problem = observations(stream)
+    if problem is not None:
+        raise ValueError(problem)
+    since = time.time_ns() - SEEN_FAILING_NS
+    return {replay_cases.selector(row["case"]) for row in rows.values() if "case" in row and row["time_ns"] >= since}
+
+
 def listed_units(wt, commands, report, held):
     """The units of the report that main now lists as flaky (failure-origin.md, "Listed units")."""
     try:
@@ -323,19 +349,12 @@ def classify(item):
         previous, memory_error = None, str(error)
     requests, narrowed = dict(commands), set()
     for command, lines in commands.items():
-        # The Python tests that failed run by themselves, on trees that have their runner. One that
-        # was called varying last time runs with the whole command, as a probe's area does.
-        if CHECK_SUITES.fullmatch(command) and previous is not None and all(
-                (tree / PYTHON_RUNNER).is_file() for tree in (wt, ROOT)):
-            units_of = signature["failure_units"]({command: lines}, False, held) - listed
-            alone = sorted(match[2] for unit in units_of
-                           if len(unit) == 2 and (match := PYTHON_ID.fullmatch(unit[1])) and unit[1] not in previous)
-            if alone:
-                requests[command] = {"tests": alone,
-                                     "whole": any(len(unit) == 1 or not (match := PYTHON_ID.fullmatch(unit[1]))
-                                                  or match[2] not in alone for unit in units_of)}
-                narrowed.add(held.safe(command))
-                continue
+        cases = cases_alone(command, signature["failure_units"]({command: lines}, False, held) - listed,
+                            previous, wt, text)
+        if cases:
+            requests[command] = {"cases": cases}
+            narrowed.add(held.safe(command))
+            continue
         found = narrow_areas(command, lines, text)
         if found is None or previous is None:
             continue
@@ -349,6 +368,46 @@ def classify(item):
             continue
         requests[command] = {"areas": areas, **({"overfit": overfit} if overfit else {})}
         narrowed.add(held.safe(command))
+
+    def run_item(wanted):
+        status, results = worker(wt, "item", wanted)
+        if status == "unknown-command":
+            fail("unknown check command")
+        if status != "results":
+            raise Unavailable(replay_reason(status, results, "item"))
+        return results
+
+    def run_main(main, wanted):
+        status, results = worker(main, "main", wanted)
+        if status != "results":
+            raise Unavailable(replay_reason(status, results, "main"))
+        return results
+
+    ledger_error = None
+
+    def undecided(item_results, main_results):
+        """The commands whose cases ran alone and must run whole after all."""
+        nonlocal ledger_error
+        again = []
+        by_command = {command: output for command, _, output in main_results}
+        for command, _, output in item_results:
+            if "cases" not in requests[command]:
+                continue
+            outputs = (output, by_command[command])
+            if any(said.startswith(replay_cases.NO_VERDICT) for said in outputs):
+                again.append(command)
+                continue
+            branch, baseline = (details(command, said.split("\n"), False) for said in outputs)
+            # Only a case that would be the item's asks what whole runs have had.
+            if not (own := branch - baseline):
+                continue
+            try:
+                if {replay_cases.selector(name) for name in own} & seen_failing():
+                    again.append(command)
+            except (OSError, ValueError) as error:
+                ledger_error = "flaky observations: " + str(error)
+                again.append(command)
+        return again
 
     def units(results):
         failed = {command: text.split("\n") for command, code, text in results if code}
@@ -372,11 +431,7 @@ def classify(item):
     try:
         branch, baseline, main_tip = set(), set(), None
         if requests:
-            status, item_results = worker(wt, "item", requests)
-            if status == "unknown-command":
-                fail("unknown check command")
-            if status != "results":
-                raise Unavailable(replay_reason(status, item_results, "item"))
+            item_results = run_item(requests)
             # A rate of an area that main has no probe of cannot be main's: where that is all
             # there is to run on main, no tree of main is checked out and built.
             if (any("overfit" in request for request in requests.values() if isinstance(request, dict))
@@ -387,9 +442,13 @@ def classify(item):
             else:
                 with main_tree("refs/heads/main") as main:
                     main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
-                    status, main_results = worker(main, "main", requests)
-                    if status != "results":
-                        raise Unavailable(replay_reason(status, main_results, "main"))
+                    main_results = run_main(main, requests)
+                    again = undecided(item_results, main_results)
+                    if again:
+                        whole = {command: commands[command] for command in again}
+                        narrowed.difference_update(map(held.safe, again))
+                        item_results = [row for row in item_results if row[0] not in whole] + run_item(whole)
+                        main_results = [row for row in main_results if row[0] not in whole] + run_main(main, whole)
             branch, baseline = units(item_results), units(main_results)
     except (OSError, subprocess.CalledProcessError, Unavailable) as error:
         reason = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"
@@ -400,6 +459,13 @@ def classify(item):
     repeated = original & branch
     varying = sorted(original - branch)
     answer = dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
+    if requests:
+        answer["replayed"] = dict(narrow=sorted(unit for unit in original if unit[0] in narrowed),
+                                  whole=sorted(unit for unit in original if unit[0] not in narrowed))
+        if alone := [unit for unit in varying if unit[0] in narrowed]:
+            answer["seen_alone"] = alone
+    if ledger_error:
+        answer["record_error"] = "flaky observations: ledger diagnostic redacted" if held.named(ledger_error) else ledger_error
     try:
         rows, unobserved = landing_rows(ROOT, item, branch_tip, main_tip, landing_time, varying, commands)
         if unobserved:
@@ -411,7 +477,8 @@ def classify(item):
         diagnostic = str(error)
         if held.named(diagnostic):
             diagnostic = "ledger or command list diagnostic redacted"
-        answer["record_error"] = "flaky observations: " + diagnostic
+        answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"),
+                                                          "flaky observations: " + diagnostic)))
         if "observations" not in answer:
             answer["unobserved"] = [dict(unit=unit, reason="could not prepare observation rows")
                                     for unit in varying]

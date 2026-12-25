@@ -21,7 +21,6 @@ PROBES = rf"tools/conform(?:{SMOKE}| --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})
 FUZZ = rf"tools/conform --fuzz {MODULE} --check"
 CHANGED_PROBES = re.compile(rf"tools/conform --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?")
 AREA = re.compile(rf"{MODULE}/{MODULE}")
-TEST_ID = re.compile(r"test_\w+\.\w+\.\w+")
 
 
 class Unavailable(Exception):
@@ -87,7 +86,7 @@ def validate(commands, check):
         if key in check:
             fixed.add(check[key])
     for command, lines in commands.items():
-        if isinstance(lines, dict) and not (command == check["SUITES"] if "tests" in lines
+        if isinstance(lines, dict) and not (command == check["SUITES"] if "cases" in lines
                                             else CHANGED_PROBES.fullmatch(command)):
             raise UnknownCommand("unknown check command")
         if command in fixed or re.fullmatch(PROBES, command) or re.fullmatch(FUZZ, command) or script_lint(command, lines):
@@ -117,34 +116,8 @@ def replay_areas(command, areas, tree, env, check, overfit=None):
     return command, code, output
 
 
-def replay_tests(command, request, tree, env, check):
-    """Run the named Python tests by themselves and, when asked, the whole command for its other units
-    (check-signature.md, "Python tests of testSwiftPMBuildCommand")."""
-    from check_details import details, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED, PYTHON_RUNNER
-
-    if not (tree / PYTHON_RUNNER).is_file():
-        return check["step"](command, tree, env)
-    args = shlex.join(["python3", "-B", PYTHON_RUNNER, "--only", *request["tests"]])
-    # What tools/build gives the test runner that runs these tests in the check.
-    alone_env = dict(env, NO_COLOR="1", LD_LIBRARY_PATH=str(tree / ".build/debug"))
-    _, code, output = check["step"](args, tree, alone_env)
-    lines = output.split("\n")
-    if code not in (0, 1) or code == 1 and not any(PYTHON_COMPLETE.match(line) for line in lines):
-        raise Unavailable(f"command replay exited {code}")
-    names = [line[len(PYTHON_FAILED):] for line in lines if line.startswith(PYTHON_FAILED)]
-    if request["whole"]:
-        _, whole_code, whole = check["step"](command, tree, env)
-        if whole_code not in (0, 1):
-            return command, whole_code, whole
-        if whole_code:
-            named = details(command, whole.split("\n"), False)
-            if not named:
-                return command, whole_code, whole
-            # The requested tests are judged by their own run alone.
-            names += sorted(name for name in named
-                            if not any(name.endswith(f"({test})") for test in request["tests"]))
-    report = [PYTHON_ACCOUNT, *(f"check-suites: failed test case {name}" for name in names)]
-    return command, int(bool(names)), "".join(line + "\n" for line in report) if names else ""
+def of_cases(request):
+    return isinstance(request, dict) and "cases" in request
 
 
 def replay(commands, check, main=False):
@@ -161,7 +134,8 @@ def replay(commands, check, main=False):
     eligible = check.get("QUARANTINABLE", set())
     entries = check["flaky_tests"].read(tree, eligible) if eligible.intersection(commands) else set()
     build = check["BUILD"]
-    if main:
+    # Named cases build what holds them; every other command needs main's whole build.
+    if main and not all(map(of_cases, commands.values())):
         built = check["step"](build, tree, env)
         if built[1]:
             raise Unavailable("main build failed")
@@ -178,15 +152,16 @@ def replay(commands, check, main=False):
                         continue
             results.append((command, 0, ""))
             continue
-        if isinstance(lines, dict) and "tests" in lines:
-            result = replay_tests(command, lines, tree, env, check)
+        if of_cases(lines):
+            import replay_cases
+            result = replay_cases.replay(command, lines["cases"], tree, env, check["step"])
         elif isinstance(lines, dict):
             result = replay_areas(command, lines["areas"], tree, env, check, lines.get("overfit"))
         else:
             result = check["step"](command, tree, env)
         code = result[1]
         # Build and shell syntax failures have their own exit statuses.
-        if code not in (0, 1) and not (command == build and code == 3 or
+        if code not in (0, 1) and not (of_cases(lines) and code == 2 or command == build and code == 3 or
                                        command.startswith(check["BASH_CHECK"]) and code == 2):
             raise Unavailable(f"command replay exited {code}")
         if entries and check["flaky_tests"].quarantined(*result, entries):
@@ -196,15 +171,16 @@ def replay(commands, check, main=False):
 
 
 def replay_request(value):
-    """The diagnostic lines of a command, the areas that stand in for its probe run, or the Python
-    tests to run alone."""
+    """The diagnostic lines of a command, the areas that stand in for its probe run, or the test
+    cases to run alone."""
     if isinstance(value, list):
         return all(isinstance(line, str) for line in value)
-    if isinstance(value, dict) and set(value) == {"tests", "whole"}:
-        tests = value["tests"]
-        return (type(value["whole"]) is bool and isinstance(tests, list) and bool(tests)
-                and all(isinstance(test, str) and TEST_ID.fullmatch(test) for test in tests)
-                and len(set(tests)) == len(tests))
+    if isinstance(value, dict) and set(value) == {"cases"}:
+        from replay_cases import is_case
+        cases = value["cases"]
+        return (isinstance(cases, list) and bool(cases)
+                and all(isinstance(case, str) and is_case(case) for case in cases)
+                and len(set(cases)) == len(cases))
     return (isinstance(value, dict) and set(value) - {"overfit"} == {"areas"} and isinstance(value["areas"], list)
             and bool(value["areas"]) and all(isinstance(area, str) and AREA.fullmatch(area) for area in value["areas"])
             and len(set(value["areas"])) == len(value["areas"])
