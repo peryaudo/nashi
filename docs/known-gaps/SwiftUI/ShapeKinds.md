@@ -34,9 +34,6 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 - `nan_input_stroked`: all four records. The oracle records 29 elements of NaN for `origin` and `size`, 31 finite and NaN elements with bounds (0, 2, 110, 70) for `radius` and 20 NaN elements for
   `lineWidth`; the target gives an empty outline for each, so that nothing is drawn. The elements follow no rule found.
 - `infinite_input_stroked`: the record `lineWidth` alone. The oracle records 20 elements of NaN and bounds that reach about 1.7e38 to each side of zero; the target gives an empty outline.
-- `circle_unbounded`: the record `textColumnFrames` alone, where the second view's top and height differ by 9.74 points (447.70 and 93.30 recorded, 457.44 and 83.56 on the target). The default stack
-  spacing between a text in a custom font and a shape is 16.4 points on the target and 6.7 on the oracle, which is `SwiftUI/TextStackSpacing`; see [Text](Text.md) under "Stack spacing beside a view that
-  is not text". A stack of spacing zero would measure the `fixedSize` sizes without it.
 - `column_rows_filled_circle`, `column_rows_three_circles`: the colors of the two outermost rows of the filled circle of 90 points, where the oracle records full ink (0) and the target 3/255 (largest
   difference 0.012). `column_rows_fractional_sizes`: the same 3/255 on the circle of 90.5 points, and on the circle of 80 2/9 points 0.502 recorded and 0.514 on the target where the edge halves a pixel,
   and 0 and 0.012 where it does not. The frames and the first and last painted rows of every shape in the column probes equal the oracle's. These are single pixels of an antialiased edge

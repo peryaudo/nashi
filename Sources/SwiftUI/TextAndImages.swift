@@ -23,10 +23,9 @@ internal struct TextSpacing {
 
     init(font: UIFont, scale: CGFloat) {
         leading = font.leading
-        let lineHeight = (font.lineHeight * scale).rounded(.up) / scale
-        // Text memo L9: the mixed-neighbor baseline distance scales with the point size.
-        below = font.pointSize * (3731 + 2.0 / 3) / 2048 - lineHeight
-        above = below - (font.ascender - font.capHeight)
+        // Text memo, "Stack spacing beside a view that is not text".
+        above = -font.descender + (font.lineHeight * scale / 10).rounded(.up) / scale
+        below = above + (font.ascender - font.capHeight)
     }
 }
 

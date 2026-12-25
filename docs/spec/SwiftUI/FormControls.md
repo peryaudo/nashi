@@ -278,9 +278,8 @@ records these; the unit tests named below hold them on the target.
 `testStackRowsTakeTheirDefaultSpacingFromTheirText` holds the same distances on the target, and the pairs
 `default_spacing_pairs_footnote` and `_title` record them by twos.
 
-- A text asks for a distance above and below it: below = pointSize * (3731 2/3) / 2048 minus the line height rounded up to the pixel,
-  above = below - (ascender - capHeight), as beside a color ([Text](Text.md), L9). Footnote: 4.802409 and 8.020671. Title: 10.420573
-  and 17.352214.
+- A text asks for a distance above and below it, as beside a color ([Text](Text.md), "Stack spacing beside a view that is
+  not text"). Footnote: 4.802409 and 8.020671. Title: 10.420573 and 17.352214.
 - An `HStack` passes on the distances of its text, at its own edges, however high the row is. Horizontal padding keeps them.
 - An `HStack` of only texts and spacers counts as a text (`default_spacing_text_only_rows`): between it and another such row or a `Text`
   the gap is the lower one's leading rounded up to the pixel, 2.666667 for footnote and 0.666667 for title.

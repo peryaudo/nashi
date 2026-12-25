@@ -264,7 +264,7 @@ The target unit tests `test_swiftui_text_line_alignment` and `test_build_compile
 - A4/M2: the refreshed `environment_defaults` records nil font and leading alignment for both the fresh values and the mounted reader. `SystemFont/environment_alignment` records title font at both readers, center alignment at the outer reader and trailing at the inner reader, with one evaluation of each body.
 - K5: the refreshed `number_locale` records equality only with the narrow no-break-space control, with the other three controls unequal. English and German retain their 240-point widths. This confirms the French grouping separator independently of fallback width.
 - F2/F3: the refreshed `SystemFont/bold_styles` records false for both `Font` equality comparisons and both `Text` equality comparisons at each style. The earlier width comparisons describe the oracle's rendering; the new equality observations describe distinct public values. The target's configured font has identical advances for its two heavier weights.
-- L9: the refreshed `SystemFont/mixed_neighbor_spacing` records after/before gaps of 10.642415/6.433919 for body, 17.352214/10.420573 for title and 7.531901/4.561198 for caption. Title produces the same gaps with both color sizes. These three style pairs fit an after gap of pointSize × (3731⅔ / 2048) minus the pixel-rounded line height, and a before gap smaller by ascender minus capHeight. The target uses that proportional relationship for mixed vertical neighbors, and the refreshed `SystemFont/mixed_neighbor_spacing` passes. Other font metric relationships and multiline mixed neighbors remain unobserved.
+- L9: the refreshed `SystemFont/mixed_neighbor_spacing` records after/before gaps of 10.642415/6.433919 for body, 17.352214/10.420573 for title and 7.531901/4.561198 for caption. Title produces the same gaps with both color sizes. The rule these gaps follow is under "Stack spacing beside a view that is not text".
 - F6: `SystemFont/unknown_face_comparison` records sizes 41×14, 68×23 and 108.666667×37 at 12, 20 and 32 points. Its width comparisons change with point size, and the height comparisons differ at 32. The new measurements do not identify a unique system face and the target uses the configured system fallback.
 - L6/L7: `repeated_tabs` records widths consistent with the 28-point tab interval for two successive tabs at both 16 and 24 points and all starting columns. `empty_line_sizes` and `SystemFont/empty_style_heights` record zero width and 14-point height for each tested empty string, independently of font size or style. The existing rules match these observations.
 - K10: `key_equality` records copied interpolated keys equal and independently created interpolated keys unequal. The target preserves the interpolation identity across copies.
@@ -295,20 +295,23 @@ The recording is a tree, so it does not establish glyph pixels, baseline,
 foreground color or the visual treatment of enabled and disabled links.
 These remain unverified, including for mixed fonts, wrapped lines and RTL.
 
-## Stack spacing probe changes (SwiftUI/TextStackSpacing)
+## Stack spacing beside a view that is not text
 
-Fourteen public probes record the default spacing between a `Text` and a fixed-size `Color`, with no explicit
-spacing, as unrounded global frames of the text, both neighbors and the stack. They have no goldens yet, and no
-holdout probe was added for them.
+In a `VStack` with default spacing, a `Text` asks for a distance above and below it from a neighbor that is no text.
+With the metrics of its `UIFont`, the line height being ascender minus descender without the leading:
 
-- `VStack`, custom fonts: `stack_spacing_sizes_biz` and `stack_spacing_sizes_liberation` (one line, ten sizes from
-  10 to 100), `stack_spacing_lines_biz` and `_liberation` (2, 3 and 5 lines from `\n` at 20 and 40),
-  `stack_spacing_wrapped_biz` and `_liberation` (wrapped in a fixed width at 20 and 40).
-- `HStack`, custom fonts: `stack_spacing_row_biz` and `_liberation` (the text between two views at 10, 20 and 100,
-  and three lines at 20).
-- System text styles, under `SystemFont/`: `stack_spacing_styles_large` and `_small` (`VStack`, all eleven),
-  `stack_spacing_styles_lines` (three lines in title, body and caption2) and `stack_spacing_row_styles` (`HStack`,
-  all eleven).
-- `LazyVStack`: `Text/stack_spacing_lazy_custom` (both fonts at 20 and 40) and
-  `SystemFont/stack_spacing_lazy_styles` (body and title), with the content of the `VStack` probes. They wait for the
-  declaration of `LazyVStack`, which belongs to `SwiftUI/ScrollContainers`, and do not build for the target until then.
+- above = minus the descender, plus a tenth of the line height rounded up to the pixel;
+- below = above, plus ascender minus capHeight.
+
+The number of lines, explicit or wrapped, changes neither distance, and `frame(width:)` around the text passes both
+on (`stack_spacing_wrapped_*`). `stack_spacing_sizes_biz` and `_liberation`
+record it at ten sizes of each test font, `stack_spacing_lines_*` and `stack_spacing_wrapped_*` for several lines,
+and `SystemFont/stack_spacing_styles_large`, `_small` and `_lines` for all eleven text styles. BIZ UD Gothic at 20 is
+4.402344 above and 6.697266 below; Liberation Sans, whose line gap does not count, 6.571615 and 10.917318; body
+6.433919 and 10.642416. In an `HStack` the distance is 8 points in every recorded case (`stack_spacing_row_*`).
+
+`LazyVStack` records the same distances (`stack_spacing_lazy_custom`, `SystemFont/stack_spacing_lazy_styles`).
+Those two probes wait for the declaration of `LazyVStack`, which belongs to `SwiftUI/ScrollContainers`.
+
+Not probed: a frame that constrains the height of a text (the target drops the distances; settled by the gaps beside
+`frame(height:)` and `frame(minHeight:)` around a text), and a screen scale other than 3, at which the tenth is rounded up to that scale's pixel on the target.

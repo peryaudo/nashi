@@ -140,6 +140,7 @@ internal struct AxisConstraint {
         return min(max(value, minimum ?? 0), maximum ?? .infinity)
     }
 
+    var isFree: Bool { fixed == nil && minimum == nil && maximum == nil }
     func answer(_ offered: CGFloat, child: CGFloat) -> CGFloat {
         if let fixed { return fixed }
         if offered.isNaN || offered == .greatestFiniteMagnitude { return min(max(child, minimum ?? 0), maximum ?? .infinity) }
@@ -189,7 +190,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 return ViewLayout(count: child.count, sizing: { offer in
                     let size = childSize(offer)
                     return CGSize(width: x.answer(offer.width, child: size.width), height: y.answer(offer.height, child: size.height))
-                }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], draw: { rect, proposal in
+                }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], textSpacing: y.isFree ? child.textSpacing : nil, draw: { rect, proposal in
                     engine.drawFrame(child, x, y, alignment, in: rect, proposal: proposal, of: node, environment: environment)
                 }).withBaselines(of: child) { placed(childSize($0), in: CGRect(origin: .zero, size: $0), alignment: alignment, environment: environment) }
             }

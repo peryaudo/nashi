@@ -58,7 +58,6 @@ The set of probes of the item is closed. The public goldens do not settle the fo
 
 - Wrapping: the rule by which a word moves down to a short last line, and when the space at a break counts in the width under each alignment. Inputs: three and more words of different widths, under the
   three alignments, at widths around each break. The target generalizes from the few samples in the memo.
-- Stack spacing beside a view that is not text: styles other than body, title and caption, custom fonts, and texts of several lines. The target extends the relation that fits the three styles.
 - The face that `bold()` selects for a custom font: the two registered faces have equal advances. Input: a family whose bold face has other advances.
 - The fallback face for an unknown font name.
 - `Bool` interpolation in a locale other than English, and a `Character` of several scalars.
@@ -81,3 +80,5 @@ See [SystemFont](SystemFont.md) for the additional system-font probe results.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Fonts.swift`:326: View.fontWeight(_:) on Text and on TextField: only its effect on symbol images is recorded, and the target ignores it on TextField.
 
 - `stack_spacing_lazy_custom` stays failing: it waits for the declaration of `LazyVStack` (`SwiftUI/ScrollContainers`), which the target lacks.
+- `wrapped_custom_face_paragraph` (not a spacing probe): the record `frames` has `narrow` at x 151 and width 100 on the oracle, 150.333333 and 101.333333 on the target.
+- Open, not verified against the oracle: the default distances beside a text inside a frame that constrains its height (`frame(height:)`, `minHeight`, `maxHeight`). The target drops them.
