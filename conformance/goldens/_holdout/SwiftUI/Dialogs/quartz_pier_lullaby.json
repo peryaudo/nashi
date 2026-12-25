@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Dialogs/quartz_pier_lullaby",
+  "records": [
+    {
+      "key": "one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "one.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one.texts",
+      "kind": "value",
+      "value": ["Done inner"]
+    },
+    {
+      "key": "two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two.texts",
+      "kind": "value",
+      "value": ["Done inner"]
+    },
+    {
+      "key": "shut.events",
+      "kind": "value",
+      "value": ["second=false", "second=false"]
+    },
+    {
+      "key": "shut.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shut.texts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c076e257fe0218b4214c52ec101f8662392a97739e1851312d649131ec6434"
+}

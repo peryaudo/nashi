@@ -27,11 +27,16 @@
       "value": ["Erase"]
     },
     {
-      "key": "destructive.frames",
+      "key": "destructive.places",
       "kind": "geometry",
       "value": [
-        [178.333333, 378.0, 43.666667, 20.333333]
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "destructive.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     },
     {
       "key": "plain.events",
@@ -59,11 +64,16 @@
       "value": ["Send"]
     },
     {
-      "key": "plain.frames",
+      "key": "plain.places",
       "kind": "geometry",
       "value": [
-        [180.0, 378.0, 40.333333, 20.333333]
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "plain.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     },
     {
       "key": "twoPlain.events",
@@ -91,12 +101,17 @@
       "value": ["Send", "Print"]
     },
     {
-      "key": "twoPlain.frames",
+      "key": "twoPlain.places",
       "kind": "geometry",
       "value": [
-        [180.0, 322.0, 40.333333, 20.333333],
-        [181.666667, 378.0, 37.0, 20.333333]
+        [200.166667, 332.166667, 20.333333],
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "twoPlain.plate",
+      "kind": "geometry",
+      "value": [80.0, 292.0, 240.0, 136.0]
     },
     {
       "key": "cancel.events",
@@ -124,7 +139,12 @@
       "value": []
     },
     {
-      "key": "cancel.frames",
+      "key": "cancel.places",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.plate",
       "kind": "value",
       "value": []
     },
@@ -154,14 +174,19 @@
       "value": ["Send"]
     },
     {
-      "key": "cancelPlain.frames",
+      "key": "cancelPlain.places",
       "kind": "geometry",
       "value": [
-        [180.0, 378.0, 40.333333, 20.333333]
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "cancelPlain.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "438bc7261f65390895180cecfa5bc6a6bc2f64440699edcb2f996c0f5e571b1d"
+  "source_sha256": "f7421b04978d66efd439aa2ca599a067a43baa4d2a7242b6bbb66d94f614496e"
 }

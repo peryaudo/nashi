@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Dialogs/queued_two_dialogs",
+  "records": [
+    {
+      "key": "one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "one.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one.texts",
+      "kind": "value",
+      "value": ["Done Alpha"]
+    },
+    {
+      "key": "two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two.texts",
+      "kind": "value",
+      "value": ["Done Alpha"]
+    },
+    {
+      "key": "shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shut.texts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab84ac927581709eae01b4604b3afff6b706db986a5e4bcdbac3a3566d41034"
+}

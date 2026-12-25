@@ -1,0 +1,86 @@
+{
+  "probe": "SwiftUI/Dialogs/fennel_tram_horizon",
+  "records": [
+    {
+      "key": "nearer.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nearer.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "nearer.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nearer.texts",
+      "kind": "value",
+      "value": ["Choose", "Turn off alerts", "Ask me tomorrow"]
+    },
+    {
+      "key": "nearer.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 391.833333, 20.333333],
+        [201.0, 446.166667, 20.333333],
+        [201.0, 502.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "nearer.plate",
+      "kind": "geometry",
+      "value": [41.0, 360.0, 320.0, 182.0]
+    },
+    {
+      "key": "mixed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "mixed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.texts",
+      "kind": "value",
+      "value": ["Choose", "Keep both of the files", "Stop"]
+    },
+    {
+      "key": "mixed.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 391.833333, 20.333333],
+        [201.0, 446.166667, 20.333333],
+        [201.0, 502.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "mixed.plate",
+      "kind": "geometry",
+      "value": [41.0, 360.0, 320.0, 182.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be7f3d0b9a25829619a94793c98cd6837ff73c167d83dc6ad237cb70ac02e060"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_alert_sixteen_buttons",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.texts",
+      "kind": "value",
+      "value": ["Sixteen", "Entry 1", "Entry 2", "Entry 3", "Entry 4", "Entry 5", "Entry 6", "Entry 7", "Entry 8", "Entry 9", "Entry 10", "Entry 11", "Entry 12", "Entry 13"]
+    },
+    {
+      "key": "alert.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 103.833333, 20.333333],
+        [201.0, 158.166667, 20.333333],
+        [201.166667, 214.166667, 20.333333],
+        [201.0, 270.166667, 20.333333],
+        [201.166667, 326.166667, 20.333333],
+        [201.0, 382.166667, 20.333333],
+        [201.166667, 438.166667, 20.333333],
+        [201.166667, 494.166667, 20.333333],
+        [201.166667, 550.166667, 20.333333],
+        [201.166667, 606.166667, 20.333333],
+        [201.0, 662.166667, 20.333333],
+        [201.0, 718.166667, 20.333333],
+        [201.0, 774.166667, 20.333333],
+        [201.0, 830.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "alert.plate",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dddb529da8bb3d7ec098f556b2702f900516d7c834c2b68b3a812cad09533424"
+}

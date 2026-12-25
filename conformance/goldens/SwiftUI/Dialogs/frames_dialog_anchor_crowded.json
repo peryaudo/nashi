@@ -1,0 +1,91 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_dialog_anchor_crowded",
+  "records": [
+    {
+      "key": "leadingMiddle.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "leadingMiddle.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "leadingMiddle.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leadingMiddle.texts",
+      "kind": "value",
+      "value": ["Move item", "Choice 1", "Choice 2", "Choice 3", "Choice 4", "Choice 5", "Choice 6", "Choice 7"]
+    },
+    {
+      "key": "leadingMiddle.places",
+      "kind": "geometry",
+      "value": [
+        [163.0, 253.166667, 20.333333],
+        [163.166667, 305.5, 20.333333],
+        [163.0, 361.5, 20.333333],
+        [163.166667, 417.5, 20.333333],
+        [163.0, 473.5, 20.333333],
+        [163.166667, 529.5, 20.333333],
+        [163.0, 585.5, 20.333333],
+        [163.0, 641.5, 20.333333]
+      ]
+    },
+    {
+      "key": "leadingMiddle.plate",
+      "kind": "geometry",
+      "value": [43.0, 221.0, 240.0, 460.333333]
+    },
+    {
+      "key": "halfScreen.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "halfScreen.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "halfScreen.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfScreen.texts",
+      "kind": "value",
+      "value": ["Move item", "Choice 1", "Choice 2"]
+    },
+    {
+      "key": "halfScreen.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 544.166667, 20.333333],
+        [201.166667, 596.5, 20.333333],
+        [201.0, 652.5, 20.333333]
+      ]
+    },
+    {
+      "key": "halfScreen.plate",
+      "kind": "geometry",
+      "value": [81.0, 512.0, 240.0, 180.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae157ec81043b62573eaa65aad400556de3fd647392df58304d297c8e0dc93c4"
+}

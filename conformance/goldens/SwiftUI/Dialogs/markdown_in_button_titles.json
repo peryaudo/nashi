@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Dialogs/markdown_in_button_titles",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.texts",
+      "kind": "value",
+      "value": ["Order", "Yes"]
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.texts",
+      "kind": "value",
+      "value": ["Send now"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d4fb57a0a8e117baeeb01bb8af6d5c72e6433d9e371aef05773d9d4db968df1"
+}

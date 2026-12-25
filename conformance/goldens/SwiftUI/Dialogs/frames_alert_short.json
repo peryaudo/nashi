@@ -27,14 +27,19 @@
       "value": ["Quit game", "Progress is kept.", "Stay", "Quit"]
     },
     {
-      "key": "message.frames",
+      "key": "message.places",
       "kind": "geometry",
       "value": [
-        [71.0, 397.0, 260.0, 20.333333],
-        [71.0, 424.666667, 260.0, 18.0],
-        [109.666667, 477.0, 35.0, 20.333333],
-        [258.666667, 477.0, 32.666667, 20.333333]
+        [201.0, 407.166667, 20.333333],
+        [201.0, 433.666667, 18.0],
+        [127.166667, 487.166667, 20.333333],
+        [275.0, 487.166667, 20.333333]
       ]
+    },
+    {
+      "key": "message.plate",
+      "kind": "geometry",
+      "value": [41.0, 375.0, 320.0, 152.0]
     },
     {
       "key": "titleOnly.events",
@@ -62,15 +67,20 @@
       "value": ["All done", "OK"]
     },
     {
-      "key": "titleOnly.frames",
+      "key": "titleOnly.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [189.0, 464.0, 24.0, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [201.0, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "titleOnly.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3149645e630caa9a1096cd4bcb754688bb52515f78596e5f28db63b82b5646e3"
+  "source_sha256": "1c7d5bd6ecbbe962820ddbb60bbe61c77a6147fecc694851bc4308c8f3a0a00a"
 }

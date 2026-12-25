@@ -27,13 +27,18 @@
       "value": ["Rename", "Remove", "Share"]
     },
     {
-      "key": "first.frames",
+      "key": "first.places",
       "kind": "geometry",
       "value": [
-        [168.333333, 266.0, 63.333333, 20.333333],
-        [168.666667, 322.0, 62.666667, 20.333333],
-        [177.333333, 378.0, 45.333333, 20.333333]
+        [200.0, 276.166667, 20.333333],
+        [200.0, 332.166667, 20.333333],
+        [200.0, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "first.plate",
+      "kind": "geometry",
+      "value": [80.0, 236.0, 240.0, 192.0]
     },
     {
       "key": "second.events",
@@ -61,14 +66,19 @@
       "value": ["Remove"]
     },
     {
-      "key": "second.frames",
+      "key": "second.places",
       "kind": "geometry",
       "value": [
-        [168.666667, 378.0, 62.666667, 20.333333]
+        [200.0, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "second.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a9b2de6ade4d651e4ed0463f4c9ad64aadcac330983dce06c6e53e3b3d2df350"
+  "source_sha256": "c95624580c9781078e457b5a6d55b728bcebf3893ed88f8e18c7c019f69f9ee5"
 }

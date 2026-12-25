@@ -27,11 +27,16 @@
       "value": ["Send"]
     },
     {
-      "key": "cancelFirst.frames",
+      "key": "cancelFirst.places",
       "kind": "geometry",
       "value": [
-        [180.0, 378.0, 40.333333, 20.333333]
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "cancelFirst.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     },
     {
       "key": "destructivePlain.events",
@@ -59,12 +64,17 @@
       "value": ["Erase", "Keep"]
     },
     {
-      "key": "destructivePlain.frames",
+      "key": "destructivePlain.places",
       "kind": "geometry",
       "value": [
-        [178.333333, 322.0, 43.666667, 20.333333],
-        [180.333333, 378.0, 39.666667, 20.333333]
+        [200.166667, 332.166667, 20.333333],
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "destructivePlain.plate",
+      "kind": "geometry",
+      "value": [80.0, 292.0, 240.0, 136.0]
     },
     {
       "key": "cancelDestructivePlain.events",
@@ -92,12 +102,17 @@
       "value": ["Erase", "Keep"]
     },
     {
-      "key": "cancelDestructivePlain.frames",
+      "key": "cancelDestructivePlain.places",
       "kind": "geometry",
       "value": [
-        [178.333333, 322.0, 43.666667, 20.333333],
-        [180.333333, 378.0, 39.666667, 20.333333]
+        [200.166667, 332.166667, 20.333333],
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "cancelDestructivePlain.plate",
+      "kind": "geometry",
+      "value": [80.0, 292.0, 240.0, 136.0]
     },
     {
       "key": "plainCancelDestructive.events",
@@ -125,12 +140,17 @@
       "value": ["Keep", "Erase"]
     },
     {
-      "key": "plainCancelDestructive.frames",
+      "key": "plainCancelDestructive.places",
       "kind": "geometry",
       "value": [
-        [180.333333, 322.0, 39.666667, 20.333333],
-        [178.333333, 378.0, 43.666667, 20.333333]
+        [200.166667, 332.166667, 20.333333],
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "plainCancelDestructive.plate",
+      "kind": "geometry",
+      "value": [80.0, 292.0, 240.0, 136.0]
     },
     {
       "key": "mixed.events",
@@ -158,17 +178,22 @@
       "value": ["One", "Two", "Four", "Five"]
     },
     {
-      "key": "mixed.frames",
+      "key": "mixed.places",
       "kind": "geometry",
       "value": [
-        [184.0, 210.0, 32.333333, 20.333333],
-        [184.0, 266.0, 32.333333, 20.333333],
-        [182.333333, 322.0, 35.666667, 20.333333],
-        [184.333333, 378.0, 31.666667, 20.333333]
+        [200.166667, 220.166667, 20.333333],
+        [200.166667, 276.166667, 20.333333],
+        [200.166667, 332.166667, 20.333333],
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "mixed.plate",
+      "kind": "geometry",
+      "value": [80.0, 180.0, 240.0, 248.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a17837102d4db1e868402389623e6a609c9e6d313d0da149625691777f20958e"
+  "source_sha256": "6f08551946d2b942563543f3d00a2122c0eefdde40f7ba3c0cb40e3b723dcab1"
 }

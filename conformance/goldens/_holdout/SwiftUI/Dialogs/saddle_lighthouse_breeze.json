@@ -1,0 +1,107 @@
+{
+  "probe": "SwiftUI/Dialogs/saddle_lighthouse_breeze",
+  "records": [
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.texts",
+      "kind": "value",
+      "value": ["Track 1", "Track 2", "Track 3", "Track 4", "Track 5", "Track 6", "Track 7", "Track 8", "Track 9", "Track 10", "Track 11", "Track 12", "Track 13", "Track 14"]
+    },
+    {
+      "key": "dialog.places",
+      "kind": "geometry",
+      "value": [
+        [130.0, 112.166667, 20.333333],
+        [130.166667, 168.166667, 20.333333],
+        [130.0, 224.166667, 20.333333],
+        [130.166667, 280.166667, 20.333333],
+        [130.0, 336.166667, 20.333333],
+        [130.166667, 392.166667, 20.333333],
+        [130.166667, 448.166667, 20.333333],
+        [130.166667, 504.166667, 20.333333],
+        [130.166667, 560.166667, 20.333333],
+        [130.0, 616.166667, 20.333333],
+        [130.166667, 672.166667, 20.333333],
+        [130.0, 728.166667, 20.333333],
+        [130.0, 784.166667, 20.333333],
+        [130.166667, 840.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "dialog.plate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.texts",
+      "kind": "value",
+      "value": ["Twelve", "Track 1", "Track 2", "Track 3", "Track 4", "Track 5", "Track 6", "Track 7", "Track 8", "Track 9", "Track 10", "Track 11", "Track 12"]
+    },
+    {
+      "key": "alert.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 103.833333, 20.333333],
+        [201.0, 158.166667, 20.333333],
+        [201.166667, 214.166667, 20.333333],
+        [201.0, 270.166667, 20.333333],
+        [201.166667, 326.166667, 20.333333],
+        [201.0, 382.166667, 20.333333],
+        [201.166667, 438.166667, 20.333333],
+        [201.166667, 494.166667, 20.333333],
+        [201.166667, 550.166667, 20.333333],
+        [201.166667, 606.166667, 20.333333],
+        [201.0, 662.166667, 20.333333],
+        [201.166667, 718.166667, 20.333333],
+        [201.0, 774.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "alert.plate",
+      "kind": "geometry",
+      "value": [41.0, 89.0, 320.0, 724.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed8eb52526c4ae46bd4ed7722c54c11af695bbdb0ef32bfd9ec75bfe351bcf2"
+}

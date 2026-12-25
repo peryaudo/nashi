@@ -27,11 +27,16 @@
       "value": ["OK"]
     },
     {
-      "key": "empty.frames",
+      "key": "empty.places",
       "kind": "geometry",
       "value": [
-        [189.0, 441.0, 24.0, 20.333333]
+        [201.0, 451.166667, 20.333333]
       ]
+    },
+    {
+      "key": "empty.plate",
+      "kind": "geometry",
+      "value": [57.0, 427.0, 288.0, 48.0]
     },
     {
       "key": "emptyWithMessage.events",
@@ -59,12 +64,17 @@
       "value": ["Only a message", "OK"]
     },
     {
-      "key": "emptyWithMessage.frames",
+      "key": "emptyWithMessage.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [189.0, 464.0, 24.0, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [201.0, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "emptyWithMessage.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "dialogEmpty.events",
@@ -92,11 +102,16 @@
       "value": ["OK"]
     },
     {
-      "key": "dialogEmpty.frames",
+      "key": "dialogEmpty.places",
       "kind": "geometry",
       "value": [
-        [188.0, 378.0, 24.0, 20.333333]
+        [200.0, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "dialogEmpty.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     },
     {
       "key": "styled.events",
@@ -124,12 +139,17 @@
       "value": ["Big red title", "OK"]
     },
     {
-      "key": "styled.frames",
+      "key": "styled.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [189.0, 464.0, 24.0, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [201.0, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "styled.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "dialogStyled.events",
@@ -157,15 +177,20 @@
       "value": ["Slanted title", "OK"]
     },
     {
-      "key": "dialogStyled.frames",
+      "key": "dialogStyled.places",
       "kind": "geometry",
       "value": [
-        [110.0, 326.0, 180.0, 20.333333],
-        [188.0, 378.333333, 24.0, 20.333333]
+        [200.0, 336.166667, 20.333333],
+        [200.0, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "dialogStyled.plate",
+      "kind": "geometry",
+      "value": [80.0, 304.0, 240.0, 124.333333]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "932c0593a1d481b74b5b126fbe233dd2f466eaef173e5474a0d591b8f28b2a81"
+  "source_sha256": "366f210eba602ff706263e050ec5af49f24d6cc9b6b96d7bccf9fa6411557ab2"
 }

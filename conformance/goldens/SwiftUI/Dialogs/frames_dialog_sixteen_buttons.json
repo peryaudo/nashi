@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_dialog_sixteen_buttons",
+  "records": [
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.texts",
+      "kind": "value",
+      "value": ["Entry 1", "Entry 2", "Entry 3", "Entry 4", "Entry 5", "Entry 6", "Entry 7", "Entry 8", "Entry 9", "Entry 10", "Entry 11", "Entry 12", "Entry 13", "Entry 14"]
+    },
+    {
+      "key": "dialog.places",
+      "kind": "geometry",
+      "value": [
+        [130.0, 112.166667, 20.333333],
+        [130.166667, 168.166667, 20.333333],
+        [130.0, 224.166667, 20.333333],
+        [130.166667, 280.166667, 20.333333],
+        [130.0, 336.166667, 20.333333],
+        [130.166667, 392.166667, 20.333333],
+        [130.166667, 448.166667, 20.333333],
+        [130.166667, 504.166667, 20.333333],
+        [130.166667, 560.166667, 20.333333],
+        [130.0, 616.166667, 20.333333],
+        [130.0, 672.166667, 20.333333],
+        [130.0, 728.166667, 20.333333],
+        [130.0, 784.166667, 20.333333],
+        [130.166667, 840.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "dialog.plate",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b323544b24c41b6f1cbd0788f62b702bae0622889387784e1e16cb2834f28e2d"
+}

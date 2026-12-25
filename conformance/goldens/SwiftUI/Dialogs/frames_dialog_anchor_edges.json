@@ -1,0 +1,86 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_dialog_anchor_edges",
+  "records": [
+    {
+      "key": "lowest.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lowest.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "lowest.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowest.texts",
+      "kind": "value",
+      "value": ["Move item", "Choice 1", "Choice 2"]
+    },
+    {
+      "key": "lowest.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 669.166667, 20.333333],
+        [201.166667, 721.5, 20.333333],
+        [201.0, 777.5, 20.333333]
+      ]
+    },
+    {
+      "key": "lowest.plate",
+      "kind": "geometry",
+      "value": [81.0, 637.0, 240.0, 180.333333]
+    },
+    {
+      "key": "highest.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "highest.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "highest.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "highest.texts",
+      "kind": "value",
+      "value": ["Move item", "Choice 1", "Choice 2"]
+    },
+    {
+      "key": "highest.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 127.166667, 20.333333],
+        [201.166667, 179.5, 20.333333],
+        [201.0, 235.5, 20.333333]
+      ]
+    },
+    {
+      "key": "highest.plate",
+      "kind": "geometry",
+      "value": [81.0, 95.0, 240.0, 180.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adc5b39914274d28225e14d612dc0146d94b3e7181273d3cd041e47b38a1307e"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Dialogs/obsidian_ferry_gazette",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.texts",
+      "kind": "value",
+      "value": ["Drop **all** of 6", "Then wait here", "Fine"]
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.texts",
+      "kind": "value",
+      "value": ["Old maps", "Fold them"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34b2d61c28c70e82ef1873e65a549f6e600c15c076056ded7b582bd4b7a53dfb"
+}

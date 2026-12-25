@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Dialogs/markdown_in_resources",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.texts",
+      "kind": "value",
+      "value": ["Resource title", "Resource button"]
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.texts",
+      "kind": "value",
+      "value": ["A bold heading", "Leaning button"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04c82e6dceb1eeae90b5777efdb68861746ca2f78e5224ea09069f6506918e81"
+}

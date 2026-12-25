@@ -27,13 +27,18 @@
       "value": ["Order", "Back", "Send"]
     },
     {
-      "key": "cancelFirst.frames",
+      "key": "cancelFirst.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [107.666667, 464.0, 38.666667, 20.333333],
-        [255.0, 464.0, 40.333333, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [127.0, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "cancelFirst.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "cancelLast.events",
@@ -61,13 +66,18 @@
       "value": ["Order", "Back", "Send"]
     },
     {
-      "key": "cancelLast.frames",
+      "key": "cancelLast.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [107.666667, 464.0, 38.666667, 20.333333],
-        [255.0, 464.0, 40.333333, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [127.0, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "cancelLast.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "destructiveCancel.events",
@@ -95,13 +105,18 @@
       "value": ["Order", "Back", "Erase"]
     },
     {
-      "key": "destructiveCancel.frames",
+      "key": "destructiveCancel.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [107.666667, 464.0, 38.666667, 20.333333],
-        [253.333333, 464.0, 43.666667, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [127.0, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "destructiveCancel.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "cancelDestructive.events",
@@ -129,13 +144,18 @@
       "value": ["Order", "Back", "Erase"]
     },
     {
-      "key": "cancelDestructive.frames",
+      "key": "cancelDestructive.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [107.666667, 464.0, 38.666667, 20.333333],
-        [253.333333, 464.0, 43.666667, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [127.0, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "cancelDestructive.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "plainDestructive.events",
@@ -163,14 +183,19 @@
       "value": ["Order", "Keep", "Erase", "Cancel"]
     },
     {
-      "key": "plainDestructive.frames",
+      "key": "plainDestructive.places",
       "kind": "geometry",
       "value": [
-        [71.0, 353.666667, 260.0, 20.333333],
-        [181.333333, 408.0, 39.666667, 20.333333],
-        [179.333333, 464.0, 43.666667, 20.333333],
-        [174.0, 520.0, 54.0, 20.333333]
+        [201.0, 363.833333, 20.333333],
+        [201.166667, 418.166667, 20.333333],
+        [201.166667, 474.166667, 20.333333],
+        [201.0, 530.166667, 20.333333]
       ]
+    },
+    {
+      "key": "plainDestructive.plate",
+      "kind": "geometry",
+      "value": [41.0, 332.0, 320.0, 238.0]
     },
     {
       "key": "destructivePlain.events",
@@ -198,17 +223,22 @@
       "value": ["Order", "Erase", "Keep", "Cancel"]
     },
     {
-      "key": "destructivePlain.frames",
+      "key": "destructivePlain.places",
       "kind": "geometry",
       "value": [
-        [71.0, 353.666667, 260.0, 20.333333],
-        [179.333333, 408.0, 43.666667, 20.333333],
-        [181.333333, 464.0, 39.666667, 20.333333],
-        [174.0, 520.0, 54.0, 20.333333]
+        [201.0, 363.833333, 20.333333],
+        [201.166667, 418.166667, 20.333333],
+        [201.166667, 474.166667, 20.333333],
+        [201.0, 530.166667, 20.333333]
       ]
+    },
+    {
+      "key": "destructivePlain.plate",
+      "kind": "geometry",
+      "value": [41.0, 332.0, 320.0, 238.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c2eae3e3e01a729c68937b1da2ff285bb0514d1874a0c5870e79eaeae317a7db"
+  "source_sha256": "dc8a78c53626012add8f6a4fde722609bc4b185911adc730a53b9d1f759cb114"
 }

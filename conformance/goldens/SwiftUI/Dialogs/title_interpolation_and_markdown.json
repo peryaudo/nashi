@@ -24,7 +24,7 @@
     {
       "key": "keys.texts",
       "kind": "value",
-      "value": ["Keep 3 of five", "Strong and leaning", "Yes"]
+      "value": ["Keep 3 of five", "Plain words", "Yes"]
     },
     {
       "key": "swapped.events",
@@ -49,7 +49,7 @@
     {
       "key": "swapped.texts",
       "kind": "value",
-      "value": ["*Soft* `code` words", "Total 2.500000 at 7", "Use 12 files"]
+      "value": ["Some words", "Total 2.500000 at 7", "Use 12 files"]
     },
     {
       "key": "strings.events",
@@ -104,5 +104,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b07aa8f60e63d073a3bf95b524fcd629312b41791d0bde80e230a8f2c1f2832d"
+  "source_sha256": "870787c7798e5b2e6289010013cb7186c550cf46cb5cb8bdeae6f6003d1d26b6"
 }

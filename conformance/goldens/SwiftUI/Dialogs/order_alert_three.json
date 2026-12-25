@@ -27,14 +27,19 @@
       "value": ["Order", "Erase", "Keep", "Back"]
     },
     {
-      "key": "cancelDestructivePlain.frames",
+      "key": "cancelDestructivePlain.places",
       "kind": "geometry",
       "value": [
-        [71.0, 353.666667, 260.0, 20.333333],
-        [179.333333, 408.0, 43.666667, 20.333333],
-        [181.333333, 464.0, 39.666667, 20.333333],
-        [181.666667, 520.0, 38.666667, 20.333333]
+        [201.0, 363.833333, 20.333333],
+        [201.166667, 418.166667, 20.333333],
+        [201.166667, 474.166667, 20.333333],
+        [201.0, 530.166667, 20.333333]
       ]
+    },
+    {
+      "key": "cancelDestructivePlain.plate",
+      "kind": "geometry",
+      "value": [41.0, 332.0, 320.0, 238.0]
     },
     {
       "key": "plainDestructiveCancel.events",
@@ -62,14 +67,19 @@
       "value": ["Order", "Keep", "Erase", "Back"]
     },
     {
-      "key": "plainDestructiveCancel.frames",
+      "key": "plainDestructiveCancel.places",
       "kind": "geometry",
       "value": [
-        [71.0, 353.666667, 260.0, 20.333333],
-        [181.333333, 408.0, 39.666667, 20.333333],
-        [179.333333, 464.0, 43.666667, 20.333333],
-        [181.666667, 520.0, 38.666667, 20.333333]
+        [201.0, 363.833333, 20.333333],
+        [201.166667, 418.166667, 20.333333],
+        [201.166667, 474.166667, 20.333333],
+        [201.0, 530.166667, 20.333333]
       ]
+    },
+    {
+      "key": "plainDestructiveCancel.plate",
+      "kind": "geometry",
+      "value": [41.0, 332.0, 320.0, 238.0]
     },
     {
       "key": "destructiveCancelPlain.events",
@@ -97,17 +107,22 @@
       "value": ["Order", "Erase", "Keep", "Back"]
     },
     {
-      "key": "destructiveCancelPlain.frames",
+      "key": "destructiveCancelPlain.places",
       "kind": "geometry",
       "value": [
-        [71.0, 353.666667, 260.0, 20.333333],
-        [179.333333, 408.0, 43.666667, 20.333333],
-        [181.333333, 464.0, 39.666667, 20.333333],
-        [181.666667, 520.0, 38.666667, 20.333333]
+        [201.0, 363.833333, 20.333333],
+        [201.166667, 418.166667, 20.333333],
+        [201.166667, 474.166667, 20.333333],
+        [201.0, 530.166667, 20.333333]
       ]
+    },
+    {
+      "key": "destructiveCancelPlain.plate",
+      "kind": "geometry",
+      "value": [41.0, 332.0, 320.0, 238.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f8fa00285ef583ce4dd26632b45edaea0f4d3d8fbf979b738cf204a9ba4aa874"
+  "source_sha256": "035c42dd40a1846eae9a00eefdda582bb882dc5eb5b8c4a2b2677db6d09f2ef9"
 }

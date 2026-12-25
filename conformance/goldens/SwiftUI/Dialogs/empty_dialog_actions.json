@@ -27,11 +27,16 @@
       "value": ["OK"]
     },
     {
-      "key": "bare.frames",
+      "key": "bare.places",
       "kind": "geometry",
       "value": [
-        [188.0, 378.0, 24.0, 20.333333]
+        [200.0, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "bare.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     },
     {
       "key": "visibleWithMessage.events",
@@ -59,16 +64,21 @@
       "value": ["Nothing", "No choices", "OK"]
     },
     {
-      "key": "visibleWithMessage.frames",
+      "key": "visibleWithMessage.places",
       "kind": "geometry",
       "value": [
-        [110.0, 298.0, 180.0, 20.333333],
-        [110.0, 326.0, 180.0, 18.0],
-        [188.0, 378.333333, 24.0, 20.333333]
+        [200.0, 308.166667, 20.333333],
+        [200.0, 335.0, 18.0],
+        [200.0, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "visibleWithMessage.plate",
+      "kind": "geometry",
+      "value": [80.0, 276.0, 240.0, 152.333333]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8f5b82b9531b9f83b98008aa310971c674a500a1011eb4c6f3c45b1cd2a993af"
+  "source_sha256": "3fecbfa1cea97f7f2fc9a44a85c3f4cf62ea2aaea14b166c08558161476a9b77"
 }

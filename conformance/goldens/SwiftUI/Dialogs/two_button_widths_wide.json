@@ -1,0 +1,125 @@
+{
+  "probe": "SwiftUI/Dialogs/two_button_widths_wide",
+  "records": [
+    {
+      "key": "about140.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "about140.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "about140.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "about140.texts",
+      "kind": "value",
+      "value": ["Choose", "Download the file", "Keep online only"]
+    },
+    {
+      "key": "about140.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 391.833333, 20.333333],
+        [201.0, 446.166667, 20.333333],
+        [201.166667, 502.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "about140.plate",
+      "kind": "geometry",
+      "value": [41.0, 360.0, 320.0, 182.0]
+    },
+    {
+      "key": "about160.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "about160.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "about160.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "about160.texts",
+      "kind": "value",
+      "value": ["Choose", "Move to the archive", "Leave in the inbox"]
+    },
+    {
+      "key": "about160.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 391.833333, 20.333333],
+        [201.0, 446.166667, 20.333333],
+        [201.166667, 502.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "about160.plate",
+      "kind": "geometry",
+      "value": [41.0, 360.0, 320.0, 182.0]
+    },
+    {
+      "key": "oneWide.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneWide.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "oneWide.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneWide.texts",
+      "kind": "value",
+      "value": ["Choose", "Move to the archive", "No"]
+    },
+    {
+      "key": "oneWide.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 391.833333, 20.333333],
+        [201.0, 446.166667, 20.333333],
+        [201.166667, 502.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "oneWide.plate",
+      "kind": "geometry",
+      "value": [41.0, 360.0, 320.0, 182.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e608ef05929a46513a2ee4e5fe2a2921419435a2fed9add2432010f8528ce020"
+}

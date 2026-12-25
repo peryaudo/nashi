@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Dialogs/markdown_in_titles",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.texts",
+      "kind": "value",
+      "value": ["Page 4 of **nine**", "OK"]
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.texts",
+      "kind": "value",
+      "value": ["*Soft* `code` words", "OK"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "392ef0deeb4177afd1e732e8c54fba62c4ea9e966a3c1b8b14d35d6ca1f83a98"
+}

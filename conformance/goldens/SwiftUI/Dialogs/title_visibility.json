@@ -27,12 +27,17 @@
       "value": ["Explained", "Go"]
     },
     {
-      "key": "automaticMessage.frames",
+      "key": "automaticMessage.places",
       "kind": "geometry",
       "value": [
-        [110.0, 326.0, 180.0, 20.333333],
-        [189.0, 378.333333, 22.333333, 20.333333]
+        [200.0, 336.166667, 20.333333],
+        [200.166667, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "automaticMessage.plate",
+      "kind": "geometry",
+      "value": [80.0, 304.0, 240.0, 124.333333]
     },
     {
       "key": "visibleMessage.events",
@@ -60,13 +65,18 @@
       "value": ["Heading", "Explained", "Go"]
     },
     {
-      "key": "visibleMessage.frames",
+      "key": "visibleMessage.places",
       "kind": "geometry",
       "value": [
-        [110.0, 298.0, 180.0, 20.333333],
-        [110.0, 326.0, 180.0, 18.0],
-        [189.0, 378.333333, 22.333333, 20.333333]
+        [200.0, 308.166667, 20.333333],
+        [200.0, 335.0, 18.0],
+        [200.166667, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "visibleMessage.plate",
+      "kind": "geometry",
+      "value": [80.0, 276.0, 240.0, 152.333333]
     },
     {
       "key": "hiddenMessage.events",
@@ -94,12 +104,17 @@
       "value": ["Explained", "Go"]
     },
     {
-      "key": "hiddenMessage.frames",
+      "key": "hiddenMessage.places",
       "kind": "geometry",
       "value": [
-        [110.0, 326.0, 180.0, 20.333333],
-        [189.0, 378.333333, 22.333333, 20.333333]
+        [200.0, 336.166667, 20.333333],
+        [200.166667, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "hiddenMessage.plate",
+      "kind": "geometry",
+      "value": [80.0, 304.0, 240.0, 124.333333]
     },
     {
       "key": "automaticBare.events",
@@ -127,11 +142,16 @@
       "value": ["Go"]
     },
     {
-      "key": "automaticBare.frames",
+      "key": "automaticBare.places",
       "kind": "geometry",
       "value": [
-        [189.0, 378.0, 22.333333, 20.333333]
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "automaticBare.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     },
     {
       "key": "visibleBare.events",
@@ -159,12 +179,17 @@
       "value": ["Heading", "Go"]
     },
     {
-      "key": "visibleBare.frames",
+      "key": "visibleBare.places",
       "kind": "geometry",
       "value": [
-        [110.0, 326.0, 180.0, 20.333333],
-        [189.0, 378.333333, 22.333333, 20.333333]
+        [200.0, 336.166667, 20.333333],
+        [200.166667, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "visibleBare.plate",
+      "kind": "geometry",
+      "value": [80.0, 304.0, 240.0, 124.333333]
     },
     {
       "key": "hiddenBare.events",
@@ -192,14 +217,19 @@
       "value": ["Go"]
     },
     {
-      "key": "hiddenBare.frames",
+      "key": "hiddenBare.places",
       "kind": "geometry",
       "value": [
-        [189.0, 378.0, 22.333333, 20.333333]
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "hiddenBare.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b55e2ecd1176fb25b9ecb4e6015e8317083358ac9ebc8c3a2125142ae2d501ba"
+  "source_sha256": "add805991ffdbd71e99b3189425cff4c85755886123209d1a103a9f704e81bf2"
 }

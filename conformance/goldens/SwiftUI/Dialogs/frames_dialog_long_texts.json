@@ -27,13 +27,18 @@
       "value": ["Choose what happens to the recordings that were made this week", "Recordings take up space on the device and in the cloud. Recordings take up space on the device and in the cloud. Recordings take up space on the device and in the cloud. ", "Keep them on this device until there is room in the cloud again"]
     },
     {
-      "key": "longTexts.frames",
+      "key": "longTexts.places",
       "kind": "geometry",
       "value": [
-        [47.0, 216.0, 306.0, 42.333333],
-        [47.0, 266.0, 306.0, 78.0],
-        [45.0, 378.333333, 310.0, 20.333333]
+        [200.0, 237.166667, 42.333333],
+        [200.0, 305.0, 78.0],
+        [200.0, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "longTexts.plate",
+      "kind": "geometry",
+      "value": [17.0, 194.0, 366.0, 234.333333]
     },
     {
       "key": "manyButtons.events",
@@ -61,20 +66,25 @@
       "value": ["Red", "Orange", "Yellow", "Green", "Teal", "Blue", "Indigo"]
     },
     {
-      "key": "manyButtons.frames",
+      "key": "manyButtons.places",
       "kind": "geometry",
       "value": [
-        [184.666667, 102.0, 30.666667, 20.333333],
-        [171.333333, 158.0, 57.666667, 20.333333],
-        [175.0, 214.0, 50.0, 20.333333],
-        [176.333333, 270.0, 47.333333, 20.333333],
-        [184.333333, 326.0, 31.666667, 20.333333],
-        [183.0, 382.0, 34.333333, 20.333333],
-        [175.666667, 438.0, 48.666667, 20.333333]
+        [200.0, 112.166667, 20.333333],
+        [200.166667, 168.166667, 20.333333],
+        [200.0, 224.166667, 20.333333],
+        [200.0, 280.166667, 20.333333],
+        [200.166667, 336.166667, 20.333333],
+        [200.166667, 392.166667, 20.333333],
+        [200.0, 448.166667, 20.333333]
       ]
+    },
+    {
+      "key": "manyButtons.plate",
+      "kind": "geometry",
+      "value": [80.0, 72.0, 240.0, 416.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c470287d6081511193df97f4f5abe2ab1fcec8bd8f07c3533d9aefbbcd4ecc5f"
+  "source_sha256": "6f6af2603891bbaf007aba83de2cfc384af670be263d35543059cd60e0c62a14"
 }

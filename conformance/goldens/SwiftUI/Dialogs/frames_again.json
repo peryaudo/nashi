@@ -27,13 +27,18 @@
       "value": ["Your subscription could not be renewed because the card has expired", "Stop", "Retry"]
     },
     {
-      "key": "alertTitle.frames",
+      "key": "alertTitle.places",
       "kind": "geometry",
       "value": [
-        [71.0, 387.666667, 260.0, 64.333333],
-        [108.666667, 486.0, 36.666667, 20.333333],
-        [254.0, 486.0, 42.0, 20.333333]
+        [201.0, 419.833333, 64.333333],
+        [127.0, 496.166667, 20.333333],
+        [275.0, 496.166667, 20.333333]
       ]
+    },
+    {
+      "key": "alertTitle.plate",
+      "kind": "geometry",
+      "value": [41.0, 366.0, 320.0, 170.0]
     },
     {
       "key": "alertMessage.events",
@@ -61,13 +66,18 @@
       "value": ["No route", "Check the address and the network before trying again. Check the address and the network before trying again. Check the address and the network before trying again. ", "OK"]
     },
     {
-      "key": "alertMessage.frames",
+      "key": "alertMessage.places",
       "kind": "geometry",
       "value": [
-        [71.0, 357.0, 260.0, 20.333333],
-        [71.0, 384.666667, 260.0, 98.0],
-        [189.0, 517.0, 24.0, 20.333333]
+        [201.0, 367.166667, 20.333333],
+        [201.0, 433.666667, 98.0],
+        [201.0, 527.166667, 20.333333]
       ]
+    },
+    {
+      "key": "alertMessage.plate",
+      "kind": "geometry",
+      "value": [41.0, 335.0, 320.0, 232.0]
     },
     {
       "key": "dialog.events",
@@ -95,15 +105,20 @@
       "value": ["Wipe", "Share"]
     },
     {
-      "key": "dialog.frames",
+      "key": "dialog.places",
       "kind": "geometry",
       "value": [
-        [180.0, 322.0, 40.0, 20.333333],
-        [177.333333, 378.0, 45.333333, 20.333333]
+        [200.0, 332.166667, 20.333333],
+        [200.0, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "dialog.plate",
+      "kind": "geometry",
+      "value": [80.0, 292.0, 240.0, 136.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3e93702ae81d8b9a58e1536237dca4203339367cfbc70a0d1622a5206a380df3"
+  "source_sha256": "adeaee061243f3420061c3bf34b274d47252688eb358792738c7991c1d714187"
 }

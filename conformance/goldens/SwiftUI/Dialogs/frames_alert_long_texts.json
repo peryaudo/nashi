@@ -27,12 +27,17 @@
       "value": ["The connection to the storage server was interrupted while the file was uploading", "OK"]
     },
     {
-      "key": "longTitle.frames",
+      "key": "longTitle.places",
       "kind": "geometry",
       "value": [
-        [71.0, 387.666667, 260.0, 64.333333],
-        [189.0, 486.0, 24.0, 20.333333]
+        [201.0, 419.833333, 64.333333],
+        [201.0, 496.166667, 20.333333]
       ]
+    },
+    {
+      "key": "longTitle.plate",
+      "kind": "geometry",
+      "value": [41.0, 366.0, 320.0, 170.0]
     },
     {
       "key": "longMessage.events",
@@ -60,17 +65,22 @@
       "value": ["Upload failed", "The server did not answer in time and the file stays on this device. The server did not answer in time and the file stays on this device. The server did not answer in time and the file stays on this device. The server did not answer in time and the file stays on this device. ", "Cancel", "Retry"]
     },
     {
-      "key": "longMessage.frames",
+      "key": "longMessage.places",
       "kind": "geometry",
       "value": [
-        [71.0, 327.0, 260.0, 20.333333],
-        [71.0, 354.666667, 260.0, 158.0],
-        [100.0, 547.0, 54.0, 20.333333],
-        [254.0, 547.0, 42.0, 20.333333]
+        [201.0, 337.166667, 20.333333],
+        [201.0, 433.666667, 158.0],
+        [127.0, 557.166667, 20.333333],
+        [275.0, 557.166667, 20.333333]
       ]
+    },
+    {
+      "key": "longMessage.plate",
+      "kind": "geometry",
+      "value": [41.0, 305.0, 320.0, 292.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b4d551d74f865c187ba882cf3e546cc7b2d6109fc6ffce33d31e66cc46f0729f"
+  "source_sha256": "140965147c0708f5de6d5178aaff178ce2b70d7c34243ae10b3539eed3dcb6c0"
 }

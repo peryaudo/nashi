@@ -27,12 +27,17 @@
       "value": ["Order", "Leave"]
     },
     {
-      "key": "pair.frames",
+      "key": "pair.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [178.333333, 464.0, 45.666667, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [201.166667, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "pair.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "withPlain.events",
@@ -60,16 +65,21 @@
       "value": ["Order", "Leave", "Send"]
     },
     {
-      "key": "withPlain.frames",
+      "key": "withPlain.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [104.333333, 464.0, 45.666667, 20.333333],
-        [255.0, 464.0, 40.333333, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [127.166667, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "withPlain.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "192ac6ccf2875e66855967e58ef1df3fd6d6c5b7cd4297d248cfecb1aac253cc"
+  "source_sha256": "f796b9f32f5073041ad0e8fbfe4bad5e19fdbb1d0872956b7d41d398e8f9755b"
 }

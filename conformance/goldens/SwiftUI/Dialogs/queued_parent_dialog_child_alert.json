@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Dialogs/queued_parent_dialog_child_alert",
+  "records": [
+    {
+      "key": "one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "one.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one.texts",
+      "kind": "value",
+      "value": ["Done outer"]
+    },
+    {
+      "key": "two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two.texts",
+      "kind": "value",
+      "value": ["Done outer"]
+    },
+    {
+      "key": "shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false", "second=false", "second=false"]
+    },
+    {
+      "key": "shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "shut.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shut.texts",
+      "kind": "value",
+      "value": ["Inner", "Done inner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "104cad4365d3dfe6a0f8689ab9df4a201e511ed0eced5001646d1312baeb213d"
+}

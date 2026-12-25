@@ -1,0 +1,125 @@
+{
+  "probe": "SwiftUI/Dialogs/two_button_widths_narrow",
+  "records": [
+    {
+      "key": "about80.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "about80.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "about80.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "about80.texts",
+      "kind": "value",
+      "value": ["Choose", "Save copy", "Send copy"]
+    },
+    {
+      "key": "about80.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 419.833333, 20.333333],
+        [127.0, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "about80.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
+    },
+    {
+      "key": "about100.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "about100.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "about100.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "about100.texts",
+      "kind": "value",
+      "value": ["Choose", "Mark as read", "Keep as new"]
+    },
+    {
+      "key": "about100.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 419.833333, 20.333333],
+        [127.166667, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "about100.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
+    },
+    {
+      "key": "about120.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "about120.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "about120.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "about120.texts",
+      "kind": "value",
+      "value": ["Choose", "Send it tonight", "Keep for later"]
+    },
+    {
+      "key": "about120.places",
+      "kind": "geometry",
+      "value": [
+        [201.0, 419.833333, 20.333333],
+        [127.166667, 474.166667, 20.333333],
+        [275.166667, 474.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "about120.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4377c1121efa4c6943841d0a2fa604b5c6b18d5e70ecc00ea3322b51a8ab9db0"
+}

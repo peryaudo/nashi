@@ -27,13 +27,18 @@
       "value": ["Note", "Heavy red words", "OK"]
     },
     {
-      "key": "styled.frames",
+      "key": "styled.places",
       "kind": "geometry",
       "value": [
-        [71.0, 397.0, 260.0, 20.333333],
-        [71.0, 424.666667, 260.0, 18.0],
-        [189.0, 477.0, 24.0, 20.333333]
+        [201.0, 407.166667, 20.333333],
+        [201.0, 433.666667, 18.0],
+        [201.0, 487.166667, 20.333333]
       ]
+    },
+    {
+      "key": "styled.plate",
+      "kind": "geometry",
+      "value": [41.0, 375.0, 320.0, 152.0]
     },
     {
       "key": "several.events",
@@ -61,13 +66,18 @@
       "value": ["Note", "First line", "OK"]
     },
     {
-      "key": "several.frames",
+      "key": "several.places",
       "kind": "geometry",
       "value": [
-        [71.0, 397.0, 260.0, 20.333333],
-        [71.0, 424.666667, 260.0, 18.0],
-        [189.0, 477.0, 24.0, 20.333333]
+        [201.0, 407.166667, 20.333333],
+        [201.0, 433.666667, 18.0],
+        [201.0, 487.166667, 20.333333]
       ]
+    },
+    {
+      "key": "several.plate",
+      "kind": "geometry",
+      "value": [41.0, 375.0, 320.0, 152.0]
     },
     {
       "key": "empty.events",
@@ -95,12 +105,17 @@
       "value": ["Note", "OK"]
     },
     {
-      "key": "empty.frames",
+      "key": "empty.places",
       "kind": "geometry",
       "value": [
-        [71.0, 409.666667, 260.0, 20.333333],
-        [189.0, 464.0, 24.0, 20.333333]
+        [201.0, 419.833333, 20.333333],
+        [201.0, 474.166667, 20.333333]
       ]
+    },
+    {
+      "key": "empty.plate",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
     },
     {
       "key": "dialogStyled.events",
@@ -128,13 +143,18 @@
       "value": ["Note", "Slanted words", "OK"]
     },
     {
-      "key": "dialogStyled.frames",
+      "key": "dialogStyled.places",
       "kind": "geometry",
       "value": [
-        [110.0, 298.0, 180.0, 20.333333],
-        [110.0, 326.0, 180.0, 18.0],
-        [188.0, 378.333333, 24.0, 20.333333]
+        [200.0, 308.166667, 20.333333],
+        [200.0, 335.0, 18.0],
+        [200.0, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "dialogStyled.plate",
+      "kind": "geometry",
+      "value": [80.0, 276.0, 240.0, 152.333333]
     },
     {
       "key": "dialogSeveral.events",
@@ -162,15 +182,20 @@
       "value": ["Note", "OK"]
     },
     {
-      "key": "dialogSeveral.frames",
+      "key": "dialogSeveral.places",
       "kind": "geometry",
       "value": [
-        [110.0, 326.0, 180.0, 20.333333],
-        [188.0, 378.333333, 24.0, 20.333333]
+        [200.0, 336.166667, 20.333333],
+        [200.0, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "dialogSeveral.plate",
+      "kind": "geometry",
+      "value": [80.0, 304.0, 240.0, 124.333333]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c4bf73f9a439085ddd048ae44cca6008245d805efb0f56582d35b123d751cfbb"
+  "source_sha256": "eac25ba2f7accc6ecb0ad3d7e0222894ae5f604daff04fb63597f19d23d11772"
 }

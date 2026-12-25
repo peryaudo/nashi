@@ -27,13 +27,18 @@
       "value": ["Export archive", "Takes a minute.", "Proceed"]
     },
     {
-      "key": "shown.frames",
+      "key": "shown.places",
       "kind": "geometry",
       "value": [
-        [110.0, 298.0, 180.0, 20.333333],
-        [110.0, 326.0, 180.0, 18.0],
-        [167.666667, 378.333333, 65.0, 20.333333]
+        [200.0, 308.166667, 20.333333],
+        [200.0, 335.0, 18.0],
+        [200.166667, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "shown.plate",
+      "kind": "geometry",
+      "value": [80.0, 276.0, 240.0, 152.333333]
     },
     {
       "key": "concealed.events",
@@ -61,11 +66,16 @@
       "value": ["Proceed"]
     },
     {
-      "key": "concealed.frames",
+      "key": "concealed.places",
       "kind": "geometry",
       "value": [
-        [167.666667, 378.0, 65.0, 20.333333]
+        [200.166667, 388.166667, 20.333333]
       ]
+    },
+    {
+      "key": "concealed.plate",
+      "kind": "geometry",
+      "value": [96.0, 364.0, 208.0, 48.0]
     },
     {
       "key": "standard.events",
@@ -93,15 +103,20 @@
       "value": ["Takes a minute.", "Proceed"]
     },
     {
-      "key": "standard.frames",
+      "key": "standard.places",
       "kind": "geometry",
       "value": [
-        [110.0, 326.0, 180.0, 20.333333],
-        [167.666667, 378.333333, 65.0, 20.333333]
+        [200.0, 336.166667, 20.333333],
+        [200.166667, 388.5, 20.333333]
       ]
+    },
+    {
+      "key": "standard.plate",
+      "kind": "geometry",
+      "value": [80.0, 304.0, 240.0, 124.333333]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "eebd08fdc245c4023541ca2da122a6a4b38008d1a5d9546fc7b38da280e0112a"
+  "source_sha256": "b536e7c10887702f8220f5512e8c7ccffc3b97e3a97b0383f800bb622e1e4edf"
 }
