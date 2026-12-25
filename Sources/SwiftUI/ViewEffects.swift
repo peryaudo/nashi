@@ -122,10 +122,14 @@ extension ViewEngine {
         let previous = drawingView
         drawingView = group
         let outside = host.subviews.filter { $0 !== group }.map(ObjectIdentifier.init)
+        let persistent = persistentViewDraws
         let preferences = draw()
         drawingView = previous
-        // A part that puts itself in the hosting view would be drawn without the effect.
-        guard outside == host.subviews.filter({ $0 !== group }).map(ObjectIdentifier.init) else { nashiUnimplemented(api) }
+        // A part that puts itself in the hosting view, or stays there as a navigation view does, would
+        // be drawn without the effect. One that has moved into the group, as a kept text field does, is inside it.
+        let remaining = host.subviews.filter { $0 !== group }.map(ObjectIdentifier.init)
+        let kept = Set(remaining)
+        guard persistent == persistentViewDraws, remaining == outside.filter(kept.contains) else { nashiUnimplemented(api) }
         configure(group, destination)
         return preferences
     }

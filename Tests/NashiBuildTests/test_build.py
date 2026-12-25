@@ -4218,6 +4218,46 @@ precondition(germanSize.width > englishSize.width)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
+    def test_swiftui_view_effects_put_around_text_fields(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-view-effect-fields-") as scratch:
+            executable = Path(scratch) / "view-effect-fields"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIViewEffectsFields.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "view-effect-fields", executable)
+            session = command("run", "view-effect-fields").strip()
+            latest = Path(scratch) / ".nashi/sessions" / session
+            pid = int((latest / "pid").read_text())
+            try:
+                time.sleep(2)
+                loading, pressed = "100,30", "100,90"
+                # Each field keeps the keyboard while the effects around it come and go.
+                for field, first in (("100,150", "a"), ("100,210", "x")):
+                    command("tap", field)
+                    command("type", first)
+                    for button, text in ((loading, "b"), (loading, "c"), (pressed, "d"), (pressed, "e")):
+                        command("tap", button)
+                        command("type", text)
+                events = [line for line in (latest / "output.log").read_text().splitlines() if line.startswith("effect ")]
+                self.assertEqual(events, ["effect name " + "abcde"[:n] for n in range(1, 6)]
+                                 + ["effect secret " + "xbcde"[:n] for n in range(1, 6)])
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"
