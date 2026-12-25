@@ -56,3 +56,5 @@ Sizes, line breaks and the runs of color match. These differ only where an edge 
 - A tap on a link.
 - The pixels of glyphs, and so an italic or colored part by its pixels (PROMPT.md §7.1).
 - The whole set of words of the date styles over locales and dates.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TextContents.swift`:814: Right-to-left text with differently styled parts (Text(_:) with Markdown or a sum of texts in Hebrew or Arabic): the visual order of the parts and the place of a link's tap area are not verified.
+- Review finding open, not verified against the oracle: `conformance/probes/SwiftUI/TextContents/markdown_links.swift`:1: Text(LocalizedStringKey) with an interpolation inside a Markdown link destination followed by another interpolation, as in [open](https://example.com/\(1)) item \(2): which argument the text after the link shows is not verified against the oracle.
