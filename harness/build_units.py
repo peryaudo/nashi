@@ -34,7 +34,7 @@ def placeless(value, top):
     """`value`, whose strings name files by where they are, with `top` written the same for every worktree."""
     if isinstance(value, str):
         return re.sub(re.escape(top) + r"(?![\w.+-])", "<worktree>", value)
-    if isinstance(value, list):
+    if isinstance(value, (list, tuple)):
         return [placeless(each, top) for each in value]
     if isinstance(value, dict):
         return {key: placeless(each, top) for key, each in value.items()}

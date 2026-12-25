@@ -299,7 +299,8 @@ class Relocatable(unittest.TestCase):
         self.assertEqual(relocation.relocatable(command, "/w/libB.so", "/w")[1:3], ["Sources/A/a.swift", "/elsewhere/b.swift"])
 
     def test_the_records_digest_does_not_see_where_the_worktree_is(self):
-        inputs = {"command": ["swiftc", "-I/r/.worktrees/a/x", "/r/.worktrees/a_b/y", "/r/.worktrees/a"]}
+        # A unit's command can be a tuple, and can hold lists of flags.
+        inputs = {"command": ("swiftc", "-I/r/.worktrees/a/x", "/r/.worktrees/a_b/y", "/r/.worktrees/a")}
         self.assertEqual(build_units.placeless(inputs, "/r/.worktrees/a"),
                          {"command": ["swiftc", "-I<worktree>/x", "/r/.worktrees/a_b/y", "<worktree>"]})
 
@@ -384,7 +385,7 @@ class FirstBuildOfTheTool(unittest.TestCase):
     def test_a_changed_item_behaves_as_after_a_full_build(self):
         for name, path, old, new, units, output in (
                 ("swiftui", "Sources/SwiftUI/A.swift", '"\\(uiBody())', '"b\\(uiBody())', ["SwiftUI"], "b1230 5 6\n"),
-                ("base", "Sources/ObjCRuntime/Base.swift", "Int { 1 }", "Int { 7 }", ["frameworks"], "7230 5 6\n")):
+                ("base", "Sources/ObjCRuntime/Base.swift", "Int { 1 }", "Int { 7 }", ["frameworks.base"], "7230 5 6\n")):
             tree = self.item(name)
             self.change(tree, path, old, new)
             made, _ = self.built(tree)
@@ -396,7 +397,7 @@ class FirstBuildOfTheTool(unittest.TestCase):
     def test_the_checks_and_the_nightly_do_not_read_the_kept_build(self):
         tree = self.item("check")
         made, lines = self.built(tree, "1")
-        self.assertIn("frameworks", made)
+        self.assertLessEqual(set(test_build_units.FRAMEWORK_UNITS), set(made))
         self.assertFalse(any("kept build" in line for line in lines))
 
     def content(self, path):
@@ -415,7 +416,8 @@ class FirstBuildOfTheTool(unittest.TestCase):
         tree = self.item("another-path")
         self.built(tree, "1")
         compared = 0
-        for name in target_modules.TARGET_UNITS:
+        later = [name for name in target_modules.TARGET_UNITS if name != "frameworks"]
+        for name in [*test_build_units.FRAMEWORK_UNITS, *later]:
             record = self.landing / OUT / "records" / (name + ".json")
             here = json.loads(record.read_text())["outputs"]
             there = json.loads((tree / OUT / "records" / record.name).read_text())["outputs"]
@@ -500,7 +502,7 @@ class RealStepsAtTwoPaths(unittest.TestCase):
                    "-o", str(out / "obj/where.o")], HANG_LIMIT)
 
         def swift(module, library):
-            steps.run([cls.swiftc, "-target", triple, *steps.swift_resources(str(out)), "-module-name", module,
+            steps.run([cls.swiftc, "-target", triple, *steps.swift_resources(str(out), cls.official), "-module-name", module,
                        "-parse-as-library", "-O", "-enable-library-evolution", "-emit-module", "-emit-module-path",
                        str(out / "include" / (module + ".swiftmodule")), "-emit-library", "-L", str(out / "lib"),
                        "-Xlinker", "-rpath", "-Xlinker", str(out / "lib"), "-Xlinker", "-soname", "-Xlinker",
