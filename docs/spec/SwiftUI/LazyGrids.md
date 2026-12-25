@@ -114,23 +114,31 @@ The recordings follow no rule found for: the content size of rows of growing len
 sections; the rows a long jump builds; and the offsets `scrollTo` reaches to cells not yet built. See
 [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
 
-Asked and not yet answered: the content size, offset and built cells after sliding one row at a time through one, two and
+Recorded and not yet read into the points above: the content size, offset and built cells after sliding one row at a time through one, two and
 three sections (`content_size_row_steps_*`), and after one jump from rest (`cells_built_by_one_jump_*`). O15's kept row
 is asked again of an adaptive `LazyHGrid` whose height changes and of other adaptive minimums and offsets
 (`offset_kept_when_height_changes_rows`, `offset_kept_when_width_changes_columns`).
 
 ## Not yet answered
 
-Nashi's choices, which no golden holds yet. `adaptive_capped_before_flexible`, `flexible_maximum_below_minimum` and
-`grid_beside_color_in_stack` ask the first three:
+Nashi's choices, not yet read against the recordings. `adaptive_capped_before_flexible` and `grid_beside_color_in_stack`
+have goldens for the first and third; the second ends the simulator's process (below); no probe asks the fourth:
 
 - An adaptive item that its maximum holds short leaves the rest to the later items, as a flexible one does. Inputs:
   `[adaptive(minimum: 40, maximum: 45), flexible()]` in 300.
-- A flexible item whose maximum is below its minimum takes the maximum. Input: `flexible(minimum: 80, maximum: 50)`.
+- A flexible item whose maximum is below its minimum: see "Ended the process".
 - An infinite W gives every item its maximum. Input: a grid in an `HStack` beside a color.
 - A right-to-left layout fills a `LazyVGrid` from the right; a `LazyHGrid` keeps its direction, as `LazyHStack` does.
 
 ## Ended the process
+
+On the simulator, one run that laid out three grids ended the process. Receiver: a `LazyVGrid` or `LazyHGrid` in a
+scroll view, being laid out for the first time, with two `GridItem`s of which one is flexible with a maximum below its
+minimum. Inputs: `[flexible(minimum: 80, maximum: 50), flexible()]` columns in 300; `[flexible(), flexible(minimum: 120,
+maximum: 60)]` columns in 250; `[flexible(minimum: 90, maximum: 40), flexible()]` rows in 300. The oracle does not say
+which of them ended it. Precondition: a flexible item's maximum is not below its minimum. `flexible_maximum_at_minimum`
+asks the inputs one step short. An adaptive item with its maximum below its minimum does not end it
+(`adaptive_maximum_below_minimum`).
 
 Nashi's preconditions, each trapping by name: a spacing that is not finite; a negative or non-finite fixed length or
 minimum; a negative or NaN maximum; an adaptive item that would make more than 10000 columns, or whose minimum and

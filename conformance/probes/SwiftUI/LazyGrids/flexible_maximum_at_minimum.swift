@@ -152,8 +152,8 @@ private struct HGridBox: View {
 }
 
 @MainActor
-func probe_SwiftUI_LazyGrids_flexible_maximum_below_minimum(_ r: Recorder) {
-    layout(r, "first") { j in VGridBox(journal: j, columns: [GridItem(.flexible(minimum: 80, maximum: 50), spacing: 8), GridItem(.flexible())], count: 4, width: 300) }
-    layout(r, "last") { j in VGridBox(journal: j, columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(minimum: 120, maximum: 60))], count: 4, width: 250) }
-    layout(r, "rows") { j in HGridBox(journal: j, rows: [GridItem(.flexible(minimum: 90, maximum: 40), spacing: 8), GridItem(.flexible())], count: 4, height: 300) }
+func probe_SwiftUI_LazyGrids_flexible_maximum_at_minimum(_ r: Recorder) {
+    layout(r, "columns") { j in VGridBox(journal: j, columns: [GridItem(.flexible(minimum: 80, maximum: 80), spacing: 8), GridItem(.flexible())], count: 4, width: 300) }
+    layout(r, "above") { j in VGridBox(journal: j, columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(minimum: 120, maximum: 121))], count: 4, width: 250) }
+    layout(r, "rows") { j in HGridBox(journal: j, rows: [GridItem(.flexible(minimum: 90, maximum: 90), spacing: 8), GridItem(.flexible())], count: 4, height: 300) }
 }

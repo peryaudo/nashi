@@ -38,4 +38,4 @@ A SwiftUI grid with rows it has not built does not count each at its own length,
 rows between unbuilt. The target takes the mean of the rows the first layout showed for each unbuilt row (headers and
 footers by their own kind, or the rows' where none showed) and builds every row it passes. The probes
 `content_size_row_steps_*` (one row at a time, one to three sections) and `cells_built_by_one_jump_*` (one jump of 400
-to 2000 points) ask what could settle it; they have no golden yet.
+to 2000 points) record what could settle it.
