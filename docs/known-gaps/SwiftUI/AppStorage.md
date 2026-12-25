@@ -11,3 +11,4 @@ declaration on the target:
 ## Not verified against the oracle
 
 - The cases under "Not probed" of the memo: `Scene.defaultAppStorage(_:)`, changes by another process and the diagnostic for another raw value type.
+- A review finding that names a holdout probe is open, not verified against the oracle: What an `AppStorage` property that is not mounted reads after it or another property has written its key, and the key is then removed by writing `nil` through an optional property while a value is registered for it.
