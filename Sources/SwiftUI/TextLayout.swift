@@ -141,16 +141,16 @@ extension Text {
                 wrapped.append(remaining[..<end])
                 remaining = remaining[end...]
             }
-            // A short final word can share the last line with the preceding word.
-            // Punctuation that stands apart is not a second word (SwiftUI/FormParts, `unavailable_search_spaces_and_quotes`).
-            if wrapped.count >= 2, let last = wrapped.last, last.last?.isWhitespace == false, let final = loneWord(last) {
-                let previous = wrapped[wrapped.count - 2]
-                let words = previous.split(whereSeparator: \.isWhitespace)
-                if words.count >= 2, let word = words.last,
-                   width(String(final)) < width(String(word)),
-                   width(String(line[word.startIndex..<last.endIndex])) <= limit {
-                    wrapped[wrapped.count - 2] = previous[..<word.startIndex]
-                    wrapped[wrapped.count - 1] = line[word.startIndex..<last.endIndex]
+            // Two lines with one word on the second take the word before it down, if that narrows the
+            // widest line (SwiftUI/Text memo, "Short final words").
+            if wrapped.count == 2, loneWord(wrapped[1]) != nil {
+                let words = wrapped[0].split(whereSeparator: \.isWhitespace)
+                if words.count >= 2, let word = words.last {
+                    let moved = [wrapped[0][..<word.startIndex], line[word.startIndex..<wrapped[1].endIndex]]
+                    func widest(_ parts: [Substring]) -> CGFloat {
+                        parts.map { width(String($0.reversed().drop(while: \.isWhitespace).reversed())) }.max() ?? 0
+                    }
+                    if widest(moved) < widest(wrapped) { wrapped = moved }
                 }
             }
             for part in wrapped { append(String(part), rest: line[part.startIndex...]) }

@@ -240,7 +240,12 @@ Remaining observations include explicit format specifiers for Bool and Character
 
 - U1/U2/U3: the `update_*` goldens record settled counts and frames after each change. `update_environment_font` records child counts 1, 2, 2 while owner counts progress 1, 2, 3, with widths increasing at each step.
   The target uses the first structural input refresh for stored Text values, then compares their values on subsequent parent updates. The same count sequence is recorded by `update_locale`. Unrelated parent updates of a stored Text with an unchanged environment remain unobserved.
-- Short final words: `lookup_positional` and `wrapped_alignment` have a narrower final word than the preceding word, while `wrap_words` has equal-width words. The target moves a preceding word onto a strictly narrower single-word last line when both fit; punctuation that stands apart is not a second word there, as `SwiftUI/FormParts/unavailable_search_spaces_and_quotes` shows with a last line of a word and a spaced closing quote; further mixed word sizes would settle the general rule and the alignment-dependent width. `wrap_short_end_spaced_mark`, `wrap_short_end_wider_word` and `wrap_short_end_two_words` ask this in two and in three lines; until they are recorded the rule is unverified for those inputs.
+- Short final words: where a text wraps into two lines and the second holds one word, the word before it moves down if that makes the widest
+  line strictly narrower, even when the moved word is narrower than the last one. Punctuation that stands apart is not a second word.
+  Three or more lines stay as they break, and so do two words on the last line. `wrap_short_end_spaced_mark`,
+  `wrap_short_end_wider_word` and `wrap_short_end_two_words` show the three cases in two and three lines; `wrap_words`,
+  `wrapped_alignment`, `lookup_positional` and `SwiftUI/FormParts/unavailable_search_spaces_and_quotes` agree. The alignment-dependent
+  width is open.
 
 - The target measures a custom face with the same HarfBuzz font backend as UIKit and CoreText. When a cluster is absent it tries the configured system face. This matters for the French numeric grouping character; the target reports 222.333333 points for the French sample and the oracle 246.333333. The original `number_locale` oracle record does not establish its fallback face. The refreshed record uses the verbatim controls described below.
 

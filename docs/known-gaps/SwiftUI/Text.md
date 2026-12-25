@@ -56,8 +56,8 @@ Its requirements and conforming types have no documentation.
 
 The set of probes of the item is closed. The public goldens do not settle the following; each names the inputs that would.
 
-- Wrapping: the rule by which a word moves down to a short last line, and when the space at a break counts in the width under each alignment. Inputs: three and more words of different widths, under the
-  three alignments, at widths around each break. The target generalizes from the few samples in the memo.
+- Wrapping: when the space at a break counts in the width under each alignment, and whether a paragraph after a line break moves a word down
+  as a text of its own does (the target does). Inputs: the two-line cases of the memo under the three alignments, and after a line break.
 - The face that `bold()` selects for a custom font: the two registered faces have equal advances. Input: a family whose bold face has other advances.
 - The fallback face for an unknown font name.
 - `Bool` interpolation in a locale other than English, and a `Character` of several scalars.
@@ -66,6 +66,9 @@ The set of probes of the item is closed. The public goldens do not settle the fo
 - Markdown in a looked-up string or key: whether it is styled in the measured size.
 
 ## Public probe results and remaining gaps
+
+`wrap_short_end_spaced_mark`, `wrap_short_end_wider_word` and `wrap_short_end_two_words` break their lines as recorded and differ by up to
+1/3 point in the ink boxes (PROMPT.md §7.6, "Single pixels in a line of an app").
 
 The final target Text run reported 52/53 passing. The four Bool and Character runtime probes pass, as do the previously failing `custom_bold`, `environment_defaults` and `number_locale`.
 
