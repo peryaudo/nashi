@@ -49,7 +49,6 @@ private func observe<V: View>(_ r: Recorder, _ key: String, points: [CGPoint] = 
     window.layoutIfNeeded()
     ProbeRunLoop.run(for: 0.05)
     window.layoutIfNeeded()
-    r.record(key + ".frames", journal.frames, as: .geometry)
     if !points.isEmpty {
         r.samples(key + ".pixels", host.view, size: host.view.bounds.size, points: points)
     }
