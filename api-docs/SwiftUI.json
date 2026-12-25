@@ -46436,6 +46436,464 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "GridItem",
+      "kind": "struct",
+      "declaration": "struct GridItem",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GridItem : Equatable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GridItem : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GridItem : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.init(_:spacing:alignment:)",
+      "kind": "init",
+      "declaration": "init(_ size: GridItem.Size = .flexible(), spacing: CGFloat? = nil, alignment: Alignment? = nil)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/init(_:spacing:alignment:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.size",
+      "kind": "property",
+      "declaration": "var size: GridItem.Size",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.property",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.spacing",
+      "kind": "property",
+      "declaration": "var spacing: CGFloat?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/spacing",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.alignment",
+      "kind": "property",
+      "declaration": "var alignment: Alignment?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/alignment",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: GridItem, rhs: GridItem) -> Bool",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null,
+      "requirementOf": "Equatable",
+      "note": "The member has no page under the conforming type; the page is that of the Equatable requirement. Availability is that of the type."
+    },
+    {
+      "name": "GridItem.Size",
+      "kind": "enum",
+      "declaration": "enum Size",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.enum",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.Size:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GridItem.Size : Equatable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.enum",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.Size:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GridItem.Size : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.enum",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.Size:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GridItem.Size : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.enum",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.Size.fixed(_:)",
+      "kind": "case",
+      "declaration": "case fixed(CGFloat)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.enum/fixed(_:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.Size.flexible(minimum:maximum:)",
+      "kind": "case",
+      "declaration": "case flexible(minimum: CGFloat = 10, maximum: CGFloat = .infinity)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.enum/flexible(minimum:maximum:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.Size.adaptive(minimum:maximum:)",
+      "kind": "case",
+      "declaration": "case adaptive(minimum: CGFloat, maximum: CGFloat = .infinity)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/griditem/size-swift.enum/adaptive(minimum:maximum:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "GridItem.Size.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: GridItem.Size, rhs: GridItem.Size) -> Bool",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null,
+      "requirementOf": "Equatable",
+      "note": "The member has no page under the conforming type; the page is that of the Equatable requirement. Availability is that of the type."
+    },
+    {
+      "name": "LazyVGrid",
+      "kind": "struct",
+      "declaration": "nonisolated struct LazyVGrid<Content> where Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyvgrid",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "LazyVGrid:View",
+      "kind": "conformance",
+      "declaration": "extension LazyVGrid : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyvgrid",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "LazyVGrid.init(columns:alignment:spacing:pinnedViews:content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(columns: [GridItem], alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: PinnedScrollableViews = .init(), @ContentBuilder content: () -> Content)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyvgrid/init(columns:alignment:spacing:pinnedviews:content:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "LazyVGrid.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null,
+      "requirementOf": "View",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the type."
+    },
+    {
+      "name": "LazyHGrid",
+      "kind": "struct",
+      "declaration": "nonisolated struct LazyHGrid<Content> where Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyhgrid",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "LazyHGrid:View",
+      "kind": "conformance",
+      "declaration": "extension LazyHGrid : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyhgrid",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "LazyHGrid.init(rows:alignment:spacing:pinnedViews:content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(rows: [GridItem], alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: PinnedScrollableViews = .init(), @ContentBuilder content: () -> Content)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyhgrid/init(rows:alignment:spacing:pinnedviews:content:)",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null
+    },
+    {
+      "name": "LazyHGrid.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/LazyGrids",
+      "compileProbe": null,
+      "requirementOf": "View",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the type."
     }
   ]
 }
