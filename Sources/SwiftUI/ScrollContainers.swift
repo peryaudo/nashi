@@ -570,9 +570,10 @@ extension ScrollView: LayoutView {
             // Rows that were built may have changed the estimate.
             let after = contentSize(offer)
             if after != content {
+                engine.requestLayout(of: "\(Self.self)",
+                                     because: "its content size went from \(content) to \(after)")
                 content = after
                 scroll.contentSize = content
-                engine.invalidate()
             }
             if let title = engine.navigationRegion?.title, engine.navigationRegion?.hasLargeTitle == true, vertical {
                 let block = UIView(frame: CGRect(x: 0, y: -52, width: viewport.width, height: 52))
@@ -1325,7 +1326,10 @@ extension IdentityView: NamedView {
             }
             state.visible = now
             // Outside a scroll view nothing else lays the stack out again with what drawing measured.
-            if scope == nil && reportedLength() != state.reported { engine.invalidate() }
+            if scope == nil && reportedLength() != state.reported {
+                engine.requestLayout(of: horizontal ? "LazyHStack" : "LazyVStack",
+                                     because: "its length went from \(state.reported) to \(reportedLength())")
+            }
             if let last = appearing.last(where: { !isPinned(items[$0]) }) { state.lastVisible = last }
         }
         // A row that leaves the data is gone with its measure.

@@ -206,8 +206,21 @@ Indicators and updates
 - S23. The raw values are 0 and 1 for `Axis`, 1 and 2 for both option sets, and the four visibilities are unequal
   (`compile_axis_and_option_sets`, `compile_reader_indicators_and_footers`).
 
+## A layout that does not rest
+
+A rule of the target, not of iOS, which no recording holds. A pass of layout asks for another where a layout measured
+something that changes what it was laid out from: a `ScrollView` whose content size changed while its content was drawn,
+a lazy stack outside a scroll view whose length changed, a `List` that waits for its search field. After 16 passes in a
+row that only such a request asked for, with no change of state, input or environment and the root in the same frame,
+the program ends with a message naming the view and what kept asking. Any other request starts the count again, so an
+app whose own code changes state in every pass keeps the rule of [ViewCore](ViewCore.md) F2.
+
 ## Not probed
 
+- The screen of five `Section`s in a `ForEach`, each with rows of height 56 under `id(_:)`, in a `LazyVStack` that
+  `scrollTo(_:anchor:)` moves from `onAppear`: no probe records it. The resting offset, the frames of the target and the
+  pinned header and the rows on screen for a target in the second or third section, with anchor `.center` and nil, with
+  an identifier no view has, without sections but with a nested `ForEach`, and after a second `scrollTo` would settle it.
 - The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and
   `content_size_with_sections_and_single_views`. The size and built views after each single row is built would settle it.
 - A pinned footer pushed out of the bounds, a pinned header of a vertical view pushed wholly out: positions at offsets

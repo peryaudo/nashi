@@ -4869,6 +4869,22 @@ precondition(germanSize.width > englishSize.width)
             run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_swiftui_a_layout_that_does_not_rest_ends_the_program_with_its_view(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-scroll-rounds-") as scratch:
+            executable = Path(scratch) / "scroll-rounds"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIScrollRounds.swift"),
+                 str(REPOSITORY / "Sources/SwiftUI/LayoutRounds.swift"), *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertLess(run.returncode, 0, run.stdout)
+            self.assertEqual(run.stdout, "at rest\n", run.stderr)
+            self.assertIn("SwiftUI: the layout does not come to rest: ScrollView<Probe> asked for another pass "
+                          "16 times in a row, the last time because its content size changed", run.stderr)
+
     def test_swiftui_list_styling_refusals(self):
         with tempfile.TemporaryDirectory(prefix="nashi-list-styling-") as scratch:
             executable = Path(scratch) / "list-styling"

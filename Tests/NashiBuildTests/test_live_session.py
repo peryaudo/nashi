@@ -348,6 +348,36 @@ struct Searching: View {
 """
 
 
+SECTIONS_APP = """import SwiftUI
+
+@main struct SectionsApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0, pinnedViews: .sectionHeaders) {
+                        ForEach(0..<5) { section in
+                            Section {
+                                ForEach(1..<9) { row in
+                                    (section * 100 + row == 204 ? Color(red: 0, green: 1, blue: 0)
+                                                                : Color(red: 1, green: 0, blue: 0))
+                                        .frame(height: 56)
+                                        .id(section * 100 + row)
+                                }
+                            } header: {
+                                Color(red: 0, green: 0, blue: 1).frame(height: 40)
+                            }
+                        }
+                    }
+                }
+                .onAppear { proxy.scrollTo(204, anchor: .center) }
+            }
+        }
+    }
+}
+"""
+
+
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
 
@@ -877,6 +907,17 @@ class LiveSessionTests(unittest.TestCase):
             self.assertTrue(inked(171, 70, 60, 30, client.pixel(100, 84)), "the title in the bar")
             self.assertTrue(along_side(300))
             self.assertFalse(along_side(800))
+
+    def test_a_scroll_to_a_row_of_a_lazy_section_from_on_appear_is_drawn(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-sections-") as scratch:
+            command, session, _ = self.launch(scratch, SECTIONS_APP, name="SectionsApp.swift")
+            client = self.client(session)
+            client.settle()
+            red, green, blue = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255)
+            # The safe area runs from 62 to 840, so the target's 56 points stand at 423 to 479. Above it are
+            # three rows of its section and then the section's header, 215 to 255.
+            self.assertEqual([client.pixel(200, y) for y in (422, 424, 478, 480)], [red, green, green, red])
+            self.assertEqual([client.pixel(200, y) for y in (214, 216, 254, 256)], [red, blue, blue, red])
 
     def test_a_search_field_over_a_scroll_view_takes_the_touch(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-search-") as scratch:

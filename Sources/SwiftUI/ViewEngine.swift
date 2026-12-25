@@ -112,6 +112,7 @@ internal struct SafeArea {
     private(set) var renderCount = 0
     private var renderRequested = false
     private var requestedFrame: CGRect?
+    private var layoutRounds = LayoutRounds()
     // Whether state or the environment changed since the last pass, and before the pass under way.
     var changePending = false
     private(set) var passFollowsChange = false
@@ -159,7 +160,19 @@ internal struct SafeArea {
 
     func enqueuePreference(_ action: @escaping () -> Void) { preferenceActions.append(action) }
 
+    /// For a change of state, input or environment.
     func invalidate() {
+        layoutRounds.noteChange()
+        schedulePass()
+    }
+
+    /// For a layout that needs another pass because of what it measured itself.
+    func requestLayout(of view: String, because reason: String) {
+        layoutRounds.noteLayout(of: view, because: reason)
+        schedulePass()
+    }
+
+    private func schedulePass() {
         if rendering { renderRequested = true }
         host?.setNeedsLayout()
         guard !layoutScheduled else { return }
@@ -371,6 +384,7 @@ internal struct SafeArea {
             deliveryActions.removeAll()
             for action in deliveries { action() }
             if !deliveryActions.isEmpty { renderRequested = true }
+            layoutRounds.endPass(frame: currentFrame)
             if renderRequested {
                 currentView = host?.root ?? currentView
                 currentFrame = requestedFrame ?? currentFrame

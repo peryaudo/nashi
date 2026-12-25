@@ -425,7 +425,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
             if followsTop { scroll.contentOffset = CGPoint(x: 0, y: -top) }
             if engine.navigationScreen?.defersSearchRowPresentation == true && !scroll.hasLaidOut {
-                engine.invalidate()
+                engine.requestLayout(of: "List", because: "its rows wait for the search field")
                 return [:]
             }
             scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
