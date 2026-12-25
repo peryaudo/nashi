@@ -367,13 +367,9 @@ Five `fonts_` probes fail on glyphs the setting's faces (Liberation Sans, regula
 `list_footer_default_font` (with [ListStyling](ListStyling.md)): the footer takes the recorded text style, but the frames and ink
 boxes of its text, and of the rows beside it, differ in width by up to 2.67 points with the configured system font.
 
-## Stack spacing in LazyVStack
-
-`stack_spacing_lazy_styles` stays failing: it waits for the declaration of `LazyVStack` (`SwiftUI/ScrollContainers`), which the target lacks.
-
 ## Widths in the stack spacing probes
 
-`stack_spacing_row_styles`, `stack_spacing_styles_large` and `stack_spacing_styles_lines` stay failing for the substitute
+`stack_spacing_row_styles`, `stack_spacing_styles_large`, `stack_spacing_styles_lines` and `stack_spacing_lazy_styles` stay failing for the substitute
 font's widths alone: every top, height and gap matches, and the differences are in x and width of the text, the stack
 and, in the row, the neighbors. For `Ag` the oracle and target widths are: largeTitle 41 and 41.666667, title 33.666667
 and 34.333333, title2 26.333333 and 27, title3 24 and 24.666667, headline 21.666667 and 22.666667.

@@ -310,8 +310,15 @@ and `SystemFont/stack_spacing_styles_large`, `_small` and `_lines` for all eleve
 4.402344 above and 6.697266 below; Liberation Sans, whose line gap does not count, 6.571615 and 10.917318; body
 6.433919 and 10.642416. In an `HStack` the distance is 8 points in every recorded case (`stack_spacing_row_*`).
 
-`LazyVStack` records the same distances (`stack_spacing_lazy_custom`, `SystemFont/stack_spacing_lazy_styles`).
-Those two probes wait for the declaration of `LazyVStack`, which belongs to `SwiftUI/ScrollContainers`.
+`LazyVStack` records the same distances (`stack_spacing_lazy_custom`, `SystemFont/stack_spacing_lazy_styles`). The
+same probes record that it takes the whole proposed width and centers its views in it, and that its height is the
+sum of the views and gaps rounded up to a whole point, with the views from the top
+([LazyVStack](https://developer.apple.com/documentation/swiftui/lazyvstack), read 2026-12-24).
+
+Not probed in `LazyVStack` (`SwiftUI/ScrollContainers` owns them): the height a flexible view gets (the target proposes
+none), a view wider than the proposal (the target takes the view's width), an `alignment` other than center and an
+explicit `spacing` (as in `VStack`), content taller than the screen (the target mounts every view), and the raw type
+of `PinnedScrollableViews` (the target takes `UInt32`). Each is settled by frames, or for the last by a compile probe.
 
 Not probed: a frame that constrains the height of a text (the target drops the distances; settled by the gaps beside
 `frame(height:)` and `frame(minHeight:)` around a text), and a screen scale other than 3, at which the tenth is rounded up to that scale's pixel on the target.

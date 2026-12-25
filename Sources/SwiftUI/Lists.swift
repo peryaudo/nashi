@@ -25,6 +25,7 @@ extension Spacer: SingleListRow {}
 extension Divider: SingleListRow {}
 extension HStack: SingleListRow {}
 extension VStack: SingleListRow {}
+extension LazyVStack: SingleListRow {}
 extension ZStack: SingleListRow {}
 extension GeometryReader: SingleListRow {}
 extension TimelineView: SingleListRow {}

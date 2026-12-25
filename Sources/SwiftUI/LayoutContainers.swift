@@ -66,7 +66,8 @@ internal enum dividerAxis {
     @TaskLocal static var value: Bool? = nil
 }
 
-@MainActor internal func stackLayout(_ children: [ViewLayout], axis: Bool?, spacing: CGFloat?, alignment: Alignment, environment: EnvironmentValues) -> ViewLayout {
+@MainActor internal func stackLayout(_ children: [ViewLayout], axis: Bool?, spacing: CGFloat?, alignment: Alignment, environment: EnvironmentValues,
+                             isLazy: Bool = false) -> ViewLayout {
     let children = children.filter { $0.count > 0 }
     let firstEdge: Edge.Set = axis == true ? .leading : .top
     let lastEdge: Edge.Set = axis == true ? .trailing : .bottom
@@ -108,7 +109,8 @@ internal enum dividerAxis {
         func make(_ main: CGFloat, _ cross: CGFloat) -> CGSize { axis ? CGSize(width: main, height: cross) : CGSize(width: cross, height: main) }
         let gaps = children.indices.dropLast().map { gap(after: $0) }
         let gapTotal = gaps.reduce(0, +)
-        let available = main(offer)
+        // A lazy stack offers its views no share of its length, and takes the whole width it is offered (Text memo).
+        let available = isLazy ? .nan : main(offer)
         let other = cross(offer)
         var remaining = available - gapTotal
         var result = Array(repeating: CGSize.zero, count: children.count)
@@ -143,7 +145,10 @@ internal enum dividerAxis {
             remaining -= main(result[index])
         }
         let breadth = (axis ? baselineHeight(children, sizes: result, alignment: alignment) : nil) ?? result.map(cross).max() ?? 0
-        return (result, offers, make(result.map(main).reduce(gapTotal, +), breadth))
+        let fills = isLazy && !other.isNaN && other != .greatestFiniteMagnitude
+        // Its length is in whole points; the margin keeps a sum that is whole but for float error.
+        let length = result.map(main).reduce(gapTotal, +)
+        return (result, offers, make(isLazy ? (length - 0.001).rounded(.up) : length, fills ? max(breadth, other) : breadth))
     }
     // A layered stack of one view asks what that view asks (FormControls memo, "Rows that contain text").
     let textSpacing = axis == true ? TextSpacing(row: children.compactMap(\.textSpacing),

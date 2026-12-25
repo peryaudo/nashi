@@ -37450,6 +37450,185 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/transition(_:)-5h5h0",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "LazyVStack",
+      "kind": "struct",
+      "declaration": "nonisolated struct LazyVStack<Content> where Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyvstack",
+      "area": "SwiftUI/ScrollContainers",
+      "compileProbe": "SwiftUI/Text/stack_spacing_lazy_custom",
+      "membersTranscribed": false
+    },
+    {
+      "name": "LazyVStack:View",
+      "kind": "conformance",
+      "declaration": "extension LazyVStack : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyvstack",
+      "area": "SwiftUI/ScrollContainers",
+      "compileProbe": "SwiftUI/Text/stack_spacing_lazy_custom"
+    },
+    {
+      "name": "LazyVStack.init(alignment:spacing:pinnedViews:content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: PinnedScrollableViews = .init(), @ContentBuilder content: () -> Content)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lazyvstack/init(alignment:spacing:pinnedviews:content:)",
+      "area": "SwiftUI/ScrollContainers",
+      "compileProbe": "SwiftUI/Text/stack_spacing_lazy_custom"
+    },
+    {
+      "name": "PinnedScrollableViews",
+      "kind": "struct",
+      "declaration": "struct PinnedScrollableViews",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
+      "area": "SwiftUI/ScrollContainers",
+      "membersTranscribed": false
+    },
+    {
+      "name": "PinnedScrollableViews:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension PinnedScrollableViews : OptionSet",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
+      "area": "SwiftUI/ScrollContainers"
+    },
+    {
+      "name": "PinnedScrollableViews:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PinnedScrollableViews : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
+      "area": "SwiftUI/ScrollContainers"
+    },
+    {
+      "name": "PinnedScrollableViews.sectionHeaders",
+      "kind": "property",
+      "declaration": "static let sectionHeaders: PinnedScrollableViews",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews/sectionheaders",
+      "area": "SwiftUI/ScrollContainers"
+    },
+    {
+      "name": "PinnedScrollableViews.sectionFooters",
+      "kind": "property",
+      "declaration": "static let sectionFooters: PinnedScrollableViews",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews/sectionfooters",
+      "area": "SwiftUI/ScrollContainers"
+    },
+    {
+      "name": "PinnedScrollableViews.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/ScrollContainers",
+      "requirementOf": "RawRepresentable",
+      "note": "The raw type is not observed; no page or oracle record gives it."
+    },
+    {
+      "name": "PinnedScrollableViews.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/ScrollContainers",
+      "requirementOf": "OptionSet",
+      "note": "The raw type is not observed; no page or oracle record gives it."
     }
   ]
 }
