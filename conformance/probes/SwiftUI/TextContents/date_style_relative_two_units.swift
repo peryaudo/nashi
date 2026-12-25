@@ -237,9 +237,28 @@ func probe_SwiftUI_TextContents_date_style_relative_two_units(_ r: Recorder) {
                              ("years", 69_000_030.5)] {
         titled(r, name, Text(Date().addingTimeInterval(distance), style: .relative))
     }
-    // Months differ in length, so this date is counted on the calendar.
+    // The months and days of a date change with the day of the run, so what is recorded is whether the string is
+    // the calendar's count from the date back to now. A day of the month up to 28 exists in every month.
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = TimeZone(identifier: "UTC")!
-    let ahead = calendar.date(byAdding: DateComponents(month: 2, day: 11), to: Date())!
-    titled(r, "monthsAndDays", Text(ahead.addingTimeInterval(30.5), style: .relative))
+    let now = Date()
+    var days = 70
+    while calendar.component(.day, from: calendar.date(byAdding: .day, value: days, to: now)!) > 28 { days += 1 }
+    let ahead = calendar.date(byAdding: .day, value: days, to: now)!.addingTimeInterval(30.5)
+    let count = calendar.dateComponents([.month, .day], from: ahead, to: now)
+    let expected = "\(-count.month!) mths, \(-count.day!) days"
+    let previous = NSTimeZone.default
+    NSTimeZone.default = calendar.timeZone
+    defer { NSTimeZone.default = previous }
+    let root = NavigationStack { Color.clear.navigationTitle("\(Text(ahead, style: .relative))") }
+        .environment(\.locale, Locale(identifier: "en_US"))
+    mounted(root, size: UIScreen.main.bounds.size) { _, view in
+        var pending: [UIView] = [view]
+        var title = "<no bar>"
+        while let next = pending.popLast() {
+            if let bar = next as? UINavigationBar { title = bar.topItem?.title ?? "<nil>" }
+            pending.append(contentsOf: next.subviews)
+        }
+        r.record("monthsAndDays.isCountBackToNow", title == expected)
+    }
 }

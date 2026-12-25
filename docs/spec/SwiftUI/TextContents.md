@@ -118,7 +118,8 @@ Probe names are under `SwiftUI/TextContents/`.
   (`date_style_relative`, `date_style_updates`). Beside days a zero hour is not shown: "1 day", "17 days" (`date_style_unit_boundaries`).
   A zero second unit beside hours, months or years is not recorded ([gaps file](../../known-gaps/SwiftUI/TextContents.md)).
   Years and months are counted by the calendar from the shown date to now, so that of two dates equally far ahead and back the lengths of different months count
-  (`date_style_relative_two_units`).
+  (`date_style_relative_two_units`, which for months and days records whether the string is that count, since the numbers change with
+  the day of the run; it asks only for dates whose day of the month is 28 or less).
 - U9: `offset` shows one full unit, "−2 hours" for a date ahead (U+2212) and "+5 seconds" for one past; "+0 seconds" at the date (`date_style_offset`, the titles).
 - U10: `timer` counts down to and up from the date without a sign, "m:ss" under an hour, else "h:mm:ss" past a day too (`date_style_timer`).
 - U11, U12: the strings change with the clock while `body` is not evaluated, and take their own width only (`date_style_updates`, `date_style_offered_width`).
