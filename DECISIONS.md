@@ -1778,6 +1778,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - A font with fixed-width digits is the Sans face with the ASCII digits of the Mono face of the same style: the companion family's digits are of one width and unkerned, and the line `SystemFont/variant_factory_line_sizes` records is within the rule with them, while the Sans digits fall 7% short of it.
 - The monospaced system font reports the system font's vertical metrics and, at the named weights, the x-heights `SystemFont/monospaced_factory_vertical_metrics` records; other weights' x-heights trap. The product has no face of a width other than standard, and a request for one traps.
 - Rejected: Liberation Sans glyphs forced to one advance (not a monospaced design); another monospaced family (a second upstream for no gain); Liberation Sans Narrow as a condensed width (its license is not on the allowlist for this release line).
+- Amended 2026-12-25 (planner; the console's comparison of a picture with the simulator's): the digits of the fixed-digit variant are drawn from Liberation Sans, each in the middle of the advance that the Mono digit has (`UIKit/TabularDigits`). The recordings speak for the width alone, and iOS keeps the shapes of the system face. The rejection of Sans glyphs at one advance stands for the monospaced design, where letters would be forced too; ten digits, which are of one width already, only gain a little room.
 
 ## ADR-0306 — `CFDictionary` is an imported reference type bridged with `NSDictionary`
 
