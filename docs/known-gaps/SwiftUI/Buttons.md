@@ -6,15 +6,13 @@ https://developer.apple.com/documentation/swiftui. The names below have no decla
 
 ## Forms with an image
 
-`Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` build a `Label`, and `Button(_:image:action:)` and
-`Button(_:image:role:action:)` a `Label` from an `ImageResource`. The branch this area was written on has neither `Label`
-(`SwiftUI/SymbolImages`, which reached `main` afterwards) nor `ImageResource` (declared nowhere). None of the four forms is declared, so
-source using one does not compile. An image as the view of
-`Button(action:label:)` works as any label.
+`Button(_:image:action:)` and `Button(_:image:role:action:)`, each with an `ImageResource`, are not declared (the type is declared nowhere), so
+source using one does not compile. Their App Intent forms are not declared either. An image as the view of `Button(action:label:)` works as any
+label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` are declared; a symbol name the icon table lacks traps with the name
+([Image gaps](Image.md)).
 
 ## Beside the goal
 
-- The `LocalizedStringResource` title forms of every initializer: the target has no such type.
 - `Button(role:action:)` with its default label, and the App Intent forms.
 - `ButtonRole.close` and `.confirm` (declared, traps).
 - `ButtonBorderShape` as a `Shape`, `InsettableShape`, `View` or `Animatable`.

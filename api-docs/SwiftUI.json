@@ -42106,6 +42106,158 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/controlsize(_:)",
       "area": "SwiftUI/Buttons",
       "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "Button.init(_:action:)",
+      "kind": "init",
+      "declaration": "@preconcurrency @export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:action:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Text"
+    },
+    {
+      "name": "Button.init(_:role:action:)",
+      "kind": "init",
+      "declaration": "@preconcurrency @export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, role: ButtonRole?, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:role:action:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Text"
+    },
+    {
+      "name": "Button.init(_:systemImage:action:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:action:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Label<Text, Image>"
+    },
+    {
+      "name": "Button.init(_:systemImage:action:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init<S>(_ title: S, systemImage: String, action: @escaping @MainActor () -> Void) where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:action:)-23bvz",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Label<Text, Image>"
+    },
+    {
+      "name": "Button.init(_:systemImage:action:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:action:)-489qf",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Label<Text, Image>"
+    },
+    {
+      "name": "Button.init(_:systemImage:role:action:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:role:action:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Label<Text, Image>"
+    },
+    {
+      "name": "Button.init(_:systemImage:role:action:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init<S>(_ title: S, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:role:action:)-32hud",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Label<Text, Image>"
+    },
+    {
+      "name": "Button.init(_:systemImage:role:action:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:role:action:)-pbyu",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
+      "where": "Label == Label<Text, Image>"
     }
   ]
 }

@@ -226,6 +226,36 @@ public extension Button where Label == Text {
     }
 }
 
+public extension Button where Label == Text {
+    @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, action: @escaping @MainActor () -> Void) {
+        nashiUnimplemented("Button.init(_:action:)")
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
+        nashiUnimplemented("Button.init(_:role:action:)")
+    }
+}
+
+public extension Button where Label == SwiftUI.Label<Text, Image> {
+    @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, action: @escaping @MainActor () -> Void) {
+        nashiUnimplemented("Button.init(_:systemImage:action:)")
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, systemImage: String, action: @escaping @MainActor () -> Void) where S : StringProtocol {
+        nashiUnimplemented("Button.init(_:systemImage:action:)")
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, action: @escaping @MainActor () -> Void) {
+        nashiUnimplemented("Button.init(_:systemImage:action:)")
+    }
+    @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
+        nashiUnimplemented("Button.init(_:systemImage:role:action:)")
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol {
+        nashiUnimplemented("Button.init(_:systemImage:role:action:)")
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
+        nashiUnimplemented("Button.init(_:systemImage:role:action:)")
+    }
+}
+
 public extension Button where Label == PrimitiveButtonStyleConfiguration.Label {
     nonisolated init(_ configuration: PrimitiveButtonStyleConfiguration) {
         self.init(role: configuration.role, action: { configuration.trigger() }) { configuration.label }

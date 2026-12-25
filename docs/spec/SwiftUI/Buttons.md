@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # SwiftUI/Buttons
 
-Spec memo for `Button` in its forms with a title, a label and a role, the protocols `ButtonStyle` and `PrimitiveButtonStyle` with their
+Spec memo for `Button` in its forms with a title, a system image, a label and a role, the protocols `ButtonStyle` and `PrimitiveButtonStyle` with their
 configurations, the styles `automatic`, `plain`, `borderless`, `bordered` and `borderedProminent`, `buttonBorderShape`, `controlSize` and `disabled`.
 `Button(action:label:)` without a style is in [Controls](Controls.md), `disabled` and `isEnabled` in [Appearance](Appearance.md), shapes in a
 button's label in [Shapes](Shapes.md), a touch in [TouchEvents](../UIKit/TouchEvents.md). What is left out is in
@@ -12,7 +12,7 @@ button's label in [Shapes](Shapes.md), a touch in [TouchEvents](../UIKit/TouchEv
 To match: frames of buttons, labels and neighbors; the values a style and a label read; the calls of an action through `trigger()`; sample points
 of the flat fills and colors. Single pixels (antialiased outlines, the pressed effect's blend) are bounded by PROMPT.md §7.6, "Single pixels in a
 line of an app". A unit test on a session's picture finds each drawn part (border fill, title, label shape) by color inside its frame.
-At most 70 public probes.
+At most 70 public probes, and for the forms of "Title and system image forms" at most 25 further ones (ADR-0299).
 
 ## Sources
 
@@ -31,6 +31,8 @@ S stands for `https://developer.apple.com/documentation/swiftui`.
 | [mod] | S/view/buttonstyle(_:), S/view/buttonstyle(_:)-66fbx, S/view/buttonbordershape(_:), S/view/controlsize(_:) |
 | [shape] | S/buttonbordershape and its members |
 | [size] | S/controlsize and its cases, S/environmentvalues/controlsize |
+| [image] | S/button/init(_:systemimage:action:), -23bvz, -489qf; S/button/init(_:systemimage:role:action:), -32hud, -pbyu |
+| [resource] | S/button/init(_:action:), S/button/init(_:role:action:) (the pages without a suffix) |
 | [role] | S/buttonrole and /cancel, /destructive, /close, /confirm |
 | [enabled] | S/environmentvalues/isenabled |
 
@@ -57,6 +59,53 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2); th
 - D12. `isEnabled` says whether the view allows interaction, default true [enabled]; `disabled(_:)` is in [Appearance](Appearance.md).
 
 No page gives a metric, a color, a font, a corner radius, or the look of a role, of a pressed or of a disabled button.
+
+## Title and system image forms
+
+Documented:
+
+- D13. `Button(_:systemImage:action:)` (iOS 14) and `Button(_:systemImage:role:action:)` (iOS 15) make a `Label` for the button from the title
+  and the name of a system symbol. A `LocalizedStringKey` title is treated as by `Text(_:tableName:bundle:comment:)`, a string value as by
+  `Text(_:)` [image].
+- D14. Both forms, and the title-only forms `Button(_:action:)` and `Button(_:role:action:)`, take a `LocalizedStringResource` as the title (iOS 16);
+  the title-only ones make a `Text` [image] [resource].
+
+The pages say nothing of the label's look in a button under a style, shape or control size.
+
+The view made is the `Label<Text, Image>` of `Label(_:systemImage:)` ([SymbolImages](SymbolImages.md), D8), with `Image(systemName:)` for the icon;
+its layout, color and absent names are that memo's. The drawing of an icon is Nashi's icon table's and is never probed (ADR-0299). Probes use only
+names that the table holds.
+
+Recorded by `SwiftUI/SymbolImages`, not to be probed again: under no style the button's frame equals its `Label`'s, which equals the frame of a
+`Label` outside a button (`label_in_button`); the three title forms of `Label` give the same frames (`label_title_forms`); the symbol in a button
+has the tint, disabled the tertiary label color (`color_*`).
+
+The forms with an `ImageResource` are not declared ([gaps](../../known-gaps/SwiftUI/Buttons.md)).
+
+### Not probed: these forms
+
+Frames are read by `GeometryReader` behind the button, its neighbors and a `Label(_:systemImage:)` or `Text` of the same title beside it. The parts of
+the label made by the initializer cannot be measured apart, so compare sizes. Title in the test font as under "How to observe".
+
+- V1. Unspecified: confirm with a probe. Under `bordered` and `borderedProminent` at each control size, whether the button is the `Label` alone plus
+  the padding a text label gets, or has another size (other padding, a minimum, another icon scale or gap): the button's size against the `Label`'s
+  under the same `controlSize`, for at least two names of different icon widths.
+- V2. Unspecified: confirm with a probe. Whether any of the styles, shapes or control sizes shows the icon alone or the title alone: the button's
+  width with a long title against the widths of the title and of the `Label`.
+- V3. Unspecified: confirm with a probe. Under `circle`, whether the frame stays that of the capsule or becomes another (a square): the button's size,
+  and samples of the fill left and right of the middle; `capsule` and `roundedRectangle` keep the frame or not.
+- V4. Unspecified: confirm with a probe. Under `plain` and `borderless`, at control sizes beside `regular`, whether the button stays as large as the
+  `Label`: the two sizes.
+- V5. Unspecified: confirm with a probe. Whether a role changes the frame of these forms: sizes with no role, `cancel` and `destructive`.
+- V6. Unspecified: confirm with a probe. Whether a resource title in a `Text` form and a system image form is as large as the key form, also for a
+  resource with an interpolated value and one with Markdown (styled, or shown with its marks): widths against the key and the `String` form.
+- V7. Unspecified: confirm with a probe. Whether `trigger()` under a primitive style runs the action handed to each new initializer once per call:
+  a log of the calls, one entry per initializer.
+- V8. Unspecified: confirm with a probe. Whether the neighbors of a `bordered` button of these forms stand 8 away or at the title's
+  text spacing: the positions in a `VStack` and an `HStack` of default spacing.
+
+A tap cannot be delivered by a probe (below). What a tap does, one call of the action and none when disabled, is held by the session test with
+injected touches.
 
 ## Already recorded by other areas
 
@@ -172,6 +221,8 @@ No probe can hold a finger down, and the app scenario runner taps only. So the f
 
 ## Declarations
 
-In `Sources/SwiftUI/Buttons.swift`; `ButtonRole.close` and `.confirm` trap. `Button(action:label:)` stays where it was. `ButtonStyleConfiguration.Label` and
+In `Sources/SwiftUI/Buttons.swift`; `ButtonRole.close` and `.confirm` trap, and so far the six system image initializers and the two
+resource title initializers (`where Label == Label<Text, Image>` and `Text`). The compile probe their entries name is `compile_title_image_members`:
+each with a literal, a `String` value and a `LocalizedStringResource` value, with and without a role. `Button(action:label:)` stays where it was. `ButtonStyleConfiguration.Label` and
 `PrimitiveButtonStyleConfiguration.Label` are nested types of their own. `ButtonBorderShape` is declared `Equatable` and `Sendable` only.
 The entries are under `SwiftUI/Buttons`; `Button` itself and `Button(action:label:)` keep their entries under `SwiftUI/Button`.
