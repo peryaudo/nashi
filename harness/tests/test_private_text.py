@@ -4,11 +4,11 @@
 its own with a small app marked private. Every text of that app is invented here."""
 import json
 import os
+import resource
 import shutil
 import subprocess
 import sys
 import tempfile
-import time
 import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -41,6 +41,25 @@ shared second line of everyone
 shared third line of everyone
 """
 SUBJECT = "[M14][harness] add a file\n\nIt says what changed.\n"
+# The check of private text may use this much processor time, with the processes it starts.
+CHECK_SECONDS = 2.0
+# The check with work added where it reads the clone: in itself and in a process it starts, each
+# less than the bound and both together more.
+SLOW_CHECK = """import subprocess, sys, time
+sys.path.insert(0, sys.argv[1])
+import private_text
+
+BURN = "import time\\nwhile time.process_time() < 1.1: pass"
+read = private_text.clone_files
+
+def slow(root):
+    subprocess.run([sys.executable, "-I", "-c", BURN], check=True)
+    exec(BURN)
+    return read(root)
+
+private_text.clone_files = slow
+sys.exit(private_text.main(["private_text.py", sys.argv[2]]))
+"""
 
 
 def environment(worker=True):
@@ -57,6 +76,23 @@ def write(root, path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
         f.write(data if isinstance(data, bytes) else data.encode())
+
+
+def children_cpu_seconds():
+    """User and system time of the ended processes this one has waited for, and of theirs."""
+    used = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return used.ru_utime + used.ru_stime
+
+
+def assert_check_is_quick(case, argv, root):
+    """Runs a check of private text in root: it passes and uses less than CHECK_SECONDS of processor
+    time. Waiting for a processor that other work holds does not count."""
+    before = children_cpu_seconds()
+    done = subprocess.run(argv, cwd=root, env=environment(False), capture_output=True, text=True,
+                          timeout=HANG_LIMIT)
+    used = children_cpu_seconds() - before
+    case.assertEqual((done.returncode, done.stderr), (0, ""))
+    case.assertLess(used, CHECK_SECONDS)
 
 
 class CommitTests(unittest.TestCase):
@@ -234,6 +270,13 @@ class CommitTests(unittest.TestCase):
         self.assertIn("private_text.py", errors)
 
 
+    def test_a_slow_check_is_over_the_bound(self):
+        write(self.work, "message", SUBJECT)
+        argv = [sys.executable, "-I", "-c", SLOW_CHECK, os.path.join(REPO, "harness"), "message"]
+        with self.assertRaisesRegex(AssertionError, "not less than %s" % CHECK_SECONDS):
+            assert_check_is_quick(self, argv, self.work)
+
+
 class PresentCloneTests(unittest.TestCase):
     def test_the_check_ends_within_two_seconds(self):
         common = subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
@@ -260,13 +303,8 @@ class PresentCloneTests(unittest.TestCase):
             blob = git("hash-object", "-w", "--stdin", input=code.encode(), cwd=root)
             git("update-index", "--add", "--cacheinfo", "100644,%s,Sources/Panels.swift" % blob, cwd=root)
             write(scratch, "message", SUBJECT)
-            started = time.monotonic()
-            done = subprocess.run([sys.executable, "-I", os.path.join(REPO, "harness", "private_text.py"),
-                                   os.path.join(scratch, "message")], cwd=root, env=environment(False),
-                                  capture_output=True, text=True, timeout=HANG_LIMIT)
-            elapsed = time.monotonic() - started
-        self.assertEqual((done.returncode, done.stderr), (0, ""))
-        self.assertLess(elapsed, 2.0)  # limit: how fast the check ends is what is asserted
+            assert_check_is_quick(self, [sys.executable, "-I", os.path.join(REPO, "harness", "private_text.py"),
+                                         os.path.join(scratch, "message")], root)
 
 
 if __name__ == "__main__":
