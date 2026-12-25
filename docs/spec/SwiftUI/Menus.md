@@ -80,6 +80,11 @@ Closed menu
 - Q7. The content closures run when the menu is made, those of a submenu too; the bodies and `onAppear` of views in them do not run before
   it opens, also after a change of state (`content_closures_before_opening`, `content_after_state_change`).
 
+- Q13. A lone `Button` or `Menu` at either end of a navigation bar whose label is a `Text`, bare or under a modifier: the label's place and the
+  shape's span, at labels of several widths (`toolbar_lone_*`).
+- Q14. A shape with a hierarchical style (`.secondary`, `.tertiary`) in the label of a `Button` and of a `Menu`, with and without a tint: its color
+  (`hierarchical_levels_in_button_and_menu`).
+
 Context menu on a closed view
 
 - Q8. The modifier changes no frame, color or flexibility, on a `Text`, a `Button`, a list row or a `Menu`, with items, with an empty closure
