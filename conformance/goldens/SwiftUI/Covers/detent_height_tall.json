@@ -271,34 +271,35 @@
       "value": {}
     },
     {
-      "key": "step5ImmediateEvents",
+      "key": "step5Events",
       "kind": "value",
       "value": []
     },
     {
-      "key": "step5Events",
-      "kind": "value",
-      "value": ["write:false", "onDismiss", "disappear:modal"]
-    },
-    {
       "key": "step5State",
       "kind": "value",
-      "value": ["false", "nil", "-"]
+      "value": ["true", "nil", "-"]
     },
     {
       "key": "step5Presented",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "step5Style",
       "kind": "value",
-      "value": null
+      "value": 2
+    },
+    {
+      "key": "step5ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 108.402985, 386.0, 757.597015]
     },
     {
       "key": "step5Frames",
       "kind": "geometry",
       "value": {
+        "modal": [8.0, 108.402985, 386.0, 724.950249],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
     },
@@ -306,6 +307,7 @@
       "key": "step5Insets",
       "kind": "geometry",
       "value": {
+        "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
     },
@@ -313,9 +315,145 @@
       "key": "step5Values",
       "kind": "value",
       "value": {}
+    },
+    {
+      "key": "step6Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step6State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step6Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step6Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step6ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 103.60199, 386.0, 762.39801]
+    },
+    {
+      "key": "step6Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 103.60199, 386.0, 729.751244],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step6Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step6Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step7Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step7State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step7Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step7Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step7ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 98.800995, 386.0, 767.199005]
+    },
+    {
+      "key": "step7Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 98.800995, 386.0, 734.552239],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step7Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step7Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step8ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step8Events",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "step8State",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "step8Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step8Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step8Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step8Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step8Values",
+      "kind": "value",
+      "value": {}
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f4b54af23b60152c0832c4ed27b4125d9dc067c7ed2eba22e4d4809233d69133"
+  "source_sha256": "84352c35ee8510933d7156c47a0bcb31b8a2b5ceb254239b53cf1a3eea0350b8"
 }
