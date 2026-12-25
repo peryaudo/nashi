@@ -39340,7 +39340,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members",
       "membersTranscribed": true
     },
     {
@@ -39359,7 +39359,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/leading",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge.trailing",
@@ -39377,7 +39377,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/trailing",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge.RawValue",
@@ -39395,7 +39395,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members",
       "requirementOf": "RawRepresentable",
       "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
     },
@@ -39415,7 +39415,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members",
       "requirementOf": "RawRepresentable",
       "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
     },
@@ -39435,7 +39435,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members",
       "requirementOf": "RawRepresentable",
       "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
     },
@@ -39455,7 +39455,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members",
       "requirementOf": "CaseIterable"
     },
     {
@@ -39474,7 +39474,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members",
       "requirementOf": "CaseIterable"
     },
     {
@@ -39493,7 +39493,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:CaseIterable",
@@ -39511,7 +39511,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:Decodable",
@@ -39529,7 +39529,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:Encodable",
@@ -39547,7 +39547,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:Equatable",
@@ -39565,7 +39565,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:Hashable",
@@ -39583,7 +39583,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:RawRepresentable",
@@ -39601,7 +39601,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:Sendable",
@@ -39619,7 +39619,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge:SendableMetatype",
@@ -39637,7 +39637,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members"
     },
     {
       "name": "HorizontalEdge.Set",
@@ -39655,7 +39655,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members",
       "membersTranscribed": true
     },
     {
@@ -39674,7 +39674,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/leading",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set.trailing",
@@ -39692,7 +39692,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/trailing",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set.all",
@@ -39710,7 +39710,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/all",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set.init(_:)",
@@ -39728,7 +39728,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/init(_:)",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set.RawValue",
@@ -39746,7 +39746,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members",
       "requirementOf": "RawRepresentable",
       "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
     },
@@ -39766,7 +39766,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members",
       "requirementOf": "RawRepresentable",
       "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
     },
@@ -39786,7 +39786,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members",
       "requirementOf": "OptionSet",
       "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
     },
@@ -39806,7 +39806,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set:Equatable",
@@ -39824,7 +39824,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set:ExpressibleByArrayLiteral",
@@ -39842,7 +39842,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set:OptionSet",
@@ -39860,7 +39860,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set:RawRepresentable",
@@ -39878,7 +39878,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set:Sendable",
@@ -39896,7 +39896,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set:SendableMetatype",
@@ -39914,7 +39914,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "HorizontalEdge.Set:SetAlgebra",
@@ -39932,7 +39932,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
       "area": "SwiftUI/SafeAreaInsets",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_Set_members"
     },
     {
       "name": "View.safeAreaInset(edge:alignment:spacing:content:)",
