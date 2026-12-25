@@ -45840,7 +45840,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)-3200l",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45858,7 +45858,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)-2gsoj",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45876,7 +45876,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)-1bkka",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45894,7 +45894,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45912,7 +45912,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)-6awwp",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45930,7 +45930,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)-8dvt8",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45948,7 +45948,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)-3rabc",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45966,7 +45966,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -45984,7 +45984,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)-78spw",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46002,7 +46002,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)-4rhk6",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46020,7 +46020,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)-9h5um",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46038,7 +46038,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46056,7 +46056,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)-29bp4",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46074,7 +46074,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)-3md6l",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46092,7 +46092,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)-8584l",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46110,7 +46110,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_alerts"
     },
     {
@@ -46128,7 +46128,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(ispresented:error:actions:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_error_alerts"
     },
     {
@@ -46146,7 +46146,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/alert(ispresented:error:actions:message:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_error_alerts"
     },
     {
@@ -46164,7 +46164,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)-87n66",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46182,7 +46182,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)-55h6a",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46200,7 +46200,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)-46zbb",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46218,7 +46218,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46236,7 +46236,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)-2s7pz",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46254,7 +46254,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)-2tbci",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46272,7 +46272,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)-1r2g1",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46290,7 +46290,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46308,7 +46308,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)-9ibgk",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46326,7 +46326,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)-51pyu",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46344,7 +46344,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)-9quvm",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46362,7 +46362,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46380,7 +46380,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)-8y541",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46398,7 +46398,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)-1iv4u",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46416,7 +46416,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)-3s8wb",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     },
     {
@@ -46434,7 +46434,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)",
-      "area": "SwiftUI/Dialogs",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     }
   ]
