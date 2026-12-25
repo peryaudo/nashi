@@ -108,7 +108,8 @@ private func nashiSheetCard(_ controller: UIViewController) -> UIView?
 
 @_silgen_name("_NashiPlaceSheet")
 @MainActor
-private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, _ indicator: Bool) -> (scale: CGFloat, bottom: CGFloat)
+private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, _ lowest: CGFloat,
+                             _ indicator: Bool) -> (scale: CGFloat, bottom: CGFloat)
 
 // What one presented sheet or cover takes from its content: the height it rests at, the drag
 // indicator, the refusal of gestures, and the drags themselves.
@@ -123,7 +124,7 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
     private var disabled = false
     // The scale of a floating sheet, and nil for one that fills its place.
     private var scale: CGFloat?
-    private var placed: (height: CGFloat, indicator: Bool)?
+    private var placed: (height: CGFloat, lowest: CGFloat, indicator: Bool)?
     // What the detents were last asked with, until the sheet is gone.
     private var screen: (maximum: CGFloat, dark: Bool)?
 
@@ -139,7 +140,7 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
     // the end of the render, which may have placed the card anew, puts it on.
     func beginRender(_ engine: ViewEngine, frame: inout CGRect) -> (() -> Void)? {
         guard !isCover, let host = engine.host else { return nil }
-        if scale != nil, let card, host.window != nil {
+        if scale != nil || engine.detachedSheetInsets != nil, let card, host.window != nil {
             card.layer.setAffineTransform(.identity)
             frame = host.convert(host.bounds.inset(by: engine.detachedSheetInsets ?? .zero), to: host.window)
         }
@@ -205,7 +206,7 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
         screen = (maximum, dark)
         let height = resolved(resting)
         let indicator = visibility == .visible || (visibility == .automatic && detents.count > 1)
-        place(height: height, indicator: indicator, engine: engine)
+        place(height: height, lowest: detents.map { resolved($0) }.min()!, indicator: indicator, engine: engine)
     }
 
     private var dark: Bool { card?.traitCollection.userInterfaceStyle == .dark }
@@ -214,18 +215,21 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
         detent.restingHeight(maximum: maximum, dark: dark)
     }
 
-    private func place(height: CGFloat, indicator: Bool, engine: ViewEngine) {
+    private func place(height: CGFloat, lowest: CGFloat, indicator: Bool, engine: ViewEngine) {
         guard let controller, let host = engine.host else { return }
-        // A large sheet with no indicator is as it was presented.
-        if placed == nil && height >= maximum && !indicator { return }
-        if let placed, placed == (height, indicator) { return }
+        // A large sheet with no other detent and no indicator is as it was presented.
+        if placed == nil && lowest >= maximum && !indicator { return }
+        if let placed, placed == (height, lowest, indicator) { return }
+        let before = engine.detachedSheetInsets
         let resized = placed.map { $0.height != height } ?? (height < maximum)
-        placed = (height, indicator)
-        let result = nashiPlaceSheet(controller, height, indicator)
+        placed = (height, lowest, indicator)
+        let result = nashiPlaceSheet(controller, height, lowest, indicator)
         let floating = result.scale < 1
         scale = floating ? result.scale : nil
-        engine.detachedSheetInsets = floating ? UIEdgeInsets(top: 0, left: 0, bottom: result.bottom, right: 0) : nil
-        guard resized else { return }
+        // A large sheet with its bottom safe area is left to UIKit's insets.
+        engine.detachedSheetInsets = floating || result.bottom == 0
+            ? UIEdgeInsets(top: 0, left: 0, bottom: result.bottom, right: 0) : nil
+        guard resized || before != engine.detachedSheetInsets else { return }
         // The render in progress goes around again in the new place, which the card has
         // without its scale.
         let insets = engine.detachedSheetInsets ?? host.safeAreaInsets

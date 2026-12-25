@@ -211,7 +211,8 @@ Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public 
   | 150 to 750 | 150 to 750 | 386, 8 | `h` + 34 | 34 | `detent_height_small`, `detent_height_tall`, `detent_medium` |
   | 770 and more | 770, 778 | 402, 0 | `h` + 34 | 34 | `detent_height_tall`, `detent_large_only` |
 
-  The content has no other inset. Where each row gives way to the next between the recorded heights is not known.
+  The content has no other inset. With several detents the lowest decides the content's bottom inset at every height: with one of 30 points in the set, the taller detent and the large one
+  give none either (`selection_starts_in_set`, `custom_call_count`). Where each row gives way to the next between the recorded heights is not known.
 - T2. `maxDetentValue` is 778, `fraction(f)` is `f` times it and `height(h)` leaves the bottom safe area out (`custom_half_of_maximum`). `medium` is 1307/3 points high (`detent_medium`).
 - T3. `height(0)` rests at 10 points, though 1 rests at 1; `fraction(0)` and a custom `nil` at 0, also beside another detent, where they are the lowest; `height(2000)`, `fraction(1)` and `fraction(2)` are the large
   sheet.

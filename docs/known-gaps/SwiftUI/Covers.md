@@ -22,11 +22,7 @@ Pages under https://developer.apple.com/documentation/swiftui.
 ## Probes left failing
 
 - `custom_call_count`: the oracle records 9, 0, 2 and 3 calls of `height(in:)` in the presentation, state change, selection change and dismissal with one custom detent, and 10, 0, 4 and 6 with two.
-  The target calls it when it places the sheet. The counts follow no rule from these recordings. The same probe records, when the sheet with the two custom detents (heights 389 and 30) is
-  presented with the taller one selected, content that fills the card with no bottom inset; the target gives it the inset of 34, as for every other sheet of that height. A recording of a set with
-  a detent of 30 and a taller selected one could settle that.
-- `indicator_visible_one_detent`, which also drew the indicator in a dark window, was quarantined (the oracle's runs did not agree) and discarded.
-  `indicator_visible_medium_sheet` records the light window alone; the indicator in dark appearance stays unrecorded.
+  The target calls it when it places the sheet and when the sheet is dismissed. The counts follow no rule from these recordings.
 
 ## Not observed
 
@@ -34,7 +30,7 @@ Pages under https://developer.apple.com/documentation/swiftui.
 - A negative, infinite or NaN height or fraction: negative is taken as zero, an infinite one as the large sheet, NaN traps.
 - Detents in a compact height, other than `large`, trap. `medium` on a screen of another height traps.
 - What a custom detent reads of the system's environment values other than the color scheme (size class, type size): the target gives the defaults.
-- The indicator in dark appearance (the target adds where light appearance takes), and the indicator's accessibility element, which the target does not give.
+- The indicator in a dark window (the target adds where light appearance takes; the recordings of it did not agree), and the indicator's accessibility element, which the target does not give.
 - A drag that starts in a list or scroll view does not move the sheet.
 
 ## Not probed

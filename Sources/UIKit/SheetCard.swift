@@ -28,11 +28,12 @@ private func rest(_ height: CGFloat, maximum: CGFloat) -> (inset: CGFloat, addsS
 }
 
 // Places the card of a sheet that rests at `height` above the bottom safe area, floating or
-// filling the width, and answers its scale and the bottom safe area of its content.
+// filling the width, and answers its scale and the bottom safe area of its content. The lowest
+// detent of the sheet, at `lowest`, decides that area at every height.
 @_silgen_name("_NashiPlaceSheet")
 @usableFromInline
 @MainActor
-internal func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat,
+internal func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, _ lowest: CGFloat,
                               _ indicator: Bool) -> (scale: CGFloat, bottom: CGFloat) {
     guard let card = nashiSheetCard(controller) as? WindowPresentationView,
           let window = card.window else { return (1, 0) }
@@ -42,10 +43,10 @@ internal func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat,
     let maximum = screen.height - safe.top - safe.bottom
     let (inset, addsSafeArea) = rest(height, maximum: maximum)
     let floating = inset > 0
-    var scale: CGFloat = 1, bottom: CGFloat = 0
+    // A sheet that can rest far in leaves the bottom safe area out of its content.
+    let bottom = rest(lowest, maximum: maximum).inset == 28 ? 0 : safe.bottom
+    var scale: CGFloat = 1
     if floating {
-        // A sheet that floats far in leaves the bottom safe area out.
-        bottom = inset == 8 ? safe.bottom : 0
         scale = (screen.width - 2 * inset) / screen.width
         card.bounds = CGRect(x: 0, y: 0, width: screen.width, height: height + (addsSafeArea ? safe.bottom : 0))
         card.center = CGPoint(x: screen.midX, y: screen.maxY - inset - card.bounds.height * scale / 2)
