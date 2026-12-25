@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/ScrollPosition/lazy_y_position_across_successive_changes",
+  "records": [
+    {
+      "key": "before390Extent",
+      "kind": "geometry",
+      "value": [402.0, 1560.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before390Offset",
+      "kind": "geometry",
+      "value": [0.0, 328.0]
+    },
+    {
+      "key": "before390",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=390.0 viewID=nil user=false"
+    },
+    {
+      "key": "inserted390Extent",
+      "kind": "geometry",
+      "value": [402.0, 1741.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inserted390Offset",
+      "kind": "geometry",
+      "value": [0.0, 390.0]
+    },
+    {
+      "key": "inserted390",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=390.0 viewID=nil user=false"
+    },
+    {
+      "key": "appended390Extent",
+      "kind": "geometry",
+      "value": [402.0, 2529.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "appended390Offset",
+      "kind": "geometry",
+      "value": [0.0, 390.0]
+    },
+    {
+      "key": "appended390",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=390.0 viewID=nil user=false"
+    },
+    {
+      "key": "removed390Extent",
+      "kind": "geometry",
+      "value": [402.0, 2383.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removed390Offset",
+      "kind": "geometry",
+      "value": [0.0, 234.0]
+    },
+    {
+      "key": "removed390",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=390.0 viewID=nil user=false"
+    },
+    {
+      "key": "before960Extent",
+      "kind": "geometry",
+      "value": [402.0, 1584.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before960Offset",
+      "kind": "geometry",
+      "value": [0.0, 744.0]
+    },
+    {
+      "key": "before960",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=960.0 viewID=nil user=false"
+    },
+    {
+      "key": "inserted960Extent",
+      "kind": "geometry",
+      "value": [402.0, 1752.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inserted960Offset",
+      "kind": "geometry",
+      "value": [0.0, 946.0]
+    },
+    {
+      "key": "inserted960",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=960.0 viewID=nil user=false"
+    },
+    {
+      "key": "appended960Extent",
+      "kind": "geometry",
+      "value": [402.0, 2544.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "appended960Offset",
+      "kind": "geometry",
+      "value": [0.0, 960.0]
+    },
+    {
+      "key": "appended960",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=960.0 viewID=nil user=false"
+    },
+    {
+      "key": "removed960Extent",
+      "kind": "geometry",
+      "value": [402.0, 2404.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removed960Offset",
+      "kind": "geometry",
+      "value": [0.0, 820.0]
+    },
+    {
+      "key": "removed960",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=960.0 viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f4e06826eadb65abaa698676daaa078abc2846ec0493e1fc62e582b7773b92"
+}

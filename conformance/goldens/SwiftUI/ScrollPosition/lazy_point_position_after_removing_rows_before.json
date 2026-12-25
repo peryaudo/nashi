@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/ScrollPosition/lazy_point_position_after_removing_rows_before",
+  "records": [
+    {
+      "key": "before470Extent",
+      "kind": "geometry",
+      "value": [402.0, 1560.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before470Offset",
+      "kind": "geometry",
+      "value": [0.0, 408.0]
+    },
+    {
+      "key": "before470",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,470.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "removed470Extent",
+      "kind": "geometry",
+      "value": [402.0, 1398.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removed470Offset",
+      "kind": "geometry",
+      "value": [0.0, 470.0]
+    },
+    {
+      "key": "removed470",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,470.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "before690Extent",
+      "kind": "geometry",
+      "value": [402.0, 1560.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before690Offset",
+      "kind": "geometry",
+      "value": [0.0, 628.0]
+    },
+    {
+      "key": "before690",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,690.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "removed690Extent",
+      "kind": "geometry",
+      "value": [402.0, 1416.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removed690Offset",
+      "kind": "geometry",
+      "value": [0.0, 610.0]
+    },
+    {
+      "key": "removed690",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,690.0) x=nil y=nil viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3880a3e8f27a08f46e5a281cb48fe35cd455a28c55e4da486570ee8a998cb032"
+}

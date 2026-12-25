@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/ScrollPosition/lazy_point_position_after_inserting_rows_before",
+  "records": [
+    {
+      "key": "before430Extent",
+      "kind": "geometry",
+      "value": [402.0, 1560.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before430Offset",
+      "kind": "geometry",
+      "value": [0.0, 368.0]
+    },
+    {
+      "key": "before430",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,430.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "inserted430Extent",
+      "kind": "geometry",
+      "value": [402.0, 1729.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inserted430Offset",
+      "kind": "geometry",
+      "value": [0.0, 430.0]
+    },
+    {
+      "key": "inserted430",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,430.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "before910Extent",
+      "kind": "geometry",
+      "value": [402.0, 1584.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before910Offset",
+      "kind": "geometry",
+      "value": [0.0, 744.0]
+    },
+    {
+      "key": "before910",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,910.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "inserted910Extent",
+      "kind": "geometry",
+      "value": [402.0, 1752.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inserted910Offset",
+      "kind": "geometry",
+      "value": [0.0, 910.0]
+    },
+    {
+      "key": "inserted910",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,910.0) x=nil y=nil viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e47e421b58b05043348fde1a397a29046bdf242299353537cdf6c876eb5891e"
+}
