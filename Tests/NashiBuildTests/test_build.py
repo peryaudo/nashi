@@ -3745,6 +3745,9 @@ precondition(germanSize.width > englishSize.width)
                            for row in range(round(y * 3), round((y + height) * 3))
                            for column in range(round(x * 3), round((x + width) * 3)))
 
+            def evaluations():
+                return (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text().count("ROW evaluated")
+
             def drawn(labels, *expected):
                 image = Path(scratch) / "screen.png"
                 command("screenshot", "-o", str(image))
@@ -3776,14 +3779,24 @@ precondition(germanSize.width > englishSize.width)
                 labels = read()
                 drawn(labels, "values false 7 2.5 low nil", "converted 5 2 low 31",
                       "stored absent absent absent absent absent 31", "others 3 true 1.5",
-                      "read 1.0 1 nil", "forms absent absent absent", "early 5 5",
+                      "read 1.0 1 nil", "forms absent absent absent", "early 5 5", "row 3", "scoped 8",
                       "Write", "Outside", "Twin", "Erase")
+                before = evaluations()
+                self.assertGreater(before, 0)
                 labels = tap(labels, "Write")
+                # The parent is evaluated again, and the row twice for its new store object, then no more
+                # (golden SwiftUI/AppStorage/argument_store_changes).
+                self.assertEqual(evaluations(), before + 2)
                 drawn(labels, "values true 41 2.75 high 1", "converted 5 2 low 31",
                       "stored 1 41 2.75 high 1 31", "others 3 true 1.5", "read 9.0 2 /n/x",
                       "forms 9.0 [8, 7] /n/x", "early 5 5", "Write")
                 labels = tap(labels, "Outside")
                 drawn(labels, "values true 50 2.75 high 1", "stored 1 50 2.75 high 1 31")
+                # With a store built anew for each view value the screen comes to rest and follows writes.
+                labels = tap(labels, "row 3")
+                drawn(labels, "row 4")
+                labels = tap(labels, "scoped 8")
+                drawn(labels, "row 4", "scoped 9")
                 # Another object of the same suite is not heard.
                 labels = tap(labels, "Twin")
                 drawn(labels, "values true 50 2.75 high 1", "stored 1 50 2.75 high 1 31")

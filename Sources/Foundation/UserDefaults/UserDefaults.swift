@@ -11,7 +11,7 @@ open class UserDefaults: NSObject {
     private static let shared = Mutex(DefaultsStore())
     private nonisolated(unsafe) static let standardInstance = UserDefaults()
 
-    private let writeDomain: String
+    let writeDomain: String
     // These fields are accessed under shared's lock along with the persistent domains.
     private var suites: [String] = []
     private var volatile: [String: [String: Any]] = [:]

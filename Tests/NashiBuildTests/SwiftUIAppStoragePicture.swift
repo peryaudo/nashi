@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // @AppStorage in a session: what it draws and what it stores (docs/spec/SwiftUI/AppStorage.md).
+import Foundation
 import SwiftUI
 
 private enum Mode: String { case off, low, high }
 private enum Level: Int { case one = 1, two, three }
 
 private let suite = "nashi.tests.appstorage"
+
+private let group = "nashi.tests.appstorage.group"
 
 private func describe(_ store: UserDefaults, _ keys: [String]) -> String {
     keys.map { store.object(forKey: $0).map { "\($0)" } ?? "absent" }.joined(separator: " ")
@@ -20,6 +23,31 @@ private struct Early: View {
         let first = early
         if first == 0 { early = 5 }
         return Text("early \(early) \(describe(store, ["early"]))")
+    }
+}
+
+// A new store object for every view value, as an app group's is usually written.
+private struct Row: View {
+    let name: String
+    @AppStorage private var shared: Int
+
+    init(_ name: String) {
+        self.name = name
+        _shared = AppStorage(wrappedValue: 3, "shared", store: UserDefaults(suiteName: group))
+    }
+
+    var body: some View {
+        let _ = NSLog("ROW evaluated")
+        return Button(action: { shared += 1 }) { Text("\(name) \(shared)") }
+    }
+}
+
+// Its store comes from the environment, built anew by the closure that builds the row.
+private struct Scoped: View {
+    @AppStorage("scoped") private var scoped = 8
+
+    var body: some View {
+        Button(action: { scoped += 1 }) { Text("scoped \(scoped)") }
     }
 }
 
@@ -60,6 +88,10 @@ private struct Root: View {
             Text("read \(String(when.timeIntervalSinceReferenceDate)) \(String(blob.count)) \(link?.path ?? "nil")")
             Text("forms \(forms)")
             Early(store: store)
+            ForEach(["row"], id: \.self) { Row($0) }
+            ForEach(["scoped"], id: \.self) { _ in
+                Scoped().defaultAppStorage(UserDefaults(suiteName: group)!)
+            }
             Button(action: {
                 flag = true
                 count = 41
@@ -83,6 +115,7 @@ private struct Root: View {
     init() {
         store = UserDefaults(suiteName: suite)!
         store.removePersistentDomain(forName: suite)
+        store.removePersistentDomain(forName: group)
         store.set("5", forKey: "text")
         store.set(2.67, forKey: "fraction")
         store.set("zz", forKey: "unknown")

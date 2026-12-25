@@ -2,7 +2,7 @@
 
 // docs/spec/SwiftUI/AppStorage.md.
 
-import Foundation
+@_spi(Nashi) import Foundation
 internal import NashiRuntime
 
 /// How one value type is read from and written to a key of a store.
@@ -91,6 +91,32 @@ private extension AppStorageCodec where Value == Date {
     }
 }
 
+/// The store objects that a property has ever been given. A change posted by one of them is heard by every
+/// property of its suite; one posted by any other object is not (memo, "Changes from elsewhere").
+private final class GivenStores: @unchecked Sendable {
+    static let shared = GivenStores()
+
+    private struct Entry { weak var store: UserDefaults? }
+    private let lock = NSLock()
+    private var entries: [ObjectIdentifier: Entry] = [:]
+    private var sweepAt = 16
+
+    func add(_ store: UserDefaults) {
+        lock.withLock {
+            // An app may make a store for every view value, so the released ones are dropped.
+            if entries.count >= sweepAt {
+                entries = entries.filter { $0.value.store != nil }
+                sweepAt = max(16, entries.count * 2)
+            }
+            entries[ObjectIdentifier(store)] = Entry(store: store)
+        }
+    }
+
+    func contains(_ store: UserDefaults) -> Bool {
+        lock.withLock { entries[ObjectIdentifier(store)]?.store === store }
+    }
+}
+
 /// The mounted side of a property: the store and key it follows, and the views that read it.
 @usableFromInline internal final class AppStorageLocation<Value>: @unchecked Sendable {
     let store: UserDefaults
@@ -109,10 +135,9 @@ private extension AppStorageCodec where Value == Date {
         (stored, value) = codec.read(store, key)
         // A key that starts with "@" is never heard of again (memo, "Changes from elsewhere").
         guard !key.hasPrefix("@") else { return }
-        // Only what the store object itself posts is heard, not another object of the same suite.
         observer = NotificationCenter.default.addObserver(
-            forName: UserDefaults.didChangeNotification, object: store, queue: nil
-        ) { [weak self] _ in self?.storeChanged() }
+            forName: UserDefaults.didChangeNotification, object: nil, queue: nil
+        ) { [weak self] notification in self?.storeChanged(by: notification.object as? UserDefaults) }
     }
 
     deinit { stop() }
@@ -122,11 +147,12 @@ private extension AppStorageCodec where Value == Date {
         observer = nil
     }
 
-    private func storeChanged() {
+    private func storeChanged(by poster: UserDefaults?) {
+        guard let poster, GivenStores.shared.contains(poster), poster.nashiWritesSameSuite(as: store) else { return }
         let next = codec.read(store, key).stored
         let targets: [ViewNode] = lock.withLock {
             // A dotted key is told of every change its store posts, equal or not.
-            guard next != stored || key.contains(".") else { return [] }
+            guard next != stored || (key.contains(".") && poster === store) else { return [] }
             stored = next
             readers = readers.filter { $0.value.value != nil }
             // What an action reads changes with the next turn of the main run loop, not at once.
@@ -184,6 +210,7 @@ private extension EnvironmentValues {
         self.key = key
         self.argument = argument
         self.codec = codec
+        if let argument { GivenStores.shared.add(argument) }
     }
 
     // A property that is not mounted goes to its own store, or else the standard one.
@@ -221,6 +248,7 @@ extension AppStorage: MountProperty {
             return
         }
         existing?.stop()
+        GivenStores.shared.add(store)
         let mounted = AppStorageLocation(store: store, key: key, codec: codec)
         location = mounted
         node.externalProperties[slot] = mounted
