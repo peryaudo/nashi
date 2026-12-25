@@ -220,7 +220,13 @@ suites remain failures.
 
 The XCTest case `NashiBuildTests.testSwiftPMBuildCommand` runs
 `Tests/NashiBuildTests/run_tests.py`, which runs every Python test of that
-directory. It ends with status 0 if all pass. If every failure or error is a
+directory, each in a process of its own except that a class with a class fixture
+shares one, as many at once as the compilers have threads and then, one by one,
+those its list `APART` names. It writes what a process printed when that process
+ends, each test followed by its time, and the report of the whole run last. A
+process that dies, or reports nothing for `HANG_LIMIT` seconds, fails the tests
+it had not finished, or all it held if it had finished them; they are test
+failures like any other. It ends with status 0 if all pass. If every failure or error is a
 test method, it writes one line per failed test and a completion line with
 their number to standard error and ends with status 1.
 
@@ -230,8 +236,9 @@ nashi-python-tests: complete: 1 failed, each named
 ```
 
 A failed subtest counts as its method. A module that cannot be imported, a
-failed class or module setup, or a full run of no test gives status 2 and no
-such lines. `--only <module.Class.method>...` runs those tests alone, with the
+failed class or module setup, an `APART` entry that names no test of its module,
+a number of processes that cannot be read or a full run of no test gives status
+2 and no such lines. `--only <module.Class.method>...` runs those tests alone, with the
 same lines; a requested test that does not exist is not run.
 
 `check-suites` lets these tests stand for the Swift case only when the log
