@@ -5,7 +5,10 @@ exit means there is no usable snapshot. `tools/profiler` reads this snapshot
 without consulting the queue, processes or load itself.
 
 - `dispatcher` has a positive integer `pid` or null when stopped, and a
-  boolean `paused` independent of the pid. While running it also has a
+  boolean `paused` independent of the pid. A pause with exceptions
+  (`tools/dispatch pause --except <id>...`) adds their sorted ids as
+  `except`; the planner goes on under it, so `planner_decision` is not
+  `paused` then. While running it also has a
   `cgroup` string giving the loop's path from `/proc/<pid>/cgroup` (unified
   hierarchy, then the systemd or memory controller on v1). The loop publishes
   its PID when it acquires the dispatcher lock, before startup checkout

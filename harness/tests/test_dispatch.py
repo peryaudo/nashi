@@ -10877,6 +10877,30 @@ fi
         self.dispatch("resume")
         self.assertEqual(self.wait_for(lambda e: e["event"] == "item-ended")["status"], "landed")
 
+    def test_a_pause_with_exceptions_starts_them_alone_and_the_planner_goes_on(self):
+        other = "Foundation/Other"
+        path = os.path.join(self.root, "BACKLOG.md")
+        write(path, self.backlog().replace(LINE, LINE + "\n" + LINE.replace(ITEM, other)))
+        git(self.root, "commit", "-q", "-am", "a second item")
+        self.assertNotEqual(self.dispatch("pause", "--except").returncode, 0)
+        self.assertNotEqual(self.dispatch("pause", "--except", "no item").returncode, 0)
+        self.assertEqual(self.dispatch("pause", "--except", other).returncode, 0)
+        status = json.loads(self.dispatch("status", "--json").stdout)
+        self.assertEqual(status["dispatcher"], {"pid": None, "paused": True, "except": [other]})
+        self.assertNotEqual(status["planner_decision"], "paused")
+        self.assertIn("paused except " + other, self.dispatch("status").stdout)
+        self.start()
+        self.assertEqual(self.wait_for(lambda e: e["event"] == "item-ended")["item"], other)
+        self.dispatch("plan", "a request during the pause")
+        self.wait_for(lambda e: e["event"] == "planner-started")
+        time.sleep(1.5)
+        self.assertEqual([e["item"] for e in self.events() if e["event"] == "item-started"], [other])
+        self.assertEqual([e for e in self.events() if e["event"] == "nightly-started"], [])
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.assertNotIn("except", json.loads(self.dispatch("status", "--json").stdout)["dispatcher"])
+        self.dispatch("resume")
+        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == ITEM)
+
     def test_cancel_stops_the_run_parks_the_item_and_holds_it(self):
         write(os.path.join(self.root, "Makefile"), "build:\n\tsleep %d\ncheck:\n\ttrue\n" % HANG_LIMIT)
         git(self.root, "commit", "-q", "-am", "a slow build")

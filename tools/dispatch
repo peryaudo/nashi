@@ -13,6 +13,9 @@ If compilation fails it reports the edit once and keeps running until the next c
   tools/dispatch status [--json]  the loop and its cgroup, what runs, what is held, the last events
   tools/dispatch resume --planner  lift the planner pause until BACKLOG.md changes
   tools/dispatch pause | resume   start no new item | start items again; running ones are not touched
+  tools/dispatch pause --except <id>...
+                                  start these items alone, with the priority of the first rank, and
+                                  no nightly; the planner goes on; `resume` or a plain `pause` ends it
   tools/dispatch defer <milestone> <YYYY-MM-DDTHH:MM> | defer off
                                   until that local time start no item that BACKLOG.md lists under
                                   this or a later milestone | end that now
@@ -99,6 +102,7 @@ from origin_worktrees import cleanup as cleanup_origins
 MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
 STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
 DISPATCH, RUNS, HISTORY = os.path.join(STATE, "dispatch"), os.path.join(STATE, "runs"), os.path.join(STATE, "history")
+ITEM_ARGUMENT = re.compile(r"^[A-Za-z0-9_./+-]+$")
 TICK_S = float(os.environ.get("NASHI_DISPATCH_TICK_S", "20"))
 FLOW_OF = {"area": "area", "baseline": "area", "fix": "fix", "fuzz": "fix", "app": "fix"}
 ORACLE_HOLD_S, PLANNER_HOLD_S, RUNS_WITHOUT_RESULT = 3600, 600, 3
@@ -1229,8 +1233,11 @@ class Loop:
         enabled = not control.get("paused") and not planner_pause_active(pause) and not short
         defer = deferral(control, time.time())
         startable = [item for item in work["runnable"] if not deferred(item, defer)]
+        excepted = excepted_items(control)
+        if excepted:
+            startable = [item for item in startable if item["id"] in excepted]
         self.watch(found, work, enabled and not limits)
-        if enabled:
+        if enabled or (excepted and not planner_pause_active(pause) and not short):
             # The nightly needs no model and goes on.
             loads = {}
             for item in [] if limits else startable:
@@ -1238,7 +1245,8 @@ class Loop:
                 if slug in found or item["id"] in self.memory["hold"]:
                     continue
                 # Without a first rank the heading decides.
-                first = bool(item.get("first_rank" if work.get("first_rank") else "first_app"))
+                first = (item["id"] in excepted
+                         or bool(item.get("first_rank" if work.get("first_rank") else "first_app")))
                 if first not in loads:
                     if first:
                         options = ["--first-app", *sorted(name for name in live if found[name]["meta"].get("lower_priority"))]
@@ -1257,16 +1265,16 @@ class Loop:
                 event("item-started", item=item["id"], kind=item["kind"], pid=pid, load=load)
                 live.add(slug)
                 break
-            confirming = observed is not None and self.start_confirm(found, observed)
+            confirming = enabled and observed is not None and self.start_confirm(found, observed)
             if confirming:
                 live.add(CONFIRM)
-            elif self.nightly_due(found):
+            elif enabled and self.nightly_due(found):
                 date = time.strftime("%Y-%m-%d")
                 pid = start("nightly-" + date, {"flow": NIGHTLY, "id": "nightly-" + date},
                             [os.path.join(ROOT, "harness", "run-flow"), NIGHTLY, json.dumps({"date": date})])
                 event("nightly-started", date=date, pid=pid)
                 live.add("nightly-" + date)
-        self.plan(live, work, paused=bool(control.get("paused")))
+        self.plan(live, work, paused=bool(control.get("paused")) and not excepted)
         self.save()
 
     def adopt(self):
@@ -1394,6 +1402,11 @@ def usage_limits():
         except OSError:
             pass
     return found
+
+
+def excepted_items(control):
+    """The items that a pause lets start."""
+    return set(control.get("except", [])) if control.get("paused") else set()
 
 
 def planner_pause_active(pause):
@@ -1808,6 +1821,8 @@ def status(as_json):
     except (OSError, ValueError):
         events = []
     d = {"pid": daemon_pid(), "paused": bool(control.get("paused"))}
+    if excepted_items(control):
+        d["except"] = sorted(excepted_items(control))
     if d["pid"]:
         d["cgroup"] = loop_cgroup(d["pid"])
     try:
@@ -1836,7 +1851,7 @@ def status(as_json):
     if planner and planner["alive"]:
         decision = "running"
         cause = planner["meta"].get("cause")
-    elif d["paused"]:
+    elif d["paused"] and "except" not in d:
         decision = "paused"
     elif holds.get(PLANNER, 0) > now:
         decision = "held"
@@ -1882,7 +1897,8 @@ def status(as_json):
     if as_json:
         print(json.dumps(answer))
         return 0
-    print("dispatcher: %s%s" % ("running (pid %s)" % d["pid"] if d["pid"] else "NOT running (tools/dispatch start)", ", paused" if d["paused"] else ""))
+    print("dispatcher: %s%s" % ("running (pid %s)" % d["pid"] if d["pid"] else "NOT running (tools/dispatch start)", ", paused" if d["paused"] else "")
+          + (" except " + ", ".join(d["except"]) if "except" in d else ""))
     if d["pid"]:
         print("cgroup: " + d["cgroup"])
     if defer:
@@ -1986,9 +2002,15 @@ def main():
         print("dispatch: planner pause lifted until BACKLOG.md changes")
         return 0
     if verb in ("pause", "resume") and len(args) == 1:
-        update_control(lambda c: c.update(paused=verb == "pause"))
+        update_control(lambda c: (c.update(paused=verb == "pause"), c.pop("except", None)))
         event(verb + "d")
         print("dispatch: %s" % ("paused: no new item is started; running ones go on" if verb == "pause" else "resumed"))
+        return 0
+    if verb == "pause" and args[1] == "--except" and args[2:] and all(ITEM_ARGUMENT.match(item) for item in args[2:]):
+        items = sorted(set(args[2:]))
+        update_control(lambda c: c.update({"paused": True, "except": items}))
+        event("paused", **{"except": items})
+        print("dispatch: paused: of the new items only %s may start; running ones go on" % ", ".join(items))
         return 0
     if verb == "defer" and args[1:] == ["off"]:
         update_control(lambda c: c.pop("defer", None))
@@ -2006,7 +2028,7 @@ def main():
         event("deferred", milestone=int(args[1]), until=until)
         print("dispatch: no item of M%s or later starts until %s; running ones go on" % (args[1], args[2]))
         return 0
-    if verb in ("cancel", "release") and len(args) == 2 and re.match(r"^[A-Za-z0-9_./+-]+$", args[1]):
+    if verb in ("cancel", "release") and len(args) == 2 and ITEM_ARGUMENT.match(args[1]):
         if verb == "cancel":
             update_control(lambda c: c.update(cancel=sorted(set(c.get("cancel", [])) | {args[1]})))
             print("dispatch: %s is cancelled at the next tick and held until `tools/dispatch release %s`" % (args[1], args[1]))
