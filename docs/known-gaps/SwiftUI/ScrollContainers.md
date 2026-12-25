@@ -46,9 +46,6 @@ headers and footers that are not built by something other than their own length.
 Recordings that could settle it: the content size and built views after each row is built one at a time, with one, two
 and three sections of equal rows.
 
-Width of a large title. `large_title_over_scroll_view` records the label "Rows" 87 wide; the substitute system font
-measures 91 (UINavigationController memo, on font widths). Its origin and height agree.
-
 ## Choices no recording holds
 
 - A drag, its distance, deceleration and rubber band are those of the `UIScrollView` model. The indicator is drawn
