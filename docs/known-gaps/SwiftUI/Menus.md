@@ -50,3 +50,8 @@ width of the system face in a bar is SwiftUI/SystemFont's.
 
 No probe can deliver a touch: the open menu, the lifted preview, the gestures and closing are choices of the target (C1 to C6 of the memo) until a
 recording shows them. The glass material of iOS is not drawn (ADR-0301).
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:228: A long press on a Button that lies over another view with contextMenu(menuItems:): whether the covered view's menu opens. The target opens it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:156: contextMenu(menuItems:) written on a ForEach, Group, Section or multi-row custom view inside a List: a long press on a row. The target opens no menu.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:510: onDisappear and task cancellation of a view inside contextMenu(menuItems:preview:)'s preview after the menu closes: the target runs neither.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ToolbarLayout.swift`:89: The shape around a lone navigation bar Button whose Text label has a fixed width, such as Text("A").frame(width: 80): the points between the label and each end of the shape. The target gives 16.
