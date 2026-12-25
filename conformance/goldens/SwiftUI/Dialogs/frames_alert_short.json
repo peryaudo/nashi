@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_alert_short",
+  "records": [
+    {
+      "key": "message.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "message.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "message.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "message.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "message.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "message.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "titleOnly.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "titleOnly.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "titleOnly.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "titleOnly.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "titleOnly.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "titleOnly.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45b28b1e9cfa256fbdcdcd9375e93f0fce50d383aa6785d1140b748050dd510d"
+}

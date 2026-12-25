@@ -1,0 +1,208 @@
+{
+  "probe": "SwiftUI/Dialogs/activate_alert_buttons",
+  "records": [
+    {
+      "key": "a.Send.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a.Send.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a.Send.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Send.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Send.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Send.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "a.Send.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Send.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Send.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Back.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a.Back.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a.Back.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Back.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Back.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Back.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "a.Back.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Back.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Back.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Erase.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "b.Erase.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b.Erase.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Erase.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Erase.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Erase.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "b.Erase.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Erase.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Erase.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Silent.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "b.Silent.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b.Silent.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Silent.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Silent.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Silent.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "b.Silent.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Silent.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Silent.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db44779ecf464eca42c6a963ca6adc521786af3b6fe7685cb27c8ce6528af3d6"
+}

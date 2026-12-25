@@ -1,0 +1,218 @@
+{
+  "probe": "SwiftUI/Dialogs/order_alert_pairs",
+  "records": [
+    {
+      "key": "cancelFirst.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelFirst.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancelFirst.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelFirst.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelFirst.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelFirst.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelLast.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelLast.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancelLast.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelLast.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelLast.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelLast.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancel.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancel.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "destructiveCancel.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "destructiveCancel.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancel.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancel.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelDestructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelDestructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancelDestructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelDestructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelDestructive.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelDestructive.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "plainDestructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainDestructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructive.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructive.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructivePlain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructivePlain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "destructivePlain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "destructivePlain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructivePlain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructivePlain.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbbeaf68436d5315b09090e2d90325902455b6d1c1d23fa45cf6da20c39c36e1"
+}

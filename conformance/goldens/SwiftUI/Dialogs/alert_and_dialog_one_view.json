@@ -1,0 +1,248 @@
+{
+  "probe": "SwiftUI/Dialogs/alert_and_dialog_one_view",
+  "records": [
+    {
+      "key": "dialogInTurn.one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogInTurn.one.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogInTurn.one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogInTurn.one.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogInTurn.one.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogInTurn.two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogInTurn.two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogInTurn.two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogInTurn.two.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogInTurn.two.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogInTurn.shutOne.events",
+      "kind": "value",
+      "value": ["first=false", "first=false", "second=false", "second=false"]
+    },
+    {
+      "key": "dialogInTurn.shutOne.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogInTurn.shutOne.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogInTurn.shutOne.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogInTurn.shutOne.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.one.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertInTurn.one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertInTurn.one.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.one.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertInTurn.two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertInTurn.two.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.two.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.shutOne.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "alertInTurn.shutOne.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertInTurn.shutOne.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alertInTurn.shutOne.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertInTurn.shutOne.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "atOnce.both.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "atOnce.both.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "atOnce.both.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "atOnce.both.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "atOnce.both.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "atOnce.shutBoth.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "atOnce.shutBoth.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "atOnce.shutBoth.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atOnce.shutBoth.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "atOnce.shutBoth.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "104d5c2265738fb6cbd2804779a56530192d5a9b53d0640ca07671bf486a4e47"
+}

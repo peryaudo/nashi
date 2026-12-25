@@ -1,0 +1,158 @@
+{
+  "probe": "SwiftUI/Dialogs/added_buttons_alert",
+  "records": [
+    {
+      "key": "none.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "none.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "none.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "none.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noneWithMessage.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noneWithMessage.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "noneWithMessage.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noneWithMessage.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noneWithMessage.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "destructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "destructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructive.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "plain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancel.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancel.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b50bdea192a221e8ee9cbe21935effe7a3fc1f23bcfa4411417228c6ecc0b596"
+}

@@ -1,0 +1,148 @@
+{
+  "probe": "SwiftUI/Dialogs/order_again",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwo.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwo.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertTwo.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertTwo.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwo.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwo.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogTwo.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogTwo.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogTwo.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogTwo.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogTwo.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogTwo.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e523ae72570cf2dace3e34ed1000c40f4573d62c30bee6bc4154a1e8a74b4f4"
+}

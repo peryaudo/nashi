@@ -1,0 +1,218 @@
+{
+  "probe": "SwiftUI/Dialogs/two_on_parent_and_child",
+  "records": [
+    {
+      "key": "alerts.both.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alerts.both.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "alerts.both.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alerts.both.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alerts.both.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alerts.shutOne.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "alerts.shutOne.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "alerts.shutOne.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alerts.shutOne.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alerts.shutOne.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.one.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "childFirst.one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childFirst.one.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.one.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "childFirst.two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childFirst.two.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.two.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.shutTwo.events",
+      "kind": "value",
+      "value": ["second=false", "second=false"]
+    },
+    {
+      "key": "childFirst.shutTwo.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "childFirst.shutTwo.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "childFirst.shutTwo.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childFirst.shutTwo.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.both.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.both.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "mixed.both.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.both.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.both.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.shutOne.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.shutOne.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "mixed.shutOne.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.shutOne.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.shutOne.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be4b14d0316395e4923672020f3ba4eae46185a9bbfa88c87b261734c7e074cc"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/Dialogs/activate_presenting",
+  "records": [
+    {
+      "key": "alert.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "alert.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "map3",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dialog.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "map3",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b95d7d7f9dbb434fc3bf7641bddddeba377b1870d8ec2f0f63719eb9a7bf3ca"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/button_label_kinds",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0007a66c78d06c79ed680f1e90507e117072cb133d7d379cd0e850bf60b466b5"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_alert_many_buttons",
+  "records": [
+    {
+      "key": "three.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "three.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "five.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "five.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "five.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "five.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "five.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "five.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eea30fea5d1d5294d97bab167ea48a264cacf5458ddd8cae156932cba21147a"
+}

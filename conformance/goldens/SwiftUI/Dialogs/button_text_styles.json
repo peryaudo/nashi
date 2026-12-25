@@ -1,0 +1,303 @@
+{
+  "probe": "SwiftUI/Dialogs/button_text_styles",
+  "records": [
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.Styles.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alert.Styles.bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.Styles.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alert.Styles.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "alert.Words.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alert.Words.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.Words.size",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "alert.Words.color",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "alert.Plain.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alert.Plain.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.Plain.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alert.Plain.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "alert.Erase.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alert.Erase.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.Erase.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alert.Erase.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "alert.Back.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alert.Back.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.Back.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alert.Back.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "alert.Locked.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alert.Locked.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.Locked.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alert.Locked.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "alert.Sealed.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alert.Sealed.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.Sealed.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "alert.Sealed.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.Styles.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dialog.Styles.bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.Styles.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "dialog.Styles.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dialog.Words.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dialog.Words.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dialog.Words.size",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "dialog.Words.color",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "dialog.Plain.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dialog.Plain.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dialog.Plain.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "dialog.Plain.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dialog.Erase.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dialog.Erase.bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dialog.Erase.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "dialog.Erase.color",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dialog.Back.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dialog.Locked.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dialog.Sealed.count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32ee4289d06a025e5de878f9616a4cf6cdca2d3b034138a94f0edb7dca50701e"
+}

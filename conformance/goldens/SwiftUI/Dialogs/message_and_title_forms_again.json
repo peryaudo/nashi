@@ -1,0 +1,218 @@
+{
+  "probe": "SwiftUI/Dialogs/message_and_title_forms_again",
+  "records": [
+    {
+      "key": "styled.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "styled.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styled.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "several.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "several.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "several.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "several.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "several.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "several.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyDialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyDialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "emptyDialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyDialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyDialog.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyDialog.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyTitleDialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyTitleDialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "emptyTitleDialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyTitleDialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyTitleDialog.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyTitleDialog.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styledTitle.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styledTitle.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "styledTitle.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styledTitle.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styledTitle.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styledTitle.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "interpolated.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "interpolated.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "interpolated.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolated.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "interpolated.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "interpolated.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "466196478e11799034b7225fd1fbd3eccd08958becce068551b4e2a616d5110b"
+}

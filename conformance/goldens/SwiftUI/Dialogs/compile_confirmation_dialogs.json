@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Dialogs/compile_confirmation_dialogs",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceb79416aee10ac58c2290fcfe5e2660a71b9c5b7ad5582082f3f1f112d7620a"
+}

@@ -1,0 +1,168 @@
+{
+  "probe": "SwiftUI/Dialogs/action_presents_again",
+  "records": [
+    {
+      "key": "reopenAlert.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "reopenAlert.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "reopenAlert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reopenAlert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "reopenAlert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reopenAlert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reopenAlert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "otherFromAlert.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "otherFromAlert.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "otherFromAlert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "otherFromAlert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "otherFromAlert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherFromAlert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "otherFromAlert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reopenDialog.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "reopenDialog.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "reopenDialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reopenDialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "reopenDialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reopenDialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reopenDialog.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "otherFromDialog.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "otherFromDialog.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "otherFromDialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "otherFromDialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "otherFromDialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherFromDialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "otherFromDialog.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb1968b2de748eafb43c340f0e7fabcd736b9aaddb165e5bd9b1f66b61f7eadf"
+}

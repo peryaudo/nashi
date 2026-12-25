@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Dialogs/contents_in_dialogs_again",
+  "records": [
+    {
+      "key": "kinds.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "kinds.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "kinds.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kinds.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "kinds.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "kinds.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "others.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "others.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "others.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "others.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "others.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "others.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "containers.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "containers.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "containers.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containers.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "containers.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "containers.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a11e332325d7ebd65be81c2d56bb797ef8636e30c740b942c87034da326e770"
+}

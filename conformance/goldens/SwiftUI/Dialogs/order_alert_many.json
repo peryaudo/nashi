@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Dialogs/order_alert_many",
+  "records": [
+    {
+      "key": "plain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "plain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelMiddle.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelMiddle.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancelMiddle.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelMiddle.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelMiddle.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelMiddle.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "mixed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3ee85ca2f6d0db66db1214a084529abe3b715c374ed212c5d550a0e576900a5"
+}

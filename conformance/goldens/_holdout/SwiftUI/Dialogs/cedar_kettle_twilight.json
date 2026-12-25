@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/Dialogs/cedar_kettle_twilight",
+  "records": [
+    {
+      "key": "alertNone.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertNone.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertNone.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertNone.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertNone.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertDestructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertDestructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertDestructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertDestructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertDestructive.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogDestructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogDestructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogDestructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogDestructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogDestructive.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "561d9b7aa58532316ff1bd95e2661b72997db237e59f102c1174f30f45db6d09"
+}

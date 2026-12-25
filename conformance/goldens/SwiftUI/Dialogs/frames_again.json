@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_again",
+  "records": [
+    {
+      "key": "alertTitle.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTitle.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertTitle.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertTitle.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTitle.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTitle.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertMessage.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertMessage.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertMessage.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertMessage.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertMessage.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertMessage.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76e615317ad61e905093bf79f04fe1995dd091f76dea0518c8ef6c72a4ba0beb"
+}

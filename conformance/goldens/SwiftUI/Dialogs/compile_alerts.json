@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Dialogs/compile_alerts",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ca054caa5f3935db9e12727c4ac2c6b23d2c0a7bdc3941db38a9d45e8d0a5b8"
+}

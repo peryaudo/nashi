@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_dialog_anchor",
+  "records": [
+    {
+      "key": "top.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "top.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "top.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "top.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "top.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bottom.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bottom.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "bottom.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bottom.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bottom.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bottom.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trailing.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trailing.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "trailing.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailing.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trailing.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trailing.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6817aac192e2ca0319dd4aebdc34f7108d9d5d48bc0d2162c0cadb56f9547ffe"
+}

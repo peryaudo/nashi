@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftUI/Dialogs/field_layout",
+  "records": [
+    {
+      "key": "one.events",
+      "kind": "value",
+      "value": ["text="]
+    },
+    {
+      "key": "one.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "one.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "one.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "one.fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "one.fields.text",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "one.fields.placeholder",
+      "kind": "value",
+      "value": ["Account"]
+    },
+    {
+      "key": "one.fields.secure",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "one.fields.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "one.fields.frames",
+      "kind": "geometry",
+      "value": [
+        [71.0, 270.666667, 260.0, 35.0]
+      ]
+    },
+    {
+      "key": "two.events",
+      "kind": "value",
+      "value": ["text="]
+    },
+    {
+      "key": "two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two.fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "two.fields.text",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "two.fields.placeholder",
+      "kind": "value",
+      "value": ["Account", "Password"]
+    },
+    {
+      "key": "two.fields.secure",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "two.fields.first",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "two.fields.frames",
+      "kind": "geometry",
+      "value": [
+        [71.0, 259.666667, 260.0, 35.0],
+        [71.0, 307.666667, 260.0, 35.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11a9ec28823789d00acf1cff4edbcf260dadb71df4346ffc12fe9b2be12d3856"
+}

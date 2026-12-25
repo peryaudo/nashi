@@ -1,0 +1,183 @@
+{
+  "probe": "SwiftUI/Dialogs/added_buttons_dialog",
+  "records": [
+    {
+      "key": "destructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "destructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "destructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructive.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructive.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "plain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twoPlain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twoPlain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "twoPlain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoPlain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twoPlain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twoPlain.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancel.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancel.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancel.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelPlain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelPlain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancelPlain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelPlain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelPlain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelPlain.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "179e56f42895cd12a39c8fed60775e5c0e16ac34a15894bc6fcf088563bf9a68"
+}

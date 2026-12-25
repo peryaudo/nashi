@@ -1,0 +1,218 @@
+{
+  "probe": "SwiftUI/Dialogs/title_visibility_again",
+  "records": [
+    {
+      "key": "automaticMessage.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticMessage.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "automaticMessage.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "automaticMessage.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticMessage.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticMessage.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleMessage.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleMessage.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "visibleMessage.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "visibleMessage.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleMessage.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleMessage.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenMessage.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenMessage.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "hiddenMessage.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenMessage.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenMessage.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenMessage.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticBare.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticBare.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "automaticBare.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "automaticBare.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticBare.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticBare.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleBare.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleBare.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "visibleBare.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "visibleBare.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleBare.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleBare.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenBare.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenBare.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "hiddenBare.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenBare.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenBare.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenBare.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7c1b459a82a7dbfe2c61917789dc42f67271f0e3d364b9a5f46e0bf4ba4cb3"
+}

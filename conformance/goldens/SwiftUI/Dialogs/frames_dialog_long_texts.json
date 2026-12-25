@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_dialog_long_texts",
+  "records": [
+    {
+      "key": "longTexts.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "longTexts.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "longTexts.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "longTexts.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "longTexts.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "longTexts.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "manyButtons.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "manyButtons.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "manyButtons.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "manyButtons.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "manyButtons.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "manyButtons.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "989c2fbe1ca29384f099b12240e732a6baf3ae628b1da998a02d8d3c2e68904d"
+}

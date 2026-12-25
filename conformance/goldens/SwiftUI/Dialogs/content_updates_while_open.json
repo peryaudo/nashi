@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/Dialogs/content_updates_while_open",
+  "records": [
+    {
+      "key": "alert.first.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.first.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.first.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.first.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.first.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.revised.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.revised.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.revised.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.revised.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.revised.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.first.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.first.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.first.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.first.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.first.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.revised.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.revised.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.revised.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.revised.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.revised.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cfaae6920cdf02b955879d796079e4d2d0dcc33b5a7884dfcb78fb7c3964093"
+}

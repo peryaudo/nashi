@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/Dialogs/presenting_nil_then_value",
+  "records": [
+    {
+      "key": "alert.nilValue.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.nilValue.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.nilValue.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.nilValue.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.nilValue.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.arrived.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.arrived.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "map1",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.arrived.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.arrived.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.arrived.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.nilValue.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.nilValue.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.nilValue.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.nilValue.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.nilValue.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.arrived.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.arrived.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "map1",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.arrived.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.arrived.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.arrived.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8177d608543fb009ae3c99927da62305fe948db473f54e0c21403b0d00fdb25"
+}

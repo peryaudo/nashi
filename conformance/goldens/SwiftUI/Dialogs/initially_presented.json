@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/Dialogs/initially_presented",
+  "records": [
+    {
+      "key": "alert.mounted.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.mounted.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.mounted.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.mounted.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.mounted.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.later.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.later.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.later.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.later.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.later.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.mounted.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.mounted.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.mounted.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.mounted.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.mounted.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.later.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.later.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.later.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.later.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.later.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6d88871dadd23fee9272f35992c86d38e3137c6b8b4bb2ee7c9f539c923a249"
+}

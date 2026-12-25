@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/empty_dialog_actions",
+  "records": [
+    {
+      "key": "bare.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bare.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "bare.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bare.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bare.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleWithMessage.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleWithMessage.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "visibleWithMessage.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "visibleWithMessage.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleWithMessage.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleWithMessage.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d02450eed3cef23d8e47d1ef55e7f603f961edd756c40975081db856822e61f9"
+}

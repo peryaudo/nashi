@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/maple_ferry_sunrise",
+  "records": [
+    {
+      "key": "first.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "first.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "second.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c889975efed4fc741cbeb962da358318e206a17e4ddb88c5dc34bedbdb1552c6"
+}

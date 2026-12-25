@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/Dialogs/added_buttons_again",
+  "records": [
+    {
+      "key": "alertTwoDestructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwoDestructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertTwoDestructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertTwoDestructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwoDestructive.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwoPlain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwoPlain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertTwoPlain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertTwoPlain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertTwoPlain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertCancel.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertCancel.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertCancel.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertCancel.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertCancel.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertNone.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertNone.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alertNone.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alertNone.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alertNone.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogDestructive.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogDestructive.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogDestructive.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogDestructive.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogDestructive.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogEmpty.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogEmpty.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogEmpty.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogEmpty.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogEmpty.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db4f9ee587f7e120b6965e1ca09bd922c08ff2558bef2f3c99fc4f92cb3a1586"
+}

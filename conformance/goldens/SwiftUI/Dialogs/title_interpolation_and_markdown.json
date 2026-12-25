@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/Dialogs/title_interpolation_and_markdown",
+  "records": [
+    {
+      "key": "keys.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "keys.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "keys.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "keys.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "swapped.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "swapped.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "swapped.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "swapped.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "swapped.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "strings.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "strings.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "strings.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strings.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "strings.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "resource.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "resource.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "resource.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resource.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "resource.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eea98a47abe82cf20aee835e77e25fa1315b602aebfff7f89ba36e20f04111a"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/Dialogs/closure_counts",
+  "records": [
+    {
+      "key": "alert.mounted",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "alert.revisedClosed",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "alert.opened",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "alert.revisedOpen",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "alert.shut",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "dialog.mounted",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "dialog.revisedClosed",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "dialog.opened",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "dialog.revisedOpen",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    },
+    {
+      "key": "dialog.shut",
+      "kind": "value",
+      "value": {
+        "actions": 1,
+        "body": 1,
+        "message": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61360f2a20e0b294fad966b0a671161177fa8280a560e5754b8c9b1c4b19770"
+}

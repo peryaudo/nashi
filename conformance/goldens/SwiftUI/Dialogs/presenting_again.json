@@ -1,0 +1,308 @@
+{
+  "probe": "SwiftUI/Dialogs/presenting_again",
+  "records": [
+    {
+      "key": "alert.nilValue.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.nilValue.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.nilValue.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.nilValue.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.nilValue.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.arrived.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.arrived.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "key4",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.arrived.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.arrived.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.arrived.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.changed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.changed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "lock6",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.changed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.changed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.changed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "alert.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "lock6",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.shut.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.shut.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.second.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.second.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "lock6",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.second.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.second.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.second.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.nilValue.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.nilValue.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.nilValue.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.nilValue.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.nilValue.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.arrived.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.arrived.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "key4",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.arrived.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.arrived.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.arrived.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.changed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.changed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "lock6",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.changed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.changed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.changed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "dialog.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "lock6",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dialog.shut.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.shut.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.second.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.second.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "lock6",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.second.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.second.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.second.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f72665eb3920e7b356adc89bd36b60ba7fe9b69c565cd6e4afb73990c73cda8"
+}

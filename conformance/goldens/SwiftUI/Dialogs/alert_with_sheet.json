@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/Dialogs/alert_with_sheet",
+  "records": [
+    {
+      "key": "inside.sheet.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inside.sheet.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "inside.sheet.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside.sheet.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inside.sheet.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inside.alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inside.alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "inside.alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside.alert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inside.alert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inside.shutAlert.events",
+      "kind": "value",
+      "value": ["second=false", "second=false"]
+    },
+    {
+      "key": "inside.shutAlert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "inside.shutAlert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside.shutAlert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inside.shutAlert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.sheet.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.sheet.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "behind.sheet.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "behind.sheet.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.sheet.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.alert.events",
+      "kind": "value",
+      "value": ["first=false"]
+    },
+    {
+      "key": "behind.alert.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "behind.alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "behind.alert.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.alert.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.shutSheet.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.shutSheet.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "behind.shutSheet.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "behind.shutSheet.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behind.shutSheet.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "949bd5b65cd53938535e047ddbf4c37cc6acfe686ee7eaa9ce089f34dc6c3e8e"
+}

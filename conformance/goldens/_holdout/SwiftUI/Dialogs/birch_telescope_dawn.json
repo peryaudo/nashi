@@ -1,0 +1,288 @@
+{
+  "probe": "SwiftUI/Dialogs/birch_telescope_dawn",
+  "records": [
+    {
+      "key": "nick.opened.events",
+      "kind": "value",
+      "value": ["text=kit"]
+    },
+    {
+      "key": "nick.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "kit"
+      }
+    },
+    {
+      "key": "nick.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nick.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nick.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nick.opened.fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nick.opened.fields.text",
+      "kind": "value",
+      "value": ["kit"]
+    },
+    {
+      "key": "nick.opened.fields.placeholder",
+      "kind": "value",
+      "value": ["Value"]
+    },
+    {
+      "key": "nick.opened.fields.secure",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "nick.opened.fields.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "nick.became0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nick.typed.events",
+      "kind": "value",
+      "value": ["text=kitx", "text=kitxyz", "text=kitxy"]
+    },
+    {
+      "key": "nick.typed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "kitxy"
+      }
+    },
+    {
+      "key": "nick.typed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nick.typed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nick.typed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nick.typed.fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nick.typed.fields.text",
+      "kind": "value",
+      "value": ["kitxy"]
+    },
+    {
+      "key": "nick.typed.fields.placeholder",
+      "kind": "value",
+      "value": ["Value"]
+    },
+    {
+      "key": "nick.typed.fields.secure",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "nick.typed.fields.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "nick.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nick.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nick.after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nick.after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "kitxy"
+      }
+    },
+    {
+      "key": "nick.after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nick.after.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nick.after.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.opened.events",
+      "kind": "value",
+      "value": ["text=ok"]
+    },
+    {
+      "key": "limit.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "ok"
+      }
+    },
+    {
+      "key": "limit.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "limit.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "limit.typed0.events",
+      "kind": "value",
+      "value": ["text=oka"]
+    },
+    {
+      "key": "limit.typed0.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "oka"
+      }
+    },
+    {
+      "key": "limit.typed0.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "limit.typed0.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.typed0.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.typed1.events",
+      "kind": "value",
+      "value": ["text=okabc"]
+    },
+    {
+      "key": "limit.typed1.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "okabc"
+      }
+    },
+    {
+      "key": "limit.typed1.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "limit.typed1.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.typed1.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.erased.events",
+      "kind": "value",
+      "value": ["text=okab", "text=oka", "text=ok", "text=o", "text="]
+    },
+    {
+      "key": "limit.erased.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "limit.erased.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "limit.erased.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "limit.erased.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80e12037abdaf58b4739fa0f8e4487bb76e7cb79c27f94f49105c89c0683924f"
+}

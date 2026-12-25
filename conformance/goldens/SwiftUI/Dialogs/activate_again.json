@@ -1,0 +1,208 @@
+{
+  "probe": "SwiftUI/Dialogs/activate_again",
+  "records": [
+    {
+      "key": "a.Drop.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a.Drop.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a.Drop.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Drop.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Drop.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Drop.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "a.Drop.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Drop.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Drop.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Skip.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a.Skip.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a.Skip.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Skip.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Skip.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Skip.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "a.Skip.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Skip.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Skip.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Hide.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "b.Hide.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b.Hide.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Hide.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Hide.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Hide.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "b.Hide.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Hide.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Hide.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Pin.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "b.Pin.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b.Pin.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Pin.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Pin.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Pin.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "b.Pin.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Pin.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Pin.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dd76ee835821583187b8dfa719c360adae5a27092c3cc7bf7ba2182d7d9e874"
+}

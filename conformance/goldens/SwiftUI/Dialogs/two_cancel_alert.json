@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/two_cancel_alert",
+  "records": [
+    {
+      "key": "pair.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pair.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "pair.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pair.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pair.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pair.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "withPlain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "withPlain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "withPlain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withPlain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "withPlain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "withPlain.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c11dfea86d412fd0330b48726ac6e40b0858d7582377ddcbb02471e6c7d231d"
+}

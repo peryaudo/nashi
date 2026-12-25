@@ -1,0 +1,288 @@
+{
+  "probe": "SwiftUI/Dialogs/field_again",
+  "records": [
+    {
+      "key": "city.opened.events",
+      "kind": "value",
+      "value": ["text=Kyo"]
+    },
+    {
+      "key": "city.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "Kyo"
+      }
+    },
+    {
+      "key": "city.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "city.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "city.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "city.opened.fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "city.opened.fields.text",
+      "kind": "value",
+      "value": ["Kyo"]
+    },
+    {
+      "key": "city.opened.fields.placeholder",
+      "kind": "value",
+      "value": ["Value"]
+    },
+    {
+      "key": "city.opened.fields.secure",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "city.opened.fields.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "city.became0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "city.typed.events",
+      "kind": "value",
+      "value": ["text=Kyox", "text=Kyoxyz", "text=Kyoxy"]
+    },
+    {
+      "key": "city.typed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "Kyoxy"
+      }
+    },
+    {
+      "key": "city.typed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "city.typed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "city.typed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "city.typed.fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "city.typed.fields.text",
+      "kind": "value",
+      "value": ["Kyoxy"]
+    },
+    {
+      "key": "city.typed.fields.placeholder",
+      "kind": "value",
+      "value": ["Value"]
+    },
+    {
+      "key": "city.typed.fields.secure",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "city.typed.fields.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "city.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "city.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "city.after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "city.after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "Kyoxy"
+      }
+    },
+    {
+      "key": "city.after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "city.after.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "city.after.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.opened.events",
+      "kind": "value",
+      "value": ["text=12"]
+    },
+    {
+      "key": "pin.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "12"
+      }
+    },
+    {
+      "key": "pin.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pin.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pin.typed0.events",
+      "kind": "value",
+      "value": ["text=12a"]
+    },
+    {
+      "key": "pin.typed0.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "12a"
+      }
+    },
+    {
+      "key": "pin.typed0.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pin.typed0.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.typed0.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.typed1.events",
+      "kind": "value",
+      "value": ["text=12abc"]
+    },
+    {
+      "key": "pin.typed1.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "12abc"
+      }
+    },
+    {
+      "key": "pin.typed1.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pin.typed1.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.typed1.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.erased.events",
+      "kind": "value",
+      "value": ["text=12ab", "text=12a", "text=12", "text=1", "text="]
+    },
+    {
+      "key": "pin.erased.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "pin.erased.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pin.erased.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pin.erased.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fd594b423fab04ecf4e3af5d3e1c51abe526cdbf7f89a3b9cfcaa1c6d313c8d"
+}

@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Dialogs/tulip_harbor_midnight",
+  "records": [
+    {
+      "key": "shown.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shown.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "shown.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shown.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shown.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shown.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "concealed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "concealed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "concealed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "concealed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "concealed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "concealed.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "standard.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "standard.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "standard.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standard.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "standard.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "standard.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36209738e9f0699fc8b0f91502fe9cafee6cb6db8d933c11d8e089a8f4858863"
+}

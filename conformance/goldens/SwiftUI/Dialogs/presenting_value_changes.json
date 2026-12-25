@@ -1,0 +1,308 @@
+{
+  "probe": "SwiftUI/Dialogs/presenting_value_changes",
+  "records": [
+    {
+      "key": "alert.opened.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "map1",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.changed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.changed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "pen2",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.changed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.changed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.changed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.removed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.removed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.removed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.removed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.removed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "alert.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.shut.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.shut.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.second.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.second.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "cup5",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.second.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.second.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.second.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.opened.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "map1",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.changed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.changed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "pen2",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.changed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.changed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.changed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.removed.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.removed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.removed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.removed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.removed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "dialog.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dialog.shut.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.shut.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.second.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.second.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "cup5",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.second.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.second.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.second.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c149432f4308c2445b2408def0c1cbadbe566ea6bc94709c35394bf982831f20"
+}

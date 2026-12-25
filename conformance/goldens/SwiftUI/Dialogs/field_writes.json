@@ -1,0 +1,323 @@
+{
+  "probe": "SwiftUI/Dialogs/field_writes",
+  "records": [
+    {
+      "key": "empty.opened.events",
+      "kind": "value",
+      "value": ["text="]
+    },
+    {
+      "key": "empty.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "empty.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.opened.fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "empty.opened.fields.text",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "empty.opened.fields.placeholder",
+      "kind": "value",
+      "value": ["Value"]
+    },
+    {
+      "key": "empty.opened.fields.secure",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "empty.opened.fields.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "empty.became0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.typed.events",
+      "kind": "value",
+      "value": ["text=x", "text=xyz", "text=xy"]
+    },
+    {
+      "key": "empty.typed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "xy"
+      }
+    },
+    {
+      "key": "empty.typed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.typed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.typed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.typed.fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "empty.typed.fields.text",
+      "kind": "value",
+      "value": ["xy"]
+    },
+    {
+      "key": "empty.typed.fields.placeholder",
+      "kind": "value",
+      "value": ["Value"]
+    },
+    {
+      "key": "empty.typed.fields.secure",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "empty.typed.fields.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "empty.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "xy"
+      }
+    },
+    {
+      "key": "empty.after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.after.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.after.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.opened.events",
+      "kind": "value",
+      "value": ["text=old"]
+    },
+    {
+      "key": "filled.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "old"
+      }
+    },
+    {
+      "key": "filled.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "filled.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.opened.fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "filled.opened.fields.text",
+      "kind": "value",
+      "value": ["old", ""]
+    },
+    {
+      "key": "filled.opened.fields.placeholder",
+      "kind": "value",
+      "value": ["Value", "Secret"]
+    },
+    {
+      "key": "filled.opened.fields.secure",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "filled.opened.fields.first",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "filled.became0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "filled.became1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "filled.typed.events",
+      "kind": "value",
+      "value": ["text=oldx", "text=oldxyz", "text=oldxy", "text=oldxy", "other=", "other=x", "other=xyz", "other=xy"]
+    },
+    {
+      "key": "filled.typed.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "oldxy"
+      }
+    },
+    {
+      "key": "filled.typed.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "filled.typed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.typed.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.typed.fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "filled.typed.fields.text",
+      "kind": "value",
+      "value": ["oldxy", "xy"]
+    },
+    {
+      "key": "filled.typed.fields.placeholder",
+      "kind": "value",
+      "value": ["Value", "Secret"]
+    },
+    {
+      "key": "filled.typed.fields.secure",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "filled.typed.fields.first",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "filled.tap.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "filled.tap.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "filled.after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "oldxy"
+      }
+    },
+    {
+      "key": "filled.after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "filled.after.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.after.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d5e993e55023d84116c3f6c3d408957e33b3ef593425aa2339368a5e3c8ebff"
+}

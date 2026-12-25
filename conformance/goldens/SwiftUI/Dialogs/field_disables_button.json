@@ -1,0 +1,258 @@
+{
+  "probe": "SwiftUI/Dialogs/field_disables_button",
+  "records": [
+    {
+      "key": "empty.opened.events",
+      "kind": "value",
+      "value": ["text="]
+    },
+    {
+      "key": "empty.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "empty.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.typed0.events",
+      "kind": "value",
+      "value": ["text=a"]
+    },
+    {
+      "key": "empty.typed0.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "a"
+      }
+    },
+    {
+      "key": "empty.typed0.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.typed0.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.typed0.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.typed1.events",
+      "kind": "value",
+      "value": ["text=abc"]
+    },
+    {
+      "key": "empty.typed1.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "abc"
+      }
+    },
+    {
+      "key": "empty.typed1.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.typed1.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.typed1.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.erased.events",
+      "kind": "value",
+      "value": ["text=ab", "text=a", "text="]
+    },
+    {
+      "key": "empty.erased.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "empty.erased.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.erased.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.erased.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.opened.events",
+      "kind": "value",
+      "value": ["text=abcd"]
+    },
+    {
+      "key": "long.opened.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "abcd"
+      }
+    },
+    {
+      "key": "long.opened.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.opened.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.opened.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.typed0.events",
+      "kind": "value",
+      "value": ["text=abcda"]
+    },
+    {
+      "key": "long.typed0.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "abcda"
+      }
+    },
+    {
+      "key": "long.typed0.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.typed0.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.typed0.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.typed1.events",
+      "kind": "value",
+      "value": ["text=abcdabc"]
+    },
+    {
+      "key": "long.typed1.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "abcdabc"
+      }
+    },
+    {
+      "key": "long.typed1.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.typed1.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.typed1.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.erased.events",
+      "kind": "value",
+      "value": ["text=abcdab", "text=abcda", "text=abcd", "text=abc", "text=ab", "text=a"]
+    },
+    {
+      "key": "long.erased.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "a"
+      }
+    },
+    {
+      "key": "long.erased.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.erased.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "long.erased.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3de6b3874c245518e2963e81d7a48a3efba60e5a09b03a4504a1d8d98d16ab4b"
+}

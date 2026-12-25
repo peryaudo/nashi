@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/sparrow_viaduct_autumn",
+  "records": [
+    {
+      "key": "message.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "message.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "message.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "message.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "message.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "message.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "three.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02bf58dba5741b58c336674e45f73c84d202e77c073355cca2b9d2f7c7075934"
+}

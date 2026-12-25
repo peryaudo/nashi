@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/frames_alert_long_buttons",
+  "records": [
+    {
+      "key": "bothLong.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bothLong.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "bothLong.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bothLong.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bothLong.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bothLong.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneLong.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneLong.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "oneLong.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneLong.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneLong.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneLong.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95bac7d07ad465b1c47f60717d658feea7a98f570db180eef7e1859cf23d8326"
+}

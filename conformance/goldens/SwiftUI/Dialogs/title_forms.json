@@ -1,0 +1,183 @@
+{
+  "probe": "SwiftUI/Dialogs/title_forms",
+  "records": [
+    {
+      "key": "empty.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "empty.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyWithMessage.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyWithMessage.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "emptyWithMessage.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyWithMessage.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyWithMessage.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyWithMessage.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogEmpty.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogEmpty.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogEmpty.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogEmpty.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogEmpty.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogEmpty.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "styled.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styled.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogStyled.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogStyled.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialogStyled.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialogStyled.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogStyled.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialogStyled.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e317af8bd4c0245b9150a40ccd912d1d103f6c3567dcb38d03f7d04928bdafbc"
+}

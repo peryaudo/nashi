@@ -1,0 +1,208 @@
+{
+  "probe": "SwiftUI/Dialogs/juniper_lagoon_evening",
+  "records": [
+    {
+      "key": "a.Wipe.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a.Wipe.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a.Wipe.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Wipe.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Wipe.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Wipe.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "a.Wipe.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Wipe.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Wipe.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Publish.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "a.Publish.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a.Publish.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Publish.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Publish.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Publish.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "a.Publish.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a.Publish.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "a.Publish.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Block.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "b.Block.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b.Block.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Block.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Block.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Block.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "b.Block.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Block.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Block.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Mute.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "b.Mute.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b.Mute.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Mute.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Mute.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Mute.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "b.Mute.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b.Mute.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.Mute.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "809fd4a0ce3738935f3f702df6a60bee48564cbebbbdad02615f7997057235c8"
+}

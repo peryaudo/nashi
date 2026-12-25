@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftUI/Dialogs/activate_added_button",
+  "records": [
+    {
+      "key": "alert.OK.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "alert.OK.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "alert.OK.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.OK.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.OK.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.OK.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.OK.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.OK.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.OK.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.Cancel.matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dialog.Cancel.returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dialog.Cancel.atOnce",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.Cancel.presentedAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.Cancel.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.Cancel.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.Cancel.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.Cancel.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.Cancel.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0992e54a12e296888da92dc6341f7ab9cd2df19f89744148aa7521f6f307e3b"
+}

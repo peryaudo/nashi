@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Dialogs/order_alert_three",
+  "records": [
+    {
+      "key": "cancelDestructivePlain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelDestructivePlain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cancelDestructivePlain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelDestructivePlain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelDestructivePlain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelDestructivePlain.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructiveCancel.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructiveCancel.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "plainDestructiveCancel.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainDestructiveCancel.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructiveCancel.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainDestructiveCancel.frames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancelPlain.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancelPlain.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "destructiveCancelPlain.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "destructiveCancelPlain.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancelPlain.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "destructiveCancelPlain.frames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac355008ba5d7c4d85140ef14e1b09e012cbc520464c858a34d65c4cc1a9a127"
+}
