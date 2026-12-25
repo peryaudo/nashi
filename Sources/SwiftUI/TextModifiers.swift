@@ -71,19 +71,6 @@ extension Text {
         case tail
         case middle
     }
-
-    public struct LineStyle {
-        public struct Pattern: Sendable {
-            /// The lengths of the strokes and gaps in line thicknesses, empty for an unbroken line
-            /// (SwiftUI/TextModifiers/underline_drawn_place).
-            internal let dashes: [CGFloat]
-            public static var solid: Text.LineStyle.Pattern { Pattern(dashes: []) }
-            public static var dot: Text.LineStyle.Pattern { Pattern(dashes: [3, 3]) }
-            public static var dash: Text.LineStyle.Pattern { Pattern(dashes: [10, 5]) }
-            public static var dashDot: Text.LineStyle.Pattern { Pattern(dashes: [10, 3, 3, 3]) }
-            public static var dashDotDot: Text.LineStyle.Pattern { Pattern(dashes: [10, 3, 3, 3, 3, 3]) }
-        }
-    }
 }
 
 private enum LineLimitKey: EnvironmentKey { static let defaultValue: Int? = nil }

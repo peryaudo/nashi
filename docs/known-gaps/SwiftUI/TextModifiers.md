@@ -9,9 +9,6 @@ declaration on the target unless it says "declared". Pages are under https://dev
 - `View.tracking(_:)`, `Text.tracking(_:)`; `View.allowsTightening(_:)` and `EnvironmentValues.allowsTightening`; `baselineOffset`, `lineHeight(_:)`,
   `textScale`, `textRenderer`, `typesettingLanguage`, `writingDirection(strategy:)`, `multilineTextAlignment(strategy:)`, `textSelectionAffinity(_:)`,
   `flipsForRightToLeftLayoutDirection(_:)`, and the other modifiers listed under `view-text-and-symbols`.
-- `Text.LineStyle.single`, `init(pattern:color:)` and `init(nsUnderlineStyle:)`, and its conformances to `Equatable`, `Hashable` and `Sendable`. They
-  serve the attributes of an `AttributedString`, which belongs to `SwiftUI/TextContents`. `Text.LineStyle` is declared without members so that
-  `Text.LineStyle.Pattern` has its place.
 
 ## Behavior beside the goal
 

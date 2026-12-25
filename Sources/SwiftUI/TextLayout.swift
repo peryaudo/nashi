@@ -178,7 +178,7 @@ extension Text {
         let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: stack.step,
                                        alignment: alignment, direction: direction)
             .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(stack.lineHeight)) }
-        let boundsWidth = boundedWidth(frames, widths: widths.prefix(count).map(\.visible), limit: limit, cut: truncated)
+        let boundsWidth = boundedWidth(frames, limit: limit)
         return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(modifiers.height(of: count, in: stack, font: font))),
                 Array(zip(lines, frames)), font, truncated, widths.prefix(count).map(\.visible))
     }
@@ -246,7 +246,7 @@ extension Text {
 
     /// The width of lines in these frames: a breaking space does not take a text past its proposal
     /// (SwiftUI/TextModifiers/line_limit_wrapping_text, SwiftUI/TextContents/sum_wrapping).
-    internal static func boundedWidth(_ frames: [CGRect], widths: [CGFloat], limit: CGFloat, cut: Bool) -> CGFloat {
+    internal static func boundedWidth(_ frames: [CGRect], limit: CGFloat) -> CGFloat {
         min(frames.map(\.maxX).max() ?? 0, limit)
     }
 

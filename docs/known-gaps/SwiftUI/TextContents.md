@@ -19,6 +19,8 @@ target. "Declared" here means that it traps when used.
 
 - A line style whose pattern is none of the five traps where it would be drawn. A gradient over text with a colored part traps, and so does a text in a sum or interpolation whose gradient, or paint
   under a gradient, differs from the whole text's (`Text.foregroundStyle(_:) with a gradient on part of a text`).
+- A text whose parts differ in style traps where `minimumScaleFactor` or a truncation mode other than `tail` would act on it, and under a reserving or ranged
+  `lineLimit` of two lines or more. Its underlines and strikethroughs are drawn as an attribute's are, a little apart from where a plain text's are.
 - A bare URL or e-mail address in a literal is not made a link.
 - Under an accessibility client, a screen with no accessibility modifier lists its texts only when it holds texts alone; beside controls, images or shapes, in lists,
   and on screens presented over another, it lists nothing.

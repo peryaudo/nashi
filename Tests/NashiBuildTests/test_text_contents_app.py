@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 from test_accessibility_modifiers import REPOSITORY, Session, listed
+from test_build import png_pixels
 
 APP = Path(__file__).resolve().parents[1] / "TextContentsApp"
 
@@ -42,10 +43,37 @@ struct TextContentsApp: App {
 """
 
 
-def parts_app(scratch):
+# Modifiers on the texts and views around strings that are read as Markdown, and on parts of a text.
+MODIFIERS = """// SPDX-License-Identifier: Apache-2.0
+import SwiftUI
+
+@main
+struct TextContentsApp: App {
+    var body: some Scene {
+        WindowGroup {
+            VStack {
+                Text("Terms & Conditions of the long agreement").lineLimit(1).frame(width: 120)
+                Text(verbatim: "T")
+                Text("a_b").textCase(.uppercase)
+                Text(verbatim: "A_B")
+                Text(verbatim: "ab") + Text(verbatim: "cd").bold()
+                Text(verbatim: "ab").kerning(10) + Text(verbatim: "cd").bold()
+                Text("x \\(Text(verbatim: "yy").kerning(10))")
+                Text(verbatim: "x yy")
+                (Text(verbatim: "aaaa aaaa aaaa ") + Text(verbatim: "bbbb").bold()).lineLimit(1).frame(width: 100)
+                Text(verbatim: "aaaa").underline(color: Color(.sRGB, red: 1, green: 0, blue: 0)) + Text(verbatim: "bb")
+                Text("x \\(Text(verbatim: "yyyy").strikethrough(color: Color(.sRGB, red: 0, green: 1, blue: 0)))")
+            }
+        }
+    }
+}
+"""
+
+
+def parts_app(scratch, program=None):
     source = Path(scratch) / "src"
     shutil.copytree(APP / "src", source, ignore=shutil.ignore_patterns(".build"))
-    (source / "Sources/TextContents/TextContentsApp.swift").write_text("import Foundation\n" + PARTS)
+    (source / "Sources/TextContents/TextContentsApp.swift").write_text("import Foundation\n" + (program or PARTS))
     return source
 
 
@@ -68,6 +96,36 @@ class TextContentsAppTests(unittest.TestCase):
             with session:
                 elements = labels(session)
         self.assertEqual([element["label"] for element in elements], ["open item 2", "100% all of 5%"])
+
+    def test_modifiers_reach_texts_of_several_parts(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-text-contents-") as scratch:
+            source = parts_app(scratch, MODIFIERS)
+            session = Session(self, scratch, source)
+            session.command("build", source)
+            image = Path(scratch) / "modifiers.png"
+            with session:
+                frames = [element["frame"] for element in labels(session)]
+                session.command("screenshot", "-o", str(image))
+            pixel = png_pixels(image.read_bytes())
+        self.assertEqual(len(frames), 11)
+        line = frames[1][3]
+        self.assertAlmostEqual(frames[0][3], line, delta=0.7)
+        self.assertAlmostEqual(frames[2][2], frames[3][2], delta=0.7)
+        # Ten points after each of two characters, whether the part is added or interpolated.
+        self.assertAlmostEqual(frames[5][2] - frames[4][2], 20, delta=0.7)
+        self.assertAlmostEqual(frames[6][2] - frames[7][2], 20, delta=0.7)
+        self.assertAlmostEqual(frames[8][3], line, delta=0.7)
+
+        def colored(frame, channel):
+            left, top, width, height = (int(value * 3) for value in frame)
+            return {x for y in range(top, top + height) for x in range(left, left + width)
+                    if pixel(x, y)[channel] > 200 and max(pixel(x, y)[:channel] + pixel(x, y)[channel + 1:]) < 80}
+
+        # The underline stops with its part, two thirds along; the line through starts after "x ".
+        under, through = colored(frames[9], 0), colored(frames[10], 1)
+        self.assertTrue(under and through)
+        self.assertLess(max(under), (frames[9][0] + frames[9][2] * 0.8) * 3)
+        self.assertGreater(min(through), (frames[10][0] + frames[10][2] * 0.15) * 3)
 
     def test_a_gradient_on_part_of_a_text_traps(self):
         with tempfile.TemporaryDirectory(prefix="nashi-text-contents-") as scratch:

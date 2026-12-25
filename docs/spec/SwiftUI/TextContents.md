@@ -80,6 +80,8 @@ Read 2026-12-24, one page at a time, in their JSON form under `https://developer
 - The attribute keys do not conform to the coding protocols the pages list (gaps file).
 - The types not transcribed whole, and the types nested in `Text`, are under areas that are not targets: `SwiftUI/TextType`, `SwiftUI/StringInterpolation`, `SwiftUI/AttributeScope`.
 - `underline`, `strikethrough` and `kerning` as modifiers of `Text` belong to `SwiftUI/TextModifiers`; a sum or an interpolation here has to keep what they set on a part.
+  The target does: a part's own setting wins over the views', and an attribute's line or spacing over both. Parts that come out alike are laid out as one plain
+  text, with every text modifier; parts that differ take case, line limit and line spacing (not probed).
 
 ## How to observe
 

@@ -32,6 +32,18 @@ extension Text {
     public struct LineStyle: Hashable, Sendable {
         public struct Pattern: Sendable {
             fileprivate let bits: Int
+            /// The lengths of the strokes and gaps in line thicknesses, empty for an unbroken line
+            /// (SwiftUI/TextModifiers/underline_drawn_place, SwiftUI/TextContents/attributed_line_patterns).
+            internal var dashes: [CGFloat] {
+                switch bits {
+                case 0: return []
+                case NSUnderlineStyle.patternDot.rawValue: return [3, 3]
+                case NSUnderlineStyle.patternDash.rawValue: return [10, 5]
+                case NSUnderlineStyle.patternDashDot.rawValue: return [10, 3, 3, 3]
+                case NSUnderlineStyle.patternDashDotDot.rawValue: return [10, 3, 3, 3, 3, 3]
+                default: nashiUnimplemented("Text.LineStyle.Pattern")
+                }
+            }
             public static var solid: Pattern { Pattern(bits: 0) }
             public static var dot: Pattern { Pattern(bits: NSUnderlineStyle.patternDot.rawValue) }
             public static var dash: Pattern { Pattern(bits: NSUnderlineStyle.patternDash.rawValue) }
@@ -57,6 +69,13 @@ extension Text {
         }
 
         public static var single: LineStyle { LineStyle() }
+
+        /// The line this style draws; a pattern without a line style draws none.
+        fileprivate var decoration: TextLineDecoration? {
+            // The bits of the line styles, and those of the patterns.
+            guard bits & 0xF != 0 else { return nil }
+            return TextLineDecoration(isActive: true, pattern: Pattern(bits: bits & 0x700), color: color)
+        }
     }
 
     public init<F>(_ input: F.FormatInput, format: F) where F: FormatStyle, F.FormatInput: Equatable, F.FormatOutput == String {
@@ -240,6 +259,8 @@ private struct TextPart {
     var styling = TextStyling()
     var weight: Font.Weight? = nil
     var paint: ForegroundPaint? = nil
+    // What `Text.kerning`, `underline` and `strikethrough` set on those texts.
+    var own = OwnTextModifiers()
 
     /// The part inside a text with these modifiers: what the part has already set wins.
     mutating func take(_ text: Text) {
@@ -249,6 +270,13 @@ private struct TextPart {
         styling.italic = styling.italic ?? text.styling.italic
         styling.monospacedDigit = styling.monospacedDigit || text.styling.monospacedDigit
         paint = paint.map { $0.over(text.foreground) } ?? text.foreground
+        take(text.own)
+    }
+
+    private mutating func take(_ outer: OwnTextModifiers) {
+        own.kerning = own.kerning ?? outer.kerning
+        own.underline = own.underline ?? outer.underline
+        own.strikethrough = own.strikethrough ?? outer.strikethrough
     }
 
     /// The part where a Markdown or interpolating part around it adds its styles.
@@ -264,6 +292,7 @@ private struct TextPart {
         code = code || outer.code
         link = link || outer.link
         styling = styling.over(outer.styling)
+        take(outer.own)
     }
 }
 
@@ -589,8 +618,10 @@ private struct StyledRun {
     var paint: ForegroundPaint? = nil
     var link = false
     var background: UIColor? = nil
-    var underline: Decoration? = nil
-    var strikethrough: Decoration? = nil
+    var underline: TextLineDecoration? = nil
+    var strikethrough: TextLineDecoration? = nil
+    // Whether an attribute sets a line or a spacing of this run.
+    var attributed = false
     // What each character adds to the line's length.
     var spacing: CGFloat = 0
     var baselineOffset: CGFloat = 0
@@ -605,17 +636,7 @@ private struct StyledRun {
             && ascender == other.ascender
     }
 
-    var plain: Bool {
-        background == nil && underline == nil && strikethrough == nil && spacing == 0 && baselineOffset == 0
-    }
-
     var scale: CGFloat { font.pointSize / CGFloat(face.units) }
-}
-
-private func decoration(_ style: Text.LineStyle?, color: UIColor, environment: EnvironmentValues) -> Decoration? {
-    // A pattern without a line style underlines nothing.
-    guard let style, style.bits & 0xF != 0 else { return nil }
-    return Decoration(color: style.color.map { environment.resolved($0.uiColor) } ?? color, bits: style.bits)
 }
 
 extension TextPart {
@@ -647,10 +668,17 @@ extension TextPart {
         run.paint = paint
         run.link = link
         run.background = background.map { environment.resolved($0.uiColor) }
-        run.underline = decoration(underline, color: shown, environment: environment)
-        run.strikethrough = decoration(strikethrough, color: shown, environment: environment)
+        // An attribute's line wins over the modifiers', whose innermost wins over the views'.
+        func line(_ attribute: Text.LineStyle?, _ modifier: TextLineDecoration?) -> TextLineDecoration? {
+            if let line = attribute?.decoration { return line }
+            return modifier?.isActive == true ? modifier : nil
+        }
+        run.underline = line(underline, own.underline ?? environment.textUnderline)
+        run.strikethrough = line(strikethrough, own.strikethrough ?? environment.textStrikethrough)
+        run.attributed = underline != nil || strikethrough != nil || kern != nil || tracking != nil
         // Tracking replaces kerning where both are set (attributed_kern_and_tracking).
-        run.spacing = tracking ?? kern ?? 0
+        let kerning = own.kerning ?? environment.textKerning
+        run.spacing = tracking ?? kern ?? (kerning.isFinite ? kerning : 0)
         run.baselineOffset = baselineOffset ?? 0
         if menlo {
             let size = run.font.pointSize
@@ -720,7 +748,8 @@ private struct StyledLayout {
 }
 
 @MainActor private func styledLayout(_ runs: [StyledRun], empty: StyledRun, proposal: CGSize,
-                                     alignment: TextAlignment, direction: LayoutDirection) -> StyledLayout {
+                                     alignment: TextAlignment, direction: LayoutDirection,
+                                     modifiers: TextLayoutModifiers) -> StyledLayout {
     let scale = UIScreen.main.scale
     func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
     let text = runs.map(\.string).joined()
@@ -753,12 +782,16 @@ private struct StyledLayout {
     for line in lines {
         let (ascent, height, step) = metrics(line.shown, line.style)
         if !placed.isEmpty, proposal.height.isFinite, top + height > proposal.height + 0.001 { break }
+        if placed.count == modifiers.limited(lines.count) { break }
         placed.append((top, ascent, height))
-        top += step
+        top += step + modifiers.spacing
     }
+    if let floor = modifiers.lineFloor, floor > 1 { nashiUnimplemented("View.lineLimit(_:reservesSpace:) on a text of several styles") }
     var shown = lines.prefix(placed.count).map(\.shown)
     let truncated = placed.count < lines.count
     if truncated {
+        if modifiers.scaleFactor < 1 { nashiUnimplemented("View.minimumScaleFactor(_:) on a text of several styles") }
+        if modifiers.truncation != .tail { nashiUnimplemented("View.truncationMode(_:) on a text of several styles") }
         let rest = lines[placed.count - 1].rest
         let length = rest.reduce(0) { $0 + $1.string.count }
         func cut(_ count: Int) -> [StyledRun] {
@@ -793,7 +826,7 @@ private struct StyledLayout {
                                                      width: aligned[index].width, height: rounded(placed[index].height)),
                    ascent: placed[index].ascent, area: (placed[index].top, placed[index].height))
     }
-    let width = Text.boundedWidth(result.map(\.frame), widths: widths.map(\.visible), limit: limit, cut: truncated)
+    let width = Text.boundedWidth(result.map(\.frame), limit: limit)
     let height = placed.last.map { $0.top + $0.height } ?? 0
     return StyledLayout(size: CGSize(width: limit == 0 ? 0 : rounded(width), height: rounded(height)), lines: result)
 }
@@ -817,7 +850,8 @@ private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
     return runs
 }
 
-@MainActor private func styledImage(_ layout: StyledLayout, rect: CGRect, visible: CGRect) -> UIImage? {
+@MainActor private func styledImage(_ layout: StyledLayout, rect: CGRect, visible: CGRect,
+                                    environment: EnvironmentValues) -> UIImage? {
     guard !visible.isEmpty else { return nil }
     let scale = UIScreen.main.scale
     guard let width = Int(exactly: (visible.width * scale).rounded(.up)),
@@ -854,24 +888,24 @@ private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
                 nashiUnimplemented("Text.LineStyle for a font without underline metrics")
             }
             let thickness = units * run.scale
-            func rule(_ decoration: Decoration?, top y: CGFloat) {
+            func rule(_ decoration: TextLineDecoration?, top y: CGFloat) {
                 guard let decoration else { return }
-                context.setFillColor(decoration.color.cgColor)
+                context.setFillColor((decoration.color.map { environment.resolved($0.uiColor) } ?? run.color).cgColor)
                 let bottom = y - thickness
                 func fill(_ from: CGFloat, _ to: CGFloat) {
                     let low = max(from, span.from), high = min(to, span.from + length)
                     if low < high { context.fill(CGRect(x: start + low, y: bottom, width: high - low, height: thickness)) }
                 }
-                let pattern = decoration.pattern
+                let dashes = decoration.pattern.dashes
                 let unit = (thickness * scale).rounded() / scale
-                guard !pattern.isEmpty, unit > 0 else {
+                guard !dashes.isEmpty, unit > 0 else {
                     fill(span.from, span.from + length)
                     return
                 }
                 // A pattern starts where its line does, and goes on across runs.
-                var x = (span.from / (pattern.reduce(0, +) * unit)).rounded(.down) * pattern.reduce(0, +) * unit
+                var x = (span.from / (dashes.reduce(0, +) * unit)).rounded(.down) * dashes.reduce(0, +) * unit
                 while x < span.from + length {
-                    for (index, units) in pattern.enumerated() {
+                    for (index, units) in dashes.enumerated() {
                         if index.isMultiple(of: 2) { fill(x, x + units * unit) }
                         x += units * unit
                     }
@@ -934,36 +968,48 @@ extension ViewEngine {
             clock.arm(after: interval)
         }
         let inList = isBuildingList
-        let runs = parts.map { $0.styled(in: environment, inList: inList) }.filter { !$0.string.isEmpty }
+        var runs = parts.map { $0.styled(in: environment, inList: inList) }.filter { !$0.string.isEmpty }
         var empty = TextPart(string: "")
         empty.take(text)
         let fallback = empty.styled(in: environment, inList: inList)
         let content = runs.map(\.string).joined()
         let alignment = environment.multilineTextAlignment, direction = environment.layoutDirection
         let first = runs.first ?? fallback
-        // Parts that look the same are one string.
-        let uniform = runs.allSatisfy { $0.plain && $0.shapes(as: first) && $0.color == first.color }
+        // Parts that look the same are one string, laid out as a plain text with all its modifiers.
+        let uniform = runs.allSatisfy {
+            !$0.attributed && $0.background == nil && $0.baselineOffset == 0 && $0.shapes(as: first) && $0.color == first.color
+                && $0.underline == first.underline && $0.strikethrough == first.strikethrough
+        } && first.ascender == first.font.ascender
+        var modifiers = TextLayoutModifiers(text, in: environment)
+        if uniform {
+            (modifiers.kerning, modifiers.underline, modifiers.strikethrough) = (first.spacing, first.underline, first.strikethrough)
+        } else {
+            for index in runs.indices { runs[index].string = modifiers.cased(runs[index].string) }
+        }
+        let styled = { (size: CGSize) in
+            styledLayout(runs, empty: fallback, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
+        }
         let sizing: (CGSize) -> CGSize = uniform
-            ? { Text.measure(content, font: first.font, face: first.face, proposal: $0, alignment: alignment, direction: direction) }
-            : { styledLayout(runs, empty: fallback, proposal: $0, alignment: alignment, direction: direction).size }
+            ? { Text.measure(content, font: first.font, face: first.face, proposal: $0, alignment: alignment, direction: direction, modifiers: modifiers) }
+            : { styled($0).size }
         var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: sizing,
                                 rowIdentity: inList ? ObjectIdentifier(node) : nil,
-                                textSpacing: TextSpacing(font: first.font, scale: UIScreen.main.scale), draw: { rect, _ in
+                                textSpacing: TextSpacing(font: first.font, scale: UIScreen.main.scale), draw: { rect, proposal in
             guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
             if !content.isEmpty { self.recordRowTextFrame?(rect) }
             self.accessibility.text(content, enabled: environment.isEnabled, changing: interval != nil, in: rect)
             // Opening a link needs `openURL`, which is not declared. A button takes the taps of its label.
             if environment.isEnabled && !environment.isButtonLabel && runs.contains(where: \.link) {
-                for area in linkAreas(styledLayout(runs, empty: fallback, proposal: rect.size, alignment: alignment, direction: direction)) {
+                for area in linkAreas(styled(rect.size)) {
                     self.tapRegions.append(.init(node: ObjectIdentifier(node), rect: area.offsetBy(dx: rect.minX, dy: rect.minY), count: 1,
                                                  action: .gesture({ nashiUnimplemented("OpenURLAction.callAsFunction(_:)") }), masks: []))
                 }
             }
             let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
             let image = uniform
-                ? Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible, color: first.color, environment: environment)
-                : styledImage(styledLayout(runs, empty: fallback, proposal: rect.size, alignment: alignment, direction: direction),
-                              rect: rect, visible: visible)
+                ? Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible, color: first.color,
+                             environment: environment, proposal: proposal, modifiers: modifiers)
+                : styledImage(styled(rect.size), rect: rect, visible: visible, environment: environment)
             guard let image else { return [:] }
             // A gradient is painted over the whole text: over no part that has another paint or color.
             let whole = environment.foregroundGradient(own: text.foreground)
@@ -982,9 +1028,9 @@ extension ViewEngine {
         })
         layout.baselines = { size in
             guard !uniform else {
-                return Text.baselines(content, font: first.font, face: first.face, proposal: size, alignment: alignment, direction: direction)
+                return Text.baselines(content, font: first.font, face: first.face, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
             }
-            let lines = styledLayout(runs, empty: fallback, proposal: size, alignment: alignment, direction: direction).lines
+            let lines = styled(size).lines
             let scale = UIScreen.main.scale
             guard let top = lines.first, let bottom = lines.last else { return nil }
             return TextBaselines(first: (top.ascent * scale).rounded() / scale,
