@@ -59,9 +59,23 @@
         [93.333333, 157.0, 249.666667, 16.0],
         [92.0, 176.0, 72.666667, 16.0]
       ]
+    },
+    {
+      "key": "longTitleCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "longTitle",
+      "kind": "geometry",
+      "value": {
+        "longTitle": [32.0, 112.0, 334.666667, 57.0],
+        "shortValue": [32.0, 173.0, 18.0, 19.0],
+        "titleRow": [32.0, 112.0, 334.666667, 80.0]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fc80eede599e2765b67bb2b26fa8c9a5a2dc2f938c882c5b7b9aec6d6f674ab0"
+  "source_sha256": "963fa69a50e3296cd3a38a6421e0c6cfe5f81139deda7e34315a3252b597e90a"
 }
