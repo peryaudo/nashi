@@ -13,20 +13,24 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 
 | Module | Probes | Passing | Rate |
 |---|---|---|---|
+| AVFAudio | 139 | 135 | 97.1% |
 | Combine | 7341 | 7338 | 100.0% |
 | CoreFoundation | 40 | 40 | 100.0% |
 | CoreGraphics | 5130 | 4952 | 96.5% |
-| CoreText | 656 | 652 | 99.4% |
+| CoreText | 756 | 751 | 99.3% |
+| CryptoKit | 50 | 50 | 100.0% |
 | DeviceCheck | 20 | 20 | 100.0% |
 | Dispatch | 10 | 10 | 100.0% |
 | Foundation | 30211 | 30024 | 99.4% |
 | ImageIO | 1140 | 1122 | 98.4% |
+| NashiHost | 25 | 25 | 100.0% |
 | Network | 20 | 18 | 90.0% |
 | QuartzCore | 922 | 906 | 98.3% |
-| SwiftData | 381 | 368 | 96.6% |
-| SwiftUI | 1870 | 1672 | 89.4% |
-| UIKit | 6345 | 5880 | 92.7% |
-| UserNotifications | 152 | 152 | 100.0% |
+| Security | 40 | 40 | 100.0% |
+| SwiftData | 411 | 398 | 96.8% |
+| SwiftUI | 3406 | 3112 | 91.4% |
+| UIKit | 6844 | 6378 | 93.2% |
+| UserNotifications | 229 | 229 | 100.0% |
 <!-- status:end -->
 
 Known limitations: [docs/known-gaps.md](docs/known-gaps.md).

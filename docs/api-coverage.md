@@ -10,20 +10,38 @@ Unattributed member references excluded: 716367.
 
 | Module | Attributed references | Top 95% references | Implemented references | Reference share | Implemented rows | Row share |
 |---|---:|---:|---:|---:|---:|---:|
+| AVFAudio | 286 | 272 | 234 | 86.0% | 18/25 | 72.0% |
 | Combine | 3070 | 2921 | 2872 | 98.3% | 26/28 | 92.8% |
 | CoreFoundation | 22 | 21 | 21 | 100.0% | 7/7 | 100.0% |
 | CoreGraphics | 15200 | 14476 | 14476 | 100.0% | 15/15 | 100.0% |
 | CoreText | 53 | 51 | 51 | 100.0% | 6/6 | 100.0% |
+| CryptoKit | 90 | 86 | 86 | 100.0% | 10/10 | 100.0% |
 | DeviceCheck | 19 | 19 | 19 | 100.0% | 4/4 | 100.0% |
 | Dispatch | 0 | 0 | 0 | N/A | 0/0 | N/A |
 | Foundation | 76348 | 72558 | 72558 | 100.0% | 191/191 | 100.0% |
 | ImageIO | 171 | 163 | 163 | 100.0% | 20/20 | 100.0% |
+| NashiHost | 0 | 0 | 0 | N/A | 0/0 | N/A |
 | Network | 23 | 22 | 22 | 100.0% | 3/3 | 100.0% |
 | QuartzCore | 424 | 403 | 403 | 100.0% | 24/24 | 100.0% |
+| Security | 165 | 165 | 165 | 100.0% | 9/9 | 100.0% |
 | SwiftData | 447 | 425 | 389 | 91.5% | 15/21 | 71.4% |
-| SwiftUI | 73544 | 69891 | 17672 | 25.2% | 25/98 | 25.5% |
-| UIKit | 32174 | 30569 | 22180 | 72.5% | 117/191 | 61.2% |
-| UserNotifications | 404 | 384 | 247 | 64.3% | 6/13 | 46.1% |
+| SwiftUI | 77793 | 73913 | 24624 | 33.3% | 44/126 | 34.9% |
+| UIKit | 32297 | 30685 | 22439 | 73.1% | 122/194 | 62.8% |
+| UserNotifications | 600 | 573 | 531 | 92.6% | 21/26 | 80.7% |
+
+## AVFAudio
+
+Unimplemented rows in the top 95% (7).
+
+| Reference | Kind | Count | Cause |
+|---|---|---:|---|
+| AVAudioFormat | types | 22 | AVFAudio/AVAudioFormat: area is not listed in conformance/TARGET_AREAS.txt |
+| AVAudioFormat.init(standardFormatWithSampleRate:channels:) | members | 6 | No area: no api-docs entry |
+| AVAudioSession.InterruptionType | types | 4 | AVFAudio/AVAudioSession: api-docs names no compile probe |
+| AVAudioSession.InterruptionOptions | types | 3 | AVFAudio/AVAudioSession: api-docs names no compile probe |
+| AVAudioFormat.init(streamDescription:) | members | 1 | No area: no api-docs entry |
+| AVAudioSession.InterruptionOptions.init(rawValue:) | members | 1 | AVFAudio/AVAudioSession: api-docs names no compile probe |
+| AVAudioSession.InterruptionOptions.shouldResume | members | 1 | AVFAudio/AVAudioSession: api-docs names no compile probe |
 
 ## Combine
 
@@ -47,6 +65,12 @@ Unimplemented rows in the top 95% (0).
 None.
 
 ## CoreText
+
+Unimplemented rows in the top 95% (0).
+
+None.
+
+## CryptoKit
 
 Unimplemented rows in the top 95% (0).
 
@@ -76,6 +100,12 @@ Unimplemented rows in the top 95% (0).
 
 None.
 
+## NashiHost
+
+Unimplemented rows in the top 95% (0).
+
+None.
+
 ## Network
 
 Unimplemented rows in the top 95% (0).
@@ -83,6 +113,12 @@ Unimplemented rows in the top 95% (0).
 None.
 
 ## QuartzCore
+
+Unimplemented rows in the top 95% (0).
+
+None.
+
+## Security
 
 Unimplemented rows in the top 95% (0).
 
@@ -103,28 +139,27 @@ Unimplemented rows in the top 95% (6).
 
 ## SwiftUI
 
-Unimplemented rows in the top 95% (73).
+Unimplemented rows in the top 95% (82).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
 | View | types | 9521 | SwiftUI/View: area is not listed in conformance/TARGET_AREAS.txt |
 | Text | types | 5591 | SwiftUI/TextType: area is not listed in conformance/TARGET_AREAS.txt |
 | Text.init(_:) | members | 4523 | SwiftUI/TextType: area is not listed in conformance/TARGET_AREAS.txt |
-| Color | types | 3982 | SwiftUI/Color: area is not listed in conformance/TARGET_AREAS.txt |
 | Button | types | 2371 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
 | Image | types | 2104 | SwiftUI/Image: area is not listed in conformance/TARGET_AREAS.txt |
 | Environment | types | 2021 | SwiftUI/Environment: area is not listed in conformance/TARGET_AREAS.txt |
 | ViewBuilder | types | 1549 | SwiftUI/ViewBuilder: area is not listed in conformance/TARGET_AREAS.txt |
 | Binding | types | 1268 | SwiftUI/Binding: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init() | members | 1007 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
-| Image.init(systemName:) | members | 999 | No area: no api-docs entry |
+| Image.init(systemName:) | members | 999 | SwiftUI/Image: area is not listed in conformance/TARGET_AREAS.txt |
 | ForEach | types | 994 | SwiftUI/ForEach: area is not listed in conformance/TARGET_AREAS.txt |
-| Color.init(_:) | members | 619 | SwiftUI/Color: area is not listed in conformance/TARGET_AREAS.txt |
+| Label | types | 673 | SwiftUI/Label: area is not listed in conformance/TARGET_AREAS.txt |
 | ForEach.init(_:id:) | members | 610 | SwiftUI/ForEach: area is not listed in conformance/TARGET_AREAS.txt |
 | RoundedRectangle | types | 608 | SwiftUI/RoundedRectangle: area is not listed in conformance/TARGET_AREAS.txt |
 | Section | types | 523 | SwiftUI/Section: area is not listed in conformance/TARGET_AREAS.txt |
 | Text.init(_:comment:) | members | 520 | SwiftUI/TextType: area is not listed in conformance/TARGET_AREAS.txt |
-| Image.init(_:) | members | 512 | No area: no api-docs entry |
+| Image.init(_:) | members | 512 | SwiftUI/Image: area is not listed in conformance/TARGET_AREAS.txt |
 | RoundedRectangle.init(cornerRadius:) | members | 493 | SwiftUI/RoundedRectangle: area is not listed in conformance/TARGET_AREAS.txt |
 | PreviewProvider | types | 472 | SwiftUI/Previews: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(_:) | members | 458 | No area: no api-docs entry |
@@ -144,19 +179,21 @@ Unimplemented rows in the top 95% (73).
 | EmptyView.init() | members | 310 | SwiftUI/EmptyView: area is not listed in conformance/TARGET_AREAS.txt |
 | NavigationLink | types | 308 | SwiftUI/NavigationLink: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(action:) | members | 307 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
+| Circle | types | 299 | SwiftUI/Circle: area is not listed in conformance/TARGET_AREAS.txt |
+| Circle.init() | members | 299 | SwiftUI/Circle: area is not listed in conformance/TARGET_AREAS.txt |
 | GeometryReader | types | 297 | SwiftUI/GeometryReader: area is not listed in conformance/TARGET_AREAS.txt |
 | GeometryReader.init() | members | 292 | SwiftUI/GeometryReader: area is not listed in conformance/TARGET_AREAS.txt |
 | Section.init() | members | 278 | SwiftUI/Section: area is not listed in conformance/TARGET_AREAS.txt |
 | Transaction | types | 259 | SwiftUI/Animation: area is not listed in conformance/TARGET_AREAS.txt |
-| Color.clear | members | 246 | SwiftUI/Color: area is not listed in conformance/TARGET_AREAS.txt |
 | UIHostingController | types | 230 | SwiftUI/UIHostingController: area is not listed in conformance/TARGET_AREAS.txt |
 | ViewModifier | types | 220 | SwiftUI/ViewModifier: area is not listed in conformance/TARGET_AREAS.txt |
 | EdgeInsets | types | 214 | SwiftUI/EdgeInsets: area is not listed in conformance/TARGET_AREAS.txt |
 | EnvironmentValues | types | 211 | SwiftUI/EnvironmentValues: area is not listed in conformance/TARGET_AREAS.txt |
 | Binding.init(get:set:) | members | 210 | SwiftUI/Binding: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(action:label:) | members | 179 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
+| Capsule | types | 171 | SwiftUI/Capsule: area is not listed in conformance/TARGET_AREAS.txt |
+| Capsule.init() | members | 168 | SwiftUI/Capsule: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.PrimaryText | types | 167 | No area: no api-docs entry |
-| Color.init(uiColor:) | members | 167 | No area: no api-docs entry |
 | Image.init(uiImage:) | members | 165 | SwiftUI/Image: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(_:role:) | members | 164 | No area: no api-docs entry |
 | List | types | 163 | SwiftUI/ListType: area is not listed in conformance/TARGET_AREAS.txt |
@@ -164,26 +201,34 @@ Unimplemented rows in the top 95% (73).
 | Toggle.init(_:isOn:) | members | 148 | No area: no api-docs entry |
 | EdgeInsets.init(top:leading:bottom:trailing:) | members | 145 | SwiftUI/EdgeInsets: area is not listed in conformance/TARGET_AREAS.txt |
 | UIHostingController.init(rootView:) | members | 144 | SwiftUI/UIHostingController: area is not listed in conformance/TARGET_AREAS.txt |
+| Gradient | types | 141 | SwiftUI/Gradient: an unimplemented trap names Gradient<br>SwiftUI/Gradient: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.SubtitleText | types | 137 | No area: no api-docs entry |
 | List.init() | members | 134 | SwiftUI/ListType: area is not listed in conformance/TARGET_AREAS.txt |
-| Color.black | members | 132 | No area: no api-docs entry |
-| Color.init(hex:) | members | 131 | No area: no api-docs entry |
 | Image.init(icon:) | members | 130 | No area: no api-docs entry |
 | Section.init(_:) | members | 115 | SwiftUI/Section: area is not listed in conformance/TARGET_AREAS.txt |
 | Toggle.init(isOn:) | members | 109 | SwiftUI/Toggle: area is not listed in conformance/TARGET_AREAS.txt |
-| Color.white | members | 104 | No area: no api-docs entry |
 | Picker.init(_:selection:) | members | 102 | SwiftUI/Picker: area is not listed in conformance/TARGET_AREAS.txt |
 | NavigationLink.init(value:) | members | 101 | SwiftUI/NavigationLink: area is not listed in conformance/TARGET_AREAS.txt |
 | RoundedRectangle.init(cornerRadius:style:) | members | 101 | SwiftUI/RoundedRectangle: area is not listed in conformance/TARGET_AREAS.txt |
-| Color.init(red:green:blue:) | members | 94 | No area: no api-docs entry |
+| Gradient.Stop | types | 100 | SwiftUI/Gradients: an unimplemented trap names Gradient.Stop |
+| UnitPoint | types | 97 | SwiftUI/UnitPoint: an unimplemented trap names UnitPoint<br>SwiftUI/UnitPoint: area is not listed in conformance/TARGET_AREAS.txt |
 | Animation | types | 84 | SwiftUI/Animation: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(_:icon:) | members | 84 | No area: no api-docs entry |
+| Angle | types | 76 | SwiftUI/Angle: area is not listed in conformance/TARGET_AREAS.txt |
 | ToolbarContent | types | 75 | SwiftUI/ToolbarContent: area is not listed in conformance/TARGET_AREAS.txt |
+| Label.init(_:icon:) | members | 72 | No area: no api-docs entry |
+| Label.init() | members | 68 | SwiftUI/Label: an unimplemented trap names Label.init(_:image:)<br>SwiftUI/Label: an unimplemented trap names Label.init(title:icon:)<br>SwiftUI/Label: api-docs names no compile probe<br>SwiftUI/Label: area is not listed in conformance/TARGET_AREAS.txt |
 | Toggle.init(_:icon:isOn:) | members | 68 | No area: no api-docs entry |
+| UnitPoint.init(x:y:) | members | 68 | SwiftUI/UnitPoint: area is not listed in conformance/TARGET_AREAS.txt |
+| Path | types | 66 | SwiftUI/Path: area is not listed in conformance/TARGET_AREAS.txt |
+| Font.init(_:) | members | 65 | No area: no api-docs entry |
+| NavigationLink.init(destination:) | members | 63 | SwiftUI/NavigationLink: area is not listed in conformance/TARGET_AREAS.txt |
+| Transaction.date | members | 61 | No area: no api-docs entry |
+| GeometryProxy | types | 58 | SwiftUI/GeometryProxy: area is not listed in conformance/TARGET_AREAS.txt |
 
 ## UIKit
 
-Unimplemented rows in the top 95% (74).
+Unimplemented rows in the top 95% (72).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
@@ -196,7 +241,6 @@ Unimplemented rows in the top 95% (74).
 | UILabel.init() | members | 178 | UIKit/UILabel: an unimplemented trap names UILabel.init(coder:)<br>UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
 | UIWindowScene | types | 178 | UIKit/UIWindowScene: area is not listed in conformance/TARGET_AREAS.txt |
 | UILabel.init(frame:) | members | 174 | UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
-| UIImage.init(systemName:) | members | 169 | UIKit/UIImage: an unimplemented trap names UIImage.init(systemName:) |
 | UIResponder | types | 166 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIWindow | types | 144 | UIKit/UIWindow: area is not listed in conformance/TARGET_AREAS.txt |
 | UIGestureRecognizer | types | 141 | UIKit/UIGestureRecognizer: area is not listed in conformance/TARGET_AREAS.txt |
@@ -213,13 +257,14 @@ Unimplemented rows in the top 95% (74).
 | UITouch | types | 63 | UIKit/UITouch: area is not listed in conformance/TARGET_AREAS.txt |
 | UIUserInterfaceStyle | types | 62 | UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_type_UIUserInterfaceStyle is not listed in conformance/PASSING.txt |
 | UIGestureRecognizerDelegate | types | 61 | UIKit/UIGestureRecognizerDelegate: area is not listed in conformance/TARGET_AREAS.txt |
+| UIInterfaceOrientationMask | types | 55 | UIKit/Orientation: area is not listed in conformance/TARGET_AREAS.txt |
 | UILayoutPriority | types | 55 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_UILayoutPriority is not listed in conformance/PASSING.txt |
+| UIViewControllerTransitionCoordinator | types | 46 | UIKit/Orientation: area is not listed in conformance/TARGET_AREAS.txt |
 | UINavigationBarAppearance | types | 45 | UIKit/UINavigationBarAppearance: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextFieldDelegate | types | 44 | UIKit/UITextFieldDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:options:) | members | 44 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UISearchBar | types | 42 | UIKit/UISearchBar: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UISearchBar: its compile probe UIKit/UISearchBar/compile_UISearchBar is not listed in conformance/PASSING.txt |
 | UIControl.Event.valueChanged | members | 40 | No area: no api-docs entry |
-| UIImage.init(systemName:withConfiguration:) | members | 39 | UIKit/UIImage: an unimplemented trap names UIImage.init(systemName:withConfiguration:) |
 | UINavigationBarAppearance.init() | members | 38 | UIKit/UINavigationBarAppearance: an unimplemented trap names UINavigationBarAppearance.init()<br>UIKit/UINavigationBarAppearance: area is not listed in conformance/TARGET_AREAS.txt |
 | UINavigationController.init() | members | 37 | UIKit/UINavigationController: an unimplemented trap names UINavigationController.init(coder:)<br>UIKit/UINavigationController: an unimplemented trap names UINavigationController.init(navigationBarClass:toolbarClass:) |
 | UIView.animate(withDuration:animations:) | members | 37 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:) |
@@ -246,32 +291,28 @@ Unimplemented rows in the top 95% (74).
 | UITextField.lens | members | 20 | No area: no api-docs entry |
 | UIWindowSceneDelegate | types | 20 | UIKit/UIWindowSceneDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | NSLayoutConstraint.init(item:attribute:relatedBy:toItem:attribute:multiplier:constant:) | members | 19 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
-| UIImage.SymbolConfiguration.init(weight:) | members | 18 | No area: no api-docs entry |
 | UITextAutocapitalizationType | types | 18 | UIKit/UITextAutocapitalizationType: area is not listed in conformance/TARGET_AREAS.txt |
 | UIBackgroundFetchResult | types | 17 | UIKit/UIBackgroundFetchResult: area is not listed in conformance/TARGET_AREAS.txt |
-| UIImage.SymbolConfiguration.init(pointSize:weight:) | members | 17 | No area: no api-docs entry |
 | UILayoutPriority.init(_:) | members | 17 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_UILayoutPriority is not listed in conformance/PASSING.txt |
 | UIOpenURLContext | types | 17 | UIKit/UIOpenURLContext: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextView.init() | members | 17 | UIKit/UITextView: an unimplemented trap names UITextView.init(coder:)<br>UIKit/UITextView: an unimplemented trap names UITextView.init(frame:)<br>UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
 | NSLayoutConstraint.Axis.vertical | members | 16 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums is not listed in conformance/PASSING.txt |
 | UIControl.Event.editingChanged | members | 16 | No area: no api-docs entry |
-| UIImage.SymbolConfiguration.init(paletteColors:) | members | 16 | No area: no api-docs entry |
 | UIImage.init(named:in:with:) | members | 16 | UIKit/UIImage: an unimplemented trap names UIImage.init(named:in:with:) |
 | UINavigationControllerDelegate | types | 16 | UIKit/UINavigationControllerDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIResponder.keyboardWillShowNotification | members | 16 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) | members | 16 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIWindow.init(windowScene:) | members | 16 | UIKit/UIWindow: area is not listed in conformance/TARGET_AREAS.txt |
+| UIKeyboardType | types | 15 | UIKit/UIKeyboardType: area is not listed in conformance/TARGET_AREAS.txt |
 
 ## UserNotifications
 
-Unimplemented rows in the top 95% (7).
+Unimplemented rows in the top 95% (5).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
-| UNNotification | types | 26 | UserNotifications/Notification: area is not listed in conformance/TARGET_AREAS.txt |
-| UNNotificationRequest | types | 26 | UserNotifications/Notification: area is not listed in conformance/TARGET_AREAS.txt |
-| UNNotificationContent | types | 24 | UserNotifications/Notification: area is not listed in conformance/TARGET_AREAS.txt |
-| UNNotificationResponse | types | 23 | UserNotifications/Notification: area is not listed in conformance/TARGET_AREAS.txt |
-| UNNotificationPresentationOptions | types | 14 | UserNotifications/Notification: area is not listed in conformance/TARGET_AREAS.txt |
 | UNNotificationCategory | types | 12 | UserNotifications/Category: area is not listed in conformance/TARGET_AREAS.txt |
-| UNNotificationRequest.init(identifier:content:trigger:) | members | 12 | No area: no api-docs entry |
+| UNNotificationAttachment | types | 9 | UserNotifications/Attachment: api-docs names no compile probe<br>UserNotifications/Attachment: area is not listed in conformance/TARGET_AREAS.txt |
+| UNNotificationAttachment.init(identifier:url:options:) | members | 8 | No area: no api-docs entry |
+| UNNotificationCategory.init(identifier:actions:intentIdentifiers:options:) | members | 8 | No area: no api-docs entry |
+| UNNotificationInterruptionLevel | types | 5 | UserNotifications/InterruptionLevel: api-docs names no compile probe<br>UserNotifications/InterruptionLevel: area is not listed in conformance/TARGET_AREAS.txt |
