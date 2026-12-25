@@ -103,7 +103,7 @@ ARCHITECTURE_FLAGS = {"aarch64": [], "x86_64": ["-mcx16"]}
 
 def flags(triple, include, debug):
     common = ["--no-default-config", "-target", triple, "-fPIC", "-fvisibility=hidden", "-g", "-O0" if debug else "-O2",
-              "-D_GNU_SOURCE", "-I", include, "-I", HERE, "-I", RUNTIME, "-Wno-everything"]
+              "-ffile-prefix-map=%s=." % os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "-D_GNU_SOURCE", "-I", include, "-I", HERE, "-I", RUNTIME, "-Wno-everything"]
     common += ARCHITECTURE_FLAGS[triple.split("-")[0]]
     common.append("-DOBJC_IS_DEBUG_BUILD=1" if debug else "-DNDEBUG=1")
     objc = ["-fobjc-runtime=" + OBJC_RUNTIME, "-fblocks", "-Xclang", "-fblocks-runtime-optional", "-fdollars-in-identifiers",

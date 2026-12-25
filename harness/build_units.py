@@ -8,6 +8,7 @@ and one of its interface, which is what a later unit may read of it.
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import time
@@ -27,6 +28,17 @@ class Unreadable(Exception):
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode("utf-8", "surrogateescape")).hexdigest()
+
+
+def placeless(value, top):
+    """`value`, whose strings name files by where they are, with `top` written the same for every worktree."""
+    if isinstance(value, str):
+        return re.sub(re.escape(top) + r"(?![\w.+-])", "<worktree>", value)
+    if isinstance(value, list):
+        return [placeless(each, top) for each in value]
+    if isinstance(value, dict):
+        return {key: placeless(each, top) for key, each in value.items()}
+    return value
 
 
 def file_digest(path):
@@ -238,7 +250,7 @@ class Units:
         if record is None:
             self.rest = True
         headers, modules = searched(directories, self.top, exclude)
-        fixed = digest([inputs, headers, sorted({path.split(".swiftmodule")[0].rsplit(os.sep, 1)[-1] for path in modules})])
+        fixed = digest([placeless(inputs, self.top), headers, sorted({path.split(".swiftmodule")[0].rsplit(os.sep, 1)[-1] for path in modules})])
         same = (record is not None and not record.get("failed") and record["inputs"] == fixed
                 and all(modules.get(path) == value for path, value in record["read"].items()))
         if same and not self.every and not self.rest and whole(self.top, record):

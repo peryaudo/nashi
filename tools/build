@@ -6,6 +6,7 @@ Usage: tools/build [--test | --build-tests] [--filter <pattern>] [--json] [--cpu
        tools/build [--test] --only <name>[,<name>...] [--json] [--cpus <n>]
        tools/build --slot <n> --stage toolchain|target [--cpus <n>] [--json]
        tools/build --macro-plugin-trial [--cpus <n>] [--json]
+       tools/build --keep-first-build <since>
 Exit codes: 0 success, 1 tests failed, 3 build failed, 2 a request that cannot be made.
 
 A build of the worktree is four steps, good only when all that are run are (1 runs beside 2 and 3):
@@ -21,6 +22,10 @@ A build of the worktree is four steps, good only when all that are run are (1 ru
    (conformance/ProbeKit/Linux/target.py), into .build/nashi-target/ProbeKit/;
 4. the probes tools/conform staged in .build/nashi-target/stage/, when there are any, as the module
    ProbeStage with their host, into .build/nashi-target/probes/.
+A worktree without .build/nashi-target first gets the units of the build a landing kept
+(harness/first-build.md), unless NASHI_EVERY_UNIT is set; which of them stand, their records decide.
+--keep-first-build <since> is harness/land's: it keeps the units made at <since> or later.
+
 With --test the runner of every test target then runs, all at once; with --filter, `swift test`
 with the filter.
 
@@ -64,8 +69,10 @@ WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True)
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "harness"))
 from checkout_env import checkout_env, refused_under_tests, tests_env
-from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_UIKIT_IMPORTS, TARGET_EXECUTABLES
+from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_UIKIT_IMPORTS, TARGET_EXECUTABLES, TARGET_UNITS
 import build_units
+import first_build
+import relocation
 
 LIMITED = os.path.join(WT, "harness", "limited")
 LOGS = os.path.join(WT, ".build", "logs")
@@ -178,13 +185,14 @@ def swift_module(module, files, out, flags, threads, log_path, private_flags=Non
     include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
     # SwiftUI calls the package declarations of UIKit and QuartzCore (Sources/UIKit/build-module).
     package = ["-package-name", "NashiUI"] if module == "SwiftUI" else []
-    return [flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module, *package,
+    library = os.path.join(lib, "lib%s.so" % module)
+    return relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module, *package,
             "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
             "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"), "-emit-library", "-module-link-name", module,
             *flags["swiftc_flags"], *private_flags["swiftc_flags"],
             *flags["link_flags"], *private_flags["link_flags"],
             "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
-            *files, "-o", os.path.join(lib, "lib%s.so" % module)]
+            *files, "-o", library], library, WT)
 
 
 def with_module(flags, out):
@@ -315,16 +323,47 @@ def frameworks_told(build_frameworks):
     return swiftc, names
 
 
+def unit_names(framework_units):
+    """The units of a build in the order they are made: those build-frameworks tells for its step, then the others."""
+    return [*framework_units, *(name for name in TARGET_UNITS if name != "frameworks")]
+
+
 def build_tools(swiftc):
     """What every unit is made with besides its own sources and command."""
     official = shutil.which("swiftc", path=ENV["PATH"])
-    repository = claimed_files(("tools/build", "harness/build_units.py", "harness/target_modules.py"))
+    repository = claimed_files(("tools/build", "harness/build_units.py", "harness/target_modules.py", "harness/relocation.py"))
     return {"repository": repository,
             # A toolchain that cannot be told is different every time, so that nothing is kept.
             "swiftc": [swiftc, build_units.toolchain_identity(swiftc)] if swiftc else time.time_ns(),
             "official": [official, build_units.toolchain_identity(os.path.realpath(official))] if official else "absent",
             "system": build_units.digest(build_units.identity(build_units.SYSTEM_PACKAGES)),
             "environment": {name: ENV.get(name) for name in build_units.ENVIRONMENT}}
+
+
+def toolchain():
+    """What a kept build must have been made with: the toolchains, the system and the environment."""
+    tools = build_tools(frameworks_told(os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks"))[0])
+    return build_units.digest({name: value for name, value in tools.items() if name != "repository"})
+
+
+def first_build_store():
+    """harness/state/first-build of the root checkout."""
+    common = ask(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"]).strip()
+    return os.path.join(os.path.dirname(common), first_build.STORE)
+
+
+def keep_first_build(since):
+    """--keep-first-build, for harness/land: the units of this worktree become the kept build."""
+    try:
+        with open(os.path.join(WT, ".build", "build.lock"), "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            names = unit_names(frameworks_told(os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks"))[1])
+            first_build.keep(WT, first_build_store(), names, toolchain(), ask(["git", "rev-parse", "HEAD"]).strip(), since)
+    except (first_build.Unusable, Failed, OSError, build_units.Unreadable) as error:
+        print("tools/build: no build is kept: %s" % error)
+        return 3
+    print("tools/build: kept")
+    return 0
 
 
 def every_unit():
@@ -356,16 +395,21 @@ def target_modules(log_path, threads):
     final = os.path.join(TARGET_OUT, "flags.json")
     all_made = os.path.join(TARGET_OUT, "all-made")
     every = every_unit()
+    # The checks of a landing and the nightly, which set the variable, do not read a kept build.
+    if not every and not os.path.lexists(TARGET_OUT):
+        said = first_build.restore(WT, first_build_store(), toolchain())
+        with open(log_path, "a") as log:
+            log.write("tools/build: %s\n" % said)
     later = tuple(module for module in TARGET_SWIFT_MODULES if module not in TARGET_UIKIT_IMPORTS)
     build_frameworks = os.path.join(sources, "ObjCRuntime", "build-frameworks")
     swiftc, framework_units = frameworks_told(build_frameworks)
-    names = [*framework_units, *TARGET_UIKIT_IMPORTS, "QuartzCore", "UIKit", *later, *TARGET_EXECUTABLES]
+    names = unit_names(framework_units)
     # Like a rule of make, nothing is made while flags.json is newer than every source and what
     # the records name is whole; for the checks, only if no unit of it was kept.
     if (every != "force" and (not every or os.path.isfile(all_made))
             and up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
                            os.path.join("harness", "target_modules.py"), os.path.join("harness", "build_units.py"),
-                           os.path.join("tools", "build-harfbuzz"))
+                           os.path.join("tools", "build-harfbuzz"), os.path.join("harness", "relocation.py"))
             and os.path.isfile(read_flags(final)["swiftc"])
             and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)
             and build_units.complete(WT, TARGET_OUT, names)):
@@ -497,6 +541,7 @@ def target_modules(log_path, threads):
         command = [flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION,
                    "-module-name", executable, *flags["swiftc_flags"], *flags["link_flags"],
                    *swift_sources(os.path.join(sources, executable)), "-o", output]
+        command = relocation.relocatable(command, output, WT)
 
         def build(trace, executable=executable, output=output, command=command):
             os.makedirs(os.path.dirname(output), exist_ok=True)
@@ -807,7 +852,12 @@ def main():
     parser.add_argument("--slot", type=int)
     parser.add_argument("--stage", choices=("toolchain", "target"))
     parser.add_argument("--cpus", type=int)
+    parser.add_argument("--keep-first-build", type=float, metavar="SINCE", help="keep this build for new worktrees (harness/land)")
     args = parser.parse_args()
+    if args.keep_first_build is not None:
+        if not args.keep_first_build >= 0:
+            parser.error("--keep-first-build takes a time in seconds since the epoch")
+        return keep_first_build(args.keep_first_build)
     if (args.slot is None) != (args.stage is None) or (args.slot is not None and (args.test or args.filter or args.slot < 1)) or (args.cpus is not None and args.cpus < 1):
         parser.error("--slot <n> goes with --stage and takes neither --test nor --filter; --cpus is a positive number")
     if args.only is not None and (args.slot is not None or args.filter or args.build_tests or args.macro_plugin_trial):

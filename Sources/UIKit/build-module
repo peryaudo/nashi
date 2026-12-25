@@ -193,13 +193,17 @@ def build(frameworks, out, sources_directory, timeout, module, trace=None):
     library = os.path.join(lib, "lib%s.so" % module)
     # Built with library evolution, as the modules below it are (Sources/ObjCRuntime/build-frameworks).
     # UIKit and QuartzCore share package-only implementation details.
-    run([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", "-O", "-enable-library-evolution",
+    top = os.path.dirname(os.path.dirname(HERE))
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, os.path.join(top, "harness"))
+    import relocation
+    run(relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", "-O", "-enable-library-evolution",
          "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
          "-emit-symbol-graph", "-emit-symbol-graph-dir", symbols,
          *(["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] if trace else []),
          "-emit-library", "-module-link-name", module, *flags["swiftc_flags"], *flags["link_flags"],
          "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
-         *sources, "-o", library], timeout)
+         *sources, "-o", library], library, top), timeout)
     for made in (os.path.join(include, module + ".swiftmodule"), library, os.path.join(symbols, module + ".symbols.json")):
         if not os.path.isfile(made):
             raise Failed("the compiler ended with status 0 and did not write %s" % made)

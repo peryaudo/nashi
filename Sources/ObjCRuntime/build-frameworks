@@ -141,6 +141,9 @@ import threading
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
 ROOT = os.path.dirname(SOURCES)
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+import relocation
 # The tree that toolchain/ really lies in: ThirdParty/ holds the sources of its pins.
 PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
 FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
@@ -350,7 +353,21 @@ CCACHE_ENV = dict(os.environ, CCACHE_DIR=os.environ.get("CCACHE_DIR") or os.path
                   CCACHE_BASEDIR=os.environ.get("CCACHE_BASEDIR") or ROOT)
 
 
+def placed(command):
+    """`command` with the worktree's path kept out of what it makes (harness/relocation.py)."""
+    tool = os.path.basename(command[0])
+    if tool in ("clang", "clang++"):
+        return [command[0], relocation.prefix_map(PINNED), *command[1:]]
+    if tool != "swiftc" or "-o" not in command:
+        return command
+    output = command[command.index("-o") + 1]
+    # The value types are built apart and moved into the output directory.
+    apart = os.sep + os.path.join("obj", "value-types-build") + os.sep
+    return relocation.relocatable(command, output.replace(apart, os.sep), ROOT)
+
+
 def run(command, timeout, *, progress=False, cache=True):
+    command = placed(command)
     # A C compiler that compiles one file goes through ccache, the one cache of all worktrees.
     cached = cache and CCACHE is not None and os.path.basename(command[0]) == "clang" and "-c" in command
     try:
@@ -564,6 +581,7 @@ def stage_host_plugins(out, official, timeout):
     ):
         run([compiler, "-emit-library", "-parse-as-library", "-module-name", module,
              *defines, "-I", host, "-L", host, "-Xlinker", "-rpath", "-Xlinker", host,
+             "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module,
              *regular_files(sources, ".swift"), "-o", os.path.join(plugins, "lib%s.so" % module)], timeout)
     # ObservationTracked is part of the official Swift toolchain.
     observation = os.path.join(host, "plugins", "libObservationMacros.so")
@@ -608,7 +626,7 @@ def build_objc4(out, clang, machine, threads, timeout):
             path = os.path.join(work, "lib", name)
             if not os.path.isfile(path):
                 raise Failed("the objc4 build did not produce %s" % path)
-            os.symlink(path, os.path.join(target, name))
+            os.symlink(os.path.relpath(path, target), os.path.join(target, name))
         for name in sorted(os.listdir(source)):
             if name != child and name not in runtime:
                 os.symlink(os.path.join(source, name), os.path.join(target, name))

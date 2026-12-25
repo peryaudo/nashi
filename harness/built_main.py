@@ -19,7 +19,7 @@ BUILD_READS = re.compile(
     r"(?:Sources|Tests|ThirdParty|toolchain|conformance/ProbeKit|oracle/OracleHost"
     r"|tools/(?:api-usage|swift-decls|jpeg-flow))/"
     r"|(?:Package\.(?:swift|resolved)|Makefile|tools/(?:build|build-harfbuzz|gen-registry)"
-    r"|harness/(?:env\.sh|limited|checkout_env\.py|target_modules\.py|build_units\.py))\Z")
+    r"|harness/(?:env\.sh|limited|checkout_env\.py|target_modules\.py|build_units\.py|relocation\.py|first_build\.py))\Z")
 
 
 def checked_path(root):

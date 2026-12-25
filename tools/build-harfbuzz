@@ -41,7 +41,7 @@ def build():
                 obj = Path(scratch) / "harfbuzz.o"
                 made = Path(scratch) / archive.name
                 subprocess.run(["c++", "-std=c++11", "-Os", "-fPIC", "-fno-exceptions", "-fno-rtti",
-                                "-DHAVE_FREETYPE", "-DHAVE_PTHREAD", "-DHAVE_SYS_MMAN_H", "-DHAVE_MMAP",
+                                "-ffile-prefix-map=%s=." % ROOT, "-DHAVE_FREETYPE", "-DHAVE_PTHREAD", "-DHAVE_SYS_MMAN_H", "-DHAVE_MMAP",
                                 "-DHAVE_MPROTECT", "-DHAVE_UNISTD_H", "-pthread", *freetype, "-c", str(SOURCE / "harfbuzz.cc"),
                                 "-o", str(obj)], check=True)
                 subprocess.run(["ar", "rcs", str(made), str(obj)], check=True)

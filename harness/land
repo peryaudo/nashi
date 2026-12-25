@@ -516,6 +516,8 @@ def main():
     slug = item.replace("/", "_")
     wt, branch = os.path.join(root, ".worktrees", slug), "item/" + slug
     answer = {"status": None, "item": item, "commit": None, "phases": {}}
+    # Only units made from here on are of this landing's own build.
+    began_at = time.time()
     # When the root was first found dirty, and what was dirty in it then and since.
     waiting = dict(began=None, paths=[])
 
@@ -588,10 +590,25 @@ def main():
             built_tip = tip
         return failed
 
+    def keep_build():
+        """Keeps what this landing built for the first build of the items to come (first-build.md).
+        Nothing it does fails the landing."""
+        script = f". harness/env.sh && exec tools/build --keep-first-build {began_at}"
+        try:
+            done = subprocess.run(["bash", "-c", script], cwd=wt, env=checkout_env(wt), stdin=subprocess.DEVNULL,
+                                  capture_output=True, text=True, errors="replace", timeout=600)
+            lines = (done.stdout + done.stderr).strip().splitlines()
+            answer["first_build"] = lines[-1][-300:] if lines else f"exit {done.returncode}"
+        except (OSError, subprocess.TimeoutExpired) as error:
+            answer["first_build"] = str(error)[-300:]
+
     def record_build(merged):
-        """Records main's new commit if its build is the one seen to succeed. The merge is final."""
+        """Records main's new commit if its build is the one seen to succeed, and keeps that build.
+        The merge is final."""
         if build_reads(built_tip, merged):
             return
+        if os.path.isfile(os.path.join(wt, "harness", "first_build.py")):
+            keep_build()
         try:
             problem = built_main.add(root, merged)
         except (OSError, ValueError) as error:
