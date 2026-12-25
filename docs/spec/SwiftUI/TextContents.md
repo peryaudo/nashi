@@ -115,6 +115,7 @@ Probe names are under `SwiftUI/TextContents/`.
 - U7: `date` is the long form, `time` the short one with U+202F before PM under `en_US` (`date_style_date_forms`, `date_style_time_forms`).
 - U8: `relative` shows the largest unit that is not zero and the next one even at zero, short, truncated, without a direction: "1 min, 0 sec", "2 hr, 23 min"
   (`date_style_relative`, `date_style_updates`). Beside days a zero hour is not shown: "1 day", "17 days" (`date_style_unit_boundaries`).
+  A zero second unit beside hours, months or years is not recorded ([gaps file](../../known-gaps/SwiftUI/TextContents.md)).
 - U9: `offset` shows one full unit, "−2 hours" for a date ahead (U+2212) and "+5 seconds" for one past; "+0 seconds" at the date (`date_style_offset`, the titles).
 - U10: `timer` counts down to and up from the date without a sign, "m:ss" under an hour, else "h:mm:ss" past a day too (`date_style_timer`).
 - U11, U12: the strings change with the clock while `body` is not evaluated, and take their own width only (`date_style_updates`, `date_style_offered_width`).
