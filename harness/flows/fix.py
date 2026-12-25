@@ -1113,11 +1113,15 @@ class Item(ItemStart):
                 findings, given, summary = self.implement(task, phase="Spec and probes")
                 earlier.append(self.repair_summary("Implementer's spec repair", summary))
 
-        refresh = [self.item] if area_flow and spec else []
         if overfit:
-            # An overfit failure is repaired from the public side, never by the implementer.
+            # An overfit failure is repaired from the public side, never by the implementer. Its
+            # probes are recorded before the other probe repairs: a holdout ratchet repair of the
+            # same area finds them existing, with goldens to judge them by.
             earlier.append(self.repair_overfit(overfit))
-            refresh += [area for area in overfit if area not in refresh]
+            self.completed("Spec and probes")
+            self.request_goldens(overfit)
+            self.require_goldens(self.check_goldens())
+            self.completed("Oracle")
 
         task = None
         if code:
@@ -1130,13 +1134,9 @@ class Item(ItemStart):
             if spec and not probes:
                 probe_tasks.append("Update the probes for the spec repair described in this task.")
             task = self.probes(probe_tasks + findings, task, given=given, landing=True,
-                               earlier=earlier, refresh=refresh,
+                               earlier=earlier, refresh=[self.item] if area_flow and spec else (),
                                holdouts=holdouts, judged=len(probe_tasks))
         elif overfit:
-            self.completed("Spec and probes")
-            self.request_goldens(refresh)
-            self.require_goldens(self.check_goldens())
-            self.completed("Oracle")
             self.landing_summaries = earlier
             if not self.args.get("baseline"):
                 task = (task + "\n" if task else "") + (

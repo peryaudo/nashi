@@ -239,8 +239,9 @@ when more probes were added than are left of the fifteen, the run ends
 stuck. It also ends stuck, for the planner, when no public probe was added
 or the fifteen are used up. The new probes then go to the oracle, Work gets
 the new goldens, and Review and Land follow. Other owners' failures of the
-same landing keep their routes, and a holdout ratchet failure of the same
-area gets its own public probes as above.
+same landing keep their routes. A holdout ratchet failure of the same area
+is repaired as above after the overfit probes have their goldens, so the
+probe author may name one of them as covering it.
 
 For an area or baseline item, a `harness/holdout-names-check` diagnostic
 naming a holdout area goes to the probe author in a sealed step

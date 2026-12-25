@@ -159,6 +159,19 @@ class OverfitLanding(unittest.TestCase):
                         self.assertNotIn("SECRET", task)
                 self.assertNotIn("SECRET", json.dumps(self.result))
 
+    def test_a_holdout_ratchet_of_the_same_area_may_be_covered_by_the_overfit_probes(self):
+        steps = OverfitRatchetSteps()
+        run = steps.run(dict(id=OVERFIT_AREA, kind="fix", milestone=4, goal="Demo"))
+        self.events = run["events"]
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        authors = [i for i, event in enumerate(self.events) if event["type"] == "nashi-probe-author"]
+        self.assertEqual(len(authors), 2)
+        between = [event.get("command", "").split(" ")[0] for event in self.events[authors[0]:authors[1]]]
+        self.assertIn("../../harness/commit-goldens", between)
+        self.assertIn("in coveringProbes", self.events[authors[1]]["prompt"])
+        repair = self.tasks("implementer")[-1]
+        self.assertIn(f"public probe {steps.probe} returned FAIL", repair)
+
     def test_other_failures_of_the_landing_still_go_to_the_implementer(self):
         self.run_flow([["Foundation/Demo/added"]], others=[BUILD_UNIT])
         self.assertEqual(self.result["status"], "landed", self.result)
@@ -194,6 +207,38 @@ class OverfitLanding(unittest.TestCase):
                 self.assertIn(OVERFIT_AREA, self.result["reason"])
                 self.assertNotIn("SECRET", json.dumps(self.result))
                 self.assertEqual(len(self.tasks("implementer")), 1)
+
+
+class OverfitRatchetSteps(OverfitSteps):
+    """One area fails the overfit rule and the holdout ratchet. The probe author covers the ratchet with
+    the probe it has just added for the rates, which can be judged only once the oracle has recorded it."""
+    probe = "Foundation/Demo/added"
+
+    def __init__(self):
+        super().__init__([[self.probe]], authors=[work(areas=[OVERFIT_AREA]),
+                                                  work(areas=[], coveringProbes=[self.probe])])
+
+    def landing_holdouts(self, directory, judge):
+        return {(OVERFIT_UNIT[0], OVERFIT_AREA): ("conformance/holdout/.holdout-names-landing-x.txt", {b"x"})}
+
+    def count(self, kind):
+        return sum(event["type"] == kind for event in self.events)
+
+    def branch_tip(self, directory):
+        return str(self.count("nashi-probe-author"))
+
+    def existing_public_probe(self, directory, before, probe):
+        # The first probe-author call committed it.
+        return probe == self.probe and int(before) >= 1
+
+    def command(self, directory, command):
+        if command == f"tools/conform --no-write --json --filter {self.probe}":
+            recorded = any(event.get("command", "").startswith("../../harness/commit-goldens ")
+                           for event in self.events)
+            result = "NO_GOLDEN" if not recorded else "PASS" if self.count("nashi-implementer") > 1 else "FAIL"
+            report = json.dumps(dict(mode="plain", ok=result == "PASS", probes=[dict(id=self.probe, result=result)]))
+            return dict(exit=int(result != "PASS"), json=report, output=report, tail=report)
+        return super().command(directory, command)
 
 
 class OverfitDriver(unittest.TestCase):
