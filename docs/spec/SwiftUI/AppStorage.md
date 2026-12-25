@@ -120,6 +120,27 @@ Count the evaluations of each `body`, one action at a time.
 - U25. Whether `AppStorage` is `Sendable` for a non-`Sendable` value, and whether its members can be used outside the main actor (compile probes).
 - U26. Which of `Int` and `String` initializers a raw-representable type with another raw value gets: expected a compile error; the diagnostic.
 
+### Open inputs that a probe can reach
+
+These are the entries of "Not probed" and of the gaps file that a view reaches. Each is asked with a default and optional where the input has both.
+An evaluation "for another reason" below is one caused by a `@State` change of the same view.
+
+- U29. A dotted key changed through another store object that was given to a property, or changed in another store: is the reader evaluated, and
+  what does it show? Also two views of one suite, each with its own `store` object, on one dotted key, written through one view's property and
+  through its store object: which views are evaluated and what each shows.
+- U30. A key with no dot after `register(defaults:)`, `setPersistentDomain` or `removePersistentDomain` through an object never given to a
+  property: evaluated or not, and the value shown at an evaluation for another reason. Also a write through the object of a suite added to
+  `standard` with `addSuite(named:)`, for a reader of `standard`.
+- U31. A `Date` whose time interval is NaN written over itself, through the property and through the store: an evaluation or none.
+- U32. A write inside `withAnimation` that changes a size or an opacity of the dependent content: does `body` show intermediate values over time,
+  or the end value at once? Compare with the same change of a `@State`, for a write through the property and through the store.
+- U33. A property that is not mounted, with a value registered for its key: after a write through it, or through another property, and then `nil`
+  written through an optional property, what each form (new, and already read before the write) and the store's `object(forKey:)` give at each
+  step: the registered value, the value last written, or the default.
+- U34. A key that starts with `"@"` and has no dot, changed with `set` on the property's own store, and a dotted key changed through an object
+  never given to a property, each followed by an evaluation for another reason: the new value or the one read before. Then the earlier value
+  written back through the property's store: how many evaluations, and what shows.
+
 ## Domain of the rules
 
 The inputs the rules above range over. It is the list to hold a probe set against: a rule seen on one member of a line is not shown for the
