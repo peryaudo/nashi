@@ -928,7 +928,8 @@ class Driver:
     def overfit_check(self, directory, item):
         """harness/overfit-check: whether the item's area fails the overfit rule now. A check that
         cannot judge says so and lets the run go on: the landing decides."""
-        ran = self.command(f"{self.slug}-overfit-check", directory,
+        # Not <slug>-<number>, which names the outputs of the flow's numbered steps.
+        ran = self.command("overfit-check", directory,
                            f"../../harness/overfit-check {shlex.quote(item)}", False)
         report = self.common.parsed(ran)
         if (ran["exit"] != 0 or report is None or type(report.get("judged")) is not bool
