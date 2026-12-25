@@ -514,25 +514,29 @@ private func dateString(_ date: Date, style: Text.DateStyle, locale: Locale, zon
     let seconds = Int64(abs(distance))
     switch style {
     case .date, .time:
-        return date.formatted(Date.FormatStyle(date: style == .date ? .long : .omitted, time: style == .date ? .omitted : .shortened,
-                                               locale: locale, calendar: calendar, timeZone: zone))
+        // The formatter's long date and short time (date_and_time_styles_in_more_locales).
+        let formatter = DateFormatter()
+        (formatter.locale, formatter.calendar, formatter.timeZone) = (locale, calendar, zone)
+        (formatter.dateStyle, formatter.timeStyle) = style == .date ? (.long, .none) : (.none, .short)
+        return formatter.string(from: date)
     case .timer:
         // Counts down to a date and up from it, without a sign (date_style_timer).
         return Duration.seconds(seconds).formatted(.time(pattern: seconds < 3600 ? .minuteSecond : .hourMinuteSecond).locale(locale))
     case .relative:
         // The largest unit and the next one, without a direction (date_style_relative). A zero
         // unit of time stays; a zero one beside days or more goes (date_style_unit_boundaries).
-        return unitsString(from: min(date, now), to: max(date, now), calendar: calendar, locale: locale, count: 2, wide: false)
+        return unitsString(from: date, to: now, calendar: calendar, locale: locale, count: 2, wide: false)
     case .offset:
         // How far now is from the date: negative before it (date_style_relative_strings_in_title).
         let sign = distance > 0 ? "\u{2212}" : "+"
-        return sign + unitsString(from: min(date, now), to: max(date, now), calendar: calendar, locale: locale, count: 1, wide: true)
+        return sign + unitsString(from: date, to: now, calendar: calendar, locale: locale, count: 1, wide: true)
     default:
         nashiUnimplemented("Text.DateStyle")
     }
 }
 
-/// The distance in its `count` largest units, from the first that is not zero.
+/// The distance in its `count` largest units, from the first that is not zero. The calendar counts
+/// from the shown date to now (date_style_relative_two_units).
 private func unitsString(from start: Date, to end: Date, calendar: Calendar, locale: Locale, count: Int, wide: Bool) -> String {
     let order: [(component: Calendar.Component, unit: NSCalendar.Unit)] = [
         (.year, .year), (.month, .month), (.day, .day), (.hour, .hour), (.minute, .minute), (.second, .second),
@@ -543,7 +547,7 @@ private func unitsString(from start: Date, to end: Date, calendar: Calendar, loc
     var allowed: NSCalendar.Unit = []
     for (index, unit) in order.enumerated() where index >= first && index < first + count {
         if index > first && first <= 2 && distance.value(for: unit.component) == 0 { continue }
-        components.setValue(distance.value(for: unit.component) ?? 0, for: unit.component)
+        components.setValue(abs(distance.value(for: unit.component) ?? 0), for: unit.component)
         allowed.formUnion(unit.unit)
     }
     var localized = calendar

@@ -112,10 +112,13 @@ Probe names are under `SwiftUI/TextContents/`.
   looked up with its own bundle in the environment's locale (`format_interpolation_key`, `date_style_interpolation_key`, `interpolated_*`).
 - U6, U24, U34: texts are equal for equal values, formats, styles and attributes; a sum is equal to a sum of the same grouping only (`format_equality`,
   `date_style_equality`, `attributed_equality`, `sum_equality`). An empty attributed string is 0 by 14 (`attributed_empty_and_breaks`).
-- U7: `date` is the long form, `time` the short one with U+202F before PM under `en_US` (`date_style_date_forms`, `date_style_time_forms`).
+- U7: `date` is the long form, `time` the short one with U+202F before PM under `en_US` (`date_style_date_forms`, `date_style_time_forms`). They are those of
+  `DateFormatter`: 07:05 is "07:05" under `it_IT`, `nl_NL` and `zh_CN`, "7:05" under `es_ES` (`date_and_time_styles_in_more_locales`).
 - U8: `relative` shows the largest unit that is not zero and the next one even at zero, short, truncated, without a direction: "1 min, 0 sec", "2 hr, 23 min"
   (`date_style_relative`, `date_style_updates`). Beside days a zero hour is not shown: "1 day", "17 days" (`date_style_unit_boundaries`).
   A zero second unit beside hours, months or years is not recorded ([gaps file](../../known-gaps/SwiftUI/TextContents.md)).
+  Years and months are counted by the calendar from the shown date to now, so that of two dates equally far ahead and back the lengths of different months count
+  (`date_style_relative_two_units`).
 - U9: `offset` shows one full unit, "−2 hours" for a date ahead (U+2212) and "+5 seconds" for one past; "+0 seconds" at the date (`date_style_offset`, the titles).
 - U10: `timer` counts down to and up from the date without a sign, "m:ss" under an hour, else "h:mm:ss" past a day too (`date_style_timer`).
 - U11, U12: the strings change with the clock while `body` is not evaluated, and take their own width only (`date_style_updates`, `date_style_offered_width`).
@@ -145,6 +148,8 @@ Probe names are under `SwiftUI/TextContents/`.
 - U25, U26, U27, U28: emphasis, strikethrough, code, links and image descriptions are styled or shown without marks; block marks, inline HTML, escapes and unmatched
   marks stand as written, entities are read, white space is kept; a bare URL or address takes no other size; only the key or translation is read as Markdown, never an
   argument, a `String` variable or `verbatim:` (`markdown_*`).
+- A mark on part of a link's label shows nothing, "[tide **chart**](…)"; one around the link applies to it (`markdown_styled_link_labels`). The target keeps a mark
+  that covers the whole label inside the brackets.
 - U30: what a part sets wins over the whole's (`nested_style_precedence`, `sum_foreground_colors`).
 - U33: a sum wraps and kerns as the one string (`sum_wrapping`): words fill each line in turn, a short last word stays alone after two or more full lines, and the width
   is not more than the proposal when only a line's trailing space passes it.
@@ -224,7 +229,8 @@ takes the general forms from the locale data of ICU and Foundation, and the prob
 
 - Whether a bare URL or address is made a link (it has the size of plain text either way); the target makes none. Weeks in `relative` and `offset`; the target counts days. A zero second unit of `relative` other
   than "0 sec" after minutes and "0 hr" after days: the target drops it beside years, months and days and keeps it beside hours ("2 hr, 0 min"); `relative` at
-  2 hours, 1 year and 3 months would settle it. Head truncation and `minimumScaleFactor` of a text of several styles. Where the underline and strikethrough lie in other fonts and at sizes other than 20 and 40
+  2 hours, 1 year and 3 months would settle it. Head truncation and `minimumScaleFactor` of a text of several styles. A mark that covers a whole link label
+  from inside it, "[**chart**](…)". Where the underline and strikethrough lie in other fonts and at sizes other than 20 and 40
   points; the target takes the font's underline metrics, and half the x-height for a strikethrough. A character other than U+202F that a registered font lacks.
 - A probe runs in a host window without an accessibility client, so no probe reads a label. The public probes learn a string by the size of the text against
   candidate strings, and read it from the title of a navigation bar given `navigationTitle("\(text)")`; the labels come from the app recording.

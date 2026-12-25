@@ -15,6 +15,25 @@ static void emit(nashi_markdown_run run, void *context, const char *text, unsign
         run(context, text, strlen(text), styles, destination);
 }
 
+/* The styles that every piece of text inside `node` has from nodes inside it. */
+static unsigned shared_styles(cmark_node *node) {
+    cmark_node *child = cmark_node_first_child(node);
+    if (child == NULL)
+        return 0;
+    unsigned shared = ~0u;
+    for (; child != NULL; child = cmark_node_next(child)) {
+        unsigned styles = shared_styles(child);
+        if (cmark_node_get_type(child) == CMARK_NODE_EMPH)
+            styles |= NASHI_MARKDOWN_EMPHASIZED;
+        else if (cmark_node_get_type(child) == CMARK_NODE_STRONG)
+            styles |= NASHI_MARKDOWN_STRONG;
+        else if (strcmp(cmark_node_get_type_string(child), "strikethrough") == 0)
+            styles |= NASHI_MARKDOWN_STRIKETHROUGH;
+        shared &= styles;
+    }
+    return shared;
+}
+
 NASHI_EXPORT int nashi_markdown_inline(const char *markdown, size_t length, nashi_markdown_run run, void *context) {
     static pthread_once_t once = PTHREAD_ONCE_INIT;
     pthread_once(&once, cmark_gfm_core_extensions_ensure_registered);
@@ -34,12 +53,16 @@ NASHI_EXPORT int nashi_markdown_inline(const char *markdown, size_t length, nash
     cmark_iter *iterator = cmark_iter_new(document);
     int emphasized = 0, strong = 0, struck = 0, paragraphs = 0;
     const char *destination = NULL;
+    unsigned link_styles = 0;
     cmark_event_type event;
     while ((event = cmark_iter_next(iterator)) != CMARK_EVENT_DONE) {
         cmark_node *node = cmark_iter_get_node(iterator);
         int entering = event == CMARK_EVENT_ENTER ? 1 : -1;
         unsigned styles = (emphasized ? NASHI_MARKDOWN_EMPHASIZED : 0) | (strong ? NASHI_MARKDOWN_STRONG : 0)
                           | (struck ? NASHI_MARKDOWN_STRIKETHROUGH : 0);
+        /* A link's label has one style: a mark on part of it shows nothing. */
+        if (destination != NULL)
+            styles = link_styles;
         switch (cmark_node_get_type(node)) {
         case CMARK_NODE_PARAGRAPH:
             if (entering > 0 && paragraphs++ > 0)
@@ -53,6 +76,8 @@ NASHI_EXPORT int nashi_markdown_inline(const char *markdown, size_t length, nash
             break;
         case CMARK_NODE_LINK:
             destination = entering > 0 ? cmark_node_get_url(node) : NULL;
+            if (entering > 0)
+                link_styles = styles | shared_styles(node);
             break;
         case CMARK_NODE_TEXT:
         case CMARK_NODE_HTML_INLINE:

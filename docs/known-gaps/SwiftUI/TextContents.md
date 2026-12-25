@@ -33,13 +33,13 @@ target. "Declared" here means that it traps when used.
 
 All are public probes under `conformance/probes/SwiftUI/TextContents/`.
 
-### Waiting for a declaration
+### Waiting for another area
 
 | Probe | Waits for |
 |---|---|
 | `attributed_intent_emphasis`, `attributed_intent_html_and_breaks` | `InlinePresentationIntent` and `inlinePresentationIntent` ([AttributedString](../../spec/Foundation/AttributedString.md)) |
 | `attributed_uikit_attributes`, `attributed_paragraph_style`, `attributed_uikit_line_and_spacing` | UIKit's attribute scope (Foundation's and UIKit's areas): `AttributedString(NSAttributedString)` keeps Foundation's attributes only, so UIKit's font, background, kern, baseline offset, lines and paragraph style of a bridged string do not show |
-
+| `date_and_time_styles_in_more_locales` | a font with Hangul: a navigation title under `ko_KR` cannot be measured (`NSString.size(withAttributes:)`, [UIFontTextStyles](../UIKit/UIFontTextStyles.md)); its other strings match |
 
 ### No rule found (PROMPT.md §7.6, "When no rule explains the recordings")
 
@@ -57,6 +57,7 @@ Sizes, line breaks and the runs of color match. These differ only where an edge 
 | `attributed_line_patterns` | a dash of `dash` and of `dashDotDot` starts one column later |
 | `attributed_underline_line` | the alpha of the line's row at 20 points is 1.0 against 0.921569 |
 | `attributed_strikethrough_line` | the alpha of the line's middle row is 0.509804 against 0.709804 |
+| `attributed_lines_and_fill_over_text_color` | the alpha of a strikethrough's middle row is 0.556863 against 0.721569; at 26 points an underline lies a row lower, 26 to 27 against 25 to 26 |
 | `sum_wrapping` | the rows where two lines' backgrounds meet blend differently, so a line is first seen one row later or earlier; a word's edge differs by one column |
 
 ## Cannot be observed
