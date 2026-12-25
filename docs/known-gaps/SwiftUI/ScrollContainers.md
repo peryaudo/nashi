@@ -22,6 +22,27 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ScrollContaine
 - A drag, its distance, deceleration and rubber band (no probe touches); the model is Nashi's.
 - Use of a `ScrollViewProxy` while the reader's builder runs, which the page calls a runtime error (S/scrollviewreader).
 
+## Open, not verified against the oracle
+
+The probe set is closed, so none of these has a recording asked of it.
+
+- Content size of `LazyVStack` and `LazyHStack` with unbuilt views: no rule is known (below). Not recorded after each
+  single view is built, with `contentSize`, `contentOffset` and the built and mounted views: one, two and three sections
+  of equal rows with a header and a footer of other lengths, rows that alternate between two heights, a horizontal stack
+  of unequal widths, and an explicit non-zero spacing.
+- Pinned headers and footers: header and footer frames are not recorded at every offset within one header length before
+  and after a section's end, on both axes, with headers only, footers only and both, for three short sections and for one
+  section longer than the screen.
+- `scrollTo` to a view not yet built: recorded for rows of a `LazyVStack` only. The resting offset, `contentSize`, frames
+  and mounted views are not recorded for a `LazyHStack`, for each of the anchors nil, `.top`, `.center` and `.bottom`
+  with unequal lengths, for a jump back toward the start, or for the identifier of a section header far from the screen.
+- Modifiers between a lazy stack and its `ForEach` or `Group`: row frames and built views are not recorded for
+  `transition(_:)`, `id(_:)`, `tag(_:)`, `badge(_:)`, `onPreferenceChange(_:perform:)`, `focused(_:equals:)`,
+  `listStyle(_:)` or a custom `ViewModifier`, nor for `if`/`else` and `switch` content between sections.
+- `ScrollView` configurations: the view's frame, `contentSize`, insets and indicator flags are not recorded on a pushed
+  screen of a `NavigationStack`, in a tab or in a sheet, for a horizontal view inside a vertical one with a `LazyHStack`
+  of rows of different heights, or with `padding` and `frame` applied to the lazy stack itself.
+
 ## Failing public probes
 
 The values are the oracle's and the target's.
