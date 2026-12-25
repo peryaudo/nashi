@@ -1,0 +1,209 @@
+{
+  "probe": "SwiftUI/Dialogs/alert_over_cover",
+  "records": [
+    {
+      "key": "cover.depth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cover.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cover.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "cover.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cover.texts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.depth",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "alert.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.texts",
+      "kind": "value",
+      "value": ["Over cover", "Above all", "Decline", "Accept"]
+    },
+    {
+      "key": "open.kinds",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIView", "1 UIView", "2 UILabel Over cover", "2 UILabel Above all", "2 UIView", "2 UIView", "3 UILabel Accept", "2 UIView", "2 UIView", "3 UILabel Decline"]
+    },
+    {
+      "key": "open.shapes",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0],
+        [0.0, 0.0, 402.0, 874.0],
+        [41.0, 375.0, 320.0, 152.0],
+        [41.0, 375.0, 320.0, 152.0],
+        [201.0, 407.166667, 20.333333],
+        [201.0, 433.666667, 18.0],
+        [205.0, 463.0, 140.0, 48.0],
+        [275.0, 487.0, 48.0],
+        [275.0, 487.166667, 20.333333],
+        [57.0, 463.0, 140.0, 48.0],
+        [127.166667, 487.0, 48.0],
+        [127.166667, 487.166667, 20.333333]
+      ]
+    },
+    {
+      "key": "open.looks",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.2],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 34.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 24.0, 0.462745, 0.462745, 0.501961, 0.12],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 24.0, 0.462745, 0.462745, 0.501961, 0.12],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "shut.depth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shut.events",
+      "kind": "value",
+      "value": ["second=false", "second=false"]
+    },
+    {
+      "key": "shut.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "shut.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shut.texts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "again.depth",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "again.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "again.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "again.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "again.texts",
+      "kind": "value",
+      "value": ["Over cover", "Above all", "Decline", "Accept"]
+    },
+    {
+      "key": "tap.matches",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tap.returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after.depth",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.texts",
+      "kind": "value",
+      "value": ["Over cover", "Above all", "Decline", "Accept"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49548e8e852e0299e7c4608350466e96cb3ce75abfd70fd1cca965f9c8ec80a4"
+}
