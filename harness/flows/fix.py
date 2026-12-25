@@ -69,7 +69,7 @@ FUZZ_LIMIT = 10
 # Public probes the probe author may add for overfit failures in one run of an item.
 OVERFIT_PROBE_LIMIT = 15
 OVERFIT_TASK = (
-    "The landing failed the overfit rule of PROMPT.md §7.4 for {areas}. Compare the public and holdout sets of "
+    "The {judged} failed the overfit rule of PROMPT.md §7.4 for {areas}. Compare the public and holdout sets of "
     "each with its spec memo, and add public probes for the inputs and rules that the public set leaves out: "
     "at most {left}, each with inputs of its own, never ones taken from a holdout probe. The probe set is open "
     "for these probes alone, also where it is closed. Change no probe or golden that the branch holds, in either "
@@ -1035,28 +1035,46 @@ class Item(ItemStart):
         self.require_goldens(self.check_goldens())
         self.completed("Oracle")
 
-    def repair_overfit(self, areas):
+    def overfit_before_review(self):
+        """PROMPT.md §7.4 (ADR-0355). True when public probes were added and recorded for the
+        overfit failure of the item's area, so that Work and this step come again. Nothing tells the
+        implementer or the reviewer of the failure."""
+        if not self.steps.overfit_check(self.wt, self.item) or not self.repair_overfit([self.item], before_review=True):
+            return False
+        self.completed("Spec and probes")
+        self.request_goldens([self.item])
+        self.require_goldens(self.check_goldens())
+        self.completed("Oracle")
+        return True
+
+    def repair_overfit(self, areas, *, before_review=False):
         """Have the probe author add public probes for what the public set of `areas` leaves out.
 
-        Nothing the author says is passed on: it has just read both sets."""
+        Nothing the author says is passed on: it has just read both sets. Before a Review, where the
+        landing still decides, a used up bound or an author with nothing to add returns None."""
         names = ", ".join(areas)
         left = OVERFIT_PROBE_LIMIT - self.overfit_probes
         if left <= 0:
+            if before_review:
+                return None
             self.stuck(f"the overfit failure of {names} returned after {OVERFIT_PROBE_LIMIT} public probes "
                        "were added for it")
         self.enter("Spec and probes")
         before = self.steps.branch_tip(self.wt)
-        task = OVERFIT_TASK.format(areas=names, left=left) + "\n" + QUARANTINED
+        judged = "check before the review" if before_review else "landing"
+        task = OVERFIT_TASK.format(judged=judged, areas=names, left=left) + "\n" + QUARANTINED
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HANDOFF_WORK, validate=author_error,
                                   fresh_task=self.prompt(task, AUTHOR_GOAL), sealed=True)
-        if answer.get("unmet"):
+        if answer.get("unmet") and not before_review:
             self.stuck(f"the probe author could not add public probes for the overfit failure of {names}")
         added = self.steps.overfit_repair(self.wt, before, areas)
         if added is None:
             self.stuck(f"the probe author's commits for the overfit failure of {names} change more than "
                        "new public probes and what goes with them")
         if not added:
+            if before_review:
+                return None
             self.stuck(f"the probe author found no public probe to add for the overfit failure of {names}")
         if len(added) > left:
             self.stuck(f"the probe author added more than {left} public probes for the overfit failure of {names}")
@@ -1518,6 +1536,12 @@ class Item(ItemStart):
                 self.completed("Work")
                 work = False
             self.resume = None
+            if self.overfit_before_review():
+                probes, task = [], None
+                if not self.args.get("baseline"):
+                    task = (f"New public probes of {self.item} are on the branch, with their goldens. Make the "
+                            "target follow what they record, bring the memo in line, and commit.")
+                continue
             task, probes = self.review()
             if not task and not probes:
                 self.completed("Review")

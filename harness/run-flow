@@ -13,6 +13,7 @@ import json
 import os
 import re
 import runpy
+import shlex
 import shutil
 import signal
 import stat
@@ -923,6 +924,19 @@ class Driver:
         except (OSError, ValueError):
             raise HarnessDefect("missing or invalid sealed holdout landing report") from None
         return {(commands[area], area): (path, evidence[area]) for area, path in reports.items()}
+
+    def overfit_check(self, directory, item):
+        """harness/overfit-check: whether the item's area fails the overfit rule now. A check that
+        cannot judge says so and lets the run go on: the landing decides."""
+        ran = self.command(f"{self.slug}-overfit-check", directory,
+                           f"../../harness/overfit-check {shlex.quote(item)}", False)
+        report = self.common.parsed(ran)
+        if (ran["exit"] != 0 or report is None or type(report.get("judged")) is not bool
+                or report["judged"] and type(report.get("overfit")) is not bool):
+            self.log(f"the overfit check of {item} before Review could not judge (exit {ran['exit']}); "
+                     "the run goes on")
+            return False
+        return report["judged"] and report["overfit"]
 
     def landing_overfits(self, judge):
         """(command, area) of each overfit line of the failed landing's probe runs."""

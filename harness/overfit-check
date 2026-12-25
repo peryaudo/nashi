@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""harness/overfit-check <Module>/<Area>: whether the area fails the overfit rule now (PROMPT.md
+§7.4, ADR-0355). harness/flows/fix.py runs it in the item worktree before each Review, as
+`../../harness/overfit-check`.
+
+An area that conformance/TARGET_AREAS.txt of the worktree lists and that has public and holdout
+probes is run alone with both sets, on the build of the kind that is there (harness/build-kinds.md),
+and judged as `make check` judges it: it fails only when the pass rates differ by more than 10
+points both with every public probe and without the named gaps. Nothing is recorded.
+
+Prints one JSON line and exits 0: {"judged": false} for an area that the rule does not reach
+here, else {"judged": true, "overfit": <bool>}. It exits 2, with one line on standard error, when
+it cannot judge. Neither line names a probe or gives a count: what tools/conform prints, which may
+quote the holdout, is read here and goes nowhere.
+"""
+import importlib.machinery
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+CONFORM = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "conform")
+# The run in the worktree: its own toolchain and tools, below the memory limit of builds and tests.
+RUN = '. harness/env.sh && exec harness/limited tools/conform --filter "$1" --holdout --no-write --json'
+
+
+class CannotJudge(Exception):
+    """A reason that may be printed: it names no probe and gives no count."""
+
+
+def load_conform():
+    loader = importlib.machinery.SourceFileLoader("conform_for_overfit_check", CONFORM)
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def applies(top, area):
+    conform = load_conform()
+    judge = conform.judge
+    if not judge.AREA.match(area) or area not in conform.read_target_areas(top, required=True):
+        return False
+    return all(any(judge.area_of(probe) == area for probe in judge.discover(top, kind, required=False))
+               for kind in (judge.PUBLIC, judge.HOLDOUT))
+
+
+def build_kind(top):
+    """The kind of the tree at .build/nashi-target (harness/build-kinds.md, "Trees")."""
+    marker = os.path.join(top, ".build", "nashi-target", "kind")
+    if not os.path.lexists(marker):
+        return "full"
+    if os.path.islink(marker) or not os.path.isfile(marker):
+        raise CannotJudge("the marker of the build's kind is not a regular file")
+    with open(marker, errors="replace") as stream:
+        kind = stream.read(16)
+    if kind not in ("full", "work"):
+        raise CannotJudge("the marker of the build's kind names no kind")
+    return kind
+
+
+def overfit(top, area):
+    env = dict(os.environ, NASHI_BUILD_KIND=build_kind(top))
+    env.pop("NASHI_LANDING_HOLDOUT_REPORT", None)
+    ran = subprocess.run(["bash", "-c", RUN, "overfit-check", area], cwd=top, env=env, stdin=subprocess.DEVNULL,
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    # 1: a probe does not pass, which the rule weighs; every other status is no verdict.
+    if ran.returncode not in (0, 1):
+        raise CannotJudge("tools/conform ended with status %d" % ran.returncode)
+    output = ran.stdout.decode("utf-8", "replace")
+    try:
+        report = json.loads(output[("\n" + output).rfind("\n{"):])
+        sets = report["areas"][area]
+        failed = report["overfit"]
+        if (report["mode"] != "plain" or not sets["public"]["total"] or not sets["holdout"]["total"]
+                or failed not in ([], [area])):
+            raise ValueError
+    except (ValueError, KeyError, TypeError, RecursionError):
+        raise CannotJudge("tools/conform gave no verdict on the area (status %d)" % ran.returncode) from None
+    return bool(failed)
+
+
+def main(argv):
+    try:
+        if len(argv) != 1:
+            raise CannotJudge("usage: harness/overfit-check <Module>/<Area>, run in an item worktree")
+        found = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        if found.returncode:
+            raise CannotJudge("git found no worktree here")
+        top = found.stdout.removesuffix("\n")
+        area = argv[0]
+        report = {"judged": True, "overfit": overfit(top, area)} if applies(top, area) else {"judged": False}
+    except CannotJudge as error:
+        print("overfit-check: %s" % error, file=sys.stderr)
+        return 2
+    except Exception as error:
+        # The message of the error may name a holdout probe's path: its kind alone is said.
+        print("overfit-check: stopped by %s" % type(error).__name__, file=sys.stderr)
+        return 2
+    print(json.dumps(report))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

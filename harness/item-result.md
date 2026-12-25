@@ -165,6 +165,23 @@ In a closed set a finding that holds `gaps` goes to no owner and is recorded in 
 findings say that the set is closed, those of a landing repair included. A check failure in the
 same task is not a finding, and the bound does not cover it.
 
+## The overfit check before each Review (ADR-0355)
+
+Before each entry into Review for a review of the diff (not for the classification of disputes), the
+fix flow, which the area flow hands over to, runs `../../harness/overfit-check <item>` in the item
+worktree. The script states its own answers: it judges the item's area only where
+`conformance/TARGET_AREAS.txt` lists it and both sets have probes, as `make check` judges it, on the
+build that is there, and records nothing. An answer it cannot give, or one that does not parse, is
+logged with its exit status and the run goes on.
+
+When the area fails, the probe author gets the task of an overfit failure of a landing, under the
+same bound of public probes for one run of the item, and its commits are held to the same limits
+(they end the run as at a landing). The goldens of the area are then requested, the implementer is
+told that new public probes are on the branch, and the check runs again before Review. A used up
+bound, or an author that adds no probe, goes on to Review: the landing decides. Nothing the author
+says is passed on, and no task of the implementer or the reviewer and no log says more than the
+area's name.
+
 ## Rebase kept branches before the first build
 
 After `harness/item start` and before the first build, both flows rebase a

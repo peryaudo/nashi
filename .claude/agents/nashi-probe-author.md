@@ -57,6 +57,7 @@ Rules:
 - About one probe in five goes to `conformance/holdout/`, covering the same behaviors as the public set (R27).
 - When the public and holdout pass rates of a baseline area differ by more than 10 points, nothing was overfitted, since nothing was implemented: the holdout is no sample of what the public set observes. Draw it again from the same behaviors as the public set, without learning or asking which probes pass; the new and moved probes go to the oracle again.
 - Every behavior a holdout probe observes also has a public probe with other inputs; the memo states only the holdout coverage the files show (R60).
+- Show every rule a holdout probe asks for by public probes with at least two inputs of their own, neither of them a holdout probe's; the public probes that do so do not count toward a goal's bound on the number of probes (ADR-0355).
 - For each "Unspecified" item, a public probe whose inputs make the open answers come out differently and records the value that tells them apart (R59).
 - An oracle build error means the probe has an API name or type wrong: correct `api-docs` from the diagnostic (R28).
 - If the oracle reports that a probe did not build, end the repair only after committing a change to a probe source in that area or explaining in your answer why no such change is possible.

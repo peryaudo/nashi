@@ -82,6 +82,9 @@ class Steps:
     def app_recording_requested(self, directory, slug):
         return False
 
+    def overfit_check(self, directory, item):
+        return False
+
     def branch_changes(self, directory, paths):
         return False
 
