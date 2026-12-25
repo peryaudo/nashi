@@ -19,9 +19,9 @@ internal func nashiSheetCard(_ controller: UIViewController) -> UIView? {
 // its distance from the sides and the bottom, the share of the bottom safe area its content gets,
 // and whether the card is taller than the detent by that area. A low sheet floats far in and leaves
 // the area out; from 76 to 100 points both go over, evenly, to those of a tall one; one within
-// the floating distance of the large sheet fills the width.
+// 10 points of the large sheet fills the width.
 private func rest(_ height: CGFloat, maximum: CGFloat) -> (inset: CGFloat, share: CGFloat, addsSafeArea: Bool) {
-    if height >= maximum - 8 { return (0, 1, true) }
+    if height >= maximum - 10 { return (0, 1, true) }
     let near = min(max((height - 76) / 24, 0), 1)
     return (28 - 20 * near, near, height > 100)
 }

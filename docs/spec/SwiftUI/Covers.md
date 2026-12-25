@@ -207,13 +207,13 @@ Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public 
 
   | `h` | `d` | Content's bottom inset on the screen | Recorded at | Probes |
   |---|---|---|---|---|
-  | up to 76 | 28 | 0 | 0 to 70 | `detent_height_zero`, `detent_height_small` |
+  | up to 76 | 28 | 0 | 0 to 76 | `detent_height_zero`, `detent_height_small` |
   | 80, 90 | 24.667, 16.333 | 5.667, 19.667 | | `detent_height_zero` |
-  | from 100 to under `m - 8` | 8 | 34 | 100 to 765 | `detent_height_small`, `detent_height_tall`, `detent_medium` |
-  | from `m - 8` | 0 (full width, not scaled) | 34 | 770, 778 | `detent_height_tall`, `detent_large_only` |
+  | from 100 to under `m - 10` | 8 | 34 | 100 to 767 | `detent_height_small`, `detent_height_tall`, `detent_medium` |
+  | from `m - 10` | 0 (full width, not scaled) | 34 | 768 to 778 | `detent_height_tall`, `detent_large_only` |
 
-  The two ends of the middle zone (76 and 100) come from the line through 80 and 90, which agrees with 70 and 100. That the card is taller by the safe area from just above 100 is taken from 100
-  and 110, and that a sheet fills the width from `m - 8` from 765 and 770. With several detents the lowest decides the content's bottom inset at every height: with one of 30 points in the set,
+  The two ends of the middle zone (76 and 100) come from the line through 80 and 90, which agrees with every recording up to 76 and from 100. The card is `h` high at 100 and `h` + 34 from 101
+  (`detent_height_small`), and a sheet floats at 767 and fills the width at 768 (`detent_height_tall`). With several detents the lowest decides the content's bottom inset at every height: with one of 30 points in the set,
   the taller detent and the large one give none either (`selection_starts_in_set`, `custom_call_count`). Frames that a geometry reader or accessibility reports inside a floating sheet are those on
   the screen, after the scale.
 - T2. `maxDetentValue` is 778, `fraction(f)` is `f` times it and `height(h)` leaves the bottom safe area out (`custom_half_of_maximum`). `medium` is 1307/3 points high (`detent_medium`).

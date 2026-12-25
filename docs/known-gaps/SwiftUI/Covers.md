@@ -28,8 +28,6 @@ Pages under https://developer.apple.com/documentation/swiftui.
 
 ## Not observed
 
-- Where a sheet's card grows by the bottom safe area between 100 and 110 points, and where it starts to fill the width between 765 and 770, are the target's choice (above 100; from 8 points under
-  `maxDetentValue`). Recordings at 101 and 105 and at 766 to 769 points would settle them.
 - A negative, infinite or NaN height or fraction: negative is taken as zero, an infinite one as the large sheet, NaN traps.
 - Detents in a compact height, other than `large`, trap. `medium` on a screen of another height traps.
 - What a custom detent reads of the system's environment values other than the color scheme (size class, type size): the target gives the defaults.
