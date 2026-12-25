@@ -43825,7 +43825,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/scrollindicators(_:axes:)",
-      "area": "SwiftUI/ScrollContainers",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
