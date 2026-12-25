@@ -76,6 +76,13 @@ extension Text {
         }
     }
 
+    // The only word of a line: its one part between spaces, or the one of several that has a letter or a digit.
+    private static func loneWord(_ line: Substring) -> Substring? {
+        let parts = line.split(whereSeparator: \.isWhitespace)
+        let words = parts.count == 1 ? parts : parts.filter { $0.contains { $0.isLetter || $0.isNumber } }
+        return words.count == 1 ? words[0] : nil
+    }
+
     @MainActor static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                           alignment: TextAlignment, direction: LayoutDirection,
                                           modifiers: TextLayoutModifiers = .init()) -> TextLayoutResult {
@@ -135,11 +142,12 @@ extension Text {
                 remaining = remaining[end...]
             }
             // A short final word can share the last line with the preceding word.
-            if wrapped.count >= 2, let last = wrapped.last, !last.contains(where: \.isWhitespace) {
+            // Punctuation that stands apart is not a second word (SwiftUI/FormParts, `unavailable_search_spaces_and_quotes`).
+            if wrapped.count >= 2, let last = wrapped.last, last.last?.isWhitespace == false, let final = loneWord(last) {
                 let previous = wrapped[wrapped.count - 2]
                 let words = previous.split(whereSeparator: \.isWhitespace)
                 if words.count >= 2, let word = words.last,
-                   width(String(last)) < width(String(word)),
+                   width(String(final)) < width(String(word)),
                    width(String(line[word.startIndex..<last.endIndex])) <= limit {
                     wrapped[wrapped.count - 2] = previous[..<word.startIndex]
                     wrapped[wrapped.count - 1] = line[word.startIndex..<last.endIndex]

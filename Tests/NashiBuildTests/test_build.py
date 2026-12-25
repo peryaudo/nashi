@@ -3299,16 +3299,45 @@ precondition(germanSize.width > englishSize.width)
                 box, color = ink(pixel, 20, 360, 160, 395, white)
                 inside(box, 32, 362, 80, 395)
 
+                # A separator ends each row but the last, from the row's first text to 32 points
+                # from the right; the symbol row's starts past the icon's column.
+                for y, left in ((148, 32), (200, 72), (252, 32)):
+                    line = pixel(200 * 3, y * 3 + 1)
+                    self.assertGreater(sum(abs(a - b) for a, b in zip(line, white)), 10, (y, line))
+                    near(pixel((left - 4) * 3, y * 3 + 1), white)
+                    self.assertGreater(sum(abs(a - b) for a, b in zip(pixel((left + 2) * 3, y * 3 + 1), white)), 10)
+
+                # The second card: a plain row of 52 points, then two rows with a title over its subtitle.
+                card = next(y for y in range(310, 400) if pixel(200 * 3, y * 3 + 1) == white)
+                half = (128, 128, 128)
+                for top, value_left in ((card + 52, 300), (card + 124, None)):
+                    title, color = ink(pixel, 20, top + 4, 240, top + 34, white)
+                    near(color, black)
+                    subtitle, color = ink(pixel, 20, top + 36, 240, top + 68, white)
+                    near(color, half)
+                    inside(title, 32, top + 8, 100, top + 34)
+                    inside(subtitle, 32, top + 36, 180, top + 64)
+                    self.assertLess(title[3], subtitle[1])
+                    if value_left:
+                        box, color = ink(pixel, 240, top + 8, 382, top + 64, white)
+                        inside(box, value_left, top + 22, 370, top + 52)
+                        near(color, gray)
+                    else:
+                        near(pixel(318 * 3, (top + 36) * 3), green)
+
+                command("tap", "340,%d" % (card + 160))
+                time.sleep(1)
+                self.assertEqual(events(), ["form subtitled false"])
                 command("tap", "340,123")
                 time.sleep(1)
                 command("tap", "340,175")
                 time.sleep(1)
-                self.assertEqual(events(), ["form sound false", "form trash false"])
+                self.assertEqual(events()[1:], ["form sound false", "form trash false"])
                 pixel = picture()
                 self.assertGreater(sum(abs(a - b) for a, b in zip(pixel(318 * 3, 123 * 3), green)), 60)
                 command("tap", "50,279")
                 time.sleep(1)
-                self.assertEqual(events()[2:], ["form open"])
+                self.assertEqual(events()[3:], ["form open"])
 
                 # The icon, title, description and action of the unavailable content, centered in that order.
                 pixel = picture()
@@ -3324,7 +3353,42 @@ precondition(germanSize.width > englishSize.width)
                 action = boxes[-1]
                 command("tap", "%d,%d" % ((action[0] + action[2]) / 2, (action[1] + action[3]) / 2))
                 time.sleep(1)
-                self.assertEqual(events()[3:], ["form add"])
+                self.assertEqual(events()[4:], ["form add"])
+
+                # A search's magnifying glass, title and description, centered in that order; the
+                # title with a query is wider than without one.
+                def searched():
+                    pixel = picture()
+                    boxes = []
+                    for top, bottom, expected in ((360, 446, gray), (446, 474, black), (474, 510, gray)):
+                        box, color = ink(pixel, 0, top, 402, bottom, white)
+                        near(color, expected)
+                        self.assertAlmostEqual((box[0] + box[2]) / 2, 201, delta=3)
+                        boxes.append(box)
+                    for above, below in zip(boxes, boxes[1:]):
+                        self.assertLess(above[3], below[1])
+                    icon, words, description = boxes
+                    self.assertAlmostEqual(icon[2] - icon[0], icon[3] - icon[1], delta=3)
+                    self.assertGreater(icon[3] - icon[1], 40)
+                    self.assertGreater(description[2] - description[0], 220)
+                    band = [pixel(x, y) for y in range(360 * 3, 510 * 3) for x in range(402 * 3)]
+                    return words[2] - words[0], band
+
+                # Each search draws what a view built with its words draws.
+                def worded(tap):
+                    width, band = searched()
+                    command("tap", "201,410")
+                    time.sleep(1)
+                    self.assertEqual(events()[-1], "form search %d" % tap)
+                    self.assertEqual(searched()[1], band)
+                    return width
+
+                with_query = worded(1)
+                command("tap", "201,410")
+                time.sleep(1)
+                self.assertEqual(events()[-1], "form search 2")
+                without_query = worded(3)
+                self.assertGreater(with_query, without_query + 60)
             finally:
                 os.kill(pid, signal.SIGKILL)
 

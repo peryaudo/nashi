@@ -146,7 +146,8 @@ ContentUnavailableView
   that it is "No Results" is inferred from the width of its ink and is unverified until
   `unavailable_search_empty_string` records `equalsPlainCandidate`. `search` takes the query of the searchable hierarchy around it, and outside one is
   as for an empty query (`unavailable_search_word`, `unavailable_search_spaces_and_quotes`, `unavailable_search_empty_string`,
-  `unavailable_search_environment`).
+  `unavailable_search_environment`). A long title wraps as a text does; a last line of one word and a spaced closing quote takes the word
+  before it (`unavailable_search_spaces_and_quotes`, [Text](Text.md)).
 - U24. A missing image name shows no icon and keeps the space under it (`unavailable_missing_image_name`). An existing image set is open.
 
 ## Not probed

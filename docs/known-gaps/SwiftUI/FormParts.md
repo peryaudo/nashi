@@ -47,8 +47,8 @@ The substitute system font has other advances ([SystemFont](SystemFont.md)):
 - `labeled_title_and_subtitle`, `toggle_title_and_subtitle` (in a row): the subtitle is 116 wide against 119.33.
 - `unavailable_custom_text_styling`: the label is 126 wide against 123.33, the description 80.33 against 81.67, the action 27 against 27.67.
 - `unavailable_long_texts_wrap`, `unavailable_missing_image_name`: bold title ink up to 12 points wider (335 against 323).
-- `unavailable_search_spaces_and_quotes`: the title wraps as 315 and 87 points against 205 and 180; a title's lines appear to be balanced on
-  iOS, which `SwiftUI/Text` does not do.
+- `unavailable_search_spaces_and_quotes`: the title breaks into the recorded two lines, whose bold ink is 215.67 and 185.33 wide against
+  204.67 and 180.33.
 
 Single pixels of text and corner edges (PROMPT.md §7.6):
 
