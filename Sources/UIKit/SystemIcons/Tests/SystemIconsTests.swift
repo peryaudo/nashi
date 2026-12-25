@@ -94,6 +94,13 @@ final class SystemIconsTests: XCTestCase {
         }
     }
 
+    func testTheSpeakersWithWavesShowTheSetsMostWaves() {
+        for name in ["speaker.wave.2", "speaker.wave.2.fill", "speaker.wave.3"] {
+            XCTAssertEqual(SystemIconTable.icon(for: name)?.icon, "volume_up", name)
+        }
+        XCTAssertEqual(SystemIconTable.icon(for: "speaker.wave.2.fill")?.filled, true)
+    }
+
     func testFileNamesAreTheSets() {
         XCTAssertEqual(SystemIconTable.fileName("close", filled: false, weight: 400), "close_24px.svg")
         XCTAssertEqual(SystemIconTable.fileName("close", filled: true, weight: 400), "close_fill1_24px.svg")
