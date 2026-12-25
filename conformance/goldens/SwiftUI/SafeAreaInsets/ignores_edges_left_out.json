@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/ignores_edges_left_out",
+  "records": [
+    {
+      "key": "top.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [20.0, 72.0, 342.0, 738.0, 72.0, 20.0, 64.0, 40.0]
+      }
+    },
+    {
+      "key": "horizontal.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [20.0, 72.0, 342.0, 738.0, 72.0, 20.0, 64.0, 40.0]
+      }
+    },
+    {
+      "key": "bottomLeading.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [20.0, 72.0, 342.0, 738.0, 72.0, 20.0, 64.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84ab7b65b098746b417c9ea1786ae3ed8dd4749dfec22ab35c695875ba32b8a9"
+}

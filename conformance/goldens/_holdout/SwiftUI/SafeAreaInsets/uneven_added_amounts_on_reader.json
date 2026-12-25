@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/uneven_added_amounts_on_reader",
+  "records": [
+    {
+      "key": "mixed.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 69.0, 389.0, 716.0, 69.0, 0.0, 89.0, 13.0]
+      }
+    },
+    {
+      "key": "chain.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 75.0, 402.0, 761.0, 75.0, 0.0, 38.0, 0.0]
+      }
+    },
+    {
+      "key": "standard.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [141.0, 390.0, 120.0, 122.0, 0.0, 0.0, 0.0, 0.0],
+        "view": [141.0, 406.0, 120.0, 90.0, 16.0, 0.0, 16.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba5d7bbb60988906bb1f1311b7981df12e517146495bfd876ab9d234549749fa"
+}

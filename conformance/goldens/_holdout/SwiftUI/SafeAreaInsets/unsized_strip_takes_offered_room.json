@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/unsized_strip_takes_offered_room",
+  "records": [
+    {
+      "key": "over.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [71.0, 840.0, 260.0, 0.0, 840.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "beside.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [402.0, 291.0, 0.0, 320.0, 0.0, 402.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a64f45e6513a4f61af9b7b7e52d0899a4593a59ea62e3f4af596b586f51ea4c"
+}

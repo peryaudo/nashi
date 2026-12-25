@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/ignores_on_inset_content",
+  "records": [
+    {
+      "key": "bottom.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "top.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 62.0, 402.0, 50.0, 62.0, 0.0, 0.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 112.0, 402.0, 728.0, 112.0, 0.0, 34.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c165a3022244aba5a4bbacaff404c506c5c14a28f4c6f264d272c54700d6685"
+}

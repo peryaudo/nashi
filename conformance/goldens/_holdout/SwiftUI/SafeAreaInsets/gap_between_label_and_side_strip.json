@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/gap_between_label_and_side_strip",
+  "records": [
+    {
+      "key": "unsetSide.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [358.0, 62.0, 44.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 350.0, 778.0, 62.0, 0.0, 34.0, 52.0]
+      }
+    },
+    {
+      "key": "unsetLabel.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [282.0, 439.0, 120.0, 24.0, 0.0, 0.0, 0.0, 0.0],
+        "view": [0.0, 62.0, 274.0, 778.0, 62.0, 0.0, 34.0, 128.0]
+      }
+    },
+    {
+      "key": "wide.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 62.0, 402.0, 36.0, 62.0, 0.0, 0.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 125.0, 402.0, 715.0, 125.0, 0.0, 34.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ca10257c1ca56787d2f130f9ce84acf9525a15de85195d08553a8c89da8b825"
+}

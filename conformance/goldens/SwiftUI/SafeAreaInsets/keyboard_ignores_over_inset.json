@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/keyboard_ignores_over_inset",
+  "records": [
+    {
+      "key": "contentIgnores.rest.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "contentIgnores.rest.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "contentIgnores.up.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "contentIgnores.up.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "viewIgnores.rest.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "viewIgnores.rest.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "viewIgnores.up.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 489.0, 402.0, 50.0, 0.0, 0.0, 335.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 427.0, 62.0, 0.0, 385.0, 0.0]
+      }
+    },
+    {
+      "key": "viewIgnores.up.first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b964f30225086d45512e93dcba5d014f9d550b859626ad574cc63ad8ac003019"
+}

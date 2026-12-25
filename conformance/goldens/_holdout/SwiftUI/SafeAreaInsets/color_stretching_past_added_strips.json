@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/color_stretching_past_added_strips",
+  "records": [
+    {
+      "key": "padded.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [25.0, 62.0, 377.0, 703.0, 62.0, 25.0, 109.0, 0.0]
+      }
+    },
+    {
+      "key": "padded.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "strip.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 62.0, 402.0, 703.0, 62.0, 0.0, 109.0, 0.0]
+      }
+    },
+    {
+      "key": "strip.pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "styled.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [25.0, 62.0, 377.0, 778.0, 62.0, 25.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "styled.pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a25423d84969d44412ea71330b3a832a169c4f3da36a9edef87e96d1590e7b5"
+}

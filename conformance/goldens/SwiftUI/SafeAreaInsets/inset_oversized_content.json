@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/inset_oversized_content",
+  "records": [
+    {
+      "key": "bottom.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 1.0, 402.0, 900.0, 1.0, 0.0, 0.0, 0.0],
+        "result": [0.0, 1.0, 402.0, 900.0, 1.0, 0.0, 0.0, 0.0],
+        "view": [0.0, 1.0, 402.0, 0.0, 1.0, 0.0, 900.0, 0.0]
+      }
+    },
+    {
+      "key": "leading.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [-24.0, 62.0, 450.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "result": [-24.0, 62.0, 450.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [426.0, 62.0, 0.0, 778.0, 62.0, 450.0, 34.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20c0f8b2cfbf2021e3e29170f1697900bdac6aa770517c68889aa82b01b3fdbd"
+}

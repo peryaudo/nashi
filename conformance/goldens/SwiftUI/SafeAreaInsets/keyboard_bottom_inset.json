@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/keyboard_bottom_inset",
+  "records": [
+    {
+      "key": "inset.rest.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "inset.rest.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "inset.up.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 489.0, 402.0, 50.0, 0.0, 0.0, 335.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 427.0, 62.0, 0.0, 385.0, 0.0]
+      }
+    },
+    {
+      "key": "inset.up.first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "032e1c555b873cd9509d87f936c890cacb122f8c94e60dbf594bad1b76babb3d"
+}

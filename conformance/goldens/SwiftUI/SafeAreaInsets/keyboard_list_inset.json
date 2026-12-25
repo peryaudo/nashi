@@ -1,0 +1,61 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/keyboard_list_inset",
+  "records": [
+    {
+      "key": "list.rest.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "list": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0],
+        "row": [16.0, 77.0, 370.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "list.rest.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "list.rest.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "list.rest.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 70.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 84.0, 0.0]
+      ]
+    },
+    {
+      "key": "list.up.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 489.0, 402.0, 50.0, 0.0, 0.0, 335.0, 0.0],
+        "list": [0.0, 62.0, 402.0, 427.0, 62.0, 0.0, 385.0, 0.0],
+        "row": [16.0, 77.0, 370.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "list.up.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "list.up.scrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "list.up.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 70.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 385.0, 0.0],
+        [0.0, 62.0, 402.0, 22.0, 402.0, 22.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c036fe11b10ec4f2f893c6956ef317b84363e857faa0429fdeeeea5536a012c"
+}

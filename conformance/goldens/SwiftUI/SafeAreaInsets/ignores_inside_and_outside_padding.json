@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/ignores_inside_and_outside_padding",
+  "records": [
+    {
+      "key": "inside.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 738.0, 62.0, 0.0, 74.0, 0.0]
+      }
+    },
+    {
+      "key": "outside.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 0.0, 402.0, 834.0, 0.0, 0.0, 40.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fdeb61be04cd8e4dfe20a4143d41e0ccd23126ba171ef0b9bbac734855c795d"
+}

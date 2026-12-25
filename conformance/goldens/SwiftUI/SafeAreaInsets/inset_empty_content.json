@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/inset_empty_content",
+  "records": [
+    {
+      "key": "unset.emptyView.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 0.0, 62.0, 0.0, 812.0, 0.0]
+      }
+    },
+    {
+      "key": "unset.falseCondition.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "eight.emptyView.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 0.0, 62.0, 0.0, 812.0, 0.0]
+      }
+    },
+    {
+      "key": "eight.falseCondition.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 770.0, 62.0, 0.0, 42.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06bf484139a19db76e0243594ab1068d85b7fe0a629d90cadcf69a9768e195c0"
+}

@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/typing_lifts_lower_strip_and_amount",
+  "records": [
+    {
+      "key": "both.rest.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 757.0, 402.0, 72.0, 0.0, 0.0, 45.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 689.0, 62.0, 0.0, 123.0, 0.0]
+      }
+    },
+    {
+      "key": "both.rest.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "both.up.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 456.0, 402.0, 72.0, 0.0, 0.0, 346.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 388.0, 62.0, 0.0, 424.0, 0.0]
+      }
+    },
+    {
+      "key": "both.up.first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bfaa65cf35504df8236d12e97cfbfe648fc452a4b05e3c7e534c4251927848d"
+}

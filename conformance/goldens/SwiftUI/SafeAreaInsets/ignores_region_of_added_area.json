@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/ignores_region_of_added_area",
+  "records": [
+    {
+      "key": "container.inset.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "container.padding.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 62.0, 402.0, 738.0, 62.0, 0.0, 74.0, 0.0]
+      }
+    },
+    {
+      "key": "keyboard.inset.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "keyboard.padding.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 62.0, 402.0, 738.0, 62.0, 0.0, 74.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78a796fa97450ddbebf7845d7a7a454212cf5253084ec0180cf1578e2cd43a59"
+}

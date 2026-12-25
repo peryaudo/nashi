@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/compile_View_safeAreaInset",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d8551b250171dc1e2d8b0dc12e39c32c0e31bf9a8e0597d07f1acf4ab73b7e"
+}

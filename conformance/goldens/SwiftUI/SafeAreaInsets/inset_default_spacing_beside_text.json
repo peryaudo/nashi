@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/inset_default_spacing_beside_text",
+  "records": [
+    {
+      "key": "bottom.textContent.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [188.166667, 823.0, 25.666667, 17.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 756.958008, 62.0, 0.0, 55.041992, 0.0]
+      }
+    },
+    {
+      "key": "bottom.textView.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 800.0, 402.0, 40.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 730.0, 62.0, 0.0, 82.0, 0.0]
+      }
+    },
+    {
+      "key": "top.textContent.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [188.166667, 62.0, 25.666667, 17.0, 62.0, 0.0, 0.0, 0.0],
+        "view": [0.0, 83.041992, 402.0, 756.958008, 83.041992, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "top.textView.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 62.0, 402.0, 40.0, 62.0, 0.0, 0.0, 0.0],
+        "view": [0.0, 110.0, 402.0, 730.0, 110.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "leading.textContent.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 442.5, 25.666667, 17.0, 0.0, 0.0, 0.0, 0.0],
+        "view": [33.666667, 62.0, 368.333333, 778.0, 62.0, 33.666667, 34.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78afa6dde06d00eccda87cfab2129090278449eb2332fe324efe6e091be5de1b"
+}

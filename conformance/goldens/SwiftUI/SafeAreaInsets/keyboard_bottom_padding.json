@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/keyboard_bottom_padding",
+  "records": [
+    {
+      "key": "padding.rest.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 62.0, 402.0, 758.0, 62.0, 0.0, 54.0, 0.0]
+      }
+    },
+    {
+      "key": "padding.rest.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "padding.up.frames",
+      "kind": "geometry",
+      "value": {
+        "view": [0.0, 62.0, 402.0, 457.0, 62.0, 0.0, 355.0, 0.0]
+      }
+    },
+    {
+      "key": "padding.up.first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a05186b91a71d50442a9f084222528acd0df6d68f17bec24162d60bec8aeba71"
+}

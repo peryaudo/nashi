@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/ignores_inside_and_outside_inset",
+  "records": [
+    {
+      "key": "inside.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "outside.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 824.0, 402.0, 50.0, 0.0, 0.0, 0.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 0.0, 402.0, 824.0, 0.0, 0.0, 50.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933b3cedca41ccf1ce20f21d14aa97ff1ac5eecf1650ca87cbf6b2cc581f8142"
+}

@@ -1,0 +1,52 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/scroll_ignores_safe_area",
+  "records": [
+    {
+      "key": "scroll.frames",
+      "kind": "geometry",
+      "value": {
+        "row0": [0.0, 0.0, 402.0, 40.0, 0.0, 0.0, 0.0, 0.0],
+        "row1": [0.0, 40.0, 402.0, 40.0, 0.0, 0.0, 0.0, 0.0],
+        "row2": [0.0, 80.0, 402.0, 40.0, 0.0, 0.0, 0.0, 0.0],
+        "scroll": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "scroll.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "scroll.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "content.frames",
+      "kind": "geometry",
+      "value": {
+        "row0": [0.0, 62.0, 402.0, 40.0, 0.0, 0.0, 0.0, 0.0],
+        "row1": [0.0, 102.0, 402.0, 40.0, 0.0, 0.0, 0.0, 0.0],
+        "row2": [0.0, 142.0, 402.0, 40.0, 0.0, 0.0, 0.0, 0.0],
+        "scroll": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "content.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "content.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 120.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8da94e0098ee3270a94299469aa014c0e62a99abafe78d8637b123dd1e36a924"
+}

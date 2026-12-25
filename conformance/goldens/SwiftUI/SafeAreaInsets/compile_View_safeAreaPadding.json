@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/compile_View_safeAreaPadding",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67a294cd91460f00692321501bd9421ec313e2776a48c852d849a79331da9a09"
+}

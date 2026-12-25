@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/inset_vertical_flexible",
+  "records": [
+    {
+      "key": "bottom.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0]
+      }
+    },
+    {
+      "key": "top.frames",
+      "kind": "geometry",
+      "value": {
+        "bar": [0.0, 62.0, 402.0, 50.0, 62.0, 0.0, 0.0, 0.0],
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 112.0, 402.0, 728.0, 112.0, 0.0, 34.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc5e5f98cf998a868bd9155fc0362e7df9e8e2e35732c8326bb0d1323aff38eb"
+}

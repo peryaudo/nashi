@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/compile_HorizontalEdge_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62cfd8b26ff411fa45f624519e3b71cb832e265027f6cb10ae130d4523f80cf3"
+}

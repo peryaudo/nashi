@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/SafeAreaInsets/padding_forms_on_flexible_and_fixed",
+  "records": [
+    {
+      "key": "length.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [20.0, 82.0, 362.0, 738.0, 82.0, 20.0, 54.0, 20.0]
+      }
+    },
+    {
+      "key": "insets.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [20.0, 72.0, 342.0, 738.0, 72.0, 20.0, 64.0, 40.0]
+      }
+    },
+    {
+      "key": "oneEdge.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 738.0, 62.0, 0.0, 74.0, 0.0]
+      }
+    },
+    {
+      "key": "fixed.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [151.0, 401.0, 100.0, 100.0, 0.0, 0.0, 0.0, 0.0],
+        "view": [151.0, 401.0, 100.0, 60.0, 0.0, 0.0, 40.0, 0.0]
+      }
+    },
+    {
+      "key": "reader.frames",
+      "kind": "geometry",
+      "value": {
+        "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
+        "view": [20.0, 72.0, 342.0, 738.0, 72.0, 20.0, 64.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb88e13a8c2879c5674c5e522033299a78ac3d3f28fd3269cee2315158e21638"
+}
