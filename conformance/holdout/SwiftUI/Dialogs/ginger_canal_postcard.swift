@@ -310,6 +310,25 @@ private func readFields(_ r: Recorder, _ key: String, _ stage: Stage, frames: Bo
     }
 }
 
+// The traits by name: the case each one equals.
+@MainActor
+private func keyboardName(_ field: UITextField) -> String {
+    let all: [(UIKeyboardType, String)] = [(.default, "default"), (.asciiCapable, "asciiCapable"),
+        (.numbersAndPunctuation, "numbersAndPunctuation"), (.URL, "URL"), (.numberPad, "numberPad"),
+        (.phonePad, "phonePad"), (.namePhonePad, "namePhonePad"), (.emailAddress, "emailAddress"),
+        (.decimalPad, "decimalPad"), (.twitter, "twitter"), (.webSearch, "webSearch"),
+        (.asciiCapableNumberPad, "asciiCapableNumberPad")]
+    return all.first { $0.0 == field.keyboardType }?.1 ?? "other"
+}
+
+@MainActor
+private func returnName(_ field: UITextField) -> String {
+    let all: [(UIReturnKeyType, String)] = [(.default, "default"), (.go, "go"), (.google, "google"),
+        (.join, "join"), (.next, "next"), (.route, "route"), (.search, "search"), (.send, "send"),
+        (.yahoo, "yahoo"), (.done, "done"), (.emergencyCall, "emergencyCall"), (.continue, "continue")]
+    return all.first { $0.0 == field.returnKeyType }?.1 ?? "other"
+}
+
 @MainActor
 func probe_SwiftUI_Dialogs_ginger_canal_postcard(_ r: Recorder) {
     do {
@@ -328,7 +347,7 @@ func probe_SwiftUI_Dialogs_ginger_canal_postcard(_ r: Recorder) {
         stage.journal.first?(true)
         stage.open()
         if let field = fields(stage.window).first {
-            r.record("traits", [field.keyboardType.rawValue, field.returnKeyType.rawValue])
+            r.record("traits", [keyboardName(field), returnName(field)])
             r.record("said", [field.accessibilityLabel ?? "<nil>"])
             stage.journal.events = []
             r.record("returned", field.delegate?.textFieldShouldReturn?(field))
