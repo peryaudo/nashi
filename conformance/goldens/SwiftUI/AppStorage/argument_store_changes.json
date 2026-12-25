@@ -6,7 +6,10 @@
       "kind": "value",
       "value": {
         "child": ["first"],
-        "owner": [""]
+        "owner": ["0"],
+        "renewed": ["fresh"],
+        "row0": ["fresh"],
+        "row1": ["fresh"]
       }
     },
     {
@@ -14,7 +17,10 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"],
+        "row0": ["fresh", "fresh", "fresh"],
+        "row1": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -22,7 +28,10 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"],
+        "row0": ["fresh", "fresh", "fresh"],
+        "row1": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -30,7 +39,10 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second", "second changed"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"],
+        "row0": ["fresh", "fresh", "fresh"],
+        "row1": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -38,7 +50,10 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second", "second changed", "from child"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"],
+        "row0": ["fresh", "fresh", "fresh"],
+        "row1": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -46,18 +61,104 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed"],
-        "owner": ["", "", ""]
+        "owner": ["0", "0", "0"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh"]
+      }
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"]
+      }
+    },
+    {
+      "key": "againOnceMore",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"]
+      }
+    },
+    {
+      "key": "renewedFirstObject",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed"]
+      }
+    },
+    {
+      "key": "renewedNewestObject",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed"]
+      }
+    },
+    {
+      "key": "row0FirstObject",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0"]
+      }
+    },
+    {
+      "key": "row0NewestObject",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0", "newest object of row0"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0", "newest object of row0"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0", "newest object of row0"]
+      }
+    },
+    {
+      "key": "renewedProperty",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0", "newest object of row0", "from renewed"],
+        "row0": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0", "newest object of row0", "from renewed"],
+        "row1": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "first object of row0", "newest object of row0", "from renewed"]
       }
     },
     {
       "key": "notes",
       "kind": "value",
       "value": {
-        "held": ["first changed|from child"]
+        "freshHeld": ["from renewed"],
+        "held": ["first changed|from child|fresh"]
       }
+    },
+    {
+      "key": "distinctObjects",
+      "kind": "value",
+      "value": [true, true, true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5f1ab5ff812ed45a7d9e3d68d66ff5d72e1d8e8e04436b69cefc30d7e6832448"
+  "source_sha256": "9cc4e6cb2a8e82bf2488d1293dd016bcb358a2fe57f5c95858a7c8db7eca1401"
 }

@@ -6,7 +6,8 @@
       "kind": "value",
       "value": {
         "child": ["first"],
-        "owner": [""]
+        "owner": ["0"],
+        "renewed": ["fresh"]
       }
     },
     {
@@ -14,7 +15,8 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -22,7 +24,8 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -30,7 +33,8 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second", "second changed"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -38,7 +42,8 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second", "second changed", "from child"],
-        "owner": ["", ""]
+        "owner": ["0", "0"],
+        "renewed": ["fresh", "fresh", "fresh"]
       }
     },
     {
@@ -46,18 +51,70 @@
       "kind": "value",
       "value": {
         "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed"],
-        "owner": ["", "", ""]
+        "owner": ["0", "0", "0"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh"]
+      }
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"]
+      }
+    },
+    {
+      "key": "againOnceMore",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh"]
+      }
+    },
+    {
+      "key": "renewedFirstObject",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed"]
+      }
+    },
+    {
+      "key": "renewedNewestObject",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed"]
+      }
+    },
+    {
+      "key": "renewedProperty",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed", "first changed", "first changed"],
+        "owner": ["0", "0", "0", "1", "2"],
+        "renewed": ["fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "fresh", "first object of renewed", "newest object of renewed", "from renewed"]
       }
     },
     {
       "key": "notes",
       "kind": "value",
       "value": {
-        "held": ["first changed|from child"]
+        "freshHeld": ["from renewed"],
+        "held": ["first changed|from child|fresh"]
       }
+    },
+    {
+      "key": "distinctObjects",
+      "kind": "value",
+      "value": [true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f5d7a6a38e9e02876aa735df44bf3ce95ecf70d2ee9e668c71f09aa8c7e97046"
+  "source_sha256": "24db577c7272e6180a119388c53b3905b885731c24d6c2d9ffee8c4a4910601a"
 }
