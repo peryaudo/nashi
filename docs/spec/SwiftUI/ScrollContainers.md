@@ -167,7 +167,8 @@ Lazy stacks
   estimate that no rule found here gives (`content_size_growing_rows`); see the gaps file.
 - A modifier on a `Group` or a `ForEach` in a lazy stack applies to each element, and each element stays a row under the
   stack's spacing and alignment (`vertical_alignments`). A `Toggle` or a horizontal `ScrollView` is one row, directly or
-  as a view's body (`built_at_first_short_rows`).
+  as a view's body (`built_at_first_short_rows`). The target applies the same to the app's own modifiers and to the
+  others named in the gaps file, which no probe records.
 - A lazy stack in a horizontal view that stands wholly below what a vertical view shows builds and mounts the columns its
   own scroll view holds (`built_at_first_columns`).
 - A horizontal `ScrollView` under a large navigation title leaves the bar's large title as it is, slid or not

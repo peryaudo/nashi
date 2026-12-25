@@ -72,14 +72,14 @@ and three sections of equal rows.
 - A drag, its distance, deceleration and rubber band are those of the `UIScrollView` model. The indicator is drawn
   visible after a finger has scrolled and until the program scrolls; iOS fades it away after a moment.
 - A tap reaches only what the scroll view shows, and a pinned view before what it covers.
-- A lazy stack looks through the framework's own modifiers to the collection under them. A `ForEach` or `Group` under a
-  custom `ViewModifier`, `id(_:)`, `tag(_:)`, `focused(_:equals:)` or a navigation modifier is one row, built at once;
-  so is a view in `AnyView` inside a custom view's body.
+- A lazy stack looks through modifiers, the app's own among them, to the collection under them and applies each to
+  every element, `tag(_:)`, `badge(_:)`, `onPreferenceChange(_:perform:)`, `transition(_:)`, `refreshable(action:)` and
+  `listStyle(_:)` too. A `ForEach` or `Group` under `id(_:)`, `focused(_:equals:)`, `sheet` or a navigation modifier is
+  one row, built at once; so is a view in `AnyView` inside a custom view's body.
 - A `NavigationStack` screen takes no touches itself, so its scroll views are hit-tested from the hosting view. A `List`
   in one is not reached this way (`SwiftUI/List`).
 - A form's controls in a scroll view that does not fill the screen are not cut at its bounds.
 - A `scrollTo` of a `List` moves once the list has laid out, by the rows' frames.
 - `LazyHStack(alignment:)` with a text baseline traps.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:725: A `ForEach` or `Group` under `badge(_:)`, `onPreferenceChange(_:perform:)`, `refreshable(action:)` or `listStyle(_:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:725: A `ForEach` or `Group` under `transition(_:)` or `sheet(isPresented:onDismiss:content:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:725: A `ForEach` or `Group` under `sheet(isPresented:onDismiss:content:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:1317: The default spacing in a `VStack` beside a `LazyVStack` whose first or last view is an `Image(systemName:)`: the target's lazy stack does not pass that view's zero-spacing edge on to the outer stack.

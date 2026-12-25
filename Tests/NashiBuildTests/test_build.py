@@ -4492,6 +4492,19 @@ precondition(germanSize.width > englishSize.width)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)
 
+    def test_swiftui_modifier_on_a_lazy_stacks_collection_applies_to_each_row(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-lazy-rows-") as scratch:
+            executable = Path(scratch) / "lazy-rows"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUILazyRows.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_swiftui_list_styling_refusals(self):
         with tempfile.TemporaryDirectory(prefix="nashi-list-styling-") as scratch:
             executable = Path(scratch) / "list-styling"

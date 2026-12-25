@@ -918,12 +918,63 @@ extension ListTraitView: RowModifier {
         return apply(row)
     }
 }
-extension ModifiedContent: RowModifier where Content: View, Modifier == AccessibilityAttachmentModifier {
+extension TagLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { TagLayoutView<Row, Tag>(content: row, tag: tag, includeOptional: includeOptional) }
+        return apply(row)
+    }
+}
+extension BadgeView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { BadgeView<Row>(content: row, badge: badge) }
+        return apply(row)
+    }
+}
+extension PreferenceObserver: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { PreferenceObserver<Row, Key>(content: row, action: action) }
+        return apply(row)
+    }
+}
+extension TransitionView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { TransitionView<Row>(content: row, transition: transition) }
+        return apply(row)
+    }
+}
+extension RefreshableView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { RefreshableView<Row>(content: row, action: action) }
+        return apply(row)
+    }
+}
+extension ListStyleView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ListStyleView<Row, Style>(content: row, style: style) }
+        return apply(row)
+    }
+}
+// An accessibility attachment or a modifier of the app's own.
+extension ModifiedContent: RowModifier where Content: View {
     static var rowsType: any View.Type { Content.self }
     var rows: any View { content }
     func modifying(_ row: any View) -> any View {
         func apply<Row: View>(_ row: Row) -> any View {
-            ModifiedContent<Row, AccessibilityAttachmentModifier>(content: row, modifier: modifier)
+            let modified: Any = ModifiedContent<Row, Modifier>(content: row, modifier: modifier)
+            guard let view = modified as? any View else { preconditionFailure("ModifiedContent of a view is no view") }
+            return view
         }
         return apply(row)
     }
