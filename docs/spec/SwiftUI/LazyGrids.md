@@ -114,9 +114,15 @@ The recordings follow no rule found for: the content size of rows of growing len
 sections; the rows a long jump builds; and the offsets `scrollTo` reaches to cells not yet built. See
 [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
 
-## Not probed
+Asked and not yet answered: the content size, offset and built cells after sliding one row at a time through one, two and
+three sections (`content_size_row_steps_*`), and after one jump from rest (`cells_built_by_one_jump_*`). O15's kept row
+is asked again of an adaptive `LazyHGrid` whose height changes and of other adaptive minimums and offsets
+(`offset_kept_when_height_changes_rows`, `offset_kept_when_width_changes_columns`).
 
-Nashi's choices, which no golden holds:
+## Not yet answered
+
+Nashi's choices, which no golden holds yet. `adaptive_capped_before_flexible`, `flexible_maximum_below_minimum` and
+`grid_beside_color_in_stack` ask the first three:
 
 - An adaptive item that its maximum holds short leaves the rest to the later items, as a flexible one does. Inputs:
   `[adaptive(minimum: 40, maximum: 45), flexible()]` in 300.

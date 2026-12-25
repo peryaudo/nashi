@@ -36,7 +36,6 @@ differences are content sizes, what follows from them, and which cells a long ju
 
 A SwiftUI grid with rows it has not built does not count each at its own length, and after a long jump it leaves the
 rows between unbuilt. The target takes the mean of the rows the first layout showed for each unbuilt row (headers and
-footers by their own kind, or the rows' where none showed) and builds every row it passes. Recordings that could settle
-it: the content size and the built cells after sliding by one row at a time from rest, for one, two and three sections
-of equal rows with a header and a footer of other lengths, and after single jumps from rest of 400, 600, 800, 1000, 1200
-and 2000 points.
+footers by their own kind, or the rows' where none showed) and builds every row it passes. The probes
+`content_size_row_steps_*` (one row at a time, one to three sections) and `cells_built_by_one_jump_*` (one jump of 400
+to 2000 points) ask what could settle it; they have no golden yet.
