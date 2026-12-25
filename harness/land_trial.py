@@ -177,7 +177,7 @@ class Repository:
         return process.returncode, said
 
 
-def set_up(repo, wt, temporary):
+def set_up(repo, wt, temporary, tip, onto):
     """A bare repository in `temporary` that merges as the worktree's does and takes the new objects."""
     repo.cwd = wt
     common = os.fsdecode(repo.git("rev-parse", "--path-format=absolute", "--git-common-dir")[1]).rstrip("\n")
@@ -198,6 +198,10 @@ def set_up(repo, wt, temporary):
             raise RuntimeError("info/attributes is not a file")
         os.makedirs(os.path.join(bare, "info"), exist_ok=True)
         shutil.copyfile(attributes, os.path.join(bare, "info", "attributes"))
+    # What a merge driver reads of a rebase under way (tools/api-docs-merge).
+    os.mkdir(os.path.join(bare, "rebase-merge"))
+    for name, commit in (("orig-head", tip), ("onto", onto)):
+        Path(bare, "rebase-merge", name).write_text(commit + "\n", encoding="ascii")
 
 
 def taking(repo, temporary, tree, source, paths):
@@ -249,7 +253,7 @@ def trial(wt, tip, onto):
         shutil.rmtree(left)
     temporary = tempfile.mkdtemp(prefix=PREFIX, dir=gitdir)
     try:
-        set_up(repo, wt, temporary)
+        set_up(repo, wt, temporary, tip, onto)
         return replay(repo, temporary, tip, onto)
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)

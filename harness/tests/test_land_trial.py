@@ -18,6 +18,7 @@ import time
 import unittest
 
 sys.path.append(str(Path(__file__).resolve().parent))
+import test_api_docs_merge as api_docs
 import test_land_builds as scratch
 from test_land_builds import HANG_LIMIT, ROOT
 
@@ -211,6 +212,33 @@ class LandTrialTests(unittest.TestCase):
         self.assert_ran_on(report)
         self.assertEqual(report["status"], "merged", report)
         self.assertNotIn("trial_failed", report)
+        self.assert_no_trial_directory_in_root()
+
+    def api_docs_entries(self):
+        """An item whose first commit changes an entry main changes too and whose second sets main's
+        value: tools/api-docs-merge settles it by the state it reads in a rebase."""
+        shared, final = api_docs.entry("shared"), api_docs.entry("shared", area="Foundation/Main")
+        a, c = api_docs.A, api_docs.C
+        (self.root / "tools").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "tools/api-docs-merge", self.root / "tools/api-docs-merge")
+        self.git("config", api_docs.KEY, api_docs.registered(str(self.root)))
+        with open(self.root / ".gitattributes", "a") as attributes:
+            attributes.write("api-docs/*.json merge=nashi-api-docs\n")
+        self.write(api_docs.DOC, api_docs.text([a, shared]))
+        self.git("add", ".gitattributes", "tools/api-docs-merge", api_docs.DOC)
+        self.git("commit", "-qm", "an entry of api-docs")
+        self.item({api_docs.DOC: api_docs.text([a, api_docs.entry("shared", area="Foundation/Branch"), c])},
+                  {api_docs.DOC: api_docs.text([a, final, c])})
+        return self.writes(api_docs.DOC, api_docs.text([a, final])), api_docs.text([a, final, c])
+
+    def test_the_api_docs_driver_reads_the_rebase_it_settles_in_the_trial(self):
+        main_changes, merged = self.api_docs_entries()
+        self.check_does(main_changes, self.wait_until("[ -s .git/trials ]"), "sleep 1")
+        report = self.land()
+        self.assert_ran_on(report)
+        self.assertEqual(report["status"], "merged", report)
+        self.assertNotIn("trial_failed", report)
+        self.assertEqual(self.git("show", "main:" + api_docs.DOC), merged)
         self.assert_no_trial_directory_in_root()
 
     def assert_no_trial_directory_in_root(self):

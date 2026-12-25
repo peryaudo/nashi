@@ -51,7 +51,9 @@ When it has changed, a trial (`harness/land_trial.py`, a process of its
 own) replays the commits of the tip under check onto the new main, one
 after another as `git rebase --merge` does, with `git merge-tree`, the
 configured merge drivers and the attributes of the tree each commit is
-replayed on. It works in a bare repository that borrows the objects of
+replayed on. The drivers find there the state of a rebase they read,
+`rebase-merge/orig-head` (the tip under check) and `rebase-merge/onto`
+(the new main). It works in a bare repository that borrows the objects of
 the item's, in a directory `nashi-trial-*` of the worktree's git
 directory: it writes no ref, no worktree and no object of the repository.
 It takes neither a build slot nor the lock of main. It ends within 30
