@@ -6,9 +6,10 @@ reads the item's `.build/check.out`. The flow sets `NASHI_CHECK_OUTPUT`
 to the exact path from [landing](land-result.md). Relative paths start
 at the item worktree. Each invocation reads the report anew.
 
-Exit 0 gives one JSON object on one line. The three arrays partition the
-original [check signature](check-signature.md), including its redaction
-of sensitive fields. Each array is sorted and may be empty.
+Exit 0 gives one JSON object on one line. The three arrays, with `listed`
+where there is one, partition the original [check
+signature](check-signature.md), including its redaction of sensitive
+fields. Each array is sorted and may be empty.
 
 ```json
 {"item":[["tools/conform --changed Demo","Demo/One/p"]],"main":[["tools/license-check","missing notice"]],"varying":[]}
@@ -39,6 +40,30 @@ starting, so cleanup preserves such directories until the owner exits.
 Abandoned directories are removed before removing their Git registrations,
 including locked registrations and partially deleted checkouts. The
 dispatcher also cleans abandoned checkouts when cancelling an item.
+
+## Listed units
+
+A test that main lists as flaky never costs an item its run. When the
+command starts, and again before it answers, it reads
+`harness/flaky-tests.txt` of `refs/heads/main`, as the check does for the
+[entries main added](check-signature.md#flaky-test-list). The list in the
+item's tree has no say. Every entry of main's list counts but those whose
+repair item is this item.
+
+A unit is listed when its command and case are such an entry and the report
+says the command exited with status 1. It is neither replayed nor put in
+`item`, `main` or `varying`, and gives no observation row. The answer names
+it in a `listed` array, which is absent when empty. A command whose units
+are all listed is not replayed. Any other unit of the same command or run
+keeps its own treatment. Hook tests, lints, builds and probes cannot be
+listed, and a failure that names no case is never listed. A list that is
+missing or cannot be read at either time fails the command with exit 2.
+
+`harness/failure-origin --listed <id>` reads the report the same way and
+replays nothing. It prints `{"listed": [...]}`, every unit of the report
+that is listed now, which may be empty. The flow asks it about a saved report
+when the branch returns to landing with the same patch-id (see [item
+results](item-result.md#repeated-failures-after-repair-by-the-check-owner-adr-0122)).
 
 ## A build that is not replayed
 
@@ -153,7 +178,7 @@ still fails if its replay names details. If a failed replay loses all
 details of a command that originally named units, the comparison is
 unavailable. A checkout, build or replay error also makes it unavailable.
 In these cases the result includes a nonempty `unavailable` diagnostic,
-all units go in `item`, and the flow tells each worker why.
+all units but the listed ones go in `item`, and the flow tells each worker why.
 
 ```json
 {"item":[["tools/build --build-tests"]],"main":[],"varying":[],"unavailable":"main build failed"}

@@ -1973,3 +1973,9 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (3), how it is ended: the landing is the subreaper of what it starts, so processes that left the check's session are still its own to end.
 - Decision (4), the count: an early conflict costs no finished check, so it has a count of its own, ten in one run, beside the four of ADR-0105.
 - Consequence: a stop in record files or judged files alone is still found after the check, where ADR-0342 can keep the check.
+
+## ADR-0347 — A test that main lists as flaky costs no landing
+
+- Purpose: a flaky case that main lists while an item lands does not end its run (item `harness/listed-while-landing`; ADR-0162).
+- Decision: `harness/failure-origin` reads main's list before and after its replay and answers the listed units apart, in `listed`; `--listed` reads them again for a saved report without a replay. A landing that only they failed is repeated, at most three times in a row, then the run ends `blocked`. [Rule](harness/failure-origin.md#listed-units).
+- Rejected: replaying listed cases (their result decides nothing); ending `stuck` (the branch has no fault); no bound (a case that always fails would land for ever).

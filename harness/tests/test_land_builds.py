@@ -59,6 +59,8 @@ exit 3
     ".gitignore": ".build/\n.worktrees/\nharness/state/\n__pycache__/\n",
     "BACKLOG.md": "- [ ] fix Demo/First -- one\n- [ ] fix Demo/Second -- two\n",
     "Sources/base.swift": "func base() {}\n",
+    # failure-origin reads main's list, and fails without one.
+    "harness/flaky-tests.txt": "",
     # The failure readers want both trees of probes; the names are put together so that this file names none.
     **{"/".join(["conformance", tree, ".keep"]): "" for tree in ("holdout", "probes")},
 }

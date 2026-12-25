@@ -15,8 +15,8 @@ from built_main import BUILD
 from check_details import (AREA, CHECK_SUITES, CUT, ESCAPES, HOLDOUT_RATCHET, PYTHON_ID, PYTHON_RUNNER,
                            REDACTED_PROBE, details)
 from check_worker import CHANGED_PROBES, Unavailable, unique_fields, worker
-from flaky_observations import append as record, landing_rows, regular as regular_stream
-from flaky_tests import ITEM_ID
+from flaky_observations import append as record, eligible, landing_rows, regular as regular_stream
+from flaky_tests import ITEM_ID, listed_on_main
 from holdout_names import HoldoutNames, fail
 from origin_worktrees import cleanup, main_tree as owned_main_tree
 
@@ -222,7 +222,20 @@ def recheck(revision, units, item=None):
                and (len(unit) > 1 or unit[0] not in failures) for unit in wanted)
 
 
-def classify(item):
+def listed_units(wt, commands, report, held):
+    """The units of the report that main now lists as flaky (failure-origin.md, "Listed units")."""
+    try:
+        entries = listed_on_main(str(wt), eligible(ROOT))
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        fail(f"cannot read main's flaky test list: {error}")
+    # As for the check, only the named cases of a command that exits 1 can be excused.
+    return {(held.safe(command), held.safe(case)) for command, case, _ in entries
+            if command in commands and f"make check: FAILED (status 1): {command}" in report
+            and case in details(command, commands[command], False)}
+
+
+def open_report(item):
+    """Enter the item's worktree and read the failed landing's report."""
     slug = item.replace("/", "_")
     wt = ROOT / ".worktrees" / slug
     if slug in (".", "..") or wt.parent.is_symlink() or wt.is_symlink():
@@ -235,15 +248,30 @@ def classify(item):
     signature = load_signature()
     report = Path(os.environ.pop("NASHI_CHECK_OUTPUT", ".build/check.out"))
     landing_time = report.stat().st_mtime_ns
-    branch_tip = git("rev-parse", "HEAD").decode().strip()
     text = signature["read_output"](report)
     commands, lint = signature["failures"](text)
     if lint:
         fail("expected a failed landing")
-    held = HoldoutNames(wt)
+    return slug, wt, signature, landing_time, text, commands, HoldoutNames(wt)
 
+
+def listed_now(item):
+    """What main lists of the last failure by now, without a replay."""
+    _, wt, _, _, text, commands, held = open_report(item)
+    return {"listed": sorted(listed_units(wt, commands, text, held))}
+
+
+def classify(item):
+    slug, wt, signature, landing_time, text, commands, held = open_report(item)
+    branch_tip = git("rev-parse", "HEAD").decode().strip()
+    reported = dict(commands)
     original = signature["failure_units"](commands, False, held)
     originally_named = {held.safe(command) for command, lines in commands.items() if details(command, lines, False)}
+    # What main lists as flaky is neither replayed nor the item's.
+    listed = listed_units(wt, reported, text, held)
+    original -= listed
+    commands = {command: lines for command, lines in commands.items()
+                if not signature["failure_units"]({command: lines}, False, held) <= listed}
     # A build that failed on the compiler's error over a main that is known to build is the item's.
     skipped, unreplayed, built_error = set(), None, None
     if BUILD in commands and names_compiler_error(text, wt):
@@ -261,6 +289,8 @@ def classify(item):
 
     def answered(answer):
         answer["item"] = sorted(set(answer["item"]) | skipped)
+        if listed:
+            answer["listed"] = sorted(listed)
         if unreplayed:
             answer["without_replay"] = unreplayed
         if built_error:
@@ -280,7 +310,7 @@ def classify(item):
         # was called varying last time runs with the whole command, as a probe's area does.
         if CHECK_SUITES.fullmatch(command) and previous is not None and all(
                 (tree / PYTHON_RUNNER).is_file() for tree in (wt, ROOT)):
-            units_of = signature["failure_units"]({command: lines}, False, held)
+            units_of = signature["failure_units"]({command: lines}, False, held) - listed
             alone = sorted(match[2] for unit in units_of
                            if len(unit) == 2 and (match := PYTHON_ID.fullmatch(unit[1])) and unit[1] not in previous)
             if alone:
@@ -314,6 +344,12 @@ def classify(item):
         return (observed | {unit[:1] for unit in observed}
                 | {unit for unit in original if unit[0] in named and unit[0] not in originally_named})
 
+    def relist():
+        # Main may have listed a case during the replay.
+        found = listed_units(wt, reported, text, held)
+        listed.update(found)
+        original.difference_update(found)
+
     try:
         branch, baseline, main_tip = set(), set(), None
         if requests:
@@ -330,8 +366,10 @@ def classify(item):
             branch, baseline = units(item_results), units(main_results)
     except (OSError, subprocess.CalledProcessError, Unavailable) as error:
         reason = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"
+        relist()
         return answered(dict(item=sorted(original), main=[], varying=[], unavailable=reason))
 
+    relist()
     repeated = original & branch
     varying = sorted(original - branch)
     answer = dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
@@ -385,9 +423,12 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--recheck"]:
     except (OSError, ValueError, KeyError, Unavailable, subprocess.CalledProcessError):
         fail("main check replay unavailable")
 elif __name__ == "__main__":
-    if len(sys.argv) != 2 or not ITEM_ID.fullmatch(sys.argv[1]):
-        fail("usage: harness/failure-origin <id>")
+    answer, arguments = classify, sys.argv[1:]
+    if arguments[:1] == ["--listed"]:
+        answer, arguments = listed_now, arguments[1:]
+    if len(arguments) != 1 or not ITEM_ID.fullmatch(arguments[0]):
+        fail("usage: harness/failure-origin [--listed] <id>")
     try:
-        print(json.dumps(classify(sys.argv[1])))
+        print(json.dumps(answer(arguments[0])))
     except (OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.CalledProcessError):
         fail("cannot read the item, check commands or failure report")

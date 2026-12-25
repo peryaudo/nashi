@@ -66,6 +66,8 @@ CLOSED_SET = ("\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of
               "a new probe or an oracle request into docs/known-gaps/<Module>/<Area>.md as open, not verified against "
               "the oracle.")
 FUZZ_LIMIT = 10
+# Landings repeated in a row when only tests listed as flaky failed (harness/item-result.md).
+LISTED_RELANDINGS = 3
 # Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
 FUZZ_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 FUZZ_CASE = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,59}"
@@ -403,14 +405,45 @@ class Item(ItemStart):
                 self.stuck("public landing repair probes still fail", failure=task)
             return task + ("\n" + REPEAT if state == "warn" else "")
 
+    def land_over_listed(self, units):
+        """Count a landing to be repeated because only cases listed as flaky failed it."""
+        self.listed_landings += 1
+        if self.listed_landings > LISTED_RELANDINGS:
+            self.planner.update(item=self.item, failures=dict(main=[], varying=[], listed=units))
+            self.finish("blocked", "only tests listed as flaky on main still fail after "
+                        f"{LISTED_RELANDINGS} more landings")
+
+    def listed_now(self, output, origin):
+        """The failed landing's origin, less the item units that main has listed since."""
+        answer = self.land_answer(".", f"NASHI_CHECK_OUTPUT={quote(str(output))} "
+                                  f"harness/failure-origin --listed {self.item}")
+        units = answer and answer.get("listed")
+        if not isinstance(units, list) or not all(
+                isinstance(unit, list) and all(isinstance(s, str) for s in unit) for unit in units):
+            self.defect("harness/failure-origin gave no valid list of the flaky units")
+        found = [unit for unit in origin["item"] if unit in units]
+        if not found:
+            return origin
+        return dict(origin, item=[unit for unit in origin["item"] if unit not in units],
+                    listed=origin.get("listed", []) + found)
+
     def landing_repair(self, patch):
         if patch in self.failed_landings:
             output, origin, reports = self.failed_landings[patch]
+            origin = self.listed_now(output, origin)
+            if not origin["item"]:
+                del self.failed_landings[patch]
+                self.returned_landings.discard(patch)
+                self.land_over_listed(origin["listed"])
+                return self.landing_probe_task(patch)
             if patch in self.returned_landings:
                 self.stuck("the landing repair returned the same failed patch-id again",
                            failure=self.landing_repair_prompt(output, origin, origin["item"], replay=True))
             self.returned_landings.add(patch)
             return self.repair_landing(output, origin, reports, replay=True)
+        return self.landing_probe_task(patch)
+
+    def landing_probe_task(self, patch):
         if task := self.landing_probe_repair(patch):
             self.last_judge = task
             return task, []
@@ -897,14 +930,19 @@ class Item(ItemStart):
         """harness/failure-origin.md, version 1. Require an exact partition."""
         answer = self.land_answer(".", f"NASHI_CHECK_OUTPUT={quote(path)} harness/failure-origin {self.item}")
         remaining = signature.copy()
-        for key in ("item", "main", "varying"):
+        if answer and "listed" in answer:
+            keys = ("item", "main", "varying", "listed")
+        else:
+            keys = ("item", "main", "varying")
+        for key in keys:
             if not answer or not isinstance(answer.get(key), list):
                 return None
             for unit in answer[key]:
                 if not isinstance(unit, list) or not all(isinstance(s, str) for s in unit) or tuple(unit) not in remaining:
                     return None
                 remaining.remove(tuple(unit))
-        if "unavailable" in answer and (not text(answer["unavailable"]) or len(answer["item"]) != len(signature)):
+        laid = answer["item"] + answer.get("listed", [])
+        if "unavailable" in answer and (not text(answer["unavailable"]) or len(laid) != len(signature)):
             return None
         if remaining or ("record_error" in answer and not text(answer["record_error"])):
             return None
@@ -944,8 +982,11 @@ class Item(ItemStart):
         task = f"{lead} Fix only the following item failures in the item worktree and commit.\n{self.steps.repair_units(units)}"
         if origin.get("unavailable"):
             task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
-        if origin["main"] or origin["varying"]:
-            task += "\nThese failures are not yours. Leave them alone.\n" + self.steps.repair_units(dict(main=origin["main"], varying=origin["varying"]))
+        others = dict(main=origin["main"], varying=origin["varying"])
+        if origin.get("listed"):
+            others["listed"] = origin["listed"]
+        if any(others.values()):
+            task += "\nThese failures are not yours. Leave them alone.\n" + self.steps.repair_units(others)
         return task
 
     def name_collision_areas(self, unit):
@@ -1203,6 +1244,8 @@ class Item(ItemStart):
             if land.get("clashes"):
                 self.steps.keep_clashes(land["clashes"])
             status = land.get("status", "undefined")
+            if status != "check-failed":
+                self.listed_landings = 0
             phases = land.get("phases")
             if status == "judge-unable" or (status == "check-failed" and isinstance(phases, dict) and "judge_unable" in phases):
                 reason = phases.get("judge_unable") if isinstance(phases, dict) else None
@@ -1263,6 +1306,10 @@ class Item(ItemStart):
                 if not origin:
                     self.defect("harness/failure-origin gave no valid result for the failed landing")
                 main, varying = origin["main"], origin["varying"]
+                if not (origin["item"] or main or varying):
+                    self.land_over_listed(origin["listed"])
+                    continue
+                self.listed_landings = 0
                 if not origin["item"]:
                     base = None
                     if not main:
@@ -1334,6 +1381,7 @@ class Item(ItemStart):
         self.landing_probe_failures = History()
         self.failed_landings = {}
         self.returned_landings = set()
+        self.listed_landings = 0
         self.landing_summaries = []
         self.review_holdouts = ()
         initial = self.args.get("initial")

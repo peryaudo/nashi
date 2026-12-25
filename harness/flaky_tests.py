@@ -74,21 +74,34 @@ def check_changes(root, entries, eligible):
             raise ValueError(f"{LIST}: only {repair} may remove the entry: {command}: {case}")
 
 
+def _git(root, *args):
+    return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True).stdout
+
+
+def _committed(root, commit, eligible):
+    if not _git(root, "ls-tree", commit, "--", LIST).startswith((b"100644 blob ", b"100755 blob ")):
+        raise ValueError(f"{commit}:{LIST}: expected a regular file")
+    return parse(_git(root, "cat-file", "blob", f"{commit}:{LIST}"), eligible, f"{commit}:{LIST}")
+
+
+def listed_on_main(root, eligible):
+    """The entries of main's list, but those the branch at `root` is itself to repair."""
+    branch = _git(root, "rev-parse", "--abbrev-ref", "HEAD").decode().strip()
+    if branch == "main":
+        return set()
+    main = _git(root, "rev-parse", "refs/heads/main").decode().strip()
+    return {entry for entry in _committed(root, main, eligible) if branch != "item/" + entry[2].replace("/", "_")}
+
+
 def listed_since(root, eligible):
     """The entries that main has added since the branch left it, but those of the branch's own repair.
 
     A check may run for an hour: a case that main lists meanwhile is no failure of the branch."""
-    def git(*args):
-        return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True).stdout
-
-    branch = git("rev-parse", "--abbrev-ref", "HEAD").decode().strip()
-    if branch == "main":
-        return set()
-    main = git("rev-parse", "refs/heads/main").decode().strip()
-    base = git("merge-base", main, "HEAD").decode().strip()
-    now, then = (parse(git("cat-file", "blob", f"{commit}:{LIST}"), eligible, f"{commit}:{LIST}")
-                 for commit in (main, base))
-    return {entry for entry in now - then if branch != "item/" + entry[2].replace("/", "_")}
+    listed = listed_on_main(root, eligible)
+    if not listed:
+        return listed
+    base = _git(root, "merge-base", "refs/heads/main", "HEAD").decode().strip()
+    return listed - _committed(root, base, eligible)
 
 
 def quarantined(command, status, output, entries):

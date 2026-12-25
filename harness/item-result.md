@@ -269,8 +269,18 @@ a new streak. Goal findings have the separate stopping rule below.
   the warning and third-occurrence rule. A pre-landing lint report
   repeats if it contains all units of the preceding failure or equals
   any set seen earlier for that judge.
-- A landing with no `item` failure consumes no attempt and leaves the
-  history unchanged. Any `main` failure then ends the run `blocked`.
+- Units that main lists as flaky are [`listed`](failure-origin.md#listed-units),
+  and a repair task names them as not the worker's. When nothing but listed
+  units failed, no worker is asked and the flow lands again at once,
+  rebased, at most three times in a row. A fourth such failure ends the run
+  `blocked`, not `stuck`, with `forPlanner.failures` holding empty `main` and
+  `varying` arrays and the `listed` units. Any other landing result starts
+  the count anew. When a worker leaves the patch-id of a failed landing
+  unchanged and every `item` unit of that failure is listed by then, the flow
+  lands again in the same way, which counts toward the same three. Where only
+  some are listed, the repair task drops those.
+- A landing with no `item` failure but a `main` or `varying` one consumes no
+  attempt and leaves the history unchanged. Any `main` failure then ends the run `blocked`.
   For `varying` failures alone the flow retries landing once, including
   pre-landing lints, without another worker. After the retry's quick lints,
   the flow compares the first landing's units to the lists on main and at
@@ -587,7 +597,9 @@ phase end. Incomplete, ambiguous or later evidence starts at the first phase.
 
 After an item-owned landing check failure, the fix flow remembers the patch-id
 and its saved judge output for the run. If that patch-id returns,
-the flow sends the saved output back for repair before another landing.
+the flow sends the saved output back for repair before another landing,
+unless main has [listed](failure-origin.md#listed-units) every unit that was
+the item's.
 Failure-unit lists of more than 4,096 UTF-8 bytes are passed by path to
 read-only JSON files in `harness/state/task-inputs/`. Smaller lists are
 included directly in the task. The files stay available when a run is

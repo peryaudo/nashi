@@ -3874,7 +3874,7 @@ class CheckSignatureTest(unittest.TestCase):
         self.assert_invalid(self.root / "CHECK.OUT")
 
 
-class FailureOriginTest(Scratch):
+class FailureOriginFixture(Scratch):
     """Real land, failure-origin.md v1 and dispatch-status.md v1 with tiny check commands."""
     command = "tools/conform --changed Foundation"
     lint = "tools/claudemd-check"
@@ -3941,6 +3941,9 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
         self.assertNotIn("detached", git(self.root, "worktree", "list", "--porcelain"))
         write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": "fix"}))
         return result
+
+class FailureOriginTest(FailureOriginFixture):
+    """Each failed unit is replayed and laid to its side."""
 
     def record_blocked(self, result, now, main, varying):
         expected = {"item": ITEM, "failures": {"main": main, "varying": varying}}
@@ -4931,6 +4934,148 @@ sys.exit(1 if failed else 0)
             self.assertEqual(answer[expected], [[self.command, probe]])
         self.assertEqual(self.recheck_hold(probe, failing=probe, needs=needs),
                          (False, [["main", "--changed", self.whole]], ""))
+
+
+class ListedWhileLandingTest(FailureOriginFixture):
+    """failure-origin.md, "Listed units", through the real landing and failure-origin."""
+    case = "test_example (__main__.Runner)"
+    own = "test_own (__main__.Runner)"
+    repair = "harness/flaky-test_long_run"
+    unit = "python3 harness/tests/test_long_run.py"
+
+    def setUp(self):
+        super().setUp()
+        self.command = self.unit
+        # The replayed test fails the cases that CASES names, and may list the first on main meanwhile.
+        write(self.path / "harness/tests/test_long_run.py", f"""import os, subprocess, sys
+with open(os.environ["REPLAYS"], "a") as log:
+    log.write(os.getcwd() + "|||test\\n")
+if os.environ.get("LIST_IN_REPLAY"):
+    root = {self.root!r}
+    with open(os.path.join(root, "harness/flaky-tests.txt"), "w") as listing:
+        listing.write(os.environ["LIST_IN_REPLAY"])
+    subprocess.run(["git", "-C", root, "commit", "-qm", "list", "--", "harness/flaky-tests.txt"])
+# The cases fail in the item's worktree alone, not on the detached checkout of main.
+cases = os.environ["CASES"] if os.path.basename(os.path.dirname(os.getcwd())) == ".worktrees" else ""
+for name in cases.split(","):
+    if name:
+        print("FAIL: " + name)
+sys.exit(bool(cases))
+""")
+        git(self.root, "add", "--", "harness/tests/test_long_run.py")
+        git(self.root, "commit", "-qm", "stand-in unit test")
+
+    def entry(self, case=None, repair=None):
+        return f"{self.command}\t{case or self.case}\t{repair or self.repair}\n"
+
+    def failed(self, *cases, status=1):
+        report = CheckSignatureTest.check([(self.command, "\n".join("FAIL: " + case for case in cases))])
+        return report.replace("(status 1)", f"(status {status})")
+
+    def list_on_main(self, *entries):
+        write(self.path / "harness/flaky-tests.txt", "".join(entries))
+        git(self.root, "commit", "-qm", "list a flaky test", "--", "harness/flaky-tests.txt")
+
+    def origin(self, *cases, item_fails=(), args=(), listing="", status=1):
+        if not Path(self.wt).exists():
+            subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        write(self.wt / ".build/check.out", self.failed(*cases, status=status))
+        self.log.unlink(missing_ok=True)
+        env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", CASES=",".join(item_fails),
+                   LIST_IN_REPLAY=listing)
+        ran = subprocess.run(["harness/failure-origin", *args, ITEM], cwd=self.root, capture_output=True,
+                             text=True, env=env, timeout=HANG_LIMIT)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        replays = self.log.read_text().splitlines() if self.log.exists() else []
+        return json.loads(ran.stdout), sum(line.endswith("|test") for line in replays)
+
+    def units(self, *cases):
+        return [[self.command, case] for case in cases]
+
+    def test_a_case_listed_during_the_check_is_not_replayed(self):
+        # The item's tree has no entry: only main's list says so.
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        self.list_on_main(self.entry())
+        answer, replays = self.origin(self.case, item_fails=[self.case])
+        self.assertEqual(answer, {"item": [], "main": [], "varying": [], "listed": self.units(self.case)})
+        self.assertEqual(replays, 0)
+
+    def test_a_case_listed_during_the_replay_is_not_laid_to_the_item(self):
+        answer, replays = self.origin(self.case, item_fails=[self.case], listing=self.entry())
+        self.assertEqual(answer, {"item": [], "main": [], "varying": [], "listed": self.units(self.case)})
+        self.assertEqual(replays, 2)
+
+    def test_a_listed_case_beside_one_of_the_items_own_leaves_that_one_to_the_item(self):
+        self.list_on_main(self.entry())
+        both = [self.case, self.own]
+        answer, replays = self.origin(*both, item_fails=both)
+        self.assertEqual({key: answer[key] for key in ("item", "main", "listed")},
+                         {"item": self.units(self.own), "main": [], "listed": self.units(self.case)})
+        self.assertEqual(replays, 2)
+
+    def test_the_item_that_repairs_the_entry_still_answers_for_it(self):
+        self.list_on_main(self.entry(repair=ITEM))
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        # The repair removes the entry on its branch.
+        write(self.wt / "harness/flaky-tests.txt", "")
+        git(self.wt, "commit", "-qm", "repair the test", "--", "harness/flaky-tests.txt")
+        answer, replays = self.origin(self.case, item_fails=[self.case])
+        self.assertEqual(answer, {"item": self.units(self.case), "main": [], "varying": []})
+        self.assertEqual(replays, 2)
+
+    def test_a_command_that_did_not_exit_1_is_not_excused(self):
+        self.list_on_main(self.entry())
+        self.assertEqual(self.origin(self.case, args=["--listed"], status=2), ({"listed": []}, 0))
+        self.assertEqual(self.origin(self.case, args=["--listed"]), ({"listed": self.units(self.case)}, 0))
+
+    def test_a_malformed_main_list_fails_the_judge(self):
+        self.list_on_main("not an entry\n")
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        write(self.wt / ".build/check.out", self.failed(self.case))
+        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                             text=True, env=scratch_env(), timeout=HANG_LIMIT)
+        self.assertEqual((ran.returncode, ran.stdout), (2, ""))
+        self.assertIn("cannot read main's flaky test list", ran.stderr)
+
+    def lands(self):
+        return sum("shell start [.] harness/land " in line for line in (self.run_dir / "log").read_text().splitlines())
+
+    def roles(self):
+        return [call["role"] for call in self.calls()]
+
+    def test_a_listed_failure_lands_again_without_a_worker(self):
+        self.scenario({"implementer": {"mainEdit": ["harness/flaky-tests.txt", self.entry()]}})
+        with patch.dict(os.environ, CASES=self.case):
+            result = self.run_reports([self.failed(self.case)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(self.roles(), ["implementer", "reviewer"])
+        self.assertEqual(self.lands(), 2)
+
+    def test_the_fourth_listed_failure_in_a_row_blocks_the_run(self):
+        self.scenario({"implementer": {"mainEdit": ["harness/flaky-tests.txt", self.entry()]}})
+        with patch.dict(os.environ, CASES=self.case):
+            result = self.run_reports([self.failed(self.case)] * 4)
+        self.assertEqual((result["status"], result["forPlanner"]["failures"]),
+                         ("blocked", {"main": [], "varying": [], "listed": self.units(self.case)}), result)
+        self.assertEqual(self.lands(), 4)
+        self.assertEqual(self.roles(), ["implementer", "reviewer"])
+
+    def test_three_listed_failures_in_a_row_still_land(self):
+        self.scenario({"implementer": {"mainEdit": ["harness/flaky-tests.txt", self.entry()]}})
+        with patch.dict(os.environ, CASES=self.case):
+            result = self.run_reports([self.failed(self.case)] * 3)
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(self.lands(), 4)
+
+    def test_a_case_listed_after_the_workers_answer_lands_again(self):
+        # The repair changes nothing, and main lists the case while the worker answers.
+        self.scenario({"implementer": {"turns": [{}, {"mainEdit": ["harness/flaky-tests.txt", self.entry()]}]}})
+        with patch.dict(os.environ, CASES=self.case):
+            result = self.run_reports([self.failed(self.case)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(self.roles()[:3], ["implementer", "reviewer", "implementer"])
+        self.assertEqual(self.roles().count("implementer"), 2)
+        self.assertEqual(self.lands(), 2)
 
 
 class FixConflictTest(Scratch):
