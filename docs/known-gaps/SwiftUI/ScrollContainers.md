@@ -59,3 +59,4 @@ and three sections of equal rows.
 - A `scrollTo` of a `List` moves once the list has laid out, by the rows' frames.
 - `LazyHStack(alignment:)` with a text baseline traps.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:725: A `ForEach` or `Group` under `badge(_:)`, `onPreferenceChange(_:perform:)`, `refreshable(action:)` or `listStyle(_:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:725: A `ForEach` or `Group` under `transition(_:)` or `sheet(isPresented:onDismiss:content:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
