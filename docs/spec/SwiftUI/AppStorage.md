@@ -122,8 +122,67 @@ Count the evaluations of each `body`, one action at a time.
 
 ## Answered by the oracle
 
-- U25, first half: `AppStorage<Value>` is not `Sendable` when `Value` is a non-`Sendable` class. The compiler rejected a probe that required it
-  ("does not conform to the 'Sendable' protocol"), against D2, so the conformance holds where `Value: Sendable`.
+Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
+
+### Values
+
+- U1. An absent key gives the default, or `nil`, and mounting and reading store nothing in any domain (`default_absent_key`,
+  `optional_absent_key`).
+- U2. A registered value is what both forms give over their default (`registered_fallback_values`).
+- U3. A value is stored as itself, a raw-representable as its raw value and a `URL` as `set(_:forKey:)` of a `URL` stores it: archived data for
+  a web URL, a path string for a file URL (`written_value_forms`, `url_written_form`). Reading follows `url(forKey:)`, so a stored string is a file
+  path and data that is no archived URL gives the default or `nil` (`url_read_back`).
+- U4. A present value is read as the typed getter reads it: `Int` over `"5"`, `2.67` and `true` is 5, 2 and 1, `Bool` over `1`, `2` and `"YES"`
+  is true, `Double` over `3` and `"1.5"` is 3.0 and 1.5, `String` over `7` and `true` is `"7"` and `"1"`. `Int` over data is 0, not the default.
+  `URL` over a number, `Data` over a string and `Date` over a number give the default or `nil`. The optional forms agree (`mismatched_numbers`,
+  `mismatched_numbers_optional`, `mismatched_objects`, `externally_stored_values`).
+- U5. A raw value that no case has gives the default or `nil`. A number under a `String` raw value is no case; the string `"3"` under an `Int`
+  raw value is the case 3 (`unknown_raw_values`).
+- U6. Writing `nil` removes the key; a registered value then shows (`nil_write_removes`).
+- U7. Every write is stored and posts `didChangeNotification`, also the default over an absent key and an equal value
+  (`default_and_repeat_writes`).
+- U8. Each property on a key gives its own default while nothing is stored (`two_defaults_one_key`).
+- U9. A write through the property or binding is read back at once. After `set` or `removeObject` on the store in the same action the property
+  still gives the value it had (`read_after_write`).
+- U10. A property that is not mounted reads and writes its `store` argument, or else `UserDefaults.standard` (`unmounted_property`). A write
+  during `body` is stored, read back at once and evaluates the view again (`write_during_body`).
+
+### The store
+
+- U11. The `store` argument wins over the environment, and the nearest `defaultAppStorage` wins; sheets and pushed destinations take the
+  environment of where they are declared (`store_selection`, `store_in_presentations`).
+- U12. Another argument or environment store is read and followed, and the old one no longer (`argument_store_changes`,
+  `environment_store_changes`).
+
+### Changes from elsewhere
+
+- U14. A view follows what is done through its own store object: `set`, `removeObject`, `register(defaults:)`, `setPersistentDomain` and
+  `removePersistentDomain`, evaluated after the action and not inside it. A `set` through another object of the same suite evaluates nothing,
+  against what D1 suggests (`outside_changes`).
+- U15. A write from a background thread reaches the view later, not before the writer returns (`background_thread_write`).
+- U16. A key with a space behaves as a plain one. A key that starts with `"@"` never evaluates its view, not even after the property's own
+  write. A view with a dotted key is evaluated after every change to the store, also of other keys (`punctuated_keys`).
+- U17. Another key and another store evaluate nothing (`evaluations_unrelated_keys`). `addSuite(named:)`, `removeSuite(named:)` and a write
+  through the added suite's object evaluate no reader of `standard` (`added_suite_changes`).
+
+### Evaluations
+
+- U18. A change of the stored reading evaluates the readers once, an equal value none, whether written through the property, the binding or the
+  store. The comparison is of what is stored, not of a raw-representable's `==`, and `1` over `true` is equal for a `Bool`
+  (`evaluations_by_writer`, `evaluations_of_equal_values`, `evaluations_custom_equality`).
+- U20. Only a view that reads the value in `body`, itself or through the binding, is evaluated (`evaluations_without_body_read`).
+- U21. All readers of a key are evaluated; several writes in one action give one evaluation, also when they end at the old value
+  (`evaluations_shared_and_batched`).
+- U22. A child that declares the property is evaluated on every evaluation of its parent; with another key or store it is evaluated twice, with
+  another default once (`evaluations_parent_update`).
+- U23. A child with a new key shows its value, after two evaluations, and writes of the old key no longer evaluate it (`child_key_change`).
+- U24. A key that becomes present evaluates the readers even with a value equal to the default, registered or written
+  (`evaluations_value_equals_default`, `default_and_repeat_writes`).
+
+### Types
+
+- U25. `AppStorage<Value>` is not `Sendable` when `Value` is a non-`Sendable` class: the compiler rejected a probe that required it, against D2.
+  Its members can be used outside the main actor (`compile_members`).
 
 ## Not probed
 
@@ -132,3 +191,12 @@ Count the evaluations of each `body`, one action at a time.
 - A change made by another process or an app extension sharing an app group: needs two processes on one store.
 - U26: a probe cannot record a diagnostic, and one that does not compile stops the oracle run of the whole area. The declarations have only the
   `Int` and `String` initializers, after D3.
+- Keys with `"@"` after the first character, and with both a leading `"@"` and a dot: taken as a plain key and as an `"@"` key. A view of each,
+  written through the property and the store, would settle them.
+- A dotted key when another store object, or another store, changes: the target evaluates only for a changed value of its key or a post of its
+  own store object.
+- `register(defaults:)` through another object than the property's store: the target does not follow it.
+- A stored value changed between two that are no case of a raw-representable (`"zz"` to `"yy"`): the target evaluates the readers.
+- A `String` or `Data` property over `Data` or a number, and an `Int` property over a string that is no number: the target follows the typed
+  getter. A `Double` or `Date` NaN written twice: the target counts it as equal.
+- A write inside `withAnimation`: whether the dependent content animates.

@@ -3702,6 +3702,96 @@ precondition(germanSize.width > englishSize.width)
                     self.assertTrue(225 < near < farther < 255, (near, farther, clear))
                     self.assertEqual(clear, 255)
 
+    def test_swiftui_app_storage_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-storage-") as scratch:
+            executable = Path(scratch) / "app-storage"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIAppStoragePicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def nodes(node):
+                yield node
+                for child in node["children"]:
+                    yield from nodes(child)
+
+            def read():
+                time.sleep(0.5)
+                return {element["label"]: element["frame"]
+                        for node in nodes(json.loads(command("tree")))
+                        for element in node.get("accessibilityElements", []) if element["label"]}
+
+            def tap(labels, label):
+                x, y, width, height = labels[label]
+                command("tap", f"{x + width / 2},{y + height / 2}")
+                return read()
+
+            def inked(pixel, frame):
+                x, y, width, height = frame
+                # Black text and the tinted titles of buttons alike differ from white in some channel.
+                return sum(min(pixel(column, row)[:3]) < 200
+                           for row in range(round(y * 3), round((y + height) * 3))
+                           for column in range(round(x * 3), round((x + width) * 3)))
+
+            def drawn(labels, *expected):
+                image = Path(scratch) / "screen.png"
+                command("screenshot", "-o", str(image))
+                pixel = png_pixels(image.read_bytes())
+                for label in expected:
+                    self.assertIn(label, labels)
+                    self.assertGreater(inked(pixel, labels[label]), 30, label)
+                # The texts and buttons stand one below another in their written order.
+                tops = [labels[label][1] for label in expected]
+                self.assertEqual(tops, sorted(tops))
+
+            command("install", "app-storage", executable)
+            session = command("run", "app-storage").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            def used():
+                return sum(map(int, Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[11:13]))
+
+            try:
+                # The launch is over once the app takes no more processor time for two seconds.
+                deadline = time.monotonic() + HANG_LIMIT
+                previous = -1
+                while (now := used()) != previous:
+                    self.assertLess(time.monotonic(), deadline, "the app never came to rest")
+                    previous = now
+                    time.sleep(2)
+                # A second reading of an unchanged screen brings the accessibility client.
+                command("tree")
+                command("tree")
+                labels = read()
+                drawn(labels, "values false 7 2.5 low nil", "converted 5 2 low 31",
+                      "stored absent absent absent absent absent 31", "others 3 true 1.5",
+                      "read 1.0 1 nil", "forms absent absent absent", "early 5 5",
+                      "Write", "Outside", "Twin", "Erase")
+                labels = tap(labels, "Write")
+                drawn(labels, "values true 41 2.75 high 1", "converted 5 2 low 31",
+                      "stored 1 41 2.75 high 1 31", "others 3 true 1.5", "read 9.0 2 /n/x",
+                      "forms 9.0 [8, 7] /n/x", "early 5 5", "Write")
+                labels = tap(labels, "Outside")
+                drawn(labels, "values true 50 2.75 high 1", "stored 1 50 2.75 high 1 31")
+                # Another object of the same suite is not heard.
+                labels = tap(labels, "Twin")
+                drawn(labels, "values true 50 2.75 high 1", "stored 1 50 2.75 high 1 31")
+                labels = tap(labels, "Erase")
+                drawn(labels, "values true 60 2.75 high nil", "stored 1 60 2.75 high absent 31")
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_swiftui_text_fields_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-text-fields-") as scratch:
             executable = Path(scratch) / "text-fields"

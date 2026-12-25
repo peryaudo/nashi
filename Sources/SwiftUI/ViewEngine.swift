@@ -793,7 +793,7 @@ internal struct SafeArea {
             node.previous = evaluatedInput
             node.body = EvaluationContext.evaluate(on: node) {
                 let prepared = updated(mounted, initial: initial)
-                if node.externalProperties.isEmpty { return animation.followingModel(of: node) { prepared.body } }
+                if !node.externalProperties.values.contains(where: { $0 is any ExternalMountStorage }) { return animation.followingModel(of: node) { prepared.body } }
                 return withObservationTracking { prepared.body } onChange: { [weak node] in
                     node?.invalidateObservedProperty()
                 }
