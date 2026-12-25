@@ -7607,6 +7607,28 @@ exit 129
         self.assertIn(f"preland-lints: QUARANTINED (flaky): {command}: test_x (__main__.C.test_x)",
                       Path(answer["output"]).read_text().splitlines())
 
+    def test_preland_refuses_a_flaky_entry_for_the_console_name_test_as_make_check_does(self):
+        command = "python3 harness/tests/test_dispatch.py ConsoleNameTests"
+        self.fail_self_tests(command)
+        self.item_changes("harness/changed")
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        # make check runs the class in the whole file, which tests the hooks and is never quarantined.
+        for listed in ("python3 harness/tests/test_dispatch.py", command):
+            with self.subTest(listed=listed):
+                write(Path(self.root, "harness/flaky-tests.txt"),
+                      f"{listed}\ttest_x (__main__.C.test_x)\tharness/repair\n")
+                git(self.root, "commit", "-qm", "list a protected test", "--", "harness/flaky-tests.txt")
+                answer = self.preland(1)
+                self.assertEqual(answer["status"], "failed")
+                lines = Path(answer["output"]).read_text().splitlines()
+                self.assertEqual([line for line in lines if line.startswith("$ ") and line.endswith("(exit 1)")],
+                                 [f"$ {command} (exit 1)", "$ tools/check --validate-flaky-list (exit 1)"])
+                refusal = f"harness/flaky-tests.txt:1: command cannot be quarantined: {listed}"
+                self.assertIn("flaky-tests: " + refusal, lines)
+                check = subprocess.run(["tools/check", "--validate-flaky-list"], cwd=wt, env=scratch_env(),
+                                       capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual((check.returncode, check.stdout), (1, f"flaky-tests: {refusal}\n"), check.stderr)
+
     def test_preland_imports_new_names_from_existing_item_modules(self):
         wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
         changed = (wt / "harness/check_details.py").read_text() + "\nITEM_CHECK_NAME = 'item'\n"

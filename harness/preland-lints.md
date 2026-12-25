@@ -22,7 +22,8 @@ starts a build, needs the target or waits for the machine's clock stays out.
 and repaired as a failed lint is, with the same exit codes and failure units.
 One whose every failed case is on the [flaky test
 list](check-signature.md#flaky-test-list), as `make check` reads it, passes
-with exit 0, and its row starts with a `preland-lints: QUARANTINED (flaky):`
+with exit 0 (no case of `test_dispatch.py`, whole or one class, can be listed:
+it tests the hooks), and its row starts with a `preland-lints: QUARANTINED (flaky):`
 line. An invalid list found while a self-test fails adds a failed
 `tools/check --validate-flaky-list` row.
 
