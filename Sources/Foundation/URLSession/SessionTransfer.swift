@@ -114,6 +114,8 @@ internal final class SessionTransfer: @unchecked Sendable {
     private var redirects = 0
     private var live: LiveLoad?
     private var resourceTimer: DispatchWorkItem?
+    /// Where the resource limit of a live load lies on the machine's clock.
+    private var resourceDeadline: DispatchTime?
     private var refusedRedirect: (response: HTTPURLResponse, body: Data)?
     /// A server has redirected the task to another scheme, host or port.
     private var leftOrigin = false
@@ -285,7 +287,7 @@ internal final class SessionTransfer: @unchecked Sendable {
     /// The limit on the whole load, its waits and redirects included.
     private func startResourceTimer(_ task: URLSessionTask) {
         guard resourceTimer == nil,
-              let deadline = LiveNetwork.deadline(session.settings.timeoutIntervalForResource,
+              let limit = LiveNetwork.deadline(session.settings.timeoutIntervalForResource,
                                                   "URLSessionConfiguration.timeoutIntervalForResource")
         else { return }
         let item = DispatchWorkItem { [weak self] in
@@ -293,7 +295,14 @@ internal final class SessionTransfer: @unchecked Sendable {
             self.complete(current, error: self.urlError(.timedOut, task: current))
         }
         resourceTimer = item
-        session.work.asyncAfter(deadline: .now() + deadline, execute: item)
+        let deadline = DispatchTime.now() + limit
+        resourceDeadline = deadline
+        LiveNetwork.schedule(item, on: session.work, at: deadline)
+    }
+
+    /// Whether the resource limit has passed, whether or not its timer has been handled.
+    private var isPastResourceLimit: Bool {
+        resourceDeadline.map { DispatchTime.now() >= $0 } ?? false
     }
 
     private func sent(_ total: Int64, task: URLSessionTask) {
@@ -337,6 +346,7 @@ internal final class SessionTransfer: @unchecked Sendable {
         guard running else { return }
         while !pending.isEmpty, !awaitingDecision, self.task?.state == .running {
             guard let task = self.task else { return }
+            if isPastResourceLimit { return complete(task, error: urlError(.timedOut, task: task)) }
             switch pending.removeFirst() {
             case .response(let response, let policy):
                 received(response, policy: policy, task: task)
@@ -521,6 +531,9 @@ internal final class SessionTransfer: @unchecked Sendable {
                         self.session.work.async {
                             guard self.awaitingDecision, task.state != .completed && task.state != .canceling else { return }
                             self.awaitingDecision = false
+                            if self.isPastResourceLimit {
+                                return self.complete(task, error: self.urlError(.timedOut, task: task))
+                            }
                             if let result { cache.storeCachedResponse(result, for: dataTask) }
                             self.complete(task)
                         }

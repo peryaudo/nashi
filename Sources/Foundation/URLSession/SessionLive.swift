@@ -40,6 +40,11 @@ internal enum LiveNetwork {
         return seconds < 1_000_000_000 ? seconds : nil
     }
 
+    /// Queues `item` at `deadline` of the machine's time, in which a server answers.
+    static func schedule(_ item: DispatchWorkItem, on queue: DispatchQueue, at deadline: DispatchTime) {
+        nashiAfterMachineTime(deadline) { queue.async(execute: item) }
+    }
+
     static func error(_ code: URLError.Code, url: URL?, description: String? = nil) -> URLError {
         var info: [String: Any] = [:]
         if let url {
@@ -202,7 +207,7 @@ internal final class LiveLoad: @unchecked Sendable {
             if idle && !self.isAwaitingDelegate() { self.fail(.timedOut) } else { self.rearm() }
         }
         timer = item
-        session.work.asyncAfter(deadline: .now() + deadline, execute: item)
+        LiveNetwork.schedule(item, on: session.work, at: .now() + deadline)
     }
 
     private func active() {

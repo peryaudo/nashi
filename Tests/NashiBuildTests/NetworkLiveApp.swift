@@ -120,6 +120,50 @@ func code(_ load: () async throws -> Void) async -> Int {
 func fetchCode(_ session: URLSession, _ request: URLRequest) async -> Int {
     await code { _ = try await session.data(for: request) }
 }
+/// The code of a load that a limit of `limit` seconds ends: at its time on the machine's clock.
+func limited(_ limit: Double, _ session: URLSession, _ request: URLRequest) async -> Int {
+    let start = DispatchTime.now().uptimeNanoseconds
+    let result = await fetchCode(session, request)
+    let seconds = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9
+    // The server of a load that nothing ends gives up after 60 seconds.
+    check(seconds >= limit && seconds < limit + 30, "a limit of \(limit) s ended after \(seconds) s")
+    return result
+}
+/// The request and resource limits, which are the same with a session's clock and without.
+func checkLimits() async {
+    var impatient = request("/stall")
+    impatient.timeoutInterval = 1
+    check(await limited(1, ephemeral(), impatient) == -1001, "request's timeout")
+    check(await limited(0.5, ephemeral { $0.timeoutIntervalForRequest = 0.5 }, request("/stall")) == -1001,
+          "configured timeout")
+    // Forty pieces 0.1 seconds apart outlast a request timeout of three seconds.
+    let (slow, _) = try! await ephemeral { $0.timeoutIntervalForRequest = 3 }.data(from: at("/dribble"))
+    check(slow == Data(String(repeating: "a", count: 40).utf8), "data rearms the request timeout")
+    check(await limited(1, ephemeral { $0.timeoutIntervalForResource = 1 }, request("/endless")) == -1001,
+          "resource timeout")
+
+    // A load whose end is handled after the resource limit fails, also when it is handled before
+    // the limit's timer. Without a delegate queue a completion handler runs on the session's own
+    // queue, so a load that ends at once can hold that queue. The answer comes after 1 s, behind a
+    // hold until 3 s, and a second hold, queued at 2 s, lasts until 6 s: the queue takes the answer
+    // between the two, and its end, one step later, stands behind the second and ahead of the
+    // timer's, which comes at 4 s.
+    let late = ephemeral { $0.timeoutIntervalForResource = 4 }
+    let ended = DispatchSemaphore(value: 0)
+    let outcome = Log()
+    let hold: @Sendable () -> Void = {
+        late.dataTask(with: URL(string: "nashi-other://held/")!) { _, _, _ in usleep(3_000_000) }.resume()
+    }
+    late.dataTask(with: at("/held")) { _, _, error in
+        outcome.add("\((error as? URLError)?.code.rawValue ?? 0)")
+        ended.signal()
+    }.resume()
+    hold()
+    usleep(2_000_000)
+    hold()
+    ended.wait()
+    check(outcome.all == ["-1001"], "an end handled after the resource limit \(outcome.all)")
+}
 func status(_ response: URLResponse) -> Int { (response as! HTTPURLResponse).statusCode }
 func ephemeral(_ change: (URLSessionConfiguration) -> Void = { _ in }) -> URLSession {
     let configuration = URLSessionConfiguration.ephemeral
@@ -334,14 +378,7 @@ case "failures":
     check(await fetchCode(session, request("/garbage")) == -1017, "not HTTP")
     check(await fetchCode(session, URLRequest(url: URL(string: "nashi-other://127.0.0.1/")!)) == -1002, "scheme")
 
-    var impatient = request("/stall")
-    impatient.timeoutInterval = 1
-    check(await fetchCode(session, impatient) == -1001, "request's timeout")
-    check(await fetchCode(ephemeral { $0.timeoutIntervalForRequest = 0.5 }, request("/stall")) == -1001, "configured timeout")
-    // Five pieces 0.4 seconds apart outlast a request timeout of one second, not a resource timeout of one.
-    let (slow, _) = try await ephemeral { $0.timeoutIntervalForRequest = 1 }.data(from: at("/dribble"))
-    check(slow == Data("aaaaa".utf8), "data rearms the request timeout")
-    check(await fetchCode(ephemeral { $0.timeoutIntervalForResource = 1 }, request("/dribble")) == -1001, "resource timeout")
+    await checkLimits()
 
     let pending = Task { await fetchCode(session, request("/stall")) }
     try await Task.sleep(nanoseconds: 300_000_000)
@@ -351,7 +388,7 @@ case "failures":
     let cancelling = URLSession(configuration: .ephemeral, delegate: recorder, delegateQueue: nil)
     let task = cancelling.dataTask(with: at("/half-wait"))
     task.resume()
-    while recorder.log.all.isEmpty { try await Task.sleep(nanoseconds: 20_000_000) }
+    while recorder.log.all.isEmpty { usleep(20_000) }
     task.cancel()
     recorder.wait()
     check(recorder.log.all.last == "complete -999", "cancelled midway \(recorder.log.all)")
@@ -402,7 +439,7 @@ case "connectivity":
     let recorder = Recorder()
     let interrupted = URLSession(configuration: .ephemeral, delegate: recorder, delegateQueue: nil)
     interrupted.dataTask(with: at("/half-wait")).resume()
-    while recorder.log.all.isEmpty { try await Task.sleep(nanoseconds: 20_000_000) }
+    while recorder.log.all.isEmpty { usleep(20_000) }
     say("loading")
     recorder.wait()
     check(recorder.log.all.last == "complete -1005", "lost midway \(recorder.log.all)")
@@ -416,6 +453,26 @@ case "connectivity":
     waiting.dataTask(with: at("/echo")).resume()
     waiter.wait()
     check(waiter.log.all == ["response 200", "data", "complete 0"], "after the wait \(waiter.log.all)")
+
+case "limits":
+    await checkLimits()
+
+case "advance":
+    let transport = try SessionTransport(response: { _ in .failure("not a UI app") })!
+    transport.drivesClock = true
+    Thread { while true { _ = try? transport.serveNextRequest(timeoutMilliseconds: -1) } }.start()
+    let recorder = Recorder()
+    let start = Date()
+    let configuration = URLSessionConfiguration.ephemeral
+    configuration.timeoutIntervalForResource = 1800
+    URLSession(configuration: configuration, delegate: recorder, delegateQueue: nil).dataTask(with: at("/gate")).resume()
+    while !recorder.log.all.contains("data") { usleep(20_000) }
+    say("loading")
+    // The main queue, which moves the clock, stays free.
+    await Task.detached { recorder.wait() }.value
+    check(Date().timeIntervalSince(start) >= 3600, "the clock was advanced")
+    check(recorder.log.all == ["response 200", "data", "complete 0"], "under way \(recorder.log.all)")
+    check(recorder.body.count == 2000, "the whole body")
 
 case "fixtures":
     let (data, response) = try await URLSession.shared.data(from: at("/injected"))

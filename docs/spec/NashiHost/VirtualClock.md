@@ -20,6 +20,9 @@ time.
   of them has to be made from a `now` at the call (`.now() + d`, `for: d`): how long is left is
   measured from the machine's clock at the call and rounded up to 10 ms, so that a delay of 16.7 ms is 20 ms.
 
+The limits of a load that reaches a server do not read it: they keep the machine's time, in which the server answers
+([URLSessionLive](../Foundation/URLSessionLive.md), "Time and connectivity").
+
 The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
 
 ## Modes

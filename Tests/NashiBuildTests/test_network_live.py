@@ -47,6 +47,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except OSError:
             pass
 
+    def send_pieces(self, count, pause):
+        try:
+            for _ in range(count):
+                time.sleep(pause)
+                self.wfile.write(b"a")
+                self.wfile.flush()
+        except OSError:
+            pass
+
     def handle_request(self):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         path = self.path.split("?")[0]
@@ -90,14 +99,20 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif path == "/stall":
             self.wait_for_close()
         elif path == "/dribble":
-            self.reply(200, b"", [("Content-Type", "application/json")], length=5)
-            try:
-                for _ in range(5):
-                    time.sleep(0.4)
-                    self.wfile.write(b"a")
-                    self.wfile.flush()
-            except OSError:
-                pass
+            self.reply(200, b"", [("Content-Type", "application/json")], length=40)
+            self.send_pieces(40, 0.1)
+        elif path == "/endless":
+            # More than it sends before it gives up, so the load never ends by itself.
+            self.reply(200, b"", [("Content-Type", "application/json")], length=10**6)
+            self.send_pieces(1200, 0.05)
+        elif path == "/gate":
+            self.reply(200, b"x" * 1000, [("Content-Type", "application/json")], length=2000)
+            if self.server.gate.wait(60):
+                self.wfile.write(b"x" * 1000)
+                self.wfile.flush()
+        elif path == "/held":
+            time.sleep(1)
+            self.reply(200, b"held")
         else:
             self.reply(500, b"unknown path")
 
@@ -106,6 +121,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 class Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
+
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.gate = threading.Event()
 
     def handle_error(self, request, client_address):
         pass  # A client that gives up on a certificate or a load is what several tests do.
@@ -119,7 +138,7 @@ class NetworkLiveTests(unittest.TestCase):
         cls.servers = []
         cls.environment = {name: value for name, value in os.environ.items()
                            if not name.lower().endswith("_proxy") and name != "NASHI_NETWORK_CA_FILE"}
-        executable = cls.scratch / "network-live"
+        cls.executable = executable = cls.scratch / "network-live"
         flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
         compiled = subprocess.run(
             [flags["swiftc"], "-target", flags["triple"], "-swift-version", "5",
@@ -193,6 +212,36 @@ class NetworkLiveTests(unittest.TestCase):
             unused.bind(("127.0.0.1", 0))
             self.run_app("failures", self.serve(), str(unused.getsockname()[1]))
 
+    def test_limits_without_a_session(self):
+        environment = {name: value for name, value in self.environment.items() if name != "NASHI_CLOCK"}
+        result = subprocess.run([self.executable, "limits", self.serve()], capture_output=True, text=True,
+                                timeout=HANG_LIMIT, env=dict(environment, NASHI_NETWORK="live"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines()[-1:], ["limits verified"], result.stdout)
+
+    def start_app(self, mode):
+        """A session of the app left running, and a wait for a line of its log."""
+        address = self.serve()
+        session = self.command("run", "network-live", "--network", "live", "--arg", mode,
+                               "--arg", address).stdout.strip()
+        log = self.scratch / ".nashi/sessions" / session / "output.log"
+
+        def await_line(line):
+            deadline = time.monotonic() + 60
+            while line not in log.read_text().splitlines():
+                self.assertLess(time.monotonic(), deadline, log.read_text())
+                time.sleep(0.02)
+
+        return session, await_line
+
+    def test_a_clock_advance_ends_no_load(self):
+        session, await_line = self.start_app("advance")
+        gate = self.servers[-1].gate
+        await_line("loading")
+        self.command("clock", "advance", "3600", "--session", session)
+        gate.set()
+        await_line("advance verified")
+
     def test_fixtures_come_first(self):
         address = self.serve()
         scenario = self.scratch / "scenario"
@@ -217,17 +266,7 @@ class NetworkLiveTests(unittest.TestCase):
         self.assertIn("URLSessionTask.resume()", log)
 
     def test_connectivity(self):
-        address = self.serve()
-        session = self.command("run", "network-live", "--network", "live", "--arg", "connectivity",
-                               "--arg", address).stdout.strip()
-        log = self.scratch / ".nashi/sessions" / session / "output.log"
-
-        def await_line(line):
-            deadline = time.monotonic() + 60
-            while line not in log.read_text().splitlines():
-                self.assertLess(time.monotonic(), deadline, log.read_text())
-                time.sleep(0.02)
-
+        session, await_line = self.start_app("connectivity")
         await_line("loading")
         self.command("network", "offline", "--session", session)
         await_line("waiting")

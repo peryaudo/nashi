@@ -510,6 +510,7 @@ private struct Libdispatch: @unchecked Sendable {
     let release: @convention(c) (UnsafeMutableRawPointer) -> Void
     let copyBlock: @convention(c) (UnsafeMutableRawPointer) -> UnsafeMutableRawPointer
     let releaseBlock: @convention(c) (UnsafeMutableRawPointer) -> Void
+    let globalQueue: @convention(c) (Int, UInt) -> UnsafeMutableRawPointer
 
     static let shared: Libdispatch = {
         func symbol<T>(_ name: String, in library: String, as type: T.Type) -> T {
@@ -528,8 +529,19 @@ private struct Libdispatch: @unchecked Sendable {
             retain: symbol("dispatch_retain", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
             release: symbol("dispatch_release", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
             copyBlock: symbol("_Block_copy", in: blocks, as: (@convention(c) (UnsafeMutableRawPointer) -> UnsafeMutableRawPointer).self),
-            releaseBlock: symbol("_Block_release", in: blocks, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self))
+            releaseBlock: symbol("_Block_release", in: blocks, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
+            globalQueue: symbol("dispatch_get_global_queue", in: dispatch, as: (@convention(c) (Int, UInt) -> UnsafeMutableRawPointer).self))
     }()
+}
+
+/// Runs `action` on a global queue once the machine's clock has reached `deadline`, in a session too, where
+/// `asyncAfter` waits for the virtual clock. For a limit on what answers outside the app, as a server.
+public func nashiAfterMachineTime(_ deadline: DispatchTime, _ action: @escaping @Sendable () -> Void) {
+    let dispatch = Libdispatch.shared
+    let block: @convention(block) () -> Void = action
+    withExtendedLifetime(block) {
+        dispatch.after(deadline.rawValue, dispatch.globalQueue(0, 0), unsafeBitCast(block, to: UnsafeMutableRawPointer.self))
+    }
 }
 
 /// The nanoseconds from the machine's now to the `dispatch_time_t` `when`, rounded up to 10 ms

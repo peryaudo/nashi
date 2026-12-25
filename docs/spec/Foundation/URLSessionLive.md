@@ -15,6 +15,7 @@ Read 2026-12-23 as page data under `https://developer.apple.com/tutorials/data/d
 |---|---|
 | [wait] | urlsessionconfiguration/waitsforconnectivity |
 | [idle] | urlsessionconfiguration/timeoutintervalforrequest |
+| [resource] (read 2026-12-25) | urlsessionconfiguration/timeoutintervalforresource |
 | [redirect] | urlsessiontaskdelegate/urlsession(_:task:willperformhttpredirection:newrequest:completionhandler:) |
 
 ## Which requests leave the process
@@ -78,13 +79,37 @@ other policy asks the server.
 - The request timeout is the request's own when the app gave one, else the configuration's. It
   starts again whenever bytes arrive or leave [idle], and does not end a suspended task or one
   whose delegate has not answered. The resource timeout runs from the start of the first load over
-  waits and redirects. Both end with -1001. They are measured in real time, since the server is
-  outside the virtual clock (ADR-0325). An infinite value or one of 10^9 seconds or more sets no
-  limit; zero, a negative value and NaN trap.
+  waits and redirects. Both end with -1001. They are measured on the machine's time, in a session
+  with the virtual clock too, since the server answers in that time (ADR-0325). An infinite value
+  or one of 10^9 seconds or more sets no limit; zero, a negative value and NaN trap.
+- A load whose end is handled after the resource limit does not succeed: it ends with -1001,
+  whether the end or the limit's timer is handled first. [resource] counts the timer until the
+  request completes or the interval is reached, whichever comes first, and Nashi takes a request to
+  have completed when the session handles its end. A cache decision that answers after the limit
+  also ends with -1001 and stores nothing. A cancelled task still ends with -999.
 - The session is offline after `nashi network offline` ([PathMonitor](../Network/PathMonitor.md),
   N1 to N4). A load then fails with -1009, or waits when `waitsForConnectivity` is true, under the
   resource timeout only [wait]. A load in progress fails with -1005 [wait].
 - Cancellation ends the task with -999 at once; the connection is closed within about a second.
+
+### The clock of each timer and reading of time
+
+| On the way of a live load | Clock |
+|---|---|
+| Request timeout, and its start again with each piece | Machine's |
+| Resource timeout, and the look at it when an end is handled | Machine's |
+| Waiting for connectivity | No timer of its own; the resource timeout ends it (machine's) |
+| Name lookup, connecting (`libcurl` gives up after 300 s by its own default, with -1), transfer, and the look for a cancellation | Machine's (`libcurl` and the system) |
+| Certificate dates | Machine's (the TLS library) |
+| Retries | None are made |
+| Cookie creation, `Max-Age`, `Expires` and expiry | The clock `Date()` reads: the session's. An app reads `expiresDate` against `Date()`, and `nashi clock advance` ages cookies. A server's `Expires` date is read on the session's calendar |
+| Cached answers | No age or freshness is read |
+| `Sources/Network` (`NWPathMonitor`) | Reads no time; a change comes with `nashi network` |
+| Server trust and connectivity delegate calls | No limit of their own |
+| `earliestBeginDate` | Not read |
+
+What an app waits for (`Task.sleep`, timers) and an injected response stay on the session's clock
+([VirtualClock](../NashiHost/VirtualClock.md)).
 
 ## Errors
 
@@ -121,4 +146,7 @@ No golden can settle these; a device or simulator against a server with the name
 - The code for each certificate fault and for a failed handshake, and the user info of each error.
 - The precedence of the two request timeouts, a timeout of zero, and `didSendBodyData` of a task
   with a completion handler (Nashi calls it).
+- Whether a load that the server finishes within the resource limit, and that the app handles
+  after it, succeeds on iOS.
+- Whether iOS reads a server's `Expires` against its `Date` field or the device's clock.
 - The answer of `returnCacheDataDontLoad` with nothing cached.
