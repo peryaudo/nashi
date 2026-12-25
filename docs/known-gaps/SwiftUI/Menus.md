@@ -32,15 +32,11 @@ collapsible section are not documented as items and trap too.
 - The open menu does not follow a change of state, and does not close when its source goes away; a tap closes it.
 - `nashi tap --long` is not implemented ([NashiHost/TapAndType](../NashiHost/TapAndType.md)). A long press is a finger of a live session that stays.
 
-## Probes that fail
+## A probe that fails
 
 - `toolbar_item_text_label`: the frames match. iOS records white in the middle of the `Menu`'s label and 0.992 in that of the `Button` beside
   it; the target paints 0.984, the fill of its capsule, under both. The difference, 4/255 at most, is the bar's glass, which is not drawn
   (ADR-0301).
-- `toolbar_lone_buttons_modified_text` and `toolbar_lone_menus_text`: the shapes and the ink match. The labels' frames that iOS records
-  after a window of the same frame names was taken down are those of that earlier window (20 points wide inside a shape 72 wide at
-  `width40`, and `bare100Frames` where the step measures nothing): the bar of the window taken down evaluates its labels once more. The target
-  records the frames of the bar on screen. A probe that names each mount's frames apart would settle what each bar gives.
 
 ## The bar's inset of a text
 
