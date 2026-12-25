@@ -4238,6 +4238,45 @@ final class SwiftUIAppSceneTests: XCTestCase {
                         for box in [time] + marks {
                             precondition(box.y.contains { y in box.x.contains { dark[y][$0] == white } }, "no light \\(box)")
                         }
+                        // The clock and the marks each stand out on what lies under them, in both appearances.
+                        func color(_ rgb: Int) -> UIColor {
+                            UIColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
+                                    blue: CGFloat(rgb & 255) / 255, alpha: 1)
+                        }
+                        let indigo = 0x5856d6, paleYellow = 0xfffacc
+                        // Left and right halves, and the ink of the clock and of the marks. The two
+                        // grays lie on either side of the point where white stops contrasting more.
+                        let tops = [(indigo, indigo, white, white), (paleYellow, paleYellow, black, black),
+                                    (indigo, paleYellow, white, black), (paleYellow, indigo, black, white),
+                                    (0x707070, 0x707070, white, white), (0x808080, 0x808080, black, black)]
+                        let right = onMain { () -> UIView in
+                            let view = UIView(frame: CGRect(x: 201, y: 0, width: 201, height: 874))
+                            controller.view.addSubview(view)
+                            return view
+                        }
+                        for style in [UIUserInterfaceStyle.light, .dark] {
+                            for (leftGround, rightGround, clockInk, marksInk) in tops {
+                                onMain {
+                                    window.overrideUserInterfaceStyle = style
+                                    controller.view.backgroundColor = color(leftGround)
+                                    right.backgroundColor = color(rightGround)
+                                }
+                                let picture = decode(request(directory))
+                                for (box, ink) in [(time, clockInk)] + marks.map({ ($0, marksInk) }) {
+                                    let other = white - ink
+                                    let inked = box.y.reduce(0) { sum, y in sum + box.x.filter { picture[y][$0] == ink }.count }
+                                    let wrong = box.y.reduce(0) { sum, y in sum + box.x.filter { picture[y][$0] == other }.count }
+                                    precondition(inked > 100 && wrong == 0,
+                                                 "\\(style.rawValue) \\(leftGround) \\(rightGround) \\(box): \\(inked), \\(wrong)")
+                                }
+                                // The home indicator goes by the window's style.
+                                precondition(picture[2590][603] == (style == .dark ? white : black))
+                            }
+                        }
+                        onMain {
+                            right.removeFromSuperview()
+                            controller.view.backgroundColor = .black
+                        }
                         // Drawing the window is not a picture of the screen.
                         onMain {
                             let size = window.bounds.size

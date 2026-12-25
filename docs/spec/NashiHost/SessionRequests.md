@@ -232,8 +232,8 @@ Over that rendering UIKit's screenshot draws what the system shows at the edges 
 the screen (ADR-0301), and only there: offscreen drawing, the trees and public
 values do not change. At the top: the time at the left, the device's black pill,
 and fixed marks for signal, Wi-Fi and battery (icons by `SystemIconTable`); at
-the bottom the home indicator. The marks, the time and the indicator are black, or
-white when the window's effective style is dark. The time is the machine's, hours
+the bottom the home indicator. The home indicator is black, or white when the
+window's effective style is dark. The time is the machine's, hours
 and minutes by the current locale and time zone without the day period, read
 through `StatusBarClock`, which a test sets. Where the system font lacks a character of
 the locale's form, such as its own digits, the same hours show in Latin digits. The pill's place and size, 376 by 110
@@ -243,6 +243,25 @@ first app's `launch` and `flag` steps (bucket
 the other places follow them by eye. Those pictures show no home indicator, so its
 140 by 5 points, 8 above the bottom, are Nashi's own. The time needs the system
 font's bold face, which `nashi build` stages beside an app.
+
+The time and the marks are black or white by what the picture holds under them,
+in either appearance. Apple's page of the default style
+(https://developer.apple.com/documentation/uikit/uistatusbarstyle/default) says
+that it picks a light or dark look by itself and keeps it in contrast with the
+content below, without saying how. Nashi's rule: the mean WCAG relative
+luminance of the pixels under the time (64 by 20 points from 43, 23) and, apart
+from it, under the marks (74 by 20 from 114 left of the right edge, 23); black
+where black's contrast with that luminance is at least white's (at or above about
+0.179), else white. It holds no state, so the look turns back at the same
+luminance.
+
+Not probed (no recording shows the screen's status bar over these): where the
+look turns (tops of colors and grays from black to white, light and dark
+appearance); whether the time and the marks turn apart (a gradient from left to
+right, a dark strip under the time alone); whether it turns back at the same
+brightness (a picture scrolled up and back below the bar); a navigation bar; and
+whether the home indicator follows the content too (dark and light bottoms in
+both appearances).
 
 ## Live stream (version 1 additive extension)
 

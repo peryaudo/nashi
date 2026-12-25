@@ -52,12 +52,20 @@ the target follows the rule under I2 of the memo, which no recording confirms at
 
 ## The status bar in screenshots
 
-The picture of the screen draws a status bar and a home indicator (`docs/spec/NashiHost/SessionRequests.md`) and follows the
-window's effective style alone. It follows no property by which an app hides them or asks for light or dark content, none of
-which the target implements: `prefersStatusBarHidden`, `childForStatusBarHidden`, `preferredStatusBarStyle`,
-`childForStatusBarStyle`, `modalPresentationCapturesStatusBarAppearance`, `setNeedsStatusBarAppearanceUpdate()`,
-`preferredStatusBarUpdateAnimation`, `prefersHomeIndicatorAutoHidden`, `childForHomeIndicatorAutoHidden`, SwiftUI's
-`statusBarHidden(_:)`, `persistentSystemOverlays(_:)` and `preferredColorScheme(_:)`, and the `Info.plist` keys of the status bar.
+The picture of the screen draws a status bar and a home indicator (`docs/spec/NashiHost/SessionRequests.md`). Each is left
+out where the app hides it (`prefersStatusBarHidden`, `childForStatusBarHidden`, `prefersHomeIndicatorAutoHidden`,
+`childForHomeIndicatorAutoHidden`, SwiftUI's `statusBarHidden(_:)` and `persistentSystemOverlays(_:)`). The time and the
+marks are black or white by the pixels under them; the home indicator follows the window's effective style.
+
+No app can ask for a look: `preferredStatusBarStyle`, `childForStatusBarStyle`, `modalPresentationCapturesStatusBarAppearance`
+and `preferredStatusBarUpdateAnimation` are not implemented, `setNeedsStatusBarAppearanceUpdate()` has nothing to update,
+and the `Info.plist` keys of the status bar are not read.
+
+The rule of the look is Nashi's own and not verified against the simulator in any case but two seen by eye (white over
+indigo and black over pale yellow in the light appearance). Unrecorded: where the look turns, in both appearances; whether
+the time and the marks turn apart; whether it turns back at the same brightness; a navigation bar or a scrolled picture
+below the bar; and whether the home indicator follows the content. A recording needs pictures of the whole screen, which
+an item's app recordings (`harness/app-recordings.md`) do not take.
 
 The time of a locale whose digits or other characters the system faces lack (`ar_EG`, `bn_BD`, `fa_IR` and `th_TH` among
 such locales) shows in Latin digits without the locale's other characters.
