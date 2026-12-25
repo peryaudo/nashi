@@ -74,6 +74,23 @@ def check_changes(root, entries, eligible):
             raise ValueError(f"{LIST}: only {repair} may remove the entry: {command}: {case}")
 
 
+def listed_since(root, eligible):
+    """The entries that main has added since the branch left it, but those of the branch's own repair.
+
+    A check may run for an hour: a case that main lists meanwhile is no failure of the branch."""
+    def git(*args):
+        return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True).stdout
+
+    branch = git("rev-parse", "--abbrev-ref", "HEAD").decode().strip()
+    if branch == "main":
+        return set()
+    main = git("rev-parse", "refs/heads/main").decode().strip()
+    base = git("merge-base", main, "HEAD").decode().strip()
+    now, then = (parse(git("cat-file", "blob", f"{commit}:{LIST}"), eligible, f"{commit}:{LIST}")
+                 for commit in (main, base))
+    return {entry for entry in now - then if branch != "item/" + entry[2].replace("/", "_")}
+
+
 def quarantined(command, status, output, entries):
     if status != 1:
         return set()

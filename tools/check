@@ -338,6 +338,11 @@ def main():
             elif b"bash" in first:
                 results.append(step(BASH_CHECK + path))
     phases["total_s"] = round(time.monotonic() - began, 1)
+    if any(status for _, status, _ in results):
+        try:
+            entries = entries | flaky_tests.listed_since(WT, QUARANTINABLE)
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            print(f"make check: main's flaky tests were not read: {error}", flush=True)
     results = list(apply_quarantine(results, entries))
     waiting = [said for command, status, said in results if command in (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE) and status == 6]
     results = [(command, status, said) for command, status, said in results if command not in (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE) or status != 6]

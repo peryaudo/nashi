@@ -379,6 +379,43 @@ class FlakyCheckTest(unittest.TestCase):
                 ran = self.invoke("tools/check", "--validate-flaky-list")
                 self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "", ""))
 
+    def add_on_main_meanwhile(self, branch, content):
+        self.git("branch", branch)
+        self.list.write_text(content)
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "commit", "-qm", "meanwhile", "--", "harness/flaky-tests.txt")
+        self.git("switch", "-q", branch)
+        self.assertEqual(self.list.read_text(), ENTRY)
+
+    def test_a_case_that_main_lists_during_the_check_does_not_fail_it(self):
+        self.add_on_main_meanwhile("item/harness_other", ENTRY + f"{COMMAND}\t{OTHER}\t{REPAIR}\n")
+        status, report = self.report(f"FAIL: {CASE}\nERROR: {OTHER}\n")
+        self.assertEqual(status, 0, report)
+        self.assertIn(f"make check: QUARANTINED (flaky): {COMMAND}: {CASE}, {OTHER}", report.splitlines())
+        unlisted = "test_c (__main__.Example.test_c)"
+        status, report = self.report(f"FAIL: {OTHER}\nERROR: {unlisted}\n")
+        self.assertEqual(status, 1, report)
+        self.assertNotIn("QUARANTINED", report)
+
+    def test_a_repair_is_not_excused_by_its_own_entry_on_main(self):
+        self.add_on_main_meanwhile("item/harness_repair-b", ENTRY + f"{COMMAND}\t{OTHER}\tharness/repair-b\n")
+        status, report = self.report(f"FAIL: {OTHER}\n")
+        self.assertEqual(status, 1, report)
+        self.assertNotIn("QUARANTINED", report)
+
+    def test_an_entry_the_repair_removed_does_not_come_back_from_main(self):
+        self.add_on_main_meanwhile("item/harness_repair-a", ENTRY + f"{COMMAND}\t{OTHER}\tharness/repair-b\n")
+        self.list.write_text("")
+        status, report = self.report(f"FAIL: {CASE}\n")
+        self.assertEqual(status, 1, report)
+        self.assertNotIn("QUARANTINED", report)
+
+    def test_a_broken_list_on_main_excuses_nothing_and_is_named(self):
+        self.add_on_main_meanwhile("item/harness_other", ENTRY + f"{COMMAND}\t{OTHER}\n")
+        status, report = self.report(f"FAIL: {OTHER}\n")
+        self.assertEqual(status, 1, report)
+        self.assertIn("make check: main's flaky tests were not read: ", report)
+
     def test_repair_item_can_remove_its_entry(self):
         self.git("switch", "-qc", "item/harness_repair-a")
         self.list.write_text("")

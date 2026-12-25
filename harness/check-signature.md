@@ -205,6 +205,9 @@ landed before this list was introduced, so the initial list is empty.
 
 Every selected test runs. An eligible command that exits 1 and reports
 at least one failing case counts as passed if every failing case is listed.
+Listed are the entries of the branch and, read once every command has
+run, those that main has added since the branch left it, less the ones
+the branch itself repairs: a case listed during a check does not fail it.
 The check prints `make check: QUARANTINED (flaky): <command>: <ids>`,
 with IDs sorted and separated by comma and space. This line has no
 failure block and yields no signature units. Replay applies the same
