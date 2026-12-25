@@ -156,28 +156,24 @@
     {
       "key": "tabPlainTitles",
       "kind": "value",
-      "value": ["Title", "One", "One", "Two", "Two"]
+      "value": ["Title"]
     },
     {
       "key": "tabPlainTitleRows",
       "kind": "geometry",
       "value": [
-        [140.0, 40.666667],
-        [836.0, 12.0],
-        [836.0, 12.0],
-        [836.0, 12.0],
-        [836.0, 12.0]
+        [140.0, 40.666667]
       ]
     },
     {
       "key": "tabPlainTitleCentred",
       "kind": "value",
-      "value": [false, false, false, false, false]
+      "value": [false]
     },
     {
       "key": "tabPlainTitleLeadingEdges",
       "kind": "geometry",
-      "value": [16.0, 148.0, 148.0, 234.0, 234.0]
+      "value": [16.0]
     },
     {
       "key": "tabContentFrames",
@@ -218,31 +214,27 @@
     {
       "key": "tabContentTitles",
       "kind": "value",
-      "value": ["Title", "One", "One", "Two", "Two"]
+      "value": ["Title"]
     },
     {
       "key": "tabContentTitleRows",
       "kind": "geometry",
       "value": [
-        [140.0, 40.666667],
-        [836.0, 12.0],
-        [836.0, 12.0],
-        [836.0, 12.0],
-        [836.0, 12.0]
+        [140.0, 40.666667]
       ]
     },
     {
       "key": "tabContentTitleCentred",
       "kind": "value",
-      "value": [false, false, false, false, false]
+      "value": [false]
     },
     {
       "key": "tabContentTitleLeadingEdges",
       "kind": "geometry",
-      "value": [16.0, 148.0, 148.0, 234.0, 234.0]
+      "value": [16.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5fe7e1dba35c8c150c6ee669e259cc9f96dcadb9d25e7f4c73a96402b4dfd1f3"
+  "source_sha256": "7c4a04bf1927dd295db026937fde9758d6698cd8b073293f0ee0acb7d7a39a99"
 }
