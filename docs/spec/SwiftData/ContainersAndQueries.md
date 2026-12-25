@@ -36,12 +36,14 @@ in `api-docs/SwiftData.json` gives the declaration's page.
 
 ## App observations
 
-`Tests/SwiftDataContainersApp` is recorded on the oracle in its `recorded-launch.json`, and the target's launch log had the same lines
-for the app as it was, whose scene had `modelContainer(for:inMemory:onSetup:)` alone: the root view had the container's `mainContext`,
-with autosave on, and what `onSetup` inserted was in the queries' first recorded results.
+`Tests/SwiftDataContainersApp` is recorded on the oracle in its `recorded-launch.json`, and the target's launch log had the same lines.
 
-The scene now has `modelContainer(_:)` with a ready container inside that modifier. Its recording is still to be compared; on the
-target the window reads the ready container's `mainContext`, and the outer modifier's `onSetup` gets another container.
+- A scene's `modelContainer(_:)` with a ready container gives the root view that container's `mainContext`, with autosave on; what the app
+  inserted into it before the first scene is in the queries' first recorded results.
+- With `modelContainer(for:inMemory:onSetup:)` outside it on the same scene, the inner one decides the window's context, and the outer one
+  still makes a container of its own and calls `onSetup` with it.
+- The earlier recording of the app (commit `5a7768c49e`), whose scene had the form with types alone, gave the root view that container's
+  `mainContext`, with autosave on, and showed what `onSetup` had inserted.
 
 - A container on a child view, made with types and `isAutosaveEnabled: false`, is another container than the scene's: its view has that
   `mainContext`, its queries show its own store, and `onSetup` ran once. An insert through that context is followed by that view's query
