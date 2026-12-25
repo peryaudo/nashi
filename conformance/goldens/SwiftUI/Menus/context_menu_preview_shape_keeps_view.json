@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_preview_shape_keeps_view",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "circle": [181.0, 467.0, 40.0, 40.0],
+        "shaped": [151.0, 395.0, 100.0, 60.0]
+      }
+    },
+    {
+      "key": "Color_shaped",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "Color_circle",
+      "kind": "sample",
+      "value": [0.898039, 0.501961, 0.098039, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "263871cdd05e98a821a9d565f153dc725ac220ad81ae780a9c94d1b8175c1cf2"
+}

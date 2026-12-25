@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Menus/primary_action_label_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "disabled": [141.0, 413.0, 120.0, 40.0],
+        "primary": [141.0, 361.0, 120.0, 40.0],
+        "shape": [171.0, 517.0, 60.0, 24.0],
+        "tinted": [141.0, 465.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_primary",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_disabled",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "Color_tinted",
+      "kind": "sample",
+      "value": [0.8, 0.098039, 0.501961, 1.0]
+    },
+    {
+      "key": "Color_shape",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c7ec0110d6ad29e415af28477552ea32cfe361f9d8674952d858a1e6514febc"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/Menus/content_shape_of_menu_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "empty": [181.0, 497.0, 40.0, 20.0],
+        "many": [181.0, 469.0, 40.0, 20.0],
+        "nested": [181.0, 441.0, 40.0, 20.0],
+        "sections": [181.0, 413.0, 40.0, 20.0],
+        "single": [181.0, 385.0, 40.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be83150e4819f4d9d550263a7dc3bbdc86e9e7b9ff116045e1853686925ec60e"
+}

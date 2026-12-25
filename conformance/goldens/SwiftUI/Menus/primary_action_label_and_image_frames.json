@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/primary_action_label_and_image_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "builder": [166.0, 390.333333, 70.0, 30.0],
+        "key": [156.666667, 428.333333, 88.666667, 23.666667],
+        "literal": [159.0, 460.0, 84.0, 23.666667],
+        "resource": [166.833333, 491.666667, 68.333333, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08a5b1f361158d2d46ec9bfa1316faf7b165d6867ff2abe12775b721b69ee6c4"
+}

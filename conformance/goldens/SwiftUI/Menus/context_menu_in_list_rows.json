@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_in_list_rows",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [32.0, 252.0, 120.0, 40.0],
+        "plain": [32.0, 182.0, 120.0, 40.0],
+        "plainButton": [32.0, 322.0, 120.0, 40.0],
+        "text": [32.0, 112.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_text",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "Color_plain",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "Color_button",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_plainButton",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d893d8ec5816d0f57467c955111729b4f1255fcb9ddcc53d8b11ddacdaab90bf"
+}

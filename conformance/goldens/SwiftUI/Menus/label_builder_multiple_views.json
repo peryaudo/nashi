@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Menus/label_builder_multiple_views",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "beside": [192.0, 469.0, 60.0, 20.0],
+        "buttonTwoTexts": [122.0, 436.0, 158.0, 20.0],
+        "lower": [180.0, 408.0, 100.0, 20.0],
+        "menuStack": [150.0, 464.0, 102.0, 30.0],
+        "menuTwoTexts": [122.0, 408.0, 158.0, 20.0],
+        "square": [150.0, 464.0, 30.0, 30.0],
+        "upper": [122.0, 408.0, 50.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "201c31586025c726d4ebbe452d4cab37956f7d120e8125f1d48dc0bdacd981d8"
+}

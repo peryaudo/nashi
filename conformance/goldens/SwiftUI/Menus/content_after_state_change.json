@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Menus/content_after_state_change",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "revised",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba1d174e54b9c0a329c159c380cbaa2895124b3bbf509a92a57ab57f4f35ec89"
+}

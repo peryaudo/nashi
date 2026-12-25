@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/title_frames_in_a_row",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "first": [113.0, 441.0, 20.0, 20.0],
+        "row": [113.0, 441.0, 176.0, 20.0],
+        "second": [141.0, 441.0, 120.0, 20.0],
+        "text": [269.0, 441.0, 20.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90e285fad08adecde6a795fb638d2db4b050db537286b619b5030f84a744a749"
+}

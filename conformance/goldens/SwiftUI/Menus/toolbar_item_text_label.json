@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/Menus/toolbar_item_text_label",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [32.0, 74.0, 40.0, 20.0],
+        "menu": [330.0, 74.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "Color_menu",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "Color_button",
+      "kind": "sample",
+      "value": [0.992157, 0.992157, 0.992157, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4375019d1672bba5dca9d4fb4e7c0454ca7fe93c4ecfac7df629274e7039084d"
+}

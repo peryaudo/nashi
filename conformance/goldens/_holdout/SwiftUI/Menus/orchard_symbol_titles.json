@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/orchard_symbol_titles",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [184.0, 480.666667, 76.333333, 20.0],
+        "label": [141.666667, 453.0, 118.666667, 23.666667],
+        "menu": [141.666667, 401.333333, 118.666667, 23.666667],
+        "primary": [184.0, 429.0, 76.333333, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cb576dc875ce56897b0c4a61937b18ce62c0fcfd78da5bb60fd989456586cd6"
+}

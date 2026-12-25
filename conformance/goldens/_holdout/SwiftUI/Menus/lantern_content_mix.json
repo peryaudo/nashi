@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Menus/lantern_content_mix",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "mixed": [146.5, 441.0, 50.0, 20.0],
+        "row": [146.5, 441.0, 109.0, 20.0],
+        "single": [205.5, 441.0, 50.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d8e9b4506c43f661aca5729a739fa1a2a621e9e7bca48688c42f4f2f173d691"
+}

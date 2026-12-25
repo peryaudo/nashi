@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/narrow_offer_title_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "buttonOneLine": [141.0, 563.0, 120.0, 20.0],
+        "buttonWrap": [166.0, 427.0, 70.0, 100.0],
+        "menuOneLine": [141.0, 535.0, 120.0, 20.0],
+        "menuWrap": [166.0, 319.0, 70.0, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52beef29b315cecab4f6f95a2c390a168c4dfb9816be66b24ea21d2dadd2cffb"
+}

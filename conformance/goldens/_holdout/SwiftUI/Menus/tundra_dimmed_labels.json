@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Menus/tundra_dimmed_labels",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "first": [121.0, 363.0, 160.0, 40.0],
+        "fourth": [109.0, 485.0, 184.0, 54.0],
+        "second": [161.0, 410.0, 80.0, 18.0],
+        "third": [184.5, 440.0, 33.0, 33.0]
+      }
+    },
+    {
+      "key": "Color_first",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "Color_second",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "Color_third",
+      "kind": "sample",
+      "value": [0.2, 0.701961, 0.8, 1.0]
+    },
+    {
+      "key": "Color_fourth",
+      "kind": "sample",
+      "value": [0.913725, 0.913725, 0.921569, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6666f041bce7a4dd422f264ddd81c072981ca94fff45d4464902dd8b3e35231"
+}

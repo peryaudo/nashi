@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Menus/label_colors_under_tint",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [141.0, 501.0, 120.0, 40.0],
+        "inherited": [141.0, 361.0, 120.0, 40.0],
+        "own": [141.0, 413.0, 120.0, 40.0],
+        "shape": [171.0, 465.0, 60.0, 24.0]
+      }
+    },
+    {
+      "key": "Color_inherited",
+      "kind": "sample",
+      "value": [0.098039, 0.6, 0.301961, 1.0]
+    },
+    {
+      "key": "Color_own",
+      "kind": "sample",
+      "value": [0.8, 0.098039, 0.501961, 1.0]
+    },
+    {
+      "key": "Color_shape",
+      "kind": "sample",
+      "value": [0.098039, 0.6, 0.301961, 1.0]
+    },
+    {
+      "key": "Color_button",
+      "kind": "sample",
+      "value": [0.098039, 0.6, 0.301961, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e511d1d3f73444fef74879c284e8717ee15de32c52160251319dabd953b1a446"
+}

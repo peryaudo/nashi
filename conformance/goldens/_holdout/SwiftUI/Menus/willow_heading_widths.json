@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Menus/willow_heading_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "buttonB": [91.0, 464.0, 220.0, 20.0],
+        "menuA": [91.0, 395.0, 20.0, 20.0],
+        "menuB": [91.0, 441.0, 220.0, 20.0],
+        "menuC": [91.0, 487.0, 40.0, 20.0],
+        "menuD": [133.0, 487.0, 110.0, 20.0],
+        "row": [91.0, 487.0, 152.0, 20.0],
+        "textA": [91.0, 418.0, 20.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f491b94d700be5dfc084ed181ea48d01a57f1c84acc3cfd6ad9b3b6b2850cb75"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Menus/title_initializer_forms_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "interpolated": [131.0, 511.0, 140.0, 20.0],
+        "key": [141.0, 399.0, 120.0, 20.0],
+        "literal": [151.0, 371.0, 100.0, 20.0],
+        "resource": [126.0, 483.0, 150.0, 20.0],
+        "string": [136.0, 427.0, 130.0, 20.0],
+        "substring": [161.0, 455.0, 80.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12ee56407cf221b396f1e54bb80233df48d4768f91c43202b40eff22124c6ec0"
+}

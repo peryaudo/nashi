@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/Menus/harbor_preview_bounds",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "glyphs": [161.0, 428.5, 80.0, 40.0],
+        "painted": [163.5, 381.5, 75.0, 35.0],
+        "role": [161.0, 480.5, 80.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_painted",
+      "kind": "sample",
+      "value": [0.301961, 0.8, 0.4, 1.0]
+    },
+    {
+      "key": "Color_glyphs",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "Color_role",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fcf9e2829ce5e1978e24d674034852f44aa7a962dae2cc091b90471b5987151"
+}

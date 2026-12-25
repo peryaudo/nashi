@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_preview_sizes_keep_frames",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "flexible": [156.0, 475.0, 90.0, 20.0],
+        "large": [171.0, 379.0, 60.0, 30.0],
+        "plain": [156.0, 503.0, 90.0, 20.0],
+        "tiny": [141.0, 417.0, 120.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "368b6c95880dadee2f03adc5ee25c3b9587f192ecf6e9923b54295fb8ac03396"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Menus/label_colors_light",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "buttonTitle": [141.0, 421.0, 120.0, 40.0],
+        "menuPainted": [171.0, 509.0, 60.0, 24.0],
+        "menuShape": [171.0, 473.0, 60.0, 24.0],
+        "menuTitle": [141.0, 369.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_menuTitle",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_buttonTitle",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_menuShape",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_menuPainted",
+      "kind": "sample",
+      "value": [0.898039, 0.501961, 0.098039, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65c1f307273bcb7032eb0d6a7106f6330ef15d0e7daa8b16127855944a9826e4"
+}

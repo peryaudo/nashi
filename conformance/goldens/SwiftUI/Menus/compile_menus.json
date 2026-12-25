@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Menus/compile_menus",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d662b492ef0ebc70d038c6db05ca4ec789d0aafa961cd83f4fcbbb24eb69deb"
+}

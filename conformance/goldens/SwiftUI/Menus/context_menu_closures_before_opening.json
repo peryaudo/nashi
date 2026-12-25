@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_closures_before_opening",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": ["closure:items", "closure:preview", "closure:previewItems"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92df24f23eda5f395bd68d36d50dbfe459e303efe2bf5186da9d40ad3cebe716"
+}

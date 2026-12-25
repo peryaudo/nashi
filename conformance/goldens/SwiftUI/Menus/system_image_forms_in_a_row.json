@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/system_image_forms_in_a_row",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "label": [236.5, 439.166667, 112.333333, 23.666667],
+        "resource": [171.5, 441.0, 59.0, 20.0],
+        "row": [53.166667, 439.166667, 295.666667, 23.666667],
+        "string": [53.166667, 439.166667, 112.333333, 23.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54245d0d78d3b1b66d89bbc05d2257146f9b0762c4fbeba3cbad280d2b176021"
+}

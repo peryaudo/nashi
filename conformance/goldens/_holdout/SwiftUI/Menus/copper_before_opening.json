@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Menus/copper_before_opening",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": ["closure:held", "closure:menu", "closure:shown"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6d54f3f4b30e2550a80501d61c3dfb7968b358079b78aa8d7338acd21d17eeb"
+}

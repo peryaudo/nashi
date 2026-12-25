@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_after_state_change",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["items:0"]
+    },
+    {
+      "key": "revised",
+      "kind": "value",
+      "value": ["items:0", "items:1"]
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "text": [151.0, 441.0, 100.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0e770adefe1b83326d0746feffd329e916f7f17199a7389bb6f5f4f7c0fb678"
+}

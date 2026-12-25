@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_empty_closure_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [141.0, 427.0, 120.0, 20.0],
+        "color": [176.0, 455.0, 50.0, 20.0],
+        "text": [141.0, 399.0, 120.0, 20.0],
+        "withPreview": [166.0, 483.0, 70.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0167b51d7a0c9710faf1a75db0df6c34fc52df5069e1477e28e0b51f1fd1cc18"
+}

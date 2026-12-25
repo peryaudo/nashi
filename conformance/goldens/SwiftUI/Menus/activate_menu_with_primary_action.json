@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Menus/activate_menu_with_primary_action",
+  "records": [
+    {
+      "key": "activatedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedReturned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "activatedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de270f30e733df9efc30c418e20a2adc87badecb407280876b8ad31982b394bf"
+}

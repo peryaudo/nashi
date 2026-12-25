@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/system_image_title_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [156.166667, 424.666667, 89.666667, 24.666667],
+        "label": [156.166667, 457.333333, 89.666667, 24.666667],
+        "menu": [156.166667, 392.0, 89.666667, 24.666667],
+        "titleOnly": [171.0, 490.0, 60.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f68ab71e6a7d251fa6e54919286692aa4864ed316e03315056e86e8e0fc3eea"
+}

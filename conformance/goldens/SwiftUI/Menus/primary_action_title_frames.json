@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Menus/primary_action_title_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "literal": [166.0, 399.0, 70.0, 20.0],
+        "resource": [166.0, 455.0, 70.0, 20.0],
+        "string": [166.0, 427.0, 70.0, 20.0],
+        "without": [166.0, 483.0, 70.0, 20.0]
+      }
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f006f4933f23fabf10cf9e0c7dc0dd0fe25c95c3be5726dbd0c24c680ac7e9e3"
+}

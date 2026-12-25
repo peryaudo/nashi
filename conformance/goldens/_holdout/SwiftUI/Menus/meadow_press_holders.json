@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/meadow_press_holders",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [183.5, 441.0, 40.0, 20.0],
+        "row": [142.5, 418.5, 117.0, 65.0],
+        "shaped": [234.5, 418.5, 25.0, 65.0],
+        "text": [142.5, 441.0, 30.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3383bc6ff315639e0750a046e828a6b138617ec0f4896f48620a0ae54fc1f6fe"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Menus/activate_disabled_menu",
+  "records": [
+    {
+      "key": "activatedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedReturned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "activatedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5055c274be7b830ce031076f102faad58c87693268aaa6ffc1098fcb7982743c"
+}

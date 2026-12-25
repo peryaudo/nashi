@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Menus/content_closures_before_opening",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": ["closure:inner", "closure:one", "closure:two"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f4e2a172392321b796f4e5a3373173ac30a58fc7fc6330038425844cf34733c"
+}

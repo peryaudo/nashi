@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Menus/title_frames_beside_button_and_text",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "buttonLong": [106.0, 483.0, 190.0, 20.0],
+        "buttonShort": [181.0, 399.0, 40.0, 20.0],
+        "menuLong": [106.0, 455.0, 190.0, 20.0],
+        "menuShort": [181.0, 371.0, 40.0, 20.0],
+        "textLong": [106.0, 511.0, 190.0, 20.0],
+        "textShort": [181.0, 427.0, 40.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75a3509867b3f633637ba1ac208d9a0953df79df5c21c8cd3d55de4ee1c2472d"
+}

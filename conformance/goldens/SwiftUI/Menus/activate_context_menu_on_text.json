@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Menus/activate_context_menu_on_text",
+  "records": [
+    {
+      "key": "activatedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedReturned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "activatedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c5e25a2881fec7357e46552eee874a0577f85e4183c97da9aa188a28a840950"
+}

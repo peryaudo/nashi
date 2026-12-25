@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_colors_dark_disabled_tinted",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "disabled": [141.0, 361.0, 120.0, 40.0],
+        "empty": [171.0, 517.0, 60.0, 24.0],
+        "text": [141.0, 465.0, 120.0, 40.0],
+        "tinted": [141.0, 413.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_disabled",
+      "kind": "sample",
+      "value": [0.27451, 0.27451, 0.286275, 1.0]
+    },
+    {
+      "key": "Color_tinted",
+      "kind": "sample",
+      "value": [0.8, 0.098039, 0.501961, 1.0]
+    },
+    {
+      "key": "Color_text",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "Color_empty",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd6fb2cce222e4023a448571286803b9b7beaf5d8548bb69317df175f2bf1f81"
+}

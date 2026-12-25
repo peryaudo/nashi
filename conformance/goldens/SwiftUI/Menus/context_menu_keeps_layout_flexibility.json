@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_keeps_layout_flexibility",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fixed": [251.0, 376.666667, 80.0, 40.0],
+        "flexible": [71.0, 376.666667, 176.0, 40.0],
+        "framed": [184.5, 424.666667, 33.0, 44.0],
+        "menuAlone": [179.5, 505.0, 43.0, 20.333333],
+        "onMenu": [179.5, 476.666667, 43.0, 20.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7295ab165edc1f8041c91303c6c4b280c883aaf0a587f48e0f171c9a523c7d28"
+}

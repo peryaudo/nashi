@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Menus/amber_square_captions",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "big": [113.0, 423.5, 90.0, 55.0],
+        "open": [219.0, 434.5, 70.0, 33.0],
+        "row": [113.0, 423.5, 176.0, 55.0],
+        "thin": [208.0, 431.0, 6.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6474ac848a1dedb6d2eb5923e2a424893abd0c683406bdd6d32b9b1a359b33a"
+}

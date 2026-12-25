@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Menus/quiet_river_tinting",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "block": [179.0, 462.666667, 44.0, 30.0],
+        "dimmed": [161.0, 504.666667, 80.0, 40.0],
+        "imaged": [132.5, 409.333333, 137.0, 41.333333],
+        "tinted": [161.0, 357.333333, 80.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_tinted",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "Color_block",
+      "kind": "sample",
+      "value": [0.701961, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "Color_dimmed",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c580561dc8a86bf958e87264cb26a14ac7312336b1e355d7154d10b59a51868f"
+}

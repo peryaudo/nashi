@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/Menus/label_builder_shape_frames",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "buttonSmall": [196.0, 448.0, 10.0, 10.0],
+        "buttonWide": [171.0, 398.0, 60.0, 24.0],
+        "menuSmall": [196.0, 430.0, 10.0, 10.0],
+        "menuTall": [101.0, 466.0, 200.0, 70.0],
+        "menuWide": [171.0, 366.0, 60.0, 24.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "468b992b5b4df0f1e86c1ddf6f1bff7247d8a7149640482bc86dd3694505b261"
+}

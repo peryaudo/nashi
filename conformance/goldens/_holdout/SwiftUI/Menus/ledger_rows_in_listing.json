@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/Menus/ledger_rows_in_listing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "first": [32.0, 112.0, 160.0, 40.0],
+        "second": [32.0, 182.0, 36.0, 50.0],
+        "third": [32.0, 263.0, 338.0, 20.0]
+      }
+    },
+    {
+      "key": "Color_first",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "Color_second",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "Color_third",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1798f35e58fc4c72e144f0d9b5526bb548b15ffdbf267e5018e477f90b08714d"
+}

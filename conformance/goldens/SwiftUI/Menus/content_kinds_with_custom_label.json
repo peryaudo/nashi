@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Menus/content_kinds_with_custom_label",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "nothing": [233.0, 429.0, 44.0, 44.0],
+        "row": [125.0, 429.0, 152.0, 44.0],
+        "submenu": [179.0, 429.0, 44.0, 44.0],
+        "subtitles": [125.0, 429.0, 44.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4445a19f7038ee7c4b0e50913f5e21e9d6db54c344b0dd4c208958e33ec8a67"
+}

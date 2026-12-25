@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Menus/list_row_title_frames_and_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [32.0, 182.0, 120.0, 40.0],
+        "disabled": [32.0, 322.0, 120.0, 40.0],
+        "menu": [32.0, 112.0, 120.0, 40.0],
+        "primary": [32.0, 252.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_menu",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_button",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_primary",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_disabled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8c4e498e94b7689b92adafdfa2668bfe8fdd625cc453047535b2458da7b9a21"
+}

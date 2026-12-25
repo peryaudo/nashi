@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_on_text_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "below": [186.0, 498.0, 30.0, 10.0],
+        "menu": [156.0, 394.0, 90.0, 20.0],
+        "padded": [46.0, 450.0, 310.0, 40.0],
+        "plain": [156.0, 422.0, 90.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "140718dbd014d21b8ea686764f29f63bdbef0a920d1eb4dd0a34d8ce34c06bde"
+}

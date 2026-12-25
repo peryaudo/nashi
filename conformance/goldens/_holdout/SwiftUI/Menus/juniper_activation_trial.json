@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Menus/juniper_activation_trial",
+  "records": [
+    {
+      "key": "activatedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedReturned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "activatedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activatedPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e7d8ee8336b2f2ded1952506fdaf02ae122807fedb9d04a04ef15a5a39435a8"
+}

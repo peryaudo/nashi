@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/Menus/flexible_label_offers",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fixed": [196.0, 461.0, 10.0, 10.0],
+        "free": [126.0, 403.0, 150.0, 50.0],
+        "neighbor": [226.0, 479.0, 100.0, 20.0],
+        "row": [76.0, 479.0, 250.0, 20.0],
+        "sharing": [76.0, 479.0, 142.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f29c8c73c033c6e52e0e338174083449c47da054df4e4bd3491783fe6748587d"
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/Menus/context_menu_leaves_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [141.0, 395.0, 120.0, 40.0],
+        "destructive": [141.0, 519.0, 120.0, 40.0],
+        "painted": [171.0, 483.0, 60.0, 24.0],
+        "shape": [171.0, 447.0, 60.0, 24.0],
+        "text": [141.0, 343.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "Color_text",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "Color_button",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "Color_shape",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "Color_painted",
+      "kind": "sample",
+      "value": [0.898039, 0.501961, 0.098039, 1.0]
+    },
+    {
+      "key": "Color_destructive",
+      "kind": "sample",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e149192ba6d557567bb0548b24de87150177f16034f695c71eabd76fc442bcb1"
+}
