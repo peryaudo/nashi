@@ -164,6 +164,7 @@ class Build(unittest.TestCase):
             command = build.swift_module("UIKit", ["a.swift"], "out", flags, 1, "log")
             self.assertIn(wanted, command)
             self.assertNotIn(other, command)
+            self.assertEqual("-assert-config" in command, kind == "work")
 
 
 class Callers(unittest.TestCase):

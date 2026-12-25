@@ -104,6 +104,13 @@ class WorkBuild:
         # A failed build is not tried again before main moves or a day has passed.
         self.memory["work_build"] = {"tip": answer.get("commit") or self.tip, "at": now}
         self.report("work-build-ended", **answer)
+        # A build that can never be kept would cost after every landing and save nothing.
+        if answer["kept"]:
+            self.memory.pop("work_build_failure", None)
+        elif self.memory.get("work_build_failure") != answer.get("reason"):
+            self.memory["work_build_failure"] = answer.get("reason")
+            self.tell("The work build of main %s was not kept (harness/first-build.md, \"The work build\"): %s"
+                      % (self.memory["work_build"]["tip"], str(answer.get("reason"))[-1000:]))
         if differences := answer.get("interface_differences"):
             self.tell("The kept work build found units whose interface differs when made again from the same "
                       "inputs, a defect of the reuse of units (harness/target-reuse.md): %s, at main %s."

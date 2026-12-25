@@ -216,8 +216,8 @@ def kind_of_build():
     return build_kind.effective(ROOT)[0]
 
 
-def optimization():
-    return build_kind.optimization(kind_of_build())
+def compile_options():
+    return build_kind.compile_options(kind_of_build())
 
 
 def kept_swiftc():
@@ -705,7 +705,7 @@ def value_types(Unit, out, third_party, foundation_sources, derived, swiftc, cla
     def module(name, sources, options, linked):
         if not sources:
             raise Failed("no *.swift file was found for the module %s below %s" % (name, third_party))
-        return [swiftc, "-target", triple, *resources, "-module-name", name, "-parse-as-library", optimization(), "-wmo", *threads_option("-num-threads", threads),
+        return [swiftc, "-target", triple, *resources, "-module-name", name, "-parse-as-library", *compile_options(), "-wmo", *threads_option("-num-threads", threads),
                 "-enable-library-evolution", "-suppress-warnings", "-swift-version", "5", "-module-link-name", name, *options, "-I", include,
                 "-emit-module", "-emit-module-path", os.path.join(include, name + ".swiftmodule"), "-emit-library", "-L", lib,
                 "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined",
@@ -1108,7 +1108,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # A module that others compile against at any deployment version is built with library
     # evolution, as the standard library of the target is (toolchain/README.md).
     def swift_command(module, library, sources, extra):
-        return [swiftc, "-target", triple, *resources, "-module-name", module, "-parse-as-library", optimization(), *threads_option("-j", threads), "-enable-library-evolution",
+        return [swiftc, "-target", triple, *resources, "-module-name", module, "-parse-as-library", *compile_options(), *threads_option("-j", threads), "-enable-library-evolution",
                 "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
                 "-emit-library", "-module-link-name", library, "-I", include, "-L", lib,
                 "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,

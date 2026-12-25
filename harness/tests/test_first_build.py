@@ -386,6 +386,12 @@ class Relocatable(unittest.TestCase):
         command = ["swiftc", "/w/Sources/A/a.swift", "/elsewhere/b.swift", "-o", "/w/libB.so"]
         self.assertEqual(relocation.relocatable(command, "/w/libB.so", "/w")[1:3], ["Sources/A/a.swift", "/elsewhere/b.swift"])
 
+    def test_search_directories_of_the_worktree_are_named_from_it(self):
+        command = ["swiftc", "-I", "/w/include", "-I/w/other", "-Xcc", "-I", "-Xcc", "/w/c", "-I", "/usr/include",
+                   "-L", "/w/lib", "-o", "/w/libB.so"]
+        self.assertEqual(relocation.relocatable(command, "/w/libB.so", "/w")[1:11],
+                         ["-I", "include", "-Iother", "-Xcc", "-I", "-Xcc", "c", "-I", "/usr/include", "-L"])
+
     def test_the_records_digest_does_not_see_where_the_worktree_is(self):
         # A unit's command can be a tuple, and can hold lists of flags.
         inputs = {"command": ("swiftc", "-I/r/.worktrees/a/x", "/r/.worktrees/a_b/y", "/r/.worktrees/a")}

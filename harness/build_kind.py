@@ -35,6 +35,13 @@ def optimization(kind):
     return "-Onone" if kind == WORK else "-O"
 
 
+def compile_options(kind):
+    """How the Swift modules of the target are compiled. A work build keeps the assert
+    configuration of the full one: without it, a check the compiler adds holds the path of an
+    imported header, and no kept build may hold a worktree's path (harness/first-build.md)."""
+    return [optimization(kind), "-assert-config", "Release"] if kind == WORK else [optimization(kind)]
+
+
 def effective(root, environ=None):
     """(kind, why): the kind asked for when this machine can make it, else full and the reason.
     toolchain/build says whether the compiler without assertions serves (--work-usable)."""

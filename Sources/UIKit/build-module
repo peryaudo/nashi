@@ -198,8 +198,8 @@ def build(frameworks, out, sources_directory, timeout, module, trace=None):
     sys.path.insert(0, os.path.join(top, "harness"))
     import build_kind
     import relocation
-    optimization = build_kind.optimization(build_kind.effective(top)[0])
-    run(relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", optimization, "-enable-library-evolution",
+    compile_options = build_kind.compile_options(build_kind.effective(top)[0])
+    run(relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", *compile_options, "-enable-library-evolution",
          "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
          "-emit-symbol-graph", "-emit-symbol-graph-dir", symbols,
          *(["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] if trace else []),
