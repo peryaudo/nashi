@@ -11,8 +11,11 @@ declaration on the target:
 ## Not verified against the oracle
 
 - The cases under "Not probed" of the memo: `Scene.defaultAppStorage(_:)`, changes by another process and the diagnostic for another raw value type.
-- `register(defaults:)` through an object of another suite or `standard`, for a key with no dot read from a named suite: unrecorded; the target
-  does not hear it.
+- Open, not verified against the oracle: `register(defaults:)` through `standard` or an object of another suite, for a key with no dot read by a
+  property of a named suite. Neither the evaluations at the registration nor the value shown at a later evaluation for a `@State` change is
+  recorded. The target does not hear the registration. The nearest recordings are a registration through another object of the same suite, which
+  is heard (`unheard_registration_of_a_plain_key`), and one through `standard` for a dotted key, which is not (`outside_changes`). A recording
+  that registers through each of the two objects and then changes a `@State` would settle it; the probe set is closed.
 
 ## Probes left failing
 
