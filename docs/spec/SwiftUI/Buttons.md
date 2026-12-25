@@ -224,4 +224,7 @@ In `Sources/SwiftUI/Buttons.swift`; `ButtonRole.close` and `.confirm` trap. The 
 initializers is `compile_title_image_members`: each with a literal, a `String` value and a `LocalizedStringResource` value, with and without a
 role. `Button(action:label:)` stays where it was. `ButtonStyleConfiguration.Label` and
 `PrimitiveButtonStyleConfiguration.Label` are nested types of their own. `ButtonBorderShape` is declared `Equatable` and `Sendable` only.
-The entries are under `SwiftUI/Buttons`; `Button` itself and `Button(action:label:)` keep their entries under `SwiftUI/Button`.
+The entries of the types of this area, their members and conformances are under `SwiftUI/Buttons`. Members of `Button`, `View` and `EnvironmentValues` are
+entered under `SwiftUI/Button`, `SwiftUI/View` and `SwiftUI/EnvironmentValues`, the areas of those types. `ButtonBorderShape`'s conformances to
+`Animatable`, `InsettableShape`, `Shape` and `View` are listed and not declared ([gaps](../../known-gaps/SwiftUI/Buttons.md)); their compile probe,
+`compile_ButtonBorderShape_shape`, is not written.

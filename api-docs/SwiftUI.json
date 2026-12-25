@@ -40655,7 +40655,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
       "area": "SwiftUI/Buttons",
       "compileProbe": "SwiftUI/Buttons/compile_types",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "ButtonBorderShape:Equatable",
@@ -40818,7 +40818,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/controlsize",
       "area": "SwiftUI/Buttons",
       "compileProbe": "SwiftUI/Buttons/compile_types",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "ControlSize:CaseIterable",
@@ -41053,7 +41053,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/controlsize",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/Buttons/compile_members"
     },
     {
@@ -41753,7 +41753,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/borderedbuttonstyle",
       "area": "SwiftUI/Buttons",
       "compileProbe": "SwiftUI/Buttons/compile_types",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "BorderedButtonStyle:PrimitiveButtonStyle",
@@ -41937,7 +41937,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(role:action:label:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_members"
     },
     {
@@ -41955,7 +41955,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:action:)-1asy",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_members",
       "where": "Label == Text"
     },
@@ -41974,7 +41974,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:action:)-lpm7",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_members",
       "where": "Label == Text"
     },
@@ -41993,7 +41993,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:role:action:)-93ek6",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_members",
       "where": "Label == Text"
     },
@@ -42012,7 +42012,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:role:action:)-8y5yk",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_members",
       "where": "Label == Text"
     },
@@ -42031,7 +42031,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_members",
       "where": "Label == PrimitiveButtonStyleConfiguration.Label"
     },
@@ -42050,7 +42050,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/buttonstyle(_:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Buttons/compile_members"
     },
     {
@@ -42068,7 +42068,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/buttonstyle(_:)-66fbx",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Buttons/compile_members"
     },
     {
@@ -42086,7 +42086,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/buttonbordershape(_:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Buttons/compile_members"
     },
     {
@@ -42104,7 +42104,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/controlsize(_:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Buttons/compile_members"
     },
     {
@@ -42122,7 +42122,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:action:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Text"
     },
@@ -42141,7 +42141,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:role:action:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Text"
     },
@@ -42160,7 +42160,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:action:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Label<Text, Image>"
     },
@@ -42179,7 +42179,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:action:)-23bvz",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Label<Text, Image>"
     },
@@ -42198,7 +42198,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:action:)-489qf",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Label<Text, Image>"
     },
@@ -42217,7 +42217,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:role:action:)",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Label<Text, Image>"
     },
@@ -42236,7 +42236,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:role:action:)-32hud",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Label<Text, Image>"
     },
@@ -42255,9 +42255,105 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(_:systemimage:role:action:)-pbyu",
-      "area": "SwiftUI/Buttons",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/Buttons/compile_title_image_members",
       "where": "Label == Label<Text, Image>"
+    },
+    {
+      "name": "ButtonBorderShape:Animatable",
+      "kind": "conformance",
+      "declaration": "extension ButtonBorderShape : Animatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_ButtonBorderShape_shape"
+    },
+    {
+      "name": "ButtonBorderShape:InsettableShape",
+      "kind": "conformance",
+      "declaration": "extension ButtonBorderShape : InsettableShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_ButtonBorderShape_shape"
+    },
+    {
+      "name": "ButtonBorderShape:Shape",
+      "kind": "conformance",
+      "declaration": "extension ButtonBorderShape : Shape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_ButtonBorderShape_shape"
+    },
+    {
+      "name": "ButtonBorderShape:View",
+      "kind": "conformance",
+      "declaration": "extension ButtonBorderShape : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_ButtonBorderShape_shape"
+    },
+    {
+      "name": "ControlSize.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ nsControlSize: NSControl.ControlSize)",
+      "availability": {
+        "iOS": null,
+        "macOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize/init(_:)",
+      "area": "SwiftUI/Buttons"
+    },
+    {
+      "name": "BorderedButtonStyle.init(tint:)",
+      "kind": "init",
+      "declaration": "nonisolated init(tint: Color)",
+      "availability": {
+        "iOS": null,
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedbuttonstyle/init(tint:)",
+      "area": "SwiftUI/Buttons"
     }
   ]
 }
