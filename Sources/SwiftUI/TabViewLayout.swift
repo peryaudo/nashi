@@ -327,11 +327,10 @@ extension TabView: LayoutView {
             return engine.build(tab.entry.content, node: node.child(tab.key), environment: environment, revision: revision)
         }
         var shownLayout: ViewLayout?
-        let bars = ToolbarScope()
-        let outerBars = engine.toolbarScope
-        defer { engine.toolbarScope = outerBars }
+        let toolbars = TabToolbars(engine)
+        defer { toolbars.finish() }
         for index in tabs.indices {
-            engine.toolbarScope = index == selected ? bars : ToolbarScope()
+            toolbars.enter(selected: index == selected)
             let key = tabs[index].key
             let child = node.child(key)
             if index == selected {
@@ -347,7 +346,6 @@ extension TabView: LayoutView {
                 hideNavigation(under: child)
             }
         }
-        if let outerBars { bars.pass(to: outerBars) }
         if engine.isRendering {
             let shown = tabs.indices.contains(selected) ? tabs[selected].key : nil
             if let old = mount.shown, old != shown, tabs.contains(where: { $0.key == old }) {
@@ -389,16 +387,14 @@ extension TabView: LayoutView {
             let reach = backgroundReach(rect, host: hostFrame, safe: UIEdgeInsets(
                 top: safe.top, left: safe.left, bottom: covered, right: safe.right))
             let contentTop = max(rect.minY, safeTop)
-            let barInset = bars.hides(.tab) ? 0 : TabBarMount.contentInset
-            let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - barInset)
+            let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - toolbars.tabBarInset)
             let contentBottom = max(contentTop, min(barTop, hostFrame.maxY - keyboard))
             let region = CGRect(x: rect.minX, y: contentTop, width: rect.width, height: contentBottom - contentTop)
             var preferences: Preferences = [:]
             if let layout {
                 let oldRegion = engine.navigationRegion
                 let oldInsets = engine.tabInsets
-                // Under a stack's bar the content keeps the bar in its safe area.
-                let top = oldRegion.flatMap { rect.minY == $0.frame.minY + $0.insets.top ? $0.frame.minY : nil } ?? reach.minY
+                let top = toolbars.top(under: oldRegion, rect: rect, reach: reach)
                 engine.navigationRegion = NavigationRegion(
                     frame: CGRect(x: rect.minX, y: top, width: rect.width, height: reach.maxY - top),
                     insets: UIEdgeInsets(top: contentTop - top, left: 0, bottom: reach.maxY - contentBottom, right: 0),
@@ -408,9 +404,7 @@ extension TabView: LayoutView {
                 engine.navigationRegion = oldRegion
                 engine.tabInsets = oldInsets
             }
-            if bars.hides(.tab) {
-                mount.bar.remove()
-            } else if !HiddenLayout.active {
+            if toolbars.hidesTabBar { mount.bar.remove() } else if !HiddenLayout.active {
                 let frames = mount.bar.show(items, selected: selected, top: barTop, in: rect, engine: engine,
                                             environment: environment, actions: actions)
                 if environment.isEnabled {

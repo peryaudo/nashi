@@ -89,7 +89,7 @@ The goldens and measurements are cited in [NavigationStack](NavigationStack.md):
 
 ## Declarations
 
-In `Sources/SwiftUI/Toolbars.swift`; layout and drawing in `Sources/SwiftUI/ToolbarLayout.swift`. `extension Optional: ToolbarContent where
+In `Sources/SwiftUI/Toolbars.swift`; layout and drawing in `Sources/SwiftUI/ToolbarLayout.swift`; what a navigation stack and a tab view do for the bars in `Sources/SwiftUI/ToolbarNavigation.swift`. `extension Optional: ToolbarContent where
 Wrapped: ToolbarContent` follows from the return type of `buildIf`; the protocol's page does not list it. A `ToolbarContent` type of the app's own
 traps when it is read.
 

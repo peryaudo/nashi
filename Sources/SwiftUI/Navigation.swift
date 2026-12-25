@@ -113,10 +113,6 @@ internal func nashiSetSearchLabelShowsQuery(_ label: UILabel, _ showsQuery: Bool
 @MainActor
 private func nashiMakeRefreshStatusLabel(_ frame: CGRect) -> UILabel
 
-@_silgen_name("_NashiSetHostedNavigationBarHidden")
-@MainActor
-private func nashiSetHostedNavigationBarHidden(_ controller: UINavigationController, _ hidden: Bool)
-
 @_silgen_name("_NashiMakeHostedNavigationController")
 @MainActor
 private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINavigationController
@@ -159,7 +155,6 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
 @MainActor internal final class NavigationHostingBar: UINavigationBar {
     var presentsScrollingTitle = false
     var retainsEmptyTitle = false
-    // A principal view takes the inline title's place.
     var hidesInlineTitle = false
     private var emptyTitle: UILabel?
     private weak var hostedRefreshControl: UIView?
@@ -194,9 +189,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
         func updateLabels(_ view: UIView) {
             for subview in view.subviews {
                 if let label = subview as? UILabel {
-                    if hidesInlineTitle && label.font.pointSize == 17 {
-                        label.removeFromSuperview()
-                    } else if presentsScrollingTitle && label.font.pointSize == 34 {
+                    if hidesTitle(label) || presentsScrollingTitle && label.font.pointSize == 34 {
                         label.removeFromSuperview()
                     } else if label.font.pointSize == 34, let window {
                         // Respect the screen margin when the enclosing stack is already inset (G9).
@@ -506,9 +499,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 preceding.title = nil
                 preceding.search = environment[SearchConfigurationKey.self]
                 preceding.refreshesList = false
-                preceding.toolbar.removeAll()
-                preceding.bars = ToolbarScope()
-                engine.toolbarScope = preceding.bars
+                engine.restartToolbar(of: preceding)
                 preceding.registrations.removeAll()
                 preceding.hasLink = false
                 engine.navigationScreen = preceding
@@ -548,30 +539,11 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         let hasBack = screens.count > 1
         let hasTitle = !(screen.title ?? "").isEmpty
         let compactHeight = engine.host?.traitCollection.verticalSizeClass == .compact
-        // A screen that asks for no mode, or for the automatic one, takes the mode of the screen before it.
-        let titleMode = screens.reduce(NavigationBarItem.TitleDisplayMode.automatic) { mode, screen in
-            switch screen.bars.titleMode {
-            case .inline: .inline
-            case .large: .large
-            case .automatic, nil: mode
-            }
-        }
-        // A principal view makes room for a large title as a title does.
-        let hasPrincipal = screen.toolbar.contains { $0.placement == .principal }
-        let largeTitle = !compactHeight && titleMode != .inline
-            && (titleMode == .large || screen.defersRootBar || hasPrincipal
-                || (hasTitle && !(screens[0].title ?? "").isEmpty))
-        // The visible screen's word on the tab bar goes to the tab view around the stack.
-        if let tab = screen.bars.visibility[.tab], outerBars?.visibility[.tab] == nil { outerBars?.visibility[.tab] = tab }
+        let bars = StackBars(screens, compactHeight: compactHeight, outer: outerBars)
+        let largeTitle = bars.largeTitle
         // A presented search hides the bar and lifts the field above the keyboard.
         let presentsSearch = screen.search?.session.active == true
-        let hidesBar = screen.bars.hides(.navigation)
-        let showsBar = hasTitle || hasBack || screen.toolbar.contains { $0.isAtTop } || screen.search != nil
-            || screen.bars.visibility[.navigation] == .visible
-        let barHeight: CGFloat = presentsSearch || hidesBar ? 0 : largeTitle ? 106 : (showsBar ? 54 : 0)
-        // A screen with nothing for the navigation bar has it hidden, as one that asks for that.
-        let barIsHidden = hidesBar || (barHeight == 0 && !presentsSearch)
-        let hasBottomBar = !screen.bars.hides(.bottom) && screen.toolbar.contains { $0.isAtBottom && $0.isShown }
+        let barHeight = bars.height
         let refreshRoot = !mount.didInstall && path != nil && (!screens[0].registrations.isEmpty || screens[0].hasLink || !mount.path.isEmpty)
         let layout = visible
         return ViewLayout(count: 1, sizing: { offer in
@@ -600,9 +572,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 let fieldTop = window.bounds.maxY - nashiKeyboardFrame().height - NavigationSearchView.presentedSpan
                 searchInset = max(searchInset, contentBottom - (fieldTop - NavigationSearchView.topMargin))
             }
-            let barsInset = hasBottomBar ? ToolbarMetrics.bottomInset : 0
             let region = CGRect(x: contentLeft, y: barFrame.maxY, width: contentRight - contentLeft,
-                                height: max(0, contentBottom - barFrame.maxY - searchInset - barsInset))
+                                height: max(0, contentBottom - barFrame.maxY - searchInset - bars.bottomInset))
             let oldDrawingView = engine.drawingView
             let oldRegion = engine.navigationRegion
             let oldMount = engine.navigationMount
@@ -612,7 +583,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let scrollingTitle = largeTitle && !presentsSearch && layout.isScrollingList ? screen.title : nil
             let priorRegion = mount.screenGeometry[screenKeys.last!]?.safeRegion
             let replacesNonScrollingTitle = scrollingTitle != nil && priorRegion?.hasLargeTitle == true && priorRegion?.title == nil
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: contentLeft - frame.minX, bottom: bottom + searchInset + barsInset, right: frame.maxX - contentRight), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: contentLeft - frame.minX, bottom: bottom + searchInset + bars.bottomInset, right: frame.maxX - contentRight), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 engine.persistentViewDraws += 1
@@ -652,14 +623,13 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 }
                 mount.controllers = mount.controllers.filter { screenKeys.contains($0.key) }
                 if navigation.viewControllers != controllers { navigation.setViewControllers(controllers, animated: false) }
-                nashiSetHostedNavigationBarHidden(navigation, barIsHidden)
+                mount.hidesHostedBar(bars)
                 navigation.view.frame = navigation.view.superview?.convert(frame, from: host.window) ?? frame
                 navigation.view.isUserInteractionEnabled = false
                 navigation.view.tintColor = environment.tintColor
                 let bar = navigation.navigationBar
                 if bar.prefersLargeTitles != largeTitle { bar.prefersLargeTitles = largeTitle }
                 mount.bar.presentsScrollingTitle = largeTitle && layout.isScrollingList
-                mount.bar.hidesInlineTitle = hasPrincipal
                 if !screen.refreshesList { mount.bar.installRefreshControl(nil) }
                 let coveredDestination = screens.count > 2 && screens.dropLast().last?.title?.isEmpty == false
                 mount.bar.retainsEmptyTitle = hasBack && (mount.bar.retainsEmptyTitle || (!hasTitle && coveredDestination && layout.count > 0))
@@ -728,91 +698,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             mount.presentedScreens.formIntersection(screenKeys)
             engine.drawingView = oldDrawingView
             engine.navigationRegion = oldRegion
-            var preferences: Preferences = [:]
-            var visibleToolbarIDs: Set<ObjectIdentifier> = []
-            var topShapes: [CGRect] = []
-            var bottomShapes: [CGRect] = []
-            var overflow: CGRect?
-            if hasBottomBar, !HiddenLayout.active, let host = engine.host {
-                mount.toolbarViews.bottom.frame = mount.controller.view.convert(
-                    CGRect(x: frame.minX, y: contentBottom - ToolbarMetrics.bottomRise, width: frame.width,
-                           height: ToolbarMetrics.bottomHeight), from: host.window)
-            }
-            for (index, key) in screenKeys.enumerated() {
-                if let value = mount.preferences[key] { merge(&preferences, value) }
-                let onTop = index == screenKeys.count - 1
-                let items = screens[index].toolbar
-                if items.isEmpty { continue }
-                let arrangement = ToolbarArrangement(items, bounds: rect, rowTop: onTop && barHeight > 0 ? barFrame.minY : 0,
-                                                     bottomTop: contentBottom - ToolbarMetrics.bottomRise,
-                                                     hasBack: index > 0)
-                engine.navigationScreen = screens[index]
-                for (item, frame) in zip(items, arrangement.frames) {
-                    let layout = item.layout
-                    // The items of a hidden navigation bar are not drawn at all.
-                    if onTop && item.isAtTop && barHeight == 0 && item.placement != .secondaryAction { continue }
-                    let shown = onTop && (item.isAtTop ? barHeight > 0 && item.placement != .secondaryAction
-                                          : item.isAtBottom && hasBottomBar && !(item.input.view is Spacer))
-                    if shown, !HiddenLayout.active, let host = engine.host {
-                        let identity = ObjectIdentifier(item.node)
-                        visibleToolbarIDs.insert(identity)
-                        let parent: UIView = item.isAtTop ? mount.bar : mount.toolbarViews.bottom
-                        if item.isAtBottom && parent.superview !== mount.controller.view {
-                            parent.isUserInteractionEnabled = false
-                            parent.tintColor = environment.tintColor
-                            mount.controller.view.addSubview(parent)
-                        }
-                        let itemView = mount.toolbarViews.hosting(identity, in: parent)
-                        itemView.frame = parent.convert(frame, from: host.window)
-                        engine.drawingView = itemView
-                        merge(&preferences, layout.render(in: frame))
-                        engine.drawingView = oldDrawingView
-                    } else {
-                        let hiddenFrame = onTop && item.isAtBottom
-                            ? CGRect(x: -frame.width / 2, y: -frame.height / 2, width: frame.width, height: frame.height) : frame
-                        let render = { HiddenLayout.$active.withValue(true) { layout.render(in: hiddenFrame) } }
-                        let value = index == 0 || mount.presentedScreens.contains(key) ? render() : engine.measureUnpresentedScreen(render)
-                        merge(&preferences, value)
-                    }
-                }
-                if onTop && !HiddenLayout.active {
-                    if barHeight > 0 {
-                        topShapes = arrangement.topShapes
-                        overflow = arrangement.overflow
-                        if let region = arrangement.overflowRegion(node: node) { engine.tapRegions.append(region) }
-                    }
-                    if hasBottomBar { bottomShapes = arrangement.bottomShapes }
-                }
-            }
-            if !hasBottomBar { mount.toolbarViews.bottom.removeFromSuperview() }
-            for (key, items) in mount.previousToolbars where !screenKeys.contains(key) {
-                let departing = NavigationScreen()
-                departing.isVisible = false
-                engine.navigationScreen = departing
-                engine.measureDepartingToolbar {
-                    for item in items {
-                        let layout = engine.build(item.view, node: item.node, environment: item.environment, revision: item.revision)
-                        let size = layout.size(CGSize(width: rect.width, height: 36))
-                        _ = HiddenLayout.$active.withValue(true) {
-                            layout.render(in: placed(size, in: .zero, alignment: .center, environment: environment))
-                        }
-                    }
-                }
-            }
-            mount.previousToolbars = Dictionary(uniqueKeysWithValues: zip(screenKeys, screens.map { $0.toolbar.map(\.input) }))
-            mount.toolbarViews.keepOnly(visibleToolbarIDs)
-            if let host = engine.host, !HiddenLayout.active {
-                mount.toolbarViews.showsOverflow(overflow, in: mount.bar, tint: environment.tintColor ?? .label)
-                mount.toolbarViews.showsShapes(topShapes, top: mount.bar, bottomFrames: bottomShapes,
-                                               dark: environment.colorScheme == .dark)
-                mount.toolbarViews.showsBackground(
-                    screen.bars, mount: mount,
-                    frame: CGRect(x: barFrame.minX, y: hostFrame.minY, width: barFrame.width, height: barFrame.maxY - hostFrame.minY),
-                    shown: barHeight > 0, environment: environment, host: host)
-                if nashiKeyboardIsUp() && screen.toolbar.contains(where: { $0.placement == .keyboard }) {
-                    nashiUnimplemented("ToolbarItemPlacement.keyboard")
-                }
-            }
+            let preferences = mount.renderToolbars(screens, keys: screenKeys, bars: bars, rect: rect, frame: frame,
+                                                   hostFrame: hostFrame, barFrame: barFrame, contentBottom: contentBottom,
+                                                   engine: engine, node: node, environment: environment)
             if barHeight > 0 && hasBack && !HiddenLayout.active {
                 let back = CGRect(x: barFrame.minX + 16, y: barFrame.minY, width: 44, height: 44)
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: back, count: 1, action: .button { mount.back() }))

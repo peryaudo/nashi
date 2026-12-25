@@ -30,7 +30,7 @@ open class UIResponder: NSObject {
     open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesCancelled(touches, with: event) } }
 
     // First responder: docs/spec/UIKit/TextInput.md.
-    private weak var focusOwner: UIWindow?
+    weak var focusOwner: UIWindow?
     private var focusWindow: UIWindow? {
         if let window = self as? UIWindow { return window }
         if let view = self as? UIView { return view.window }
@@ -74,10 +74,6 @@ open class UIResponder: NSObject {
         window.focusedResponder = nil
         focusOwner = nil
         return true
-    }
-    fileprivate func dropFocus() {
-        focusOwner?.focusedResponder = nil
-        focusOwner = nil
     }
     fileprivate func moveFocus(to window: UIWindow) {
         guard let previous = focusOwner, previous.focusedResponder === self, previous !== window else { return }
@@ -1194,17 +1190,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         for child in subviews { child.requireStillImages() }
     }
-    // The page of endEditing(_:): the first responder of this view or one inside it gives its status
-    // up, without being asked when `force` is true; the result says whether it did.
-    open func endEditing(_ force: Bool) -> Bool {
-        guard let responder = window?.focusedResponder,
-              let focused = (responder as? UIView) ?? (responder as? UIViewController)?.viewIfLoaded,
-              focused.isDescendant(of: self) else { return false }
-        if responder.resignFirstResponder() { return true }
-        guard force, responder.isFirstResponder else { return false }
-        responder.dropFocus()
-        return true
-    }
+    open func endEditing(_ force: Bool) -> Bool { endsEditing(force) }
     open var accessibilityIgnoresInvertColors: Bool {
         get { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
         set { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }

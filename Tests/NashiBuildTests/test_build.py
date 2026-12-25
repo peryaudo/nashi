@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 import base64
+import contextlib
 import hashlib
 import importlib.util
 import json
@@ -4107,6 +4108,23 @@ precondition(germanSize.width > englishSize.width)
                 self.assertEqual(pixel(100, 130), white)
             finally:
                 os.kill(pid, signal.SIGKILL)
+
+            # A keyboard item traps when a keyboard comes up, inside a stack and outside every one.
+            for screen, bottom in (("typing", 816), ("typing-stacked", 822)):
+                environment["NASHI_TOOLBAR_SCREEN"] = screen
+                session, pid = launch()
+                try:
+                    self.assertEqual(ran(session), [], screen)
+                    # The app may end before it answers the tap.
+                    subprocess.run([REPOSITORY / "nashi", "tap", f"201,{bottom}", "--session", session],
+                                   cwd=scratch, env=environment, capture_output=True, timeout=HANG_LIMIT)
+                    time.sleep(0.5)
+                    log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+                    self.assertIn("ran type\n", log, screen)
+                    self.assertIn("unimplemented API reached: ToolbarItemPlacement.keyboard (", log, screen)
+                finally:
+                    with contextlib.suppress(ProcessLookupError):
+                        os.kill(pid, signal.SIGKILL)
 
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:

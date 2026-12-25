@@ -3,6 +3,7 @@
 // (docs/spec/SwiftUI/Toolbars.md).
 import Foundation
 import SwiftUI
+import UIKit
 
 // Unbuffered, so that the test reads it while the app runs.
 private func report(_ name: String) {
@@ -84,6 +85,30 @@ private struct Tabbed: View {
     }
 }
 
+// A button that brings the keyboard up, beside a keyboard item the target cannot show.
+private struct Typing: View {
+    let stacked: Bool
+
+    private var content: some View {
+        Color.white
+            .toolbar {
+                ToolbarItem(placement: .bottomBar) { Button(action: { type() }) { Text("Type") } }
+                ToolbarItem(placement: .keyboard) { Button(action: {}) { Text("Return") } }
+            }
+    }
+
+    var body: some View {
+        if stacked { NavigationStack { content } } else { content }
+    }
+
+    private func type() {
+        let window = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.windows.first
+        let field = UITextField(frame: CGRect(x: 100, y: 200, width: 200, height: 34))
+        window?.addSubview(field)
+        report(field.becomeFirstResponder() ? "type" : "no keyboard")
+    }
+}
+
 @main private struct ToolbarPictureApp: App {
     var body: some Scene {
         WindowGroup {
@@ -91,6 +116,8 @@ private struct Tabbed: View {
             case "banner": Banner()
             case "lone": Lone()
             case "tabbed": Tabbed()
+            case "typing": Typing(stacked: false)
+            case "typing-stacked": Typing(stacked: true)
             default: Root()
             }
         }

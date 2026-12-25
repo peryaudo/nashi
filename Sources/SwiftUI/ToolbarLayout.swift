@@ -412,6 +412,7 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
             } else {
                 views.remove()
             }
+            if !HiddenLayout.active && engine.host != nil { requireNoKeyboardBar(items) }
             let drawingView = engine.drawingView
             for (index, item) in items.enumerated() {
                 if shown && item.isAtBottom {
