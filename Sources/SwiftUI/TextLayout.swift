@@ -87,7 +87,7 @@ extension Text {
     }
 
     internal func resolvedFont(in environment: EnvironmentValues) -> (font: UIFont, face: FontFace) {
-        let font = (selectedFont ?? environment.font) ?? environment.listDefaultFont
+        let font = (selectedFont ?? environment.font) ?? environment.buttonContent?.font ?? environment.listDefaultFont
         return styling.over(environment.textStyling).applied(to: font, weight: weight).resolved(environment.sizeCategory)
     }
 

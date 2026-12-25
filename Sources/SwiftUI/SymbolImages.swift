@@ -82,7 +82,7 @@ extension Image {
                                           environment: EnvironmentValues) -> ViewLayout {
         // A symbol's own colors are not observed; as a template it takes the style as without a mode.
         if content.renderingMode == .some(.some(.original)) { nashiUnimplemented("Image.renderingMode(_:) of a symbol") }
-        let font = environment.font ?? (environment[ListHeaderKey.self] ? .headline : .body)
+        let font = environment.font ?? environment.buttonContent?.font ?? (environment[ListHeaderKey.self] ? .headline : .body)
         let styled = environment.textStyling.applied(to: font, weight: nil)
         var (pointSize, weight) = styled.symbolAttributes(environment.sizeCategory)
         let inBar = environment[BarItemKey.self]

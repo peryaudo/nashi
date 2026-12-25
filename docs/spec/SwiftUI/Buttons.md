@@ -181,7 +181,7 @@ Shapes and control sizes
   given radius is limited to half the smaller side; the innermost shape wins; plain and borderless have no platter
   (`shape_automatic_by_size`, `shape_capsule_corners`, `shape_circle_frames`, `shape_given_radius`, `shape_nearest_wins`,
   `shape_without_platter`). Shapes of different kinds or radii are unequal (`shape_value_equality`).
-- `controlSize` is `regular` by default, the innermost wins, labels read no other font, and the cases are ordered as declared;
+- `controlSize` is `regular` by default, the innermost wins, labels read no other font (the font drawn with is under "Label font by control size"), and the cases are ordered as declared;
   `extraLarge` stays itself in the environment (`control_size_environment`, `control_size_label_fonts`, `control_size_case_order`).
 - In a `List` row a title is the accent, destructive red, and disabled (191, 191, 191) over white: the label color at a quarter
   (`list_row_title_colors`).
@@ -198,16 +198,27 @@ Radius, navigation bar, links and styles' own environment
 
 ## Label font by control size
 
-A label that sets no font: seven public probes ask which system text style iOS gives it, by the size of a `Text` of the same string in each
-candidate style, measured beside it. They await the oracle; no rule is stated yet.
+One rule gives the font of a text or symbol in the label of a button that finds no other font:
 
-| Probe | Asks |
-|---|---|
-| `default_font_bordered`, `default_font_unbordered` | the five control sizes under `bordered`, `borderedProminent`; `borderless`, `plain`, no style |
-| `default_font_larger_category`, `default_font_accessibility_category` | `mini`, `small`, `regular` under `extraExtraExtraLarge` and `accessibilityLarge` |
-| `default_font_system_image` | title and icon of the system image form, a `Label` in each style, a `Text` outside a button |
-| `default_font_set_font` | a font around the button, on the label, both; a bold weight around the button |
-| `default_font_places` | a `List` row, a navigation bar item, a custom `ButtonStyle`, `Button(configuration)` in a primitive style |
+| Style | `mini`, `small` | `regular`, `large`, `extraLarge` |
+|---|---|---|
+| `bordered`, `borderedProminent`, anywhere | `subheadline` | `body` |
+| `borderless`, no style | `subheadline`; in a `List` row or a navigation bar `body` | `body` |
+| `plain`, own style | `body` | `body` |
+
+- `default_font_bordered`, `default_font_unbordered`: the frames equal those of a `Text` in `subheadline` or `body`, weight included. The same
+  under `extraExtraExtraLarge` and `accessibilityLarge` (`default_font_larger_category`, `default_font_accessibility_category`).
+- The system image forms give title and icon the same style; a `Text` outside a button keeps `body` (`default_font_system_image`).
+- A font around the button or on its label wins. A bold or a weight around the button styles the default (`default_font_set_font`).
+- In a `List` row and a navigation bar a button under no style keeps `body` and a bordered one takes `subheadline`; a custom style's label
+  keeps `body`; `Button(configuration)` under `bordered` takes `subheadline` (`default_font_places`).
+- `\.font` read in the label stays unset (`control_size_label_fonts`), so the target chooses the style where a text or symbol finds no font.
+- Under `accessibilityLarge` the platter's horizontal padding is 14 at `mini` and `small` and 16 at `regular`, 4 more than at the other
+  recorded categories (`default_font_accessibility_category`). The target adds the 4 at all five accessibility categories.
+
+Not probed: `borderless` named in a `List` row or a navigation bar, and `borderedProminent` in either (the target follows the table);
+`large` and `extraLarge` under an accessibility category (the target keeps 20 by 15), and the padding under the four accessibility categories
+other than `accessibilityLarge`.
 
 ## Not probed
 

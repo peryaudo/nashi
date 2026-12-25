@@ -79,6 +79,8 @@ internal struct ButtonContent: Equatable {
     /// Whether symbols and template images keep the bar's colors, as those of a borderless button in
     /// a navigation bar do.
     var keepsBarColors = false
+    /// The font of a text or symbol in the label that finds no other; nil leaves it as outside.
+    var font: Font? = nil
 
     var color: UIColor { drawn ?? nashiUnimplemented("View.toolbar(content:)", returning: UIColor.self) }
 }
@@ -305,6 +307,13 @@ private enum BuiltinButtonLook {
 
     var hasPlatter: Bool { self == .bordered || self == .prominent }
 
+    /// The label's font where none is set (`default_font_*`). Without a platter, list rows and bars
+    /// keep theirs.
+    func font(_ size: ControlSize, inListOrBar: Bool) -> Font? {
+        guard size <= .small, self != .plain, hasPlatter || !inListOrBar else { return nil }
+        return .subheadline
+    }
+
     /// A disabled plain button fades its whole label, explicit colors too (`list_row_title_colors`).
     @MainActor func opacity(isEnabled: Bool, isPressed: Bool) -> Double {
         (self == .plain && !isEnabled ? 0.5 : 1) * (isPressed ? pressedOpacity : 1)
@@ -379,10 +388,16 @@ extension ButtonBorderShape {
 }
 
 /// The space between a label and the edge of its platter (`control_size_*`, `bordered_*_frames`).
-private func platterInsets(_ size: ControlSize) -> (horizontal: CGFloat, vertical: CGFloat) {
-    switch size {
-    case .mini, .small: (10, 5)
-    case .regular: (12, 7)
+/// Below `large`, accessibility text sizes widen it (`default_font_accessibility_category`).
+private func platterInsets(_ size: ControlSize, _ category: ContentSizeCategory) -> (horizontal: CGFloat, vertical: CGFloat) {
+    let wider: CGFloat = switch category {
+    case .accessibilityMedium, .accessibilityLarge, .accessibilityExtraLarge, .accessibilityExtraExtraLarge,
+         .accessibilityExtraExtraExtraLarge: 4
+    case .extraSmall, .small, .medium, .large, .extraLarge, .extraExtraLarge, .extraExtraExtraLarge: 0
+    }
+    return switch size {
+    case .mini, .small: (10 + wider, 5)
+    case .regular: (12 + wider, 7)
     case .large, .extraLarge: (20, 15)
     }
 }
@@ -421,7 +436,8 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
         inner.buttonContent = ButtonContent(
             drawn: color, text: text,
             unrecordedTitle: isGray && role == .destructive ? "ButtonRole.destructive" : nil,
-            keepsBarColors: inBar)
+            keepsBarColors: inBar,
+            font: look.font(environment.controlSize, inListOrBar: engine.isBuildingList || environment[BarItemKey.self]))
         let iconOnly = look.hasPlatter && environment.buttonBorderShape == .circle
         let shown: any View = (iconOnly ? (content as? any IconLabel)?.iconView : nil) ?? content
         var child = engine.build(shown, node: node.child(0), environment: inner, revision: revision)
@@ -434,7 +450,7 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
             child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: inner)
         }
         let label = child
-        let (horizontal, vertical) = platterInsets(environment.controlSize)
+        let (horizontal, vertical) = platterInsets(environment.controlSize, environment.sizeCategory)
         let platter = look.platter(role: role, environment: environment)
         func inset(_ rect: CGRect) -> CGRect {
             CGRect(x: rect.minX + horizontal, y: rect.minY + vertical,
