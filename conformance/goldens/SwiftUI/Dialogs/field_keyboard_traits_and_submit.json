@@ -4,7 +4,7 @@
     {
       "key": "email.traits",
       "kind": "value",
-      "value": [7, 7, 0]
+      "value": ["emailAddress", "send", "none"]
     },
     {
       "key": "email.became",
@@ -44,7 +44,7 @@
     {
       "key": "number.traits",
       "kind": "value",
-      "value": [4, 6, 3]
+      "value": ["numberPad", "search", "allCharacters"]
     },
     {
       "key": "number.became",
@@ -84,5 +84,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a3fba3ccf7ae816c464dce1a513d9644bb4a9aa046ad1b6174dde4f2c89c0184"
+  "source_sha256": "2c6466f1399b9d70418d9e761e2c83e82f07fc9e17a610e080d3c072b89d47bf"
 }

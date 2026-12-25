@@ -4,7 +4,7 @@
     {
       "key": "traits",
       "kind": "value",
-      "value": [3, 3]
+      "value": ["URL", "join"]
     },
     {
       "key": "said",
@@ -44,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "de21ef94e4ee6f489edbefd51c039429643bcb519e3cec268afd481aa07cb5e3"
+  "source_sha256": "ac67534670bb1496da849e8be776d7700f721910e8bfe02cc0e8b8641871e335"
 }
