@@ -6,6 +6,8 @@ Rebase the item's branch onto main, run `make check` in its worktree, then, unde
 harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
 When main gained a change the build reads and the item has one too, the landing first stands in
 line (.git/nashi-land.lock), rebases and builds the new tip with its test programs (ADR-0340).
+While `make check` runs, a conflict that the rebase after it must stop at ends the check at once
+(harness/land_trial.py).
 A passed check is kept, and `make check-records` run in its place, when the rebases since
 stopped in record files alone and the result equals the same rebase of the checked tip outside
 them (ADR-0340); "judged" in the answer says which way was taken and why.
@@ -34,6 +36,7 @@ import time
 
 sys.dont_write_bytecode = True
 import built_main
+import land_trial
 from built_main import BUILD, BUILD_READS
 from checkout_env import checkout_env
 import landing_clashes
@@ -536,6 +539,15 @@ def main():
         if problem:
             answer["built_record"] = problem
 
+    def stopped_at(onto, fields):
+        """Main's revision and the paths of the stop of a rebase that a conflict found early led to."""
+        if not fields.get("pending"):
+            return dict(main=onto, paths=fields["paths"])
+        path = git(wt, "rev-parse", "--path-format=absolute", "--git-path", "rebase-merge/onto").stdout.rstrip("\n")
+        unmerged = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U", binary=True).stdout
+        paths, _ = dirty_paths(root, item, b"".join(b"UU " + path + b"\0" for path in unmerged.split(b"\0")[:-1]))
+        return dict(main=Path(path).read_text(encoding="ascii").strip(), paths=paths)
+
     def lock_main(lock, retry):
         if not retry:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -584,12 +596,22 @@ def main():
     os.makedirs(os.path.dirname(output), exist_ok=True)
     phases = Path(wt, ".build", "check-phases.json")
 
+    early = None
+
     def judge(target):
+        nonlocal early
         phases.unlink(missing_ok=True)
         with open(output, "w") as out:
-            status = subprocess.run(["make", target], cwd=wt, stdin=subprocess.DEVNULL, stdout=out,
-                                    stderr=subprocess.STDOUT,
-                                    env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1")).returncode
+            options = dict(cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
+                           env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1"))
+            if target == "check":
+                status, early, failed = land_trial.watched(["make", target], root, wt, built, **options)
+                if failed:
+                    answer["trial_failed"] = diagnostic(failed.encode())
+                if early:
+                    return None
+            else:
+                status = subprocess.run(["make", target], **options).returncode
         try:
             with phases.open() as f:
                 answer["phases"] = json.load(f)
@@ -606,8 +628,27 @@ def main():
         # The build that applies compares main with the tip that was checked.
         built = kept["built"]
     else:
-        passed_path(wt).unlink(missing_ok=True)
-        status = judge("check")
+        while True:
+            passed_path(wt).unlink(missing_ok=True)
+            tip = head_of(wt)
+            status = judge("check")
+            if early is None:
+                break
+            # What the ended check wrote is no verdict on the item.
+            os.unlink(output)
+            shutil.rmtree(os.path.join(wt, ".build", "nashi-target", "stage"), ignore_errors=True)
+            failed = left_behind(tip, "the ended check")
+            if failed is not None:
+                return failed
+            onto = git(root, "rev-parse", "refs/heads/main").stdout.strip()
+            stopped = rebase(root, wt, item)
+            if stopped:
+                status, fields = stopped
+                if status == "conflict":
+                    fields["early"] = stopped_at(onto, fields)
+                return end(status, **fields)
+            # Main moved on and the rebase applies after all: judge the new tip.
+            built = main_of_tip()
         if status != 0:
             if isinstance(answer["phases"], dict) and "judge_unable" in answer["phases"]:
                 return end("judge-unable", output=output)

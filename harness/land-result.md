@@ -44,6 +44,40 @@ earlier live landing brings waits for that one and rebases again, as
 `clash_wait_s` and `clashes`. `clash_unread` says that a source file or an
 `api-docs` document did not parse and nothing was compared. A comparison that cannot be made is `error`.
 
+## A conflict found while the check runs
+
+While `make check` runs, the landing reads main's tip every 20 seconds.
+When it has changed, a trial (`harness/land_trial.py`, a process of its
+own) replays the commits of the tip under check onto the new main, one
+after another as `git rebase --merge` does, with `git merge-tree`, the
+configured merge drivers and the attributes of the tree each commit is
+replayed on. It works in a bare repository that borrows the objects of
+the item's, in a directory `nashi-trial-*` of the worktree's git
+directory: it writes no ref, no worktree and no object of the repository.
+It takes neither a build slot nor the lock of main. It ends within 30
+seconds or is given up, removes its directory, and ends at once when the
+landing does; the next trial removes what a killed one left. A merge
+driver must be named by a path that does not depend on the directory it
+runs in, as `tools/setup` registers Nashi's.
+
+A stop needs no worker when each conflicted path is `BACKLOG.md`, a
+[record file](#a-passed-check-kept-through-a-conflict-in-record-files), or
+a judged file for which the flow takes main's (goldens, `PASSING.txt`,
+`VARYING.txt`, `STATUS.json`). The trial goes on past such a stop. Any
+other stop ends the check: the processes the landing started get SIGTERM
+and, 2 seconds later, SIGKILL, the shared oracle daemon excepted. Then the
+landing rebases the worktree and reports the stop of that rebase as it
+reports one after the check: `status: conflict` with `pending` or with
+`paths` and `protected`, and `diagnostics`. It adds
+`early: {main, paths}`, the revision the rebase was onto and the paths of
+its stop, redacted as `paths` of a dirty report are. The report has no
+`phases`, and the output of the ended check is removed, so no signature
+or replay is made of it. If that rebase does not stop after all, the
+check starts again on the new tip.
+
+When the trial cannot be made, or passes its 30 seconds, the check runs
+on and `trial_failed` says why. `make check-records` is not watched.
+
 ## A passed check kept through a conflict in record files
 
 The record files are `DECISIONS.md`, `THIRD_PARTY_NOTICES.md`, `NOTICE` and

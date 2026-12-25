@@ -517,6 +517,7 @@ class ItemStart:
         self.step = startup.get("step", 0)
         self.conflicts = startup.get("conflicts", 0)
         self.record_conflicts = startup.get("record_conflicts", 0)
+        self.early_conflicts = startup.get("early_conflicts", 0)
         self.last_dirty = startup.get("last_dirty")
         self.dirty_warned = startup.get("dirty_warned", False)
         self.start_findings = list(startup.get("start_findings", []))
@@ -820,7 +821,7 @@ class ItemStart:
     def startup_state(self):
         """Carry Start repairs and their counters into the area's Work and Land phases."""
         return dict(step=self.step, conflicts=self.conflicts, record_conflicts=self.record_conflicts,
-                    last_dirty=self.last_dirty,
+                    early_conflicts=self.early_conflicts, last_dirty=self.last_dirty,
                     dirty_warned=self.dirty_warned, start_findings=self.start_findings,
                     last_judge=self.last_judge, codex_checks=self.codex_checks, stale_asked=self.stale_asked)
 
@@ -951,6 +952,12 @@ class ItemStart:
         if self.record_conflicts == 10:
             self.finish("conflict-limit", "ten rebase conflicts in record files alone in one run")
 
+    def count_early_conflict(self):
+        """A rebase whose conflict ended the landing's check (harness/land_trial.py)."""
+        self.early_conflicts += 1
+        if self.early_conflicts == 10:
+            self.finish("conflict-limit", "ten rebase conflicts found during the check in one run")
+
     def dirty_repair(self, land):
         paths = compact(land["paths"])
         if land["protected"]:
@@ -1024,7 +1031,7 @@ CHECK_OWNERS = {
     r"python3 toolchain/(?:tests/test_(?:fetch|build)|acceptance/runner-tests/test_run)\.py": "implementer",
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|run_priority|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
-     r"|thirdparty_similarity|dispatch|land_builds|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records)\.py"): "implementer",
+     r"|thirdparty_similarity|dispatch|land_builds|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records|land_trial)\.py"): "implementer",
     r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|private_text|hang_limits|check|dev|fuzz_flow|in_parts|app_recording|hook_state|landing_clashes)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,
 }

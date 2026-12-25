@@ -9,6 +9,7 @@ from pathlib import Path
 
 from flow_common import AREA, HoldoutAnswer, compact, parsed, work_error
 from rebase_forms import rebase_read_examples
+from land_trial import judged
 from record_files import is_record
 
 ROLES = ("spec-author", "probe-author", "implementer")
@@ -28,12 +29,6 @@ def rebase_read_help(owned):
             "these other forms, naming only the files assigned to you (adjust files, counts and "
             "patterns as needed; the merge driver snapshots named below are also readable):\n"
             + commands)
-
-
-def judged(path):
-    return path.startswith("conformance/goldens/") or path in {
-        "conformance/PASSING.txt", "conformance/VARYING.txt", "conformance/STATUS.json",
-    }
 
 
 def protected_reason(path, item):
@@ -204,6 +199,8 @@ def resolve(driver, root, item, error, report):
             raise error("could not inspect conflict markers in " + display(paths)) from None
 
     counted = None
+    # A conflict that ended a landing's check has a count of its own (land-result.md).
+    early = "early" in report
     beyond_records = False
     worked = None
     restored_areas = None
@@ -253,7 +250,11 @@ def resolve(driver, root, item, error, report):
             resolved = [path for owned in groups.values() for path in owned]
             # One rebase counts once: with the record files alone, or else toward the four.
             beyond_records = beyond_records or not all(map(is_record, paths))
-            if counted != "other" and (resolved or counted):
+            if early:
+                if resolved and not counted:
+                    counted = "early"
+                    item.count_early_conflict()
+            elif counted != "other" and (resolved or counted):
                 if beyond_records:
                     if counted == "record":
                         item.record_conflicts -= 1

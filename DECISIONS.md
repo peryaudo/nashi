@@ -1963,3 +1963,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Order: a landing registers and reads the others under one lock and waits only for those registered before it, so no two wait for each other. A record's `flock` ends with its process, so a killed landing is no peer.
 - Against history: the declarations match for `UnitPoint` (gradients and view effects), `scaleEffect` (animations and view effects), `fixedSize` (natural symbol sizes and shape kinds) and `UIViewController.traitCollection` (turning and environment actions). It would have saved the hour where both landings ran at once, which git does not record; a side already on `main` is found by the rebase and the build of `harness/land-builds`. The storage of `Image` is not public and is not found.
 - Rejected: comparing `api-docs` entries (both sides of `UnitPoint` and `fixedSize` declare symbols that `main` already listed); a search of the source text (R50).
+
+## ADR-0346 — A landing tries its rebase while its check runs
+
+- Purpose: stop a `make check` whose tip cannot be rebased afterwards (item `harness/landing-early-conflict`).
+- Situation: the check takes long, main moves meanwhile, and a conflict that needs a worker was found only after the check, whose result the resolution then discards.
+- Decision (1), how the rebase is tried: the commits are replayed with `git merge-tree` in a bare repository under the worktree's git directory that borrows the item's objects (`harness/land-result.md`). Rejected: a second worktree for a real `git rebase` (ADR-0342 gives the reasons); `merge-tree` in the worktree itself, where the merge drivers' temporary files would dirty the tree under check and the new objects would stay in the repository; a merge of the two tips to skip the trial, since it can be clean while one commit of the item stops.
+- Decision (2), what the flow gets: once the trial stops, the landing ends the check and rebases the worktree as it does after a check, so the report has one form. The trial only decides whether to end the check.
+- Decision (3), how it is ended: the landing is the subreaper of what it starts, so processes that left the check's session are still its own to end.
+- Decision (4), the count: an early conflict costs no finished check, so it has a count of its own, ten in one run, beside the four of ADR-0105.
+- Consequence: a stop in record files or judged files alone is still found after the check, where ADR-0342 can keep the check.

@@ -43,7 +43,7 @@ HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
-          "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
+          "harness/item", "harness/land", "harness/land_trial.py", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/adr-purpose",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
@@ -5017,6 +5017,13 @@ else:
                 target.write_text(f"main fixture {len(failures)}\\n")
             subprocess.run(["git", "add", "--", *paths], check=True)
             subprocess.run(["git", "commit", "-qm", "advance main during landing", "--", *paths], check=True)
+            if failure.get("early"):
+                # The report of the real landing, marked as one whose check was ended (land-result.md).
+                done = subprocess.run(["harness/real-land", *sys.argv[1:]], capture_output=True, text=True)
+                report = json.loads(done.stdout)
+                assert report["status"] == "conflict", report
+                print(json.dumps(dict(report, early=dict(main="0" * 40, paths=paths))))
+                sys.exit(done.returncode)
         elif "leave" not in failure:
             print(json.dumps(failure))
             sys.exit(1)
@@ -6237,6 +6244,18 @@ exit 2
         result = self.run_item([self.record] * 10)
         self.assertEqual((result["status"], result["reason"]),
                          ("conflict-limit", "ten rebase conflicts in record files alone in one run"))
+        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 9)
+
+    early = {"moveMain": ["Sources/owned.txt"], "early": True}
+
+    def test_conflicts_found_during_the_check_do_not_count_toward_the_four(self):
+        result = self.run_item([self.early] * 4 + [self.conflict] * 3)
+        self.assertEqual(result["status"], "landed", result)
+
+    def test_ten_conflicts_found_during_the_check_send_the_item_back(self):
+        result = self.run_item([self.early] * 10)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("conflict-limit", "ten rebase conflicts found during the check in one run"))
         self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 9)
 
     # harness/land-result.md, version 1. Both item kinds run the real dirty check.
