@@ -42,3 +42,4 @@ Pages under https://developer.apple.com/documentation/swiftui.
 - Review finding open, not verified against the oracle: what `GeometryProxy.size` and `frame(in: .local)` give inside a floating sheet. No golden records them. The target gives the sizes of the
   layout, before the scale (402 by 300 for the size at `.height(300)`, beside a global width of 386). A GeometryReader as the content of a sheet at `.medium` and at `.height(300)` that records
   both beside `frame(in: .global)` would settle it.
+- Review finding open, not verified against the oracle: `docs/spec/SwiftUI/Covers.md`:217: Accessibility frames inside a floating sheet: the frame of a labeled element that is the content of a `.medium` or `.height(_:)` sheet. No golden records it; the target reports the frame on the screen, after the sheet's scale.
