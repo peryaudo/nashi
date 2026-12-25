@@ -67,3 +67,5 @@ These do not build on the target until the named type or member is declared (Scr
   `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`, `hit_disabled_container`, `hit_disabled_front_sibling`,
   `hit_follows_zindex`, `hit_gesture_content_clipped`, `hit_gesture_content_disallowed`, `hit_shadow_region`, `hit_toggle_allows`,
   `hit_under_position_and_offset`, `hit_under_rotation`, `hit_under_scale`.
+- Review finding open, not verified against the oracle: `conformance/probes/SwiftUI/ViewEffects/zindex_accessibility_order.swift`:70: `View.zIndex(_:)`: the order of the accessibility elements of overlapping children with different values in a stack (the target lists them in drawing order, back to front).
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEngine.swift`:480: `View.scaleEffect(_:anchor:)` and `View.rotationEffect(_:anchor:)`: the accessibility frame of a text or control under a scale or a turn (the target gives the untransformed layout rect).
