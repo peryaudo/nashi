@@ -142,7 +142,8 @@ Probe names are under `SwiftUI/TextContents/`.
   is not more than the proposal when only a line's trailing space passes it.
 
 The target numbers a format's specifiers in the order of the source before it reads the Markdown, so that one in a link's destination, which is not shown, still takes
-its argument; no probe holds one.
+its argument. `markdown_links` holds one: its size matches both "open item 2" and "open item 1", which are as wide as each other in both faces, so the golden does
+not show which value stands there (U25a).
 
 ## Unspecified: confirm with a probe
 
