@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SystemFont/scroll_view_large_title_width",
+  "records": [
+    {
+      "key": "widths",
+      "kind": "geometry",
+      "value": [87.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0a98aadac70ed308be97140f1d3b5efbe53ef8f714e852b315208a960e469f5"
+}
