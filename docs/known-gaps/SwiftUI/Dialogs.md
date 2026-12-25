@@ -23,6 +23,9 @@ S/view-presentation name these.
 
 - Markdown in a message, a button's title or a title resource: the marks show. It waits for the Markdown parser of `Text`, which the item SwiftUI/TextContents brings.
 - An alert over a UIKit controller that is presented by the hosting controller traps.
+- In a dialog, `focused(_:)`, `focused(_:equals:)`, `onChange(of:)`, `modifier(_:)` with a modifier of the app's, `accessibilityAddTraits`, `accessibilityRemoveTraits`, `accessibilityHidden` and
+  `accessibilityElement(children:)` trap.
+- An accessibility identifier or hint on a part of a dialog is held by no view, as in the rest of the target.
 
 ## Public probes left failing
 

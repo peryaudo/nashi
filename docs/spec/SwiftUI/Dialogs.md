@@ -140,6 +140,10 @@ Text fields:
 - A button follows the `disabled` of the latest evaluation; titles and actions stay those of the opening.
 - A dialog's labels get their accessibility entries when it opens, and its buttons are accessibility elements with the button trait.
 - The plate is opaque with a soft shadow and no glass (ADR-0301).
+- Modifiers on a button, a field or a message keep what they say: `accessibilityLabel` and `accessibilityValue` go to the view that shows the part, and `disabled` and the environment apply.
+  A field takes `keyboardType`, `submitLabel`, `textInputAutocapitalization` and `onSubmit` as a `TextField` of a page does; the return key runs the actions written inside the alert and ends
+  the editing. As in a page, no view holds an accessibility identifier or hint. `focused`, `onChange(of:)`, `modifier(_:)` with a modifier of the app's and the accessibility writes of traits,
+  hiding and children trap under their names.
 
 ## Not probed
 
@@ -151,3 +155,5 @@ Text fields:
 - The default button chosen by `keyboardShortcut(.defaultAction)` (Q12): not declared.
 - Scrolling a tall dialog by touch, and whether an alert's title and message scroll with its buttons; in the target they do.
 - A waiting alert when a tap closes the dialog; the target shows it, with no write.
+- What iOS does with modifiers on the buttons, fields and message: accessibility properties, `focused`, `onChange(of:)`, keyboard traits and `onSubmit` (and whether an `onSubmit` outside the
+  alert reaches its fields; in the target it does not).

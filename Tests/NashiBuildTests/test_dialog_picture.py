@@ -107,6 +107,13 @@ class DialogPictureTests(unittest.TestCase):
             self.assertGreater(sum(luminance(color) < 215 for color in colors(FIELD[0], FIELD[1] + 8, 70, 20)), 8)
             self.assertLess(luminance(client.pixel(FIELD[0] + 200, FIELD[1] + 17)), 232)
             self.assertGreater(dark(ENTER), 8)
+            # The field's own modifiers: the keyboard's traits and the return key's action.
+            for text in ("a", "\n"):
+                client.key(True, text)
+                client.key(False, text)
+            wait_for("submit a")
+            self.assertIn("traits true true true", (session / "output.log").read_text().splitlines())
+            client.settle()
             tap(*middle(ENTER))
             wait_for("enter")
             client.until(lambda: dark(FIELD_TITLE) == 0)
@@ -118,6 +125,21 @@ class DialogPictureTests(unittest.TestCase):
             self.assertGreater(dark((96, 308, 208, 48)), 8)
             self.assertGreater(red((96, 364, 208, 48)), 8)
             self.assertEqual(client.pixel(8, 800)[:3], (255, 255, 255))
+            # Its plate, the arrow down to the button, the soft shadow around both and the buttons' plates.
+            def shade(x, y):
+                return luminance(client.pixel(x, y))
+
+            self.assertTrue(243 < shade(90, 320) < 248, shade(90, 320))
+            # The shadow is strongest beside the plate and fades to the page.
+            self.assertLess(shade(70, 320), 242)
+            self.assertTrue(shade(70, 320) < shade(30, 320) < shade(10, 320) < 255)
+            # The arrow, in the plate's gray, points down to the button; the page is on both its sides.
+            self.assertTrue(243 < shade(201, 432) < 248, shade(201, 432))
+            self.assertLess(shade(170, 436), 242)
+            self.assertLess(shade(232, 436), 242)
+            # The plates of the buttons.
+            for y in (332, 388):
+                self.assertTrue(205 < shade(110, y) < 225, shade(110, y))
             tap(30, 800)
             wait_for("choosing false")
             client.until(lambda: dark((110, 222, 180, 20)) == 0)

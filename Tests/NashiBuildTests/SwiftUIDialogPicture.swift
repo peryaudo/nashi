@@ -2,10 +2,22 @@
 // An alert, an alert with a text field and a confirmation dialog in the picture of a session, and what
 // taps on them do (docs/spec/SwiftUI/Dialogs.md).
 import SwiftUI
+import UIKit
 
 private func log(_ line: String) {
     print(line)
     fflush(nil)
+}
+
+// What the field with the focus asks of the keyboard.
+@MainActor private func logTraits() {
+    func field(_ view: UIView) -> UITextField? {
+        if let field = view as? UITextField { return field }
+        return view.subviews.lazy.compactMap(field).first
+    }
+    let windows = UIApplication.shared.connectedScenes.flatMap { ($0 as? UIWindowScene)?.windows ?? [] }
+    guard let found = windows.lazy.compactMap(field).first else { return log("no field") }
+    log("traits \(found.keyboardType == .emailAddress) \(found.returnKeyType == .done) \(found.autocapitalizationType == .none)")
 }
 
 private struct Root: View {
@@ -32,13 +44,18 @@ private struct Root: View {
                 }
         }
         .alert("Delete draft", isPresented: $asking) {
-            Button("Delete", role: .destructive) { log("delete") }
+            Button("Delete", role: .destructive) { log("delete") }.accessibilityIdentifier("delete")
             Button("Keep", role: .cancel) { log("keep") }
         } message: {
             Text("This cannot be undone.")
         }
         .alert("Sign in", isPresented: $naming) {
             TextField("Account", text: $name)
+                .keyboardType(.emailAddress).submitLabel(.done).textInputAutocapitalization(.never)
+                .onSubmit {
+                    logTraits()
+                    log("submit \(name)")
+                }
             Button("Enter") { log("enter") }
         }
         .alert("Sixteen", isPresented: $listing) {

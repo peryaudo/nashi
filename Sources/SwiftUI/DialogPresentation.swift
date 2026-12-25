@@ -29,6 +29,7 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
     private let environment: EnvironmentValues
     private var buttons: [DialogButtonView] = []
     private var fields: [UITextField] = []
+    private var messageLabel: UILabel?
 
     init(content: DialogContent, kind: DialogKind, anchor: CGRect, environment: EnvironmentValues) {
         self.content = content
@@ -111,6 +112,7 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
             wrapper.addSubview(holder)
         }
         describe(view)
+        if let messageLabel { content.messageMarks?.describe(messageLabel) }
         _ = fields.first?.becomeFirstResponder()
     }
 
@@ -202,6 +204,7 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
             }
         }
         for text in texts { into.addSubview(text.label) }
+        if content.message != nil { messageLabel = texts.last?.label }
         if kind == .alert { into.addSubview(UIView(frame: CGRect(x: width / 2, y: 0, width: 0, height: 0))) }
         into.addSubview(UIView(frame: CGRect(x: 0, y: 0, width: width, height: 0)))
         if kind == .confirmation { into.addSubview(UIView(frame: CGRect(x: 0, y: 0, width: width, height: 0))) }
@@ -238,7 +241,17 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
             placeholder?.isHidden = !typed.isEmpty
             field.text.wrappedValue = typed
         }
-        nashiHostTextInput(input, write, { _ in write() }, {})
+        let environment = field.marks.environment
+        input.keyboardType = environment.textFieldKeyboard
+        input.returnKeyType = environment.textFieldReturnKey
+        input.autocapitalizationType = environment.textFieldCapitalization
+        input.isEnabled = field.marks.enabled
+        // The return key does what it does in a `TextField` of a page.
+        nashiHostTextInput(input, write, { _ in write() }, { [weak input] in
+            for action in environment.submitActions.reversed() where action.triggers.contains(.text) { action.run() }
+            _ = input?.resignFirstResponder()
+        })
+        field.marks.describe(input)
         fields.append(input)
         return input
     }
@@ -293,6 +306,7 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
             let color: UIColor = !enabled ? .tertiaryLabel : action.role == .destructive ? .systemRed : .label
             draw(title, color: color, pitch: 22, environment: environment)
         }
+        action.marks.describe(button)
         button.tapped = { [weak self] in
             guard let self else { return }
             choose(self, action)

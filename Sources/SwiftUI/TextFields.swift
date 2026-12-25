@@ -238,7 +238,7 @@ private enum SubmitActionsKey: EnvironmentKey {
     static var defaultValue: [SubmitAction] { [] }
 }
 
-private extension EnvironmentValues {
+extension EnvironmentValues {
     var textFieldBorder: UITextField.BorderStyle {
         get { self[TextFieldBorderKey.self] }
         set { self[TextFieldBorderKey.self] = newValue }
@@ -369,7 +369,7 @@ extension FocusBox: FocusFollowing {
     }
 }
 
-private nonisolated struct FocusedView<Content: View, Value: Hashable>: View, LayoutView {
+internal nonisolated struct FocusedView<Content: View, Value: Hashable>: View, LayoutView {
     let content: Content
     let box: FocusBox<Value>
     let value: Value
