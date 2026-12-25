@@ -47,7 +47,7 @@ ROOT_WAIT_S = 300
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
 # The line tools/build and tools/check print for a unit of the Nashi target whose interface differs
 # from its record (harness/target-reuse.md).
-DIFFERS = re.compile(r"^tools/build: interface differs: (\w+) ", re.M)
+DIFFERS = re.compile(r"^tools/build: interface differs: ([\w.-]+) ", re.M)
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:quarantine|VARYING)\.txt|api-docs/)")
 
 

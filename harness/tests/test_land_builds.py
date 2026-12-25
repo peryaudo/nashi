@@ -192,6 +192,14 @@ class LandBuildsTests(LandBuilds):
         self.assertEqual(report["interface_differences"], ["SwiftUI", "UIKit"])
         self.assertNotIn("interface_differences", json.loads((self.root / ".git/first.json").read_text()))
 
+    def test_a_differing_unit_of_the_frameworks_is_in_the_answer_of_a_landing(self):
+        line = "tools/build: interface differs: %s was made again from the same inputs with another interface"
+        self.item("First", "Sources/first.swift", "func first() {}\n")
+        self.during("check", "First", "echo '%s'\necho '%s'\n" % (line % "frameworks.c-interfaces", line % "frameworks.Foundation"))
+        report = self.land("First")
+        self.assertEqual(report["status"], "merged", report)
+        self.assertEqual(report["interface_differences"], ["frameworks.Foundation", "frameworks.c-interfaces"])
+
     def test_record_files_alone_on_main_need_no_build(self):
         self.item("First", "Sources/first.swift", "func first() {}\n")
         self.during("check", "First", self.writes("docs/note.md") + self.writes("NOTICE"))
