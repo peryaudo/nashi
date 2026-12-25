@@ -4,7 +4,7 @@
 | Kind | Compiler | Swift modules of the target | Who builds it |
 |---|---|---|---|
 | `full` | `$NASHI_TOOLCHAIN_DIR/build`, with assertions | `-O` | `make check`, landings, the nightly, the replays of `harness/failure-origin`, every run that writes a record, and every step but Work |
-| `work` | `$NASHI_TOOLCHAIN_DIR/build-noassert`, `LLVM_ENABLE_ASSERTIONS=FALSE` | `-Onone` | the implementer's steps |
+| `work` | `$NASHI_TOOLCHAIN_DIR/build-noassert`, `LLVM_ENABLE_ASSERTIONS=FALSE` | `-Onone -assert-config Release` | the implementer's steps |
 
 `NASHI_BUILD_KIND` asks for a kind: `full`, `work`, or unset or empty for `full`. Another value
 ends `tools/build` with status 2. `harness/agent-run` sets `work` for the implementer and `full`
@@ -16,6 +16,15 @@ were built from the same sources; else the build is `full` and says why. The sec
 made by `toolchain/build --without-assertions`, from the same pins, patches and options, in a build
 directory of its own with its own log, record and kept copies; it is no part of the product. A
 change of the patch series needs both builds again. `ThirdParty` and the package are built as before.
+
+## Which kind an item begins with
+
+An item's start builds the kind of its first Work step (`WORK_BUILD` of
+`harness/flow_common.py`): `work` for an area or fix item; `full` for a baseline item,
+which has no Work step, and for an app or fuzz item, which first runs its command. A
+tree of kind `full` is made when a step asks for it, as the authors and the reviewer
+may. The first build of either kind in a worktree copies the kept build of that kind
+([first-build.md](first-build.md)).
 
 ## Which kind was built
 

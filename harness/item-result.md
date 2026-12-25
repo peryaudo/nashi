@@ -223,6 +223,8 @@ area's name.
 After `harness/item start` and before the first build, both flows rebase a
 kept branch that lacks main's tip using the [pre-landing rebase command](preland-lints.md).
 A new branch or a kept branch containing main's tip skips this step.
+The first build of an area or fix item is of the Work steps' kind
+([build-kinds.md](build-kinds.md)).
 Each attempt logs the branch tips and appends a `{before, after}` record to
 `start_rebases` in the run's `meta.json`, with the item ID, flow, and process ID.
 An aborted rebase keeps the original tip.

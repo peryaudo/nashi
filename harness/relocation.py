@@ -11,9 +11,8 @@ def below(path, top):
 def relocatable(command, output, top):
     """`command`, a swiftc run in `top` that links `output`, with every runtime search path below
     `top` written from the place of `output`, the one the compiler adds for a resource directory
-    there included, and every Swift source and search directory of headers below `top` named from
-    `top`: the compiler puts the length of a source's name into the code, and without optimization
-    the path of an imported declaration's header into the message of a check."""
+    there included, and every Swift source below `top` named from `top`: the compiler puts the
+    length of a source's name into the code."""
     def from_output(path):
         # A search path that is written from the binary already is no path of the file system.
         if not os.path.isabs(path) or not below(path, top):
@@ -21,15 +20,8 @@ def relocatable(command, output, top):
         relative = os.path.relpath(path, os.path.dirname(output))
         return "$ORIGIN" if relative == "." else os.path.join("$ORIGIN", relative)
 
-    def named(path):
-        return os.path.relpath(path, top) if os.path.isabs(path) and below(path, top) else path
-
-    made = [named(word) if word.endswith(".swift") else "-I" + named(word[2:]) if word.startswith("-I") and word != "-I" else word
+    made = [os.path.relpath(word, top) if word.endswith(".swift") and os.path.isabs(word) and below(word, top) else word
             for word in command]
-    for index in range(1, len(made)):
-        # "-I" <path>, also with each of the two handed to clang by "-Xcc".
-        if made[index - 1] == "-I" or made[index - 2:index] == ["-I", "-Xcc"]:
-            made[index] = named(made[index])
     for index in range(3, len(made)):
         if made[index - 3:index] == ["-Xlinker", "-rpath", "-Xlinker"]:
             made[index] = from_output(made[index])

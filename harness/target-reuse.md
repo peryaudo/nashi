@@ -80,7 +80,7 @@ made again and the later ones are judged by their digests. While `flags.json` is
 source and every record's outputs are whole, nothing is made and nothing is hashed but outputs.
 
 Records name what lies in their own worktree. A fresh worktree may start from the
-one build a landing kept ([first-build.md](first-build.md)).
+kept build of its kind ([first-build.md](first-build.md)).
 
 ## At another path
 

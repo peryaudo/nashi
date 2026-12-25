@@ -365,6 +365,31 @@ class WorkBuildSchedule(unittest.TestCase):
         self.assertTrue(held.due("a", 99))
 
 
+class WorkBuildAnswers(unittest.TestCase):
+    """What the dispatcher's side records of a build that ended."""
+
+    def test_the_planner_is_told_once_of_a_build_not_kept_and_again_after_one_was(self):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-work-answer-")
+        self.addCleanup(scratch.cleanup)
+        memory, told, reported = {}, [], []
+        held = work_build.WorkBuild(scratch.name, scratch.name, memory, lambda name, **more: reported.append((name, more)), told.append)
+
+        def ended(**answer):
+            Path(held.output).write_text("noise\n%s\n" % json.dumps(answer))
+            held.child, held.tip = mock.Mock(returncode=0), "a"
+            held.ended(5)
+
+        for _ in range(2):
+            ended(kept=False, reason="holds the path")
+        self.assertEqual(len(told), 1)
+        self.assertIn("holds the path", told[0])
+        ended(kept=True)
+        ended(kept=False, reason="holds the path")
+        self.assertEqual(len(told), 2)
+        ended(kept=False, busy=True)
+        self.assertEqual((len(reported), memory["work_build"]), (4, {"tip": "a", "at": 5}))
+
+
 class Relocatable(unittest.TestCase):
     def test_search_paths_below_the_worktree_are_written_from_the_output(self):
         command = ["swiftc", "-resource-dir", "/w/.build/t/frameworks/lib/swift",
@@ -385,12 +410,6 @@ class Relocatable(unittest.TestCase):
     def test_sources_of_the_worktree_are_named_from_it(self):
         command = ["swiftc", "/w/Sources/A/a.swift", "/elsewhere/b.swift", "-o", "/w/libB.so"]
         self.assertEqual(relocation.relocatable(command, "/w/libB.so", "/w")[1:3], ["Sources/A/a.swift", "/elsewhere/b.swift"])
-
-    def test_search_directories_of_the_worktree_are_named_from_it(self):
-        command = ["swiftc", "-I", "/w/include", "-I/w/other", "-Xcc", "-I", "-Xcc", "/w/c", "-I", "/usr/include",
-                   "-L", "/w/lib", "-o", "/w/libB.so"]
-        self.assertEqual(relocation.relocatable(command, "/w/libB.so", "/w")[1:11],
-                         ["-I", "include", "-Iother", "-Xcc", "-I", "-Xcc", "c", "-I", "/usr/include", "-L"])
 
     def test_the_records_digest_does_not_see_where_the_worktree_is(self):
         # A unit's command can be a tuple, and can hold lists of flags.

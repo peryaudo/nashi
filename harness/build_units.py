@@ -143,8 +143,7 @@ def read_modules(trace, top, modules):
         return modules
     try:
         with open(trace) as f:
-            # A search directory named from the worktree gives paths named from it.
-            paths = [os.path.abspath(os.path.join(top, path)) for path in json.loads(f.readline())["swiftmodules"]]
+            paths = [os.path.abspath(path) for path in json.loads(f.readline())["swiftmodules"]]
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise Unreadable("%s is not a trace of loaded modules: %s" % (trace, error))
     loaded = [os.path.relpath(path, top) for path in paths if os.path.commonpath([path, top]) == top]

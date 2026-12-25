@@ -1,20 +1,27 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # The first build of a fresh worktree
 
-PROMPT.md §4.8, ADR-0357, ADR-0358. The code is `harness/first_build.py`;
-`harness/tests/test_first_build.py` compares what a copied build does with what a
-full build does, and what the real steps of the frameworks' units make at two paths.
+PROMPT.md §4.8, ADR-0357, ADR-0358, ADR-0363. The code is `harness/first_build.py`
+and `harness/work_build.py`; `harness/tests/test_first_build.py` compares what a
+copied build does with what a full build does, and what the real steps of the
+frameworks' units make at two paths.
 
-## The kept build
+## The kept builds
 
-`harness/state/first-build/` of the root checkout holds one build:
+The root checkout holds one build of each kind ([build-kinds.md](build-kinds.md)):
+`full` in `harness/state/first-build/` and `work` in `harness/state/first-build-work/`.
+The first build of a kind in a worktree copies the kept build of that kind and never
+the other. Each holds:
 
-- `manifest.json`, version 1: `{"version": 1, "origin": <worktree it was made in>,
+- `manifest.json`, of the full build version 1: `{"version": 1, "origin": <worktree it was made in>,
   "commit": <commit of main>, "toolchain": <digest>, "files": {<path>: <entry>}}`.
   A path is below `.build/nashi-target`. An entry is
   `{"sha256": <digest>, "mode": <permissions>}`, `{"link": <target>}` or
   `{"dir": true}`. The toolchain digest is that of the tools of a unit's inputs
   without the files of the repository ([target-reuse.md](target-reuse.md)).
+  That of the work build is version 2 and has two keys more: `"kind": "work"` and
+  `"compilers": {"full": <digest>, "work": <digest>}`, Nashi's compiler with and
+  without assertions.
 - `files/<path>`, each regular file.
 
 It holds the outputs of the units and their records, what a link of an output
@@ -24,7 +31,7 @@ build script knows its own directory. It holds no `.swiftsourceinfo`, no final
 result, and neither ProbeKit nor the probe host, which every build makes anew.
 The package's build is not kept either (ADR-0358).
 
-## Keeping
+## Keeping the full build
 
 `harness/land`, after the fast-forward, when the build it saw succeed is that of
 main's new commit, runs `tools/build --keep-first-build <when the landing began>`
@@ -36,10 +43,36 @@ that holds the worktree's path keeps nothing. The new build is written beside th
 old one and renamed into place. Nothing of this fails a landing; its report says
 what happened (`first_build`, [land-result.md](land-result.md)).
 
+## The work build
+
+The dispatcher, not `harness/land`, makes it, so that no landing takes longer. After
+a tick's other work it runs `harness/work_build.py` when main's committed tip is not
+the one of the last build, or a day has passed since it: one at a time, always for the
+newest tip, at `nice -n 19` and the idle I/O class, with half the CPUs. The script
+brings the checkout `.worktrees/_work-build`, which nothing else uses, to that tip and
+runs `tools/build --make-work-build` there: step 2 alone, in kind `work`, then the
+units are kept. That checkout keeps its units from one time to the next by their
+digests ([target-reuse.md](target-reuse.md)). It makes every unit again once a day and
+whenever the tools of a unit change (`harness/state/work-build.json`: `{"version": 1,
+"tools": <digest>, "full_at": <time>}`); a unit whose interface then differs is named
+in `interface_differences` and goes to the planner. A build of an item's worktree is
+never kept, and no probe runs in this checkout.
+
+A pause of the dispatcher, short disk space, a stop or a restart of it end the build
+and all it started, and so does an item that finds no room because the CPUs are full,
+so it holds up no item's start. It is made again afterwards. A build that was not kept
+is not tried again before main moves; the dispatcher's event `work-build-ended` says
+why, and the planner is told once for each reason. Where only `full` can be built,
+nothing is made.
+
+A kept build holds no worktree's path. Without optimization the compiler adds checks
+that name the header of an imported declaration, so a work build has the assert
+configuration of the full one (`build_kind.compile_options`).
+
 ## Copying
 
-`tools/build`, before step 2, in a worktree whose `.build/nashi-target` holds
-neither units nor records, unless `NASHI_EVERY_UNIT` is set, which the checks of a landing and the nightly
+`tools/build`, before step 2, in a worktree whose `.build/nashi-target` of the kind
+asked for holds neither units nor records, unless `NASHI_EVERY_UNIT` is set, which the checks of a landing and the nightly
 set. Every file is read, compared with its digest and written anew: no link to the
 kept build, hard or symbolic, is made. `flags.json` and the symbol graphs get the
 worktree's path, and their records the digests of that. The copy is made in
@@ -51,7 +84,11 @@ Then the build goes on as after any change: `flags.json` is absent, so no
 modification time decides, and each unit's record is compared with digests of the
 worktree's own sources.
 
-The build is a full one, and the log says why, when no build is kept, its manifest
-or a file is missing or not as named, its toolchain is another, or anything else
-fails. A landing that replaces the kept build during a copy removes or changes a
-file the copy has yet to read, so the digests catch it.
+Everything is made, and the log says why, when no build of the kind is kept, its manifest
+or a file is missing or not as named, its toolchain or a compiler is another, or
+anything else fails. A kept build that is older than main's tip is copied, and the
+digests make the rest. A new kept build that replaces one during a copy removes or
+changes a file the copy has yet to read, so the digests catch it. No item waits for a
+kept build. `make check`, landings, the nightly, the replays of `harness/failure-origin`
+and every run that writes a record build `full` with no kept build of kind `work`,
+and the checks set `NASHI_EVERY_UNIT`, so that they read none.

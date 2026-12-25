@@ -26,6 +26,33 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 - Rejected: units of the kept build where their digests match (decision (2)); skipping the build for harness items by their paths (the tests and probes need it); keeping several builds.
 - Not verified: how many landings a day this meets; those of items under `harness/` that leave the build's scripts alone, and of documents.
 
+## ADR-0363 — The kept build of kind work pays and is kept
+
+- Purpose: whether a second kept build costs less than it saves, and what it took to keep one (source: `harness/first-work-build`; ADR-0357, decisions 5 and 6).
+- Computed (2026-12-25), before anything was built for it. The processor seconds of a unit are those of ADR-0358 (idle, kind `full`); a build of every unit is 1039 of them. Work builds are smaller (about 300 to 560 processor seconds for every unit, ADR-0360 and below), which scales cost and saving alike. The twenty landings from 05:41 to 18:27 UTC of that day, and the 15 item starts of the same time, each with a Work step:
+  | | processor seconds, as of kind `full` |
+  |---|---|
+  | five landings that changed the tools: every unit | 5195 |
+  | the other fifteen, the units whose sources changed | 2378 (least) |
+  | the other fifteen, those units and every unit that reads one | 4481 (most) |
+  | one day's making of every unit, for the 13 hours | 563 |
+  | cost of the kept build, least and most | 8136 and 10239 |
+  | saved: 15 first Work builds that made every unit | 15585 |
+- Decision: it is taken. The cost is 0.52 to 0.66 of what it saves, not within a quarter, so no unit was built anew for the question. A landing during a build leaves one more to make, so the cost is lower still.
+- Measured after (load 70 to 100 on 32 CPUs, so wall times are long; one run each; an item's start is `tools/build` of the start's kind in a fresh worktree, without `harness/item start`), wall and processor seconds of all processes:
+  | | start | first Work build | together |
+  |---|---|---|---|
+  | no change to main, before | 89 and 150 | 273 and 442 | 362 and 592 |
+  | no change to main, after | 81 and 135 | 9 and 5 | 90 and 140 |
+  | a function added in `SwiftUI`, before | 274 and 340 | 605 and 498 | 879 and 838 |
+  | a function added in `SwiftUI`, after | 206 and 191 | 18 and 5 | 224 and 196 |
+- Measured: the kept checkout's making of every unit took 224 s of wall and 396 processor seconds at load 30 to 45, and 770 and 564 at load 70 to 100, with 16 compiler threads.
+- Situation: no `work` build could be kept as `work` builds were: at `-Onone` with the assert configuration Debug the compiler gives the initializer it adds to `NSData`, which traps and which a category replaces, the path of `NSData.h`, and clang makes that path absolute also when the search directory is given relative to the worktree.
+- Decision: a `work` build compiles with `-assert-config Release`, which every `full` build has from `-O`, so `assert` behaves in a Work step as in the check.
+- Rejected: writing `init` of `NSData` in Swift (`NSData.swift` says why it is not); a path under `/proc/self/cwd` (the message held it); `-file-prefix-map` (no effect on the message); patching the binary (ADR-0358); `-O` for `Foundation` alone in a `work` build.
+- Decision: the dispatcher's build is ended when an item finds no room with the CPUs full, and has half the CPUs, since `tools/load` counts its time like any other.
+- Not measured: how often a landing ends it, and the cost on a day without changes to the tools.
+
 ## ADR-0361 — Daily review of 2026-12-25: overfit was the common cause, and a goal is held against the tests that contradict it
 
 - Purpose: remove what made items of the last day run again (PROMPT.md §4.6). Source: the period from 2026-12-24T17:55:20Z to 2026-12-25T18:00Z: its ADRs, `harness/state/dispatch/events.jsonl`, and the commits to the harness and the rules.
@@ -115,7 +142,7 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 - Decision (5): a second build of main is kept, in the kind of Work steps, and only the first build of that kind in a worktree reads it (`harness/first-work-build`; PROMPT.md §4.8). There are two builds, one of each kind, and still no key and no choice between several.
 - Decision (6): this one build need not be made from scratch after each landing. It is made in a checkout of its own, which keeps its units by their digests and makes all of them once a day. Decision (2) holds unchanged for the full kind. The difference is allowed because nothing that judges reads the Work kind: a wrong output there can mislead a Work step until the next full making, and the check, which makes everything itself, still finds what is wrong with the item.
 - Rejected: making it from scratch after each landing (about as many landings as starts, so nothing is saved but the wait); keeping the first item's own Work build (a worker's tree would reach every other item); making it inside the landing, which would hold the next one up.
-- Not verified: how much a day's landings cost in that checkout; the item measures it first.
+- Measured since: ADR-0363.
 
 ## ADR-0355 — An overfit failure goes to the probe author, and only its area is run again
 
