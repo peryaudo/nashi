@@ -48,3 +48,4 @@ The memo's "Not probed" list holds the open points. The oracle records no access
 whether a change of the binding is in the tree in the same step as the write, has no probe: the one that asked did not record the same in three runs.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/DialogContent.swift`:115: What an accessibility client reads as the label and value of an alert button that has `accessibilityLabel` or `accessibilityValue` written on it: open, not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/DialogPresentation.swift`:60: Whether a tap on an alert button runs the action closure of the evaluation that opened the alert or of the latest one, when the closure captures a value computed in `body`: open, not verified against the oracle.
