@@ -29,3 +29,8 @@
 
 Probes that draw a full window more than once run past the time limit in a Work step's unoptimized build
 (`harness/build-kinds.md`) and pass in the full build.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIViewController.swift`:294: The dimming of a page sheet presented from a current-context controller that was itself presented from a sheet.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIViewController.swift`:293: The frame of a currentContext or overCurrentContext presentation made from a sheet resting at a medium or height detent.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/CanvasDrawing.swift`:693: The level used when a Canvas draws, or a SwiftUI image is resampled from, an image with a dynamic system background tint inside a sheet in the dark style.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIViewController.swift`:236: The interface level of a controller whose sheet presentation is abandoned before it takes place, for example because the window's root is replaced.
