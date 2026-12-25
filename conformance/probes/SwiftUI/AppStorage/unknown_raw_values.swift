@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
+import CoreFoundation
 import SwiftUI
 import UIKit
 import ProbeKit
@@ -60,12 +61,20 @@ private func show(_ value: Date?) -> String { value.map { "date \($0.timeInterva
 private func show(_ value: URL?) -> String { value.map { "url \($0.absoluteString)" } ?? "nil" }
 private func show<T>(_ value: T?) -> String { value.map { "\($0)" } ?? "nil" }
 
+private func plain(_ number: NSNumber) -> Any {
+    if CFGetTypeID(number) == CFBooleanGetTypeID() { return number.boolValue }
+    let type = String(cString: number.objCType)
+    if type == "d" || type == "f" { return number.doubleValue }
+    return number.intValue
+}
+
 private func describe(_ value: Any?) -> Any {
     guard let value else { return "absent" }
     if let data = value as? Data { return ["data": data.map { Int($0) }] }
     if let date = value as? Date { return ["date": date.timeIntervalSinceReferenceDate] }
     if let string = value as? String { return ["string": string] }
-    return ["number": value]
+    if let number = value as? NSNumber { return ["number": plain(number)] }
+    return "other"
 }
 
 private func stored(_ store: UserDefaults, _ suite: String, _ keys: [String]) -> [String: Any] {

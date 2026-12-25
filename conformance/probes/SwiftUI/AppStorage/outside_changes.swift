@@ -93,6 +93,8 @@ func probe_SwiftUI_AppStorage_outside_changes(_ r: Recorder) {
         step("removed", { store.removeObject(forKey: key) }),
         step("registered", { store.register(defaults: [key: 40]) }),
         step("domainSet", { store.setPersistentDomain([key: 50], forName: "nashi.appstorage.outside_changes") }),
-        step("domainRemoved", { store.removePersistentDomain(forName: "nashi.appstorage.outside_changes") })
+        step("domainRemoved", { store.removePersistentDomain(forName: "nashi.appstorage.outside_changes") }),
+        step("registeredByOtherObject", { other.register(defaults: [key: 60]) }),
+        step("registeredByStandard", { UserDefaults.standard.register(defaults: [key: 70]) })
     ])
 }
