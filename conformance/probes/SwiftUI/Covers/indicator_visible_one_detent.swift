@@ -156,7 +156,7 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
     UIView.setAnimationsEnabled(false)
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.06)
+        ProbeRunLoop.run(for: 0.03)
         window.layoutIfNeeded()
     }
     defer {
@@ -220,15 +220,21 @@ private struct Drawing {
     let rowBytes: Int
     let bytes: [UInt8]
 
+    /// The whole window, or a strip of its width that starts `strip.top` points down.
     @MainActor
-    init?(_ window: UIWindow) {
+    init?(_ window: UIWindow, strip: (top: Int, height: Int)? = nil) {
         let format = UIGraphicsImageRendererFormat()
         format.scale = CGFloat(Drawing.scale)
         format.opaque = false
         format.preferredRange = .standard
-        let size = window.bounds.size
+        var size = window.bounds.size
+        var target = window.bounds
+        if let strip {
+            size.height = CGFloat(strip.height)
+            target.origin.y = -CGFloat(strip.top)
+        }
         let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
-            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            window.drawHierarchy(in: target, afterScreenUpdates: true)
         }
         let width = Int(size.width) * Drawing.scale
         let height = Int(size.height) * Drawing.scale
@@ -299,19 +305,23 @@ func probe_SwiftUI_Covers_indicator_visible_one_detent(_ r: Recorder) {
         Step { journal.revise?() },
         Step { journal.revise?() },
     ], also: { phase, window, presented in
-        guard presented != nil, let frame = journal.frames["modal"],
-              let drawing = Drawing(window) else { return }
+        guard presented != nil, let frame = journal.frames["modal"] else { return }
+        // Once the sheet's top is known, only a strip below it is drawn.
+        let strip = sheetTop.map { (top: $0 / 3 - 2, height: 40) }
+        guard let drawing = Drawing(window, strip: strip) else { return }
+        let origin = (strip?.top ?? 0) * 3
         let x = frame[0] + frame[2] / 2
         let y = frame[1] + frame[3] / 2
-        let fill = drawing.color(x, y)
-        r.record(phase + "Fill", fill, as: .sample)
         let column = Int(x * 3)
+        let fill = strip == nil ? drawing.color(x, y) : drawing.pixel(column: column, row: 100)
+        r.record(phase + "Fill", fill, as: .sample)
         if sheetTop == nil {
             sheetTop = edges(drawing, fill: fill, column: column, row: Int(y * 3))?[1]
         }
-        guard let top = sheetTop else { return }
-        r.record(phase + "SheetTop", points(top), as: .geometry)
+        guard let screenTop = sheetTop else { return }
+        r.record(phase + "SheetTop", points(screenTop), as: .geometry)
         if phase == "step0" { window.overrideUserInterfaceStyle = .dark }
+        let top = screenTop - origin
         let marked = (top + 3..<top + 72).filter {
             !near(drawing.pixel(column: column, row: $0), fill, 0.03)
         }
