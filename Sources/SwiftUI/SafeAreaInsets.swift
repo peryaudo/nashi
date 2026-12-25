@@ -47,10 +47,10 @@ public extension View {
 
 extension TextSpacing {
     /// The distances a text in a font other than the system's keeps above and below it: its descender or what
-    /// stands under its capitals, and a tenth of its size up to the pixel
+    /// stands under its capitals, and a tenth of its line height up to the pixel
     /// (SwiftUI/SafeAreaInsets/inset_default_spacing_beside_text).
     static func distances(besideCustom font: UIFont, scale: CGFloat) -> (above: CGFloat, below: CGFloat) {
-        let above = (font.pointSize * scale / 10).rounded(.up) / scale - font.descender
+        let above = (font.lineHeight * scale / 10).rounded(.up) / scale - font.descender
         return (above, above + font.ascender - font.capHeight)
     }
 }
