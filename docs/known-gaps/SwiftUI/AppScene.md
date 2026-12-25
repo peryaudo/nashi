@@ -11,7 +11,7 @@ Unless marked "declared", a name has no declaration on the target.
 - Scene phase: `ScenePhase` and `EnvironmentValues.scenePhase`.
 - Commands: `Commands`, `CommandMenu`, `CommandGroup`, `Scene.commands(content:)`, `commandsRemoved()`, `commandsReplaced(content:)` and the
   keyboard shortcuts of a scene.
-- Every other modifier of `Scene`: `onChange`, `backgroundTask`, `handlesExternalEvents`, `defaultAppStorage`, the sizes, positions and styles of
+- Every other modifier of `Scene`: `onChange`, `backgroundTask`, `handlesExternalEvents`, the sizes, positions and styles of
   windows, launch and restoration behavior, `environment`, `environmentObject`, `transformEnvironment`, `modelContainer`, `modelContext`, the dialogs.
   With them, the conformance of `ModifiedContent` to `Scene`.
 - Window groups with an identifier, a title or a presented value, `PresentedWindowContent`, `openWindow`, and `dismiss` of a window.

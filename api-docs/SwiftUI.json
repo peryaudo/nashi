@@ -43887,6 +43887,483 @@
       "area": "SwiftUI/ScrollContainers",
       "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers",
       "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the type."
+    },
+    {
+      "name": "AppStorage",
+      "kind": "struct",
+      "declaration": "@frozen @propertyWrapper struct AppStorage<Value>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_members"
+    },
+    {
+      "name": "AppStorage:DynamicProperty",
+      "kind": "conformance",
+      "declaration": "extension AppStorage : DynamicProperty",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_conformances_AppStorage"
+    },
+    {
+      "name": "AppStorage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AppStorage : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_conformances_AppStorage"
+    },
+    {
+      "name": "AppStorage:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AppStorage : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_conformances_AppStorage"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value == Bool",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-v58d",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value == Int",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-6kizt",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value == Double",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-93wa7",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value == String",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-1f5o6",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value == URL",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-83h3v",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value == Data",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-33hrf",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value == Date",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-5y0lp",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value : RawRepresentable, Value.RawValue == Int",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-26q9z",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(wrappedValue:_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(wrappedValue: Value, _ key: String, store: UserDefaults? = nil) where Value : RawRepresentable, Value.RawValue == String",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(wrappedvalue:_:store:)-7zk4r",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_value_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ key: String, store: UserDefaults? = nil) where Value == Bool?",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ key: String, store: UserDefaults? = nil) where Value == Int?",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-22mh4",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ key: String, store: UserDefaults? = nil) where Value == Double?",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-57agx",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ key: String, store: UserDefaults? = nil) where Value == String?",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-488wr",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ key: String, store: UserDefaults? = nil) where Value == URL?",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-x2f0",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ key: String, store: UserDefaults? = nil) where Value == Data?",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-6nhw0",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ key: String, store: UserDefaults? = nil) where Value == Date?",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-9p0kt",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init<R>(_ key: String, store: UserDefaults? = nil) where Value == R?, R : RawRepresentable, R.RawValue == Int",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-5eqyh",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.init(_:store:)",
+      "kind": "init",
+      "declaration": "nonisolated init<R>(_ key: String, store: UserDefaults? = nil) where Value == R?, R : RawRepresentable, R.RawValue == String",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/init(_:store:)-6aj8x",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_optional_initializers"
+    },
+    {
+      "name": "AppStorage.wrappedValue",
+      "kind": "property",
+      "declaration": "var wrappedValue: Value { get nonmutating set }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/wrappedvalue",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_members"
+    },
+    {
+      "name": "AppStorage.projectedValue",
+      "kind": "property",
+      "declaration": "var projectedValue: Binding<Value> { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage/projectedvalue",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_members"
+    },
+    {
+      "name": "View.defaultAppStorage(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func defaultAppStorage(_ store: UserDefaults) -> some View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/defaultappstorage(_:)",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_default_store"
+    },
+    {
+      "name": "Scene.defaultAppStorage(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func defaultAppStorage(_ store: UserDefaults) -> some Scene",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scene/defaultappstorage(_:)",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_default_store"
     }
   ]
 }

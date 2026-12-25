@@ -1,0 +1,13 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: SwiftUI/AppStorage
+
+The behavior this area covers is in [the memo](../../spec/SwiftUI/AppStorage.md). The following members beside it are not covered and have no
+declaration on the target:
+
+- The `AppStorage` initializers for `PersistentIdentifier` and `PersistentIdentifier?`.
+- The `AppStorage` initializers for `TabViewCustomization`, `TableColumnCustomization` and `ToolbarLabelStyle`.
+- `SceneStorage`.
+
+## Not verified against the oracle
+
+- The cases under "Not probed" of the memo: `Scene.defaultAppStorage(_:)` and changes by another process.
