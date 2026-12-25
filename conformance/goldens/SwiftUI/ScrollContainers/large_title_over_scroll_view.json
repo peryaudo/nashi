@@ -142,7 +142,7 @@
       "key": "sidewaysRestTitles",
       "kind": "geometry",
       "value": [
-        [16.0, 119.666667, 87.0, 40.666667]
+        [16.0, 119.666667, 40.666667]
       ]
     },
     {
@@ -196,11 +196,11 @@
       "key": "sidewaysSlidTitles",
       "kind": "geometry",
       "value": [
-        [16.0, 119.666667, 87.0, 40.666667]
+        [16.0, 119.666667, 40.666667]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c10c2d1e61005c82f74179ef76d4552f6659491ec7373b75b6c5d3cc41d3df72"
+  "source_sha256": "258bdcfecbd011892ecc432a0de7d97ee1838ee114d078f6016747d285bc5f18"
 }
