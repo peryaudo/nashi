@@ -38,6 +38,7 @@ REVIEW = {
         'file': { 'type': 'string' }, 'line': { 'type': 'integer' }, 'problem': { 'type': 'string' }, 'mustFix': { 'type': 'boolean' }, 'where': { 'type': 'string', 'enum': FINDING_LOCATIONS },
         'gaps': { 'type': 'string', 'description': 'the gaps file of a finding the closed probe set bars' },
         'gap': { 'type': 'string', 'description': 'with gaps: the unverified behavior, public, without holdout names, source or values' },
+        'repeated': { 'type': 'boolean', 'description': 'raised and answered before, with no new golden, test result or changed line that bears on it' },
     }, 'required': ['file', 'problem', 'mustFix', 'where'] } } },
     'required': ['findings'],
 }
@@ -63,8 +64,9 @@ AREA_OF_FILE = re.compile(
 GAPS_FILE = re.compile(r"docs/known-gaps/" + AREA + r"\.md")
 CLOSED_SET = ("\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of the review): add no probe and ask for "
               "none unless the item goal names or counts it. Repair the probes the branch holds. Write what would need "
-              "a new probe or an oracle request into docs/known-gaps/<Module>/<Area>.md as open, not verified against "
-              "the oracle.")
+              "a probe beyond the goal or an oracle request into docs/known-gaps/<Module>/<Area>.md as open, not "
+              "verified against the oracle. Answer a finding that needs a recording with the probe, or by saying that "
+              "the goal's count is used up, never with \"closed\" alone.")
 FUZZ_LIMIT = 10
 # Public probes the probe author may add for overfit failures in one run of an item.
 OVERFIT_PROBE_LIMIT = 15
@@ -121,6 +123,8 @@ def review_error(answer):
             return f"invalid or missing findings[{index}].where"
         if "line" in finding and type(finding["line"]) is not int:
             return f"findings[{index}].line must be an integer"
+        if type(finding.get("repeated", False)) is not bool:
+            return f"findings[{index}].repeated must be a boolean"
         if "gaps" in finding and not (isinstance(finding["gaps"], str) and GAPS_FILE.fullmatch(finding["gaps"])):
             return f"findings[{index}].gaps must be docs/known-gaps/<Module>/<Area>.md"
         if "gaps" in finding and not (isinstance(finding.get("gap"), str) and finding["gap"].strip()):
@@ -521,7 +525,7 @@ class Item(ItemStart):
             if judged:
                 prompt += (f"\nThe bound below holds for the findings numbered {compact(bound)}. "
                            "The other entries are check failures, which it does not cover.")
-            prompt += CLOSED_SET
+            prompt += CLOSED_SET + self.probe_count_words()
         withheld = {number: finding.identity for number, finding in current.items()
                     if isinstance(finding, WithheldFinding)}
         if withheld:
@@ -557,7 +561,12 @@ class Item(ItemStart):
         disputed = False
         for number, match in zip(authored.pop(ALREADY_ANSWERED, []),
                                  authored.pop(ALREADY_ANSWERED_CURRENT, [])):
-            if given and number in given:
+            # A review finding the author answered before comes back too; one that names a holdout probe
+            # is handled as any other finding.
+            from_review = (given is None and not landing and self.probes_closed() and match in current
+                           and number in self.probe_answers and not self.steps.names_holdout(
+                               self.wt, current[match] + "\n" + self.probe_answers[number].summary))
+            if given and number in given or from_review:
                 self.record_dispute(number, current.pop(match))
                 disputed = True
         if unmet := authored.get("unmet"):
@@ -837,6 +846,7 @@ class Item(ItemStart):
         self.reviews += 1
         self.review_round = self.steps.review_rounds(self.item) + 1
         closed = self.probes_closed()
+        counts = self.probe_count_words() if closed else ""
         self.keep_disputes()
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
@@ -850,7 +860,8 @@ class Item(ItemStart):
                       "The judges run after review. Report any concrete gap the available evidence shows in the branch "
                       "as a must-fix Goal unmet: finding.")
         rules += (f"\nKind of the item: {self.kind}. Review round: {self.review_round}. "
-                  f"Its probe set is {'closed' if closed else 'open'} (PROMPT.md §7.6, Bound of the review).")
+                  f"Its probe set is {'closed' if closed else 'open'} (PROMPT.md §7.6, Bound of the review)."
+                  + counts)
         rules += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
         # The reviewer reads the whole diff, so the oldest exchanges can go when the task would be too long.
         history = ["\n".join(exchange) for exchange in self.review_history]
@@ -884,10 +895,14 @@ class Item(ItemStart):
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix") and i not in barred]
         if barred:
             self.record_gaps(findings)
-        self.record_review(state, findings, held, must)
+        earlier = self.review_exchange
+        unchanged = self.record_review(state, findings, held, must)
         if barred:
             # The unchanged-tree check compares what the owners changed, not this record.
             self.reviewed_state = self.steps.review_state(self.wt)
+        goal_findings = {f["problem"] for i, f in must if i not in held and f.get("where") == "other"
+                         and f["problem"].startswith("Goal unmet: ")}
+        must = self.class_returned(must, held, earlier, unchanged)
         if not must:
             self.previous_goal_findings = set()
             self.last_review = compact([])
@@ -896,12 +911,7 @@ class Item(ItemStart):
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
         self.last_review = compact(code)
-        goal_findings = [f["problem"] for f in code
-                         if f["where"] == "other" and f["problem"].startswith("Goal unmet: ")]
-        for problem in goal_findings:
-            if problem in self.previous_goal_findings:
-                self.stuck(problem)
-        self.previous_goal_findings = set(goal_findings)
+        self.previous_goal_findings = goal_findings
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
             probes = self.carrier_findings(probes, held)
         self.review_holdouts = tuple(i for i, _ in probes if i in held)
@@ -911,6 +921,45 @@ class Item(ItemStart):
                     + compact(code))
         self.review_pending = bool(task or probes)
         return task, [f for _, f in probes]
+
+    def class_returned(self, must, held, earlier, unchanged):
+        """Class once each must-fix finding that came back with nothing new (PROMPT.md §7.6).
+
+        `unchanged` is the reason of an unchanged tree. One that lacks only a recording becomes a gap and
+        leaves the findings returned; any other ends the run. One that names a holdout probe is not classed."""
+        if unchanged:
+            if any(i in held for i, _ in must):
+                self.end_review(unchanged)
+            returned = must
+        else:
+            returned = [(i, f) for i, f in must if i not in held and (
+                f.get("repeated") and earlier or f["problem"] in self.previous_goal_findings
+                or f["problem"] in self.gapped)]
+        new, reasons = {}, {}
+        for _, finding in returned:
+            if finding["problem"] in self.gapped:
+                continue
+            said = compact({key: finding[key] for key in ("file", "line", "problem") if key in finding})
+            number = self.next_probe_number
+            self.next_probe_number += 1
+            new[number] = "\n".join([f"answered review finding raised again: {said}", *earlier])
+            reasons[number] = unchanged or (finding["problem"] if finding["problem"] in self.previous_goal_findings
+                                            else new[number]), finding["problem"]
+        if new:
+            entries = self.classify_disputes(new, in_review=True)
+            failed = [number for number in new if number not in entries]
+            if failed:
+                self.end_review(reasons[failed[0]][0])
+            self.disputes.update(new)
+            self.gap_entries.update(entries)
+            self.gapped.update(problem for _, problem in reasons.values())
+            self.keep_disputes()
+        return [pair for pair in must if pair not in returned]
+
+    def end_review(self, reason):
+        if self.planner:
+            self.planner.update(status="stuck", reason=reason)
+        self.stuck(reason)
 
     def land_answer(self, directory, command):
         ran = self.run(directory, command, True)
@@ -1179,7 +1228,10 @@ class Item(ItemStart):
         if new:
             if not self.probes_closed():
                 self.stuck("")
-            self.classify_disputes(new)
+            entries = self.classify_disputes(new)
+            if entries.keys() != new.keys():
+                self.stuck("")
+            self.gap_entries.update(entries)
             self.keep_disputes()
         unwritten = [number for number in self.gap_entries
                      if number in new or not self.entry_written(number)]
@@ -1211,20 +1263,21 @@ class Item(ItemStart):
         for number in numbers:
             path, gap = self.gap_entries[number]
             writes.append(f"In {path}, a line holding `{self.marker(number)}` for: {gap}\n{self.disputes.get(number) or self.settled[number]}")
-        task = ("The reviewer classified the disputes below as asking only for a probe or a recording the closed "
-                "probe set does not allow. Write each into its gaps file as open and commit, as PROMPT.md §7.6, "
+        task = ("The reviewer classified the disputes below as asking only for a probe or a recording. Write each into its gaps file as open and commit, as PROMPT.md §7.6, "
                 "\"When no rule explains the recordings\", says: what the oracle records, what the target gives "
                 "and which recording could settle it. A new file starts with the SPDX comment and "
                 "`# <Module>/<Area>`. Keep the quoted marker in each entry.\n\n" + "\n\n".join(writes))
         self.last_judge = task
         return task
 
-    def classify_disputes(self, disputes):
-        self.enter("Review")
-        task = ("Classify the disputes below between the implementer and the probe author. This is no review "
+    def classify_disputes(self, disputes, *, in_review=False):
+        """The gaps entry, (file, statement), of each dispute that lacks only a probe or a recording."""
+        if not in_review:
+            self.enter("Review")
+        task = ("Classify the disputes below: answered findings that came back with nothing new. This is no review "
                 "of the diff: raise no finding and write no findings file. The probe set of the item is closed "
                 "(PROMPT.md §7.6, Bound of the review). Give each dispute by its number one class. probe-only: "
-                "it asks only for a probe or a recording the closed set does not allow. violation: it shows a "
+                "it asks only for a probe or a recording. violation: it shows a "
                 "violation of §2.3. crash: a crash or a hang. lost-data: lost data. wrong-result: a wrong result "
                 "in ordinary use that a probe or golden on the branch, or the item's own command, shows. Leave "
                 "out a dispute you cannot classify. With probe-only give gaps, the area's gaps file as "
@@ -1241,11 +1294,8 @@ class Item(ItemStart):
 
         answer = self.steps.agent("nashi-reviewer", task, self.phase, f"disputes: {self.item}",
                                   CLASSIFICATION, validate=validate)
-        entries = {entry["number"]: entry for entry in answer["disputes"] if entry["class"] == PROBE_ONLY}
-        if entries.keys() != disputes.keys():
-            self.stuck("")
-        for number in disputes:
-            self.gap_entries[number] = entries[number]["gaps"], entries[number]["gap"]
+        return {entry["number"]: (entry["gaps"], entry["gap"])
+                for entry in answer["disputes"] if entry["class"] == PROBE_ONLY}
 
     def land(self):
         if task := self.settle_disputes():
@@ -1477,6 +1527,8 @@ class Item(ItemStart):
         self.reviews = 0
         self.review_round = self.steps.review_rounds(self.item)
         self.previous_goal_findings = set()
+        # Problem texts of returned review findings this run classed as gaps.
+        self.gapped = set()
         self.lints = History()
         self.answered_checks = set()
         self.answered_holdouts = set()

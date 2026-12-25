@@ -165,6 +165,38 @@ In a closed set a finding that holds `gaps` goes to no owner and is recorded in 
 findings say that the set is closed, those of a landing repair included. A check failure in the
 same task is not a finding, and the bound does not cover it.
 
+Where the set is closed, the reviewer's task and the probe author's task for findings also give the
+number of public probes the branch holds beyond its merge base with `main`, and how many of them
+were added since the item started with this goal. The flow reads no number from the goal. For the
+second number the driver keeps `goals/<slug>.json` in the state directory, an object with
+`version` (integer 1), `item`, `goal` (the digest of the goal text, as in
+[review findings](review-findings.md)) and `probes` (the public probes beyond `main` when the item
+started with that goal). It is written at Start, anew for a new branch or another goal; a kept
+branch without a record starts from what it holds. A missing or unreadable record at a count stops
+the run.
+
+A finding that asks only for a recording, and shows no violation, crash, hang, lost data or wrong
+result, is the reviewer's to route: to the probe author while the goal's count has places left,
+and otherwise into the gaps file. The probe author answers with the probe, or that the count is used up.
+
+## Findings that come back
+
+An answered finding that comes back with nothing new is classed once, by the reviewer's
+classification of disputes described below, whichever role raised it:
+
+- the implementer's `raisedAgain` and the probe author's `alreadyAnswered` record a dispute;
+  in a closed set this also holds for a review finding the probe author answered before;
+- a review that returns must-fix findings on the unchanged tree, a finding with `repeated` (after an
+  earlier review of the run), and a goal finding with the exact problem text of one in the preceding
+  review are classed at that review.
+
+At a review, a `probe-only` finding is recorded as a dispute with its gaps entry and goes to no
+owner. A finding of the same problem text that comes back again is dropped. Any other class, or no
+class, ends the run `stuck` with the reason the repeat had: the unchanged tree with both reviews and
+the owners' answers, the goal problem text, or the finding with the earlier exchange. A finding that
+names a holdout probe is not classed: on the unchanged tree it ends the run as before, and no gaps
+line tells that a finding named one.
+
 ## The overfit check before each Review (ADR-0355)
 
 Before each entry into Review for a review of the diff (not for the classification of disputes), the
@@ -392,10 +424,12 @@ The landing judges run after review.
 A must-fix finding with `where` set to `other` and problem text starting
 with `Goal unmet: ` goes to the implementer after the holdout-name check.
 If a goal finding repeats the exact problem text of any goal finding
-in the preceding review, the flow ends `stuck` with that problem text
+in the preceding review, the flow classes it (Findings that come back). Unless it lacks only a
+recording, the run ends `stuck` with that problem text
 as the reason and keeps the branch. The reviewer reuses the problem text
 for a point that remains unmet. The unchanged-tree check also stops a
-second must-fix review when the owners left the branch unchanged.
+second must-fix review when the owners left the branch unchanged,
+unless every one of its findings lacks only a recording.
 With a changed branch, a new goal point returns to its owner within
 the usual round limits. A review without a goal finding clears the streak.
 

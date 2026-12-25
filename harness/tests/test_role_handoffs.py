@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import subprocess
+import runpy
 import sys
 import tempfile
 import unittest
@@ -452,6 +453,140 @@ class GateSteps(HandoffSteps):
         if command.startswith("git grep "):
             return dict(exit=self.written, json="", tail="")
         return super().command(directory, command)
+
+
+class ReturnedSteps(HandoffSteps):
+    """Review findings that come back. `changing` gives each review another tree."""
+
+    def __init__(self, reviews, *, implementers=(), authors=(), changing=False, counts=(3, 1)):
+        super().__init__(list(implementers) or [work()] * 5, list(authors), list(reviews), [])
+        self.changing, self.states, self.counts = changing, 0, counts
+
+    def probe_counts(self, directory, item):
+        return self.counts
+
+    def review_state(self, directory):
+        if self.changing:
+            self.states += 1
+        return self.states, "tree", "changes"
+
+    def command(self, directory, command):
+        if command.startswith("git grep "):
+            # The line is there once the implementer was asked to write it.
+            written = any("classified the disputes below" in event.get("prompt", "") for event in self.events)
+            return dict(exit=0 if written else 1, json="", tail="")
+        return super().command(directory, command)
+
+
+class ReturnedFindings(unittest.TestCase):
+    """PROMPT.md §7.6, "Bound of the review": a finding that comes back is classed once."""
+
+    CODE = dict(REVIEW, problem="The empty input is not recorded.")
+    GOAL = dict(CODE, where="other", problem="Goal unmet: no probe shows the empty input.")
+    UNCHANGED = "Review returned must-fix findings again on the unchanged tree."
+
+    def run_steps(self, steps):
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.result, self.events = run["result"], run["events"]
+
+    def tasks(self, role):
+        return [event["prompt"] for event in self.events if event["type"] == "nashi-" + role]
+
+    def assert_gap_lands(self):
+        self.assertEqual(self.result["status"], "landed", self.result)
+        classification = [t for t in self.tasks("reviewer") if t.startswith("Classify the disputes")]
+        self.assertEqual(len(classification), 1)
+        self.assertIn("answered review finding raised again:", classification[0])
+        writes = [t for t in self.tasks("implementer") if "classified the disputes below" in t]
+        self.assertEqual(len(writes), 1)
+        for part in (GAPS, GAP, "Disputed probe finding "):
+            self.assertIn(part, writes[0])
+
+    def test_a_returned_finding_that_lacks_only_a_recording_becomes_a_gap(self):
+        flagged = dict(self.CODE, repeated=True)
+        for name, first, second, changing in (
+                ("unchanged tree", self.CODE, self.CODE, False),
+                ("marked", self.CODE, flagged, True),
+                ("goal text", self.GOAL, self.GOAL, True)):
+            with self.subTest(name):
+                self.run_steps(ReturnedSteps(
+                    [{"findings": [first]}, {"findings": [second]}, classified(), {"findings": []}],
+                    changing=changing))
+                self.assert_gap_lands()
+
+    def test_a_returned_finding_of_any_other_class_ends_the_run(self):
+        flagged = dict(self.CODE, repeated=True)
+        for kind in ("violation", "crash", "lost-data", "wrong-result", None):
+            answer = classified(kind) if kind else {"disputes": []}
+            for name, first, second, changing, reason in (
+                    ("unchanged tree", self.CODE, self.CODE, False, self.UNCHANGED),
+                    ("marked", self.CODE, flagged, True, "answered review finding raised again:"),
+                    ("goal text", self.GOAL, self.GOAL, True, self.GOAL["problem"])):
+                with self.subTest(name, kind=kind):
+                    self.run_steps(ReturnedSteps(
+                        [{"findings": [first]}, {"findings": [second]}, answer], changing=changing))
+                    self.assertEqual(self.result["status"], "stuck", self.result)
+                    self.assertTrue(self.result["reason"].startswith(reason), self.result["reason"])
+                    self.assertFalse(any(e.get("command", "").startswith("harness/land ") for e in self.events))
+
+    def test_a_finding_classed_once_is_dropped_when_it_returns_again(self):
+        self.run_steps(ReturnedSteps(
+            [{"findings": [self.GOAL]}, {"findings": [self.GOAL]}, classified(), {"findings": [self.GOAL]}],
+            changing=True))
+        self.assert_gap_lands()
+        # The first work, the repair of the first review and the gaps entry; the third review sends nothing back.
+        self.assertEqual(len(self.tasks("implementer")), 3)
+        self.assertEqual(len(self.tasks("reviewer")), 4)
+
+    def test_a_probe_finding_the_author_answered_before_is_classed_before_landing(self):
+        finding = dict(PROBE_REVIEW, problem="The empty input has no probe.")
+        for kind, status in (("probe-only", "landed"), ("violation", "stuck")):
+            with self.subTest(kind=kind):
+                self.run_steps(ReturnedSteps(
+                    [{"findings": [finding]}, {"findings": [finding]}, {"findings": []}, classified(kind),
+                     {"findings": []}],
+                    authors=[work(REFUSAL), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])],
+                    changing=True))
+                self.assertEqual(self.result["status"], status, self.result)
+                if status == "landed":
+                    self.assertTrue(any(GAP in t for t in self.tasks("implementer")))
+                else:
+                    self.assertIn(finding["problem"], self.result["reason"])
+                    self.assertIn(REFUSAL, self.result["reason"])
+                    self.assertFalse(any(e.get("command", "").startswith("harness/land ") for e in self.events))
+
+    def test_an_implementer_dispute_of_each_class_is_a_gap_or_stops_the_landing(self):
+        for kind in ("probe-only", "violation", "crash", "lost-data", "wrong-result"):
+            with self.subTest(kind=kind):
+                steps = GateSteps(classified(kind))
+                self.run_steps(steps)
+                self.assertEqual(self.result["status"], "landed" if kind == "probe-only" else "stuck", self.result)
+                self.assertEqual(any(e.get("command", "").startswith("harness/land ") for e in self.events),
+                                 kind == "probe-only")
+
+    def test_a_closed_set_tells_the_author_and_reviewer_the_counts(self):
+        finding = dict(PROBE_REVIEW, problem="Goal unmet: the empty input has no probe.")
+        for counts in ((3, 1), (7, 4)):
+            with self.subTest(counts=counts):
+                self.run_steps(ReturnedSteps([{"findings": [finding]}, {"findings": []}],
+                                             authors=[work()], changing=True, counts=counts))
+                self.assertEqual(self.result["status"], "landed", self.result)
+                told = (f"Public probes of the branch beyond main: {counts[0]}; added since the item started "
+                        f"with this goal: {counts[1]}.")
+                first, _ = self.tasks("reviewer")
+                author, = self.tasks("probe-author")
+                for task in (first, author):
+                    self.assertIn(told, task)
+                    self.assertIn("is closed", task)
+                self.assertIn("the goal's count is used up", author)
+
+    def test_a_repeated_mark_must_be_a_boolean(self):
+        review_error = runpy.run_path(str(Path(__file__).resolve().parents[1] / "flows/fix.py"))["review_error"]
+        self.assertIsNone(review_error({"findings": [dict(self.CODE, repeated=False)]}))
+        for value in (1, "yes", None):
+            with self.subTest(value=value):
+                self.assertEqual(review_error({"findings": [dict(self.CODE, repeated=value)]}),
+                                 "findings[0].repeated must be a boolean")
 
 
 class DisputeGate(unittest.TestCase):

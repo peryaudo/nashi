@@ -580,16 +580,15 @@ class ItemStart:
         public = [dict(holdoutFinding=i + 1, mustFix=f["mustFix"]) if i in held else f
                   for i, f in enumerate(findings)]
         exchange = ["Review findings:\n" + compact(public)]
+        unchanged = None
         if must_fix and state == self.reviewed_state:
-            reason = "\n\n".join(["Review returned must-fix findings again on the unchanged tree.",
+            unchanged = "\n\n".join(["Review returned must-fix findings again on the unchanged tree.",
                                    *exchange, "Earlier review and owner answers:", *self.review_exchange])
-            if self.planner:
-                self.planner.update(status="stuck", reason=reason)
-            self.stuck(reason)
         self.reviewed_state = state
         self.review_exchange = exchange
         self.steps.review_exchange = exchange
         self.review_history.append(exchange)
+        return unchanged
 
     def record_review_answer(self, owner, answer):
         answer = work_answer_text(answer)
@@ -617,6 +616,13 @@ class ItemStart:
 
     def with_open_points(self, task):
         return with_history(task, "Open goal points reported by workers:", self.open_points)
+
+    def probe_count_words(self):
+        """The counts a closed set's author and reviewer compare with the goal's count."""
+        beyond, added = self.steps.probe_counts(self.wt, self.item)
+        return (f"\nPublic probes of the branch beyond main: {beyond}; added since the item started with this goal: "
+                f"{added}. Where the goal counts probes that may be added, one within that count is open also in "
+                "this closed set.")
 
     def probes_closed(self):
         """PROMPT.md §7.6, "Bound of the review"."""
@@ -844,6 +850,7 @@ class ItemStart:
         if started["exit"] != 0:
             self.defect(f"harness/item start failed (exit {started['exit']}): {utf16_tail(started['tail'])}")
         self.steps.prepare_resume(self.wt, self.kept)
+        self.steps.note_goal(self.wt, self.item, self.goal, self.kept)
         return self.kept and self.steps.behind_main(self.wt)
 
     def rebase_stale(self):

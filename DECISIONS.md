@@ -2163,3 +2163,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Purpose: a literal of `Text` that holds Markdown is shown styled (docs/spec/SwiftUI/TextContents.md, C12 and C13) without a parser of Nashi's own (PROMPT.md §2.2 item 2).
 - Decision: `ThirdParty/swift-cmark/` holds the sources of Apple's fork of cmark-gfm (swiftlang/swift-cmark, BSD-2-Clause with MIT parts) at the pin of `toolchain/PINS.json`, unchanged. `build-frameworks` compiles them with a C interface of one function (`Sources/ObjCRuntime/MarkdownBackend`) into `libNashiMarkdown.so`. The fork's option that reads inline syntax alone and keeps white space gives what the pages describe; only its strikethrough extension is attached.
 - Rejected: a parser written here (generic machinery with many cases); linking the archive the toolchain build leaves (not a part of the released toolchain); Foundation's `AttributedString(markdown:)`, which traps and is another area's.
+
+## ADR-0368 — A finding that comes back is classed, and the counts of probes are told
+
+- Date: 2026-12-25.
+- Purpose: keep an item from ending stuck over one more recording (PROMPT.md §7.6, "Bound of the review"; item `harness/counted-probes`).
+- Decision (1): the flow tells a closed set's probe author and reviewer how many public probes the branch holds beyond `main` and how many were added since the item started with its goal; they compare that with the goal's count. Rejected: the flow reading a number out of the goal's prose.
+- Decision (2): a review finding that comes back with nothing new (the unchanged tree, a goal finding's problem text again, the reviewer's `repeated` mark, or the probe author's `alreadyAnswered`) is classed by the classification of disputes: `probe-only` becomes a gaps line, any other ends the run `stuck` (`harness/item-result.md`, "Findings that come back").
+- Decision (3): no gaps line says that a finding named a holdout probe.
+- Reversal: end the run at every repeat of a review finding, as before.

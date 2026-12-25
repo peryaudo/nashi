@@ -113,7 +113,7 @@ def entry(finding, names):
     quote a holdout probe's source or values."""
     stated = "" if names.named(finding["gap"]) else ": " + finding["gap"]
     if any(names.named(text) for text in strings(finding)):
-        line = "- A review finding that names a holdout probe is %s%s" % (OPEN, stated or ".")
+        line = "- A review finding is %s%s" % (OPEN, stated or ".")
     else:
         where = "`%s`" % finding["file"] + (":%d" % finding["line"] if "line" in finding else "")
         line = "- Review finding %s: %s%s" % (OPEN, where, stated)

@@ -298,6 +298,11 @@ def git(where, *argv):
     return subprocess.run(["git", "-C", where, *argv], check=True, capture_output=True, text=True).stdout
 
 
+def real_defect(*numbers):
+    """The reviewer's classification of returned findings as violations."""
+    return {"output": json.dumps({"disputes": [{"number": n, "class": "violation"} for n in numbers]})}
+
+
 def write(path, text, mode=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -1426,6 +1431,48 @@ sys.exit(1)
         path.rmdir()
         driver.drop_disputes(ITEM)
         self.assertEqual(driver.kept_disputes(ITEM), [])
+
+    def test_goal_record_counts_the_probes_beyond_main_and_those_since_the_goal(self):
+        flow = self.load_script("harness/run-flow")
+        driver = flow.Driver.__new__(flow.Driver)
+        driver.state_dir = Path(self.root, "harness/state")
+        driver.common = driver.load_helper("flow_common")
+        driver.resume = driver.load_helper("phase_resume")
+        driver.slug = "Foundation_Demo"
+        flow.ROOT = Path(self.root)
+
+        def add(name):
+            path = f"conformance/probes/{ITEM}/{name}.swift"
+            write(Path(self.root, path), "// probe\n")
+            git(self.root, "add", "--", path)
+            git(self.root, "commit", "-qm", name, "--", path)
+
+        with self.assertRaisesRegex(flow.HarnessDefect, "missing goal record"):
+            driver.probe_counts(".", ITEM)
+        git(self.root, "checkout", "-qb", "item/Foundation_Demo")
+        driver.note_goal(".", ITEM, "four probes", False)
+        self.assertEqual(driver.probe_counts(".", ITEM), (0, 0))
+        add("public_first")
+        add("public_second")
+        self.assertEqual(driver.probe_counts(".", ITEM), (2, 2))
+        # A kept branch with the same goal keeps its start; another goal starts from what it holds.
+        driver.note_goal(".", ITEM, "four probes", True)
+        self.assertEqual(driver.probe_counts(".", ITEM), (2, 2))
+        driver.note_goal(".", ITEM, "six probes", True)
+        self.assertEqual(driver.probe_counts(".", ITEM), (2, 0))
+        add("public_third")
+        self.assertEqual(driver.probe_counts(".", ITEM), (3, 1))
+        # What main holds too is not beyond it.
+        git(self.root, "branch", "-f", "main", "HEAD~1")
+        self.assertEqual(driver.probe_counts(".", ITEM), (1, 1))
+        path = driver.goal_record_path(ITEM)
+        for bad in ("{", "[]", json.dumps(dict(version=2, item=ITEM, goal="g", probes=[])),
+                    json.dumps(dict(version=1, item="A/B", goal="g", probes=[])),
+                    json.dumps(dict(version=1, item=ITEM, goal="g", probes=[1]))):
+            with self.subTest(bad=bad):
+                path.write_text(bad)
+                with self.assertRaisesRegex(flow.HarnessDefect, "goal record"):
+                    driver.probe_counts(".", ITEM)
 
     def test_fix_reports_disputes_when_a_later_worker_step_fails(self):
         self.scenario({
@@ -5601,7 +5648,7 @@ else:
     def test_repeated_review_stops_after_owners_leave_the_tree_unchanged(self):
         code = dict(file="Sources/demo.txt", problem="wrong count", where="code", mustFix=True)
         probe = dict(file="docs/spec/Foundation/Demo.md", problem="missing case", where="probe", mustFix=True)
-        self.scenario({"reviewer": {"turns": [{"findings": [code, probe]}] * 2},
+        self.scenario({"reviewer": {"turns": [{"findings": [code, probe]}] * 2 + [real_defect(2, 3)]},
                        "implementer": {"turns": [{}, {"noWrite": True, "summary": "Count is intentional."}]},
                        "probe-author": {"summary": "Existing coverage is sufficient."}})
         result = self.run_item([])
@@ -5611,7 +5658,7 @@ else:
         checks = ["findings-holdout"] + (["carrier-areas"] if self.kind == "fix" else [])
         self.assert_route(self.work + self.review + checks +
                           ["Spec and probes", "probe-author", "Oracle"] + self.work +
-                          self.review + ["findings-holdout"])
+                          self.review + ["findings-holdout", "reviewer"])
 
     def test_repeated_review_can_continue_after_owners_change_the_tree(self):
         finding = dict(file="Sources/demo.txt", problem="wrong count", where="code", mustFix=True)
@@ -5769,12 +5816,12 @@ else:
         first = dict(file="Sources/demo.txt", problem="Goal unmet: the tests only run against a stand-in.",
                      where="other", mustFix=True)
         second = dict(first, line=20)
-        self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}]}})
+        self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}, real_defect(1)]}})
         main = git(self.root, "rev-parse", "main")
         result = self.run_item([])
         self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo",
                                      reason=second["problem"]))
-        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2)
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2 + ["reviewer"])
         self.assertEqual(git(self.root, "rev-parse", "main"), main)
         self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\nx\n")
         count = len(self.calls())
@@ -5787,7 +5834,7 @@ else:
         first = dict(file="Sources/demo.txt", problem="Goal unmet: missing observation.",
                      where="other", mustFix=True)
         second = dict(first, problem="Goal unmet: missing implementation.")
-        self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}]},
+        self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}, real_defect(1)]},
                        "implementer": {"turns": [{}, {"noWrite": True, "summary": "No change."}]}})
         main = git(self.root, "rev-parse", "main")
         result = self.run_item([])
@@ -5796,7 +5843,7 @@ else:
                          "Review returned must-fix findings again on the unchanged tree.")
         for value in (first["problem"], second["problem"], "No change."):
             self.assertIn(value, result["reason"])
-        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2)
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2 + ["reviewer"])
         self.assertEqual(git(self.root, "rev-parse", "main"), main)
 
     def test_new_goal_finding_returns_to_work_after_new_probes_and_goldens(self):
@@ -6937,7 +6984,7 @@ class AreaConflictTest(FixConflictTest):
 
     def test_unchanged_tree_stops_before_the_review_limit(self):
         finding = dict(file="Sources/demo.txt", problem="Unresolved code finding.", where="code", mustFix=True)
-        self.scenario({"reviewer": {"turns": [{"findings": [finding]}] * 2},
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}] * 2 + [real_defect(1)]},
                        "implementer": {"turns": [{}, {"noWrite": True, "summary": "No change."}]}})
         result = self.run_item([], settings={"NASHI_FLOW_REVIEW_LIMIT": "3"})
         self.assertEqual(result["status"], "stuck", result)
@@ -7189,12 +7236,12 @@ echo '{{"id":"job"}}'
         point = "The implementation still needs to handle the behavior recorded in the new golden."
         finding = dict(file="Sources/demo.txt", problem="Goal unmet: " + point, where="other", mustFix=True)
         self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", open=[point]))},
-                       "reviewer": {"findings": [finding]}})
+                       "reviewer": {"turns": [{"findings": [finding]}] * 2 + [real_defect(1)]}})
         result = self.run_item([])
         self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo",
                                      reason=finding["problem"]))
-        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2)
-        self.assertIn(f"probe-author:\n{point}\n", self.calls()[-1]["task"])
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2 + ["reviewer"])
+        self.assertIn(f"probe-author:\n{point}\n", self.calls()[-2]["task"])
 
     def test_invalid_open_worker_answer_is_rejected(self):
         self.scenario({"probe-author": {"turns": [

@@ -192,6 +192,46 @@ class Driver:
     def reset_review_rounds(self, item):
         self.review_rounds_path(item).unlink(missing_ok=True)
 
+    def goal_record_path(self, item):
+        return self.state_dir / "goals" / (item.replace("/", "_") + ".json")
+
+    def probes_beyond_main(self, directory):
+        """The public probes the item branch holds that its merge base with main does not."""
+        paths = self.start_git(directory, "diff", "--name-only", "-z", "--no-renames", "--diff-filter=A",
+                               f"refs/heads/main...refs/heads/item/{self.slug}", "--",
+                               ":(glob)conformance/probes/*/*/*.swift").stdout
+        return [path.removeprefix("conformance/probes/").removesuffix(".swift") for path in paths.split("\0")[:-1]]
+
+    def goal_record(self, item):
+        """The goal an item started with and the probes it held then (harness/item-result.md), or None."""
+        path = self.goal_record_path(item)
+        try:
+            record = self.resume.decode(self.resume.read_text(path))
+            if (record.keys() == {"version", "item", "goal", "probes"} and record["version"] == 1
+                    and record["item"] == item and isinstance(record["goal"], str)
+                    and isinstance(record["probes"], list) and all(isinstance(p, str) for p in record["probes"])):
+                return record
+        except FileNotFoundError:
+            return None
+        except (OSError, ValueError, AttributeError, RecursionError):
+            pass
+        raise HarnessDefect(f"unreadable or inconsistent goal record: {path}")
+
+    def note_goal(self, directory, item, goal, kept):
+        digest = self.common.digest(goal)
+        if kept and (record := self.goal_record(item)) and record["goal"] == digest:
+            return
+        self.resume.write(self.goal_record_path(item), dict(
+            version=1, item=item, goal=digest, probes=self.probes_beyond_main(directory) if kept else []))
+
+    def probe_counts(self, directory, item):
+        """(public probes beyond main, those of them added since the item started with its goal)."""
+        record = self.goal_record(item)
+        if record is None:
+            raise HarnessDefect(f"missing goal record: {self.goal_record_path(item)}")
+        beyond = self.probes_beyond_main(directory)
+        return len(beyond), len(set(beyond) - set(record["probes"]))
+
     def long_input(self, text, prefix):
         """A long list as a file of its own, so that the task stays within its budget."""
         if len(text.encode("utf-8", "backslashreplace")) <= 4096:

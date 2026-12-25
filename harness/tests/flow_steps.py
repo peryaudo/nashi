@@ -28,6 +28,12 @@ class Steps:
     def phase(self, title, *, directory=None):
         pass
 
+    def note_goal(self, directory, item, goal, kept):
+        pass
+
+    def probe_counts(self, directory, item):
+        return 0, 0
+
     def review_rounds(self, item):
         return self.rounds.get(item, 0)
 

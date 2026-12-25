@@ -31,6 +31,10 @@ an oracle request the flow cannot make. The flows treat such a finding as not mu
 `gap`, a non-blank string: a public statement of the behavior left unverified, without holdout names,
 source or values.
 
+A finding may hold `repeated`, a boolean: the reviewer's mark of a finding raised and answered before
+with no new golden, test result or changed line that bears on it. The fix flow has it classed as
+[item result](item-result.md) states.
+
 ## The gaps record
 
 When the set is closed and a finding holds `gaps`, the flow runs
@@ -38,7 +42,8 @@ When the set is closed and a finding holds `gaps`, the flow runs
 the file and digest as below, and appends one line for each such finding to the named gaps file:
 `- Review finding open, not verified against the oracle: ` followed by the finding's file, line and
 `gap`, on one line. The `problem` text is never written, since it may quote a holdout probe. A
-finding that names a holdout probe is recorded without its file and line, and a `gap` that itself
+finding that names a holdout probe is recorded as `- A review finding is open, not verified against
+the oracle`, without its file and line and with no word that it names one, and a `gap` that itself
 names one is left out. A line already there is not added again. A new file starts with the SPDX
 comment and `# <Module>/<Area>`.
 It commits those files, prints `{"digest": "<16 hex>", "paths": [...]}` and exits 0, or exits 2 with

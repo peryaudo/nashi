@@ -1630,6 +1630,14 @@ class BoundOfTheReviewTest(Scratch):
                 self.assert_recorded()
                 self.assertEqual(self.gaps().count(RECORDED), 1)
 
+    def test_a_goal_without_places_left_keeps_its_unmet_recording_as_a_gap(self):
+        finding = dict(NEW_PROBE, problem="Goal unmet: an empty set has no probe", where="other")
+        out = self.drive(FIX_ARGS, [finding])
+        self.assertEqual(out["result"]["status"], "landed")
+        self.assertEqual(prompts(out, "nashi-probe-author"), [])
+        self.assertEqual(len(prompts(out, "nashi-implementer")), 1)
+        self.assert_recorded()
+
     def test_a_repair_of_a_branch_probe_still_reaches_the_probe_author(self):
         out = self.drive(FIX_ARGS, [REPAIR, NEW_PROBE])
         self.assertEqual(out["result"]["status"], "landed")
@@ -1705,9 +1713,11 @@ class BoundOfTheReviewTest(Scratch):
             ran = self.record([NEW_PROBE, held, leaking, REPAIR])
             self.assertEqual(ran.returncode, 0, ran.stderr)
             self.assertEqual(json.loads(ran.stdout)["paths"], [GAPS])
-        withheld = "- A review finding that names a holdout probe is open, not verified against the oracle"
+        withheld = "- A review finding is open, not verified against the oracle"
         self.assertEqual(self.gaps(), earlier + RECORDED + "\n" + withheld
                          + ": NSSet.member of an absent value\n" + withheld + ".\n")
+        # No line tells that a finding named a holdout probe.
+        self.assertNotIn("holdout", self.gaps().casefold())
         self.assertNotIn(SECRET, ran.stdout + ran.stderr)
         self.assertEqual(len(git(self.wt, "log", "--format=%s", "--", GAPS).split("\n")), 3)
 
