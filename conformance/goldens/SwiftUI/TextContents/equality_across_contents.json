@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextContents/equality_across_contents",
+  "records": [
+    {
+      "key": "partStyle",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "formats",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "471de5988af29f064d7c4c0d5cecd46c5975a0849dcfa886af5955fbe017d59e"
+}

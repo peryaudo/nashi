@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_lines_and_fill_over_text_color",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "struckTextColor.rows",
+      "kind": "value",
+      "value": [16, 17]
+    },
+    {
+      "key": "struckTextColor.color",
+      "kind": "sample",
+      "value": [0.0, 0.721569, 0.0, 0.721569]
+    },
+    {
+      "key": "struckOwnColor.rows",
+      "kind": "value",
+      "value": [16, 17]
+    },
+    {
+      "key": "struckOwnColor.color",
+      "kind": "sample",
+      "value": [0.721569, 0.0, 0.0, 0.721569]
+    },
+    {
+      "key": "filled.rows",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    },
+    {
+      "key": "filled.color",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "both.rows",
+      "kind": "value",
+      "value": [16, 17, 25, 26]
+    },
+    {
+      "key": "both.color",
+      "kind": "sample",
+      "value": [0.721569, 0.0, 0.0, 0.721569]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f97a794544677f61ee21d39e30befc8d687aead1020e2cb2ff69d406ca8698b7"
+}

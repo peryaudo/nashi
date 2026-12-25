@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/TextContents/line_style_from_pattern_combinations",
+  "records": [
+    {
+      "key": "made0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "made1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "made2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals5",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "made6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals6",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0007dd0bd81d097842ce419e5a5781b4da4b7072a5d7b26f60bd730c1ed9b42"
+}

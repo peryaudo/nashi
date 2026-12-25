@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_kern_negative_and_partial",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "HARBOR",
+      "kind": "geometry",
+      "value": [
+        [94.0, 27.0],
+        [124.0, 27.0]
+      ]
+    },
+    {
+      "key": "Yawl",
+      "kind": "geometry",
+      "value": [
+        [44.333333, 27.0],
+        [64.333333, 27.0]
+      ]
+    },
+    {
+      "key": "l",
+      "kind": "geometry",
+      "value": [
+        [4.0, 27.0],
+        [9.0, 27.0]
+      ]
+    },
+    {
+      "key": "kernMiddle",
+      "kind": "geometry",
+      "value": [84.0, 18.0]
+    },
+    {
+      "key": "trackingMiddle",
+      "kind": "geometry",
+      "value": [57.0, 18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26e8c8a887927393deecad804f41748ee1ee75d8dda3b995b298b2ea8181d3d5"
+}

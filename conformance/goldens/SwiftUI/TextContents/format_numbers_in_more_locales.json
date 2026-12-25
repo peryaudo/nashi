@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/TextContents/format_numbers_in_more_locales",
+  "records": [
+    {
+      "key": "es_ES.number.title",
+      "kind": "value",
+      "value": "-90.210,75"
+    },
+    {
+      "key": "es_ES.number.labels",
+      "kind": "value",
+      "value": ["-90.210,75"]
+    },
+    {
+      "key": "es_ES.integer.title",
+      "kind": "value",
+      "value": "3005"
+    },
+    {
+      "key": "es_ES.integer.labels",
+      "kind": "value",
+      "value": ["3005"]
+    },
+    {
+      "key": "es_ES.percent.title",
+      "kind": "value",
+      "value": "81,6 %"
+    },
+    {
+      "key": "es_ES.percent.labels",
+      "kind": "value",
+      "value": ["81,6 %"]
+    },
+    {
+      "key": "es_ES.currency.title",
+      "kind": "value",
+      "value": "1080,00 CHF"
+    },
+    {
+      "key": "es_ES.currency.labels",
+      "kind": "value",
+      "value": ["1080,00 CHF"]
+    },
+    {
+      "key": "it_IT.number.title",
+      "kind": "value",
+      "value": "-90.210,75"
+    },
+    {
+      "key": "it_IT.number.labels",
+      "kind": "value",
+      "value": ["-90.210,75"]
+    },
+    {
+      "key": "it_IT.integer.title",
+      "kind": "value",
+      "value": "3005"
+    },
+    {
+      "key": "it_IT.integer.labels",
+      "kind": "value",
+      "value": ["3005"]
+    },
+    {
+      "key": "it_IT.percent.title",
+      "kind": "value",
+      "value": "81,6%"
+    },
+    {
+      "key": "it_IT.percent.labels",
+      "kind": "value",
+      "value": ["81,6%"]
+    },
+    {
+      "key": "it_IT.currency.title",
+      "kind": "value",
+      "value": "1080,00 CHF"
+    },
+    {
+      "key": "it_IT.currency.labels",
+      "kind": "value",
+      "value": ["1080,00 CHF"]
+    },
+    {
+      "key": "nl_NL.number.title",
+      "kind": "value",
+      "value": "-90.210,75"
+    },
+    {
+      "key": "nl_NL.number.labels",
+      "kind": "value",
+      "value": ["-90.210,75"]
+    },
+    {
+      "key": "nl_NL.integer.title",
+      "kind": "value",
+      "value": "3.005"
+    },
+    {
+      "key": "nl_NL.integer.labels",
+      "kind": "value",
+      "value": ["3.005"]
+    },
+    {
+      "key": "nl_NL.percent.title",
+      "kind": "value",
+      "value": "81,6%"
+    },
+    {
+      "key": "nl_NL.percent.labels",
+      "kind": "value",
+      "value": ["81,6%"]
+    },
+    {
+      "key": "nl_NL.currency.title",
+      "kind": "value",
+      "value": "CHF 1.080,00"
+    },
+    {
+      "key": "nl_NL.currency.labels",
+      "kind": "value",
+      "value": ["CHF 1.080,00"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27db599e81a7a853cfa42a567568834a9b8ed8df2b038d08ca64a93ca3039b6a"
+}

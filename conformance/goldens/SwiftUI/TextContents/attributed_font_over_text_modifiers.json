@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_font_over_text_modifiers",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizes",
+      "kind": "geometry",
+      "value": [
+        [110.0, 22.0],
+        [110.0, 22.0],
+        [110.0, 22.0],
+        [110.0, 22.0],
+        [110.0, 22.0],
+        [110.0, 22.0],
+        [110.0, 22.0]
+      ]
+    },
+    {
+      "key": "mixed",
+      "kind": "geometry",
+      "value": [
+        [92.333333, 22.0],
+        [144.333333, 40.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e37723c04832ac903471d31b1c41f6b9ef3cff882ef4dc1c9731fb344c550d54"
+}

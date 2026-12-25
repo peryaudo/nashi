@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_relative_two_units",
+  "records": [
+    {
+      "key": "minutes.title",
+      "kind": "value",
+      "value": "12 min, 34 sec"
+    },
+    {
+      "key": "minutes.labels",
+      "kind": "value",
+      "value": ["12 min, 34 sec"]
+    },
+    {
+      "key": "hoursPast.title",
+      "kind": "value",
+      "value": "1 hr, 6 min"
+    },
+    {
+      "key": "hoursPast.labels",
+      "kind": "value",
+      "value": ["1 hr, 6 min"]
+    },
+    {
+      "key": "days.title",
+      "kind": "value",
+      "value": "3 days, 5 hr"
+    },
+    {
+      "key": "days.labels",
+      "kind": "value",
+      "value": ["3 days, 5 hr"]
+    },
+    {
+      "key": "daysPast.title",
+      "kind": "value",
+      "value": "2 days, 5 hr"
+    },
+    {
+      "key": "daysPast.labels",
+      "kind": "value",
+      "value": ["2 days, 5 hr"]
+    },
+    {
+      "key": "years.title",
+      "kind": "value",
+      "value": "2 yrs, 2 mths"
+    },
+    {
+      "key": "years.labels",
+      "kind": "value",
+      "value": ["2 yrs, 2 mths"]
+    },
+    {
+      "key": "monthsAndDays.title",
+      "kind": "value",
+      "value": "2 mths, 11 days"
+    },
+    {
+      "key": "monthsAndDays.labels",
+      "kind": "value",
+      "value": ["2 mths, 11 days"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec218bb5dd80c4390067345d98abdc993bea1ea4592de4e30d13b9d8501f3aec"
+}

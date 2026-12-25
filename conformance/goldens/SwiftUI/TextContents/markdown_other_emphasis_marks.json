@@ -1,0 +1,261 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_other_emphasis_marks",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "underscores.0.size",
+      "kind": "geometry",
+      "value": [137.0, 22.666667]
+    },
+    {
+      "key": "underscores.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [176.0, 22.666667]
+      ]
+    },
+    {
+      "key": "underscores.0.matches",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "underscores.1.size",
+      "kind": "geometry",
+      "value": [150.0, 20.0]
+    },
+    {
+      "key": "underscores.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [190.0, 20.0]
+      ]
+    },
+    {
+      "key": "underscores.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "asterisk.0.size",
+      "kind": "geometry",
+      "value": [131.333333, 22.666667]
+    },
+    {
+      "key": "asterisk.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [147.0, 22.666667]
+      ]
+    },
+    {
+      "key": "asterisk.0.matches",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "asterisk.1.size",
+      "kind": "geometry",
+      "value": [150.0, 20.0]
+    },
+    {
+      "key": "asterisk.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [170.0, 20.0]
+      ]
+    },
+    {
+      "key": "asterisk.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "nested.0.size",
+      "kind": "geometry",
+      "value": [137.0, 22.666667]
+    },
+    {
+      "key": "nested.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [184.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "nested.0.matches",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "nested.1.size",
+      "kind": "geometry",
+      "value": [150.0, 20.0]
+    },
+    {
+      "key": "nested.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [210.0, 20.0]
+      ]
+    },
+    {
+      "key": "nested.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "strikeBold.0.size",
+      "kind": "geometry",
+      "value": [137.0, 22.666667]
+    },
+    {
+      "key": "strikeBold.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [209.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "strikeBold.0.matches",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "strikeBold.1.size",
+      "kind": "geometry",
+      "value": [150.0, 20.0]
+    },
+    {
+      "key": "strikeBold.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [230.0, 20.0]
+      ]
+    },
+    {
+      "key": "strikeBold.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "boldCode.0.size",
+      "kind": "geometry",
+      "value": [145.666667, 23.333333]
+    },
+    {
+      "key": "boldCode.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [131.333333, 22.666667],
+        [137.0, 22.666667],
+        [175.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "boldCode.0.matches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "boldCode.1.size",
+      "kind": "geometry",
+      "value": [150.0, 20.0]
+    },
+    {
+      "key": "boldCode.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [150.0, 20.0],
+        [210.0, 20.0]
+      ]
+    },
+    {
+      "key": "boldCode.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "inWord.0.size",
+      "kind": "geometry",
+      "value": [247.0, 22.666667]
+    },
+    {
+      "key": "inWord.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [262.666667, 22.666667],
+        [247.0, 22.666667],
+        [224.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "inWord.0.matches",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "inWord.1.size",
+      "kind": "geometry",
+      "value": [250.0, 20.0]
+    },
+    {
+      "key": "inWord.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [270.0, 20.0],
+        [250.0, 20.0],
+        [230.0, 20.0]
+      ]
+    },
+    {
+      "key": "inWord.1.matches",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfd634501f35ff697de7159f258a22b466a2cdaaffaebb3a76bc609b82e4efa6"
+}

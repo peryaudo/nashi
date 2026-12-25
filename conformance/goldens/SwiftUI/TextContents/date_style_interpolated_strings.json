@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_interpolated_strings",
+  "records": [
+    {
+      "key": "date.title",
+      "kind": "value",
+      "value": "due July 3, 2024."
+    },
+    {
+      "key": "date.labels",
+      "kind": "value",
+      "value": ["due July 3, 2024."]
+    },
+    {
+      "key": "time.title",
+      "kind": "value",
+      "value": "at 7:05 AM!"
+    },
+    {
+      "key": "time.labels",
+      "kind": "value",
+      "value": ["at 7:05 AM!"]
+    },
+    {
+      "key": "relative.title",
+      "kind": "value",
+      "value": "in 12 min, 34 sec or so"
+    },
+    {
+      "key": "relative.labels",
+      "kind": "value",
+      "value": ["in 12 min, 34 sec or so"]
+    },
+    {
+      "key": "offset.title",
+      "kind": "value",
+      "value": "(+3 days)"
+    },
+    {
+      "key": "offset.labels",
+      "kind": "value",
+      "value": ["(+3 days)"]
+    },
+    {
+      "key": "timer.title",
+      "kind": "value",
+      "value": "left 12:34 min"
+    },
+    {
+      "key": "timer.labels",
+      "kind": "value",
+      "value": ["left 12:34 min"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1db45ba669a9ecac60720b99510e4f2ba310ba352bc383fb61741983f7308214"
+}

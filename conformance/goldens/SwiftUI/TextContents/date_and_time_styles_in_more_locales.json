@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/TextContents/date_and_time_styles_in_more_locales",
+  "records": [
+    {
+      "key": "es_ES.date.title",
+      "kind": "value",
+      "value": "3 de julio de 2024"
+    },
+    {
+      "key": "es_ES.date.labels",
+      "kind": "value",
+      "value": ["3 de julio de 2024"]
+    },
+    {
+      "key": "es_ES.time.title",
+      "kind": "value",
+      "value": "7:05"
+    },
+    {
+      "key": "es_ES.time.labels",
+      "kind": "value",
+      "value": ["7:05"]
+    },
+    {
+      "key": "it_IT.date.title",
+      "kind": "value",
+      "value": "3 luglio 2024"
+    },
+    {
+      "key": "it_IT.date.labels",
+      "kind": "value",
+      "value": ["3 luglio 2024"]
+    },
+    {
+      "key": "it_IT.time.title",
+      "kind": "value",
+      "value": "07:05"
+    },
+    {
+      "key": "it_IT.time.labels",
+      "kind": "value",
+      "value": ["07:05"]
+    },
+    {
+      "key": "ko_KR.date.title",
+      "kind": "value",
+      "value": "2024년 7월 3일"
+    },
+    {
+      "key": "ko_KR.date.labels",
+      "kind": "value",
+      "value": ["2024년 7월 3일"]
+    },
+    {
+      "key": "ko_KR.time.title",
+      "kind": "value",
+      "value": "오전 7:05"
+    },
+    {
+      "key": "ko_KR.time.labels",
+      "kind": "value",
+      "value": ["오전 7:05"]
+    },
+    {
+      "key": "en_AU.date.title",
+      "kind": "value",
+      "value": "3 July 2024"
+    },
+    {
+      "key": "en_AU.date.labels",
+      "kind": "value",
+      "value": ["3 July 2024"]
+    },
+    {
+      "key": "en_AU.time.title",
+      "kind": "value",
+      "value": "7:05 am"
+    },
+    {
+      "key": "en_AU.time.labels",
+      "kind": "value",
+      "value": ["7:05 am"]
+    },
+    {
+      "key": "zh_CN.date.title",
+      "kind": "value",
+      "value": "2024年7月3日"
+    },
+    {
+      "key": "zh_CN.date.labels",
+      "kind": "value",
+      "value": ["2024年7月3日"]
+    },
+    {
+      "key": "zh_CN.time.title",
+      "kind": "value",
+      "value": "07:05"
+    },
+    {
+      "key": "zh_CN.time.labels",
+      "kind": "value",
+      "value": ["07:05"]
+    },
+    {
+      "key": "nl_NL.date.title",
+      "kind": "value",
+      "value": "3 juli 2024"
+    },
+    {
+      "key": "nl_NL.date.labels",
+      "kind": "value",
+      "value": ["3 juli 2024"]
+    },
+    {
+      "key": "nl_NL.time.title",
+      "kind": "value",
+      "value": "07:05"
+    },
+    {
+      "key": "nl_NL.time.labels",
+      "kind": "value",
+      "value": ["07:05"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da645221c6dc27c91e2e07e72e56eb47b4d5efdb33375cc8f53bce05f23503c8"
+}
