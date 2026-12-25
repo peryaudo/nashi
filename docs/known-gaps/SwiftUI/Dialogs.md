@@ -46,3 +46,5 @@ Single pixels (PROMPT.md §7.6):
 
 The memo's "Not probed" list holds the open points. The oracle records no accessibility element of an open alert or dialog, so the probes read its texts from the labels of the view tree. Q4,
 whether a change of the binding is in the tree in the same step as the write, has no probe: the one that asked did not record the same in three runs.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/DialogContent.swift`:115: What an accessibility client reads as the label and value of an alert button that has `accessibilityLabel` or `accessibilityValue` written on it: open, not verified against the oracle.
