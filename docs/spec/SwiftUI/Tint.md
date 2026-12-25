@@ -63,15 +63,22 @@ around a `Toggle`'s switch.
 
 A switch that is turned on after it first showed, by a tap or by a write of its binding, is painted as one that is on
 from the start: the track is the tint, and the system's green without one (by analogy with the switch that is on from the
-start; not probed). Its views are those [FormControls](FormControls.md) records, so the track is painted in a layer.
+start). Its views are those [FormControls](FormControls.md) records, so the track is painted in a layer.
 Turned off again, it is painted as an off one.
+
+## Asked of the untinted switch
+
+`Tint/toggle_track_written_light`, `toggle_track_written_dark`, `toggle_track_written_form_light` and
+`toggle_track_written_form_dark` show an untinted switch off, write its binding on, off and on again, and after each write wait
+one second and read once: the switch's frame and the track at 0.15, 0.32, 0.68 and 0.85 of its width, at mid height, in the
+style and, for the last two, in a `Form` their names state. The wait is longer than a probe's usual second (R19) on purpose:
+readings close together can fall into the switch's change. Their goldens hold the answers; a track turned on by a tap has no
+oracle probe.
 
 ## Not probed
 
 - The track of a tinted `Toggle` turned on by a binding write: `Tint/toggle_track_turned_on` is quarantined, its oracle runs
   did not agree, and it is not asked again. The target paints it as a switch that is on from the start.
-- The track of an untinted `Toggle` turned on after it first showed: one reading of its sample points, at least a second
-  after the binding is written, on, off and on again, in both styles, in a `Form` and outside, would settle it.
 - A disabled title in a list row or a toolbar in the dark style: the target takes white at the light style's opacity. A dark
   sample of each would settle it.
 - A shape in a disabled button, a toolbar item or a disabled link, and a disabled link's title: samples of those points.
