@@ -127,4 +127,5 @@ These are choices, not facts about iOS; a recording of the open menu replaces wh
 - `Sources/SwiftUI/Menus.swift` has every member of this area and the open menu.
 - The string and resource forms are marked disfavored, so that a literal makes a key (`compile_menus`); both `contextMenu` forms resolve
   (`compile_context_menus`).
+- The entries of the two `View` methods are under `SwiftUI/View`, the area of their type (ADR-0186), the rest under `SwiftUI/Menus`.
 - The `image:` forms are not declared (the gaps file). `Section`, `Divider`, `Button` and `ContentShapeKinds.contextMenuPreview` are declared elsewhere.

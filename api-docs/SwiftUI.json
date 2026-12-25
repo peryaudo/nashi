@@ -47209,7 +47209,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/contextmenu(menuitems:)",
-      "area": "SwiftUI/Menus",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Menus/compile_context_menus",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
     },
@@ -47227,7 +47227,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/contextmenu(menuitems:preview:)",
-      "area": "SwiftUI/Menus",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Menus/compile_context_menus",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
     }
