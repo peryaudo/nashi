@@ -1,0 +1,278 @@
+{
+  "probe": "SwiftUI/LazyGrids/cells_built_by_one_jump_in_long_rows",
+  "records": [
+    {
+      "key": "jump800RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump800Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump800Offset",
+      "kind": "geometry",
+      "value": [800.0, 0.0]
+    },
+    {
+      "key": "jump800Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump800Alive",
+      "kind": "value",
+      "value": ["c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29"]
+    },
+    {
+      "key": "jump800Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31"]
+    },
+    {
+      "key": "jump900RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump900Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump900Offset",
+      "kind": "geometry",
+      "value": [900.0, 0.0]
+    },
+    {
+      "key": "jump900Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump900Alive",
+      "kind": "value",
+      "value": ["c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33"]
+    },
+    {
+      "key": "jump900Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33"]
+    },
+    {
+      "key": "jump1000RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump1000Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump1000Offset",
+      "kind": "geometry",
+      "value": [1000.0, 0.0]
+    },
+    {
+      "key": "jump1000Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump1000Alive",
+      "kind": "value",
+      "value": ["c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35"]
+    },
+    {
+      "key": "jump1000Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35"]
+    },
+    {
+      "key": "jump1100RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump1100Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump1100Offset",
+      "kind": "geometry",
+      "value": [1100.0, 0.0]
+    },
+    {
+      "key": "jump1100Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump1100Alive",
+      "kind": "value",
+      "value": ["c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37"]
+    },
+    {
+      "key": "jump1100Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37"]
+    },
+    {
+      "key": "jump1200RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump1200Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump1200Offset",
+      "kind": "geometry",
+      "value": [1200.0, 0.0]
+    },
+    {
+      "key": "jump1200Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump1200Alive",
+      "kind": "value",
+      "value": ["c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39"]
+    },
+    {
+      "key": "jump1200Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39"]
+    },
+    {
+      "key": "jump1300RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump1300Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump1300Offset",
+      "kind": "geometry",
+      "value": [1300.0, 0.0]
+    },
+    {
+      "key": "jump1300Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump1300Alive",
+      "kind": "value",
+      "value": ["c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43"]
+    },
+    {
+      "key": "jump1300Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43"]
+    },
+    {
+      "key": "jump1400RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump1400Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump1400Offset",
+      "kind": "geometry",
+      "value": [1400.0, 0.0]
+    },
+    {
+      "key": "jump1400Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump1400Alive",
+      "kind": "value",
+      "value": ["c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45"]
+    },
+    {
+      "key": "jump1400Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45"]
+    },
+    {
+      "key": "jump1600RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump1600Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump1600Offset",
+      "kind": "geometry",
+      "value": [1600.0, 0.0]
+    },
+    {
+      "key": "jump1600Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump1600Alive",
+      "kind": "value",
+      "value": ["c40", "c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49"]
+    },
+    {
+      "key": "jump1600Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49"]
+    },
+    {
+      "key": "jump2000RestBuilt",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]
+    },
+    {
+      "key": "jump2000Content",
+      "kind": "geometry",
+      "value": [4790.0, 300.0]
+    },
+    {
+      "key": "jump2000Offset",
+      "kind": "geometry",
+      "value": [2000.0, 0.0]
+    },
+    {
+      "key": "jump2000Length",
+      "kind": "geometry",
+      "value": [400.0, 362.0]
+    },
+    {
+      "key": "jump2000Alive",
+      "kind": "value",
+      "value": ["c50", "c51", "c52", "c53", "c54", "c55", "c56", "c57", "c58", "c59"]
+    },
+    {
+      "key": "jump2000Built",
+      "kind": "value",
+      "value": ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c48", "c49", "c50", "c51", "c52", "c53", "c54", "c55", "c56", "c57", "c58", "c59"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "032466afec1a62c2db67a5e58878942d8665b17ce014cc5b6e69184027ca865e"
+}
