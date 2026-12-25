@@ -9,7 +9,7 @@ If compilation fails it reports the edit once and keeps running until the next c
   tools/dispatch start            start detached in its own user scope when possible (./dev does this)
   tools/dispatch run              the loop itself, in the foreground
   tools/dispatch stop             stop the loop; items that are running go on and are recorded by
-                                  the next loop that is started
+                                  the next loop that is started; the work build is ended
   tools/dispatch status [--json]  the loop and its cgroup, what runs, what is held, the last events
   tools/dispatch resume --planner  lift the planner pause until BACKLOG.md changes
   tools/dispatch pause | resume   start no new item | start items again; running ones are not touched
@@ -64,6 +64,9 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     to 30 minutes and keeps the start. The count starts anew only when something becomes runnable,
     the room is gone, the dispatcher is paused or a planner run has ended.
     The planner-started event records the cause, and status shows the planner schedules.
+ 5. Make the kept work build of main's newest tip (harness/work_build.py, harness/first-build.md),
+    one at a time, at the lowest priority. A pause, short disk space and a stop or restart of the
+    loop end it, and so does an item that finds no room because the CPUs are full.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
 events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
@@ -98,6 +101,7 @@ from dispatch_journal import append_event
 from flaky_observations import record_areas
 from flow_common import TASK_LIMIT_BYTES
 from origin_worktrees import cleanup as cleanup_origins
+from work_build import CPU_FULL, WorkBuild
 
 MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
 STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
@@ -331,6 +335,19 @@ class Loop:
         self.plan_tip = None
         self.plan_changes = {}
         self.prerequisite_alarms = {}
+        self.work_build = WorkBuild(ROOT, DISPATCH, self.memory, event, self.tell_of_work_build)
+
+    def tell_of_work_build(self, request):
+        self.add_inbox({"source": "work-build", "request": request})
+
+    def keep_work_build(self, tip, wanted):
+        """The kept work build (harness/first-build.md). Nothing of it fails a tick."""
+        try:
+            self.work_build.tick(tip, wanted)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            self.once("work-build", "work-build-failed", error=str(error)[-300:])
+        else:
+            self.said.discard("work-build")
 
     def save(self):
         write_json(path("memory.json"), self.memory)
@@ -1237,6 +1254,7 @@ class Loop:
         if excepted:
             startable = [item for item in startable if item["id"] in excepted]
         self.watch(found, work, enabled and not limits)
+        cpus_wanted = False  # an item waits for room, which the work build would take
         if enabled or (excepted and not planner_pause_active(pause) and not short):
             # The nightly needs no model and goes on.
             loads = {}
@@ -1255,6 +1273,7 @@ class Loop:
                     loads[first] = read_json_text(tool("tools/load", *options).stdout)
                 load = loads[first]
                 if not load.get("room"):
+                    cpus_wanted = cpus_wanted or load.get("cpu_busy", 0) >= CPU_FULL
                     continue
                 args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": item["milestone"]}
                 run_id = uuid.uuid4().hex
@@ -1275,6 +1294,8 @@ class Loop:
                 event("nightly-started", date=date, pid=pid)
                 live.add("nightly-" + date)
         self.plan(live, work, paused=bool(control.get("paused")) and not excepted)
+        # A pause, also one that lets some items start, ends the build.
+        self.keep_work_build(tip, not (control.get("paused") or planner_pause_active(pause) or short or cpus_wanted))
         self.save()
 
     def adopt(self):
@@ -1609,7 +1630,8 @@ def regular_file(filename, mode):
 
 def dispatch_sources():
     sources = {}
-    for filename in (SCRIPT, os.path.join(ROOT, "harness", "dispatch_watch.py")):
+    for filename in (SCRIPT, os.path.join(ROOT, "harness", "dispatch_watch.py"),
+                     os.path.join(ROOT, "harness", "work_build.py")):
         with regular_file(filename, "rb") as script:
             sources[filename] = script.read()
     return sources
@@ -1661,6 +1683,7 @@ def replace_if_changed(loop, lock, current, seen, stopping):
             try:
                 if stopping:
                     return seen
+                loop.work_build.stop()
                 event("dispatcher-replacing", pid=os.getpid(), old=current, new=version)
                 exec_dispatch(lock, main)
             finally:
@@ -1723,6 +1746,7 @@ def run_loop():
                 waited += 0.2
             if not stopping:
                 seen = replace_if_changed(loop, lock, current, seen, stopping)
+        loop.work_build.stop()
         event("dispatcher-stopped", pid=os.getpid())
     finally:
         try:

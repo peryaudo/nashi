@@ -10,6 +10,7 @@ Usage: tools/build [--test | --build-tests] [--filter <pattern>] [--json] [--cpu
        tools/build --slot <n> --stage toolchain|target [--cpus <n>] [--json]
        tools/build --macro-plugin-trial [--cpus <n>] [--json]
        tools/build --keep-first-build <since>
+       tools/build --make-work-build [--cpus <n>]
 Exit codes: 0 success, 1 tests failed, 3 build failed, 2 a request that cannot be made.
 
 A build of the worktree is four steps, good only when all that are run are (1 runs beside 2 and 3):
@@ -27,7 +28,11 @@ A build of the worktree is four steps, good only when all that are run are (1 ru
    ProbeStage with their host, into .build/nashi-target/probes/.
 A worktree whose .build/nashi-target holds nothing but what a probe run puts there first gets the units of the build a landing kept
 (harness/first-build.md), unless NASHI_EVERY_UNIT is set; which of them stand, their records decide.
+A build of kind work gets those of the kept build of that kind, which --make-work-build makes.
 --keep-first-build <since> is harness/land's: it keeps the units made at <since> or later.
+--make-work-build is harness/work_build.py's, in a checkout of its own: step 2 alone, in kind work,
+and the units become the kept build of that kind. It makes every unit once a day and whenever the
+tools change.
 
 With --test the runner of every test target then runs, all at once; with --filter, `swift test`
 with the filter.
@@ -79,6 +84,7 @@ import first_build
 import relocation
 
 LIMITED = os.path.join(WT, "harness", "limited")
+EVERY_UNIT_SECONDS = 86400  # how often the kept work build makes every unit again
 LOGS = os.path.join(WT, ".build", "logs")
 TARGET_OUT = os.path.join(WT, ".build", "nashi-target")
 KIND = build_kind.FULL  # of this run, set by main() (harness/build-kinds.md)
@@ -354,10 +360,94 @@ def toolchain():
     return build_units.digest({name: value for name, value in tools.items() if name != "repository"})
 
 
-def first_build_store():
-    """harness/state/first-build of the root checkout."""
+def root_checkout():
     common = ask(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"]).strip()
-    return os.path.join(os.path.dirname(common), first_build.STORE)
+    return os.path.dirname(common)
+
+
+def first_build_store(kind=build_kind.FULL):
+    """The directory of the root checkout that holds the kept build of `kind`."""
+    return os.path.join(root_checkout(), first_build.STORES[kind])
+
+
+def compilers():
+    """{kind: identity of Nashi's compiler of that kind}, which the kept build of kind work names."""
+    build_frameworks = os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks")
+    found = {}
+    asked = os.environ.get(build_kind.VARIABLE)
+    try:
+        for kind in build_kind.KINDS:
+            os.environ[build_kind.VARIABLE] = kind
+            swiftc = frameworks_told(build_frameworks)[0]
+            # A compiler that cannot be told is different every time, so that nothing is copied.
+            found[kind] = build_units.toolchain_identity(swiftc) if swiftc else "unknown %d" % time.time_ns()
+    finally:
+        if asked is None:
+            os.environ.pop(build_kind.VARIABLE, None)
+        else:
+            os.environ[build_kind.VARIABLE] = asked
+    return found
+
+
+def read_work_state(path):
+    """What the last making of the kept work build left (harness/first-build.md), or None."""
+    try:
+        with open(path) as f:
+            state = json.load(f)
+        if (set(state) != {"version", "tools", "full_at"} or state["version"] != 1
+                or not isinstance(state["tools"], str) or type(state["full_at"]) not in (int, float)):
+            raise ValueError("not a state of version 1")
+        return state
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, TypeError) as error:
+        print("tools/build: %s cannot be read, so every unit is made: %s" % (path, error), file=sys.stderr)
+        return None
+
+
+def make_work_build(threads):
+    """--make-work-build, for harness/work_build.py: the units of this checkout, which nothing else
+    uses, become the kept build of kind work. Its answer is one line of JSON on standard output."""
+    global KIND
+    answer = {"kept": False, "every": False, "interface_differences": []}
+
+    def done(status, **more):
+        print(json.dumps(dict(answer, **more), sort_keys=True))
+        return status
+
+    try:
+        kind, why = build_kind.effective(WT, {build_kind.VARIABLE: build_kind.WORK})
+        if kind != build_kind.WORK:
+            return done(0, reason=why)
+        KIND = os.environ[build_kind.VARIABLE] = ENV[build_kind.VARIABLE] = kind
+        ENV["NASHI_COMPILER_THREADS"] = "%d" % threads
+        os.makedirs(LOGS, exist_ok=True)
+        log_path = os.path.join(LOGS, "work-build.log")
+        with open(os.path.join(WT, ".build", "build.lock"), "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            open(log_path, "w").close()
+            build_kind.switch(TARGET_OUT, kind)
+            build_frameworks = os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks")
+            swiftc, framework_units = frameworks_told(build_frameworks)
+            tools = build_units.digest(build_tools(swiftc))
+            state_path = os.path.join(root_checkout(), "harness", "state", "work-build.json")
+            state = read_work_state(state_path)
+            # Once a day, and whenever the tools change, every unit is made again.
+            now = time.time()
+            every = state is None or state["tools"] != tools or not 0 <= now - state["full_at"] < EVERY_UNIT_SECONDS
+            os.environ["NASHI_EVERY_UNIT"] = "force" if every else ""
+            answer["every"] = every
+            commit = ask(["git", "rev-parse", "HEAD"]).strip()
+            answer["interface_differences"] = target_modules(log_path, threads, restore=False)
+            if every:
+                os.makedirs(os.path.dirname(state_path), exist_ok=True)
+                with open(state_path + ".tmp", "w") as f:
+                    json.dump({"version": 1, "tools": tools, "full_at": now}, f)
+                os.rename(state_path + ".tmp", state_path)
+            first_build.keep(WT, first_build_store(kind), unit_names(framework_units), toolchain(), commit, compilers=compilers())
+    except (first_build.Unusable, build_kind.Unusable, Failed, OSError, build_units.Unreadable) as error:
+        return done(3, reason=str(error)[-2000:])
+    return done(0, kept=True)
 
 
 def keep_first_build(since):
@@ -395,7 +485,7 @@ def read_report(path):
         raise Failed("%s is not a report of the units of the frameworks: %s" % (path, error))
 
 
-def target_modules(log_path, threads):
+def target_modules(log_path, threads, restore=True):
     """Step 2: every module of Sources/ for the Nashi target; a unit whose record says it would come
     out the same is kept (harness/target-reuse.md). Returns the units whose interface differs from
     the recorded one, which is a defect of that rule."""
@@ -403,10 +493,11 @@ def target_modules(log_path, threads):
     final = os.path.join(TARGET_OUT, "flags.json")
     all_made = os.path.join(TARGET_OUT, "all-made")
     every = every_unit()
-    # The checks of a landing and the nightly, which set the variable, do not read a kept build,
-    # nor does a build of a Work step's kind: a kept build is a full one.
-    if not every and KIND == build_kind.FULL and not first_build.has_target(WT):
-        said = first_build.restore(WT, first_build_store(), toolchain())
+    # The checks of a landing and the nightly, which set the variable, do not read a kept build.
+    # Each kind reads the kept build of its own kind alone.
+    if restore and not every and not first_build.has_target(WT):
+        said = first_build.restore(WT, first_build_store(KIND), toolchain(),
+                                   compilers() if KIND == build_kind.WORK else None)
         with open(log_path, "a") as log:
             log.write("tools/build: %s\n" % said)
     later = tuple(module for module in TARGET_SWIFT_MODULES if module not in TARGET_UIKIT_IMPORTS)
@@ -862,6 +953,7 @@ def main():
     parser.add_argument("--slot", type=int)
     parser.add_argument("--stage", choices=("toolchain", "target"))
     parser.add_argument("--cpus", type=int)
+    parser.add_argument("--make-work-build", action="store_true", help="make the kept build of kind work (harness/work_build.py)")
     parser.add_argument("--keep-first-build", type=float, metavar="SINCE", help="keep this build for new worktrees (harness/land)")
     args = parser.parse_args()
     if args.keep_first_build is not None and not args.keep_first_build >= 0:
@@ -878,6 +970,8 @@ def main():
         return 2
     if args.keep_first_build is not None:
         return keep_first_build(args.keep_first_build)
+    if args.make_work_build:
+        return make_work_build(args.cpus or len(os.sched_getaffinity(0)))
     args.test = args.test or bool(args.filter)
     try:
         kind, why = build_kind.effective(WT)

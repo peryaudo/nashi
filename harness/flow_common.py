@@ -27,6 +27,10 @@ LANDING_JUDGES = ("What you cannot check yourself, such as the pass rates of an 
 IMPLEMENTER_GOAL = (UNMET + " In open, list any points of the item's goal that only the landing's judges can verify. "
                     + LANDING_JUDGES)
 
+# The build of an item's start where its first Work step is the implementer's: of that step's kind
+# (harness/build-kinds.md). Where only a full build can be made, tools/build makes that.
+WORK_BUILD = "NASHI_BUILD_KIND=work make build"
+
 # What can change a verdict besides the judged code (harness/item-result.md, earlier verdicts).
 # The judge's directories are taken whole: a list of single tools would miss one.
 JUDGING_PATHS = ("Makefile", "Package.swift", "PROMPT.md", ".claude", "tools", "harness", "conformance/ProbeKit",

@@ -48,7 +48,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
-          "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
+          "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", "harness/work_build.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 NAME_LINT = "harness/holdout-names-check"
 REPAIR_LINT = "tools/claudemd-check"
@@ -2078,12 +2078,14 @@ exit $code
         self.assertEqual((self.wt / "unsaved").read_text(), "work\n")
 
     def run_kind(self, kind):
+        # An item starts with the build of its first Work step's kind (harness/build-kinds.md).
+        self.build_label = "make build" if kind in ("baseline", "fuzz", "app") else "NASHI_BUILD_KIND=work make build"
         self.flow_commit = git(self.root, "rev-parse", "main").strip()
         return self.flow("area" if kind == "baseline" else kind, dict(ARGS, kind=kind))
 
     def events_in_order(self, events):
         log = [line.split(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()]
-        labels = {"build": "make build", "rebase": "harness/preland-lints --rebase-only ",
+        labels = {"build": self.build_label, "rebase": "harness/preland-lints --rebase-only ",
                   "oracle": "harness/oracle-request ", "lints": f"harness/preland-lints {ITEM}",
                   "land": f"harness/land {ITEM}"}
         actual = []
@@ -2904,6 +2906,7 @@ exit $code
         commits = [([f"conformance/goldens/{ITEM}/replay.json"], None), (["docs/record.md"], None)]
         # Three of the four are used up before this run's one rebase.
         run_kind = self.run_kind
+        self.build_label = "NASHI_BUILD_KIND=work make build"
         self.run_kind = lambda kind: self.flow(kind, dict(ARGS, kind=kind, startup={"conflicts": 3}))
         try:
             result, _, _, _ = self.owner_fixture(commits, landing=False, kind="fix")
@@ -3565,7 +3568,7 @@ class FlowCommandTest(Scratch):
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
         self.assertEqual(result["status"], "landed", result)
         log = (run_dir / "log").read_text()
-        self.assertLess(log.index(" exit 0 [.worktrees/Foundation_Demo] make build\n"),
+        self.assertLess(log.index(" exit 0 [.worktrees/Foundation_Demo] NASHI_BUILD_KIND=work make build\n"),
                         log.index(" agent implementer start\n"))
 
 
@@ -10583,6 +10586,103 @@ os.execv(cmd[0], cmd)
                 dispatch.loop_cgroup(123)
 
 
+class WorkBuildDispatchTest(Scratch):
+    """The dispatcher makes the kept work build (harness/first-build.md) with the real
+    harness/work_build.py; the checkout's tools/build is a stand-in."""
+
+    BUILD = """#!/usr/bin/env python3
+import json, os, sys, time
+root = os.path.dirname(os.path.dirname(os.getcwd()))
+with open(os.path.join(root, "builds"), "a") as f:
+    f.write("%d %s\\n" % (os.getpid(), os.getcwd()))
+while os.path.exists(os.path.join(root, "slow")):
+    time.sleep(0.05)
+print(json.dumps({"kept": True, "every": False, "interface_differences": ["UIKit"] if os.path.exists(os.path.join(root, "differ")) else []}))
+"""
+
+    def setUp(self):
+        super().setUp()
+        write(Path(self.root, "toolchain/build"), "", 0o755)
+        write(Path(self.root, "tools/build"), self.BUILD, 0o755)
+        # No item starts, for want of a place and not of CPUs.
+        self.load(cpu_busy=10)
+        write(Path(self.root, ".gitignore"), Path(self.root, ".gitignore").read_text() + "builds\nslow\ndiffer\n")
+        git(self.root, "add", "toolchain/build", "tools/build", "tools/load", ".gitignore")
+        git(self.root, "commit", "-qm", "a build", "--", "toolchain/build", "tools/build", "tools/load", ".gitignore")
+
+    def load(self, cpu_busy):
+        write(Path(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": false, \"cpu_busy\": %d}'\n" % cpu_busy, 0o755)
+
+    def builds(self):
+        path = Path(self.root, "builds")
+        return [line.split() for line in path.read_text().splitlines()] if path.exists() else []
+
+    def until(self, what):
+        end = time.time() + HANG_LIMIT
+        while not what():
+            self.assertLess(time.time(), end, self.events())
+            time.sleep(0.05)
+
+    def count(self, name):
+        return sum(e["event"] == name for e in self.events())
+
+    def test_one_build_of_the_newest_tip_in_its_own_checkout_and_differences_reach_the_planner(self):
+        Path(self.root, "differ").touch()
+        self.start()
+        ended = self.wait_for(lambda e: e["event"] == "work-build-ended")
+        self.assertEqual((ended["kept"], ended["commit"]), (True, git(self.root, "rev-parse", "main").strip()))
+        self.assertEqual([where for _, where in self.builds()], [str(Path(self.root, ".worktrees/_work-build"))])
+        self.until(lambda: any(row["event"] == "planner-started" for row in self.events()))
+        self.until(lambda: any(c["role"] == "planner" for c in self.calls()))
+        self.assertIn("UIKit", next(c["task"] for c in self.calls() if c["role"] == "planner"))
+        Path(self.root, "differ").unlink()
+        Path(self.root, "slow").touch()
+        for number in (1, 2, 3):
+            write(Path(self.root, "conformance/more"), str(number))
+            git(self.root, "add", "conformance/more")
+            git(self.root, "commit", "-qm", "landing", "--", "conformance/more")
+            if number == 1:
+                self.until(lambda: len(self.builds()) == 2)
+        Path(self.root, "slow").unlink()
+        newest = git(self.root, "rev-parse", "main").strip()
+        self.wait_for(lambda e: e["event"] == "work-build-ended" and e["commit"] == newest)
+        # Two landings during a build left one more to make, not two.
+        self.assertEqual(len(self.builds()), 3)
+
+    def test_pause_and_stop_end_the_build_and_resume_makes_it(self):
+        Path(self.root, "slow").touch()
+        self.start()
+        self.until(lambda: len(self.builds()) == 1)
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.wait_for(lambda e: e["event"] == "work-build-stopped")
+        self.assertFalse(alive(int(self.builds()[0][0])))
+        self.assertEqual(self.dispatch("resume").returncode, 0)
+        self.until(lambda: len(self.builds()) == 2)
+        self.stop()
+        self.assertFalse(alive(int(self.builds()[1][0])))
+        self.assertEqual((self.count("work-build-stopped"), self.count("work-build-ended")), (2, 0))
+
+    def test_an_item_that_finds_the_cpus_full_ends_the_build(self):
+        Path(self.root, "slow").touch()
+        self.start()
+        self.until(lambda: len(self.builds()) == 1)
+        self.load(cpu_busy=95)
+        self.wait_for(lambda e: e["event"] == "work-build-stopped")
+        self.assertFalse(alive(int(self.builds()[0][0])))
+        time.sleep(1)
+        self.assertEqual(len(self.builds()), 1)
+        self.load(cpu_busy=10)
+        self.until(lambda: len(self.builds()) == 2)
+
+
+def alive(pid):
+    try:
+        with open("/proc/%d/stat" % pid) as f:
+            return f.read().rpartition(")")[2].split()[0] != "Z"
+    except FileNotFoundError:
+        return False
+
+
 class DispatchReplaceTest(Scratch):
     def setUp(self):
         super().setUp()
@@ -10611,8 +10711,8 @@ class Loop(Loop):
         return self.version()
 
     def version(self):
-        watcher = Path(self.root, "harness/dispatch_watch.py")
-        return hashlib.sha256(self.script.read_bytes() + b"\0" + watcher.read_bytes()).hexdigest()
+        others = [Path(self.root, "harness", name).read_bytes() for name in ("dispatch_watch.py", "work_build.py")]
+        return hashlib.sha256(b"\0".join([self.script.read_bytes(), *others])).hexdigest()
 
     def tick(self, version, minimum=1):
         tick = self.wait_for(lambda e: e["event"] == "test-tick" and e["version"] == version

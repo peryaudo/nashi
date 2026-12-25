@@ -28,6 +28,7 @@ sys.dont_write_bytecode = True
 import build_units
 import first_build
 import relocation
+import work_build
 import target_modules
 from hang_limit import HANG_LIMIT
 import test_build_units
@@ -78,11 +79,15 @@ class Kept(unittest.TestCase):
         self.put(top, "records/unclaimed", "digest")
         self.put(top, "all-made", "")
 
+    COMPILERS = None  # of the kind full
+
     def keep(self, top=None, since=0, toolchain="tools"):
-        first_build.keep(str(top or self.top), self.store, NAMES, toolchain, "c" * 40, since)
+        if self.COMPILERS:
+            since = None
+        first_build.keep(str(top or self.top), self.store, NAMES, toolchain, "c" * 40, since, self.COMPILERS)
 
     def restore(self, top=None, toolchain="tools"):
-        return first_build.restore(str(top or self.other), self.store, toolchain)
+        return first_build.restore(str(top or self.other), self.store, toolchain, self.COMPILERS)
 
     def files(self, top):
         out = top / OUT
@@ -98,7 +103,7 @@ class Kept(unittest.TestCase):
 
     def test_the_copy_is_whole_at_the_other_path_and_no_link_to_the_kept_build(self):
         self.keep()
-        self.assertIn("copied the kept build of cccccccccc", self.restore())
+        self.assertIn("copied the kept%s build of cccccccccc" % (" work" if self.COMPILERS else ""), self.restore())
         out = self.other / OUT
         self.assertEqual(json.loads((out / "frameworks/flags.json").read_text()), {"link_flags": ["-L", str(out / "frameworks/lib")]})
         self.assertIn(str(self.other), (out / "Unit/symbols/Unit.symbols.json").read_text())
@@ -156,7 +161,8 @@ class Kept(unittest.TestCase):
         with self.assertRaisesRegex(first_build.Unusable, "holds the worktree's path"):
             self.keep()
         self.assertEqual((Path(self.store) / "files/frameworks/lib/libBase.so").read_text(), "one")
-        self.assertEqual(sorted(os.listdir(Path(self.store).parent)), ["first-build", "first-build.lock"])
+        base = os.path.basename(self.store)
+        self.assertEqual(sorted(os.listdir(Path(self.store).parent)), [base, base + ".lock"])
 
     def test_an_absolute_link_into_the_worktree_keeps_nothing(self):
         link = self.top / OUT / "frameworks/lib/libobjc.so"
@@ -204,8 +210,8 @@ class Kept(unittest.TestCase):
         for path in ("../escaped", "/escaped", "stage/a.swift"):
             manifest.write_text(json.dumps(dict(saved, files={path: {"dir": True}})))
             self.assert_full_build(self.restore(), "is no file of a unit")
-        manifest.write_text(json.dumps(dict(saved, version=2)))
-        self.assert_full_build(self.restore(), "version 1")
+        manifest.write_text(json.dumps(dict(saved, version=3)))
+        self.assert_full_build(self.restore(), "version %d" % saved["version"])
 
     def test_nothing_is_written_through_a_link_of_the_kept_build(self):
         self.keep()
@@ -275,6 +281,88 @@ class Kept(unittest.TestCase):
             said = self.restore()
         self.assertEqual(len(replaced), 1)
         self.assert_full_build(said, "the kept build was replaced")
+
+
+class KeptWork(Kept):
+    """The kept build of kind work, beside the one of kind full (harness/first-build.md). The cases of
+    Kept run here too, with the store and the manifest of kind work."""
+
+    COMPILERS = {"full": "with assertions", "work": "without"}
+
+    def setUp(self):
+        super().setUp()
+        self.store = str(self.scratch / "state" / "first-build-work")
+
+    def test_a_target_the_landing_did_not_make_is_not_kept(self):
+        """A work build is made in a checkout that keeps its units: it needs no all-made and no unit
+        made since a time, but every unit whole."""
+        (self.top / OUT / "all-made").unlink()
+        self.keep()
+        shutil.rmtree(self.store)
+        (self.top / OUT / "Unit/include/Unit.swiftmodule").write_text("cut")
+        with self.assertRaisesRegex(first_build.Unusable, "not a whole build"):
+            self.keep()
+        self.assertFalse(os.path.lexists(self.store))
+
+
+class Kinds(unittest.TestCase):
+    COMPILERS = KeptWork.COMPILERS
+
+    def setUp(self):
+        self.made = Kept("test_no_kept_build_is_a_full_build")
+        self.made.setUp()
+        self.addCleanup(self.made.doCleanups)
+        self.top, self.other = str(self.made.top), self.made.other
+        self.full = self.made.store
+        self.work = self.full + "-work"
+
+    def keep_work(self):
+        first_build.keep(self.top, self.work, NAMES, "tools", "d" * 40, compilers=self.COMPILERS)
+
+    def test_the_manifest_of_a_work_build_names_its_kind_and_both_compilers(self):
+        self.keep_work()
+        manifest = json.loads((Path(self.work) / "manifest.json").read_text())
+        self.assertEqual((manifest["version"], manifest["kind"], manifest["compilers"]), (2, "work", self.COMPILERS))
+        said = first_build.restore(str(self.other), self.work, "tools", self.COMPILERS)
+        self.assertIn("copied the kept work build of dddddddddd", said)
+
+    def test_a_kind_is_never_given_the_other_s_build(self):
+        self.made.keep()
+        self.keep_work()
+        for store, compilers, why in ((self.work, None, "version 1"), (self.full, self.COMPILERS, "version 2")):
+            said = first_build.restore(str(self.other), store, "tools", compilers)
+            self.assertIn("a full build", said)
+            self.assertIn(why, said)
+            self.assertFalse(os.path.lexists(self.other / OUT))
+
+    def test_another_compiler_of_either_kind_copies_nothing(self):
+        self.keep_work()
+        for kind in ("full", "work"):
+            said = first_build.restore(str(self.other), self.work, "tools", dict(self.COMPILERS, **{kind: "newer"}))
+            self.assertIn("another toolchain", said)
+            self.assertFalse(os.path.lexists(self.other / OUT))
+
+    def test_the_marker_of_a_tree_s_kind_is_no_build(self):
+        self.made.keep()
+        (self.other / OUT).mkdir(parents=True)
+        (self.other / OUT / "kind").write_text("full")
+        self.assertIn("copied", first_build.restore(str(self.other), self.full, "tools"))
+        self.assertEqual((self.other / OUT / "kind").read_text(), "full")
+
+
+class WorkBuildSchedule(unittest.TestCase):
+    """When the dispatcher's side makes the kept work build (harness/work_build.py)."""
+
+    def held(self, memory):
+        return work_build.WorkBuild("/nowhere", "/nowhere", memory, None, None)
+
+    def test_the_newest_tip_is_due_once_and_the_day_s_making_is_due_again(self):
+        self.assertTrue(self.held({}).due("a", 100))
+        held = self.held({"work_build": {"tip": "a", "at": 100}})
+        self.assertFalse(held.due("a", 100 + 86399))
+        self.assertTrue(held.due("b", 101))
+        self.assertTrue(held.due("a", 100 + 86400))
+        self.assertTrue(held.due("a", 99))
 
 
 class Relocatable(unittest.TestCase):
@@ -566,6 +654,99 @@ class RealStepsAtTwoPaths(unittest.TestCase):
             self.assertTrue(self.stripped(first[name][1]) == self.stripped(second[name][1]), name)
         # The search path of a library built apart is written from where it ends up.
         self.assertIn(b"$ORIGIN/swift/nashi", first["lib/libValue.so"][1])
+
+
+class WorkBuildOfTheTool(unittest.TestCase):
+    """harness/work_build.py on a scratch tree with a compiler for Work steps, and the items' builds."""
+
+    @classmethod
+    def setUpClass(cls):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-work-build-tool-")
+        cls.addClassCleanup(scratch.cleanup)
+        cls.scratch = Path(scratch.name).resolve()
+        cls.root = cls.scratch / "root"
+        test_build_units.ReuseTests.make_tree(cls.root)
+        for name in ("harness/env.sh", "harness/work_build.py"):
+            shutil.copy2(ROOT / name, cls.root / name)
+        # Says that a Work step can be built; the stand-in's compiler is the one for both kinds.
+        (cls.root / "toolchain/build").write_text("import sys\nsys.exit(sys.argv[1:] != ['--work-usable'])\n")
+        (cls.root / ".gitignore").write_text(".build/\nharness/state/\n.worktrees/\n__pycache__/\n")
+        for args in (["config", "user.name", "Test"], ["config", "user.email", "test@example.invalid"], ["checkout", "-qb", "main"],
+                     ["add", "."], ["commit", "-qm", "fixture"]):
+            cls.git(*args)
+        cls.first = cls.make()
+
+    @classmethod
+    def git(cls, *args):
+        return subprocess.run(["git", *args], cwd=cls.root, check=True, capture_output=True, text=True, timeout=HANG_LIMIT).stdout.strip()
+
+    @classmethod
+    def make(cls):
+        done = subprocess.run([sys.executable, "-B", "harness/work_build.py"], cwd=cls.root,
+                              env=dict(os.environ, NASHI_EVERY_UNIT="", NASHI_BUILD_KIND=""), capture_output=True, text=True,
+                              timeout=HANG_LIMIT)
+        if done.returncode != 0:
+            raise AssertionError(done.stdout + done.stderr)
+        answer = json.loads(done.stdout.splitlines()[-1])
+        if not answer["kept"]:
+            raise AssertionError(done.stdout + done.stderr)
+        return answer
+
+    def made_in_checkout(self):
+        lines = (self.root / work_build.CHECKOUT / ".build/logs/work-build.log").read_text().splitlines()
+        return [line.split()[2].rstrip(":") for line in lines if line.startswith("tools/build: unit ") and " made in " in line]
+
+    def built(self, tree, kind):
+        with mock.patch.dict(os.environ, NASHI_BUILD_KIND=kind):
+            return FirstBuildOfTheTool.built(tree)
+
+    def item(self, name):
+        tree = self.scratch / name
+        self.git("worktree", "add", "-q", "--detach", str(tree), "main")
+        self.addCleanup(self.git, "worktree", "remove", "--force", str(tree))
+        return tree
+
+    def test_an_item_copies_the_kept_work_build_and_makes_full_only_when_asked(self):
+        self.assertTrue(self.first["every"])
+        self.assertEqual(self.first["commit"], self.git("rev-parse", "main"))
+        tree = self.item("unchanged")
+        made, lines = self.built(tree, "work")
+        self.assertEqual(made, [])
+        self.assertTrue(any("copied the kept work build" in line for line in lines), lines)
+        self.assertEqual((tree / OUT / "kind").read_text(), "work")
+        self.assertFalse(os.path.lexists(str(tree / OUT) + "-full"))
+        made, lines = self.built(tree, "full")
+        self.assertTrue(any("no build is kept" in line for line in lines), lines)
+        self.assertEqual((tree / OUT / "kind").read_text(), "full")
+
+    def test_a_full_build_never_reads_the_work_build(self):
+        made, lines = self.built(self.item("full"), "full")
+        self.assertFalse(any("copied" in line for line in lines), lines)
+        self.assertGreater(len(made), 5)
+
+    def test_the_checkout_keeps_its_units_until_the_tools_change_or_a_day_passes(self):
+        path = self.root / "Sources/SwiftUI/A.swift"
+        saved = path.read_text()
+        path.write_text(saved.replace('"\\(uiBody())', '"b\\(uiBody())'))
+        self.git("commit", "-qm", "change", "--", "Sources/SwiftUI/A.swift")
+        answer = self.make()
+        self.assertEqual((answer["every"], answer["commit"]), (False, self.git("rev-parse", "main")))
+        self.assertEqual([unit for unit in self.made_in_checkout() if unit != "nashi"], ["SwiftUI"])
+        manifest = json.loads((self.root / first_build.WORK_STORE / "manifest.json").read_text())
+        self.assertEqual(manifest["commit"], answer["commit"])
+        state = self.root / "harness/state/work-build.json"
+        for change in ({"tools": "other"}, {"full_at": time.time() - 90000}):
+            state.write_text(json.dumps(dict(json.loads(state.read_text()), **change)))
+            answer = self.make()
+            self.assertEqual((answer["every"], answer["interface_differences"]), (True, []), change)
+            self.assertGreater(len(self.made_in_checkout()), 5)
+        # A build that was stopped in git leaves a lock that nobody else holds.
+        lock = Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-path", "index.lock"],
+                                   cwd=self.root / work_build.CHECKOUT, check=True, capture_output=True, text=True,
+                                   timeout=HANG_LIMIT).stdout.strip())
+        lock.write_text("")
+        self.assertFalse(self.make()["every"])
+        self.assertFalse(lock.exists())
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The one kept build of main and the first build of a fresh worktree (harness/first-build.md).
+"""The kept builds of main and the first build of a fresh worktree (harness/first-build.md).
 
-harness/land keeps the units of the Nashi target that its check made; tools/build copies them into
-a worktree that has no target yet. What of them stands is decided by the units' records, computed
-on the worktree's own sources (harness/build_units.py).
+harness/land keeps the units of the Nashi target that its check made, and the dispatcher those of a
+build of the kind of Work steps (harness/work_build.py); tools/build copies the one of its kind into
+a worktree that has no target of that kind yet. What of them stands is decided by the units'
+records, computed on the worktree's own sources (harness/build_units.py).
 """
 import fcntl
 import hashlib
@@ -12,10 +13,16 @@ import os
 import shutil
 import stat
 
+import build_kind
 import build_units
 
+# The manifest of the kept build of kind full, and of kind work, which also names its kind and
+# the two compilers of Nashi.
 VERSION = 1
+WORK_VERSION = 2
 STORE = os.path.join("harness", "state", "first-build")
+WORK_STORE = os.path.join("harness", "state", "first-build-work")
+STORES = {build_kind.FULL: STORE, build_kind.WORK: WORK_STORE}
 OUT = os.path.join(".build", "nashi-target")
 MANIFEST = "manifest.json"
 FILES = "files"
@@ -111,13 +118,18 @@ def gather(top, names):
     return entries, records
 
 
-def keep(top, store, names, toolchain, commit, since):
-    """Puts the units `names` of the worktree `top` in place of the kept build. Every record must be
-    one made at `since` or later, by the landing that asks."""
+def keep(top, store, names, toolchain, commit, since=None, compilers=None):
+    """Puts the units `names` of the worktree `top` in place of the kept build. `compilers` is given
+    for a build of kind work and is {kind: identity of Nashi's compiler}; that build is made in a
+    checkout that keeps its units, so it takes no `since`. Otherwise every unit must have been made
+    at `since` or later, by the landing that asks."""
     out = os.path.join(top, OUT)
-    if not os.path.isfile(os.path.join(out, "all-made")) or not build_units.complete(top, out, names):
+    if (compilers is None) == (since is None):
+        raise ValueError("a full build takes since, a work build compilers")
+    if ((compilers is None and not os.path.isfile(os.path.join(out, "all-made")))
+            or not build_units.complete(top, out, names)):
         raise Unusable("the target is not a whole build of everything")
-    for name in names:
+    for name in names if since is not None else ():
         if os.lstat(os.path.join(out, "records", name + ".json")).st_mtime < since:
             raise Unusable("the unit %s was made before this landing" % name)
     if os.path.lexists(store) and not stat.S_ISDIR(os.lstat(store).st_mode):
@@ -150,6 +162,8 @@ def keep(top, store, names, toolchain, commit, since):
                 entries[path] = add(path, json.dumps(record, sort_keys=True).encode(), 0o644)
             entries["records/unclaimed"] = add("records/unclaimed", *read_bytes(os.path.join(out, "records", "unclaimed")))
             manifest = {"version": VERSION, "origin": top, "commit": commit, "toolchain": toolchain, "files": entries}
+            if compilers is not None:
+                manifest.update(version=WORK_VERSION, kind=build_kind.WORK, compilers=compilers)
             with open(os.path.join(new, MANIFEST), "x") as f:
                 json.dump(manifest, f, sort_keys=True)
             if os.path.lexists(store):
@@ -160,15 +174,20 @@ def keep(top, store, names, toolchain, commit, since):
                 shutil.rmtree(path, ignore_errors=True)
 
 
-def read_manifest(store):
+def read_manifest(store, work=False):
+    """The manifest of the kept build in `store`, which must be of kind work if `work` says so and
+    of kind full otherwise."""
+    version = WORK_VERSION if work else VERSION
+    keys = {"version", "origin", "commit", "toolchain", "files"} | ({"kind", "compilers"} if work else set())
     try:
         manifest = json.loads(read_bytes(os.path.join(store, MANIFEST))[0])
     except ValueError as error:
         raise Unusable("the manifest cannot be read: %s" % error)
-    if (not isinstance(manifest, dict) or set(manifest) != {"version", "origin", "commit", "toolchain", "files"}
-            or manifest["version"] != VERSION or not isinstance(manifest["origin"], str) or not os.path.isabs(manifest["origin"])
+    if (not isinstance(manifest, dict) or set(manifest) != keys or manifest["version"] != version
+            or (work and (manifest["kind"] != build_kind.WORK or not isinstance(manifest["compilers"], dict)
+                          or set(manifest["compilers"]) != set(build_kind.KINDS))) or not isinstance(manifest["origin"], str) or not os.path.isabs(manifest["origin"])
             or not isinstance(manifest["files"], dict)):
-        raise Unusable("the manifest is not one of version %d" % VERSION)
+        raise Unusable("the manifest is not one of version %d" % version)
     for path, entry in manifest["files"].items():
         checked(path)
         if not (isinstance(entry, dict) and (entry == {"dir": True} or (set(entry) == {"link"} and isinstance(entry["link"], str))
@@ -177,10 +196,10 @@ def read_manifest(store):
     return manifest
 
 
-def copy(top, store, toolchain, staging):
+def copy(top, store, toolchain, staging, compilers=None):
     """Makes `staging` the kept build as it is for the worktree `top`; the manifest it copied."""
-    manifest = read_manifest(store)
-    if manifest["toolchain"] != toolchain:
+    manifest = read_manifest(store, compilers is not None)
+    if manifest["toolchain"] != toolchain or manifest.get("compilers") != compilers:
         raise Unusable("it was made with another toolchain")
     origin, changed = manifest["origin"], set()
     for path, entry in sorted(manifest["files"].items()):
@@ -223,7 +242,8 @@ def has_target(top):
     out = os.path.join(top, OUT)
     if not os.path.lexists(out):
         return False
-    return not stat.S_ISDIR(os.lstat(out).st_mode) or any(name not in PROBE_RUN for name in os.listdir(out))
+    # The marker of the tree's kind is written before the first build of that kind.
+    return not stat.S_ISDIR(os.lstat(out).st_mode) or any(name not in (*PROBE_RUN, build_kind.MARKER) for name in os.listdir(out))
 
 
 def put_in_place(staging, out):
@@ -237,8 +257,8 @@ def put_in_place(staging, out):
     os.rmdir(staging)
 
 
-def restore(top, store, toolchain):
-    """Gives a worktree whose target no build has made the kept build. Returns what it did in one
+def restore(top, store, toolchain, compilers=None):
+    """Gives a worktree whose target no build has made the kept build of the kind asked for. Returns what it did in one
     line, or None where there is one already. Every way of failing before the copy is whole leaves
     nothing of it, so that all is built."""
     out = os.path.join(top, OUT)
@@ -252,9 +272,9 @@ def restore(top, store, toolchain):
         if not os.path.lexists(store):
             raise Unusable("no build is kept")
         os.makedirs(staging)
-        manifest = copy(top, store, toolchain, staging)
+        manifest = copy(top, store, toolchain, staging, compilers)
         put_in_place(staging, out)
     except (Unusable, OSError, ValueError, KeyError, TypeError, build_units.Unreadable) as error:
         shutil.rmtree(staging, ignore_errors=True)
         return "first build: a full build, as the kept build is not used: %s" % error
-    return "first build: copied the kept build of %s" % str(manifest["commit"])[:10]
+    return "first build: copied the kept%s build of %s" % ("" if compilers is None else " work", str(manifest["commit"])[:10])

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-from flow_common import (ALREADY_ANSWERED, INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, Finished, ItemStart,
+from flow_common import (ALREADY_ANSWERED, INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, WORK_BUILD, Finished, ItemStart,
                          author_error, open_point_error, open_points, oracle_record_args, repeat_error,
                          text, utf16_tail, work_error)
 
@@ -65,7 +65,7 @@ def run_area(startup):
     resume = startup.resume_from()
     if resume == "Spec and probes":
         startup.enter("Spec and probes")
-        _, (unmet, points) = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
+        _, (unmet, points) = steps.parallel(lambda: run("build", wt, "make build" if baseline else WORK_BUILD, "Start"), write_area)
         if unmet:
             return result("stuck", unmet)
         startup.open_points.extend(points)

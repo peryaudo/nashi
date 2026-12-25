@@ -4,7 +4,7 @@ import re
 
 from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
                          QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, FINDINGS_REFUSED, Finished, ItemStart, ProbeExchange, WithheldFinding,
-                         area_error,
+                         WORK_BUILD, area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text, work_error)
@@ -622,7 +622,10 @@ class Item(ItemStart):
             self.resume = self.resume_from()
             if self.resume != "Work":
                 return
-            if not self.run(self.wt, "make build"):
+            # The kind of the first Work step: an app or fuzz item runs its command first, which
+            # builds as every run that judges does.
+            build = "make build" if self.kind in ("fuzz", "app") else WORK_BUILD
+            if not self.run(self.wt, build):
                 self.defect("the first build gave no answer")
 
         initial, refused = self.args.get("initial"), self.args.get("refused")
