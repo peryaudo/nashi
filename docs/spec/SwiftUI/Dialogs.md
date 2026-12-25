@@ -93,6 +93,8 @@ Tree and presentation:
   `queued_child_alert_parent_alert`, `alert_and_dialog_one_view`).
 - An alert taller than the screen stops 10 short of each end of the safe area and shows what starts inside it; a dialog the same (`frames_alert_sixteen_buttons`, `frames_dialog_sixteen_buttons`).
 - An alert asked for on the presenter of an open sheet closes the sheet, writing its binding once, and then shows (`alert_with_sheet`).
+- An alert on the content of a full-screen cover is presented over the cover, which stays. Closing it by code writes `false` twice to its binding and leaves the cover open
+  (`alert_over_cover`).
 
 Buttons and order:
 
@@ -149,4 +151,3 @@ Text fields:
 - The default button chosen by `keyboardShortcut(.defaultAction)` (Q12): not declared.
 - Scrolling a tall dialog by touch, and whether an alert's title and message scroll with its buttons; in the target they do.
 - A waiting alert when a tap closes the dialog; the target shows it, with no write.
-- An alert asked for over a full-screen cover; the target closes it as it closes a sheet.
