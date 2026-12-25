@@ -349,7 +349,8 @@ internal struct HostedElement {
         if element.kind == .field { view.accessibilityTraits = element.traits }
     }
 
-    func publish(to host: UIView) {
+    // `placing` takes a frame of the layout to where the window shows it.
+    func publish(to host: UIView, placing: (CGRect) -> CGRect) {
         guard active, modified else {
             nashiSetHostedElements(host, nil)
             return
@@ -361,11 +362,11 @@ internal struct HostedElement {
             nashiSetHostedElements(host, nil)
             return
         }
-        for row in rows { nashiSetHostedElements(row.view, listing(row.elements)) }
-        nashiSetHostedElements(host, ([elements] + screens).flatMap(listing))
+        for row in rows { nashiSetHostedElements(row.view, listing(row.elements, placing: placing)) }
+        nashiSetHostedElements(host, ([elements] + screens).flatMap { listing($0, placing: placing) })
     }
 
-    private func listing(_ elements: [HostedElement]) -> [(String?, String?, UInt64, CGRect)] {
+    private func listing(_ elements: [HostedElement], placing: (CGRect) -> CGRect) -> [(String?, String?, UInt64, CGRect)] {
         var listed: [(String?, String?, UInt64, CGRect)] = []
         for element in elements { write(element) }
         // Modal elements are listed without their siblings.
@@ -375,11 +376,11 @@ internal struct HostedElement {
         for element in shown {
             if let view = element.view {
                 listed.append((view.accessibilityLabel, view.accessibilityValue, view.accessibilityTraits.rawValue,
-                               element.frame))
+                               placing(element.frame)))
             } else {
                 // A toggle button without a value reads off.
                 let value = element.value ?? (element.traits.contains(.toggleButton) ? "0" : nil)
-                listed.append((element.label, value, element.traits.rawValue, element.frame))
+                listed.append((element.label, value, element.traits.rawValue, placing(element.frame)))
             }
         }
         return listed

@@ -15,13 +15,13 @@ import XCTest
 
 /// The hang limit of a compiled test program. It only ends a program that hangs: 20 seconds ended
 /// one that was still running on a fully loaded machine.
-private let hungProgramSeconds = 300
+let hungProgramSeconds = 300
 
 /// A test program's connection to the request server of its own application, which opens
 /// `requests.sock` on the main thread and may do so after the asking thread runs. As
 /// `session_request` in `nashi` does, only absence and refusal are tried again. The bound leaves
 /// the program time to say what it waited for before its hang limit ends it.
-private let sessionConnection = """
+let sessionConnection = """
     func connectSession(_ descriptor: Int32, seconds: Int = \(hungProgramSeconds / 2),
                         retried: (Int32) -> Void = { _ in }) -> Int32 {
         let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)

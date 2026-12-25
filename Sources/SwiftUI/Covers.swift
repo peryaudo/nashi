@@ -227,7 +227,7 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
         let floating = result.scale < 1
         scale = floating ? result.scale : nil
         // A large sheet with its bottom safe area is left to UIKit's insets.
-        engine.detachedSheetInsets = floating || result.bottom == 0
+        engine.detachedSheetInsets = floating || result.bottom != host.window?.safeAreaInsets.bottom
             ? UIEdgeInsets(top: 0, left: 0, bottom: result.bottom, right: 0) : nil
         guard resized || before != engine.detachedSheetInsets else { return }
         // The render in progress goes around again in the new place, which the card has
@@ -303,17 +303,17 @@ internal nonisolated struct PresentationPreferenceView<Content: View, Key: Prefe
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        var layout = PreferenceView<Content, Key>(content: content, value: value)
-            .layout(engine: engine, node: node, environment: environment, revision: revision)
-        layout.keepWhole()
-        return layout
+        PreferenceView<Content, Key>(content: content, value: value)
+            .layout(engine: engine, node: node, environment: environment, revision: revision).keptWhole
     }
 }
 
 extension ViewLayout {
     // A stack places a single view's members without collecting the preferences around them.
-    mutating func keepWhole() {
-        if count <= 1 { members = nil }
+    var keptWhole: ViewLayout {
+        var layout = self
+        if count <= 1 { layout.members = nil }
+        return layout
     }
 }
 

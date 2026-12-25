@@ -21,12 +21,15 @@ Pages under https://developer.apple.com/documentation/swiftui.
 
 ## Probes left failing
 
-- `custom_call_count`: the oracle records 9, 0, 2 and 3 calls of `height(in:)` in the presentation, state change, selection change and dismissal with one custom detent, and 10, 0, 4 and 6 with two.
-  The target calls it when it places the sheet and when the sheet is dismissed. The counts follow no rule from these recordings.
+- `custom_call_count`: only the counts of calls of `height(in:)` differ (ADR-0313). Over its eight steps the oracle records 9, 0, 2, 3, 10, 0, 4 and 6 and the target gives 6, 2, 3, 1, 9, 3, 9
+  and 2; both record 0 before the first step. The first four steps have one custom detent beside `large`, the others two custom ones. The target calls it when it places the sheet and when the sheet
+  is dismissed, and the oracle's counts follow no rule from these recordings. A probe that repeats one state change and one selection change several times, counting after each the calls beside the
+  runs of the presenter's and the content's `body`, could settle it. `test_custom_call_count_probe_matches_all_but_its_counts` holds its other records.
 
 ## Not observed
 
-- A detent height between 60 and 100, between 100 and 150 or between 750 and 770 points traps. Recordings at 70, 80, 90, 110, 120, 130, 140, 755, 760 and 765 points would settle them.
+- Where a sheet's card grows by the bottom safe area between 100 and 110 points, and where it starts to fill the width between 765 and 770, are the target's choice (above 100; from 8 points under
+  `maxDetentValue`). Recordings at 101 and 105 and at 766 to 769 points would settle them.
 - A negative, infinite or NaN height or fraction: negative is taken as zero, an infinite one as the large sheet, NaN traps.
 - Detents in a compact height, other than `large`, trap. `medium` on a screen of another height traps.
 - What a custom detent reads of the system's environment values other than the color scheme (size class, type size): the target gives the defaults.

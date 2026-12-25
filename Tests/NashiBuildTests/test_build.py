@@ -2413,6 +2413,26 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 changed["records"][index] = dict(record, value="changed")
                 self.assertNotEqual(comparator["compare_documents"](golden, changed), [], (name, record["key"]))
 
+    def test_custom_call_count_probe_matches_all_but_its_counts(self):
+        # docs/known-gaps/SwiftUI/Covers.md, "Probes left failing": the probe may fail by the counts of
+        # calls of `height(in:)` alone, and a failing probe guards nothing.
+        area, name = "SwiftUI/Covers", "custom_call_count"
+        counts = {"initialCalls"} | {f"step{step}Calls" for step in range(8)}
+        comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))
+        golden = comparator["loads"]((REPOSITORY / "conformance/goldens" / area / f"{name}.json").read_text())
+        actual = comparator["loads"](self.run_target_probes(area, [name])[name])
+        for document in (golden, actual):
+            kept = [record for record in document["records"] if record["key"] not in counts]
+            self.assertEqual(len(document["records"]) - len(kept), len(counts))
+            self.assertTrue(kept)
+            document["records"] = kept
+        self.assertEqual(comparator["compare_documents"](golden, actual), [])
+        # The comparison is not blind: each record that is no count, once changed, is reported.
+        for index, record in enumerate(actual["records"]):
+            changed = dict(actual, records=list(actual["records"]))
+            changed["records"][index] = dict(record, value="changed")
+            self.assertNotEqual(comparator["compare_documents"](golden, changed), [], record["key"])
+
     def run_target_probes(self, area, names):
         """Builds the public probes `names` of `area` with ProbeKit and the probe host for the
         target in a directory of its own, runs them there, and returns their result documents.

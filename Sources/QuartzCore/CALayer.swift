@@ -1004,7 +1004,7 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         let screenCut = ctx.nashiPicturesScreen ? nashiScreenCornerCut?(bounds) : nil
         let cuts = [nashiCornerCut?(bounds), screenCut].compactMap { $0 }
-        if nashiSheetLook.castsShadow { renderMaterialShadow(in: ctx) }
+        renderSheetShadow(in: ctx)
         if !cuts.isEmpty { ctx.clip(to: bounds) }
         renderComposed(in: ctx, cutBy: cuts[...])
         renderSheetGrabber(in: ctx)

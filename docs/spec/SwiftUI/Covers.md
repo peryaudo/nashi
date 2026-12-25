@@ -201,18 +201,21 @@ Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public 
 
 ### Detents
 
-- T1. How a sheet rests depends on the detent's height `h` above the bottom safe area of 34. A floating one is laid out 402 points wide and scaled, to 386 with 8 points from the sides and
-  bottom, or to 346 with 28:
+- T1. How a sheet rests depends on the detent's height `h` above the bottom safe area of 34 and on `maxDetentValue`, `m` (778). A floating one is laid out 402 points wide and scaled, to
+  `402 - 2d`, `d` points from the sides and the bottom. With `n` = `(h - 76) / 24`, held between 0 and 1: `d` is `28 - 20n` and the content's bottom inset is `34n`, taken down to whole pixels on
+  the screen. The content has no other inset, and the card is `h` + 34 high above 100 points and `h` high up to 100.
 
-  | `h` | Recorded at | Scale and distance | Height before scaling | Content's bottom inset | Probes |
-  |---|---|---|---|---|---|
-  | up to 60 | 0 to 60 | 346, 28 | `h` | 0 | `detent_height_zero`, `detent_height_small` |
-  | 100 | 100 | 386, 8 | `h` | 34 | `detent_height_small` |
-  | 150 to 750 | 150 to 750 | 386, 8 | `h` + 34 | 34 | `detent_height_small`, `detent_height_tall`, `detent_medium` |
-  | 770 and more | 770, 778 | 402, 0 | `h` + 34 | 34 | `detent_height_tall`, `detent_large_only` |
+  | `h` | `d` | Content's bottom inset on the screen | Recorded at | Probes |
+  |---|---|---|---|---|
+  | up to 76 | 28 | 0 | 0 to 70 | `detent_height_zero`, `detent_height_small` |
+  | 80, 90 | 24.667, 16.333 | 5.667, 19.667 | | `detent_height_zero` |
+  | from 100 to under `m - 8` | 8 | 34 | 100 to 765 | `detent_height_small`, `detent_height_tall`, `detent_medium` |
+  | from `m - 8` | 0 (full width, not scaled) | 34 | 770, 778 | `detent_height_tall`, `detent_large_only` |
 
-  The content has no other inset. With several detents the lowest decides the content's bottom inset at every height: with one of 30 points in the set, the taller detent and the large one
-  give none either (`selection_starts_in_set`, `custom_call_count`). Where each row gives way to the next between the recorded heights is not known.
+  The two ends of the middle zone (76 and 100) come from the line through 80 and 90, which agrees with 70 and 100. That the card is taller by the safe area from just above 100 is taken from 100
+  and 110, and that a sheet fills the width from `m - 8` from 765 and 770. With several detents the lowest decides the content's bottom inset at every height: with one of 30 points in the set,
+  the taller detent and the large one give none either (`selection_starts_in_set`, `custom_call_count`). Frames that a geometry reader or accessibility reports inside a floating sheet are those on
+  the screen, after the scale.
 - T2. `maxDetentValue` is 778, `fraction(f)` is `f` times it and `height(h)` leaves the bottom safe area out (`custom_half_of_maximum`). `medium` is 1307/3 points high (`detent_medium`).
 - T3. `height(0)` rests at 10 points, though 1 rests at 1; `fraction(0)` and a custom `nil` at 0, also beside another detent, where they are the lowest; `height(2000)`, `fraction(1)` and `fraction(2)` are the large
   sheet.

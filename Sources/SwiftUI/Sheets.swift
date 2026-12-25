@@ -87,8 +87,6 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                 mount.close(engine: engine, node: node, binding: binding, onDismiss: onDismiss)
             }
         }
-        var result = engine.build(presenter, node: presenterNode, environment: environment, revision: revision)
-        result.keepWhole()
-        return result
+        return engine.build(presenter, node: presenterNode, environment: environment, revision: revision).keptWhole
     }
 }

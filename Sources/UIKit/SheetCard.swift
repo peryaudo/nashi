@@ -5,7 +5,6 @@
 import CoreGraphics
 import Foundation
 import QuartzCore
-internal import NashiRuntime
 
 @_silgen_name("_NashiSheetCard")
 @usableFromInline
@@ -16,15 +15,31 @@ internal func nashiSheetCard(_ controller: UIViewController) -> UIView? {
     return view
 }
 
-// Where a sheet of a height rests (SwiftUI/Covers memo, T1): its distance from the sides and the
-// bottom, and whether it is taller than the detent by the bottom safe area. The recordings give
-// these at the heights named; between them nothing is known.
-private func rest(_ height: CGFloat, maximum: CGFloat) -> (inset: CGFloat, addsSafeArea: Bool) {
-    if height >= maximum || height >= 770 { return (0, true) }
-    if height <= 60 { return (28, false) }
-    if height == 100 { return (8, false) }
-    if height >= 150 && height <= 750 { return (8, true) }
-    nashiUnimplemented("PresentationDetent.height(_:) between the recorded heights")
+// How a sheet whose detent is `height` above the bottom safe area rests (SwiftUI/Covers memo, T1):
+// its distance from the sides and the bottom, the share of the bottom safe area its content gets,
+// and whether the card is taller than the detent by that area. A low sheet floats far in and leaves
+// the area out; from 76 to 100 points both go over, evenly, to those of a tall one; one within
+// the floating distance of the large sheet fills the width.
+private func rest(_ height: CGFloat, maximum: CGFloat) -> (inset: CGFloat, share: CGFloat, addsSafeArea: Bool) {
+    if height >= maximum - 8 { return (0, 1, true) }
+    let near = min(max((height - 76) / 24, 0), 1)
+    return (28 - 20 * near, near, height > 100)
+}
+
+extension WindowPresentationView {
+    // A floating sheet shows its bottom corners in every drawing, and both ends are one cut,
+    // which costs one pass over the card.
+    func cutFloatingSheetCorners(bottomRadius: CGFloat) {
+        let top = Self.smoothCut(radius: 38, atBottom: false)
+        let bottom = Self.smoothCut(radius: bottomRadius, atBottom: true)
+        layer.nashiScreenCornerCut = nil
+        layer.nashiCornerCut = { bounds in
+            let above = top(bounds), below = bottom(bounds)
+            // On a short card the two ends of a side meet and are one box.
+            let corners = zip(above.corners, below.corners).flatMap { $0.intersects($1) ? [$0.union($1)] : [$0, $1] }
+            return (above.outline.intersection(below.outline), corners)
+        }
+    }
 }
 
 // Places the card of a sheet that rests at `height` above the bottom safe area, floating or
@@ -41,16 +56,17 @@ internal func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat,
     let screen = window.bounds
     let safe = window.safeAreaInsets
     let maximum = screen.height - safe.top - safe.bottom
-    let (inset, addsSafeArea) = rest(height, maximum: maximum)
+    let (inset, _, addsSafeArea) = rest(height, maximum: maximum)
     let floating = inset > 0
-    // A sheet that can rest far in leaves the bottom safe area out of its content.
-    let bottom = rest(lowest, maximum: maximum).inset == 28 ? 0 : safe.bottom
+    // Whole pixels of the screen, downward.
+    let pixels = window.screen.scale
+    let bottom = (safe.bottom * rest(lowest, maximum: maximum).share * pixels + 0.001).rounded(.down) / pixels
     var scale: CGFloat = 1
     if floating {
         scale = (screen.width - 2 * inset) / screen.width
         card.bounds = CGRect(x: 0, y: 0, width: screen.width, height: height + (addsSafeArea ? safe.bottom : 0))
         card.center = CGPoint(x: screen.midX, y: screen.maxY - inset - card.bounds.height * scale / 2)
-        card.cutSheetCorners(floatingBottomRadius: (62 - inset) / scale)
+        card.cutFloatingSheetCorners(bottomRadius: (62 - inset) / scale)
     } else {
         var frame = InterfaceGeometry.sheetFrame(in: window)
         if height < maximum {
