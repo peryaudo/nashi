@@ -3337,6 +3337,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    // A sheet is at the elevated level in landscape too (docs/spec/UIKit/ElevatedLevel.md, U8).
     func testListBackgroundReachesEveryEdgeOfTheScreenInLandscape() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -3404,7 +3405,6 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 func pixel(_ x: Int, _ y: Int) -> [Int] {
                     (0..<3).map { Int(bytes[y * context.bytesPerRow + x * 4 + $0]) }
                 }
-                // A sheet is at the elevated level in landscape too (docs/spec/UIKit/ElevatedLevel.md, U8).
                 let elevated = dark && screen == "sheet"
                 let ground = elevated ? [28, 28, 30] : dark ? [0, 0, 0] : [242, 242, 247]
                 let row = elevated ? [44, 44, 46] : dark ? [28, 28, 30] : [255, 255, 255]
