@@ -39323,6 +39323,706 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/navigationbartitledisplaymode(_:)",
       "area": "SwiftUI/View"
+    },
+    {
+      "name": "HorizontalEdge",
+      "kind": "enum",
+      "declaration": "@frozen enum HorizontalEdge",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "HorizontalEdge.leading",
+      "kind": "case",
+      "declaration": "case leading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/leading",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.trailing",
+      "kind": "case",
+      "declaration": "case trailing",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/trailing",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.RawValue",
+      "kind": "typealias",
+      "declaration": "typealias RawValue = Int8",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
+    },
+    {
+      "name": "HorizontalEdge.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int8 { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
+    },
+    {
+      "name": "HorizontalEdge.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int8)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
+    },
+    {
+      "name": "HorizontalEdge.AllCases",
+      "kind": "typealias",
+      "declaration": "typealias AllCases = [HorizontalEdge]",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "CaseIterable"
+    },
+    {
+      "name": "HorizontalEdge.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [HorizontalEdge] { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "CaseIterable"
+    },
+    {
+      "name": "HorizontalEdge:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : CaseIterable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:Decodable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:Encodable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set",
+      "kind": "struct",
+      "declaration": "@frozen struct Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "HorizontalEdge.Set.leading",
+      "kind": "property",
+      "declaration": "static let leading: HorizontalEdge.Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/leading",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set.trailing",
+      "kind": "property",
+      "declaration": "static let trailing: HorizontalEdge.Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/trailing",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set.all",
+      "kind": "property",
+      "declaration": "static let all: HorizontalEdge.Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/all",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ edge: HorizontalEdge)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set/init(_:)",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set.RawValue",
+      "kind": "typealias",
+      "declaration": "typealias RawValue = Int8",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
+    },
+    {
+      "name": "HorizontalEdge.Set.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int8 { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
+    },
+    {
+      "name": "HorizontalEdge.Set.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int8)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null,
+      "requirementOf": "OptionSet",
+      "note": "The page of HorizontalEdge names the conformance and not the raw type; Int8 follows VerticalEdge and is for a compile probe to confirm."
+    },
+    {
+      "name": "HorizontalEdge.Set:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "HorizontalEdge.Set:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension HorizontalEdge.Set : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/horizontaledge/set",
+      "area": "SwiftUI/SafeAreaInsets",
+      "compileProbe": null
+    },
+    {
+      "name": "View.safeAreaInset(edge:alignment:spacing:content:)",
+      "kind": "method",
+      "declaration": "nonisolated func safeAreaInset<V>(edge: VerticalEdge, alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> V) -> some View where V : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/safeareainset(edge:alignment:spacing:content:)-4s51l",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.safeAreaInset(edge:alignment:spacing:content:)",
+      "kind": "method",
+      "declaration": "nonisolated func safeAreaInset<V>(edge: HorizontalEdge, alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> V) -> some View where V : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/safeareainset(edge:alignment:spacing:content:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.safeAreaPadding(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func safeAreaPadding(_ insets: EdgeInsets) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/safeareapadding(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.safeAreaPadding(_:_:)",
+      "kind": "method",
+      "declaration": "nonisolated func safeAreaPadding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/safeareapadding(_:_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.safeAreaPadding(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func safeAreaPadding(_ length: CGFloat) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/safeareapadding(_:)-6nbmg",
+      "area": "SwiftUI/View",
+      "compileProbe": null
     }
   ]
 }
