@@ -42,7 +42,8 @@ frames match except where a row says otherwise.
 
 The content length of a grid of several sections changes when a later section is first built, by amounts that differ
 between columns and rows, and that of rows of growing lengths follows the estimate of a SwiftUI grid; no rule found gives
-either. `scroll_to_cell_and_header` follows from it.
+either. `scroll_to_cell_and_header` follows from it. What a change of breadth does to the content length of an
+unscrolled grid of sections is asked by `sectioned_content_size_after_*`, which have no golden yet.
 
 The column a `LazyHGrid` mounts last after a long jump: of the columns cut by the far edge, the recorded ones mount one
 with 20 or 30 points showing and leave out one with 10 (150 long, jump of 500). Jumps that cut the far column by 5 to 30

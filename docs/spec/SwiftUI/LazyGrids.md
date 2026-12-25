@@ -132,6 +132,10 @@ length; and the offsets `scrollTo` reaches to cells not yet built. Nashi takes a
 later section than the first layout's is built, takes each section not evaluated as the mean of those that are, and
 has `scrollTo` evaluate every section to find its view. See [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
 
+Asked and not yet answered: the content size and offset of an unscrolled grid of sections before and after a change of
+breadth that changes its column or row count (`sectioned_content_size_after_columns_width_change`,
+`sectioned_content_size_after_rows_height_change`).
+
 ## Not probed
 
 Nashi's choice, which no golden holds:
