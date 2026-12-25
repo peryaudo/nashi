@@ -318,6 +318,12 @@ def make_units(request, out, units, empty):
     remove(hidden)
     if every or read_record(made.records, units[0].name) is None or not os.path.isdir(out):
         empty()
+    # What no unit declares is left of another declaration; a build of everything does not have it.
+    for directory in (include, os.path.join(out, "lib")):
+        for path in listing(directory, top):
+            path = os.path.normpath(os.path.join(top, path))
+            if not is_below(path, owned):
+                remove(path)
 
     def build_one(index, unit, trace):
         for path in request["forget"]:
@@ -332,11 +338,9 @@ def make_units(request, out, units, empty):
                 os.rename(path, os.path.join(hidden, str(number)))
                 moved.append((os.path.join(hidden, str(number)), path))
             mine = [os.path.join(out, path) for path in unit.outputs]
-            for path in (earlier or {}).get("outputs", {}):
-                path = os.path.normpath(os.path.join(top, path))
-                if is_below(path, mine):
-                    remove(path)
-            for path in mine:
+            others = [os.path.join(out, path) for other in units if other is not unit for path in other.outputs]
+            old = [os.path.normpath(os.path.join(top, path)) for path in (earlier or {}).get("outputs", {})]
+            for path in mine + [path for path in old if not is_below(path, others)]:
                 remove(path)
             unit.build(trace)
         finally:

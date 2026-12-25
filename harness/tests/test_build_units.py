@@ -168,6 +168,9 @@ EXTRA = '// SPDX-License-Identifier: Apache-2.0\nfunc extra() -> String { "" }\n
 MAIN = '// SPDX-License-Identifier: Apache-2.0\nimport SwiftUI\nprint(swiftUI())\n'
 
 
+FRAMEWORK_UNITS = ("frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base")
+
+
 def nashi_swiftc():
     """The swiftc the build of the frameworks of this worktree uses."""
     path = str(ROOT / "Sources/ObjCRuntime/build-frameworks")
@@ -360,6 +363,40 @@ class ReuseTests(unittest.TestCase):
         self.assertTrue((include / "Base.swiftmodule").is_file())
         self.assertEqual(self.program(), "1230 5 6\n")
 
+    def test_a_file_a_unit_no_longer_declares_is_removed(self):
+        script = self.tree / "Sources/ObjCRuntime/build-frameworks"
+        out = self.tree / ".build/nashi-target/frameworks"
+        made = '        os.makedirs(os.path.join(include, "CObject"))\n'
+        declared = 'os.path.join("obj", "linked.o")]),'
+        # A stopped build forgets the record: only what include/ and lib/ hold can still be told.
+        for between, gone in (("nothing", ("include/old.h", "lib/old", "obj/old")),
+                              ("a compile error", ("include/old.h", "lib/old", "obj/old")),
+                              ("a stopped build", ("include/old.h", "lib/old"))):
+            with self.subTest(between=between):
+                self.setUp()
+                original = script.read_text()
+                self.change(script, made, made + '        for path in ("include/old.h", "lib/old", "obj/old"):\n'
+                                                 '            open(os.path.join(out, path), "w").close()\n')
+                self.change(script, declared, 'os.path.join("obj", "linked.o"), "include/old.h", "lib/old", "obj/old"]),')
+                self.build()
+                for path in ("include/old.h", "lib/old", "obj/old"):
+                    self.assertTrue((out / path).is_file(), path)
+                # The tree goes back to the declaration without them.
+                script.write_text(original)
+                if between == "a compile error":
+                    source = self.tree / "Sources/ObjCRuntime/object/linked.c"
+                    text = source.read_text()
+                    source.write_text(text + "broken\n")
+                    self.build(status=3)
+                    source.write_text(text)
+                elif between == "a stopped build":
+                    (self.records() / "building.json").write_text(json.dumps({"unit": "frameworks.object"}))
+                self.build()
+                for path in gone:
+                    self.assertFalse((out / path).exists(), path)
+                self.assertTrue((out / "include/CBase/base.h").is_file())
+                self.assertEqual(self.program(), "1230 5 6\n")
+
     def test_a_file_that_no_unit_made_fails_the_build(self):
         self.change("Sources/ObjCRuntime/build-frameworks", '        os.makedirs(os.path.join(include, "CBase"))\n',
                     '        os.makedirs(os.path.join(include, "CBase"))\n        open(os.path.join(include, "stray.h"), "w").close()\n')
@@ -436,16 +473,18 @@ class ReuseTests(unittest.TestCase):
         units = self.check(None, "1430 5 6\n")
         self.assertIn("UIKit", units)
 
+    def assert_every_framework_unit(self, units):
+        self.assertEqual([unit for unit in units if unit.startswith("frameworks.")], list(FRAMEWORK_UNITS))
+
     def test_a_flag(self):
         self.change("Sources/ObjCRuntime/build-frameworks", '"-wmo",', '"-wmo", "-D", "OTHER",')
-        self.assertIn("frameworks.base", self.check(None, "1230 5 6\n"))
+        self.assert_every_framework_unit(self.check(None, "1230 5 6\n"))
         self.change("tools/build", '"-parse-as-library", "-O", "-whole-module-optimization"', '"-parse-as-library", "-Onone", "-whole-module-optimization"')
         self.assertGreater(len(self.check(None, "1230 5 6\n")), 5)
 
     def test_the_shaper_the_frameworks_run_is_a_tool_of_theirs(self):
         self.change("tools/build-harfbuzz", '"swiftc_flags": []', '"swiftc_flags": ["-D", "SHAPED"]')
-        units = self.check(None, "1530 5 6\n")
-        self.assertIn("frameworks.base", units)
+        self.assert_every_framework_unit(self.check(None, "1530 5 6\n"))
 
     def test_a_new_and_a_deleted_file(self):
         (self.tree / "Sources/SwiftUI/More.swift").write_text("// SPDX-License-Identifier: Apache-2.0\nfunc more() {}\n")
@@ -458,14 +497,14 @@ class ReuseTests(unittest.TestCase):
 
     def test_a_file_that_no_rule_knows_makes_everything(self):
         (self.tree / "ThirdParty/some-font/font.ttf").write_text("another font\n")
-        self.assertIn("frameworks.base", self.check(None, "1230 5 6\n"))
+        self.assert_every_framework_unit(self.check(None, "1230 5 6\n"))
         self.assertGreater(len(self.build("force")[0]), 5)
         (self.tree / "ThirdParty/some-font/font.ttf").write_text("a third font\n")
         self.assertEqual(self.build()[0][-1], "nashi")
         self.assertEqual(self.build()[0], [])
 
     def later(self, unit):
-        names = ["frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base", "Symbols", "CoreImage", "QuartzCore", "UIKit"]
+        names = [*FRAMEWORK_UNITS, "Symbols", "CoreImage", "QuartzCore", "UIKit"]
         inventory = runpy.run_path(str(ROOT / "harness/target_modules.py"))
         names += [name for name in inventory["TARGET_SWIFT_MODULES"] if name not in names] + list(inventory["TARGET_EXECUTABLES"])
         return names[names.index(unit):]

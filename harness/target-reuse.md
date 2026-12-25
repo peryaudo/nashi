@@ -27,8 +27,9 @@ and the trace shows it: a change of the font backend keeps them.
 units made, kept and differing. Run with `--out` alone, the script makes everything.
 
 `include/` and `lib/` are shared. A unit names what it makes there (`outputs`) and its record lists
-those files; made again, it removes them and no other. A file there that no unit made fails the
-build. While a unit is made, what later units made earlier lies aside (`.hidden/`), so that it is
+those files; made again, it removes them and no other, also one it no longer declares. Before the
+first unit, a file there that no unit declares is removed, since a failed or stopped build leaves
+no list of it. A file a unit made there without declaring it fails the build. While a unit is made, what later units made earlier lies aside (`.hidden/`), so that it is
 offered what a build of everything offers (`canImport` of a later module is false). Its digests
 leave out its own outputs and those of later units.
 
