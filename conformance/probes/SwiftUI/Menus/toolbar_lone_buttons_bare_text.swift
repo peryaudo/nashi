@@ -148,12 +148,13 @@ private func recordRow(_ r: Recorder, _ key: String, _ window: UIWindow) {
 
 // A screen with one item at each end of the bar and nothing else in it.
 @MainActor
-private func observeBar<Leading: View, Trailing: View>(_ r: Recorder, _ key: String, _ journal: Journal,
-                                                        @ViewBuilder leading: () -> Leading,
-                                                        @ViewBuilder trailing: () -> Trailing) {
-    journal.frames = [:]
-    let first = leading()
-    let last = trailing()
+private func observeBar<Leading: View, Trailing: View>(_ r: Recorder, _ key: String,
+                                                        @ViewBuilder leading: (Journal) -> Leading,
+                                                        @ViewBuilder trailing: (Journal) -> Trailing) {
+    // A journal for each mount: the labels of a window taken down are evaluated once more.
+    let journal = Journal()
+    let first = leading(journal)
+    let last = trailing(journal)
     present(NavigationStack {
         Color(.sRGB, red: 1, green: 0, blue: 0).ignoresSafeArea()
             .navigationTitle("").navigationBarTitleDisplayMode(.inline).toolbar {
@@ -169,12 +170,11 @@ private func observeBar<Leading: View, Trailing: View>(_ r: Recorder, _ key: Str
 @MainActor
 func probe_SwiftUI_Menus_toolbar_lone_buttons_bare_text(_ r: Recorder) {
     withFace(r) {
-        let journal = Journal()
         for count in [1, 2, 3, 5] {
             let title = String(repeating: "■", count: count)
-            observeBar(r, "width\(count * 20)", journal) {
+            observeBar(r, "width\(count * 20)") { _ in
                 Button {} label: { Text(title).font(face) }
-            } trailing: {
+            } trailing: { _ in
                 Button {} label: { Text(title).font(face) }
             }
         }
