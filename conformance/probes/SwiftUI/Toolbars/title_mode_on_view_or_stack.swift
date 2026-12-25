@@ -181,7 +181,8 @@ private func labels(_ view: UIView) -> [UILabel] {
 private func recordTitles(_ r: Recorder, _ phase: String, _ window: UIWindow) {
     let found = labels(window).map { label -> (String, CGRect) in
         (label.text ?? "", label.convert(label.bounds, to: window))
-    }.filter { !$0.0.isEmpty }.sorted { ($0.1.minY, $0.0) < ($1.1.minY, $1.0) }
+    // The upper half only: the titles of a tab bar are no titles of the screen, and their widths are the system font's.
+    }.filter { !$0.0.isEmpty && $0.1.midY < window.bounds.midY }.sorted { ($0.1.minY, $0.0) < ($1.1.minY, $1.0) }
     r.record(phase + "Titles", found.map { $0.0 })
     let rows = found.map { [Double($0.1.midY), Double($0.1.height)] }
     r.record(phase + "TitleRows", rows, as: rows.isEmpty ? .value : .geometry)
