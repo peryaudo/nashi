@@ -2122,3 +2122,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): the record of the passed check says when its landing went on to wait for the root, and only then does a later landing of that tip run no check. The test that landed again after such a wait and expected a whole check now asserts that check for a landing that ended otherwise.
 - Rationale: the goal asks for the check to be kept through a wait; a tip left by another ending may be days behind main, where nothing asked for it.
 - Rejected: keeping the check for every later landing of the recorded tip; waiting in one command for an hour, which would leave the flow and `tools/dispatch status` with nothing to say.
+
+## ADR-0353 — A unit of the Nashi target is kept by the digest of what it reads
+
+- Purpose: a change of one module made every module of the target again, the larger part of all build time (item `harness/target-module-reuse`).
+- Decision: each step of `tools/build`'s target part keeps a record of the content it read, its command, its tools and the interfaces of the earlier units, and is skipped while these and its outputs hold (`harness/target-reuse.md`). The Swift modules it reads are those the compiler's loaded-module trace names.
+- Decision: the checks of a landing and the nightly make every unit and only report an interface that differs from its record, so that no check rests on a kept unit and a defect of the rule blocks no unrelated item.
+- Rejected: comparing times of files (a body change of an early module still makes all); a build system over the target's modules (SwiftPM cannot build them); a cache shared between worktrees (the item excludes it); dividing the frameworks into several units (another item).
+- Consequence: swiftdoc and swiftsourceinfo files are no part of an interface.
+- Reversal: delete `harness/build_units.py` and call each step unconditionally.
