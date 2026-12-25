@@ -925,10 +925,10 @@ def build_interface_library(clang, triple, include, lib, directory, module, libr
          "-o", os.path.join(lib, "lib%s.so" % library)], timeout)
 
 
-def build_markdown_library(clang, triple, include, lib, objects, timeout):
+def build_markdown_library(clang, triple, include, lib, objects, third_party, timeout):
     """swift-cmark (ThirdParty/swift-cmark) with Nashi's C interface to it, which SwiftUI imports as
     CNashiMarkdown to style the Markdown of a text (docs/spec/SwiftUI/TextContents.md)."""
-    engine = os.path.join(ROOT, "ThirdParty", "swift-cmark")
+    engine = os.path.join(third_party, "swift-cmark")
     interface = os.path.join(HERE, "MarkdownBackend")
     shim, header, module_map = (os.path.join(interface, name) for name in ("shim.c", "shim.h", "module.modulemap"))
     directories = [os.path.join(engine, *names) for names in (("src",), ("extensions",))]
@@ -1215,13 +1215,13 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         lambda: build_interface_library(
             clang, triple, include, lib, os.path.join(HERE, "AudioBackend"), "CNashiAudio", "NashiAudio",
             ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout, autolink=True),
-        lambda: build_markdown_library(clang, triple, include, lib, objects, timeout),
+        lambda: build_markdown_library(clang, triple, include, lib, objects, third_party, timeout),
     ]
     units.append(Unit("c-interfaces", build=lambda trace: at_once([Step(call) for call in interfaces], threads), swift=False,
                       command=[curl_flags, crypto_flags],
                       claims=[os.path.join(ROOT, "ThirdParty", "libpsl"), os.path.join(SOURCES, "Foundation", "Curl"),
                               os.path.join(SOURCES, "CryptoKit", "Crypto"), os.path.join(HERE, "AudioBackend"),
-                              os.path.join(ROOT, "ThirdParty", "miniaudio"), os.path.join(ROOT, "ThirdParty", "swift-cmark"),
+                              os.path.join(ROOT, "ThirdParty", "miniaudio"), os.path.join(third_party, "swift-cmark"),
                               os.path.join(HERE, "MarkdownBackend")],
                       outputs=[os.path.join("include", name) for name in ("CNashiPSL", "CNashiCurl", "CNashiCrypto", "CNashiAudio", "CNashiMarkdown")]
                       + [os.path.join("lib", "lib%s.so" % name) for name in ("NashiPSL", "NashiCurl", "NashiCrypto", "NashiAudio", "NashiMarkdown")]))

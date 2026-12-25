@@ -37,7 +37,6 @@ All are public probes under `conformance/probes/SwiftUI/TextContents/`.
 | Probe | Waits for |
 |---|---|
 | `attributed_intent_emphasis`, `attributed_intent_html_and_breaks` | `InlinePresentationIntent` and `inlinePresentationIntent` ([AttributedString](../../spec/Foundation/AttributedString.md)) |
-| `format_date_zone`, `date_style_zone` | `EnvironmentValues.timeZone` |
 | `markdown_in_button_and_label` | `Label`, and the title initializers of `Button` for these arguments |
 
 | `attributed_uikit_attributes`, `attributed_paragraph_style` | UIKit's font, background and paragraph style attributes of a bridged `NSAttributedString` show | `AttributedString(NSAttributedString)` keeps Foundation's attributes only | UIKit's attribute scope (Foundation's and UIKit's areas) |

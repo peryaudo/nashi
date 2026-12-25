@@ -104,6 +104,8 @@ Read 2026-12-24, one page at a time, in their JSON form under `https://developer
 Probe names are under `SwiftUI/TextContents/`.
 
 - U1: the environment's locale replaces the format's own, `fr_FR` under `de_DE` too (`format_number_locale`, `contents_strings_in_title`).
+- U1, time zone: `\.timeZone` moves date styles and a date format into its zone (`date_style_zone`, `format_date_zone`); a written zone replaces the format's own,
+  and where none is written the format keeps its own and a date style takes the process's default. `\.calendar` is not declared.
 - U2, U3, U4: a formatted value is the format's string, its Markdown marks shown, and the attributed output has the size of the plain one (`format_against_verbatim`,
   `format_markdown_characters`, `format_attributed_output`).
 - U5, U13, U31, U32: an interpolated formatted value, date, `Text` or attributed string is `%@`; a translation moves, repeats or omits it, and an interpolated text is

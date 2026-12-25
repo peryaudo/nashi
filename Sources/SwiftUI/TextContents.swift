@@ -17,6 +17,19 @@ private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [
 @_silgen_name("_NashiFontFace")
 private func nashiFontFace(_ font: UIFont) -> AnyObject
 
+private enum TimeZoneKey: EnvironmentKey { static let defaultValue: TimeZone? = nil }
+
+extension EnvironmentValues {
+    /// The zone dates are shown in: the process's default where none is written (TextContents/date_style_zone).
+    public var timeZone: TimeZone {
+        get { self[TimeZoneKey.self] ?? NSTimeZone.default }
+        set { self[TimeZoneKey.self] = newValue }
+    }
+
+    /// The zone a view or the app wrote, which a format's own gives way to.
+    internal var writtenTimeZone: TimeZone? { self[TimeZoneKey.self] }
+}
+
 extension Text {
     public struct DateStyle: Codable, Equatable, Sendable {
         // The stored number is what the style encodes as (date_style_coding).
@@ -224,15 +237,23 @@ extension AttributeDynamicLookup {
     private let format: AnyHashable
     private let input: Any
     private let equalsInput: (Any) -> Bool
-    fileprivate let attributed: (Locale) -> AttributedString
+    fileprivate let attributed: (Locale, TimeZone?) -> AttributedString
 
-    // The environment's locale replaces the format's own (format_number_locale).
+    // The environment's locale replaces the format's own (format_number_locale), and a written time
+    // zone that of a date format (format_date_zone).
     fileprivate init<F: FormatStyle>(_ input: F.FormatInput, format: F, make: @escaping (F) -> AttributedString)
     where F.FormatInput: Equatable {
         self.format = AnyHashable(format)
         self.input = input
         equalsInput = { ($0 as? F.FormatInput) == input }
-        attributed = { make(format.locale($0)) }
+        attributed = { locale, zone in
+            var format = format.locale(locale)
+            if let zone, var dates = format as? Date.FormatStyle {
+                dates.timeZone = zone
+                format = dates as! F
+            }
+            return make(format)
+        }
     }
 
     @usableFromInline static func == (lhs: FormattedValue, rhs: FormattedValue) -> Bool {
@@ -425,9 +446,9 @@ extension Text {
         case .sum(let first, let second):
             parts = first.parts(in: environment) + second.parts(in: environment)
         case .formatted(let value):
-            parts = attributedParts(value.attributed(environment.locale))
+            parts = attributedParts(value.attributed(environment.locale, environment.writtenTimeZone))
         case .date(let date, let style):
-            parts = [TextPart(string: dateString(date, style: style, locale: environment.locale, now: Date()))]
+            parts = [TextPart(string: dateString(date, style: style, locale: environment.locale, zone: environment.timeZone, now: Date()))]
         case .attributed(let string):
             parts = attributedParts(string)
         case nil:
@@ -468,8 +489,7 @@ extension Text {
 
 // MARK: - Dates
 
-private func dateString(_ date: Date, style: Text.DateStyle, locale: Locale, now: Date) -> String {
-    let zone = NSTimeZone.default
+private func dateString(_ date: Date, style: Text.DateStyle, locale: Locale, zone: TimeZone, now: Date) -> String {
     var calendar = locale.calendar
     calendar.timeZone = zone
     calendar.locale = locale

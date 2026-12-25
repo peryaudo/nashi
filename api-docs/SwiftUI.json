@@ -45771,6 +45771,23 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/baselineoffsetattribute",
       "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "EnvironmentValues.timeZone",
+      "kind": "property",
+      "declaration": "var timeZone: TimeZone { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/timezone",
+      "area": "SwiftUI/EnvironmentValues"
     }
   ]
 }
