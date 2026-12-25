@@ -15,6 +15,9 @@ import flow_common
 from flow_common import canonical, compact, digest
 from holdout_names import HoldoutNames
 
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from hang_limit import HANG_LIMIT
+
 FINDING = "Missing case: naïve input\nOnly the oracle can settle it."
 REFUSAL = "The pinned oracle cannot run this API.\nThe memo already records the gap."
 DISPUTE = "The new goldens still omit the callback result."
@@ -274,7 +277,7 @@ class OverfitDriver(unittest.TestCase):
 
     def git(self, *args):
         return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=self.root,
-                              check=True, capture_output=True, text=True, timeout=60).stdout
+                              check=True, capture_output=True, text=True, timeout=HANG_LIMIT).stdout
 
     def commit(self, message):
         self.git("add", "-A")
