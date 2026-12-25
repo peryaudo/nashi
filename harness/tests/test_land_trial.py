@@ -50,6 +50,8 @@ class LandTrialTests(unittest.TestCase):
 
     def setUp(self):
         scratch.LandBuilds.setUp(self)
+        # The flow sets it for the landing whose check runs this test; `land` sets it where a case asks.
+        self.env.pop("NASHI_REBASE_OWNERS", None)
         self.wt = self.root / ".worktrees/Demo_First"
         self.patch("LOOK_S = 20", f"LOOK_S = {LOOK}")
         self.patch("    result = onto\n", '    with open(Path(__file__).parents[1] / ".git/trials", "a") as log:\n'
