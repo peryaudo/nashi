@@ -79,3 +79,6 @@ metrics. The widths of their lines match. In em:
 `named_app_font_metrics` and `named_round_gothic_label_sizes` stay failing for the substitutes' widths (the first also
 for the system font's `fontName`), and `named_round_gothic_label_two_lines` waits for `UILabel.numberOfLines`; the
 values are in [the gaps of NamedSystemFonts](../SwiftUI/NamedSystemFonts.md).
+
+- Review finding open, not verified against the oracle: `Sources/ObjCRuntime/FontBackend/JapaneseAdvances.swift`:47: `NSString.size(withAttributes:)` with the system font for U+3000, U+3005, U+309B, U+309C, U+FF5E and U+FFE5: their advances are taken from their class and are not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/ObjCRuntime/FontBackend/JapaneseAdvances.swift`:20: `NSString.size(withAttributes:)` with kana and kanji in the system font below 10 pt and above 60 pt: the advances are not verified against the oracle.
