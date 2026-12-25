@@ -681,7 +681,7 @@ For each milestone, once all completion conditions are satisfied or the plateau 
 
 **M6 CoreGraphics and ImageIO**
 - Scope: All of CoreGraphics and ImageIO from §8 L3, `UIGraphicsImageRenderer`, `UIBezierPath`, `draw(_:)`, `UIImage`, `UIImageView`.
-- Completion conditions: The top 95% of `api-usage` is implemented. 1,500 or more probes, with a pass rate of 99% or higher. Zero diffs over 100,000 fuzzer cases. The tight box of a set operation on paths with a curve in an operand is tallied separately, at 98% or higher; what lies inside the answer is not (ADR-0335).
+- Completion conditions: The top 95% of `api-usage` is implemented. 1,500 or more probes, with a pass rate of 99% or higher. Zero diffs over 100,000 fuzzer cases that hold both halves of §7.7, geometry and paths as well as drawing commands, and its boundary and invalid inputs (ADR-0348). The tight box of a set operation on paths with a curve in an operand is tallied separately, at 98% or higher; what lies inside the answer is not (ADR-0335).
 
 **M7 Text**
 - Scope: §8 L3', `UIFont`, measurement and drawing of attributed strings, paragraph styles, `UILabel`, the string measurement APIs.
