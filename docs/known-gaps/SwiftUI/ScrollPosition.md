@@ -29,8 +29,8 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ScrollPosition
 The content size of a lazy stack, and every place that depends on it, comes from the stack's estimate
 ([ScrollContainers](../../spec/SwiftUI/ScrollContainers.md)), which these recordings do not follow: the oracle's content
 of 60 rows of 44, 60, 36, 72 and 52 points is 3120 (60 times the mean of the first two) where the target has 3135, and
-of 200 such rows 10400 against 10640. Taking the first two rows' mean for every unbuilt row changed no result of this
-area or of ScrollContainers. Recordings of the content size and offset of lazy stacks with other first two heights,
+of 200 such rows 10400 against 10640. Taking the first two rows' mean for every unbuilt row in the content's length
+made no failing probe of this area or of ScrollContainers pass. Recordings of the content size and offset of lazy stacks with other first two heights,
 read before and after a scroll builds further rows, could settle it. Failing for this:
 
 | Probe | Recorded | Target |
@@ -78,4 +78,6 @@ and `scrollTargetBehavior` stop the process.
 
 The end of an animated scroll is reported by a timer of the animation's length (0.25 s for
 `setContentOffset(_:animated:)`), counted from the layout that moved the content. The content is at its end from the
-start. On a loaded machine the phase probes, which wait 0.35 s, have been seen to miss the `idle` that ends one.
+start. On a loaded machine `phase_of_animated_position_write`, `phase_of_animated_binding_write` and
+`phase_without_animation_and_plain_action`, which wait 0.35 s, have been seen to miss the `idle` that ends one; they
+pass on a quieter one.
