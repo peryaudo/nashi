@@ -98,15 +98,32 @@ Popovers, alerts, interactive dismissal, landscape and iPad, and the high-contra
 
 ## Inputs the rules cover
 
-What the public probes vary, so that the combinations they leave out can be seen.
+What the public probes vary, so that the combinations they leave out can be seen. The probes named in "Asked, not yet recorded" have no golden yet.
 
 | Dimension | Asked by a public probe | Not asked |
 |---|---|---|
-| Style of the screen | light and dark set on the window; the three override probes are dark only | a style written on the presented controller or view, or changed while something is up |
-| Presentation | the seven styles of U1, unanimated, from the window's root; a sheet over a sheet, a cover over a sheet, a sheet over a cover | a cover over a cover, `overFullScreen` over a sheet, a third level, animated presentation, a second presentation of a dismissed controller |
-| What is presented | a plain view controller with a subview, a child added after, SwiftUI content of `.sheet(isPresented:)` and `.fullScreenCover(isPresented:)` | a navigation or tab bar controller, a hosting controller presented by UIKit, a representable inside a SwiftUI sheet, `item:` forms, detents |
-| Where an override is written | window, root controller, presented controller before presentation | a view, a controller already presented, `.elevated` on a full-screen presented controller |
-| Color | `systemBackground`, `systemGroupedBackground`, a marked dynamic color, the sheet's own default | the other colors of the table above through a presented hierarchy, a `draw(_:)` fill, a layer color, a label's text |
+| Style of the screen | light and dark set on the window; a style written on the presented controller, and the window's style changed while a sheet is up | a style written on a view |
+| Presentation | the seven styles of U1, unanimated, from the window's root; context presentations from a sheet; sheets and covers over a sheet and over a cover; a third sheet | animated presentation, popovers |
+| What is presented | a view controller with a subview, a child added after, a navigation and a tab bar controller, a hosting controller presented by UIKit, SwiftUI content of `.sheet(isPresented:)`, `.sheet(item:)`, `.fullScreenCover(isPresented:)`, representables, a medium detent | `fullScreenCover(item:)` |
+| Where an override is written | window, root controller, presented controller before and after presentation, a view in the presented hierarchy, a controller and its view together | an override removed again |
+| Color | the system backgrounds, grouped backgrounds, labels, fills and separators through a presented hierarchy, as a background color, a `draw(_:)` fill, a layer color, a SwiftUI color or style, an image tint, and the sheet's own default | a label's text |
+| Orientation | portrait; a turn to landscape with a sheet up, a presentation in landscape, a turn back | iPad |
+
+## Asked, not yet recorded
+
+| Items below | Probes |
+|---|---|
+| P1, P2 | `sheet_in_other_style`, `style_changed_under_sheet` |
+| P3 | `containers_in_sheet` |
+| P4, P5, P14 | `hosting_controller_presented`, `representable_in_swiftui_presented` |
+| P6, P7 | `system_colors_through_presented`, `drawn_colors_in_sheet`, `swiftui_styles_presented` |
+| P8, P12 | `moved_and_reused_after_sheet` |
+| P9, P10 | `override_on_view_in_presented`, `override_after_presentation` |
+| P11 | `context_presentations_over_sheet`, `cover_over_cover` |
+| P15 | `sheet_in_landscape` |
+| P16, P17 | `third_sheet_and_sheet_over_cover` |
+
+The presenter's view and appearance callbacks of a current-context presentation from the root are asked by `context_presentations_over_sheet`. P13 has no probe.
 
 ## Not probed
 
