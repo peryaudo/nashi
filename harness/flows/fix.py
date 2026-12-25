@@ -1298,6 +1298,10 @@ class Item(ItemStart):
                 code, land = self.land_when_root_clean(command)
             if land.get("clashes"):
                 self.steps.keep_clashes(land["clashes"])
+            if land.get("interface_differences"):
+                # A defect of the reuse of the target's units (harness/target-reuse.md), for the planner to queue.
+                self.planner.update(item=self.item, interfaceDifferences=sorted(
+                    {*self.planner.get("interfaceDifferences", []), *land["interface_differences"]}))
             status = land.get("status", "undefined")
             if status != "check-failed":
                 self.listed_landings = 0

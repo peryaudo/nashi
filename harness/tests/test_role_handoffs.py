@@ -66,6 +66,26 @@ class HandoffSteps(Steps):
         return super().command(directory, command)
 
 
+class DifferingSteps(HandoffSteps):
+    """A merged landing whose build named a unit with another interface than recorded."""
+
+    def __init__(self):
+        super().__init__([work()], [], [], [])
+
+    def command(self, directory, command):
+        if command.startswith("harness/land "):
+            return dict(exit=0, json=json.dumps(dict(status="merged", commit="abc", interface_differences=["UIKit"])), tail="")
+        return super().command(directory, command)
+
+
+class InterfaceDifferences(unittest.TestCase):
+    def test_the_planner_hears_of_a_unit_whose_interface_differed(self):
+        run = DifferingSteps().run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        self.assertEqual(run["result"]["forPlanner"],
+                         dict(item="Foundation/Demo", interfaceDifferences=["UIKit"]))
+
+
 class LandingSteps(HandoffSteps):
     """A landing that fails on `units`, all of them the item's."""
 

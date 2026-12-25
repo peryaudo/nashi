@@ -55,7 +55,9 @@ runs one such build over what `tools/conform` built.
 
 A unit made from the inputs and read modules of its record whose interface differs is a defect of
 this rule. `tools/build` names it (`interface_differences`; `tools/build: interface differs:`),
-`make check` prints the line, and the nightly reports it in its JSON answer. It fails no build.
+`make check` prints the line; `harness/land` answers `interface_differences`
+([land-result.md](land-result.md)), which the flow hands to the planner; the nightly reports it in
+its JSON answer. It fails no build.
 
 ## What the compiler writes twice
 

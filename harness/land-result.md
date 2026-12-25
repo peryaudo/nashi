@@ -33,6 +33,12 @@ build is `check-failed`, with an `output` file of the form of `make check`
 for the one command `tools/build --build-tests`. An exit status of the
 build other than 0 and 3 is `error`.
 
+`interface_differences` is there, whatever the status, when a build of the
+landing (`make check` or the build of the tip) named a unit of the Nashi target
+whose interface differs from its record ([target-reuse.md](target-reuse.md)):
+a sorted array of the unit names. The flow hands it to the planner as
+`forPlanner.interfaceDifferences`. It changes no status.
+
 A merged landing records main's new commit among the
 [built commits of main](failure-origin.md#built-commits-of-main) when its
 build is the one the landing saw succeed. `built_record` is a diagnostic

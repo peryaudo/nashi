@@ -6,6 +6,9 @@ on one line and writes it to the run's `result.json`. The strings `item`
 and `branch` identify the backlog ID and its item branch. The string
 `reason` gives the commit on success or explains why the run stopped.
 An optional `forPlanner` object goes to the planner's inbox.
+`forPlanner.interfaceDifferences` names units of the Nashi target that a landing
+of the run made again with another interface than recorded
+([target-reuse.md](target-reuse.md)), a defect of the harness.
 Its `observationErrors` array carries any [failure-origin](failure-origin.md)
 recording diagnostics in landing attempt order, regardless of the final status.
 Its `unobservedVarying` array gives the unit and reason for each varying

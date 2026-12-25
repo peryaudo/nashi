@@ -45,6 +45,9 @@ from record_files import is_record
 
 ROOT_WAIT_S = 300
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
+# The line tools/build and tools/check print for a unit of the Nashi target whose interface differs
+# from its record (harness/target-reuse.md).
+DIFFERS = re.compile(r"^tools/build: interface differs: (\w+) ", re.M)
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:quarantine|VARYING)\.txt|api-docs/)")
 
 
@@ -538,6 +541,11 @@ def main():
     def main_of_tip():
         return git(wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
 
+    def note_differences(said):
+        """Keeps the units `said` names, so that the answer reports them whatever its status."""
+        if found := DIFFERS.findall(said):
+            answer["interface_differences"] = sorted({*answer.get("interface_differences", []), *found})
+
     def left_behind(tip, what):
         """Ends the landing if a command in the worktree moved HEAD or left it dirty."""
         if git(wt, "rev-parse", "HEAD").stdout.strip() != tip:
@@ -562,6 +570,7 @@ def main():
             log.seek(0)
             said = log.read().decode("utf-8", errors="replace")
         answer["built_s"] = round(answer["built_s"] + time.monotonic() - began, 1)
+        note_differences(said)
         # tools/build answers 3 for a build that failed; anything else is the machinery's failure.
         if done.returncode not in (0, 3):
             return end("error", reason=f"{BUILD} exited {done.returncode}\n{diagnostic(said.encode())}")
@@ -682,10 +691,13 @@ def main():
                 status, early, failed = land_trial.watched(["make", target], root, wt, built, **options)
                 if failed:
                     answer["trial_failed"] = diagnostic(failed.encode())
-                if early:
-                    return None
             else:
                 status = subprocess.run(["make", target], **options).returncode
+        # Read of an ended check too: its build has written its records.
+        with open(output, errors="replace") as out:
+            note_differences(out.read())
+        if target == "check" and early:
+            return None
         try:
             with phases.open() as f:
                 answer["phases"] = json.load(f)

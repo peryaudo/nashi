@@ -251,7 +251,7 @@ def coretext_flags(log_path):
 # The sources build-frameworks reads, below the worktree. A directory of Sources/ that a later unit
 # also reads is claimed by both; a file of Sources/, ThirdParty/ or toolchain/ that no unit claims
 # makes every unit again (harness/target-reuse.md).
-FRAMEWORK_SOURCES = tuple("Sources/" + name for name in ("ObjCRuntime", "NashiRuntime", "Combine", "CoreGraphics", "CoreFoundation",
+FRAMEWORK_SOURCES = ("tools/build-harfbuzz",) + tuple("Sources/" + name for name in ("ObjCRuntime", "NashiRuntime", "Combine", "CoreGraphics", "CoreFoundation",
                                                           "ImageIO", "Foundation", "CryptoKit/Crypto", "NashiHost/PNG")) \
     + tuple("ThirdParty/" + name for name in ("swift-foundation", "swift-collections", "swift-corelibs-foundation", "swift-overlay",
                                               "icu", "llvm-project", "ucd", "objc4", "clipper2", "libpsl", "miniaudio", "harfbuzz")) \

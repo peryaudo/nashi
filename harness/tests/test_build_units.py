@@ -37,6 +37,8 @@ def kept_swiftc():
     return %(swiftc)r
 
 def main():
+    shaper = subprocess.run([os.path.join(HERE, "..", "..", "tools", "build-harfbuzz")], capture_output=True, text=True, check=True)
+    shaped = json.loads(shaper.stdout)["swiftc_flags"]
     out = sys.argv[sys.argv.index("--out") + 1]
     shutil.rmtree(out, True)
     include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
@@ -50,7 +52,7 @@ def main():
     subprocess.run([kept_swiftc(), "-target", triple, "-module-name", "Base", "-package-name", "NashiUI", "-parse-as-library", "-O", "-wmo",
                     "-enable-library-evolution", "-emit-module", "-emit-module-path", os.path.join(include, "Base.swiftmodule"),
                     "-emit-library", "-module-link-name", "Base", "-module-cache-path", os.path.join(out, "module-cache"),
-                    "-I", include, os.path.join(HERE, "Base.swift"), "-o", os.path.join(lib, "libBase.so")], check=True)
+                    "-I", include, *shaped, os.path.join(HERE, "Base.swift"), "-o", os.path.join(lib, "libBase.so")], check=True)
     flags = {"version": 1, "triple": triple, "swiftc": kept_swiftc(), "clang": os.path.join(os.path.dirname(kept_swiftc()), "clang"),
              "swiftc_flags": ["-I", include, "-module-cache-path", os.path.join(out, "module-cache")], "clang_flags": [],
              "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
@@ -64,7 +66,12 @@ BASE = '''// SPDX-License-Identifier: Apache-2.0
 import CBase
 
 public func baseBody() -> Int { 1 }
-public func baseHeader() -> Int { Int(base_constant()) }
+public func baseHeader() -> Int { Int(base_constant()) + shaped() }
+#if SHAPED
+private func shaped() -> Int { 1 + 2 }
+#else
+private func shaped() -> Int { 0 }
+#endif
 @inlinable public func baseInline() -> Int { 3 }
 package func basePackage() -> Int { 4 }
 '''
@@ -237,6 +244,11 @@ class ReuseTests(unittest.TestCase):
         self.assertIn("frameworks", self.check(None, "1230 5 6\n"))
         self.change("tools/build", '"-parse-as-library", "-O", "-whole-module-optimization"', '"-parse-as-library", "-Onone", "-whole-module-optimization"')
         self.assertGreater(len(self.check(None, "1230 5 6\n")), 5)
+
+    def test_the_shaper_the_frameworks_run_is_a_tool_of_theirs(self):
+        self.change("tools/build-harfbuzz", '"swiftc_flags": []', '"swiftc_flags": ["-D", "SHAPED"]')
+        units = self.check(None, "1530 5 6\n")
+        self.assertIn("frameworks", units)
 
     def test_a_new_and_a_deleted_file(self):
         (self.tree / "Sources/SwiftUI/More.swift").write_text("// SPDX-License-Identifier: Apache-2.0\nfunc more() {}\n")

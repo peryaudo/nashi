@@ -179,6 +179,19 @@ class LandBuildsTests(LandBuilds):
         self.assertGreater(report["built_s"], 0)
         self.assertLessEqual({"Sources/first.swift", "Sources/second.swift"}, set(self.on_main()))
 
+    def test_an_interface_that_differs_is_in_the_answer_of_a_merged_landing(self):
+        line = "tools/build: interface differs: %s was made again from the same inputs with another interface"
+        self.item("First", "Sources/first.swift", "func first() {}\n")
+        self.item("Second", "Sources/second.swift", "func second() {}\n")
+        # One unit is named by the check and another by the build of the tip.
+        self.during("check", "Second", "echo '%s'\nharness/land Demo/First > .git/first.json\n" % (line % "UIKit"))
+        self.during("build", "Second", "echo '%s'\n" % (line % "SwiftUI"))
+        report = self.land("Second")
+        self.assertEqual(report["status"], "merged", report)
+        self.assertEqual(self.builds(), ["Demo_Second"])
+        self.assertEqual(report["interface_differences"], ["SwiftUI", "UIKit"])
+        self.assertNotIn("interface_differences", json.loads((self.root / ".git/first.json").read_text()))
+
     def test_record_files_alone_on_main_need_no_build(self):
         self.item("First", "Sources/first.swift", "func first() {}\n")
         self.during("check", "First", self.writes("docs/note.md") + self.writes("NOTICE"))

@@ -199,6 +199,26 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(details(tree, ["AssertionError: 2 != 1"], False), {"AssertionError: 2 != 1"})
         self.assertEqual(details(tree, ["oracle-request: the daemon did not answer"], False), set())
 
+    def test_a_passing_check_prints_the_units_whose_interface_differed(self):
+        main = CHECK["main"]
+        line = "tools/build: interface differs: UIKit was made again from the same inputs with another interface"
+
+        def git(*args, **options):
+            return {"merge-base": "base\n", "diff": "docs/README.md\0", "ls-files": "",
+                    "symbolic-ref": "item/harness_target"}[args[0]]
+
+        def phase(name, checks, timings):
+            return [(check, 0, "a line of the build\n" + line + "\n" if check == CHECK["BUILD"] else "") for check in checks]
+
+        output = io.StringIO()
+        with tempfile.TemporaryDirectory() as root, \
+                patch.dict(main.__globals__, WT=root, git=git, phase=phase, flaky_entries=lambda: {},
+                           fuzz_checks=lambda *args: []), \
+                patch("os.listdir", return_value=[]), patch.dict(os.environ, FULL=""), redirect_stdout(output):
+            self.assertEqual(main(), 0)
+        self.assertIn(line + "\n", output.getvalue())
+        self.assertNotIn("a line of the build", output.getvalue())
+
     def test_scenario_and_api_usage_run_in_separate_phases_after_cloning(self):
         main = CHECK["main"]
         clone = CHECK["CLONE_APPS"]
