@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Buttons/image_role_frames_unbordered",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "cancelKey": [161.166667, 404.0, 79.666667, 24.666667],
+        "cancelResource": [161.166667, 508.0, 79.666667, 24.666667],
+        "destructiveKey": [161.166667, 438.666667, 79.666667, 24.666667],
+        "destructiveString": [161.166667, 473.333333, 79.666667, 24.666667],
+        "label": [161.166667, 542.666667, 79.666667, 24.666667],
+        "nilRole": [161.166667, 369.333333, 79.666667, 24.666667],
+        "noRole": [161.166667, 334.666667, 79.666667, 24.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed0725f5e1588aa69f220b810acf3d1b3e5a66b06dd2c0b8a3295467143a31f0"
+}

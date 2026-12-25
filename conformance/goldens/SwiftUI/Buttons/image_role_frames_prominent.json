@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Buttons/image_role_frames_prominent",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "cancelKey": [149.166667, 392.0, 103.666667, 38.666667],
+        "cancelResource": [149.166667, 532.0, 103.666667, 38.666667],
+        "destructiveKey": [149.166667, 438.666667, 103.666667, 38.666667],
+        "destructiveString": [149.166667, 485.333333, 103.666667, 38.666667],
+        "label": [161.166667, 578.666667, 79.666667, 24.666667],
+        "nilRole": [149.166667, 345.333333, 103.666667, 38.666667],
+        "noRole": [149.166667, 298.666667, 103.666667, 38.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3862f68e447bbb4523186d84f2fc355fd4a036792560721e7ab6280d5a20581e"
+}

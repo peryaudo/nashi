@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/Buttons/image_plain_control_sizes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "extraLargeButton": [161.166667, 506.0, 79.666667, 20.0],
+        "extraLargeLabel": [161.166667, 532.0, 79.666667, 20.0],
+        "largeButton": [161.166667, 454.0, 79.666667, 20.0],
+        "largeLabel": [161.166667, 480.0, 79.666667, 20.0],
+        "miniButton": [161.166667, 350.0, 79.666667, 20.0],
+        "miniLabel": [161.166667, 376.0, 79.666667, 20.0],
+        "smallButton": [161.166667, 402.0, 79.666667, 20.0],
+        "smallLabel": [161.166667, 428.0, 79.666667, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b45e7e36bed1166b18302e31d9629382bfc5c1d00a9f229a9a1ceb4f92762133"
+}

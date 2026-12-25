@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Buttons/amber_lantern_narrow_footpath",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "destructive": [155.0, 372.659017, 92.0, 32.0],
+        "keyImage": [123.5, 594.00765, 155.0, 20.666667],
+        "keyText": [141.0, 515.340983, 120.0, 20.0],
+        "largeButton": [165.0, 316.659017, 72.0, 22.0],
+        "largeLabel": [165.0, 344.659017, 72.0, 22.0],
+        "miniButton": [165.0, 260.659017, 72.0, 22.0],
+        "miniLabel": [165.0, 288.659017, 72.0, 22.0],
+        "plainRole": [155.0, 410.659017, 92.0, 32.0],
+        "resourceImage": [123.5, 567.340983, 155.0, 20.666667],
+        "resourceText": [141.0, 489.340983, 120.0, 20.0],
+        "rowButton": [128.833333, 448.659017, 96.333333, 34.681966],
+        "rowText": [233.166667, 456.0, 40.0, 20.0],
+        "stringImage": [113.5, 620.674316, 175.0, 20.666667],
+        "stringText": [131.0, 541.340983, 140.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f721a019a4bdc50aab8923a216eeec92d3988971682f910761ed0a524c1add02"
+}

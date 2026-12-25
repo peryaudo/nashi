@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/Buttons/image_prominent_large_sizes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "extraLarge0Button": [141.166667, 454.0, 119.666667, 54.666667],
+        "extraLarge0Label": [161.166667, 514.666667, 79.666667, 24.666667],
+        "extraLarge1Button": [140.833333, 545.333333, 120.333333, 56.333333],
+        "extraLarge1Label": [160.833333, 607.666667, 80.333333, 26.333333],
+        "large0Button": [141.166667, 268.0, 119.666667, 54.666667],
+        "large0Label": [161.166667, 328.666667, 79.666667, 24.666667],
+        "large1Button": [140.833333, 359.333333, 120.333333, 56.333333],
+        "large1Label": [160.833333, 421.666667, 80.333333, 26.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f85078ffeb1968e7663a06f27b506d3c6b5cb2c6e370400d6c9760598ca5cf"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/silver_birch_frozen_creek",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedProminentButton": [11.166667, 397.325684, 379.666667, 34.666667],
+        "circle": [179.0, 476.659017, 44.0, 32.0],
+        "label": [21.166667, 362.659017, 359.666667, 24.666667],
+        "plainButton": [21.166667, 441.99235, 359.666667, 24.666667],
+        "roundedRectangle": [144.833333, 518.659017, 112.333333, 50.681966],
+        "text": [36.0, 332.659017, 330.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Samples_circle",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_roundedRectangle",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80ad9784cebabd673b2fa6528bfdaac09d983f00a298a961ca31944d99f8736a"
+}

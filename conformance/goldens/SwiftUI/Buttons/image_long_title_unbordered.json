@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/Buttons/image_long_title_unbordered",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automaticButton": [66.166667, 436.333333, 269.666667, 24.666667],
+        "borderlessButton": [66.166667, 497.666667, 269.666667, 24.666667],
+        "label": [66.166667, 405.666667, 269.666667, 24.666667],
+        "plainButton": [66.166667, 467.0, 269.666667, 24.666667],
+        "text": [81.0, 379.666667, 240.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "354edd3e270181b3e9fa9ca370fd3c74e55d8ebe7bed82b2bae77f6fe35b9e71"
+}

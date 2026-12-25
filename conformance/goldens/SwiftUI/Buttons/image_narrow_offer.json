@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/image_narrow_offer",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedButton": [139.166667, 268.363932, 123.666667, 97.318034],
+        "narrowerLabel": [151.166667, 550.318034, 99.666667, 83.318034],
+        "plainButton": [151.166667, 371.681966, 99.666667, 83.318034],
+        "sameWidthLabel": [151.166667, 461.0, 99.666667, 83.318034]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72b6602a1d3959db01f41fde885a848a12e0aa3592419e1a12422fa4ccaa0c6f"
+}

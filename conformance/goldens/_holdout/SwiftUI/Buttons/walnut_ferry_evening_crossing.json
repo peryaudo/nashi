@@ -1,0 +1,167 @@
+{
+  "probe": "SwiftUI/Buttons/walnut_ferry_evening_crossing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "imageKey": [154.0, 332.0, 94.0, 23.666667],
+        "imageKeyRole": [154.0, 455.0, 94.0, 23.666667],
+        "imageResource": [154.0, 395.333333, 94.0, 23.666667],
+        "imageResourceRole": [154.0, 518.333333, 94.0, 23.666667],
+        "imageString": [154.0, 363.666667, 94.0, 23.666667],
+        "imageStringRole": [154.0, 486.666667, 94.0, 23.666667],
+        "textResource": [171.0, 427.0, 60.0, 20.0],
+        "textResourceRole": [171.0, 550.0, 60.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "imageKey": "none",
+        "imageKeyRole": "cancel",
+        "imageResource": "none",
+        "imageResourceRole": "none",
+        "imageString": "none",
+        "imageStringRole": "destructive",
+        "textResource": "none",
+        "textResourceRole": "destructive"
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "imageKey": [154.0, 332.0, 94.0, 23.666667],
+        "imageKeyRole": [154.0, 455.0, 94.0, 23.666667],
+        "imageResource": [154.0, 395.333333, 94.0, 23.666667],
+        "imageResourceRole": [154.0, 518.333333, 94.0, 23.666667],
+        "imageString": [154.0, 363.666667, 94.0, 23.666667],
+        "imageStringRole": [154.0, 486.666667, 94.0, 23.666667],
+        "textResource": [171.0, 427.0, 60.0, 20.0],
+        "textResourceRole": [171.0, 550.0, 60.0, 20.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "imageKey": 1,
+        "imageKeyRole": 1,
+        "imageResource": 1,
+        "imageResourceRole": 1,
+        "imageString": 1,
+        "imageStringRole": 1,
+        "textResource": 1,
+        "textResourceRole": 1
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "imageKey": "none",
+        "imageKeyRole": "cancel",
+        "imageResource": "none",
+        "imageResourceRole": "none",
+        "imageString": "none",
+        "imageStringRole": "destructive",
+        "textResource": "none",
+        "textResourceRole": "destructive"
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "imageKey": [154.0, 332.0, 94.0, 23.666667],
+        "imageKeyRole": [154.0, 455.0, 94.0, 23.666667],
+        "imageResource": [154.0, 395.333333, 94.0, 23.666667],
+        "imageResourceRole": [154.0, 518.333333, 94.0, 23.666667],
+        "imageString": [154.0, 363.666667, 94.0, 23.666667],
+        "imageStringRole": [154.0, 486.666667, 94.0, 23.666667],
+        "textResource": [171.0, 427.0, 60.0, 20.0],
+        "textResourceRole": [171.0, 550.0, 60.0, 20.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "imageKey": 2,
+        "imageKeyRole": 2,
+        "imageResource": 2,
+        "imageResourceRole": 2,
+        "imageString": 2,
+        "imageStringRole": 2,
+        "textResource": 2,
+        "textResourceRole": 2
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {
+        "imageKey": "none",
+        "imageKeyRole": "cancel",
+        "imageResource": "none",
+        "imageResourceRole": "none",
+        "imageString": "none",
+        "imageStringRole": "destructive",
+        "textResource": "none",
+        "textResourceRole": "destructive"
+      }
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "imageKey": [154.0, 332.0, 94.0, 23.666667],
+        "imageKeyRole": [154.0, 455.0, 94.0, 23.666667],
+        "imageResource": [154.0, 395.333333, 94.0, 23.666667],
+        "imageResourceRole": [154.0, 518.333333, 94.0, 23.666667],
+        "imageString": [154.0, 363.666667, 94.0, 23.666667],
+        "imageStringRole": [154.0, 486.666667, 94.0, 23.666667],
+        "textResource": [171.0, 427.0, 60.0, 20.0],
+        "textResourceRole": [171.0, 550.0, 60.0, 20.0]
+      }
+    },
+    {
+      "key": "step3Counts",
+      "kind": "value",
+      "value": {
+        "imageKey": 3,
+        "imageKeyRole": 3,
+        "imageResource": 3,
+        "imageResourceRole": 3,
+        "imageString": 3,
+        "imageStringRole": 3,
+        "textResource": 3,
+        "textResourceRole": 3
+      }
+    },
+    {
+      "key": "step3Values",
+      "kind": "value",
+      "value": {
+        "imageKey": "none",
+        "imageKeyRole": "cancel",
+        "imageResource": "none",
+        "imageResourceRole": "none",
+        "imageString": "none",
+        "imageStringRole": "destructive",
+        "textResource": "none",
+        "textResourceRole": "destructive"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b0f86c89b9d705ecfdc2c16c300c5095c0f9c274779034ddb91336cc683fb52"
+}

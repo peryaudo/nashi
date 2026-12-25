@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Buttons/compile_title_image_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11921c12f90051eb405a1a29b0fb861eadf39012b5f23e033f99819f0f674357"
+}

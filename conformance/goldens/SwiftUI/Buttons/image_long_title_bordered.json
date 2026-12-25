@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/image_long_title_bordered",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedButton": [54.166667, 437.666667, 293.666667, 38.666667],
+        "borderedProminentButton": [54.166667, 482.333333, 293.666667, 38.666667],
+        "label": [66.166667, 407.0, 269.666667, 24.666667],
+        "text": [81.0, 381.0, 240.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af760f272c9b17ddb56bd0ec42946f1bfcbd639166b59f83d2452c21002c4e5"
+}

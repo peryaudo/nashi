@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/Buttons/image_shape_regular",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automatic": [149.166667, 358.666667, 103.666667, 38.666667],
+        "capsule": [149.166667, 407.333333, 103.666667, 38.666667],
+        "circle": [178.166667, 456.0, 45.666667, 38.666667],
+        "roundedRectangle": [149.166667, 504.666667, 103.666667, 38.666667]
+      }
+    },
+    {
+      "key": "step0Samples_automatic",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_capsule",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_circle",
+      "kind": "sample",
+      "value": [
+        [0.031373, 0.54902, 1.0, 1.0],
+        [0.0, 0.517647, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_roundedRectangle",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab933502be0e5609d7fb2cedabd3f70018dc1017d342aba5c67a6a1171d4018f"
+}

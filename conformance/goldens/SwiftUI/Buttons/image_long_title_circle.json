@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/image_long_title_circle",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedButton": [170.166667, 421.666667, 61.666667, 54.666667],
+        "borderedProminentButton": [170.166667, 482.333333, 61.666667, 54.666667],
+        "label": [66.166667, 391.0, 269.666667, 24.666667],
+        "text": [81.0, 365.0, 240.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfbbfd35c71b9dd7d7222e2b6e5db8eda62d2009019319626149609f622de38d"
+}

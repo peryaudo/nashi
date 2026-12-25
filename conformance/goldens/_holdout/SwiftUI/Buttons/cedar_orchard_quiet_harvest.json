@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/Buttons/cedar_orchard_quiet_harvest",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "large0Button": [124.833333, 364.0, 152.333333, 53.666667],
+        "large0Label": [144.833333, 423.666667, 112.333333, 23.666667],
+        "large1Button": [126.5, 453.333333, 149.0, 50.0],
+        "large1Label": [146.5, 509.333333, 109.0, 20.0],
+        "regular0Button": [147.833333, 535.333333, 106.333333, 34.666667],
+        "regular0Label": [159.833333, 576.0, 82.333333, 20.666667],
+        "regular1Button": [148.666667, 602.666667, 104.666667, 37.333333],
+        "regular1Label": [160.666667, 646.0, 80.666667, 23.333333],
+        "small0Button": [134.833333, 232.666667, 132.333333, 33.666667],
+        "small0Label": [144.833333, 272.333333, 112.333333, 23.666667],
+        "small1Button": [136.5, 302.0, 129.0, 30.0],
+        "small1Label": [146.5, 338.0, 109.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aa8f223ab9a9506a1fb888586a60a2601416620cc64d096169be2cd83e947f3"
+}

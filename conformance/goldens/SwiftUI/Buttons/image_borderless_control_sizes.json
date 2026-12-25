@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/Buttons/image_borderless_control_sizes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "extraLargeButton": [160.833333, 518.666667, 80.333333, 26.333333],
+        "extraLargeLabel": [160.833333, 551.0, 80.333333, 26.333333],
+        "largeButton": [160.833333, 454.0, 80.333333, 26.333333],
+        "largeLabel": [160.833333, 486.333333, 80.333333, 26.333333],
+        "miniButton": [160.833333, 324.666667, 80.333333, 26.333333],
+        "miniLabel": [160.833333, 357.0, 80.333333, 26.333333],
+        "smallButton": [160.833333, 389.333333, 80.333333, 26.333333],
+        "smallLabel": [160.833333, 421.666667, 80.333333, 26.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6950cf4cf9fbec6fe1c9bfc571db4022bb735d98ce9b3bb87ae3b0af4228e52b"
+}

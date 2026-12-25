@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Buttons/resource_title_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "keyBorderedText": [129.0, 554.0, 144.0, 34.0],
+        "keyImage": [123.5, 426.666667, 155.0, 20.666667],
+        "keyText": [141.0, 342.0, 120.0, 20.0],
+        "resourceBorderedText": [129.0, 512.0, 144.0, 34.0],
+        "resourceDestructive": [141.0, 484.0, 120.0, 20.0],
+        "resourceImage": [123.5, 398.0, 155.0, 20.666667],
+        "resourceText": [141.0, 314.0, 120.0, 20.0],
+        "stringImage": [123.5, 455.333333, 155.0, 20.666667],
+        "stringText": [141.0, 370.0, 120.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7353cb05f481bfa577df2261e4ee402f5fbc8ae6758aa320fba5b688f72c4364"
+}

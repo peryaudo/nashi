@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Buttons/image_forms_trigger_disabled",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "imageKey": [160.833333, 324.0, 80.333333, 26.333333],
+        "imageKeyRole": [160.833333, 455.0, 80.333333, 26.333333],
+        "imageResource": [160.833333, 392.666667, 80.333333, 26.333333],
+        "imageResourceRole": [160.833333, 523.666667, 80.333333, 26.333333],
+        "imageString": [160.833333, 358.333333, 80.333333, 26.333333],
+        "imageStringRole": [160.833333, 489.333333, 80.333333, 26.333333],
+        "textResource": [176.0, 427.0, 50.0, 20.0],
+        "textResourceRole": [176.0, 558.0, 50.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "imageKey": "none",
+        "imageKeyRole": "none",
+        "imageResource": "none",
+        "imageResourceRole": "cancel",
+        "imageString": "none",
+        "imageStringRole": "destructive",
+        "textResource": "none",
+        "textResourceRole": "destructive"
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "imageKey": [160.833333, 324.0, 80.333333, 26.333333],
+        "imageKeyRole": [160.833333, 455.0, 80.333333, 26.333333],
+        "imageResource": [160.833333, 392.666667, 80.333333, 26.333333],
+        "imageResourceRole": [160.833333, 523.666667, 80.333333, 26.333333],
+        "imageString": [160.833333, 358.333333, 80.333333, 26.333333],
+        "imageStringRole": [160.833333, 489.333333, 80.333333, 26.333333],
+        "textResource": [176.0, 427.0, 50.0, 20.0],
+        "textResourceRole": [176.0, 558.0, 50.0, 20.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "imageKey": 1,
+        "imageKeyRole": 1,
+        "imageResource": 1,
+        "imageResourceRole": 1,
+        "imageString": 1,
+        "imageStringRole": 1,
+        "textResource": 1,
+        "textResourceRole": 1
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "imageKey": "none",
+        "imageKeyRole": "none",
+        "imageResource": "none",
+        "imageResourceRole": "cancel",
+        "imageString": "none",
+        "imageStringRole": "destructive",
+        "textResource": "none",
+        "textResourceRole": "destructive"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e72ac16a3646dc442ac7b4a74141b9fdc8b194101a43c55313b05a19c52ec6b"
+}

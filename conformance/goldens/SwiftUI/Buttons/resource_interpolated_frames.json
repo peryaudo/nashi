@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Buttons/resource_interpolated_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "keyImage": [61.5, 496.666667, 279.0, 34.666667],
+        "keyText": [79.0, 370.0, 244.0, 34.0],
+        "resourceImage": [81.5, 454.0, 239.0, 34.666667],
+        "resourceText": [99.0, 328.0, 204.0, 34.0],
+        "stringImage": [66.5, 539.333333, 269.0, 34.666667],
+        "stringText": [84.0, 412.0, 234.0, 34.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "540c6f451b7773ba8328b535d32b5f0d3bce772ac46455417a89444eebc22142"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Buttons/image_bordered_row_spacing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "block": [289.333333, 406.666667, 20.0, 20.0],
+        "firstButton": [92.666667, 397.333333, 73.666667, 38.666667],
+        "label": [231.0, 473.0, 49.666667, 24.666667],
+        "leadingBlock": [121.333333, 475.333333, 20.0, 20.0],
+        "secondButton": [174.333333, 399.333333, 79.0, 34.666667],
+        "text": [261.333333, 406.666667, 20.0, 20.0],
+        "thirdButton": [149.333333, 466.0, 73.666667, 38.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f6cc1671cb97f521a7d172c150594ac58c83ea3c25aeeb823e900586f4c7f89"
+}
