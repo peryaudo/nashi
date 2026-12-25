@@ -31,23 +31,6 @@ internal struct SafeArea {
         if keyboard > container.bottom && maxY <= frame.maxY - keyboard { insets.bottom = keyboard }
         return insets
     }
-
-    // What a view in `rect` has of the safe area: the whole inset where it ends at the safe
-    // edge. A view that covers the safe length and more has what is left between it and the screen's.
-    func edgeInsets(of rect: CGRect) -> UIEdgeInsets {
-        let insets = insets(endingAt: rect.maxY)
-        func edges(_ low: CGFloat, _ high: CGFloat, _ lowInset: CGFloat, _ highInset: CGFloat) -> (CGFloat, CGFloat) {
-            let covers = low < lowInset - 0.001 && high < highInset - 0.001
-            func edge(_ distance: CGFloat, _ inset: CGFloat) -> CGFloat {
-                if abs(distance - inset) < 0.001 { return inset }
-                return covers ? max(0, distance) : 0
-            }
-            return (edge(low, lowInset), edge(high, highInset))
-        }
-        let (top, bottom) = edges(rect.minY - frame.minY, frame.maxY - rect.maxY, insets.top, insets.bottom)
-        let (left, right) = edges(rect.minX - frame.minX, frame.maxX - rect.maxX, insets.left, insets.right)
-        return UIEdgeInsets(top: top, left: left, bottom: bottom, right: right)
-    }
 }
 
 @MainActor internal final class ViewEngine {

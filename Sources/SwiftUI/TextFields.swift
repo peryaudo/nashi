@@ -681,7 +681,7 @@ extension SecureField: LayoutView {
 
 @_silgen_name("_NashiIsSystemFont")
 @MainActor
-private func nashiIsSystemFont(_ font: UIFont) -> Bool
+internal func nashiIsSystemFont(_ font: UIFont) -> Bool
 
 @_silgen_name("_NashiHostTextInput")
 @MainActor
