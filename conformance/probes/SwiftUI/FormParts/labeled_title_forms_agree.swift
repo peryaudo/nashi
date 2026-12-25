@@ -342,14 +342,17 @@ private let testFont = Font.custom("LiberationSans", fixedSize: 17)
 @MainActor
 func probe_SwiftUI_FormParts_labeled_title_forms_agree(_ r: Recorder) {
     let journal = Journal()
-    let title = String("**Title**")
+    let number = 1234567
+    let title: String = "Item \(number)"
     withTestFace(r) {
         present(VStack(spacing: 12) {
-            LabeledContent("**Title**") { Text("v") }.fixedSize().measured("keyContent", journal)
+            LabeledContent("Item \(number)") { Text("v") }.fixedSize().measured("keyContent", journal)
             LabeledContent(title) { Text("v") }.fixedSize().measured("stringContent", journal)
-            LabeledContent("**Title**", value: "v").fixedSize().measured("keyValue", journal)
+            LabeledContent("Item \(number)", value: "v").fixedSize().measured("keyValue", journal)
             LabeledContent(title, value: "v").fixedSize().measured("stringValue", journal)
-            LabeledContent(LocalizedStringResource("**Title**")) { Text("v") }.fixedSize().measured("resourceContent", journal)
+            LabeledContent(LocalizedStringResource("nashi.absent.key", defaultValue: "Item shown")) { Text("v") }
+                .fixedSize().measured("resourceContent", journal)
+            LabeledContent(String("Item shown")) { Text("v") }.fixedSize().measured("defaultControl", journal)
         }.font(testFont)) { _ in
             recordFrames(r, "content", journal)
         }

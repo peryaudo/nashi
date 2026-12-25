@@ -59,8 +59,6 @@ Single pixels of text and corner edges (PROMPT.md §7.6):
 
 Behavior of another area:
 
-- `labeled_title_forms_agree`, `toggle_title_forms_agree`, `unavailable_title_forms_agree`: Markdown in a key is not styled
-  ([Text](Text.md)), so the key `"**Title**"` is as wide as the string.
 - `toggle_titled_binding_write`: the switches are 2/3 point higher (405 against 405.667). With a `Text` under the toggles the spacing matches;
   with the probe's measuring modifier, a `GeometryReader` preference read by `onPreferenceChange`, the stack gives that `Text` 8 points and
   not its text spacing. This is the general layout of modifiers, not the toggle.

@@ -309,7 +309,7 @@ private func recordInk(_ r: Recorder, _ key: String, _ canvas: Canvas, _ rect: [
 }
 
 @MainActor
-private func picture(_ r: Recorder, _ view: some View) -> [[Double]] {
+private func picture(_ view: some View) -> [[Double]] {
     var result: [[Double]] = []
     present(view) { window in
         guard let canvas = draw(window) else { return }
@@ -320,14 +320,17 @@ private func picture(_ r: Recorder, _ view: some View) -> [[Double]] {
 
 @MainActor
 func probe_SwiftUI_FormParts_unavailable_title_forms_agree(_ r: Recorder) {
-    let title = String("**Title**")
-    let key = picture(r, ContentUnavailableView("**Title**", systemImage: "trash"))
-    let string = picture(r, ContentUnavailableView(title, systemImage: "trash"))
-    let resource = picture(r, ContentUnavailableView(LocalizedStringResource("**Title**"), systemImage: "trash"))
+    let number = 1234567
+    let plain: String = "Item \(number)"
+    let grouped = "Item 1,234,567"
+    let key = picture(ContentUnavailableView("Item \(number)", systemImage: "trash"))
+    let string = picture(ContentUnavailableView(plain, systemImage: "trash"))
+    let resource = picture(ContentUnavailableView(
+        LocalizedStringResource("nashi.absent.key", defaultValue: "Item shown"), systemImage: "trash"))
+    let shownString = picture(ContentUnavailableView(String("Item shown"), systemImage: "trash"))
+    let groupedString = picture(ContentUnavailableView(grouped, systemImage: "trash"))
     r.record("keyBandCount", key.count)
-    r.record("stringBandCount", string.count)
-    r.record("resourceBandCount", resource.count)
-    if !key.isEmpty { r.record("keyBands", key, as: .geometry) }
-    if !string.isEmpty { r.record("stringBands", string, as: .geometry) }
-    r.record("resourceEqualsKey", resource == key)
+    r.record("keyEqualsGroupedString", !key.isEmpty && key == groupedString)
+    r.record("keyEqualsPlainString", !key.isEmpty && key == string)
+    r.record("resourceEqualsDefaultValue", !resource.isEmpty && resource == shownString)
 }

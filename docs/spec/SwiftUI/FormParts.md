@@ -171,6 +171,11 @@ Nashi does the following, which no recording shows.
   short form in a stack, a header's letter case, `LabeledContent` outside a form, with long texts and with a format,
   titled and symbol toggles, a write of the bound value, custom slots of `ContentUnavailableView`, its symbol form and
   `search(text:)`.
+- A key and a string are told apart by an interpolated `Int`: a key formats it for the locale with grouping
+  ([Text](Text.md), K5), a `String` variable holds its plain digits. Markdown is `SwiftUI/Text`'s and is not used.
+  A resource is told apart by a key no table holds with a `defaultValue:` of other words.
+- How `ContentUnavailableView` lays out the icon and title of its label is read with a `Label` of custom views, apart
+  from the symbol art and the default font. The title forms and `search` can only be read as ink, which shows both.
 
 ## What a tap changes (not probed)
 

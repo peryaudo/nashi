@@ -342,15 +342,18 @@ private let testFont = Font.custom("LiberationSans", fixedSize: 17)
 @MainActor
 func probe_SwiftUI_FormParts_toggle_title_forms_agree(_ r: Recorder) {
     let journal = Journal()
-    let title = String("**Title**")
+    let number = 1234567
+    let title: String = "Item \(number)"
+    let resource = LocalizedStringResource("nashi.absent.key", defaultValue: "Item shown")
     withTestFace(r) {
         present(VStack(spacing: 12) {
-            Toggle("**Title**", isOn: .constant(false)).fixedSize().measured("key", journal)
+            Toggle("Item \(number)", isOn: .constant(false)).fixedSize().measured("key", journal)
             Toggle(title, isOn: .constant(false)).fixedSize().measured("string", journal)
-            Toggle(LocalizedStringResource("**Title**"), isOn: .constant(false)).fixedSize().measured("resource", journal)
-            Toggle("**Title**", systemImage: "trash", isOn: .constant(false)).fixedSize().measured("symbolKey", journal)
+            Toggle(resource, isOn: .constant(false)).fixedSize().measured("resource", journal)
+            Toggle(String("Item shown"), isOn: .constant(false)).fixedSize().measured("defaultControl", journal)
+            Toggle("Item \(number)", systemImage: "trash", isOn: .constant(false)).fixedSize().measured("symbolKey", journal)
             Toggle(title, systemImage: "trash", isOn: .constant(false)).fixedSize().measured("symbolString", journal)
-            Toggle(LocalizedStringResource("**Title**"), systemImage: "trash", isOn: .constant(false)).fixedSize().measured("symbolResource", journal)
+            Toggle(resource, systemImage: "trash", isOn: .constant(false)).fixedSize().measured("symbolResource", journal)
         }.font(testFont)) { _ in
             recordFrames(r, "content", journal)
         }
