@@ -568,8 +568,9 @@ private struct FieldContent {
     func upToPixel(_ length: CGFloat) -> CGFloat { ((length * scale) - 0.001).rounded(.up) / scale }
     typealias Face = (font: UIFont, face: FontFace)
     func measured(_ text: String, _ set: Face, width: CGFloat = .nan) -> (size: CGSize, lines: [(String, CGRect)]) {
-        Text.layout(text, font: set.font, face: set.face, proposal: CGSize(width: width, height: .nan),
-                    alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
+        let laid = Text.layout(text, font: set.font, face: set.face, proposal: CGSize(width: width, height: .nan),
+                               alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
+        return (laid.size, laid.lines)
     }
     // A field's line is the font's ascender and descender, without the gap `Text` keeps under them.
     func line(_ set: Face) -> CGFloat { set.font.ascender - set.font.descender }
