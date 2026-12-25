@@ -54,7 +54,8 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
 
 ## Behavior not recorded
 
-The choices listed under "Not probed" in the memo: corner curves, a negative or NaN radius.
+The choices listed under "Not probed" in the memo: corner curves, a negative or NaN radius, and the label color of a template image (and of
+a destructive symbol) in an untinted borderless navigation bar button.
 
 ## Not verified against the oracle
 

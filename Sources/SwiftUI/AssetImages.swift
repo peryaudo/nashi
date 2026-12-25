@@ -112,9 +112,8 @@ extension Image {
             nashiUnimplemented("Image(uiImage:) template rendering")
         }
         if template {
-            if environment.foregroundPaint == nil, environment.buttonContent?.tintsTemplates == false { nashiUnimplemented("Image(uiImage:) template rendering") }
             // A gradient has no one color to tint with.
-            guard let color = foregroundPaint(environment).color else { nashiUnimplemented("View.foregroundStyle(_:)") }
+            guard let color = environment.barTemplateColor ?? foregroundPaint(environment).color else { nashiUnimplemented("View.foregroundStyle(_:)") }
             templateColor = Self.halfPrecision(color)
             shown = image.withTintColor(templateColor!, renderingMode: .alwaysOriginal)
         } else if image.renderingMode == .alwaysTemplate {

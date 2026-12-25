@@ -56,12 +56,13 @@ class ButtonPictureTests(unittest.TestCase):
 
             deadline = time.monotonic() + HANG_LIMIT
             while len(lines := [line.split() for line in (session / "output.log").read_text().splitlines()
-                                if line.startswith("frame ")]) < len(TITLES) + 8:
+                                if line.startswith("frame ")]) < len(TITLES) + 12:
                 self.assertLess(time.monotonic(), deadline, lines)
                 time.sleep(0.05)
             frames = {line[1]: [float(value) for value in line[2:]] for line in lines}
             self.assertEqual(sorted(frames), sorted(TITLES + ["Picture", "Reading", "Off", "Bar", "BarTinted", "Symbol",
-                                                     "SymbolOff", "Round"]))
+                                                     "SymbolOff", "Round",
+                                                     "BarSymbol", "BarSymbolTinted", "BarSymbolDrop", "BarTemplate"]))
             client = Client(session)
             self.addCleanup(client.close)
             client.settle()
@@ -97,6 +98,13 @@ class ButtonPictureTests(unittest.TestCase):
             inner = colors(x + 8, y + 4, width - 16, height - 8)
             self.assertGreater(sum(close(color, WHITE, 24) for color in inner), 8)
             self.assertEqual(sum(close(color, BLACK, 24) for color in inner), 0)
+            # In the bar a symbol takes the content color of a bordered style, and a template image
+            # of a borderless button the label color, under a destructive role too.
+            for title, content in (("BarSymbol", WHITE), ("BarSymbolTinted", WHITE), ("BarSymbolDrop", RED),
+                                   ("BarTemplate", BLACK)):
+                x, y, width, height = frames[title]
+                found = sum(close(color, content, 24) for color in colors(x + 8, y + 4, width - 16, height - 8))
+                self.assertGreater(found, 8, title)
             # A tinted title in the bar is drawn in the tint.
             x, y, width, height = frames["BarTinted"]
             self.assertGreater(sum(close(color, (255, 0, 0), 24) for color in colors(x, y, width, height)), 8)

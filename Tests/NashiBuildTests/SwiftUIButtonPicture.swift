@@ -56,7 +56,12 @@ private struct Root: View {
         NavigationStack {
             buttons.toolbar {
                 ToolbarItem {
-                    HStack {
+                    HStack(spacing: 2) {
+                        Button("Add", systemImage: "plus") {}.buttonStyle(.borderedProminent).placed("BarSymbol")
+                        Button("Add", systemImage: "plus") {}.buttonStyle(.borderedProminent)
+                            .tint(Color(red: 0, green: 0.5, blue: 0)).placed("BarSymbolTinted")
+                        Button("Drop", systemImage: "trash", role: .destructive) {}.buttonStyle(.bordered).placed("BarSymbolDrop")
+                        Button(role: .destructive, action: {}) { Image(uiImage: template()) }.placed("BarTemplate")
                         Button("Save") {}.buttonStyle(.borderedProminent).placed("Bar")
                         Button("Tinted") {}.tint(Color(red: 1, green: 0, blue: 0)).placed("BarTinted")
                     }

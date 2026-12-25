@@ -52,9 +52,9 @@ public extension View {
 extension EnvironmentValues {
     fileprivate var symbolColor: UIColor {
         guard foregroundPaint == nil, let content = buttonContent else { return foregroundColor() }
-        if isEnabled && self[BarItemKey.self] {
+        if isEnabled && content.keepsBarColors {
             // A bar's content takes a tint that is set, and otherwise the label color.
-            guard let tint else { return foregroundColor() }
+            guard let tint else { return barIconColor }
             return barColor(tint)
         }
         return content.color
@@ -161,7 +161,7 @@ extension Label: LayoutView {
         var iconEnvironment = environment
         // The icon of a label in a light bar is a little short of black.
         if inBar && environment.foregroundPaint == nil && environment.tint == nil && environment.isEnabled
-            && environment.colorScheme == .light {
+            && environment.colorScheme == .light && environment.buttonContent?.keepsBarColors != false {
             iconEnvironment.foregroundPaint = .color(Color(UIColor(white: 25.0 / 255, alpha: 1)))
         }
         if inList && environment.foregroundPaint == nil && environment.buttonContent == nil && environment.isEnabled {

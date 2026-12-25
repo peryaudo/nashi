@@ -76,8 +76,9 @@ internal struct ButtonContent: Equatable {
     let text: UIColor?
     /// The member to trap with where such a title is drawn and nothing records its color.
     var unrecordedTitle: String? = nil
-    /// False where nothing records what a template image takes.
-    var tintsTemplates = true
+    /// Whether symbols and template images keep the bar's colors, as those of a borderless button in
+    /// a navigation bar do.
+    var keepsBarColors = false
 
     var color: UIColor { drawn ?? nashiUnimplemented("View.toolbar(content:)", returning: UIColor.self) }
 }
@@ -109,6 +110,19 @@ extension EnvironmentValues {
     fileprivate var buttonStyles: ButtonStyleStack {
         get { self[ButtonStylesKey.self] }
         set { self[ButtonStylesKey.self] = newValue }
+    }
+    /// The color of a symbol or template image that keeps the bar's colors and has no tint: the
+    /// label's, whatever the role.
+    internal var barIconColor: UIColor {
+        var plain = self
+        plain.buttonContent = nil
+        return plain.foregroundColor()
+    }
+    /// The color of a template image that takes the bar's color, nil elsewhere. What one takes in a
+    /// navigation bar is not recorded; this is what a symbol takes there.
+    internal var barTemplateColor: UIColor? {
+        guard foregroundPaint == nil, isEnabled, tint == nil, buttonContent?.keepsBarColors == true else { return nil }
+        return barIconColor
     }
     internal var buttonContent: ButtonContent? {
         get { self[ButtonContentKey.self] }
@@ -403,7 +417,7 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
         inner.buttonContent = ButtonContent(
             drawn: color, text: text,
             unrecordedTitle: isGray && role == .destructive ? "ButtonRole.destructive" : nil,
-            tintsTemplates: !isGray)
+            keepsBarColors: inBar)
         let iconOnly = look.hasPlatter && environment.buttonBorderShape == .circle
         let shown: any View = (iconOnly ? (content as? any IconLabel)?.iconView : nil) ?? content
         var child = engine.build(shown, node: node.child(0), environment: inner, revision: revision)
