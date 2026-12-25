@@ -905,7 +905,8 @@ extension ViewEngine {
     /// The layout of a text whose contents are not one plain string, nil for one that is.
     func styledTextLayout(_ text: Text, node: ViewNode, environment: EnvironmentValues) -> ViewLayout? {
         guard let parts = text.styledParts(in: environment) else { return nil }
-        if host != nil, let interval = text.untilChange(in: environment, now: Date()) {
+        let interval = text.untilChange(in: environment, now: Date())
+        if host != nil, let interval {
             let clock = node.updateValue as? TextClock ?? TextClock(node: node)
             node.updateValue = clock
             clock.arm(after: interval)
@@ -928,7 +929,7 @@ extension ViewEngine {
                                 textSpacing: TextSpacing(font: first.font, scale: UIScreen.main.scale), draw: { rect, _ in
             guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
             if !content.isEmpty { self.recordRowTextFrame?(rect) }
-            self.accessibility.text(content, enabled: environment.isEnabled, in: rect)
+            self.accessibility.text(content, enabled: environment.isEnabled, changing: interval != nil, in: rect)
             // Opening a link needs `openURL`, which is not declared. A button takes the taps of its label.
             if environment.isEnabled && !environment.isButtonLabel && runs.contains(where: \.link) {
                 for area in linkAreas(styledLayout(runs, empty: fallback, proposal: rect.size, alignment: alignment, direction: direction)) {

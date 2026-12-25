@@ -127,6 +127,10 @@ Probe names are under `SwiftUI/TextContents/`.
   The target centers an underline its thickness below the font's offset and starts it on a whole point, which gives those rows (`attributed_underline_line`).
 - U23: the names are `SwiftUI.` with `Font`, `ForegroundColor`, `BackgroundColor`, `StrikethroughStyle`, `UnderlineStyle`, `Kern`, `Tracking`, `BaselineOffset`
   (`attribute_names`, `attribute_values_read_back`).
+- U35, U37: each text is one element whatever it is made of, its label the characters shown without marks (an image description by itself); a link in a text adds no
+  element and no trait, and differing styles change nothing. The traits are static text (`Tests/TextContentsApp/recorded-trees.json`).
+- U36: the label is the string shown, the timer's too; the `relative`, `offset` and `timer` styles add `updatesFrequently` (the same recording). The target lists a
+  screen that holds texts alone without any accessibility modifier, as the recording does.
 - `Text.LineStyle(nsUnderlineStyle:)` is nil for no bits and with the thick, double or by-word bit; a pattern without the single bit and bits it does not name make a
   style equal to none of the others (`line_style_from_underline_style`).
 - The date styles encode as `{"storage": n}`: time 0, date 1, relative 2, offset 3, timer 4 (`date_style_coding`).
@@ -207,7 +211,7 @@ takes the general forms from the locale data of ICU and Foundation, and the prob
 
 - Whether a bare URL or address is made a link (it has the size of plain text either way); the target makes none. Weeks in `relative` and `offset`; the target counts days. Where the underline and strikethrough lie in other fonts and at sizes other than 20 and 40
   points; the target takes the font's underline metrics, and half the x-height for a strikethrough. A character other than U+202F that a registered font lacks.
-- A probe runs in a host window without an accessibility client, so no probe reads a label (U35, U37). The public probes learn a string by the size of the text against
-  candidate strings, and read it from the title of a navigation bar given `navigationTitle("\(text)")`. The labels under a client need a standalone app recording.
+- A probe runs in a host window without an accessibility client, so no probe reads a label. The public probes learn a string by the size of the text against
+  candidate strings, and read it from the title of a navigation bar given `navigationTitle("\(text)")`; the labels come from the app recording.
 - A tap on a link and the call of `openURL` (U18): a probe cannot send a touch.
 - Glyph pixels, and so the color of a link's letters; a part's color is read from its underline.

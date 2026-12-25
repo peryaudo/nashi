@@ -58,9 +58,11 @@ internal struct HostedElement {
         if collecting { elements.append(element) }
     }
 
-    func text(_ content: String, enabled: Bool, in rect: CGRect) {
-        add(HostedElement(kind: .text, frame: rect, label: content,
-                          traits: enabled ? .staticText : [.staticText, .notEnabled], latent: content.isEmpty))
+    func text(_ content: String, enabled: Bool, changing: Bool = false, in rect: CGRect) {
+        var traits: UIAccessibilityTraits = enabled ? .staticText : [.staticText, .notEnabled]
+        // A date style that follows the clock (Tests/TextContentsApp, SwiftUI/TextContents memo).
+        if changing { traits.formUnion(.updatesFrequently) }
+        add(HostedElement(kind: .text, frame: rect, label: content, traits: traits, latent: content.isEmpty))
     }
 
     func shape(in rect: CGRect) {
@@ -351,7 +353,10 @@ internal struct HostedElement {
 
     // `placing` takes a frame of the layout to where the window shows it.
     func publish(to host: UIView, placing: (CGRect) -> CGRect) {
-        guard active, modified else {
+        // Without a modifier, only a screen of texts alone is listed (Tests/TextContentsApp).
+        let textsAlone = unknown == nil && rows.isEmpty && screens.isEmpty
+            && !elements.isEmpty && elements.allSatisfy { $0.kind == .text }
+        guard active, modified || textsAlone else {
             nashiSetHostedElements(host, nil)
             return
         }

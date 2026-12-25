@@ -19,6 +19,8 @@ target. "Declared" here means that it traps when used.
 
 - A line style whose pattern is none of the five traps where it would be drawn. A gradient over text with a colored part traps.
 - A bare URL or e-mail address in a literal is not made a link.
+- Under an accessibility client, a screen with no accessibility modifier lists its texts only when it holds texts alone; beside controls, images or shapes, in lists,
+  and on screens presented over another, it lists nothing.
 - A tap on a link traps as `OpenURLAction.callAsFunction(_:)`; `openURL` and `OpenURLAction` are not declared.
 
 ## Probes left failing
@@ -49,7 +51,7 @@ Sizes, line breaks and the runs of color match. These differ only where an edge 
 
 ## Cannot be observed
 
-- The accessibility label of a text in a probe, which runs without an accessibility client.
+- The accessibility label of a text in a probe, which runs without an accessibility client; `Tests/TextContentsApp` records it.
 - A tap on a link.
 - The pixels of glyphs, and so an italic or colored part by its pixels (PROMPT.md §7.1).
 - The whole set of words of the date styles over locales and dates.
