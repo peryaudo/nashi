@@ -686,6 +686,28 @@ class Building(Case):
         with open(os.path.join(self.build, "nashi-hello", "hello.swift")) as f:
             self.assertIn("print(", f.read())
 
+    def test_without_assertions_the_compiler_is_built_beside_the_other_in_a_tree_of_its_own(self):
+        other = os.path.join(self.root, "build-noassert")
+        run = self.tool(*self.sources(), "--without-assertions")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.wait(lambda: self.tool("--status", "--without-assertions").returncode != 4, "the job to end")
+        done = self.tool("--status", "--without-assertions")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        (call,) = self.calls()
+        self.assertIn("--no-assertions", call["argv"])
+        self.assertNotIn("--assertions", call["argv"])
+        self.assertEqual(call["env"]["SWIFT_BUILD_ROOT"], other)
+        cmake = [c["argv"] for c in self.calls("stdlib-calls.jsonl") if "-DLLVM_ENABLE_ASSERTIONS=FALSE" in c["argv"]]
+        self.assertEqual(len(cmake), 1, self.calls("stdlib-calls.jsonl"))
+        self.assertTrue(os.path.isfile(os.path.join(other, "nashi-built.json")))
+        self.assertFalse(os.path.exists(os.path.join(self.build, "nashi-built.json")))
+
+    def test_a_job_is_refused_while_a_job_of_the_other_kind_holds_the_patched_copies(self):
+        lock = os.open(os.path.join(self.root, "nashi-copies.lock"), os.O_RDWR | os.O_CREAT, 0o644)
+        self.addCleanup(os.close, lock)
+        self.assertTrue(TOOL_MODULE.take_lock(lock))
+        self.assertIn("other kind", self.refused("--without-assertions"))
+
     def test_the_build_is_upstreams_script_with_a_job_for_each_core_and_one_link_job(self):
         status, text = self.run_to_end()
         self.assertEqual(status, 0, text)

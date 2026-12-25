@@ -248,6 +248,7 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
     command += ["-c", 'shell_environment_policy.set.NASHI_AGENT_SESSION="1"']
     if listener is not None:
         command += ["-c", f"shell_environment_policy.set.{SOCKET_ENV}={json.dumps(listener.getsockname())}"]
+    command += ["-c", f'shell_environment_policy.set.NASHI_BUILD_KIND="{"work" if role == "implementer" else "full"}"']
     if role == "implementer":
         # Use direct shell calls for long-run start and wait.
         command += ["-c", "features.code_mode=false", "-c", "features.code_mode_only=false"]
@@ -292,6 +293,8 @@ def child_env(role):
     env.pop("NASHI_WORKER_OUTPUT_FD", None)
     env["NASHI_ROLE"] = role
     env["NASHI_AGENT_SESSION"] = "1"
+    # A Work step builds the quicker kind; every other step builds what a check does (harness/build-kinds.md).
+    env["NASHI_BUILD_KIND"] = "work" if role == "implementer" else "full"
     if role in ("reviewer", "spec-author"):
         # On a subscription a `claude -p` session writes its cache for an hour, at 2 times the input
         # price against 1.25. These roles seldom pause for more than five minutes (ADR-0258).

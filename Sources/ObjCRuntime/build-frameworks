@@ -124,6 +124,7 @@ Nashi's compilers, or the official toolchain of the pinned release with its ICU.
 """
 import argparse
 import contextlib
+import functools
 import importlib.machinery
 import importlib.util
 import json
@@ -143,6 +144,7 @@ SOURCES = os.path.dirname(HERE)
 ROOT = os.path.dirname(SOURCES)
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, "harness"))
+import build_kind
 import relocation
 # The tree that toolchain/ really lies in: ThirdParty/ holds the sources of its pins.
 PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
@@ -209,6 +211,15 @@ class NoToolchain(Exception):
     pass
 
 
+@functools.lru_cache(maxsize=None)
+def kind_of_build():
+    return build_kind.effective(ROOT)[0]
+
+
+def optimization():
+    return build_kind.optimization(kind_of_build())
+
+
 def kept_swiftc():
     """The swiftc toolchain/build kept of its last good job, with the library of the target."""
     path = os.path.join(ROOT, "toolchain", "build")
@@ -220,7 +231,8 @@ def kept_swiftc():
         loader.exec_module(tool)
     except OSError as error:
         raise NoToolchain("cannot read %s: %s" % (path, error.strerror))
-    build = os.path.join(tool.toolchain_dir(), "build")
+    kind = kind_of_build()
+    build = os.path.join(tool.toolchain_dir(), build_kind.COMPILER_DIRECTORY[kind])
     try:
         swiftc, _ = tool.good_stdlib(build)
         tool.good_clang(build)
@@ -693,7 +705,7 @@ def value_types(Unit, out, third_party, foundation_sources, derived, swiftc, cla
     def module(name, sources, options, linked):
         if not sources:
             raise Failed("no *.swift file was found for the module %s below %s" % (name, third_party))
-        return [swiftc, "-target", triple, *resources, "-module-name", name, "-parse-as-library", "-O", "-wmo", *threads_option("-num-threads", threads),
+        return [swiftc, "-target", triple, *resources, "-module-name", name, "-parse-as-library", optimization(), "-wmo", *threads_option("-num-threads", threads),
                 "-enable-library-evolution", "-suppress-warnings", "-swift-version", "5", "-module-link-name", name, *options, "-I", include,
                 "-emit-module", "-emit-module-path", os.path.join(include, name + ".swiftmodule"), "-emit-library", "-L", lib,
                 "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined",
@@ -1062,7 +1074,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # A module that others compile against at any deployment version is built with library
     # evolution, as the standard library of the target is (toolchain/README.md).
     def swift_command(module, library, sources, extra):
-        return [swiftc, "-target", triple, *resources, "-module-name", module, "-parse-as-library", "-O", *threads_option("-j", threads), "-enable-library-evolution",
+        return [swiftc, "-target", triple, *resources, "-module-name", module, "-parse-as-library", optimization(), *threads_option("-j", threads), "-enable-library-evolution",
                 "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
                 "-emit-library", "-module-link-name", library, "-I", include, "-L", lib,
                 "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,

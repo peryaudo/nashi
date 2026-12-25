@@ -11,7 +11,7 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `PINS.json` | Every source repository of that release, with URL, tag and commit. |
 | `fetch` | Checks the pinned repositories out, and verifies a checkout. |
 | `patches/<repository>/` | The patch series of the fork: `git format-patch` files, applied in order by `build`. |
-| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; installs `objcrt.o`, sets clang up for the target and builds the standard library of the target; keeps the compilers of the last job that ended with status 0. |
+| `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; installs `objcrt.o`, sets clang up for the target and builds the standard library of the target; keeps the compilers of the last job that ended with status 0. `--without-assertions` makes the second compiler of the Work steps in `build-noassert/` (`harness/build-kinds.md`). |
 | `rebase` | Applies the series, made on one Swift release, to another, and says of each patch whether it applied ("Tracking upstream" below). |
 | `tests/test_fetch.py` | Tests of `fetch` and `PINS.json`; `make check` runs them. |
 | `tests/test_build.py` | Tests of `build`, with stand-ins for the compiler build, the runtime build and the build of the target's library; `make check` runs them, and through this file the tests below it but those of `fetch`. |

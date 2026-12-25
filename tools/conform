@@ -1625,6 +1625,10 @@ def main(argv=None):
     parser.add_argument("--same-as-serial", action="store_true", help="run every probe serially and at once and compare what each settles")
     parser.add_argument("--goldens", action="store_true", help="check that every probe outside the quarantine lists has a golden of its source")
     args = parser.parse_args(argv)
+    # A run that writes a record, or is the judge of a landing, rests on the full build (harness/build-kinds.md).
+    if any((args.ratchet, args.record, args.rebaseline, args.gate, args.verify_judges, args.retract_chance_passes)) or args.confirm is not None \
+            or args.discard is not None:
+        os.environ["NASHI_BUILD_KIND"] = "full"
     if __name__ == "__main__":
         os.environ.update(checkout_env(args.root or os.path.dirname(HERE)))
     if args.goldens:

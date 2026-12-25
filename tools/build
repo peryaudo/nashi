@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Builds this worktree, directly: no daemon, no queue.
 
+NASHI_BUILD_KIND=work makes the build of a Work step, full (the default) that of a check; each has
+a tree of its own (harness/build-kinds.md). The log and --json say which kind was built.
+
 Usage: tools/build [--test | --build-tests] [--filter <pattern>] [--json] [--cpus <n>]
        tools/build [--test] --only <name>[,<name>...] [--json] [--cpus <n>]
        tools/build --slot <n> --stage toolchain|target [--cpus <n>] [--json]
@@ -70,6 +73,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "harness"))
 from checkout_env import checkout_env, refused_under_tests, tests_env
 from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_UIKIT_IMPORTS, TARGET_EXECUTABLES, TARGET_UNITS
+import build_kind
 import build_units
 import first_build
 import relocation
@@ -77,6 +81,7 @@ import relocation
 LIMITED = os.path.join(WT, "harness", "limited")
 LOGS = os.path.join(WT, ".build", "logs")
 TARGET_OUT = os.path.join(WT, ".build", "nashi-target")
+KIND = build_kind.FULL  # of this run, set by main() (harness/build-kinds.md)
 SWIFT_VERSION = "6"
 STAGE_TABLE = os.path.join("conformance", "holdout", "RegisteredProbes.swift")
 PYTHON_RUNNER = os.path.join("Tests", "NashiBuildTests", "run_tests.py")
@@ -186,13 +191,15 @@ def swift_module(module, files, out, flags, threads, log_path, private_flags=Non
     # SwiftUI calls the package declarations of UIKit and QuartzCore (Sources/UIKit/build-module).
     package = ["-package-name", "NashiUI"] if module == "SwiftUI" else []
     library = os.path.join(lib, "lib%s.so" % module)
-    return relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module, *package,
+    command = [flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module, *package,
             "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
             "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"), "-emit-library", "-module-link-name", module,
             *flags["swiftc_flags"], *private_flags["swiftc_flags"],
             *flags["link_flags"], *private_flags["link_flags"],
             "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
-            *files, "-o", library], library, WT)
+            *files, "-o", library]
+    command = [build_kind.optimization(KIND) if word == "-O" else word for word in command]
+    return relocation.relocatable(command, library, WT)
 
 
 def with_module(flags, out):
@@ -331,7 +338,8 @@ def unit_names(framework_units):
 def build_tools(swiftc):
     """What every unit is made with besides its own sources and command."""
     official = shutil.which("swiftc", path=ENV["PATH"])
-    repository = claimed_files(("tools/build", "harness/build_units.py", "harness/target_modules.py", "harness/relocation.py"))
+    repository = claimed_files(("tools/build", "harness/build_kind.py", "harness/build_units.py", "harness/target_modules.py",
+                                "harness/relocation.py"))
     return {"repository": repository,
             # A toolchain that cannot be told is different every time, so that nothing is kept.
             "swiftc": [swiftc, build_units.toolchain_identity(swiftc)] if swiftc else time.time_ns(),
@@ -395,8 +403,9 @@ def target_modules(log_path, threads):
     final = os.path.join(TARGET_OUT, "flags.json")
     all_made = os.path.join(TARGET_OUT, "all-made")
     every = every_unit()
-    # The checks of a landing and the nightly, which set the variable, do not read a kept build.
-    if not every and not first_build.has_target(WT):
+    # The checks of a landing and the nightly, which set the variable, do not read a kept build,
+    # nor does a build of a Work step's kind: a kept build is a full one.
+    if not every and KIND == build_kind.FULL and not first_build.has_target(WT):
         said = first_build.restore(WT, first_build_store(), toolchain())
         with open(log_path, "a") as log:
             log.write("tools/build: %s\n" % said)
@@ -409,6 +418,7 @@ def target_modules(log_path, threads):
     if (every != "force" and (not every or os.path.isfile(all_made))
             and up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
                            os.path.join("harness", "target_modules.py"), os.path.join("harness", "build_units.py"),
+                           os.path.join("harness", "build_kind.py"),
                            os.path.join("tools", "build-harfbuzz"), os.path.join("harness", "relocation.py"))
             and os.path.isfile(read_flags(final)["swiftc"])
             and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)
@@ -869,6 +879,14 @@ def main():
     if args.keep_first_build is not None:
         return keep_first_build(args.keep_first_build)
     args.test = args.test or bool(args.filter)
+    try:
+        kind, why = build_kind.effective(WT)
+    except build_kind.Unusable as error:
+        print("tools/build: error: %s" % error, file=sys.stderr)
+        return 2
+    global KIND
+    KIND = os.environ[build_kind.VARIABLE] = ENV[build_kind.VARIABLE] = kind
+    said = "%s build%s" % (kind, ": " + why if why else "")
     threads = args.cpus or len(os.sched_getaffinity(0))
     ENV["NASHI_COMPILER_THREADS"] = "%d" % threads
     python, xctest, targets = [], [], []
@@ -886,12 +904,19 @@ def main():
     os.makedirs(LOGS, exist_ok=True)
     log_path = os.path.join(LOGS, "%d.log" % time.time_ns())
     open(log_path, "a").close()
-    result = {"build_ok": False, "target_ok": None, "probekit_ok": None, "probes_ok": None, "tests_ok": None, "interface_differences": []}
+    result = {"kind": kind, "build_ok": False, "target_ok": None, "probekit_ok": None, "probes_ok": None, "tests_ok": None, "interface_differences": []}
     package = None
     # A build of the worktree and the builds of its slots do not overlap; slots do.
     lock = open(os.path.join(WT, ".build", "build.lock"), "a")
     fcntl.flock(lock, fcntl.LOCK_SH if args.slot is not None else fcntl.LOCK_EX)
+    with open(log_path, "a") as log:
+        log.write("tools/build: %s\n" % said)
     try:
+        # A build of a slot reads the tree that the build of the worktree left.
+        # A worktree that never had another kind has nothing to switch, and its first build finds no tree.
+        if args.slot is None and (kind != build_kind.FULL or os.path.lexists(os.path.join(TARGET_OUT, build_kind.MARKER))
+                                  or os.path.lexists(TARGET_OUT + "-" + build_kind.FULL)):
+            build_kind.switch(TARGET_OUT, kind)
         if args.macro_plugin_trial:
             result["interface_differences"] = macro_plugin_trial(log_path, threads)
             result["target_ok"] = True
@@ -958,6 +983,8 @@ def main():
         note = "; only %s: this is no whole run, `make check` runs the whole suite at the landing" % ", ".join(result["only"])
         if result["build_ok"]:  # what the tests printed, whole when all passed and it is short
             result["tail"] = "".join(printed.splitlines(True)[-ONLY_TAIL:])
+    if kind == build_kind.WORK or why:
+        note = "; %s%s" % (said, note)
     if args.json:
         json.dump(result, sys.stdout, indent=1)
         print()

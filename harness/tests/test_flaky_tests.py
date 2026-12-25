@@ -36,6 +36,7 @@ class FlakyCheckTest(unittest.TestCase):
         self.root = Path(tmp.name)
         for name in ("tools/check", "tools/lint-integrity", "harness/check_details.py",
                      "harness/check-signature", "harness/flaky_tests.py", "harness/holdout_names.py",
+                     "harness/build_kind.py", "harness/work_differences.py",
                      "harness/check_worker.py", "harness/checkout_env.py"):
             path = self.root / name
             path.parent.mkdir(exist_ok=True)

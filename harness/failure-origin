@@ -21,6 +21,9 @@ from holdout_names import HoldoutNames, fail
 from origin_worktrees import cleanup, main_tree as owned_main_tree
 
 ROOT = Path(__file__).resolve().parent.parent
+# The replays rest on the full build (harness/build-kinds.md).
+if __name__ == "__main__":
+    os.environ["NASHI_BUILD_KIND"] = "full"
 MEMORY = Path("harness/state/failure-origin")
 PUBLIC_RATCHET = re.compile(rf"RATCHET (({AREA})/[A-Za-z0-9_]+) is listed in PASSING\.txt and is now ")
 # Lines of `tools/conform --changed` whose failure belongs to no single area.

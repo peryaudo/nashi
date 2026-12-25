@@ -45,7 +45,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_
           "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/land_trial.py", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/adr-purpose",
-          "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky",
+          "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]

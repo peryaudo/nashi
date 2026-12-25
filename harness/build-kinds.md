@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# The two kinds of build of the Nashi target (ADR-0360)
+
+| Kind | Compiler | Swift modules of the target | Who builds it |
+|---|---|---|---|
+| `full` | `$NASHI_TOOLCHAIN_DIR/build`, with assertions | `-O` | `make check`, landings, the nightly, the replays of `harness/failure-origin`, every run that writes a record, and every step but Work |
+| `work` | `$NASHI_TOOLCHAIN_DIR/build-noassert`, `LLVM_ENABLE_ASSERTIONS=FALSE` | `-Onone` | the implementer's steps |
+
+`NASHI_BUILD_KIND` asks for a kind: `full`, `work`, or unset or empty for `full`. Another value
+ends `tools/build` with status 2. `harness/agent-run` sets `work` for the implementer and `full`
+for every other session. `tools/check`, `harness/land`, `tools/nightly`, `harness/failure-origin`
+and the writing modes of `tools/conform` set `full`.
+
+`work` is made only when both compilers are good (`toolchain/build`, "The last good build") and
+were built from the same sources; else the build is `full` and says why. The second compiler is
+made by `toolchain/build --without-assertions`, from the same pins, patches and options, in a build
+directory of its own with its own log, record and kept copies; it is no part of the product. A
+change of the patch series needs both builds again. `ThirdParty` and the package are built as before.
+
+## Which kind was built
+
+The log of `tools/build` begins with `tools/build: <kind> build` and, when `work` was asked for and
+not made, the reason. The last line says the same for a `work` build and for that case, and
+`--json` answers `kind`.
+
+## Trees
+
+Each kind has a target tree of its own. The one in use is `.build/nashi-target`, which holds its
+kind in the file `kind`; the other lies beside it as `.build/nashi-target-<kind>`. `tools/build`
+renames them under its lock before it builds, so the paths in records and `flags.json` stand.
+`.build/nashi-target/stage`, the probes `tools/conform` stages to be built, goes with the path. A
+tree without `kind` is `full`. A link, a file in a tree's place, an unreadable marker or a tree in
+the way ends the build with status 3 and is left as it is. The record of a run of `tools/conform`
+in a session is of one kind.
+
+## A check that fails
+
+When a public probe or a Python test fails in `tools/check` and a `work` build can be made, the
+failed areas and tests run once more with it. What passes there fails by the kind of build and is
+named, one line each:
+
+```
+make check: passes with the build of a Work step: <Module>/<Area>/<probe> | <module.Class.method>
+```
+
+A run that judges nothing gives `make check: not told apart by the kind of build: <reason>`. Holdout
+probes run in no Work step and are never named. The tree of the `full` build is put back.

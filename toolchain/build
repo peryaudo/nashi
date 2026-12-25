@@ -4,9 +4,17 @@
 patch series (PROMPT.md §6.1), set the built clang up for the Nashi target, and build the standard
 library of that target with Objective-C interop.
 
-    toolchain/build [--jobs <n>] [--pins <file>] [--patches <dir>] [--objc4 <program>]
+    toolchain/build [--without-assertions] [--jobs <n>] [--pins <file>] [--patches <dir>] [--objc4 <program>]
                                                    start the build as a background job
-    toolchain/build --status                       say what the last job did, or that one is running
+    toolchain/build --status [--without-assertions]
+                                                   say what the last job did, or that one is running
+
+`--without-assertions` builds the second compiler, for the Work steps (harness/build-kinds.md):
+the same sources, patches and options but `--no-assertions` and `LLVM_ENABLE_ASSERTIONS=FALSE`.
+Everything below that is said of $NASHI_TOOLCHAIN_DIR/build holds for it in
+$NASHI_TOOLCHAIN_DIR/build-noassert. Both builds use the same patched copies, so one job at a
+time holds $NASHI_TOOLCHAIN_DIR/nashi-copies.lock, and a job of either kind is refused while the
+other runs.
 
 The sources are the checkout of toolchain/fetch in $NASHI_TOOLCHAIN_DIR (default
 ~/.cache/nashi-toolchain), which must be exactly at its pins and is never written to, and the
@@ -295,6 +303,9 @@ OBJC4_BUILD = os.path.join(os.path.dirname(HERE), "ThirdParty", "objc4", "elf", 
 ORACLE_ENV = os.path.join(os.path.dirname(HERE), "oracle", "ORACLE_ENV.json")
 DEFAULT_DIR = os.path.join("~", ".cache", "nashi-toolchain")
 SUBDIR = "nashi"
+# The build directory of each kind of compiler, below $NASHI_TOOLCHAIN_DIR.
+BUILD_DIR, NOASSERT_DIR = "build", "build-noassert"
+COPIES_LOCK_NAME = "nashi-copies.lock"  # below $NASHI_TOOLCHAIN_DIR: the patched copies, which both kinds build from
 LOG_NAME = "nashi-build.log"
 LOCK_NAME = "nashi-build.lock"
 HELLO_NAME = "nashi-hello"
@@ -990,7 +1001,7 @@ def stdlib_command(root, build, version):
         ("CMAKE_BUILD_TYPE", "Release"), ("CMAKE_C_COMPILER", shutil.which("clang")), ("CMAKE_CXX_COMPILER", shutil.which("clang++")),
         ("CMAKE_Swift_COMPILER", shutil.which("swiftc")), ("CMAKE_C_FLAGS", warnings), ("CMAKE_CXX_FLAGS", warnings),
         ("LLVM_DIR", os.path.join(llvm, "lib", "cmake", "llvm")),
-        ("LLVM_ENABLE_ASSERTIONS", "TRUE"), ("BOOTSTRAPPING_MODE", "HOSTTOOLS"),
+        ("LLVM_ENABLE_ASSERTIONS", "TRUE" if asserting(build) else "FALSE"), ("BOOTSTRAPPING_MODE", "HOSTTOOLS"),
         ("SWIFT_HOST_VARIANT", "linux"), ("SWIFT_HOST_VARIANT_SDK", "LINUX"), ("SWIFT_HOST_VARIANT_ARCH", arch), ("SWIFT_SDKS", "LINUX"),
         # The runtime includes headers of libdispatch (Blocks, `os/object.h`); the library itself is not built.
         ("SWIFT_ENABLE_DISPATCH", "TRUE"), ("SWIFT_PATH_TO_LIBDISPATCH_SOURCE", os.path.join(root, "swift-corelibs-libdispatch")),
@@ -1061,11 +1072,11 @@ def stdlib_build_command(build, jobs):
     return [shutil.which("ninja"), "-C", stdlib_tree(build), "-j", str(jobs), "swift-stdlib-%s-%s" % (SUBDIR, platform.machine())]
 
 
-def build_command(root, jobs):
+def build_command(root, jobs, assertions):
     """Upstream's build script, for swiftc and the standard library of the host and nothing else."""
     return [
         os.path.join(copy_path(root, "swift"), "utils", "build-script"),
-        "--release", "--assertions", "--no-swift-stdlib-assertions", "--swift-enable-ast-verifier=0",
+        "--release", "--assertions" if assertions else "--no-assertions", "--no-swift-stdlib-assertions", "--swift-enable-ast-verifier=0",
         "--build-subdir", SUBDIR,
         "--jobs", str(jobs),
         "--extra-cmake-options=-DLLVM_PARALLEL_LINK_JOBS=1,-DSWIFT_PARALLEL_LINK_JOBS=1",
@@ -1075,6 +1086,14 @@ def build_command(root, jobs):
         "--skip-early-swift-driver", "--skip-build-benchmarks", "--skip-build-compiler-rt",
         "--skip-build-clang-tools-extra", "--build-embedded-stdlib=0",
     ]
+
+
+def asserting(build):
+    return os.path.basename(build) != NOASSERT_DIR
+
+
+def build_directory(root, options):
+    return os.path.join(root, NOASSERT_DIR if options["without_assertions"] else BUILD_DIR)
 
 
 def limited_environment(jobs):
@@ -1213,7 +1232,7 @@ class Job:
 
     def run_build(self):
         """Run the build to its end; the text of a failure, or None."""
-        command = build_command(self.root, self.jobs)
+        command = build_command(self.root, self.jobs, asserting(self.build))
         self.say("toolchain/build: start %s pid %d jobs %d: %s" % (
             time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), os.getpid(), self.jobs,
             " ".join(shlex.quote(part) for part in command)))
@@ -1564,7 +1583,7 @@ def start(options):
     if jobs > cores():
         raise Usage("--jobs %d is more than the %d cores of this machine" % (jobs, cores()))
 
-    build = os.path.join(root, "build")
+    build = build_directory(root, options)
     check_tree(build)
     size, available = disk(root)
     need = max(0, TREE_BYTES - tree_bytes(build))
@@ -1577,6 +1596,9 @@ def start(options):
     if not take_lock(lock):
         raise Failed("a build is already running in %s (pid %s); see toolchain/build --status" % (build, lock_pid(lock)))
     os.ftruncate(lock, 0)  # the pid of the last job is not the pid of this one
+    copies = open_regular(os.path.join(root, COPIES_LOCK_NAME), os.O_RDWR | os.O_CREAT)
+    if not take_lock(copies):
+        raise Failed("a build of the other kind of compiler is running from the copies in %s" % root)
     sources = {repository: prepare_copy(root, repository, patches[repository]) for repository in PATCHED}
     log_path = os.path.join(build, LOG_NAME)
     log = open_regular(log_path, os.O_RDWR | os.O_CREAT | os.O_APPEND)
@@ -1587,7 +1609,7 @@ def start(options):
 
 
 def status(options):
-    build = os.path.join(toolchain_dir(), "build")
+    build = build_directory(toolchain_dir(), options)
     check_tree(build)
     log_path = os.path.join(build, LOG_NAME)
     try:
@@ -1614,11 +1636,13 @@ def status(options):
 
 
 def parse(argv):
-    options = {"status": False, "jobs": None, "pins": None, "patches": None, "objc4": None}
+    options = {"status": False, "without_assertions": False, "jobs": None, "pins": None, "patches": None, "objc4": None}
     args = list(argv)
     while args:
         arg = args.pop(0)
-        if arg == "--status":
+        if arg == "--without-assertions":
+            options["without_assertions"] = True
+        elif arg == "--status":
             options["status"] = True
         elif arg in ("--jobs", "--pins", "--patches", "--objc4"):
             if not args:

@@ -2099,3 +2099,28 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (3): units are made one after another. A full build of the script before took 226 s and of the units 222 s at one load, so running units side by side saves nothing near 10 %.
 - Rejected: a directory of its own for each unit (changes the layout that clients and `flags.json` name); side by side with the Swift compilers' threads divided (no measured need, and every stopped unit would have to stay in doubt).
 - Reversal: pass no `--reuse` and record the script as one unit again.
+
+## ADR-0360 — Work steps build with a compiler without assertions and `-Onone`
+
+- Purpose: a Work step waits on builds that need not be what a landing judges (item `harness/work-build-speed`).
+- Measured (2026-12-25, 32 CPUs shared with other runs): one step is one line changed in a body and one in a public declaration of a file of the module (`UIKit/UILabel.swift`, `SwiftUI/Fonts.swift`), `tools/build`, the public probes of `UIKit/UIView` (607) or `SwiftUI/ViewCore` (236) with `--timeout 5`, half the limit of a probe, and one session test (`test_live_session...test_pictures_touches_and_keys`, `test_safe_area_insets...test_each_part_the_area_draws_is_at_its_place`), on trees of `harness/target-module-reuse`; variants in turn, three rounds. A step remade `UIKit`, `SwiftUI` and `SwiftData`, the `SwiftUI` step too, since it also undid the edit of the step before; a step that had made another set of units, after a system package update among them, was run again. User and system seconds of all processes, the three runs and the saving of their mean against the build of today:
+
+| variant | `UIKit` step | saves | `SwiftUI` step | saves | peak memory, GiB |
+|---|---|---|---|---|---|
+| today | 256, 324, 232 |  | 266, 240, 230 |  | 1.5 |
+| (a) no assertions | 202, 230, 188 | 24% | 214, 191, 180 | 21% | 1.1 |
+| (b) `-Onone`, `UIKit` and `SwiftUI`, whole module | 122, 181, 118 | 48% | 122, 122, 138 | 48% | 1.1 |
+| (b) the same, incremental | 134, 215, 228 | 29% | 134, 137, 140 | 44% | 5.3 |
+| (b) `-Onone`, all modules, whole module | 132, 169, 119 | 48% | 113, 108, 105 | 56% | 1.0 |
+| (b) the same, incremental | 127, 155, 120 | 51% | 128, 118, 112 | 51% | 5.4 |
+| (a) and (b), `UIKit` and `SwiftUI`, whole module | 94, 92, 90 | 66% | 100, 97, 100 | 60% | 1.6 |
+| (a) and (b), all modules, whole module | 92, 86, 90 | 67% | 83, 81, 81 | 67% | 1.1 |
+
+- Measured, beside: every run gave the same documents for all 843 probes and every test passed. The live session test took 2.4 to 4 CPU s and 16 s of clock today, 11 to 15 CPU s and 25 to 31 s with `-Onone` for all modules, far from its limit of 300 s. A build of every unit took 1026 CPU s today and 779 without assertions. A target tree is 0.30 to 0.38 GB, 0.42 to 0.43 GB incremental; the build tree of the second compiler 6.9 GB (kept copy 0.74 GB) beside 9.9 GB, built in 51 minutes. With `SwiftUI/SymbolImages` as the area, one run each, running the probes took 466 CPU s with and 468 without assertions: a step that mostly runs probes gains less.
+- Measured, the incremental mode: Nashi's compiler has no `swift-driver` and refuses `-incremental`. The measurement drove Nashi's frontend by the official toolchain's driver and linked with Nashi's compiler.
+- Decision: both (a) and (b) pass the item's rule, and the pair with `-Onone` for all modules beats the better single variant by more than 10% in both steps, so Work steps build it, whole module (`harness/build-kinds.md`). Checks, landings, the nightly, replays and records keep assertions and `-O`.
+- Decision: the two kinds keep their target trees apart by renaming them into `.build/nashi-target`, which every tool and test reads; without a compiler of the same sources a Work step builds `full` and says so.
+- Rejected: the incremental mode (no saving of processor time over the whole module, five times the memory, and a second driver); `-Onone` for `UIKit` and `SwiftUI` alone (slower in the `SwiftUI` step); a second output path that each of some 130 readers of `.build/nashi-target` would choose.
+- Consequence: the first Work build of an item is a build of every module, beside the full one its worktree began with (about 300 CPU s with `-Onone` and without assertions, measured), and the second tree takes its space. A change of the patch series needs `toolchain/build --without-assertions` again.
+- Not measured: the whole of the probes and tests with the Work build; a check that fails names what passes with it.
+- Reversal: make `harness/agent-run` set `full` for the implementer.

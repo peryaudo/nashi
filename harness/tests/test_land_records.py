@@ -390,7 +390,8 @@ class RecordsCheckTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         for path in ("Makefile", "tools/check", "harness/env.sh", "harness/check_details.py",
-                     "harness/holdout_names.py", "harness/flaky_tests.py", "harness/checkout_env.py", "toolchain/SWIFT_VERSION"):
+                     "harness/holdout_names.py", "harness/flaky_tests.py", "harness/checkout_env.py", "toolchain/SWIFT_VERSION",
+                     "harness/build_kind.py", "harness/work_differences.py"):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / path, self.root / path)
         for command in (*LINTS, *API_USAGE):

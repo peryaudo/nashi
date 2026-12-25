@@ -29,7 +29,8 @@ COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/c
           "harness/failure-origin", "harness/check_worker.py", "harness/flaky_tests.py",
           "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py",
           "harness/record_files.py", "harness/land_trial.py", "harness/run_reaper.py", "harness/long_run_worker.py",
-          "tools/check", "toolchain/SWIFT_VERSION"]
+          "tools/check", "toolchain/SWIFT_VERSION",
+          "harness/build_kind.py", "harness/work_differences.py"]
 HOOK = '''root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
 slug=$(basename "$(git rev-parse --show-toplevel)")
 hook="$root/.git/during-%s-$slug"

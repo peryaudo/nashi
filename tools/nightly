@@ -173,6 +173,8 @@ def api_report(wt):
 
 
 def main():
+    # What this run writes or judges rests on the full build (harness/build-kinds.md).
+    os.environ["NASHI_BUILD_KIND"] = "full"
     if sys.argv[1:] == ["--due"]:
         print("due" if due() else "not due")
         return 0

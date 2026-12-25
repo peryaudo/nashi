@@ -25,7 +25,7 @@ from hang_limit import HANG_LIMIT
 
 sys.dont_write_bytecode = True
 
-COPIED = ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py",
+COPIED = ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
           "harness/relocation.py", "harness/first_build.py", "Sources/UIKit/build-module", "toolchain/SWIFT_VERSION")
 
 FRAMEWORKS = '''#!/usr/bin/env python3

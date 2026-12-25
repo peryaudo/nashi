@@ -2406,7 +2406,8 @@ class Runner:
         except ValueError as error:
             raise Stop(FAILED, str(error))
         parts = (self.with_sources(self.package_signature(list(own.values())), probes), mine, ",".join(sorted(kinds)), repr(float(timeout)), timezone,
-                 "%s=%s" % (DETERMINISTIC_HASHING, "1" if self.pinned_hashing else "unset")) + tuple(classes)
+                 "%s=%s" % (DETERMINISTIC_HASHING, "1" if self.pinned_hashing else "unset"),
+                 "NASHI_BUILD_KIND=%s" % os.environ.get("NASHI_BUILD_KIND", "")) + tuple(classes)
         return sha256("\0".join(parts).encode("utf-8", "surrogateescape"))
 
     def session_file(self):
