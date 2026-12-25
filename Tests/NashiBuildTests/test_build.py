@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import base64
 import hashlib
+import importlib.util
 import json
 import os
 import plistlib
@@ -2292,24 +2293,64 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             "dismiss_controller_presented_by_uikit": {"presentedCounts", "afterCounts"},
         }
         area = "SwiftUI/EnvironmentActions"
-        results = REPOSITORY / ".build/conform/results" / area
-        for name in probes:
-            (results / f"{name}.json").unlink(missing_ok=True)
-            # One run for each probe: a filter names one, and the area's others are not built.
-            run = subprocess.run([REPOSITORY / "tools/conform", "--filter", f"{area}/{name}", "--no-write"],
-                                 capture_output=True, text=True, timeout=HANG_LIMIT)
-            # 1 is "not everything passes"; any other failure is one of the machinery.
-            self.assertIn(run.returncode, (0, 1), run.stdout + run.stderr)
         comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))
+        documents = self.run_target_probes(area, probes)
         for name, counts in probes.items():
             golden = comparator["loads"]((REPOSITORY / "conformance/goldens" / area / f"{name}.json").read_text())
-            actual = comparator["loads"]((results / f"{name}.json").read_text())
+            actual = comparator["loads"](documents[name])
             for document in (golden, actual):
                 kept = [record for record in document["records"] if record["key"] not in counts]
                 self.assertEqual(len(document["records"]) - len(kept), len(counts), name)
                 self.assertTrue(kept, name)
                 document["records"] = kept
             self.assertEqual(comparator["compare_documents"](golden, actual), [], name)
+            # The comparison is not blind: each record that is no count, once changed, is reported.
+            for index, record in enumerate(actual["records"]):
+                changed = dict(actual, records=list(actual["records"]))
+                changed["records"][index] = dict(record, value="changed")
+                self.assertNotEqual(comparator["compare_documents"](golden, changed), [], (name, record["key"]))
+
+    def run_target_probes(self, area, names):
+        """Builds the public probes `names` of `area` with ProbeKit and the probe host for the
+        target in a directory of its own, runs them there, and returns their result documents.
+        It takes no lock of the worktree: `make check` holds `runner.lock` while the tests run."""
+        linux = REPOSITORY / "conformance/ProbeKit/Linux"
+        spec = importlib.util.spec_from_file_location("nashi_probe_target", linux / "target.py")
+        target = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(target)
+        runner = target.runner
+        module, area_name = area.split("/")
+        with tempfile.TemporaryDirectory(prefix="nashi-probes-") as scratch:
+            out = Path(scratch)
+            own = {name: runner.Probe(f"{area}/{name}", False, f"probe_{module}_{area_name}_{name}",
+                                      (REPOSITORY / "conformance/probes" / area / f"{name}.swift").read_bytes())
+                   for name in names}
+            flags = target.read_flags(str(REPOSITORY / ".build/nashi-target/flags.json"))
+            flags["swiftc_flags"] += ["-D", "NASHI_TARGET_PROBE_HOST"]
+            (out / "bin").mkdir()
+            with (out / "build.log").open("w") as log:
+                target.OUTPUT = log
+                try:
+                    kit = target.library(flags, "ProbeKit", target.set_sources(str(linux.parent)), str(out), HANG_LIMIT)
+                    sources, token = target.stage(str(linux.parent), str(out), own, HANG_LIMIT)
+                    staged = target.library(kit, "ProbeStage", sources, str(out / "stage"), HANG_LIMIT)
+                    host = out / "bin/ProbeHost"
+                    target.command([staged["swiftc"], "-target", staged["triple"], "-swift-version", target.SWIFT_VERSION,
+                                    "-module-name", "ProbeHost", "-Onone", *staged["swiftc_flags"],
+                                    str(linux / "Host/main.swift"), "-o", str(host), *staged["link_flags"]],
+                                   HANG_LIMIT, "the build of the probe host")
+                except target.Failed as error:
+                    log.flush()
+                    self.fail(f"{error}\n{(out / 'build.log').read_text()[-20000:]}")
+            repository = runner.Runner(str(REPOSITORY), limiter=[])
+            own_runner = runner.Runner(str(out), limiter=[], host=str(host))
+            # The fonts and the environment of the repository's runs, in this directory.
+            own_runner.host_environment = repository.host_environment
+            own_runner.launch([own[name] for name in sorted(own)], token, runner.DEFAULT_TIMEOUT,
+                              repository.pin(), repository.public_classes(), ("launch",))
+            for name, probe in own.items():
+                self.assertEqual(probe.status, "ok", f"{name}: {probe.detail}")
+            return {name: probe.document.decode() for name, probe in own.items()}
 
     def test_touch_delivery_matches_recording(self):
         from contextlib import redirect_stdout
