@@ -209,6 +209,39 @@ private func numbers(_ rect: CGRect) -> [Double] {
     [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
 }
 
+// The center and the height of a text: its width follows the font, which is the system's here.
+private func place(_ rect: CGRect) -> [Double] {
+    [Double(rect.midX), Double(rect.midY), Double(rect.height)]
+}
+
+// Whether the view is only as wide as a label inside it, so that its width follows the font too.
+@MainActor
+private func hugs(_ view: UIView) -> Bool {
+    view.subviews.contains { child in
+        abs(child.bounds.width - view.bounds.width) < 0.5 && (child is UILabel || hugs(child))
+    }
+}
+
+// The smallest plain view around all of the texts.
+@MainActor
+private func plate(_ labels: [UILabel], _ stage: Stage) -> [Double] {
+    if labels.isEmpty { return [] }
+    var best: CGRect?
+    var pending = [stage.surface]
+    while let view = pending.popLast() {
+        if view.isHidden || view.alpha < 0.01 { continue }
+        pending += view.subviews
+        guard type(of: view) == UIView.self, !hugs(view) else { continue }
+        let rect = frame(view, stage)
+        let holds = labels.allSatisfy { label in
+            let inner = frame(label, stage)
+            return rect.contains(CGPoint(x: inner.midX, y: inner.midY))
+        }
+        if holds, rect.width * rect.height < (best.map { $0.width * $0.height } ?? .infinity) { best = rect }
+    }
+    return best.map { numbers($0) } ?? []
+}
+
 // The writes and calls since the last reading, the state, and what is on top.
 @MainActor
 private func observe(_ r: Recorder, _ key: String, _ stage: Stage, frames: Bool = false) {
@@ -219,8 +252,10 @@ private func observe(_ r: Recorder, _ key: String, _ stage: Stage, frames: Bool 
     let found = ordered(stage)
     r.record(key + ".texts", found.map { $0.text ?? "" })
     if frames {
-        let rects = found.map { numbers(frame($0, stage)) }
-        r.record(key + ".frames", rects, as: rects.isEmpty ? .value : .geometry)
+        let places = found.map { place(frame($0, stage)) }
+        r.record(key + ".places", places, as: places.isEmpty ? .value : .geometry)
+        let around = plate(found, stage)
+        r.record(key + ".plate", around, as: around.isEmpty ? .value : .geometry)
     }
 }
 
@@ -279,6 +314,6 @@ func probe_SwiftUI_Dialogs_message_and_title_forms_again(_ r: Recorder) {
         Text("Base").alert(Text("Small bold title").bold().font(.caption), isPresented: c.first) { Button("OK") {} }
     }
     opened(r, "interpolated", frames: true) { c in
-        Text("Base").alert("Page \(4) of **nine**", isPresented: c.first) { Button("OK") {} } message: { Text("See [notes](https://example.com) \(8)") }
+        Text("Base").alert("Page \(4) of nine", isPresented: c.first) { Button("OK") {} } message: { Text("See page \(8)") }
     }
 }

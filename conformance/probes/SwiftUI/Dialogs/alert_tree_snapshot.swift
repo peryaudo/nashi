@@ -209,6 +209,39 @@ private func numbers(_ rect: CGRect) -> [Double] {
     [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
 }
 
+// The center and the height of a text: its width follows the font, which is the system's here.
+private func place(_ rect: CGRect) -> [Double] {
+    [Double(rect.midX), Double(rect.midY), Double(rect.height)]
+}
+
+// Whether the view is only as wide as a label inside it, so that its width follows the font too.
+@MainActor
+private func hugs(_ view: UIView) -> Bool {
+    view.subviews.contains { child in
+        abs(child.bounds.width - view.bounds.width) < 0.5 && (child is UILabel || hugs(child))
+    }
+}
+
+// The smallest plain view around all of the texts.
+@MainActor
+private func plate(_ labels: [UILabel], _ stage: Stage) -> [Double] {
+    if labels.isEmpty { return [] }
+    var best: CGRect?
+    var pending = [stage.surface]
+    while let view = pending.popLast() {
+        if view.isHidden || view.alpha < 0.01 { continue }
+        pending += view.subviews
+        guard type(of: view) == UIView.self, !hugs(view) else { continue }
+        let rect = frame(view, stage)
+        let holds = labels.allSatisfy { label in
+            let inner = frame(label, stage)
+            return rect.contains(CGPoint(x: inner.midX, y: inner.midY))
+        }
+        if holds, rect.width * rect.height < (best.map { $0.width * $0.height } ?? .infinity) { best = rect }
+    }
+    return best.map { numbers($0) } ?? []
+}
+
 // The writes and calls since the last reading, the state, and what is on top.
 @MainActor
 private func observe(_ r: Recorder, _ key: String, _ stage: Stage, frames: Bool = false) {
@@ -219,8 +252,10 @@ private func observe(_ r: Recorder, _ key: String, _ stage: Stage, frames: Bool 
     let found = ordered(stage)
     r.record(key + ".texts", found.map { $0.text ?? "" })
     if frames {
-        let rects = found.map { numbers(frame($0, stage)) }
-        r.record(key + ".frames", rects, as: rects.isEmpty ? .value : .geometry)
+        let places = found.map { place(frame($0, stage)) }
+        r.record(key + ".places", places, as: places.isEmpty ? .value : .geometry)
+        let around = plate(found, stage)
+        r.record(key + ".plate", around, as: around.isEmpty ? .value : .geometry)
     }
 }
 
@@ -241,6 +276,38 @@ private func opened<Content: View>(_ r: Recorder, _ key: String, frames: Bool = 
     stage.journal.first?(true)
     stage.open()
     observe(r, key, stage, frames: frames)
+}
+
+// Every UIView and UILabel of exactly that class that can be seen, in the order of the tree. A label,
+// and a view only as wide as its label, give their center and height, since their width follows the
+// system font.
+@MainActor
+private func recordTree(_ r: Recorder, _ key: String, _ stage: Stage) {
+    var kinds: [String] = []
+    var shapes: [[Double]] = []
+    var looks: [[Double]] = []
+    func walk(_ view: UIView, _ depth: Int) {
+        if view.isHidden || view.alpha < 0.01 { return }
+        var next = depth
+        let label = view as? UILabel
+        let own = label != nil ? type(of: view) == UILabel.self : type(of: view) == UIView.self
+        if own, view.bounds.width > 0, view.bounds.height > 0 {
+            kinds.append(String(depth) + (label.map { " UILabel " + ($0.text ?? "") } ?? " UIView"))
+            let rect = frame(view, stage)
+            shapes.append(label != nil || hugs(view) ? place(rect) : numbers(rect))
+            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+            _ = view.backgroundColor?.resolvedColor(with: view.traitCollection)
+                .getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+            looks.append([Double(view.alpha), Double(view.layer.cornerRadius),
+                          Double(red), Double(green), Double(blue), Double(alpha)])
+            next += 1
+        }
+        for child in view.subviews { walk(child, next) }
+    }
+    walk(stage.window, 0)
+    r.record(key + ".kinds", kinds)
+    r.record(key + ".shapes", shapes, as: shapes.isEmpty ? .value : .geometry)
+    r.record(key + ".looks", looks)
 }
 
 @MainActor
@@ -264,6 +331,6 @@ func probe_SwiftUI_Dialogs_alert_tree_snapshot(_ r: Recorder) {
         stage.journal.first?(true)
         stage.open()
         r.record(key + ".presented", stage.presented)
-        r.snapshotCurrent(key + ".tree", stage.window)
+        recordTree(r, key, stage)
     }
 }

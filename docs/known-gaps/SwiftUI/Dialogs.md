@@ -56,3 +56,5 @@ One input, no rule found yet:
 The memo's "Not probed" list holds the open points. The oracle records no accessibility element of an open alert or dialog, so the probes read its texts from the labels of the view tree. Also
 without a probe: Q4, whether a change of the binding is in the tree in the same step as the write (the probe that asked did not record the same in three runs); `two_on_parent_and_child` is
 quarantined for the same reason.
+
+The texts of an open alert or dialog are in the system font, whose widths the target's substitute does not match. The probes record each label's center and height and not its width, so the widths of the texts and of the views only as wide as them are not judged.
