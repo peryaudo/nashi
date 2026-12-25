@@ -3404,7 +3404,10 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 func pixel(_ x: Int, _ y: Int) -> [Int] {
                     (0..<3).map { Int(bytes[y * context.bytesPerRow + x * 4 + $0]) }
                 }
-                let ground = dark ? [0, 0, 0] : [242, 242, 247], row = dark ? [28, 28, 30] : [255, 255, 255]
+                // A sheet is at the elevated level in landscape too (docs/spec/UIKit/ElevatedLevel.md, U8).
+                let elevated = dark && screen == "sheet"
+                let ground = elevated ? [28, 28, 30] : dark ? [0, 0, 0] : [242, 242, 247]
+                let row = elevated ? [44, 44, 46] : dark ? [28, 28, 30] : [255, 255, 255]
                 for quarter in 1...3 {
                     for x in [0, width - 1] {
                         let found = pixel(x, height * quarter / 4)

@@ -127,3 +127,4 @@ Each of these is Unspecified: confirm with a probe.
 - A level read between `present` and its completion, and during an animated presentation and dismissal.
 - A current-context presentation from a presented full-screen controller.
 - A view's own written level, read before the next update.
+- The level and colors of SwiftUI content of a sheet in landscape: the target gives the elevated ones, as U8 records for a UIKit sheet.
