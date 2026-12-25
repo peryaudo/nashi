@@ -443,13 +443,13 @@ internal struct ListMargins {
     let bottom: CGFloat?
     let indicators: UIEdgeInsets
 
-    init(_ environment: EnvironmentValues, appearance: ListAppearance) {
+    init(_ environment: EnvironmentValues, appearance: ListAppearance, sides: UIEdgeInsets) {
         let written = environment.listContentMargins
         let rightToLeft = environment.layoutDirection == .rightToLeft
         let content = written[.content] ?? written[.automatic] ?? ContentMarginValues()
         let side: CGFloat = appearance == .insetGrouped ? 16 : 0
-        left = (rightToLeft ? content.trailing : content.leading) ?? side
-        right = (rightToLeft ? content.leading : content.trailing) ?? side
+        left = sides.left + ((rightToLeft ? content.trailing : content.leading) ?? side)
+        right = sides.right + ((rightToLeft ? content.leading : content.trailing) ?? side)
         top = content.top
         bottom = content.bottom.map { max(0, $0) }
         let marks = written[.indicators] ?? written[.automatic] ?? ContentMarginValues()
@@ -575,9 +575,9 @@ internal struct ListSection {
     var flat: Bool { appearance == .plain || appearance == .inset }
     var clipsCards: Bool { appearance == .insetGrouped && !separators.square }
 
-    init(_ environment: EnvironmentValues, appearance: ListAppearance, width: CGFloat) {
+    init(_ environment: EnvironmentValues, appearance: ListAppearance, width: CGFloat, sides: UIEdgeInsets = .zero) {
         self.appearance = appearance
-        margins = ListMargins(environment, appearance: appearance)
+        margins = ListMargins(environment, appearance: appearance, sides: sides)
         cardWidth = max(0, width - margins.left - margins.right)
         rightToLeft = environment.layoutDirection == .rightToLeft
         hidesFill = environment.scrollContentBackgroundVisibility == .hidden

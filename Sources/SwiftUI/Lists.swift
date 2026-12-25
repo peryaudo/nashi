@@ -391,13 +391,15 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
         }, draw: { rect, _ in
             guard let host = engine.host, !HiddenLayout.active else { return [:] }
-            var safe = engine.navigationRegion?.insets ?? host.safeAreaInsets
+            var safe = engine.addedArea?.container ?? engine.navigationRegion?.insets ?? host.safeAreaInsets
             let area = engine.safeArea(of: host)
             if area.keyboard > area.container.bottom { safe.bottom = area.insets(endingAt: rect.maxY).bottom }
             let bounds = area.frame
             let top = rect.minY <= bounds.minY + safe.top ? safe.top : 0
             let bottom = rect.maxY >= bounds.maxY - safe.bottom ? safe.bottom : 0
-            let viewport = CGRect(x: rect.minX, y: rect.minY - top, width: rect.width, height: rect.height + top + bottom)
+            let sides = engine.addedSides(of: rect)
+            let viewport = CGRect(x: rect.minX - sides.left, y: rect.minY - top,
+                                  width: rect.width + sides.left + sides.right, height: rect.height + top + bottom)
             let scroll = node.listScroll as? ListEditingScrollContainer ?? ListEditingScrollContainer.forList()
             node.listScroll = scroll
             scroll.engine = engine
@@ -433,7 +435,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let scale = UIScreen.main.scale
             func ceilPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
             func alignPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
-            let style = ListPaint(environment, appearance: appearance, width: viewport.width)
+            let style = ListPaint(environment, appearance: appearance, width: viewport.width, sides: sides)
             scroll.indicatorMargins = style.margins.indicators
             let sections = listSections(content.rows)
             // An unmeasured insertion above the viewport uses the minimum

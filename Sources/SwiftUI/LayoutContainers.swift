@@ -66,6 +66,22 @@ internal enum dividerAxis {
     @TaskLocal static var value: Bool? = nil
 }
 
+/// The distance a stack puts between two views when the app names none.
+@MainActor internal func defaultStackGap(_ first: ViewLayout, _ second: ViewLayout, axis: Bool?) -> CGFloat {
+    let before = first.zeroSpacingEdges.contains(axis == true ? .trailing : .bottom)
+    let after = second.zeroSpacingEdges.contains(axis == true ? .leading : .top)
+    if before || after { return 0 }
+    if axis == false {
+        let previous = first.textSpacing, next = second.textSpacing
+        if previous?.leading != nil, let leading = next?.leading {
+            let scale = UIScreen.main.scale
+            return max(0, (leading * scale).rounded(.up) / scale)
+        }
+        if let distance = [previous?.below, next?.above].compactMap({ $0 }).max() { return max(0, distance) }
+    }
+    return 8
+}
+
 @MainActor internal func stackLayout(_ children: [ViewLayout], axis: Bool?, spacing: CGFloat?, alignment: Alignment, environment: EnvironmentValues,
                              isLazy: Bool = false) -> ViewLayout {
     let children = children.filter { $0.count > 0 }
@@ -81,19 +97,7 @@ internal enum dividerAxis {
         }
     }
     func gap(after index: Int) -> CGFloat {
-        if let spacing { return spacing }
-        let before = children[index].zeroSpacingEdges.contains(lastEdge)
-        let after = children[index + 1].zeroSpacingEdges.contains(firstEdge)
-        if before || after { return 0 }
-        if axis == false {
-            let previous = children[index].textSpacing, next = children[index + 1].textSpacing
-            if previous?.leading != nil, let leading = next?.leading {
-                let scale = UIScreen.main.scale
-                return max(0, (leading * scale).rounded(.up) / scale)
-            }
-            if let distance = [previous?.below, next?.above].compactMap({ $0 }).max() { return max(0, distance) }
-        }
-        return 8
+        spacing ?? defaultStackGap(children[index], children[index + 1], axis: axis)
     }
     func sizes(_ offer: CGSize) -> ([CGSize], [CGSize], CGSize) {
         guard let axis else {

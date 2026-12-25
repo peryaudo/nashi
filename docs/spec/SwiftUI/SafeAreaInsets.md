@@ -84,67 +84,77 @@ These are cited, not probed again.
   where it does not, the probe cannot tell the answers apart and the point stays for an app recording.
 - A probe that names `ScrollView` is kept in its own probe, named `scroll_...`, so that the rest builds without it.
 
-## Unspecified: confirm with a probe
+## Oracle answers
+
+Probe names are under `SwiftUI/SafeAreaInsets/`. Frames are on the 402 by 874 screen, whose safe area runs from 62 to 840.
 
 ### Placement and size of an inset
 
-- U1. A bottom and a top inset of a fixed height on a flexible root: whether the content lies inside the safe area against its edge (bottom at 840) or
-  reaches the screen's edge (874); and whether a flexible color or a background style in the content extends into the 34 or 62 points beyond.
-- U2. The proposal to the content: its size when it is flexible in the inset's dimension (all of the space, half of it, or its ideal size), and in the
-  other dimension the modified view's width, the safe area's width or nothing.
-- U3. The modified view: whether its frame shrinks by the content's size, or keeps its frame and only reports a larger `safeAreaInsets`. Compare a
-  flexible color, a reader, and a fixed view's center.
-- U4. A fixed 100 by 60 modified view in the full screen: whether the content stands at the screen's safe edge or next to the view, what the result's
-  frame is, and whether `alignment` is measured against the view or against the space offered.
-- U5. `alignment` `.leading`, `.center`, `.trailing` with content narrower than the view, and content wider than the view; for the side edges `.top`,
-  `.center`, `.bottom`.
-- U6. `spacing`: what `nil` gives, beside a color and beside a `Text`, against `0` and `8`; whether it is added to the safe area together with the
-  content; a negative value; and whether it remains when the content is an `EmptyView` or an `if` that is false.
-- U7. Two insets on the same edge: whether the one nearer the view in the chain lies nearer the view or nearer the screen's edge. Insets on two
-  opposite or two adjacent edges: which content gets the corner.
-- U8. Leading and trailing with `layoutDirection` right to left.
-- U9. An inset on a child in a `VStack` or `HStack` that does not touch the safe area's edge: whether the content takes space from that child alone,
-  and whether the siblings move. On a child that touches it.
-- U10. Content larger than the space: whether the modified view gets zero, and where the content overflows.
+- U1. The content stands inside the safe area against its edge (a bottom bar ends at 840). A flexible color in it stays there; a background
+  style in it reaches to the screen's edge (`inset_content_extends_into_margin`).
+- U2. The content is offered the whole space in both dimensions, whatever its ideal size (`inset_flexible_content_proposal`), and what it
+  takes along the edge's axis is taken from the modified view, down to zero.
+- U3. The modified view shrinks by the content's size and the spacing, and reports that much more on that edge
+  (`inset_vertical_flexible`).
+- U4, U5. The result is as long as the view, the spacing and the content, and as wide as the wider of the two. The view is centered across it
+  and the content is aligned to the view, not to the space offered, also when it is wider than the view (`inset_fixed_view_alignment`,
+  `inset_alignment_narrow_and_wide`, `inset_leading_alignment`).
+- U6. `nil` spacing is 8 beside a color (`inset_spacing_values`). Beside a `Text` under or over the view it is 4.041992 for 17 point
+  BIZ UDGothic (`inset_default_spacing_beside_text`); no rule is known for that figure, and the target takes the distance a `VStack` would.
+  Spacing is part of what is added to the safe area, and a negative one reduces it. An `if` that is false keeps a written spacing and no
+  other; a written `EmptyView` leaves the view no length at all (`inset_empty_content`). The target offers the content the space less the
+  spacing, which is what makes the latter come out.
+- U7. Of two insets on one edge the one applied first lies nearer the view. On adjacent edges the inset applied later takes the corner
+  (`inset_two_on_one_edge`, `inset_opposite_and_adjacent_edges`).
+- U8. Right to left, leading is the right side (`inset_horizontal_right_to_left`).
+- U9. An inset on a child of a stack takes its length from that child alone, whether or not the child ends at a safe edge
+  (`inset_on_child_of_stack`).
+- U10. Content longer than the space leaves the view zero and the result longer than the space, centered in it. A view that so covers the
+  safe length and more reports as its inset on such an edge its distance from the screen's edge, 1 point in the recording (`inset_oversized_content`).
 
 ### safeAreaPadding
 
-- U11. The amount of `safeAreaPadding()` and of `safeAreaPadding(.horizontal)` with no length: 16 as `padding`, or another value.
-- U12. On a flexible root: whether the frame shrinks as under `padding` while a reader's insets grow, or the frame stays. Compare a flexible color, a
-  fixed view and a reader, with one length, with `EdgeInsets` and with one edge.
-- U13. Whether it adds to the device's inset (bottom 34 + 20) or takes the larger; two of them in a chain; a negative length.
-- U14. On a child in the middle of a stack that touches no safe edge: whether it still insets by the amount.
-- U15. Whether a background style or a flexible color with `ignoresSafeArea` inside it reaches over the padded strip, and with which of `.container`
-  and `.keyboard`.
+- U11. Without a length it adds 16 (`padding_default_amount`).
+- U12. The view is inset and sized as under `padding`, and reports the amount as safe area (`padding_forms_on_flexible_and_fixed`).
+- U13. It adds to the device's inset, two add up, and a negative length adds nothing (`padding_accumulates_with_device`).
+- U14. It insets a view in the middle of a stack too (`padding_on_middle_of_stack`).
+- U15. The added strip is part of the `container` region: `ignoresSafeArea` of `.container` or `.all` reaches over it and on to the screen's
+  edge, `.keyboard` does not, and a background style reaches over it (`padding_reached_by_background`).
 
 ### ignoresSafeArea over added areas
 
-- U16. `ignoresSafeArea` on the modified view inside an inset: whether it extends under the content to the screen's edge, stops at the content, or
-  changes nothing; the same outside the inset modifier. The same two over `safeAreaPadding`.
-- U17. Which region an added area belongs to: `.container`, `.keyboard` or neither, each compared with the other after an inset and after padding.
-- U18. `ignoresSafeArea` on the inset content: whether a flexible content then reaches the screen's edge, and whether the modified view's inset changes.
+- U16. Inside an inset or padding modifier it leaves the frame of the modified view as it was; outside one it gives the modifier the whole
+  screen, and the content then stands at the screen's edge (`ignores_inside_and_outside_inset`, `ignores_inside_and_outside_padding`,
+  `ignores_edges_left_out`).
+- U17. The frames of `ignores_region_of_added_area` are the same for both regions; which region an added area belongs to shows in U15.
+- U18. On the inset content it leaves the frames as they were (`ignores_on_inset_content`).
 
 ### List
 
-- U19. A bottom and a top inset on a `List`: whether its frame stays the whole screen with a larger `adjustedContentInset` (and the rows and offset
-  that follow from it), or its frame shrinks. Values of `contentInset` and `adjustedContentInset` with and without the inset.
-- U20. A leading inset and `safeAreaPadding(.horizontal, 20)` on a `List`: rows narrowed, list frame narrowed, or neither. `safeAreaPadding(.bottom)`
-  against the bottom inset of the same height.
+- U19. The list's frame shrinks, its scroll view stays the whole screen, and the added length is part of `adjustedContentInset`;
+  `contentInset` stays zero (`list_vertical_inset`, `list_bottom_padding`).
+- U20. At the sides the list's frame narrows and its rows with it, while the scroll view keeps the whole width and no side inset
+  (`list_horizontal_added_area`).
 
 ### Keyboard
 
-- U21. With the keyboard up and a bottom inset: whether the content's bottom goes to the keyboard's top (539) and the view's inset is 335 plus the
-  content's height; whether a content that ignores `.keyboard` stays at 840.
-- U22. With the keyboard up and `safeAreaPadding(.bottom, 20)`: an inset of 355, of 335, or of 54.
-- U23. With the keyboard up over a `List` with a bottom inset: its frame and `adjustedContentInset.bottom`.
+- U21. A bottom inset's content stands on the keyboard and the view's inset is 335 plus its height (`keyboard_bottom_inset`). Ignoring
+  `.keyboard` outside the inset leaves the content at 840; ignoring it on the view inside leaves the view's frame as it was
+  (`keyboard_ignores_over_inset`).
+- U22. `safeAreaPadding(.bottom, 20)` gives 355 (`keyboard_bottom_padding`).
+- U23. A list with a bottom inset has `adjustedContentInset.bottom` 385 (`keyboard_list_inset`).
+
+## Unspecified: confirm with a probe
 
 ### ScrollView (probes apart)
 
-- U24. A bottom, a top and a leading inset on a `ScrollView`: the scroll view's frame, `contentInset`, `adjustedContentInset`, `contentOffset` and the
-  first row's frame.
+- U24. A bottom, a top and a leading inset on a `ScrollView`: the scroll view's frame, `contentInset`, `adjustedContentInset`, `contentOffset`
+  and the first row's frame.
 - U25. `safeAreaPadding` on a `ScrollView`, vertical and horizontal, against `padding` of its content: the same values.
 - U26. `ignoresSafeArea` on a `ScrollView`: its frame and its adjusted inset; and on its content.
 - U27. The keyboard up over a `ScrollView` with a bottom inset.
+
+The goldens of the `scroll_` probes hold these; the target has no `ScrollView` yet.
 
 ## Not probed
 
@@ -152,3 +162,6 @@ These are cited, not probed again.
   content's and the bar's frames, would settle it.
 - Body evaluation counts when the inset content changes size.
 - Other screen sizes and landscape.
+- Content of several views, and a modified view of several views, in the area's modifiers; the target traps. Frames of each would settle it.
+- A spacing or a length that is not finite; the target traps.
+- Baseline alignments on a side edge; the target traps.

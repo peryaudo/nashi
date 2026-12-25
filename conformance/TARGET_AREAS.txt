@@ -248,3 +248,4 @@ SwiftUI/Transitions
 SwiftUI/FormParts
 SwiftUI/Toolbars
 SwiftData/ContainersAndQueries
+SwiftUI/SafeAreaInsets
