@@ -3,7 +3,7 @@
 
 PROMPT.md §4.8, ADR-0357, ADR-0358. The code is `harness/first_build.py`;
 `harness/tests/test_first_build.py` compares what a copied build does with what a
-full build does.
+full build does, and what the real steps of the frameworks unit make at two paths.
 
 ## The kept build
 
@@ -38,12 +38,14 @@ what happened (`first_build`, [land-result.md](land-result.md)).
 
 ## Copying
 
-`tools/build`, before step 2, in a worktree that has no `.build/nashi-target`,
-unless `NASHI_EVERY_UNIT` is set, which the checks of a landing and the nightly
+`tools/build`, before step 2, in a worktree whose `.build/nashi-target` holds
+neither units nor records, unless `NASHI_EVERY_UNIT` is set, which the checks of a landing and the nightly
 set. Every file is read, compared with its digest and written anew: no link to the
 kept build, hard or symbolic, is made. `flags.json` and the symbol graphs get the
 worktree's path, and their records the digests of that. The copy is made in
-`.build/nashi-target.first` and renamed when it is whole.
+`.build/nashi-target.first` and moved into the target when it is whole, the
+records last. A probe run's `stage/`, `probes/` and `ProbeKit/` may be there
+before (`tools/conform` of one area stages its probes before it builds), and stay.
 
 Then the build goes on as after any change: `flags.json` is absent, so no
 modification time decides, and each unit's record is compared with digests of the

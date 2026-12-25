@@ -217,11 +217,32 @@ def copy(top, store, toolchain, staging):
     return manifest
 
 
-def restore(top, store, toolchain):
-    """Gives a worktree that has no target the kept build. Returns what it did in one line, or None
-    where there is a target already. Every way of failing leaves no target, so that all is built."""
+def has_target(top):
+    """Whether the worktree's target holds anything a build made: units, records or any other entry
+    but those of a probe run, which a runner can put there before the first build."""
     out = os.path.join(top, OUT)
-    if os.path.lexists(out):
+    if not os.path.lexists(out):
+        return False
+    return not stat.S_ISDIR(os.lstat(out).st_mode) or any(name not in PROBE_RUN for name in os.listdir(out))
+
+
+def put_in_place(staging, out):
+    """Moves the copy `staging` to `out`, beside what a probe run has put there. The records go
+    last: without them no unit is kept."""
+    if not os.path.lexists(out):
+        os.rename(staging, out)
+        return
+    for name in sorted(os.listdir(staging), key=lambda name: (name == "records", name)):
+        os.rename(os.path.join(staging, name), os.path.join(out, name))
+    os.rmdir(staging)
+
+
+def restore(top, store, toolchain):
+    """Gives a worktree whose target no build has made the kept build. Returns what it did in one
+    line, or None where there is one already. Every way of failing before the copy is whole leaves
+    nothing of it, so that all is built."""
+    out = os.path.join(top, OUT)
+    if has_target(top):
         return None
     staging = out + ".first"
     try:
@@ -232,7 +253,7 @@ def restore(top, store, toolchain):
             raise Unusable("no build is kept")
         os.makedirs(staging)
         manifest = copy(top, store, toolchain, staging)
-        os.rename(staging, out)
+        put_in_place(staging, out)
     except (Unusable, OSError, ValueError, KeyError, TypeError, build_units.Unreadable) as error:
         shutil.rmtree(staging, ignore_errors=True)
         return "first build: a full build, as the kept build is not used: %s" % error

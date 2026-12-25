@@ -7,6 +7,8 @@ The cases of harness/first_build.py use made-up targets. Those of tools/build us
 of test_build_units.py, committed, with a second worktree of it at another path.
 """
 import concurrent.futures
+import importlib.machinery
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -230,6 +232,21 @@ class Kept(unittest.TestCase):
         self.assertIsNone(self.restore())
         self.assertEqual(self.files(self.other), ["mine"])
 
+    def test_a_fresh_worktree_that_holds_only_a_stage_of_probes_gets_the_kept_build(self):
+        self.keep()
+        self.put(self.other, "stage/conformance/probes/a.swift", "staged")
+        self.assertIn("copied", self.restore())
+        self.assertEqual((self.other / OUT / "stage/conformance/probes/a.swift").read_text(), "staged")
+        self.assertEqual((self.other / OUT / "frameworks/lib/libBase.so").read_text(), "one")
+        self.assertTrue((self.other / OUT / "records/frameworks.json").is_file())
+        self.assertFalse(os.path.lexists(str(self.other / OUT) + ".first"))
+
+    def test_a_failed_copy_leaves_the_stage_alone(self):
+        self.put(self.other, "stage/a.swift", "staged")
+        said = self.restore()
+        self.assertIn("a full build", said)
+        self.assertEqual(self.files(self.other), ["stage/a.swift"])
+
     def test_two_items_that_start_at_once_each_get_the_whole_build(self):
         self.keep()
         items = [self.scratch / name for name in ("a", "b")]
@@ -353,6 +370,17 @@ class FirstBuildOfTheTool(unittest.TestCase):
         self.addCleanup(away.rename, self.landing / OUT)
         self.assertEqual(self.program(tree), "1230 5 6\n")
 
+    def test_an_item_whose_probes_are_staged_before_its_first_build_makes_nothing(self):
+        tree = self.item("staged")
+        stage = tree / OUT / "stage"
+        stage.mkdir(parents=True)
+        (stage / "Probe.swift").write_text("// staged\n")
+        made, lines = self.built(tree)
+        self.assertEqual(made, [])
+        self.assertTrue(any("copied the kept build" in line for line in lines), lines)
+        self.assertTrue((stage / "Probe.swift").is_file())
+        self.assertEqual(self.program(tree), "1230 5 6\n")
+
     def test_a_changed_item_behaves_as_after_a_full_build(self):
         for name, path, old, new, units, output in (
                 ("swiftui", "Sources/SwiftUI/A.swift", '"\\(uiBody())', '"b\\(uiBody())', ["SwiftUI"], "b1230 5 6\n"),
@@ -404,6 +432,130 @@ class FirstBuildOfTheTool(unittest.TestCase):
                 self.assertTrue(data == other, path)
                 compared += 1
         self.assertGreater(compared, 15)
+
+
+# What the real steps of the frameworks read, below the worktree.
+REAL = ("Sources/ObjCRuntime/build-frameworks", "Sources/ObjCRuntime/HostPlugins", "harness/relocation.py",
+        "tools/build-harfbuzz", "toolchain/SWIFT_VERSION", "ThirdParty/objc4", "ThirdParty/harfbuzz",
+        "ThirdParty/swift-foundation/Sources/FoundationMacros")
+C_SOURCE = """// SPDX-License-Identifier: Apache-2.0
+const char *where(void) { return __FILE__; }
+"""
+SWIFT_SOURCE = """// SPDX-License-Identifier: Apache-2.0
+public func escaping(_ body: () -> Void) { withoutActuallyEscaping(body) { each in each() } }
+"""
+
+
+class RealStepsAtTwoPaths(unittest.TestCase):
+    """The real steps of the frameworks unit, run on the real sources where they are small enough
+    and through the real run() of build-frameworks otherwise, in two worktrees whose paths differ
+    in length."""
+
+    @classmethod
+    def setUpClass(cls):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-first-build-real-")
+        cls.addClassCleanup(scratch.cleanup)
+        cls.scratch = Path(scratch.name).resolve()
+        cls.roots = [cls.scratch / "one", cls.scratch / "another-path-that-is-longer"]
+        cls.official = subprocess.run(["bash", "-c", ". harness/env.sh && command -v swiftc"], cwd=ROOT, check=True,
+                                      capture_output=True, text=True, timeout=HANG_LIMIT).stdout.strip()
+        cls.swiftc = test_build_units.nashi_swiftc()
+        for number, root in enumerate(cls.roots):
+            for name in REAL:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                if (ROOT / name).is_dir():
+                    shutil.copytree(ROOT / name, root / name, symlinks=True)
+                else:
+                    shutil.copy2(ROOT / name, root / name)
+            (root / "Sources/where.c").write_text(C_SOURCE)
+            (root / "Sources/escaping.swift").write_text(SWIFT_SOURCE)
+        # A hit of ccache from the first worktree would hide what the second one writes.
+        with mock.patch.dict(os.environ, CCACHE_DISABLE="1"):
+            steps = [cls.load(root, number) for number, root in enumerate(cls.roots)]
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            list(pool.map(cls.make, cls.roots, steps))
+
+    @classmethod
+    def load(cls, root, number):
+        path = str(root / "Sources/ObjCRuntime/build-frameworks")
+        loader = importlib.machinery.SourceFileLoader("build_frameworks_at_%d" % number, path)
+        module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+        loader.exec_module(module)
+        return module
+
+    @classmethod
+    def make(cls, root, steps):
+        out = root / ".build/out"
+        for name in ("include", "lib", "obj"):
+            (out / name).mkdir(parents=True)
+        clang = os.path.join(os.path.dirname(cls.swiftc), "clang")
+        machine = os.uname().machine
+        triple = machine + "-nashi-linux-gnu"
+        threads = len(os.sched_getaffinity(0))
+        subprocess.run([sys.executable, "-B", str(root / "tools/build-harfbuzz")], check=True, capture_output=True,
+                       timeout=HANG_LIMIT)
+        steps.build_objc4(str(out), clang, machine, threads, HANG_LIMIT)
+        steps.stage_host_plugins(str(out), cls.official, HANG_LIMIT)
+        steps.run([clang, "--no-default-config", "-target", triple, "-fPIC", "-O2", "-g", "-c", str(root / "Sources/where.c"),
+                   "-o", str(out / "obj/where.o")], HANG_LIMIT)
+
+        def swift(module, library):
+            steps.run([cls.swiftc, "-target", triple, *steps.swift_resources(str(out)), "-module-name", module,
+                       "-parse-as-library", "-O", "-enable-library-evolution", "-emit-module", "-emit-module-path",
+                       str(out / "include" / (module + ".swiftmodule")), "-emit-library", "-L", str(out / "lib"),
+                       "-Xlinker", "-rpath", "-Xlinker", str(out / "lib"), "-Xlinker", "-soname", "-Xlinker",
+                       "lib%s.so" % module, str(root / "Sources/escaping.swift"), "-o", str(library)], HANG_LIMIT)
+
+        swift("Plain", out / "lib/libPlain.so")
+        # A value type is built apart and moved into the output directory.
+        apart = out / "obj/value-types-build/lib"
+        apart.mkdir(parents=True)
+        swift("Value", apart / "libValue.so")
+        (apart / "libValue.so").rename(out / "lib/libValue.so")
+
+    def outputs(self, root):
+        """{path below the output directory: (what a link points at, or None, and the file's bytes)}."""
+        out = root / ".build/out"
+        found = {}
+        for directory, names, files in os.walk(out):
+            names[:] = [name for name in names if name not in ("module-cache", "value-types-build")]
+            for name in names + files:
+                path = Path(directory) / name
+                key = str(path.relative_to(out))
+                if path.is_symlink():
+                    found[key] = (os.readlink(path), b"")
+                elif path.is_file() and not name.endswith(first_build.LEFT_OUT):
+                    found[key] = (None, path.read_bytes())
+        archive = root / ".build/harfbuzz-private/libnashi-harfbuzz.a"
+        found["harfbuzz"] = (None, archive.read_bytes())
+        return found
+
+    def stripped(self, data):
+        """A linked image without what two compiles at one path differ in too."""
+        if not (data.startswith(b"\x7fELF") and data[16] in (2, 3)):
+            return data
+        whole, made = self.scratch / "whole", self.scratch / "stripped"
+        whole.write_bytes(data)
+        subprocess.run(["objcopy", "--strip-all", "--remove-section=.swift_modhash", "--remove-section=.note.gnu.build-id",
+                        str(whole), str(made)], check=True, capture_output=True, timeout=HANG_LIMIT)
+        return made.read_bytes()
+
+    def test_the_steps_of_the_frameworks_make_the_same_at_two_paths(self):
+        first, second = (self.outputs(root) for root in self.roots)
+        self.assertEqual(sorted(first), sorted(second))
+        for name in ("lib/libPlain.so", "lib/libValue.so", "include/Plain.swiftmodule", "obj/where.o", "harfbuzz",
+                     "obj/objc4/lib/libobjc.so.A", "obj/objc4/lib/objcrt.o", "host-plugins/libNashiSwiftUIMacros.so",
+                     "lib/swift/nashi/libobjc.so"):
+            self.assertIn(name, first)
+        for root, outputs in zip(self.roots, (first, second)):
+            for name, (link, data) in outputs.items():
+                self.assertNotIn(os.fsencode(root), data, name)
+                self.assertNotIn(str(root), link or "", name)
+        for name in first:
+            self.assertEqual(first[name][0], second[name][0], name)
+            self.assertTrue(self.stripped(first[name][1]) == self.stripped(second[name][1]), name)
+        # The search path of a library built apart is written from where it ends up.
+        self.assertIn(b"$ORIGIN/swift/nashi", first["lib/libValue.so"][1])
 
 
 if __name__ == "__main__":

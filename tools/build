@@ -22,7 +22,7 @@ A build of the worktree is four steps, good only when all that are run are (1 ru
    (conformance/ProbeKit/Linux/target.py), into .build/nashi-target/ProbeKit/;
 4. the probes tools/conform staged in .build/nashi-target/stage/, when there are any, as the module
    ProbeStage with their host, into .build/nashi-target/probes/.
-A worktree without .build/nashi-target first gets the units of the build a landing kept
+A worktree whose .build/nashi-target holds nothing but what a probe run puts there first gets the units of the build a landing kept
 (harness/first-build.md), unless NASHI_EVERY_UNIT is set; which of them stand, their records decide.
 --keep-first-build <since> is harness/land's: it keeps the units made at <since> or later.
 
@@ -396,7 +396,7 @@ def target_modules(log_path, threads):
     all_made = os.path.join(TARGET_OUT, "all-made")
     every = every_unit()
     # The checks of a landing and the nightly, which set the variable, do not read a kept build.
-    if not every and not os.path.lexists(TARGET_OUT):
+    if not every and not first_build.has_target(WT):
         said = first_build.restore(WT, first_build_store(), toolchain())
         with open(log_path, "a") as log:
             log.write("tools/build: %s\n" % said)

@@ -79,9 +79,13 @@ class CheckOwners(unittest.TestCase):
         silent = "python3 harness/tests/test_build_tools_silent.py"
         similarity = "python3 harness/tests/test_thirdparty_similarity.py"
         frameworks = "Sources/ObjCRuntime/build-frameworks"
+        first = "python3 -B harness/tests/test_first_build.py"
         self.assertEqual(select(["api-docs/Foundation.json"], False), [merge])
-        self.assertEqual(select([frameworks], False), [similarity, silent])
-        self.assertEqual(select(["api-docs/UIKit.json", frameworks], False), [similarity, merge, silent])
+        self.assertEqual(select([frameworks], False), [similarity, silent, first])
+        self.assertEqual(select(["api-docs/UIKit.json", frameworks], False), [similarity, merge, silent, first])
+        for path in ("ThirdParty/objc4/elf/build", "Sources/UIKit/build-module", "Sources/ObjCRuntime/HostPlugins/Macro.swift"):
+            with self.subTest(path=path):
+                self.assertEqual(select([path], False), [similarity, first])
         for path in ("docs/api-docs/Foundation.json", "api-docs-notes.md"):
             with self.subTest(path=path):
                 self.assertEqual(select([path], False), [])

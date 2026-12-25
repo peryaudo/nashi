@@ -7,18 +7,32 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 ## ADR-0358 — What a first build takes from the kept one, and what it cannot
 
 - Purpose: the numbers and the limits behind ADR-0357, so that nothing is kept that costs more than it saves (source: `harness/first-build`).
-- Measured (2026-12-25, 32 CPUs shared with other runs; no idle machine was to be had, the load was between 5 and 60), wall and processor seconds of all processes, two full builds:
-  | part | wall, 1 | processor, 1 | wall, 2 | processor, 2 |
-  |---|---|---|---|---|
-  | package with the host's tools | 43 | 103 | 16 | 79 |
-  | frameworks | 568 | 1033 | 637 | 1130 |
-  | UIKit | 144 | 135 | 169 | 145 |
-  | SwiftUI | 54 | 89 | 46 | 81 |
-  | the other 16 units | 80 | 101 | 108 | 110 |
-  | ProbeKit and the probe host | | | 3 | 3 |
+- Measured (2026-12-25, 32 CPUs), seconds of wall time and of the processor time of all processes, each part of a build from nothing, with what says whether its outputs work at another path. Idle: load 2.7 at the start, when other processes held about three CPUs. Beside other runs: load 10 to 52.
+  | part | idle wall | idle processor | beside wall | beside processor | works at another path |
+  |---|---|---|---|---|---|
+  | package with the host's tools | 12 | 55 | 16 | 79 | not tried: not kept, by its time |
+  | frameworks | 245 | 825 | 637 | 1130 | yes, with every flag of decision (2); `.swiftsourceinfo` left out |
+  | Symbols | 0.2 | 0.2 | 0.6 | 0.3 | yes |
+  | CoreImage | 0.2 | 0.2 | 0.6 | 0.3 | yes |
+  | QuartzCore | 17 | 16 | 47 | 24 | yes; `flags.json` and symbol graphs written anew |
+  | UIKit | 100 | 99 | 169 | 145 | yes; `flags.json` and symbol graphs written anew |
+  | Combine | 9.5 | 23 | 10 | 24 | yes |
+  | CoreText | 16 | 20 | 17 | 21 | yes |
+  | SwiftUI | 45 | 78 | 46 | 81 | yes |
+  | SwiftData | 14 | 19 | 17 | 23 | yes |
+  | UserNotifications | 3.8 | 4.5 | 4.1 | 4.8 | yes |
+  | AVFAudio | 3.7 | 4.4 | 3.3 | 4.1 | yes |
+  | AVFoundation | 0.2 | 0.2 | 0.2 | 0.2 | yes |
+  | Network | 0.4 | 0.4 | 0.5 | 0.4 | yes |
+  | Security | 4.3 | 4.3 | 4.7 | 4.6 | yes |
+  | CryptoKit | 1.7 | 1.6 | 1.8 | 1.8 | yes |
+  | DeviceCheck | 0.5 | 0.4 | 0.5 | 0.5 | yes |
+  | NashiHost | 0.5 | 0.4 | 0.5 | 0.4 | yes |
+  | nashi | 0.5 | 0.4 | 0.5 | 0.4 | yes |
+  | ProbeKit and the probe host | 3.9 | 3.4 | 3.0 | 2.5 | not tried: not kept, by its time |
 
-  Build 1 ran at load 15 to 60, build 2 at 10 to 52. A whole `tools/build`, the package beside the units, took 526 s and 1241 processor seconds at load 11.
-- Decision (1): the units of the Nashi target are kept. The package build (6 % of the processor time) and ProbeKit with the probe host (under 1 %) take less than a tenth and are not.
+  Idle, the units took 464 s and 1097 processor seconds. A whole `tools/build`, the package beside the units, took 526 s and 1241 processor seconds at load 11. That a unit works elsewhere was seen by building the tree at two paths and comparing every output of every unit and every record's inputs and interface; `harness/tests/test_first_build.py` compares the real steps of the frameworks that hold a path out, and whole builds of a made-up tree.
+- Decision (1): the units of the Nashi target are kept. The package build (5 to 6 % of the processor time) and ProbeKit with the probe host (under 1 %) take less than a tenth and are not.
 - Decision (2): a unit works at another path once the build keeps the path out, and it does so in every build: runtime search paths written from `$ORIGIN`, the compiler's own one for the resource directory replaced, sonames given, C sources compiled with `-ffile-prefix-map`, links in the output relative, and Swift sources named relative to the worktree, since the compiler puts the length of a source's name into its escaping-closure check. Swift modules, module maps and libraries then hold no path. Two builds at two paths differ only where two builds at one path differ too: the random name of a temporary object in a library's symbol table, `.swift_modhash`, and the order within some symbol graphs.
 - Decision (3): the module cache is not copied; a compile makes it anew. `flags.json` and the symbol graphs are text and are written anew for the worktree. A `.swiftsourceinfo` holds absolute paths that `-file-prefix-map` does not change and is left out; a compile against a kept module only lacks the notes that point at declarations.
 - Decision (4): whether the package's build or ProbeKit would work at another path was not tried, as neither takes enough to be kept.
