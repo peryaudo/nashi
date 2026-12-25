@@ -26,7 +26,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.tree = Path(scratch.name)
         subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=HANG_LIMIT)
-        for name in ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION"):
+        for name in ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py", "toolchain/SWIFT_VERSION"):
             destination = self.tree / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)

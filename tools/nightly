@@ -100,11 +100,28 @@ def cause(stderr):
     return stderr[-CAUSE:]
 
 
+def interface_differences(wt):
+    """Makes every unit of the Nashi target again, from what tools/conform built them of, so that a
+    compiler that writes another interface the second time is found (harness/target-reuse.md).
+    Returns the units it did so for, or why that build could not tell."""
+    if not os.path.isdir(os.path.join(wt, ".build", "nashi-target", "records")):
+        return []  # nothing was built for the target, so nothing was recorded
+    done = subprocess.run(["tools/build", "--json"], cwd=wt, env=dict(os.environ, NASHI_EVERY_UNIT="force"), capture_output=True, text=True)
+    try:
+        report = json.loads(done.stdout, object_pairs_hook=unique)
+        units = report["interface_differences"]
+        if done.returncode != 0 or report["build_ok"] is not True or not isinstance(units, list) or not all(isinstance(unit, str) for unit in units):
+            raise ValueError
+    except (ValueError, TypeError, KeyError):
+        return "the build ended with status %d: %s" % (done.returncode, cause(done.stderr or done.stdout))
+    return units
+
+
 def conform(wt, selected=None):
     command = ["tools/conform", "--holdout", "--record", "--rebaseline", "--json"]
     if selected is not None:
         command.extend(["--confirm", selected])
-    done = subprocess.run(command, cwd=wt, capture_output=True, text=True)
+    done = subprocess.run(command, cwd=wt, env=dict(os.environ, NASHI_EVERY_UNIT="1"), capture_output=True, text=True)
     if done.returncode not in (0, 1):
         raise JudgeFailed("nightly: tools/conform ended with status %d: %s" % (done.returncode, cause(done.stderr)))
     try:
@@ -189,6 +206,7 @@ def main():
         if commit != git("rev-parse", "refs/heads/main") or git("status", "--porcelain", where=wt):
             sys.exit("nightly: the worktree must be clean and at main's tip")
         regressed, varying, taken_off = conform(wt, selected)
+        differences = interface_differences(wt) if selected is None else []
         report_written = api_report(wt)
         paths = list(RECORD)
         if report_written:
@@ -235,6 +253,9 @@ def main():
                   api_coverage="written" if report_written else "failed")
     if selected is not None:
         result["taken_off"] = taken_off
+    if differences:
+        print("nightly: interfaces of the Nashi target differ, a defect of the reuse of units: %s" % differences, file=sys.stderr)
+        result["interface_differences"] = differences
     print(json.dumps(result))
     return 0
 

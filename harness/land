@@ -557,7 +557,7 @@ def main():
             shutil.rmtree(stage)
         began = time.monotonic()
         with tempfile.TemporaryFile() as log:
-            done = subprocess.run(["bash", "-c", ". harness/env.sh && exec " + BUILD], cwd=wt, env=checkout_env(wt),
+            done = subprocess.run(["bash", "-c", ". harness/env.sh && exec " + BUILD], cwd=wt, env=dict(checkout_env(wt), NASHI_EVERY_UNIT="1"),
                                   stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
             log.seek(0)
             said = log.read().decode("utf-8", errors="replace")

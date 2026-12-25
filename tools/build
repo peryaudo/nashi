@@ -13,9 +13,10 @@ A build of the worktree is four steps, good only when all that are run are (1 ru
 2. every module of Sources/ for the Nashi target with Nashi's compilers, into .build/nashi-target/
    (Sources/ObjCRuntime/build-frameworks, which also builds Foundation's CNashiPSL dependency,
    Sources/UIKit/build-module for QuartzCore and UIKit, and one compiler command for
-   each remaining Swift module and the nashi executable), which leaves .build/nashi-target/flags.json; like a rule of make,
-   it is not made again while that file is newer than everything below Sources/, ThirdParty/ and
-   toolchain/, and neither is step 3 while its flags.json is newer than step 2's and ProbeKit;
+   each remaining Swift module and the nashi executable), which leaves .build/nashi-target/flags.json.
+   Each of these units is kept when it would come out the same, unless NASHI_EVERY_UNIT says
+   otherwise (harness/target-reuse.md). Step 3 is not made again while its flags.json is newer than
+   step 2's and ProbeKit;
 3. ProbeKit and the probe host for the Nashi target, and the self-probes in that host
    (conformance/ProbeKit/Linux/target.py), into .build/nashi-target/ProbeKit/;
 4. the probes tools/conform staged in .build/nashi-target/stage/, when there are any, as the module
@@ -38,7 +39,7 @@ a build of the worktree waits for them and they for it (a lock of this worktree 
 
 Every compiler gets every CPU (or --cpus), and every command runs under the memory limit of
 harness/limited. The answer of --json is {"build_ok", "target_ok", "probekit_ok", "probes_ok",
-"tests_ok", "ok", "diagnostics", "log", "tail"}, with "slot", "build" and "cpus" for a slot. The
+"tests_ok", "ok", "interface_differences", "diagnostics", "log", "tail"}, with "slot", "build" and "cpus" for a slot. The
 progress `swift build` prints is not in the log but beside it, in a file ending in `.progress`.
 When step 2 or 3 fails, the parallel package build keeps its separate `.package` log so that
 the failing target step's command and output remain together in the reported log.
@@ -46,6 +47,8 @@ the failing target step's command and output remain together in the reported log
 import argparse
 import concurrent.futures
 import fcntl
+import importlib.machinery
+import importlib.util
 import json
 import os
 import re
@@ -62,6 +65,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "harness"))
 from checkout_env import checkout_env, refused_under_tests, tests_env
 from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_UIKIT_IMPORTS, TARGET_EXECUTABLES
+import build_units
 
 LIMITED = os.path.join(WT, "harness", "limited")
 LOGS = os.path.join(WT, ".build", "logs")
@@ -169,25 +173,35 @@ def fresh(directory):
 
 
 def swift_module(module, files, out, flags, threads, log_path, private_flags=None):
-    """Compile `files` as the module `module` for the Nashi target into `out` and add it to `flags`."""
+    """The command that compiles `files` as the module `module` for the Nashi target into `out`."""
     private_flags = private_flags or {"swiftc_flags": [], "link_flags": []}
     include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
-    fresh(out)
-    os.makedirs(include)
-    os.makedirs(lib)
     # SwiftUI calls the package declarations of UIKit and QuartzCore (Sources/UIKit/build-module).
     package = ["-package-name", "NashiUI"] if module == "SwiftUI" else []
-    status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module, *package,
-                  "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
-                  "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"), "-emit-library", "-module-link-name", module,
-                  *flags["swiftc_flags"], *private_flags["swiftc_flags"],
-                  *flags["link_flags"], *private_flags["link_flags"],
-                  "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
-                  *files, "-o", os.path.join(lib, "lib%s.so" % module)], log_path)
-    if status != 0:
-        raise Failed("the module %s was not built for %s: the compiler ended with status %d" % (module, flags["triple"], status))
-    flags["swiftc_flags"] = flags["swiftc_flags"] + ["-I", include]
-    flags["link_flags"] = flags["link_flags"] + ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]
+    return [flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module, *package,
+            "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
+            "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"), "-emit-library", "-module-link-name", module,
+            *flags["swiftc_flags"], *private_flags["swiftc_flags"],
+            *flags["link_flags"], *private_flags["link_flags"],
+            "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
+            *files, "-o", os.path.join(lib, "lib%s.so" % module)]
+
+
+def with_module(flags, out):
+    """`flags` with the module made into `out` added."""
+    include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
+    return dict(flags, swiftc_flags=flags["swiftc_flags"] + ["-I", include],
+                link_flags=flags["link_flags"] + ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib])
+
+
+def traced(command, trace):
+    """`command`, a swiftc, that also writes the modules it loads to `trace`."""
+    return command[:1] + ["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] + command[1:]
+
+
+def without_threads(command):
+    """`command` without its number of threads, which changes how a module is compiled and not what it is."""
+    return [word for index, word in enumerate(command) if word != "-num-threads" and (index == 0 or command[index - 1] != "-num-threads")]
 
 
 def up_to_date(output, *inputs):
@@ -234,18 +248,111 @@ def coretext_flags(log_path):
         raise Failed("tools/build-harfbuzz: %s" % error)
 
 
+# The sources build-frameworks reads, below the worktree. A directory of Sources/ that a later unit
+# also reads is claimed by both; a file of Sources/, ThirdParty/ or toolchain/ that no unit claims
+# makes every unit again (harness/target-reuse.md).
+FRAMEWORK_SOURCES = tuple("Sources/" + name for name in ("ObjCRuntime", "NashiRuntime", "Combine", "CoreGraphics", "CoreFoundation",
+                                                          "ImageIO", "Foundation", "CryptoKit/Crypto", "NashiHost/PNG")) \
+    + tuple("ThirdParty/" + name for name in ("swift-foundation", "swift-collections", "swift-corelibs-foundation", "swift-overlay",
+                                              "icu", "llvm-project", "ucd", "objc4", "clipper2", "libpsl", "miniaudio", "harfbuzz")) \
+    + ("toolchain",)
+UIKIT_SOURCES = ("Sources/UIKit/*.swift", "Sources/UIKit/SystemIcons/*.swift", "Sources/UIKit/build-module",
+                 "ThirdParty/material-symbols", "ThirdParty/effective-tld-names")
+QUARTZCORE_SOURCES = ("Sources/QuartzCore/*.swift", "Sources/UIKit/build-module")
+# Read by the package's tests alone.
+UNREAD_SOURCES = ("Sources/UIKit/Tests",)
+# The sources of the macro plugins, which every later compile loads: a part of what it reads of frameworks.
+PLUGIN_SOURCES = ("Sources/ObjCRuntime/HostPlugins", "ThirdParty/swift-foundation/Sources/FoundationMacros")
+
+
+def claimed_files(claims):
+    """{path: digest} of what the claims name: a file, all below a directory, or the files of a
+    directory with a suffix (<directory>/*.swift)."""
+    found = {}
+    for claim in claims:
+        if "*" in claim:
+            directory, suffix = claim.split("*")
+            directory = os.path.join(WT, directory)
+            for name in sorted(os.listdir(directory)) if os.path.isdir(directory) else []:
+                if name.endswith(suffix):
+                    found.update(build_units.listing(os.path.join(directory, name), WT))
+        else:
+            found.update(build_units.listing(os.path.join(WT, claim), WT))
+    return found
+
+
+def module_sources(module):
+    if module == "NashiHost":
+        return ("Sources/NashiHost/Swift", "Sources/NashiHost/PNG")
+    if module == "CoreText":
+        return ("Sources/CoreText", "ThirdParty/harfbuzz", "tools/build-harfbuzz")
+    if module == "CryptoKit":
+        return ("Sources/CryptoKit/*.swift",)
+    return ("Sources/" + module,)
+
+
+def unclaimed_files():
+    claims = list(FRAMEWORK_SOURCES + UIKIT_SOURCES + QUARTZCORE_SOURCES + UNREAD_SOURCES)
+    for module in TARGET_SWIFT_MODULES + TARGET_EXECUTABLES:
+        claims += module_sources(module)
+    claimed = claimed_files(claims)
+    return {path: value for top in ("Sources", "ThirdParty", "toolchain")
+            for path, value in build_units.listing(os.path.join(WT, top), WT).items() if path not in claimed}
+
+
+def frameworks_swiftc(build_frameworks):
+    """The swiftc build-frameworks will use, or None when it cannot be told."""
+    try:
+        loader = importlib.machinery.SourceFileLoader("nashi_build_frameworks", build_frameworks)
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        module = importlib.util.module_from_spec(spec)
+        loader.exec_module(module)
+        return module.kept_swiftc()
+    except Exception:
+        return None
+
+
+def build_tools(swiftc):
+    """What every unit is made with besides its own sources and command."""
+    official = shutil.which("swiftc", path=ENV["PATH"])
+    repository = claimed_files(("tools/build", "harness/build_units.py", "harness/target_modules.py"))
+    return {"repository": repository,
+            # A toolchain that cannot be told is different every time, so that nothing is kept.
+            "swiftc": [swiftc, build_units.toolchain_identity(swiftc)] if swiftc else time.time_ns(),
+            "official": [official, build_units.toolchain_identity(os.path.realpath(official))] if official else "absent",
+            "system": build_units.digest(build_units.identity(build_units.SYSTEM_PACKAGES)),
+            "environment": {name: ENV.get(name) for name in build_units.ENVIRONMENT}}
+
+
+def every_unit():
+    """NASHI_EVERY_UNIT: empty keeps what it can; 1 makes every unit unless every unit of what is
+    there was made after the last change of a source; force makes every unit (harness/target-reuse.md)."""
+    value = os.environ.get("NASHI_EVERY_UNIT", "")
+    if value not in ("", "1", "force"):
+        raise Failed("NASHI_EVERY_UNIT is %r, not 1 or force" % value[:40])
+    return value
+
+
 def target_modules(log_path, threads):
-    """Step 2: every module of Sources/ for the Nashi target, unless what it made is newer than every source."""
+    """Step 2: every module of Sources/ for the Nashi target; a unit whose record says it would come
+    out the same is kept (harness/target-reuse.md). Returns the units whose interface differs from
+    the recorded one, which is a defect of that rule."""
     sources = os.path.join(WT, "Sources")
     final = os.path.join(TARGET_OUT, "flags.json")
-    if (up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
-                   os.path.join("harness", "target_modules.py"), os.path.join("tools", "build-harfbuzz"))
+    all_made = os.path.join(TARGET_OUT, "all-made")
+    every = every_unit()
+    later = tuple(module for module in TARGET_SWIFT_MODULES if module not in TARGET_UIKIT_IMPORTS)
+    names = ["frameworks", *TARGET_UIKIT_IMPORTS, "QuartzCore", "UIKit", *later, *TARGET_EXECUTABLES]
+    # Like a rule of make, nothing is made while flags.json is newer than every source and what
+    # the records name is whole; for the checks, only if no unit of it was kept.
+    if (every != "force" and (not every or os.path.isfile(all_made))
+            and up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
+                           os.path.join("harness", "target_modules.py"), os.path.join("harness", "build_units.py"),
+                           os.path.join("tools", "build-harfbuzz"))
             and os.path.isfile(read_flags(final)["swiftc"])
-            and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)):
-        return
-    for earlier in (final, os.path.join(TARGET_OUT, "ProbeKit", "flags.json")):
-        if os.path.lexists(earlier):
-            os.remove(earlier)
+            and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)
+            and build_units.complete(WT, TARGET_OUT, names)):
+        return []
     unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES) - set(TARGET_EXECUTABLES))
     if unbuilt:
         raise Failed("nothing builds Sources/%s for the Nashi target; name it in tools/build" % ", Sources/".join(unbuilt))
@@ -254,6 +361,17 @@ def target_modules(log_path, threads):
                                    # The C interface to libcrypto, which build-frameworks builds.
                                    (os.path.join(sources, "CryptoKit", "Crypto"),)) for module in TARGET_SWIFT_MODULES}
     frameworks, underlays, quartz, uikit = (os.path.join(TARGET_OUT, name) for name in ("frameworks", "underlays", "QuartzCore", "UIKit"))
+
+    def note(text):
+        with open(log_path, "a") as log:
+            log.write("tools/build: %s\n" % text)
+
+    units = build_units.Units(WT, TARGET_OUT, names, every != "", unclaimed_files(), note)
+
+    def invalidate():
+        for earlier in (final, all_made, os.path.join(TARGET_OUT, "ProbeKit", "flags.json")):
+            if os.path.lexists(earlier):
+                os.remove(earlier)
 
     def script(*command):
         command = list(command)
@@ -276,19 +394,59 @@ def target_modules(log_path, threads):
             lines = said.decode(errors="replace").splitlines()
             raise Failed("%s ended with status 0 but wrote output:\n%s" % (tool, "\n".join(lines[-10:])))
 
-    script(os.path.join(sources, "ObjCRuntime", "build-frameworks"), "--out", frameworks)
+    build_frameworks = os.path.join(sources, "ObjCRuntime", "build-frameworks")
+    tools = build_tools(frameworks_swiftc(build_frameworks))
+    plugins = claimed_files(PLUGIN_SOURCES)
+    tools_for_later = dict(tools, plugins=plugins)
+
+    def make(name, *, claims, command, flags, out, outputs, build, inputs=None, plugin=None):
+        def made(trace):
+            invalidate()
+            build(trace)
+        units.unit(name, inputs={"tools": tools if name == "frameworks" else tools_for_later, "command": command,
+                                 "sources": claimed_files(claims), "more": inputs},
+                   directories=build_units.include_directories(flags["swiftc_flags"], WT) if flags else [],
+                   outputs=outputs, out=out, build=made, extra_interface=plugin)
+
+    command = [build_frameworks, "--out", frameworks]
+    make("frameworks", claims=FRAMEWORK_SOURCES, command=command, flags=None, out=frameworks,
+         outputs=[os.path.join(frameworks, name) for name in ("include", "lib", "flags.json", "toolchain", "host-plugins", "swift-plugin-server")],
+         build=lambda trace: script(*command), plugin=plugins)
     flags = read_flags(os.path.join(frameworks, "flags.json"))
+
+    def swift_unit(module, flags, private_flags=None):
+        out = os.path.join(TARGET_OUT, module)
+        command = swift_module(module, files[module], out, flags, threads, log_path, private_flags)
+
+        def build(trace):
+            fresh(out)
+            os.makedirs(os.path.join(out, "include"))
+            os.makedirs(os.path.join(out, "lib"))
+            status = run(traced(command, trace), log_path)
+            if status != 0:
+                raise Failed("the module %s was not built for %s: the compiler ended with status %d" % (module, flags["triple"], status))
+
+        private = (private_flags or {}).get("swiftc_flags", [])
+        make(module, claims=module_sources(module), command=without_threads(command),
+             flags=dict(flags, swiftc_flags=flags["swiftc_flags"] + private), out=out,
+             outputs=[os.path.join(out, name) for name in ("include", "lib")], build=build)
+        return with_module(flags, out)
+
     for module in TARGET_UIKIT_IMPORTS:
-        swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path)
+        flags = swift_unit(module, flags)
     fresh(underlays)
     os.makedirs(underlays)
     with open(os.path.join(underlays, "flags.json"), "w") as f:
         json.dump(flags, f, indent=1)
     build_module = os.path.join(sources, "UIKit", "build-module")
-    script(build_module, "--frameworks", underlays, "--out", quartz, "--module", "QuartzCore")
-    script(build_module, "--frameworks", quartz, "--out", uikit)
+    for name, below, out, claims in (("QuartzCore", underlays, quartz, QUARTZCORE_SOURCES), ("UIKit", quartz, uikit, UIKIT_SOURCES)):
+        command = [build_module, "--frameworks", below, "--out", out, "--module", name]
+        given = read_flags(os.path.join(below, "flags.json"))
+        make(name, claims=claims, command=command, inputs=given, flags=given, out=out,
+             outputs=[os.path.join(out, part) for part in ("include", "lib", "symbols", "flags.json")],
+             build=lambda trace, command=command: script(*command, "--trace", trace))
     flags = read_flags(os.path.join(uikit, "flags.json"))
-    for module in (module for module in TARGET_SWIFT_MODULES if module not in TARGET_UIKIT_IMPORTS):
+    for module in later:
         if module == "NashiHost":
             png_cflags = pkg_config_flags("--cflags", "libpng", "zlib")
             flags["swiftc_flags"] += ["-I", os.path.join(sources, "NashiHost", "PNG")]
@@ -298,21 +456,39 @@ def target_modules(log_path, threads):
         private_flags = coretext_flags(log_path) if module == "CoreText" else None
         if module == "CryptoKit":
             private_flags = {"swiftc_flags": [], "link_flags": ["-lNashiCrypto"]}
-        swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path, private_flags)
+        flags = swift_unit(module, flags, private_flags)
     for executable in TARGET_EXECUTABLES:
         output = os.path.join(TARGET_OUT, "bin", executable)
-        os.makedirs(os.path.dirname(output), exist_ok=True)
-        if os.path.lexists(output):
-            os.remove(output)
-        status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION,
-                      "-module-name", executable, *flags["swiftc_flags"], *flags["link_flags"],
-                      *swift_sources(os.path.join(sources, executable)), "-o", output], log_path)
-        if status != 0 or not os.path.isfile(output):
-            raise Failed("the executable %s was not built for %s (compiler status %d)" % (executable, flags["triple"], status))
-    with open(final + ".tmp", "w") as f:
-        json.dump(flags, f, indent=1)
-        f.write("\n")
-    os.rename(final + ".tmp", final)
+        command = [flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION,
+                   "-module-name", executable, *flags["swiftc_flags"], *flags["link_flags"],
+                   *swift_sources(os.path.join(sources, executable)), "-o", output]
+
+        def build(trace, executable=executable, output=output, command=command):
+            os.makedirs(os.path.dirname(output), exist_ok=True)
+            if os.path.lexists(output):
+                os.remove(output)
+            status = run(traced(command, trace), log_path)
+            if status != 0 or not os.path.isfile(output):
+                raise Failed("the executable %s was not built for %s (compiler status %d)" % (executable, flags["triple"], status))
+
+        make(executable, claims=module_sources(executable), command=command, flags=flags, out=os.path.join(TARGET_OUT, "none"),
+             outputs=[output], build=build)
+    text = json.dumps(flags, indent=1) + "\n"
+    try:
+        with open(final) as f:
+            current = f.read()
+    except FileNotFoundError:
+        current = None
+    if units.made or current != text:
+        with open(final + ".tmp", "w") as f:
+            f.write(text)
+        os.rename(final + ".tmp", final)
+    # A kept unit of what is there may be one that a build of everything would make otherwise.
+    if not units.kept:
+        open(all_made, "w").close()
+    elif units.made and os.path.lexists(all_made):
+        os.remove(all_made)
+    return units.differences
 
 
 def probekit_target(log_path):
@@ -360,7 +536,7 @@ def probe_stage(log_path, threads, stage=None, made=None):
 
 def macro_plugin_trial(log_path, threads):
     """Build a host executable plugin, then compile and run a Nashi target client."""
-    target_modules(log_path, threads)
+    differences = target_modules(log_path, threads)
     flags = read_flags(os.path.join(TARGET_OUT, "flags.json"))
     compiler = shutil.which("swiftc", path=ENV["PATH"])
     if compiler is None:
@@ -385,6 +561,7 @@ def macro_plugin_trial(log_path, threads):
         status = run(command, log_path)
         if status != 0:
             raise Failed("macro plugin trial: %s ended with status %d" % (command[0], status))
+    return differences
 
 
 def mirror(slot):
@@ -624,14 +801,14 @@ def main():
     os.makedirs(LOGS, exist_ok=True)
     log_path = os.path.join(LOGS, "%d.log" % time.time_ns())
     open(log_path, "a").close()
-    result = {"build_ok": False, "target_ok": None, "probekit_ok": None, "probes_ok": None, "tests_ok": None}
+    result = {"build_ok": False, "target_ok": None, "probekit_ok": None, "probes_ok": None, "tests_ok": None, "interface_differences": []}
     package = None
     # A build of the worktree and the builds of its slots do not overlap; slots do.
     lock = open(os.path.join(WT, ".build", "build.lock"), "a")
     fcntl.flock(lock, fcntl.LOCK_SH if args.slot is not None else fcntl.LOCK_EX)
     try:
         if args.macro_plugin_trial:
-            macro_plugin_trial(log_path, threads)
+            result["interface_differences"] = macro_plugin_trial(log_path, threads)
             result["target_ok"] = True
             result["build_ok"] = True
         elif args.slot is not None:
@@ -647,7 +824,7 @@ def main():
                 result["build_ok"] = True
         elif args.only is not None:
             result["target_ok"] = False
-            target_modules(log_path, threads)
+            result["interface_differences"] = target_modules(log_path, threads)
             result["target_ok"] = True
             programs = test_programs(targets, xctest, log_path, threads) if xctest else []
             result["build_ok"] = True
@@ -660,7 +837,8 @@ def main():
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
                 building = pool.submit(swift_build, ["--jobs", "%d" % threads] + (["--build-tests"] if args.test or args.build_tests else []), package_log)
                 try:
-                    for key, step in (("target_ok", lambda: target_modules(log_path, threads)), ("probekit_ok", lambda: probekit_target(log_path))):
+                    for key, step in (("target_ok", lambda: result.update(interface_differences=target_modules(log_path, threads))),
+                                      ("probekit_ok", lambda: probekit_target(log_path))):
                         result[key] = False
                         step()
                         result[key] = True
@@ -704,6 +882,8 @@ def main():
         for d in errors + warnings[:20]:
             print("%s:%d:%d: %s: %s" % (d["file"], d["line"], d["column"], d["severity"], d["message"]))
         print(result["tail"], end="")
+        for unit in result["interface_differences"]:
+            print("tools/build: interface differs: %s was made again from the same inputs with another interface (harness/target-reuse.md)" % unit)
         print("tools/build: %s (%d errors, %d warnings; log %s)%s" % ("ok" if result["ok"] else "tests failed" if result["build_ok"] else "build failed",
                                                                       len(errors), len(warnings), log_path, note))
     return 0 if result["ok"] else 1 if result["build_ok"] else 3

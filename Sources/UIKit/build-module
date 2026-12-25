@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Builds UIKit or QuartzCore for the Nashi target, beside the modules it rests on.
 
-    Sources/UIKit/build-module --frameworks <dir> --out <dir> [--module UIKit|QuartzCore] [--sources <dir>] [--timeout <seconds>]
+    Sources/UIKit/build-module --frameworks <dir> --out <dir> [--module UIKit|QuartzCore] [--sources <dir>] [--timeout <seconds>] [--trace <file>]
 
 --frameworks is the directory of the preceding framework build: its flags.json (version 1)
 names the compilers, the triple, and the flags to compile against and link with the modules
@@ -26,6 +26,7 @@ of ThirdParty/effective-tld-names, unmodified, and gets in lib/ the bundle of th
                                     passes to compile against all the modules, link, and run
 
 --timeout is the whole number of seconds the compiler may take, from 1 to 86400 (default 900).
+--trace names the file the compiler writes the modules it loads to (tools/build reads it).
 
 Exit status: 0; 1 when a compiler failed or an input is not what is expected (the diagnostic is
 on standard error); 2 for a wrong command line.
@@ -170,7 +171,7 @@ def empty(out, module):
         f.write("made by Sources/UIKit/build-module\n")
 
 
-def build(frameworks, out, sources_directory, timeout, module):
+def build(frameworks, out, sources_directory, timeout, module, trace=None):
     flags = read_flags(frameworks)
     sources = swift_sources(sources_directory, module)
     icons = None
@@ -195,6 +196,7 @@ def build(frameworks, out, sources_directory, timeout, module):
     run([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", "-O", "-enable-library-evolution",
          "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
          "-emit-symbol-graph", "-emit-symbol-graph-dir", symbols,
+         *(["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] if trace else []),
          "-emit-library", "-module-link-name", module, *flags["swiftc_flags"], *flags["link_flags"],
          "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
          *sources, "-o", library], timeout)
@@ -217,11 +219,12 @@ def main():
     parser.add_argument("--module", choices=("UIKit", "QuartzCore"), default="UIKit")
     parser.add_argument("--sources", help="the directory of the sources (default: Sources/<module>)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds the compiler may take")
+    parser.add_argument("--trace", help="write the modules the compiler loads to this file")
     args = parser.parse_args()
     if not 1 <= args.timeout <= TIMEOUT_LIMIT:
         parser.error("--timeout must be from 1 to %d" % TIMEOUT_LIMIT)
     try:
-        build(os.path.abspath(args.frameworks), os.path.abspath(args.out), os.path.abspath(args.sources or os.path.join(HERE, "..", args.module)), args.timeout, args.module)
+        build(os.path.abspath(args.frameworks), os.path.abspath(args.out), os.path.abspath(args.sources or os.path.join(HERE, "..", args.module)), args.timeout, args.module, args.trace and os.path.abspath(args.trace))
     except Failed as error:
         print("build-module: %s" % error, file=sys.stderr)
         return FAILED
