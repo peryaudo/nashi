@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/Dialogs/presenter_dialog_over_cover",
+  "records": [
+    {
+      "key": "single.modal.depth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single.modal.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "single.modal.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "single.modal.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.modal.texts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "single.asked.depth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single.asked.events",
+      "kind": "value",
+      "value": ["first=false", "modal disappear"]
+    },
+    {
+      "key": "single.asked.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "single.asked.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.asked.texts",
+      "kind": "value",
+      "value": ["Agree"]
+    },
+    {
+      "key": "single.shut.depth",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "single.shut.events",
+      "kind": "value",
+      "value": ["second=false", "second=false"]
+    },
+    {
+      "key": "single.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "single.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.shut.texts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pair.modal.depth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pair.modal.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pair.modal.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "pair.modal.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pair.modal.texts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pair.asked.depth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pair.asked.events",
+      "kind": "value",
+      "value": ["first=false", "modal disappear"]
+    },
+    {
+      "key": "pair.asked.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "pair.asked.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pair.asked.texts",
+      "kind": "value",
+      "value": ["Remove"]
+    },
+    {
+      "key": "pair.shut.depth",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pair.shut.events",
+      "kind": "value",
+      "value": ["second=false", "second=false"]
+    },
+    {
+      "key": "pair.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "pair.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pair.shut.texts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df4437b0ce140056a58fea72dce9cd55440244ca2b42c1b2dfd9ee4ef6ae684e"
+}
