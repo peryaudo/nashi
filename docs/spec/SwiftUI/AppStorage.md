@@ -124,6 +124,7 @@ Count the evaluations of each `body`, one action at a time.
 
 `api-docs/SwiftUI.json` names `compile_value_initializers`, `compile_optional_initializers`, `compile_members`,
 `compile_conformances_AppStorage` and `compile_default_store` under `conformance/probes/SwiftUI/AppStorage/`.
+The two `defaultAppStorage` entries are filed under the areas `SwiftUI/View` and `SwiftUI/Scene`; their compile probe stays in this area.
 
 ## Answered by the oracle
 
