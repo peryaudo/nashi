@@ -234,7 +234,12 @@ private func attributed(_ string: String, _ change: (inout AttributedString) -> 
 @MainActor
 func probe_SwiftUI_TextContents_date_style_relative_two_units(_ r: Recorder) {
     for (name, distance) in [("minutes", 754.5), ("hoursPast", -4_000.5), ("days", 277_230.5), ("daysPast", -191_000.5),
-                             ("years", 69_000_030.5), ("monthsAndDays", 6_100_030.5)] {
+                             ("years", 69_000_030.5)] {
         titled(r, name, Text(Date().addingTimeInterval(distance), style: .relative))
     }
+    // Months differ in length, so this date is counted on the calendar.
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    let ahead = calendar.date(byAdding: DateComponents(month: 2, day: 11), to: Date())!
+    titled(r, "monthsAndDays", Text(ahead.addingTimeInterval(30.5), style: .relative))
 }
