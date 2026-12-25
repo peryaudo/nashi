@@ -45,13 +45,12 @@ The compile probe `compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics`.
 
 ## Japanese text in the system font
 
-The fallback is `docs/spec/UIKit/system-font-fallback.md` (answers A1–A5). What it cannot match of the recorded values,
-with both values per probe in [SystemFont](SystemFont.md):
+The fallback and its advances are `docs/spec/UIKit/system-font-fallback.md`. What still differs, with both values in
+[SystemFont](SystemFont.md):
 
-- Kana widths of `NSString.size(withAttributes:)`: the oracle's are narrower than one em, BIZ UDGothic's are one em.
-- Kanji widths at 34: 193.263158 on the oracle, 204 on the target; a mixed string at 34 differs with them.
 - Ascent, descent and leading of a `CTLine` with kana or kanji: BIZ UDGothic has 0.880, 0.120 and 0 em for both, the
   oracle's kana face a leading of 0.5 em and its kanji face 1.06 and 0.34 em.
+- A full-width `Ａ` after kana, black below 20 pt, and `…`.
 
 Height and vertical metrics of the system `UIFont` match.
 
@@ -61,20 +60,15 @@ constructor of the system `CTFont` (`CTFontCreateUIFontForLanguage`), so whether
 
 Limits that no record covers:
 
-- Only the weights regular and bold exist. An italic system font draws Japanese upright.
+- The Japanese faces have only the weights regular and bold. An italic system font draws Japanese upright.
 - BIZ UDGothic lacks Hangul, many Chinese characters and emoji; such text stays unimplemented (a `UILabel` draws the Latin
   face's missing glyph, as before).
 - SwiftUI `Text` wraps at spaces and hyphens, and otherwise wherever the width is exceeded, without Japanese prohibition rules.
 
 ## Public judge results
 
-With the four faces of the setting (T6 of the memo), the Nashi-target judge reports 553/561 PASS and 8 FAIL: the two
-missing-type compile probes and the six width comparisons below.
-
-The two missing-type compile probes remain known gaps:
-`compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics` and
-`compile_UIFont_Weight_symbolWeight` waits for `UIImage.SymbolWeight`.
-`compile_UIFont_Weight_symbolWeight` no longer waits: `UIKit/SymbolLookup` declares the type.
+With the four faces of the setting (T6 of the memo), the Nashi-target judge reports 555/561 PASS and 6 FAIL: the six
+width comparisons below.
 
 The six exact width comparisons cannot be reproduced by two upright faces. The planner has put them outside the goal
 (amendment of ADR-0261 on result n515 in `DECISIONS.md`); they stay with their

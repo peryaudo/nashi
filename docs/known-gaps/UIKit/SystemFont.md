@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/SystemFont
 
-With the setting in effect, the Nashi-target judge reports 137/164 PASS and 27 FAIL: the 13 Latin measurements below,
-the 12 of "Japanese text", and two `navigation_font_*` probes that fail by the same advance widths and are listed in
+With the setting in effect, the Nashi-target judge reports 167/195 PASS, 27 FAIL and 1 TRAP: the 13 Latin measurements
+below, the 6 probes of "Japanese text", the 4 `japanese_advance_*` probes named there, the 3 of "Fonts of iOS asked for
+by name", and two `navigation_font_*` probes that fail by Latin advance widths and are listed in
 [UINavigationController](UINavigationController.md). The system font is
 the regular and bold face of Liberation Sans, which the probe host gives by the
 setting of T6 in `docs/spec/UIKit/UIFontTextStyles.md` from `conformance/fonts`; shaping
@@ -30,28 +31,27 @@ These are replacement-face differences under T1–T5 of the spec memo.
 
 ## Japanese text
 
-The answers are A1–A5 of [system-font-fallback](../../spec/UIKit/system-font-fallback.md). The three probes of other
-character classes pass; the twelve below fail. Widths are of `NSString.size(withAttributes:)`; "Tokyo" is set in
-Liberation Sans, and differs as the Latin strings above do.
+The answers and the advance rule are in [system-font-fallback](../../spec/UIKit/system-font-fallback.md). The target's
+Japanese widths are the rule's. What still differs, in points:
 
-| Probe | String | Oracle width | Target width |
+| Probe | What | Oracle | Target |
 |---|---|---:|---:|
-| japanese_system_12 | Latin | 33.410156 | 31.347656 |
-| japanese_system_12 | kana | 91.153740 | 96 |
-| japanese_system_17 | kana | 129.009637 | 136 |
-| japanese_system_34 | kana | 256.646168 | 272 |
-| japanese_system_34 | kanji | 193.263158 | 204 |
-| japanese_system_34 | mixed | 253.665319 | 268.264648 |
-| japanese_bold_system_12 | kana | 91.153740 | 96 |
-| japanese_bold_system_17 | kana | 129.009637 | 136 |
-| japanese_bold_system_34 | Latin | 90.552140 | 97.600586 |
-| japanese_bold_system_34 | kana | 256.646168 | 272 |
-| japanese_bold_system_34 | kanji | 193.263158 | 204 |
-| japanese_bold_system_34 | mixed | 258.412292 | 277.046875 |
-| japanese_preferred_body | kana | 129.009637 | 136 |
-| japanese_preferred_headline | kana | 129.009637 | 136 |
-| japanese_preferred_caption1 | Latin | 33.410156 | 31.347656 |
-| japanese_preferred_caption1 | kana | 91.153740 | 96 |
+| japanese_system_12, japanese_preferred_caption1 | width of "Tokyo" (Liberation Sans) | 33.410156 | 31.347656 |
+| japanese_bold_system_34 | width of "Tokyo" (Liberation Sans) | 90.552140 | 97.600586 |
+| japanese_advance_neighbour_latin | Latin and digits beside Japanese, as `Tokyo` at 12 | 33.410156 | 31.347656 |
+| japanese_advance_chars_marks | `…` at 12 and 17, Liberation Sans's full em | 9.65625, 13.248047 | 12, 17 |
+
+No rule explains these two yet. Their probes pass within the `SystemFont/` allowance:
+
+| Probe | What | Oracle | Target | Would settle it |
+|---|---|---:|---:|---|
+| japanese_advance_neighbour_classes | `あＡ` at 12 and 17 | 22.788435, 32.252409 | 23.312505, 32.977372 | full-width letters, digits and signs after kana, kanji and punctuation |
+| japanese_advance_weight_nine | ten kana in black at 17 | 166.879302 | 161.262047 | black at every size from 10 to 33 |
+
+- `japanese_advance_line_carets` ends the process at `CTLineCreateWithAttributedString`: Core Text does not take the
+  system `UIFont` in an attributed string, for any text. Its Japanese offsets would be the rule's, except the `Ａ` (11.394218
+  on the oracle at 12, the rule gives 11.918), and its last `A` is Liberation Sans's.
+- `japanese_advance_wrap_label` does not build for want of `UILabel.numberOfLines`.
 
 `japanese_ctline_12`, `japanese_ctline_17` and `japanese_ctline_34` record the font of an unknown name. The oracle's is
 Helvetica; the target keeps its system face there, named `NashiSystemFont-Regular`, and no face with Helvetica's vertical
@@ -63,11 +63,6 @@ metrics. The widths of their lines match. In em:
 | Kana line | 0.880, 0.120, 0.5 | 0.880, 0.120, 0 |
 | Kanji line | 1.060, 0.340, 0 | 0.880, 0.120, 0 |
 | Mixed line | 1.060, 0.340, 0.5 | 0.905, 0.212, 0.033 |
-
-The `japanese_advance_*` probes of this area and of `SwiftUI/SystemFont` have no golden yet. Before the change they
-stop on the target at `CTLineCreateWithAttributedString` (`japanese_advance_line_carets`) and
-`NSString.boundingRect(with:options:attributes:context:)` (`japanese_advance_wrap_bounding_rect`), and
-`japanese_advance_wrap_label` does not build for want of `UILabel.numberOfLines`.
 
 ## Variants of the system font
 

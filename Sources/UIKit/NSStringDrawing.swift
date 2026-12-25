@@ -133,7 +133,7 @@ struct TextMeasurement {
     /// Calls `body` with each stretch of one font between tabs and the position it starts at,
     /// and returns the advance of the whole. `body` returns the advance of its stretch.
     private func walk(_ text: [Character], _ textFonts: [UIFont],
-                      _ body: (String, UIFont, CGFloat, Range<Int>) -> CGFloat) -> CGFloat {
+                      _ body: (String, UIFont, [(face: FontFace, text: String)], CGFloat, Range<Int>) -> CGFloat) -> CGFloat {
         var x: CGFloat = 0
         var start = 0
         while start < text.count {
@@ -148,10 +148,8 @@ struct TextMeasurement {
             // A vertical tab has no width and ends no line.
             let stretch = String(text[start..<end].filter { $0 != "\u{000B}" })
             let font = textFonts[start]
-            guard font.face.supports(stretch, canonicalForms: {
-                [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
-            }) else { nashiUnimplemented(member) }
-            x += body(stretch, font, x, start..<end)
+            guard let runs = font.runs(stretch) else { nashiUnimplemented(member) }
+            x += body(stretch, font, runs, x, start..<end)
             start = end
         }
         return x
@@ -160,14 +158,20 @@ struct TextMeasurement {
     /// The advance of `text`; its last glyph is kerned against `following`, if any.
     private func width(_ text: [Character], _ textFonts: [UIFont],
                        following: (character: Character, font: UIFont)? = nil) -> CGFloat {
-        walk(text, textFonts) { stretch, font, _, range in
+        walk(text, textFonts) { _, font, runs, _, range in
             var next = ""
             if let following, range.upperBound == text.count, following.font.isEqual(font),
                following.character != "\t", following.character != "\u{000B}" {
                 next = String(following.character)
             }
-            return font.face.measure(stretch, following: next, member: member).0
-                * font.pointSize / CGFloat(font.face.units)
+            // What follows is context for the last run only, and only if the same face draws it.
+            let nextFace = next.isEmpty ? nil : font.runs(next)?.first?.face
+            return runs.enumerated().reduce(0) { total, item in
+                let (index, run) = item
+                let joins = index == runs.count - 1 && nextFace === run.face
+                return total + run.face.measure(run.text, following: joins ? next : "", member: member).0
+                    * font.pointSize / CGFloat(run.face.units)
+            }
         }
     }
 
@@ -273,7 +277,9 @@ struct TextMeasurement {
     /// The rectangle of the ink of one line, from its baseline origin.
     private func ink(_ range: Range<Int>) -> CGRect {
         var union = CGRect.zero
-        _ = walk(Array(characters[range]), Array(fonts[range])) { stretch, font, x, _ in
+        _ = walk(Array(characters[range]), Array(fonts[range])) { stretch, font, runs, x, _ in
+            // The ink of a fallback face's glyphs is not established.
+            guard runs.allSatisfy({ $0.face === font.face }) else { nashiUnimplemented(member) }
             let scale = font.pointSize / CGFloat(font.face.units)
             let (boxes, advance) = font.face.inkBoxes(stretch, member: member)
             for box in boxes {

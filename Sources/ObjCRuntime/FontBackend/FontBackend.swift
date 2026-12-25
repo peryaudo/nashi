@@ -19,8 +19,10 @@ public final class FontFace: @unchecked Sendable {
     public let units: UInt32
     /// The face that serves ASCII digits in place of this one.
     private let digitFace: FontFace?
+    /// What replaces the face's own advances of Japanese characters.
+    private let japanese: JapaneseAdvances?
 
-    private init(_ other: FontFace, digitFace: FontFace) {
+    private init(_ other: FontFace, digitFace: FontFace? = nil, japanese: JapaneseAdvances? = nil) {
         face = hb_face_reference(other.face)
         font = hb_font_reference(other.font)
         path = other.path
@@ -30,6 +32,11 @@ public final class FontFace: @unchecked Sendable {
         subfamily = other.subfamily
         units = other.units
         self.digitFace = digitFace
+        self.japanese = japanese
+    }
+
+    fileprivate func withAdvances(_ japanese: JapaneseAdvances) -> FontFace {
+        FontFace(self, japanese: japanese)
     }
 
     /// The face with the ASCII digits of `digits`, which has the same units per em.
@@ -68,6 +75,7 @@ public final class FontFace: @unchecked Sendable {
         self.face = face
         self.path = path
         digitFace = nil
+        japanese = nil
         units = hb_face_get_upem(face)
         font = hb_font_create(face)!
         hb_ot_font_set_funcs(font)
@@ -201,9 +209,9 @@ public final class FontFace: @unchecked Sendable {
             return commands
         }
         var pen = CGPoint.zero
-        return positioned(Array(text.utf16), member: "Text glyph outlines").flatMap { info, position in
+        return positioned(Array(text.utf16), member: "Text glyph outlines").flatMap { info, position, advance, _ in
             let origin = CGPoint(x: pen.x + CGFloat(position.x_offset), y: pen.y + CGFloat(position.y_offset))
-            pen.x += CGFloat(position.x_advance)
+            pen.x += advance
             pen.y += CGFloat(position.y_advance)
             return outline(info.codepoint).map { kind, points in
                 (kind, points.map { CGPoint(x: $0.x + origin.x, y: $0.y + origin.y) })
@@ -242,12 +250,12 @@ public final class FontFace: @unchecked Sendable {
     /// The advance of what `outlines` draws of `text`, missing glyphs included, in font units.
     public func drawnAdvance(_ text: String) -> CGFloat {
         positioned(Array(text.utf16), member: "Text glyph outlines")
-            .reduce(0) { $0 + CGFloat($1.position.x_advance) }
+            .reduce(0) { $0 + $1.advance }
     }
 
     // Every glyph HarfBuzz makes of UTF-16 text, whose code units the clusters count.
     private func positioned(_ text: [UInt16], features: [ShapingFeature] = [], member: String)
-        -> [(info: hb_glyph_info_t, position: hb_glyph_position_t)] {
+        -> [(info: hb_glyph_info_t, position: hb_glyph_position_t, advance: CGFloat, nominal: CGFloat)] {
         guard let length = Int32(exactly: text.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
@@ -265,7 +273,23 @@ public final class FontFace: @unchecked Sendable {
         guard let glyphs, let positions = hb_buffer_get_glyph_positions(buffer, nil) else {
             nashiUnimplemented(member)
         }
-        return (0..<Int(count)).map { (glyphs[$0], positions[$0]) }
+        return (0..<Int(count)).map { index in
+            let info = glyphs[index], position = positions[index]
+            let nominal = CGFloat(hb_font_get_glyph_h_advance(font, info.codepoint))
+            // A glyph that keeps no advance, such as a combining mark, gets none.
+            guard let japanese, position.x_advance != 0, let ems = japanese.advance(scalar(of: text, at: Int(info.cluster)))
+            else { return (info, position, CGFloat(position.x_advance), nominal) }
+            let advance = ems * CGFloat(units)
+            return (info, position, advance, advance)
+        }
+    }
+
+    private func scalar(of text: [UInt16], at index: Int) -> UInt32 {
+        let unit = text[index]
+        guard UTF16.isLeadSurrogate(unit), index + 1 < text.count, UTF16.isTrailSurrogate(text[index + 1]) else {
+            return UInt32(unit)
+        }
+        return 0x10000 + (UInt32(unit) - 0xD800) << 10 + (UInt32(text[index + 1]) - 0xDC00)
     }
 
     /// The advance of the missing glyph in font units.
@@ -290,12 +314,11 @@ public final class FontFace: @unchecked Sendable {
         case .nonspacingMark, .spacingMark, .enclosingMark: bare = true
         default: bare = false
         }
-        return shaped.filter { $0.info.cluster < own }.map { info, position in
+        return shaped.filter { $0.info.cluster < own }.map { info, position, shapedAdvance, nominal in
                 guard info.codepoint != 0 else { nashiUnimplemented(member) }
                 // Shaping takes a mark's advance away; only a glyph that keeps one is kerned.
-                let nominal = CGFloat(hb_font_get_glyph_h_advance(font, info.codepoint))
                 let advance = bare && info.cluster == 0 && position.x_advance == 0
-                    ? nominal : CGFloat(position.x_advance)
+                    ? nominal : shapedAdvance
                 return ShapedGlyph(glyph: info.codepoint, cluster: Int(info.cluster),
                                    advance: advance, adjustment: advance == 0 ? 0 : advance - nominal,
                                    offset: CGPoint(x: CGFloat(position.x_offset), y: CGFloat(position.y_offset)))
@@ -469,10 +492,30 @@ public enum SystemFontFaces {
     private static let japaneseBold = load("NASHI_SYSTEM_FONT_JAPANESE_BOLD",
                                            bundled: ".nashi-fallback-fonts/BIZUDGothic-Bold.ttf").face
 
-    // The faces that serve what the system font's Latin face lacks.
-    public static func cascade(bold: Bool) -> [() -> FontFace?] {
-        [{ bold ? japaneseBold : japaneseRegular }]
+    // The faces that serve what the system font's Latin face lacks. `systemSize` is the point
+    // size of the system font, which sets Japanese text narrower than the face does; nil for a
+    // font asked for by name, which keeps the face's advances.
+    public static func cascade(bold: Bool, systemSize: CGFloat?) -> [() -> FontFace?] {
+        [{
+            guard let face = bold ? japaneseBold : japaneseRegular else { return nil }
+            guard let systemSize else { return face }
+            let advances = JapaneseAdvances(pointSize: systemSize)
+            // One object for one face and rule: runs of one face are told apart by identity.
+            return trackedFaces.withLock { faces in
+                let key = TrackedFace(bold: bold, advances: advances)
+                if let made = faces[key] { return made }
+                let made = face.withAdvances(advances)
+                faces[key] = made
+                return made
+            }
+        }]
     }
+
+    private struct TrackedFace: Hashable {
+        let bold: Bool
+        let advances: JapaneseAdvances
+    }
+    private static let trackedFaces = Mutex<[TrackedFace: FontFace]>([:])
 
     private static func required(_ variable: String, style: String) -> FontFace {
         let (face, path) = load(variable, bundled: ".nashi-system-fonts/LiberationSans-\(style).ttf")

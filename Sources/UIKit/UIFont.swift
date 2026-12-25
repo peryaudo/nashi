@@ -206,9 +206,12 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         }
         return faceRuns(text)
     }
+    /// The size Japanese text is tracked for. The monospaced design keeps the face's advances.
+    internal var trackedSize: CGFloat? { isSystem && design != .monospaced ? pointSize : nil }
     fileprivate func faceRuns(_ text: String) -> [(face: FontFace, text: String)]? {
         let member = "UIFont.init(descriptor:size:)"
-        var later = isSystem || face.isStandIn ? SystemFontFaces.cascade(bold: weight >= .semibold) : []
+        var later = isSystem || face.isStandIn
+            ? SystemFontFaces.cascade(bold: weight >= .semibold, systemSize: trackedSize) : []
         if let cascade = adjustment.cascadeList {
             guard let listed = cascade.value as? [UIFontDescriptor] else { nashiUnimplemented(member) }
             later = listed.map { descriptor in { descriptor.listedFace(member) } }

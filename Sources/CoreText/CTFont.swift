@@ -84,7 +84,10 @@ public class CTFont: Hashable {
     internal func runs(_ text: String) -> [(face: FontFace, text: String)]? {
         // Layout with a restricted set, a fixed advance or a cascade list is not established.
         guard options == FontOptions() else { return nil }
-        return face.runs(text, then: isSystem || face.isStandIn ? SystemFontFaces.cascade(bold: false) : []) {
+        // A name that finds no font gives Helvetica, not the system font.
+        let cascade = isSystem || face.isStandIn
+            ? SystemFontFaces.cascade(bold: false, systemSize: isSystem && !isHelvetica ? size : nil) : []
+        return face.runs(text, then: cascade) {
             [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
         }
     }

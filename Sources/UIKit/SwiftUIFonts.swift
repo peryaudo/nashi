@@ -15,3 +15,8 @@ internal func nashiStyleFont(_ base: UIFont, weight: UIFont.Weight, italic: Bool
     UIFont.system(size: base.pointSize, weight: weight, style: base.style, category: base.category,
                   italic: italic, design: monospacedDigits ? .monospacedDigits : .proportional)
 }
+
+/// The size the fallback face tracks Japanese text for, nil for a font that keeps its advances.
+@_silgen_name("_NashiTrackedSize")
+@usableFromInline
+internal func nashiTrackedSize(_ font: UIFont) -> CGFloat? { font.trackedSize }

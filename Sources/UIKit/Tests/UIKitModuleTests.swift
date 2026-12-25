@@ -770,6 +770,59 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.everything.contains("a font returned by UIFontMetrics was scaled again"), ran.everything)
     }
 
+    func testJapaneseSystemTextIsTrackedAndTextInAFontByNameKeepsTheFullEm() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            import CoreText
+            func width(_ text: String, _ font: UIFont) -> CGFloat { (text as NSString).size(withAttributes: [.font: font]).width }
+            func check(_ text: String, _ size: CGFloat, _ ems: CGFloat, weight: UIFont.Weight = .regular) {
+                let measured = width(text, UIFont.systemFont(ofSize: size, weight: weight))
+                precondition(abs(measured - ems * size) < 0.001, "\\(text) at \\(size): \\(measured)")
+            }
+            @MainActor func run() {
+                // A base of each class plus the tracking of the size: 0, -1, -3, -4 (20.1), -6 and -18.
+                check("\u{3042}", 10, 2070.0 / 2179)
+                check("\u{30A2}", 12, 2069.0 / 2179, weight: .bold)
+                check("\u{6771}", 17, 1019.0 / 1028)
+                check("\u{6771}", 20, 1019.0 / 1064)
+                check("\u{6771}", 20.1, 1018.0 / 1064)
+                check("\u{300C}", 21, 1016.0 / 1064)
+                check("\u{FF71}", 60, 1028.0 / 2179)
+                check("\u{FF61}", 17, 519.0 / 1028)
+                // Past the recorded sizes the tracking of the last one stays.
+                check("\u{3042}", 8, 2070.0 / 2179)
+                check("\u{3042}", 100, 2052.0 / 2179)
+                let system = UIFont.systemFont(ofSize: 17)
+                precondition(abs(width("A\u{3042}", system) - width("A", system) - 17 * 2067 / 2179) < 0.001)
+                let bounds = ("\u{3042}\u{3042}" as NSString).boundingRect(
+                    with: CGSize(width: 20, height: 1000), options: .usesLineFragmentOrigin,
+                    attributes: [.font: system], context: nil)
+                precondition(abs(bounds.width - 17 * 2067 / 2179) < 0.001 && bounds.height > system.lineHeight * 1.5,
+                             "\\(bounds)")
+                let named = CTFontCreateWithName("NoSuchFontByThisName" as CFString, 17, nil)
+                let line = CTLineCreateWithAttributedString(NSAttributedString(
+                    string: "\u{3042}\u{6771}", attributes: [NSAttributedString.Key(kCTFontAttributeName as String): named]))
+                precondition(CTLineGetTypographicBounds(line, nil, nil, nil) == 34)
+                print("measured")
+            }
+            MainActor.assumeIsolated { run() }
+            """
+        // The flags of the build with every module, for CoreText.
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let compiled = try build.compile(source, name: "japanese-advances", with: flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        guard compiled.ended.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty")
+        let settings = ["REGULAR": "liberation-fonts/LiberationSans-Regular",
+                        "BOLD": "liberation-fonts/LiberationSans-Bold",
+                        "JAPANESE_REGULAR": "biz-udgothic/BIZUDGothic-Regular",
+                        "JAPANESE_BOLD": "biz-udgothic/BIZUDGothic-Bold"]
+            .map { "NASHI_SYSTEM_FONT_\($0.key)=\(fonts.appendingPathComponent($0.value + ".ttf").path)" }
+        let ran = try execute(["/usr/bin/env"] + settings + [compiled.program.path])
+        XCTAssertTrue(ran.status == 0 && !ran.signalled && ran.output == "measured\n", ran.everything)
+    }
+
     func testSystemFontVariantsMeasureWithTheirFacesAndAWidthTraps() throws {
         let build = try ModuleBuild.made()
         let source = """

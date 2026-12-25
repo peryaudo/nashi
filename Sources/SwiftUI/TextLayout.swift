@@ -37,6 +37,9 @@ extension EnvironmentValues {
     }
 }
 
+@_silgen_name("_NashiTrackedSize")
+private func nashiTrackedSize(_ font: UIFont) -> CGFloat?
+
 /// A text's size, its lines in their frames, the font they are set in, whether any is cut and each
 /// line's width without its trailing spaces.
 internal typealias TextLayoutResult = (size: CGSize, lines: [(String, CGRect)], font: UIFont, truncated: Bool, shownWidths: [CGFloat])
@@ -71,7 +74,7 @@ extension Text {
     private static func runs(_ text: String, font: UIFont, face: FontFace) -> [(face: FontFace, text: String)]? {
         let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)
         return face.runs(text, then: [{ bold ? SystemFontFaces.bold : SystemFontFaces.regular }]
-                         + SystemFontFaces.cascade(bold: bold)) {
+                         + SystemFontFaces.cascade(bold: bold, systemSize: nashiTrackedSize(font))) {
             [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
         }
     }
