@@ -61,3 +61,4 @@ and three sections of equal rows.
 - `LazyHStack(alignment:)` with a text baseline traps.
 - A `Section` with a footer in a `List` traps (`SwiftUI/ListStyling`).
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEngine.swift`:806: A touch on the search field or its close button of a NavigationStack screen with `searchable(text:)` whose content is a `ScrollView`: the scroll views are hit-tested before the search field, so the field is expected not to receive it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:742: A `ForEach` or `Group` under `animation(_:value:)` or `scaleEffect(_:anchor:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
