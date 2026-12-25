@@ -160,6 +160,15 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
   a half or a third of one (`column_rows_three_circles`, `column_rows_filled_circle`, `column_rows_stroked_circle`, `column_rows_gradient_circle`). The colors of the outermost rows of an
   antialiased edge are not all equal to the oracle's; see [the gaps file](../../known-gaps/SwiftUI/ShapeKinds.md).
 
+## Unspecified: the drawn edge of large corners
+
+- U27. What a view draws for a continuous `RoundedRectangle` or `Capsule` whose radius nears or reaches half the shorter side is not stated by any page, and no earlier probe records it: the
+  `path(in:)` records say which path the shape gives, not which edge the view shows. The eight `pixels_corner_*` probes record it, public only. Each draws one shape at a time, black on white
+  at a whole point, in a window of 200 points, and reads pixel rows and columns across the top leading corner and through the middle of the sides at the screen's scale: the continuous style in
+  a square and in frames twice as wide as high and twice as high as wide (`pixels_corner_continuous_square`, `pixels_corner_continuous_oblong`); the circular style, `Circle` and `Capsule` of both
+  styles (`pixels_corner_circular`); the shape beside its `path(in:)` filled as a `Path` view (`pixels_corner_path_view`); a gradient of two equal stops and one to mid gray
+  (`pixels_corner_gradient`); both edges of `stroke` and `strokeBorder` (`pixels_corner_stroked`); `clipShape` (`pixels_corner_clipped`); and smaller sizes (`pixels_corner_sizes`).
+
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.

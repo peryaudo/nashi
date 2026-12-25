@@ -43,6 +43,12 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 - Review finding open, not verified against the oracle: `docs/known-gaps/SwiftUI/ShapeKinds.md`:9: `Path.closeSubpath()` on an empty or already closed path, `stroke(style:)` with a negative line width or with a dash pattern that has a negative length or no length above zero are not verified; the target stops with a diagnostic.
 - Review finding open, not verified against the oracle: `docs/spec/SwiftUI/ShapeKinds.md`:155: `path(in:)` of the new shapes with a NaN height, and `stroke(style:)` with a miter limit, dash lengths or a dash phase that are not finite, are not verified; the target strokes with the given miter limit and ignores such dashes.
 
+## The drawn edge of large continuous corners
+
+U27 of [the memo](../../spec/SwiftUI/ShapeKinds.md): until the `pixels_corner_*` probes have goldens, the edge the simulator draws for such corners is open, not verified against the oracle. The
+target fills the path `path(in:)` gives. On Linux the probes with 16 or more shapes (`pixels_corner_circular`, `pixels_corner_gradient`, `pixels_corner_stroked`) can pass the 10 seconds a probe
+has on a loaded machine, because each large shape takes the target a large part of a second to draw.
+
 ## A column of circles under a headline
 
 In one screen of an app three circles of a centered `VStack` (90 points filled, 80 stroked by 10, 120 with a radial gradient) came out one pixel higher than on iOS. Columns of these circles without
