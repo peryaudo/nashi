@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Ends a landing's `make check` when the rebase that follows it must stop (land-result.md,
+"""Stops a landing's `make check` when the rebase after it cannot apply (land-result.md,
 "A conflict found while the check runs").
 
-`watched` is harness/land's side: it runs the check, looks at main and ends the check's processes.
-As a script, `land_trial.py <worktree> <tip> <main> <parent pid>` is one trial: it replays the
-commits of <tip> onto <main> in a repository of its own, which borrows the objects of the item's,
-and prints {"stops": [paths]}, the paths of the first stop that needs a worker.
+harness/land calls `watched`. `land_trial.py <worktree> <tip> <main> <pid of the landing>` is one
+trial, whose JSON answer is {"stops": [paths]}.
 """
 import ctypes
 import json
@@ -32,14 +30,14 @@ PREFIX = "nashi-trial-"
 
 
 def judged(path):
-    """Whether a rebase stop in the file needs no worker: the flow takes the target's."""
-    return path.startswith("conformance/goldens/") or path in {
+    """Whether the flow resolves a rebase stop in the file by itself, with the target's copy."""
+    return path.split("/")[:2] == ["conformance", "goldens"] or path in {
         "conformance/PASSING.txt", "conformance/VARYING.txt", "conformance/STATUS.json",
     }
 
 
-def parents():
-    """{pid: parent pid} of the processes there are."""
+def parent_pids():
+    """{pid: parent pid} of each process."""
     found = {}
     for entry in os.scandir("/proc"):
         if not entry.name.isdigit():
@@ -48,27 +46,26 @@ def parents():
             text = Path(entry.path, "stat").read_bytes()
         except (FileNotFoundError, ProcessLookupError):
             continue
-        # The command's name, in parentheses, may hold spaces and parentheses.
         found[int(entry.name)] = int(text.rpartition(b")")[2].split()[1])
     return found
 
 
-def descendants():
-    """The processes this one started, at any depth, without the shared oracle and what it started."""
+def started_pids():
+    """Every process below this one, but the shared oracle and those below it."""
     children = {}
-    for pid, parent in parents().items():
+    for pid, parent in parent_pids().items():
         children.setdefault(parent, []).append(pid)
-    found, open_pids = [], [os.getpid()]
-    while open_pids:
-        for pid in children.get(open_pids.pop(), []):
+    found, pending_pids = [], [os.getpid()]
+    while pending_pids:
+        for pid in children.get(pending_pids.pop(), []):
             if not shared_oracle(pid):
                 found.append(pid)
-                open_pids.append(pid)
+                pending_pids.append(pid)
     return found
 
 
-def collect_ended(tracked):
-    """Collects adopted processes that have ended; the status of a tracked one stays for its Popen."""
+def wait_for_orphans(tracked):
+    """Waits for ended orphans, and leaves the status of those in `tracked` to their Popen."""
     while True:
         try:
             ended = os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
@@ -79,9 +76,9 @@ def collect_ended(tracked):
         os.waitpid(ended.si_pid, 0)
 
 
-def end_processes(child):
-    """Ends the check: SIGTERM first, so that git takes its lock files with it, then SIGKILL."""
-    for pid in descendants():
+def stop_check(child):
+    """SIGTERM, on which git removes its lock files, and SIGKILL after END_S seconds."""
+    for pid in started_pids():
         try:
             os.kill(pid, signal.SIGTERM)
         except ProcessLookupError:
@@ -89,18 +86,18 @@ def end_processes(child):
     deadline = time.monotonic() + END_S
     while time.monotonic() < deadline:
         child.poll()
-        collect_ended({child.pid} if child.returncode is None else set())
-        if not descendants():
+        wait_for_orphans({child.pid} if child.returncode is None else set())
+        if not started_pids():
             break
         time.sleep(POLL_S)
     reap_children(child, preserve=shared_oracle)
 
 
 def watched(argv, root, wt, seen, **options):
-    """Runs the check `argv` with Popen's `options`, trying the rebase whenever main is no longer `seen`.
+    """Runs the check `argv` with Popen's `options` and starts a trial for each new main after `seen`.
 
     Returns (status, stop, failed): the check's status, or None with stop = {"main", "paths"} when
-    the check was ended for a conflict; failed says why a trial could not be made, or is None."""
+    the check was stopped for a conflict; failed is the diagnostic of a trial that gave no answer."""
     enable_subreaper()
     tip = subprocess.run(["git", "-C", wt, "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
     tip = tip.stdout.strip()
@@ -115,16 +112,16 @@ def watched(argv, root, wt, seen, **options):
             except subprocess.TimeoutExpired:
                 pass
             if trial is not None and trial.poll() is not None:
-                said, errors = trial.communicate()
+                output, errors = trial.communicate()
                 status, trial = trial.returncode, None
                 try:
-                    stops = json.loads(said)["stops"] if status == 0 else None
+                    stops = json.loads(output)["stops"] if status == 0 else None
                 except (ValueError, KeyError, TypeError):
                     stops = None
                 if stops is None:
                     failed = f"the trial exited {status}: " + errors.decode("utf-8", "replace").strip()
                 elif stops:
-                    end_processes(child)
+                    stop_check(child)
                     return None, dict(main=onto, paths=stops), failed
             elif trial is not None and time.monotonic() - began > TRIAL_S + END_S:
                 trial.terminate()
@@ -139,12 +136,11 @@ def watched(argv, root, wt, seen, **options):
                     failed = f"could not read main: {read.stderr.strip()}"
                 elif read.stdout.strip() != seen:
                     seen = onto = read.stdout.strip()
-                    # A session of its own: what kills the landing's group leaves it to clean up.
                     trial = subprocess.Popen(
                         [sys.executable, "-B", os.path.abspath(__file__), wt, tip, onto, str(os.getpid())],
                         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                         start_new_session=True)
-            collect_ended({process.pid for process in (child, trial) if process and process.returncode is None})
+            wait_for_orphans({process.pid for process in (child, trial) if process and process.returncode is None})
     finally:
         if trial is not None:
             trial.terminate()
@@ -152,45 +148,45 @@ def watched(argv, root, wt, seen, **options):
 
 
 class Repository:
-    """git commands of one trial, each ended with everything it started when the trial's time is up."""
+    """The git commands of one trial, under one deadline."""
 
     def __init__(self, deadline, env):
         self.deadline, self.env, self.cwd = deadline, env, None
 
-    def git(self, *args, statuses=(0,), data=None, env=None):
+    def git(self, *args, exit_codes=(0,), data=None, env=None):
         process = subprocess.Popen(["git", *args], cwd=self.cwd, env=dict(self.env, **(env or {})),
                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    start_new_session=True)
         try:
-            said, errors = process.communicate(data, timeout=max(0, self.deadline - time.monotonic()))
+            output, errors = process.communicate(data, timeout=max(0, self.deadline - time.monotonic()))
         except BaseException:
-            # The merge drivers are in git's group.
             try:
                 os.killpg(process.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
             process.communicate()
             raise
-        if process.returncode not in statuses:
+        if process.returncode not in exit_codes:
             raise RuntimeError(f"git {' '.join(args)} exited {process.returncode}: "
                                + errors.decode("utf-8", "replace").strip()[-1000:])
-        return process.returncode, said
+        return process.returncode, output
 
 
 def set_up(repo, wt, temporary, tip, onto):
-    """A bare repository in `temporary` that merges as the worktree's does and takes the new objects."""
+    """A bare repository in `temporary`, with the worktree's merge merge_config and objects."""
     repo.cwd = wt
     common = os.fsdecode(repo.git("rev-parse", "--path-format=absolute", "--git-common-dir")[1]).rstrip("\n")
-    status, settings = repo.git("config", "-z", "--get-regexp", r"^(merge|diff)\.|^core\.attributesfile$",
-                                statuses=(0, 1))
+    listing = repo.git("config", "-z", "--list")[1]
     repo.cwd = temporary
     bare = os.path.join(temporary, "repository")
     repo.git("init", "-q", "--bare", bare)
     with open(os.path.join(bare, "objects", "info", "alternates"), "wb") as stream:
         stream.write(os.fsencode(os.path.join(common, "objects")) + b"\n")
     repo.env["GIT_DIR"] = bare
-    for entry in settings.split(b"\0")[:-1] if status == 0 else []:
+    for entry in listing.split(b"\0")[:-1]:
         key, newline, value = entry.partition(b"\n")
+        if key.split(b".")[0] not in (b"merge", b"diff") and key != b"core.attributesfile":
+            continue
         repo.git("config", "--add", os.fsdecode(key), os.fsdecode(value) if newline else "true")
     attributes = os.path.join(common, "info", "attributes")
     if os.path.lexists(attributes):
@@ -198,44 +194,42 @@ def set_up(repo, wt, temporary, tip, onto):
             raise RuntimeError("info/attributes is not a file")
         os.makedirs(os.path.join(bare, "info"), exist_ok=True)
         shutil.copyfile(attributes, os.path.join(bare, "info", "attributes"))
-    # What a merge driver reads of a rebase under way (tools/api-docs-merge).
     os.mkdir(os.path.join(bare, "rebase-merge"))
     for name, commit in (("orig-head", tip), ("onto", onto)):
         Path(bare, "rebase-merge", name).write_text(commit + "\n", encoding="ascii")
 
 
-def taking(repo, temporary, tree, source, paths):
-    """`tree` with the entries `source` has at the paths."""
+def with_entries_of(repo, temporary, tree, other, paths):
+    """`tree` with the entries of `other` at the paths."""
     def entries(revision):
-        said = repo.git("--literal-pathspecs", "ls-tree", "-r", "-z", "--full-tree", revision, "--", *paths)[1]
-        return {entry.partition(b"\t")[2]: entry for entry in said.split(b"\0")[:-1]}
+        listing = repo.git("ls-tree", "-r", "-z", "--full-tree", revision)[1]
+        rows = ((entry.partition(b"\t")[2], entry) for entry in listing.split(b"\0")[:-1])
+        return {path: entry for path, entry in rows if os.fsdecode(path) in paths}
 
-    old, new = entries(tree), entries(source)
+    old, new = entries(tree), entries(other)
     if old == new:
         return tree
     index = dict(GIT_INDEX_FILE=os.path.join(temporary, "index"))
     repo.git("read-tree", tree, env=index)
-    gone = b"".join(b"0 " + b"0" * len(source) + b"\t" + path + b"\0" for path in old)
-    repo.git("update-index", "-z", "--index-info", data=gone + b"".join(e + b"\0" for e in new.values()), env=index)
+    gone = b"".join(b"0 " + b"0" * len(other) + b"\t" + path + b"\0" for path in old)
+    repo.git("update-index", "-z", "--index-info", data=gone + b"".join(new[path] + b"\0" for path in new), env=index)
     return repo.git("write-tree", env=index)[1].decode().strip()
 
 
 def replay(repo, temporary, tip, onto):
-    """The paths of the first stop of rebasing `tip` onto `onto` that needs a worker, or []."""
+    """The paths of the first stop in rebasing `tip` onto `onto` that a worker must resolve, or []."""
     listed = repo.git("rev-list", "--reverse", "--topo-order", "--no-merges", "--cherry-pick", "--right-only",
                       f"{onto}...{tip}")[1].decode().split()
     result = onto
     for commit in listed:
-        # The attributes are those of the tree the commit is replayed on, as in a checkout.
-        said = repo.git(f"--attr-source={result}", "merge-tree", "--write-tree", "--name-only", "--no-messages",
-                        "-z", f"--merge-base={commit}^", result, commit, statuses=(0, 1))[1]
-        tree, *conflicted = [os.fsdecode(field) for field in said.split(b"\0") if field]
-        # The rebase keeps the target's BACKLOG.md.
+        merged = repo.git(f"--attr-source={result}", "merge-tree", "--write-tree", "--name-only", "--no-messages",
+                        "-z", f"--merge-base={commit}^", result, commit, exit_codes=(0, 1))[1]
+        tree, *conflicted = [os.fsdecode(field) for field in merged.split(b"\0") if field]
         conflicted = sorted(set(conflicted) - {"BACKLOG.md"})
         stops = [path for path in conflicted if not is_record(path) and not judged(path)]
         if stops:
             return stops
-        tree = taking(repo, temporary, tree, result, ["BACKLOG.md", *conflicted])
+        tree = with_entries_of(repo, temporary, tree, result, ["BACKLOG.md", *conflicted])
         result = repo.git("commit-tree", tree, "-p", result, "-m", "replayed")[1].decode().strip()
     return []
 
@@ -248,7 +242,6 @@ def trial(wt, tip, onto):
     repo = Repository(time.monotonic() + TRIAL_S, env)
     repo.cwd = wt
     gitdir = Path(os.fsdecode(repo.git("rev-parse", "--absolute-git-dir")[1]).rstrip("\n"))
-    # One landing of an item runs at a time, so another directory is of a trial that was killed.
     for left in gitdir.glob(PREFIX + "*"):
         shutil.rmtree(left)
     temporary = tempfile.mkdtemp(prefix=PREFIX, dir=gitdir)
@@ -262,7 +255,6 @@ def trial(wt, tip, onto):
 
 def main(wt, tip, onto, parent):
     signal.signal(signal.SIGTERM, lambda *_: sys.exit("ended"))
-    # The end of the landing ends the trial, which then removes its directory.
     pr_set_pdeathsig = 1
     if ctypes.CDLL(None, use_errno=True).prctl(pr_set_pdeathsig, signal.SIGTERM, 0, 0, 0) == -1:
         raise OSError(ctypes.get_errno(), os.strerror(ctypes.get_errno()))
