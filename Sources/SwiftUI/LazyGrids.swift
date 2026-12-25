@@ -134,6 +134,9 @@ private func requireLengths(_ items: [GridItem]) {
         case let .flexible(minimum, maximum), let .adaptive(minimum, maximum):
             if !(minimum.isFinite && minimum >= 0) { nashiUnimplemented("GridItem.Size with a negative or non-finite minimum") }
             if !(maximum >= 0) { nashiUnimplemented("GridItem.Size with a negative or NaN maximum") }
+            if case .flexible = item.size, maximum < minimum {
+                nashiUnimplemented("GridItem.Size.flexible with a maximum below its minimum")
+            }
         }
     }
 }
@@ -216,19 +219,31 @@ private struct GridKey: Equatable {
     var lengths: [ObjectIdentifier: CGFloat] = [:]
     var gaps: [ObjectIdentifier: CGFloat] = [:]
     var roles: [ObjectIdentifier: LazyRole] = [:]
-    /// The length taken for a line that has not been built, from those the first layout showed.
+    /// The length taken for a line that has not been built: the mean of its kind among those the first
+    /// layout showed.
     var units: [LazyRole: CGFloat] = [:]
+    /// The lines the first layout showed, and the last section among them.
+    var first: (lines: Set<ObjectIdentifier>, section: Int)?
     var visible: Set<ObjectIdentifier> = []
     var lastVisible: Int?
     var reported: CGFloat = 0
     /// The first cell on screen and where its line started, which a change of the cross length keeps in place.
-    var anchor: (cell: ObjectIdentifier, start: CGFloat)?
+    var anchor: (cell: ObjectIdentifier, start: CGFloat, offset: CGFloat)?
+    /// Set once a section after those the first layout showed has been built.
+    var revised = false
 
     func mean(_ role: LazyRole?) -> CGFloat? {
         let known = lengths.filter { role == nil || roles[$0.key] == role }.values
         return known.isEmpty ? nil : known.reduce(0, +) / CGFloat(known.count)
     }
     func estimate(_ role: LazyRole) -> CGFloat? { units[role] ?? mean(role) ?? units[.row] ?? mean(.row) ?? mean(nil) }
+    func forget() {
+        lengths = [:]
+        gaps = [:]
+        units = [:]
+        first = nil
+        revised = false
+    }
 }
 
 /// One grid's layout: `horizontal` is true for a LazyHGrid.
@@ -300,9 +315,21 @@ private struct GridKey: Equatable {
         return (starts, position)
     }
 
-    /// The length of the first line, built unseen where the grid knows no length yet.
+    /// The content's length. Until a later section is built, a header or footer that the first layout did
+    /// not show is counted as a row, though it is placed by its own length.
+    func contentLength(_ lines: [Line], unit: CGFloat) -> CGFloat {
+        let total = positions(lines, unit: unit).total
+        guard !state.revised, let first = state.first, let row = state.units[.row] else { return total }
+        return lines.reduce(total) { total, line in
+            guard line.role != .row, !first.lines.contains(key(line)) else { return total }
+            return total + row - (state.lengths[key(line)] ?? state.estimate(line.role) ?? unit)
+        }
+    }
+
+    /// The length of the first row, or of the first line where there is none, built unseen where the grid
+    /// knows no length yet.
     func firstLength(_ lines: [Line], _ tracks: [Track], breadth: CGFloat) -> CGFloat {
-        guard state.mean(nil) == nil, let line = lines.first else { return 0 }
+        guard state.mean(nil) == nil, let line = lines.first(where: { $0.role == .row }) ?? lines.first else { return 0 }
         return measure(line, tracks, breadth: breadth, appearing: false).length
     }
 
@@ -325,7 +352,7 @@ private struct GridKey: Equatable {
             let gaps = lines.dropFirst().reduce(0) { $0 + (spacing.map { max(0, $0) } ?? gap(before: $1)) }
             state.reported = unit * CGFloat(lines.count) + gaps
         } else {
-            state.reported = positions(lines, unit: firstLength(lines, columns, breadth: breadth)).total
+            state.reported = contentLength(lines, unit: firstLength(lines, columns, breadth: breadth))
         }
         return size(state.reported, breadth)
     }
@@ -351,9 +378,7 @@ private struct GridKey: Equatable {
         if state.key != gridKey {
             rearranged = state.key.map { $0.items == items } == true
             state.key = gridKey
-            state.lengths = [:]
-            state.units = [:]
-            state.gaps = [:]
+            state.forget()
         }
         let unit = firstLength(lines, columns, breadth: breadth)
         func intersects(_ start: CGFloat, _ length: CGFloat) -> Bool {
@@ -364,7 +389,7 @@ private struct GridKey: Equatable {
         // A new breadth keeps the first cell on screen where it was.
         if rearranged && rendering, let anchor = state.anchor,
            let line = lines.firstIndex(where: { $0.cells.contains { ObjectIdentifier(cells[$0].node) == anchor.cell } }) {
-            keep(estimated.starts[line] - anchor.start, total: estimated.total)
+            keep(estimated.starts[line] - anchor.start, from: anchor.offset, total: estimated.total)
         }
         // The sections on screen, whose pinned views are on screen with them.
         var ranges: [Int: (start: CGFloat, end: CGFloat)] = [:]
@@ -446,12 +471,20 @@ private struct GridKey: Equatable {
                 let seen = shownLengths.filter { $0.0 == role }.map(\.1)
                 if !seen.isEmpty { state.units[role] = seen.reduce(0, +) / CGFloat(seen.count) }
             }
+            if let first = state.first {
+                if lines.contains(where: { $0.section.map { $0 > first.section } == true && state.lengths[key($0)] != nil }) {
+                    state.revised = true
+                }
+            } else if !appearing.isEmpty {
+                state.first = (Set(appearing.map { key(lines[$0]) }), appearing.compactMap { lines[$0].section }.max() ?? 0)
+            }
             leave(allBut: Set(appearing.flatMap { lines[$0].cells }.map { ObjectIdentifier(cells[$0].node) }))
             // Outside a scroll view nothing else lays the grid out again with what drawing measured.
-            if scope == nil && positions(lines, unit: unit).total != state.reported { engine.invalidate() }
+            if scope == nil && contentLength(lines, unit: unit) != state.reported { engine.invalidate() }
             if let last = appearing.last(where: { !isPinned(lines[$0]) }) { state.lastVisible = last }
+            let offset = scope?.state.map { horizontal ? $0.container.contentOffset.x : $0.container.contentOffset.y } ?? 0
             state.anchor = appearing.first(where: { lines[$0].role == .row }).map {
-                (ObjectIdentifier(cells[lines[$0].cells[0]].node), starts[$0])
+                (ObjectIdentifier(cells[lines[$0].cells[0]].node), starts[$0], offset)
             }
         }
         // A line that leaves the data is gone with its measure.
@@ -546,14 +579,16 @@ private struct GridKey: Equatable {
         state.visible = now
     }
 
-    /// Moves the scroll view around the grid by `delta` along its axis, within the grid's new length.
-    private func keep(_ delta: CGFloat, total: CGFloat) {
+    /// Moves the scroll view around the grid by `delta` along its axis, within the grid's new length. An offset
+    /// that was past the new end is only brought back to it.
+    private func keep(_ delta: CGFloat, from previous: CGFloat, total: CGFloat) {
         guard delta != 0, delta.isFinite, let scroll = engine.scrollScope?.state?.container,
               scroll.axes.contains(horizontal ? .horizontal : .vertical) else { return }
         var offset = scroll.contentOffset
         let lead = horizontal ? scroll.insets.left : scroll.insets.top
         let trail = horizontal ? scroll.insets.right : scroll.insets.bottom
         let furthest = max(-lead, total - along(scroll.bounds.size) + trail)
+        guard previous <= furthest else { return }
         let moved = min(max((horizontal ? offset.x : offset.y) + delta, -lead), furthest)
         if horizontal { offset.x = moved } else { offset.y = moved }
         guard offset != scroll.contentOffset else { return }

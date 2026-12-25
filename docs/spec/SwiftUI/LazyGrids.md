@@ -104,30 +104,30 @@ Column wording is for `LazyVGrid`; a `LazyHGrid` does the same with rows and its
   shown, the rows passed when scrolling on, and one row more while the row before it ends inside what shows
   (`mounting_while_scrolling`).
 - O14. While rows are unbuilt, each is taken to be as long as the mean of the rows the first layout showed
-  (`content_size_of_unbuilt_cells`, the resting records).
+  (`content_size_of_unbuilt_cells`, the resting records). A header or footer the first layout did not show counts as a
+  row of that length, though it is placed by its own; a grid of one section keeps that content length however far it
+  scrolls (`content_size_row_steps_one_section_columns`, `..._rows`; the first records of the two- and three-section
+  probes).
 - O15. A changed `columns` array rebuilds the rows and keeps the offset within the new content (`columns_change`). A
-  changed width keeps the first row on screen in its place (`width_change`).
+  changed width or height keeps the first row on screen in its place (`width_change`,
+  `offset_kept_when_width_changes_columns`); an offset past the new end is only brought back to it
+  (`offset_kept_when_height_changes_rows`).
+- O16. An adaptive item that its maximum holds short leaves the rest to the later items
+  (`adaptive_capped_before_flexible`). A flexible item whose maximum equals its minimum has that length
+  (`flexible_maximum_at_minimum`). A grid beside a color in a stack takes its share of the length across it and only
+  its columns' or rows' own along (`grid_beside_color_in_stack`).
 
 ## Not known
 
-The recordings follow no rule found for: the content size of rows of growing lengths after scrolling, and of grids with
-sections; the rows a long jump builds; and the offsets `scrollTo` reaches to cells not yet built. See
-[the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
+The recordings follow no rule found for: the content size after scrolling a grid of several sections or of rows of
+growing lengths; how far a jump has to go before the rows between stay unbuilt; and the offsets `scrollTo` reaches to
+cells not yet built. Nashi takes a header's and footer's own lengths once a later section than the first layout's is
+built, and builds every row a scroll passes. See [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
 
-Recorded and not yet read into the points above: the content size, offset and built cells after sliding one row at a time through one, two and
-three sections (`content_size_row_steps_*`), and after one jump from rest (`cells_built_by_one_jump_*`). O15's kept row
-is asked again of an adaptive `LazyHGrid` whose height changes and of other adaptive minimums and offsets
-(`offset_kept_when_height_changes_rows`, `offset_kept_when_width_changes_columns`).
+## Not probed
 
-## Not yet answered
+Nashi's choice, which no golden holds:
 
-Nashi's choices, not yet read against the recordings. `adaptive_capped_before_flexible` and `grid_beside_color_in_stack`
-have goldens for the first and third; the second ends the simulator's process (below); no probe asks the fourth:
-
-- An adaptive item that its maximum holds short leaves the rest to the later items, as a flexible one does. Inputs:
-  `[adaptive(minimum: 40, maximum: 45), flexible()]` in 300.
-- A flexible item whose maximum is below its minimum: see "Ended the process".
-- An infinite W gives every item its maximum. Input: a grid in an `HStack` beside a color.
 - A right-to-left layout fills a `LazyVGrid` from the right; a `LazyHGrid` keeps its direction, as `LazyHStack` does.
 
 ## Ended the process
@@ -140,8 +140,8 @@ which of them ended it. Precondition: a flexible item's maximum is not below its
 asks the inputs one step short. An adaptive item with its maximum below its minimum does not end it
 (`adaptive_maximum_below_minimum`).
 
-Nashi's preconditions, each trapping by name: a spacing that is not finite; a negative or non-finite fixed length or
-minimum; a negative or NaN maximum; an adaptive item that would make more than 10000 columns, or whose minimum and
+Nashi's preconditions, each trapping by name: a flexible item's maximum below its minimum, as above; a spacing that is
+not finite; a negative or non-finite fixed length or minimum; a negative or NaN maximum; an adaptive item that would make more than 10000 columns, or whose minimum and
 spacing are not above zero while its share is finite; a text baseline alignment of a `LazyHGrid`.
 
 ## Probing

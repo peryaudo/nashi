@@ -19,23 +19,31 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/LazyGrids.md).
 
 ## Failing public probes
 
-The values are the oracle's and the target's. Every frame of a cell, header and footer these probes record matches; the
-differences are content sizes, what follows from them, and which cells a long jump builds.
+The values are the oracle's and the target's. In the probes that record frames of cells, headers and footers, those
+frames match except where a row says otherwise.
 
 | Probe | Recorded | Target |
 |---|---|---|
+| `cells_built_by_one_jump_columns`, `..._rows`: cells built after a jump of 1000, 1200 and 2000 | only from the row before the first one seen | every row passed |
+| `cells_built_by_one_jump_rows`: mounted cells after a jump of 1000 | from `c26` | the column before too |
 | `content_size_of_unbuilt_cells`: equal rows, second slide, built cells | 44 | 58 |
 | the same: growing rows, content height after the slides | 2873, 3172 | 2615, 3278 |
 | the same: growing rows, second slide, mounted and built cells | 8, 56 | 10, 72 |
 | the same: growing columns, content width after the slides | 2086, 2616 | 1960, 2392 |
+| `content_size_row_steps_two_sections_*`, spacing 0: content length once section 1 is built | 563 (columns), 566 (rows) | 584 |
+| the same, spacing 8 | 744 throughout | 704 once section 1 is built |
+| `content_size_row_steps_three_sections_*`: content length once a later section is built, spacing 0 and 8 | 735 and 894 (columns), 739 and 890 (rows) | 784 and 944 |
+| the same four probes: built headers and footers | those of the sections reached | those of every section |
 | `pinned_headers`: content height, spacing 0 and 9 | 854, 1151 | 840, 1047 |
-| `pinned_footers_and_both`: content height, footers and both | 845, 973 | 840, 978 |
-| `pinned_in_rows`: content width, headers, footers and both | 814, 1128, 1035 | 840, 1024, 955 |
+| `pinned_footers_and_both`: content height, footers and both | 845, 973 | 920 then 840; 1058 then 978 |
+| `pinned_in_rows`: content width, headers, footers and both | 814, 1128, 1035 | 904; 1104 then 1024; 955 |
 | `scroll_to_cell_and_header`: content length, columns and rows | 4577, 4710 | 4670, 4670 |
 | the same: offsets reached to `r125`, `h3` and `r7` | 1424, 2445 (columns); 1488.667, 2502.667, 49 (rows) | 1448, 2473; 1510, 2535, 40 |
 
-A SwiftUI grid with rows it has not built does not count each at its own length, and after a long jump it leaves the
-rows between unbuilt. The target takes the mean of the rows the first layout showed for each unbuilt row (headers and
-footers by their own kind, or the rows' where none showed) and builds every row it passes. The probes
-`content_size_row_steps_*` (one row at a time, one to three sections) and `cells_built_by_one_jump_*` (one jump of 400
-to 2000 points) record what could settle it.
+After a jump of up to 900 points (800 from rest) the oracle builds every row passed, and after one of 1000 or more it
+leaves them unbuilt, in grids 300 points long. No other length is recorded, so what the distance is measured against is
+not known. Jumps in grids of other lengths, such as 150 and 600 points, could settle it.
+
+The content length of a grid of several sections changes when a later section is first built, by amounts that differ
+between columns and rows; no rule found gives them. The target builds the header and footer of every section of a
+`ForEach` of sections at once.
