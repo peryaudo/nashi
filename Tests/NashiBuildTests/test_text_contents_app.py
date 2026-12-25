@@ -31,6 +31,13 @@ struct TextContentsApp: App {
             if ProcessInfo.processInfo.arguments.contains("-gradient") {
                 Text("a").foregroundStyle(LinearGradient(colors: [.red, .blue], startPoint: .top, endPoint: .bottom))
                     + Text("b")
+            } else if ProcessInfo.processInfo.arguments.contains("-canvas") {
+                Canvas { context, _ in
+                    context.draw(Text("Terms & Conditions"), at: CGPoint(x: 100, y: 20))
+                    print("one style drawn")
+                    fflush(stdout)
+                    context.draw(Text(verbatim: "a") + Text(verbatim: "b").bold(), at: CGPoint(x: 100, y: 60))
+                }
             } else {
                 VStack {
                     Text("[open](https://example.com/\\(1)) item \\(2)")
@@ -127,17 +134,26 @@ class TextContentsAppTests(unittest.TestCase):
         self.assertLess(max(under), (frames[9][0] + frames[9][2] * 0.8) * 3)
         self.assertGreater(min(through), (frames[10][0] + frames[10][2] * 0.15) * 3)
 
+    def test_a_canvas_draws_one_style_and_traps_on_more(self):
+        output = self.output_of_the_process("-canvas")
+        self.assertIn("one style drawn", output)
+        self.assertIn("GraphicsContext.resolve(_:) with a text of several styles", output)
+
     def test_a_gradient_on_part_of_a_text_traps(self):
+        self.assertIn("Text.foregroundStyle(_:) with a gradient on part of a text", self.output_of_the_process("-gradient"))
+
+    def output_of_the_process(self, argument):
+        """What the app built from PARTS wrote before it ended."""
         with tempfile.TemporaryDirectory(prefix="nashi-text-contents-") as scratch:
             source = parts_app(scratch)
-            session = Session(self, scratch, source, "--arg=-gradient")
+            session = Session(self, scratch, source, "--arg=" + argument)
             session.command("build", source)
             started = subprocess.run([REPOSITORY / "nashi", "run", *session.run, "--json"], cwd=session.directory,
                                      env=session.environment, capture_output=True, text=True, timeout=600)
             output = started.stderr
             if started.returncode == 0:
                 output += session.ended()
-        self.assertIn("Text.foregroundStyle(_:) with a gradient on part of a text", output)
+        return output
 
     def test_texts_match_the_recording(self):
         recorded = json.loads((APP / "recorded-trees.json").read_text())["steps"][0]["tree"]

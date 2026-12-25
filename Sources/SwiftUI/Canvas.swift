@@ -223,7 +223,7 @@ extension Canvas: LayoutView {
         public var shading: GraphicsContext.Shading = .foreground
 
         @MainActor internal init(_ text: Text, environment: EnvironmentValues) {
-            content = text.resolvedContent(in: environment)
+            content = text.oneStyleContent(in: environment, api: "GraphicsContext.resolve(_:)")
             (font, face) = text.resolvedFont(in: environment)
             own = text.foreground
             alignment = environment.multilineTextAlignment

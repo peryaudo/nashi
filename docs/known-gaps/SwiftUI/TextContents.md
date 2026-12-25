@@ -21,6 +21,8 @@ target. "Declared" here means that it traps when used.
   under a gradient, differs from the whole text's (`Text.foregroundStyle(_:) with a gradient on part of a text`).
 - A text whose parts differ in style traps where `minimumScaleFactor` or a truncation mode other than `tail` would act on it, and under a reserving or ranged
   `lineLimit` of two lines or more. Its underlines and strikethroughs are drawn as an attribute's are, a little apart from where a plain text's are.
+- `GraphicsContext` text and a `TextField` prompt draw one style: a text whose parts differ from the whole's style traps there (`GraphicsContext.resolve(_:) with a
+  text of several styles`, `TextField prompt with a text of several styles`).
 - A bare URL or e-mail address in a literal is not made a link.
 - Under an accessibility client, a screen with no accessibility modifier lists its texts only when it holds texts alone; beside controls, images or shapes, in lists,
   and on screens presented over another, it lists nothing.

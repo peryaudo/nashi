@@ -957,6 +957,23 @@ private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
     }
 }
 
+extension Text {
+    /// The characters, for a drawing that has one style: traps where a part has a style that the text
+    /// as a whole has not.
+    @MainActor internal func oneStyleContent(in environment: EnvironmentValues, api: String) -> String {
+        guard let parts = styledParts(in: environment) else { return resolvedContent(in: environment) }
+        var empty = TextPart(string: "")
+        empty.take(self)
+        let whole = empty.styled(in: environment, inList: false)
+        let differs = parts.filter { !$0.string.isEmpty }.map { $0.styled(in: environment, inList: false) }.contains {
+            !$0.shapes(as: whole) || $0.color != whole.color || $0.paint != whole.paint || $0.link || $0.background != nil
+                || $0.underline != whole.underline || $0.strikethrough != whole.strikethrough
+        }
+        if differs { nashiUnimplemented("\(api) with a text of several styles") }
+        return parts.map(\.string).joined()
+    }
+}
+
 extension ViewEngine {
     /// The layout of a text whose contents are not one plain string, nil for one that is.
     func styledTextLayout(_ text: Text, node: ViewNode, environment: EnvironmentValues) -> ViewLayout? {

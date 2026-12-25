@@ -501,7 +501,7 @@ private struct FieldContent {
                                     environment: EnvironmentValues) -> ViewLayout {
     let value = EvaluationContext.evaluate(on: node) { content.text.wrappedValue }
     let shownPrompt = content.prompt ?? labelText(content.label)
-    let placeholder = shownPrompt?.resolvedContent(in: environment) ?? ""
+    let placeholder = shownPrompt?.oneStyleContent(in: environment, api: "TextField prompt") ?? ""
     let font = Text("").resolvedFont(in: environment).font
     let placeholderFont = shownPrompt?.resolvedFont(in: environment).font ?? font
     let vertical = content.axis == .vertical
