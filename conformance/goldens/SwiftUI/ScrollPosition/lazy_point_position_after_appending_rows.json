@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftUI/ScrollPosition/lazy_point_position_after_appending_rows",
+  "records": [
+    {
+      "key": "inset430Extent",
+      "kind": "geometry",
+      "value": [402.0, 1560.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inset430Before",
+      "kind": "geometry",
+      "value": [0.0, 368.0]
+    },
+    {
+      "key": "inset430ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 2372.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inset430After",
+      "kind": "geometry",
+      "value": [0.0, 430.0]
+    },
+    {
+      "key": "inset430",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,430.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "inset910Extent",
+      "kind": "geometry",
+      "value": [402.0, 1584.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inset910Before",
+      "kind": "geometry",
+      "value": [0.0, 744.0]
+    },
+    {
+      "key": "inset910ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 2376.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inset910After",
+      "kind": "geometry",
+      "value": [0.0, 910.0]
+    },
+    {
+      "key": "inset910",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,910.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "flush430Extent",
+      "kind": "geometry",
+      "value": [402.0, 1586.0, 402.0, 722.0, 0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "flush430Before",
+      "kind": "geometry",
+      "value": [0.0, 430.0]
+    },
+    {
+      "key": "flush430ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 2375.0, 402.0, 722.0, 0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "flush430After",
+      "kind": "geometry",
+      "value": [0.0, 430.0]
+    },
+    {
+      "key": "flush430",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,430.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "flush910Extent",
+      "kind": "geometry",
+      "value": [402.0, 1584.0, 402.0, 722.0, 0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "flush910Before",
+      "kind": "geometry",
+      "value": [0.0, 896.0]
+    },
+    {
+      "key": "flush910ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 2377.0, 402.0, 722.0, 0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "flush910After",
+      "kind": "geometry",
+      "value": [0.0, 910.0]
+    },
+    {
+      "key": "flush910",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,910.0) x=nil y=nil viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd165692f3bf54ac22a924c6815835ed7f271b11955e7aa9be1717757a390c65"
+}

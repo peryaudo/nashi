@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/ScrollPosition/lazy_content_size_with_tall_leading_rows",
+  "records": [
+    {
+      "key": "end60Extent",
+      "kind": "geometry",
+      "value": [402.0, 3875.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "end60Offset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "end60ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 3732.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "end60OffsetAfter",
+      "kind": "geometry",
+      "value": [0.0, 2892.0]
+    },
+    {
+      "key": "row60Extent",
+      "kind": "geometry",
+      "value": [402.0, 3875.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "row60Offset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "row60ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 3875.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "row60OffsetAfter",
+      "kind": "geometry",
+      "value": [0.0, 1787.0]
+    },
+    {
+      "key": "row60Frame",
+      "kind": "geometry",
+      "value": [0.0, 613.0, 402.0, 96.0]
+    },
+    {
+      "key": "end200Extent",
+      "kind": "geometry",
+      "value": [402.0, 12975.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "end200Offset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "end200ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 12754.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "end200OffsetAfter",
+      "kind": "geometry",
+      "value": [0.0, 11914.0]
+    },
+    {
+      "key": "row200Extent",
+      "kind": "geometry",
+      "value": [402.0, 12975.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "row200Offset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "row200ExtentAfter",
+      "kind": "geometry",
+      "value": [402.0, 12975.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "row200OffsetAfter",
+      "kind": "geometry",
+      "value": [0.0, 7746.0]
+    },
+    {
+      "key": "row200Frame",
+      "kind": "geometry",
+      "value": [0.0, 714.741, 402.0, 36.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44a8b3da7d0837c3b4efd0c2b4f4eacec477ec437b01f8dd85d47848a8ad3437"
+}

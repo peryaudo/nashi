@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/quartz_heron_lamplight_shift",
+  "records": [
+    {
+      "key": "first2",
+      "kind": "geometry",
+      "value": [4410.0, 0.0, -62.0]
+    },
+    {
+      "key": "slid2",
+      "kind": "geometry",
+      "value": [4410.0, 0.0, 1068.0]
+    },
+    {
+      "key": "added2",
+      "kind": "geometry",
+      "value": [4886.0, 0.0, 1182.0]
+    },
+    {
+      "key": "cut2",
+      "kind": "geometry",
+      "value": [4691.0, 0.0, 970.0]
+    },
+    {
+      "key": "first7",
+      "kind": "geometry",
+      "value": [4410.0, 0.0, -62.0]
+    },
+    {
+      "key": "slid7",
+      "kind": "geometry",
+      "value": [4410.0, 0.0, 1068.0]
+    },
+    {
+      "key": "added7",
+      "kind": "geometry",
+      "value": [5125.0, 0.0, 1434.0]
+    },
+    {
+      "key": "cut7",
+      "kind": "geometry",
+      "value": [4646.0, 0.0, 952.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c0e53f325c844615d615119d2d65d9889857ebefaa85244e112df3fb55f6b2"
+}

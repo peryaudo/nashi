@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/custom_target_calls_for_content_change",
+  "records": [
+    {
+      "key": "vertical0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "vertical0Offset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "vertical1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "vertical1Offset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "horizontal0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "horizontal0Offset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "horizontal1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "horizontal1Offset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7791aa7e2fd7f27cfbda9d25624ff5e13bdea87d5b8a32e55be447fe5b45ccb"
+}

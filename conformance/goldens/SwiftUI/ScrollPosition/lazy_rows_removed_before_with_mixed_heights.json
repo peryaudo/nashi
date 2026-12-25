@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/lazy_rows_removed_before_with_mixed_heights",
+  "records": [
+    {
+      "key": "before1",
+      "kind": "geometry",
+      "value": [838.0, 3875.0, 362.0]
+    },
+    {
+      "key": "after1",
+      "kind": "geometry",
+      "value": [802.0, 3680.0, 362.0]
+    },
+    {
+      "key": "before3",
+      "kind": "geometry",
+      "value": [838.0, 3875.0, 362.0]
+    },
+    {
+      "key": "after3",
+      "kind": "geometry",
+      "value": [662.0, 3554.0, 362.0]
+    },
+    {
+      "key": "before10",
+      "kind": "geometry",
+      "value": [838.0, 3875.0, 362.0]
+    },
+    {
+      "key": "after10",
+      "kind": "geometry",
+      "value": [238.0, 3111.0, 362.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a2558b541a2e9c5a1b1c18ab1d739bab827be5d3859f4689bc571759b42ce2e"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/custom_target_calls_for_set_offset",
+  "records": [
+    {
+      "key": "vertical0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "vertical0Offset",
+      "kind": "geometry",
+      "value": [0.0, 517.0]
+    },
+    {
+      "key": "vertical1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "vertical1Offset",
+      "kind": "geometry",
+      "value": [0.0, 1490.0]
+    },
+    {
+      "key": "horizontal0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "horizontal0Offset",
+      "kind": "geometry",
+      "value": [517.0, 0.0]
+    },
+    {
+      "key": "horizontal1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "horizontal1Offset",
+      "kind": "geometry",
+      "value": [1490.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2d1eba896d8b230fa039421215f0ada29b0f88bc7bcd17a25afeccb5ccacf2d"
+}
