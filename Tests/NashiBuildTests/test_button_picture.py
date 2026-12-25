@@ -109,7 +109,9 @@ class ButtonPictureTests(unittest.TestCase):
                     self.assertGreater(found, 8, (title, left))
             x, y, width, height = frames["Round"]
             self.assertLess(width, frames["Symbol"][2] - 40)
-            self.assertEqual(height, frames["Symbol"][3])
+            # The icon alone is at most as high as the whole label.
+            self.assertLessEqual(height, frames["Symbol"][3])
+            self.assertGreater(height, frames["Symbol"][3] - 1)
             inner = colors(x + width / 2 - 10, y + height / 2 - 10, 20, 20)
             self.assertGreater(sum(close(color, WHITE, 24) for color in inner), 8)
             glyphs("Automatic", ACCENT)

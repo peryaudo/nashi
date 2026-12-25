@@ -369,21 +369,10 @@ private func platterInsets(_ size: ControlSize) -> (horizontal: CGFloat, vertica
     }
 }
 
-/// A label that a circle shows the icon of, without the title.
+/// A label that a circle shows the icon of, without the title, at the icon's own size
+/// (`image_shape_*`, `image_label_circle_*`).
 @MainActor private protocol IconLabel { var iconView: any View { get } }
 extension SwiftUI.Label: IconLabel { var iconView: any View { icon } }
-
-/// The icon alone, as wide as it is and as high as the whole label (`image_shape_*`,
-/// `image_long_title_circle`).
-@MainActor private func iconAlone(_ icon: ViewLayout, of label: ViewLayout, environment: EnvironmentValues) -> ViewLayout {
-    var result = icon
-    result.sizing = { CGSize(width: icon.size($0).width, height: label.size($0).height) }
-    result.draw = { rect, _ in
-        icon.render(in: placed(icon.size(rect.size), in: rect, alignment: .center, environment: environment))
-    }
-    result.baselines = nil
-    return result
-}
 
 /// How much of a built-in button's look remains while a finger is on it: a choice of the target.
 private let pressedOpacity = 0.5
@@ -415,7 +404,9 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
             drawn: color, text: text,
             unrecordedTitle: isGray && role == .destructive ? "ButtonRole.destructive" : nil,
             tintsTemplates: !isGray)
-        var child = engine.build(content, node: node.child(0), environment: inner, revision: revision)
+        let iconOnly = look.hasPlatter && environment.buttonBorderShape == .circle
+        let shown: any View = (iconOnly ? (content as? any IconLabel)?.iconView : nil) ?? content
+        var child = engine.build(shown, node: node.child(0), environment: inner, revision: revision)
         let opacity = look.opacity(isEnabled: environment.isEnabled, isPressed: isPressed)
         guard look.hasPlatter else {
             if opacity != 1 { child = child.faded(opacity, by: engine) }
@@ -424,11 +415,7 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
         if let members = child.members {
             child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: inner)
         }
-        var label = child
-        if environment.buttonBorderShape == .circle, let labelled = content as? any IconLabel {
-            let icon = engine.build(labelled.iconView, node: node.child(1), environment: inner, revision: revision)
-            label = iconAlone(icon, of: child, environment: inner)
-        }
+        let label = child
         let (horizontal, vertical) = platterInsets(environment.controlSize)
         let platter = look.platter(role: role, environment: environment)
         func inset(_ rect: CGRect) -> CGRect {

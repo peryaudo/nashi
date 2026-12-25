@@ -86,9 +86,9 @@ The forms with an `ImageResource` are not declared ([gaps](../../known-gaps/Swif
 
 - V1. Under `bordered` and `borderedProminent` the button is the `Label` plus the padding of a text label at each control size
   (`image_bordered_small_sizes`, `image_bordered_large_sizes`, `image_prominent_small_sizes`, `image_prominent_large_sizes`).
-- V2, V3. Only `circle` shows the icon alone: the frame is as wide as the icon plus the padding and as high as the whole label plus the padding,
-  and the circle of the smaller side is drawn in its middle (`image_shape_regular`, `image_shape_large`, `image_long_title_circle`,
-  `image_long_title_bordered`, `image_long_title_unbordered`).
+- V2, V3. Only `circle` shows the icon alone: the frame is the icon's own size plus the padding, and the circle of the smaller side is drawn
+  in its middle (`image_shape_regular`, `image_shape_large`, `image_long_title_circle`, `image_long_title_bordered`,
+  `image_long_title_unbordered`).
 - V4. `plain` and `borderless` buttons are as large as the `Label` (`image_plain_control_sizes`, `image_borderless_control_sizes`).
 - V5. A role does not change the frame (`image_role_frames_bordered`, `image_role_frames_prominent`, `image_role_frames_unbordered`).
 - V6. A resource title is as large as the key form (`resource_title_frames`), also with Markdown, which iOS styles in both
@@ -97,9 +97,9 @@ The forms with an `ImageResource` are not declared ([gaps](../../known-gaps/Swif
 - V7. `trigger()` runs the action of each new initializer once per call (`image_forms_trigger`, `image_forms_trigger_disabled`).
 - V8. Bordered buttons of these forms stand 8 apart and from views; a text's spacing is its own (`image_bordered_row_spacing`,
   `image_bordered_column_spacing`).
-- V9. Unspecified: confirm with a probe. Whether a `Label` given to `Button(action:label:)` also shows its icon alone under `circle`, with a system
-  image or a view of its own as the icon: the button's size beside the same `Label` at regular and large control size
-  (`image_label_circle_regular`, `image_label_circle_large`). V2 and V3 rest on the system image initializers only.
+- V9. A `Label` given to `Button(action:label:)` shows its icon alone under `circle` too: with a system image the same frames, with a color of
+  34 by 14 points as the icon 58 by 28 at `regular` and 74 by 44 at `large`, so the height is the icon's, not the label's
+  (`image_label_circle_regular`, `image_label_circle_large`).
 
 A tap cannot be delivered by a probe (below). What a tap does, one call of the action and none when disabled, is held by the session test with
 injected touches.
@@ -198,8 +198,8 @@ Radius, navigation bar, links and styles' own environment
 
 - The colors of a tinted bordered button in a navigation bar for any tint: `bordered_tinted` records content (4, 129, 59), darker than the
   tint (26, 140, 77), on (212, 233, 221). One tint gives no rule; the target draws the tint. Bar buttons with other tints would settle it.
-- A navigation bar button under no style in the dark scheme that the bar draws gray, and its title under a tint or a destructive role (the
-  target traps). A list's `NavigationLink` under a style of its own, and `controlSize` on a toggle, slider, picker or progress view (the target
+- A navigation bar button under no style in the dark scheme that the bar draws gray, and its title under a destructive role without a tint
+  (the target traps; under a tint the title is the tint's, [Tint](Tint.md)). A list's `NavigationLink` under a style of its own, and `controlSize` on a toggle, slider, picker or progress view (the target
   traps).
 - The exact corner curves: the target takes a continuous capsule and rounded rectangle and a circular circle; `shape_rounded_default`
   records edges up to 1.2 pixels (at three per point) further in than the target's continuous rows nearest the corner.

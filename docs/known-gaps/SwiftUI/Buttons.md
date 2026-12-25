@@ -20,8 +20,6 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
 - The styles `accessoryBar`, `accessoryBarAction`, `card`, `glass`, `glassProminent`, `link`.
 - `controlSize` other than `regular` on a toggle, slider, picker or progress view (traps with `View.controlSize(_:)`), and on a menu; a
   button style on `Toggle` and `Menu`; `toggleStyle(.button)`.
-- A `Label` made by a view builder, not by the system image forms, under `buttonBorderShape(.circle)` is shown as theirs, icon alone; not
-  recorded.
 - A button style on a `List`'s `NavigationLink` (traps with `View.buttonStyle(_:)`).
 - A navigation bar button under no style that the bar draws gray, in the dark scheme (traps with `View.toolbar(content:)`); its title under a
   destructive role without a tint (traps with `ButtonRole.destructive`).
