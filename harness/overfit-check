@@ -14,38 +14,38 @@ here, else {"judged": true, "overfit": <bool>}. It exits 2, with one line on sta
 it cannot judge. Neither line names a probe or gives a count: what tools/conform prints, which may
 quote the holdout, is read here and goes nowhere.
 """
-import importlib.machinery
-import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 
-sys.dont_write_bytecode = True
-CONFORM = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "conform")
 # The run in the worktree: its own toolchain and tools, below the memory limit of builds and tests.
 RUN = '. harness/env.sh && exec harness/limited tools/conform --filter "$1" --holdout --no-write --json'
+AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_]+")
 
 
 class CannotJudge(Exception):
     """A reason that may be printed: it names no probe and gives no count."""
 
 
-def load_conform():
-    loader = importlib.machinery.SourceFileLoader("conform_for_overfit_check", CONFORM)
-    spec = importlib.util.spec_from_loader(loader.name, loader)
-    module = importlib.util.module_from_spec(spec)
-    loader.exec_module(module)
-    return module
+def has_probes(top, sets, area):
+    try:
+        names = os.listdir(os.path.join(top, "conformance", sets, area))
+    except FileNotFoundError:
+        return False
+    return any(name.endswith(".swift") and not name.startswith(".") for name in names)
 
 
 def applies(top, area):
-    conform = load_conform()
-    judge = conform.judge
-    if not judge.AREA.match(area) or area not in conform.read_target_areas(top, required=True):
+    if not AREA.fullmatch(area) or not all(has_probes(top, sets, area) for sets in ("probes", "holdout")):
         return False
-    return all(any(judge.area_of(probe) == area for probe in judge.discover(top, kind, required=False))
-               for kind in (judge.PUBLIC, judge.HOLDOUT))
+    # The worktree's own tool reads the list and says what is wrong with it: one area a line.
+    ran = subprocess.run(["tools/conform", "--target-areas"], cwd=top, stdin=subprocess.DEVNULL,
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if ran.returncode:
+        raise CannotJudge("tools/conform --target-areas ended with status %d" % ran.returncode)
+    return area in ran.stdout.decode("utf-8", "replace").split("\n")
 
 
 def build_kind(top):

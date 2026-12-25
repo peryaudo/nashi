@@ -188,6 +188,7 @@ class Script(unittest.TestCase):
         self.write("harness/limited", '#!/bin/sh\nexec "$@"\n', 0o755)
         # The arguments go through; the tree and its recorded results stand in for the build.
         self.write("tools/conform", "#!/bin/sh\n"
+                   f'[ "$1" = --target-areas ] && exec "{sys.executable}" -B "{CONFORM}" "$@" --root "$PWD"\n'
                    'echo "$NASHI_BUILD_KIND ${NASHI_LANDING_HOLDOUT_REPORT-unset} $*" >> "$PWD/.build/asked"\n'
                    f'exec "{sys.executable}" -B "{CONFORM}" "$@" --root "$PWD" --results "$PWD/.build/conform/results"\n', 0o755)
         os.makedirs(self.root / ".build")
@@ -256,6 +257,7 @@ class Script(unittest.TestCase):
         self.assertEqual(self.asked()[0].split()[0], "work")
 
     def test_an_area_the_rule_does_not_reach_is_not_run(self):
+        self.probes(holdout_failing=0)
         self.probes(holdout_failing=5, area=OTHER)
         self.assertEqual(self.answer(OTHER), NOT_JUDGED, "not listed for the target")
         self.assertEqual(self.answer("harness/overfit-check"), NOT_JUDGED, "no area")
@@ -270,7 +272,8 @@ class Script(unittest.TestCase):
         self.probes(holdout_failing=5)
         for status in (0, 1, 3):
             with self.subTest(status=status):
-                self.write("tools/conform", f"#!/bin/sh\necho sealed_case_1 3/5\necho sealed_case_1 >&2\nexit {status}\n", 0o755)
+                self.write("tools/conform", '#!/bin/sh\n[ "$1" = --target-areas ] && echo ' + AREA + ' && exit 0\n'
+                           f"echo sealed_case_1 3/5\necho sealed_case_1 >&2\nexit {status}\n", 0o755)
                 ran = self.check()
                 self.assertEqual((ran.returncode, ran.stdout), (2, ""))
                 self.assertNotIn("3/5", ran.stderr)
