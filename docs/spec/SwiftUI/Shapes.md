@@ -238,7 +238,7 @@ The `pixels_*` probes record what the oracle draws:
 - In a right-to-left environment a path is mirrored within the width of the frame (D16, `pixels_right_to_left`).
 - A change of the shape, color, fill rule, line width, dash phase or color scheme draws anew (`pixels_state_updates`), and the layers compose as other views do (`pixels_shape_layers`).
 
-From the documentation alone: a fill is antialiased unless the style says otherwise (D21), and the path's coordinates start at the view's corner, rounded to the nearest pixel.
+From the documentation alone: a fill is antialiased unless the style says otherwise (D21), and the path's coordinates start at the view's corner, rounded to the nearest pixel. The far corner is rounded in the same way, which gives the size of the path's rectangle ([ShapeKinds](ShapeKinds.md) U26).
 
 The oracle's drawing into one pixel per point changed samples about 1.5 points inside a painted edge by up to 5/255; the probes sample farther from the edges.
 

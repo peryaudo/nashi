@@ -3612,7 +3612,8 @@ precondition(germanSize.width > englishSize.width)
                          NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                          NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             for section in ("fills", "strokes", "composition", "wide-curves", "buttons", "styles", "semantic",
-                            "updates", "mirroring", "tints", "unbounded-outlines"):
+                            "updates", "mirroring", "tints", "unbounded-outlines",
+                            "pixel-corners"):
                 with self.subTest(section):
                     run = subprocess.run([executable, section], env=fonts, capture_output=True, text=True,
                                          timeout=HANG_LIMIT)

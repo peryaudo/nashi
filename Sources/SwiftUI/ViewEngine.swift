@@ -527,11 +527,7 @@ internal struct SafeArea {
     /// A control may reach beyond its slot's trailing and bottom edges by `overhang`.
     func drawControl(_ control: UIView, in rect: CGRect, overhang: CGSize = .zero) {
         guard !HiddenLayout.active, let host else { return }
-        // Layout D2: a view's corners are rounded to the nearest pixel.
-        let scale = UIScreen.main.scale
-        func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
-        let minX = pixel(rect.minX), minY = pixel(rect.minY)
-        let snapped = CGRect(x: minX, y: minY, width: pixel(rect.maxX) - minX, height: pixel(rect.maxY) - minY)
+        let snapped = pixelAligned(rect)
         let container = FormControlContainer(frame: host.convert(snapped, from: host.window))
         control.frame = CGRect(x: 0, y: 0, width: snapped.width + overhang.width, height: snapped.height + overhang.height)
         control.isUserInteractionEnabled = false
@@ -539,6 +535,16 @@ internal struct SafeArea {
         container.addSubview(control)
         host.addSubview(container)
         formViews.append(container)
+    }
+
+    /// Layout D2: a view's corners are rounded to the nearest pixel, so that its size in pixels
+    /// can differ by one from its own size rounded. A rectangle that is not finite stays as it is.
+    func pixelAligned(_ rect: CGRect) -> CGRect {
+        guard [rect.minX, rect.minY, rect.maxX, rect.maxY].allSatisfy(\.isFinite) else { return rect }
+        let scale = UIScreen.main.scale
+        func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+        let minX = pixel(rect.minX), minY = pixel(rect.minY)
+        return CGRect(x: minX, y: minY, width: pixel(rect.maxX) - minX, height: pixel(rect.maxY) - minY)
     }
 
     func drawColor(_ color: UIColor, in rect: CGRect) {

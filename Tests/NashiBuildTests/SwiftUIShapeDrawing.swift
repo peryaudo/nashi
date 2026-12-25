@@ -71,6 +71,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "mirroring": mirroring()
         case "tints": tints()
         case "unbounded-outlines": unboundedOutlines()
+        case "pixel-corners": pixelCorners()
         case let input?: stops(input)
         case nil: preconditionFailure("name a section or an input")
         }
@@ -400,6 +401,57 @@ private let clear: Pixel = [0, 0, 0, 0]
             }
             expect(pixel("solid", 50, 1), ink, "dashes that are not numbers are none")
         }
+    }
+
+    /// A shape covers the pixels between its frame's corners, each rounded to the nearest one (Layout D2).
+    private static func pixelCorners() {
+        // From pixel 30.6 to 271.27 at three pixels a point: 31 to 271, though the side alone rounds to 241.
+        let side: CGFloat = 722.0 / 9
+        precondition(UIScreen.main.scale == 3, "the pixels below are those of scale 3")
+        struct Measured: Shape {
+            let report: @Sendable (CGSize) -> Void
+            func path(in rect: CGRect) -> Path {
+                report(rect.size)
+                return Path(ellipseIn: rect)
+            }
+        }
+        final class Sizes: @unchecked Sendable { var all: [CGSize] = [] }
+        let reported = Sizes()
+        for (name, shape) in [("rectangle", AnyView(Rectangle().fill(Color(red)))),
+                              ("ellipse", AnyView(Measured { reported.all.append($0) }.fill(Color(red))))] {
+            let root = shape.frame(width: side, height: side).padding(.leading, 10.2).padding(.top, 10.2)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).ignoresSafeArea()
+            let host = UIHostingController(rootView: root)
+            let window = UIWindow(frame: UIScreen.main.bounds)
+            window.rootViewController = host
+            window.makeKeyAndVisible()
+            defer { window.isHidden = true; window.rootViewController = nil }
+            host.view.backgroundColor = .clear
+            window.layoutIfNeeded()
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+            window.layoutIfNeeded()
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 3
+            format.opaque = false
+            format.preferredRange = .standard
+            let image = UIGraphicsImageRenderer(size: host.view.bounds.size, format: format).image { _ in
+                _ = host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
+            }
+            let width = Int(window.bounds.width * 3), height = Int(window.bounds.height * 3)
+            let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                    space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            context.setBlendMode(.copy)
+            context.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: width, height: height))
+            let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+            func painted(_ x: Int, _ y: Int) -> Bool { bytes[(y * width + x) * 4 + 3] > 127 }
+            let rows = (0..<400).filter { painted(151, $0) }, columns = (0..<400).filter { painted($0, 151) }
+            precondition(rows == Array(31..<271), "\(name) rows \(rows.first ?? -1) to \(rows.last ?? -1)")
+            precondition(columns == Array(31..<271), "\(name) columns \(columns.first ?? -1) to \(columns.last ?? -1)")
+            withExtendedLifetime(context) {}
+        }
+        let sizes = reported.all
+        precondition(!sizes.isEmpty && sizes.allSatisfy { $0 == CGSize(width: 80, height: 80) }, "path(in:) got \(sizes)")
     }
 
     /// Mounts a view that the target cannot draw; the process is expected to end.

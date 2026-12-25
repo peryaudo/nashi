@@ -21,10 +21,8 @@ internal struct ShapePaint {
 /// `paint` is nil for a style that has no drawing.
 @MainActor internal func shapeLayout(_ shape: any Shape, engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int, paint: ShapePaint?, api: String) -> ViewLayout {
     ViewLayout(count: 1, sizing: (shape as? any SizedShape)?.viewSizing, draw: { rect, _ in
-        let scale = UIScreen.main.scale
-        let width = (rect.width * scale).rounded(.toNearestOrEven) / scale
-        let height = (rect.height * scale).rounded(.toNearestOrEven) / scale
-        let pathRect = CGRect(x: 0, y: 0, width: width, height: height)
+        let aligned = engine.pixelAligned(rect)
+        let pathRect = CGRect(origin: .zero, size: aligned.size)
         if node.shapePathInput?.revision != revision || node.shapePathInput?.rect != pathRect {
             node.shapePathInput = (revision, pathRect, shape.path(in: pathRect))
         }
@@ -32,9 +30,9 @@ internal struct ShapePaint {
         guard var paint else { nashiUnimplemented(api) }
         paint.mapping = pathRect
         var (path, drawn) = strokeDrawing(of: shape, in: pathRect, paint: paint) ?? (node.shapePathInput!.path, paint)
-        if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: width) }
+        if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: pathRect.width) }
         engine.accessibility.shape(in: rect)
-        engine.drawShape(path, paint: engine.animatedPaint(drawn, of: node), at: rect.origin)
+        engine.drawShape(path, paint: engine.animatedPaint(drawn, of: node), at: aligned.origin)
         return [:]
     }).textless()
 }

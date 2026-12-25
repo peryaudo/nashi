@@ -152,6 +152,14 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U25. `fixedSize()` and `fixedSize(horizontal:vertical:)` offer the content no proposal on the fixed axes (`circle_unbounded`). The default spacing under a text in a custom font
   differs from the oracle (see the gaps file), so `circle_unbounded` stays failing for that alone; that spacing belongs to `SwiftUI/TextStackSpacing`.
 
+## Unspecified: among the pixels
+
+- U26. A shape view covers the pixels between the two corners of its frame, each rounded to the nearest pixel, and builds its path in the size between them. That size can differ by one pixel from
+  the frame's own size rounded: a side of 80 2/9 points is 240 or 241 pixels at scale 3 by where it starts. The global frames that `GeometryReader` reports are not rounded
+  (`column_rows_fractional_sizes`, `column_rows_other_shapes`). Filled, stroked and gradient circles whose sides are whole pixels keep their number of rows in a column whose top is a whole pixel,
+  a half or a third of one (`column_rows_three_circles`, `column_rows_filled_circle`, `column_rows_stroked_circle`, `column_rows_gradient_circle`). The colors of the outermost rows of an
+  antialiased edge are not all equal to the oracle's; see [the gaps file](../../known-gaps/SwiftUI/ShapeKinds.md).
+
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.

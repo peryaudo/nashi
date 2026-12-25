@@ -37,7 +37,18 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 - `circle_unbounded`: the record `textColumnFrames` alone, where the second view's top and height differ by 9.74 points (447.70 and 93.30 recorded, 457.44 and 83.56 on the target). The default stack
   spacing between a text in a custom font and a shape is 16.4 points on the target and 6.7 on the oracle, which is `SwiftUI/TextStackSpacing`; see [Text](Text.md) under "Stack spacing beside a view that
   is not text". A stack of spacing zero would measure the `fixedSize` sizes without it.
+- `column_rows_filled_circle`, `column_rows_three_circles`: the colors of the two outermost rows of the filled circle of 90 points, where the oracle records full ink (0) and the target 3/255 (largest
+  difference 0.012). `column_rows_fractional_sizes`: the same 3/255 on the circle of 90.5 points, and on the circle of 80 2/9 points 0.502 recorded and 0.514 on the target where the edge halves a pixel,
+  and 0 and 0.012 where it does not. The frames and the first and last painted rows of every shape in the column probes equal the oracle's. These are single pixels of an antialiased edge
+  (PROMPT.md §7.6, "Single pixels in a line of an app").
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:411: Path.contains for a path built from lines, for a point outside the shape but inside its bounding box, level with a vertex that only one side of the shape has and where the boundary continues in the same vertical direction.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:142: `contains` by the even-odd rule on the path of an `UnevenRoundedRectangle` whose two right radii are equal, at a point inside it at half its height (for example its center), is not verified; the target answers false.
 - Review finding open, not verified against the oracle: `docs/known-gaps/SwiftUI/ShapeKinds.md`:9: `Path.closeSubpath()` on an empty or already closed path, `stroke(style:)` with a negative line width or with a dash pattern that has a negative length or no length above zero are not verified; the target stops with a diagnostic.
 - Review finding open, not verified against the oracle: `docs/spec/SwiftUI/ShapeKinds.md`:155: `path(in:)` of the new shapes with a NaN height, and `stroke(style:)` with a miter limit, dash lengths or a dash phase that are not finite, are not verified; the target strokes with the given miter limit and ignores such dashes.
+
+## A column of circles under a headline
+
+In one screen of an app three circles of a centered `VStack` (90 points filled, 80 stroked by 10, 120 with a radial gradient) came out one pixel higher than on iOS. Columns of these circles without
+text have the oracle's frames and rows (`column_rows_three_circles`), and had them before the rounding of fractional sizes was changed. The likely cause is the height of the headline `Text` in the
+system font in that column, which may differ on Nashi; no probe records that column, so this is not verified. A gradient used as a view, which is no shape, is still drawn in its unrounded size;
+where its far edge falls is not verified against the oracle.
