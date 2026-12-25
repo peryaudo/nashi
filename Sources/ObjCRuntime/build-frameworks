@@ -980,15 +980,15 @@ def build_apple_icu_data(third_party, objects, command, target, timeout):
             f.write("\n".join(compiled_files) + "\n")
         run(["pkgdata", "-m", "common", "-p", name, "-s", resources, "-d", work, listing],
             timeout, progress=True)
-        data = os.path.join(work, name + ".dat")
         assembly += [".balign 16", ".globl " + name, ".hidden " + name, name + ":",
-                     ".incbin " + json.dumps(data, ensure_ascii=False)]
+                     # By its name alone, so that no output holds the worktree's path.
+                     ".incbin " + json.dumps(name + ".dat")]
     assembly.append('.section .note.GNU-stack,"",%progbits')
     source = os.path.join(work, "data.S")
     with open(source, "w") as f:
         f.write("\n".join(assembly) + "\n")
     # The bytes included by the assembler can change while the assembly source stays the same.
-    run(command(source, target), timeout, cache=False)
+    run(command(source, target, "-I", work), timeout, cache=False)
 
 
 def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier, modules, reuse=None):
