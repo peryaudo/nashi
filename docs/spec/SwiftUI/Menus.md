@@ -82,6 +82,8 @@ Closed menu
 - Q13. A lone `Button` or `Menu` at either end of an inline navigation bar whose label is a `Text` in a face of its own, bare or under a
   modifier, has a shape 16 points from the bar's edge that reaches 16 points beyond the label on each side, at labels 20, 40, 60 and 100
   points wide (`toolbar_lone_buttons_bare_text`, `toolbar_lone_buttons_modified_text`, `toolbar_lone_menus_text`).
+  For a `Text` in the system face at such an item, the shape, the ink and the label's frame at two lengths are asked by
+  `SwiftUI/SystemFont/lone_bar_button_system_text` and `lone_bar_menu_system_text`; the oracle has not answered them.
 - Q14. A shape with `.secondary` or `.tertiary` in the label of a `Button` or a `Menu` is painted at a half or a quarter of the button's
   color, the accent color or the tint (`hierarchical_levels_in_button_and_menu`).
 
