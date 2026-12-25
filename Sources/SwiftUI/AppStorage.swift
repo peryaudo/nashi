@@ -2,7 +2,7 @@
 
 // docs/spec/SwiftUI/AppStorage.md.
 
-@_spi(Nashi) import Foundation
+import Foundation
 internal import NashiRuntime
 
 /// How one value type is read from and written to a key of a store.
@@ -91,6 +91,9 @@ private extension AppStorageCodec where Value == Date {
     }
 }
 
+@_silgen_name("_NashiUserDefaultsWritesSameSuite")
+private func userDefaultsWritesSameSuite(_ first: UserDefaults, _ second: UserDefaults) -> Bool
+
 /// The store objects that a property has ever been given. A change posted by one of them is heard by every
 /// property of its suite; one posted by any other object is not (memo, "Changes from elsewhere").
 private final class GivenStores: @unchecked Sendable {
@@ -148,7 +151,7 @@ private final class GivenStores: @unchecked Sendable {
     }
 
     private func storeChanged(by poster: UserDefaults?) {
-        guard let poster, GivenStores.shared.contains(poster), poster.nashiWritesSameSuite(as: store) else { return }
+        guard let poster, GivenStores.shared.contains(poster), userDefaultsWritesSameSuite(poster, store) else { return }
         let next = codec.read(store, key).stored
         let targets: [ViewNode] = lock.withLock {
             // A dotted key is told of every change its store posts, equal or not.

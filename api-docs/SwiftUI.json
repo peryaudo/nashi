@@ -44326,7 +44326,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/defaultappstorage(_:)",
-      "area": "SwiftUI/AppStorage",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/AppStorage/compile_default_store"
     },
     {
@@ -44344,7 +44344,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/defaultappstorage(_:)",
-      "area": "SwiftUI/AppStorage",
+      "area": "SwiftUI/Scene",
       "compileProbe": "SwiftUI/AppStorage/compile_default_store"
     },
     {
