@@ -1,3 +1,2 @@
 Foundation/UserDefaults/persistent_replacement_variant oracle: 3 runs did not agree
 SwiftUI/SystemFont/distant_orchard_harvest oracle: 3 runs did not agree
-SwiftUI/Dialogs/thistle_meadow_dusk oracle: 3 runs did not agree
