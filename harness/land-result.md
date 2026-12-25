@@ -41,8 +41,8 @@ about that record; it does not change the status.
 Before `make check`, a landing that brings a public declaration which an
 earlier live landing brings waits for that one and rebases again, as
 [landing-clashes.md](landing-clashes.md) states. Its report has
-`clash_wait_s` and `clashes`. `clash_unread` says that a source file did not
-parse and nothing was compared. A comparison that cannot be made is `error`.
+`clash_wait_s` and `clashes`. `clash_unread` says that a source file or an
+`api-docs` document did not parse and nothing was compared. A comparison that cannot be made is `error`.
 
 ## A passed check kept through a conflict in record files
 

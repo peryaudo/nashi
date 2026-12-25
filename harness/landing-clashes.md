@@ -40,8 +40,9 @@ lock is free, at most 7200 seconds for all of them together
 and goes on. It runs no build and no test while it waits. It writes what it
 waits for to the run's `log` and to standard error. A record that cannot be
 read, a missing reader or a failed command ends the landing with `error`.
-A source file that does not parse leaves the comparison out, since
-`make check` judges that tip; the result says so in `clash_unread`.
+A source file or an `api-docs` document of the branch or of `main` that does
+not parse leaves the comparison out, since `make check` judges that tip; the
+result says so in `clash_unread`.
 
 The reader is `.build/debug/swift-decls` of the item's worktree, else of the
 root checkout. It is needed only where a Swift file under `Sources/`

@@ -381,6 +381,18 @@ class LandingTests(unittest.TestCase):
         self.assertEqual(answer["status"], "error", answer)
         self.assertIn("not a landing record", answer["reason"])
 
+    def test_api_docs_that_do_not_parse_are_left_to_the_check(self):
+        self.item("First", "Sources/first.swift", SHARED)
+        wt = self.root / ".worktrees/Demo_First"
+        write(wt / "api-docs/Demo.json", "item\n")
+        self.git("add", "--", "api-docs/Demo.json", where=wt)
+        self.git("commit", "-qm", "break the document", where=wt)
+        self.write(".git/during-check-Demo_First", "touch .git/checking-First\n")
+        answer = self.finish(self.start("First"))
+        self.assertTrue((self.root / ".git/checking-First").exists(), answer)
+        self.assertIn("api-docs/Demo.json: not an api-docs document", answer["clash_unread"])
+        self.assertEqual(answer["status"], "merged", answer)
+
     def test_the_running_items_are_listed_with_their_declarations(self):
         self.two_items()
         said = landing_clashes.describe_running(landing_clashes.running(self.root, "Demo_Second"))

@@ -28,7 +28,7 @@ class ClashError(Exception):
 
 
 class Unparsed(ClashError):
-    """A source file has syntax errors, so its branch cannot build."""
+    """A file that `make check` judges does not parse: a source or an api-docs document."""
 
 
 def git(repo, *args):
@@ -80,7 +80,7 @@ class Names:
                     modules.add(module)
                     areas.add(area)
             except (ValueError, KeyError, TypeError) as error:
-                raise ClashError(f"{path}: not an api-docs document ({error!r})") from error
+                raise Unparsed(f"{path}: not an api-docs document ({error!r})") from error
             self.read.add(oid)
 
 
@@ -297,7 +297,7 @@ class Landing:
         try:
             mine = of_branch(self.wt, lambda: reader(self.wt, self.root), "HEAD", Names(self.wt))
         except Unparsed as error:
-            # make check judges a tip that does not parse; there is nothing to compare.
+            # make check judges such a tip; there is nothing to compare.
             self.unread = str(error)
             log(f"declarations not compared: {error}")
             return [], 0.0
