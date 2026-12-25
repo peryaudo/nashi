@@ -30,7 +30,7 @@ extension EnvironmentValues {
         case let .faded(color, level): return faded(foregroundColor(own: color), level: level)
         case let .level(level):
             if level == 0, outer == nil, own == nil, let content = buttonContent {
-                if content.tintsText { return content.color }
+                if let text = content.text { return text }
                 if let member = content.unrecordedTitle { nashiUnimplemented(member) }
             }
             // A list's header starts one label level below other content.

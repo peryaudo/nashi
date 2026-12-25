@@ -46,7 +46,7 @@ internal struct ShapePaint {
     if environment.foregroundPaint == nil, let color = environment.buttonContent?.color {
         return ShapePaint(operation: .fill(FillStyle()), color: color)
     }
-    return ShapePaint(operation: .fill(FillStyle()), color: disabledLabelColor(environment) ?? environment.shapeColor())
+    return ShapePaint(operation: .fill(FillStyle()), color: environment.foregroundColor())
 }
 
 internal nonisolated struct DefaultShapeBody<S: Shape>: View, LayoutView {

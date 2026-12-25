@@ -14,28 +14,6 @@ extension EnvironmentValues {
         tint.map { resolved($0.uiColor) }
     }
 
-    /// The color of a text. In a button's label a text that no style paints takes the tint or the
-    /// accent, and a disabled one a gray that depends on the button's place.
-    internal func textColor(own: ForegroundPaint?, inList: Bool) -> UIColor {
-        guard isButtonLabel, own == nil, foregroundPaint == nil else { return foregroundColor(own: own) }
-        if self[BarItemKey.self] {
-            // Over the bar the light gray is recorded as it looks, not as an opacity.
-            guard isEnabled else {
-                return colorScheme == .dark ? disabledTitle(opacity: 78.0 / 255)
-                    : UIColor(red: 177.0 / 255, green: 177.0 / 255, blue: 177.0 / 255, alpha: 1)
-            }
-            return tintColor ?? foregroundColor()
-        }
-        guard isEnabled else { return inList ? disabledTitle(opacity: 0.25) : resolved(.tertiaryLabel) }
-        return tintColor ?? resolved(.systemBlue)
-    }
-
-    /// The color of an unpainted shape, as that of a text in the same place.
-    internal func shapeColor() -> UIColor {
-        guard isButtonLabel, isEnabled, foregroundPaint == nil else { return foregroundColor() }
-        return tintColor ?? resolved(.systemBlue)
-    }
-
     internal func tinted(or color: UIColor) -> UIColor { tintColor ?? color }
 
     /// The default color of a level, 0 for the first.
@@ -48,15 +26,11 @@ extension EnvironmentValues {
         return resolved(levels[level])
     }
 
-    /// Black in the light style, as the oracle's grays over white are; white in the dark one.
-    private func disabledTitle(opacity: CGFloat) -> UIColor {
-        let level: CGFloat = colorScheme == .dark ? 1 : 0
-        return UIColor(red: level, green: level, blue: level, alpha: opacity)
-    }
-
-    /// Outside a list a link's label is painted as a button's is.
-    internal mutating func takeLinkStyle(inList: Bool) {
-        if !inList { isButtonLabel = true }
+    /// A disabled title in a navigation bar. Over the bar the light gray is recorded as it looks,
+    /// not as an opacity.
+    internal var disabledBarTitle: UIColor {
+        colorScheme == .dark ? UIColor(white: 1, alpha: 78.0 / 255)
+            : UIColor(red: 177.0 / 255, green: 177.0 / 255, blue: 177.0 / 255, alpha: 1)
     }
 
     /// A color at a further level of its hierarchy, 1 for the secondary one.

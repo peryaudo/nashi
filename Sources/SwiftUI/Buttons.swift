@@ -44,8 +44,6 @@ private enum ControlSizeKey: EnvironmentKey { static let defaultValue = ControlS
 private enum ButtonBorderShapeKey: EnvironmentKey { static let defaultValue = ButtonBorderShape.automatic }
 private enum ButtonStylesKey: EnvironmentKey { static var defaultValue: ButtonStyleStack { ButtonStyleStack(styles: []) } }
 private enum ButtonContentKey: EnvironmentKey { static let defaultValue: ButtonContent? = nil }
-/// Set for the items of a navigation bar, whose titles keep the bar's color.
-internal enum BarItemKey: EnvironmentKey { static let defaultValue = false }
 
 /// A custom style as one of the `buttonStyle` modifiers around a view applied it.
 private enum AppliedButtonStyle {
@@ -74,8 +72,8 @@ private struct ButtonStyleStack: Equatable {
 internal struct ButtonContent: Equatable {
     /// Nil where nothing records it, so that drawing with it traps.
     let drawn: UIColor?
-    /// False for a borderless title in a navigation bar, which keeps the bar's color.
-    let tintsText: Bool
+    /// The color of a title; nil for one that keeps the bar's color.
+    let text: UIColor?
     /// The member to trap with where such a title is drawn and nothing records its color.
     var unrecordedTitle: String? = nil
     /// False where nothing records what a template image takes.
@@ -111,12 +109,6 @@ extension EnvironmentValues {
     fileprivate var buttonStyles: ButtonStyleStack {
         get { self[ButtonStylesKey.self] }
         set { self[ButtonStylesKey.self] = newValue }
-    }
-    /// The color of a template image in a button's label; nil elsewhere.
-    @MainActor internal var buttonTemplateColor: UIColor? {
-        guard let content = buttonContent else { return nil }
-        if foregroundPaint != nil { return foregroundColor() }
-        return content.tintsTemplates ? content.color : nil
     }
     internal var buttonContent: ButtonContent? {
         get { self[ButtonContentKey.self] }
@@ -228,31 +220,39 @@ public extension Button where Label == Text {
 
 public extension Button where Label == Text {
     @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, action: @escaping @MainActor () -> Void) {
-        nashiUnimplemented("Button.init(_:action:)")
+        let text = Text(resource: titleResource)
+        self.init(action: action) { text }
     }
     @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
-        nashiUnimplemented("Button.init(_:role:action:)")
+        let text = Text(resource: titleResource)
+        self.init(role: role, action: action) { text }
     }
 }
 
 public extension Button where Label == SwiftUI.Label<Text, Image> {
     @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, action: @escaping @MainActor () -> Void) {
-        nashiUnimplemented("Button.init(_:systemImage:action:)")
-    }
-    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, systemImage: String, action: @escaping @MainActor () -> Void) where S : StringProtocol {
-        nashiUnimplemented("Button.init(_:systemImage:action:)")
-    }
-    @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, action: @escaping @MainActor () -> Void) {
-        nashiUnimplemented("Button.init(_:systemImage:action:)")
+        let label = SwiftUI.Label(titleKey, systemImage: systemImage)
+        self.init(action: action) { label }
     }
     @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
-        nashiUnimplemented("Button.init(_:systemImage:role:action:)")
+        let label = SwiftUI.Label(titleKey, systemImage: systemImage)
+        self.init(role: role, action: action) { label }
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, systemImage: String, action: @escaping @MainActor () -> Void) where S : StringProtocol {
+        let label = SwiftUI.Label(title, systemImage: systemImage)
+        self.init(action: action) { label }
     }
     @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol {
-        nashiUnimplemented("Button.init(_:systemImage:role:action:)")
+        let label = SwiftUI.Label(title, systemImage: systemImage)
+        self.init(role: role, action: action) { label }
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, action: @escaping @MainActor () -> Void) {
+        let label = SwiftUI.Label(titleResource, systemImage: systemImage)
+        self.init(action: action) { label }
     }
     @_disfavoredOverload @preconcurrency nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
-        nashiUnimplemented("Button.init(_:systemImage:role:action:)")
+        let label = SwiftUI.Label(titleResource, systemImage: systemImage)
+        self.init(role: role, action: action) { label }
     }
 }
 
@@ -369,6 +369,22 @@ private func platterInsets(_ size: ControlSize) -> (horizontal: CGFloat, vertica
     }
 }
 
+/// A label that a circle shows the icon of, without the title.
+@MainActor private protocol IconLabel { var iconView: any View { get } }
+extension SwiftUI.Label: IconLabel { var iconView: any View { icon } }
+
+/// The icon alone, as wide as it is and as high as the whole label (`image_shape_*`,
+/// `image_long_title_circle`).
+@MainActor private func iconAlone(_ icon: ViewLayout, of label: ViewLayout, environment: EnvironmentValues) -> ViewLayout {
+    var result = icon
+    result.sizing = { CGSize(width: icon.size($0).width, height: label.size($0).height) }
+    result.draw = { rect, _ in
+        icon.render(in: placed(icon.size(rect.size), in: rect, alignment: .center, environment: environment))
+    }
+    result.baselines = nil
+    return result
+}
+
 /// How much of a built-in button's look remains while a finger is on it: a choice of the target.
 private let pressedOpacity = 0.5
 
@@ -383,17 +399,21 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var inner = environment
         var color = look.content(role: role, environment: environment, inList: engine.isBuildingList)
+        var text = color
         let inBar = look == .borderless && environment[BarItemKey.self]
         let isGray = inBar && environment.isEnabled && environment.tint == nil
         if isGray {
             color = environment.colorScheme == .dark ? nil : UIColor(red: 202.0 / 255, green: 202.0 / 255, blue: 202.0 / 255, alpha: 1)
+            text = nil
         } else if inBar && environment.isEnabled {
-            color = environment.tint.map { environment.resolved($0.uiColor) }
+            color = environment.tintColor
+            text = color
+        } else if inBar {
+            text = environment.disabledBarTitle
         }
         inner.buttonContent = ButtonContent(
-            drawn: color, tintsText: !inBar,
-            unrecordedTitle: !inBar ? nil : environment.tint != nil ? "View.tint(_:)"
-                : role == .destructive ? "ButtonRole.destructive" : nil,
+            drawn: color, text: text,
+            unrecordedTitle: isGray && role == .destructive ? "ButtonRole.destructive" : nil,
             tintsTemplates: !isGray)
         var child = engine.build(content, node: node.child(0), environment: inner, revision: revision)
         let opacity = look.opacity(isEnabled: environment.isEnabled, isPressed: isPressed)
@@ -404,7 +424,11 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
         if let members = child.members {
             child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: inner)
         }
-        let label = child
+        var label = child
+        if environment.buttonBorderShape == .circle, let labelled = content as? any IconLabel {
+            let icon = engine.build(labelled.iconView, node: node.child(1), environment: inner, revision: revision)
+            label = iconAlone(icon, of: child, environment: inner)
+        }
         let (horizontal, vertical) = platterInsets(environment.controlSize)
         let platter = look.platter(role: role, environment: environment)
         func inset(_ rect: CGRect) -> CGRect {

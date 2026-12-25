@@ -484,7 +484,7 @@ internal struct SafeArea {
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
-            let color = environment.isButtonLabel && text.foreground == nil && environment.foregroundPaint == nil ? environment.textColor(own: nil, inList: isBuildingList) : environment.textMaskColor(own: text.foreground)
+            let color = environment.textMaskColor(own: text.foreground)
             let modifiers = TextLayoutModifiers(text, in: environment)
             var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
@@ -652,14 +652,13 @@ internal struct SafeArea {
         colorLayers.append(layer)
     }
 
-    func drawImage(_ image: UIImage, in rect: CGRect, scheme: ColorScheme? = nil, template: UIColor? = nil) {
+    func drawImage(_ image: UIImage, in rect: CGRect, scheme: ColorScheme? = nil) {
         guard !HiddenLayout.active, let host else { return }
         // A SwiftUI template takes the foreground style, which this view does not carry.
-        guard template != nil || !image.nashiIsTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
+        guard !image.nashiIsTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
         // Only the layer is kept: the view is gone before the layer joins the hierarchy.
         let layer = {
-            let tinted = image.nashiIsTemplate ? template.map { image.withTintColor($0, renderingMode: .alwaysOriginal) } : nil
-            let view = UIImageView(image: tinted ?? image)
+            let view = UIImageView(image: image)
             // Outside the hierarchy the view has to be told the scheme of the content.
             if let scheme { view.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light }
             return view.layer

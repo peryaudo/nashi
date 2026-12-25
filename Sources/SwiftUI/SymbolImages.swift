@@ -51,14 +51,13 @@ public extension View {
 
 extension EnvironmentValues {
     fileprivate var symbolColor: UIColor {
-        guard foregroundPaint == nil, isButtonLabel else { return foregroundColor() }
-        guard isEnabled else { return resolved(.tertiaryLabel) }
-        if self[BarItemKey.self] {
+        guard foregroundPaint == nil, let content = buttonContent else { return foregroundColor() }
+        if isEnabled && self[BarItemKey.self] {
             // A bar's content takes a tint that is set, and otherwise the label color.
             guard let tint else { return foregroundColor() }
             return barColor(tint)
         }
-        return resolved(tint?.uiColor ?? .systemBlue)
+        return content.color
     }
 
     /// A tint as a bar draws it: a system color, one that differs between the styles, is 10/255
@@ -165,7 +164,7 @@ extension Label: LayoutView {
             && environment.colorScheme == .light {
             iconEnvironment.foregroundPaint = .color(Color(UIColor(white: 25.0 / 255, alpha: 1)))
         }
-        if inList && environment.foregroundPaint == nil && !environment.isButtonLabel && environment.isEnabled {
+        if inList && environment.foregroundPaint == nil && environment.buttonContent == nil && environment.isEnabled {
             iconEnvironment.foregroundPaint = .color(environment.tint ?? Color(.systemBlue))
         }
         let icon = engine.build(self.icon, node: node.child(0), environment: iconEnvironment, revision: revision)

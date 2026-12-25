@@ -42,9 +42,10 @@ private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValu
     guard let style = style as? HierarchicalShapeStyle, style.level < 2, !environment[DarkBarItemKey.self] else { return nil }
     let header = environment[ListHeaderKey.self]
     let base: UIColor
-    if environment.isButtonLabel {
+    if let content = environment.buttonContent {
         // Known for an enabled button under the default tint: the levels are those of that tint.
-        guard environment.isEnabled, environment.tint == nil, environment.foregroundPaint == nil, !header else { return nil }
+        guard environment.isEnabled, environment.tint == nil, environment.foregroundPaint == nil, !header,
+              content.drawn == environment.resolved(.systemBlue) else { return nil }
         base = .systemBlue
     } else {
         switch environment.foregroundPaint {

@@ -383,7 +383,6 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
                 .layout(engine: engine, node: node, environment: labelEnvironment, revision: revision)
         }
         requireDefaultButtonStyle(environment)
-        labelEnvironment.takeLinkStyle(inList: true)
         let action = TapAction.button(activate)
         let child = TapLayoutView(content: label, count: 1, action: action, isButton: true)
             .layout(engine: engine, node: node, environment: labelEnvironment, revision: revision)

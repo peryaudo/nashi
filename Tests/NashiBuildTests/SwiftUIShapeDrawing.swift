@@ -480,7 +480,6 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "tinted-tabs": AnyView(TabView { Nested().tabItem { Text("a") } }.tint(Color(red)))
         case "styled-link": AnyView(NavigationStack { List { NavigationLink("a") { Nested() } }.buttonStyle(.bordered) })
         case "sized-progress": AnyView(ProgressView().controlSize(.large).tile("t"))
-        case "tinted-bar-title": AnyView(NavigationStack { Nested().toolbar { ToolbarItem { Button("a") {}.tint(Color(red)) } } })
         case "destructive-bar-title": AnyView(NavigationStack { Nested().toolbar { ToolbarItem { Button("a", role: .destructive) {} } } })
         default: preconditionFailure("unknown input " + input)
         }

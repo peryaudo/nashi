@@ -56,14 +56,17 @@ private struct Root: View {
         NavigationStack {
             buttons.toolbar {
                 ToolbarItem {
-                    Button("Save") {}.buttonStyle(.borderedProminent).placed("Bar")
+                    HStack {
+                        Button("Save") {}.buttonStyle(.borderedProminent).placed("Bar")
+                        Button("Tinted") {}.tint(Color(red: 1, green: 0, blue: 0)).placed("BarTinted")
+                    }
                 }
             }
         }
     }
 
     private var buttons: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 10) {
             Button(action: {}) { Color.clear.frame(width: 40, height: 20) }.buttonStyle(Reading()).placed("Reading")
             Button(action: {}) { Color.clear.frame(width: 40, height: 20) }.buttonStyle(Reading()).disabled(true).placed("Off")
             Button("Automatic") { log("automatic") }.placed("Automatic")
@@ -74,6 +77,9 @@ private struct Root: View {
             Button("Disabled") { log("disabled") }.buttonStyle(.borderedProminent).disabled(true).placed("Disabled")
             Button(action: { log("picture") }) { Image(uiImage: template()) }.buttonStyle(.borderedProminent).placed("Picture")
             Button(action: { log("custom") }) { Text("Custom") }.buttonStyle(Pressing()).placed("Custom")
+            Button("Remove", systemImage: "trash") { log("remove") }.buttonStyle(.borderedProminent).placed("Symbol")
+            Button("Keep", systemImage: "folder", role: .destructive) { log("keep") }.buttonStyle(.bordered).disabled(true).placed("SymbolOff")
+            Button(LocalizedStringResource("Round"), systemImage: "trash") {}.buttonStyle(.borderedProminent).buttonBorderShape(.circle).placed("Round")
         }
     }
 }

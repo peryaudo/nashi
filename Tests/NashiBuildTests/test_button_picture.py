@@ -56,11 +56,12 @@ class ButtonPictureTests(unittest.TestCase):
 
             deadline = time.monotonic() + HANG_LIMIT
             while len(lines := [line.split() for line in (session / "output.log").read_text().splitlines()
-                                if line.startswith("frame ")]) < len(TITLES) + 4:
+                                if line.startswith("frame ")]) < len(TITLES) + 8:
                 self.assertLess(time.monotonic(), deadline, lines)
                 time.sleep(0.05)
             frames = {line[1]: [float(value) for value in line[2:]] for line in lines}
-            self.assertEqual(sorted(frames), sorted(TITLES + ["Picture", "Reading", "Off", "Bar"]))
+            self.assertEqual(sorted(frames), sorted(TITLES + ["Picture", "Reading", "Off", "Bar", "BarTinted", "Symbol",
+                                                     "SymbolOff", "Round"]))
             client = Client(session)
             self.addCleanup(client.close)
             client.settle()
@@ -96,6 +97,21 @@ class ButtonPictureTests(unittest.TestCase):
             inner = colors(x + 8, y + 4, width - 16, height - 8)
             self.assertGreater(sum(close(color, WHITE, 24) for color in inner), 8)
             self.assertEqual(sum(close(color, BLACK, 24) for color in inner), 0)
+            # A tinted title in the bar is drawn in the tint.
+            x, y, width, height = frames["BarTinted"]
+            self.assertGreater(sum(close(color, (255, 0, 0), 24) for color in colors(x, y, width, height)), 8)
+            # The icon of a title and system image stands first in its platter and the title follows;
+            # a circle shows the icon alone, in a frame no wider than the icon's.
+            for title, content in (("Symbol", WHITE), ("SymbolOff", DIM)):
+                x, y, width, height = frames[title]
+                for left, span in ((x + 12, 20), (x + 40, width - 52)):
+                    found = sum(close(color, content, 24) for color in colors(left, y + 7, span, height - 14))
+                    self.assertGreater(found, 8, (title, left))
+            x, y, width, height = frames["Round"]
+            self.assertLess(width, frames["Symbol"][2] - 40)
+            self.assertEqual(height, frames["Symbol"][3])
+            inner = colors(x + width / 2 - 10, y + height / 2 - 10, 20, 20)
+            self.assertGreater(sum(close(color, WHITE, 24) for color in inner), 8)
             glyphs("Automatic", ACCENT)
             glyphs("Plain", BLACK)
             for title, fill, content in (("Bordered", GRAY_PLATE, ACCENT), ("Prominent", ACCENT, WHITE),
@@ -136,6 +152,10 @@ class ButtonPictureTests(unittest.TestCase):
             client.touch(Client.ENDED, 0, 20, 100)
             client.touch(Client.BEGAN, 0, *middle("Disabled"))
             client.touch(Client.ENDED, 0, *middle("Disabled"))
+            client.touch(Client.BEGAN, 0, *middle("SymbolOff"))
+            client.touch(Client.ENDED, 0, *middle("SymbolOff"))
+            client.touch(Client.BEGAN, 0, *middle("Symbol"))
+            client.touch(Client.ENDED, 0, *middle("Symbol"))
             client.touch(Client.BEGAN, 0, *middle("Bordered"))
             client.touch(Client.ENDED, 0, *middle("Bordered"))
             deadline = time.monotonic() + HANG_LIMIT
@@ -144,7 +164,7 @@ class ButtonPictureTests(unittest.TestCase):
                 if client.arrives(0.05):
                     client.receive()
                     client.ready()
-            self.assertEqual(logged(), ["custom", "bordered"])
+            self.assertEqual(logged(), ["custom", "remove", "bordered"])
 
 
 if __name__ == "__main__":

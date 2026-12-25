@@ -20,9 +20,11 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
 - The styles `accessoryBar`, `accessoryBarAction`, `card`, `glass`, `glassProminent`, `link`.
 - `controlSize` other than `regular` on a toggle, slider, picker or progress view (traps with `View.controlSize(_:)`), and on a menu; a
   button style on `Toggle` and `Menu`; `toggleStyle(.button)`.
+- A `Label` made by a view builder, not by the system image forms, under `buttonBorderShape(.circle)` is shown as theirs, icon alone; not
+  recorded.
 - A button style on a `List`'s `NavigationLink` (traps with `View.buttonStyle(_:)`).
 - A navigation bar button under no style that the bar draws gray, in the dark scheme (traps with `View.toolbar(content:)`); its title under a
-  tint or a destructive role (traps with `View.tint(_:)` or `ButtonRole.destructive`).
+  destructive role without a tint (traps with `ButtonRole.destructive`).
 - `ControlSize.init(_:)` from `NSControl.ControlSize` (macOS).
 - The look of buttons by role in menus, alerts, swipe actions and toolbars: their areas.
 
@@ -34,12 +36,23 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
   4.40 before the text and 6.70 after it, the target 14.15 and 16.44 (the rule of
   [Text](../../spec/SwiftUI/Text.md) L9 is from the system font). A recording of text beside a color in a custom face at several sizes could
   settle it.
+- `image_bordered_column_spacing`: the same space around a `Text` in the test face beside buttons of the system image form (the text
+  stands at 412.30 on iOS, 402.56 on the target).
+- `image_narrow_offer`: a `Label` whose title wraps in the test face at 20 points is 83.32 high on iOS and 82.67 on the target, the button
+  around it 97.32 and 96.67; the label alone differs the same way, so this is `Label`'s placing of icon and title
+  ([SymbolImages](../../spec/SwiftUI/SymbolImages.md)), not the button's. A label with a wrapping title in custom faces at several sizes could
+  settle it.
+- `resource_markdown_frames`: Markdown in a key or resource title. iOS records the key and resource forms 124 and 159 wide (styled, marks
+  removed), the target 184 and 219; as `title_markdown_marks`.
+- `resource_interpolated_frames`: does not build. It waits for the interpolation of values in Foundation's `String.LocalizationValue`
+  ([LocalizedStrings gaps](../Foundation/LocalizedStrings.md)). iOS records `resourceText` 204 wide, `keyText` 244, `stringText` 234.
 - `bordered_tinted`: a tinted bordered button in a navigation bar. iOS records content (4, 129, 59) over (212, 233, 221), the target draws
   the content in the tint, (26, 140, 77). No rule from one tint; bar buttons with several tints could settle it.
 - Single pixels at a platter's antialiased corners and in its shading (PROMPT.md §7.6, "Single pixels in a line of an app"), largest
   difference of a sample: `shape_automatic_by_size` 0.255, `shape_nearest_wins` 0.125, `shape_given_radius` 0.043, `shape_without_platter`
   0.020. `shape_rounded_default` records edge offsets up to 1.2 pixels (at three per point) beyond the target's on the row nearest the corner,
-  and samples of the large platter's corner that differ by up to 0.45.
+  and samples of the large platter's corner that differ by up to 0.45. `image_shape_regular` differs by up to 0.15 at the two samples on the
+  rim of its circle.
 
 ## Behavior not recorded
 
