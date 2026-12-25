@@ -427,7 +427,7 @@ extension ScrollView: LayoutView {
                           height: vertical ? along(offer.height, content.height) : content.height)
         }
 
-        return ViewLayout(count: 1, isScrollingList: vertical, sizing: size, draw: { rect, _ in
+        return ViewLayout(count: 1, isScrollingList: vertical, sizing: size, draw: { rect, proposed in
             guard let host = engine.host, !HiddenLayout.active else { return [:] }
             var safe = engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
             let area = engine.safeArea(of: host)
@@ -468,7 +468,11 @@ extension ScrollView: LayoutView {
             if scroll.carriesTitle && scroll.titleCollapsed { adjusted.top -= 52 }
             scroll.insets = adjusted
 
-            let offer = proposal(rect.size)
+            // Content longer than the proposal across the axes is not offered its own length back.
+            var offered = rect.size
+            if !horizontal && proposed.width < offered.width { offered.width = proposed.width }
+            if !vertical && proposed.height < offered.height { offered.height = proposed.height }
+            let offer = proposal(offered)
             // Where the content sits in the scroll view's own coordinates at offset zero.
             func placement(_ content: CGSize) -> CGPoint {
                 func centered(_ available: CGFloat, _ own: CGFloat, along: Bool) -> CGFloat {
@@ -1007,7 +1011,7 @@ extension ModifiedContent: RowModifier where Content: View {
 extension Button: SingleRow {}
 
 /// Whether a view is a collection of rows rather than one row.
-@MainActor private func isCollection<V: View>(_ type: V.Type) -> Bool {
+@MainActor internal func isCollection<V: View>(_ type: V.Type) -> Bool {
     if V.self is any FlattenedSection.Type { return true }
     if V.self is any FlattenedView.Type { return true }
     if let modifier = V.self as? any RowModifier.Type { return isCollection(modifier.rowsType) }
@@ -1020,12 +1024,12 @@ extension Button: SingleRow {}
 @MainActor private protocol OptionalView {}
 extension Optional: OptionalView {}
 
-private enum LazyRole: Hashable {
+internal enum LazyRole: Hashable {
     case row, header, footer
 }
 
-@MainActor private struct LazyItem {
-    let view: any View
+@MainActor internal struct LazyItem {
+    let view: @MainActor () -> any View
     let node: ViewNode
     let revision: Int
     let ids: [AnyHashable]
@@ -1057,9 +1061,9 @@ private enum LazyRole: Hashable {
     var items: [LazyItem] = []
     var sections = 0
 
-    mutating func collect(_ view: any View, node: ViewNode, engine: ViewEngine, environment: EnvironmentValues,
+    fileprivate mutating func collect(_ view: any View, node: ViewNode, engine: ViewEngine, environment: EnvironmentValues,
                           revision: Int, ids: [AnyHashable], role: LazyRole, section: Int?,
-                          modifiers: [any RowModifier] = []) {
+                          modifiers: [any RowModifier] = [], deferring: Bool = false) {
         func open<V: View>(_ view: V) {
             if view is EmptyView { return }
             if let part = view as? any FlattenedSection, let parts = part.parts, role == .row {
@@ -1069,20 +1073,31 @@ private enum LazyRole: Hashable {
                 let pieces: [(any View, LazyRole)] = [(parts.header, .header), (parts.content, .row), (parts.footer, .footer)]
                 for (key, piece) in pieces.enumerated() where !(piece.0 is EmptyView) {
                     collect(piece.0, node: node.child(key), engine: engine, environment: environment,
-                            revision: revision, ids: ids, role: piece.1, section: index, modifiers: modifiers)
+                            revision: revision, ids: ids, role: piece.1, section: index, modifiers: modifiers,
+                            deferring: deferring)
                 }
                 return
             }
             // A header or footer of several views is one row.
             if role == .row, view is any FlattenedView, let container = view as? any ContainerView {
                 node.resetVisits()
+                let deferred = deferring ? (view as? any DeferredRows)?.deferredRows(in: node) : nil
                 if node.dirty || node.childViews == nil || node.inputRevision != revision {
                     node.dirty = false
                     node.inputRevision = revision
                     node.bodyRevision = engine.nextRevision()
-                    node.childViews = EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
+                    node.childViews = deferred != nil ? [] : EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
                         EvaluationContext.evaluate(on: node) { container.children(in: node) }
                     }
+                }
+                for (key, make) in deferred ?? [] {
+                    let childNode = node.child(key)
+                    childNode.scrollIdentifier = key
+                    let owner = container.deferredClosureOwner
+                    items.append(LazyItem(view: {
+                        let view = EvaluationContext.deferredOwner.withValue(owner) { EvaluationContext.evaluate(on: childNode, make) }
+                        return modifiers.reversed().reduce(view) { $1.modifying($0) }
+                    }, node: childNode, revision: node.bodyRevision, ids: ids + [key], role: role, section: section))
                 }
                 let identifies = view is any IdentifyingContainer
                 for child in node.childViews! {
@@ -1090,7 +1105,7 @@ private enum LazyRole: Hashable {
                     if identifies { childNode.scrollIdentifier = child.key }
                     collect(child.view, node: childNode, engine: engine, environment: environment,
                             revision: node.bodyRevision, ids: identifies ? ids + [child.key] : ids,
-                            role: role, section: section, modifiers: modifiers)
+                            role: role, section: section, modifiers: modifiers, deferring: deferring)
                 }
                 return
             }
@@ -1098,24 +1113,35 @@ private enum LazyRole: Hashable {
                 node.resetVisits()
                 collect(modifier.rows, node: node.child(0), engine: engine,
                         environment: modifier.rowEnvironment(environment), revision: revision, ids: ids,
-                        role: role, section: section, modifiers: modifiers + [modifier])
+                        role: role, section: section, modifiers: modifiers + [modifier], deferring: deferring)
                 return
             }
             if role == .row, V.Body.self != Never.self, isCollection(V.self) {
                 node.resetVisits()
                 engine.evaluateBody(view, node: node, environment: environment, revision: revision)
                 collect(node.body!, node: node.child(0), engine: engine, environment: environment,
-                        revision: node.bodyRevision, ids: ids, role: role, section: section, modifiers: modifiers)
+                        revision: node.bodyRevision, ids: ids, role: role, section: section, modifiers: modifiers,
+                        deferring: deferring)
                 return
             }
             var identified = ids
             if let named = view as? any NamedView { identified.append(named.name) }
             var row: any View = view
             for modifier in modifiers.reversed() { row = modifier.modifying(row) }
-            items.append(LazyItem(view: row, node: node, revision: revision, ids: identified, role: role, section: section))
+            items.append(LazyItem(view: { [row] in row }, node: node, revision: revision, ids: identified, role: role,
+                                  section: section))
         }
         open(view)
     }
+}
+
+/// The views a lazy container takes from its content, one for each row or cell.
+@MainActor internal func lazyItems<Content: View>(_ content: Content, node: ViewNode, engine: ViewEngine,
+                                                  environment: EnvironmentValues, revision: Int) -> [LazyItem] {
+    var list = LazyList()
+    list.collect(content, node: node, engine: engine, environment: environment, revision: revision,
+                 ids: [], role: .row, section: nil, deferring: true)
+    return list.items
 }
 
 @MainActor private protocol NamedView {
@@ -1150,7 +1176,7 @@ extension IdentityView: NamedView {
             EvaluationContext.overlaysContent.withValue(false) {
                 stackAxis.$value.withValue(horizontal) {
                     dividerAxis.$value.withValue(horizontal) {
-                        engine.build(item.view, node: item.node, environment: environment, revision: item.revision)
+                        engine.build(item.view(), node: item.node, environment: environment, revision: item.revision)
                     }
                 }
             }

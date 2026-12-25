@@ -5,8 +5,8 @@ Spec memo for `LazyVGrid`, `LazyHGrid` and `GridItem`. Scroll views, lazy mounti
 in [ScrollContainers](ScrollContainers.md), size and place in [Layout](Layout.md), identity in [ViewCore](ViewCore.md).
 What is left out is in [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
 
-"Documented behavior" comes from the cited pages. No golden of this area exists yet, so nothing here is an oracle answer;
-where the oracle differs from a page, the oracle decides.
+"Documented behavior" comes from the cited pages; "Oracle answers" from the goldens of the public probes named there.
+Where the oracle differs from a page, the oracle decides.
 
 ## Sources
 
@@ -63,55 +63,72 @@ and their texts are drawn is held by a unit test on the picture of a session.
   `spacing` as the distance between the grid and the parent's next item. The example of [item] gives a `LazyHGrid` a
   `spacing` of 5 beside per-row spacings, which reads as the distance between columns (U9 asks).
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Column wording is for `LazyVGrid`; each point also asks the same of the rows of `LazyHGrid`. W is the proposed length.
+Column wording is for `LazyVGrid`; a `LazyHGrid` does the same with rows and its height. W is the proposed length.
 
-- U1. Flexible items with bounds. With W = 300, spacing 8 and items `[flexible(maximum: 50), flexible(), flexible()]`: a
-  single equal share clamped gives 50, 94.67, 94.67; handing the rest to the later items gives 50, 117, 117.
-- U2. Whether the order of items matters: the same three with the bounded one last (50 at the end after 94.67, 94.67 or
-  after 117, 117), and a `flexible(minimum: 200)` in first, middle or last place.
-- U3. Fixed items: whether one listed after the flexible items is still taken off first, and whether every spacing is taken
-  off, the one after the last item included (give the last item a large spacing).
-- U4. Overflow: fixed lengths or minimums plus spacing longer than W. Which columns shrink, what the grid's frame is, and
-  whether the columns start at the leading edge, are centered or follow the grid's alignment.
-- U5. Columns shorter than W (only fixed, or capped): whether the grid's frame is W or the columns' sum, and where the
-  block stands for `.leading`, `.center` and `.trailing`, inside a parent wider than both.
-- U6. Adaptive count and length: whether the count is the largest n with n·minimum + (n−1)·spacing ≤ W and the length
-  (W − (n−1)·spacing)/n capped at the maximum; what a capped count leaves over and where; the case of W below the
-  minimum (one column of which length, or none); maximum below minimum; probes on both sides of a boundary width.
-- U7. Adaptive beside others: whether it counts as one flexible share when mixed with fixed and flexible items, how two
-  adaptive items share, and which spacing lies between the columns it makes and after its last one (its item's).
-- U8. Default spacings (nil): between columns and between rows, for colors, texts and mixed contents, and whether an
-  item's nil spacing differs from the grid's nil spacing. An explicit 0 against nil.
-- U9. Whether the grid's `spacing` separates rows of a `LazyVGrid` (columns of a `LazyHGrid`) only, or also the grid from
-  its neighbors in a parent stack. Probe a grid with spacing 40 between two siblings.
-- U10. Cell proposal: the column's length across and nil, the row's height or something else along. Tell apart with a
-  `GeometryReader` or a color (10 long if nil), a wrapping text and a fixed frame longer than the column (centered,
-  leading or clipped).
-- U11. Row length: whether it is the longest cell of the row, and whether the shorter cells are then proposed again.
-  For `LazyHGrid`, whether a column's width counts only its own cells (two columns of different widths).
-- U12. Alignment in a cell: the default when `GridItem.alignment` is nil (center, or taken from the grid's alignment), each
-  component of `.topLeading` and `.bottomTrailing` with a cell smaller than both the column width and the row height, and
-  different alignments in two items of one row.
-- U13. The last row or column left incomplete: its cells' places; a single child; no child at all (grid frame).
-- U14. The grid's size across its scroll axis, a `LazyHGrid` whose rows are shorter or taller than the view (and where the
-  rows stand for `.top`, `.center`, `.bottom`), and a grid given no cross proposal (a `LazyVGrid` with flexible or
-  adaptive columns in a horizontal scroll view) or placed outside any scroll view.
-- U15. Rounding: column widths such as 100/3 in the recorded frames, and positions after several of them.
-- U16. Children of the content: whether each element of a `ForEach` or `Group` with several views, a `Divider`, an
-  `EmptyView` or a false `if` takes a cell; a modifier on a `ForEach`.
-- U17. Sections: whether a header or footer spans the grid's whole length across or one cell, its proposal and alignment,
-  the spacing between it and the rows, whether each section starts a new row, and the default spacing around it.
-- U18. Pinning with `sectionHeaders`, `sectionFooters` and both, in both directions, against the rules S10 of
-  [ScrollContainers](ScrollContainers.md) for stacks.
-- U19. Mounting: whether a whole row or column is built, appears and disappears together; whether anything beyond what is
-  seen is built; what stays built after leaving (S11, S12 there for stacks). Record counts per cell with offsets.
-- U20. The content size while rows are unbuilt, with equal and with growing row lengths (the estimate of stacks has no
-  known rule, see S13 there).
-- U21. Recomputing on change: columns after the width or the `columns` array changes at run time, and the offset kept.
-- U22. `scrollTo` of a cell that is not built, and of a section header.
-- U23. An empty `columns` array, and zero or negative lengths and spacing: the frames, or that the process ends.
+- O1. Columns. The spacings of all items but the last, and the fixed lengths wherever they are listed, come off W
+  (`fixed_after_flexible`, `last_item_spacing`). The other items then take their turns in order: each gets what is left
+  divided by the number still to come, and takes it within its bounds (`flexible_maximum_bound`, `flexible_bound_order`,
+  `flexible_minimum_order`). Lengths are not rounded (`rounding_of_shares`).
+- O2. An adaptive item divides its share s into max(1, floor((s + spacing) / (minimum + spacing))) columns of
+  min(maximum, (s - gaps) / count), with its own spacing between them and after them; the minimum does not bound a
+  single column from below, and the maximum wins over a smaller minimum (`adaptive_count_boundary`,
+  `adaptive_below_minimum`, `adaptive_maximum_below_minimum`, `adaptive_with_flexible`, `two_adaptive_items`).
+- O3. The grid is as long across as the longer of W and the columns. Where the columns are longer, the same rule runs
+  again with that length in place of W, and the columns start at the leading edge; where they are shorter they stand by
+  the grid's alignment (`flexible_minimum_order`, `flexible_minimum_overflow`, `fixed_overflow`,
+  `narrow_columns_alignment`). A scroll view centers a grid longer than itself across.
+- O4. With no W each item that is not fixed gets a share of 10, and the grid is as long as its columns; drawing runs
+  the rule again with that length (`grid_without_cross_proposal`).
+- O5. A nil item spacing is 8, texts or not (`default_spacing_texts`, `default_spacing_colors`). The grid's spacing
+  separates rows of a `LazyVGrid` only, never the grid from its neighbors (`grid_spacing_among_siblings`). Nil is the
+  largest distance a stack would put between the two cells of any column of the two rows
+  (`default_spacing_texts`, `default_spacing_mixed_contents`).
+- O6. A negative item spacing overlaps the columns; a negative grid spacing is 0 (`negative_spacing`).
+- O7. A cell is proposed its column's width and nil; the row is as long as its longest cell, and each cell is then
+  proposed the column's width and the row's length (`cell_proposal`, `row_length_longest_cell`,
+  `wrapping_text_cells`). A `LazyHGrid` column is as wide as its own widest cell (`column_width_own_cells`).
+- O8. A cell stands in its column and row by its item's alignment, or, where that is nil, by the grid's alignment
+  across and centered along (`item_alignment`, `grid_alignment_inside_cells`, `oversized_cells`).
+- O9. An incomplete last row fills from the leading edge; with no cells the grid keeps its width and has no height; with
+  no items it is 0 by 0 (`incomplete_single_and_empty`, `empty_item_array_and_zero_lengths`).
+- O10. Each element of a `ForEach` or `Group` takes a cell, an `EmptyView` and a false `if` none, a `VStack` one, and a
+  modifier on a `ForEach` applies to each element; a `Divider` lies across its column (`content_children`).
+- O11. A header or footer is a row of its own across the whole grid, proposed that width and nil, standing by the
+  grid's alignment; each section starts a new row, and the grid's spacing applies around headers and footers
+  (`section_headers_and_footers`, `section_header_alignment_and_proposal`).
+- O12. Headers and footers pin as those of the lazy stacks do (`pinned_headers`, `pinned_footers_and_both`,
+  `pinned_in_rows`).
+- O13. A row's cells are built, appear and disappear together. The elements of a `ForEach` are built row by row: those
+  shown, the rows passed when scrolling on, and one row more while the row before it ends inside what shows
+  (`mounting_while_scrolling`).
+- O14. While rows are unbuilt, each is taken to be as long as the mean of the rows the first layout showed
+  (`content_size_of_unbuilt_cells`, the resting records).
+- O15. A changed `columns` array rebuilds the rows and keeps the offset within the new content (`columns_change`). A
+  changed width keeps the first row on screen in its place (`width_change`).
+
+## Not known
+
+The recordings follow no rule found for: the content size of rows of growing lengths after scrolling, and of grids with
+sections; the rows a long jump builds; and the offsets `scrollTo` reaches to cells not yet built. See
+[the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
+
+## Not probed
+
+Nashi's choices, which no golden holds:
+
+- An adaptive item that its maximum holds short leaves the rest to the later items, as a flexible one does. Inputs:
+  `[adaptive(minimum: 40, maximum: 45), flexible()]` in 300.
+- A flexible item whose maximum is below its minimum takes the maximum. Input: `flexible(minimum: 80, maximum: 50)`.
+- An infinite W gives every item its maximum. Input: a grid in an `HStack` beside a color.
+- A right-to-left layout fills a `LazyVGrid` from the right; a `LazyHGrid` keeps its direction, as `LazyHStack` does.
+
+## Ended the process
+
+Nashi's preconditions, each trapping by name: a spacing that is not finite; a negative or non-finite fixed length or
+minimum; a negative or NaN maximum; an adaptive item that would make more than 10000 columns, or whose minimum and
+spacing are not above zero while its share is finite; a text baseline alignment of a `LazyHGrid`.
 
 ## Probing
 

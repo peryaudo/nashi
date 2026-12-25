@@ -3,6 +3,8 @@
 // LazyVGrid, LazyHGrid and GridItem: docs/spec/SwiftUI/LazyGrids.md.
 
 import Foundation
+import CoreGraphics
+import UIKit
 internal import NashiRuntime
 
 public struct GridItem: Equatable, Sendable {
@@ -17,14 +19,26 @@ public struct GridItem: Equatable, Sendable {
     public var alignment: Alignment?
 
     public init(_ size: GridItem.Size = .flexible(), spacing: CGFloat? = nil, alignment: Alignment? = nil) {
-        nashiUnimplemented("GridItem.init(_:spacing:alignment:)")
+        self.size = size
+        self.spacing = spacing
+        self.alignment = alignment
     }
 }
 
 public nonisolated struct LazyVGrid<Content> where Content : View {
+    internal let columns: [GridItem]
+    internal let alignment: HorizontalAlignment
+    internal let spacing: CGFloat?
+    internal let pinned: PinnedScrollableViews
+    internal let content: Content
+
     public nonisolated init(columns: [GridItem], alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil,
                             pinnedViews: PinnedScrollableViews = .init(), @ViewBuilder content: () -> Content) {
-        nashiUnimplemented("LazyVGrid.init(columns:alignment:spacing:pinnedViews:content:)")
+        self.columns = columns
+        self.alignment = alignment
+        self.spacing = spacing
+        self.pinned = pinnedViews
+        self.content = content()
     }
 }
 
@@ -33,12 +47,533 @@ extension LazyVGrid: View {
 }
 
 public nonisolated struct LazyHGrid<Content> where Content : View {
+    internal let rows: [GridItem]
+    internal let alignment: VerticalAlignment
+    internal let spacing: CGFloat?
+    internal let pinned: PinnedScrollableViews
+    internal let content: Content
+
     public nonisolated init(rows: [GridItem], alignment: VerticalAlignment = .center, spacing: CGFloat? = nil,
                             pinnedViews: PinnedScrollableViews = .init(), @ViewBuilder content: () -> Content) {
-        nashiUnimplemented("LazyHGrid.init(rows:alignment:spacing:pinnedViews:content:)")
+        self.rows = rows
+        self.alignment = alignment
+        self.spacing = spacing
+        self.pinned = pinnedViews
+        self.content = content()
     }
 }
 
 extension LazyHGrid: View {
     public typealias Body = Never
+}
+
+extension LazyVGrid: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        lazyGridLayout(content, items: columns, horizontal: false,
+                       alignment: Alignment(horizontal: alignment, vertical: .center), spacing: spacing, pinned: pinned,
+                       engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+extension LazyHGrid: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        if alignment.baseline != .unaligned { nashiUnimplemented("LazyHGrid.init(alignment: .firstTextBaseline)") }
+        return lazyGridLayout(content, items: rows, horizontal: true,
+                       alignment: Alignment(horizontal: .center, vertical: alignment), spacing: spacing, pinned: pinned,
+                       engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+// MARK: - Cells built when needed
+
+/// A collection that a grid takes cell by cell, each made only when the grid builds it.
+@MainActor internal protocol DeferredRows {
+    /// Nil where an element is not exactly one cell whose identity is the element's.
+    func deferredRows(in node: ViewNode) -> [(AnyHashable, @MainActor () -> any View)]?
+}
+
+/// A view that names itself, so that it has to be made to be found.
+@MainActor private protocol SelfNamedView {}
+extension IdentityView: SelfNamedView {}
+
+extension ForEach: DeferredRows where Content: View {
+    func deferredRows(in node: ViewNode) -> [(AnyHashable, @MainActor () -> any View)]? {
+        if isCollection(Content.self) || Content.self is any SelfNamedView.Type { return nil }
+        var elements = data
+        if constantRange {
+            if node.constantRangeData == nil { node.constantRangeData = data }
+            elements = node.constantRangeData as! Data
+        }
+        // The closures are made and called on the main actor only.
+        nonisolated(unsafe) let collection = self
+        return elements.map { element in
+            nonisolated(unsafe) let element = element
+            return (AnyHashable(element[keyPath: id]), { collection.content(element) })
+        }
+    }
+}
+
+// MARK: - Tracks
+
+/// A column of a vertical grid, or a row of a horizontal one.
+private struct Track {
+    var length: CGFloat
+    var spacing: CGFloat
+    var alignment: Alignment?
+}
+
+private let defaultTrackSpacing: CGFloat = 8
+private let trackLimit: CGFloat = 10_000
+
+private func requireLengths(_ items: [GridItem]) {
+    for item in items {
+        if let spacing = item.spacing, !spacing.isFinite { nashiUnimplemented("GridItem.spacing that is not finite") }
+        switch item.size {
+        case let .fixed(length):
+            if !(length.isFinite && length >= 0) { nashiUnimplemented("GridItem.Size.fixed with a negative or non-finite length") }
+        case let .flexible(minimum, maximum), let .adaptive(minimum, maximum):
+            if !(minimum.isFinite && minimum >= 0) { nashiUnimplemented("GridItem.Size with a negative or non-finite minimum") }
+            if !(maximum >= 0) { nashiUnimplemented("GridItem.Size with a negative or NaN maximum") }
+        }
+    }
+}
+
+/// The columns for a proposed length, which is NaN where none is proposed. Fixed items and the spacings
+/// come off first; the other items share what is left in their order, each taking the equal share of what
+/// remains, within its bounds. An adaptive item fills its share with as many columns as keep its minimum.
+private func tracks(_ items: [GridItem], in proposed: CGFloat) -> [Track] {
+    func spacing(_ item: GridItem) -> CGFloat { item.spacing ?? defaultTrackSpacing }
+    var remaining = proposed - items.dropLast().reduce(0) { $0 + spacing($1) }
+    var sharing = 0
+    for item in items {
+        if case let .fixed(length) = item.size { remaining -= length } else { sharing += 1 }
+    }
+    var result: [Track] = []
+    for item in items {
+        var share: CGFloat {
+            if proposed.isNaN { return 10 }
+            if !proposed.isFinite || proposed == .greatestFiniteMagnitude { return .infinity }
+            return max(0, remaining / CGFloat(sharing))
+        }
+        var length: CGFloat
+        var count = 1
+        switch item.size {
+        case let .fixed(fixed):
+            result.append(Track(length: fixed, spacing: spacing(item), alignment: item.alignment))
+            continue
+        case let .flexible(minimum, maximum):
+            length = min(max(share, minimum), maximum)
+        case let .adaptive(minimum, maximum):
+            let offered = share
+            if offered.isFinite {
+                let step = minimum + spacing(item)
+                let fit = ((offered + spacing(item)) / step).rounded(.down)
+                if !(step > 0 && fit <= trackLimit) { nashiUnimplemented("GridItem.Size.adaptive with more than 10000 columns") }
+                count = max(1, Int(fit))
+            }
+            length = max(0, min(maximum, (offered - CGFloat(count - 1) * spacing(item)) / CGFloat(count)))
+        }
+        for _ in 0..<count { result.append(Track(length: length, spacing: spacing(item), alignment: item.alignment)) }
+        remaining -= CGFloat(count) * length + CGFloat(count - 1) * spacing(item)
+        sharing -= 1
+    }
+    return result
+}
+
+private func extent(_ tracks: [Track]) -> CGFloat {
+    tracks.reduce(0) { $0 + $1.length } + tracks.dropLast().reduce(0) { $0 + $1.spacing }
+}
+
+// MARK: - Lines
+
+/// A row of a vertical grid, or a column of a horizontal one: some cells, or one header or footer.
+private struct Line {
+    var cells: [Int]
+    let role: LazyRole
+    let section: Int?
+}
+
+private func lines(of items: [LazyItem], across count: Int) -> [Line] {
+    var result: [Line] = []
+    for (index, item) in items.enumerated() {
+        if item.role == .row, let last = result.last, last.role == .row, last.section == item.section, last.cells.count < count {
+            result[result.count - 1].cells.append(index)
+        } else {
+            result.append(Line(cells: [index], role: item.role, section: item.section))
+        }
+    }
+    return result
+}
+
+private struct GridKey: Equatable {
+    var cross: CGFloat
+    var items: [GridItem]
+}
+
+@MainActor private final class GridState {
+    var key: GridKey?
+    /// The lines that have been seen or passed, by their first cell.
+    var lengths: [ObjectIdentifier: CGFloat] = [:]
+    var gaps: [ObjectIdentifier: CGFloat] = [:]
+    var roles: [ObjectIdentifier: LazyRole] = [:]
+    /// The length taken for a line that has not been built, from those the first layout showed.
+    var units: [LazyRole: CGFloat] = [:]
+    var visible: Set<ObjectIdentifier> = []
+    var lastVisible: Int?
+    var reported: CGFloat = 0
+    /// The first cell on screen and where its line started, which a change of the cross length keeps in place.
+    var anchor: (cell: ObjectIdentifier, start: CGFloat)?
+
+    func mean(_ role: LazyRole?) -> CGFloat? {
+        let known = lengths.filter { role == nil || roles[$0.key] == role }.values
+        return known.isEmpty ? nil : known.reduce(0, +) / CGFloat(known.count)
+    }
+    func estimate(_ role: LazyRole) -> CGFloat? { units[role] ?? mean(role) ?? units[.row] ?? mean(.row) ?? mean(nil) }
+}
+
+/// One grid's layout: `horizontal` is true for a LazyHGrid.
+@MainActor private struct GridLayout {
+    let engine: ViewEngine
+    let environment: EnvironmentValues
+    let horizontal: Bool
+    let items: [GridItem]
+    let alignment: Alignment
+    let spacing: CGFloat?
+    let pinned: PinnedScrollableViews
+    let cells: [LazyItem]
+    let state: GridState
+
+    func along(_ size: CGSize) -> CGFloat { horizontal ? size.width : size.height }
+    func across(_ size: CGSize) -> CGFloat { horizontal ? size.height : size.width }
+    func size(_ along: CGFloat, _ across: CGFloat) -> CGSize {
+        horizontal ? CGSize(width: along, height: across) : CGSize(width: across, height: along)
+    }
+    func key(_ line: Line) -> ObjectIdentifier { ObjectIdentifier(cells[line.cells[0]].node) }
+
+    func build(_ index: Int, appearing: Bool) -> ViewLayout {
+        let item = cells[index]
+        func make() -> ViewLayout {
+            EvaluationContext.overlaysContent.withValue(false) {
+                stackAxis.$value.withValue(horizontal) {
+                    dividerAxis.$value.withValue(horizontal) {
+                        engine.build(item.view(), node: item.node, environment: environment, revision: item.revision)
+                    }
+                }
+            }
+        }
+        return appearing ? make() : engine.measuringRows(make)
+    }
+
+    /// The cells of a line as they are built, and the line's length: that of its longest cell. A header or
+    /// footer is offered the grid's whole breadth.
+    func measure(_ line: Line, _ tracks: [Track], breadth: CGFloat, appearing: Bool) -> (layouts: [ViewLayout], length: CGFloat) {
+        let layouts = line.cells.map { build($0, appearing: appearing) }
+        let lengths = layouts.enumerated().map { column, layout -> CGFloat in
+            let offered = line.role == .row ? tracks[column].length : breadth
+            return layout.count == 0 ? 0 : along(layout.size(size(.nan, offered)))
+        }
+        return (layouts, lengths.max() ?? 0)
+    }
+
+    /// The default space between two lines: the largest a stack would put between the cells of a column.
+    func defaultGap(_ first: [ViewLayout], _ second: [ViewLayout]) -> CGFloat {
+        let count = first.count == 1 || second.count == 1 ? max(first.count, second.count) : min(first.count, second.count)
+        return (0..<count).map {
+            defaultStackGap(first[min($0, first.count - 1)], second[min($0, second.count - 1)], axis: horizontal)
+        }.max() ?? defaultTrackSpacing
+    }
+
+    func gap(before line: Line) -> CGFloat {
+        if let spacing { return max(0, spacing) }
+        return state.gaps[key(line)] ?? defaultTrackSpacing
+    }
+
+    /// The places of all the lines from what is known of them; `unit` stands for a line nothing is known about.
+    func positions(_ lines: [Line], unit: CGFloat) -> (starts: [CGFloat], total: CGFloat) {
+        var position: CGFloat = 0
+        var starts: [CGFloat] = []
+        for (index, line) in lines.enumerated() {
+            if index > 0 { position += gap(before: line) }
+            starts.append(position)
+            position += state.lengths[key(line)] ?? state.estimate(line.role) ?? unit
+        }
+        return (starts, position)
+    }
+
+    /// The length of the first line, built unseen where the grid knows no length yet.
+    func firstLength(_ lines: [Line], _ tracks: [Track], breadth: CGFloat) -> CGFloat {
+        guard state.mean(nil) == nil, let line = lines.first else { return 0 }
+        return measure(line, tracks, breadth: breadth, appearing: false).length
+    }
+
+    /// The breadth of the grid for a proposal: the proposed length, or that of the columns where they are longer.
+    func breadth(_ offered: CGFloat) -> CGFloat {
+        if items.isEmpty { return 0 }
+        let own = extent(tracks(items, in: offered))
+        return offered.isNaN ? own : max(offered == .greatestFiniteMagnitude ? .infinity : offered, own)
+    }
+
+    func sizing(_ offer: CGSize) -> CGSize {
+        let breadth = breadth(across(offer))
+        if items.isEmpty { return .zero }
+        let columns = tracks(items, in: breadth)
+        let lines = lines(of: cells, across: columns.count)
+        // Lengths measured across another breadth do not hold.
+        if let key = state.key, key != GridKey(cross: breadth, items: items) {
+            guard let first = lines.first else { return size(0, breadth) }
+            let unit = measure(first, columns, breadth: breadth, appearing: false).length
+            let gaps = lines.dropFirst().reduce(0) { $0 + (spacing.map { max(0, $0) } ?? gap(before: $1)) }
+            state.reported = unit * CGFloat(lines.count) + gaps
+        } else {
+            state.reported = positions(lines, unit: firstLength(lines, columns, breadth: breadth)).total
+        }
+        return size(state.reported, breadth)
+    }
+
+    func draw(_ rect: CGRect) -> Preferences {
+        guard let window = engine.host?.window else { return [:] }
+        let scope = engine.scrollScope
+        let rendering = !HiddenLayout.active && !engine.isMeasuringListRow
+        if items.isEmpty {
+            if rendering { leave(allBut: []) }
+            return [:]
+        }
+        let visible = scope?.visible ?? window.bounds
+        let origin = horizontal ? rect.minX : rect.minY
+        let low = (horizontal ? visible.minX : visible.minY) - origin
+        let high = (horizontal ? visible.maxX : visible.maxY) - origin
+        let shown = visible.width > 0 && visible.height > 0
+        let breadth = across(rect.size)
+        let columns = tracks(items, in: breadth)
+        let lines = lines(of: cells, across: columns.count)
+        let gridKey = GridKey(cross: breadth, items: items)
+        var rearranged = false
+        if state.key != gridKey {
+            rearranged = state.key.map { $0.items == items } == true
+            state.key = gridKey
+            state.lengths = [:]
+            state.units = [:]
+            state.gaps = [:]
+        }
+        let unit = firstLength(lines, columns, breadth: breadth)
+        func intersects(_ start: CGFloat, _ length: CGFloat) -> Bool {
+            shown && start < high && start + length > low
+        }
+
+        let estimated = positions(lines, unit: unit)
+        // A new breadth keeps the first cell on screen where it was.
+        if rearranged && rendering, let anchor = state.anchor,
+           let line = lines.firstIndex(where: { $0.cells.contains { ObjectIdentifier(cells[$0].node) == anchor.cell } }) {
+            keep(estimated.starts[line] - anchor.start, total: estimated.total)
+        }
+        // The sections on screen, whose pinned views are on screen with them.
+        var ranges: [Int: (start: CGFloat, end: CGFloat)] = [:]
+        for (index, line) in lines.enumerated() {
+            guard let section = line.section else { continue }
+            let start = estimated.starts[index]
+            let end = start + (state.lengths[key(line)] ?? state.estimate(line.role) ?? unit)
+            ranges[section] = (min(ranges[section]?.start ?? start, start), max(ranges[section]?.end ?? end, end))
+        }
+        func isPinned(_ line: Line) -> Bool {
+            line.role == .header && pinned.contains(.sectionHeaders) || line.role == .footer && pinned.contains(.sectionFooters)
+        }
+        // Where each section goes on after its header, which a pinned footer does not pass.
+        var bodies: [Int: CGFloat] = [:]
+        for (index, line) in lines.enumerated() where line.role == .header && index + 1 < lines.count {
+            bodies[line.section!] = estimated.starts[index + 1]
+        }
+
+        var layouts: [Int: [ViewLayout]] = [:]
+        var starts: [CGFloat] = []
+        var lengths: [CGFloat] = []
+        var appearing: [Int] = []
+        var shownLengths: [(LazyRole, CGFloat)] = []
+        var updates: [[() -> Void]] = []
+        var position: CGFloat = 0
+        /// Where the line before ends: the line after it is built while this is on this side of the far edge.
+        var previousEnd: CGFloat?
+        var previousBuilt: [ViewLayout]?
+        let jumping = scope?.jumping == true
+        let previous = state.lastVisible
+        for (index, line) in lines.enumerated() {
+            let lineKey = key(line)
+            let known = state.lengths[lineKey] ?? state.estimate(line.role) ?? unit
+            if index > 0 { position += gap(before: line) }
+            let section = line.section.flatMap { ranges[$0] }
+            let sectionShows = section.map { intersects($0.start, $0.end - $0.start) } ?? false
+            var appears = intersects(position, max(known, 0.001)) || isPinned(line) && line.role == .header && sectionShows
+            // A pinned footer is on screen where it is put, at the far end of what shows.
+            if isPinned(line), line.role == .footer, sectionShows, let range = section,
+               let end = scope?.pinning.map({ (horizontal ? $0.maxX : $0.maxY) - origin }) {
+                appears = intersects(min(position, max(end - known, bodies[line.section!] ?? range.start)), known)
+            }
+            // Scrolling on builds every line it passes, so that their places are known.
+            let passed = shown && !jumping && previous.map { index > $0 } == true && position + known <= low
+            let ahead = !appears && !passed && shown && previousEnd.map { $0 > low && $0 < high } == true
+            var length = known
+            var built: [ViewLayout]?
+            if appears || passed || ahead {
+                let start = engine.updatePosition
+                let measured = measure(line, columns, breadth: breadth, appearing: appears && rendering)
+                updates.append(engine.takeUpdates(from: start))
+                built = measured.layouts
+                if appears || passed {
+                    length = measured.length
+                    state.lengths[lineKey] = length
+                    state.roles[lineKey] = line.role
+                }
+                if appears {
+                    layouts[index] = measured.layouts
+                    appearing.append(index)
+                    shownLengths.append((line.role, length))
+                }
+                if spacing == nil, index > 0, let before = previousBuilt {
+                    let space = defaultGap(before, measured.layouts)
+                    position += space - gap(before: line)
+                    state.gaps[lineKey] = space
+                }
+            }
+            previousBuilt = built
+            previousEnd = appears ? position + length : nil
+            starts.append(position)
+            lengths.append(length)
+            position += length
+        }
+        for actions in updates.reversed() { engine.appendUpdates(actions) }
+
+        if rendering {
+            for role in [LazyRole.row, .header, .footer] where state.units[role] == nil {
+                let seen = shownLengths.filter { $0.0 == role }.map(\.1)
+                if !seen.isEmpty { state.units[role] = seen.reduce(0, +) / CGFloat(seen.count) }
+            }
+            leave(allBut: Set(appearing.flatMap { lines[$0].cells }.map { ObjectIdentifier(cells[$0].node) }))
+            // Outside a scroll view nothing else lays the grid out again with what drawing measured.
+            if scope == nil && positions(lines, unit: unit).total != state.reported { engine.invalidate() }
+            if let last = appearing.last(where: { !isPinned(lines[$0]) }) { state.lastVisible = last }
+            state.anchor = appearing.first(where: { lines[$0].role == .row }).map {
+                (ObjectIdentifier(cells[lines[$0].cells[0]].node), starts[$0])
+            }
+        }
+        // A line that leaves the data is gone with its measure.
+        let present = Set(lines.map(key))
+        state.lengths = state.lengths.filter { present.contains($0.key) }
+
+        // Pinned views stay within what no inset covers, pushed by their own section's other end.
+        let pinning = scope?.pinning
+        let pinLow = pinning.map { (horizontal ? $0.minX : $0.minY) - origin }
+        let pinHigh = pinning.map { (horizontal ? $0.maxX : $0.maxY) - origin }
+        var placed = starts
+        for (index, line) in lines.enumerated() where isPinned(line) {
+            guard let section = line.section, let pinLow, let pinHigh else { continue }
+            let members = lines.indices.filter { lines[$0].section == section }
+            let first = members.first!, last = members.last!
+            if line.role == .header {
+                let body = lines[last].role == .footer ? last - 1 : last
+                let end = starts[body] + lengths[body]
+                var start = max(starts[index], min(pinLow, end - lengths[index]))
+                // A header with no place on screen is put ahead of its section.
+                if start != starts[index] && !intersects(start, lengths[index]) { start = starts[first] - lengths[index] }
+                placed[index] = start
+            } else {
+                let body = lines[first].role == .header ? first + 1 : first
+                placed[index] = min(starts[index], max(pinHigh - lengths[index], starts[body]))
+            }
+        }
+
+        // The columns stand in the grid by its alignment, or from its leading edge where they are longer.
+        let rightToLeft = environment.layoutDirection == .rightToLeft
+        let fraction = horizontal ? alignment.vertical.fraction : alignment.horizontal.fraction
+        var offsets: [CGFloat] = []
+        var offset = max(0, breadth - extent(columns)) * fraction
+        for track in columns {
+            offsets.append(offset)
+            offset += track.length + track.spacing
+        }
+        func mirrored(_ frame: CGRect) -> CGRect {
+            guard rightToLeft && !horizontal else { return frame }
+            return CGRect(x: rect.minX + rect.maxX - frame.maxX, y: frame.minY, width: frame.width, height: frame.height)
+        }
+        func area(_ index: Int, column: Int) -> CGRect {
+            let whole = lines[index].role != .row
+            let start = origin + placed[index], cross = whole ? 0 : offsets[column]
+            let width = whole ? breadth : columns[column].length
+            return horizontal ? CGRect(x: start, y: rect.minY + cross, width: lengths[index], height: width)
+                : CGRect(x: rect.minX + cross, y: start, width: width, height: lengths[index])
+        }
+        /// A built cell's frame in its area, and the proposal it answers there.
+        func cell(_ layout: ViewLayout, _ index: Int, column: Int) -> (CGRect, CGSize) {
+            let target = mirrored(area(index, column: column))
+            let whole = lines[index].role != .row
+            let proposal = whole ? size(.nan, breadth) : target.size
+            let own = whole ? alignment : columns[column].alignment ?? alignment
+            return (SwiftUI.placed(layout.size(proposal), in: target, alignment: own, environment: environment), proposal)
+        }
+
+        for (index, line) in lines.enumerated() {
+            for (column, item) in line.cells.enumerated() {
+                let target = mirrored(area(index, column: column))
+                for id in cells[item].ids {
+                    scope?.targets.append((ScrollTag(node: ObjectIdentifier(cells[item].node), id: id), target))
+                }
+            }
+        }
+        var preferences: Preferences = [:]
+        // Pinned views are drawn over the cells.
+        let order = appearing.filter { !isPinned(lines[$0]) } + appearing.filter { isPinned(lines[$0]) }
+        let firstRegion = engine.tapRegions.count
+        for index in order {
+            guard let built = layouts[index] else { continue }
+            let before = engine.tapRegions.count
+            for (column, layout) in built.enumerated() where layout.count > 0 {
+                let (frame, proposal) = cell(layout, index, column: column)
+                merge(&preferences, layout.render(in: frame, proposal: proposal))
+            }
+            // What is drawn over the cells takes the tap first.
+            if isPinned(lines[index]) {
+                let regions = Array(engine.tapRegions[before...])
+                engine.tapRegions.removeSubrange(before...)
+                engine.tapRegions.insert(contentsOf: regions, at: firstRegion)
+            }
+        }
+        return preferences
+    }
+
+    /// The cells that were on screen and are not among `now` leave it.
+    private func leave(allBut now: Set<ObjectIdentifier>) {
+        for item in cells where state.visible.contains(ObjectIdentifier(item.node)) && !now.contains(ObjectIdentifier(item.node)) {
+            item.node.leaveListViewport()
+        }
+        state.visible = now
+    }
+
+    /// Moves the scroll view around the grid by `delta` along its axis, within the grid's new length.
+    private func keep(_ delta: CGFloat, total: CGFloat) {
+        guard delta != 0, delta.isFinite, let scroll = engine.scrollScope?.state?.container,
+              scroll.axes.contains(horizontal ? .horizontal : .vertical) else { return }
+        var offset = scroll.contentOffset
+        let lead = horizontal ? scroll.insets.left : scroll.insets.top
+        let trail = horizontal ? scroll.insets.right : scroll.insets.bottom
+        let furthest = max(-lead, total - along(scroll.bounds.size) + trail)
+        let moved = min(max((horizontal ? offset.x : offset.y) + delta, -lead), furthest)
+        if horizontal { offset.x = moved } else { offset.y = moved }
+        guard offset != scroll.contentOffset else { return }
+        scroll.contentOffset = offset
+        engine.invalidate()
+    }
+}
+
+@MainActor private func lazyGridLayout<Content: View>(_ content: Content, items: [GridItem], horizontal: Bool,
+                                                      alignment: Alignment, spacing: CGFloat?, pinned: PinnedScrollableViews,
+                                                      engine: ViewEngine, node: ViewNode, environment: EnvironmentValues,
+                                                      revision: Int) -> ViewLayout {
+    requireLengths(items)
+    if let spacing, !spacing.isFinite {
+        nashiUnimplemented(horizontal ? "LazyHGrid.spacing that is not finite" : "LazyVGrid.spacing that is not finite")
+    }
+    let state = node.updateValue as? GridState ?? GridState()
+    node.updateValue = state
+    let cells = lazyItems(content, node: node.child(0), engine: engine, environment: environment, revision: revision)
+    let layout = GridLayout(engine: engine, environment: environment, horizontal: horizontal, items: items,
+                            alignment: alignment, spacing: spacing, pinned: pinned, cells: cells, state: state)
+    return ViewLayout(count: 1, sizing: { layout.sizing($0) }, draw: { rect, _ in layout.draw(rect) })
 }
