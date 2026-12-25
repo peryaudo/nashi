@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_unit_boundaries",
+  "records": [
+    {
+      "key": "underMinute.relative.title",
+      "kind": "value",
+      "value": "59 sec"
+    },
+    {
+      "key": "underMinute.relative.labels",
+      "kind": "value",
+      "value": ["59 sec"]
+    },
+    {
+      "key": "underMinute.timer.title",
+      "kind": "value",
+      "value": "0:59"
+    },
+    {
+      "key": "underMinute.timer.labels",
+      "kind": "value",
+      "value": ["0:59"]
+    },
+    {
+      "key": "underHour.relative.title",
+      "kind": "value",
+      "value": "59 min, 59 sec"
+    },
+    {
+      "key": "underHour.relative.labels",
+      "kind": "value",
+      "value": ["59 min, 59 sec"]
+    },
+    {
+      "key": "underHour.timer.title",
+      "kind": "value",
+      "value": "59:59"
+    },
+    {
+      "key": "underHour.timer.labels",
+      "kind": "value",
+      "value": ["59:59"]
+    },
+    {
+      "key": "overDay.relative.title",
+      "kind": "value",
+      "value": "1 day"
+    },
+    {
+      "key": "overDay.relative.labels",
+      "kind": "value",
+      "value": ["1 day"]
+    },
+    {
+      "key": "overDay.timer.title",
+      "kind": "value",
+      "value": "24:00:30"
+    },
+    {
+      "key": "overDay.timer.labels",
+      "kind": "value",
+      "value": ["24:00:30"]
+    },
+    {
+      "key": "weeks.relative.title",
+      "kind": "value",
+      "value": "17 days"
+    },
+    {
+      "key": "weeks.relative.labels",
+      "kind": "value",
+      "value": ["17 days"]
+    },
+    {
+      "key": "weeks.timer.title",
+      "kind": "value",
+      "value": "408:00:00"
+    },
+    {
+      "key": "weeks.timer.labels",
+      "kind": "value",
+      "value": ["408:00:00"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c4b69f8d63b01a6e2644ae7b1756bcb84241b9310440808ef986d264778cf66"
+}

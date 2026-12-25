@@ -1,0 +1,121 @@
+{
+  "probe": "SwiftUI/TextContents/sum_of_mixed_contents",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sum.0.size",
+      "kind": "geometry",
+      "value": [316.0, 22.666667]
+    },
+    {
+      "key": "sum.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [316.0, 22.666667],
+        [313.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "sum.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "sum.1.size",
+      "kind": "geometry",
+      "value": [330.0, 20.0]
+    },
+    {
+      "key": "sum.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [330.0, 20.0],
+        [330.0, 20.0]
+      ]
+    },
+    {
+      "key": "sum.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "interpolatedSum.0.size",
+      "kind": "geometry",
+      "value": [115.0, 22.666667]
+    },
+    {
+      "key": "interpolatedSum.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [115.0, 22.666667],
+        [114.0, 22.666667]
+      ]
+    },
+    {
+      "key": "interpolatedSum.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "interpolatedSum.1.size",
+      "kind": "geometry",
+      "value": [120.0, 20.0]
+    },
+    {
+      "key": "interpolatedSum.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.0, 20.0],
+        [120.0, 20.0]
+      ]
+    },
+    {
+      "key": "interpolatedSum.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "nested.0.size",
+      "kind": "geometry",
+      "value": [127.333333, 22.666667]
+    },
+    {
+      "key": "nested.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [127.333333, 22.666667],
+        [127.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "nested.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "nested.1.size",
+      "kind": "geometry",
+      "value": [130.0, 20.0]
+    },
+    {
+      "key": "nested.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [130.0, 20.0],
+        [130.0, 20.0]
+      ]
+    },
+    {
+      "key": "nested.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5380d95edac33280406ccf0ac54056a0a98807adef42f22e76834b9acfff574b"
+}

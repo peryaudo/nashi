@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_color_against_modifiers",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "overStyle.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "overViewStyle.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noRunColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "uiKit.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "uiKitUnderModifier.rows",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2806c32d08b8787f09c53a83cf93b8d4788cd66fc5425a8ae7cd49d621bc0661"
+}

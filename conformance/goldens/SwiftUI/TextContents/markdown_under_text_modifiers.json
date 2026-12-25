@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_under_text_modifiers",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.0.size",
+      "kind": "geometry",
+      "value": [121.666667, 22.666667]
+    },
+    {
+      "key": "bold.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [121.666667, 22.666667],
+        [121.666667, 22.666667],
+        [115.0, 22.666667]
+      ]
+    },
+    {
+      "key": "bold.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "bold.1.size",
+      "kind": "geometry",
+      "value": [120.0, 20.0]
+    },
+    {
+      "key": "bold.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.0, 20.0],
+        [120.0, 20.0],
+        [120.0, 20.0]
+      ]
+    },
+    {
+      "key": "bold.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "italic.0.size",
+      "kind": "geometry",
+      "value": [115.0, 22.666667]
+    },
+    {
+      "key": "italic.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [114.0, 22.666667],
+        [121.666667, 22.666667],
+        [115.0, 22.666667]
+      ]
+    },
+    {
+      "key": "italic.0.matches",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "italic.1.size",
+      "kind": "geometry",
+      "value": [120.0, 20.0]
+    },
+    {
+      "key": "italic.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.0, 20.0],
+        [120.0, 20.0],
+        [120.0, 20.0]
+      ]
+    },
+    {
+      "key": "italic.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "regular.0.size",
+      "kind": "geometry",
+      "value": [115.0, 22.666667]
+    },
+    {
+      "key": "regular.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [114.0, 22.666667],
+        [115.0, 22.666667]
+      ]
+    },
+    {
+      "key": "regular.0.matches",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "regular.1.size",
+      "kind": "geometry",
+      "value": [120.0, 20.0]
+    },
+    {
+      "key": "regular.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.0, 20.0],
+        [120.0, 20.0]
+      ]
+    },
+    {
+      "key": "regular.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "ownFont",
+      "kind": "geometry",
+      "value": [
+        [156.0, 26.0],
+        [156.0, 26.0],
+        [156.0, 26.0]
+      ]
+    },
+    {
+      "key": "environmentFont",
+      "kind": "geometry",
+      "value": [
+        [84.0, 14.0],
+        [84.0, 14.0],
+        [84.0, 14.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b610ee92ac7480f6dbf35c1d126f9ee419c22d0f65f447dbd5a3386b914205d"
+}

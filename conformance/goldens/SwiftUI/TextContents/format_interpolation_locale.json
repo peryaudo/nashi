@@ -1,0 +1,175 @@
+{
+  "probe": "SwiftUI/TextContents/format_interpolation_locale",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.0.size",
+      "kind": "geometry",
+      "value": [82.333333, 22.666667]
+    },
+    {
+      "key": "plain.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [82.333333, 22.666667],
+        [82.333333, 22.666667],
+        [104.666667, 22.666667],
+        [104.666667, 22.666667],
+        [77.0, 22.666667]
+      ]
+    },
+    {
+      "key": "plain.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "plain.1.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "plain.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [90.0, 20.0],
+        [110.0, 20.0],
+        [110.0, 20.0],
+        [80.0, 20.0]
+      ]
+    },
+    {
+      "key": "plain.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "own.0.size",
+      "kind": "geometry",
+      "value": [82.333333, 22.666667]
+    },
+    {
+      "key": "own.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [82.333333, 22.666667],
+        [82.333333, 22.666667],
+        [104.666667, 22.666667],
+        [104.666667, 22.666667],
+        [77.0, 22.666667]
+      ]
+    },
+    {
+      "key": "own.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "own.1.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "own.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [90.0, 20.0],
+        [110.0, 20.0],
+        [110.0, 20.0],
+        [80.0, 20.0]
+      ]
+    },
+    {
+      "key": "own.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "attributedInside.0.size",
+      "kind": "geometry",
+      "value": [104.666667, 22.666667]
+    },
+    {
+      "key": "attributedInside.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [82.333333, 22.666667],
+        [82.333333, 22.666667],
+        [104.666667, 22.666667],
+        [104.666667, 22.666667],
+        [77.0, 22.666667]
+      ]
+    },
+    {
+      "key": "attributedInside.0.matches",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "attributedInside.1.size",
+      "kind": "geometry",
+      "value": [110.0, 20.0]
+    },
+    {
+      "key": "attributedInside.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [90.0, 20.0],
+        [110.0, 20.0],
+        [110.0, 20.0],
+        [80.0, 20.0]
+      ]
+    },
+    {
+      "key": "attributedInside.1.matches",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "attributedAlone.0.size",
+      "kind": "geometry",
+      "value": [89.0, 22.666667]
+    },
+    {
+      "key": "attributedAlone.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [89.0, 22.666667],
+        [89.0, 22.666667]
+      ]
+    },
+    {
+      "key": "attributedAlone.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "attributedAlone.1.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "attributedAlone.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "attributedAlone.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31b1fa645cf3a39e89561ff98ba402f2941fde3ead4b38e7b9310f40df74a181"
+}

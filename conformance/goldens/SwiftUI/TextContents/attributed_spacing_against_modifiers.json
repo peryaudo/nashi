@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_spacing_against_modifiers",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kern",
+      "kind": "geometry",
+      "value": [
+        [82.666667, 22.666667],
+        [70.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "tracking",
+      "kind": "geometry",
+      "value": [
+        [78.666667, 22.666667],
+        [78.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "baseline",
+      "kind": "geometry",
+      "value": [66.666667, 28.666667]
+    },
+    {
+      "key": "partKern",
+      "kind": "geometry",
+      "value": [
+        [57.333333, 22.666667],
+        [61.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "partTracking",
+      "kind": "geometry",
+      "value": [
+        [57.333333, 22.666667],
+        [61.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "partBaseline",
+      "kind": "geometry",
+      "value": [
+        [51.333333, 29.666667],
+        [48.0, 29.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffdaa2353891656012d531a336dec5720430af5fbace8de6609865104c56b62"
+}

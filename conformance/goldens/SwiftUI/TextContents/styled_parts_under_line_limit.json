@@ -1,0 +1,61 @@
+{
+  "probe": "SwiftUI/TextContents/styled_parts_under_line_limit",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "free",
+      "kind": "geometry",
+      "value": [
+        [97.0, 67.333333],
+        [97.0, 67.333333]
+      ]
+    },
+    {
+      "key": "one",
+      "kind": "geometry",
+      "value": [
+        [89.0, 22.666667],
+        [89.0, 22.666667]
+      ]
+    },
+    {
+      "key": "two",
+      "kind": "geometry",
+      "value": [
+        [97.0, 45.0],
+        [97.0, 45.0]
+      ]
+    },
+    {
+      "key": "spaced",
+      "kind": "geometry",
+      "value": [
+        [97.0, 87.333333],
+        [97.0, 87.333333]
+      ]
+    },
+    {
+      "key": "upper",
+      "kind": "geometry",
+      "value": [
+        [95.333333, 89.666667],
+        [92.666667, 89.666667]
+      ]
+    },
+    {
+      "key": "middle",
+      "kind": "geometry",
+      "value": [
+        [99.0, 22.666667],
+        [97.0, 22.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddbab091fddbc955c9fb49f1cfac703a69b2063bef91ae62ff9e42c70f9ce9f6"
+}

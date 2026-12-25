@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_uikit_line_and_spacing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kern",
+      "kind": "geometry",
+      "value": [78.666667, 22.666667]
+    },
+    {
+      "key": "baseline",
+      "kind": "geometry",
+      "value": [66.666667, 28.666667]
+    },
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": [66.666667, 22.666667]
+    },
+    {
+      "key": "underline.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "strikethrough.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "swiftUIKern",
+      "kind": "geometry",
+      "value": [70.666667, 22.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "075116164c2f8759a5b613d04f666b31bb29a6dc11b078c721bb16ced3378715"
+}

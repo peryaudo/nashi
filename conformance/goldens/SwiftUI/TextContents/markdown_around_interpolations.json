@@ -1,0 +1,199 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_around_interpolations",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text.0.size",
+      "kind": "geometry",
+      "value": [79.333333, 22.666667]
+    },
+    {
+      "key": "text.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [79.333333, 22.666667],
+        [78.333333, 22.666667],
+        [109.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "text.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "text.1.size",
+      "kind": "geometry",
+      "value": [70.0, 20.0]
+    },
+    {
+      "key": "text.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [70.0, 20.0],
+        [70.0, 20.0],
+        [110.0, 20.0]
+      ]
+    },
+    {
+      "key": "text.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "numbers.0.size",
+      "kind": "geometry",
+      "value": [61.333333, 22.666667]
+    },
+    {
+      "key": "numbers.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [61.333333, 22.666667],
+        [61.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "numbers.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "numbers.1.size",
+      "kind": "geometry",
+      "value": [70.0, 20.0]
+    },
+    {
+      "key": "numbers.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [70.0, 20.0],
+        [70.0, 20.0]
+      ]
+    },
+    {
+      "key": "numbers.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "attributed.0.size",
+      "kind": "geometry",
+      "value": [79.333333, 22.666667]
+    },
+    {
+      "key": "attributed.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [79.333333, 22.666667],
+        [78.333333, 22.666667],
+        [109.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "attributed.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "attributed.1.size",
+      "kind": "geometry",
+      "value": [70.0, 20.0]
+    },
+    {
+      "key": "attributed.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [70.0, 20.0],
+        [70.0, 20.0],
+        [110.0, 20.0]
+      ]
+    },
+    {
+      "key": "attributed.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "linkLabel.0.size",
+      "kind": "geometry",
+      "value": [89.0, 22.666667]
+    },
+    {
+      "key": "linkLabel.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [89.0, 22.666667],
+        [58.0, 22.666667],
+        [62.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "linkLabel.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "linkLabel.1.size",
+      "kind": "geometry",
+      "value": [110.0, 20.0]
+    },
+    {
+      "key": "linkLabel.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [110.0, 20.0],
+        [70.0, 20.0],
+        [70.0, 20.0]
+      ]
+    },
+    {
+      "key": "linkLabel.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "formatted.0.size",
+      "kind": "geometry",
+      "value": [152.333333, 22.666667]
+    },
+    {
+      "key": "formatted.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [152.333333, 22.666667],
+        [108.0, 22.666667]
+      ]
+    },
+    {
+      "key": "formatted.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "formatted.1.size",
+      "kind": "geometry",
+      "value": [180.0, 20.0]
+    },
+    {
+      "key": "formatted.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [180.0, 20.0],
+        [120.0, 20.0]
+      ]
+    },
+    {
+      "key": "formatted.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143b59ba776859dcdf07290e7cc9fd735281dcd9091b220e27cc476f3794254a"
+}

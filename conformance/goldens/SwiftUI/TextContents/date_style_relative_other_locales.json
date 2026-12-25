@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_relative_other_locales",
+  "records": [
+    {
+      "key": "de_DE.relative.title",
+      "kind": "value",
+      "value": "3 Std., 4 Min."
+    },
+    {
+      "key": "de_DE.relative.labels",
+      "kind": "value",
+      "value": ["3 Std., 4 Min."]
+    },
+    {
+      "key": "de_DE.offsetAhead.title",
+      "kind": "value",
+      "value": "−3 Stunden"
+    },
+    {
+      "key": "de_DE.offsetAhead.labels",
+      "kind": "value",
+      "value": ["−3 Stunden"]
+    },
+    {
+      "key": "de_DE.offsetPast.title",
+      "kind": "value",
+      "value": "+5 Tage"
+    },
+    {
+      "key": "de_DE.offsetPast.labels",
+      "kind": "value",
+      "value": ["+5 Tage"]
+    },
+    {
+      "key": "de_DE.timer.title",
+      "kind": "value",
+      "value": "3:04:05"
+    },
+    {
+      "key": "de_DE.timer.labels",
+      "kind": "value",
+      "value": ["3:04:05"]
+    },
+    {
+      "key": "ja_JP.relative.title",
+      "kind": "value",
+      "value": "3時間 4分"
+    },
+    {
+      "key": "ja_JP.relative.labels",
+      "kind": "value",
+      "value": ["3時間 4分"]
+    },
+    {
+      "key": "ja_JP.offsetAhead.title",
+      "kind": "value",
+      "value": "−3時間"
+    },
+    {
+      "key": "ja_JP.offsetAhead.labels",
+      "kind": "value",
+      "value": ["−3時間"]
+    },
+    {
+      "key": "ja_JP.offsetPast.title",
+      "kind": "value",
+      "value": "5日以上"
+    },
+    {
+      "key": "ja_JP.offsetPast.labels",
+      "kind": "value",
+      "value": ["5日以上"]
+    },
+    {
+      "key": "ja_JP.timer.title",
+      "kind": "value",
+      "value": "3:04:05"
+    },
+    {
+      "key": "ja_JP.timer.labels",
+      "kind": "value",
+      "value": ["3:04:05"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afa0fe55bbbf29e9668dcfe285315626c1d0642e1867eb99aa940fc9513e7918"
+}

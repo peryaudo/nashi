@@ -1,0 +1,127 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_in_a_language_translation",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "french.0.size",
+      "kind": "geometry",
+      "value": [75.666667, 22.666667]
+    },
+    {
+      "key": "french.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [75.666667, 22.666667],
+        [60.0, 22.666667],
+        [72.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "french.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "french.1.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "french.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [60.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "french.1.matches",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "english.0.size",
+      "kind": "geometry",
+      "value": [60.0, 22.666667]
+    },
+    {
+      "key": "english.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [75.666667, 22.666667],
+        [60.0, 22.666667],
+        [57.0, 22.666667]
+      ]
+    },
+    {
+      "key": "english.0.matches",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "english.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "english.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [60.0, 20.0],
+        [60.0, 20.0]
+      ]
+    },
+    {
+      "key": "english.1.matches",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "argument.0.size",
+      "kind": "geometry",
+      "value": [72.333333, 22.666667]
+    },
+    {
+      "key": "argument.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [72.333333, 22.666667],
+        [68.0, 22.666667],
+        [68.0, 22.666667]
+      ]
+    },
+    {
+      "key": "argument.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "argument.1.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "argument.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [90.0, 20.0],
+        [80.0, 20.0]
+      ]
+    },
+    {
+      "key": "argument.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf10b7d4e1ef28c43d7d90f149cb8809f69eb0a279c82291a14b24ca8cbc0a44"
+}

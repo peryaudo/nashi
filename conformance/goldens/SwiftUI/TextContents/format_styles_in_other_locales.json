@@ -1,0 +1,157 @@
+{
+  "probe": "SwiftUI/TextContents/format_styles_in_other_locales",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "de_DE.percent.0.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "de_DE.percent.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0],
+        [50.0, 20.0]
+      ]
+    },
+    {
+      "key": "de_DE.percent.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "de_DE.currency.0.size",
+      "kind": "geometry",
+      "value": [100.0, 20.0]
+    },
+    {
+      "key": "de_DE.currency.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [100.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "de_DE.currency.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "de_DE.date.0.size",
+      "kind": "geometry",
+      "value": [170.0, 20.0]
+    },
+    {
+      "key": "de_DE.date.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [170.0, 20.0],
+        [170.0, 20.0]
+      ]
+    },
+    {
+      "key": "de_DE.date.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "de_DE.list.0.size",
+      "kind": "geometry",
+      "value": [140.0, 20.0]
+    },
+    {
+      "key": "de_DE.list.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [140.0, 20.0],
+        [130.0, 20.0]
+      ]
+    },
+    {
+      "key": "de_DE.list.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "ja_JP.percent.0.size",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "ja_JP.percent.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.0, 20.0],
+        [50.0, 20.0]
+      ]
+    },
+    {
+      "key": "ja_JP.percent.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "ja_JP.currency.0.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "ja_JP.currency.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "ja_JP.currency.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "ja_JP.date.0.size",
+      "kind": "geometry",
+      "value": [140.0, 20.0]
+    },
+    {
+      "key": "ja_JP.date.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [140.0, 20.0],
+        [170.0, 20.0]
+      ]
+    },
+    {
+      "key": "ja_JP.date.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "ja_JP.list.0.size",
+      "kind": "geometry",
+      "value": [160.0, 20.0]
+    },
+    {
+      "key": "ja_JP.list.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [160.0, 20.0],
+        [130.0, 20.0]
+      ]
+    },
+    {
+      "key": "ja_JP.list.0.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2436538ccaf205cae614b75e8254c6326c46dc7f0125cbbb850d4e95871574a"
+}

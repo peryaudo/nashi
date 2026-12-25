@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_offset_long_units",
+  "records": [
+    {
+      "key": "underSecond.title",
+      "kind": "value",
+      "value": "−0 seconds"
+    },
+    {
+      "key": "underSecond.labels",
+      "kind": "value",
+      "value": ["−0 seconds"]
+    },
+    {
+      "key": "minutes.title",
+      "kind": "value",
+      "value": "+25 minutes"
+    },
+    {
+      "key": "minutes.labels",
+      "kind": "value",
+      "value": ["+25 minutes"]
+    },
+    {
+      "key": "weeks.title",
+      "kind": "value",
+      "value": "−17 days"
+    },
+    {
+      "key": "weeks.labels",
+      "kind": "value",
+      "value": ["−17 days"]
+    },
+    {
+      "key": "oneMonth.title",
+      "kind": "value",
+      "value": "+1 month"
+    },
+    {
+      "key": "oneMonth.labels",
+      "kind": "value",
+      "value": ["+1 month"]
+    },
+    {
+      "key": "threeMonths.title",
+      "kind": "value",
+      "value": "−3 months"
+    },
+    {
+      "key": "threeMonths.labels",
+      "kind": "value",
+      "value": ["−3 months"]
+    },
+    {
+      "key": "year.title",
+      "kind": "value",
+      "value": "+1 year"
+    },
+    {
+      "key": "year.labels",
+      "kind": "value",
+      "value": ["+1 year"]
+    },
+    {
+      "key": "years.title",
+      "kind": "value",
+      "value": "−3 years"
+    },
+    {
+      "key": "years.labels",
+      "kind": "value",
+      "value": ["−3 years"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84672c350d857b3a5b77c51807ee570e59d07627f103e781169d76b0360fcaf4"
+}
