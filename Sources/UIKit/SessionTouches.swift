@@ -11,7 +11,10 @@ internal let sessionTouches = SessionTouches()
 /// The fingers that are down are one multi-finger sequence with one event, as on one screen.
 @MainActor
 internal final class SessionTouches {
-    private var fingers: [SessionFinger: UITouch] = [:]
+    private var fingers: [SessionFinger: UITouch] = [:] {
+        // The settled clock runs while the app has a finger of a live client.
+        didSet { SessionClock.shared?.fingerIsDown(!fingers.isEmpty) }
+    }
     private var sequence: UIEvent?
     /// Each client's clock as laid on the session's when its first timed finger came down, and the latest time given.
     private var clocks: [Int: (offset: TimeInterval, latest: TimeInterval)] = [:]

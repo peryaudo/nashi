@@ -27,7 +27,13 @@ The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
 - `settled` (default). The clock moves only to a deadline something waits for. The launch and each input let it go at
   most 5 seconds from where it then is: `tap`, `type`, `set`, `lifecycle`, `network`, `permission`,
   `notification tap`, a finger lifted or a key pressed by a live client, and the arrival of the accessibility client.
-- `manual`. It moves only by `nashi clock advance` and `set`. What is due at once still runs.
+  From the `began` of a live client's finger that reaches a view until the last such finger of all clients is up or
+  cancelled, the clock runs with the machine's instead, neither faster nor slower: timers fire and touch timestamps
+  differ as they would on a device, also while other threads work, and a command returns once what is due by then has
+  run, without moving the clock on (`clock advance` and `set` still move it). After the lift it settles as after any
+  input. A session that no live client touches is not affected.
+- `manual`. It moves only by `nashi clock advance` and `set`, and stands still under a finger. What is due at once
+  still runs.
 
 At one deadline a timer of a run loop fires before a block of a queue. An input command returns, and `tree` and
 `screenshot` read, only when nothing more is due within reach. The clock moves, or says so, only while no other thread
@@ -37,7 +43,8 @@ for no deadline of the clock is not waited for. A thread that never stops is giv
 
 A main run loop run from inside a block of the main queue (an input's handler, an `asyncAfter` block) can be served no
 command, so it moves the clock itself, in `manual` mode too: to its next timer, its limit or the next block the clock
-holds, whichever is first, once the other threads are idle.
+holds, whichever is first, once the other threads are idle. While the clock runs under a finger it waits for them
+instead.
 
 ## Commands
 

@@ -198,6 +198,39 @@ struct Root: View {
 """
 
 
+# A finger starts a timer of half a second; each touch is noted with its timestamp.
+HELD_APP = """import UIKit
+import Foundation
+
+func log(_ line: String) { print(line); fflush(nil) }
+
+class HeldView: UIView {
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        log("began \\(touches.first!.timestamp)")
+        Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in log("fired") }
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        log("ended \\(touches.first!.timestamp)")
+    }
+}
+
+class HeldDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        controller.view = HeldView(frame: window.bounds)
+        controller.view.backgroundColor = .white
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(HeldDelegate.self))
+"""
+
+
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
 
@@ -575,6 +608,42 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.ENDED, 0, 100, 550)
             lines += ["pad began 100,550 from 100,550 of 1", "pad ended 100,550 from 100,550 of 1"]
             self.assertEqual(self.logged(session, len(lines)), lines)
+
+    def test_the_clock_runs_under_a_finger_and_stands_under_it_in_manual_mode(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-held-") as scratch:
+            command, session, _ = self.launch(scratch, HELD_APP)
+            command("tree")
+            client = self.client(session)
+            client.receive()
+
+            def times(lines):
+                return [float(line.split()[1]) for line in lines if line != "fired"]
+
+            before = time.monotonic()
+            client.touch(Client.BEGAN, 0, 200, 300)
+            # The finger is lifted only after the timer has been read to have fired.
+            self.assertEqual(self.logged(session, 2)[1], "fired")
+            time.sleep(1.5)
+            client.touch(Client.ENDED, 0, 200, 300)
+            lines = self.logged(session, 3)
+            most = time.monotonic() - before
+            began, ended = times(lines)
+            # The timer's half second and the second and a half after it, and no more than the machine took.
+            self.assertGreaterEqual(ended - began, 2.0)
+            self.assertLessEqual(ended - began, most)
+
+            command("clock", "mode", "manual")
+            client.touch(Client.BEGAN, 0, 200, 300)
+            self.logged(session, 4)
+            time.sleep(1.5)
+            client.touch(Client.ENDED, 0, 200, 300)
+            lines = self.logged(session, 5)[3:]
+            self.assertEqual([line.split()[0] for line in lines], ["began", "ended"])
+            began, ended = times(lines)
+            self.assertEqual(ended, began)
+            # The timer of that finger is still waited for.
+            command("clock", "advance", "0.5")
+            self.assertEqual(self.logged(session, 6)[5:], ["fired"])
 
     def test_a_drag_scrolls_a_list(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-list-") as scratch:
