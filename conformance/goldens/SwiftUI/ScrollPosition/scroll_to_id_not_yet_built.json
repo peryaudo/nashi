@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_id_not_yet_built",
+  "records": [
+    {
+      "key": "builtAtFirst",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "farFrame",
+      "kind": "geometry",
+      "value": [0.0, 795.867, 402.0, 44.0]
+    },
+    {
+      "key": "far",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=220 user=false"
+    },
+    {
+      "key": "farAlive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backFrame",
+      "kind": "geometry",
+      "value": [0.0, 127.01, 402.0, 44.0]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=90 user=false"
+    },
+    {
+      "key": "backAlive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933c0381ec2eaf165774e0232edab8615adf17a26b6d4981637b2e6c833c2116"
+}

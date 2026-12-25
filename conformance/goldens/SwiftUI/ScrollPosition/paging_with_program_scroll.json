@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/paging_with_program_scroll",
+  "records": [
+    {
+      "key": "eagerStart",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "eagerPosition",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "eagerSetOffset",
+      "kind": "geometry",
+      "value": [0.0, 849.0]
+    },
+    {
+      "key": "eagerID",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazyStart",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazyPosition",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazySetOffset",
+      "kind": "geometry",
+      "value": [0.0, 849.0]
+    },
+    {
+      "key": "lazyID",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bd8d9df8535dd536240e2fc957b3fc7322db1a640f02232f46714d1f6ecfc8b"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/larch_canyon_velvet_measure",
+  "records": [
+    {
+      "key": "pagePoint",
+      "kind": "geometry",
+      "value": [0.0, 733.0]
+    },
+    {
+      "key": "pageMoved",
+      "kind": "geometry",
+      "value": [0.0, 127.0]
+    },
+    {
+      "key": "pageRow",
+      "kind": "geometry",
+      "value": [0.0, 127.0]
+    },
+    {
+      "key": "snapPoint",
+      "kind": "geometry",
+      "value": [0.0, 978.0]
+    },
+    {
+      "key": "snapMoved",
+      "kind": "geometry",
+      "value": [0.0, 127.0]
+    },
+    {
+      "key": "snapRow",
+      "kind": "geometry",
+      "value": [0.0, 127.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c2063b47a22ecf9746eadbe928383a8a70dea8a7b304b4d672efa8e5d9315e4"
+}

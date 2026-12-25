@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/id_binding_value_at_first",
+  "records": [
+    {
+      "key": "none",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "noneValue",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "bottom",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "bottomValue",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "center",
+      "kind": "geometry",
+      "value": [0.0, 843.0]
+    },
+    {
+      "key": "centerValue",
+      "kind": "value",
+      "value": 25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c29a2467e9282cc6675da9ca107f90c7a67fddfd96f3ecf8aed9bc1d6d6272"
+}

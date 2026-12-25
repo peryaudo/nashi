@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/maple_lagoon_thimble_echo",
+  "records": [
+    {
+      "key": "reported",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "outer",
+      "kind": "geometry",
+      "value": [0.0, 1267.0]
+    },
+    {
+      "key": "inner",
+      "kind": "geometry",
+      "value": [0.0, 1267.0]
+    },
+    {
+      "key": "banner",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee17208a939104d805b5ee5755ae5474516c36ef7004500614c41becf29d610"
+}

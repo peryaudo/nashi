@@ -1,0 +1,148 @@
+{
+  "probe": "SwiftUI/ScrollPosition/rows_appended_from_last_row_appearance",
+  "records": [
+    {
+      "key": "boundStart",
+      "kind": "value",
+      "value": ["offset 0.0 -> 0.0; offset 0.0 -> -62.0", "20"]
+    },
+    {
+      "key": "bound0",
+      "kind": "value",
+      "value": ["offset -62.0 -> 775.0", "append after 19", "offset 775.0 -> 754.0", "offset 775.0 -> 1499.0", "append after 29", "offset 1499.0 -> 2313.0", "offset 2314.0 -> 2280.0"]
+    },
+    {
+      "key": "boundCount0",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "boundOffset0",
+      "kind": "geometry",
+      "value": [0.0, 2280.0]
+    },
+    {
+      "key": "bound1",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "boundCount1",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "boundOffset1",
+      "kind": "geometry",
+      "value": [0.0, 2280.0]
+    },
+    {
+      "key": "bound2",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "boundCount2",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "boundOffset2",
+      "kind": "geometry",
+      "value": [0.0, 2280.0]
+    },
+    {
+      "key": "looseStart",
+      "kind": "value",
+      "value": ["offset 0.0 -> 0.0; offset 0.0 -> -62.0", "20"]
+    },
+    {
+      "key": "loose0",
+      "kind": "value",
+      "value": ["offset -62.0 -> 838.0", "append after 19"]
+    },
+    {
+      "key": "looseCount0",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "looseOffset0",
+      "kind": "geometry",
+      "value": [0.0, 838.0]
+    },
+    {
+      "key": "loose1",
+      "kind": "value",
+      "value": ["offset 838.0 -> 1638.0", "append after 29"]
+    },
+    {
+      "key": "looseCount1",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "looseOffset1",
+      "kind": "geometry",
+      "value": [0.0, 1638.0]
+    },
+    {
+      "key": "loose2",
+      "kind": "value",
+      "value": ["offset 1638.0 -> 2438.0", "offset 2438.0 -> 2280.0"]
+    },
+    {
+      "key": "looseCount2",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "looseOffset2",
+      "kind": "geometry",
+      "value": [0.0, 2280.0]
+    },
+    {
+      "key": "idLog19",
+      "kind": "value",
+      "value": ["append after 19"]
+    },
+    {
+      "key": "idCount19",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "idShown19",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "idOffset19",
+      "kind": "geometry",
+      "value": [0.0, 760.0]
+    },
+    {
+      "key": "idLog29",
+      "kind": "value",
+      "value": ["append after 29"]
+    },
+    {
+      "key": "idCount29",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "idShown29",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "idOffset29",
+      "kind": "geometry",
+      "value": [0.0, 1560.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab5d7e79b2f3ade09a44770d797ecb491a2f89bccbbe7bb3c9fade3b3f2087b4"
+}

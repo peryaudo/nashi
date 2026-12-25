@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ScrollPosition/compile_geometry_and_phases",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b9b22c8fb4248d48e2d249cb449923a0b4129822ac05a2f9004dc015ba00287"
+}

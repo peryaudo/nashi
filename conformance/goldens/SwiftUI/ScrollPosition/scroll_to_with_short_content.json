@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_with_short_content",
+  "records": [
+    {
+      "key": "verticalExtent",
+      "kind": "geometry",
+      "value": [402.0, 140.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "verticalEnd",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "verticalPoint",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "verticalID",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "horizontalExtent",
+      "kind": "geometry",
+      "value": [140.0, 200.0, 402.0, 200.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "horizontalEnd",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "horizontalPoint",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "horizontalID",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ea744ad366f1aeceaeddfe9def0b9be320a8eff5dc6fde82ffe31f1e28ca5aa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ScrollPosition/geometry_two_modifiers_on_one_view",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": ["0.0", "-62.0", "68.0"]
+    },
+    {
+      "key": "outer",
+      "kind": "value",
+      "value": ["3168.0", "3212.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aed0232764068b615c158e8421a1f36e83b03e94b7ceb8c9a92c6830fee5a57"
+}

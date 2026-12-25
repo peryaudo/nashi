@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_unreachable_ids",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "geometry",
+      "value": [0.0, 138.0]
+    },
+    {
+      "key": "missingValue",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=999 user=false"
+    },
+    {
+      "key": "otherType",
+      "kind": "geometry",
+      "value": [0.0, 138.0]
+    },
+    {
+      "key": "duplicate",
+      "kind": "geometry",
+      "value": [0.0, 138.0]
+    },
+    {
+      "key": "loose",
+      "kind": "geometry",
+      "value": [0.0, 378.0]
+    },
+    {
+      "key": "looseValue",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=500 user=false"
+    },
+    {
+      "key": "second",
+      "kind": "geometry",
+      "value": [0.0, 1086.0]
+    },
+    {
+      "key": "secondValue",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=33 user=false"
+    },
+    {
+      "key": "targeted",
+      "kind": "geometry",
+      "value": [0.0, 610.0]
+    },
+    {
+      "key": "targetedValue",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=12 user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a02342825c2c40384c1d997f25486f1d538e3e4f35f44851dc19b52a229faef"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/ScrollPosition/osprey_delta_woven_signal",
+  "records": [
+    {
+      "key": "log13",
+      "kind": "value",
+      "value": ["grow at 13"]
+    },
+    {
+      "key": "count13",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "shown13",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "offset13",
+      "kind": "geometry",
+      "value": [0.0, 752.0]
+    },
+    {
+      "key": "log20",
+      "kind": "value",
+      "value": ["grow at 20"]
+    },
+    {
+      "key": "count20",
+      "kind": "value",
+      "value": 28
+    },
+    {
+      "key": "shown20",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "offset20",
+      "kind": "geometry",
+      "value": [0.0, 1550.0]
+    },
+    {
+      "key": "log27",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count27",
+      "kind": "value",
+      "value": 28
+    },
+    {
+      "key": "shown27",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "offset27",
+      "kind": "geometry",
+      "value": [0.0, 2348.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "908f13c67773d6fa8ac76de037bd79925daa36819394b5b97bcba835c0f73cc8"
+}

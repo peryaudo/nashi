@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/phase_without_animation_and_plain_action",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": ["phase idle>idle offset=(0.0,0.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "positionEdge",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "positionID",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "setOffset",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": ["idle>idle"]
+    },
+    {
+      "key": "animated",
+      "kind": "value",
+      "value": ["idle>animating", "animating>idle"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcb34493d1fc4795ae14d1fdde42fb4b1077a9afc80c757d83c07449455960da"
+}

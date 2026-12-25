@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/ScrollPosition/reported_id_at_edges_and_in_lazy_stack",
+  "records": [
+    {
+      "key": "at1",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at21",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at23",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at45",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at263",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at285",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at287",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at309",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at100",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at530",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at1340",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at60",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "sideways21",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "sideways23",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "sideways290",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7239d3ac1db258234fea97bef60d65b2a669f381bf6c1544eda2974bd5d2c666"
+}

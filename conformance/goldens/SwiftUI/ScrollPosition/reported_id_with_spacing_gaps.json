@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/ScrollPosition/reported_id_with_spacing_gaps",
+  "records": [
+    {
+      "key": "at45",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at70",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at83",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at295",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at298",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at333",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at370",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53c6b3978137df2a0527fbe9d4b96b79bd70ec733e5288863757ad22facb5fcd"
+}

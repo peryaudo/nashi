@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/phase_without_animation_by_reader_and_binding",
+  "records": [
+    {
+      "key": "eagerReader",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "eagerBinding",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazyReader",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazyBinding",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55be4c23194b2eff74495da34312f74cff16fec237fb5f7fe3c57f763c75f6d8"
+}

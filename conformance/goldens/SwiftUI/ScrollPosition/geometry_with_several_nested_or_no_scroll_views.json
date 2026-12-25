@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ScrollPosition/geometry_with_several_nested_or_no_scroll_views",
+  "records": [
+    {
+      "key": "two",
+      "kind": "value",
+      "value": ["900.0"]
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": ["[402.0, 1588.0]"]
+    },
+    {
+      "key": "bare",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54cf3479e05c0f762088229479af92fccffbdb9896dc012d6ea0d761a4e4faf5"
+}

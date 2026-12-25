@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/ScrollPosition/fennel_quarry_orchard_swell",
+  "records": [
+    {
+      "key": "endBefore",
+      "kind": "geometry",
+      "value": [0.0, 530.0]
+    },
+    {
+      "key": "endLonger",
+      "kind": "geometry",
+      "value": [0.0, 948.0]
+    },
+    {
+      "key": "endEarlier",
+      "kind": "geometry",
+      "value": [0.0, 1046.0]
+    },
+    {
+      "key": "endFewer",
+      "kind": "geometry",
+      "value": [0.0, 768.0]
+    },
+    {
+      "key": "spotBefore",
+      "kind": "geometry",
+      "value": [0.0, 530.0]
+    },
+    {
+      "key": "spotLonger",
+      "kind": "geometry",
+      "value": [0.0, 640.0]
+    },
+    {
+      "key": "spotEarlier",
+      "kind": "geometry",
+      "value": [0.0, 754.0]
+    },
+    {
+      "key": "spotFewer",
+      "kind": "geometry",
+      "value": [0.0, 640.0]
+    },
+    {
+      "key": "rowBefore",
+      "kind": "geometry",
+      "value": [0.0, 148.0]
+    },
+    {
+      "key": "rowLonger",
+      "kind": "geometry",
+      "value": [0.0, 148.0]
+    },
+    {
+      "key": "rowEarlier",
+      "kind": "geometry",
+      "value": [0.0, 246.0]
+    },
+    {
+      "key": "rowFewer",
+      "kind": "geometry",
+      "value": [0.0, -16.0]
+    },
+    {
+      "key": "freeBefore",
+      "kind": "geometry",
+      "value": [0.0, 148.0]
+    },
+    {
+      "key": "freeLonger",
+      "kind": "geometry",
+      "value": [0.0, 148.0]
+    },
+    {
+      "key": "freeEarlier",
+      "kind": "geometry",
+      "value": [0.0, 246.0]
+    },
+    {
+      "key": "freeFewer",
+      "kind": "geometry",
+      "value": [0.0, 262.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19b882371cac29cc0748cda7a2d3bcbda89193a5201c0a1e6298709d9ca8ecab"
+}

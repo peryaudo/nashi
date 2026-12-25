@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/ScrollPosition/position_values_without_view",
+  "records": [
+    {
+      "key": "never",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "typed",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": "edge=top point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "trailing",
+      "kind": "value",
+      "value": "edge=trailing point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "point",
+      "kind": "value",
+      "value": "edge=nil point=(12.0,340.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "zeroPoint",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,0.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": "edge=nil point=nil x=25.0 y=nil viewID=nil user=false"
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=-40.0 viewID=nil user=false"
+    },
+    {
+      "key": "xy",
+      "kind": "value",
+      "value": "edge=nil point=(15.0,90.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=7 user=false"
+    },
+    {
+      "key": "idBottom",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=9 user=false"
+    },
+    {
+      "key": "writtenBottom",
+      "kind": "value",
+      "value": "edge=bottom point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "writtenPoint",
+      "kind": "value",
+      "value": "edge=nil point=(4.0,80.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "writtenId",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=11 user=false"
+    },
+    {
+      "key": "writtenX",
+      "kind": "value",
+      "value": "edge=nil point=nil x=33.0 y=nil viewID=nil user=false"
+    },
+    {
+      "key": "writtenXy",
+      "kind": "value",
+      "value": "edge=nil point=(21.0,66.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "writtenXyNotByUser",
+      "kind": "value",
+      "value": "edge=nil point=(21.0,66.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "writtenXyByUser",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=true"
+    },
+    {
+      "key": "writtenLeadingAfterUser",
+      "kind": "value",
+      "value": "edge=leading point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "writtenLeadingByUser",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=true"
+    },
+    {
+      "key": "writtenIdByUser",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=true"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ec3e1067fd066fb3b8de74ec24c6aab587dcc99c2bcb054014ee82759ffd718"
+}

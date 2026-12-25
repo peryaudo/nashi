@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/ScrollPosition/geometry_run_counts_and_changes",
+  "records": [
+    {
+      "key": "layoutReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "layoutActions",
+      "kind": "value",
+      "value": ["false->false"]
+    },
+    {
+      "key": "belowReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "belowActions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "aboveReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "aboveActions",
+      "kind": "value",
+      "value": ["false->true"]
+    },
+    {
+      "key": "contentReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "contentActions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "heightReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "heightActions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": ["[3168.0, 600.0] -> [3168.0, 600.0]"]
+    },
+    {
+      "key": "rows",
+      "kind": "value",
+      "value": ["[3168.0, 600.0] -> [3272.0, 600.0]"]
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": ["[3272.0, 600.0] -> [3272.0, 380.0]"]
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb55bc16e6591181ef8f5d6a573193bc3e64d521321899fe8195dded9047b958"
+}

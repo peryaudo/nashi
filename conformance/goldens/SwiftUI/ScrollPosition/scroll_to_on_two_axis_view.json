@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_on_two_axis_view",
+  "records": [
+    {
+      "key": "extent",
+      "kind": "geometry",
+      "value": [900.0, 3168.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "start",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "point",
+      "kind": "geometry",
+      "value": [120.0, 278.0]
+    },
+    {
+      "key": "x",
+      "kind": "geometry",
+      "value": [55.0, 0.0]
+    },
+    {
+      "key": "edge0",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "edge1",
+      "kind": "geometry",
+      "value": [498.0, -62.0]
+    },
+    {
+      "key": "edge2",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "edge3",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6c4737cb4f2491a8dbcb7a95124946a08ef4f699c8a6ff3a9e9a480e90fccc3"
+}

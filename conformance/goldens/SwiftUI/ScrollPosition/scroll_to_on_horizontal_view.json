@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_on_horizontal_view",
+  "records": [
+    {
+      "key": "extent",
+      "kind": "geometry",
+      "value": [3168.0, 200.0, 402.0, 200.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "trailing",
+      "kind": "geometry",
+      "value": [2766.0, 0.0]
+    },
+    {
+      "key": "leading",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "point",
+      "kind": "geometry",
+      "value": [230.0, 0.0]
+    },
+    {
+      "key": "farX",
+      "kind": "geometry",
+      "value": [2766.0, 0.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "xy",
+      "kind": "geometry",
+      "value": [77.0, 0.0]
+    },
+    {
+      "key": "idNone",
+      "kind": "geometry",
+      "value": [1226.0, 0.0]
+    },
+    {
+      "key": "idLeading",
+      "kind": "geometry",
+      "value": [623.333, 0.0]
+    },
+    {
+      "key": "idTrailing",
+      "kind": "geometry",
+      "value": [1814.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8cd706ab82cf23446b624cfc61eacc6cf3ec66927f5cf4f545404426c2364b3"
+}

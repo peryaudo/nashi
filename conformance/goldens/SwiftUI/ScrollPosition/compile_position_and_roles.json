@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ScrollPosition/compile_position_and_roles",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2672cd0628f46cc99f6f4a2bc20bceeea6d4af4ede7db29dda769c4ef6a8f2ed"
+}

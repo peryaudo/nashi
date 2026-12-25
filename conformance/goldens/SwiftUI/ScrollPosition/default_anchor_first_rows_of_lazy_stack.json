@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/default_anchor_first_rows_of_lazy_stack",
+  "records": [
+    {
+      "key": "center",
+      "kind": "geometry",
+      "value": [0.0, 4749.0]
+    },
+    {
+      "key": "centerExtent",
+      "kind": "geometry",
+      "value": [402.0, 10400.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "centerAlive",
+      "kind": "value",
+      "value": [91, 108]
+    },
+    {
+      "key": "bottom",
+      "kind": "geometry",
+      "value": [0.0, 9592.0]
+    },
+    {
+      "key": "bottomExtent",
+      "kind": "geometry",
+      "value": [402.0, 10432.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomAlive",
+      "kind": "value",
+      "value": [184, 199]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3521e03f310ae3bb31dd12087e0b0e71002a1054f5fab636c5d689c310896fcc"
+}

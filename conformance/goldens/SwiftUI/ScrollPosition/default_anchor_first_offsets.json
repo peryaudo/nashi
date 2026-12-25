@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/default_anchor_first_offsets",
+  "records": [
+    {
+      "key": "top",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "center",
+      "kind": "geometry",
+      "value": [0.0, 1133.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "trailing",
+      "kind": "geometry",
+      "value": [0.0, 1133.0]
+    },
+    {
+      "key": "fraction",
+      "kind": "geometry",
+      "value": [0.0, 655.0]
+    },
+    {
+      "key": "nil",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f833e447c5e265feb4130e27b7e78c73f60a5cca95ead2eed55d44af1dfd0c72"
+}

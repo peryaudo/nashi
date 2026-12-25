@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ScrollPosition/compile_target_behaviors",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee98c7c2fabe9a3591448830d2828a0311afbd5587a743d07be73a44d830075"
+}

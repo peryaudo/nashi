@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/ScrollPosition/rows_inserted_before_visible",
+  "records": [
+    {
+      "key": "bottomBefore",
+      "kind": "geometry",
+      "value": [0.0, 744.0]
+    },
+    {
+      "key": "bottomAfter",
+      "kind": "geometry",
+      "value": [0.0, 744.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": "edge=bottom point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "idBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "idAfter",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=15 user=false"
+    },
+    {
+      "key": "noneBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "noneAfter",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "bottomLazyBefore",
+      "kind": "geometry",
+      "value": [0.0, 744.0]
+    },
+    {
+      "key": "bottomLazyAfter",
+      "kind": "geometry",
+      "value": [0.0, 946.0]
+    },
+    {
+      "key": "bottomLazy",
+      "kind": "value",
+      "value": "edge=bottom point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "idLazyBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "idLazyAfter",
+      "kind": "geometry",
+      "value": [0.0, 406.0]
+    },
+    {
+      "key": "idLazy",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=15 user=false"
+    },
+    {
+      "key": "noneLazyBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "noneLazyAfter",
+      "kind": "geometry",
+      "value": [0.0, 406.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c19866f2ca0d5b1282eb6c04e9b84455404b13946579326ce6bace8280f4d44"
+}

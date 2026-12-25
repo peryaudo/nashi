@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/ScrollPosition/default_anchor_growth_of_lazy_stack",
+  "records": [
+    {
+      "key": "bottom",
+      "kind": "geometry",
+      "value": [
+        [0.0, 752.0],
+        [0.0, 752.0],
+        [0.0, 892.0],
+        [0.0, 890.0],
+        [0.0, 890.0],
+        [0.0, 851.0],
+        [0.0, 851.0]
+      ]
+    },
+    {
+      "key": "center",
+      "kind": "geometry",
+      "value": [
+        [0.0, 329.0],
+        [0.0, 720.0],
+        [0.0, 720.0],
+        [0.0, 880.0],
+        [0.0, 880.0],
+        [0.0, 839.0],
+        [0.0, 839.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88ba96b1b6cc288703a007aec0c01e52752e3b96e242a8181281663512b5f30b"
+}

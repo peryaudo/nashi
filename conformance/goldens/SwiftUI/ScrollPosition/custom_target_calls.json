@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ScrollPosition/custom_target_calls",
+  "records": [
+    {
+      "key": "verticalLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "verticalHeight",
+      "kind": "value",
+      "value": ["target rect=[0.0, 0.0, 402.0, 420.0] anchor=nil original rect=[0.0, 0.0, 402.0, 420.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 420.0] axes=2 scale=3.0"]
+    },
+    {
+      "key": "verticalContent",
+      "kind": "value",
+      "value": ["target rect=[0.0, 0.0, 402.0, 420.0] anchor=nil original rect=[0.0, 0.0, 402.0, 420.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3272.0] container=[402.0, 420.0] axes=2 scale=3.0"]
+    },
+    {
+      "key": "horizontalLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "horizontalHeight",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "horizontalContent",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": ["target rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) original rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 scale=3.0", "target rect=[0.0, 0.0, 402.0, 778.0] anchor=nil original rect=[0.0, 0.0, 402.0, 778.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 scale=3.0", "target rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) original rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 scale=3.0"]
+    },
+    {
+      "key": "positionOffset",
+      "kind": "geometry",
+      "value": [0.0, 271.0]
+    },
+    {
+      "key": "setOffset",
+      "kind": "value",
+      "value": ["target rect=[0.0, 0.0, 402.0, 778.0] anchor=nil original rect=[0.0, 0.0, 402.0, 778.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 scale=3.0"]
+    },
+    {
+      "key": "setOffsetOffset",
+      "kind": "geometry",
+      "value": [0.0, 455.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26bf91e01c8e1e3e03d897aa78c565faf778619d0b35c7641a19c27e081458ca"
+}

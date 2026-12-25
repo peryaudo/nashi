@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/hazel_summit_beacon_fold",
+  "records": [
+    {
+      "key": "end",
+      "kind": "geometry",
+      "value": [
+        [0.0, 432.0],
+        [0.0, 530.0],
+        [0.0, 527.0],
+        [0.0, 569.0]
+      ]
+    },
+    {
+      "key": "sized",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0],
+        [0.0, 530.0],
+        [0.0, 527.0],
+        [0.0, 569.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dff2259e89a16c953e387944d19bac3182fd0fb99872b36cd68e1973a035b2be"
+}

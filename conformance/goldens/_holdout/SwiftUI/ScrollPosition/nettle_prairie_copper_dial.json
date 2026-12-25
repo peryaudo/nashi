@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ScrollPosition/nettle_prairie_copper_dial",
+  "records": [
+    {
+      "key": "reported",
+      "kind": "value",
+      "value": ["edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false"]
+    },
+    {
+      "key": "row",
+      "kind": "geometry",
+      "value": [756.0, 0.0]
+    },
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "end",
+      "kind": "geometry",
+      "value": [2142.0, 0.0]
+    },
+    {
+      "key": "endValue",
+      "kind": "value",
+      "value": "edge=trailing point=nil x=nil y=nil viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7bfcab152628cc7c048e81b6bca5f7b82da9ff5234eb7ac63043b46a0fa0830"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/amber_thistle_marker_count",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "point",
+      "kind": "value",
+      "value": "edge=nil point=(-7.0,135.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=true"
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": "edge=top point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=other user=false"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be5fd563984d95ac67468a62958c48a9f756675588458d269e40b82bc8d7d34b"
+}

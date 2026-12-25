@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_id_without_anchor",
+  "records": [
+    {
+      "key": "eager",
+      "kind": "geometry",
+      "value": [
+        [0.0, 788.0],
+        [0.0, 342.0],
+        [0.0, 438.0],
+        [0.0, 438.0]
+      ]
+    },
+    {
+      "key": "lazy",
+      "kind": "geometry",
+      "value": [
+        [0.0, 788.0],
+        [0.0, 342.0],
+        [0.0, 438.0],
+        [0.0, 438.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a35229e7144047f288522d65f387d4f57011532ecc64f65e3dd954bce4b25a2"
+}

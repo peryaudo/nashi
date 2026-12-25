@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ScrollPosition/id_binding_header_footer_and_other_type",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "stringType",
+      "kind": "value",
+      "value": ["nil", "nil", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6024d20cbf3538a359dbf9b6714a98a2387438b070203ea00cc6a207d4adc26"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_edges_vertical",
+  "records": [
+    {
+      "key": "eager0",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "eager1",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "eager2",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "eager3",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazy0",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "lazy1",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazy2",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazy3",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b149848187a3afd097ec5d31dfd14ec0370bf54f45d450b9592648729e9ef080"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ScrollPosition/indigo_brook_kettle_census",
+  "records": [
+    {
+      "key": "layoutReads",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": ["2->2", "appear"]
+    },
+    {
+      "key": "nudgeReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nudge",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "jumpReads",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "jump",
+      "kind": "value",
+      "value": ["2->4", "4->3"]
+    },
+    {
+      "key": "shrinkReads",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "shrink",
+      "kind": "value",
+      "value": ["3->2"]
+    },
+    {
+      "key": "moreReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "more",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "790875cdc5afd33bf79bd3d5ce8b511a2707cd34b76d28152a4aa5b9778c70b2"
+}

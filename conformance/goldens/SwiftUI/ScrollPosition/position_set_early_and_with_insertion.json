@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/position_set_early_and_with_insertion",
+  "records": [
+    {
+      "key": "idOffset",
+      "kind": "geometry",
+      "value": [0.0, 524.0]
+    },
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=25 user=false"
+    },
+    {
+      "key": "bottomOffset",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": "edge=bottom point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "eagerAppended",
+      "kind": "geometry",
+      "value": [0.0, 2372.0]
+    },
+    {
+      "key": "eagerInserted",
+      "kind": "geometry",
+      "value": [0.0, 1522.0]
+    },
+    {
+      "key": "lazyAppended",
+      "kind": "geometry",
+      "value": [0.0, 2390.0]
+    },
+    {
+      "key": "lazyInserted",
+      "kind": "geometry",
+      "value": [0.0, 1514.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d062be18a56a14c5bfff7d18af10ee6b6d8e22661d9ae8bb4da6160a84b0532a"
+}

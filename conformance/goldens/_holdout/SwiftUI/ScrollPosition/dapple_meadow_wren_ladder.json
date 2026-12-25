@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/dapple_meadow_wren_ladder",
+  "records": [
+    {
+      "key": "at27",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at33",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at73",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at164",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at420",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "at888",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57265fff9d6a8015ad0513056dc735b9d5fce07432f753bea8c8d38b3537d321"
+}

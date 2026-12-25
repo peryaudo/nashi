@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/ScrollPosition/geometry_built_from_values",
+  "records": [
+    {
+      "key": "bounds0",
+      "kind": "geometry",
+      "value": [0.0, 120.0, 300.0, 500.0]
+    },
+    {
+      "key": "visible0",
+      "kind": "geometry",
+      "value": [0.0, 120.0, 300.0, 500.0]
+    },
+    {
+      "key": "movedBounds0",
+      "kind": "geometry",
+      "value": [0.0, 127.0, 300.0, 470.0]
+    },
+    {
+      "key": "movedVisible0",
+      "kind": "geometry",
+      "value": [0.0, 127.0, 300.0, 470.0]
+    },
+    {
+      "key": "equal0",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "described0",
+      "kind": "value",
+      "value": ["<ScrollGeometry: contentOffset (0.0, 120.0), contentSize (300.0, 900.0), contentInsets <top: 40.0, leading: 0.0, bottom: 20.0, trailing: 0.0>, containerSize (300.0, 500.0), visibleRect (0.0, 120.0, 300.0, 500.0)>", "<ScrollGeometry: contentOffset (0.0, 120.0), contentSize (300.0, 900.0), contentInsets <top: 40.0, leading: 0.0, bottom: 20.0, trailing: 0.0>, containerSize (300.0, 500.0), visibleRect (0.0, 120.0, 300.0, 500.0)>"]
+    },
+    {
+      "key": "bounds1",
+      "kind": "geometry",
+      "value": [-15.0, -60.0, 200.0, 400.0]
+    },
+    {
+      "key": "visible1",
+      "kind": "geometry",
+      "value": [-15.0, -60.0, 200.0, 400.0]
+    },
+    {
+      "key": "movedBounds1",
+      "kind": "geometry",
+      "value": [-15.0, -53.0, 200.0, 370.0]
+    },
+    {
+      "key": "movedVisible1",
+      "kind": "geometry",
+      "value": [-15.0, -53.0, 200.0, 370.0]
+    },
+    {
+      "key": "equal1",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "described1",
+      "kind": "value",
+      "value": ["<ScrollGeometry: contentOffset (-15.0, -60.0), contentSize (100.0, 80.0), contentInsets <top: 10.0, leading: 5.0, bottom: 15.0, trailing: 25.0>, containerSize (200.0, 400.0), visibleRect (-15.0, -60.0, 200.0, 400.0)>", "<ScrollGeometry: contentOffset (-15.0, -60.0), contentSize (100.0, 80.0), contentInsets <top: 10.0, leading: 5.0, bottom: 15.0, trailing: 25.0>, containerSize (200.0, 400.0), visibleRect (-15.0, -60.0, 200.0, 400.0)>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f387146a9eb4acf6a162a731fb74fdf61431431d645c4877d161b08709975ff"
+}

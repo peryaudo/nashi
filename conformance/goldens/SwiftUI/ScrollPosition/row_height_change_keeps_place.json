@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/row_height_change_keeps_place",
+  "records": [
+    {
+      "key": "boundBefore",
+      "kind": "geometry",
+      "value": [0.0, -4.0]
+    },
+    {
+      "key": "boundTaller",
+      "kind": "geometry",
+      "value": [0.0, -4.0]
+    },
+    {
+      "key": "boundShorter",
+      "kind": "geometry",
+      "value": [0.0, -4.0]
+    },
+    {
+      "key": "looseBefore",
+      "kind": "geometry",
+      "value": [0.0, 738.0]
+    },
+    {
+      "key": "looseTaller",
+      "kind": "geometry",
+      "value": [0.0, 738.0]
+    },
+    {
+      "key": "looseShorter",
+      "kind": "geometry",
+      "value": [0.0, 738.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "905258bbc4a154aa0302f6e760da456990237f46c843d680a60d5500c1945c28"
+}

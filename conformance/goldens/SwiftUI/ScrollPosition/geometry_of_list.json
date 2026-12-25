@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ScrollPosition/geometry_of_list",
+  "records": [
+    {
+      "key": "rows4",
+      "kind": "value",
+      "value": ["[0.0, 0.0] -> [0.0, 0.0]", "[0.0, 0.0] -> [0.0, 874.0]", "[0.0, 874.0] -> [120.0, 874.0]"]
+    },
+    {
+      "key": "rows60",
+      "kind": "value",
+      "value": ["[0.0, 0.0] -> [0.0, 0.0]", "[0.0, 0.0] -> [0.0, 874.0]", "[0.0, 874.0] -> [120.0, 874.0]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cb36158b265891030cdcd2126f54a37bff665c43a5e65e55640257be26a5b52"
+}

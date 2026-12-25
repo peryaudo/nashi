@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/ScrollPosition/default_anchor_places_short_content_and_single_roles",
+  "records": [
+    {
+      "key": "noneOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "noneFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 44.0]
+    },
+    {
+      "key": "topOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "topFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 44.0]
+    },
+    {
+      "key": "centerOffset",
+      "kind": "geometry",
+      "value": [0.0, -381.0]
+    },
+    {
+      "key": "centerFrame",
+      "kind": "geometry",
+      "value": [0.0, 381.0, 402.0, 44.0]
+    },
+    {
+      "key": "bottomOffset",
+      "kind": "geometry",
+      "value": [0.0, -700.0]
+    },
+    {
+      "key": "bottomFrame",
+      "kind": "geometry",
+      "value": [0.0, 700.0, 402.0, 44.0]
+    },
+    {
+      "key": "fractionOffset",
+      "kind": "geometry",
+      "value": [0.0, -508.667]
+    },
+    {
+      "key": "fractionFrame",
+      "kind": "geometry",
+      "value": [0.0, 508.667, 402.0, 44.0]
+    },
+    {
+      "key": "alignBottomShortOffset",
+      "kind": "geometry",
+      "value": [0.0, -700.0]
+    },
+    {
+      "key": "alignBottomShortFrame",
+      "kind": "geometry",
+      "value": [0.0, 700.0, 402.0, 44.0]
+    },
+    {
+      "key": "alignCenterShortOffset",
+      "kind": "geometry",
+      "value": [0.0, -381.0]
+    },
+    {
+      "key": "alignCenterShortFrame",
+      "kind": "geometry",
+      "value": [0.0, 381.0, 402.0, 44.0]
+    },
+    {
+      "key": "alignBottomLongOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "firstBottomShortOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "firstBottomShortFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 44.0]
+    },
+    {
+      "key": "firstBottomLongOffset",
+      "kind": "geometry",
+      "value": [0.0, 1272.0]
+    },
+    {
+      "key": "sizeBottomLongOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee532ef4978f3cc8428168b91dd6a36737a3db0cc72d10755293651c8f24571"
+}

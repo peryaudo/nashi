@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/id_binding_reported_with_anchor",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a26276a1712daebdf8480ce96bcd290b0eba6dcf9f476c64af676dfc45e1c56c"
+}

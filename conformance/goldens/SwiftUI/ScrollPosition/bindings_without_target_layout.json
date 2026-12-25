@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/ScrollPosition/bindings_without_target_layout",
+  "records": [
+    {
+      "key": "eagerStart",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "eagerSlid",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "eagerToID",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=20 user=false"
+    },
+    {
+      "key": "eagerOffset",
+      "kind": "geometry",
+      "value": [0.0, 338.0]
+    },
+    {
+      "key": "lazyStart",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "lazySlid",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "lazyToID",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=20 user=false"
+    },
+    {
+      "key": "lazyOffset",
+      "kind": "geometry",
+      "value": [0.0, 338.0]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [-1, -1]
+    },
+    {
+      "key": "plainWritten",
+      "kind": "geometry",
+      "value": [0.0, 788.0]
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": [-1, -1]
+    },
+    {
+      "key": "disabledWritten",
+      "kind": "geometry",
+      "value": [0.0, 788.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7026ba8afdd574ee71152bf0ee2298c6d4cf3347eb8690b34fcdc53c74aa26d"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/view_aligned_with_program_scroll",
+  "records": [
+    {
+      "key": "eagerStart",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "eagerPosition",
+      "kind": "geometry",
+      "value": [0.0, 246.0]
+    },
+    {
+      "key": "eagerSetOffset",
+      "kind": "geometry",
+      "value": [0.0, 849.0]
+    },
+    {
+      "key": "eagerID",
+      "kind": "geometry",
+      "value": [0.0, 306.0]
+    },
+    {
+      "key": "lazyStart",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazyPosition",
+      "kind": "geometry",
+      "value": [0.0, 246.0]
+    },
+    {
+      "key": "lazySetOffset",
+      "kind": "geometry",
+      "value": [0.0, 849.0]
+    },
+    {
+      "key": "lazyID",
+      "kind": "geometry",
+      "value": [0.0, 246.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "560863b15d660e7826c52b94d62e227cef61fb282b9939d7a06ac2d680043652"
+}

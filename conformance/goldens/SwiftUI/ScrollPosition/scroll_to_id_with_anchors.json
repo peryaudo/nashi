@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_id_with_anchors",
+  "records": [
+    {
+      "key": "none",
+      "kind": "geometry",
+      "value": [0.0, 692.0]
+    },
+    {
+      "key": "top",
+      "kind": "geometry",
+      "value": [0.0, 692.0]
+    },
+    {
+      "key": "center",
+      "kind": "geometry",
+      "value": [0.0, 692.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "geometry",
+      "value": [0.0, 692.0]
+    },
+    {
+      "key": "quarter",
+      "kind": "geometry",
+      "value": [0.0, 692.0]
+    },
+    {
+      "key": "low",
+      "kind": "geometry",
+      "value": [0.0, 692.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "644078f0fe6550f831b10928d804a1a774370167ab66ebcd108753e615635a76"
+}

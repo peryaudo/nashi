@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/default_anchor_on_horizontal_and_two_axes",
+  "records": [
+    {
+      "key": "horizontalcenter",
+      "kind": "geometry",
+      "value": [1383.0, 0.0]
+    },
+    {
+      "key": "horizontaltrailing",
+      "kind": "geometry",
+      "value": [2766.0, 0.0]
+    },
+    {
+      "key": "horizontalcorner",
+      "kind": "geometry",
+      "value": [2766.0, 0.0]
+    },
+    {
+      "key": "bothcenter",
+      "kind": "geometry",
+      "value": [249.0, 1133.0]
+    },
+    {
+      "key": "bothtrailing",
+      "kind": "geometry",
+      "value": [498.0, 1133.0]
+    },
+    {
+      "key": "bothcorner",
+      "kind": "geometry",
+      "value": [498.0, 2328.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a30ee2f8c849cca6c96ec47fce5fb14fa154d2e7cd8e4cf3d6d6c9feb813db95"
+}

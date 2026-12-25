@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ScrollPosition/nested_layout_targets",
+  "records": [
+    {
+      "key": "reported",
+      "kind": "value",
+      "value": [-1, -1, -1]
+    },
+    {
+      "key": "outer",
+      "kind": "geometry",
+      "value": [0.0, 658.0]
+    },
+    {
+      "key": "inner",
+      "kind": "geometry",
+      "value": [0.0, 438.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "886390deedade32be193809f9ede56b25ad603217be1bbe45367bf9439bd6a60"
+}

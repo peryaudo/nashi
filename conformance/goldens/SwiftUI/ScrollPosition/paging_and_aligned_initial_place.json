@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/paging_and_aligned_initial_place",
+  "records": [
+    {
+      "key": "pagingpoint",
+      "kind": "geometry",
+      "value": [0.0, 271.0]
+    },
+    {
+      "key": "pagingbottom",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "alignedpoint",
+      "kind": "geometry",
+      "value": [0.0, 246.0]
+    },
+    {
+      "key": "alignedbottom",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "421c6c19098d92979df0c758243c9f57cf8517280041504b499dbc36ca5e7396"
+}

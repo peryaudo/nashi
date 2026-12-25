@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions",
+  "records": [
+    {
+      "key": "scrolling",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    },
+    {
+      "key": "described",
+      "kind": "value",
+      "value": ["idle", "tracking", "interacting", "decelerating", "animating"]
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": ["idle", "tracking", "interacting", "decelerating", "animating"]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "modes",
+      "kind": "value",
+      "value": [
+        [true, false, false, false],
+        [false, true, false, false],
+        [false, false, true, false],
+        [false, false, false, true]
+      ]
+    },
+    {
+      "key": "modeCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "roles",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "roleCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09c3a3ee26f5c8510fc8ff49e9de5de31cfb0cb350f472097f2cfb96a0ab9388"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ScrollPosition/position_positioned_by_user_writes",
+  "records": [
+    {
+      "key": "bottomByUser",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=true"
+    },
+    {
+      "key": "bottomByUserOffset",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "bottomNotByUser",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=true"
+    },
+    {
+      "key": "pointByUser",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=nil user=true"
+    },
+    {
+      "key": "pointByUserOffset",
+      "kind": "geometry",
+      "value": [0.0, 138.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0f1d7128625de3d8f68f90797a57cffedd6c66f4df58b4a46b11dea92e97a17"
+}

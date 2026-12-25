@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/id_binding_implicit_and_several_views",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "singleWritten",
+      "kind": "geometry",
+      "value": [0.0, 438.0]
+    },
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": [-1, -1, -1, -1]
+    },
+    {
+      "key": "pairWritten",
+      "kind": "geometry",
+      "value": [0.0, 1444.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e649c540fe766e0ead53f3e5a11edc275d82bdcc9f7b9b2c81bd2c254e49aa4"
+}

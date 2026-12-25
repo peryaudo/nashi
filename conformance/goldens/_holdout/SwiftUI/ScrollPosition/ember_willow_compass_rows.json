@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/ScrollPosition/ember_willow_compass_rows",
+  "records": [
+    {
+      "key": "topFirst",
+      "kind": "geometry",
+      "value": [0.0, 980.0]
+    },
+    {
+      "key": "topWritten",
+      "kind": "geometry",
+      "value": [0.0, 2073.0]
+    },
+    {
+      "key": "topCleared",
+      "kind": "geometry",
+      "value": [0.0, 2073.0]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": [17, 17, 17]
+    },
+    {
+      "key": "centerFirst",
+      "kind": "geometry",
+      "value": [0.0, 563.0]
+    },
+    {
+      "key": "centerWritten",
+      "kind": "geometry",
+      "value": [0.0, 2072.0]
+    },
+    {
+      "key": "centerCleared",
+      "kind": "geometry",
+      "value": [0.0, 2072.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [17, 17, 17]
+    },
+    {
+      "key": "bottomFirst",
+      "kind": "geometry",
+      "value": [0.0, 146.0]
+    },
+    {
+      "key": "bottomWritten",
+      "kind": "geometry",
+      "value": [0.0, 1706.0]
+    },
+    {
+      "key": "bottomCleared",
+      "kind": "geometry",
+      "value": [0.0, 1706.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": [17, 17, 17]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1af8e9fc9624014435cb63ac5c46b1f992e4992b1199199bea211e8de1d7733b"
+}

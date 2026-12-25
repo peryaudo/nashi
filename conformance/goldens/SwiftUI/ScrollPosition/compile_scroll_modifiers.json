@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ScrollPosition/compile_scroll_modifiers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d85614ec14bbcc26d2944452914416c2e4c3842151bf07774268ac8e88575f"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_points_and_coordinates",
+  "records": [
+    {
+      "key": "extent",
+      "kind": "geometry",
+      "value": [402.0, 3168.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "point0",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "point1",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "point2",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "point3",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "point4",
+      "kind": "geometry",
+      "value": [0.0, 148.0]
+    },
+    {
+      "key": "point5",
+      "kind": "geometry",
+      "value": [0.0, -17.0]
+    },
+    {
+      "key": "xOnly",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "xy",
+      "kind": "geometry",
+      "value": [0.0, 358.0]
+    },
+    {
+      "key": "xyNegative",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "xNegative",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "lazyPoint0",
+      "kind": "geometry",
+      "value": [0.0, 558.0]
+    },
+    {
+      "key": "lazyPoint1",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "lazyPoint2",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c196a1f2f29457a278d9072e3a0927ebfbe8391fb20a05c13eda8c3a9222b398"
+}

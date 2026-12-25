@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ScrollPosition/position_equality_pairs",
+  "records": [
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "edges",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "ids",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "scrolled",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9763effd7881dcd3ce485496a247f2aeb54fc059271e4d726f720dfea16fcff"
+}

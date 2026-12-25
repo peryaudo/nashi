@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ScrollPosition/position_binding_write_count",
+  "records": [
+    {
+      "key": "eagerLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "eagertiny",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "eagersame",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "eagernext",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "eagerfar",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazyLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazytiny",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazysame",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazynext",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazyfar",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd5ff60f39ca8edb8f0a71e3949dbecf846635f890233ec1bb7b3d654643330a"
+}

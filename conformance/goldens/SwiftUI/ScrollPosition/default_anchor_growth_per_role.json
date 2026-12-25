@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/ScrollPosition/default_anchor_growth_per_role",
+  "records": [
+    {
+      "key": "sizeOnly",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0],
+        [0.0, 744.0],
+        [0.0, 884.0],
+        [0.0, 844.0],
+        [0.0, 844.0]
+      ]
+    },
+    {
+      "key": "firstOnly",
+      "kind": "geometry",
+      "value": [
+        [0.0, 744.0],
+        [0.0, 744.0],
+        [0.0, 744.0],
+        [0.0, 844.0],
+        [0.0, 844.0]
+      ]
+    },
+    {
+      "key": "generalSizeTop",
+      "kind": "geometry",
+      "value": [
+        [0.0, 744.0],
+        [0.0, 744.0],
+        [0.0, 744.0],
+        [0.0, 844.0],
+        [0.0, 844.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "398a0d63add4f20e0350f3954fd29e6b95543466606822b978515bf169d8172e"
+}

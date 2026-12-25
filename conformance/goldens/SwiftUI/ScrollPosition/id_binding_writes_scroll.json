@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftUI/ScrollPosition/id_binding_writes_scroll",
+  "records": [
+    {
+      "key": "nonedown",
+      "kind": "geometry",
+      "value": [0.0, 524.0]
+    },
+    {
+      "key": "nonedownValue",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "noneup",
+      "kind": "geometry",
+      "value": [0.0, 524.0]
+    },
+    {
+      "key": "noneupValue",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "nonevisible",
+      "kind": "geometry",
+      "value": [0.0, 524.0]
+    },
+    {
+      "key": "nonevisibleValue",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "nonenil",
+      "kind": "geometry",
+      "value": [0.0, 524.0]
+    },
+    {
+      "key": "nonenilValue",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nonemissing",
+      "kind": "geometry",
+      "value": [0.0, 524.0]
+    },
+    {
+      "key": "nonemissingValue",
+      "kind": "value",
+      "value": 999
+    },
+    {
+      "key": "topdown",
+      "kind": "geometry",
+      "value": [0.0, 1258.0]
+    },
+    {
+      "key": "topdownValue",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "topup",
+      "kind": "geometry",
+      "value": [0.0, 570.0]
+    },
+    {
+      "key": "topupValue",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "topvisible",
+      "kind": "geometry",
+      "value": [0.0, 678.0]
+    },
+    {
+      "key": "topvisibleValue",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "topnil",
+      "kind": "geometry",
+      "value": [0.0, 678.0]
+    },
+    {
+      "key": "topnilValue",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "topmissing",
+      "kind": "geometry",
+      "value": [0.0, 678.0]
+    },
+    {
+      "key": "topmissingValue",
+      "kind": "value",
+      "value": 999
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5862e5ad53b72434688ed18e31d360fa3d655a3b0f584231547a9f9be3c7497"
+}

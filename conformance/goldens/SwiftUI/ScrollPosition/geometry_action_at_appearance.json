@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ScrollPosition/geometry_action_at_appearance",
+  "records": [
+    {
+      "key": "eager",
+      "kind": "value",
+      "value": ["appear", "geometry [0.0, 0.0, 3168.0] -> [0.0, 0.0, 3168.0]", "geometry [0.0, 0.0, 3168.0] -> [0.0, -62.0, 3168.0]"]
+    },
+    {
+      "key": "lazy",
+      "kind": "value",
+      "value": ["appear", "geometry [0.0, 0.0, 3120.0] -> [0.0, 0.0, 3120.0]", "geometry [0.0, 0.0, 3120.0] -> [0.0, -62.0, 3120.0]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a5ae0f13a0ba82b2237f4e93416a27966e6e69061c5abd8649347e5a83fd67"
+}

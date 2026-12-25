@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/ScrollPosition/rows_removed_and_reordered",
+  "records": [
+    {
+      "key": "bottomBefore",
+      "kind": "geometry",
+      "value": [0.0, 744.0]
+    },
+    {
+      "key": "bottomAfter",
+      "kind": "geometry",
+      "value": [0.0, 622.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": "edge=bottom point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "idBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "idAfter",
+      "kind": "geometry",
+      "value": [0.0, 82.0]
+    },
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=15 user=false"
+    },
+    {
+      "key": "noneBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "noneAfter",
+      "kind": "geometry",
+      "value": [0.0, 82.0]
+    },
+    {
+      "key": "reversed-pointBefore",
+      "kind": "geometry",
+      "value": [0.0, 448.0]
+    },
+    {
+      "key": "reversed-pointAfter",
+      "kind": "geometry",
+      "value": [0.0, 448.0]
+    },
+    {
+      "key": "reversed-point",
+      "kind": "value",
+      "value": "edge=nil point=(0.0,510.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "reversed-idBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "reversed-idAfter",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "reversed-id",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=nil viewID=15 user=false"
+    },
+    {
+      "key": "reversed-topBefore",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "reversed-topAfter",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "reversed-top",
+      "kind": "value",
+      "value": "edge=top point=nil x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "reversed-noneBefore",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "reversed-noneAfter",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04e46b867d4975593e33c7eacba0cf872dcee4c840f7c1c199874d80c151ef54"
+}

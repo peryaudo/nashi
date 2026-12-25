@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_id_modifier_anchor_against_call",
+  "records": [
+    {
+      "key": "bottomNoCallAnchor",
+      "kind": "geometry",
+      "value": [0.0, 480.0]
+    },
+    {
+      "key": "bottomCallTop",
+      "kind": "geometry",
+      "value": [0.0, 1316.0]
+    },
+    {
+      "key": "centerNoCallAnchor",
+      "kind": "geometry",
+      "value": [0.0, 843.0]
+    },
+    {
+      "key": "centerCallTop",
+      "kind": "geometry",
+      "value": [0.0, 1683.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae04657f73e4ff2bf56241ac31566bbe62433ae4ef0abad4d641568da865fd76"
+}

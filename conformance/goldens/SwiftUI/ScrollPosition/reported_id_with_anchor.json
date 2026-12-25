@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ScrollPosition/reported_id_with_anchor",
+  "records": [
+    {
+      "key": "top",
+      "kind": "value",
+      "value": ["edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false"]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": ["edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false"]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": ["edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false", "edge=nil point=nil x=nil y=nil viewID=nil user=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50b4724fe2f2d39a535eb238276297cec92dc2aec9eb8712f0263e3f6d334057"
+}

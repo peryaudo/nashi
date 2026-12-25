@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/clover_ridge_pebble_march",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": [0.0, 1152.0]
+    },
+    {
+      "key": "middle",
+      "kind": "geometry",
+      "value": [0.0, 1152.0]
+    },
+    {
+      "key": "end",
+      "kind": "geometry",
+      "value": [0.0, 1152.0]
+    },
+    {
+      "key": "odd",
+      "kind": "geometry",
+      "value": [0.0, 1152.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd64fd23f4eed102a3f1284a5c10055a9df0531778252882d7d905d3d81ffa13"
+}

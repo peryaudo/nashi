@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/ScrollPosition/view_height_change_keeps_place",
+  "records": [
+    {
+      "key": "bottomBefore",
+      "kind": "geometry",
+      "value": [0.0, 2568.0]
+    },
+    {
+      "key": "bottomShrunk",
+      "kind": "geometry",
+      "value": [0.0, 2568.0]
+    },
+    {
+      "key": "bottomGrown",
+      "kind": "geometry",
+      "value": [0.0, 2568.0]
+    },
+    {
+      "key": "idBefore",
+      "kind": "geometry",
+      "value": [0.0, 300.0]
+    },
+    {
+      "key": "idShrunk",
+      "kind": "geometry",
+      "value": [0.0, 300.0]
+    },
+    {
+      "key": "idGrown",
+      "kind": "geometry",
+      "value": [0.0, 300.0]
+    },
+    {
+      "key": "pointBefore",
+      "kind": "geometry",
+      "value": [0.0, 510.0]
+    },
+    {
+      "key": "pointShrunk",
+      "kind": "geometry",
+      "value": [0.0, 510.0]
+    },
+    {
+      "key": "pointGrown",
+      "kind": "geometry",
+      "value": [0.0, 510.0]
+    },
+    {
+      "key": "noneBefore",
+      "kind": "geometry",
+      "value": [0.0, 300.0]
+    },
+    {
+      "key": "noneShrunk",
+      "kind": "geometry",
+      "value": [0.0, 300.0]
+    },
+    {
+      "key": "noneGrown",
+      "kind": "geometry",
+      "value": [0.0, 300.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e249b6ab14b556ba459be9ae38bbbcf53103768a332cdded9d51b293118c15fc"
+}
