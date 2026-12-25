@@ -47230,6 +47230,2389 @@
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Menus/compile_context_menus",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "ScrollPosition",
+      "kind": "struct",
+      "declaration": "struct ScrollPosition",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPosition : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPosition : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ScrollPosition : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.init(id:anchor:)",
+      "kind": "init",
+      "declaration": "init(id: some Hashable & Sendable, anchor: UnitPoint? = nil)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(id:anchor:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.init(idType:)",
+      "kind": "init",
+      "declaration": "init(idType: (some Hashable & Sendable).Type = Never.self)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.init(idType:edge:)",
+      "kind": "init",
+      "declaration": "init(idType: (some Hashable & Sendable).Type = Never.self, edge: Edge)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:edge:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.init(idType:point:)",
+      "kind": "init",
+      "declaration": "init(idType: (some Hashable & Sendable).Type = Never.self, point: CGPoint)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:point:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.init(idType:x:)",
+      "kind": "init",
+      "declaration": "init(idType: (some Hashable & Sendable).Type = Never.self, x: CGFloat)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:x:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.init(idType:x:y:)",
+      "kind": "init",
+      "declaration": "init(idType: (some Hashable & Sendable).Type = Never.self, x: CGFloat, y: CGFloat)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:x:y:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.init(idType:y:)",
+      "kind": "init",
+      "declaration": "init(idType: (some Hashable & Sendable).Type = Never.self, y: CGFloat)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:y:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.edge",
+      "kind": "property",
+      "declaration": "var edge: Edge? { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/edge",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.isPositionedByUser",
+      "kind": "property",
+      "declaration": "var isPositionedByUser: Bool { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/ispositionedbyuser",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.point",
+      "kind": "property",
+      "declaration": "var point: CGPoint? { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/point",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.viewID",
+      "kind": "property",
+      "declaration": "var viewID: (any Hashable & Sendable)? { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/viewid",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.x",
+      "kind": "property",
+      "declaration": "var x: CGFloat? { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/x",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.y",
+      "kind": "property",
+      "declaration": "var y: CGFloat? { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/y",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.scrollTo(edge:)",
+      "kind": "method",
+      "declaration": "mutating func scrollTo(edge: Edge)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(edge:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.scrollTo(id:anchor:)",
+      "kind": "method",
+      "declaration": "mutating func scrollTo(id: some Hashable & Sendable, anchor: UnitPoint? = nil)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(id:anchor:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.scrollTo(point:)",
+      "kind": "method",
+      "declaration": "mutating func scrollTo(point: CGPoint)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(point:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.scrollTo(x:)",
+      "kind": "method",
+      "declaration": "mutating func scrollTo(x: CGFloat)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(x:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.scrollTo(x:y:)",
+      "kind": "method",
+      "declaration": "mutating func scrollTo(x: CGFloat, y: CGFloat)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(x:y:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.viewID(type:)",
+      "kind": "method",
+      "declaration": "func viewID<T>(type: T.Type) -> T? where T : Hashable, T : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/viewid(type:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: ScrollPosition, rhs: ScrollPosition) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Equatable"
+    },
+    {
+      "name": "ScrollAnchorRole",
+      "kind": "struct",
+      "declaration": "struct ScrollAnchorRole",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScrollAnchorRole : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ScrollAnchorRole : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ScrollAnchorRole : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ScrollAnchorRole : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole.alignment",
+      "kind": "property",
+      "declaration": "static var alignment: ScrollAnchorRole { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole/alignment",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole.initialOffset",
+      "kind": "property",
+      "declaration": "static var initialOffset: ScrollAnchorRole { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole/initialoffset",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole.sizeChanges",
+      "kind": "property",
+      "declaration": "static var sizeChanges: ScrollAnchorRole { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole/sizechanges",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollAnchorRole.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: ScrollAnchorRole, rhs: ScrollAnchorRole) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Equatable"
+    },
+    {
+      "name": "ScrollAnchorRole.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Hashable"
+    },
+    {
+      "name": "ScrollGeometry",
+      "kind": "struct",
+      "declaration": "struct ScrollGeometry",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry:Copyable",
+      "kind": "conformance",
+      "declaration": "extension ScrollGeometry : Copyable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ScrollGeometry : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScrollGeometry : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry:Escapable",
+      "kind": "conformance",
+      "declaration": "extension ScrollGeometry : Escapable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ScrollGeometry : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ScrollGeometry : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.init(contentOffset:contentSize:contentInsets:containerSize:)",
+      "kind": "init",
+      "declaration": "init(contentOffset: CGPoint, contentSize: CGSize, contentInsets: EdgeInsets, containerSize: CGSize)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/init(contentoffset:contentsize:contentinsets:containersize:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.contentOffset",
+      "kind": "property",
+      "declaration": "var contentOffset: CGPoint { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/contentoffset",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.contentSize",
+      "kind": "property",
+      "declaration": "var contentSize: CGSize",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/contentsize",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.contentInsets",
+      "kind": "property",
+      "declaration": "var contentInsets: EdgeInsets",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/contentinsets",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.containerSize",
+      "kind": "property",
+      "declaration": "var containerSize: CGSize { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/containersize",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.bounds",
+      "kind": "property",
+      "declaration": "var bounds: CGRect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/bounds",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.visibleRect",
+      "kind": "property",
+      "declaration": "var visibleRect: CGRect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/visiblerect",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollGeometry.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "CustomDebugStringConvertible"
+    },
+    {
+      "name": "ScrollGeometry.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: ScrollGeometry, rhs: ScrollGeometry) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Equatable"
+    },
+    {
+      "name": "ScrollPhase",
+      "kind": "enum",
+      "declaration": "@frozen enum ScrollPhase",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : BitwiseCopyable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:Copyable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : Copyable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:Escapable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : Escapable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ScrollPhase : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase.idle",
+      "kind": "case",
+      "declaration": "case idle",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase/idle",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase.tracking",
+      "kind": "case",
+      "declaration": "case tracking",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase/tracking",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase.interacting",
+      "kind": "case",
+      "declaration": "case interacting",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase/interacting",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase.decelerating",
+      "kind": "case",
+      "declaration": "case decelerating",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase/decelerating",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase.animating",
+      "kind": "case",
+      "declaration": "case animating",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase/animating",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase.isScrolling",
+      "kind": "property",
+      "declaration": "var isScrolling: Bool { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphase/isscrolling",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhase.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "CustomDebugStringConvertible"
+    },
+    {
+      "name": "ScrollPhase.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: ScrollPhase, rhs: ScrollPhase) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Equatable"
+    },
+    {
+      "name": "ScrollPhase.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Hashable"
+    },
+    {
+      "name": "ScrollPhaseChangeContext",
+      "kind": "struct",
+      "declaration": "struct ScrollPhaseChangeContext",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphasechangecontext",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhaseChangeContext.geometry",
+      "kind": "property",
+      "declaration": "var geometry: ScrollGeometry { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphasechangecontext/geometry",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollPhaseChangeContext.velocity",
+      "kind": "property",
+      "declaration": "var velocity: CGVector? { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollphasechangecontext/velocity",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTarget",
+      "kind": "struct",
+      "declaration": "struct ScrollTarget",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltarget",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTarget:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScrollTarget : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltarget",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTarget:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ScrollTarget : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltarget",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTarget.rect",
+      "kind": "property",
+      "declaration": "var rect: CGRect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltarget/rect",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTarget.anchor",
+      "kind": "property",
+      "declaration": "var anchor: UnitPoint?",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltarget/anchor",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTarget.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: ScrollTarget, rhs: ScrollTarget) -> Bool",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Equatable"
+    },
+    {
+      "name": "ScrollTarget.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Hashable"
+    },
+    {
+      "name": "ScrollTargetBehaviorContext",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup struct ScrollTargetBehaviorContext",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehaviorContext.originalTarget",
+      "kind": "property",
+      "declaration": "var originalTarget: ScrollTarget { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/originaltarget",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehaviorContext.velocity",
+      "kind": "property",
+      "declaration": "var velocity: CGVector { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/velocity",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehaviorContext.contentSize",
+      "kind": "property",
+      "declaration": "var contentSize: CGSize { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/contentsize",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehaviorContext.containerSize",
+      "kind": "property",
+      "declaration": "var containerSize: CGSize { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/containersize",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehaviorContext.axes",
+      "kind": "property",
+      "declaration": "var axes: Axis.Set { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/axes",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehaviorContext.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(dynamicMember keyPath: KeyPath<EnvironmentValues, T>) -> T { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/subscript(dynamicmember:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehavior",
+      "kind": "protocol",
+      "declaration": "protocol ScrollTargetBehavior",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehavior.updateTarget(_:context:)",
+      "kind": "method",
+      "declaration": "func updateTarget(_ target: inout ScrollTarget, context: Self.TargetContext)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/updatetarget(_:context:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehavior.TargetContext",
+      "kind": "typealias",
+      "declaration": "typealias TargetContext = ScrollTargetBehaviorContext",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/targetcontext",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollTargetBehavior.paging",
+      "kind": "property",
+      "declaration": "static var paging: PagingScrollTargetBehavior { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/paging",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "where": "Self == PagingScrollTargetBehavior"
+    },
+    {
+      "name": "ScrollTargetBehavior.viewAligned",
+      "kind": "property",
+      "declaration": "static var viewAligned: ViewAlignedScrollTargetBehavior { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "where": "Self == ViewAlignedScrollTargetBehavior"
+    },
+    {
+      "name": "ScrollTargetBehavior.viewAligned(limitBehavior:)",
+      "kind": "method",
+      "declaration": "static func viewAligned(limitBehavior: ViewAlignedScrollTargetBehavior.LimitBehavior) -> Self",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned(limitbehavior:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "where": "Self == ViewAlignedScrollTargetBehavior"
+    },
+    {
+      "name": "ScrollTargetBehavior.viewAligned(anchor:)",
+      "kind": "method",
+      "declaration": "static func viewAligned(anchor: UnitPoint?) -> Self",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned(anchor:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "where": "Self == ViewAlignedScrollTargetBehavior"
+    },
+    {
+      "name": "ScrollTargetBehavior.viewAligned(limitBehavior:anchor:)",
+      "kind": "method",
+      "declaration": "static func viewAligned(limitBehavior: ViewAlignedScrollTargetBehavior.LimitBehavior, anchor: UnitPoint?) -> Self",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned(limitbehavior:anchor:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "where": "Self == ViewAlignedScrollTargetBehavior"
+    },
+    {
+      "name": "PagingScrollTargetBehavior",
+      "kind": "struct",
+      "declaration": "struct PagingScrollTargetBehavior",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "PagingScrollTargetBehavior:Copyable",
+      "kind": "conformance",
+      "declaration": "extension PagingScrollTargetBehavior : Copyable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "PagingScrollTargetBehavior:Escapable",
+      "kind": "conformance",
+      "declaration": "extension PagingScrollTargetBehavior : Escapable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "PagingScrollTargetBehavior:ScrollTargetBehavior",
+      "kind": "conformance",
+      "declaration": "extension PagingScrollTargetBehavior : ScrollTargetBehavior",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "PagingScrollTargetBehavior.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior/init()",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "PagingScrollTargetBehavior.updateTarget(_:context:)",
+      "kind": "method",
+      "declaration": "func updateTarget(_ target: inout ScrollTarget, context: Self.TargetContext)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/updatetarget(_:context:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "ScrollTargetBehavior"
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior",
+      "kind": "struct",
+      "declaration": "struct ViewAlignedScrollTargetBehavior",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior:ScrollTargetBehavior",
+      "kind": "conformance",
+      "declaration": "extension ViewAlignedScrollTargetBehavior : ScrollTargetBehavior",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.init(limitBehavior:)",
+      "kind": "init",
+      "declaration": "init(limitBehavior: ViewAlignedScrollTargetBehavior.LimitBehavior = .automatic)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/init(limitbehavior:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.init(anchor:)",
+      "kind": "init",
+      "declaration": "init(anchor: UnitPoint?)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/init(anchor:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.init(limitBehavior:anchor:)",
+      "kind": "init",
+      "declaration": "init(limitBehavior: ViewAlignedScrollTargetBehavior.LimitBehavior, anchor: UnitPoint?)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/init(limitbehavior:anchor:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.updateTarget(_:context:)",
+      "kind": "method",
+      "declaration": "func updateTarget(_ target: inout ScrollTarget, context: Self.TargetContext)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/updatetarget(_:context:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "ScrollTargetBehavior"
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.LimitBehavior",
+      "kind": "struct",
+      "declaration": "struct LimitBehavior",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: ViewAlignedScrollTargetBehavior.LimitBehavior { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/automatic",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.always",
+      "kind": "property",
+      "declaration": "static var always: ViewAlignedScrollTargetBehavior.LimitBehavior { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/always",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.alwaysByFew",
+      "kind": "property",
+      "declaration": "static var alwaysByFew: ViewAlignedScrollTargetBehavior.LimitBehavior { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/alwaysbyfew",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.alwaysByOne",
+      "kind": "property",
+      "declaration": "static var alwaysByOne: ViewAlignedScrollTargetBehavior.LimitBehavior { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/alwaysbyone",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.never",
+      "kind": "property",
+      "declaration": "static var never: ViewAlignedScrollTargetBehavior.LimitBehavior { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/never",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode",
+      "kind": "struct",
+      "declaration": "struct ScrollDismissesKeyboardMode",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScrollDismissesKeyboardMode : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ScrollDismissesKeyboardMode : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ScrollDismissesKeyboardMode : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ScrollDismissesKeyboardMode : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: ScrollDismissesKeyboardMode { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/automatic",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode.immediately",
+      "kind": "property",
+      "declaration": "static var immediately: ScrollDismissesKeyboardMode { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/immediately",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode.interactively",
+      "kind": "property",
+      "declaration": "static var interactively: ScrollDismissesKeyboardMode { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/interactively",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode.never",
+      "kind": "property",
+      "declaration": "static var never: ScrollDismissesKeyboardMode { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/never",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: ScrollDismissesKeyboardMode, rhs: ScrollDismissesKeyboardMode) -> Bool",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Equatable"
+    },
+    {
+      "name": "ScrollDismissesKeyboardMode.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null,
+      "requirementOf": "Hashable"
+    },
+    {
+      "name": "View.scrollPosition(_:anchor:)",
+      "kind": "method",
+      "declaration": "nonisolated func scrollPosition(_ position: Binding<ScrollPosition>, anchor: UnitPoint? = nil) -> some View",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scrollposition(_:anchor:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.scrollPosition(id:anchor:)",
+      "kind": "method",
+      "declaration": "nonisolated func scrollPosition(id: Binding<(some Hashable)?>, anchor: UnitPoint? = nil) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scrollposition(id:anchor:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.defaultScrollAnchor(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func defaultScrollAnchor(_ anchor: UnitPoint?) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/defaultscrollanchor(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.defaultScrollAnchor(_:for:)",
+      "kind": "method",
+      "declaration": "nonisolated func defaultScrollAnchor(_ anchor: UnitPoint?, for role: ScrollAnchorRole) -> some View",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/defaultscrollanchor(_:for:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.onScrollGeometryChange(for:of:action:)",
+      "kind": "method",
+      "declaration": "nonisolated func onScrollGeometryChange<T>(for type: T.Type, of transform: @escaping (ScrollGeometry) -> T, action: @escaping (T, T) -> Void) -> some View where T : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/onscrollgeometrychange(for:of:action:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.onScrollPhaseChange(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func onScrollPhaseChange(_ action: @escaping (ScrollPhase, ScrollPhase) -> Void) -> some View",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/onscrollphasechange(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.onScrollPhaseChange(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func onScrollPhaseChange(_ action: @escaping (ScrollPhase, ScrollPhase, ScrollPhaseChangeContext) -> Void) -> some View",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/onscrollphasechange(_:)-1k12m",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.scrollTargetBehavior(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func scrollTargetBehavior(_ behavior: some ScrollTargetBehavior) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scrolltargetbehavior(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.scrollTargetLayout(isEnabled:)",
+      "kind": "method",
+      "declaration": "nonisolated func scrollTargetLayout(isEnabled: Bool = true) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scrolltargetlayout(isenabled:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.scrollDismissesKeyboard(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func scrollDismissesKeyboard(_ mode: ScrollDismissesKeyboardMode) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scrolldismisseskeyboard(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
     }
   ]
 }
