@@ -94,19 +94,14 @@ internal import NashiRuntime
     nonisolated func deliverExternalChange(at slot: [Int]) {
         if Thread.isMainThread {
             MainActor.assumeIsolated { externalInputChanged(at: slot) }
-        } else if let batch = ExternalChangeBatch.current {
-            batch.changes.append((WeakNode(self), slot))
         } else {
-            DispatchQueue.main.async { [weak self] in
-                MainActor.assumeIsolated {
-                    self?.externalInputChanged(at: slot)
-                    self?.engine?.host?.window?.layoutIfNeeded()
-                }
-            }
+            ExternalChanges.deliver(apply: { [weak self] in self?.externalInputChanged(at: slot) },
+                                    draw: { [weak self] in self?.engine?.host?.window?.layoutIfNeeded() })
         }
     }
-    func externalInputChanged(at slot: [Int]) {
-        guard let transaction = (externalProperties[slot] as? any TransactionalMountStorage)?.changeTransaction else {
+    private func externalInputChanged(at slot: [Int]) {
+        let storage = externalProperties[slot] as? any TransactionalMountStorage
+        guard let transaction = storage?.changeTransaction as? Transaction else {
             return inputChanged()
         }
         withTransaction(transaction) {

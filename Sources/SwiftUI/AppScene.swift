@@ -64,6 +64,15 @@ private final class DefaultAppDelegate: NSObject, UIApplicationDelegate {}
         }
         let initial = node.inputRevision < 0
         node.inputRevision = engine.nextRevision()
+        if let modifier = scene as? any ViewTransformingScene {
+            node.dirty = false
+            return EvaluationContext.evaluate(on: node) {
+                let inner = modifier.transformedScene as! any Scene
+                return content(of: inner, parent: node).map {
+                    modifier.transform(view: $0) as! any View
+                }
+            }
+        }
         if let primitive = scene as? any LaunchScene {
             node.dirty = false
             return EvaluationContext.evaluate(on: node) {
@@ -108,23 +117,6 @@ extension WindowGroup: LaunchScene {
 extension Group: LaunchScene where Content: Scene {
     @MainActor func firstContent(in evaluation: SceneEvaluation, node: ViewNode) -> (any View)? {
         evaluation.content(of: content, parent: node)
-    }
-}
-
-/// A scene modifier of another module that changes the environment of the scene's windows.
-@_spi(NashiImplementation) public struct RootViewScene<Content: Scene>: Scene, LaunchScene {
-    private let content: Content
-    private let transform: @MainActor (any View) -> any View
-
-    public init(_ content: Content, transform: @escaping @MainActor (any View) -> any View) {
-        self.content = content
-        self.transform = transform
-    }
-
-    public var body: Never { nashiUnimplemented("RootViewScene.body") }
-
-    @MainActor func firstContent(in evaluation: SceneEvaluation, node: ViewNode) -> (any View)? {
-        evaluation.content(of: content, parent: node).map(transform)
     }
 }
 

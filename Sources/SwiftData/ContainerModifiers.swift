@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Spec: docs/spec/SwiftData/ContainersAndQueries.md.
 import Foundation
-@_spi(NashiImplementation) import SwiftUI
+import SwiftUI
 internal import NashiRuntime
 
 extension View {
@@ -85,6 +85,21 @@ private struct ContainerRequest {
         Task { request.onSetup(result) }
         return context
     }
+}
+
+/// Gives the windows of its content scene another environment.
+private struct RootViewScene<Content: Scene>: Scene, ViewTransformingScene {
+    let content: Content
+    let change: @MainActor (any View) -> any View
+
+    init(_ content: Content, change: @escaping @MainActor (any View) -> any View) {
+        self.content = content
+        self.change = change
+    }
+
+    var body: Never { nashiUnimplemented("RootViewScene.body") }
+    var transformedScene: Any { content }
+    func transform(view: Any) -> Any { change(view as! any View) }
 }
 
 @MainActor private func modelView(_ view: any View, context: ModelContext) -> any View {

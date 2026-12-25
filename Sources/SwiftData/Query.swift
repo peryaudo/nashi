@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Spec: docs/spec/SwiftData/Query.md.
 import Foundation
-@_spi(NashiImplementation) import SwiftUI
+import SwiftUI
 internal import NashiRuntime
 
 @attached(accessor)
@@ -150,7 +150,7 @@ internal enum QueryChange {
     static let notification = Notification.Name("NashiSwiftData.QueryChange")
     static func post(_ context: ModelContext, repeats: Int = 1, deleted: Set<UUID> = [], committed: Bool = false,
                      updatesOnly: Bool = false) {
-        deliveringExternalChangesTogether {
+        ExternalChanges.together {
             NotificationCenter.default.post(name: notification, object: context,
                                             userInfo: ["repeats": repeats, "deleted": deleted, "committed": committed,
                                                        "updatesOnly": updatesOnly])
@@ -158,9 +158,9 @@ internal enum QueryChange {
     }
 }
 
-private final class QueryStorage<Element: PersistentModel>: ExternalMountStorage, TransactionalMountStorage, @unchecked Sendable {
+private final class QueryStorage<Element: PersistentModel>: TransactionalMountStorage, @unchecked Sendable {
     let context: ModelContext?
-    @MainActor var changeTransaction: Transaction?
+    @MainActor var changeTransaction: Any?
     var results: [Element] = []
     var error: (any Error)?
     private let lock = NSLock()
