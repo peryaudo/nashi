@@ -42,9 +42,8 @@ in `api-docs/SwiftData.json` gives the declaration's page.
   inserted into it before the first scene is in the queries' first recorded results.
 - With `modelContainer(for:inMemory:onSetup:)` outside it on the same scene, the inner one decides the window's context, and the outer one
   still makes a container of its own and calls `onSetup` with it.
-- The earlier recording of the app (commit `5a7768c49e`), whose scene had the form with types alone, gave the root view that container's
-  `mainContext`, with autosave on, and showed what `onSetup` had inserted.
-
+- What a window reads under the scene's form with types alone is not in this recording: an earlier one of the app compared it, and this
+  one replaced it.
 - A container on a child view, made with types and `isAutosaveEnabled: false`, is another container than the scene's: its view has that
   `mainContext`, its queries show its own store, and `onSetup` ran once. An insert through that context is followed by that view's query
   and not by the scene's.
