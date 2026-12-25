@@ -161,6 +161,8 @@ Lazy stacks
   length before its section (`pinned_headers_vertical`, `pinned_footers_vertical`, `pinned_both_vertical`,
   `pinned_headers_horizontal`, `pinned_header_drawn_above_rows`). Outside a lazy stack a section does not pin and its
   parts take the enclosing stack's spacing (`sections_outside_lazy_stacks`).
+- The stack's spacing, given or default, lies between a pinned header or footer and the part of its section that pushes
+  it (the later mounts of `pinned_both_vertical`, a `LazyVStack`).
 - S13. Equal rows with no section give the exact content size, and the estimate stays under offsets that build at most a
   row (`content_size_equal_rows`, `content_size_with_sections_and_single_views`). Where the first rows are longer than
   the rest, the size is that of every view at their length, built rows or not (`vertical_alignments`). Otherwise it is an
@@ -203,12 +205,6 @@ Indicators and updates
   `offset_after_rows_removed`, `bodies_run_while_scrolling`).
 - S23. The raw values are 0 and 1 for `Axis`, 1 and 2 for both option sets, and the four visibilities are unequal
   (`compile_axis_and_option_sets`, `compile_reader_indicators_and_footers`).
-
-## Asked of a later recording
-
-- Where a pinned header and a pinned footer stand while another part of their section pushes them, in a `LazyVStack` with
-  an explicit and with the default non-zero spacing: whether the spacing lies between the two (the later mounts of
-  `pinned_both_vertical`).
 
 ## Not probed
 

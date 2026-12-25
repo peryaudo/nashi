@@ -1239,10 +1239,10 @@ extension IdentityView: NamedView {
             item.role == .header && pinned.contains(.sectionHeaders) || item.role == .footer && pinned.contains(.sectionFooters)
         }
 
-        // The length of each section's header, which a pinned footer does not pass.
-        var headers: [Int: CGFloat] = [:]
-        for item in items where item.role == .header {
-            headers[item.section!] = state.lengths[ObjectIdentifier(item.node)] ?? state.estimate(.header)
+        // Where each section goes on after its header, which a pinned footer does not pass.
+        var bodies: [Int: CGFloat] = [:]
+        for (index, item) in items.enumerated() where item.role == .header && index + 1 < items.count {
+            bodies[item.section!] = estimated.starts[index + 1]
         }
         var layouts: [Int: ViewLayout] = [:]
         var starts: [CGFloat] = []
@@ -1261,7 +1261,7 @@ extension IdentityView: NamedView {
             // A pinned footer is on screen where it is put, at the far end of what shows.
             if isPinned(item), item.role == .footer, sectionShows, let section = item.section, let range = ranges[section],
                let end = scope?.pinning.map({ (horizontal ? $0.maxX : $0.maxY) - origin }) {
-                appears = intersects(min(position, max(end - known, range.start + (headers[section] ?? 0))), known)
+                appears = intersects(min(position, max(end - known, bodies[section] ?? range.start)), known)
             }
             // Scrolling on builds every row it passes, so that their places are known.
             let passed = shown && !jumping && previous.map { index > $0 } == true && position + known <= low
@@ -1304,7 +1304,8 @@ extension IdentityView: NamedView {
         let present = Set(items.map { ObjectIdentifier($0.node) })
         state.lengths = state.lengths.filter { present.contains($0.key) }
 
-        // Pinned views stay within what no inset covers, pushed by their own section's other end.
+        // Pinned views stay within what no inset covers, pushed by their own section's other end: the stack's
+        // spacing lies between a pinned view and what pushes it.
         let pinning = scope?.pinning
         let pinLow = pinning.map { (horizontal ? $0.minX : $0.minY) - origin }
         let pinHigh = pinning.map { (horizontal ? $0.maxX : $0.maxY) - origin }
@@ -1314,15 +1315,15 @@ extension IdentityView: NamedView {
             let members = items.indices.filter { items[$0].section == section }
             let first = members.first!, last = members.last!
             if item.role == .header {
-                let footer = items[last].role == .footer ? lengths[last] : 0
-                let end = starts[last] + lengths[last] - footer
+                let body = items[last].role == .footer ? last - 1 : last
+                let end = starts[body] + lengths[body]
                 var start = max(starts[index], min(pinLow, end - lengths[index]))
                 // A header with no place on screen is put ahead of its section.
                 if start != starts[index] && !intersects(start, lengths[index]) { start = starts[first] - lengths[index] }
                 placed[index] = start
             } else {
-                let header = items[first].role == .header ? lengths[first] : 0
-                placed[index] = min(starts[index], max(pinHigh - lengths[index], starts[first] + header))
+                let body = items[first].role == .header ? first + 1 : first
+                placed[index] = min(starts[index], max(pinHigh - lengths[index], starts[body]))
             }
         }
 
