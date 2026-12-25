@@ -7,9 +7,15 @@ Open, not verified against the oracle:
   controller returns `prefersStatusBarHidden` true, with the bar shown and hidden, and a plain parent whose child
   returns true without the parent overriding `childForStatusBarHidden`. It needs new probes.
 - The order of a turn's calls, the coordinator's blocks and `viewSafeAreaInsetsDidChange`.
-- No probe has a host whose `Info.plist` lists orientations, so the list's part is not verified against the oracle:
-  the screen's orientation during the launch of an app that lists no portrait, and the default masks under a
-  list, are not recorded.
+- No probe has a host whose `Info.plist` lists orientations, so the list's part is not verified against the oracle.
+  Recordings that would settle it:
+  - In an app that lists only the two landscapes, with no delegate mask: `UIScreen.main.bounds`,
+    `UIWindowScene.effectiveGeometry.interfaceOrientation`, `UIApplication.supportedInterfaceOrientations(for:)`
+    and a plain controller's `supportedInterfaceOrientations`, in `didFinishLaunching` and again after the first
+    window is shown. The launch orientation and the default masks under a list are unverified.
+  - In an app whose plain `UISupportedInterfaceOrientations`, `~iphone` and `-iphoneos~iphone` variants each list
+    a different set, with no delegate method: `UIApplication.supportedInterfaceOrientations(for:)`. The order of
+    the variants is taken from CoreFoundation and not confirmed on the simulator.
 - A delegate that overrides the supported orientations is observed only by the launch log of
   `Tests/OrientationApp`, not by a probe.
 - Navigation containers and SwiftUI readers are probed in one landscape side only.
