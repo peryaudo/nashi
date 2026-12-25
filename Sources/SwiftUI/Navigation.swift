@@ -379,7 +379,7 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
         let activate: @MainActor () -> Void = { if let target { mount?.activate(target) } }
         // Outside a list a link is a button under the styles around it (SwiftUI/Buttons `style_on_button_itself`).
         guard engine.isBuildingList else {
-            return ButtonLayout(label: label, role: nil, action: activate)
+            return ButtonLayout(label: label, role: nil, action: activate, isLink: true)
                 .layout(engine: engine, node: node, environment: labelEnvironment, revision: revision)
         }
         requireDefaultButtonStyle(environment)

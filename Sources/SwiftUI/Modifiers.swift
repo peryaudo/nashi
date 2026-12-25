@@ -436,7 +436,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
     let count: Int
     let action: TapAction
     let isButton: Bool
-    var tintsShapes = false
+    var marksBarButton = false
     var press: ((Bool) -> Void)? = nil
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
@@ -462,8 +462,8 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
             return result
         }
         if isButton {
-            // Only `Button` tints the shapes of its label; a navigation link does not.
-            let button = tintsShapes ? BarButton(isText: Content.self == ButtonFace<Text>.self, isImage: child.isImage) : nil
+            // Only `Button` is a bar's button; a navigation link is not.
+            let button = marksBarButton ? BarButton(isText: Content.self == ButtonFace<Text>.self, isImage: child.isImage) : nil
             if child.count == 0 {
                 return ViewLayout(barButton: button, count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all).textless()
             }
