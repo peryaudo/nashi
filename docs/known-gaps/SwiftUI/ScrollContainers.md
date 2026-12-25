@@ -26,10 +26,13 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ScrollContaine
 
 The probe set is closed, so none of these has a recording asked of it.
 
-- Content size of `LazyVStack` and `LazyHStack` with unbuilt views: no rule is known (below). Not recorded after each
-  single view is built, with `contentSize`, `contentOffset` and the built and mounted views: one, two and three sections
-  of equal rows with a header and a footer of other lengths, rows that alternate between two heights, a horizontal stack
-  of unequal widths, and an explicit non-zero spacing.
+- Disputed probe finding 552bce8f2c003797: content size of `LazyVStack` and `LazyHStack` while views are unbuilt; no rule
+  is known. The oracle records 2613, 3174, 4167, 5823, 3963 as `content_size_growing_rows` scrolls and 2309 for three
+  sections in `content_size_with_sections_and_single_views`; the target gives 2625, 3000, 3562.5, 4968.75, 4968.75 and
+  2220. Recordings that could settle it: `contentSize`, `contentOffset` and the built and mounted views after each single
+  view is built, for one, two and three sections of equal rows with a header and a footer of other lengths, rows that
+  alternate between two heights, a horizontal stack of unequal widths, and an explicit non-zero spacing. None of these is
+  recorded that way.
 - Pinned headers and footers: header and footer frames are not recorded at every offset within one header length before
   and after a section's end, on both axes, with headers only, footers only and both, for three short sections and for one
   section longer than the screen.
