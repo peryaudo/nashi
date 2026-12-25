@@ -314,6 +314,7 @@ open class UserDefaults: NSObject {
                 store.replace(writeDomain, with: values)
             }
         }
+        nashiPostKeyChange(self, key)
         postChange()
     }
 

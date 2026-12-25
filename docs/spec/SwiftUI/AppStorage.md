@@ -154,17 +154,23 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
 
 - U1. An absent key gives the default, or `nil`, and mounting and reading store nothing in any domain (`default_absent_key`,
   `optional_absent_key`).
-- U2. A registered value is what both forms give over their default (`registered_fallback_values`).
+- U2. A registered value is what both forms give over their default, for every type, a `URL` registered as a path string included
+  (`registered_fallback_values`, `registered_other_types`). A stored value hides a registered one even when it is of another type: what shows is
+  what the typed getter makes of the stored value, and the registered value shows once the key is removed (`stored_over_registered`).
 - U3. A value is stored as itself, a raw-representable as its raw value and a `URL` as `set(_:forKey:)` of a `URL` stores it: archived data for
   a web URL, a path string for a file URL (`written_value_forms`, `url_written_form`). Reading follows `url(forKey:)`, so a stored string is a file
   path and data that is no archived URL gives the default or `nil` (`url_read_back`).
 - U4. A present value is read as the typed getter reads it: `Int` over `"5"`, `2.67` and `true` is 5, 2 and 1, `Bool` over `1`, `2` and `"YES"`
   is true, `Double` over `3` and `"1.5"` is 3.0 and 1.5, `String` over `7` and `true` is `"7"` and `"1"`. `Int` over data is 0, not the default.
   `URL` over a number, `Data` over a string and `Date` over a number give the default or `nil`. The optional forms agree (`mismatched_numbers`,
-  `mismatched_numbers_optional`, `mismatched_objects`, `externally_stored_values`).
-- U5. A raw value that no case has gives the default or `nil`. A number under a `String` raw value is no case; the string `"3"` under an `Int`
-  raw value is the case 3 (`unknown_raw_values`).
-- U6. Writing `nil` removes the key; a registered value then shows (`nil_write_removes`).
+  `mismatched_numbers_optional`, `mismatched_objects`, `externally_stored_values`). A string that is no number (`"41xy"`) is 0 for `Int` and its
+  leading number for `Double`; data, a date, an array or a dictionary is 0, `false` or 0.0. `String`, `Data`, `Date` and `URL` over an array or a
+  dictionary give the default or `nil` (`numbers_from_other_objects`, `objects_from_other_objects`).
+- U5. A raw value that no case has gives the default or `nil`. A number under a `String` raw value is read as its string and the string `"3"` under
+  an `Int` raw value as 3 (`unknown_raw_values`). The raw value is read with the typed getter, so data, an array or a date under an `Int` raw
+  value is the case 0 if the type has one, not the default (`raw_cases_from_other_objects`). A structure with a failable `init(rawValue:)`
+  behaves as an enumeration does (`structure_raw_values`).
+- U6. Writing `nil` removes the key; a registered value then shows (`nil_write_removes`, `optional_forms_storing`).
 - U7. Every write is stored and posts `didChangeNotification`, also the default over an absent key and an equal value
   (`default_and_repeat_writes`).
 - U8. Each property on a key gives its own default while nothing is stored (`two_defaults_one_key`).
@@ -185,17 +191,30 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
 
 ### Changes from elsewhere
 
+How a change is heard depends on the key:
+
+| Key | Heard |
+|---|---|
+| no dot, no leading `"@"` (a later `"@"` or a space included) | a set or removal through any object of the suite; and the changes posted by an object ever given to a property |
+| with a dot (also with a leading `"@"`) | only the changes posted by a store object |
+| leading `"@"`, no dot | none |
+
 - U14. A view follows `set`, `removeObject`, `register(defaults:)`, `setPersistentDomain` and `removePersistentDomain` through its own store
-  object, evaluated after the action and not inside it (`outside_changes`). It also follows a write through any other object of its suite that was
-  ever given to a property of a view, one since replaced included (`argument_store_changes`, `environment_store_changes`). A write or registration
-  through an object never given to one, or given only to a property that never mounts, evaluates nothing, against what D1 suggests, and neither does `register(defaults:)` through `standard`
-  for a suite's reader (`outside_changes`).
+  object, evaluated after the action and not inside it (`outside_changes`, `background_removal_and_registration`). A key with no dot also follows
+  `set` and `removeObject` through an object never given to a property, but not `setPersistentDomain` through one
+  (`unheard_change_written_back`, `keys_with_later_at_signs`). A dotted key does not follow a write through an object never given to a property,
+  or given only to one that never mounts, nor `register(defaults:)` through another object or `standard` (`outside_changes`). A view follows
+  writes through any other object of its suite that was ever given to a property of a view, one since replaced included
+  (`argument_store_changes`, `environment_store_changes`; their key has no dot).
+- U14a. A property gives the value it last heard of: after a change it did not hear, an evaluation for another reason still gives the earlier
+  value, and writing that value back evaluates nothing (`unheard_change_written_back`).
 - U15. A write from a background thread reaches the view later, not before the writer returns (`background_thread_write`).
-- U16. A key with a space behaves as a plain one. A key that starts with `"@"` never evaluates its view, not even after the property's own
-  write. A view with a dotted key is evaluated after every change to the store, also of other keys and also a write of an equal value
-  (`punctuated_keys`, `equal_write_dotted_key`).
+- U16. A key with a space, or with an `"@"` after the first character, behaves as a plain one. A key that starts with `"@"` and has no dot never
+  evaluates its view, not even after the property's own write. A view with a dotted key, one that also starts with `"@"` included, is evaluated
+  after every change its store object posts, also of other keys and also a write of an equal value (`punctuated_keys`, `equal_write_dotted_key`,
+  `keys_with_later_at_signs`).
 - U17. Another key and another store evaluate nothing (`evaluations_unrelated_keys`). `addSuite(named:)`, `removeSuite(named:)` and a write
-  through the added suite's object evaluate no reader of `standard` (`added_suite_changes`).
+  through the added suite's object evaluate no reader of a dotted key on `standard` (`added_suite_changes`).
 
 ### Evaluations
 
@@ -210,6 +229,9 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
 - U23. A child with a new key shows its value, after two evaluations, and writes of the old key no longer evaluate it (`child_key_change`).
 - U24. A key that becomes present evaluates the readers even with a value equal to the default, registered or written
   (`evaluations_value_equals_default`, `default_and_repeat_writes`).
+- U27. A stored value that changes between two that are no case of a raw-representable, or to or from absence, evaluates the readers, though they
+  show the default throughout. A `Double` NaN set again over a NaN evaluates nothing (`unrecognized_and_unordered_changes`).
+- U28. A write through a binding is stored as one through the property is (`binding_writes_and_defaults`, `writes_inside_an_animation`).
 
 ### Types
 
@@ -225,11 +247,10 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
 - A change made by another process or an app extension sharing an app group: needs two processes on one store.
 - U26: a probe cannot record a diagnostic, and one that does not compile stops the oracle run of the whole area. The declarations have only the
   `Int` and `String` initializers, after D3.
-- Keys with `"@"` after the first character, and with both a leading `"@"` and a dot: taken as a plain key and as an `"@"` key. A view of each,
-  written through the property and the store, would settle them.
-- A dotted key when another store object, or another store, changes: the target evaluates only for a changed value of its key or a post of its
-  own store object.
-- A stored value changed between two that are no case of a raw-representable (`"zz"` to `"yy"`): the target evaluates the readers.
-- A `String` or `Data` property over `Data` or a number, and an `Int` property over a string that is no number: the target follows the typed
-  getter. A `Double` or `Date` NaN written twice: the target counts it as equal.
+- A dotted key when another store object that was given to a property, or another store, changes: the target evaluates only for a changed value of
+  its key or a post of its own store object.
+- A key with no dot when `register(defaults:)`, `setPersistentDomain` or `removePersistentDomain` goes through an object never given to a
+  property: only `setPersistentDomain` is recorded as unheard, and the target hears none of them. A write through the object of an added suite to
+  such a key on `standard`: the target does not hear it.
+- A `Date` NaN written twice: the target counts it as equal.
 - A write inside `withAnimation`: whether the dependent content animates.

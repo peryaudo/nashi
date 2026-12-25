@@ -3786,7 +3786,7 @@ precondition(germanSize.width > englishSize.width)
                 drawn(labels, "values false 7 2.5 low nil", "converted 5 2 low 31",
                       "stored absent absent absent absent absent 31", "others 3 true 1.5",
                       "read 1.0 1 nil", "forms absent absent absent", "early 5 5", "scene 1", "row 3", "scoped 8",
-                      "Write", "Outside", "Twin", "Erase")
+                      "Write", "Outside", "Twin", "Erase", "dotted 4 absent")
                 before = evaluations()
                 self.assertGreater(before, 0)
                 labels = tap(labels, "Write")
@@ -3808,9 +3808,11 @@ precondition(germanSize.width > englishSize.width)
                 drawn(labels, "row 4")
                 labels = tap(labels, "scoped 8")
                 drawn(labels, "row 4", "scoped 9")
-                # Another object of the same suite is not heard.
+                # Another object of the same suite is heard for a plain key (golden SwiftUI/AppStorage/
+                # unheard_change_written_back) and not for a dotted one, which shows what it last heard of though
+                # the view is evaluated again (golden SwiftUI/AppStorage/outside_changes).
                 labels = tap(labels, "Twin")
-                drawn(labels, "values true 50 2.75 high 1", "stored 1 50 2.75 high 1 31")
+                drawn(labels, "values true 60 2.75 high 1", "stored 1 60 2.75 high 1 31", "dotted 4 61")
                 labels = tap(labels, "Erase")
                 drawn(labels, "values true 60 2.75 high nil", "stored 1 60 2.75 high absent 31")
             finally:

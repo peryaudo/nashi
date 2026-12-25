@@ -51,6 +51,16 @@ private struct Scoped: View {
     }
 }
 
+// A dotted key, which hears only what a store object that a property was given posts.
+private struct Dotted: View {
+    let store: UserDefaults
+    @AppStorage("dotted.count") private var dotted = 4
+
+    var body: some View {
+        Text("dotted \(dotted) \(describe(store, ["dotted.count"]))")
+    }
+}
+
 private struct Root: View {
     let store: UserDefaults
     let sceneCount: Int
@@ -106,8 +116,13 @@ private struct Root: View {
                 link = URL(fileURLWithPath: "/n/x")
             }) { Text("Write") }
             Button(action: { store.set(50, forKey: "count") }) { Text("Outside") }
-            Button(action: { UserDefaults(suiteName: suite)!.set(60, forKey: "count") }) { Text("Twin") }
+            Button(action: {
+                let twin = UserDefaults(suiteName: suite)!
+                twin.set(61, forKey: "dotted.count")
+                twin.set(60, forKey: "count")
+            }) { Text("Twin") }
             Button(action: { maybe = nil }) { Text("Erase") }
+            Dotted(store: store)
         }
     }
 }

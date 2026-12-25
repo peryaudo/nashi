@@ -94,8 +94,12 @@ private extension AppStorageCodec where Value == Date {
 @_silgen_name("_NashiUserDefaultsWritesSameSuite")
 private func userDefaultsWritesSameSuite(_ first: UserDefaults, _ second: UserDefaults) -> Bool
 
+/// Posts, under the key's name, what key-value observing of a store object would report.
+@_silgen_name("_NashiUserDefaultsKeyChanges")
+private func userDefaultsKeyChanges() -> NotificationCenter
+
 /// The store objects that a property has ever been given. A change posted by one of them is heard by every
-/// property of its suite; one posted by any other object is not (memo, "Changes from elsewhere").
+/// property of its suite (memo, "Changes from elsewhere").
 private final class GivenStores: @unchecked Sendable {
     static let shared = GivenStores()
 
@@ -128,35 +132,49 @@ private final class GivenStores: @unchecked Sendable {
     private let lock = NSLock()
     private var stored: AnyHashable?
     private var value: Value?
+    // A change was heard and `value` is not read again yet.
+    private var stale = false
     private var readers: [ObjectIdentifier: WeakNode] = [:]
-    private var observer: NSObjectProtocol?
+    private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
 
     init(store: UserDefaults, key: String, codec: AppStorageCodec<Value>) {
         self.store = store
         self.key = key
         self.codec = codec
         (stored, value) = codec.read(store, key)
-        // A key that starts with "@" is never heard of again (memo, "Changes from elsewhere").
-        guard !key.hasPrefix("@") else { return }
-        observer = NotificationCenter.default.addObserver(
-            forName: UserDefaults.didChangeNotification, object: nil, queue: nil
-        ) { [weak self] notification in self?.storeChanged(by: notification.object as? UserDefaults) }
+        // A dot makes the key a key path and a leading "@" a collection operator, so neither is observed by key.
+        // A key that starts with "@" and has no dot is never heard of (memo, "Changes from elsewhere").
+        if key.contains(".") {
+            observe(NotificationCenter.default, UserDefaults.didChangeNotification, observedByKey: false)
+        } else if !key.hasPrefix("@") {
+            observe(userDefaultsKeyChanges(), Notification.Name(key), observedByKey: true)
+            observe(NotificationCenter.default, UserDefaults.didChangeNotification, observedByKey: false)
+        }
+    }
+
+    private func observe(_ center: NotificationCenter, _ name: Notification.Name, observedByKey: Bool) {
+        let token = center.addObserver(forName: name, object: nil, queue: nil) { [weak self] notification in
+            self?.storeChanged(by: notification.object as? UserDefaults, observedByKey: observedByKey)
+        }
+        observers.append((center, token))
     }
 
     deinit { stop() }
 
     func stop() {
-        if let observer { NotificationCenter.default.removeObserver(observer) }
-        observer = nil
+        for observer in observers { observer.center.removeObserver(observer.token) }
+        observers = []
     }
 
-    private func storeChanged(by poster: UserDefaults?) {
-        guard let poster, GivenStores.shared.contains(poster), userDefaultsWritesSameSuite(poster, store) else { return }
+    private func storeChanged(by poster: UserDefaults?, observedByKey: Bool) {
+        guard let poster, observedByKey || GivenStores.shared.contains(poster),
+              userDefaultsWritesSameSuite(poster, store) else { return }
         let next = codec.read(store, key).stored
         let targets: [ViewNode] = lock.withLock {
             // A dotted key is told of every change its store posts, equal or not.
             guard next != stored || (key.contains(".") && poster === store) else { return [] }
             stored = next
+            stale = true
             readers = readers.filter { $0.value.value != nil }
             // What an action reads changes with the next turn of the main run loop, not at once.
             RunLoop.main.perform { [weak self] in self?.reload() }
@@ -167,14 +185,18 @@ private final class GivenStores: @unchecked Sendable {
 
     private func reload() {
         let next = codec.read(store, key).value
-        lock.withLock { value = next }
+        lock.withLock {
+            value = next
+            stale = false
+        }
     }
 
     var current: Value? { lock.withLock { value } }
 
     func read() -> Value? {
         guard let reader = EvaluationContext.node else { return current }
-        reload()
+        // An evaluation for another reason shows the last value heard of, not what the store holds now.
+        if lock.withLock({ stale }) { reload() }
         return lock.withLock {
             readers[ObjectIdentifier(reader)] = WeakNode(reader)
             if let owner = EvaluationContext.readingDeferredOwner {
