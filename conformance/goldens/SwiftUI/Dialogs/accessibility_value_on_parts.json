@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/Dialogs/accessibility_value_on_parts",
+  "records": [
+    {
+      "key": "first.texts",
+      "kind": "value",
+      "value": ["Valued", "Details", "Go"]
+    },
+    {
+      "key": "first.stated",
+      "kind": "value",
+      "value": [
+        ["Valued", "<nil>"],
+        ["Details", "<nil>"],
+        ["Go", "<nil>"]
+      ]
+    },
+    {
+      "key": "first.fields",
+      "kind": "value",
+      "value": [
+        ["<nil>", "typed"]
+      ]
+    },
+    {
+      "key": "second.texts",
+      "kind": "value",
+      "value": ["Counted", "Details", "Go"]
+    },
+    {
+      "key": "second.stated",
+      "kind": "value",
+      "value": [
+        ["Counted", "<nil>"],
+        ["Details", "<nil>"],
+        ["Go", "<nil>"]
+      ]
+    },
+    {
+      "key": "second.fields",
+      "kind": "value",
+      "value": [
+        ["<nil>", "typed"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5f673cf45cdbf5edb00cbf8f6bd909a84db29e2fc3a510ed43766544d40bc0f"
+}

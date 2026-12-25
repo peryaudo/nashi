@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Dialogs/field_focus_among_two",
+  "records": [
+    {
+      "key": "opened.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opened.focus",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "opened.responds",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "opened.text",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "moved.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "moved.focus",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "moved.responds",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "moved.text",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typed.events",
+      "kind": "value",
+      "value": ["code q"]
+    },
+    {
+      "key": "typed.focus",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "typed.responds",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "typed.text",
+      "kind": "value",
+      "value": ["", "q"]
+    },
+    {
+      "key": "written.events",
+      "kind": "value",
+      "value": ["code set"]
+    },
+    {
+      "key": "written.focus",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "written.responds",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "written.text",
+      "kind": "value",
+      "value": ["", "set"]
+    },
+    {
+      "key": "shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "shut.focus",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "shut.responds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shut.text",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d563028f3f97f1c5048e22b40f46afebe1c6fc1a3fb2580bbf6cd7409af83f89"
+}

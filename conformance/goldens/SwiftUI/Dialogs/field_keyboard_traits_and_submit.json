@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/Dialogs/field_keyboard_traits_and_submit",
+  "records": [
+    {
+      "key": "email.traits",
+      "kind": "value",
+      "value": [7, 7, 0]
+    },
+    {
+      "key": "email.became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "email.returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "email.after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "email.after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "Ab"
+      }
+    },
+    {
+      "key": "email.after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "email.after.texts",
+      "kind": "value",
+      "value": ["Submit", "Done"]
+    },
+    {
+      "key": "number.traits",
+      "kind": "value",
+      "value": [4, 6, 3]
+    },
+    {
+      "key": "number.became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number.returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number.after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "number.after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": "Ab"
+      }
+    },
+    {
+      "key": "number.after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number.after.texts",
+      "kind": "value",
+      "value": ["Submit", "Done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3fba3ccf7ae816c464dce1a513d9644bb4a9aa046ad1b6174dde4f2c89c0184"
+}

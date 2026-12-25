@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/Dialogs/accessibility_label_on_parts",
+  "records": [
+    {
+      "key": "first.texts",
+      "kind": "value",
+      "value": ["Spoken", "Details", "Go"]
+    },
+    {
+      "key": "first.stated",
+      "kind": "value",
+      "value": [
+        ["Spoken", "<nil>"],
+        ["Details", "<nil>"],
+        ["Go", "<nil>"]
+      ]
+    },
+    {
+      "key": "first.fields",
+      "kind": "value",
+      "value": [
+        ["<nil>", "typed"]
+      ]
+    },
+    {
+      "key": "second.texts",
+      "kind": "value",
+      "value": ["Named", "Details", "Go"]
+    },
+    {
+      "key": "second.stated",
+      "kind": "value",
+      "value": [
+        ["Named", "<nil>"],
+        ["Details", "<nil>"],
+        ["Go", "<nil>"]
+      ]
+    },
+    {
+      "key": "second.fields",
+      "kind": "value",
+      "value": [
+        ["<nil>", "typed"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5549978dc620209ec09cce3c2885781b067aae93d40c575ad11009c6ea7dfe78"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Dialogs/ginger_canal_postcard",
+  "records": [
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "said",
+      "kind": "value",
+      "value": ["<nil>"]
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "after.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.texts",
+      "kind": "value",
+      "value": ["Invite", "Address", "Invite now"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de21ef94e4ee6f489edbefd51c039429643bcb519e3cec268afd481aa07cb5e3"
+}
