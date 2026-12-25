@@ -32,6 +32,19 @@ def close(color, expected, tolerance=3):
 
 
 class LazyGridPictureTests(unittest.TestCase):
+    def test_swiftui_lazy_grid_content_follows_a_change_of_width(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-lazy-grid-resize-") as scratch:
+            executable = Path(scratch) / "lazy-grid-resize"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUILazyGridResize.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_swiftui_lazy_grids_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-lazy-grid-picture-") as scratch:
             executable = Path(scratch) / "lazy-grid-picture"

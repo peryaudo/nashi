@@ -84,33 +84,117 @@ extension LazyHGrid: LayoutView {
     }
 }
 
-// MARK: - Cells built when needed
+// MARK: - Cells and sections built when needed
 
-/// A collection that a grid takes cell by cell, each made only when the grid builds it.
-@MainActor internal protocol DeferredRows {
-    /// Nil where an element is not exactly one cell whose identity is the element's.
-    func deferredRows(in node: ViewNode) -> [(AnyHashable, @MainActor () -> any View)]?
+/// Where the walk of a lazy container's content stands.
+@MainActor internal struct GridSite {
+    let node: ViewNode
+    let engine: ViewEngine
+    let environment: EnvironmentValues
+    let revision: Int
+    let ids: [AnyHashable]
+    let section: Int?
+    let modifiers: [any RowModifier]
+}
+
+/// What a grid puts off: each cell of a `ForEach` until it is built, and the elements of a `ForEach` of
+/// sections until the grid reaches them.
+@MainActor internal final class GridDeferral {
+    /// How many sections of such a collection to evaluate.
+    let reach: Int
+    private(set) var reached = 0
+    private(set) var unbuilt = 0
+    /// The number of cells up to the end of the last section evaluated.
+    private(set) var end = 0
+    init(reach: Int) { self.reach = reach }
+
+    /// Takes a collection in place of the walk, and answers whether it did.
+    func take(_ view: any View, into list: inout LazyList, at site: GridSite) -> Bool {
+        (view as? any DeferrableCollection)?.collect(into: &list, by: self, at: site) ?? false
+    }
+
+    fileprivate func enter() -> Bool {
+        guard reached < reach else {
+            unbuilt += 1
+            return false
+        }
+        reached += 1
+        return true
+    }
+    fileprivate func left(at count: Int) { end = count }
+}
+
+@MainActor private protocol DeferrableCollection {
+    func collect(into list: inout LazyList, by deferral: GridDeferral, at site: GridSite) -> Bool
 }
 
 /// A view that names itself, so that it has to be made to be found.
 @MainActor private protocol SelfNamedView {}
 extension IdentityView: SelfNamedView {}
 
-extension ForEach: DeferredRows where Content: View {
-    func deferredRows(in node: ViewNode) -> [(AnyHashable, @MainActor () -> any View)]? {
-        if isCollection(Content.self) || Content.self is any SelfNamedView.Type { return nil }
+@MainActor private protocol GridSection {}
+extension Section: GridSection {}
+
+/// A cell that is made when the grid builds it.
+private nonisolated struct DeferredCell: View {
+    let make: @MainActor () -> any View
+    var body: Never { NashiRuntime.nashiUnimplemented("PrimitiveView.body") }
+}
+
+extension ForEach: DeferrableCollection where Content: View {
+    fileprivate func collect(into list: inout LazyList, by deferral: GridDeferral, at site: GridSite) -> Bool {
+        let sections = Content.self is any GridSection.Type && site.section == nil
+        if !sections && (isCollection(Content.self) || Content.self is any SelfNamedView.Type) { return false }
+        let node = site.node
+        if node.dirty || node.inputRevision != site.revision {
+            node.dirty = false
+            node.inputRevision = site.revision
+            node.bodyRevision = site.engine.nextRevision()
+        }
         var elements = data
         if constantRange {
             if node.constantRangeData == nil { node.constantRangeData = data }
             elements = node.constantRangeData as! Data
         }
+        let owner = closureOwner?.value
         // The closures are made and called on the main actor only.
         nonisolated(unsafe) let collection = self
-        return elements.map { element in
+        for element in elements {
+            let key = AnyHashable(element[keyPath: id])
+            let child = node.child(key)
+            child.scrollIdentifier = key
             nonisolated(unsafe) let element = element
-            return (AnyHashable(element[keyPath: id]), { collection.content(element) })
+            let make: @MainActor () -> any View = {
+                EvaluationContext.deferredOwner.withValue(owner) {
+                    EvaluationContext.evaluate(on: child) { collection.content(element) }
+                }
+            }
+            if !sections {
+                let modifiers = site.modifiers
+                let cell = DeferredCell { modifiers.reversed().reduce(make()) { $1.modifying($0) } }
+                list.items.append(LazyItem(view: cell, node: child, revision: node.bodyRevision, ids: site.ids + [key],
+                                           role: .row, section: site.section))
+            } else if deferral.enter() {
+                list.collect(make(), node: child, engine: site.engine, environment: site.environment,
+                             revision: node.bodyRevision, ids: site.ids + [key], role: .row, section: nil,
+                             modifiers: site.modifiers)
+                deferral.left(at: list.items.count)
+            }
         }
+        return true
     }
+}
+
+/// Has the grids under a scroll view evaluate every section, so that `scrollTo` can find a view in one
+/// they have not reached; answers whether one had such a section.
+@MainActor internal func revealGridSections(under node: ViewNode) -> Bool {
+    var found = false
+    if let state = node.updateValue as? GridState, state.unbuilt > 0 {
+        state.reach = .max
+        found = true
+    }
+    for child in node.orderedChildren where revealGridSections(under: child) { found = true }
+    return found
 }
 
 // MARK: - Tracks
@@ -214,6 +298,13 @@ private struct GridKey: Equatable {
 }
 
 @MainActor private final class GridState {
+    /// How many sections of a `ForEach` of sections to evaluate, and how many the last walk left out.
+    var reach = 1
+    var unbuilt = 0
+    /// Where the scroll view's frame ended when the grid was last drawn.
+    var frameEnd: CGFloat?
+    /// The last scroll that left lines unbuilt: where what shows starts, and the first line it mounts.
+    var skip: (low: CGFloat, first: Int)?
     var key: GridKey?
     /// The lines that have been seen or passed, by their first cell.
     var lengths: [ObjectIdentifier: CGFloat] = [:]
@@ -256,6 +347,8 @@ private struct GridKey: Equatable {
     let spacing: CGFloat?
     let pinned: PinnedScrollableViews
     let cells: [LazyItem]
+    /// The sections not evaluated, which follow the first `end` cells.
+    let deferral: GridDeferral
     let state: GridState
 
     func along(_ size: CGSize) -> CGFloat { horizontal ? size.width : size.height }
@@ -267,11 +360,12 @@ private struct GridKey: Equatable {
 
     func build(_ index: Int, appearing: Bool) -> ViewLayout {
         let item = cells[index]
+        let view = (item.view as? DeferredCell)?.make() ?? item.view
         func make() -> ViewLayout {
             EvaluationContext.overlaysContent.withValue(false) {
                 stackAxis.$value.withValue(horizontal) {
                     dividerAxis.$value.withValue(horizontal) {
-                        engine.build(item.view(), node: item.node, environment: environment, revision: item.revision)
+                        engine.build(view, node: item.node, environment: environment, revision: item.revision)
                     }
                 }
             }
@@ -318,12 +412,25 @@ private struct GridKey: Equatable {
     /// The content's length. Until a later section is built, a header or footer that the first layout did
     /// not show is counted as a row, though it is placed by its own length.
     func contentLength(_ lines: [Line], unit: CGFloat) -> CGFloat {
-        let total = positions(lines, unit: unit).total
+        var total = positions(lines, unit: unit).total + unbuiltLength(lines, unit: unit)
         guard !state.revised, let first = state.first, let row = state.units[.row] else { return total }
-        return lines.reduce(total) { total, line in
-            guard line.role != .row, !first.lines.contains(key(line)) else { return total }
-            return total + row - (state.lengths[key(line)] ?? state.estimate(line.role) ?? unit)
+        for line in lines where line.role != .row && !first.lines.contains(key(line)) {
+            total += row - (state.lengths[key(line)] ?? state.estimate(line.role) ?? unit)
         }
+        return total
+    }
+
+    /// The length taken for the sections not evaluated: each as long as the mean of those that are, where a
+    /// header or footer counts as a row until a later section is built.
+    func unbuiltLength(_ lines: [Line], unit: CGFloat) -> CGFloat {
+        guard deferral.unbuilt > 0, deferral.reached > 0 else { return 0 }
+        var sum: CGFloat = 0
+        for line in lines where line.section != nil && line.cells[0] < deferral.end {
+            let role = state.revised ? line.role : .row
+            sum += gap(before: line)
+            sum += line.role == role ? state.lengths[key(line)] ?? state.estimate(role) ?? unit : state.estimate(role) ?? unit
+        }
+        return sum / CGFloat(deferral.reached) * CGFloat(deferral.unbuilt)
     }
 
     /// The length of the first row, or of the first line where there is none, built unseen where the grid
@@ -347,10 +454,13 @@ private struct GridKey: Equatable {
         let lines = lines(of: cells, across: columns.count)
         // Lengths measured across another breadth do not hold.
         if let key = state.key, key != GridKey(cross: breadth, items: items) {
-            guard let first = lines.first else { return size(0, breadth) }
-            let unit = measure(first, columns, breadth: breadth, appearing: false).length
-            let gaps = lines.dropFirst().reduce(0) { $0 + (spacing.map { max(0, $0) } ?? gap(before: $1)) }
-            state.reported = unit * CGFloat(lines.count) + gaps
+            var units: [LazyRole: CGFloat] = [:]
+            for line in lines where units[line.role] == nil {
+                units[line.role] = measure(line, columns, breadth: breadth, appearing: false).length
+            }
+            var total: CGFloat = 0
+            for (index, line) in lines.enumerated() { total += (index > 0 ? gap(before: line) : 0) + units[line.role]! }
+            state.reported = total + total / CGFloat(max(1, deferral.reached)) * CGFloat(deferral.unbuilt)
         } else {
             state.reported = contentLength(lines, unit: firstLength(lines, columns, breadth: breadth))
         }
@@ -389,7 +499,7 @@ private struct GridKey: Equatable {
         // A new breadth keeps the first cell on screen where it was.
         if rearranged && rendering, let anchor = state.anchor,
            let line = lines.firstIndex(where: { $0.cells.contains { ObjectIdentifier(cells[$0].node) == anchor.cell } }) {
-            keep(estimated.starts[line] - anchor.start, from: anchor.offset, total: estimated.total)
+            keep(estimated.starts[line] - anchor.start, from: anchor.offset, total: contentLength(lines, unit: unit))
         }
         // The sections on screen, whose pinned views are on screen with them.
         var ranges: [Int: (start: CGFloat, end: CGFloat)] = [:]
@@ -408,6 +518,26 @@ private struct GridKey: Equatable {
             bodies[line.section!] = estimated.starts[index + 1]
         }
 
+        // A scroll that leaves two of the view's lengths or more between where its frame ended and what now shows
+        // leaves the lines between unbuilt. A LazyHGrid then mounts from the column boundary nearest the new
+        // leading edge, a LazyVGrid from the row the edge is in (cells_built_by_one_jump_*).
+        let jumping = scope?.jumping == true
+        if rendering && !jumping, let frame = scope?.pinning {
+            let length = along(frame.size)
+            if let end = state.frameEnd, length > 0, low - end >= 2 * length {
+                let first = lines.indices.first { index in
+                    let own = state.lengths[key(lines[index])] ?? state.estimate(lines[index].role) ?? unit
+                    let span = horizontal && index + 1 < lines.count ? (own + gap(before: lines[index + 1])) / 2 : own
+                    return estimated.starts[index] + span > low
+                }
+                state.skip = first.map { (low, $0) }
+            } else if state.skip?.low != low {
+                state.skip = nil
+            }
+            state.frameEnd = (horizontal ? frame.maxX : frame.maxY) - origin
+        }
+        let skip = state.skip
+
         var layouts: [Int: [ViewLayout]] = [:]
         var starts: [CGFloat] = []
         var lengths: [CGFloat] = []
@@ -418,7 +548,6 @@ private struct GridKey: Equatable {
         /// Where the line before ends: the line after it is built while this is on this side of the far edge.
         var previousEnd: CGFloat?
         var previousBuilt: [ViewLayout]?
-        let jumping = scope?.jumping == true
         let previous = state.lastVisible
         for (index, line) in lines.enumerated() {
             let lineKey = key(line)
@@ -432,9 +561,13 @@ private struct GridKey: Equatable {
                let end = scope?.pinning.map({ (horizontal ? $0.maxX : $0.maxY) - origin }) {
                 appears = intersects(min(position, max(end - known, bodies[line.section!] ?? range.start)), known)
             }
+            if let skip, index < skip.first, !isPinned(line) { appears = false }
             // Scrolling on builds every line it passes, so that their places are known.
-            let passed = shown && !jumping && previous.map { index > $0 } == true && position + known <= low
-            let ahead = !appears && !passed && shown && previousEnd.map { $0 > low && $0 < high } == true
+            let passed = shown && !jumping && skip == nil && previous.map { index > $0 } == true && position + known <= low
+            // The line after one that ends in what shows is built too, except by a LazyHGrid after a skip, and the
+            // line before the first after a skip.
+            let follows = !(horizontal && skip != nil) && previousEnd.map { $0 > low && $0 < high } == true
+            let ahead = !appears && !passed && shown && (follows || index + 1 == skip?.first)
             var length = known
             var built: [ViewLayout]?
             if appears || passed || ahead {
@@ -466,7 +599,14 @@ private struct GridKey: Equatable {
         }
         for actions in updates.reversed() { engine.appendUpdates(actions) }
 
+        // Another section is evaluated while what shows reaches past the last one.
+        let last = lines.indices.last { lines[$0].cells[0] < deferral.end }
+        let reachesOn = deferral.unbuilt > 0 && shown && last.map { starts[$0] + lengths[$0] < high } != false
         if rendering {
+            if reachesOn {
+                state.reach = max(state.reach, deferral.reached + 1)
+                engine.invalidate()
+            }
             for role in [LazyRole.row, .header, .footer] where state.units[role] == nil {
                 let seen = shownLengths.filter { $0.0 == role }.map(\.1)
                 if !seen.isEmpty { state.units[role] = seen.reduce(0, +) / CGFloat(seen.count) }
@@ -475,7 +615,7 @@ private struct GridKey: Equatable {
                 if lines.contains(where: { $0.section.map { $0 > first.section } == true && state.lengths[key($0)] != nil }) {
                     state.revised = true
                 }
-            } else if !appearing.isEmpty {
+            } else if !appearing.isEmpty && !reachesOn {
                 state.first = (Set(appearing.map { key(lines[$0]) }), appearing.compactMap { lines[$0].section }.max() ?? 0)
             }
             leave(allBut: Set(appearing.flatMap { lines[$0].cells }.map { ObjectIdentifier(cells[$0].node) }))
@@ -607,8 +747,13 @@ private struct GridKey: Equatable {
     }
     let state = node.updateValue as? GridState ?? GridState()
     node.updateValue = state
-    let cells = lazyItems(content, node: node.child(0), engine: engine, environment: environment, revision: revision)
+    let deferral = GridDeferral(reach: state.reach)
+    var list = LazyList(deferral: deferral)
+    list.collect(content, node: node.child(0), engine: engine, environment: environment, revision: revision,
+                 ids: [], role: .row, section: nil)
+    state.unbuilt = deferral.unbuilt
     let layout = GridLayout(engine: engine, environment: environment, horizontal: horizontal, items: items,
-                            alignment: alignment, spacing: spacing, pinned: pinned, cells: cells, state: state)
+                            alignment: alignment, spacing: spacing, pinned: pinned, cells: list.items,
+                            deferral: deferral, state: state)
     return ViewLayout(count: 1, sizing: { layout.sizing($0) }, draw: { rect, _ in layout.draw(rect) })
 }

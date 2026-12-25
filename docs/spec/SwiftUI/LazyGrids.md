@@ -102,7 +102,8 @@ Column wording is for `LazyVGrid`; a `LazyHGrid` does the same with rows and its
   `pinned_in_rows`).
 - O13. A row's cells are built, appear and disappear together. The elements of a `ForEach` are built row by row: those
   shown, the rows passed when scrolling on, and one row more while the row before it ends inside what shows
-  (`mounting_while_scrolling`).
+  (`mounting_while_scrolling`). A `ForEach` of sections is evaluated a section at a time, the next one once what shows
+  reaches past the last (`content_size_row_steps_two_sections_*`, `..._three_sections_*`).
 - O14. While rows are unbuilt, each is taken to be as long as the mean of the rows the first layout showed
   (`content_size_of_unbuilt_cells`, the resting records). A header or footer the first layout did not show counts as a
   row of that length, though it is placed by its own; a grid of one section keeps that content length however far it
@@ -116,14 +117,20 @@ Column wording is for `LazyVGrid`; a `LazyHGrid` does the same with rows and its
   (`adaptive_capped_before_flexible`). A flexible item whose maximum equals its minimum has that length
   (`flexible_maximum_at_minimum`). A grid beside a color in a stack takes its share of the length across it and only
   its columns' or rows' own along (`grid_beside_color_in_stack`).
+- O17. A scroll that leaves two or more of the scroll view's lengths between where its frame ended and where what shows
+  now starts leaves the rows between unbuilt; then the row before the first one mounted is built
+  (`cells_built_by_one_jump_*`, `..._in_short_*`, `..._in_long_*`, frames of 150 to 600 points;
+  `content_size_of_unbuilt_cells`, the equal rows). A `LazyHGrid` then mounts from the column boundary nearest the new
+  leading edge, though the column before may show, and builds no column beyond what shows; a `LazyVGrid` mounts from the
+  row the edge is in and builds one row more as in O13.
 
 ## Not known
 
 The recordings follow no rule found for: the content size after scrolling a grid of several sections or of rows of
-growing lengths; how far a jump has to go before the rows between stay unbuilt; and the offsets `scrollTo` reaches to
-cells not yet built. The jumps are asked again of grids of other lengths
-(`cells_built_by_one_jump_in_short_*`, `cells_built_by_one_jump_in_long_*`). Nashi takes a header's and footer's own lengths once a later section than the first layout's is
-built, and builds every row a scroll passes. See [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
+growing lengths; which of two columns cut by an edge a `LazyHGrid` mounts after a long jump, in one record of one
+length; and the offsets `scrollTo` reaches to cells not yet built. Nashi takes a header's and footer's own lengths once a
+later section than the first layout's is built, takes each section not evaluated as the mean of those that are, and
+has `scrollTo` evaluate every section to find its view. See [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
 
 ## Not probed
 

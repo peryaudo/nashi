@@ -638,7 +638,7 @@ extension ScrollViewReader: LayoutView {
     scrollViews(under: node, into: &found)
     for candidate in found {
         if let state = candidate.updateValue as? ScrollState {
-            guard state.contains(id) else { continue }
+            guard state.contains(id) || revealGridSections(under: candidate) else { continue }
             state.pending = (id, anchor)
             engine.invalidate()
             return
@@ -731,13 +731,13 @@ extension Section: FlattenedSection {
 }
 
 /// A modifier that a lazy stack puts on each row of the collection under it, as SwiftUI does for a ForEach.
-@MainActor private protocol RowModifier {
+@MainActor internal protocol RowModifier {
     static var rowsType: any View.Type { get }
     var rows: any View { get }
     func modifying(_ row: any View) -> any View
     func rowEnvironment(_ environment: EnvironmentValues) -> EnvironmentValues
 }
-private extension RowModifier {
+extension RowModifier {
     func rowEnvironment(_ environment: EnvironmentValues) -> EnvironmentValues { environment }
 }
 extension LayoutModifierView: RowModifier {
@@ -1029,7 +1029,7 @@ internal enum LazyRole: Hashable {
 }
 
 @MainActor internal struct LazyItem {
-    let view: @MainActor () -> any View
+    let view: any View
     let node: ViewNode
     let revision: Int
     let ids: [AnyHashable]
@@ -1057,13 +1057,14 @@ internal enum LazyRole: Hashable {
     func estimate(_ role: LazyRole) -> CGFloat { units[role] ?? mean(role) ?? mean(.row) ?? mean(nil) ?? 0 }
 }
 
-@MainActor private struct LazyList {
+@MainActor internal struct LazyList {
     var items: [LazyItem] = []
     var sections = 0
+    var deferral: GridDeferral?
 
-    fileprivate mutating func collect(_ view: any View, node: ViewNode, engine: ViewEngine, environment: EnvironmentValues,
+    mutating func collect(_ view: any View, node: ViewNode, engine: ViewEngine, environment: EnvironmentValues,
                           revision: Int, ids: [AnyHashable], role: LazyRole, section: Int?,
-                          modifiers: [any RowModifier] = [], deferring: Bool = false) {
+                          modifiers: [any RowModifier] = []) {
         func open<V: View>(_ view: V) {
             if view is EmptyView { return }
             if let part = view as? any FlattenedSection, let parts = part.parts, role == .row {
@@ -1073,31 +1074,21 @@ internal enum LazyRole: Hashable {
                 let pieces: [(any View, LazyRole)] = [(parts.header, .header), (parts.content, .row), (parts.footer, .footer)]
                 for (key, piece) in pieces.enumerated() where !(piece.0 is EmptyView) {
                     collect(piece.0, node: node.child(key), engine: engine, environment: environment,
-                            revision: revision, ids: ids, role: piece.1, section: index, modifiers: modifiers,
-                            deferring: deferring)
+                            revision: revision, ids: ids, role: piece.1, section: index, modifiers: modifiers)
                 }
                 return
             }
             // A header or footer of several views is one row.
             if role == .row, view is any FlattenedView, let container = view as? any ContainerView {
                 node.resetVisits()
-                let deferred = deferring ? (view as? any DeferredRows)?.deferredRows(in: node) : nil
+                if deferral?.take(view, into: &self, at: GridSite(node: node, engine: engine, environment: environment, revision: revision, ids: ids, section: section, modifiers: modifiers)) == true { return }
                 if node.dirty || node.childViews == nil || node.inputRevision != revision {
                     node.dirty = false
                     node.inputRevision = revision
                     node.bodyRevision = engine.nextRevision()
-                    node.childViews = deferred != nil ? [] : EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
+                    node.childViews = EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
                         EvaluationContext.evaluate(on: node) { container.children(in: node) }
                     }
-                }
-                for (key, make) in deferred ?? [] {
-                    let childNode = node.child(key)
-                    childNode.scrollIdentifier = key
-                    let owner = container.deferredClosureOwner
-                    items.append(LazyItem(view: {
-                        let view = EvaluationContext.deferredOwner.withValue(owner) { EvaluationContext.evaluate(on: childNode, make) }
-                        return modifiers.reversed().reduce(view) { $1.modifying($0) }
-                    }, node: childNode, revision: node.bodyRevision, ids: ids + [key], role: role, section: section))
                 }
                 let identifies = view is any IdentifyingContainer
                 for child in node.childViews! {
@@ -1105,7 +1096,7 @@ internal enum LazyRole: Hashable {
                     if identifies { childNode.scrollIdentifier = child.key }
                     collect(child.view, node: childNode, engine: engine, environment: environment,
                             revision: node.bodyRevision, ids: identifies ? ids + [child.key] : ids,
-                            role: role, section: section, modifiers: modifiers, deferring: deferring)
+                            role: role, section: section, modifiers: modifiers)
                 }
                 return
             }
@@ -1113,35 +1104,24 @@ internal enum LazyRole: Hashable {
                 node.resetVisits()
                 collect(modifier.rows, node: node.child(0), engine: engine,
                         environment: modifier.rowEnvironment(environment), revision: revision, ids: ids,
-                        role: role, section: section, modifiers: modifiers + [modifier], deferring: deferring)
+                        role: role, section: section, modifiers: modifiers + [modifier])
                 return
             }
             if role == .row, V.Body.self != Never.self, isCollection(V.self) {
                 node.resetVisits()
                 engine.evaluateBody(view, node: node, environment: environment, revision: revision)
                 collect(node.body!, node: node.child(0), engine: engine, environment: environment,
-                        revision: node.bodyRevision, ids: ids, role: role, section: section, modifiers: modifiers,
-                        deferring: deferring)
+                        revision: node.bodyRevision, ids: ids, role: role, section: section, modifiers: modifiers)
                 return
             }
             var identified = ids
             if let named = view as? any NamedView { identified.append(named.name) }
             var row: any View = view
             for modifier in modifiers.reversed() { row = modifier.modifying(row) }
-            items.append(LazyItem(view: { [row] in row }, node: node, revision: revision, ids: identified, role: role,
-                                  section: section))
+            items.append(LazyItem(view: row, node: node, revision: revision, ids: identified, role: role, section: section))
         }
         open(view)
     }
-}
-
-/// The views a lazy container takes from its content, one for each row or cell.
-@MainActor internal func lazyItems<Content: View>(_ content: Content, node: ViewNode, engine: ViewEngine,
-                                                  environment: EnvironmentValues, revision: Int) -> [LazyItem] {
-    var list = LazyList()
-    list.collect(content, node: node, engine: engine, environment: environment, revision: revision,
-                 ids: [], role: .row, section: nil, deferring: true)
-    return list.items
 }
 
 @MainActor private protocol NamedView {
@@ -1176,7 +1156,7 @@ extension IdentityView: NamedView {
             EvaluationContext.overlaysContent.withValue(false) {
                 stackAxis.$value.withValue(horizontal) {
                     dividerAxis.$value.withValue(horizontal) {
-                        engine.build(item.view(), node: item.node, environment: environment, revision: item.revision)
+                        engine.build(item.view, node: item.node, environment: environment, revision: item.revision)
                     }
                 }
             }
