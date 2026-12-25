@@ -111,7 +111,8 @@ These are choices, not facts about iOS; a recording of the open menu replaces wh
 - C1. A tap opens a menu without a primary action. With one, a tap runs it, and a long press of half a second opens the menu, while the finger stays.
 - C2. A long press of the same length on a view with a context menu opens it. A short tap goes to the view as without the modifier, and the long press
   does not also run the view's action. A drag of a sheet that starts
-  there ends the press, and once the menu has opened the finger drags the sheet no more.
+  there ends the press, and once the menu has opened the finger drags the sheet no more. A drag of a scroll view that starts there scrolls it and
+  opens nothing (`Tests/NashiBuildTests/test_menus_picture.py`).
 - C3. The open menu is a plain plate with a soft shadow, next to its source and inside the safe area, over everything of the app. A context menu dims
   the app and shows the preview, with its own soft shadow, beside it.
 - C4. Each item is an element in the tree with the button trait and its title as label, and its title is a text there, so

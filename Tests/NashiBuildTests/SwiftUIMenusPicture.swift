@@ -92,6 +92,24 @@ private struct Low: View {
     }
 }
 
+/// A scroll view with a context menu at its top and a menu near the bottom of the screen.
+private struct Scrolled: View {
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                Color(red: 1, green: 1, blue: 0).frame(height: 200)
+                    .contextMenu { Button("Held") { log("held") } }.placed("Yellow")
+                Color.white.frame(height: 480)
+                Menu("Low") {
+                    Button("One") { log("one") }
+                    Button("Two") {}
+                }.placed("Low")
+                Color.white.frame(height: 900)
+            }
+        }
+    }
+}
+
 private struct Dragged: View {
     var body: some View {
         Color.white.sheet(isPresented: .constant(true)) {
@@ -109,6 +127,7 @@ private struct Dragged: View {
             case "list": Low(inList: true)
             case "low": Low(inList: false)
             case "sheet": Dragged()
+            case "scroll": Scrolled()
             default: Root()
             }
         }

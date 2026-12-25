@@ -332,6 +332,34 @@ class MenuPictureTests(unittest.TestCase):
             wait_for(lambda: "Held" not in texts(), "closed")
             self.assertEqual(sheet_top(), resting)
 
+            # Inside a scroll view a menu keeps the declared order above its source, and runs its item.
+            low = launch("scroll", frames=2)["Low"]
+            connect()
+            tap(low[0] + low[2] / 2, low[1] + low[3] / 2)
+            wait_for(lambda: "One" in texts(), "scrolled menu")
+            found = texts()
+            self.assertLess(found["One"][1], low[1])
+            self.assertLess(found["One"][1], found["Two"][1])
+            tap(*middle_of(found["One"]))
+            wait_for(lambda: ran() == ["one"], ran())
+
+            # A drag of the scroll view from a view with a context menu scrolls it and opens nothing.
+            def yellow():
+                look()
+                red, green, blue = pixel(201, 230)
+                return min(red, green) > 150 and blue < 60
+
+            self.assertTrue(yellow())
+            client.touch(Client.BEGAN, 0, 201, 200)
+            client.touch(Client.MOVED, 0, 201, 170)
+            client.touch(Client.MOVED, 0, 201, 100)
+            time.sleep(1.5)
+            self.assertNotIn("Held", texts())
+            client.touch(Client.ENDED, 0, 201, 100)
+            client.wait_until_read()
+            self.assertNotIn("Held", texts())
+            wait_for(lambda: not yellow(), "scrolled")
+
 
 def middle_of(frame):
     x, y, width, height = frame
