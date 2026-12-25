@@ -893,7 +893,12 @@ private final class UnresolvedBlurLayer: CALayer {
         if let dragging { dragging.editing(true); return }
         pressed = engine.tapRegions.first { $0.count > 0 && $0.contains(point) }
         pressed?.press?(true)
-        menuHold.began(touch, at: point, in: engine) { [weak self] in self?.pressed?.press?(false); self?.pressed = nil }
+        // A touch that opens a menu is no longer a press, nor a drag of the sheet.
+        menuHold.began(touch, at: point, in: engine) { [weak self] in
+            self?.pressed?.press?(false)
+            self?.pressed = nil
+            self?.engine.presentation?.touchCancelled()
+        }
     }
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         if dragging == nil, let touch = touches.first, engine.presentation?.touchMoved(touch) == true {

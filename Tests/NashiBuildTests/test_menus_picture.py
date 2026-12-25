@@ -314,6 +314,24 @@ class MenuPictureTests(unittest.TestCase):
             client.wait_until_read()
             self.assertNotIn("Held", texts())
 
+            def sheet_top():
+                """The first point down the middle of the screen that the sheet's yellow has."""
+                look()
+                return next(y for y in range(0, 874, 2)
+                            if min(pixel(201, y)[:2]) > 150 and pixel(201, y)[2] < 60)
+
+            # Nor does a slide after the menu has opened move the sheet.
+            resting = sheet_top()
+            client.touch(Client.BEGAN, 0, 201, 200)
+            time.sleep(1.5)
+            self.assertIn("Held", texts())
+            client.touch(Client.MOVED, 0, 201, 320)
+            client.touch(Client.ENDED, 0, 201, 320)
+            client.wait_until_read()
+            tap(5, 860)
+            wait_for(lambda: "Held" not in texts(), "closed")
+            self.assertEqual(sheet_top(), resting)
+
 
 def middle_of(frame):
     x, y, width, height = frame
