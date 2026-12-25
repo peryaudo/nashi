@@ -13,6 +13,7 @@ target. "Declared" here means that it traps when used.
 - `Text.accessibilityLabel(_:)`, `accessibilityHeading(_:)`, `accessibilityTextContentType(_:)` and the speech modifiers.
 - `Text.customAttribute(_:)`, `TextAttribute`, `Text.Layout`, `attributedTextFormattingDefinition(_:)`, `typesettingLanguage`.
 - `View.foregroundColor(_:)`.
+- `EnvironmentValues.calendar`: a date style and a date format cannot be given a calendar by the environment.
 - The SwiftUI attributes `alignment`, `lineHeight`, `adaptiveImageGlyph` and `accessibility`, and the `uiKit`, `accessibility` and `appKit` scopes of attributed strings.
 - The coding conformances (`DecodableAttributedStringKey`, `EncodableAttributedStringKey`) of the SwiftUI keys: an attributed string that holds them is not coded.
 - `AttributedString(markdown:)` and its options are Foundation's and trap ([AttributedString](../../spec/Foundation/AttributedString.md), "Markdown").
@@ -38,8 +39,8 @@ All are public probes under `conformance/probes/SwiftUI/TextContents/`.
 |---|---|
 | `attributed_intent_emphasis`, `attributed_intent_html_and_breaks` | `InlinePresentationIntent` and `inlinePresentationIntent` ([AttributedString](../../spec/Foundation/AttributedString.md)) |
 | `markdown_in_button_and_label` | `Label`, and the title initializers of `Button` for these arguments |
+| `attributed_uikit_attributes`, `attributed_paragraph_style` | UIKit's attribute scope (Foundation's and UIKit's areas): `AttributedString(NSAttributedString)` keeps Foundation's attributes only, so UIKit's font, background and paragraph style of a bridged string do not show |
 
-| `attributed_uikit_attributes`, `attributed_paragraph_style` | UIKit's font, background and paragraph style attributes of a bridged `NSAttributedString` show | `AttributedString(NSAttributedString)` keeps Foundation's attributes only | UIKit's attribute scope (Foundation's and UIKit's areas) |
 
 ### Single pixels (PROMPT.md §7.6, "Single pixels in a line of an app")
 
