@@ -424,7 +424,8 @@ The target gives the only toolbar item of a screen, when it is a `Button<Text>`,
 text on each side and at least 44, so the text is in its middle and the capsule is 115.333333 wide for a text of 87.333333, ending 16 points
 from the bar's edge. Another button alone has a capsule 10 points wider than its label on each side and at least 44, but for an image label 4
 ([below](#several-items-and-a-label-that-is-not-a-text)). Buttons that share a shape have 11 on each side
-([Toolbars](Toolbars.md#oracle-answers)).
+([Toolbars](Toolbars.md#oracle-answers)). A lone item whose label is a `Text` in a face of its own has 16 on each side
+([Menus](Menus.md#oracle-answers), Q13).
 
 The page of `sharedBackgroundVisibility(_:)` (https://developer.apple.com/documentation/swiftui/toolbarcontent/sharedbackgroundvisibility(_:),
 read 2026-12-23) says that in contexts such as the iOS navigation bar toolbar items are given a glass background, shared by the items of one

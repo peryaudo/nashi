@@ -79,11 +79,11 @@ Closed menu
   navigation bar a label stands as a button's (`toolbar_item_shape_label`, `toolbar_item_text_label`).
 - Q7. The content closures run when the menu is made, those of a submenu too; the bodies and `onAppear` of views in them do not run before
   it opens, also after a change of state (`content_closures_before_opening`, `content_after_state_change`).
-
-- Q13. A lone `Button` or `Menu` at either end of a navigation bar whose label is a `Text`, bare or under a modifier: the label's place and the
-  shape's span, at labels of several widths (`toolbar_lone_*`).
-- Q14. A shape with a hierarchical style (`.secondary`, `.tertiary`) in the label of a `Button` and of a `Menu`, with and without a tint: its color
-  (`hierarchical_levels_in_button_and_menu`).
+- Q13. A lone `Button` or `Menu` at either end of an inline navigation bar whose label is a `Text` in a face of its own, bare or under a
+  modifier, has a shape 16 points from the bar's edge that reaches 16 points beyond the label on each side, at labels 20, 40, 60 and 100
+  points wide (`toolbar_lone_buttons_bare_text`, `toolbar_lone_buttons_modified_text`, `toolbar_lone_menus_text`).
+- Q14. A shape with `.secondary` or `.tertiary` in the label of a `Button` or a `Menu` is painted at a half or a quarter of the button's
+  color, the accent color or the tint (`hierarchical_levels_in_button_and_menu`).
 
 Context menu on a closed view
 

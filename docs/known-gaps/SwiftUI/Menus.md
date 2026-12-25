@@ -32,14 +32,23 @@ collapsible section are not documented as items and trap too.
 - The open menu does not follow a change of state, and does not close when its source goes away; a tap closes it.
 - `nashi tap --long` is not implemented ([NashiHost/TapAndType](../NashiHost/TapAndType.md)). A long press is a finger of a live session that stays.
 
-## A probe that fails
+## Probes that fail
 
-- `toolbar_item_text_label`: two toolbar buttons with a `Text` label 40 points wide, one of them a `Menu` and one a `Button`. iOS puts the labels at
-  x = 32 and x = 330, 16 points inside the 16-point edge; the target puts them at 26 and 336, by the 10 points of
-  [NavigationStack](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-a-text-button-in-the-bar) for a button that is not a `Button<Text>`
-  (its 14 for a `Button<Text>` would give 30). The `Button` differs as the `Menu` does, so this is the bar's rule. It also records white under
-  the menu's label and 0.992 under the button's, where the target paints 0.984, the fill of its capsule, under the menu's. Recordings of lone
-  buttons in the bar with `Text` labels of several widths, bare and under a modifier, would settle the width.
+- `toolbar_item_text_label`: the frames match. iOS records white in the middle of the `Menu`'s label and 0.992 in that of the `Button` beside
+  it; the target paints 0.984, the fill of its capsule, under both. The difference, 4/255 at most, is the bar's glass, which is not drawn
+  (ADR-0301).
+- `toolbar_lone_buttons_modified_text` and `toolbar_lone_menus_text`: the shapes and the ink match. The labels' frames that iOS records
+  after a window of the same frame names was taken down are those of that earlier window (20 points wide inside a shape 72 wide at
+  `width40`, and `bare100Frames` where the step measures nothing): the bar of the window taken down evaluates its labels once more. The target
+  records the frames of the bar on screen. A probe that names each mount's frames apart would settle what each bar gives.
+
+## The bar's inset of a text
+
+A lone item whose label is a `Text` in a face of its own stands 16 points inside its shape (Menus memo, Q13). In the system's face the target
+keeps the 14 of a `Button<Text>` and the 10 of another button
+([NavigationStack](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-a-text-button-in-the-bar)), which the recorded width of
+`Allow Push` rests on; whether iOS gives the system's face 16 too, and the target's bar text is 4 points too wide, is not known. The frames of
+a system-face label beside the shape's would settle it.
 
 ## Not verified against the oracle
 

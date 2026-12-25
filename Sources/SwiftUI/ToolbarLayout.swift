@@ -84,6 +84,8 @@ internal enum ToolbarMetrics {
         if shared { return bottom ? 13 : 11 }
         if button.isImage { return bottom ? 13 : 4 }
         if bottom { return 16 }
+        // A text in a face of its own stands 16 inside, under a modifier too (SwiftUI/Menus `toolbar_lone_*`).
+        if only, let font = item.layout.textSpacing?.font, !nashiIsSystemFont(font) { return 16 }
         return button.isText && only ? 14 : 10
     }
 

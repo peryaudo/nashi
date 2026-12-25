@@ -14,6 +14,8 @@ internal struct TextSpacing {
     let leading: CGFloat?
     let above: CGFloat
     let below: CGFloat
+    /// The font, where this is the spacing of one text.
+    private(set) var font: UIFont?
 
     /// A horizontal stack takes the widest distances of the texts in it (SwiftUI/SystemFont default_spacing_*).
     init?(row texts: [TextSpacing], onlyTexts: Bool) {
@@ -22,6 +24,7 @@ internal struct TextSpacing {
     }
 
     init(font: UIFont, scale: CGFloat) {
+        self.font = font
         leading = font.leading
         // Text memo, "Stack spacing beside a view that is not text".
         above = -font.descender + (font.lineHeight * scale / 10).rounded(.up) / scale
