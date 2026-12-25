@@ -3727,8 +3727,20 @@ precondition(germanSize.width > englishSize.width)
                 for child in node["children"]:
                     yield from nodes(child)
 
+            # A launch or an update is over once the app takes no more processor time for two seconds.
+            def rest():
+                def used():
+                    status = Path(f"/proc/{pid}/stat").read_text()
+                    return sum(map(int, status.rpartition(")")[2].split()[11:13]))
+
+                deadline = time.monotonic() + HANG_LIMIT
+                previous = -1
+                while (now := used()) != previous:
+                    self.assertLess(time.monotonic(), deadline, "the app never came to rest")
+                    previous = now
+                    time.sleep(2)
+
             def read():
-                time.sleep(0.5)
                 return {element["label"]: element["frame"]
                         for node in nodes(json.loads(command("tree")))
                         for element in node.get("accessibilityElements", []) if element["label"]}
@@ -3736,6 +3748,7 @@ precondition(germanSize.width > englishSize.width)
             def tap(labels, label):
                 x, y, width, height = labels[label]
                 command("tap", f"{x + width / 2},{y + height / 2}")
+                rest()
                 return read()
 
             def inked(pixel, frame):
@@ -3762,20 +3775,13 @@ precondition(germanSize.width > englishSize.width)
             command("install", "app-storage", executable)
             session = command("run", "app-storage").strip()
             pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
-            def used():
-                return sum(map(int, Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[11:13]))
-
             try:
-                # The launch is over once the app takes no more processor time for two seconds.
-                deadline = time.monotonic() + HANG_LIMIT
-                previous = -1
-                while (now := used()) != previous:
-                    self.assertLess(time.monotonic(), deadline, "the app never came to rest")
-                    previous = now
-                    time.sleep(2)
+                rest()
                 # A second reading of an unchanged screen brings the accessibility client.
                 command("tree")
+                rest()
                 command("tree")
+                rest()
                 labels = read()
                 drawn(labels, "values false 7 2.5 low nil", "converted 5 2 low 31",
                       "stored absent absent absent absent absent 31", "others 3 true 1.5",
