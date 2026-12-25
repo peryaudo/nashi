@@ -45824,6 +45824,618 @@
       "url": "https://developer.apple.com/documentation/swiftui/text/baselineoffset(_:)",
       "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/TextContents/attributed_spacing_against_modifiers"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)-3200l",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A>(_ title: Text, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)-2gsoj",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<S, A>(_ title: S, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A) -> some View where S : StringProtocol, A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)-1bkka",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, M>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)-6awwp",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, M>(_ title: Text, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)-8dvt8",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<S, A, M>(_ title: S, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where S : StringProtocol, A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)-3rabc",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, M>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)-78spw",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, T>(_ title: Text, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)-4rhk6",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<S, A, T>(_ title: S, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where S : StringProtocol, A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)-9h5um",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, T>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, M, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)-29bp4",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, M, T>(_ title: Text, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)-3md6l",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<S, A, M, T>(_ title: S, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where S : StringProtocol, A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)-8584l",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(_:isPresented:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<A, M, T>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:presenting:actions:message:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_alerts"
+    },
+    {
+      "name": "View.alert(isPresented:error:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<E, A>(isPresented: Binding<Bool>, error: E?, @ContentBuilder actions: () -> A) -> some View where E : LocalizedError, A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(ispresented:error:actions:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_error_alerts"
+    },
+    {
+      "name": "View.alert(isPresented:error:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func alert<E, A, M>(isPresented: Binding<Bool>, error: E?, @ContentBuilder actions: (E) -> A, @ContentBuilder message: (E) -> M) -> some View where E : LocalizedError, A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/alert(ispresented:error:actions:message:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_error_alerts"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)-87n66",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)-55h6a",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<S, A>(_ title: S, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A) -> some View where S : StringProtocol, A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)-46zbb",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, M>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)-2s7pz",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, M>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)-2tbci",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<S, A, M>(_ title: S, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where S : StringProtocol, A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)-1r2g1",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, M>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ContentBuilder actions: () -> A, @ContentBuilder message: () -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:message:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)-9ibgk",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, T>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)-51pyu",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<S, A, T>(_ title: S, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where S : StringProtocol, A : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)-9quvm",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, T>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A) -> some View where A : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, M, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)-8y541",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, M, T>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)-1iv4u",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<S, A, M, T>(_ title: S, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where S : StringProtocol, A : View, M : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)-3s8wb",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
+    },
+    {
+      "name": "View.confirmationDialog(_:isPresented:titleVisibility:presenting:actions:message:)",
+      "kind": "method",
+      "declaration": "nonisolated func confirmationDialog<A, M, T>(_ titleResource: LocalizedStringResource, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ContentBuilder actions: (T) -> A, @ContentBuilder message: (T) -> M) -> some View where A : View, M : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:presenting:actions:message:)",
+      "area": "SwiftUI/Dialogs",
+      "compileProbe": "SwiftUI/Dialogs/compile_confirmation_dialogs"
     }
   ]
 }
