@@ -566,8 +566,14 @@ class Item(ItemStart):
             from_review = (given is None and not landing and self.probes_closed() and match in current
                            and number in self.probe_answers and not self.steps.names_holdout(
                                self.wt, current[match] + "\n" + self.probe_answers[number].summary))
-            if given and number in given or from_review:
+            if given and number in given:
                 self.record_dispute(number, current.pop(match))
+                disputed = True
+            elif from_review:
+                reason = (f"answered probe finding raised again: {current.pop(match)}\n"
+                          f"Probe author's answer:\n{self.probe_answers[number].summary}")
+                self.class_as_gaps({number: reason}, {number: ""},
+                                   {number: (reason, "answered review finding raised again")})
                 disputed = True
         if unmet := authored.get("unmet"):
             self.stuck(unmet)
@@ -911,7 +917,7 @@ class Item(ItemStart):
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
         self.last_review = compact(code)
-        self.previous_goal_findings = goal_findings
+        self.previous_goal_findings = goal_findings - self.gapped
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
             probes = self.carrier_findings(probes, held)
         self.review_holdouts = tuple(i for i, _ in probes if i in held)
@@ -926,40 +932,58 @@ class Item(ItemStart):
         """Class once each must-fix finding that came back with nothing new (PROMPT.md §7.6).
 
         `unchanged` is the reason of an unchanged tree. One that lacks only a recording becomes a gap and
-        leaves the findings returned; any other ends the run. One that names a holdout probe is not classed."""
-        if unchanged:
-            if any(i in held for i, _ in must):
-                self.end_review(unchanged)
-            returned = must
-        else:
-            returned = [(i, f) for i, f in must if i not in held and (
-                f.get("repeated") and earlier or f["problem"] in self.previous_goal_findings
-                or f["problem"] in self.gapped)]
-        new, reasons = {}, {}
+        leaves the findings returned; any other ends the run. One that names a holdout probe is not classed.
+        One classed before is dropped only when the reviewer marks that nothing new bears on it."""
+        public = unchanged and unchanged.partition("\n")[0]
+        if unchanged and any(i in held for i, _ in must):
+            self.end_review(unchanged, public)
+        dropped = [(i, f) for i, f in must if i not in held and f.get("repeated") and f["problem"] in self.gapped]
+        returned = [(i, f) for i, f in must if (i, f) not in dropped and (unchanged or i not in held and (
+            f.get("repeated") and earlier or f["problem"] in self.previous_goal_findings))]
+        full, places, reasons, problems = {}, {}, {}, set()
         for _, finding in returned:
-            if finding["problem"] in self.gapped:
-                continue
-            said = compact({key: finding[key] for key in ("file", "line", "problem") if key in finding})
             number = self.next_probe_number
             self.next_probe_number += 1
-            new[number] = "\n".join([f"answered review finding raised again: {said}", *earlier])
-            reasons[number] = unchanged or (finding["problem"] if finding["problem"] in self.previous_goal_findings
-                                            else new[number]), finding["problem"]
-        if new:
-            entries = self.classify_disputes(new, in_review=True)
-            failed = [number for number in new if number not in entries]
-            if failed:
-                self.end_review(reasons[failed[0]][0])
-            self.disputes.update(new)
-            self.gap_entries.update(entries)
-            self.gapped.update(problem for _, problem in reasons.values())
-            self.keep_disputes()
-        return [pair for pair in must if pair not in returned]
+            said = compact({key: finding[key] for key in ("file", "line", "problem") if key in finding})
+            full[number] = "\n".join([f"answered review finding raised again: {said}", *earlier])
+            # A probe finding's text and place are for the probe author alone (PROMPT.md §7.4).
+            places[number] = ("" if finding["where"] == "probe" else
+                              f" at {finding['file']}" + (f":{finding['line']}" if "line" in finding else ""))
+            if unchanged:
+                reasons[number] = unchanged, public
+            elif finding["problem"] in self.previous_goal_findings:
+                reasons[number] = finding["problem"], finding["problem"]
+            else:
+                reasons[number] = full[number], f"answered review finding raised again{places[number]}"
+            problems.add(finding["problem"])
+        if full:
+            self.class_as_gaps(full, places, reasons)
+            self.gapped |= problems
+        # A finding classed before that comes with something new is an open finding again.
+        self.gapped -= {f["problem"] for i, f in must if (i, f) not in dropped + returned}
+        return [pair for pair in must if pair not in dropped + returned]
 
-    def end_review(self, reason):
+    def class_as_gaps(self, full, places, reasons):
+        """Make each returned finding of `full` a dispute with its gaps entry, or end the run.
+
+        `reasons` gives the planner's and the public reason of each. The implementer gets the classifier's
+        public statement, never the finding."""
+        if self.phase != "Review":
+            self.enter("Review")
+        entries = self.classify_disputes(full)
+        for number in full:
+            if number not in entries:
+                self.end_review(*reasons[number])
+        for number, (path, gap) in entries.items():
+            self.disputes[number] = f"answered review finding raised again{places[number]}: {gap}"
+            self.gap_entries[number] = path, gap
+        self.keep_disputes()
+
+    def end_review(self, reason, public):
+        """End the run stuck. The planner gets `reason`; the next run's implementer only `public`."""
         if self.planner:
             self.planner.update(status="stuck", reason=reason)
-        self.stuck(reason)
+        self.stuck(reason, failure=public)
 
     def land_answer(self, directory, command):
         ran = self.run(directory, command, True)
@@ -1228,6 +1252,7 @@ class Item(ItemStart):
         if new:
             if not self.probes_closed():
                 self.stuck("")
+            self.enter("Review")
             entries = self.classify_disputes(new)
             if entries.keys() != new.keys():
                 self.stuck("")
@@ -1270,10 +1295,8 @@ class Item(ItemStart):
         self.last_judge = task
         return task
 
-    def classify_disputes(self, disputes, *, in_review=False):
+    def classify_disputes(self, disputes):
         """The gaps entry, (file, statement), of each dispute that lacks only a probe or a recording."""
-        if not in_review:
-            self.enter("Review")
         task = ("Classify the disputes below: answered findings that came back with nothing new. This is no review "
                 "of the diff: raise no finding and write no findings file. The probe set of the item is closed "
                 "(PROMPT.md §7.6, Bound of the review). Give each dispute by its number one class. probe-only: "

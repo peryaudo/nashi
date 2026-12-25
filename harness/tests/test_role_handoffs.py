@@ -502,6 +502,29 @@ class ReturnedFindings(unittest.TestCase):
         for part in (GAPS, GAP, "Disputed probe finding "):
             self.assertIn(part, writes[0])
 
+    def assert_kept_from_the_implementer(self, *texts):
+        sent = [task for event in self.events if event["type"] == "nashi-implementer"
+                for task in (event["prompt"], event["handoff"])]
+        self.assertTrue(sent)
+        for task in sent:
+            for text in texts:
+                self.assertNotIn(text, task)
+
+    def test_a_returned_probe_finding_reaches_the_implementer_only_as_its_public_gap(self):
+        # A probe finding may quote what the holdout records without naming a probe (PROMPT.md §7.4).
+        finding = dict(PROBE_REVIEW, problem="The sealed set expects 41977 after two inserts.")
+        flagged = dict(finding, repeated=True)
+        for name, second, changing in (("unchanged tree", finding, False), ("marked", flagged, True)):
+            with self.subTest(name):
+                self.run_steps(ReturnedSteps(
+                    [{"findings": [finding]}, {"findings": [second]}, classified(number=2), {"findings": []}],
+                    authors=[work("Nothing to add for 41977.")], changing=changing))
+                # The author does not identify the repeat here; the review does.
+                self.assertEqual(self.result["status"], "landed", self.result)
+                self.assertTrue(any(f"answered review finding raised again: {GAP}" in t
+                                    for t in self.tasks("implementer")))
+                self.assert_kept_from_the_implementer("41977", finding["file"])
+
     def test_a_returned_finding_that_lacks_only_a_recording_becomes_a_gap(self):
         flagged = dict(self.CODE, repeated=True)
         for name, first, second, changing in (
@@ -531,25 +554,40 @@ class ReturnedFindings(unittest.TestCase):
 
     def test_a_finding_classed_once_is_dropped_when_it_returns_again(self):
         self.run_steps(ReturnedSteps(
-            [{"findings": [self.GOAL]}, {"findings": [self.GOAL]}, classified(), {"findings": [self.GOAL]}],
-            changing=True))
+            [{"findings": [self.GOAL]}, {"findings": [self.GOAL]}, classified(),
+             {"findings": [dict(self.GOAL, repeated=True)]}], changing=True))
         self.assert_gap_lands()
         # The first work, the repair of the first review and the gaps entry; the third review sends nothing back.
         self.assertEqual(len(self.tasks("implementer")), 3)
         self.assertEqual(len(self.tasks("reviewer")), 4)
+
+    def test_a_classed_finding_that_comes_with_something_new_goes_back_and_can_stop_the_landing(self):
+        # The reviewer leaves `repeated` unmarked: a golden or a changed line now bears on the point.
+        steps = [{"findings": [self.GOAL]}, {"findings": [self.GOAL]}, classified(), {"findings": [self.GOAL]}]
+        self.run_steps(ReturnedSteps(steps + [{"findings": []}], changing=True))
+        self.assertEqual(self.result["status"], "landed", self.result)
+        repairs = [t for t in self.tasks("implementer") if t.startswith("Apply these must-fix review findings")]
+        self.assertEqual(len(repairs), 2)
+        self.run_steps(ReturnedSteps(
+            steps + [{"findings": [self.GOAL]}, classified("wrong-result", number=2)], changing=True))
+        self.assertEqual(self.result["status"], "stuck", self.result)
+        # The run ends with the gap not yet written listed before the reason.
+        self.assertEqual(self.result["reason"], f"answered review finding raised again at {REVIEW['file']}:"
+                         f"{REVIEW['line']}: {GAP}\n\n{self.GOAL['problem']}")
+        self.assertFalse(any(e.get("command", "").startswith("harness/land ") for e in self.events))
 
     def test_a_probe_finding_the_author_answered_before_is_classed_before_landing(self):
         finding = dict(PROBE_REVIEW, problem="The empty input has no probe.")
         for kind, status in (("probe-only", "landed"), ("violation", "stuck")):
             with self.subTest(kind=kind):
                 self.run_steps(ReturnedSteps(
-                    [{"findings": [finding]}, {"findings": [finding]}, {"findings": []}, classified(kind),
-                     {"findings": []}],
+                    [{"findings": [finding]}, {"findings": [finding]}, classified(kind), {"findings": []}],
                     authors=[work(REFUSAL), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])],
                     changing=True))
                 self.assertEqual(self.result["status"], status, self.result)
                 if status == "landed":
                     self.assertTrue(any(GAP in t for t in self.tasks("implementer")))
+                    self.assert_kept_from_the_implementer(finding["problem"], REFUSAL)
                 else:
                     self.assertIn(finding["problem"], self.result["reason"])
                     self.assertIn(REFUSAL, self.result["reason"])

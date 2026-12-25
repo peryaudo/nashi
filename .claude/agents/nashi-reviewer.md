@@ -13,7 +13,7 @@ Each review is a fresh session. Your task includes your earlier findings and the
 
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`; `<slug>` is the id with `/` replaced by `_`.
 
-Set `repeated` to true on a finding that an earlier review raised and an owner answered, when no new golden, test result or changed line bears on it. The flow has it classed once: one that lacks only a recording becomes a gap, any other ends the run.
+Set `repeated` to true on a finding that an earlier review raised and an owner answered, when no new golden, test result or changed line bears on it. The flow has it classed once: one that lacks only a recording becomes a gap, any other ends the run. Leave it false when something new does bear on a finding recorded as a gap.
 
 Bound of the review (`PROMPT.md` §7.6). Your task gives the item's kind, the review round and whether the probe set is closed. It is closed from the start for a `fix` or `app` item, except for the probes its goal names or counts, and for every item once its second review round begins. It overrides the rules below that ask for more probes. In a closed set:
 - A finding that asks only for a recording, a `Goal unmet:` one too, and shows no violation, crash, hang, lost data or wrong result (below) goes to the probe author while the goal's count of probes has places left (your task gives the counts): must-fix with `where` `probe`.

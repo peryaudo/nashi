@@ -190,8 +190,12 @@ classification of disputes described below, whichever role raised it:
   earlier review of the run), and a goal finding with the exact problem text of one in the preceding
   review are classed at that review.
 
-At a review, a `probe-only` finding is recorded as a dispute with its gaps entry and goes to no
-owner. A finding of the same problem text that comes back again is dropped. Any other class, or no
+Review findings are classed at once, those the probe author answered before among them. A
+`probe-only` finding is recorded as a dispute with its gaps entry and goes to no owner. The
+dispute holds the classifier's `gap` statement and, for a finding not in probes, its place, never
+the finding or an earlier exchange: a probe finding may quote the holdout (PROMPT.md §7.4). One of
+the same problem text is dropped when it comes back marked `repeated`; without the mark something
+new bears on it, and it goes to its owner as a new finding. Any other class, or no
 class, ends the run `stuck` with the reason the repeat had: the unchanged tree with both reviews and
 the owners' answers, the goal problem text, or the finding with the earlier exchange. A finding that
 names a holdout probe is not classed: on the unchanged tree it ends the run as before, and no gaps
