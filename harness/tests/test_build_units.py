@@ -26,7 +26,7 @@ from hang_limit import HANG_LIMIT
 sys.dont_write_bytecode = True
 
 COPIED = ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
-          "harness/relocation.py", "harness/first_build.py", "Sources/UIKit/build-module", "toolchain/SWIFT_VERSION")
+          "harness/relocation.py", "harness/first_build.py", "harness/compiler_threads.py", "Sources/UIKit/build-module", "toolchain/SWIFT_VERSION")
 
 FRAMEWORKS = '''#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
@@ -177,10 +177,11 @@ LINKED_HEADER = ("// SPDX-License-Identifier: Apache-2.0\nint linked_value(void)
 OBJECT = "// SPDX-License-Identifier: Apache-2.0\nint linked_value(void) { return 0; }\n"
 UIKIT = '''// SPDX-License-Identifier: Apache-2.0
 import Base
+internal import NashiPublicSuffixes
 
 public func uiBody() -> Int { baseBody() * 1000 + baseHeader() * 100 + baseInline() * 10 }
 @inlinable public func uiInline() -> Int { 5 }
-package func uiPackage() -> Int { 6 }
+package func uiPackage() -> Int { 5 + nashiPublicSuffixes.count }
 '''
 SWIFTUI = '''// SPDX-License-Identifier: Apache-2.0
 import UIKit
@@ -256,7 +257,10 @@ class ReuseTests(unittest.TestCase):
         write("Sources/SwiftUI/Extra.swift", EXTRA)
         write("Sources/nashi/main.swift", MAIN)
         write("ThirdParty/material-symbols/rounded-24px.svgs", "icons\n")
-        write("ThirdParty/effective-tld-names/EffectiveTLDNames.swift", "// SPDX-License-Identifier: Apache-2.0\n")
+        write("Sources/UIKit/PublicSuffixes/PublicSuffixes.swift",
+              "// SPDX-License-Identifier: Apache-2.0\npackage var nashiPublicSuffixes: [String] { ETLD_NAMES_LIST }\n")
+        write("ThirdParty/effective-tld-names/EffectiveTLDNames.swift",
+              '// SPDX-License-Identifier: Apache-2.0\nlet ETLD_NAMES_LIST: [String] = ["ac"]\n')
         write("ThirdParty/some-font/font.ttf", "a font\n")
 
     def setUp(self):
@@ -312,6 +316,10 @@ class ReuseTests(unittest.TestCase):
     def test_a_body_of_uikit(self):
         self.change("Sources/UIKit/UIKit.swift", "* 1000", "* 2000")
         self.check(["UIKit"], "2230 5 6\n")
+
+    def test_the_suffix_list_makes_its_module_and_uikit_again(self):
+        self.change("ThirdParty/effective-tld-names/EffectiveTLDNames.swift", '["ac"]', '["ac", "ad"]')
+        self.check(["NashiPublicSuffixes", "UIKit"], "1230 5 7\n")
 
     def test_a_body_of_the_frameworks(self):
         self.change("Sources/ObjCRuntime/Base.swift", "Int { 1 }", "Int { 7 }")
@@ -486,7 +494,7 @@ class ReuseTests(unittest.TestCase):
         self.assertIn("frameworks.base", units)
 
     def test_a_package_declaration(self):
-        self.change("Sources/UIKit/UIKit.swift", "package func uiPackage() -> Int { 6 }",
+        self.change("Sources/UIKit/UIKit.swift", "package func uiPackage() -> Int { 5 + nashiPublicSuffixes.count }",
                     "package func uiPackage(_ x: Int = 4) -> Int { x }")
         units = self.check(None, "1230 5 4\n")
         self.assertIn("SwiftUI", units)
@@ -547,7 +555,7 @@ class ReuseTests(unittest.TestCase):
         self.assertEqual(self.build()[0], [])
 
     def later(self, unit):
-        names = [*FRAMEWORK_UNITS, "Symbols", "CoreImage", "QuartzCore", "UIKit"]
+        names = [*FRAMEWORK_UNITS, "Symbols", "CoreImage", "QuartzCore", "NashiPublicSuffixes", "UIKit"]
         inventory = runpy.run_path(str(ROOT / "harness/target_modules.py"))
         names += [name for name in inventory["TARGET_SWIFT_MODULES"] if name not in names] + list(inventory["TARGET_EXECUTABLES"])
         return names[names.index(unit):]

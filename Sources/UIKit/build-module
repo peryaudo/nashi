@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Builds UIKit or QuartzCore for the Nashi target, beside the modules it rests on.
 
-    Sources/UIKit/build-module --frameworks <dir> --out <dir> [--module UIKit|QuartzCore] [--sources <dir>] [--timeout <seconds>] [--trace <file>]
+    Sources/UIKit/build-module --frameworks <dir> --out <dir> [--module UIKit|QuartzCore|NashiPublicSuffixes]
+                               [--sources <dir>] [--suffixes <dir>] [--timeout <seconds>] [--trace <file>]
 
 --frameworks is the directory of the preceding framework build: its flags.json (version 1)
 names the compilers, the triple, and the flags to compile against and link with the modules
@@ -10,9 +11,14 @@ below the module being built. The package (Package.swift) is still built with th
 toolchain, so these frameworks are built here with Nashi's compilers.
 
 The sources are the regular files *.swift directly in --sources, by default Sources/<module>; there must be at least one.
-UIKit built from its own directory also takes the sources in SystemIcons/ there and the MPL-2.0 file
-of ThirdParty/effective-tld-names, unmodified, and gets in lib/ the bundle of the icon set
-(ThirdParty/material-symbols), which the library reads from beside itself.
+UIKit built from its own directory also takes the sources in SystemIcons/ there, gets in lib/ the
+bundle of the icon set (ThirdParty/material-symbols), which the library reads from beside itself, and
+links the module NashiPublicSuffixes: the MPL-2.0 file of ThirdParty/effective-tld-names, unmodified,
+and the sources in PublicSuffixes/, compiled apart and without optimization. --suffixes names the
+directory `--module NashiPublicSuffixes` made it in; without it, it is made in <out>/suffixes.
+
+--module NashiPublicSuffixes makes include/NashiPublicSuffixes.swiftmodule and the static library
+lib/libNashiPublicSuffixes.a, and takes no --sources.
 
 --out is created, or emptied of what an earlier run of this tool made, and afterwards holds
 
@@ -24,6 +30,9 @@ of ThirdParty/effective-tld-names, unmodified, and gets in lib/ the bundle of th
     flags.json                      the flags.json of --frameworks with the search paths of this
                                     module added to swiftc_flags and link_flags: what a client
                                     passes to compile against all the modules, link, and run
+
+The compiler runs as many jobs side by side as the limits of the process allow
+(harness/compiler_threads.py); with one it compiles the files one after another.
 
 --timeout is the whole number of seconds the compiler may take, from 1 to 86400 (default 900).
 --trace names the file the compiler writes the modules it loads to (tools/build reads it).
@@ -41,10 +50,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAILED = 1
-MADE = ("include", "lib", "symbols", "flags.json")
+MADE = ("include", "lib", "symbols", "flags.json", "suffixes")
 FLAGS_VERSION = 1
 ICON_BUNDLE = "rounded-24px.svgs"
 SUFFIX_SOURCE = os.path.join("effective-tld-names", "EffectiveTLDNames.swift")
+SUFFIX_MODULE = "NashiPublicSuffixes"
 FLAGS_LIMIT = 1 << 20
 TIMEOUT_LIMIT = 86400
 TEXT_KEYS = ("triple", "swiftc", "clang")
@@ -171,19 +181,60 @@ def empty(out, module):
         f.write("made by Sources/UIKit/build-module\n")
 
 
-def build(frameworks, out, sources_directory, timeout, module, trace=None):
+def repository():
+    """The top of the worktree, with harness/ importable."""
+    top = os.path.dirname(os.path.dirname(HERE))
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, os.path.join(top, "harness"))
+    return top
+
+
+def suffix_sources():
+    suffixes = os.path.join(HERE, "..", "..", "ThirdParty", SUFFIX_SOURCE)
+    if not os.path.lexists(suffixes) or not stat.S_ISREG(os.lstat(suffixes).st_mode):
+        raise Failed("%s is not a regular file; it holds names the lookup reads" % suffixes)
+    return [*swift_sources(os.path.join(HERE, "PublicSuffixes"), SUFFIX_MODULE), suffixes]
+
+
+def build_suffixes(flags, out, timeout, trace=None):
+    """Compiles the suffix module into the empty directory `out`."""
+    sources = suffix_sources()
+    top = repository()
+    import relocation
+    include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
+    os.makedirs(include)
+    os.makedirs(lib)
+    library = os.path.join(lib, "lib%s.a" % SUFFIX_MODULE)
+    # One object of a fixed name, archived without times: the library is the same from two builds.
+    compiled = os.path.join(lib, SUFFIX_MODULE + ".o")
+    run(relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-module-name", SUFFIX_MODULE, "-package-name", "NashiUI",
+         "-parse-as-library", "-Onone", "-whole-module-optimization", "-emit-module", "-emit-module-path", os.path.join(include, SUFFIX_MODULE + ".swiftmodule"),
+         *(["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] if trace else []),
+         "-emit-object", *flags["swiftc_flags"], *sources, "-o", compiled], compiled, top), timeout, top)
+    run(["ar", "rcsD", library, compiled], timeout)
+    os.remove(compiled)
+    for made in (os.path.join(include, SUFFIX_MODULE + ".swiftmodule"), library):
+        if not os.path.isfile(made):
+            raise Failed("the compiler ended with status 0 and did not write %s" % made)
+
+
+def build(frameworks, out, sources_directory, timeout, module, trace=None, suffixes=None):
     flags = read_flags(frameworks)
+    if module == SUFFIX_MODULE:
+        if os.path.realpath(out) == os.path.realpath(frameworks):
+            raise Failed("--out and --frameworks are the same directory, %s" % out)
+        empty(out, module)
+        build_suffixes(flags, out, timeout, trace)
+        return
     sources = swift_sources(sources_directory, module)
     icons = None
+    own = False
     if module == "UIKit" and os.path.realpath(sources_directory) == os.path.realpath(os.path.join(HERE, "..", module)):
         sources += swift_sources(os.path.join(HERE, "SystemIcons"), module)
         icons = os.path.join(HERE, "..", "..", "ThirdParty", "material-symbols", ICON_BUNDLE)
         if not os.path.lexists(icons) or not stat.S_ISREG(os.lstat(icons).st_mode):
             raise Failed("%s is not a regular file; it holds the icons" % icons)
-        suffixes = os.path.join(HERE, "..", "..", "ThirdParty", SUFFIX_SOURCE)
-        if not os.path.lexists(suffixes) or not stat.S_ISREG(os.lstat(suffixes).st_mode):
-            raise Failed("%s is not a regular file; it holds names the lookup reads" % suffixes)
-        sources.append(suffixes)
+        own = True
     if os.path.realpath(out) == os.path.realpath(frameworks):
         raise Failed("--out and --frameworks are the same directory, %s" % out)
     empty(out, module)
@@ -191,21 +242,35 @@ def build(frameworks, out, sources_directory, timeout, module, trace=None):
     for directory in (include, lib, symbols):
         os.makedirs(directory)
     library = os.path.join(lib, "lib%s.so" % module)
+    linked = []
+    if own:
+        if suffixes is None:
+            suffixes = os.path.join(out, "suffixes")
+            build_suffixes(flags, suffixes, timeout)
+        archive = os.path.join(suffixes, "lib", "lib%s.a" % SUFFIX_MODULE)
+        if not os.path.isfile(archive):
+            raise Failed("%s is not there; --suffixes names a directory `--module %s` made" % (archive, SUFFIX_MODULE))
+        # Linked into the library, which exports nothing of it.
+        linked = ["-I", os.path.join(suffixes, "include"), "-Xlinker", archive,
+                  "-Xlinker", "--exclude-libs", "-Xlinker", os.path.basename(archive)]
     # Built with library evolution, as the modules below it are (Sources/ObjCRuntime/build-frameworks).
     # UIKit and QuartzCore share package-only implementation details.
-    top = os.path.dirname(os.path.dirname(HERE))
-    sys.dont_write_bytecode = True
-    sys.path.insert(0, os.path.join(top, "harness"))
+    top = repository()
     import build_kind
+    import compiler_threads
     import relocation
+    try:
+        jobs = compiler_threads.allowed_threads()
+    except compiler_threads.Refused as error:
+        raise Failed(str(error))
     compile_options = build_kind.compile_options(build_kind.effective(top)[0])
-    run(relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", *compile_options, "-enable-library-evolution",
+    run(relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", *compile_options, *(["-j", str(jobs)] if jobs > 1 else []), "-enable-library-evolution",
          "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
          "-emit-symbol-graph", "-emit-symbol-graph-dir", symbols,
          *(["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] if trace else []),
          "-emit-library", "-module-link-name", module, *flags["swiftc_flags"], *flags["link_flags"],
          "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
-         *sources, "-o", library], library, top), timeout, top)
+         *linked, *sources, "-o", library], library, top), timeout, top)
     for made in (os.path.join(include, module + ".swiftmodule"), library, os.path.join(symbols, module + ".symbols.json")):
         if not os.path.isfile(made):
             raise Failed("the compiler ended with status 0 and did not write %s" % made)
@@ -222,15 +287,21 @@ def main():
     parser = argparse.ArgumentParser(prog="build-module", description="Build UIKit or QuartzCore for the Nashi target.")
     parser.add_argument("--frameworks", required=True, help="the directory of the preceding framework build")
     parser.add_argument("--out", required=True, help="the directory to build into")
-    parser.add_argument("--module", choices=("UIKit", "QuartzCore"), default="UIKit")
+    parser.add_argument("--module", choices=("UIKit", "QuartzCore", SUFFIX_MODULE), default="UIKit")
     parser.add_argument("--sources", help="the directory of the sources (default: Sources/<module>)")
+    parser.add_argument("--suffixes", help="the directory --module NashiPublicSuffixes made (default: made in <out>/suffixes)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds the compiler may take")
     parser.add_argument("--trace", help="write the modules the compiler loads to this file")
     args = parser.parse_args()
     if not 1 <= args.timeout <= TIMEOUT_LIMIT:
         parser.error("--timeout must be from 1 to %d" % TIMEOUT_LIMIT)
+    if args.suffixes is not None and args.module != "UIKit":
+        parser.error("--suffixes goes with --module UIKit")
+    if args.sources is not None and args.module == SUFFIX_MODULE:
+        parser.error("--module %s takes no --sources" % SUFFIX_MODULE)
     try:
-        build(os.path.abspath(args.frameworks), os.path.abspath(args.out), os.path.abspath(args.sources or os.path.join(HERE, "..", args.module)), args.timeout, args.module, args.trace and os.path.abspath(args.trace))
+        build(os.path.abspath(args.frameworks), os.path.abspath(args.out), os.path.abspath(args.sources or os.path.join(HERE, "..", args.module)), args.timeout, args.module,
+              args.trace and os.path.abspath(args.trace), args.suffixes and os.path.abspath(args.suffixes))
     except Failed as error:
         print("build-module: %s" % error, file=sys.stderr)
         return FAILED

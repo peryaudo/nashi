@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import resource
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,7 @@ sys.path.append(str(ROOT / "harness" / "tests"))
 sys.dont_write_bytecode = True
 
 import build_units
+import compiler_threads
 import first_build
 import relocation
 import work_build
@@ -514,13 +516,16 @@ class FirstBuildOfTheTool(unittest.TestCase):
         self.assertFalse(any("kept build" in line for line in lines))
 
     def content(self, path):
-        """The bytes of an output; of a linked image without what two compiles at one path differ in
-        too: the symbol table, which names the compiler's temporary objects, and the module hash."""
+        """The bytes of an output; of a linked image or a static library without what two compiles at
+        one path differ in too: the module hash, and of an image the symbol table, which names the
+        compiler's temporary objects."""
         data = path.read_bytes()
-        if not data.startswith(b"\x7fELF"):
+        if not data.startswith((b"\x7fELF", b"!<arch>\n")):
             return data
         made = self.scratch / "stripped"
-        subprocess.run(["objcopy", "--strip-all", "--remove-section=.swift_modhash", "--remove-section=.note.gnu.build-id",
+        # A library's objects keep the symbols they are linked by.
+        strip = ["--strip-all"] if data.startswith(b"\x7fELF") else ["-D", "--strip-unneeded"]
+        subprocess.run(["objcopy", *strip, "--remove-section=.swift_modhash", "--remove-section=.note.gnu.build-id",
                         str(path), str(made)], check=True, capture_output=True, timeout=HANG_LIMIT)
         return made.read_bytes()
 
@@ -550,7 +555,7 @@ class FirstBuildOfTheTool(unittest.TestCase):
 
 
 # What the real steps of the frameworks read, below the worktree.
-REAL = ("Sources/ObjCRuntime/build-frameworks", "Sources/ObjCRuntime/HostPlugins", "harness/relocation.py",
+REAL = ("Sources/ObjCRuntime/build-frameworks", "Sources/ObjCRuntime/HostPlugins", "harness/relocation.py", "harness/compiler_threads.py",
         "tools/build-harfbuzz", "toolchain/SWIFT_VERSION", "ThirdParty/objc4", "ThirdParty/harfbuzz",
         "ThirdParty/swift-foundation/Sources/FoundationMacros", "ThirdParty/icu/LocaleData")
 C_SOURCE = """// SPDX-License-Identifier: Apache-2.0
@@ -772,6 +777,72 @@ class WorkBuildOfTheTool(unittest.TestCase):
         lock.write_text("")
         self.assertFalse(self.make()["every"])
         self.assertFalse(lock.exists())
+
+
+# The number of compiler jobs falls with the memory limit (harness/compiler_threads.py), also the
+# number Sources/UIKit/build-module gives the compiler under harness/limited.
+GIB = 1024 ** 3
+# Stands in for swiftc: writes down what it is told and makes what build-module expects of it.
+STUB_COMPILER = """#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import json, sys
+words = sys.argv[1:]
+def after(flag):
+    return words[words.index(flag) + 1]
+with open(__file__ + ".words", "w") as f:
+    json.dump(words, f)
+name = after("-module-name")
+for path in (after("-emit-module-path"), after("-o"), after("-emit-symbol-graph-dir") + "/" + name + ".symbols.json"):
+    open(path, "w").close()
+"""
+
+
+def jobs_environment(**more):
+    return dict({name: value for name, value in os.environ.items() if name != "NASHI_COMPILER_THREADS"}, **more)
+
+
+class JobsUnderLimits(unittest.TestCase):
+    def threads(self, memory, cpus=32):
+        with tempfile.TemporaryDirectory() as scratch:
+            top = Path(scratch)
+            (top / "cgroup").write_text("0::/a/b\n")
+            (top / "a/b").mkdir(parents=True)
+            (top / "a/memory.max").write_text("%s\n" % memory)
+            with mock.patch.dict(os.environ, jobs_environment(), clear=True):
+                return compiler_threads.allowed_threads(cpus, resource.RLIM_INFINITY, str(top / "cgroup"), str(top))
+
+    def test_one_job_for_each_gib_of_the_memory_limit(self):
+        self.assertEqual([self.threads(limit) for limit in ("max", 64 * GIB, 30 * GIB, 3 * GIB, GIB // 2)],
+                         [32, 32, 30, 3, 1])
+
+
+class JobsOfBuildModule(unittest.TestCase):
+    def jobs(self, memory, **more):
+        """The -j of the compile of QuartzCore under the memory limit `memory` of harness/limited; 1 without one."""
+        with tempfile.TemporaryDirectory() as scratch:
+            top = Path(scratch)
+            compiler = top / "swiftc"
+            compiler.write_text(STUB_COMPILER)
+            compiler.chmod(0o755)
+            (top / "frameworks").mkdir()
+            (top / "frameworks/flags.json").write_text(json.dumps({"version": 1, "triple": "t", "swiftc": str(compiler), "clang": str(compiler),
+                                                                   "swiftc_flags": [], "clang_flags": [], "link_flags": []}))
+            (top / "sources").mkdir()
+            (top / "sources/A.swift").write_text("// SPDX-License-Identifier: Apache-2.0\n")
+            done = subprocess.run([str(ROOT / "harness/limited"), sys.executable, "-B", str(ROOT / "Sources/UIKit/build-module"),
+                                   "--module", "QuartzCore", "--frameworks", str(top / "frameworks"), "--sources", str(top / "sources"),
+                                   "--out", str(top / "out")], env=jobs_environment(NASHI_MEM_MAX=memory, **more),
+                                  capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            words = json.loads(Path(str(compiler) + ".words").read_text())
+            return int(words[words.index("-j") + 1]) if "-j" in words else 1
+
+    def test_the_jobs_fall_with_the_memory_limit(self):
+        cpus = len(os.sched_getaffinity(0))
+        self.assertEqual([self.jobs("8G"), self.jobs("2G")], [min(cpus, 8), min(cpus, 2)])
+
+    def test_one_thread_gives_the_serial_build(self):
+        self.assertEqual(self.jobs("8G", NASHI_COMPILER_THREADS="1"), 1)
 
 
 if __name__ == "__main__":

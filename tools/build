@@ -277,8 +277,9 @@ FRAMEWORK_SOURCES = ("tools/build-harfbuzz",) + tuple("Sources/" + name for name
     + tuple("ThirdParty/" + name for name in ("swift-foundation", "swift-collections", "swift-corelibs-foundation", "swift-overlay",
                                               "icu", "llvm-project", "ucd", "objc4", "clipper2", "libpsl", "miniaudio", "harfbuzz")) \
     + ("toolchain",)
-UIKIT_SOURCES = ("Sources/UIKit/*.swift", "Sources/UIKit/SystemIcons/*.swift", "Sources/UIKit/build-module",
-                 "ThirdParty/material-symbols", "ThirdParty/effective-tld-names")
+# The module UIKit links, compiled apart (Sources/UIKit/build-module); UIKit reads its sources too.
+SUFFIX_SOURCES = ("Sources/UIKit/PublicSuffixes", "ThirdParty/effective-tld-names", "Sources/UIKit/build-module")
+UIKIT_SOURCES = ("Sources/UIKit/*.swift", "Sources/UIKit/SystemIcons/*.swift", "ThirdParty/material-symbols", *SUFFIX_SOURCES)
 QUARTZCORE_SOURCES = ("Sources/QuartzCore/*.swift", "Sources/UIKit/build-module")
 # Read by the package's tests alone.
 UNREAD_SOURCES = ("Sources/UIKit/Tests",)
@@ -619,11 +620,16 @@ def target_modules(log_path, threads, restore=True):
     with open(os.path.join(underlays, "flags.json"), "w") as f:
         json.dump(flags, f, indent=1)
     build_module = os.path.join(sources, "UIKit", "build-module")
-    for name, below, out, claims in (("QuartzCore", underlays, quartz, QUARTZCORE_SOURCES), ("UIKit", quartz, uikit, UIKIT_SOURCES)):
-        command = [build_module, "--frameworks", below, "--out", out, "--module", name]
+    library = ("include", "lib", "symbols", "flags.json")
+    suffixes = os.path.join(TARGET_OUT, "NashiPublicSuffixes")
+    for name, below, out, claims, parts, more in (
+            ("QuartzCore", underlays, quartz, QUARTZCORE_SOURCES, library, []),
+            ("NashiPublicSuffixes", underlays, suffixes, SUFFIX_SOURCES, ("include", "lib"), []),
+            ("UIKit", quartz, uikit, UIKIT_SOURCES, library, ["--suffixes", suffixes])):
+        command = [build_module, "--frameworks", below, "--out", out, "--module", name, *more]
         given = read_flags(os.path.join(below, "flags.json"))
         make(name, claims=claims, command=command, inputs=given, flags=given, out=out,
-             outputs=[os.path.join(out, part) for part in ("include", "lib", "symbols", "flags.json")],
+             outputs=[os.path.join(out, part) for part in parts],
              build=lambda trace, command=command: script(*command, "--trace", trace))
     flags = read_flags(os.path.join(uikit, "flags.json"))
     for module in later:

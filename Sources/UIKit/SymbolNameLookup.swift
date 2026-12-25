@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
+internal import NashiPublicSuffixes
+
 // Apart from SymbolSizeRule.swift, which is also compiled with the sizes alone.
 extension SymbolRecordings {
     /// Whether any recording answers the name with an image: the sizes, then the names asked about
@@ -19,7 +21,7 @@ extension SymbolRecordings {
         return shaped && suffixes.contains(name)
     }
 
-    private static let suffixes = Set(ETLD_NAMES_LIST)
+    private static let suffixes = Set(nashiPublicSuffixes)
 
     private static let namesWithImage = Set(nashiSymbolNamesWithImage.split(separator: "\n"))
     private static let namesWithoutImage = Set(nashiSymbolNamesWithoutImage.split(separator: "\n"))
