@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/Covers/selection_changed_outside_set",
+  "records": [
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["appear:root"]
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": ["false", "nil", "medium"]
+    },
+    {
+      "key": "initialPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialInsets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "step0State",
+      "kind": "value",
+      "value": ["true", "nil", "medium"]
+    },
+    {
+      "key": "step0Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 415.026534, 386.0, 450.973466]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 415.026534, 386.0, 418.3267],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1State",
+      "kind": "value",
+      "value": ["true", "nil", "h300"]
+    },
+    {
+      "key": "step1Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step1Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step1ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 415.026534, 386.0, 450.973466]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 415.026534, 386.0, 418.3267],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step2ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step2Events",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "step2State",
+      "kind": "value",
+      "value": ["false", "nil", "h300"]
+    },
+    {
+      "key": "step2Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step2Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step2Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91e79ecfb31b92707fb935c8858a0308247b62ba6b94022ad5adf0282fb63f54"
+}

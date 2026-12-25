@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/Covers/drawn_partial_surroundings",
+  "records": [
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["appear:root"]
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "initialPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 402.0, 874.0]
+      }
+    },
+    {
+      "key": "initialInsets",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "step0State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step0Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 497.283582, 386.0, 368.716418]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 497.283582, 386.0, 368.716418],
+        "root": [0.0, 0.0, 402.0, 874.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Fill",
+      "kind": "sample",
+      "value": [0.0, 0.25098, 0.74902, 1.0]
+    },
+    {
+      "key": "step0Edges",
+      "kind": "geometry",
+      "value": [8.0, 497.333333, 394.0, 866.0]
+    },
+    {
+      "key": "step0Above",
+      "kind": "sample",
+      "value": [
+        [0.698039, 0.698039, 0.698039, 1.0],
+        [0.701961, 0.701961, 0.701961, 1.0],
+        [0.705882, 0.705882, 0.705882, 1.0],
+        [0.713725, 0.713725, 0.713725, 1.0],
+        [0.717647, 0.717647, 0.717647, 1.0],
+        [0.717647, 0.717647, 0.717647, 1.0]
+      ]
+    },
+    {
+      "key": "step0Beside",
+      "kind": "sample",
+      "value": [
+        [0.690196, 0.690196, 0.690196, 1.0],
+        [0.690196, 0.690196, 0.690196, 1.0],
+        [0.694118, 0.694118, 0.694118, 1.0]
+      ]
+    },
+    {
+      "key": "step0Below",
+      "kind": "sample",
+      "value": [
+        [0.678431, 0.678431, 0.678431, 1.0],
+        [0.678431, 0.678431, 0.678431, 1.0],
+        [0.682353, 0.682353, 0.682353, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb8dd7b572e671a54a172431f42ff0e02db69af76f6ec7118e45ce200af6360d"
+}

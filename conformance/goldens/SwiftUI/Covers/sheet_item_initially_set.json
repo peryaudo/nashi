@@ -1,0 +1,102 @@
+{
+  "probe": "SwiftUI/Covers/sheet_item_initially_set",
+  "records": [
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["appear:root", "appear:modal4"]
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": ["false", "4a", "-"]
+    },
+    {
+      "key": "initialPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initialControllerFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "modal4": [0.0, 62.0, 402.0, 778.0],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialInsets",
+      "kind": "geometry",
+      "value": {
+        "modal4": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {
+        "built4": "a"
+      }
+    },
+    {
+      "key": "step0ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["write:nil", "onDismiss", "disappear:modal4"]
+    },
+    {
+      "key": "step0State",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "step0Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "built4": "a"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43a2e42ecdcf92d494867be6296842fb8aa5ea80095452502d91d38ebecf7b1b"
+}

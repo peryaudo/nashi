@@ -1,0 +1,127 @@
+{
+  "probe": "SwiftUI/Covers/crimson_prairie_beacon",
+  "records": [
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["appear:root"]
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "initialPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 402.0, 874.0]
+      }
+    },
+    {
+      "key": "initialInsets",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "step0State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step0Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 564.497512, 386.0, 301.502488]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 564.497512, 386.0, 301.502488],
+        "root": [0.0, 0.0, 402.0, 874.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Fill",
+      "kind": "sample",
+      "value": [0.6, 0.0, 0.2, 1.0]
+    },
+    {
+      "key": "step0SheetTop",
+      "kind": "geometry",
+      "value": 564.666667
+    },
+    {
+      "key": "step0Indicator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0IndicatorRect",
+      "kind": "geometry",
+      "value": [183.666667, 4.666667, 34.666667, 4.666667]
+    },
+    {
+      "key": "step0IndicatorRGBA",
+      "kind": "sample",
+      "value": [0.368627, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "step0Behind",
+      "kind": "sample",
+      "value": [
+        [0.560784, 0.682353, 0.639216, 1.0],
+        [0.560784, 0.682353, 0.639216, 1.0],
+        [0.560784, 0.682353, 0.639216, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e163d8f5e167d065ea5286cb6697c1f3a9f39b87ed78f636f0c7e8387515f064"
+}

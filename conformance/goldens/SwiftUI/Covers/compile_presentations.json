@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Covers/compile_presentations",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27b5bd91b1aed212e20070f5e2fd35010780a33bdfe8190013f743d25dfbb304"
+}

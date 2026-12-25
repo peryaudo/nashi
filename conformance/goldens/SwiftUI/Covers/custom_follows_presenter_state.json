@@ -1,0 +1,223 @@
+{
+  "probe": "SwiftUI/Covers/custom_follows_presenter_state",
+  "records": [
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["appear:root"]
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "initialPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialInsets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "initialMaxima",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialNumbers",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "step0State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step0Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0ControllerFrame",
+      "kind": "geometry",
+      "value": [28.0, 820.179104, 346.0, 25.820896]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [28.0, 820.179104, 346.0, 25.820896],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Maxima",
+      "kind": "geometry",
+      "value": [778.0]
+    },
+    {
+      "key": "step0Numbers",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step1Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step1Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step1ControllerFrame",
+      "kind": "geometry",
+      "value": [28.0, 820.179104, 346.0, 25.820896]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [28.0, 820.179104, 346.0, 25.820896],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1Maxima",
+      "kind": "geometry",
+      "value": [778.0]
+    },
+    {
+      "key": "step1Numbers",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "step2ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step2Events",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "step2State",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "step2Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step2Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step2Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step2Maxima",
+      "kind": "geometry",
+      "value": [778.0]
+    },
+    {
+      "key": "step2Numbers",
+      "kind": "value",
+      "value": [3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d32bf413bb5ba710f2416cd3635f18eef2c081c46e17750c44078514174f46fd"
+}

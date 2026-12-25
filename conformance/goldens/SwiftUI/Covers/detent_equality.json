@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/Covers/detent_equality",
+  "records": [
+    {
+      "key": "sameHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameFraction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fullFraction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfFraction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "largeMedium",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCustom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherCustom",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "customHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceed216a5c53b1fd0f8571acc92b9f3116edf54728b11c037325a79f4a981465"
+}

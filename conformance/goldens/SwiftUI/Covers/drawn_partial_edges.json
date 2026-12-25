@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Covers/drawn_partial_edges",
+  "records": [
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["appear:root"]
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "initialPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 402.0, 874.0]
+      }
+    },
+    {
+      "key": "initialInsets",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "step0State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step0Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 449.273632, 386.0, 416.726368]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 449.273632, 386.0, 416.726368],
+        "root": [0.0, 0.0, 402.0, 874.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Fill",
+      "kind": "sample",
+      "value": [0.0, 0.25098, 0.74902, 1.0]
+    },
+    {
+      "key": "step0Edges",
+      "kind": "geometry",
+      "value": [8.0, 449.333333, 394.0, 866.0]
+    },
+    {
+      "key": "step0topLeftCut",
+      "kind": "geometry",
+      "value": 10.666667
+    },
+    {
+      "key": "step0bottomLeftCut",
+      "kind": "geometry",
+      "value": 15.666667
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ecbac6093da86d9f775692abf0b8b4636336441547ba3047ab76bcce38ef7d"
+}
