@@ -12,6 +12,7 @@ private struct Root: View {
     @State private var asking = true
     @State private var naming = false
     @State private var choosing = false
+    @State private var listing = false
     @State private var name = ""
 
     var body: some View {
@@ -19,6 +20,7 @@ private struct Root: View {
             VStack(spacing: 0) {
                 Color.white.frame(height: 40)
                 Button("Name") { naming = true }
+                Button("List") { listing = true }
                 Spacer()
             }
             Button("Open") { choosing = true }
@@ -38,6 +40,9 @@ private struct Root: View {
         .alert("Sign in", isPresented: $naming) {
             TextField("Account", text: $name)
             Button("Enter") { log("enter") }
+        }
+        .alert("Sixteen", isPresented: $listing) {
+            ForEach(1..<17, id: \.self) { number in Button("Entry \(number)") { log("entry \(number)") } }
         }
         .onChange(of: asking) { log("asking \(asking)") }
         .onChange(of: choosing) { log("choosing \(choosing)") }

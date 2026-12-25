@@ -18,6 +18,8 @@ HANG_LIMIT = 300
 # The places are the oracle's (SwiftUI/Dialogs/alert_tree_snapshot, field_layout, dialog_tree_snapshot).
 TITLE, MESSAGE = (71, 397, 260, 20), (71, 425, 260, 18)
 KEEP, DELETE = (57, 463, 140, 48), (205, 463, 140, 48)
+# The title of a sixteen-button alert, and its last button when scrolled to the end.
+SIXTEEN, LAST = (71, 94, 260, 20), (57, 766, 288, 48)
 FIELD_TITLE, FIELD, ENTER = (71, 228, 260, 20), (71, 271, 260, 35), (57, 332, 288, 48)
 
 
@@ -119,6 +121,20 @@ class DialogPictureTests(unittest.TestCase):
             tap(30, 800)
             wait_for("choosing false")
             client.until(lambda: dark((110, 222, 180, 20)) == 0)
+            # An alert taller than the screen stops short of it and scrolls to its last button.
+            client.until(lambda: client.pixel(8, 100)[:3] == (255, 255, 255))
+            tap(201, 132)
+            client.until(lambda: dark(SIXTEEN) > 8)
+            self.assertLess(luminance(client.pixel(201, 66)), 210)
+            self.assertGreater(luminance(client.pixel(201, 80)), 225)
+            client.touch(Client.BEGAN, 0, 201, 700)
+            for y in (600, 400, 200, 100):
+                client.touch(Client.MOVED, 0, 201, y)
+            client.touch(Client.ENDED, 0, 201, 100)
+            client.settle()
+            tap(*middle(LAST))
+            wait_for("entry 16")
+
             logged = [line for line in (session / "output.log").read_text().splitlines() if not line.startswith("frame ")]
             self.assertEqual([line for line in logged if line in ("delete", "keep", "enter", "copy", "remove")],
                              ["delete", "enter"])

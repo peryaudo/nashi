@@ -87,7 +87,11 @@ Tree and presentation:
 - `actions` and `message` run when the modifier is built, on every evaluation of the presenter's body, open or not (`closure_counts`). An open dialog keeps the texts and buttons it opened
   with (`content_updates_while_open`).
 - While one is open, another alert that is asked for is not shown, and is not shown later when the first closes (`queued_alerts_same_view`, `alert_and_dialog_one_view`); of two asked at once
-  the one attached first to the view shows. In one order (dialog open, alert asked for) the alert appears after the dialog closes (`alert_and_dialog_one_view`, one input; see the gaps file).
+  the one attached first to the view shows.
+- One exception: when code closes a confirmation dialog while an alert waits behind it, `false` is written twice to the dialog's binding and then twice to the alert's, and the alert shows all the
+  same (`alert_and_dialog_one_view`, `queued_child_dialog_parent_alert`, `queued_parent_dialog_child_alert`). A waiting dialog never shows (`queued_two_dialogs`,
+  `queued_child_alert_parent_alert`, `alert_and_dialog_one_view`).
+- An alert taller than the screen stops 10 short of each end of the safe area and shows what starts inside it; a dialog the same (`frames_alert_sixteen_buttons`, `frames_dialog_sixteen_buttons`).
 - An alert asked for on the presenter of an open sheet closes the sheet, writing its binding once, and then shows (`alert_with_sheet`).
 
 Buttons and order:
@@ -125,8 +129,11 @@ Text fields:
 
 - Plate and places, from `frames_*`: an alert is 320 wide, centered in the safe area (above the keyboard with fields); texts are 30 in from its sides, buttons 48 high, 16 in and 8 apart. A dialog
   is 240 wide, wider for a long button title, at most the screen less 36.
-- A dialog is a popover: above the view it is attached to when it fits 10 inside the safe area, else below, else beside it, else from 10 below the safe area's top; a view that fills the screen has
-  it in the middle (`frames_dialog_anchor`, `frames_dialog_long_texts`, `drawn_around_plate`).
+- A dialog is a popover: above the view it is attached to when it fits there, else below, else beside it. The plate and its arrow stay 10 inside the safe area, so one above a view at the bottom
+  edge moves up (`frames_dialog_anchor_edges`). With room on no side it starts 10 below the safe area's top and covers the view, centered on it, or moved to the leading or trailing side when
+  more of it would show there; over a view that fills the screen it stands in the middle (`frames_dialog_anchor`, `frames_dialog_anchor_crowded`, `frames_dialog_long_texts`,
+  `frames_dialog_sixteen_buttons`, `drawn_around_plate`). The rule for the side is inferred from these.
+- A content taller than the plate scrolls in it with a finger.
 - A tap on a button runs the action, then writes `false` to the binding and closes. A tap outside a dialog writes `false` and closes, and runs no action. A tap outside an alert does nothing.
 - A button follows the `disabled` of the latest evaluation; titles and actions stay those of the opening.
 - A dialog's labels get their accessibility entries when it opens, and its buttons are accessibility elements with the button trait.
@@ -137,7 +144,9 @@ Text fields:
 - A tap: the order of the action, the write and the removal, what `isPresented` reads inside the action, whether an action that presents again wins, and what a tap outside writes or runs (Q24, Q25, Q27).
   A probe cannot deliver one; the target writes `false` once, after the action.
 - Whether `disabled` follows a text field's binding while the alert is open (Q23): no probe reads the button's enabled state.
-- The title length at which two alert buttons stack; the target stacks when a title is wider than its button less 24.
+- The exact width at which two alert buttons stack: "Send it tonight" stands side by side and "Download the file" does not (`two_button_widths_narrow`, `two_button_widths_wide`); the target stacks
+  when a title is wider than its button less 24.
 - The default button chosen by `keyboardShortcut(.defaultAction)` (Q12): not declared.
-- A dialog whose button list is taller than the screen, and an alert that is: nothing scrolls.
+- Scrolling a tall dialog by touch, and whether an alert's title and message scroll with its buttons; in the target they do.
+- A waiting alert when a tap closes the dialog; the target shows it, with no write.
 - An alert asked for over a full-screen cover; the target closes it as it closes a sheet.

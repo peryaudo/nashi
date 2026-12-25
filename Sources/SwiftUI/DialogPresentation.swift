@@ -16,10 +16,15 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
 
 @MainActor internal final class DialogController: UIViewController {
     var closing = false
+    // It stays open while its binding reads false.
+    var keptOpen = false
+    // What an alert that was asked for meanwhile does once this dialog has closed.
+    var afterClosing: ((_ afterWrite: Bool) -> Void)?
     var choose: (DialogController, DialogAction) -> Void = { _, _ in }
     var dismissOutside: (DialogController) -> Void = { _ in }
     private let content: DialogContent
-    private let kind: DialogKind
+    let kind: DialogKind
+    private var limit = CGFloat.greatestFiniteMagnitude
     private let anchor: CGRect
     private let environment: EnvironmentValues
     private var buttons: [DialogButtonView] = []
@@ -51,11 +56,14 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
         guard !closing, let wrapper = view.superview, let window = view.window else { return }
         modalPresentationStyle = kind == .alert ? .custom : .popover
         let screen = window.bounds
+        var top = window.safeAreaInsets.top
+        let asksKeyboard = kind == .alert && !content.fields.isEmpty
+        let bottom = asksKeyboard ? nashiKeyboardFrame().minY : screen.height - window.safeAreaInsets.bottom
+        // A taller one stops 10 points from each end and scrolls.
+        limit = max(0, bottom - top - 20)
         if kind == .alert {
             let width = min(320, screen.width - 32)
             let height = fill(width: width)
-            var top = window.safeAreaInsets.top
-            let bottom = fields.isEmpty ? screen.height - window.safeAreaInsets.bottom : nashiKeyboardFrame().minY
             top += ((bottom - top) - height) / 2
             let dim = UIView(frame: screen)
             dim.backgroundColor = UIColor(white: 0, alpha: 0.2)
@@ -150,9 +158,18 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
         let fieldsHeight = fillFields(into, width: width, top: header)
         let top = header + fieldsHeight
         let height = fillButtons(into, width: width, top: top)
+        let total = top + height
+        let shown = min(total, limit)
         indicator(into, CGRect(x: width - 6, y: top + 90, width: 3, height: 7))
-        indicator(into, CGRect(x: 90, y: top + height - 6, width: 7, height: 3))
-        return top + height
+        indicator(into, CGRect(x: 90, y: shown - 6, width: 7, height: 3))
+        if total > limit {
+            let scroll = DialogScroll(frame: CGRect(x: 0, y: 0, width: width, height: shown))
+            for part in into.subviews { scroll.addSubview(part) }
+            scroll.contentSize = CGSize(width: width, height: total)
+            scroll.showRows()
+            into.addSubview(scroll)
+        }
+        return shown
     }
 
     private func fillHeader(_ into: UIView, width: CGFloat) -> CGFloat {
@@ -358,7 +375,9 @@ private struct DialogPlace {
         let y = (anchor.midY - size.height / 2).rounded()
         // A dialog keeps 10 points from the top and the bottom of the safe area.
         if across && anchor.minY - arrow - size.height >= safe.minY + 10 {
-            outer = CGRect(x: x, y: (anchor.minY - arrow - size.height + 0.001).rounded(), width: size.width, height: size.height + arrow)
+            let lowest = safe.maxY - 10 - arrow - size.height
+            outer = CGRect(x: x, y: (min(anchor.minY - arrow - size.height, lowest) + 0.001).rounded(), width: size.width,
+                           height: size.height + arrow)
             content = CGRect(origin: outer.origin, size: size)
             tip = CGPoint(x: anchor.midX, y: content.maxY)
         } else if across && anchor.maxY + arrow + size.height <= safe.maxY - 10 {
@@ -378,8 +397,16 @@ private struct DialogPlace {
             content = CGRect(x: x, y: (safe.midY - size.height / 2).rounded(), width: size.width, height: size.height)
             outer = content
         } else {
-            // With room on no side it covers the view, from the top.
-            content = CGRect(x: x, y: safe.minY + 10, width: size.width, height: size.height)
+            // With room on no side it covers the view, placed toward the side where most of it would show.
+            let room = max(anchor.minY - safe.minY, safe.maxY - anchor.maxY) - 10 - arrow
+            let leading = anchor.minX - safe.minX, trailing = safe.maxX - anchor.maxX
+            let beside = max(leading, trailing) - 10 - arrow
+            var side = x
+            if min(beside, size.width) * size.height > size.width * min(room, size.height) {
+                side = leading >= trailing ? max(safe.minX + 10, anchor.minX - arrow - size.width).rounded()
+                    : min(safe.maxX - 10 - size.width, anchor.maxX + arrow).rounded()
+            }
+            content = CGRect(x: side, y: safe.minY + 10, width: size.width, height: size.height)
             outer = content
         }
     }
@@ -389,6 +416,29 @@ extension UIColor {
     fileprivate static func dialogPlate(light: CGFloat) -> UIColor {
         UIColor { traits in
             UIColor(white: traits.userInterfaceStyle == .dark ? 0.17 : light, alpha: 1)
+        }
+    }
+}
+
+// The content of a dialog too tall for the screen. A text or button past its end is not shown.
+private final class DialogScroll: UIScrollView {
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isOpaque = false
+    }
+    required init?(coder: NSCoder) { nashiUnimplemented("DialogScroll.init(coder:)") }
+
+    override var contentOffset: CGPoint {
+        get { super.contentOffset }
+        set {
+            super.contentOffset = newValue
+            showRows()
+        }
+    }
+
+    func showRows() {
+        for part in subviews where part is UILabel || part is DialogButtonView {
+            part.isHidden = !part.frame.intersects(bounds)
         }
     }
 }

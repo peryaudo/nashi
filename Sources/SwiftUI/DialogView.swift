@@ -41,8 +41,11 @@ internal nonisolated struct DialogView<Presenter: View, Actions: View, Message: 
             let source = DialogSource(kind: kind, title: title, visibility: visibility, actions: actions, message: message)
             if !shown {
                 state.refused = false
-                if let controller = state.controller, !controller.closing { closeForWrite(controller, engine: engine) }
+                if let controller = state.controller, !controller.closing, !controller.keptOpen {
+                    closeForWrite(controller, engine: engine)
+                }
             } else if let controller = state.controller {
+                controller.keptOpen = false
                 if !controller.closing { controller.enable(source.content(in: environment).actions) }
             } else if !state.refused && !state.requested {
                 state.requested = true
@@ -61,15 +64,27 @@ internal nonisolated struct DialogView<Presenter: View, Actions: View, Message: 
         return result
     }
 
+    // `waited`: the alert was asked for while a confirmation dialog was open, which code has closed.
     @MainActor private func present(_ source: DialogSource, from owner: UIViewController, engine: ViewEngine,
-                                    state: DialogState, environment: EnvironmentValues) {
+                                    state: DialogState, environment: EnvironmentValues, waited: Bool = false) {
         state.requested = false
         var root = owner
         while let parent = root.parent { root = parent }
         if let other = root.presentedViewController {
             if let dialog = other as? DialogController {
                 // One that is closing is waited for; an open one keeps the screen.
-                if !dialog.closing { state.refused = true }
+                guard !dialog.closing else { return }
+                state.refused = true
+                if kind == .alert && dialog.kind == .confirmation {
+                    dialog.afterClosing = { [weak engine] afterWrite in
+                        state.refused = false
+                        guard let engine else { return }
+                        if afterWrite {
+                            present(source, from: owner, engine: engine, state: state, environment: environment, waited: true)
+                        }
+                        engine.invalidate()
+                    }
+                }
             } else if let sheet = (other.viewIfLoaded as? HostingView)?.engine.presentation {
                 // A sheet leaves for it; its closing asks for the next render.
                 sheet.dismiss()
@@ -97,6 +112,11 @@ internal nonisolated struct DialogView<Presenter: View, Actions: View, Message: 
         }
         state.controller = controller
         controller.present(on: root)
+        if waited {
+            // It opens although its binding is written to false, twice.
+            controller.keptOpen = true
+            for _ in 0..<2 { binding.wrappedValue = false }
+        }
     }
 
     // The binding was written to false by someone else: iOS writes it twice more as the dialog leaves.
@@ -113,6 +133,7 @@ internal nonisolated struct DialogView<Presenter: View, Actions: View, Message: 
         let binding = binding
         controller.dismiss(animated: false) { [weak engine] in
             for _ in 0..<writes { binding.wrappedValue = false }
+            controller.afterClosing?(writes > 0)
             engine?.invalidate()
         }
         engine.invalidate()
