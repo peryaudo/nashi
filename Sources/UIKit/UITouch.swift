@@ -19,6 +19,12 @@ open class UITouch: NSObject {
     internal var beganDelivered = false
     /// The scroll view that has taken the finger from the content, and the offset the finger asks of it.
     internal weak var scroller: UIScrollView?
+    /// The scroll view told that this finger is on it: the one that took it, or else the nearest.
+    internal weak var touchedScroller: UIScrollView?
+    internal func liftFromScroller() {
+        touchedScroller?.fingerChanged?(.lifted)
+        touchedScroller = nil
+    }
     internal var scrollOffset = CGPoint.zero
     internal var followed: CGPoint?
     /// The finger has come far enough for the scroll views to have been asked, which happens once.

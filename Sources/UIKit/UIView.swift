@@ -1825,6 +1825,8 @@ open class UIWindow: UIView {
                 && !event.others.contains { $0 === rec.activeTouch }
         }
         for rec in touch.recognizers ?? [] { rec.activeTouch = touch }
+        touch.touchedScroller = sequence(first: hit, next: \.superview).lazy.compactMap { $0 as? UIScrollView }.first
+        touch.touchedScroller?.fingerChanged?(.down)
         if canBecomeKey, !isKeyWindow { makeKey() }
     }
     open func sendEvent(_ event: UIEvent) {
@@ -1841,10 +1843,12 @@ open class UIWindow: UIView {
             if !touch.askedToScroll { beginScrolling(touch, with: event) }
             if let scroller = touch.scroller {
                 scroller.follow(touch)
+                scroller.fingerChanged?(.moved(touch.position))
             } else if touch.beganDelivered {
                 touch.view?.touchesMoved([touch], with: event)
             }
         case .cancelled:
+            touch.liftFromScroller()
             guard touch.scroller == nil else { touch.hitView = nil; return }
             if touch.beganDelivered { touch.view?.touchesCancelled([touch], with: event) }
             for recognizer in touch.recognizers ?? [] { recognizer.finish(touch) }
@@ -1852,9 +1856,11 @@ open class UIWindow: UIView {
         case .ended:
             if let scroller = touch.scroller {
                 scroller.follow(touch)
+                touch.liftFromScroller()
                 touch.hitView = nil
                 return
             }
+            touch.liftFromScroller()
             forgetRemovedView(of: touch)
             end(touch, with: event)
         default: nashiUnimplemented("UIWindow.sendEvent(_:)")
@@ -1871,7 +1877,10 @@ open class UIWindow: UIView {
             if let scroll = view as? UIScrollView, scroll.canScroll(vertically: along >= across),
                !event.others.contains(where: { $0.scroller === scroll }) {
                 if touch.beganDelivered && !scroll.touchesShouldCancel(in: hit) { return }
+                if touch.touchedScroller !== scroll { touch.liftFromScroller() }
                 touch.scroller = scroll
+                touch.touchedScroller = scroll
+                scroll.fingerChanged?(.scrolling)
                 touch.scrollOffset = scroll.contentOffset
                 let recognizers = touch.recognizers ?? []
                 touch.recognizers = []

@@ -178,6 +178,8 @@ internal struct ScrollTag {
     /// A programmatic jump builds only what it shows, not the rows it passes.
     var jumping = false
     var targets: [(tag: ScrollTag, rect: CGRect)] = []
+    var hasTargetLayout = false
+    var hasLazyRows = false
     weak var state: ScrollState?
     init(visible: CGRect?, pinning: CGRect?) {
         self.visible = visible
@@ -220,7 +222,10 @@ internal struct ScrollTag {
     let container = ScrollViewContainer(frame: .zero)
     /// The targets of the last pass, in the content's coordinates.
     var targets: [(tag: ScrollTag, rect: CGRect)] = []
-    var pending: (id: AnyHashable, anchor: UnitPoint?, appearing: Bool)?
+    var pending: ScrollRequest?
+    /// The reader's call that `pending` holds, if it was made from the view's appearing.
+    var appearingCall: (id: AnyHashable, anchor: UnitPoint?)?
+    let placement = ScrollPlacement()
     var installed = false
     /// The pass of the engine that first showed the view.
     var firstRender = 0
@@ -229,26 +234,31 @@ internal struct ScrollTag {
 
     /// Asks the next pass to scroll. A call in the pass that first shows the view is one from its appearing.
     func scroll(to id: AnyHashable, anchor: UnitPoint?, engine: ViewEngine) {
-        pending = (id, anchor, engine.isRendering && engine.renderCount == firstRender)
+        pending = scrollRead(id, anchor: anchor)
+        appearingCall = engine.isRendering && engine.renderCount == firstRender ? (id, anchor) : nil
         engine.invalidate()
     }
 }
 
 /// The frame of the first view with `id`: its parts together.
-@MainActor private func targetFrame(of id: AnyHashable,
-                                    in targets: [(tag: ScrollTag, rect: CGRect)]) -> (rect: CGRect, tag: ScrollTag)? {
-    guard let first = targets.first(where: { $0.tag.id == id }) else { return nil }
-    return (targets.filter { $0.tag.node == first.tag.node }.reduce(first.rect) { $0.union($1.rect) }, first.tag)
+@MainActor internal func scrollTargetFrame(of id: AnyHashable, in targets: [(tag: ScrollTag, rect: CGRect)]) -> CGRect? {
+    guard let start = targets.firstIndex(where: { $0.tag.id == id }) else { return nil }
+    let first = targets[start]
+    // Views that share an identity are apart from each other; only the first is meant.
+    return targets[start...].prefix { $0.tag.node == first.tag.node }.reduce(first.rect) { $0.union($1.rect) }
 }
 
-/// One axis of `scrollTo`. `lead` and `trail` are the insets and `length` the scroll view's length.
+/// One axis of `scrollTo`. `lead` and `trail` are the insets and `length` the scroll view's length. With no
+/// anchor, a `covering` scroll shows the start and then the end, so that a longer view ends at the end.
 /// An anchor is a unit point of the view inside its insets, or of its `wholeLength` from the leading inset on.
-private func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat, anchor: CGFloat?,
-                            length: CGFloat, content: CGFloat, lead: CGFloat, trail: CGFloat,
-                            wholeLength: Bool = false) -> CGFloat {
+internal func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat, anchor: CGFloat?,
+                             length: CGFloat, content: CGFloat, lead: CGFloat, trail: CGFloat,
+                             covering: Bool = false, wholeLength: Bool = false) -> CGFloat {
     var result = offset
     if let anchor {
         result = start + anchor * extent - (lead + anchor * (wholeLength ? length : length - lead - trail))
+    } else if covering {
+        result = max(min(offset, start - lead), start + extent - (length - trail))
     } else if start + extent > offset + length - trail {
         result = start + extent - (length - trail)
     } else if start < offset + lead {
@@ -309,7 +319,7 @@ private func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat, 
     }
 
     override func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
-        self.contentOffset = contentOffset
+        animatingScroll(self, animated: animated) { self.contentOffset = contentOffset }
         draggedByFinger = false
     }
 
@@ -396,6 +406,7 @@ extension ScrollView: LayoutView {
         if axes.contains(.vertical) { inner[IndicatorSettings.self].vertical = .automatic }
         if axes.contains(.horizontal) { inner[IndicatorSettings.self].horizontal = .automatic }
 
+        inner.scrollSettings.release()
         let outer = engine.scrollScope
         let scope = ScrollScope(visible: nil, pinning: nil)
         scope.state = state
@@ -442,7 +453,7 @@ extension ScrollView: LayoutView {
 
         return ViewLayout(count: 1, isScrollingList: vertical, sizing: size, draw: { rect, proposed in
             guard let host = engine.host, !HiddenLayout.active else { return [:] }
-            var safe = engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
+            var safe = engine.addedArea?.container ?? engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
             let area = engine.safeArea(of: host)
             if area.keyboard > area.container.bottom { safe.bottom = area.insets(endingAt: rect.maxY).bottom }
             let viewport = backgroundReach(rect, host: area.frame, safe: safe)
@@ -532,17 +543,25 @@ extension ScrollView: LayoutView {
             }
 
             var content = contentSize(offer)
+            let old = (offset: scroll.contentOffset, installed: state.installed)
             // An offset the app set stays until the content or the view changes, as in UIScrollView.
             if !state.installed || moved || content != scroll.contentSize || previousSize != viewport.size {
                 offset = clamped(offset, content)
             }
+            var pass = ScrollPass(viewport: viewport.size, content: content, insets: adjusted, axes: axes)
+            offset = state.placement.place(offset, in: pass, old: old, lazy: scope.hasLazyRows,
+                settings: environment.scrollSettings, environment: environment,
+                animation: engine.animation.transaction.animation, request: &state.pending)
             scroll.contentSize = content
             scroll.contentOffset = offset
             var jumping = false
+            let appearingCall = state.appearingCall
+            state.appearingCall = nil
             if let pending = state.pending {
                 state.pending = nil
                 // Rows a jump builds may move the target: lay out unseen until it rests.
                 let start = offset
+                state.placement.begin(pending, at: start)
                 for _ in 0..<4 {
                     let scratch = UIView(frame: .zero)
                     _ = engine.measuringRows {
@@ -552,17 +571,18 @@ extension ScrollView: LayoutView {
                     }
                     jumping = true
                     content = contentSize(offer)
-                    guard let found = targetFrame(of: pending.id, in: targets(at: offset)) else { break }
-                    let target = found.rect
+                    pass.content = content
+                    let found = targets(at: offset)
+                    guard var next = pending.offset(from: start, targets: found, pass: pass,
+                                                    hasTargetLayout: scope.hasTargetLayout) else { break }
                     // ScrollContainers memo, S20: the recorded call from onAppear.
-                    let wholeLength = pending.appearing && found.tag.underWidePinnedHeaders
-                    let next = CGPoint(
-                        x: !horizontal ? start.x : scrolledOffset(start.x, start: target.minX, extent: target.width,
-                            anchor: pending.anchor?.x, length: viewport.width, content: content.width,
-                            lead: adjusted.left, trail: adjusted.right),
-                        y: !vertical ? start.y : scrolledOffset(start.y, start: target.minY, extent: target.height,
-                            anchor: pending.anchor?.y, length: viewport.height, content: content.height,
-                            lead: adjusted.top, trail: adjusted.bottom, wholeLength: wholeLength))
+                    if vertical, let call = appearingCall, let anchor = call.anchor,
+                       found.first(where: { $0.tag.id == call.id })?.tag.underWidePinnedHeaders == true,
+                       let target = scrollTargetFrame(of: call.id, in: found) {
+                        next.y = scrolledOffset(start.y, start: target.minY, extent: target.height, anchor: anchor.y,
+                            length: viewport.height, content: content.height, lead: adjusted.top,
+                            trail: adjusted.bottom, wholeLength: true)
+                    }
                     if next == offset { break }
                     offset = next
                 }
@@ -581,6 +601,8 @@ extension ScrollView: LayoutView {
             let regionsBefore = engine.tapRegions.count
             let preferences = render(at: scroll.contentOffset, content: content, into: holder, jumping: jumping)
             state.targets = targets(at: scroll.contentOffset)
+            state.placement.finish(scroll, targets: state.targets, hasTargetLayout: scope.hasTargetLayout,
+                                   environment: environment)
             // A tap reaches only what the scroll view shows.
             let mask = ViewEngine.HitMask(rect: viewport, path: Path(CGRect(origin: .zero, size: viewport.size)), evenOdd: false)
             for index in engine.tapRegions.indices.dropFirst(regionsBefore) { engine.tapRegions[index].masks.append(mask) }
@@ -1239,6 +1261,7 @@ extension IdentityView: NamedView {
     func reportedLength() -> CGFloat { horizontal ? length() : (length() - 0.001).rounded(.up) }
 
     func sizing(_ offer: CGSize) -> CGSize {
+        engine.scrollScope?.hasLazyRows = true
         let finite = across(offer).isFinite && across(offer) != .greatestFiniteMagnitude
         let cross = finite ? max(0, across(offer)) : .nan
         prepare(cross: cross)

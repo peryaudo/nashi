@@ -141,76 +141,50 @@ No probe or recording drags, so these are Nashi's choices on top of the pages; u
 - Use rows of fixed, unequal heights so that neighbouring answers differ by more than a pixel, a screen with safe areas,
   and offsets just either side of a half row.
 
-## Unspecified: confirm with a probe
+## Observed
 
-Initial values and equality
+Answers to what the pages leave open, each with the probe that shows it. The simulator contradicts D4 (a point is not
+kept when the size changes: an eager stack keeps its offset, but so does an edge, and a lazy stack moves to the point
+again), D5 (a view's size or rows changing moved no eager stack), D7 (the anchor of `scrollTo(id:anchor:)` places
+nothing) and D8 (a program's change of offset writes no binding).
 
-- U1. `edge`, `point`, `x`, `y`, `viewID`, `isPositionedByUser` of each initializer, before any layout and after it, with
-  no, a `.top` and a `.bottom` anchor, and when the binding is used with no target layout.
-- U2. Equality of two positions built alike, built differently for the same place, and before and after a `scrollTo`.
-
-Writing the position
-
-- U3. Which of the values stay after each `scrollTo` once the scroll is done, after `setContentOffset` moves the view, and
-  after `isPositionedByUser` is set true or false.
-- U4. Whether `point` (0, 0) means the content's start under the top inset or offset (0, 0); where negative and too large
-  points, x alone, y alone and every edge end, on a vertical, a horizontal and a two-axis view, with content shorter than
-  the view too.
-- U5. `scrollTo(id:)` with nil, `.top`, `.center`, `.bottom` and another anchor; a target longer than the view; an id that
-  is missing, duplicated, outside a target layout, or in a lazy stack and not yet built; the anchor of the modifier
-  against that of the call.
-- U6. A position set from `onAppear`, before the first layout, or in the same step that inserts its row.
-
-Reported ids
-
-- U7. Which view is reported: the first that intersects, the first mostly or wholly visible, or the one nearest the
-  anchor; measured against the bounds or the inset region; with spacing gaps at the edge; per anchor.
-- U8. Whether and how often the binding is written on first layout, on a program's offset change, and when nothing
-  changes; its value without `scrollTargetLayout`, with a plain `ForEach` in a `VStack`, with several views per element,
-  with a header or footer, and for an id of another type than the position's.
-- U9. The id binding's anchor of nil against `.top`; the value and offset when nil is written.
-
-Stability and growth
-
-- U10. Offset and reported values after rows are appended at the end, inserted before the visible ones, removed or
-  reordered, for edge `.bottom`, edge `.top`, a point, an id, and no position; in a lazy stack that appends from the last
-  row's `onAppear`, with the order of callbacks.
-- U11. The same after the view's size changes.
-
-Default anchor
-
-- U12. Initial offset for `.top`, `.center`, `.bottom`, `.trailing`, a fractional point and nil, on lazy and eager stacks,
-  with insets; the rows a lazy stack builds first.
-- U13. Where short content sits under each anchor, and under `.alignment` alone.
-- U14. Offset after content grows while at the end, away from it, and near it (how near counts), per anchor and role.
-- U15. Which anchor wins between a general and a role one in either order, between two general ones, and between
-  `defaultScrollAnchor` and a bound position that names a place; nil for a role.
-
-Geometry
-
-- U16. Whether the action runs on appearance, with which old and new values, and its order to `onAppear`.
-- U17. Every member's value under safe areas and `padding`, at rest, scrolled and with content shorter than the view,
-  including `bounds` against `visibleRect`.
-- U18. How many times `of` and the action run for one change of offset, content size and view size; a value that stays
-  equal; two modifiers on one view; which of two scroll views is first, and nested ones; a `List`; none below.
-
-Phases
-
-- U19. Whether the action runs at appearance; the phases, their order, the context geometry and velocity for a `scrollTo`
-  with and without `withAnimation`, `setContentOffset(_:animated:)` both ways, a binding write and a reader's `scrollTo`.
-- U20. `isScrolling`, `description` and `debugDescription` of each phase and the description of a geometry.
-
-Target behaviors
-
-- U21. Whether a custom `updateTarget` is called, with which target and context values, on first layout, on a size
-  change, and on a program's scroll; whether `.paging` or `.viewAligned` move a position that a program sets between two
-  boundaries, or the initial one.
-
-Keyboard
-
-- U22. Whether a focused field keeps its focus and keyboard when the program scrolls, per mode, and when the field leaves
-  the view.
-- U23. Whether two `ScrollDismissesKeyboardMode` values or two `ScrollAnchorRole` values compare equal, pair by pair.
+- A position is equal to another made the same way from the same id type; after any `scrollTo` it equals only its copies
+  (`position_equality_pairs`). A program's scroll or `setContentOffset` changes none of its values
+  (`position_values_after_scroll_and_offset`). Writing `isPositionedByUser` true clears them; writing false after it
+  changes nothing (`position_positioned_by_user_writes`, `position_values_without_view`).
+- `point` is measured from below the top inset and clamped; `scrollTo(x:)` leaves the offset's y at zero, not at the
+  inset; an edge puts the other axis at its start (`scroll_to_points_and_coordinates`, `scroll_to_on_two_axis_view`,
+  `scroll_to_on_horizontal_view`).
+- A scroll to an id uses the modifier's anchor. With none it shows the view's start and then its end, so a view longer
+  than the scroll view ends at its end (`scroll_to_id_with_anchors`, `scroll_to_id_without_anchor`,
+  `scroll_to_id_longer_than_view`, `scroll_to_id_modifier_anchor_against_call`). Of an element's several views the first
+  is meant (`id_binding_implicit_and_several_views`), of duplicates the first (`scroll_to_unreachable_ids`), and a view
+  outside the target layout is found too (`scroll_to_unreachable_ids`, `bindings_without_target_layout`).
+- On first layout an edge other than top or leading, a point and x or y place the content, over a default anchor; an id
+  does so only in a lazy stack, top-aligned without an anchor (`position_initial_value_places_content`,
+  `default_anchor_against_bound_position`, `id_binding_value_at_first`).
+- A default anchor puts the offset at the anchor's part of the content past the region; with the alignment role it
+  holds short content the same way, with a negative offset. A role's anchor wins over a general one in either order,
+  an inner general one over an outer one, and nil sets nothing
+  (`default_anchor_first_offsets`, `default_anchor_places_short_content_and_single_roles`,
+  `default_anchor_general_and_role_order`). Content that grows is followed only from exactly the anchor's place
+  (`default_anchor_growth_at_and_near_end`, `default_anchor_growth_per_role`).
+- `onScrollGeometryChange` first computes from the geometry with a zero offset (for a `List` all zero) and calls the
+  action with that value twice over, then with the value at rest if it differs, after `onAppear`; later it computes once
+  per change and calls only for a new value (`geometry_action_at_appearance`, `geometry_run_counts_and_changes`,
+  `geometry_of_list`). Only the first scroll view calls (`geometry_with_several_nested_or_no_scroll_views`).
+- `bounds` is the offset with the container size, within the insets, and `visibleRect` reaches over the insets: the
+  reverse of the whole size. A geometry made from values has both of the container size
+  (`geometry_members_full_screen`, `geometry_built_from_values`).
+- `onScrollPhaseChange` calls `idle` to `idle` at appearance with a zero offset. A program's scroll reports phases only
+  when animated: `animating` with the offset it starts from, then `idle` with the offset it ends at, both with a zero
+  velocity (the `phase_*` probes).
+- `.paging` and `.viewAligned` move a position's scroll, not `setContentOffset`. On first layout only `.viewAligned`
+  moves the content (`paging_with_program_scroll`, `view_aligned_with_program_scroll`,
+  `paging_and_aligned_initial_place`). A custom behavior is not called on first layout, and is called with a target at
+  the start when a vertical view's size or content changes (`custom_target_calls`).
+- A program's scroll keeps the keyboard in every mode (`keyboard_focus_while_program_scrolls`).
+- The modes, the roles and the phases are equal only to themselves (`value_equality_and_phase_descriptions`).
 
 ## Not probed
 

@@ -114,6 +114,10 @@ open class UIScrollView: UIView {
         }
         return offset
     }
+    /// Told of a finger on the scroll view, by the framework that hosts it.
+    package var fingerChanged: ((NashiScrollFinger) -> Void)?
+    /// The hosting framework's record of the scroll's phases.
+    package var scrollPhases: AnyObject?
     /// How far a finger comes, in points, before it scrolls. Nashi's own: no page or recording gives it.
     internal static let draggingDistance: CGFloat = 10
     internal func canScroll(vertically: Bool) -> Bool {
@@ -427,6 +431,14 @@ open class UIScrollView: UIView {
         public static var automatic: IndexDisplayMode { IndexDisplayMode(value: 0) }
         public static var alwaysHidden: IndexDisplayMode { IndexDisplayMode(value: 1) }
     }
+}
+
+/// What a finger does to a scroll view; `moved` carries its place in the window.
+package enum NashiScrollFinger {
+    case down
+    case scrolling
+    case moved(CGPoint)
+    case lifted
 }
 
 @MainActor

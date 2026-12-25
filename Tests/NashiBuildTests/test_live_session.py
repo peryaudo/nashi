@@ -418,6 +418,81 @@ struct ShelfView: View {
 """
 
 
+SCROLL_POSITION_APP = """import SwiftUI
+
+struct Feed: View {
+    @State private var rows = Array(0..<20)
+    @State private var position = ScrollPosition(idType: Int.self)
+
+    func note(_ line: String) { print(line); fflush(nil) }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(rows, id: \\.self) { index in
+                        Text("Row \\(index)")
+                            .frame(maxWidth: .infinity, minHeight: 100)
+                            .background(index % 2 == 0 ? Color(red: 1, green: 0, blue: 0) : Color(red: 0, green: 1, blue: 0))
+                            .onAppear {
+                                if index == rows.count - 1 && rows.count < 30 {
+                                    rows += Array(rows.count..<rows.count + 10)
+                                    note("grown \\(rows.count)")
+                                }
+                            }
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollPosition($position)
+            .onScrollPhaseChange { old, new in note("\\(old)>\\(new)") }
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y > 100 } action: { _, new in note("past \\(new)") }
+            .onChange(of: position) { note("at \\(position.viewID(type: Int.self) ?? -1) \\(position.isPositionedByUser)") }
+            Button { position.scrollTo(id: 0) } label: { Color(red: 0, green: 0, blue: 1).frame(height: 60) }
+        }
+    }
+}
+
+@main struct ScrollPositionApp: App {
+    var body: some Scene { WindowGroup { Feed() } }
+}
+"""
+
+
+SCROLL_LIFT_APP = """import SwiftUI
+
+struct Aligned: View {
+    @State private var text = ""
+    @State private var dismisses = false
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        VStack(spacing: 0) {
+            TextField("Name", text: $text).focused($focused).frame(height: 40)
+            Button { dismisses = true } label: { Color(red: 0, green: 0, blue: 1).frame(height: 60) }
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(0..<20, id: \\.self) { index in
+                        (index % 2 == 0 ? Color(red: 1, green: 0, blue: 0) : Color(red: 0, green: 1, blue: 0))
+                            .frame(height: 100)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.viewAligned)
+            .scrollDismissesKeyboard(dismisses ? .immediately : .never)
+        }
+        .onAppear { focused = true }
+        .onChange(of: focused) { _, new in print("focused \\(new)"); fflush(nil) }
+    }
+}
+
+@main struct ScrollLiftApp: App {
+    var body: some Scene { WindowGroup { Aligned() } }
+}
+"""
+
+
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
 
@@ -1004,6 +1079,91 @@ class LiveSessionTests(unittest.TestCase):
             client.key(True, "a")
             client.key(False, "a")
             self.assertEqual(self.logged(session, 1), ["a"])
+
+    def test_a_drag_and_the_binding_move_a_scroll_view_and_its_picture(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-position-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_POSITION_APP, name="ScrollPositionApp.swift")
+            client = self.client(session)
+            client.settle()
+            red, green, blue = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255)
+
+            def rows():
+                """The ground of the four first places of a row, and whether each has its text in the middle."""
+                grounds, texts = [], []
+                for place in range(4):
+                    ground = client.pixel(20, 112 + 100 * place)
+                    grounds.append(ground)
+                    texts.append(any(client.pixel(x, y) != ground for x in range(176, 226)
+                                     for y in range(104 + 100 * place, 120 + 100 * place)))
+                return grounds, texts
+
+            def lines():
+                return (session / "output.log").read_text().splitlines()
+
+            # The rows stand from the safe area's top, and the button below the scroll view.
+            self.assertEqual(rows(), ([red, green, red, green], [True] * 4))
+            self.assertEqual(client.pixel(20, 800), blue)
+            self.assertEqual(lines(), ["idle>idle", "past false"])
+            # Up by 300 points: the fourth row is at the top, and the binding and the callbacks are told.
+            client.touch(Client.BEGAN, 0, 200, 600)
+            for y in range(550, 250, -50):
+                client.touch(Client.MOVED, 0, 200, y)
+            client.touch(Client.ENDED, 0, 200, 300)
+            client.until(lambda: "interacting>idle" in lines() and rows() == ([green, red, green, red], [True] * 4))
+            dragged = lines()[2:]
+            self.assertEqual([line for line in dragged if ">" in line],
+                             ["idle>tracking", "tracking>interacting", "interacting>idle"])
+            self.assertEqual([line for line in dragged if line.startswith("past")], ["past true"])
+            # However many moves one pass takes in, the last view reported is the fourth.
+            self.assertEqual([line for line in dragged if line.startswith("at ")][-1:], ["at 3 true"])
+            # Further on to the end of the content, which grows there.
+            for _ in range(2):
+                client.touch(Client.BEGAN, 0, 200, 700)
+                client.touch(Client.MOVED, 0, 200, 500)
+                client.touch(Client.MOVED, 0, 200, 100)
+                client.touch(Client.ENDED, 0, 200, 100)
+                client.settle()
+            client.until(lambda: "grown 30" in lines())
+            client.settle()
+            # The binding takes it back to the start, with no animation and so no phase.
+            before = len(lines())
+            client.touch(Client.BEGAN, 0, 200, 810)
+            client.touch(Client.ENDED, 0, 200, 810)
+            client.until(lambda: "past false" in lines()[before:] and rows() == ([red, green, red, green], [True] * 4))
+            client.settle()
+            self.assertEqual(sorted(lines()[before:]), ["at 0 false", "past false"])
+
+    def test_a_lifted_finger_aligns_the_views_and_a_drag_dismisses_the_keyboard_by_its_mode(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-lift-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_LIFT_APP, name="ScrollLiftApp.swift")
+            client = self.client(session)
+            client.settle()
+            red, green = (255, 0, 0, 255), (0, 255, 0, 255)
+
+            def lines():
+                return (session / "output.log").read_text().splitlines()
+
+            def drag(start, end):
+                client.touch(Client.BEGAN, 0, 200, start)
+                for step in range(1, 4):
+                    client.touch(Client.MOVED, 0, 200, start + (end - start) * step / 3)
+                client.touch(Client.ENDED, 0, 200, end)
+                client.settle()
+
+            client.until(lambda: "focused true" in lines())
+            client.settle()
+            # 270 points up end on the fourth row's edge, 300 points on, and the keyboard stays.
+            drag(450, 180)
+            client.until(lambda: client.pixel(20, 170) == green)
+            client.settle()
+            self.assertEqual([client.pixel(20, y) for y in (164, 260, 264, 360)], [green, green, red, red])
+            self.assertEqual(lines(), ["focused true"])
+            client.touch(Client.BEGAN, 0, 200, 130)
+            client.touch(Client.ENDED, 0, 200, 130)
+            client.settle()
+            drag(400, 280)
+            client.until(lambda: "focused false" in lines())
+            self.assertEqual(lines(), ["focused true", "focused false"])
 
     def test_a_drag_scrolls_a_list(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-list-") as scratch:
