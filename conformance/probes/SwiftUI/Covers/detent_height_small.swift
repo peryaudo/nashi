@@ -219,10 +219,14 @@ func probe_SwiftUI_Covers_detent_height_small(_ r: Recorder) {
         AnyView(Measured(journal: journal, name: "root")
             .sheet(isPresented: flag, onDismiss: { journal.events.append("onDismiss") }) {
                 Measured(journal: journal, name: "modal")
-                    .presentationDetents([.height(([200, 150, 100, 60, 40] as [CGFloat])[min(revision, 4)])])
+                    .presentationDetents([.height(([200, 150, 100, 60, 40, 140, 130, 120, 110] as [CGFloat])[min(revision, 8)])])
             })
     }, steps: [
         Step { journal.show?(true) },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
         Step { journal.revise?() },
         Step { journal.revise?() },
         Step { journal.revise?() },
