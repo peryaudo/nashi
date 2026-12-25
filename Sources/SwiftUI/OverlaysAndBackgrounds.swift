@@ -128,6 +128,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
         engine.appendUpdates(contentUpdates)
         result.barButton = child.barButton
         result.isImage = child.isImage
+        result.isText = child.isText
         return result
     }
 }

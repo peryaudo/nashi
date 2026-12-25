@@ -449,11 +449,13 @@ internal struct SafeArea {
             layout.barButton = child.barButton
             layout.isHidden = layout.isHidden || child.isHidden
             layout.isImage = layout.isImage || child.isImage
+            layout.isText = layout.isText || child.isText
         }
         noteTransition(of: view, node: node, in: &layout)
         node.barButton = layout.barButton
         node.isHidden = layout.isHidden
         node.isImage = layout.isImage
+        node.isText = layout.isText
         return layout
     }
 
@@ -577,6 +579,7 @@ internal struct SafeArea {
                 }
                 return [:]
             })
+            layout.isText = true
             layout.baselines = { Text.baselines(content, font: resolved.font, face: resolved.face, proposal: $0, alignment: environment.multilineTextAlignment, direction: environment.layoutDirection, modifiers: modifiers) }
             return layout
         }

@@ -420,11 +420,9 @@ offset in a list whose content fits or that loses rows, which a set of 60 past r
 The text of the golden's button lies in the middle of the shape: its black pixels on the grouped background, in the row at y 84, run from
 289.3 to 368.7 points, about the shape's middle 328.3.
 
-The target gives the only toolbar item of a screen, when its label is a `Text`, a capsule of the layout that is 16 points wider than the
-text on each side and at least 44 ([Menus](Menus.md#oracle-answers), Q13), so the text is in its middle and the capsule ends 16 points
-from the bar's edge. Another button alone has a capsule 10 points wider than its label on each side and at least 44, but for an image label 4
-([below](#several-items-and-a-label-that-is-not-a-text)). Buttons that share a shape have 11 on each side
-([Toolbars](Toolbars.md#oracle-answers)).
+The target gives a lone button or menu whose label is a `Text` a capsule of the layout that is 16 points wider than the text on each side and
+at least 44 ([Menus](Menus.md#oracle-answers), Q13), so the text is in its middle, and the capsule ends 16 points from the bar's edge. The
+other cases are in [Toolbars](Toolbars.md#widths).
 
 The page of `sharedBackgroundVisibility(_:)` (https://developer.apple.com/documentation/swiftui/toolbarcontent/sharedbackgroundvisibility(_:),
 read 2026-12-23) says that in contexts such as the iOS navigation bar toolbar items are given a glass background, shared by the items of one
@@ -457,7 +455,7 @@ The long title's shape and text are also those of
 A sheet's bar is the same bar: the first app's `flag` step ([trees](../../first-app-trees.md)) records the views of its `Close` item as 75 by
 44 at (311, 78), with the content 67 by 36 inside them, and `SwiftUI/SystemFont/sheet_close_fill_settled` records the same frame, the fill
 (251, 251, 255) 4 points inside each of its sides and darker pixels 5 points outside them. The target's rule above covers it. Its shape is
-71.666667 wide at x 314.333333, 28 points wider than its text `Close` in the replacement font
+75.666667 wide at x 310.333333, 32 points wider than its text `Close` in the replacement font
 ([known gaps](../../known-gaps/SwiftUI/SystemFont.md#the-shapes-behind-the-bars-buttons)).
 
 ## The shadow and the rim
@@ -516,7 +514,7 @@ the tint, and under `UINavigationBar.tintColor` in either style; the darkest or 
 `paired_text_capsule_points` records one shape, 112 by 44 at (274, 62), around the two buttons `Edit` and `Add`, and
 `swatch_label_capsule_points` one of 50 by 44 at (336, 62) around a button whose label is a colored rectangle 30 wide. Both fill it at
 (251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons, each 11 points inside its cell in the shared shape
-([Toolbars](Toolbars.md#oracle-answers)), it gives the recorded shape.
+([Toolbars](Toolbars.md#widths)), it gives the recorded shape.
 
 Three probes ask the simulator what these two goldens leave open, and all three are quarantined: three oracle runs did not agree. No golden
 holds a value of theirs. The table is historical and unverified: it is what a golden of the first form of `drawn_label_capsule_points` held
@@ -531,7 +529,8 @@ holds a value of theirs. The table is historical and unverified: it is what a go
 | `HStack` of a text and a rectangle 20 wide | 70 by 44 at (316, 62) | 50 by 20.333333 at (326, 73.833333) |
 
 By these values a drawn label has 10 points on each side, and an image 30 wide has a shape 44 wide, narrower than that rule's 50. The target pads
-an image label by 4, the content view's inset, to at least 44. That padding is not verified.
+a button's system symbol by 6, as recorded for symbols in [Toolbars](Toolbars.md#widths), to at least 44. That padding is not verified for an
+image that is no system symbol and is wider than 32 points.
 
 `nonbutton_item_capsule_points` (a `NavigationLink`, a `Text`, a colored rectangle, and a button beside a rectangle) and
 `several_item_capsule_points` (two and three buttons with other titles) have no recording at all. Which records varied in the three is not known.
@@ -542,7 +541,6 @@ The second was discarded on 2026-12-23: a later run agreed, which gives a quaran
 - A back button that shows a title.
 - The shape around a button behind modifiers or a view of its own, and around a hidden button: the bar's views with `Done` under
   `disabled(true)`, under `padding()` and under `hidden()` beside a second button would settle them.
-- The font and width of a bar button's text: the global frames of the label's text and of the shape for
-  `Text` labels `Close`, `Allow Push` and `Done` as the only item, on a root screen and in a sheet, beside the widths of those texts at
-  regular, medium and semibold weight would settle them.
+- The font of a bar button's title: the global frames of the label's text for `Text` labels `Close`, `Allow Push` and `Done` as the only item,
+  on a root screen and in a sheet, beside the widths of those texts at regular, medium and semibold weight would settle it.
 - The shape around items of one `ToolbarItemGroup`: its frame and the labels' would settle it.

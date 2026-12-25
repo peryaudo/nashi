@@ -173,9 +173,9 @@ records them.
 The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 high.
 
 - Shapes (U1 to U4, U12). Every item gets a cell at least 44 wide with its view in the middle; cells of one side stand 8 apart and share one
-  shape that starts 16 points from the leading edge or ends 16 from the trailing one. A view that is no button has 4 points on each side; a
-  button's label 10 alone and 11 in a shared shape, an image as a text there (`two_trailing_items`, `group_beside_separate_item_shapes`,
-  `plain_two_views`). A group and a separate item share one shape. `SystemFont/paired_text_capsule_points` passes with 11.
+  shape that starts 16 points from the leading edge or ends 16 from the trailing one. The points beside each view are under
+  [Widths](#widths) (`two_trailing_items`, `group_beside_separate_item_shapes`, `plain_two_views`). A group and a separate item share one
+  shape. `SystemFont/paired_text_capsule_points` passes with 11.
 - Order (U1, U2). On one side items stand in the order declared, an outer `toolbar` modifier's before an inner one's,
   and those of sibling views in the order of the views (`toolbars_on_same_and_nested_views`). On the trailing side the placement comes first: `automatic`, `topBarTrailing`, `primaryAction`,
   then `destructiveAction` and `confirmationAction` together in their declared order, from the leading end (`trailing_placements_mixed`, in two
@@ -186,9 +186,9 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
   keeps its ideal width; it hides the inline title, a large title stays; under the automatic mode a screen with a principal view has the large bar
   also without a title.
 - Sheet (U7): the same bar.
-- Bottom (U8). Shapes 48 high, from 42 above the content's safe end, between 28 points from the sides. A cell is at least 48 wide: its view and, on
-  each side, 5 points for a view that is no button, 13 for an image label or a button in a shared shape, and 16 for a lone button with another
-  label (`bottom_button_shapes`; the 16 is the whole number that gives the recorded span of a lone text). Cells of one run stand 4 apart and share a shape. Spacers cut runs and share the free width. Without them the run is centred;
+- Bottom (U8). Shapes 48 high, from 42 above the content's safe end, between 28 points from the sides. A cell is at least 48 wide: its view and the
+  points of [Widths](#widths) on each side (`bottom_button_shapes`). Cells of one run stand 4 apart and share a shape. Spacers cut runs and share
+  the free width; of three runs the middle one is centred in the bar ([Widths](#widths)). Without them the run is centred;
   `status` takes the middle and the other items then start at the leading end. The content loses 52 points more than the safe area. A screen with
   bottom items alone has no navigation bar, and `isNavigationBarHidden` is true. Without a stack the bar is a `UIToolbar` 48 high at the safe end.
 - Keyboard (U9): without a keyboard the item is evaluated at the origin and shows nowhere.
@@ -206,14 +206,38 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 - Title mode (U22 to U24). `inline` gives the 54-point bar, `large` the 106-point one; a pushed screen without a mode takes the one before it;
   the modifier on the stack itself does nothing.
 
+## Widths
+
+Recorded by the item's app, `Tests/ToolbarWidthsApp`, whose texts use Liberation Sans (`recorded-trees.json`, iPhone, 402 points wide): the
+frames of the labels and of the private views of the shapes' size, on 30 screens. A shape's width is its view's plus the points on both sides,
+and at least 44 in the navigation bar and 48 in the bottom toolbar.
+
+| Lone or shared | View | Navigation bar | Bottom toolbar |
+|---|---|---|---|
+| alone | a button with a `Text`, also behind modifiers | 16 | 16 |
+| alone | a button with a system symbol | 6 | 6 |
+| shared | a button | 11 | 13 |
+| either | a view that is no button | 4 | 5 |
+
+- A lone button with a label that is neither a text nor an image has 10 (`confirmation_beside_primary_shape`, a rectangle in the navigation bar).
+- A `Text` that is no button is offered the smallest shape less its sides: 36 points wide in the navigation bar, with a height that holds one
+  line (screen 8), and 38 in the bottom toolbar, where 17-point text takes two lines and 24-point text one (screens 9 to 18, 24, 25, 27, 28). It
+  is cut there, whatever its length, between `Spacer`s too. A `Text` as short as `A` is whole.
+- A button's title is not cut in the bottom toolbar, however long: the label of 401 points on screen 22 is wider than the bar leaves it.
+- In the bottom toolbar, of three runs cut by two `Spacer`s the first starts at the leading end, the last ends at the trailing one and the middle
+  one is centred in the bar, also when the outer ones differ in width (screens 6, 13 to 16, 23).
+
 ## Not probed
 
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
-- A button with a system-font text label at the bottom, a lone button there whose label is neither text nor image, and a system symbol as a
-  label in a shared shape.
+- A lone button in the bottom toolbar whose label is neither a text nor an image (the target gives it the navigation bar's 10), and a lone image
+  wider than 32 points that is no system symbol.
+- A `Text` in the `status` placement: the target does not cut it. A view in a bar that is no button and no `Text` is offered the bar's width.
+- Four or more runs in the bottom toolbar (the free width is shared equally), and three runs too wide to keep the middle one centred.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
 - The overflow button's mark, label and menu.
-- A button shown beside hidden items on its side: the target gives it 10 points a side. A visible text button with a hidden one beside it would settle it.
+- A button shown beside hidden items on its side: the target gives it the points of a lone one. A visible text button with a hidden one beside
+  it would settle it.
 - A screen with a title, or a list, under a hidden navigation bar (no large title is used): the content's frame and safe area there.
 
 ## Probe coverage
@@ -232,6 +256,8 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 | Background (U19 to U21) | background_colour_automatic, background_colour_visible, background_hidden_over_scroll, background_two_styles, background_of_tab_and_bottom_bars |
 | Title mode (U22 to U24) | title_mode_inline_root, title_mode_large_root, title_mode_pushed_under_inline, title_mode_pushed_under_large, title_mode_large_pushed_over_inline, title_mode_on_view_or_stack, title_mode_changed_after_mount |
 | Declarations (C1) | compile_toolbar_members, compile_plain_view_branches |
+
+The widths beside the bars' labels are recorded by the app of [Widths](#widths), not by probes.
 
 The holdout covers trailing and leading order with shapes, principal beside a title, a pushed screen, a sheet, the bottom bar, plain views, a
 conditional item, hidden navigation, bottom and tab bars, a background over a list, the title mode and its inheritance, and the declarations.

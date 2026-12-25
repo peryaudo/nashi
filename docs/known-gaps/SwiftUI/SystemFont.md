@@ -307,9 +307,10 @@ text above calls one of them quarantined, it is history. What the last two asked
 ## The shapes behind the bar's buttons
 
 - `sheet_close_fill_settled` fails on `shapeFrames` alone: the oracle's shape around `Close` is 75 wide at x 311, the target's 75.666667 at
-  310.333333. The target's shape is 32 points wider than its own text, 16 a side as `lone_bar_*` record it
-  ([Menus](../../spec/SwiftUI/Menus.md#oracle-answers), Q13). That leaves 43 points of the oracle's 75 for the text in Apple's font, against
-  43.666667 for the text in the replacement font; no golden records the oracle's text width or font there.
+  310.333333. The target's shape is 32 points wider than its own text, 16 a side as `lone_bar_*`
+  ([Menus](../../spec/SwiftUI/Menus.md#oracle-answers), Q13) and [the rule](../../spec/SwiftUI/Toolbars.md#widths) record it. That leaves
+  43 points of the oracle's 75 for the text in Apple's font, against 43.666667 for the text in the replacement font; no golden records the
+  oracle's text width or font there.
 - `paired_text_capsule_points` fails on `shapeFrames` alone: the oracle's shape around `Edit` and `Add` is 112 wide at x 274, the target's
   107.666667 at 278.333333, from the replacement font's text widths.
 - `drawn_label_capsule_points` is quarantined (three oracle runs did not agree) and has no golden. Unit tests read the shapes around an image,
@@ -321,17 +322,17 @@ text above calls one of them quarantined, it is history. What the last two asked
 Open, not verified against the oracle. The item's probe set is closed and its probes and goldens are reused as they are, so none of these
 is asked:
 
-- The width rule of a text button's shape. For `Button(action:label:)` with `Text(t)` as the only `ToolbarItem`, on a root screen and in a
-  sheet, no golden records the label text's global frame beside the shape's frame, for `t` = "Close", "Allow Push" and "Done", nor the
-  widths of those texts as `Text(t).font(.body.weight(w))` for regular, medium and semibold. The label's font and the padding around it are
-  therefore not established by those; the target takes the 32 points `lone_bar_*` record for other titles.
+- The font of a text button's title. For `Button(action:label:)` with `Text(t)` as the only `ToolbarItem`, on a root screen and in a sheet,
+  no golden records the widths of "Close", "Allow Push" and "Done" as `Text(t).font(.body.weight(w))` for regular, medium and semibold beside
+  the label's frame. The target takes the 32 points around it that `lone_bar_*` and [the rule](../../spec/SwiftUI/Toolbars.md#widths) record
+  for other titles.
 - Two or more toolbar items. `paired_text_capsule_points` records one shape around `Edit` and `Add` from two `toolbar` modifiers.
   `several_item_capsule_points`, which asked for other titles and three buttons, was quarantined (three oracle runs did not agree) and is discarded
   without a golden; no probe asks for those, nor for a `ToolbarItemGroup`.
 - Items that are not buttons. `nonbutton_item_capsule_points` is quarantined (three oracle runs did not agree), so the shape around a
   `NavigationLink`, a `Text` or a view, and its padding, are the target's own.
 - An image label. Its padding is not verified: the one observation, an image 30 by 20 in a shape 44 wide, is from a golden since removed
-  ([memo](../../spec/SwiftUI/NavigationStack.md#several-items-and-a-label-that-is-not-a-text)); the target pads an image by 4 to at least 44.
+  ([memo](../../spec/SwiftUI/NavigationStack.md#several-items-and-a-label-that-is-not-a-text)); the target pads an image by 6 to at least 44.
   Wider images are not recorded.
 
 ## The dark style (M10)

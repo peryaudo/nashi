@@ -77,25 +77,34 @@ internal enum ToolbarMetrics {
         let width: CGFloat
     }
 
-    // The points between a view and each end of its shape: `shared` with another shown item, or
-    // the `only` one declared for its place.
-    private static func inset(_ item: NavigationToolbarLayout, shared: Bool, only: Bool, bottom: Bool) -> CGFloat {
+    // The points between a view and each end of its shape, alone or `shared` with another shown item
+    // (Toolbars memo, "Widths").
+    private static func inset(_ item: NavigationToolbarLayout, shared: Bool, bottom: Bool) -> CGFloat {
         guard let button = item.layout.barButton else { return bottom ? 5 : 4 }
         if shared { return bottom ? 13 : 11 }
-        if button.isImage { return bottom ? 13 : 4 }
-        if bottom { return 16 }
+        if button.isImage { return 6 }
         // A lone text stands 16 inside, under a modifier too (SwiftUI/Menus `toolbar_lone_*`,
         // SwiftUI/SystemFont `lone_bar_*`).
-        return only && item.layout.textSpacing?.isOneText == true ? 16 : 10
+        return item.layout.textSpacing?.isOneText == true ? 16 : 10
     }
 
     /// The cell of one of the `side`'s items, which `beside` more shown things share a shape with.
     private static func cell(_ items: [NavigationToolbarLayout], _ index: Int, side: [Int], beside: Int = 0,
                              width: CGFloat, bottom: Bool) -> Cell {
-        let shared = side.count { items[$0].isShown } + beside > 1
-        let inset = inset(items[index], shared: shared, only: side.count + beside == 1, bottom: bottom)
-        let size = items[index].layout.size(CGSize(width: max(0, width - 2 * edge - 2 * inset), height: 36))
-        return Cell(index: index, size: size, width: max(bottom ? ToolbarMetrics.bottomHeight : 44, size.width + 2 * inset))
+        let item = items[index]
+        let inset = inset(item, shared: side.count { items[$0].isShown } + beside > 1, bottom: bottom)
+        let minimum = bottom ? ToolbarMetrics.bottomHeight : 44
+        // A text that is no button is offered what the smallest cell holds, and is cut to it.
+        let isCut = item.layout.barButton == nil && item.layout.isText && item.placement != .status
+        let offer = isCut ? CGSize(width: minimum - 2 * inset, height: bottom ? minimum : 36)
+            : CGSize(width: max(0, width - 2 * edge - 2 * inset), height: 36)
+        var size = item.layout.size(offer)
+        // A button in the bottom bar is as wide as its title, however long.
+        if bottom && item.layout.barButton != nil {
+            let ideal = item.layout.size(CGSize(width: CGFloat.nan, height: 36))
+            if ideal.width > size.width { size = ideal }
+        }
+        return Cell(index: index, size: size, width: max(minimum, size.width + 2 * inset))
     }
 
     /// `rowTop` is the top of the bar's row of items, `bottomTop` that of the bottom shapes.
@@ -221,9 +230,16 @@ internal enum ToolbarMetrics {
         let free = max(0, bounds.width - 2 * Self.bottomEdge - measured.reduce(0) { $0 + width($1) })
         if measured.count > 1 {
             var x = bounds.minX + Self.bottomEdge
-            for run in measured {
+            for (index, run) in measured.enumerated() {
+                // The middle one of three runs stands in the middle of the bar, clear of the other two.
+                if measured.count == 3 && index == 1 {
+                    let end = bounds.maxX - Self.bottomEdge - width(measured[2])
+                    x = max(x, min(bounds.midX - width(run) / 2, end - width(run)))
+                } else if measured.count == 3 && index == 2 {
+                    x = max(x, bounds.maxX - Self.bottomEdge - width(run))
+                }
                 lay(run, from: x)
-                x += width(run) + free / CGFloat(measured.count - 1)
+                x += width(run) + (measured.count == 3 ? 0 : free / CGFloat(measured.count - 1))
             }
         } else {
             // Beside a status view, which takes the middle, the actions start at the leading end.

@@ -26,6 +26,8 @@ internal struct BarButton {
     // A bar reads it through the views and modifiers around the hidden view.
     var isHidden = false
     var isImage = false
+    // A bar offers such a view that is no button little room.
+    var isText = false
     // A hosting controller answers such a view's size in whole points (SwiftUI/TextFields/layout_widths).
     var fitsInWholePoints = false
     var count = 0

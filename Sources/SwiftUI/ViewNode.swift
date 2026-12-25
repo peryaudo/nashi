@@ -60,6 +60,7 @@ internal import NashiRuntime
     var barButton: BarButton?
     var isHidden = false
     var isImage = false
+    var isText = false
     var effectTraits = EffectTraits()
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var shapeRaster: ShapeRaster?

@@ -4612,10 +4612,11 @@ precondition(germanSize.width > englishSize.width)
 
             plate, white, blue = (251, 251, 255), (255, 255, 255), (0, 64, 191)
             # The frames of the labels: 16 points inside their shapes, which start 16 points from the
-            # leading edge of the bar, or 28 from the edge of the bottom. The trailing shape ends with the
-            # overflow button, 46 wide and 8 after its neighbor, whose label stands 11 inside.
+            # leading edge of the bar and 28 from the edge of the bottom, where the middle one of three is
+            # centred. The trailing shape ends with the overflow button, 46 wide and 8 after its neighbor,
+            # whose label stands 11 inside.
             texts = {"Cancel": (32, 74, 53, 20), "Middle": (176, 74, 50, 20), "Done": (280, 74, 41, 20),
-                     "Left": (44, 812, 29, 20), "Off": (179, 812, 23, 20), "Switch": (308, 812, 50, 20)}
+                     "Left": (44, 812, 29, 20), "Off": (189.5, 812, 23, 20), "Switch": (308, 812, 50, 20)}
             command("install", "toolbar-picture", executable)
             session, pid = launch()
             try:
@@ -4629,8 +4630,8 @@ precondition(germanSize.width > englishSize.width)
                 # The overflow button's mark.
                 self.assertGreater(inked(pixel, (350, 74, 26, 20), plate), 20)
                 # Each shape's plate, just inside its ends: two in the bar and three at the bottom.
-                for point in ((20, 84), (93, 84), (274, 84), (382, 84), (32, 822), (80, 822), (168, 822),
-                              (212, 822), (299, 822), (370, 822)):
+                for point in ((20, 84), (97, 84), (274, 84), (382, 84), (32, 822), (80, 822), (178, 822),
+                              (224, 822), (299, 822), (370, 822)):
                     self.assertTrue(near(pixel(*point), plate), (point, pixel(*point)))
                 # The soft shadow under a shape darkens the white content, and not far from it.
                 self.assertTrue(225 < pixel(56, 849)[0] < 255, pixel(56, 849))

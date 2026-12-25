@@ -27,6 +27,17 @@ compile on the target.
   `ToolbarItemPlacement.keyboard`: the target has no keyboard toolbar. Its golden keeps the item's content at the
   origin and reports no bar, so it does not say where the simulator draws the item.
 
+## Widths the recording of `Tests/ToolbarWidthsApp` leaves apart
+
+- `square.and.arrow.up` in a shared shape is 1/3 point narrower: iOS records a cell of 51 (screen 4) and one of 47 in the navigation bar
+  (screen 10), as for a symbol 25 wide, where the label's own frame is 24.666667, as on the target. The labels beside it on screen 4 lie 1/3
+  point further leading. The shape of the symbol's own button, alone, is 48 on both. A recording of the symbol's button and label widths in
+  shared shapes beside other symbols would settle how the cell is rounded.
+- Titles too long for the navigation bar (screen 29): iOS puts both buttons behind an overflow button. The target cuts the titles and overlaps
+  the shapes (the overflow of items that do not fit, above).
+- The target's window has no private view around each item inside a shared shape, nor the view 346 wide around bottom items cut by
+  `Spacer`s; the shapes it draws are those of iOS.
+
 ## Drawing
 
 - The glass of bars and groups (ADR-0301): each shape is the plain plate (251, 251, 255) with its shadow and rim.
