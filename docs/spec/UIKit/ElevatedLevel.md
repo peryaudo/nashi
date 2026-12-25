@@ -105,7 +105,7 @@ Popovers, alerts, interactive dismissal, landscape and iPad, and the high-contra
 
 ## Inputs the rules cover
 
-What the public probes vary, so that the combinations they leave out can be seen. The probes named in "Asked, not yet recorded" have no golden yet.
+What the public probes vary, so that the combinations they leave out can be seen.
 
 | Dimension | Asked by a public probe | Not asked |
 |---|---|---|
@@ -120,7 +120,7 @@ What the public probes vary, so that the combinations they leave out can be seen
 
 Each of these is Unspecified: confirm with a probe.
 
-- The frame of the lower sheet with two sheets up. A recording of it with two and with four sheets would settle the rule for the frames of U14, which the target does not apply: it leaves the lower sheets at their own frames.
+- The frame of the lower sheet with two sheets up. A recording of every sheet's frame, converted to the window, with two and with four page sheets up (unanimated, from the root) would settle the rule for the frames of U14, which the target does not apply: it leaves the lower sheets at their own frames.
 - The dimming of a sheet over a full-screen cover: the target dims it as a first sheet. The golden of `third_sheet_and_sheet_over_cover` records colors there that no rule found explains.
 - A level read between `present` and its completion, and during an animated presentation and dismissal.
 - A current-context presentation from a presented full-screen controller.

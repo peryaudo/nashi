@@ -150,10 +150,11 @@ private func sample(_ r: Recorder, _ prefix: String, _ view: UIView, _ window: U
 
 private final class Filled: UIView {
     override func draw(_ rect: CGRect) {
+        let context = UIGraphicsGetCurrentContext()
         UIColor.secondarySystemBackground.setFill()
-        UIRectFill(CGRect(x: 0, y: 0, width: bounds.width / 2, height: bounds.height))
+        context?.fill(CGRect(x: 0, y: 0, width: bounds.width / 2, height: bounds.height))
         UIColor.tertiarySystemFill.setFill()
-        UIRectFill(CGRect(x: bounds.width / 2, y: 0, width: bounds.width / 2, height: bounds.height))
+        context?.fill(CGRect(x: bounds.width / 2, y: 0, width: bounds.width / 2, height: bounds.height))
     }
 }
 
