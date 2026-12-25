@@ -6249,8 +6249,8 @@ fi
         log = (self.run_dir / "log").read_text()
         return log.count(f"shell start [.] harness/land {ITEM}\n")
 
-    def waited(self, count, seconds=300.0):
-        return [dict(status="root-dirty", commit=None, phases={}, root_wait_s=seconds, paths=["dirt%d" % (n % 2)])
+    def waited(self, count):
+        return [dict(status="root-dirty", commit=None, phases={}, root_wait_s=300.0, paths=["dirt%d" % (n % 2)])
                 for n in range(count)]
 
     def test_a_root_dirty_beyond_five_minutes_is_asked_for_again_until_it_lands(self):
