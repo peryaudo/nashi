@@ -3,6 +3,7 @@
 """Builds this worktree, directly: no daemon, no queue.
 
 Usage: tools/build [--test | --build-tests] [--filter <pattern>] [--json] [--cpus <n>]
+       tools/build [--test] --only <name>[,<name>...] [--json] [--cpus <n>]
        tools/build --slot <n> --stage toolchain|target [--cpus <n>] [--json]
        tools/build --macro-plugin-trial [--cpus <n>] [--json]
 Exit codes: 0 success, 1 tests failed, 3 build failed, 2 a request that cannot be made.
@@ -21,6 +22,14 @@ A build of the worktree is four steps, good only when all that are run are (1 ru
    ProbeStage with their host, into .build/nashi-target/probes/.
 With --test the runner of every test target then runs, all at once; with --filter, `swift test`
 with the filter.
+
+With --only (`make test ONLY=...`) the named tests run alone, and this is no whole run. A name is a
+Python test of Tests/NashiBuildTests (module.Class.method), an XCTest suite (<Suite>) or one case of
+it (<Suite>/<test>). Step 2 is brought up to date as above; steps 3 and 4 are not run, and of the
+package only the test program <target>-test-runner of each test target that declares a named suite is
+built. The compiler's parse of the targets' sources says which declare it, and the program's own
+list of its tests says whether the suite or the case is in it. A name that is no test ends the
+request with exit code 2 before any test runs.
 
 With --slot the build is of the stage of slot <n> alone (conformance/ProbeKit/Linux/README.md, "At
 once"): of the package's stage in a mirror package .build/stages/<n>/package (--stage toolchain), or
@@ -59,6 +68,10 @@ LOGS = os.path.join(WT, ".build", "logs")
 TARGET_OUT = os.path.join(WT, ".build", "nashi-target")
 SWIFT_VERSION = "6"
 STAGE_TABLE = os.path.join("conformance", "holdout", "RegisteredProbes.swift")
+PYTHON_RUNNER = os.path.join("Tests", "NashiBuildTests", "run_tests.py")
+PYTHON_NAME = re.compile(r"\w+\.\w+\.\w+")
+XCTEST_NAME = re.compile(r"(?P<suite>\w+)(?:/(?P<test>\w+))?")
+ONLY_TAIL = 200  # lines of the tests' output shown when one of them failed
 HOST_SOURCE = os.path.join(WT, "conformance", "ProbeKit", "Linux", "Host", "main.swift")
 MIRROR_STAGE = ("conformance", "ProbeKit", "Linux", "Stage")
 NO_TESTS_FOUND = 69  # the status of a Swift Testing run that found no test
@@ -68,6 +81,10 @@ DIAGNOSTIC = re.compile(r"^(?P<file>[^:\s][^:]*):(?P<line>\d+):(?P<column>\d+): 
 
 class Failed(Exception):
     pass
+
+
+class Refused(Exception):
+    """A request that cannot be made."""
 
 
 def environment():
@@ -396,11 +413,6 @@ def mirror(slot):
 
 def test_runners():
     """<bin>/<target>-test-runner of every test target of the package."""
-    def ask(command):
-        done = subprocess.run(command, cwd=WT, stdin=subprocess.DEVNULL, capture_output=True, text=True, env=ENV)
-        if done.returncode != 0:
-            raise Failed("%s ended with status %d: %s" % (" ".join(command), done.returncode, done.stderr.strip()[-400:]))
-        return done.stdout
     directory = ask(["swift", "build", "--show-bin-path"]).strip()
     names = sorted(target["name"] for target in json.loads(ask(["swift", "package", "describe", "--type", "json"]))["targets"] if target["type"] == "test")
     runners = [os.path.join(directory, name + "-test-runner") for name in names]
@@ -434,6 +446,120 @@ def run_test_runners(runners, log_path):
     return 1 if failed else 0
 
 
+def ask(command):
+    """What a command of the worktree prints, which must end with status 0."""
+    done = subprocess.run(command, cwd=WT, stdin=subprocess.DEVNULL, capture_output=True, text=True, env=ENV)
+    if done.returncode != 0:
+        raise Failed("%s ended with status %d: %s" % (" ".join(command), done.returncode, done.stderr.strip()[-400:]))
+    return done.stdout
+
+
+def parse_only(text):
+    """The names of --only: (the Python ids, the XCTest names), each name once."""
+    python, xctest = [], []
+    for name in dict.fromkeys(text.split(",")):
+        if PYTHON_NAME.fullmatch(name):
+            python.append(name)
+        elif XCTEST_NAME.fullmatch(name):
+            xctest.append(name)
+        else:
+            raise Refused("%r is not a test name: module.Class.method, <Suite> or <Suite>/<test>" % name)
+    return python, xctest
+
+
+def missing_python(names):
+    missing = ask([sys.executable, "-B", PYTHON_RUNNER, "--missing", *names]).split()
+    if missing:
+        raise Refused("no Python test has the name %s" % ", ".join(missing))
+
+
+def declared_classes(path):
+    """The names of the classes the Swift source declares, from the compiler's parse of it (R50)."""
+    command = ["swiftc", "-frontend", "-dump-parse", "-dump-ast-format", "json", path]
+    found, pending = set(), [json.loads(ask(command))]
+    while pending:
+        entry = pending.pop()
+        if isinstance(entry, list):
+            pending += entry
+        elif isinstance(entry, dict):
+            if entry.get("_kind") == "class_decl":
+                found.add(entry["name"]["base_name"]["name"])
+            pending += entry.values()
+    return found
+
+
+def holders(names, threads):
+    """The test targets of the package that declare the suite of an XCTest name."""
+    package = json.loads(ask(["swift", "package", "describe", "--type", "json"]))
+    sources = [(target["name"], os.path.join(target["path"], source))
+               for target in package["targets"] if target["type"] == "test"
+               for source in target["sources"] if source.endswith(".swift")]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=threads) as pool:
+        classes = list(pool.map(declared_classes, [path for _, path in sources]))
+    found = set()
+    for name in names:
+        suite = XCTEST_NAME.fullmatch(name)["suite"]
+        declaring = {target for (target, _), declared in zip(sources, classes) if suite in declared}
+        if not declaring:
+            raise Refused("no XCTest suite has the name %s: no test target declares such a class" % suite)
+        found |= declaring
+    return sorted(found)
+
+
+def listed_tests(entry):
+    """(suite as <Module>.<Suite>, test) of every case in an XCTest program's --dump-tests-json."""
+    for child in entry["tests"]:
+        if "tests" not in child:
+            yield entry["name"], child["name"]
+        else:
+            yield from listed_tests(child)
+
+
+def test_programs(targets, names, log_path, threads):
+    """Builds the test program of each target and gives (program, its selectors of the names)."""
+    for target in targets:
+        if swift_build(["--target", target + "-test-runner", "--jobs", "%d" % threads], log_path) != 0:
+            raise Failed("swift build of the test program of %s failed" % target)
+    directory = ask(["swift", "build", "--show-bin-path"]).strip()
+    programs, unfound = [], dict.fromkeys(names)
+    for target in targets:
+        program = os.path.join(directory, target + "-test-runner")
+        tests = list(listed_tests(json.loads(ask([program, "--dump-tests-json"]))))
+        selectors = []
+        for name in names:
+            wanted = XCTEST_NAME.fullmatch(name)
+            for suite in sorted({suite for suite, test in tests
+                                 if suite.split(".", 1)[-1] == wanted["suite"] and wanted["test"] in (None, test)}):
+                selectors.append(suite + ("/" + wanted["test"] if wanted["test"] else ""))
+                unfound.pop(name, None)
+        if selectors:
+            programs.append((program, selectors))
+    if unfound:
+        raise Refused("no XCTest test has the name %s" % ", ".join(unfound))
+    return programs
+
+
+def run_named(python, programs, log_path):
+    """The named tests, one command after another; (whether all passed, what they printed)."""
+    commands = [[program, ",".join(selectors)] for program, selectors in programs]
+    if python:
+        commands.append([sys.executable, "-B", PYTHON_RUNNER, "--only", *python])
+    passed, printed = True, []
+    for command in commands:
+        env = dict(tests_env(WT, ENV), NO_COLOR="1")
+        env["LD_LIBRARY_PATH"] = os.pathsep.join(part for part in (ENV.get("LD_LIBRARY_PATH"), os.path.dirname(command[0])) if part)
+        done = subprocess.run([LIMITED] + command, cwd=WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+        said = "$ %s\n%s" % (" ".join(command), done.stdout.decode(errors="replace"))
+        if done.returncode != 0:
+            passed = False
+            said += "\ntools/build: error: %s ended with status %d\n" % (" ".join(command), done.returncode)
+        printed.append(said if said.endswith("\n") else said + "\n")
+    text = "".join(printed)
+    with open(log_path, "a") as log:
+        log.write(text)
+    return passed, text
+
+
 def diagnostics(log_path, package=None):
     seen, out = set(), []
     with open(log_path, errors="replace") as log:
@@ -464,6 +590,7 @@ def main():
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--build-tests", action="store_true", help="build the tests and do not run them")
     parser.add_argument("--filter")
+    parser.add_argument("--only", help="run these tests alone: names separated by commas")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--slot", type=int)
     parser.add_argument("--stage", choices=("toolchain", "target"))
@@ -471,6 +598,8 @@ def main():
     args = parser.parse_args()
     if (args.slot is None) != (args.stage is None) or (args.slot is not None and (args.test or args.filter or args.slot < 1)) or (args.cpus is not None and args.cpus < 1):
         parser.error("--slot <n> goes with --stage and takes neither --test nor --filter; --cpus is a positive number")
+    if args.only is not None and (args.slot is not None or args.filter or args.build_tests or args.macro_plugin_trial):
+        parser.error("--only takes neither --filter, --build-tests, --slot nor --macro-plugin-trial")
     if args.macro_plugin_trial and (args.slot is not None or args.test or args.build_tests or args.filter):
         parser.error("--macro-plugin-trial cannot be combined with a slot or test build")
     refused = refused_under_tests(WT, "tools/build", "build.lock (.build)")
@@ -480,6 +609,18 @@ def main():
     args.test = args.test or bool(args.filter)
     threads = args.cpus or len(os.sched_getaffinity(0))
     ENV["NASHI_COMPILER_THREADS"] = "%d" % threads
+    python, xctest, targets = [], [], []
+    if args.only is not None:
+        # A wrong name is told before anything is built.
+        try:
+            python, xctest = parse_only(args.only)
+            if python:
+                missing_python(python)
+            if xctest:
+                targets = holders(xctest, threads)
+        except (Refused, Failed, OSError) as error:
+            print("tools/build: error: %s" % error, file=sys.stderr)
+            return 2
     os.makedirs(LOGS, exist_ok=True)
     log_path = os.path.join(LOGS, "%d.log" % time.time_ns())
     open(log_path, "a").close()
@@ -504,6 +645,14 @@ def main():
                 result["probes_ok"] = False
                 result["probes_ok"] = probe_stage(log_path, threads, os.path.join(work, "stage"), os.path.join(work, "probes"))
                 result["build_ok"] = True
+        elif args.only is not None:
+            result["target_ok"] = False
+            target_modules(log_path, threads)
+            result["target_ok"] = True
+            programs = test_programs(targets, xctest, log_path, threads) if xctest else []
+            result["build_ok"] = True
+            lock.close()  # the tests build nothing of the worktree
+            result["tests_ok"], printed = run_named(python, programs, log_path)
         else:
             # The package (official toolchain) and the modules of the target (Nashi's compilers) need
             # nothing of each other: they build at once, each into a log of its own part.
@@ -533,10 +682,19 @@ def main():
                 lock.close()  # the tests build nothing of the worktree
                 status = run(["swift", "test", "--skip-build", "--filter", args.filter], log_path, env=tests_env(WT, ENV)) if args.filter else run_test_runners(test_runners(), log_path)
                 result["tests_ok"] = status == 0
+    except Refused as error:
+        print("tools/build: error: %s" % error, file=sys.stderr)
+        return 2
     except (Failed, OSError) as error:
         say(log_path, error if isinstance(error, Failed) else "%s: %s" % (error.filename or "a file", error.strerror))
     result["ok"] = result["build_ok"] and result["tests_ok"] is not False
     result.update(diagnostics=diagnostics(log_path, package), log=log_path, tail="" if result["ok"] and not args.macro_plugin_trial else tail(log_path))
+    note = ""
+    if args.only is not None:
+        result["only"] = python + xctest
+        note = "; only %s: this is no whole run, `make check` runs the whole suite at the landing" % ", ".join(result["only"])
+        if result["build_ok"]:  # what the tests printed, whole when all passed and it is short
+            result["tail"] = "".join(printed.splitlines(True)[-ONLY_TAIL:])
     if args.json:
         json.dump(result, sys.stdout, indent=1)
         print()
@@ -546,8 +704,8 @@ def main():
         for d in errors + warnings[:20]:
             print("%s:%d:%d: %s: %s" % (d["file"], d["line"], d["column"], d["severity"], d["message"]))
         print(result["tail"], end="")
-        print("tools/build: %s (%d errors, %d warnings; log %s)" % ("ok" if result["ok"] else "tests failed" if result["build_ok"] else "build failed",
-                                                                    len(errors), len(warnings), log_path))
+        print("tools/build: %s (%d errors, %d warnings; log %s)%s" % ("ok" if result["ok"] else "tests failed" if result["build_ok"] else "build failed",
+                                                                      len(errors), len(warnings), log_path, note))
     return 0 if result["ok"] else 1 if result["build_ok"] else 3
 
 

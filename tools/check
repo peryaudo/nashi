@@ -76,10 +76,12 @@ UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conform
 SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
 API_DOCS_MERGE_TEST = "python3 harness/tests/test_api_docs_merge.py"
 BUILD_TOOLS_SILENT_TEST = "python3 harness/tests/test_build_tools_silent.py"
+ONE_TEST_TEST = "python3 -B harness/tests/test_one_test.py"
 # The tool tests that also run for what they read or drive outside TOOL_PATHS.
 INPUT_TESTS = ((SIMILARITY_TEST, re.compile(r"(?:Sources|ThirdParty)/")),
                (API_DOCS_MERGE_TEST, re.compile(r"api-docs/")),
-               (BUILD_TOOLS_SILENT_TEST, re.compile(r"Sources/ObjCRuntime/build-frameworks$")))
+               (BUILD_TOOLS_SILENT_TEST, re.compile(r"Sources/ObjCRuntime/build-frameworks$")),
+               (ONE_TEST_TEST, re.compile(r"(?:Makefile|toolchain/SWIFT_VERSION|Tests/NashiBuildTests/run_tests\.py)$")))
 APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|harness/xcodegen_project\.py$|apps/clean-architecture-swiftui/)")
 APP_LAUNCH_LIVE = "python3 harness/tests/test_oracle_app_launch.py --live"
 APP_LAUNCH_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_launch\.py$|tools/app-launch-log$|oracle/OracleHost/(?:app_launch\.py$|run\.py$))")
@@ -93,7 +95,7 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
-              BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py",
+              BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py", ONE_TEST_TEST,
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 # The self-tests that read a record file of the repository (harness/record_files.py).
 RECORD_TESTS = ["python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_quarantined_probe_repair.py",

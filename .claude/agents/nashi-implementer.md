@@ -50,7 +50,7 @@ Your task is at the end of the first message, which ends with the line `ITEM: <i
 
 Use `git commit -m <message> -- <each file written out>` for every commit. The refusal says “workers commit only literal files by explicit path after `--`.” Wildcards and directory paths are refused, as is committing staged changes without paths after `git add`.
 
-Iterate with narrow commands in the worktree, which the flow has already built: `make build`, `make conform FILTER=<Module>/<Area>`. Never run `make check`, `harness/land` or `harness/oracle-request`: the flow does.
+Iterate with narrow commands in the worktree, which the flow has already built: `make build`, `make conform FILTER=<Module>/<Area>`, or `make conform FILTER=<Module>/<Area>/<probe>` for one probe. A unit test your step needs runs alone by `make test ONLY=<module.Class.method>` for a Python test of `Tests/NashiBuildTests`, or `make test ONLY=<Suite>` and `make test ONLY=<Suite>/<test>` for an XCTest suite or case. Several tests go into one call, separated by commas. The whole suite and the affected modules are run by `make check` at the landing, so do not run them in Work, unless the change is to the build or the tests themselves. Never run `make check`, `harness/land` or `harness/oracle-request`: the flow does.
 
 Rules:
 - A declared but unimplemented API has the body `nashiUnimplemented("<Type.member>")` and nothing else (R8).

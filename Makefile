@@ -6,8 +6,10 @@
 build:
 	. harness/env.sh && exec tools/build
 
+# ONLY=<name>[,<name>...] runs those tests alone, which is no whole run (tools/build says which names).
+# Only the command line gives ONLY, so that one left in the environment narrows nothing.
 test:
-	. harness/env.sh && exec tools/build --test
+	. harness/env.sh && exec tools/build --test $(if $(findstring command line,$(origin ONLY)),--only "$$ONLY")
 
 # What a change must pass before it lands: build, unit tests, lints, and the public and holdout
 # probes of the modules it affects (tools/check says how). FULL=1 also runs every tool's self-tests.

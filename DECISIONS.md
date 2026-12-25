@@ -2093,3 +2093,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (3): NashiRuntime defines `dispatch_after`, `dispatch_after_f` and `dispatch_source_set_timer`, which stand before libdispatch's, since `asyncAfter` and a sleep of Swift concurrency of the pinned toolchain end in the first two, and a sleep with a tolerance in a timer source that fires once (tried with test programs; the runtime's hooks for sleeping were not called). A repeating timer source is handed on unchanged. Rejected: a changed libdispatch in the toolchain.
 - Decision (4): a session with `--audio device` keeps the machine's clock, since its sound plays in real time; `NashiHost/RealtimeClock` may join the two.
 - Decision (5): while a live client's finger is down, the settled clock runs with the machine's (`CLOCK_MONOTONIC`), since a client times a long press by its own clock. The finger counts in the app (`SessionTouches`), so one that reaches no view or that the app cancels on leaving the foreground does not hold the clock running. Rejected: moving from deadline to deadline under the finger (a long press would come at once); a stopped clock until the lift (no long press ever comes).
+
+## ADR-0354 — `make test ONLY=`: one test, and the whole suite at the landing
+
+- Date: 2026-12-24.
+- Purpose: let a worker run the unit test its step needs by one command. Whole runs of `make test` took 13 % of the build time in four runs of 2026-12-24, about 25 minutes each (the item's figures).
+- Decision: `make test ONLY=<name>[,<name>...]` runs the named Python tests, XCTest suites or XCTest cases alone (`tools/build --only`, whose text says which names and what is built). The implementer's task text tells it to leave the whole suite to `make check`.
+- Decision: the test targets that declare a suite come from `swift package describe` and the compiler's parse of their sources (R50), and only their `<target>-test-runner` is built. Whether the suite or case exists is what that program's `--dump-tests-json` says. A wrong name ends with status 2 before any test runs.
+- Rationale: the times measured with everything built were 6 s for one XCTest case and 2 s for one Python test.
+- Rejected: `swift test --filter`, which builds every test target; a search of the sources' text for class names (R50).

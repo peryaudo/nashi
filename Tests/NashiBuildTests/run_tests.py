@@ -4,6 +4,8 @@
 
     run_tests.py                     every test
     run_tests.py --only <id>...      these tests (module.Class.method); one that does not exist is not run
+    run_tests.py --missing <id>...   runs nothing; prints each id that no test has. An id of a module
+                                     that does not load is not printed: --only runs it and fails.
 
 Exit status 0: every test that ran passed. 1: each failure is a test, named on the lines that
 harness/check-signature.md, "Python tests of testSwiftPMBuildCommand", describes. 2: any other
@@ -38,13 +40,22 @@ def name_of(test):
     return name if PYTHON_ID.fullmatch(name) else None
 
 
+def missing(wanted, found):
+    ids = {test.id() for test in found}
+    unloaded = {test.id().rsplit(".", 1)[-1] for test in found if name_of(test) is None}
+    return [test_id for test_id in wanted if test_id not in ids and test_id.split(".")[0] not in unloaded]
+
+
 def main(argv):
-    if argv[:1] not in ([], ["--only"]) or argv == ["--only"]:
-        sys.stderr.write("run_tests: usage: run_tests.py [--only <module.Class.method>...]\n")
+    if argv[:1] not in ([], ["--only"], ["--missing"]) or argv in (["--only"], ["--missing"]):
+        sys.stderr.write("run_tests: usage: run_tests.py [--only|--missing <module.Class.method>...]\n")
         return 2
     wanted = set(argv[1:])
     os.environ.update(tests_env(HERE.parents[1]))
     suite = unittest.defaultTestLoader.discover(str(HERE))
+    if argv[:1] == ["--missing"]:
+        sys.stdout.write("".join(test_id + "\n" for test_id in missing(argv[1:], list(cases(suite)))))
+        return 0
     if wanted:
         found = list(cases(suite))
         modules = {test_id.split(".")[0] for test_id in wanted}
