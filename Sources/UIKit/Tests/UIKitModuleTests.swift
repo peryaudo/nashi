@@ -7869,10 +7869,11 @@ final class UIKitNavigationTests: XCTestCase {
 
             MainActor.assumeIsolated {
                 if CommandLine.arguments.contains("wrapped") {
-                    verifyItems(Dressed(), items: 2, inset: 10)
+                    verifyItems(Dressed(), items: 2, inset: 11)
                     verifySheet(DimmedShelf())
                 } else if CommandLine.arguments.contains("items") {
-                    verifyItems(Pair(), items: 2, inset: 10)
+                    // Buttons that share a shape stand 11 points inside it (the Toolbars memo, "Shapes").
+                    verifyItems(Pair(), items: 2, inset: 11)
                     verifyItems(Block(), items: 1, inset: 10)
                     // A view's capsule is 4 points past it on each side, a button's 10.
                     verifyItems(Bare(), items: 1, inset: 4)
@@ -7880,7 +7881,7 @@ final class UIKitNavigationTests: XCTestCase {
                     verifyItems(Linked(), items: 2, inset: 4)
                     // An image 30 wide has a shape 44 wide.
                     verifyItems(Pictured(), items: 1, inset: 7)
-                    verifyItems(Drawn(), items: 2, inset: 10)
+                    verifyItems(Drawn(), items: 2, inset: 11)
                     // The hidden items stand left of the shown one and are outside its shape.
                     let window = UIWindow(frame: UIScreen.main.bounds)
                     window.rootViewController = UIHostingController(rootView: Vanished())

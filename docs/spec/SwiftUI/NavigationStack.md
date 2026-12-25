@@ -422,8 +422,9 @@ The text of the golden's button lies in the middle of the shape: its black pixel
 
 The target gives the only toolbar item of a screen, when it is a `Button<Text>`, a capsule of the layout that is 14 points wider than the
 text on each side and at least 44, so the text is in its middle and the capsule is 115.333333 wide for a text of 87.333333, ending 16 points
-from the bar's edge. Another button's capsule is 10 points wider than its label on each side and at least 44, but for an image label 4
-([below](#several-items-and-a-label-that-is-not-a-text)).
+from the bar's edge. Another button alone has a capsule 10 points wider than its label on each side and at least 44, but for an image label 4
+([below](#several-items-and-a-label-that-is-not-a-text)). Buttons that share a shape have 11 on each side
+([Toolbars](Toolbars.md#oracle-answers)).
 
 The page of `sharedBackgroundVisibility(_:)` (https://developer.apple.com/documentation/swiftui/toolbarcontent/sharedbackgroundvisibility(_:),
 read 2026-12-23) says that in contexts such as the iOS navigation bar toolbar items are given a glass background, shared by the items of one

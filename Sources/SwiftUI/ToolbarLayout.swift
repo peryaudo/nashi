@@ -76,18 +76,21 @@ internal enum ToolbarMetrics {
         let width: CGFloat
     }
 
-    // The points between a view and each end of its shape, alone in it or sharing it.
-    private static func inset(_ item: NavigationToolbarLayout, grouped: Bool, bottom: Bool) -> CGFloat {
+    // The points between a view and each end of its shape: `shared` with another shown item, or
+    // the `only` one declared for its place.
+    private static func inset(_ item: NavigationToolbarLayout, shared: Bool, only: Bool, bottom: Bool) -> CGFloat {
         guard let button = item.layout.barButton else { return bottom ? 5 : 4 }
-        if grouped { return bottom ? 13 : 11 }
+        if shared { return bottom ? 13 : 11 }
         if button.isImage { return bottom ? 13 : 4 }
         if bottom { return 16 }
-        return button.isText ? 14 : 10
+        return button.isText && only ? 14 : 10
     }
 
-    private static func cell(_ items: [NavigationToolbarLayout], _ index: Int, grouped: Bool, width: CGFloat,
-                             bottom: Bool) -> Cell {
-        let inset = inset(items[index], grouped: grouped, bottom: bottom)
+    /// The cell of one of the `side`'s items, which `beside` more shown things share a shape with.
+    private static func cell(_ items: [NavigationToolbarLayout], _ index: Int, side: [Int], beside: Int = 0,
+                             width: CGFloat, bottom: Bool) -> Cell {
+        let shared = side.count { items[$0].isShown } + beside > 1
+        let inset = inset(items[index], shared: shared, only: side.count + beside == 1, bottom: bottom)
         let size = items[index].layout.size(CGSize(width: max(0, width - 2 * edge - 2 * inset), height: 36))
         return Cell(index: index, size: size, width: max(bottom ? ToolbarMetrics.bottomHeight : 44, size.width + 2 * inset))
     }
@@ -136,7 +139,7 @@ internal enum ToolbarMetrics {
 
         var leadingEnd: CGFloat?
         var x = bounds.minX + Self.edge + (hasBack ? Self.backSpan : 0)
-        let leadingCells = leading.map { Self.cell(items, $0, grouped: leading.count > 1, width: bounds.width, bottom: false) }
+        let leadingCells = leading.map { Self.cell(items, $0, side: leading, width: bounds.width, bottom: false) }
         var placedCells: [(Cell, CGFloat)] = []
         for cell in leadingCells {
             place(cell, x: x, top: rowTop, height: 44)
@@ -158,11 +161,11 @@ internal enum ToolbarMetrics {
             trailingStart = x
             x -= Self.spacing
         }
-        let grouped = trailing.count + (hasOverflow ? 1 : 0) > 1
         placedCells = []
         for index in trailing.enumerated().sorted(by: { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) })
             .map(\.element.index).reversed() {
-            let cell = Self.cell(items, index, grouped: grouped, width: bounds.width, bottom: false)
+            let cell = Self.cell(items, index, side: trailing.map(\.index), beside: hasOverflow ? 1 : 0,
+                                 width: bounds.width, bottom: false)
             x -= cell.width
             place(cell, x: x, top: rowTop, height: 44)
             placedCells.append((cell, x))
@@ -195,7 +198,7 @@ internal enum ToolbarMetrics {
             if items[index].input.view is Spacer { runs.append([]) } else { runs[runs.count - 1].append(index) }
         }
         func cells(_ run: [Int]) -> [Cell] {
-            run.map { Self.cell(items, $0, grouped: run.count > 1, width: bounds.width, bottom: true) }
+            run.map { Self.cell(items, $0, side: run, width: bounds.width, bottom: true) }
         }
         func width(_ cells: [Cell]) -> CGFloat {
             cells.reduce(0) { $0 + $1.width } + CGFloat(max(0, cells.count - 1)) * Self.bottomSpacing
