@@ -143,7 +143,7 @@ class Kept(unittest.TestCase):
             self.keep()
         self.put(self.top, "all-made", "")
         with self.assertRaisesRegex(first_build.Unusable, "made before this landing"):
-            self.keep(since=time.time() + 60)
+            self.keep(since=float("inf"))
         (self.top / OUT / "Unit/include/Unit.swiftmodule").write_text("cut")
         with self.assertRaisesRegex(first_build.Unusable, "not a whole build"):
             self.keep()
