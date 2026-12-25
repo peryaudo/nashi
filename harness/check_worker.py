@@ -97,8 +97,9 @@ def validate(commands, check):
             raise UnknownCommand("unknown check command")
 
 
-def replay_areas(command, areas, tree, env, check):
-    """Stand in for a `tools/conform --changed`: the public and holdout probes of these areas alone."""
+def replay_areas(command, areas, tree, env, check, overfit=None):
+    """Stand in for a `tools/conform --changed`: the public and holdout probes of these areas alone,
+    with the area `overfit`, if any, held to the overfit rule."""
     # An area new on the item has no probes to fail on main.
     areas = [area for area in areas if any((tree / "conformance" / name / area).is_dir()
                                           for name in ("probes", "holdout"))]
@@ -111,7 +112,8 @@ def replay_areas(command, areas, tree, env, check):
     with tempfile.NamedTemporaryFile("w", dir=build, prefix="replay-areas-", suffix=".txt") as listed:
         listed.write("".join(area + "\n" for area in areas))
         listed.flush()
-        _, code, output = check["step"](f"tools/conform --smoke .build/{Path(listed.name).name}", tree, env)
+        held = f" --area {overfit}" if overfit in areas else ""
+        _, code, output = check["step"](f"tools/conform --smoke .build/{Path(listed.name).name}{held}", tree, env)
     return command, code, output
 
 
@@ -179,7 +181,7 @@ def replay(commands, check, main=False):
         if isinstance(lines, dict) and "tests" in lines:
             result = replay_tests(command, lines, tree, env, check)
         elif isinstance(lines, dict):
-            result = replay_areas(command, lines["areas"], tree, env, check)
+            result = replay_areas(command, lines["areas"], tree, env, check, lines.get("overfit"))
         else:
             result = check["step"](command, tree, env)
         code = result[1]
@@ -203,9 +205,10 @@ def replay_request(value):
         return (type(value["whole"]) is bool and isinstance(tests, list) and bool(tests)
                 and all(isinstance(test, str) and TEST_ID.fullmatch(test) for test in tests)
                 and len(set(tests)) == len(tests))
-    return (isinstance(value, dict) and set(value) == {"areas"} and isinstance(value["areas"], list)
+    return (isinstance(value, dict) and set(value) - {"overfit"} == {"areas"} and isinstance(value["areas"], list)
             and bool(value["areas"]) and all(isinstance(area, str) and AREA.fullmatch(area) for area in value["areas"])
-            and len(set(value["areas"])) == len(value["areas"]))
+            and len(set(value["areas"])) == len(value["areas"])
+            and ("overfit" not in value or value["overfit"] in value["areas"]))
 
 
 def unique_fields(pairs):

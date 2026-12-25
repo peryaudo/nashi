@@ -21,6 +21,7 @@ import tempfile
 import unittest
 
 from flow_steps import Steps
+from test_role_handoffs import OverfitSteps
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 from hang_limit import HANG_LIMIT
@@ -51,6 +52,13 @@ PROBE = "Foundation/NSSet/w1_count"
 
 def run_workflow(name):
     out = QuarantineSteps(os.path.join(WORKFLOWS, name)).run(ARGS)
+    if name == "fix.py":
+        # The call for an overfit landing is on a path of its own.
+        overfit = OverfitSteps([["Foundation/Demo/added"]]).run(dict(ARGS, id="Foundation/Demo"))
+        assert overfit["result"]["status"] == "landed", overfit["result"]
+        authors = [e for e in overfit["events"] if e["type"] == "nashi-probe-author"]
+        assert len(authors) == 1 and "failed the overfit rule" in authors[0]["prompt"], authors
+        out["events"] += authors
     out["prompts"] = [e["prompt"] for e in out["events"] if e["type"] == "nashi-probe-author"]
     return out
 
@@ -125,7 +133,7 @@ class QuarantinedProbeRepairTest(unittest.TestCase):
 
     def test_every_probe_author_call_of_the_workflows_is_driven(self):
         # A probe author started on a path the driver does not reach would escape the test above.
-        for name, expected in (("area.py", 1), ("fix.py", 1)):
+        for name, expected in (("area.py", 1), ("fix.py", 2)):
             with open(os.path.join(WORKFLOWS, name)) as f:
                 calls = sum(isinstance(expr, ast.Constant) and expr.value == "nashi-probe-author"
                             for expr in ast.walk(ast.parse(f.read())))

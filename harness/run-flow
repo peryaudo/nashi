@@ -920,6 +920,47 @@ class Driver:
             raise HarnessDefect("missing or invalid sealed holdout landing report") from None
         return {(commands[area], area): (path, evidence[area]) for area, path in reports.items()}
 
+    def landing_overfits(self, judge):
+        """(command, area) of each overfit line of the failed landing's probe runs."""
+        try:
+            output = self.step_output(judge).with_suffix(".judge.out").read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            raise HarnessDefect("missing or invalid landing report") from None
+        found, command = set(), ""
+        for line in output.splitlines():
+            if line.startswith("$ "):
+                command = line[2:]
+            elif line.startswith("make check: FAILED (status "):
+                command = ""
+            elif re.fullmatch(self.common.CHECK_PROBES, command) and (
+                    match := re.match(rf"OVERFIT ({self.check_details.AREA}): ", line)):
+                found.add((command, match[1]))
+        return found
+
+    def overfit_repair(self, directory, before, areas):
+        """The public probes added for an overfit failure of `areas` since `before`, or None when
+        the commits touch what they may not: a probe or golden that was there, the other set, or
+        words about it (PROMPT.md §7.4)."""
+        def git(*args):
+            return self.start_git(directory, *args, private=True).stdout
+
+        fields = git("diff", "--name-status", "-z", "--no-renames", before, "HEAD", "--").split("\0")[:-1]
+        added = []
+        for status, path in zip(fields[::2], fields[1::2]):
+            if path.startswith(("conformance/holdout/", "conformance/goldens/")):
+                return None
+            if path.startswith("conformance/probes/"):
+                probe = re.fullmatch(rf"conformance/probes/(({self.check_details.AREA})/[A-Za-z0-9_]+)\.swift", path)
+                if status != "A" or not probe or probe[2] not in areas:
+                    return None
+                added.append(probe[1])
+        said = git("log", "--format=%B", f"{before}..HEAD") + "\n".join(
+            line for line in git("diff", "--no-renames", before, "HEAD", "--").split("\n")
+            if line.startswith("+"))
+        if "holdout" in said.lower() or self.names_holdout(directory, said):
+            return None
+        return added
+
     def existing_public_probe(self, directory, before, probe):
         relative = f"conformance/probes/{probe}.swift"
         path = ROOT / directory / relative

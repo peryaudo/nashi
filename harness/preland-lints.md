@@ -100,7 +100,8 @@ The worker takes one mode argument. For `preland-quick` it reads JSON
 the same input for the original three commands. For `item` and `main` replay
 it reads a JSON object mapping each command in report order to its diagnostic lines. For a
 `tools/conform --changed` the value may instead be `{"areas": ["<Module>/<Area>", ...]}`, a nonempty
-array of distinct areas. The worker then runs the probes of those areas alone
+array of distinct areas. The object may also have `"overfit"`, one of those
+areas, which the run holds to the overfit rule. The worker then runs the probes of those areas alone
 ([narrow replay](failure-origin.md#narrow-replay-of-a-probe-run)) and returns the row under the
 requested command. The worker validates replay
 commands before executing any of them. It writes one UTF-8 JSON object on

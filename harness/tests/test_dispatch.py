@@ -4717,6 +4717,7 @@ args = sys.argv[1:]
 if args in (["--goldens"], ["--target-areas"]):
     sys.exit(0)
 prefixes = Path(args[1]).read_text().split() if args[0] == "--smoke" else args[1].split(",")
+held = args[args.index("--area") + 1] if "--area" in args else None
 branch = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
 side = "main" if branch == "HEAD" else "item"
 ran = {}
@@ -4727,7 +4728,7 @@ for kind in ("probes", "holdout"):
         if any(probe.startswith(prefix + "/") for prefix in prefixes):
             ran[probe] = kind
 with open(os.environ["RAN"], "a") as log:
-    log.write(json.dumps([side, args[0], sorted(ran)]) + "\n")
+    log.write(json.dumps([side, args[0], sorted(ran)] + ([held] if held else [])) + "\n")
 failing = os.environ[side.upper() + "_FAILURES"].split()
 needs = dict(pair.split(":") for pair in os.environ.get("NEEDS", "").split())
 failed = [p for p in sorted(ran) if p in failing and (p not in needs or needs[p] in ran)]
@@ -4736,10 +4737,13 @@ for probe in failed:
         print(f"RATCHET {probe} is listed in PASSING.txt and is now FAIL")
     else:
         print(f"RATCHET a holdout probe of {probe.rsplit('/', 1)[0]} that passed no longer passes")
+diverged = held in prefixes and side in os.environ.get("DIVERGED", "").split()
+if diverged:
+    print(f"OVERFIT {held}: the public and holdout pass rates differ by more than 10 points")
 for prefix in prefixes:
-    bad = any(p.startswith(prefix + "/") for p in failed)
+    bad = any(p.startswith(prefix + "/") for p in failed) or diverged and prefix == held
     print(f"conform: {prefix}: 1 public and 1 holdout probes run; {'FAILED' if bad else 'no listed probe regressed'}")
-sys.exit(1 if failed else 0)
+sys.exit(1 if failed or diverged else 0)
 """, 0o755)
         git(self.root, "add", "--", program, *probes)
         git(self.root, "commit", "-qm", "replay probe runs by area")
@@ -4758,10 +4762,10 @@ sys.exit(1 if failed else 0)
         self.landings += 1
         os.utime(report, ns=(self.landings, self.landings))
 
-    def narrow_origin(self, item="", main="", needs=""):
+    def narrow_origin(self, item="", main="", needs="", diverged=""):
         self.ran.write_text("")
         env = dict(scratch_env(), REPLAYS=str(self.log), RAN=str(self.ran), BUILD_STATUS="0",
-                   ITEM_FAILURES=item, MAIN_FAILURES=main, NEEDS=needs)
+                   ITEM_FAILURES=item, MAIN_FAILURES=main, NEEDS=needs, DIVERGED=diverged)
         ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
                              text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
@@ -4828,6 +4832,59 @@ sys.exit(1 if failed else 0)
             {"item": [[self.command, "Foundation/New/n"]], "main": [], "varying": []},
             [["item", "--smoke", ["Foundation/New/n"]]]))
 
+    @staticmethod
+    def overfit(area):
+        return f"OVERFIT {area}: the public and holdout pass rates differ by more than 10 points"
+
+    def add_new_area(self):
+        probe = "conformance/probes/Foundation/New/n.swift"
+        write(self.wt / probe, "// probe\n")
+        git(self.wt, "add", "--", probe)
+        git(self.wt, "commit", "-qm", "add an area")
+
+    def main_replays(self):
+        """The commands a tree of main ran, its build among them."""
+        return [line for line in self.log.read_text().splitlines() if "|HEAD|" in line] if self.log.exists() else []
+
+    def test_an_overfit_area_new_to_main_is_run_again_on_the_item_alone(self):
+        self.narrow_fixture()
+        self.add_new_area()
+        area, run = "Foundation/New", [["item", "--smoke", ["Foundation/New/n"], "Foundation/New"]]
+        for diverged, item, varying in (("item main", [[self.command, area]], []),
+                                        ("", [], [[self.command, area]])):
+            with self.subTest(diverged=diverged):
+                (self.path / "harness/state/failure-origin" / (self.wt.name + ".json")).unlink(missing_ok=True)
+                self.log.unlink(missing_ok=True)
+                self.narrow_report([self.overfit(area), "conform: Foundation: 1 public and 1 holdout probes run; FAILED"])
+                self.assertEqual(self.narrow_origin(diverged=diverged),
+                                 ({"item": item, "main": [], "varying": varying}, run))
+                self.assertEqual(self.main_replays(), [])
+
+    def test_an_overfit_area_of_main_is_run_again_on_both_trees(self):
+        self.narrow_fixture()
+        area = "Foundation/Demo"
+        runs = [[side, "--smoke", self.demo, area] for side in ("item", "main")]
+        for diverged, item, main, varying in (("item", [[self.command, area]], [], []),
+                                              ("item main", [], [[self.command, area]], []),
+                                              ("", [], [], [[self.command, area]])):
+            with self.subTest(diverged=diverged):
+                (self.path / "harness/state/failure-origin" / (self.wt.name + ".json")).unlink(missing_ok=True)
+                self.narrow_report([self.overfit(area)])
+                self.assertEqual(self.narrow_origin(diverged=diverged),
+                                 ({"item": item, "main": main, "varying": varying}, runs))
+
+    def test_an_overfit_failure_beside_other_failures_replays_their_areas(self):
+        self.narrow_fixture()
+        self.add_new_area()
+        probe = "Foundation/Other/o"
+        self.narrow_report([self.ratchet(probe), self.overfit("Foundation/New")], lint=True)
+        answer, ran = self.narrow_origin(item=probe, diverged="item")
+        self.assertEqual(answer, {"item": [[self.command, "Foundation/New"], [self.command, probe]],
+                                  "main": [[self.lint, "missing notice"]], "varying": []})
+        both = ["Foundation/New/n", probe]
+        # Main has one of the two areas, and no probe of the area under the overfit rule.
+        self.assertEqual(ran, [["item", "--smoke", both, "Foundation/New"], ["main", "--smoke", [probe]]])
+
     def test_a_failure_without_an_area_replays_the_whole_command(self):
         self.narrow_fixture()
         probe = "Foundation/Demo/p"
@@ -4836,7 +4893,7 @@ sys.exit(1 if failed else 0)
             "build": (["conform: the probes could not be built"], 3),
             "ended run": ([named, "conform: the probes could not be built"], 3),
             "regression": ([named, "FAIL regression Foundation/case.one"], 1),
-            "pass rates": ([named, "OVERFIT Foundation/Demo: the public and holdout pass rates differ"], 1),
+            "pass rates of two areas": ([named, self.overfit("Foundation/Demo"), self.overfit("Foundation/Other")], 1),
             "no probes": ([named, "conform: no probes match the filter Foundation"], 1),
             "crash": ([named, "Traceback (most recent call last):"], 1),
             "cut": (["make check: ... earlier output omitted ...", named], 1),

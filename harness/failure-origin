@@ -24,7 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 MEMORY = Path("harness/state/failure-origin")
 PUBLIC_RATCHET = re.compile(rf"RATCHET (({AREA})/[A-Za-z0-9_]+) is listed in PASSING\.txt and is now ")
 # Lines of `tools/conform --changed` whose failure belongs to no single area.
-NO_AREA = (CUT, "OVERFIT ", "FAIL regression ", "Traceback ", "conform: no probes match the filter ")
+NO_AREA = (CUT, "FAIL regression ", "Traceback ", "conform: no probes match the filter ")
+# The overfit rule's line of the landing's probe run, which names the area it judged.
+OVERFIT = re.compile(rf"OVERFIT ({AREA}): ")
 # The last line of a tools/build that ran to its end and failed, with its log.
 BUILD_FAILED = re.compile(r"tools/build: build failed \(\d+ errors, \d+ warnings; log (.+)\)")
 # An error of the Swift or C compiler at a line of a file, or of the linker at a file.
@@ -74,25 +76,37 @@ def main_tree(revision):
 
 
 def narrow_areas(command, lines, report):
-    """The areas that hold every failure of a `tools/conform --changed`, or None."""
+    """The areas that hold every failure of a `tools/conform --changed` and the one of them that
+    failed the overfit rule, or None."""
     end = f"make check: FAILED (status 1): {command}"
     if not CHANGED_PROBES.fullmatch(command) or end not in report:
         return None
     # `lines` leave out the mark of truncated output, so read the command's block itself.
     if any(line.startswith(NO_AREA) for line in report[report.index("$ " + command):report.index(end)]):
         return None
-    named = {}
+    named, overfit = {}, set()
     for line in lines:
-        if match := PUBLIC_RATCHET.match(line):
+        if match := OVERFIT.match(line):
+            named[match[1]] = match[1]
+            overfit.add(match[1])
+        elif match := PUBLIC_RATCHET.match(line):
             named[match[1]] = match[2]
         elif (match := HOLDOUT_RATCHET.fullmatch(line)):
             named[match[1]] = match[1]
         elif (match := REDACTED_PROBE.match(line)) and re.fullmatch(AREA, match[1]):
             named[match[2]] = match[1]
     names = details(command, lines, False)
-    if not names or not names <= named.keys():
+    # A run holds one area to the overfit rule.
+    if not names or not names <= named.keys() or len(overfit) > 1:
         return None
-    return sorted({named[name] for name in names})
+    return sorted({named[name] for name in names}), next(iter(overfit), None)
+
+
+def main_has_area(area):
+    """Whether main has a probe of the area in either set."""
+    listed = git("ls-tree", "-r", "-z", "--name-only", "refs/heads/main", "--",
+                 *(f"conformance/{kind}/{area}" for kind in ("probes", "holdout")))
+    return any(path.endswith(b".swift") for path in listed.split(b"\0"))
 
 
 def names_compiler_error(report, wt):
@@ -319,16 +333,18 @@ def classify(item):
                                                   or match[2] not in alone for unit in units_of)}
                 narrowed.add(held.safe(command))
                 continue
-        areas = narrow_areas(command, lines, text)
-        if (areas is None or previous is None
-                or not all((wt / "conformance/probes" / area).is_dir()
-                           or (wt / "conformance/holdout" / area).is_dir() for area in areas)):
+        found = narrow_areas(command, lines, text)
+        if found is None or previous is None:
+            continue
+        areas, overfit = found
+        if not all((wt / "conformance/probes" / area).is_dir()
+                   or (wt / "conformance/holdout" / area).is_dir() for area in areas):
             continue
         # A failure that needs the probes of another area shows only in the whole command.
         if any(len(unit) == 2 and unit[1] in previous
                for unit in signature["failure_units"]({command: lines}, False, held)):
             continue
-        requests[command] = {"areas": areas}
+        requests[command] = {"areas": areas, **({"overfit": overfit} if overfit else {})}
         narrowed.add(held.safe(command))
 
     def units(results):
@@ -358,11 +374,19 @@ def classify(item):
                 fail("unknown check command")
             if status != "results":
                 raise Unavailable(replay_reason(status, item_results, "item"))
-            with main_tree("refs/heads/main") as main:
-                main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
-                status, main_results = worker(main, "main", requests)
-                if status != "results":
-                    raise Unavailable(replay_reason(status, main_results, "main"))
+            # A rate of an area that main has no probe of cannot be main's: where that is all
+            # there is to run on main, no tree of main is checked out and built.
+            if (any("overfit" in request for request in requests.values() if isinstance(request, dict))
+                    and all(isinstance(request, dict) and "areas" in request
+                            and not any(map(main_has_area, request["areas"])) for request in requests.values())):
+                main_tip = git("rev-parse", "refs/heads/main").decode().strip()
+                main_results = []
+            else:
+                with main_tree("refs/heads/main") as main:
+                    main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
+                    status, main_results = worker(main, "main", requests)
+                    if status != "results":
+                        raise Unavailable(replay_reason(status, main_results, "main"))
             branch, baseline = units(item_results), units(main_results)
     except (OSError, subprocess.CalledProcessError, Unavailable) as error:
         reason = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"

@@ -73,6 +73,9 @@ class Steps:
     def completed(self, phase, directory, points, work_result):
         pass
 
+    def landing_overfits(self, judge):
+        return set()
+
     def app_recording_requested(self, directory, slug):
         return False
 

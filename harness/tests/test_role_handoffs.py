@@ -1,10 +1,19 @@
 # SPDX-License-Identifier: Apache-2.0
+import importlib.util
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from importlib.machinery import SourceFileLoader
 from pathlib import Path
+from unittest.mock import patch
 
 from flow_steps import Steps
+import check_details
+import flow_common
 from flow_common import canonical, compact, digest
+from holdout_names import HoldoutNames
 
 FINDING = "Missing case: naïve input\nOnly the oracle can settle it."
 REFUSAL = "The pinned oracle cannot run this API.\nThe memo already records the gap."
@@ -85,6 +94,179 @@ class LandingSteps(HandoffSteps):
 
     def repair_units(self, units):
         return compact(units)
+
+
+OVERFIT_AREA = "Foundation/Demo"
+OVERFIT_UNIT = [f"tools/conform --changed Foundation --area {OVERFIT_AREA}", OVERFIT_AREA]
+BUILD_UNIT = ["tools/build --build-tests", "build failed"]
+FAILED_LANDING = {"status": "check-failed", "output": "check.out"}
+
+
+class OverfitSteps(LandingSteps):
+    """Landings that fail the overfit rule. `added` is what each repair of the probe author committed."""
+
+    def __init__(self, added, *, others=(), authors=None, flow="fix"):
+        super().__init__([work()] + [work()] * len(added),
+                         authors or [work(f"SECRET-{i}", areas=[OVERFIT_AREA], open=[f"SECRET-open-{i}"],
+                                          probeFindings=[f"SECRET-finding-{i}"]) for i in range(len(added))],
+                         [{"findings": []}] * 8, [FAILED_LANDING] * len(added), [OVERFIT_UNIT, *others])
+        self.added = iter(added)
+        if flow == "area":
+            self.path = self.path.with_name("area.py")
+            self.answers["nashi-spec-author"] = iter(["done"])
+            self.answers["nashi-probe-author"] = iter([work(areas=[OVERFIT_AREA]), *self.answers["nashi-probe-author"]])
+
+    def landing_overfits(self, judge):
+        return {tuple(OVERFIT_UNIT)}
+
+    def overfit_repair(self, directory, before, areas):
+        return next(self.added)
+
+
+class OverfitLanding(unittest.TestCase):
+    def run_flow(self, added, kind="fix", **fields):
+        self.steps = OverfitSteps(added, flow=kind, **fields)
+        run = self.steps.run(dict(id=OVERFIT_AREA, kind=kind, milestone=4, goal="Demo"))
+        self.result = run["result"]
+        self.events = run["events"]
+
+    def tasks(self, role):
+        return [event["prompt"] for event in self.events if event["type"] == "nashi-" + role]
+
+    def test_the_probe_author_repairs_it_and_the_implementer_follows_the_new_goldens(self):
+        for kind in ("fix", "area"):
+            with self.subTest(kind=kind):
+                self.run_flow([["Foundation/Demo/added"]], kind)
+                self.assertEqual(self.result["status"], "landed", self.result)
+                steps = [event["type"] if event["type"] != "nashi-runner" else event["command"].split()[0]
+                         for event in self.events]
+                landing = steps.index("harness/land")
+                after = [step for step in steps[landing + 1:]
+                         if step.startswith("nashi-") or step in ("harness/oracle-request", "harness/land",
+                                                                  "../../harness/commit-goldens")]
+                self.assertEqual(after, ["nashi-probe-author", "harness/oracle-request",
+                                         "../../harness/commit-goldens", "nashi-implementer", "nashi-reviewer",
+                                         "harness/land"])
+                author, repair = self.tasks("probe-author")[-1], self.tasks("implementer")[-1]
+                self.assertIn(f"failed the overfit rule of PROMPT.md §7.4 for {OVERFIT_AREA}. Compare", author)
+                self.assertIn("at most 15,", author)
+                self.assertIn("also where it is closed", author)
+                self.assertIn(f"new public probes of {OVERFIT_AREA}", repair)
+                # Neither the failed unit's list nor a word of the author's answer.
+                self.assertNotIn(OVERFIT_UNIT[0], repair)
+                for role in ("implementer", "reviewer"):
+                    for task in self.tasks(role):
+                        self.assertNotIn("SECRET", task)
+                self.assertNotIn("SECRET", json.dumps(self.result))
+
+    def test_other_failures_of_the_landing_still_go_to_the_implementer(self):
+        self.run_flow([["Foundation/Demo/added"]], others=[BUILD_UNIT])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        repair = self.tasks("implementer")[-1]
+        self.assertIn(compact([BUILD_UNIT]), repair)
+        self.assertNotIn(OVERFIT_UNIT[0], repair)
+        self.assertEqual(len(self.tasks("probe-author")), 1)
+
+    def test_fifteen_public_probes_bound_one_run(self):
+        names = [f"Foundation/Demo/p{i}" for i in range(16)]
+        self.run_flow([names[:10], names[10:15]])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        self.assertIn("at most 5,", self.tasks("probe-author")[-1])
+        for added, reason in (([names[:16]], "added more than 15 public probes"),
+                              ([names[:10], names[10:16]], "added more than 5 public probes"),
+                              ([names[:15], []], "returned after 15 public probes")):
+            with self.subTest(reason=reason):
+                self.run_flow(added)
+                self.assertEqual(self.result["status"], "stuck", self.result)
+                self.assertIn(reason, self.result["reason"])
+                self.assertIn(OVERFIT_AREA, self.result["reason"])
+
+    def test_a_repair_without_usable_probes_ends_for_the_planner_without_the_authors_words(self):
+        for added, fields, reason in (
+                ([[]], {}, "found no public probe to add"),
+                ([None], {}, "change more than new public probes"),
+                ([["Foundation/Demo/added"]], dict(authors=[work("SECRET", unmet="SECRET-unmet", areas=[])]),
+                 "could not add public probes")):
+            with self.subTest(reason=reason):
+                self.run_flow(added, **fields)
+                self.assertEqual(self.result["status"], "stuck", self.result)
+                self.assertIn(f"{reason}", self.result["reason"])
+                self.assertIn(OVERFIT_AREA, self.result["reason"])
+                self.assertNotIn("SECRET", json.dumps(self.result))
+                self.assertEqual(len(self.tasks("implementer")), 1)
+
+
+class OverfitDriver(unittest.TestCase):
+    """What run-flow reads of the landing report and of the probe author's commits."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        harness = Path(__file__).resolve().parents[1]
+        loader = SourceFileLoader("run_flow_overfit", str(harness / "run-flow"))
+        self.module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+        with patch.object(sys, "dont_write_bytecode", True):
+            loader.exec_module(self.module)
+        self.module.ROOT = self.root
+        self.driver = self.module.Driver("fix", OVERFIT_AREA)
+        self.driver.run_dir = self.root / "run"
+        self.driver.common = flow_common
+        self.driver.check_details = check_details
+        self.driver.holdout_names = HoldoutNames
+        self.write("conformance/probes/Foundation/Demo/public.swift", "// public\n")
+        self.write("conformance/holdout/Foundation/Demo/a_sealed_case.swift", "// sealed\n")
+        self.write("docs/spec/Foundation/Demo.md", "memo\n")
+        self.git("init", "-q")
+        self.commit("start")
+        self.before = self.git("rev-parse", "HEAD").strip()
+
+    def write(self, path, content):
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / path).write_text(content)
+
+    def git(self, *args):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=self.root,
+                              check=True, capture_output=True, text=True, timeout=60).stdout
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-qm", message)
+
+    def repair(self):
+        return self.driver.overfit_repair(".", self.before, [OVERFIT_AREA])
+
+    def test_new_public_probes_and_a_memo_change_are_counted(self):
+        self.write("conformance/probes/Foundation/Demo/added.swift", "// added\n")
+        self.write("docs/spec/Foundation/Demo.md", "memo\nA rule.\n")
+        self.commit("Add a probe")
+        self.assertEqual(self.repair(), ["Foundation/Demo/added"])
+
+    def test_commits_that_touch_more_or_speak_of_the_other_set_are_refused(self):
+        added = "conformance/probes/Foundation/Demo/added.swift"
+        for name, path, content, message in (
+                ("existing probe", "conformance/probes/Foundation/Demo/public.swift", "// changed\n", "Change"),
+                ("other area", "conformance/probes/Foundation/Other/o.swift", "// o\n", "Add"),
+                ("holdout probe", "conformance/holdout/Foundation/Demo/a_sealed_case.swift", "// changed\n", "Change"),
+                ("golden", "conformance/goldens/Foundation/Demo/added.json", "{}\n", "Add"),
+                ("message", added, "// added\n", "Copy the holdout"),
+                ("comment", added, "// as in Holdout\n", "Add"),
+                ("name", added, "// a_sealed_case\n", "Add")):
+            with self.subTest(name):
+                self.git("checkout", "-q", "-B", "case", self.before)
+                self.write(path, content)
+                self.commit(message)
+                self.assertIsNone(self.repair())
+
+    def test_overfit_lines_are_read_from_the_probe_runs_alone(self):
+        report = self.driver.step_output("judge").with_suffix(".judge.out")
+        report.parent.mkdir()
+        command = OVERFIT_UNIT[0]
+        line = "OVERFIT {}: the public and holdout pass rates differ by more than 10 points"
+        report.write_text(f"$ {command}\n{line.format(OVERFIT_AREA)}\nmake check: FAILED (status 1): {command}\n"
+                          f"$ tools/claudemd-check\n{line.format('Foundation/Other')}\n"
+                          "make check: FAILED (status 1): tools/claudemd-check\n")
+        self.assertEqual(self.driver.landing_overfits("judge"), {(command, OVERFIT_AREA)})
 
 
 def work(summary="Committed.", **fields):

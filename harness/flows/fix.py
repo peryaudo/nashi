@@ -66,6 +66,16 @@ CLOSED_SET = ("\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of
               "a new probe or an oracle request into docs/known-gaps/<Module>/<Area>.md as open, not verified against "
               "the oracle.")
 FUZZ_LIMIT = 10
+# Public probes the probe author may add for overfit failures in one run of an item.
+OVERFIT_PROBE_LIMIT = 15
+OVERFIT_TASK = (
+    "The landing failed the overfit rule of PROMPT.md §7.4 for {areas}. Compare the public and holdout sets of "
+    "each with its spec memo, and add public probes for the inputs and rules that the public set leaves out: "
+    "at most {left}, each with inputs of its own, never ones taken from a holdout probe. The probe set is open "
+    "for these probes alone, also where it is closed. Change no probe or golden that the branch holds, in either "
+    "set. No file, name, comment or commit message may say a word of the holdout set. Commit, and return in areas "
+    "the areas that got a probe. Nothing else of your answer is passed on. If the public set leaves nothing out, "
+    "commit nothing and return an empty areas array.")
 # Landings repeated in a row when only tests listed as flaky failed (harness/item-result.md).
 LISTED_RELANDINGS = 3
 # Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
@@ -429,7 +439,7 @@ class Item(ItemStart):
 
     def landing_repair(self, patch):
         if patch in self.failed_landings:
-            output, origin, reports = self.failed_landings[patch]
+            output, origin, reports, overfits = self.failed_landings[patch]
             origin = self.listed_now(output, origin)
             if not origin["item"]:
                 del self.failed_landings[patch]
@@ -440,7 +450,7 @@ class Item(ItemStart):
                 self.stuck("the landing repair returned the same failed patch-id again",
                            failure=self.landing_repair_prompt(output, origin, origin["item"], replay=True))
             self.returned_landings.add(patch)
-            return self.repair_landing(output, origin, reports, replay=True)
+            return self.repair_landing(output, origin, reports, replay=True, overfits=overfits)
         return self.landing_probe_task(patch)
 
     def landing_probe_task(self, patch):
@@ -1023,7 +1033,36 @@ class Item(ItemStart):
         self.require_goldens(self.check_goldens())
         self.completed("Oracle")
 
-    def repair_landing(self, output, origin, reports, *, replay=False, preland_task=None):
+    def repair_overfit(self, areas):
+        """Have the probe author add public probes for what the public set of `areas` leaves out.
+
+        Nothing the author says is passed on: it has just read both sets."""
+        names = ", ".join(areas)
+        left = OVERFIT_PROBE_LIMIT - self.overfit_probes
+        if left <= 0:
+            self.stuck(f"the overfit failure of {names} returned after {OVERFIT_PROBE_LIMIT} public probes "
+                       "were added for it")
+        self.enter("Spec and probes")
+        before = self.steps.branch_tip(self.wt)
+        task = OVERFIT_TASK.format(areas=names, left=left) + "\n" + QUARANTINED
+        answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
+                                  HANDOFF_WORK, validate=author_error,
+                                  fresh_task=self.prompt(task, AUTHOR_GOAL), sealed=True)
+        if answer.get("unmet"):
+            self.stuck(f"the probe author could not add public probes for the overfit failure of {names}")
+        added = self.steps.overfit_repair(self.wt, before, areas)
+        if added is None:
+            self.stuck(f"the probe author's commits for the overfit failure of {names} change more than "
+                       "new public probes and what goes with them")
+        if not added:
+            self.stuck(f"the probe author found no public probe to add for the overfit failure of {names}")
+        if len(added) > left:
+            self.stuck(f"the probe author added more than {left} public probes for the overfit failure of {names}")
+        self.overfit_probes += len(added)
+        return (f"Probe author's repair: new public probes in {names} after the landing failed the overfit "
+                "rule there, which PROMPT.md §7.4 allows also where the probe set is closed.")
+
+    def repair_landing(self, output, origin, reports, *, replay=False, preland_task=None, overfits=frozenset()):
         def prompt(units):
             if preland_task is not None:
                 return preland_task + "\n" + self.steps.repair_units(units)
@@ -1031,6 +1070,7 @@ class Item(ItemStart):
 
         holdouts = {}
         ordinary, public_repairs = [], []
+        overfit = sorted({unit[1] for unit in origin["item"] if tuple(unit) in overfits})
         for unit in origin["item"]:
             key = tuple(unit)
             if key in reports and check_owner(*unit, holdout=True) == "probe-author":
@@ -1039,7 +1079,7 @@ class Item(ItemStart):
                     public_repairs.append(unit)
                 else:
                     holdouts[unit[1]] = reports[key]
-            else:
+            elif key not in overfits:
                 ordinary.append(unit)
         repeated = [unit for unit in ordinary if tuple(unit) in self.answered_checks]
         if repeated and not replay and preland_task is None:
@@ -1073,6 +1113,12 @@ class Item(ItemStart):
                 findings, given, summary = self.implement(task, phase="Spec and probes")
                 earlier.append(self.repair_summary("Implementer's spec repair", summary))
 
+        refresh = [self.item] if area_flow and spec else []
+        if overfit:
+            # An overfit failure is repaired from the public side, never by the implementer.
+            earlier.append(self.repair_overfit(overfit))
+            refresh += [area for area in overfit if area not in refresh]
+
         task = None
         if code:
             task = (prompt(code) + "\n"
@@ -1084,8 +1130,19 @@ class Item(ItemStart):
             if spec and not probes:
                 probe_tasks.append("Update the probes for the spec repair described in this task.")
             task = self.probes(probe_tasks + findings, task, given=given, landing=True,
-                               earlier=earlier, refresh=[self.item] if area_flow and spec else (),
+                               earlier=earlier, refresh=refresh,
                                holdouts=holdouts, judged=len(probe_tasks))
+        elif overfit:
+            self.completed("Spec and probes")
+            self.request_goldens(refresh)
+            self.require_goldens(self.check_goldens())
+            self.completed("Oracle")
+            self.landing_summaries = earlier
+            if not self.args.get("baseline"):
+                task = (task + "\n" if task else "") + (
+                    f"Make the target follow what the new public probes of {', '.join(overfit)} record, "
+                    "bring the memo in line, and commit.")
+                task = with_history(task, "Earlier landing repairs:", earlier)
         if preland_task is None:
             self.answered_checks.update(map(tuple, ordinary))
         for _, probes in holdouts.values():
@@ -1330,8 +1387,9 @@ class Item(ItemStart):
                     if not origin["item"]:
                         continue
                 saved = self.steps.step_output(judge).with_suffix(".judge.out")
-                self.failed_landings[failed_patch] = (saved, origin, reports)
-                return self.repair_landing(land["output"], origin, reports)
+                overfits = self.steps.landing_overfits(judge)
+                self.failed_landings[failed_patch] = (saved, origin, reports, overfits)
+                return self.repair_landing(land["output"], origin, reports, overfits=overfits)
             elif status == "judge-changed":
                 paths = land.get("paths")
                 if code != 1 or not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
@@ -1377,6 +1435,7 @@ class Item(ItemStart):
         self.lints = History()
         self.answered_checks = set()
         self.answered_holdouts = set()
+        self.overfit_probes = 0
         self.landing_probes = set()
         self.landing_probe_failures = History()
         self.failed_landings = {}

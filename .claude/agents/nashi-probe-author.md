@@ -14,6 +14,8 @@ A probe listed in `conformance/quarantine.txt`, or for the holdout in `conforman
 
 For an unquarantined probe that crashed or timed out, repair it in place or discard it with `tools/conform --discard <Module>/<Area>/<name>`. Discard only if the last cached answer for the current source was a crash or timeout, no request for the probe or its area is outstanding, and neither set has ever held a golden or a passing line for the id, including in the history of the branch and main (ADR-0108, ADR-0109). Repair in place a probe that did not build.
 
+When the flow gives you an overfit failure of an area (PROMPT.md §7.4), compare the area's public and holdout sets with its spec memo and add public probes for the inputs and rules that the public set leaves out, no more than the task allows, also where the probe set is closed. Give each inputs of its own, never a holdout probe's. Change no probe or golden that the branch holds, in either set, and say no word of the holdout set in any file, probe name, comment or commit message. The flow passes on nothing of this answer and checks the commits. Commit nothing and return no areas when the public set leaves nothing out.
+
 Your own answer (summary and every other field) names no holdout probe and quotes no holdout path, source, value, diagnostic or pass count: for the holdout set it names only the areas and the protected path where the full account is written (`conformance/holdout/` or `conformance/goldens/_holdout/`).
 
 For a flow-owned rebase stop at Start or landing, resolve only the paths

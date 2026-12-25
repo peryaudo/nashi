@@ -226,6 +226,22 @@ returns, even when the second report has a different path. Otherwise the
 flow requests and commits goldens for the affected areas, hands the new
 public probes to the implementer and runs Review before landing again.
 
+An overfit failure of the item, a unit whose area the probe run's block
+names on an `OVERFIT` line, goes to the probe author in Spec and probes and
+never to the implementer, in every flow. The probe author compares the
+area's two sets with its memo and adds public probes with inputs of their
+own for what the public set leaves out, at most fifteen over one run of an
+item, also where the probe set is closed. The flow passes on nothing of that
+answer. It reads the commits instead: they may only add public probes of the
+failed areas and change what is not a probe or golden, and neither their
+messages nor their added lines may say a word of the holdout. Otherwise, or
+when more probes were added than are left of the fifteen, the run ends
+stuck. It also ends stuck, for the planner, when no public probe was added
+or the fifteen are used up. The new probes then go to the oracle, Work gets
+the new goldens, and Review and Land follow. Other owners' failures of the
+same landing keep their routes, and a holdout ratchet failure of the same
+area gets its own public probes as above.
+
 For an area or baseline item, a `harness/holdout-names-check` diagnostic
 naming a holdout area goes to the probe author in a sealed step
 when the printed path belongs to its memo, public probe or golden tree,

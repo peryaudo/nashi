@@ -120,7 +120,14 @@ reader.
 A failed `tools/conform --changed` is replayed by running only the areas its
 failures name, with the public and holdout probes of each, once on each
 tree. The replay worker writes the areas to a temporary list in the
-checkout's `.build/` and runs `tools/conform --smoke <list>`. The result
+checkout's `.build/` and runs `tools/conform --smoke <list>`.
+An `OVERFIT <Module>/<Area>` line names its area, and the run then has
+`--area <Module>/<Area>`, so that the replay holds that area to the overfit
+rule. The area fails again when the line, or another failure of it, comes
+back. Where main has no probe of any area to be run there, in either set,
+and the report has an overfit line, only the item tree is run: no tree of
+main is checked out or built, and a unit that fails again is the item's.
+A main that has the area is run as the item tree is. The result
 stands for the original command, so the units, their redaction and the
 ledger rows are those of the original signature. An area with no probes
 in a tree has nothing to run there. A failure names an area through a
@@ -129,8 +136,8 @@ public or redacted probe, or through the holdout ratchet line of the area.
 The whole command is replayed when:
 
 - its exit status was not 1: a build failed or the run ended;
-- its output holds a regression case, the difference of the two sets' pass
-  rates, a filter that matched no probe, a traceback or truncated output;
+- its output holds a regression case, overfit lines of more than one area, a
+  filter that matched no probe, a traceback or truncated output;
 - a line identifies a unit in any other way, or no line names one;
 - a named area has no probe directory in the item worktree;
 - a unit that a narrow replay called varying at the item's previous landing
