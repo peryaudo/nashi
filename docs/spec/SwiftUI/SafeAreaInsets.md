@@ -149,6 +149,8 @@ Probe names are under `SwiftUI/SafeAreaInsets/`. Frames are on the 402 by 874 sc
 - U28. Beside 17 point BIZ UDGothic the default distance is 4.041992 from a color above the text, in a `VStack` and in insets on both edges,
   and 5.992676 from a color below it in a `VStack`; at 12 and 34 points an inset gives 2.77474 and 7.750651
   (`inset_default_spacing_beside_text`). The target takes its stack distance for that font, which differs (see the gaps file).
+  The distances above and below a text are also recorded in a `VStack` at every whole size from 8 to 48 in BIZ UDGothic and Liberation Sans
+  (the same probe), for the rule that the sizes 12, 17 and 34 do not fix.
 - U29. A `NavigationStack` or `TabView` inside an added area lays out from the screen's safe area: its content and bars stand where they
   would without the inset or padding, while its own frame is the narrowed one (`padding_accumulates_with_device`). The recordings are of
   the bottom edge; the target does the same on every edge.

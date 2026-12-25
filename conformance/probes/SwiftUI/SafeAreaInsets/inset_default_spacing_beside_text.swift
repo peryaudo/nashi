@@ -94,4 +94,19 @@ func probe_SwiftUI_SafeAreaInsets_inset_default_spacing_beside_text(_ r: Recorde
             }
         }
     }
+    // The default distances above and below a text over many sizes. Each column stands alone at the top of one host.
+    for (key, name) in [("gothic", "BIZUDGothic-Regular"), ("sans", "LiberationSans")] {
+        observe(r, "sizes." + key) { journal in
+            ZStack(alignment: .top) {
+                ForEach(8..<49, id: \.self) { size in
+                    VStack {
+                        red.frame(height: 10).measured("above" + String(size), journal)
+                        Text("Bar").font(.custom(name, fixedSize: CGFloat(size))).measured("text" + String(size), journal)
+                        red.frame(height: 10).measured("below" + String(size), journal)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+    }
 }

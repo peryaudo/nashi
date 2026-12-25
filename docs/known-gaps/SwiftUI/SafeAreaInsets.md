@@ -17,8 +17,8 @@ https://developer.apple.com/documentation/swiftui.
 - `inset_default_spacing_beside_text`: beside a 17 point BIZ UDGothic `Text` the oracle puts 4.041992 points from a color above it (in a
   `VStack` and in insets on both edges) and 5.992676 from a color below it; the target's stacks put 12.03 and 13.98. The insets now take the
   stack's distance, so what differs is the stack's spacing of a custom font, a rule fitted to the system font
-  ([Text](../../spec/SwiftUI/Text.md), L9). The three sizes recorded (2.77474, 4.041992, 7.750651) do not fix a rule. Recordings of a color
-  and a `Text` of several custom fonts at many sizes would settle it.
+  ([Text](../../spec/SwiftUI/Text.md), L9). The three sizes of an inset (2.77474, 4.041992, 7.750651) do not fix a rule. The same probe records
+  the distances above and below a `Text` in a `VStack` at every whole size from 8 to 48 in BIZ UDGothic and Liberation Sans, to find it from.
 - `padding_accumulates_with_device`: every frame matches. Its `tab.inset` and `tab.padding` records find a `UITabBar` by class name and
   its frame (0, 791, 402, 83); the target draws the bar without that UIKit type ([TabView](TabView.md)), so it counts none.
 
