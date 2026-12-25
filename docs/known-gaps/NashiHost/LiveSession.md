@@ -15,3 +15,5 @@ probes.
 - An explicit `SessionRequestServer` serves no live stream.
 - Dragging a scroll view and several fingers are modeled without oracle recordings; see
   [UIScrollView](../../spec/UIKit/UIScrollView.md#dragging) and [TouchEvents](../../spec/UIKit/TouchEvents.md).
+- The session has no virtual clock (`NashiHost/VirtualClock` is not on `main`). The times a client sends set the
+  touches' timestamps only; `Date()`, timers and `systemUptime` do not move by them.

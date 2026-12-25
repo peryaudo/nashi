@@ -13,6 +13,8 @@ internal let sessionTouches = SessionTouches()
 internal final class SessionTouches {
     private var fingers: [SessionFinger: UITouch] = [:]
     private var sequence: UIEvent?
+    /// Each client's clock as laid on the session's when its first timed finger came down, and the latest time given.
+    private var clocks: [Int: (offset: TimeInterval, latest: TimeInterval)] = [:]
 
     func deliver(_ input: SessionInput) {
         let application = UIApplication.shared
@@ -23,23 +25,34 @@ internal final class SessionTouches {
             case .text(let text): _ = deliverSessionText(text, to: target)
             case .deleteBackward: target.deleteBackward()
             }
-        case let .touch(finger, phase, x, y):
+        case let .touch(finger, phase, x, y, sent):
             let point = CGPoint(x: x, y: y)
+            let time = time(sent, of: finger.client)
             if phase == .began {
-                if !application.isAway { begin(finger, at: point) }
+                if !application.isAway { begin(finger, at: point, time: time) }
             } else {
-                update(finger, phase, at: point)
+                update(finger, phase, at: point, time: time)
             }
         }
     }
 
-    private func begin(_ finger: SessionFinger, at point: CGPoint) {
+    // A client's times keep their differences, however late the app reads them; one without a time happens now.
+    private func time(_ sent: Double?, of client: Int) -> TimeInterval {
+        let now = ProcessInfo.processInfo.systemUptime
+        guard let sent else { return now }
+        let clock = clocks[client] ?? (offset: now - sent, latest: now)
+        let time = max(clock.latest, clock.offset + sent)
+        clocks[client] = (clock.offset, time)
+        return time
+    }
+
+    private func begin(_ finger: SessionFinger, at point: CGPoint, time: TimeInterval) {
         guard let key = UIWindow.keyWindow else { return }
         key.layoutIfNeeded()
         guard key.screen.bounds.contains(point) else { return }
         let touch = UITouch()
         touch.count = 1
-        touch.time = ProcessInfo.processInfo.systemUptime
+        touch.time = time
         let event = sequence ?? UIEvent()
         prepare(event, for: touch)
         if !UIWindow.receiver(of: point, for: touch, with: event) {
@@ -55,7 +68,7 @@ internal final class SessionTouches {
         UIApplication.shared.sendEvent(event)
     }
 
-    private func update(_ finger: SessionFinger, _ phase: SessionTouchPhase, at point: CGPoint) {
+    private func update(_ finger: SessionFinger, _ phase: SessionTouchPhase, at point: CGPoint, time: TimeInterval) {
         guard let touch = fingers[finger], let event = sequence, let window = touch.window else {
             fingers[finger] = nil
             return
@@ -64,7 +77,7 @@ internal final class SessionTouches {
         let moved = local != touch.position
         if phase == .moved && !moved { return }
         if moved { touch.move(to: local) }
-        touch.time = ProcessInfo.processInfo.systemUptime
+        touch.time = max(touch.time, time)
         switch phase {
         case .moved: touch.currentPhase = .moved
         case .ended: touch.currentPhase = .ended

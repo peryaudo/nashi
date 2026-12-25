@@ -3,6 +3,7 @@
 
 Wire format: docs/spec/NashiHost/SessionRequests.md, "Live stream".
 """
+import contextlib
 import fcntl
 import json
 import os
@@ -148,6 +149,26 @@ struct Root: View {
 }
 """
 
+# The styled list with taps to count, whose main thread is kept busy while the session holds a file `busy`.
+BUSY_APP = (STYLED_LIST_APP
+    .replace(""".listRowSeparatorTint(Color(red: 1, green: 0, blue: 0))""",
+             """.listRowSeparatorTint(Color(red: 1, green: 0, blue: 0))
+                    .onTapGesture(count: 2) { log("double tap") }""")
+    .replace(""".listRowBackground(Color(red: 1, green: 1, blue: 0))""",
+             """.listRowBackground(Color(red: 1, green: 1, blue: 0))
+                    .onTapGesture { log("single tap") }""")
+    .replace("""@main struct StyledListApp: App {""",
+             """@main struct StyledListApp: App {
+    init() {
+        let busy = ProcessInfo.processInfo.environment["NASHI_SESSION_DIRECTORY"]! + "/busy"
+        Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
+            guard FileManager.default.fileExists(atPath: busy) else { return }
+            log("busy")
+            while FileManager.default.fileExists(atPath: busy) { Thread.sleep(forTimeInterval: 0.01) }
+        }
+    }
+"""))
+
 
 KEPT_ROW_APP = """import SwiftUI
 
@@ -270,8 +291,16 @@ class Client:
                 raise AssertionError("the app did not read what was sent")
             time.sleep(0.01)
 
-    def touch(self, phase, finger, x, y):
-        self.socket.sendall(struct.pack(">BBBdd", 2, phase, finger, x, y))
+    def touch(self, phase, finger, x, y, at=None):
+        """`at` is the time of this client's own at which the finger did it; without it, the app's reading is."""
+        if at is None:
+            self.socket.sendall(struct.pack(">BBBdd", 2, phase, finger, x, y))
+        else:
+            self.socket.sendall(struct.pack(">BBBddd", 4, phase, finger, x, y, at))
+
+    def tap(self, x, y, at):
+        self.touch(self.BEGAN, 0, x, y, at)
+        self.touch(self.ENDED, 0, x, y, at + 0.05)
 
     def key(self, down, text):
         data = text.encode()
@@ -303,6 +332,39 @@ class LiveSessionTests(unittest.TestCase):
         client = Client(session)
         self.addCleanup(client.close)
         return client
+
+    def shown(self, session, client):
+        """The picture once all that `client` sent was carried out: a new client's first one."""
+        client.wait_until_read()
+        later = Client(session)
+        try:
+            return later.receive()
+        finally:
+            later.close()
+
+    def acts(self, session, client):
+        """What the app has logged of its gestures, once all that `client` sent was carried out."""
+        self.shown(session, client)
+        return [line for line in self.logged(session, 0) if line != "busy"]
+
+    @contextlib.contextmanager
+    def busy(self, session):
+        """Keeps the app's main thread busy while the block sends, and for a second after."""
+        def waits():
+            return (session / "output.log").read_text().splitlines().count("busy")
+
+        before = waits()
+        flag = session / "busy"
+        flag.touch()
+        try:
+            deadline = time.monotonic() + HANG_LIMIT
+            while waits() == before:
+                self.assertLess(time.monotonic(), deadline, "the app did not get busy")
+                time.sleep(0.01)
+            yield
+            time.sleep(1)
+        finally:
+            flag.unlink()
 
     def agree(self, first, second):
         """Takes pictures at both clients until they hold the same one."""
@@ -591,31 +653,84 @@ class LiveSessionTests(unittest.TestCase):
                 self.assertGreater(inked(46, top, 100, top + 40, white), 10)
 
             # A swipe toward the leading edge leaves the delete button and its title.
-            client.touch(Client.BEGAN, 0, 300, 328)
-            for x in (270, 240, 210):
-                client.touch(Client.MOVED, 0, x, 328)
-            client.touch(Client.ENDED, 0, 210, 328)
-            # Drawing may take long: the pictures are awaited by what they show, not by a pause.
-            client.until(lambda: client.pixel(302, 300)[1] < 100 and inked(312, 315, 360, 342, client.pixel(302, 300)) > 20)
+            client.touch(Client.BEGAN, 0, 300, 328, at=0)
+            for x, at in ((270, 0.05), (240, 0.1), (210, 0.15)):
+                client.touch(Client.MOVED, 0, x, 328, at=at)
+            client.touch(Client.ENDED, 0, 210, 328, at=0.2)
+            client.picture = self.shown(session, client)
             button = client.pixel(302, 300)
+            self.assertLess(button[1], 100, self.logged(session, 0))
             self.assertGreater(button[0], 200)
             self.assertLess(max(button[1], button[2]), 100)
             self.assertGreater(inked(312, 315, 360, 342, button), 20)
             self.assertEqual(self.logged(session, 0), [])
-            client.touch(Client.BEGAN, 0, 335, 328)
-            client.touch(Client.ENDED, 0, 335, 328)
-            self.assertEqual(self.logged(session, 1), ["delete [0]"])
-            client.until(lambda: client.pixel(302, 300) == white)
+            client.tap(335, 328, at=1)
+            self.assertEqual(self.acts(session, client), ["delete [0]"])
+            client.picture = self.shown(session, client)
+            self.assertEqual(client.pixel(302, 300), white)
 
             # A row that is held and carried down moves.
-            client.touch(Client.BEGAN, 0, 200, 328)
-            time.sleep(1)
+            client.touch(Client.BEGAN, 0, 200, 328, at=2)
             for y in (350, 380, 400):
-                client.touch(Client.MOVED, 0, 200, y)
+                client.touch(Client.MOVED, 0, 200, y, at=3)
             # The row under the finger is drawn where the finger took it, over the row that is there.
-            client.until(lambda: client.pixel(302, 300) == green and inked(46, 380, 100, 420, white) > 10)
-            client.touch(Client.ENDED, 0, 200, 400)
-            self.assertEqual(self.logged(session, 2), ["delete [0]", "move [0] 2"])
+            client.picture = self.shown(session, client)
+            self.assertEqual(client.pixel(302, 300), green, self.logged(session, 0))
+            self.assertGreater(inked(46, 380, 100, 420, white), 10)
+            client.touch(Client.ENDED, 0, 200, 400, at=3.1)
+            self.assertEqual(self.acts(session, client), ["delete [0]", "move [0] 2"])
+
+    def test_a_busy_app_takes_a_gesture_for_what_the_client_made(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-busy-") as scratch:
+            command, session, _ = self.launch(scratch, BUSY_APP, name="StyledListApp.swift")
+            first = self.client(session)
+            first.receive()
+            first.settle()
+            expected = []
+
+            # Each gesture has a client of its own, whose times start where it likes.
+            with self.subTest("a row held a second and carried, all read at once"):
+                client = self.client(session)
+                with self.busy(session):
+                    client.touch(Client.BEGAN, 0, 200, 328, at=100)
+                    for y in (350, 380, 400):
+                        client.touch(Client.MOVED, 0, 200, y, at=101)
+                    client.touch(Client.ENDED, 0, 200, 400, at=101.1)
+                expected.append("move [0] 2")
+                self.assertEqual(self.acts(session, client), expected)
+
+            with self.subTest("a swipe whose moves are read a second late"):
+                client = self.client(session)
+                client.touch(Client.BEGAN, 0, 300, 328, at=200)
+                client.wait_until_read()
+                with self.busy(session):
+                    for x, at in ((270, 200.05), (240, 200.1), (210, 200.15)):
+                        client.touch(Client.MOVED, 0, x, 328, at=at)
+                    client.touch(Client.ENDED, 0, 210, 328, at=200.2)
+                client.picture = self.shown(session, client)
+                self.assertLess(client.pixel(302, 300)[1], 100, self.logged(session, 0))
+                client.tap(335, 328, at=201)
+                expected.append("delete [0]")
+                self.assertEqual(self.acts(session, client), expected)
+
+            with self.subTest("a double tap whose second tap is read a second late"):
+                client = self.client(session)
+                client.tap(75, 137, at=300)
+                client.wait_until_read()
+                with self.busy(session):
+                    client.tap(75, 137, at=300.15)
+                expected.append("double tap")
+                self.assertEqual(self.acts(session, client), expected)
+
+            with self.subTest("two single taps read at once"):
+                client = self.client(session)
+                with self.busy(session):
+                    client.tap(75, 137, at=400)
+                    client.tap(75, 137, at=401)
+                    client.tap(90, 207, at=402)
+                    client.tap(90, 207, at=403)
+                expected += ["single tap", "single tap"]
+                self.assertEqual(self.acts(session, client), expected)
 
 if __name__ == "__main__":
     unittest.main()

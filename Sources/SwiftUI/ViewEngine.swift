@@ -859,7 +859,8 @@ private final class UnresolvedBlurLayer: CALayer {
         guard let touch = touches.first, let previous,
               let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.contains(touch.location(in: window)) }) else { return }
         let count: Int
-        if let lastTap, lastTap.0 == region.node, touch.timestamp - lastTap.1 <= 0.3 {
+        // Times of two clients are on clocks of their own: a tap that seems to come before the last one starts anew.
+        if let lastTap, lastTap.0 == region.node, 0...0.3 ~= touch.timestamp - lastTap.1 {
             count = lastTap.2 + 1
         } else { count = 1 }
         if count == region.count {

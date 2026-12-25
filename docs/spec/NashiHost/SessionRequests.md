@@ -246,12 +246,30 @@ Messages from the client:
 | 1 | nothing | `ready`: send the next changed picture. |
 | 2 | `u8` phase (1 began, 2 moved, 3 ended, 4 cancelled), `u8` finger, `f64` x, `f64` y | A finger at a screen point. The finger's number is the client's own; it is down from `began` until `ended` or `cancelled`. |
 | 3 | `u8` action (1 down, 2 up), `u16` byte count of 1 to 1024, UTF-8 text | A key. |
+| 4 | `u8` phase, `u8` finger, `f64` x, `f64` y, `f64` time | As type 2, with the time at which the finger did it: seconds on the client's own clock, from an origin of its choosing. |
 
 The server closes the client with a diagnostic on a type or phase or action it does not know, a `began` of a finger
-that is down, another phase of one that is not, a coordinate that is not finite or beyond 1,000,000 in size, and a key
+that is down, another phase of one that is not, a coordinate or a time that is not finite or beyond 1,000,000 in size, and a key
 payload that is empty, too long or not UTF-8. When a client goes away, however it does, each of its fingers that is down
 is cancelled where it was last. Moving the app to the background (request byte 9) cancels every finger; the client's
 further messages for those fingers are accepted and do nothing until it lifts them.
+
+### Touch times
+
+The app reads messages when its main thread is free, so the time of reading says nothing about what a finger did. A
+client that means its gestures sends type 4. The app lays the client's clock on the session's (the scale of
+`systemUptime`) when the client's first such finger comes down, and keeps it: every later `timestamp` of this client
+differs from that one as the client's times do, within one finger and from one finger to the next, however late the
+app reads them. A held row, a swipe, a drag and one or two taps are told apart by these timestamps alone. A time never
+runs backward: one before the client's latest counts as the latest. So a client's times come from a clock that does not
+stop or jump back, and a timestamp may lie before or after the moment the app reads it. A finger that rests makes no
+message and takes no decision; what the app itself does meanwhile (its timers) follows the session's clock. A message
+of type 2, like the cancel that the app makes itself, has the time at which it is read, and a finger's timestamp does
+not run backward by it either. Taps of two clients are on clocks of their own; one whose timestamp lies before the
+last tap's starts a new count.
+
+Nashi has no virtual clock yet ([known gaps](../../known-gaps/NashiHost/LiveSession.md)). The one of
+`NashiHost/VirtualClock` has to let the time between two messages of a finger pass on it.
 
 The fingers of all clients that are down are one multi-finger sequence: one `UIEvent` holds their touches. A `began`
 goes where a tap at that point would ([TouchEvents](../UIKit/TouchEvents.md)); it does nothing off the screen, while the

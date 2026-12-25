@@ -20,9 +20,9 @@ public struct SessionFinger: Hashable, Sendable {
     case deleteBackward
 }
 
-/// What clients send. Points are screen points.
+/// What clients send. Points are screen points; `time` is in seconds on the client's own clock, where it sends one.
 @frozen public enum SessionInput: Sendable {
-    case touch(SessionFinger, SessionTouchPhase, x: Double, y: Double)
+    case touch(SessionFinger, SessionTouchPhase, x: Double, y: Double, time: Double?)
     case key(down: Bool, SessionKey)
 }
 
@@ -91,8 +91,8 @@ public final class SessionLive {
         }
     }
 
-    // A coordinate far beyond any screen, within which point arithmetic stays finite.
-    private static let coordinateLimit = 1_000_000.0
+    // Far beyond any screen or gesture; within it, the arithmetic on points and times stays finite and fine.
+    private static let numberLimit = 1_000_000.0
 
     private let picture: () -> SessionPictureResult
     private let deliver: (SessionInput) -> Void
@@ -136,7 +136,8 @@ public final class SessionLive {
         let fingers = client.fingers
         for number in fingers.keys.sorted() {
             let place = fingers[number]!
-            deliver(.touch(SessionFinger(client: client.identifier, number: number), .cancelled, x: place.x, y: place.y))
+            deliver(.touch(SessionFinger(client: client.identifier, number: number), .cancelled,
+                           x: place.x, y: place.y, time: nil))
         }
     }
 
@@ -188,29 +189,37 @@ public final class SessionLive {
             client.ready = true
             schedule()
             return 1
-        case 2:
-            guard input.count >= 19 else { return nil }
-            func coordinate(_ start: Int) -> Double {
+        case 2, 4:
+            // Type 4 is type 2 with the client's time behind it.
+            let size = kind == 4 ? 27 : 19
+            guard input.count >= size else { return nil }
+            func number(at start: Int) -> Double {
                 Double(bitPattern: input[start..<(start + 8)].reduce(0) { ($0 << 8) | UInt64($1) })
             }
-            let x = coordinate(3), y = coordinate(11)
+            func isValid(_ value: Double) -> Bool { value.isFinite && abs(value) <= Self.numberLimit }
+            let x = number(at: 3), y = number(at: 11)
+            let time = kind == 4 ? number(at: 19) : nil
             guard let phase = SessionTouchPhase(rawValue: input[1]) else {
                 reject(client, "unknown touch phase")
-                return 19
+                return size
             }
-            let number = input[2]
-            guard x.isFinite, y.isFinite, abs(x) <= Self.coordinateLimit, abs(y) <= Self.coordinateLimit else {
+            let finger = input[2]
+            guard isValid(x), isValid(y) else {
                 reject(client, "invalid touch coordinates")
-                return 19
+                return size
             }
-            guard (client.fingers[number] == nil) == (phase == .began) else {
+            guard time.map(isValid) ?? true else {
+                reject(client, "invalid touch time")
+                return size
+            }
+            guard (client.fingers[finger] == nil) == (phase == .began) else {
                 reject(client, phase == .began ? "finger is already down" : "finger is not down")
-                return 19
+                return size
             }
-            client.fingers[number] = phase == .ended || phase == .cancelled ? nil : (x, y)
-            deliver(.touch(SessionFinger(client: client.identifier, number: number), phase, x: x, y: y))
+            client.fingers[finger] = phase == .ended || phase == .cancelled ? nil : (x, y)
+            deliver(.touch(SessionFinger(client: client.identifier, number: finger), phase, x: x, y: y, time: time))
             pictureMayHaveChanged()
-            return 19
+            return size
         case 3:
             guard input.count >= 4 else { return nil }
             let length = Int(input[2]) << 8 | Int(input[3])

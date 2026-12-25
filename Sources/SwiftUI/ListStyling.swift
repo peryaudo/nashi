@@ -870,7 +870,7 @@ extension ListEditingScrollContainer {
     private enum Gesture {
         case undecided, swipe(CGFloat), drag, closing
     }
-    private var finger: (row: Row, start: CGPoint, time: TimeInterval, gesture: Gesture)?
+    private var finger: (row: Row, start: CGPoint, time: TimeInterval, gesture: Gesture, touch: UITouch)?
 
     /// The view that a finger on a row with an action is given to: a redraw replaces the row's own views, and the
     /// finger has to stay with the list.
@@ -883,24 +883,24 @@ extension ListEditingScrollContainer {
 
     private func held(since time: TimeInterval, now: TimeInterval) -> Bool { now - time >= Self.hold }
 
-    /// Whether the finger down on the list has stayed long enough on a row that can move.
+    /// Whether the finger down on the list had stayed long enough on a row that can move when it last did something.
     func keepsTouch() -> Bool {
         guard let finger, finger.row.traits.move != nil else { return false }
         if case .drag = finger.gesture { return true }
-        return held(since: finger.time, now: ProcessInfo.processInfo.systemUptime)
+        return held(since: finger.time, now: finger.touch.timestamp)
     }
 
     /// Returns whether the touch is the editor's alone.
-    func began(at point: CGPoint, time: TimeInterval) -> Bool {
+    func began(_ touch: UITouch, at point: CGPoint) -> Bool {
         finger = nil
         let row = rows.first { $0.frame.contains(point) }
         if let swiped {
             let open = rows.first { $0.id == swiped.id }
-            if let open { finger = (open, point, time, .closing) }
+            if let open { finger = (open, point, touch.timestamp, .closing, touch) }
             if open != nil { return true }
             self.swiped = nil
         }
-        if let row, row.traits.delete != nil || row.traits.move != nil { finger = (row, point, time, .undecided) }
+        if let row, row.traits.delete != nil || row.traits.move != nil { finger = (row, point, touch.timestamp, .undecided, touch) }
         return false
     }
 
@@ -1027,7 +1027,7 @@ extension ListEditingScrollContainer {
         editor.keeping(super.hitTest(point, with: event), at: point, list: self)
     }
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if let touch = touches.first, editor.began(at: touch.location(in: self), time: touch.timestamp) { return }
+        if let touch = touches.first, editor.began(touch, at: touch.location(in: self)) { return }
         super.touchesBegan(touches, with: event)
     }
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
