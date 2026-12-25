@@ -4,6 +4,17 @@ Format: number, date, purpose, situation, decision, rationale, rejected alternat
 
 Numbers are not reused. This file holds the decisions in force that nothing else states. The planner's daily review deletes an ADR that is no longer needed (PROMPT.md §4.6, ADR-0147): one that nothing outside this file cites, one whose rule is a tool with tests, one that records a single incident or a settled rule; an ADR that sources, the harness, `PROMPT.md` or `CLAUDE.md` cite by number goes only after the citation is rewritten, and an ADR that stays is reworded to read without the deleted one. The text of a deleted ADR is in git's history (those deleted on 2026-12-07 with the machinery the overhaul of ADR-0064 removed, cycles, shards, the merge queue, the build daemon and usage records, are on `backup/main-before-rewrite`). The order of the backlog and the reason an item waits are written in its line and its commit message, and an incident in the commit that answers it, not in an ADR. Where a kept ADR names a cycle, a shard or the queue, that is how the decision was reached then; the rules themselves are in `PROMPT.md` and the role prompts now, where an agent definition under `.claude/agents/` states each rule an ADR cites as R<n>.
 
+## ADR-0349 — A fuzzer's coverage is judged, and a milestone's fuzzer cases count only when it is complete
+
+- Purpose: gaps in what a fuzzer exercises are found when a milestone starts, not when it is nearly done (source: the human, 2026-12-24: "Every time you hit a new milestone near completion theres fuzzer coverage gap. Can it be a rule / completion criteria?").
+- Situation (2026-12-24): §9.1 counted cases and differences and said nothing about what the cases exercise. The CoreGraphics fuzzer had no drawing command, no invalid input and lacked ten path members, although §7.7 asks for the first two; it came out only when the human asked (ADR-0348). The Foundation and CoreText fuzzers had holes as well.
+- Decision (1): PROMPT.md §7.7 asks for a coverage file of each fuzzer and a judge that compares it with the table of §7.7, with the implemented members, and with the cases the generator really makes.
+- Decision (2): PROMPT.md §9 lets a run count toward a milestone only if the coverage was complete when it was made, so a gap found later costs the run again. The planner runs the judge at the milestone's start and after each area of the module.
+- Decision (3): a missing row fails no landing. An area's work does not wait for the fuzzer; the milestone does.
+- Decision (4): milestones already complete stay so, as in ADR-0348, decision (4); their fuzzers get coverage files, and what is missing is queued.
+- Rejected: a percentage of members as the bar (it lets the one missing half be the part that counts); a list kept by hand in the README (it is how the holes stayed unseen); failing the landing of an area without rows (it would hold up the human's app for a milestone it does not belong to).
+- Not verified: nothing is built yet; until `tools/fuzz-coverage` is on main, the planner holds each fuzzer against §7.7 by reading, and no milestone with a fuzzer condition is closed.
+
 ## ADR-0348 — The CoreGraphics fuzzer draws and gets invalid inputs before M6 ends; the other fuzzers are held against §7.7
 
 - Purpose: a milestone's fuzz run tests what PROMPT.md §7.7 asks of its module, and not only what its generator happens to make (source: the console's request of 2026-12-24, 21:10; PROMPT.md §7.7, §9.1 M6 and M7).
