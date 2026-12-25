@@ -104,7 +104,7 @@ class OneTest(unittest.TestCase):
         for executable in inventory["TARGET_EXECUTABLES"]:
             cls.write(".build/nashi-target/bin/" + executable, "")
         # A record of every unit (harness/target-reuse.md): without one the unit is made again.
-        for unit in ("frameworks", "QuartzCore", "UIKit", *inventory["TARGET_SWIFT_MODULES"], *inventory["TARGET_EXECUTABLES"]):
+        for unit in ("frameworks", "QuartzCore", "NashiPublicSuffixes", "UIKit", *inventory["TARGET_SWIFT_MODULES"], *inventory["TARGET_EXECUTABLES"]):
             cls.write(".build/nashi-target/records/%s.json" % unit,
                       json.dumps(dict(version=1, inputs="", read={}, outputs={}, interface="")))
         # None of them was kept, so they are up to date under the checks' NASHI_EVERY_UNIT too.
