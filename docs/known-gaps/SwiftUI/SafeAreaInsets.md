@@ -29,3 +29,6 @@ https://developer.apple.com/documentation/swiftui.
 - The default spacing beside a `Text` whose named font is not found: the target takes the system font's distances.
 - A list's scroll indicator beside an added side area.
 - A keyboard of another height, and landscape.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SafeAreaInsets.swift`:233: A List with safeAreaInset or safeAreaPadding as the content of a NavigationStack with a large title: the title's placement and its collapsing when the list scrolls.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SafeAreaInsets.swift`:111: A NavigationStack or TabView with safeAreaPadding or safeAreaInset on an edge that is not at the screen's safe edge, such as safeAreaPadding(.bottom, 20) on a NavigationStack above a sibling in a VStack: where its content and bars stand.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SafeAreaInsets.swift`:177: The default VStack spacing beside a Text that has safeAreaPadding on its horizontal edges only.
