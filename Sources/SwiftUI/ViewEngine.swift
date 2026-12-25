@@ -499,8 +499,12 @@ internal struct SafeArea {
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 self.accessibility.text(content, enabled: environment.isEnabled, in: rect)
+                // A part off the screen is cut at whole pixels: a fraction of one would reduce the picture of the text.
                 let shown = self.visibleBounds(of: window)
+                let scale = window.screen.scale
                 let visible = shown.contains(rect) ? rect : rect.intersection(shown)
+                    .applying(CGAffineTransform(scaleX: scale, y: scale)).integral
+                    .applying(CGAffineTransform(scaleX: 1 / scale, y: 1 / scale))
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
                     if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
                 }
@@ -847,6 +851,7 @@ private final class UnresolvedBlurLayer: CALayer {
         // Hosted navigation handles SwiftUI gestures in this view, while its
         // UIKit search field needs direct input and responder focus.
         guard hit === self else { return hit }
+        if let inside = engine.scrollViewHit(point, from: self, with: event) { return inside }
         for region in engine.searchInputRegions.reversed() {
             if let input = region.hitTest(region.convert(point, from: self), with: event),
                input is NavigationSearchFieldContent || input is NavigationSearchCloseButton {

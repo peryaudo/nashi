@@ -186,13 +186,14 @@ internal struct ScrollTag {
 /// What a scroll view's content reports while it is laid out, and what its lazy stacks ask of it.
 @MainActor internal final class ScrollScope {
     /// The part of the window that shows content, and the part of it that no inset covers.
-    var visible: CGRect
+    /// What the lazy stacks inside build for, nil until the scroll view has drawn.
+    var visible: CGRect?
     var pinning: CGRect?
     /// A programmatic jump builds only what it shows, not the rows it passes.
     var jumping = false
     var targets: [(tag: ScrollTag, rect: CGRect)] = []
     weak var state: ScrollState?
-    init(visible: CGRect, pinning: CGRect?) {
+    init(visible: CGRect?, pinning: CGRect?) {
         self.visible = visible
         self.pinning = pinning
     }
@@ -394,7 +395,7 @@ extension ScrollView: LayoutView {
         if axes.contains(.horizontal) { inner[IndicatorSettings.self].horizontal = .automatic }
 
         let outer = engine.scrollScope
-        let scope = ScrollScope(visible: .null, pinning: nil)
+        let scope = ScrollScope(visible: nil, pinning: nil)
         scope.state = state
         engine.scrollScope = scope
         let built = EvaluationContext.overlaysContent.withValue(false) {
@@ -437,7 +438,7 @@ extension ScrollView: LayoutView {
                           height: vertical ? along(offer.height, content.height) : content.height)
         }
 
-        return ViewLayout(count: 1, isScrollingList: true, sizing: size, draw: { rect, _ in
+        return ViewLayout(count: 1, isScrollingList: vertical, sizing: size, draw: { rect, _ in
             guard let host = engine.host, !HiddenLayout.active else { return [:] }
             var safe = engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
             let area = engine.safeArea(of: host)
@@ -503,7 +504,11 @@ extension ScrollView: LayoutView {
                 let previous = (engine.scrollScope, engine.drawingView, engine.navigationRegion)
                 defer { (engine.scrollScope, engine.drawingView, engine.navigationRegion) = previous }
                 var visible = viewport
-                if let outer = previous.0, !outer.visible.isNull { visible = visible.intersection(outer.visible) }
+                // A scroll view that nothing of an outer one shows still builds what its own extent holds
+                // (built_at_first_columns).
+                if let outer = previous.0?.visible, !visible.intersection(outer).isEmpty {
+                    visible = visible.intersection(outer)
+                }
                 scope.visible = visible
                 scope.pinning = rect
                 scope.jumping = jumping
@@ -697,6 +702,20 @@ extension ScrollViewReader: LayoutView {
     list.contentOffset = CGPoint(x: list.contentOffset.x, y: y)
 }
 
+// MARK: - Touches
+
+extension ViewEngine {
+    /// The view under `point` in a scroll view whose navigation screen takes no touches itself, so that
+    /// a finger still finds what it can scroll.
+    func scrollViewHit(_ point: CGPoint, from host: UIView, with event: UIEvent?) -> UIView? {
+        // The inner of two nested scroll views is listed after the outer.
+        for case let scroll as ScrollViewContainer in listContainers.reversed() {
+            if let hit = scroll.hitTest(scroll.convert(point, from: host), with: event) { return hit }
+        }
+        return nil
+    }
+}
+
 // MARK: - Lazy stacks
 
 /// A view whose children a lazy stack takes as its own rows.
@@ -719,11 +738,180 @@ extension Section: FlattenedSection {
     }
 }
 
-/// Whether a custom view's body is a collection of rows rather than one row.
+/// A modifier that a lazy stack puts on each row of the collection under it, as SwiftUI does for a ForEach.
+@MainActor private protocol RowModifier {
+    static var rowsType: any View.Type { get }
+    var rows: any View { get }
+    func modifying(_ row: any View) -> any View
+    func rowEnvironment(_ environment: EnvironmentValues) -> EnvironmentValues
+}
+private extension RowModifier {
+    func rowEnvironment(_ environment: EnvironmentValues) -> EnvironmentValues { environment }
+}
+extension LayoutModifierView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { LayoutModifierView<Row>(content: row, operation: operation) }
+        return apply(row)
+    }
+}
+extension EnvironmentValueView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { EnvironmentValueView<Row, Value>(content: row, keyPath: keyPath, value: value) }
+        return apply(row)
+    }
+    func rowEnvironment(_ environment: EnvironmentValues) -> EnvironmentValues {
+        var next = environment
+        next[keyPath: keyPath] = value
+        return next
+    }
+}
+extension EnvironmentView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View {
+            EnvironmentView<Row, Value>(content: row, keyPath: keyPath, transform: transform, closureOwner: closureOwner)
+        }
+        return apply(row)
+    }
+    func rowEnvironment(_ environment: EnvironmentValues) -> EnvironmentValues {
+        var next = environment
+        transform(&next[keyPath: keyPath])
+        return next
+    }
+}
+extension StyleLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View {
+            StyleLayoutView<Row, Style>(content: row, style: style, edges: edges, inFront: inFront)
+        }
+        return apply(row)
+    }
+}
+extension LayeredLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View {
+            LayeredLayoutView<Row, Background>(content: row, background: background, alignment: alignment, inFront: inFront)
+        }
+        return apply(row)
+    }
+}
+extension ContentShapeLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ContentShapeLayoutView<Row, S>(content: row, shape: shape, eoFill: eoFill) }
+        return apply(row)
+    }
+}
+extension AppearanceView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { AppearanceView<Row>(content: row, appear: appear, disappear: disappear) }
+        return apply(row)
+    }
+}
+extension ChangeView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View {
+            ChangeView<Row, Value>(content: row, value: value, initial: initial,
+                                   usesPreviousAction: usesPreviousAction, action: action)
+        }
+        return apply(row)
+    }
+}
+extension ReceiveView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ReceiveView<Row, P>(content: row, publisher: publisher, action: action) }
+        return apply(row)
+    }
+}
+extension TapLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View {
+            TapLayoutView<Row>(content: row, count: count, action: action, isButton: isButton, tintsShapes: tintsShapes)
+        }
+        return apply(row)
+    }
+}
+extension BlurLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { BlurLayoutView<Row>(content: row, radius: radius, opaque: opaque) }
+        return apply(row)
+    }
+}
+extension AppearanceEffectView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View {
+            let effect: AppearanceEffectView<Row>.Effect = switch self.effect {
+            case let .animation(animation): .animation(animation)
+            case let .disabled(disabled): .disabled(disabled)
+            case let .flips(flips): .flips(flips)
+            case let .offset(offset): .offset(offset)
+            case let .opacity(opacity): .opacity(opacity)
+            }
+            return AppearanceEffectView<Row>(content: row, effect: effect)
+        }
+        return apply(row)
+    }
+}
+extension PreferenceView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { PreferenceView<Row, Key>(content: row, value: value) }
+        return apply(row)
+    }
+}
+extension ScrollIndicatorsView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ScrollIndicatorsView<Row>(content: row, visibility: visibility, axes: axes) }
+        return apply(row)
+    }
+}
+extension ModifiedContent: RowModifier where Content: View, Modifier == AccessibilityAttachmentModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View {
+            ModifiedContent<Row, AccessibilityAttachmentModifier>(content: row, modifier: modifier)
+        }
+        return apply(row)
+    }
+}
+
+/// A view of the framework that is one row whatever its body holds.
+@MainActor private protocol SingleRow {}
+extension Button: SingleRow {}
+
+/// Whether a view is a collection of rows rather than one row.
 @MainActor private func isCollection<V: View>(_ type: V.Type) -> Bool {
     if V.self is any FlattenedSection.Type { return true }
     if V.self is any FlattenedView.Type { return true }
-    if V.Body.self == Never.self { return false }
+    if let modifier = V.self as? any RowModifier.Type { return isCollection(modifier.rowsType) }
+    // A view the engine lays out itself has no body to read.
+    if V.self is any SingleRow.Type || V.self is any LayoutView.Type || V.Body.self == Never.self { return false }
     if V.Body.self is AnyView.Type || V.Body.self is any OptionalView.Type { return false }
     return isCollection(V.Body.self)
 }
@@ -768,7 +956,8 @@ private enum LazyRole: Hashable {
     var sections = 0
 
     mutating func collect(_ view: any View, node: ViewNode, engine: ViewEngine, environment: EnvironmentValues,
-                          revision: Int, ids: [AnyHashable], role: LazyRole, section: Int?) {
+                          revision: Int, ids: [AnyHashable], role: LazyRole, section: Int?,
+                          modifiers: [any RowModifier] = []) {
         func open<V: View>(_ view: V) {
             if view is EmptyView { return }
             if let part = view as? any FlattenedSection, let parts = part.parts, role == .row {
@@ -778,7 +967,7 @@ private enum LazyRole: Hashable {
                 let pieces: [(any View, LazyRole)] = [(parts.header, .header), (parts.content, .row), (parts.footer, .footer)]
                 for (key, piece) in pieces.enumerated() where !(piece.0 is EmptyView) {
                     collect(piece.0, node: node.child(key), engine: engine, environment: environment,
-                            revision: revision, ids: ids, role: piece.1, section: index)
+                            revision: revision, ids: ids, role: piece.1, section: index, modifiers: modifiers)
                 }
                 return
             }
@@ -799,20 +988,29 @@ private enum LazyRole: Hashable {
                     if identifies { childNode.scrollIdentifier = child.key }
                     collect(child.view, node: childNode, engine: engine, environment: environment,
                             revision: node.bodyRevision, ids: identifies ? ids + [child.key] : ids,
-                            role: role, section: section)
+                            role: role, section: section, modifiers: modifiers)
                 }
+                return
+            }
+            if role == .row, let modifier = view as? any RowModifier, isCollection(V.self) {
+                node.resetVisits()
+                collect(modifier.rows, node: node.child(0), engine: engine,
+                        environment: modifier.rowEnvironment(environment), revision: revision, ids: ids,
+                        role: role, section: section, modifiers: modifiers + [modifier])
                 return
             }
             if role == .row, V.Body.self != Never.self, isCollection(V.self) {
                 node.resetVisits()
                 engine.evaluateBody(view, node: node, environment: environment, revision: revision)
                 collect(node.body!, node: node.child(0), engine: engine, environment: environment,
-                        revision: node.bodyRevision, ids: ids, role: role, section: section)
+                        revision: node.bodyRevision, ids: ids, role: role, section: section, modifiers: modifiers)
                 return
             }
             var identified = ids
             if let named = view as? any NamedView { identified.append(named.name) }
-            items.append(LazyItem(view: view, node: node, revision: revision, ids: identified, role: role, section: section))
+            var row: any View = view
+            for modifier in modifiers.reversed() { row = modifier.modifying(row) }
+            items.append(LazyItem(view: row, node: node, revision: revision, ids: identified, role: role, section: section))
         }
         open(view)
     }
@@ -902,18 +1100,29 @@ extension IdentityView: NamedView {
         return (starts, position)
     }
 
+    /// The content's length. While a view is unbuilt it is no shorter than the first view followed by, for
+    /// each other view, the mean of the rows among the first two (vertical_alignments, the equal rows).
+    func length() -> CGFloat {
+        let total = positions().total
+        guard items.contains(where: { state.lengths[ObjectIdentifier($0.node)] == nil }),
+              let first = state.lengths[ObjectIdentifier(items[0].node)] else { return total }
+        let opening = items.prefix(2).filter { $0.role == .row }.compactMap { state.lengths[ObjectIdentifier($0.node)] }
+        let row = opening.isEmpty ? state.estimate(.row) : opening.reduce(0, +) / CGFloat(opening.count)
+        return max(total, items.indices.dropFirst().reduce(first) { $0 + gap(before: $1) + row })
+    }
+
     func sizing(_ offer: CGSize) -> CGSize {
         let finite = across(offer).isFinite && across(offer) != .greatestFiniteMagnitude
         prepare(cross: finite ? across(offer) : .nan)
         let widest = items.compactMap { state.widths[ObjectIdentifier($0.node)] }.max() ?? 0
-        return size(positions().total, finite ? max(0, across(offer)) : widest)
+        return size(length(), finite ? max(0, across(offer)) : widest)
     }
 
     func draw(_ rect: CGRect) -> Preferences {
         guard let window = engine.host?.window else { return [:] }
         let scope = engine.scrollScope
         let rendering = !HiddenLayout.active && !engine.isMeasuringListRow
-        let visible = scope.map { $0.visible.isNull ? window.bounds : $0.visible } ?? window.bounds
+        let visible = scope?.visible ?? window.bounds
         let origin = horizontal ? rect.minX : rect.minY
         let low = (horizontal ? visible.minX : visible.minY) - origin
         let high = (horizontal ? visible.maxX : visible.maxY) - origin
@@ -969,7 +1178,7 @@ extension IdentityView: NamedView {
                 appears = intersects(min(position, max(end - known, range.start + (headers[section] ?? 0))), known)
             }
             // Scrolling on builds every row it passes, so that their places are known.
-            let passed = !jumping && previous.map { index > $0 } == true && position + known <= low
+            let passed = shown && !jumping && previous.map { index > $0 } == true && position + known <= low
             var length = known
             if appears || passed {
                 let start = engine.updatePosition

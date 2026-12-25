@@ -262,6 +262,61 @@ SCROLL_APP = """import SwiftUI
                     }
                 }
             }
+            .background(Color(red: 1, green: 1, blue: 0))
+        }
+    }
+}
+"""
+
+
+SCROLL_ROWS_APP = """import SwiftUI
+
+struct Strip: View {
+    var body: some View {
+        ScrollView(.horizontal) {
+            LazyHStack(spacing: 0, pinnedViews: [.sectionHeaders, .sectionFooters]) {
+                Section {
+                    ForEach(0..<20, id: \\.self) { index in
+                        Text("\\(index)").font(.system(size: 30)).frame(width: 100, height: 100)
+                            .background(Color(red: 1, green: 0, blue: 0))
+                    }
+                } header: {
+                    Text("H").font(.system(size: 40)).frame(width: 60, height: 100)
+                        .background(Color(red: 0, green: 0, blue: 1))
+                } footer: {
+                    Text("F").font(.system(size: 40)).frame(width: 60, height: 100)
+                        .background(Color(red: 0, green: 1, blue: 0))
+                }
+            }
+        }
+        .frame(height: 100)
+    }
+}
+
+@main struct ScrollRowsApp: App {
+    var body: some Scene {
+        WindowGroup {
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        LazyVStack(alignment: .leading, spacing: 0) {
+                            Strip()
+                            Toggle(isOn: .constant(false)) { Text("Switch") }.frame(height: 50)
+                            ForEach(0..<30, id: \\.self) { _ in
+                                Color(red: 1, green: 0, blue: 0).frame(width: 200, height: 40)
+                            }
+                            .padding(.leading, 20)
+                            .onTapGesture { print("row"); fflush(nil) }
+                        }
+                        ScrollView(.horizontal) {
+                            LazyHStack {
+                                Text("far").onAppear { print("far"); fflush(nil) }
+                            }
+                        }
+                    }
+                }
+                .navigationTitle("Title")
+            }
         }
     }
 }
@@ -694,36 +749,109 @@ class LiveSessionTests(unittest.TestCase):
                 return any(client.pixel(x, y) != ground
                            for x in range(left, left + width) for y in range(top, top + height))
 
-            def indicator():
-                """Whether a mark darker than what it lies on stands at the trailing edge."""
-                return any(sum(client.pixel(397.5, y)[:3]) < sum(client.pixel(393, y)[:3]) - 40 for y in range(70, 770, 4))
+            def indicator(y):
+                """Whether a mark darker than what it lies on stands at the trailing edge, at this height."""
+                return sum(client.pixel(397.5, y)[:3]) < sum(client.pixel(393, y)[:3]) - 40
 
             # At rest: the header at the safe area's top, the first row below it, the footer above the bottom inset.
             self.assertEqual((client.pixel(300, 92), client.pixel(300, 172), client.pixel(300, 810)), (blue, red, green))
             self.assertTrue(inked(0, 70, 110, 44, blue), "the header's text")
             self.assertTrue(inked(0, 150, 90, 40, red), "the first row's text")
             self.assertTrue(inked(0, 790, 110, 44, green), "the footer's text")
-            self.assertFalse(indicator())
+            self.assertFalse(any(indicator(y) for y in range(70, 770, 4)))
             client.touch(Client.BEGAN, 0, 200, 600)
             for y in range(560, 310, -30):
                 client.touch(Client.MOVED, 0, 200, y)
             client.touch(Client.ENDED, 0, 200, 320)
-            client.until(lambda: indicator())
+            client.until(lambda: indicator(300))
             client.settle()
             # The rows moved by 280 points; the header and the footer kept their places over them.
             self.assertEqual((client.pixel(300, 92), client.pixel(300, 172), client.pixel(300, 810)), (blue, red, green))
             self.assertTrue(inked(0, 70, 110, 44, blue), "the pinned header's text")
             self.assertTrue(inked(0, 790, 110, 44, green), "the pinned footer's text")
-            self.assertTrue(indicator())
+            # The indicator stands as far down its track as the content has moved, and is as long as what shows of it.
+            self.assertEqual([indicator(y) for y in (90, 300, 750)], [False, True, False])
             # On its side, the screen's ground reaches the screen's edges beside the content.
             command("set", "orientation", "landscape")
             client.until(lambda: client.picture[0] > client.picture[1])
             client.settle()
             width, height, scale = client.picture[:3]
             across, down = width // scale, height // scale
+            yellow = (255, 255, 0, 255)
+            for x, y in ((1, 1), (across - 2, 1), (1, down - 2), (across - 2, down - 2)):
+                self.assertEqual(client.pixel(x, y), yellow, (x, y))
+
+            def scrolled(node):
+                """The root frames of the views that have scrolled their content up or down."""
+                found = [node["rootFrame"]] if node["bounds"][1] else []
+                for child in node["children"]:
+                    found += scrolled(child)
+                return found
+
+            # The scroll view itself covers the screen, so its content passes under every edge of the safe area.
+            self.assertEqual(scrolled(command("tree")), [[0.0, 0.0, across, down]])
+
+    def test_the_picture_of_a_scroll_view_in_a_stack_holds_each_of_its_parts(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-rows-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_ROWS_APP, name="ScrollRowsApp.swift")
+            client = self.client(session)
+            client.settle()
+            red, green, blue = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255)
             white = (255, 255, 255, 255)
-            for x, y in ((1, 1), (across - 2, 1), (1, down - 2), (across - 2, down - 2), (55, down // 2), (across - 20, down // 2)):
-                self.assertEqual(client.pixel(x, y), white, (x, y))
+
+            def inked(left, top, width, height, ground):
+                return any(client.pixel(x, y) != ground
+                           for x in range(left, left + width) for y in range(top, top + height))
+
+            def drag(start, end):
+                client.touch(Client.BEGAN, 0, *start)
+                for step in range(1, 7):
+                    client.touch(Client.MOVED, 0, *(a + (b - a) * step / 6 for a, b in zip(start, end)))
+                client.touch(Client.ENDED, 0, *end)
+
+            def darker(x, y, beside_x, beside_y):
+                """Whether an indicator darkens the pixel against its ground a few points away."""
+                return sum(client.pixel(x, y)[:3]) < sum(client.pixel(beside_x, beside_y)[:3]) - 40
+
+            def along_bottom(x):
+                return darker(x, 263.5, x, 259)
+
+            def along_side(y):
+                return darker(397.5, y, 392, y)
+
+            # The large title the scroll view draws, and the horizontal stack's pinned views and rows.
+            self.assertTrue(inked(16, 116, 100, 45, white), "the large title")
+            self.assertEqual((client.pixel(8, 178), client.pixel(394, 178), client.pixel(200, 178)), (blue, green, red))
+            self.assertTrue(inked(10, 196, 40, 44, blue), "the header's text")
+            self.assertTrue(inked(352, 196, 40, 44, green), "the footer's text")
+            self.assertTrue(inked(60, 196, 100, 44, red), "a row's text")
+            # A switch is one row; the rows of a modified ForEach take the stack's spacing and alignment.
+            self.assertTrue(inked(16, 270, 70, 46, white), "the switch's label")
+            self.assertTrue(inked(320, 270, 82, 46, white), "the switch")
+            self.assertEqual([client.pixel(25, y) for y in (320, 356, 360, 396, 400)], [red] * 5)
+            self.assertEqual((client.pixel(10, 340), client.pixel(230, 340)), (white, white))
+            # A sideways stack far below what shows builds what its own scroll view holds, as recorded.
+            self.assertEqual((session / "output.log").read_text().count("far"), 1)
+            # A tap still finds a row, and a drag still finds the scroll view, in a navigation stack.
+            client.touch(Client.BEGAN, 0, 100, 340)
+            client.touch(Client.ENDED, 0, 100, 340)
+            client.wait_until_read()
+            client.settle()
+            self.assertEqual((session / "output.log").read_text().count("row"), 1)
+            # A drag along the horizontal stack moves its rows under the pinned views and shows its indicator.
+            self.assertFalse(along_bottom(80))
+            drag((300, 218), (100, 218))
+            client.until(lambda: along_bottom(80))
+            client.settle()
+            self.assertEqual((client.pixel(8, 178), client.pixel(394, 178)), (blue, green))
+            self.assertFalse(along_bottom(350))
+            # A drag up collapses the title into the bar and shows the vertical indicator near the top.
+            drag((300, 700), (300, 500))
+            client.until(lambda: along_side(300))
+            client.settle()
+            self.assertTrue(inked(171, 70, 60, 30, client.pixel(100, 84)), "the title in the bar")
+            self.assertTrue(along_side(300))
+            self.assertFalse(along_side(800))
 
     def test_a_drag_scrolls_a_list(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-list-") as scratch:

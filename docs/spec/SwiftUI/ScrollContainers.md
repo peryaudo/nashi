@@ -162,8 +162,16 @@ Lazy stacks
   `pinned_headers_horizontal`, `pinned_header_drawn_above_rows`). Outside a lazy stack a section does not pin and its
   parts take the enclosing stack's spacing (`sections_outside_lazy_stacks`).
 - S13. Equal rows with no section give the exact content size, and the estimate stays under offsets that build at most a
-  row (`content_size_equal_rows`, `content_size_with_sections_and_single_views`). Otherwise it is an estimate that no
-  rule found here gives (`content_size_growing_rows`); see the gaps file.
+  row (`content_size_equal_rows`, `content_size_with_sections_and_single_views`). Where the first rows are longer than
+  the rest, the size is that of every view at their length, built rows or not (`vertical_alignments`). Otherwise it is an
+  estimate that no rule found here gives (`content_size_growing_rows`); see the gaps file.
+- A modifier on a `Group` or a `ForEach` in a lazy stack applies to each element, and each element stays a row under the
+  stack's spacing and alignment (`vertical_alignments`). A `Toggle` or a horizontal `ScrollView` is one row, directly or
+  as a view's body (`built_at_first_short_rows`).
+- A lazy stack in a horizontal view that stands wholly below what a vertical view shows builds and mounts the columns its
+  own scroll view holds (`built_at_first_columns`).
+- A horizontal `ScrollView` under a large navigation title leaves the bar's large title as it is, slid or not
+  (`large_title_over_scroll_view`).
 
 `scrollTo`
 
@@ -193,14 +201,6 @@ Indicators and updates
   `offset_after_rows_removed`, `bodies_run_while_scrolling`).
 - S23. The raw values are 0 and 1 for `Axis`, 1 and 2 for both option sets, and the four visibilities are unequal
   (`compile_axis_and_option_sets`, `compile_reader_indicators_and_footers`).
-
-## Asked of a later recording
-
-- A `Group` and a `ForEach` under a modifier in a `LazyVStack` with its own spacing and alignment (`vertical_alignments`).
-- Rows that are a `Toggle` or a horizontal `ScrollView`, directly and as a custom view's body
-  (`built_at_first_short_rows`).
-- A horizontal `ScrollView` as the content under a large navigation title (`large_title_over_scroll_view`).
-- A `LazyHStack` in a horizontal view that stands wholly below what a vertical view shows (`built_at_first_columns`).
 
 ## Not probed
 
