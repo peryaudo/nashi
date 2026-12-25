@@ -142,6 +142,15 @@ private func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool)
     container.layer.addSublayer(thumb)
 }
 
+/// The track of a switch that was turned on after it first showed, which its views leave unpainted.
+@MainActor private func drawTurnedOnTrack(_ color: UIColor, in track: UIView) {
+    let fill = CALayer()
+    fill.frame = track.bounds
+    fill.cornerRadius = track.bounds.height / 2
+    fill.backgroundColor = color.cgColor
+    track.layer.addSublayer(fill)
+}
+
 extension Divider: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let vertical = dividerAxis.value == true
@@ -207,7 +216,7 @@ extension Toggle: LayoutView {
             let fill = UIImageView(frame: CGRect(x: value ? 0 : -9 * bounds.width, y: 0, width: 10 * bounds.width, height: 31))
             fill.isHidden = !node.switchHasChanged
             overlay.addSubview(fill)
-            drawTintedTrack(environment, in: overlay, turnedOn: value && node.switchHasChanged)
+            if value && node.switchHasChanged { drawTurnedOnTrack(green, in: overlay) }
             let symbols = formPart(in: overlay, frame: bounds)
             let off = UIImageView(frame: CGRect(x: 48, y: 14, width: 0, height: 0))
             off.tintColor = UIColor(white: 0.7, alpha: 1)

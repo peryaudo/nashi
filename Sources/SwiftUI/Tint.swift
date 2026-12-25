@@ -88,13 +88,3 @@ extension Text {
 @MainActor internal func applyTint(_ color: UIColor?, to view: UIView) {
     if let color { view.tintColor = color }
 }
-
-/// The track of a tinted switch that was turned on after it first showed, which its views leave unpainted.
-@MainActor internal func drawTintedTrack(_ environment: EnvironmentValues, in track: UIView, turnedOn: Bool) {
-    guard turnedOn, let color = environment.tintColor else { return }
-    let fill = CALayer()
-    fill.frame = track.bounds
-    fill.cornerRadius = track.bounds.height / 2
-    fill.backgroundColor = color.cgColor
-    track.layer.addSublayer(fill)
-}
