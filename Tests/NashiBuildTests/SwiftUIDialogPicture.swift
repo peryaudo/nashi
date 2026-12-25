@@ -20,11 +20,28 @@ private func log(_ line: String) {
     log("traits \(found.keyboardType == .emailAddress) \(found.returnKeyType == .done) \(found.autocapitalizationType == .none)")
 }
 
+// A page over the root whose alert closes it.
+private struct Leaving: View {
+    let leave: (DismissAction) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var asking = false
+
+    var body: some View {
+        Color.white
+            .onAppear { asking = true }
+            .alert("Leave", isPresented: $asking) {
+                Button("Discard", role: .destructive) { leave(dismiss) }
+            }
+    }
+}
+
 private struct Root: View {
     @State private var asking = true
     @State private var naming = false
     @State private var choosing = false
     @State private var listing = false
+    @State private var sheeted = false
+    @State private var covered = false
     @State private var name = ""
 
     var body: some View {
@@ -33,6 +50,8 @@ private struct Root: View {
                 Color.white.frame(height: 40)
                 Button("Name") { naming = true }
                 Button("List") { listing = true }
+                Button("Sheet") { sheeted = true }
+                Button("Cover") { covered = true }
                 Spacer()
             }
             Button("Open") { choosing = true }
@@ -61,6 +80,12 @@ private struct Root: View {
         }
         .alert("Sixteen", isPresented: $listing) {
             ForEach(1..<17, id: \.self) { number in Button("Entry \(number)") { log("entry \(number)") } }
+        }
+        .sheet(isPresented: $sheeted, onDismiss: { log("sheet closed") }) {
+            Leaving { dismiss in dismiss() }
+        }
+        .fullScreenCover(isPresented: $covered, onDismiss: { log("cover closed") }) {
+            Leaving { _ in covered = false }
         }
         .onChange(of: asking) { log("asking \(asking)") }
         .onChange(of: choosing) { log("choosing \(choosing)") }

@@ -550,3 +550,19 @@ private final class DialogButtonView: UIView {
         tapped()
     }
 }
+
+extension UIViewController {
+    // Dismisses a presented controller. UIKit's `dismiss` would take only a dialog it presents,
+    // and nothing while that dialog is leaving, so the dialog goes first.
+    func dismissBelowDialog(_ completion: @escaping @MainActor () -> Void = {}) {
+        guard let dialog = presentedViewController as? DialogController else {
+            dismiss(animated: false, completion: completion)
+            return
+        }
+        dialog.closing = true
+        dialog.dismiss(animated: false)
+        RunLoop.main.perform { [self] in
+            MainActor.assumeIsolated { dismissBelowDialog(completion) }
+        }
+    }
+}

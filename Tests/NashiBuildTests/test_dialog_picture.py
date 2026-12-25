@@ -18,6 +18,8 @@ HANG_LIMIT = 300
 # The places are the oracle's (SwiftUI/Dialogs/alert_tree_snapshot, field_layout, dialog_tree_snapshot).
 TITLE, MESSAGE = (71, 397, 260, 20), (71, 425, 260, 18)
 KEEP, DELETE = (57, 463, 140, 48), (205, 463, 140, 48)
+# The destructive button of an alert with a title alone, beside the added "Cancel".
+DISCARD = (205, 451, 140, 48)
 # The title of a sixteen-button alert, and its last button when scrolled to the end.
 SIXTEEN, LAST = (71, 94, 260, 20), (57, 766, 288, 48)
 FIELD_TITLE, FIELD, ENTER = (71, 228, 260, 20), (71, 271, 260, 35), (57, 332, 288, 48)
@@ -158,6 +160,19 @@ class DialogPictureTests(unittest.TestCase):
             client.settle()
             tap(*middle(LAST))
             wait_for("entry 16")
+
+            # An alert's button closes the sheet or cover the alert is in, by either way of asking.
+            client.until(lambda: dark(SIXTEEN) == 0)
+            for y, closed in ((152, "sheet closed"), (173, "cover closed")):
+                client.until(lambda: client.pixel(8, 100)[:3] == (255, 255, 255))
+                tap(201, y)
+                client.until(lambda: red(DISCARD) > 8)
+                tap(*middle(DISCARD))
+                wait_for(closed)
+                client.until(lambda: client.pixel(8, 100)[:3] == (255, 255, 255) and red(DISCARD) == 0)
+            # The page under them takes touches again.
+            tap(201, 112)
+            client.until(lambda: dark(FIELD_TITLE) > 8)
 
             logged = [line for line in (session / "output.log").read_text().splitlines() if not line.startswith("frame ")]
             self.assertEqual([line for line in logged if line in ("delete", "keep", "enter", "copy", "remove")],

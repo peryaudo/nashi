@@ -278,7 +278,7 @@ extension SheetMount {
         dismissing = true
         presenter.enqueueUpdate { [self] in
             let insets = controller.view.safeAreaInsets
-            controller.dismiss(animated: false) { [self] in
+            controller.dismissBelowDialog { [self] in
                 node.sheet = nil
                 node.removal = nil
                 binding.wrappedValue = false

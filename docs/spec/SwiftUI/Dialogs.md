@@ -144,6 +144,7 @@ Modifiers on the parts of an alert:
   more of it would show there; over a view that fills the screen it stands in the middle (`frames_dialog_anchor`, `frames_dialog_anchor_crowded`, `frames_dialog_long_texts`,
   `frames_dialog_sixteen_buttons`, `drawn_around_plate`). The rule for the side is inferred from these.
 - A content taller than the plate scrolls in it with a finger.
+- A sheet or cover that is asked to close while an alert or dialog is over it, by the dialog's button or by code, closes after the dialog has left.
 - A tap on a button runs the action, then writes `false` to the binding and closes. A tap outside a dialog writes `false` and closes, and runs no action. A tap outside an alert does nothing.
 - A button follows the `disabled` of the latest evaluation; titles and actions stay those of the opening.
 - A dialog's labels get their accessibility entries when it opens, and its buttons are accessibility elements with the button trait.
@@ -163,5 +164,7 @@ Modifiers on the parts of an alert:
 - The default button chosen by `keyboardShortcut(.defaultAction)` (Q12): not declared.
 - Scrolling a tall dialog by touch, and whether an alert's title and message scroll with its buttons; in the target they do.
 - A waiting alert when a tap closes the dialog; the target shows it, with no write.
+- A sheet or cover closed from under its open alert: the order of the two closings, and whether the alert's binding is written. The target closes the alert first and writes nothing unless
+  the sheet's content renders again.
 - On the parts of an alert: accessibility traits, hiding and children, `modifier(_:)`, `onChange` with `initial: true`, and any of these modifiers in a confirmation dialog, which is taken to
   treat them as an alert does. What a secure field or an empty one states as its value; the target does as a page does.

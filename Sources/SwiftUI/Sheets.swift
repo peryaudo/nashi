@@ -77,7 +77,7 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                     let mount = SheetMount(content: node.sheetContent(content), environment: environment, revision: revision,
                                            screen: engine.navigationScreen, dismissal: dismissal, isCover: isCover)
                     node.sheet = mount
-                    node.removal = { [weak mount] in mount?.controller.dismiss(animated: false) }
+                    node.removal = { [weak mount] in mount?.controller.dismissBelowDialog() }
                     engine.enqueueUpdate {
                         owner.present(mount.controller, animated: false)
                         engine.holdAccessibilityWrites()
