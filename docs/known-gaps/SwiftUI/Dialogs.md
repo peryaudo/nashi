@@ -29,11 +29,6 @@ S/view-presentation name these.
 
 ## Public probes left failing
 
-A UIKit member declared as a trap:
-
-- `field_keyboard_traits_and_submit`: it reads the `rawValue` of `UIKeyboardType`, `UIReturnKeyType` and `UITextAutocapitalizationType`, which UIKit declares and traps; no source at hand
-  gives the values of all their cases. What the alert's field takes of the three is checked by the session test.
-
 Markdown, waiting for SwiftUI/TextContents:
 
 - `markdown_in_messages`, `markdown_in_button_titles`, `markdown_in_resources`: the oracle records the text without its marks, the target with them.
