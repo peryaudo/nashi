@@ -33,6 +33,9 @@ The probe set is closed, so none of these has a recording asked of it.
 - Pinned headers and footers: header and footer frames are not recorded at every offset within one header length before
   and after a section's end, on both axes, with headers only, footers only and both, for three short sections and for one
   section longer than the screen.
+- Pinned headers and footers with non-zero spacing: every public probe that pins uses a spacing of 0. Where a header or
+  a footer stands while the next part of its section pushes it out of a stack with default or explicit spacing, and
+  whether that spacing lies between the two, has no public recording, although a stack's spacing is non-zero by default.
 - `scrollTo` to a view not yet built: recorded for rows of a `LazyVStack` only. The resting offset, `contentSize`, frames
   and mounted views are not recorded for a `LazyHStack`, for each of the anchors nil, `.top`, `.center` and `.bottom`
   with unequal lengths, for a jump back toward the start, or for the identifier of a section header far from the screen.
