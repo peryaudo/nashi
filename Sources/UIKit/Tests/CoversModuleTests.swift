@@ -191,6 +191,60 @@ final class CoversModuleTests: XCTestCase {
             """, name: "covers-picture")
     }
 
+    func testGeometryInAFloatingSheetIsItsLayoutAndOnlyItsGlobalFrameIsScaled() throws {
+        try run("""
+            import UIKit
+            import SwiftUI
+            import Foundation
+
+            final class Log: @unchecked Sendable {
+                var sizes: [String: CGSize] = [:]
+                var local: [String: CGRect] = [:]
+                var global: [String: CGRect] = [:]
+                func note(_ name: String, _ proxy: GeometryProxy) -> SwiftUI.Color {
+                    sizes[name] = proxy.size
+                    local[name] = proxy.frame(in: .local)
+                    global[name] = proxy.frame(in: .global)
+                    return .red
+                }
+            }
+            struct Root: View {
+                let log: Log
+                var body: some View {
+                    SwiftUI.Color.white.sheet(isPresented: .constant(true)) {
+                        GeometryReader { outer in
+                            let _ = log.note("outer", outer)
+                            GeometryReader { log.note("inner", $0) }
+                                .frame(width: outer.size.width, height: outer.size.height)
+                        }
+                        .presentationDetents([.height(300)])
+                    }
+                }
+            }
+
+            @MainActor func verify() {
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                let log = Log()
+                window.rootViewController = UIHostingController(rootView: Root(log: log))
+                window.makeKeyAndVisible()
+                for _ in 0..<20 {
+                    RunLoop.main.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+                    window.layoutIfNeeded()
+                }
+                let size = CGSize(width: 402, height: 300)
+                for name in ["outer", "inner"] {
+                    precondition(log.sizes[name] == size, "\\(name) size \\(log.sizes)")
+                    precondition(log.local[name] == CGRect(origin: .zero, size: size), "\\(name) local \\(log.local)")
+                    let global = log.global[name]!
+                    precondition(abs(global.minX - 8) < 0.01 && abs(global.width - 386) < 0.01
+                                 && abs(global.height - 300 * 386.0 / 402) < 0.01, "\\(name) global \\(global)")
+                }
+                precondition(log.global["inner"] == log.global["outer"], "\\(log.global)")
+            }
+            MainActor.assumeIsolated { verify() }
+            """, name: "covers-geometry")
+    }
+
     func testDragsMoveResizeAndDismissSheetsAndLeaveARefusingOneAndACover() throws {
         try run("""
             import UIKit

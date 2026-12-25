@@ -214,8 +214,9 @@ Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public 
 
   The two ends of the middle zone (76 and 100) come from the line through 80 and 90, which agrees with every recording up to 76 and from 100. The card is `h` high at 100 and `h` + 34 from 101
   (`detent_height_small`), and a sheet floats at 767 and fills the width at 768 (`detent_height_tall`). With several detents the lowest decides the content's bottom inset at every height: with one of 30 points in the set,
-  the taller detent and the large one give none either (`selection_starts_in_set`, `custom_call_count`). Frames that a geometry reader or accessibility reports inside a floating sheet are those on
-  the screen, after the scale.
+  the taller detent and the large one give none either (`selection_starts_in_set`, `custom_call_count`). The global frames that a geometry reader or accessibility reports inside a floating sheet are
+  those on the screen, after the scale. A geometry reader's `size` and local frame there are the layout's, before the scale: no probe records them, and the target takes the layout as laid out
+  402 points wide.
 - T2. `maxDetentValue` is 778, `fraction(f)` is `f` times it and `height(h)` leaves the bottom safe area out (`custom_half_of_maximum`). `medium` is 1307/3 points high (`detent_medium`).
 - T3. `height(0)` rests at 10 points, though 1 rests at 1; `fraction(0)` and a custom `nil` at 0, also beside another detent, where they are the lowest; `height(2000)`, `fraction(1)` and `fraction(2)` are the large
   sheet.
