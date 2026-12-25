@@ -184,9 +184,9 @@ nothing) and D8 (a program's change of offset writes no binding).
 - `.paging` and `.viewAligned` move a position's scroll, not `setContentOffset`. On first layout only `.viewAligned`
   moves the content (`paging_with_program_scroll`, `view_aligned_with_program_scroll`,
   `paging_and_aligned_initial_place`). A custom behavior is not called on first layout, for `setContentOffset` or for a
-  content change; it is called twice for a scroll to a point, and once, with a target at the content's start and no
-  anchor, when the view's size changes (the `custom_target_calls_for_*` probes). `custom_target_calls` records further
-  calls of the last kind.
+  content change; it is called for a scroll to a point with that target, and, when a vertical view's size changes, with a
+  target at the content's start and no anchor (the `custom_target_calls_for_*` probes, which record each distinct call
+  once: how often one repeats differs between runs).
 - When rows are inserted or removed before the ones showing, a lazy stack keeps those where they were
   (`lazy_rows_inserted_before_with_one_height`, `lazy_rows_removed_before_with_one_height`); an eager stack keeps the
   offset (`rows_inserted_before_visible`). When a lazy stack's content changes, a point position is taken again as the

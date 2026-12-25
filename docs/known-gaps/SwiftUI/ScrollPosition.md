@@ -23,6 +23,10 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ScrollPosition
 - The limit behaviors of `.viewAligned`: a lifted finger carries no velocity, so the nearest view is taken whatever the
   limit.
 - A crash or runtime issue logged for several scroll views (S/view/onscrollgeometrychange(for:of:action:)).
+- How often the simulator repeats a call of `updateTarget`, which differs between runs, and the calls with a target at the
+  content's start that an earlier recording also held (on content growth, on a set offset, and between the two of a
+  program scroll), which the target does not make. The `custom_target_calls_for_*` probes record the distinct calls, and
+  `custom_target_calls` only the first layout.
 
 ## A lazy stack's estimate
 
@@ -68,10 +72,6 @@ appearance logged, could settle which rows the mean is taken over. Failing for t
 
 ## Other failing probes
 
-- How often the simulator repeats a call of `updateTarget` differs between runs, and in an earlier recording a program
-  also got calls with a target at the content's start (on content growth, on a set offset, and between the two of a
-  program scroll). The `custom_target_calls_for_*` probes record the distinct calls, and `custom_target_calls` only the
-  first layout.
 - `keyboard_focus_while_program_scrolls` (lazy): the oracle's field stays first responder after its row has left the
   view, while its `FocusState` turns false. The target resigns the field with the row.
 - `geometry_of_list` (four rows): a `List` whose rows do not fill it keeps an offset set by `setContentOffset`; the
