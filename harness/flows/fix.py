@@ -78,6 +78,8 @@ OVERFIT_TASK = (
     "commit nothing and return an empty areas array.")
 # Landings repeated in a row when only tests listed as flaky failed (harness/item-result.md).
 LISTED_RELANDINGS = 3
+# How long a landing waits in all for a clean root checkout, over its attempts (land-result.md).
+ROOT_WAIT_TOTAL_S = 3600
 # Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
 FUZZ_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 FUZZ_CASE = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,59}"
@@ -1293,11 +1295,7 @@ class Item(ItemStart):
                     if self.kind == "fuzz":
                         check = "export NASHI_FUZZ_RECHECK_DIFFS=1 && " + check
                     command += " --command " + quote(check)
-                ran = self.run(".", command)
-                land = parsed(ran)
-                if land is None:
-                    self.defect("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
-                code = ran["exit"]
+                code, land = self.land_when_root_clean(command)
             if land.get("clashes"):
                 self.steps.keep_clashes(land["clashes"])
             status = land.get("status", "undefined")
@@ -1395,13 +1393,38 @@ class Item(ItemStart):
                 if code != 1 or not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
                     self.defect("invalid judge-changed report from harness/land")
                 self.stuck(status + ": " + ", ".join(paths[:5]))
-            elif status == "root-dirty":
-                if code != 1:
-                    self.defect("invalid root-dirty report from harness/land")
-                # The dispatcher queues the item again on this reason (harness/item-result.md).
-                self.stuck("root-dirty: the root checkout held uncommitted changes when the item was to land")
             else:
                 self.defect(f"invalid status from harness/land: {compact(status)}")
+
+    def land_when_root_clean(self, command):
+        """Asks for the landing again while the root checkout is dirty, up to ROOT_WAIT_TOTAL_S in all.
+
+        Returns the exit status and report of the first landing that ends otherwise."""
+        waited, dirty = 0, set()
+        self.steps.drop_root_wait(self.item)
+        while True:
+            ran = self.run(".", command)
+            land = parsed(ran)
+            if land is None:
+                self.defect("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
+            if land.get("status") != "root-dirty":
+                return ran["exit"], land
+            seconds, paths = land.get("root_wait_s"), land.get("paths")
+            if (ran["exit"] != 1 or type(seconds) not in (int, float) or not 1 <= seconds < float("inf")
+                    or not isinstance(paths, list) or not paths or not all(text(path) for path in paths)):
+                self.defect("invalid root-dirty report from harness/land")
+            if land.get("clashes"):
+                self.steps.keep_clashes(land["clashes"])
+            waited += seconds
+            dirty.update(paths)
+            named = sorted(dirty)
+            said = ", ".join(named[:5]) + (f" and {len(named) - 5} more" if len(named) > 5 else "")
+            if waited >= ROOT_WAIT_TOTAL_S:
+                self.steps.drop_root_wait(self.item)
+                # An end from outside keeps the completed Review; the dispatcher queues the item again on
+                # this reason (harness/item-result.md).
+                self.finish("stuck", f"root-dirty: waited {round(waited)} seconds to land for a clean root "
+                            f"checkout; dirty: {said}", kind="outside")
 
     def record_apps(self):
         """Return the next implementer task after the app-recording step, or None."""

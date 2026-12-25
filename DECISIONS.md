@@ -2113,3 +2113,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision: the test targets that declare a suite come from `swift package describe` and the compiler's parse of their sources (R50), and only their `<target>-test-runner` is built. Whether the suite or case exists is what that program's `--dump-tests-json` says. A wrong name ends with status 2 before any test runs.
 - Rationale: the times measured with everything built were 6 s for one XCTest case and 2 s for one Python test.
 - Rejected: `swift test --filter`, which builds every test target; a search of the sources' text for class names (R50).
+
+## ADR-0356 — A landing that waits for a clean root keeps its passed check
+
+- Purpose: an uncommitted file in the root checkout costs a landing no passed check (item `harness/land-root-wait`).
+- Situation: `harness/land` waited 30 seconds for a clean root and then gave up a check of over an hour, and the next landing ran it again.
+- Decision (1): the landing waits five minutes, and the flow asks again until an hour of waiting in all; the run then ends from outside the item (`harness/land-result.md`, "A dirty root").
+- Decision (2): the record of the passed check says when its landing went on to wait for the root, and only then does a later landing of that tip run no check. The test that landed again after such a wait and expected a whole check now asserts that check for a landing that ended otherwise.
+- Rationale: the goal asks for the check to be kept through a wait; a tip left by another ending may be days behind main, where nothing asked for it.
+- Rejected: keeping the check for every later landing of the recorded tip; waiting in one command for an hour, which would leave the flow and `tools/dispatch status` with nothing to say.

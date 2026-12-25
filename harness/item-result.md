@@ -17,7 +17,9 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
 
 - `landed` closes the backlog line.
 - `stuck` parks the branch and marks the line stuck, except that a reason
-  starting with `root-dirty` follows the missing-result rule below.
+  starting with `root-dirty` follows the missing-result rule below. A landing
+  ends so only after waiting an hour in all for a clean root
+  ([landing result](land-result.md#a-dirty-root)).
   If a landing check failed during the run, `forPlanner.checkOutput` gives
   the absolute path of the saved, redacted judge transcript. The run's
   `*.judge.out` retains the transcript in `runs/<slug>/` until archival.
@@ -552,8 +554,9 @@ known (see "Earlier verdicts" below). Its kind is one of the following.
 
 - `landed` records the landed commit in `failure`.
 - `outside` records the reason for a block, an unavailable oracle, a
-  conflict limit, a dispatcher cancellation, or an explicitly identified
-  harness defect such as an invalid tool result. A block can follow a check
+  conflict limit, a dispatcher cancellation, a root checkout that stayed
+  dirty for the hour a landing waits ([landing result](land-result.md#a-dirty-root)),
+  or an explicitly identified harness defect such as an invalid tool result. A block can follow a check
   with only main or varying units. The dispatcher writes a cancellation end
   only for the matching stopped process with no recorded end.
 - `item` records the item's own failure. This includes worker `unmet`, a

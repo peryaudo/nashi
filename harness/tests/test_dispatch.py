@@ -3384,7 +3384,9 @@ class PhaseResumeTest(Scratch):
         write(path, '#!/bin/sh\nif [ "$1" != "--rebase-only" ] && [ ! -e harness/state/linted ]; then\n'
                     f"    mkdir -p harness/state; touch harness/state/linted; echo '{payload}'; exit 1\nfi\n"
                     'exec harness/preland-lints-real "$@"\n', 0o755)
-        self.commit(self.root, "harness/preland-lints", path.read_text())
+        # An uncommitted file in the root would hold the landing for its hour.
+        git(self.root, "add", "--", "harness/preland-lints", "harness/preland-lints-real")
+        git(self.root, "commit", "-qm", "replace the lints", "--", "harness/preland-lints", "harness/preland-lints-real")
         self.run_item("fix")
         repairs = [call["task"] for call in self.calls()
                    if call["role"] == "implementer" and "lint-says-no" in call["task"]]
@@ -6232,7 +6234,7 @@ fi
         self.assertNotIn(ITEM, self.dispatcher.Loop().memory["fails"])
 
     def test_a_dirty_root_at_landing_keeps_the_item_queued(self):
-        result = self.run_item([dict(status="root-dirty", commit=None, phases={})])
+        result = self.run_item([dict(status="root-dirty", commit=None, phases={}, root_wait_s=3600, paths=["dirt"])])
         self.assertEqual(result["status"], "stuck", result)
         self.assertTrue(result["reason"].startswith("root-dirty: "), result)
         self.assert_route(self.clean)
@@ -6242,6 +6244,47 @@ fi
         self.assertEqual(ended, ["requeued"])
         self.assertIn(self.line, self.backlog().splitlines())
         self.assertEqual(self.dispatcher.Loop().memory["fails"], {ITEM: 1})
+
+    def landings(self):
+        log = (self.run_dir / "log").read_text()
+        return log.count(f"shell start [.] harness/land {ITEM}\n")
+
+    def waited(self, count, seconds=300.0):
+        return [dict(status="root-dirty", commit=None, phases={}, root_wait_s=seconds, paths=["dirt%d" % (n % 2)])
+                for n in range(count)]
+
+    def test_a_root_dirty_beyond_five_minutes_is_asked_for_again_until_it_lands(self):
+        result = self.run_item(self.waited(11))
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + ["land"] * 11)
+        self.assertEqual(self.landings(), 12)
+        self.assertEqual((self.run_dir / "log").read_text().count("phase Land\n"), 1)
+
+    def test_an_hour_of_a_dirty_root_ends_from_outside_and_the_next_run_starts_at_land(self):
+        result = self.run_item(self.waited(12))
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "root-dirty: waited 3600 seconds to land for a clean root checkout; "
+                          "dirty: dirt0, dirt1"), result)
+        self.assertEqual(self.landings(), 12)
+        record = json.loads(Path(self.root, "harness/state/phases", ITEM.replace("/", "_") + ".json").read_text())
+        self.assertEqual((record["end"]["kind"], record["completed"]["phase"]), ("outside", "Review"), record)
+        again = self.flow(self.kind, dict(ARGS, kind=self.kind))
+        self.assertEqual(again["status"], "landed", again)
+        self.assertIn(" start from Land: ", (self.run_dir / "log").read_text())
+
+    def test_an_invalid_root_dirty_report_stops(self):
+        for seconds, paths in ((None, ["dirt"]), (0, ["dirt"]), (True, ["dirt"]), (300, []), (300, None)):
+            with self.subTest(seconds=seconds, paths=paths):
+                result = self.run_item([dict(status="root-dirty", root_wait_s=seconds, paths=paths)])
+                self.assertEqual((result["status"], result["reason"]),
+                                 ("stuck", "invalid root-dirty report from harness/land"), result)
+
+    def test_a_root_dirty_report_with_a_time_that_is_no_number_is_no_result(self):
+        for seconds in (float("nan"), float("inf")):
+            with self.subTest(seconds=seconds):
+                result = self.run_item([dict(status="root-dirty", root_wait_s=seconds, paths=["dirt"])])
+                self.assertEqual(result["status"], "stuck", result)
+                self.assertTrue(result["reason"].startswith("harness/land gave no result: "), result)
 
     def test_other_land_rebase_error_sticks_with_its_message(self):
         reason = "fatal: invalid upstream 'main'"
@@ -7350,7 +7393,7 @@ exit 129
         def sleep(seconds):
             self.assertGreater(seconds, 0)
             self.elapsed += seconds
-            self.assertLessEqual(self.elapsed, 30)  # limit: the simulated clock, no wait
+            self.assertLessEqual(self.elapsed, 300)  # limit: the simulated clock, no wait
             if during_wait:
                 during_wait()
 
@@ -7359,7 +7402,10 @@ exit 129
         with patch.object(land, "time", create=True) as clock, patch.object(sys, "argv", ["harness/land", ITEM]), redirect_stdout(out):
             clock.monotonic.side_effect = lambda: self.elapsed
             clock.sleep.side_effect = sleep
-            code = land.main()
+            clock.time.side_effect = lambda: 1000 + self.elapsed
+            # The record of a wait for the root belongs to the scratch repository.
+            with patch.dict(os.environ, NASHI_STATE_DIR=str(Path(self.root, "harness/state"))):
+                code = land.main()
         return code, json.loads(out.getvalue())
 
     def test_check_unable_report_survives_make_exit_translation(self):
@@ -7449,7 +7495,8 @@ exit 129
         before = git(self.root, "rev-parse", "main")
         code, result = self.land()
         self.assertEqual((code, result["status"]), (1, "root-dirty"), result)
-        self.assertEqual(self.elapsed, 30)
+        self.assertEqual(self.elapsed, 300)
+        self.assertEqual((result["paths"], result["root_wait_s"]), (["BACKLOG.md"], 300))
         self.assertEqual(git(self.root, "rev-parse", "main"), before)
         self.assertEqual(self.backlog(), self.planned)
 
@@ -8954,6 +9001,25 @@ class PlannerPauseTest(Scratch):
         self.assertEqual([call.args[1]["flow"] for call in start.call_args_list], list(flows))
         watch.assert_called_once()
         return start.call_args_list
+
+    def test_status_shows_a_landing_that_waits_for_a_clean_root(self):
+        run = Path(self.dispatcher.RUNS, "Other_Live")
+        write(run / "meta.json", json.dumps(dict(id="Other/Live", flow="fix", pid=os.getpid())))
+        record = Path(self.root, "harness/state/root-wait/Other_Live.json")
+        write(record, json.dumps(dict(version=1, item="Other/Live", since=1000, paths=["BACKLOG.md", "dirt"])))
+        write(run / "log", "2026-01-01T00:00:00Z phase Work\n")
+        self.assertNotIn("root_wait", self.status_json()["runs"][0])
+        write(run / "log", "2026-01-01T00:00:00Z phase Land\n")
+        self.assertEqual(self.status_json()["runs"][0]["root_wait"], dict(since=1000, paths=["BACKLOG.md", "dirt"]))
+        text = self.dispatch("status")
+        self.assertEqual(text.returncode, 0, text.stderr)
+        line, = [line for line in text.stdout.splitlines() if "waits to land" in line]
+        self.assertTrue(line.endswith("for a clean root: BACKLOG.md, dirt"), line)
+        for bad in ("{", json.dumps(dict(version=1, item="Other/Live", since="now", paths=["dirt"]))):
+            with self.subTest(record=bad):
+                write(record, bad)
+                self.assertEqual(self.status_json()["runs"][0]["root_wait"],
+                                 dict(error="unreadable root wait record"))
 
     def status_json(self):
         status = self.dispatch("status", "--json")

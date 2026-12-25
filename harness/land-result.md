@@ -91,8 +91,9 @@ names one of them outside a comment. Its exceptions are listed in the file
 with their reasons. A file that has such a reader leaves the list.
 
 When `make check` passes, the landing records the tip, and the main under
-it, in `nashi-passed.json` of the worktree's git directory (version 1 of the
-record is `PASSED_FIELDS` of `harness/land`). Every rebase `harness/land`
+it, in `nashi-passed.json` of the worktree's git directory (version 2 of the
+record is `PASSED_FIELDS` of `harness/land`; a record of other fields is
+unreadable). Every rebase `harness/land`
 and `harness/preland-lints` run afterwards notes whether it started from the
 tip that stands for the checked one, whether it stopped, and whether it
 stopped outside the record files. Once a rebase has stopped, the next
@@ -107,6 +108,40 @@ self-tests, and the API usage check where that check would run it (a change
 of `apps/`, `tools/api-usage/` or `docs/api-usage.md`). The build of the tip
 that is landed applies as above.
 Otherwise, and when `make check-records` fails, `make check` runs.
+
+## A dirty root
+
+The fast-forward needs a root checkout without uncommitted changes and the
+lock of `harness/commit-main`. A landing that finds them otherwise tries
+again every second for five minutes, releasing the lock between attempts, so
+that the commit it waits for can be made. From the first dirty root on, the
+record of the passed check has `waiting: true`. A later landing whose HEAD is
+the tip that record stands for (the checked one, or what the clean rebases of
+`harness/land` and `harness/preland-lints` made of it), with no stop since,
+does not run `make check` or `make check-records`. It goes on where a landing
+goes on after its check: the rebase onto the main of then, and the build of the
+new tip where both sides changed what the build reads. A rebase that stops is
+a `conflict` as ever, and after it the rules for record files apply. A HEAD
+that differs, or a record that is missing or malformed, is checked whole.
+
+When the root is dirty still after five minutes, the report is `root-dirty`
+with `paths`, the paths that were dirty during the wait, redacted as `paths`
+of a dirty report are, and `root_wait_s`, the seconds from the first dirty
+root to the report. A landing with another status that waited has
+`root_wait_s` too. `harness/flows/fix.py` keeps the worktree and asks for the
+landing again until the `root_wait_s` of these reports add up to an hour.
+Then the run ends `stuck` with a reason starting `root-dirty`, which gives the
+seconds waited and the paths, as an end from outside the item (the
+[kept phase record](item-result.md)), so that the next run starts at Land.
+
+While a landing waits, it keeps the root wait record, version 1, in
+`harness/state/root-wait/<slug>.json` (under `NASHI_STATE_DIR` when set):
+`{"version": 1, "item": <id>, "since": <Unix time of the first dirty root>,
+"paths": [...]}`. A landing that ends otherwise than `root-dirty` removes it,
+and the flow removes it before its first landing and when it gives up.
+`tools/dispatch status` shows it ([dispatcher status](dispatch-status.md)).
+`root_wait_record` in a report says that the record could not be read,
+written or removed.
 
 A report of a landing that came to this choice has `judged: {way, why}`.
 `way` is `kept` or `checked`; `why` is one sentence: what stood for the
@@ -171,7 +206,7 @@ inspect unmerged paths, abort the rebase or restore HEAD. These rules also apply
 
 `judge-changed` gives the affected `paths`. `check-failed` gives the
 `output` file. `root-dirty` refers to the root checkout and follows
-the retry rule in `harness/item-result.md`. A successful merge may
+[A dirty root](#a-dirty-root) and the retry rule in `harness/item-result.md`. A successful merge may
 include a cleanup `warning` or a failed `push` diagnostic.
 
 `waiting-for-oracle` gives the `output` file and `phases.oracle_waiting: true` when the live app-tree

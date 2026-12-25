@@ -275,6 +275,10 @@ class Driver:
     def drop_disputes(self, item):
         self.disputes_path(item).unlink(missing_ok=True)
 
+    def drop_root_wait(self, item):
+        """Forgets the wait for a clean root that harness/land recorded (land-result.md)."""
+        (self.state_dir / "root-wait" / (item.replace("/", "_") + ".json")).unlink(missing_ok=True)
+
     def behind_main(self, directory):
         return self.start_git(directory, "merge-base", "--is-ancestor", "main", f"refs/heads/item/{self.slug}",
                               exits=(0, 1)).returncode == 1

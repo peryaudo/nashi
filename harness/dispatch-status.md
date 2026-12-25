@@ -35,7 +35,11 @@ without consulting the queue, processes or load itself.
   patch-id), and `agent_starts`. Counts come from the run log. If the log
   cannot be read or parsed for activity, all three fields are null and text
   status marks the run's figures unreadable.
-  [Item flow result](item-result.md).
+  [Item flow result](item-result.md). A live run in Land whose landing waits
+  for a clean root checkout has `root_wait`: `since`, a Unix timestamp, and
+  `paths`, the dirty paths, from the
+  [root wait record](land-result.md#a-dirty-root); or `error` when that record
+  cannot be read. Text status shows the wait under the run.
 - `first_rank` is the array of that name of [the queue snapshot](next-work.md),
   present while the backlog has one; [the rank](run-priority.md) says what rests
   on it. Text status lists it. A run entry has `lower_priority: true` if the run

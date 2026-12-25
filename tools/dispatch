@@ -1760,6 +1760,26 @@ def loop_cgroup(pid):
         sys.exit(f"dispatch: cannot read {file}: {error}")
 
 
+def root_wait_record(item):
+    """What harness/land recorded of its wait for a clean root (land-result.md), or None."""
+    filename = os.path.join(STATE, "root-wait", item.replace("/", "_") + ".json")
+    if not os.path.lexists(filename):
+        return None
+    try:
+        with regular_file(filename, "r") as source:
+            record = json.load(source)
+        if (record["version"] != 1 or record["item"] != item or type(record["since"]) not in (int, float)
+                or not isinstance(record["paths"], list) or not record["paths"]
+                or not all(isinstance(name, str) and name for name in record["paths"])):
+            raise ValueError("not a root wait record")
+        time.localtime(record["since"])
+    except FileNotFoundError:
+        return None  # The landing ended between the two looks.
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
+        return {"error": "unreadable root wait record"}
+    return {"since": record["since"], "paths": record["paths"]}
+
+
 def status(as_json):
     """The JSON snapshot is shared with tools/profiler (harness/dispatch-status.md, version 1)."""
     control = read_json(path("control.json"), {})
@@ -1808,6 +1828,10 @@ def status(as_json):
                 snapshot.update(phase_changes_last_hour=None, patch_changed_at=None, agent_starts=None)
             else:
                 snapshot.update(activity.figures(now))
+        # A record another run left is not shown: the flow drops it before its first landing.
+        if run["alive"] and phase == "Land" and isinstance(meta.get("id"), str):
+            if wait := root_wait_record(meta["id"]):
+                snapshot["root_wait"] = wait
         running.append(snapshot)
     try:
         tip = main_commit()
@@ -1920,6 +1944,13 @@ def status(as_json):
                                                "" if run["alive"] else "  (ended, not yet recorded)"))
         if run.get("start_phase"):
             print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
+        if wait := run.get("root_wait"):
+            if "error" in wait:
+                print("    waits to land: " + wait["error"])
+            else:
+                print("    waits to land since %s for a clean root: %s"
+                      % (status_time(wait["since"]), ", ".join(wait["paths"][:5])
+                         + (" and %d more" % (len(wait["paths"]) - 5) if len(wait["paths"]) > 5 else "")))
         if run["alive"] and run["phase_changes_last_hour"] is None:
             print("    activity figures: unreadable run log")
         elif run["alive"]:

@@ -26,6 +26,26 @@ MAKEFILE = "check:\n\t@sh check.sh\ncheck-records:\n\t@sh records.sh\n"
 LOG = 'echo "$slug" >> "$root/.git/%s"\n'
 # The lints that `make check-records` runs, and what it adds for a change of the harness or of the
 # API usage tally (land-result.md).
+# harness/land with its clock replaced: each sleep moves it on, and argv[1] removes the root's
+# uncommitted file once that many seconds have passed.
+REPLACED_CLOCK = """import importlib.util, os, sys, types
+from importlib.machinery import SourceFileLoader
+sys.dont_write_bytecode = True
+sys.path.insert(0, "harness")
+clean_after = float(sys.argv.pop(1))
+loader = SourceFileLoader("land", "harness/land")
+land = importlib.util.module_from_spec(importlib.util.spec_from_loader("land", loader))
+loader.exec_module(land)
+passed = [0]
+def sleep(seconds):
+    assert 0 < seconds <= 1 and passed[0] < 301, (seconds, passed[0])
+    passed[0] += seconds
+    if passed[0] >= clean_after and os.path.exists("dirt"):
+        os.unlink("dirt")
+land.time = types.SimpleNamespace(monotonic=lambda: passed[0], sleep=sleep, time=lambda: 1000 + passed[0])
+sys.argv[0] = "harness/land"
+sys.exit(land.main())
+"""
 LINTS = ("harness/adr-purpose", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check",
          "tools/hook-test", "tools/gen-registry --check", "tools/conform --target-areas",
          "tools/api-docs-check --check", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
@@ -68,6 +88,10 @@ class LandRecordsTests(unittest.TestCase):
         self.git("add", ".")
         self.git("commit", "-qm", "record files")
         self.env["NASHI_REBASE_OWNERS"] = "1"
+        # The record of a wait for the root belongs to the scratch repository.
+        self.env["NASHI_STATE_DIR"] = str(self.root / "harness/state")
+        # The record of a wait for the root belongs to the scratch repository.
+        self.env["NASHI_STATE_DIR"] = str(self.root / "harness/state")
         self.wt = self.root / ".worktrees/Demo_First"
 
     def start_item(self, changes):
@@ -78,9 +102,9 @@ class LandRecordsTests(unittest.TestCase):
         self.git("add", "--", *changes, where=self.wt)
         self.git("commit", "-qm", "the item", where=self.wt)
 
-    def land(self):
-        done = subprocess.run(["harness/land", "Demo/First"], cwd=self.root, env=self.env, capture_output=True,
-                              text=True, timeout=HANG_LIMIT)
+    def land(self, clean_after="inf"):
+        done = subprocess.run([sys.executable, "-c", REPLACED_CLOCK, str(clean_after), "Demo/First"], cwd=self.root,
+                              env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertTrue(done.stdout, done.stderr)
         report = json.loads(done.stdout)
         self.assertEqual(done.returncode, 0 if report["status"] == "merged" else 1, report)
@@ -245,10 +269,115 @@ class LandRecordsTests(unittest.TestCase):
 
     def test_a_landing_again_without_a_stop_runs_the_whole_check(self):
         self.start_item({"Sources/first.swift": "func first() {}\n"})
-        self.during("check", "First", "touch dirt\n")
-        self.assertEqual(self.land()["status"], "root-dirty")
-        os.unlink(self.root / "dirt")
+        self.during("check", "First", self.writes("Sources/other.swift"))
+        self.write(".git/status-Demo_First", "3")
+        # The landing did not end waiting for the root: the build of the new tip failed.
+        self.assertEqual(self.land()["status"], "check-failed")
+        os.unlink(self.root / ".git/status-Demo_First")
         self.assert_checked_again("no rebase has stopped")
+
+    def waited_for_the_root(self, main_also=""):
+        """An item whose check passed and whose landing found an uncommitted file in the root for too long."""
+        self.start_item({"Sources/first.swift": "func first() {}\n"})
+        self.during("check", "First", "touch dirt\n" + main_also)
+        report = self.land()
+        self.assertEqual((report["status"], report["paths"], report["root_wait_s"]), ("root-dirty", ["dirt"], 300.0))
+        self.assertEqual(self.runs("checks"), 1)
+        return report
+
+    def wait_record(self):
+        return self.root / "harness/state/root-wait/Demo_First.json"
+
+    def landed_without_another_check(self):
+        report = self.land()
+        self.assertEqual((report["status"], report["judged"]["way"]), ("merged", "kept"), report)
+        self.assertIn("waited for a clean root", report["judged"]["why"])
+        self.assertEqual((self.runs("checks"), self.runs("records")), (1, 0))
+        self.assertIn("Sources/first.swift", self.on_main())
+        self.assertFalse(self.wait_record().exists())
+        return report
+
+    def main_moves_after_the_wait(self, *written):
+        # harness/commit-main wants a root that is clean but for what it commits.
+        os.unlink(self.root / "dirt")
+        subprocess.run(["sh", "-c", "set -e\n" + self.writes(*written)], cwd=self.root, env=self.env,
+                       check=True, timeout=HANG_LIMIT)
+
+    def test_a_root_clean_after_two_minutes_lands_in_the_same_landing(self):
+        self.start_item({"Sources/first.swift": "func first() {}\n"})
+        self.during("check", "First", "touch dirt\n")
+        report = self.land(clean_after=120)
+        self.assertEqual((report["status"], report["root_wait_s"]), ("merged", 120.0), report)
+        self.assertEqual(self.runs("checks"), 1)
+        self.assertFalse(self.wait_record().exists())
+
+    def test_the_next_landing_after_a_wait_runs_no_check(self):
+        self.waited_for_the_root()
+        self.assertEqual(json.loads(self.wait_record().read_text()),
+                         dict(version=1, item="Demo/First", since=1000, paths=["dirt"]))
+        os.unlink(self.root / "dirt")
+        self.landed_without_another_check()
+        self.assertEqual(self.builds(), [])
+
+    def test_a_third_landing_after_two_waits_runs_no_check(self):
+        self.waited_for_the_root()
+        self.assertEqual(self.land()["status"], "root-dirty")
+        self.assertEqual(json.loads(self.wait_record().read_text())["since"], 1000)
+        os.unlink(self.root / "dirt")
+        self.landed_without_another_check()
+
+    def test_a_main_that_moved_meanwhile_without_build_inputs_needs_no_build(self):
+        self.waited_for_the_root()
+        self.main_moves_after_the_wait("docs/later.md")
+        self.landed_without_another_check()
+        self.assertEqual(self.builds(), [])
+        self.assertIn("docs/later.md", self.on_main())
+
+    def test_a_main_that_moved_meanwhile_with_build_inputs_builds_the_new_tip(self):
+        self.waited_for_the_root()
+        self.main_moves_after_the_wait("Sources/other.swift")
+        self.landed_without_another_check()
+        self.assertEqual(self.builds(), ["Demo_First"])
+        self.assertIn("Sources/other.swift", self.on_main())
+        self.assertEqual(self.recorded(), [self.head()])
+
+    def test_a_conflict_with_the_main_that_moved_meanwhile_stops_and_the_resolution_is_checked_whole(self):
+        self.waited_for_the_root()
+        self.main_moves_after_the_wait("Sources/first.swift", "// main\n")
+        report = self.land()
+        self.assertEqual(report["status"], "conflict", report)
+        self.assertEqual(self.runs("checks"), 1)
+        self.resolve({"Sources/first.swift": "// main\nfunc first() {}\n"})
+        self.assert_checked_again("stopped outside the record files")
+
+    def test_a_changed_tip_after_a_wait_is_checked_whole(self):
+        self.waited_for_the_root()
+        os.unlink(self.root / "dirt")
+        self.write(".worktrees/Demo_First/Sources/first.swift", "func first() {}\n// more\n")
+        self.git("commit", "-qm", "more", "--", "Sources/first.swift", where=self.wt)
+        self.assert_checked_again("another tip")
+
+    def test_a_missing_or_malformed_record_after_a_wait_is_checked_whole(self):
+        for number, (text, why) in enumerate(((None, "no passed check"), ("{", "cannot be read"),
+                                              ('{"waiting": true}', "cannot be read"))):
+            with self.subTest(text=text):
+                if number:
+                    self.setUp()
+                self.waited_for_the_root()
+                os.unlink(self.root / "dirt")
+                path = Path(self.git("rev-parse", "--path-format=absolute", "--git-path", "nashi-passed.json",
+                                     where=self.wt).strip())
+                if text is None:
+                    path.unlink()
+                else:
+                    path.write_text(text)
+                self.assert_checked_again(why)
+
+    def test_an_unreadable_wait_record_is_said_and_replaced(self):
+        self.write("harness/state/root-wait/Demo_First.json", "{")
+        report = self.waited_for_the_root()
+        self.assertIn("unreadable", report["root_wait_record"])
+        self.assertEqual(json.loads(self.wait_record().read_text())["paths"], ["dirt"])
 
 
 class RecordsCheckTests(unittest.TestCase):

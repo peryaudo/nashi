@@ -13,7 +13,8 @@ stopped in record files alone and the result equals the same rebase of the check
 them (ADR-0340); "judged" in the answer says which way was taken and why.
 Before `make check` it waits for an earlier landing that brings a public declaration the branch
 brings too, then rebases again (harness/landing-clashes.md).
-A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
+A dirty root gets up to five minutes to become clean, with the lock released between attempts.
+The next landing of the tip then goes on without `make check` (land-result.md, "A dirty root"). Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
 status merged | dirty | conflict | error | judge-changed | check-failed | judge-unable | waiting-for-oracle | root-dirty. See
@@ -42,7 +43,7 @@ from checkout_env import checkout_env
 import landing_clashes
 from record_files import is_record
 
-ROOT_WAIT_S = 30
+ROOT_WAIT_S = 300
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:quarantine|VARYING)\.txt|api-docs/)")
 
@@ -220,7 +221,8 @@ def replay(wt, command, options, trace, owned):
 
 
 PASSED = "nashi-passed.json"
-PASSED_FIELDS = dict(tip=str, built=str, head=str, stopped=bool, elsewhere=bool, pending=bool, broken=bool)
+PASSED_FIELDS = dict(tip=str, built=str, head=str, stopped=bool, elsewhere=bool, pending=bool, broken=bool,
+                     waiting=bool)
 
 
 def passed_path(wt):
@@ -255,6 +257,46 @@ def write_passed(wt, record):
 
 def head_of(wt):
     return git(wt, "rev-parse", "HEAD").stdout.strip()
+
+
+def waited_check(wt):
+    """The record of the passed check of HEAD whose landing went on to wait for a clean root, or None."""
+    record, _ = read_passed(wt)
+    if (record is None or not record["waiting"] or record["broken"] or record["stopped"]
+            or record["head"] != head_of(wt)
+            or any(git(wt, "cat-file", "-e", record[name] + "^{commit}", check=False).returncode
+                   for name in ("tip", "built"))):
+        return None
+    return record
+
+
+def root_wait_path(root, item):
+    state = os.environ.get("NASHI_STATE_DIR") or os.path.join(root, "harness", "state")
+    return Path(state, "root-wait", item.replace("/", "_") + ".json")
+
+
+def note_root_wait(path, item, paths):
+    """Keeps the record tools/dispatch shows (land-result.md), with the time the wait began.
+
+    Returns what is wrong with the record it found or could not write, or None."""
+    problem, since = None, time.time()
+    try:
+        if os.path.lexists(path):
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("not a regular file")
+            since = json.loads(path.read_text(encoding="utf-8"))["since"]
+            if type(since) not in (int, float):
+                raise ValueError("no time in it")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        problem, since = f"replaced an unreadable root wait record: {error}", time.time()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(".new")
+        temporary.write_text(json.dumps(dict(version=1, item=item, since=since, paths=paths)), encoding="utf-8")
+        os.replace(temporary, path)
+    except OSError as error:
+        problem = f"could not write the root wait record: {error}"
+    return problem
 
 
 def rebase(root, wt, item, *, continuing=False):
@@ -471,9 +513,18 @@ def main():
     slug = item.replace("/", "_")
     wt, branch = os.path.join(root, ".worktrees", slug), "item/" + slug
     answer = {"status": None, "item": item, "commit": None, "phases": {}}
+    # When the root was first found dirty, and what was dirty in it then and since.
+    waiting = dict(began=None, paths=[])
 
     def end(status, **more):
         answer.update(status=status, **more)
+        if waiting["began"] is not None:
+            answer["root_wait_s"] = round(time.monotonic() - waiting["began"], 1)
+        if status != "root-dirty":
+            try:
+                root_wait_path(root, item).unlink(missing_ok=True)
+            except OSError as error:
+                answer["root_wait_record"] = f"could not remove the root wait record: {error}"
         print(json.dumps(answer))
         return 0 if status == "merged" else 1
 
@@ -548,6 +599,29 @@ def main():
         paths, _ = dirty_paths(root, item, b"".join(b"UU " + path + b"\0" for path in unmerged.split(b"\0")[:-1]))
         return dict(main=Path(path).read_text(encoding="ascii").strip(), paths=paths)
 
+    def root_clean():
+        status = git(root, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all",
+                     binary=True).stdout
+        if not status:
+            return True
+        if status == waiting.get("status"):
+            return False
+        waiting["status"] = status
+        paths, _ = dirty_paths(root, item, status)
+        new = sorted(set(waiting["paths"]) | set(paths))
+        if waiting["began"] is None:
+            waiting["began"] = time.monotonic()
+            # From here on the next landing of this tip needs no other check.
+            record, _ = read_passed(wt)
+            if record is not None:
+                record["waiting"] = True
+                write_passed(wt, record)
+        if new != waiting["paths"]:
+            waiting["paths"] = new
+            if problem := note_root_wait(root_wait_path(root, item), item, new):
+                answer["root_wait_record"] = problem
+        return False
+
     def lock_main(lock, retry):
         if not retry:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -557,7 +631,7 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return False
-        return not git(root, "status", "--porcelain").stdout.strip()
+        return root_clean()
 
     if os.path.realpath(os.getcwd()).startswith(os.path.realpath(wt)) or not os.path.isdir(wt):
         sys.exit("land: run it from the root checkout, for an item that has a worktree")
@@ -619,8 +693,11 @@ def main():
             pass
         return status
 
-    kept, why = keeps_check(root, wt, item)
-    if kept is not None and judge("check-records") != 0:
+    if kept := waited_check(wt):
+        why = f"the check of {kept['tip'][:10]} passed, and the landing only waited for a clean root since"
+    else:
+        kept, why = keeps_check(root, wt, item)
+    if kept is not None and kept["stopped"] and judge("check-records") != 0:
         kept, why = None, "a check of the record files failed after every stop was in them"
         answer["phases"] = {}
     answer["judged"] = dict(way="kept" if kept else "checked", why=why)
@@ -657,13 +734,12 @@ def main():
             return end("check-failed", output=output)
         tip = head_of(wt)
         write_passed(wt, dict(tip=tip, built=built, head=tip, stopped=False, elsewhere=False, pending=False,
-                              broken=False))
+                              broken=False, waiting=False))
 
     # The check built the tip it passed; a kept one built the tip it judged then, not this one.
     built_tip = kept["tip"] if kept else head_of(wt)
     item_builds = any(BUILD_READS.match(path) for path in changed)
     line = None
-    deadline = None
     command_tip = None
     while True:
         if item_builds and build_reads(built, "refs/heads/main"):
@@ -694,7 +770,7 @@ def main():
                 answer["command"] = dict(exit=done.returncode, result=result)
                 command_tip = tip
         with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
-            if lock_main(lock, retry=deadline is not None):
+            if lock_main(lock, retry=waiting["began"] is not None):
                 if stopped := rebase(root, wt, item):
                     status, fields = stopped
                     return end(status, **fields)
@@ -704,7 +780,7 @@ def main():
                 if command is not None and git(wt, "rev-parse", "HEAD").stdout.strip() != command_tip:
                     # Run outside the main lock again on the newly rebased tip.
                     continue
-                if not git(root, "status", "--porcelain").stdout.strip():
+                if root_clean():
                     target = branch
                     if item in listed_repairs(root):
                         commit = git(root, "rev-parse", branch).stdout.strip()
@@ -735,11 +811,9 @@ def main():
                     answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
                     record_build(git(root, "rev-parse", "HEAD").stdout.strip())
                     break
-        if deadline is None:
-            deadline = time.monotonic() + ROOT_WAIT_S
-        remaining = deadline - time.monotonic()
+        remaining = waiting["began"] + ROOT_WAIT_S - time.monotonic()
         if remaining <= 0:
-            return end("root-dirty")
+            return end("root-dirty", paths=waiting["paths"])
         time.sleep(min(1, remaining))
     # What this landing brought is on main, so a landing that waits for it goes on.
     landing.release()

@@ -52,6 +52,9 @@ class Steps:
     def drop_clashes(self, item):
         pass
 
+    def drop_root_wait(self, item):
+        pass
+
     def running_declarations(self):
         return ""
 
