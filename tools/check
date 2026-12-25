@@ -70,6 +70,7 @@ LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tool
 LAND_ONLY_LINTS = (
     "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
 )
+IN_PARTS_TEST = "python3 -B harness/tests/test_in_parts.py"
 # The self-tests of TOOL_TESTS and RECORD_TESTS that preland runs beside the lints, each when `make check` would run it
 # for the changed paths. Each took at most 5 s of processor time and all at most 30 s, one run of
 # each on main; test_record_files.py (7.7 s) is here all the same. A test that starts a build, needs
@@ -81,7 +82,7 @@ PRELAND_TESTS = (
     "python3 -B harness/tests/test_api_docs_check.py",  # 2.9 s
     "python3 harness/tests/test_lines_merge.py",  # 2.9 s
     "python3 harness/tests/test_dispatch.py ConsoleNameTests",  # 2.5 s
-    "python3 -B harness/tests/test_in_parts.py",  # 1.9 s
+    IN_PARTS_TEST,  # 1.9 s
     "python3 harness/tests/test_role_handoffs.py",  # 1.6 s
     "python3 harness/tests/test_adr_purpose.py",  # 1.1 s
     "python3 harness/tests/test_quarantined_probe_repair.py",  # 0.6 s
@@ -123,7 +124,7 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_build_units.py", "python3 -B harness/tests/test_build_kinds.py", FIRST_BUILD_TEST, "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
-              BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py", ONE_TEST_TEST,
+              BUILD_TOOLS_SILENT_TEST, IN_PARTS_TEST, ONE_TEST_TEST,
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 # The self-tests that read a record file of the repository (harness/record_files.py).
 RECORD_TESTS = ["python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_quarantined_probe_repair.py",
