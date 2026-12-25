@@ -310,6 +310,10 @@ private enum BuiltinButtonLook {
         (self == .plain && !isEnabled ? 0.5 : 1) * (isPressed ? pressedOpacity : 1)
     }
 
+    /// A disabled bordered button fades its label alone, a foreground style of its own too, over a
+    /// platter it leaves as it is (`disabled_under_foreground_style`, `*_content_disabled`).
+    func labelOpacity(isEnabled: Bool) -> Double { hasPlatter && !isEnabled ? 0.75 : 1 }
+
     /// The colors of SwiftUI/Buttons `title_colors_*`, `builtin_plain_*`, `*_content_*` and
     /// `list_row_title_colors`; under a tint a destructive role keeps the tint in a bordered style
     /// (`bordered_tinted`). In a navigation bar an untinted borderless button's shapes are a light
@@ -321,7 +325,7 @@ private enum BuiltinButtonLook {
             switch self {
             case .borderless: return inList ? label.withAlphaComponent(0.25) : environment.resolved(.tertiaryLabel)
             case .plain: return label
-            case .bordered, .prominent: return environment.resolved(.tertiaryLabel).withAlphaComponent(57.0 / 255)
+            case .bordered, .prominent: return environment.resolved(.tertiaryLabel)
             }
         }
         switch self {
@@ -450,7 +454,9 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
                 if let platter, !rect.isEmpty, !HiddenLayout.active {
                     engine.drawShape(path, paint: ShapePaint(operation: .fill(FillStyle()), color: platter), at: rect.origin)
                 }
-                return label.render(in: inset(rect), proposal: offered(proposal))
+                return engine.withOpacity(look.labelOpacity(isEnabled: environment.isEnabled)) {
+                    label.render(in: inset(rect), proposal: offered(proposal))
+                }
             }
         }).withBaselines(of: label) { inset(CGRect(origin: .zero, size: $0)) }
     }

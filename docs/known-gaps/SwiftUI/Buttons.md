@@ -51,10 +51,15 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
   0.020. `shape_rounded_default` records edge offsets up to 1.2 pixels (at three per point) beyond the target's on the row nearest the corner,
   and samples of the large platter's corner that differ by up to 0.45. `image_shape_regular` differs by up to 0.15 at the two samples on the
   rim of its circle.
+- Single pixels on the antialiased left edge of a `■` glyph, 4 points inside the button (the same section), the middles matching; largest
+  difference of a sample: `builtin_inside_builtin` 0.173, `dark_scheme_role_colors` 0.173, `disabled_under_foreground_style` 0.161,
+  `disabled_under_tint` 0.086, `disabled_rebuilt_and_reenabled` 0.086.
+- Single pixels beside an edge of a fill (the same section): `custom_style_size_shape` 0.035 (1.5 points inside the corner of a plain color),
+  `bordered_shape_text_and_color` 0.024 (inside the corner of a platter of radius 15), `shape_at_control_sizes` 0.024.
 
 ## Behavior not recorded
 
-The choices listed under "Not probed" in the memo: corner curves, a negative or NaN radius, and the label color of a template image (and of
+The choices listed under "Not probed" in the memo: a fixed color or original image in a disabled bordered button, corner curves, a negative or NaN radius, and the label color of a template image (and of
 a destructive symbol) in an untinted borderless navigation bar button.
 
 ## Not verified against the oracle

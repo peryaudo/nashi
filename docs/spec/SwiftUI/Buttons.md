@@ -170,7 +170,7 @@ Bordered styles
   prominent fill, are the tint's; without a border, automatic and borderless, a destructive title and shape stay the
   system red under a tint (`bordered_tinted`). Disabled, both fill with the secondary system fill and draw content (194, 194, 197),
   dark (82, 82, 87), over it (`bordered_platter_disabled`, `prominent_platter_disabled`, `bordered_content_disabled`,
-  `bordered_dark_scheme`).
+  `bordered_dark_scheme`): the label is at three quarters opacity, the platter is not (U-D2).
 - A template image takes the content color, an original or automatic one its own (`image_label_by_style`).
 - Between bordered buttons and views the default stack spacing is 8; a text's spacing to a neighbor is the text's own
   (`bordered_row_spacing`, `bordered_column_spacing`).
@@ -236,38 +236,32 @@ set should ask for them; the target takes what such probes show as general rules
 | State and look | enabled, disabled, `disabled(false)` inside `disabled(true)`; light, dark; no tint, a tint; a `foregroundStyle` |
 | Place | stack, `List` row, navigation bar |
 
-### Combinations the public set does not ask for
+### Combinations asked under ADR-0355
 
-Held against the public probes on 2026-12-24; the probes named here were then added for what was not asked, and wait for their goldens. The
-first group has a rule above that only other inputs were recorded for:
+Held against the public probes on 2026-12-24, these were not asked and then were: a role's color against a `foregroundStyle`; the dark scheme
+for `plain`, `cancel`, a destructive role in a bordered style, a disabled `plain` and a list row (`dark_scheme_role_colors`); disabled image
+labels and system image forms under each style, `Button(configuration)` and an inner `disabled(false)`
+(`image_label_unbordered_states`, `image_forms_disabled_colors`, `disabled_rebuilt_and_reenabled`); border shapes on `bordered` with text and
+color labels, with a role or `disabled` (`bordered_shape_text_and_color`); title forms under `circle` (`title_forms_in_circle`); shapes at
+other control sizes (`shape_at_control_sizes`); a built-in style inside another (`builtin_inside_builtin`). All follow the rules above.
 
-- A role's color against a `foregroundStyle` (recorded without a border only; see U-D1 for the bordered styles).
-- The dark scheme: `plain`, `cancel` under any style, a destructive role under `bordered` and `borderedProminent`, a disabled `plain`, a list row
-  (`dark_scheme_role_colors`).
-- Disabled: an image label and a system image form under each style; `Button(configuration)`; an inner `disabled(false)` under a built-in style
-  (`image_label_unbordered_states`, `image_forms_disabled_colors`, `disabled_rebuilt_and_reenabled`).
-- An image as the label: `borderless`, `plain`, disabled, destructive (`image_label_unbordered_states`).
-- Border shapes on `bordered` with a text or color label (the shape samples are of `borderedProminent`, the `bordered` ones of system image
-  forms); a shape together with a role or `disabled` (`bordered_shape_text_and_color`); a title form under `circle`, one line and wrapped
-  (`title_forms_in_circle`); `circle` at `mini`, `small` and `extraLarge`; a given radius at a size other than `regular`
-  (`shape_at_control_sizes`).
-- A built-in style inside another built-in style (`plain` inside `bordered` and the reverse) (`builtin_inside_builtin`).
+The open points, U-D1 to U-D7, are answered:
 
-The second group has no rule; each is Unspecified: confirm with a probe. In order they are asked by `bordered_foreground_style`,
-`disabled_under_foreground_style`, `plain_under_tint`, `disabled_under_tint`, `prominent_tinted_dark_scheme`, `custom_style_size_shape` and
-`configuration_button_size_shape`.
+- U-D1. Under `bordered` and `borderedProminent` a `foregroundStyle` around the button or on its label colors the content, under a role too;
+  the fill stays the button's (`bordered_foreground_style`).
+- U-D2. A disabled button keeps a `foregroundStyle`: unchanged without a border (automatic, borderless), at half opacity under `plain`, at
+  three quarters over the untouched platter under `bordered` and `borderedProminent` (`disabled_under_foreground_style`). The untinted
+  disabled bordered content (194, 194, 197) is the tertiary label at the same three quarters.
+- U-D3. A tint leaves a `plain` button's title and shape primary, destructive too (`plain_under_tint`).
+- U-D4. A disabled button under a tint has the untinted disabled colors (`disabled_under_tint`).
+- U-D5. A tinted `borderedProminent` in the dark scheme fills with the tint as given, content white, destructive too
+  (`prominent_tinted_dark_scheme`).
+- U-D6. A custom style gets no platter, clip or padding under `buttonBorderShape` and `controlSize` (`custom_style_size_shape`).
+- U-D7. `Button(configuration)` takes the control size and shape around the styled button where its style's body sets none, and the body's
+  own otherwise (`configuration_button_size_shape`).
 
-- U-D1. `bordered` and `borderedProminent` under a `foregroundStyle` around the button, and on the label: the content takes that style, or keeps
-  the style's own color (accent, red, white); and the fill follows it, or stays. Samples of content and fill tell these apart.
-- U-D2. `foregroundStyle` on a disabled button, `plain`, `borderless` and `bordered`: the content takes the style, a dimmed form of it, or the
-  disabled color.
-- U-D3. A tint on a `plain` button's title and shape: unchanged primary, or the tint; with a destructive role, primary, tint or red.
-- U-D4. A tint on a disabled button, `borderless` and `borderedProminent`: the disabled colors of the untinted button, or colors from the tint.
-- U-D5. A tinted `borderedProminent` in the dark scheme: fill the tint as given or another shade; content white or not.
-- U-D6. A custom style under `buttonBorderShape` and `controlSize`: the body's frame and pixels are unchanged, or the button adds a platter,
-  clip or padding.
-- U-D7. `Button(configuration)` under `controlSize` and `buttonBorderShape` set inside the style's body, or outside the button: which value the
-  rebuilt button takes, read from its frame and corners.
+Not probed: a fixed color fill or an original image in a disabled bordered button. The target fades them at three quarters as it does a
+`foregroundStyle`.
 
 ## Declarations
 

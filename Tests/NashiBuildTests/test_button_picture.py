@@ -56,12 +56,12 @@ class ButtonPictureTests(unittest.TestCase):
 
             deadline = time.monotonic() + HANG_LIMIT
             while len(lines := [line.split() for line in (session / "output.log").read_text().splitlines()
-                                if line.startswith("frame ")]) < len(TITLES) + 12:
+                                if line.startswith("frame ")]) < len(TITLES) + 13:
                 self.assertLess(time.monotonic(), deadline, lines)
                 time.sleep(0.05)
             frames = {line[1]: [float(value) for value in line[2:]] for line in lines}
             self.assertEqual(sorted(frames), sorted(TITLES + ["Picture", "Reading", "Off", "Bar", "BarTinted", "Symbol",
-                                                     "SymbolOff", "Round",
+                                                     "SymbolOff", "Round", "Faded",
                                                      "BarSymbol", "BarSymbolTinted", "BarSymbolDrop", "BarTemplate"]))
             client = Client(session)
             self.addCleanup(client.close)
@@ -133,6 +133,9 @@ class ButtonPictureTests(unittest.TestCase):
             self.assertEqual((width, height), (64, 34))
             self.assertTrue(all(close(color, WHITE) for color in colors(x + 13, y + 8, 38, 18)))
             self.assertTrue(close(platter("Picture"), ACCENT), platter("Picture"))
+            # A disabled bordered button draws a color of its own at three quarters over its platter.
+            self.assertTrue(close(middle_color("Faded"), (58, 58, 59)), middle_color("Faded"))
+            self.assertTrue(close(platter("Faded"), GRAY_PLATE), platter("Faded"))
 
             def custom():
                 x, y, _, height = frames["Custom"]

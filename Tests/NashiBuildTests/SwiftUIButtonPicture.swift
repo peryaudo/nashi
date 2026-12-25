@@ -85,6 +85,8 @@ private struct Root: View {
             Button("Remove", systemImage: "trash") { log("remove") }.buttonStyle(.borderedProminent).placed("Symbol")
             Button("Keep", systemImage: "folder", role: .destructive) { log("keep") }.buttonStyle(.bordered).disabled(true).placed("SymbolOff")
             Button(LocalizedStringResource("Round"), systemImage: "trash") {}.buttonStyle(.borderedProminent).buttonBorderShape(.circle).placed("Round")
+            Button(action: {}) { Rectangle().frame(width: 40, height: 20) }.buttonStyle(.bordered).disabled(true)
+                .foregroundStyle(Color(red: 0, green: 0, blue: 0)).placed("Faded")
         }
     }
 }
