@@ -9,15 +9,19 @@ def below(path, top):
 
 
 def relocatable(command, output, top):
-    """`command`, a swiftc that links `output`, with every runtime search path below `top` written
-    from the place of `output`, the one the compiler adds for a resource directory there included."""
+    """`command`, a swiftc run in `top` that links `output`, with every runtime search path below
+    `top` written from the place of `output`, the one the compiler adds for a resource directory
+    there included, and every Swift source below `top` named from `top`: the compiler puts the
+    length of a source's name into the code."""
     def from_output(path):
-        if not below(path, top):
+        # A search path that is written from the binary already is no path of the file system.
+        if not os.path.isabs(path) or not below(path, top):
             return path
         relative = os.path.relpath(path, os.path.dirname(output))
         return "$ORIGIN" if relative == "." else os.path.join("$ORIGIN", relative)
 
-    made = list(command)
+    made = [os.path.relpath(word, top) if word.endswith(".swift") and os.path.isabs(word) and below(word, top) else word
+            for word in command]
     for index in range(3, len(made)):
         if made[index - 3:index] == ["-Xlinker", "-rpath", "-Xlinker"]:
             made[index] = from_output(made[index])

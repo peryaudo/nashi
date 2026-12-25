@@ -607,8 +607,7 @@ def main():
         The merge is final."""
         if build_reads(built_tip, merged):
             return
-        if os.path.isfile(os.path.join(wt, "harness", "first_build.py")):
-            keep_build()
+        keep_build()
         try:
             problem = built_main.add(root, merged)
         except (OSError, ValueError) as error:

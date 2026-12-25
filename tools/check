@@ -72,7 +72,7 @@ TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|dev\Z|conformance/
 # What the unit tests of the package (Package.swift) build or read: its targets, the sources the
 # Nashi target is built from, the command nashi and the tools that build it.
 UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
-                        r"|harness/build_units\.py$|tools/swift-decls/|tools/build$|tools/app-scenario$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
+                        r"|harness/build_units\.py$|harness/relocation\.py$|harness/first_build\.py$|tools/swift-decls/|tools/build$|tools/app-scenario$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
 API_DOCS_MERGE_TEST = "python3 harness/tests/test_api_docs_merge.py"
 BUILD_TOOLS_SILENT_TEST = "python3 harness/tests/test_build_tools_silent.py"
@@ -93,7 +93,7 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
               API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 -B harness/tests/test_landing_clashes.py", "python3 harness/tests/test_land_records.py", "python3 harness/tests/test_land_trial.py", "python3 harness/tests/test_record_files.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
-              "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_build_units.py", "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
+              "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_build_units.py", "python3 -B harness/tests/test_first_build.py", "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
               BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py", ONE_TEST_TEST,
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
@@ -106,7 +106,7 @@ FUZZ_TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
 # `tools/conform --selftest` takes the worktree's locks itself and marks the tests it starts.
 SELF_TESTS = frozenset([*TOOL_TESTS, *RECORD_TESTS, *TOOLCHAIN_TESTS, FUZZ_TESTS, "tools/hook-test"]) - {"tools/conform --selftest"}
 # A change below these runs the smoke list: probes sampled across all modules.
-FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$|harness/build_units\.py$)")
+FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$|harness/build_units\.py$|harness/relocation\.py$)")
 MODULE = re.compile(r"(?:Sources|conformance/probes|conformance/holdout|conformance/goldens(?:/_holdout)?|conformance/regressions)/([A-Za-z][A-Za-z0-9_]*)/")
 
 

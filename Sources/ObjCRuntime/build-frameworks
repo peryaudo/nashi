@@ -371,7 +371,7 @@ def run(command, timeout, *, progress=False, cache=True):
     # A C compiler that compiles one file goes through ccache, the one cache of all worktrees.
     cached = cache and CCACHE is not None and os.path.basename(command[0]) == "clang" and "-c" in command
     try:
-        done = subprocess.run([CCACHE] + command if cached else command, stdin=subprocess.DEVNULL,
+        done = subprocess.run([CCACHE] + command if cached else command, cwd=ROOT, stdin=subprocess.DEVNULL,
                               stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE if progress else subprocess.STDOUT,
                               timeout=timeout, env=CCACHE_ENV if cached else None)
@@ -1309,7 +1309,11 @@ def main():
                     request = json.load(f)
             except (OSError, ValueError) as error:
                 raise Failed("%s cannot be read: %s" % (args.reuse, error))
-        build(os.path.abspath(args.out), swiftc, args.timeout, os.path.join(PINNED, "ThirdParty") if args.third_party is None else args.third_party, args.official_swiftc, args.foundation, args.value_types, args.modules, request)
+        # The commands run in ROOT.
+        third_party, official, foundation, value_types = (path and os.path.abspath(path) for path in
+                                                          (args.third_party, args.official_swiftc, args.foundation, args.value_types))
+        build(os.path.abspath(args.out), swiftc, args.timeout, os.path.join(PINNED, "ThirdParty") if third_party is None else third_party,
+              official, foundation, value_types, os.path.abspath(args.modules), request)
     except NoToolchain as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return NO_TOOLCHAIN

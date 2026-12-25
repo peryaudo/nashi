@@ -84,7 +84,8 @@ def main():
                 extra = [*extra, *f.read().split()]
         command = [kept_swiftc(), "-target", triple, "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", "-O", "-wmo",
                    "-enable-library-evolution", "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
-                   "-emit-library", "-module-link-name", module, "-module-cache-path", os.path.join(out, "module-cache"),
+                   "-emit-library", "-module-link-name", module, "-Xlinker", "-soname", "-Xlinker", "lib%%s.so" %% module,
+                   "-module-cache-path", os.path.join(out, "module-cache"),
                    "-I", include, "-L", lib, "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", *extra, *sources,
                    *(word for path in linked_files for word in ("-Xlinker", path)),
                    "-o", os.path.join(lib, "lib%%s.so" %% module)]

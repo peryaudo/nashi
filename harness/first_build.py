@@ -22,6 +22,8 @@ FILES = "files"
 # A compiler's record of where each declaration is written, which holds the worktree's path in a
 # form that cannot be rewritten. No compile reads it for what it makes (harness/target-reuse.md).
 LEFT_OUT = ".swiftsourceinfo"
+# The file by which a build script knows a directory it may empty and make again.
+MARKER = ".nashi-"
 # What a probe run makes below the target's directory, none of which is a unit's output.
 PROBE_RUN = ("stage", "probes", "ProbeKit")
 
@@ -76,6 +78,9 @@ def gather(top, names):
             if not path.startswith(OUT + "/"):
                 raise Unusable("the unit %s has an output outside the target: %s" % (name, path))
             pending.append(path[len(OUT) + 1:])
+    for directory in {path.split("/")[0] for path in pending}:
+        if os.path.isdir(os.path.join(out, directory)):
+            pending += [directory + "/" + name for name in os.listdir(os.path.join(out, directory)) if name.startswith(MARKER)]
     linked = set()
     while pending:
         path = checked(pending.pop())

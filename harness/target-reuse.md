@@ -53,11 +53,12 @@ take. The C compilers of one unit still run at once.
 {"version": 1, "failed": true}
 ```
 
-`inputs` covers:
+`inputs` covers, with the worktree's path written the same for every worktree:
 
 - the content of the unit's sources;
 - the command and flags, without the number of compiler threads;
-- the tools: `tools/build`, `harness/build_units.py`, `harness/target_modules.py`; the names, sizes
+- the tools: `tools/build`, `harness/build_units.py`, `harness/target_modules.py`,
+  `harness/relocation.py`; the names, sizes
   and times of the files of Nashi's and the official toolchain; `/var/lib/dpkg/status` (system
   headers, libraries and tools); the include and pkg-config variables of the environment;
 - the sources of the macro plugins, every header and module map in the `-I` directories inside the
@@ -78,7 +79,28 @@ stopped in it (`records/building.json` is left), or when a file of `Sources/`, `
 made again and the later ones are judged by their digests. While `flags.json` is newer than every
 source and every record's outputs are whole, nothing is made and nothing is hashed but outputs.
 
-Nothing is shared between worktrees: records name what lies in their own.
+Records name what lies in their own worktree. A fresh worktree may start from the
+one build a landing kept ([first-build.md](first-build.md)).
+
+## At another path
+
+What a unit links holds no path of its worktree (`harness/relocation.py`):
+
+- every runtime search path below the worktree is written from the binary
+  (`$ORIGIN/...`), the compiler's own one for the resource directory included;
+- each library has its file name as soname;
+- C, C++ and Objective-C sources are compiled with `-ffile-prefix-map`, so that
+  `__FILE__` and debug information are relative;
+- links within the output directory are relative.
+
+Two kinds of file keep the path. `flags.json` and the symbol graphs are text, which
+a copy to another worktree writes anew. A `.swiftsourceinfo` records the absolute
+path of each source in a binary form that no option of the compiler changes
+(`-file-prefix-map` does not); it is left out of a kept build. A compile against
+such a module makes the same and only lacks the notes that point at declarations.
+
+A linked library differs between two compiles even at one path, in the names of the
+compiler's temporary objects in its symbol table and in `.swift_modhash`.
 
 ## The checks and the nightly
 

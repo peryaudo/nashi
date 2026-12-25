@@ -55,9 +55,9 @@ class Failed(Exception):
     pass
 
 
-def run(command, timeout):
+def run(command, timeout, cwd=None):
     try:
-        done = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+        done = subprocess.run(command, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
     except subprocess.TimeoutExpired:
         raise Failed("%s\ndid not end within %d seconds" % (" ".join(command), timeout))
     except OSError as error:
@@ -203,7 +203,7 @@ def build(frameworks, out, sources_directory, timeout, module, trace=None):
          *(["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] if trace else []),
          "-emit-library", "-module-link-name", module, *flags["swiftc_flags"], *flags["link_flags"],
          "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
-         *sources, "-o", library], library, top), timeout)
+         *sources, "-o", library], library, top), timeout, top)
     for made in (os.path.join(include, module + ".swiftmodule"), library, os.path.join(symbols, module + ".symbols.json")):
         if not os.path.isfile(made):
             raise Failed("the compiler ended with status 0 and did not write %s" % made)

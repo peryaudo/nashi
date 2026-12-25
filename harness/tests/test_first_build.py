@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""A fresh worktree takes the build of main that a landing kept, and nothing else of it than a full
+build would make (harness/first-build.md).
+
+The cases of harness/first_build.py use made-up targets. Those of tools/build use the scratch tree
+of test_build_units.py, committed, with a second worktree of it at another path.
+"""
+import concurrent.futures
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "harness"))
+sys.path.append(str(ROOT / "harness" / "tests"))
+sys.dont_write_bytecode = True
+
+import build_units
+import first_build
+import relocation
+import target_modules
+from hang_limit import HANG_LIMIT
+import test_build_units
+
+NAMES = ("frameworks", "Unit")
+OUT = ".build/nashi-target"
+
+
+class Kept(unittest.TestCase):
+    """A made-up target with a record for each of its two units, and a store."""
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-first-build-")
+        self.addCleanup(scratch.cleanup)
+        self.scratch = Path(scratch.name).resolve()
+        self.top, self.other = self.scratch / "landing", self.scratch / "item"
+        self.store = str(self.scratch / "state" / "first-build")
+        self.other.mkdir()
+        self.target(self.top)
+
+    def put(self, top, path, text):
+        path = top / OUT / path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+    def record(self, top, name, outputs):
+        out = top / OUT
+        found = {}
+        for output in outputs:
+            found.update(build_units.listing(str(out / output), str(top)))
+        self.put(top, "records/%s.json" % name,
+                 json.dumps({"version": 1, "inputs": "i", "read": {}, "outputs": found, "interface": "f"}))
+
+    def target(self, top, word="one"):
+        out = top / OUT
+        self.put(top, "frameworks/lib/libBase.so", word)
+        self.put(top, "frameworks/.nashi-frameworks", "made by build-frameworks")
+        self.put(top, "frameworks/obj/port/libobjc.so.A", "port " + word)
+        (out / "frameworks/lib/libobjc.so").symlink_to("../obj/port/libobjc.so.A")
+        (out / "frameworks/lib/outside").symlink_to("/usr/lib")
+        self.put(top, "frameworks/obj/other/unused.o", "unused")
+        self.put(top, "frameworks/flags.json", json.dumps({"link_flags": ["-L", str(out / "frameworks/lib")]}))
+        self.put(top, "Unit/include/Unit.swiftmodule", word)
+        self.put(top, "Unit/include/Unit.swiftsourceinfo", str(top) + "/Sources/a.swift")
+        self.put(top, "Unit/symbols/Unit.symbols.json", json.dumps({"uri": "file://%s/Sources/a.swift" % top}))
+        self.record(top, "frameworks", ["frameworks/lib", "frameworks/flags.json"])
+        self.record(top, "Unit", ["Unit/include", "Unit/symbols"])
+        self.put(top, "records/unclaimed", "digest")
+        self.put(top, "all-made", "")
+
+    def keep(self, top=None, since=0, toolchain="tools"):
+        first_build.keep(str(top or self.top), self.store, NAMES, toolchain, "c" * 40, since)
+
+    def restore(self, top=None, toolchain="tools"):
+        return first_build.restore(str(top or self.other), self.store, toolchain)
+
+    def files(self, top):
+        out = top / OUT
+        return sorted(os.path.relpath(os.path.join(directory, name), out)
+                      for directory, _, names in os.walk(out) for name in names)
+
+    def assert_full_build(self, said, why, top=None):
+        self.assertIn("a full build", said)
+        self.assertIn(why, said)
+        top = top or self.other
+        self.assertFalse(os.path.lexists(top / OUT))
+        self.assertFalse(os.path.lexists(str(top / OUT) + ".first"))
+
+    def test_the_copy_is_whole_at_the_other_path_and_no_link_to_the_kept_build(self):
+        self.keep()
+        self.assertIn("copied the kept build of cccccccccc", self.restore())
+        out = self.other / OUT
+        self.assertEqual(json.loads((out / "frameworks/flags.json").read_text()), {"link_flags": ["-L", str(out / "frameworks/lib")]})
+        self.assertIn(str(self.other), (out / "Unit/symbols/Unit.symbols.json").read_text())
+        self.assertEqual(os.readlink(out / "frameworks/lib/libobjc.so"), "../obj/port/libobjc.so.A")
+        self.assertEqual((out / "frameworks/lib/libobjc.so").read_text(), "port one")
+        self.assertEqual(os.readlink(out / "frameworks/lib/outside"), "/usr/lib")
+        # What no output names or links to stays behind, and so does the source information.
+        self.assertFalse((out / "frameworks/obj/other").exists())
+        self.assertFalse((out / "Unit/include/Unit.swiftsourceinfo").exists())
+        self.assertFalse((out / "all-made").exists())
+        # Without its marker a build script would refuse to make the directory again.
+        self.assertTrue((out / "frameworks/.nashi-frameworks").is_file())
+        kept = os.stat(Path(self.store) / "files/frameworks/lib/libBase.so")
+        copied = os.stat(out / "frameworks/lib/libBase.so")
+        self.assertNotEqual(kept.st_ino, copied.st_ino)
+        self.assertEqual((kept.st_nlink, copied.st_nlink), (1, 1))
+        for name in NAMES:
+            record = build_units.read_record(str(out / "records"), name)
+            self.assertTrue(build_units.whole(str(self.other), record), name)
+
+    def test_nothing_of_a_probe_run_is_kept(self):
+        for path in ("stage/conformance/probes/a.swift", "probes/lib/libProbeStage.so", "ProbeKit/bin/ProbeHost",
+                     "frameworks/obj/module-cache/x.pcm"):
+            self.put(self.top, path, "probe")
+        self.keep()
+        manifest = json.loads((Path(self.store) / "manifest.json").read_text())
+        held = sorted(os.path.relpath(os.path.join(directory, name), self.store)
+                      for directory, _, names in os.walk(self.store) for name in names)
+        for name in list(manifest["files"]) + held:
+            self.assertNotRegex(name, r"(^|/)(stage|probes|ProbeKit|conformance|module-cache)(/|$)")
+
+    def test_a_record_that_names_an_output_of_a_probe_run_keeps_nothing(self):
+        self.put(self.top, "probes/lib/libProbeStage.so", "probe")
+        self.record(self.top, "Unit", ["Unit/include", "probes/lib"])
+        with self.assertRaisesRegex(first_build.Unusable, "is no file of a unit"):
+            self.keep()
+        self.assertFalse(os.path.lexists(self.store))
+
+    def test_a_target_the_landing_did_not_make_is_not_kept(self):
+        (self.top / OUT / "all-made").unlink()
+        with self.assertRaisesRegex(first_build.Unusable, "not a whole build of everything"):
+            self.keep()
+        self.put(self.top, "all-made", "")
+        with self.assertRaisesRegex(first_build.Unusable, "made before this landing"):
+            self.keep(since=time.time() + 60)
+        (self.top / OUT / "Unit/include/Unit.swiftmodule").write_text("cut")
+        with self.assertRaisesRegex(first_build.Unusable, "not a whole build"):
+            self.keep()
+        self.assertFalse(os.path.lexists(self.store))
+
+    def test_an_output_that_holds_the_path_keeps_nothing_and_leaves_the_earlier_build(self):
+        self.keep()
+        self.put(self.top, "frameworks/lib/libBase.so", "rpath " + str(self.top))
+        self.record(self.top, "frameworks", ["frameworks/lib", "frameworks/flags.json"])
+        with self.assertRaisesRegex(first_build.Unusable, "holds the worktree's path"):
+            self.keep()
+        self.assertEqual((Path(self.store) / "files/frameworks/lib/libBase.so").read_text(), "one")
+        self.assertEqual(sorted(os.listdir(Path(self.store).parent)), ["first-build", "first-build.lock"])
+
+    def test_an_absolute_link_into_the_worktree_keeps_nothing(self):
+        link = self.top / OUT / "frameworks/lib/libobjc.so"
+        link.unlink()
+        link.symlink_to(self.top / OUT / "frameworks/obj/port/libobjc.so.A")
+        self.record(self.top, "frameworks", ["frameworks/lib", "frameworks/flags.json"])
+        with self.assertRaisesRegex(first_build.Unusable, "only holds there"):
+            self.keep()
+
+    def test_the_next_build_replaces_the_kept_one_and_clears_what_a_stopped_run_left(self):
+        self.keep()
+        leftover = Path(self.store + ".new")
+        leftover.mkdir()
+        self.target(self.scratch / "second", "two")
+        self.keep(self.scratch / "second")
+        self.assertFalse(leftover.exists())
+        self.restore()
+        self.assertEqual((self.other / OUT / "frameworks/lib/libBase.so").read_text(), "two")
+
+    def test_no_kept_build_is_a_full_build(self):
+        self.assert_full_build(self.restore(), "no build is kept")
+
+    def test_a_kept_build_with_a_missing_file_is_a_full_build(self):
+        self.keep()
+        (Path(self.store) / "files/Unit/include/Unit.swiftmodule").unlink()
+        self.assert_full_build(self.restore(), "Unit.swiftmodule")
+
+    def test_a_kept_file_that_is_not_the_one_named_is_a_full_build(self):
+        self.keep()
+        (Path(self.store) / "files/frameworks/lib/libBase.so").write_text("cut")
+        self.assert_full_build(self.restore(), "not the file the manifest names")
+
+    def test_another_toolchain_is_a_full_build(self):
+        self.keep()
+        self.assert_full_build(self.restore(toolchain="newer"), "another toolchain")
+
+    def test_a_manifest_that_is_missing_or_malformed_or_names_a_path_outside_is_a_full_build(self):
+        self.keep()
+        manifest = Path(self.store) / "manifest.json"
+        saved = json.loads(manifest.read_text())
+        manifest.unlink()
+        self.assert_full_build(self.restore(), "manifest.json")
+        manifest.write_text("{")
+        self.assert_full_build(self.restore(), "cannot be read")
+        for path in ("../escaped", "/escaped", "stage/a.swift"):
+            manifest.write_text(json.dumps(dict(saved, files={path: {"dir": True}})))
+            self.assert_full_build(self.restore(), "is no file of a unit")
+        manifest.write_text(json.dumps(dict(saved, version=2)))
+        self.assert_full_build(self.restore(), "version 1")
+
+    def test_nothing_is_written_through_a_link_of_the_kept_build(self):
+        self.keep()
+        manifest = Path(self.store) / "manifest.json"
+        saved = json.loads(manifest.read_text())
+        away = self.scratch / "away"
+        away.mkdir()
+        files = {"a": {"link": str(away)}, "a/b": {"dir": True}}
+        manifest.write_text(json.dumps(dict(saved, files=files)))
+        self.assert_full_build(self.restore(), "through a link")
+        self.assertEqual(os.listdir(away), [])
+
+    def test_a_copy_that_was_stopped_is_started_again(self):
+        self.keep()
+        half = self.other / (OUT + ".first") / "half"
+        half.parent.mkdir(parents=True)
+        half.write_text("half")
+        self.assertIn("copied", self.restore())
+        self.assertFalse((self.other / OUT / "half").exists())
+
+    def test_a_worktree_with_a_target_is_left_alone(self):
+        self.keep()
+        self.put(self.other, "mine", "mine")
+        self.assertIsNone(self.restore())
+        self.assertEqual(self.files(self.other), ["mine"])
+
+    def test_two_items_that_start_at_once_each_get_the_whole_build(self):
+        self.keep()
+        items = [self.scratch / name for name in ("a", "b")]
+        for item in items:
+            item.mkdir()
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            said = list(pool.map(self.restore, items))
+        for item, line in zip(items, said):
+            self.assertIn("copied", line)
+        self.assertEqual(self.files(items[0]), self.files(items[1]))
+        self.assertIn("Unit/include/Unit.swiftmodule", self.files(items[0]))
+
+    def test_a_landing_that_replaces_the_kept_build_during_a_copy_leaves_a_full_build(self):
+        self.keep()
+        self.target(self.scratch / "second", "two")
+        read, replaced = first_build.read_bytes, []
+
+        def read_then_replace(path):
+            data = read(path)
+            if not replaced and path.startswith(self.store) and not path.endswith("manifest.json"):
+                replaced.append(path)
+                self.keep(self.scratch / "second")
+            return data
+
+        with mock.patch.object(first_build, "read_bytes", read_then_replace):
+            said = self.restore()
+        self.assertEqual(len(replaced), 1)
+        self.assert_full_build(said, "the kept build was replaced")
+
+
+class Relocatable(unittest.TestCase):
+    def test_search_paths_below_the_worktree_are_written_from_the_output(self):
+        command = ["swiftc", "-resource-dir", "/w/.build/t/frameworks/lib/swift",
+                   "-Xlinker", "-rpath", "-Xlinker", "/w/.build/t/A/lib", "-Xlinker", "-rpath", "-Xlinker", "/usr/lib/x",
+                   "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN",
+                   "-o", "/w/.build/t/B/lib/libB.so"]
+        # The tool runs in the worktree, so that a relative name would look like one below it.
+        with mock.patch("os.getcwd", return_value="/w"):
+            made = relocation.relocatable(command, command[-1], "/w")
+        self.assertEqual([made[i + 3] for i in range(len(made) - 3) if made[i:i + 3] == ["-Xlinker", "-rpath", "-Xlinker"]],
+                         ["$ORIGIN/../../frameworks/lib/swift/nashi", "$ORIGIN/../../A/lib", "/usr/lib/x", "$ORIGIN"])
+        self.assertIn("-no-toolchain-stdlib-rpath", made)
+
+    def test_a_resource_directory_outside_the_worktree_keeps_the_compilers_own_search_path(self):
+        command = ["swiftc", "-resource-dir", "/toolchain/lib/swift", "-o", "/w/libB.so"]
+        self.assertEqual(relocation.relocatable(command, "/w/libB.so", "/w"), command)
+
+    def test_sources_of_the_worktree_are_named_from_it(self):
+        command = ["swiftc", "/w/Sources/A/a.swift", "/elsewhere/b.swift", "-o", "/w/libB.so"]
+        self.assertEqual(relocation.relocatable(command, "/w/libB.so", "/w")[1:3], ["Sources/A/a.swift", "/elsewhere/b.swift"])
+
+    def test_the_records_digest_does_not_see_where_the_worktree_is(self):
+        inputs = {"command": ["swiftc", "-I/r/.worktrees/a/x", "/r/.worktrees/a_b/y", "/r/.worktrees/a"]}
+        self.assertEqual(build_units.placeless(inputs, "/r/.worktrees/a"),
+                         {"command": ["swiftc", "-I<worktree>/x", "/r/.worktrees/a_b/y", "<worktree>"]})
+
+
+class FirstBuildOfTheTool(unittest.TestCase):
+    """tools/build of the scratch tree: the landing at one path, the items at others."""
+
+    @classmethod
+    def setUpClass(cls):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-first-build-tool-")
+        cls.addClassCleanup(scratch.cleanup)
+        cls.scratch = Path(scratch.name).resolve()
+        cls.landing = cls.scratch / "landing"
+        test_build_units.ReuseTests.make_tree(cls.landing)
+        (cls.landing / ".gitignore").write_text(".build/\nharness/state/\n__pycache__/\n")
+        # The compiler writes the length of a source's name into this check.
+        with open(cls.landing / "Sources/SwiftUI/A.swift", "a") as f:
+            f.write("public func escaping(_ body: () -> Void) { withoutActuallyEscaping(body) { each in each() } }\n")
+        cls.git("config", "user.name", "Test")
+        cls.git("config", "user.email", "test@example.invalid")
+        cls.git("add", ".")
+        cls.git("commit", "-qm", "fixture")
+        began = time.time()
+        cls.built(cls.landing)
+        done = subprocess.run([sys.executable, "-B", "tools/build", "--keep-first-build", str(began - 1)], cwd=cls.landing,
+                              env=dict(os.environ, NASHI_EVERY_UNIT=""), capture_output=True, text=True, timeout=HANG_LIMIT)
+        if done.returncode != 0:
+            raise AssertionError(done.stdout + done.stderr)
+
+    @classmethod
+    def git(cls, *args):
+        subprocess.run(["git", *args], cwd=cls.landing, check=True, capture_output=True, timeout=HANG_LIMIT)
+
+    @classmethod
+    def built(cls, tree, every=""):
+        """(the units made, the lines of the log) of a build."""
+        done = test_build_units.ReuseTests.run_build(tree, every)
+        if done.returncode != 0:
+            raise AssertionError(done.stdout + done.stderr)
+        report = json.loads(done.stdout)
+        if report["interface_differences"]:
+            raise AssertionError(report["interface_differences"])
+        lines = Path(report["log"]).read_text().splitlines()
+        return [line.split()[2].rstrip(":") for line in lines if line.startswith("tools/build: unit ") and " made in " in line], lines
+
+    def item(self, name):
+        tree = self.scratch / name
+        self.git("worktree", "add", "-q", "--detach", str(tree))
+        self.addCleanup(self.git, "worktree", "remove", "--force", str(tree))
+        return tree
+
+    def program(self, tree):
+        return subprocess.run([str(tree / OUT / "bin/nashi")], capture_output=True, text=True, check=True,
+                              timeout=HANG_LIMIT).stdout
+
+    def change(self, tree, path, old, new):
+        text = (tree / path).read_text()
+        self.assertEqual(text.count(old), 1, path)
+        (tree / path).write_text(text.replace(old, new))
+
+    def test_an_unchanged_item_makes_nothing_and_runs_without_the_landing_s_target(self):
+        tree = self.item("unchanged-item-with-a-longer-name")
+        made, lines = self.built(tree)
+        self.assertEqual(made, [])
+        self.assertTrue(any("copied the kept build" in line for line in lines), lines)
+        away = self.scratch / "away"
+        (self.landing / OUT).rename(away)
+        self.addCleanup(away.rename, self.landing / OUT)
+        self.assertEqual(self.program(tree), "1230 5 6\n")
+
+    def test_a_changed_item_behaves_as_after_a_full_build(self):
+        for name, path, old, new, units, output in (
+                ("swiftui", "Sources/SwiftUI/A.swift", '"\\(uiBody())', '"b\\(uiBody())', ["SwiftUI"], "b1230 5 6\n"),
+                ("base", "Sources/ObjCRuntime/Base.swift", "Int { 1 }", "Int { 7 }", ["frameworks"], "7230 5 6\n")):
+            tree = self.item(name)
+            self.change(tree, path, old, new)
+            made, _ = self.built(tree)
+            self.assertEqual([unit for unit in made if unit != "nashi"], units, name)
+            self.assertEqual(self.program(tree), output)
+            self.assertGreater(len(self.built(tree, "force")[0]), 5)
+            self.assertEqual(self.program(tree), output)
+
+    def test_the_checks_and_the_nightly_do_not_read_the_kept_build(self):
+        tree = self.item("check")
+        made, lines = self.built(tree, "1")
+        self.assertIn("frameworks", made)
+        self.assertFalse(any("kept build" in line for line in lines))
+
+    def content(self, path):
+        """The bytes of an output; of a linked image without what two compiles at one path differ in
+        too: the symbol table, which names the compiler's temporary objects, and the module hash."""
+        data = path.read_bytes()
+        if not data.startswith(b"\x7fELF"):
+            return data
+        made = self.scratch / "stripped"
+        subprocess.run(["objcopy", "--strip-all", "--remove-section=.swift_modhash", "--remove-section=.note.gnu.build-id",
+                        str(path), str(made)], check=True, capture_output=True, timeout=HANG_LIMIT)
+        return made.read_bytes()
+
+    def test_two_builds_of_one_tree_at_two_paths_make_the_same_outputs(self):
+        """What a unit's output says of where it was made is only in the text files written anew."""
+        tree = self.item("another-path")
+        self.built(tree, "1")
+        compared = 0
+        for name in target_modules.TARGET_UNITS:
+            record = self.landing / OUT / "records" / (name + ".json")
+            here = json.loads(record.read_text())["outputs"]
+            there = json.loads((tree / OUT / "records" / record.name).read_text())["outputs"]
+            self.assertEqual(sorted(here), sorted(there), record.name)
+            for path in here:
+                first, second = self.landing / path, tree / path
+                if path.endswith(first_build.LEFT_OUT) or first.is_symlink():
+                    continue
+                data, other = self.content(first), self.content(second)
+                if first_build.rewritten(path[len(OUT) + 1:]):
+                    other = other.replace(os.fsencode(tree), os.fsencode(self.landing))
+                else:
+                    self.assertNotIn(os.fsencode(tree), second.read_bytes(), path)
+                self.assertTrue(data == other, path)
+                compared += 1
+        self.assertGreater(compared, 15)
+
+
+if __name__ == "__main__":
+    unittest.main()

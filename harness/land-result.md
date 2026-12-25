@@ -44,6 +44,11 @@ A merged landing records main's new commit among the
 build is the one the landing saw succeed. `built_record` is a diagnostic
 about that record; it does not change the status.
 
+After it records that commit, the landing keeps its build for the first build of
+new worktrees ([first-build.md](first-build.md)). `first_build` is the last line
+of that step: `tools/build: kept`, or why nothing is kept. It does not change the
+status.
+
 Before `make check`, a landing that brings a public declaration which an
 earlier live landing brings waits for that one and rebases again, as
 [landing-clashes.md](landing-clashes.md) states. Its report has

@@ -38,7 +38,9 @@ if [ -f "$hook" ]; then mv "$hook" "$hook.ran" && (cd "$root" && sh "$hook.ran")
 STUBS = {
     "Makefile": "check:\n\t@sh check.sh\n",
     "check.sh": HOOK % "check",
-    "tools/build": '#!/bin/sh\n[ "$*" = --build-tests ] || exit 2\n' + HOOK % "build" + '''echo "$slug" >> "$root/.git/builds"
+    "tools/build": '#!/bin/sh\nif [ "$1" = --keep-first-build ]; then\n'
+    '    root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd); echo "$2 $(git rev-parse HEAD)" >> "$root/.git/kept"; echo kept; exit 0\nfi\n'
+    '[ "$*" = --build-tests ] || exit 2\n' + HOOK % "build" + '''echo "$slug" >> "$root/.git/builds"
 if [ -f "$root/.git/pause-$slug" ]; then
     echo $$ > "$root/.git/paused"
     while [ -f "$root/.git/pause-$slug" ]; do sleep 0.05; done
@@ -199,6 +201,25 @@ class LandBuildsTests(LandBuilds):
         report = self.land("First")
         self.assertEqual(report["status"], "merged", report)
         self.assertEqual(report["interface_differences"], ["frameworks.Foundation", "frameworks.c-interfaces"])
+
+    def test_a_landing_keeps_the_build_of_the_commit_that_became_main(self):
+        self.item("First", "Sources/first.swift", "func first() {}\n")
+        began = time.time()
+        report = self.land("First")
+        self.assertEqual(report["first_build"], "kept", report)
+        since, commit = (self.root / ".git/kept").read_text().split()
+        self.assertEqual(commit, self.head("main"))
+        self.assertGreaterEqual(float(since), began)
+        self.assertLessEqual(float(since), time.time())
+
+    def test_a_landing_whose_build_is_not_of_main_keeps_nothing(self):
+        self.item("First", "harness/notes.txt", "notes\n")
+        # Code comes to main during the check of an item that has none: the landing does not build it.
+        self.during("check", "First", self.writes("Sources/other.swift"))
+        report = self.land("First")
+        self.assertEqual(report["status"], "merged", report)
+        self.assertNotIn("first_build", report)
+        self.assertFalse((self.root / ".git/kept").exists())
 
     def test_record_files_alone_on_main_need_no_build(self):
         self.item("First", "Sources/first.swift", "func first() {}\n")
