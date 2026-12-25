@@ -9,10 +9,10 @@ NASHI_MAX_WORKTREES (default 24) item worktrees exist. An item is not at work wh
 the oracle's answer about an area: there is one simulator, and the wait uses nothing here.
 
   tools/load                              room for one more item
-  tools/load --beside-first-app           the same for an item that is not the first app's while the
+  tools/load --beside-first-app           the same for an item that is not of the first rank while the
                                           first app has lines: FIRST_APP_PLACES of each number of
                                           places stay free
-  tools/load --first-app [<slug>...]      room for an item of the first app; the slugs name the runs of
+  tools/load --first-app [<slug>...]      room for an item of the first rank; the slugs name the runs of
                                           lower priority, and while one of them is at work the CPU
                                           limit does not hold the item back
 

@@ -102,6 +102,46 @@ class NextWorkTest(unittest.TestCase):
                 self.backlog("## M14 First app first", line, "## M6 Harness", "- [ ] fix B/x -- X.")
                 self.assertEqual(self.queue().get("first_app_listed", False), listed)
 
+    def ranked(self):
+        work = self.queue()
+        snapshot = subprocess.run(["tools/next-work", "--stdin"], cwd=self.dir, input=self.read(),
+                                  capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(snapshot.stdout).get("first_rank"), work.get("first_rank"))
+        return work.get("first_rank"), [item["id"] for item in work["runnable"] if item.get("first_rank")]
+
+    def test_the_first_rank_is_the_first_apps_app_line_and_what_it_reaches_by_after(self):
+        # harness/run-priority.md: any number of steps, any heading, stuck lines among them; a done
+        # or missing line is gone; a later or outside app line starts nothing.
+        self.backlog("## M6 Harness", "- [ ] app App/outside after=A/unneeded -- Outside.",
+                     "- [ ] fix A/deep -- Deep.", "- [ ] fix A/unneeded -- Unneeded.",
+                     "- [ ] fix A/behind-done -- Behind a done line.",
+                     "## M14 First app first", "- [x] app App/done after=A/unneeded -- Done.",
+                     "- [ ] fix A/aside -- Aside.",
+                     "- [ ] app App/build after=A/stuck,A/done,A/gone,A/side -- Build.",
+                     "- [!] fix A/stuck after=A/middle -- Stuck. -- stuck: x",
+                     "- [ ] fix A/middle after=A/deep,A/stuck -- Middle, in a cycle.",
+                     "- [x] fix A/done after=A/behind-done -- Done.",
+                     "- [ ] fix A/side -- Side.",
+                     "- [ ] app App/second after=A/unneeded -- Second.")
+        self.assertEqual(self.ranked(), (["A/deep", "A/middle", "A/side", "A/stuck", "App/build"], ["A/deep", "A/side"]))
+
+    def test_an_item_joins_and_leaves_the_first_rank_with_the_backlog(self):
+        for after, rank in (("A/one", ["A/one", "App/build"]), ("A/two", ["A/two", "App/build"])):
+            with self.subTest(after=after):
+                self.backlog("## M14 First app first", "- [ ] app App/build after=%s -- Build." % after,
+                             "- [ ] fix A/one -- One.", "- [ ] fix A/two -- Two.")
+                self.assertEqual(self.ranked(), (rank, [after]))
+
+    def test_there_is_no_first_rank_without_the_apps_line(self):
+        for line in ("- [x] app App/build after=A/one -- Done.", "- [ ] fix App/build after=A/one -- Not an app."):
+            with self.subTest(line=line):
+                self.backlog("## M14 First app first", line, "- [ ] fix A/one -- One.",
+                             "## M20 Apps", "- [ ] app App/other after=A/one -- Outside.")
+                work = self.queue()
+                self.assertNotIn("first_rank", work)
+                self.assertEqual(self.ranked(), (None, []))
+                self.assertIs(work["first_app_listed"], True)
+
     def test_pause_is_reported_and_holds_only_the_default_runnable_list(self):
         line = "- [ ] fix A/one -- First."
         for review in ("1970-01-01T00:16:40Z", "1970-01-01T01:16:40+01:00", "1970-01-01T00:16:40"):

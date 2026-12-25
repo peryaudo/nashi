@@ -14,7 +14,10 @@ with kind one of area, baseline, fix, fuzz, app; a stuck one is
 `- [!] <kind> <id> [after=...] -- <goal> -- stuck: <reason>` (the planner decides what follows).
 An item under a heading `## M<n> First app first` is the first app's and is listed with
 "first_app": true; the object has "first_app_listed": true while any line stands under such a
-heading (harness/run-priority.md). A finished item has no line, so an after= id is satisfied once its line is gone. A `[x]` line
+heading (harness/run-priority.md). The first line of kind app under such a heading and every line it
+reaches by after=, over any number of steps, are of the first rank: each is listed with
+"first_rank": true, and the object's "first_rank" holds their IDs while that app line stands.
+A finished item has no line, so an after= id is satisfied once its line is gone. A `[x]` line
 left by hand counts as gone. A valid planner pause (harness/next-work.md) holds the ordinary queue.
 tools/lint-integrity (check 9) fails for a `[x]` line and for an item line not of this form."""
 from datetime import datetime, timezone
@@ -62,6 +65,21 @@ def milestone(lines):
     """The number of the milestone in progress: one past the last of the heading `## Completed milestones: ...`."""
     done = re.findall(r"M(\d+)", ([line for line in lines if line.startswith("## Completed milestones:")] or [""])[0])
     return max(map(int, done), default=-1) + 1
+
+
+def first_rank(items, first_items):
+    """The IDs of the live lines of the first rank (harness/run-priority.md): the first app line under
+    a first-app heading and what it reaches by after=. Empty without such a line."""
+    live = {m.group(3): m for _, m in items if m.group(1) != "x"}
+    root = next((m.group(3) for index, m in items
+                 if index in first_items and m.group(1) != "x" and m.group(2) == "app"), None)
+    found, waiting = set(), [root]
+    while waiting:
+        item = waiting.pop()
+        if item in live and item not in found:
+            found.add(item)
+            waiting += (live[item].group(4) or "").split(",")
+    return found
 
 
 def commit_backlog(text, message):
@@ -139,14 +157,18 @@ def main():
     worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], check=True, stdout=subprocess.PIPE, text=True).stdout
     running = set(re.findall(r"^branch refs/heads/item/(\S+)$", worktrees, re.M))
     live = {m.group(3) for _, m in items if m.group(1) != "x"}
+    rank = first_rank(items, first_items)
     runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5),
-                 "milestone": item_milestones[index], **({"first_app": True} if index in first_items else {})}
+                 "milestone": item_milestones[index], **({"first_app": True} if index in first_items else {}),
+                 **({"first_rank": True} if m.group(3) in rank else {})}
                 for index, m in items
                 if m.group(1) == " " and m.group(3).replace("/", "_") not in running
                 and not set(filter(None, (m.group(4) or "").split(","))) & live]
     work = {"milestone": current, "runnable": runnable if snapshot else runnable[:limit], "running": sorted(running)}
     if any(index in first_items and m.group(1) != "x" for index, m in items):
         work["first_app_listed"] = True
+    if rank:
+        work["first_rank"] = sorted(rank)
     pause = planner_pause(lines)
     if pause is not None:
         work["planner_pause"] = pause

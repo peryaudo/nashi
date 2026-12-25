@@ -36,8 +36,8 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
  2. Unless paused or short of disk space (less than 10% free): start the first runnable item of
     tools/next-work from main's committed BACKLOG.md that is not held, when tools/load says there
     is room; one item per tick. Kind area or baseline runs the flow `area`, kind fix, fuzz or app
-    the flow `fix`. A run of an item that is not the first app's has a lower CPU priority, and the
-    first app's items have their own room (harness/run-priority.md).
+    the flow `fix`. A run of an item that is not of the first rank has a lower CPU priority, and
+    the items of the first rank have their own room (harness/run-priority.md).
  3. Confirm newly observed varying probe areas on main, one area per tools/nightly --confirm run. This run
     can accompany items, is exclusive with the nightly and other confirmations, and starts at
     most once per area every six hours. Its start and end events name areas and the end event
@@ -106,7 +106,7 @@ USAGE_LIMIT_FRESH_S = 1500  # more than two waits of harness/agent-run
 MAIN_RECHECK = "_main-recheck"
 MAIN_RECHECK_INTERVAL = 300
 PLANNER_UNDERFILLED_S = 30 * 60
-# The nice increment of a run of an item that is not the first app's (harness/run-priority.md).
+# The nice increment of a run of an item that is not of the first rank (harness/run-priority.md).
 LOWER_PRIORITY = 5
 RETRY_HOLD_S = float(os.environ.get("NASHI_DISPATCH_RETRY_HOLD_S", "300"))
 try:
@@ -1237,7 +1237,8 @@ class Loop:
                 slug = item["id"].replace("/", "_")
                 if slug in found or item["id"] in self.memory["hold"]:
                     continue
-                first = bool(item.get("first_app"))
+                # Without a first rank the heading decides.
+                first = bool(item.get("first_rank" if work.get("first_rank") else "first_app"))
                 if first not in loads:
                     if first:
                         options = ["--first-app", *sorted(name for name in live if found[name]["meta"].get("lower_priority"))]
@@ -1787,6 +1788,8 @@ def status(as_json):
                     "ended_unrecorded": not run["alive"]}
         if isinstance(meta.get("start_phase"), str) and isinstance(meta.get("start_reason"), str):
             snapshot.update(start_phase=meta["start_phase"], start_reason=meta["start_reason"])
+        if meta.get("lower_priority"):
+            snapshot["lower_priority"] = True
         if run["alive"]:
             if activity is None:
                 snapshot.update(phase_changes_last_hour=None, patch_changed_at=None, agent_starts=None)
@@ -1870,6 +1873,8 @@ def status(as_json):
     pause = work.get("planner_pause")
     if pause:
         answer["planner_pause"] = pause
+    if rank := work.get("first_rank"):
+        answer["first_rank"] = rank
     if limits := usage_limits():
         answer["usage_limits"] = limits
     if defer := deferral(control, now):
@@ -1894,7 +1899,9 @@ def status(as_json):
     print("load: %s" % json.dumps(answer["load"]))
     print("runs:" + ("" if answer["runs"] else " none"))
     for run in answer["runs"]:
-        print("  %-40s %-8s %4d min  %s%s" % (run["item"], run["flow"], run["minutes"], run["phase"], "" if run["alive"] else "  (ended, not yet recorded)"))
+        print("  %-40s %-8s %4d min  %s%s%s" % (run["item"], run["flow"], run["minutes"], run["phase"],
+                                               "  (lower priority)" if run.get("lower_priority") else "",
+                                               "" if run["alive"] else "  (ended, not yet recorded)"))
         if run.get("start_phase"):
             print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
         if run["alive"] and run["phase_changes_last_hour"] is None:
@@ -1905,6 +1912,8 @@ def status(as_json):
                   f"agent starts: {run['agent_starts']}")
     for row in answer["planner_cancellations"]:
         print('  {item} ended by planner ({commit}) — {reason}'.format(**row))
+    if "first_rank" in answer:
+        print("first rank: %s" % ", ".join(answer["first_rank"]))
     print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))

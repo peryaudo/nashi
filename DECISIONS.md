@@ -2059,3 +2059,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): the request and resource timeouts are Dispatch timers in real time. A server is outside the virtual clock, which does not advance while the app waits for it, so a timeout on that clock would never end a load. No stub run starts a timer, so tests of R17's kind stay repeatable.
 - Decision (3): `NASHI_NETWORK_CA_FILE` names the certificates a live run trusts, which tests of a TLS server of their own need and which stands for a device's installed root. Rejected: a switch that turns the check off.
 - Consequence: the shim names OpenSSL's verification results itself, so that building needs no OpenSSL headers.
+
+## ADR-0352 — The first app's priority goes to what its build waits for
+
+- Purpose: what `HumanApp/Compiles` waits for gets the processors before everything else (item `harness/app-chain-priority`).
+- Situation: by ADR-0279 every item under the first app's heading ran at one priority, repairs of the harness and looks the app's build does not need among them, so they competed with what the build waits for.
+- Decision: the first line of kind `app` under the heading and every line it reaches by `after=` are of the first rank. While that `app` line stands, the priority and the reserved places of ADR-0279 are theirs alone; without it the heading decides as before. The number of items at work stays. A run keeps the priority it was started with (`harness/run-priority.md`).
+- Rationale: `after=` already states what the build waits for, so nothing new has to be kept by hand.
+- Rejected: a second heading or a mark on each line (kept by hand, and it goes stale); starting first-rank items first (the backlog's order stays the planner's); changing the niceness of a live run (no process may raise its priority again).

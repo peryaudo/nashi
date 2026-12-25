@@ -12422,6 +12422,91 @@ while not os.path.exists("release") and time.monotonic() < end:
         self.assertEqual([event["item"] for event in self.events() if event["event"] == "item-started"], ["A/first"])
 
 
+class FirstRankDispatchTest(FirstAppDispatchTest):
+    """The first rank (harness/run-priority.md): what the first app's `app` line waits for."""
+
+    # The inherited tests are of a backlog without an app line, and run in their own class.
+    test_every_other_items_run_has_a_lower_priority_and_is_named_to_load = None
+    test_an_item_without_room_does_not_hold_back_the_first_apps = None
+
+    # Room once the test has written the file `room`.
+    GATED = "import os\nprint(json.dumps({'room': os.path.exists('room')}))\n"
+    LOWER = min(19, os.nice(0) + 5)
+
+    def queue(self, *app_and_first_app, other=("- [ ] fix A/outside -- Outside.",)):
+        write(Path(self.root, "BACKLOG.md"), "\n".join(
+            ["# Backlog", "", "## M6 Harness", "", *other, "", "## M14 First app first", "", *app_and_first_app, ""]))
+        git(self.root, "commit", "-qm", "queue", "--", "BACKLOG.md")
+
+    def started(self, item):
+        self.wait_for(lambda line: line["event"] == "item-started" and line["item"] == item)
+        return self.priority(item.replace("/", "_"))
+
+    def test_a_chain_of_two_steps_is_of_the_first_rank_under_any_heading(self):
+        self.prepare("print(json.dumps({'room': True}))\n")
+        self.queue("- [ ] fix A/aside -- Aside.", "- [ ] app App/build after=A/middle -- Build.",
+                   "- [ ] fix A/middle after=A/deep -- Middle.", other=("- [ ] fix A/deep -- Deep.",))
+        self.start()
+        self.assertEqual(self.started("A/deep"), os.nice(0))
+        self.assertEqual(self.started("A/aside"), self.LOWER)
+        calls = self.calls_of_load()
+        self.assertEqual(calls[0], ["--first-app"])
+        self.assertIn(["--beside-first-app"], calls)
+        answer = json.loads(self.dispatch("status", "--json").stdout)
+        self.assertEqual(answer["first_rank"], ["A/deep", "A/middle", "App/build"])
+        self.assertEqual({run["item"]: run.get("lower_priority", False) for run in answer["runs"]},
+                         {"A/deep": False, "A/aside": True})
+        text = self.dispatch("status").stdout.splitlines()
+        self.assertIn("first rank: A/deep, A/middle, App/build", text)
+        marked = {line.split()[0]: "(lower priority)" in line for line in text if " fix " in line and " min " in line}
+        self.assertEqual(marked, {"A/deep": False, "A/aside": True})
+
+    def test_an_item_joins_or_leaves_the_chain_between_two_ticks(self):
+        self.prepare(self.GATED)
+        lines = ("- [ ] fix A/leaves -- Leaves.", "- [ ] fix A/joins -- Joins.")
+        self.queue("- [ ] app App/build after=A/leaves -- Build.", *lines, other=())
+        self.start()
+        calls = Path(self.root, "load-calls")
+
+        def ticks_asked(count):
+            end = time.monotonic() + HANG_LIMIT
+            while not calls.exists() or len(calls.read_text().splitlines()) < count:
+                self.assertLess(time.monotonic(), end, "the dispatcher did not ask for room")
+                time.sleep(0.05)
+            return len(calls.read_text().splitlines())
+
+        asked = ticks_asked(1)
+        self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["first_rank"], ["A/leaves", "App/build"])
+        self.queue("- [ ] app App/build after=A/joins -- Build.", *lines, other=())
+        # A tick asks twice without room, so the third call from here is of a tick on the new backlog.
+        ticks_asked(max(asked, len(calls.read_text().splitlines())) + 3)
+        Path(self.root, "room").touch()
+        self.assertEqual(self.started("A/joins"), os.nice(0))
+        self.assertEqual(self.started("A/leaves"), self.LOWER)
+
+    def test_without_the_app_line_the_heading_decides(self):
+        self.prepare("print(json.dumps({'room': True}))\n")
+        self.queue("- [ ] fix A/one -- One.", "- [ ] fix A/two after=A/one -- Two.")
+        self.start()
+        self.assertEqual(self.started("A/one"), os.nice(0))
+        self.assertEqual(self.started("A/outside"), self.LOWER)
+        answer = json.loads(self.dispatch("status", "--json").stdout)
+        self.assertNotIn("first_rank", answer)
+        self.assertNotIn("first rank:", self.dispatch("status").stdout)
+
+    def test_a_first_rank_item_starts_while_a_run_of_lower_priority_is_at_work(self):
+        # Busy CPUs: beside the first app there is room once, and for the first rank only beside
+        # a named run of lower priority (LoadTest holds that tools/load decides so).
+        self.prepare("import os\n"
+                     "print(json.dumps({'room': sys.argv[1:] == ['--first-app', 'A_aside'] if os.path.exists("
+                     "'priority-A_aside') else sys.argv[1:] == ['--beside-first-app']}))\n")
+        self.queue("- [ ] fix A/aside -- Aside.", "- [ ] app App/build after=A/needed -- Build.",
+                   "- [ ] fix A/needed -- Needed.", other=())
+        self.start()
+        self.assertEqual(self.started("A/aside"), self.LOWER)
+        self.assertEqual(self.started("A/needed"), os.nice(0))
+
+
 class CodexHookTest(unittest.TestCase):
     """.claude/hooks/codex.py gives a Codex session the rules of pretool.py for its role."""
     HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")

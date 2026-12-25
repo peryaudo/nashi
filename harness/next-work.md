@@ -24,6 +24,12 @@ a diagnostic and a nonzero exit. On success stdout contains one JSON object.
 - `first_app_listed` is `true` when an open or stuck line stands under a
   `## M<n> First app first` heading, and is absent otherwise. What the
   dispatcher does with both fields is in harness/run-priority.md.
+- The first rank starts at the first open or stuck line of kind `app` under a
+  first-app heading and holds every open or stuck line that line reaches by
+  `after=`, over any number of steps, under any heading. `first_rank` is the
+  sorted array of their IDs, blocked, stuck and running ones included, and each
+  object of `runnable` among them has `first_rank: true`. Without such an `app`
+  line both fields are absent.
 
 Item lines start with `- [ ]`, `- [!]` for stuck, or `- [x]` for completed.
 The checkbox is followed by the kind (`area`, `baseline`, `fix`, `fuzz` or `app`),

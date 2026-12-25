@@ -1,9 +1,9 @@
-# Priority of item runs, version 1
+# Priority of item runs, version 2
 
-The first app's items are not to be slowed by the others (ADR-0279). `tools/dispatch`,
-`tools/next-work`, `tools/load` and `harness/oracle-daemon` follow this document;
-`harness/tests/test_run_priority.py`, `test_next_work.py` and `test_dispatch.py`
-(`LoadTest`, `FirstAppDispatchTest`) test it.
+What the first app's build waits for is not to be slowed by the other items (ADR-0279,
+ADR-0352). `tools/dispatch`, `tools/next-work`, `tools/load` and `harness/oracle-daemon`
+follow this document; `harness/tests/test_run_priority.py`, `test_next_work.py` and
+`test_dispatch.py` (`LoadTest`, `FirstAppDispatchTest`, `FirstRankDispatchTest`) test it.
 
 ## Whose item it is
 
@@ -11,10 +11,23 @@ An item is the first app's when its line in `BACKLOG.md` stands under a heading 
 begins `## M<n> First app first`, and by nothing else (harness/next-work.md). The planner
 keeps every such line, and only such lines, under one.
 
+## The first rank
+
+The first open or stuck line of kind `app` under such a heading is of the first rank, and so
+is every open or stuck line it reaches by `after=`, over any number of steps, under any
+heading (harness/next-work.md). While there is such an `app` line, the first rank alone has
+the priority and the places below: a first-app item outside it is treated as every other
+item, a repair of the harness or a look the build does not need among them. Without one, the
+rank is that of the heading: every first-app item has them. `tools/dispatch status` lists the
+first rank and marks the runs of lower priority. `tools/next-work` computes the rank from the
+committed backlog at every tick, so a line can join or leave it between two ticks. A run
+keeps the priority it was started with: none may raise its own again, and none is lowered
+while at work.
+
 ## The lower priority
 
-The dispatcher starts the run of every other item through `nice -n 5`, so the whole
-process tree of the run has it: a process keeps its niceness across `fork`, `setsid` and
+The dispatcher starts the run of every item outside that rank through `nice -n 5`, so the
+whole process tree of the run has it: a process keeps its niceness across `fork`, `setsid` and
 `systemd-run --scope`, and the scopes of `harness/limited` and of `harness/long-run`
 commands lie beside the run's own in `nashi.slice`, which does not enable the cpu
 controller for them, so the kernel weighs their threads against each other. It is a
@@ -36,13 +49,15 @@ made, it says so and runs as started. A new service of this kind does the same.
 
 ## Places
 
-While a line stands under a first-app heading (`first_app_listed` of the queue), an item
-that is not the first app's is started only if two of the items at work
+While a line stands under a first-app heading (`first_app_listed` of the queue), and so
+while a line of the first rank stands in the backlog, an item outside the rank is started
+only if two of the items at work
 (`NASHI_MAX_ITEMS`) and two of the worktrees (`NASHI_MAX_WORKTREES`) stay free
-(`tools/load --beside-first-app`). An item of the first app is started however busy the
-CPUs are while a run of lower priority is at work (`tools/load --first-app <slug>...`).
-The memory limit holds for every item. An item without room does not hold back a later
-one that has it.
+(`tools/load --beside-first-app`). An item of the first rank is started however busy the
+CPUs are while a run of lower priority is at work (`tools/load --first-app <slug>...`;
+the options of `tools/load` keep the names they had when the rank was the heading).
+The number of items at work is the same as before. The memory limit holds for every item. An
+item without room does not hold back a later one that has it.
 
 ## Time limits measured by the clock
 
@@ -52,6 +67,10 @@ as the same work did before this rule. A limit holds if three times its usual du
 a full machine stays within it. Where that was not clear and passing the limit fails a
 test, the limit is raised. The verdicts rest on that bound and on the figures below; the
 limits' own durations were not measured one by one.
+
+The lower priority is that of every run outside the first rank, so the verdicts below, and
+what "Waits inside probes" leaves open, now hold for first-app items outside the rank too.
+The bound and the figures for nice 5 do not depend on which item a run is for.
 
 A short wait is not covered by the bound: it is lost when the thread is not scheduled in
 time. Measured on 2026-12-21 at a load of 60 on 32 CPUs, on one CPU shared with three busy
