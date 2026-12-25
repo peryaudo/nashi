@@ -31,11 +31,20 @@ in `api-docs/SwiftData.json` gives the declaration's page.
 - `Schema(versionedSchema:)` is the schema of the schema's `models` with its `versionIdentifier`.
 - An `animation` or a `transaction` changes nothing: the target draws no animation (`withAnimation` only runs its body).
 
-## Observed on the target, to be compared
+## App observations
 
-`Tests/SwiftDataContainersApp` is recorded on the oracle by `Tests/app-recordings/SwiftData_ContainersAndQueries.json`. It covers a
-scene's `modelContainer(for:inMemory:onSetup:)`, nested containers on views with types and with a ready container, `modelContext(_:)`,
-a versioned schema, the `@Query` forms with filter, sort, order and animation, and changes saved by a model actor.
+`Tests/SwiftDataContainersApp` is recorded on the oracle in its `recorded-launch.json`, and the target's launch log had the same lines.
+
+- A scene's `modelContainer(for:inMemory:onSetup:)` gives the root view the container's `mainContext`, with autosave on; what `onSetup`
+  inserted is in the queries' first recorded results.
+- A container on a child view, made with types and `isAutosaveEnabled: false`, is another container than the scene's: its view has that
+  `mainContext`, its queries show its own store, and `onSetup` ran once. An insert through that context is followed by that view's query
+  and not by the scene's.
+- `modelContainer(_:)` with a ready container of a versioned schema gives the schema's version and entity names, and its query follows an
+  insert into that `mainContext`.
+- `modelContext(_:)` puts exactly the given context into the environment.
+- The `@Query` forms with filter, sort, order, animation and a `nil` transaction follow a local insert, delete and change, and the insert,
+  rename and delete a model actor saves. The actor's insert is already in the results when the awaited call returns.
 
 ## Probes
 
@@ -58,7 +67,7 @@ damaged file is the input that `SwiftData/StoreOnDisk/damaged_file` observed to 
 
 ## Oracle observations
 
-The answers refer to the public goldens of the area.
+The answers refer to the public goldens of the area; the app's are above.
 
 - The environment of `modelContainer(for:)` holds the new container's `mainContext`, with autosave on unless `isAutosaveEnabled` is false,
   and `onSetup` receives that container (`container_types_single_context`, `_pair_context`, `_autosave_disabled`).
