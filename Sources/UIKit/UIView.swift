@@ -2251,9 +2251,21 @@ internal final class WindowPresentationView: UIView {
     internal var dimsBehindSheet = false { didSet { updateDimming() } }
     // A floating sheet shows its bottom corners in every drawing; another's are the screen's.
     internal func cutSheetCorners(floatingBottomRadius: CGFloat? = nil) {
-        layer.nashiCornerCut = Self.smoothCut(radius: 38, atBottom: false)
-        layer.nashiScreenCornerCut = floatingBottomRadius == nil ? Self.smoothCut(radius: 62, atBottom: true) : nil
-        layer.nashiSheetLook.bottomCut = floatingBottomRadius.map { Self.smoothCut(radius: $0, atBottom: true) }
+        let top = Self.smoothCut(radius: 38, atBottom: false)
+        guard let floatingBottomRadius else {
+            layer.nashiCornerCut = top
+            layer.nashiScreenCornerCut = Self.smoothCut(radius: 62, atBottom: true)
+            return
+        }
+        // Both ends in one cut, which costs one pass over the card.
+        let bottom = Self.smoothCut(radius: floatingBottomRadius, atBottom: true)
+        layer.nashiScreenCornerCut = nil
+        layer.nashiCornerCut = { bounds in
+            let above = top(bounds), below = bottom(bounds)
+            // On a short card the two ends of a side meet and are one box.
+            let corners = zip(above.corners, below.corners).flatMap { $0.intersects($1) ? [$0.union($1)] : [$0, $1] }
+            return (above.outline.intersection(below.outline), corners)
+        }
     }
     private static func smoothCut(radius: CGFloat, atBottom: Bool) -> (CGRect) -> (outline: CGPath, corners: [CGRect]) {
         { bounds in

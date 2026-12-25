@@ -9,7 +9,6 @@ package struct NashiSheetLook {
     package enum Grabber { case dark, light }
     package var castsShadow = false
     package var grabber: Grabber?
-    package var bottomCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
 
     package init() {}
 }

@@ -21,19 +21,18 @@ Pages under https://developer.apple.com/documentation/swiftui.
 
 ## Probes left failing
 
-- `cover_item_new_id`: when a cover's item changes to another `id`, the oracle records `disappear:modal2`, `appear:modal2`, no `onDismiss`, and keeps the first content's frame at y 936. The
-  target dismisses and presents as it does for a sheet (`onDismiss`, `disappear:modal1`, `appear:modal2`). No rule covers both; recordings of `onDismiss` and of the first content's later
-  `onDisappear` for a change to a third item could settle it.
-- `custom_call_count`: the oracle records 5 calls of `height(in:)` at presentation and 8 after dismissal. The target calls it once for each placement it computes. The counts follow no rule
-  from these recordings.
+- `custom_call_count`: the oracle records 9, 0, 2 and 3 calls of `height(in:)` in the presentation, state change, selection change and dismissal with one custom detent, and 10, 0, 4 and 6 with two.
+  The target calls it when it places the sheet. The counts follow no rule from these recordings. The same probe records, when the sheet with the two custom detents (heights 389 and 30) is
+  presented with the taller one selected, content that fills the card with no bottom inset; the target gives it the inset of 34, as for every other sheet of that height. A recording of a set with
+  a detent of 30 and a taller selected one could settle that.
+- `indicator_visible_one_detent` is quarantined (the oracle's runs did not agree) and has no golden.
 
 ## Not observed
 
-- A floating sheet between 30 and 200 points high: the target floats one lower than the bottom safe area (34) 28 points in, and any other 8 points in. Heights between 500 and 778 points float
-  8 points in. Recordings at 40, 100, 150, 600 and 750 points would settle both.
+- A detent height between 60 and 100, between 100 and 150 or between 750 and 770 points traps. Recordings at 70, 80, 90, 110, 120, 130, 140, 755, 760 and 765 points would settle them.
 - A negative, infinite or NaN height or fraction: negative is taken as zero, an infinite one as the large sheet, NaN traps.
 - Detents in a compact height, other than `large`, trap. `medium` on a screen of another height traps.
-- What a custom detent reads of the system's environment values (color scheme, size class, type size): the target gives the defaults.
+- What a custom detent reads of the system's environment values other than the color scheme (size class, type size): the target gives the defaults.
 - The indicator in dark appearance (the target adds where light appearance takes), and the indicator's accessibility element, which the target does not give.
 - A drag that starts in a list or scroll view does not move the sheet.
 

@@ -1003,7 +1003,7 @@ open class CALayer: NSObject, NSSecureCoding {
             ctx.fill(superlayer.bounds.offsetBy(dx: bounds.minX - frame.minX, dy: bounds.minY - frame.minY))
         }
         let screenCut = ctx.nashiPicturesScreen ? nashiScreenCornerCut?(bounds) : nil
-        let cuts = [nashiCornerCut?(bounds), screenCut, nashiSheetLook.bottomCut?(bounds)].compactMap { $0 }
+        let cuts = [nashiCornerCut?(bounds), screenCut].compactMap { $0 }
         if nashiSheetLook.castsShadow { renderMaterialShadow(in: ctx) }
         if !cuts.isEmpty { ctx.clip(to: bounds) }
         renderComposed(in: ctx, cutBy: cuts[...])

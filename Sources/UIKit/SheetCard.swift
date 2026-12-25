@@ -5,6 +5,7 @@
 import CoreGraphics
 import Foundation
 import QuartzCore
+internal import NashiRuntime
 
 @_silgen_name("_NashiSheetCard")
 @usableFromInline
@@ -15,30 +16,46 @@ internal func nashiSheetCard(_ controller: UIViewController) -> UIView? {
     return view
 }
 
-// Places the card at `height` above the bottom safe area, floating or filling the sheet's place,
-// and answers its scale and the bottom safe area of its content.
+// Where a sheet of a height rests (SwiftUI/Covers memo, T1): its distance from the sides and the
+// bottom, and whether it is taller than the detent by the bottom safe area. The recordings give
+// these at the heights named; between them nothing is known.
+private func rest(_ height: CGFloat, maximum: CGFloat) -> (inset: CGFloat, addsSafeArea: Bool) {
+    if height >= maximum || height >= 770 { return (0, true) }
+    if height <= 60 { return (28, false) }
+    if height == 100 { return (8, false) }
+    if height >= 150 && height <= 750 { return (8, true) }
+    nashiUnimplemented("PresentationDetent.height(_:) between the recorded heights")
+}
+
+// Places the card of a sheet that rests at `height` above the bottom safe area, floating or
+// filling the width, and answers its scale and the bottom safe area of its content.
 @_silgen_name("_NashiPlaceSheet")
 @usableFromInline
 @MainActor
-internal func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, _ floating: Bool,
+internal func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat,
                               _ indicator: Bool) -> (scale: CGFloat, bottom: CGFloat) {
     guard let card = nashiSheetCard(controller) as? WindowPresentationView,
           let window = card.window else { return (1, 0) }
     card.layer.setAffineTransform(.identity)
     let screen = window.bounds
+    let safe = window.safeAreaInsets
+    let maximum = screen.height - safe.top - safe.bottom
+    let (inset, addsSafeArea) = rest(height, maximum: maximum)
+    let floating = inset > 0
     var scale: CGFloat = 1, bottom: CGFloat = 0
     if floating {
-        // A sheet lower than the bottom safe area floats further in and leaves that area out.
-        let safe = window.safeAreaInsets.bottom
-        let low = height < safe
-        let inset: CGFloat = low ? 28 : 8
-        bottom = low ? 0 : safe
+        // A sheet that floats far in leaves the bottom safe area out.
+        bottom = inset == 8 ? safe.bottom : 0
         scale = (screen.width - 2 * inset) / screen.width
-        card.bounds = CGRect(x: 0, y: 0, width: screen.width, height: height + bottom)
+        card.bounds = CGRect(x: 0, y: 0, width: screen.width, height: height + (addsSafeArea ? safe.bottom : 0))
         card.center = CGPoint(x: screen.midX, y: screen.maxY - inset - card.bounds.height * scale / 2)
         card.cutSheetCorners(floatingBottomRadius: (62 - inset) / scale)
     } else {
-        card.frame = InterfaceGeometry.sheetFrame(in: window)
+        var frame = InterfaceGeometry.sheetFrame(in: window)
+        if height < maximum {
+            frame = CGRect(x: 0, y: screen.maxY - height - safe.bottom, width: screen.width, height: height + safe.bottom)
+        }
+        card.frame = frame
         card.cutSheetCorners()
     }
     card.layer.nashiSheetLook.castsShadow = floating

@@ -14,7 +14,7 @@ public protocol CustomPresentationDetent {
 public struct PresentationDetent: Hashable, Sendable {
     @dynamicMemberLookup public struct Context {
         public let maxDetentValue: CGFloat
-        // Q3: a custom detent reads the defaults, not what is written around the sheet.
+        // T4: the defaults and the window's color scheme, not what is written around the sheet.
         let environment: EnvironmentValues
         public subscript<T>(dynamicMember keyPath: KeyPath<EnvironmentValues, T>) -> T { environment[keyPath: keyPath] }
     }
@@ -56,7 +56,7 @@ public struct PresentationDetent: Hashable, Sendable {
     public static func height(_ height: CGFloat) -> PresentationDetent { PresentationDetent(kind: .height(height)) }
 
     // The height above the bottom safe area that the sheet rests at; `maximum` is the large one.
-    @MainActor fileprivate func restingHeight(maximum: CGFloat) -> CGFloat {
+    @MainActor fileprivate func restingHeight(maximum: CGFloat, dark: Bool) -> CGFloat {
         let height: CGFloat
         switch kind {
         case .large: return maximum
@@ -72,7 +72,9 @@ public struct PresentationDetent: Hashable, Sendable {
             guard !value.isNaN else { nashiUnimplemented("PresentationDetent.fraction(_:)") }
             height = max(0, value) * maximum
         case .custom(_, let resolve):
-            let value = resolve(Context(maxDetentValue: maximum, environment: EnvironmentValues())) ?? 0
+            var environment = EnvironmentValues()
+            if dark { environment.colorScheme = .dark }
+            let value = resolve(Context(maxDetentValue: maximum, environment: environment)) ?? 0
             guard !value.isNaN else { nashiUnimplemented("PresentationDetent.custom(_:)") }
             height = max(0, value)
         }
@@ -106,8 +108,7 @@ private func nashiSheetCard(_ controller: UIViewController) -> UIView?
 
 @_silgen_name("_NashiPlaceSheet")
 @MainActor
-private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, _ floating: Bool,
-                             _ indicator: Bool) -> (scale: CGFloat, bottom: CGFloat)
+private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, _ indicator: Bool) -> (scale: CGFloat, bottom: CGFloat)
 
 // What one presented sheet or cover takes from its content: the height it rests at, the drag
 // indicator, the refusal of gestures, and the drags themselves.
@@ -122,7 +123,9 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
     private var disabled = false
     // The scale of a floating sheet, and nil for one that fills its place.
     private var scale: CGFloat?
-    private var placed: (height: CGFloat, floating: Bool, indicator: Bool)?
+    private var placed: (height: CGFloat, indicator: Bool)?
+    // What the detents were last asked with, until the sheet is gone.
+    private var screen: (maximum: CGFloat, dark: Bool)?
 
     init(controller: UIViewController, isCover: Bool, dismiss: @escaping @MainActor () -> Void) {
         self.controller = controller
@@ -170,7 +173,15 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
         guard let controller else { return }
         disabled = preferences[ObjectIdentifier(DismissDisabledKey.self)]?.value as? Bool ?? false
         controller.isModalInPresentation = disabled
-        guard !isCover, let card, let window = card.window else { return }
+        guard !isCover else { return }
+        guard let card, let window = card.window else {
+            // The dismissed sheet asks its detents for their heights once more.
+            if let last = screen {
+                screen = nil
+                for detent in detents { _ = detent.restingHeight(maximum: last.maximum, dark: last.dark) }
+            }
+            return
+        }
         let value = preferences[ObjectIdentifier(DetentsKey.self)].flatMap { $0.value as! DetentsValue? }
         detents = value.map(\.detents).flatMap { $0.isEmpty ? nil : $0 } ?? [.large]
         selection = value?.selection
@@ -188,22 +199,30 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
             resting = current
         } else {
             resting = detents.count == 1 ? detents.first!
-                : detents.min { $0.restingHeight(maximum: maximum) < $1.restingHeight(maximum: maximum) }!
+                : detents.min { resolved($0) < resolved($1) }!
         }
         current = resting
-        let height = resting == .large ? maximum : resting.restingHeight(maximum: maximum)
+        screen = (maximum, dark)
+        let height = resolved(resting)
         let indicator = visibility == .visible || (visibility == .automatic && detents.count > 1)
-        place(height: height, floating: height < maximum, indicator: indicator, engine: engine)
+        place(height: height, indicator: indicator, engine: engine)
     }
 
-    private func place(height: CGFloat, floating: Bool, indicator: Bool, engine: ViewEngine) {
+    private var dark: Bool { card?.traitCollection.userInterfaceStyle == .dark }
+
+    private func resolved(_ detent: PresentationDetent) -> CGFloat {
+        detent.restingHeight(maximum: maximum, dark: dark)
+    }
+
+    private func place(height: CGFloat, indicator: Bool, engine: ViewEngine) {
         guard let controller, let host = engine.host else { return }
-        // A sheet that fills its place and has no indicator is as it was presented.
-        if placed == nil && !floating && !indicator { return }
-        if let placed, placed == (height, floating, indicator) { return }
-        let resized = placed.map { $0.height != height || $0.floating != floating } ?? floating
-        placed = (height, floating, indicator)
-        let result = nashiPlaceSheet(controller, height, floating, indicator)
+        // A large sheet with no indicator is as it was presented.
+        if placed == nil && height >= maximum && !indicator { return }
+        if let placed, placed == (height, indicator) { return }
+        let resized = placed.map { $0.height != height } ?? (height < maximum)
+        placed = (height, indicator)
+        let result = nashiPlaceSheet(controller, height, indicator)
+        let floating = result.scale < 1
         scale = floating ? result.scale : nil
         engine.detachedSheetInsets = floating ? UIEdgeInsets(top: 0, left: 0, bottom: result.bottom, right: 0) : nil
         guard resized else { return }
@@ -248,8 +267,7 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
         self.start = nil
         dragging = false
         card.center = restingCenter
-        let maximum = maximum
-        let heights = detents.map { ($0, $0 == .large ? maximum : $0.restingHeight(maximum: maximum)) }
+        let heights = detents.map { ($0, resolved($0)) }
         guard let current, let shown = heights.first(where: { $0.0 == current })?.1,
               let lowest = heights.map(\.1).min() else { return true }
         let projected = shown - reach

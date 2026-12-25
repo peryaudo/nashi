@@ -191,21 +191,30 @@ Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public 
 - C4. A dismissal by the binding writes once, then runs `onDismiss`, then the content's `onDisappear`.
 - C5. An environment value written around a cover reaches its content (`cover_environment_preference`).
 - I1. Item to `nil`: a write of `nil`, `onDismiss`, `onDisappear` (`*_item_round_trip`).
-- I2. For a sheet, another `id` runs `onDismiss`, the old `onDisappear` and the new `onAppear`, with no write (`sheet_item_new_id`). A cover records no `onDismiss` and keeps the old content
-  off the bottom of the screen (`cover_item_new_id`); no rule for that was found, so the target does what it does for a sheet.
+- I2. For a sheet, another `id` runs `onDismiss`, the old `onDisappear` and the new `onAppear`, with no write (`sheet_item_new_id`). A cover runs no `onDismiss`: the content that leaves is
+  updated to the new value while it slides off the screen, so its `onDisappear` and its last frame are those of that content (`cover_item_new_id`).
 - I3. A change in another property builds the content again in the same presentation, its state kept (`*_item_same_id_changed`).
 - I4. `nil` and then another value in one turn is I2; a value and then `nil` shows nothing; another value and the first one back in one turn changes nothing.
 - I5, I6. An item set at the mount presents (`sheet_item_initially_set`); `dismiss` in item content writes `nil` at once and once more on closing (`*_item_dismiss_action`).
 
 ### Detents
 
-- T1. A sheet lower than the large one floats: it is laid out 402 points wide, as high as the detent plus the bottom safe area of 34, and scaled to 386 by 8 points from the sides and bottom. Its
-  content has a bottom inset of 34 and no other (`detent_medium`, `detent_height_tall`, `detent_fraction_half`). The large one fills 0, 62, 402, 812.
+- T1. How a sheet rests depends on the detent's height `h` above the bottom safe area of 34. A floating one is laid out 402 points wide and scaled, to 386 with 8 points from the sides and
+  bottom, or to 346 with 28:
+
+  | `h` | Recorded at | Scale and distance | Height before scaling | Content's bottom inset | Probes |
+  |---|---|---|---|---|---|
+  | up to 60 | 0 to 60 | 346, 28 | `h` | 0 | `detent_height_zero`, `detent_height_small` |
+  | 100 | 100 | 386, 8 | `h` | 34 | `detent_height_small` |
+  | 150 to 750 | 150 to 750 | 386, 8 | `h` + 34 | 34 | `detent_height_small`, `detent_height_tall`, `detent_medium` |
+  | 770 and more | 770, 778 | 402, 0 | `h` + 34 | 34 | `detent_height_tall`, `detent_large_only` |
+
+  The content has no other inset. Where each row gives way to the next between the recorded heights is not known.
 - T2. `maxDetentValue` is 778, `fraction(f)` is `f` times it and `height(h)` leaves the bottom safe area out (`custom_half_of_maximum`). `medium` is 1307/3 points high (`detent_medium`).
-- Heights of 0, 10 and 30 points float 28 points in, scaled to 346 wide, with no bottom inset (`detent_height_zero`, `detent_fraction_zero`, `custom_*`).
-- T3. `height(0)` rests at 10 points; `fraction(0)` and a custom `nil` at 0, also beside another detent, where they are the lowest; `height(2000)`, `fraction(1)` and `fraction(2)` are the large
+- T3. `height(0)` rests at 10 points, though 1 rests at 1; `fraction(0)` and a custom `nil` at 0, also beside another detent, where they are the lowest; `height(2000)`, `fraction(1)` and `fraction(2)` are the large
   sheet.
-- T4. A custom detent reads the environment's default values, not what is written around the sheet or inside it (`custom_call_count`, `custom_follows_presenter_state`).
+- T4. A custom detent reads the environment's default values, not what is written around the sheet or inside it, but the window's color scheme, and is asked again when the sheet is dismissed (`custom_half_of_maximum`,
+  `custom_follows_presenter_state`). The counts of calls of `height(in:)` follow no rule (`custom_call_count`).
 - T5–T9. Without a selection, or with one outside the set, the lowest detent shows first. A selection in the set is where the sheet rests; one outside it moves nothing while the shown detent is
   in the set. A removed current detent gives way to the lowest. SwiftUI writes the selection in none of these cases (`selection_*`, `several_detents_*`).
 - T10. A child's detents count, the outer of two nested modifiers wins, and a cover ignores them (`detents_*`).
