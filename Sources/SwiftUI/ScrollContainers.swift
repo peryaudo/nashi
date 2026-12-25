@@ -832,7 +832,7 @@ extension TapLayoutView: RowModifier {
     var rows: any View { content }
     func modifying(_ row: any View) -> any View {
         func apply<Row: View>(_ row: Row) -> any View {
-            TapLayoutView<Row>(content: row, count: count, action: action, isButton: isButton, tintsShapes: tintsShapes)
+            TapLayoutView<Row>(content: row, count: count, action: action, isButton: isButton, marksBarButton: marksBarButton, press: press)
         }
         return apply(row)
     }
@@ -886,11 +886,33 @@ extension ValueAnimationView: RowModifier {
         return apply(row)
     }
 }
-extension ScaleEffectView: RowModifier {
+extension EffectView: RowModifier {
     static var rowsType: any View.Type { Content.self }
     var rows: any View { content }
     func modifying(_ row: any View) -> any View {
-        func apply<Row: View>(_ row: Row) -> any View { ScaleEffectView<Row>(content: row, x: x, y: y, anchor: anchor) }
+        func apply<Row: View>(_ row: Row) -> any View {
+            let effect: EffectView<Row>.Effect = switch self.effect {
+            case .clip: .clip
+            case let .clipShape(shape, style): .clipShape(shape, style)
+            case let .shadow(color, radius, x, y): .shadow(color, radius: radius, x: x, y: y)
+            case let .scale(x, y, anchor): .scale(x: x, y: y, anchor: anchor)
+            case let .rotation(angle, anchor): .rotation(angle, anchor: anchor)
+            case let .brightness(amount): .brightness(amount)
+            case let .saturation(amount): .saturation(amount)
+            case let .position(point): .position(point)
+            case let .zIndex(value): .zIndex(value)
+            case let .hitTesting(enabled): .hitTesting(enabled)
+            }
+            return EffectView<Row>(content: row, effect: effect)
+        }
+        return apply(row)
+    }
+}
+extension ContentShapeKindView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ContentShapeKindView<Row, S>(content: row, kind: kind, shape: shape, eoFill: eoFill) }
         return apply(row)
     }
 }
