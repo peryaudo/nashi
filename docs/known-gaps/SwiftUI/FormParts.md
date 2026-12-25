@@ -27,6 +27,19 @@ members is declared by this item. Pages read 2026-12-24, under https://developer
 - A destructive `Button` in a form row: `Button(role:action:label:)` belongs to `SwiftUI/Buttons`.
 - What a tap changes: the switch of a toggle, its row's title, and the buttons of a form row or of `ContentUnavailableView`.
 
+## Open: the locale of a formatted value
+
+Disputed probe finding 6a28ff5652469145
+
+`LabeledContent(_:value:format:)` under an environment locale that differs from the device's: whether the shown string follows the
+environment locale or the format style's own is not verified against the oracle.
+
+- The oracle records, in `labeled_format_environment_locale` (`.number`, `de_DE` on an `en_US` device), that the row's ink box equals that of
+  the English string `1,234,567.891` and that of the German `1.234.567,891`: both have the same box in the test font.
+- The target shows the format style's own locale, here `1,234,567.891`, and the probe passes.
+- A recording of `.percent` under `de_DE`, whose string has a space before the sign, or a comparison of the two strings' pixels would
+  settle it.
+
 ## Public probes left failing
 
 35 of the 60 public probes pass. The frames, rows and separators of the form probes match; what differs is below, read 2026-12-24.
