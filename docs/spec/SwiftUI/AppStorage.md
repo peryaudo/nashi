@@ -159,14 +159,15 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
 - U12. Another argument or environment store is read and followed, and the old one no longer (`argument_store_changes`,
   `environment_store_changes`).
   A new object for the same suite counts as another store: a view handed one on every evaluation of its parent is evaluated twice each time and
-  then rests, a `ForEach` row included (the same two probes).
+  then rests, a `ForEach` row included (the same two probes). A `ForEach` calls its content twice for each element at first
+  (ViewCore V5) and the views of the first call are the mounted ones: a write through the row's first object is followed.
 
 ### Changes from elsewhere
 
 - U14. A view follows `set`, `removeObject`, `register(defaults:)`, `setPersistentDomain` and `removePersistentDomain` through its own store
   object, evaluated after the action and not inside it (`outside_changes`). It also follows a write through any other object of its suite that was
-  ever given to an `AppStorage`, one since replaced included (`argument_store_changes`, `environment_store_changes`). A write or registration
-  through an object never given to one evaluates nothing, against what D1 suggests, and neither does `register(defaults:)` through `standard`
+  ever given to a property of a view, one since replaced included (`argument_store_changes`, `environment_store_changes`). A write or registration
+  through an object never given to one, or given only to a property that never mounts, evaluates nothing, against what D1 suggests, and neither does `register(defaults:)` through `standard`
   for a suite's reader (`outside_changes`).
 - U15. A write from a background thread reaches the view later, not before the writer returns (`background_thread_write`).
 - U16. A key with a space behaves as a plain one. A key that starts with `"@"` never evaluates its view, not even after the property's own
@@ -205,8 +206,6 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
   written through the property and the store, would settle them.
 - A dotted key when another store object, or another store, changes: the target evaluates only for a changed value of its key or a post of its
   own store object.
-- An object given only to a property that never mounts: the target counts it as given, as it does at every initializer. A probe that builds such
-  a property with a new object and then writes through that object would settle it.
 - A stored value changed between two that are no case of a raw-representable (`"zz"` to `"yy"`): the target evaluates the readers.
 - A `String` or `Data` property over `Data` or a number, and an `Int` property over a string that is no number: the target follows the typed
   getter. A `Double` or `Date` NaN written twice: the target counts it as equal.

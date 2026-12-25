@@ -210,7 +210,6 @@ private extension EnvironmentValues {
         self.key = key
         self.argument = argument
         self.codec = codec
-        if let argument { GivenStores.shared.add(argument) }
     }
 
     // A property that is not mounted goes to its own store, or else the standard one.

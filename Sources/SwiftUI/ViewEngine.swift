@@ -413,11 +413,15 @@ internal struct SafeArea {
                 let initial = node.childViews == nil
                 node.childViews = EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
                     EvaluationContext.evaluate(on: node) {
+                        let children = container.children(in: node)
                         if initial && container.discoversChildrenBeforeLayout {
-                            // A dynamically identified collection first discovers its child identities.
-                            for child in container.children(in: node) { _ = node.child(child.key) }
+                            // A dynamically identified collection first discovers its child identities, then
+                            // calls its content again; the views of the first call are the ones mounted
+                            // (SwiftUI/AppStorage, "Changes from elsewhere").
+                            for child in children { _ = node.child(child.key) }
+                            _ = container.children(in: node)
                         }
-                        return container.children(in: node)
+                        return children
                     }
                 }
             }
