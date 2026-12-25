@@ -29,7 +29,7 @@ members is declared by this item. Pages read 2026-12-24, under https://developer
 
 ## Public probes left failing
 
-34 of the 60 public probes pass. The frames, rows and separators of the form probes match; what differs is below, read 2026-12-24.
+35 of the 60 public probes pass. The frames, rows and separators of the form probes match; what differs is below, read 2026-12-24.
 
 The substitute icons of the adopted set have other ink than Apple's symbols (PROMPT.md §2.2.10); frames of the parts match:
 
@@ -40,8 +40,7 @@ The substitute icons of the adopted set have other ink than Apple's symbols (PRO
   `labeled_symbol_label_in_form`: a band 1/3 point higher.
 - `unavailable_symbol_title_parts`, `unavailable_title_without_description`, `unavailable_search_word`,
   `unavailable_search_empty_string`, `unavailable_search_environment`: the icon is up to 53.33 by 59.33 against 45.33 by 52.33, and the bold
-  titles up to 9.33 points wider. `unavailable_search_environment` draws three pictures and can also pass the 10-second limit under load.
-- `unavailable_title_forms_agree` draws five pictures and passes the 10-second limit on the target, so its booleans are not compared.
+  titles up to 9.33 points wider.
 
 The substitute system font has other advances ([SystemFont](SystemFont.md)):
 

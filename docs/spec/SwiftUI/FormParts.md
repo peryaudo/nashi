@@ -114,7 +114,7 @@ LabeledContent
 - U10. Outside a form it takes all the offered width; under `fixedSize()` it is label, 8 points and value (`labeled_outside_form_extent`,
   `labeled_outside_value_color`). Several value views stack in a row, leading and 8 points apart, and stand side by side outside
   (`labeled_content_two_views`). In a row where label and value do not fit on a line, the value stands 4 points under the label, both
-  leading (`labeled_long_value_alignment`).
+  leading (`labeled_long_value_alignment`). The same holds for a title too long to stand beside a short value (the same probe).
 - U11. Two long texts divide the width as an `HStack` with 8 points between does (`labeled_long_texts_share_width`).
 - U12. In a row a subtitle is 4 points under the title, 18 points high and drawn at half the label's opacity
   (`labeled_title_and_subtitle`). Outside a form it is at the text spacing under the title, in the secondary label color
