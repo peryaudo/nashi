@@ -64,6 +64,11 @@ metrics. The widths of their lines match. In em:
 | Kanji line | 1.060, 0.340, 0 | 0.880, 0.120, 0 |
 | Mixed line | 1.060, 0.340, 0.5 | 0.905, 0.212, 0.033 |
 
+The `japanese_advance_*` probes of this area and of `SwiftUI/SystemFont` have no golden yet. Before the change they
+stop on the target at `CTLineCreateWithAttributedString` (`japanese_advance_line_carets`) and
+`NSString.boundingRect(with:options:attributes:context:)` (`japanese_advance_wrap_bounding_rect`), and
+`japanese_advance_wrap_label` does not build for want of `UILabel.numberOfLines`.
+
 ## Variants of the system font
 
 - `systemFont(ofSize:weight:width:)` at `.compressed`, `.condensed`, `.expanded` or any other width than `.standard` ends

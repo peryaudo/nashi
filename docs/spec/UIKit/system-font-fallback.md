@@ -50,6 +50,29 @@ Under `conformance/probes/UIKit/SystemFont/`, so compared with the `SystemFont/`
 The holdout covers the regular and bold system factories, the `CTFont` with its lines, and the widths of the three other
 character classes, with other sizes and strings. It has no preferred font.
 
+## Advance probes (no oracle answer yet)
+
+The probes `japanese_advance_*` ask how the advance depends on the character, the size and the weight. Widths are
+recorded unrounded as text measurements under keys that name the string and the size, so they compare with the
+`SystemFont/` tolerances while the golden keeps the exact value. The rule for each class of character is fitted on some
+sizes of the sweeps and checked on the others. No holdout probe covers them. Where runs, sweeps and
+fractional sizes need one hiragana, it is ぬ.
+
+Under `UIKit/SystemFont/`, with `NSString.size(withAttributes:)` unless said otherwise:
+
+- `chars_hiragana`, `chars_katakana`, `chars_kanji`, `chars_marks`: single characters at 12, 17, 34 and 60, regular.
+- `sweep_*` (hiragana, katakana, small kana and long vowel mark, kanji, punctuation, brackets, full-width Latin,
+  half-width katakana): every whole size from 10 to 60, a character alone, ten copies of it and five different ones.
+- `fractional_small`, `_middle`, `_large`: sizes that are no whole number between 10.25 and 59.9.
+- `weight_medium`, `_semibold`, `_bold`: even sizes from 10 to 60 and 11, 17 and 23; `weight_nine`: the nine weights at
+  17 and 34.
+- `neighbour_classes`, `neighbour_punctuation`, `neighbour_latin`: pairs and runs beside their parts, regular and bold.
+- `wrap_label` (`UILabel.sizeThatFits`), `wrap_bounding_rect`: three strings at five widths, line count and size.
+- `line_carets`: typographic width and every caret offset of a `CTLine` with the system `UIFont`.
+
+Under `SwiftUI/SystemFont/`: `text_sizes`, `text_weights`, `text_styles` and `text_wrapped` record the size of a `Text`.
+The line count of a wrapped `Text` is its height over that of a one-line `Text` of the same font.
+
 ## The target
 
 The face is BIZ UDGothic (ADR-0295); this is a choice of Nashi's, not an observation. Where it differs from A2, A4 and A5
