@@ -73,4 +73,25 @@ func probe_SwiftUI_SafeAreaInsets_inset_default_spacing_beside_text(_ r: Recorde
         red.measured("view", journal)
             .safeAreaInset(edge: .leading) { Text("Bar").font(font).measured("bar", journal) }
     }
+    observe(r, "stack.colorFirst") { journal in
+        VStack {
+            red.measured("view", journal)
+            Text("Bar").font(font).measured("bar", journal)
+        }
+    }
+    observe(r, "stack.textFirst") { journal in
+        VStack {
+            Text("Bar").font(font).measured("bar", journal)
+            red.measured("view", journal)
+        }
+    }
+    for size in [12.0, 34.0] {
+        let sized = Font.custom("BIZUDGothic-Regular", fixedSize: size)
+        for (key, edge) in [("bottom", VerticalEdge.bottom), ("top", VerticalEdge.top)] {
+            observe(r, key + ".textContent" + String(Int(size))) { journal in
+                red.measured("view", journal)
+                    .safeAreaInset(edge: edge) { Text("Bar").font(sized).measured("bar", journal) }
+            }
+        }
+    }
 }

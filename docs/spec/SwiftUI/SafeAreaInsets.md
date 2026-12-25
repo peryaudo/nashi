@@ -146,6 +146,16 @@ Probe names are under `SwiftUI/SafeAreaInsets/`. Frames are on the 402 by 874 sc
 
 ## Unspecified: confirm with a probe
 
+### Asked after the first recordings
+
+- U28. The default spacing beside a `Text`: a color and the text in a `VStack` with no spacing written, both orders, and insets above and below
+  with BIZ UDGothic at 12 and 34 points beside 17 (`inset_default_spacing_beside_text`). The system body and title fonts are not asked: a
+  system-font probe stands under `SwiftUI/SystemFont` and the area's public probes are at their limit of 40.
+- U29. A bottom inset and bottom padding around a `NavigationStack` and a `TabView`: the frames and safe areas of the content, the container and
+  the inset content, and the bars' frames (`padding_accumulates_with_device`).
+- U30. Two views as the content of `safeAreaInset`, and `safeAreaInset` and `safeAreaPadding` on a `Group` of two views: each child's frame
+  (`inset_on_child_of_stack`).
+
 ### ScrollView (probes apart)
 
 - U24. A bottom, a top and a leading inset on a `ScrollView`: the scroll view's frame, `contentInset`, `adjustedContentInset`, `contentOffset`
@@ -158,10 +168,8 @@ The goldens of the `scroll_` probes hold these; the target has no `ScrollView` y
 
 ## Not probed
 
-- A `NavigationStack` or `TabView` with an inset inside or outside it: the bars' places. Inset outside and inside a navigation stack, read by the
-  content's and the bar's frames, would settle it.
+- A `NavigationStack` or `TabView` with an added area inside it: the bars' places.
 - Body evaluation counts when the inset content changes size.
 - Other screen sizes and landscape.
-- Content of several views, and a modified view of several views, in the area's modifiers; the target traps. Frames of each would settle it.
 - A spacing or a length that is not finite; the target traps.
 - Baseline alignments on a side edge; the target traps.

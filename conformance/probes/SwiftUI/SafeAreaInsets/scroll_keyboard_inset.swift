@@ -36,6 +36,8 @@ private let blue = Color(.sRGB, red: 0, green: 0, blue: 1)
 
 @MainActor
 private func scrollViews(_ view: UIView) -> [UIScrollView] {
+    // A text field being edited holds a scroll view of its own, which is not of the content under test.
+    if view is UITextField { return [] }
     let own: [UIScrollView] = (view as? UIScrollView).map { [$0] } ?? []
     return own + view.subviews.flatMap { scrollViews($0) }
 }

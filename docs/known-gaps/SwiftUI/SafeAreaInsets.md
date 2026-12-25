@@ -28,6 +28,8 @@ https://developer.apple.com/documentation/swiftui.
 
 ## Not verified
 
+- The default spacing beside a `Text` in the system body and title fonts. A system-font probe belongs under `SwiftUI/SystemFont`, and
+  the area's public probes are at their limit of 40.
 - A `NavigationStack` or `TabView` inside an added area: they lay out from the device's insets, not the added ones. Around one, an inset is
   taken from the safe area the screen has.
 - A list's scroll indicator beside an added side area.

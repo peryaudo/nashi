@@ -56,6 +56,36 @@ private func observe<V: View>(_ r: Recorder, _ key: String, points: [CGPoint] = 
 }
 
 @MainActor
+private func bars(_ view: UIView) -> [UIView] {
+    let own: [UIView] = view is UINavigationBar || String(describing: type(of: view)).hasSuffix("TabBar") ? [view] : []
+    return own + view.subviews.flatMap { bars($0) }
+}
+
+// As `observe`, with the frame in the window of each navigation bar and tab bar.
+@MainActor
+private func observeBars<V: View>(_ r: Recorder, _ key: String, _ make: (Journal) -> V) {
+    let journal = Journal()
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    let host = UIHostingController(rootView: make(journal).environment(\.locale, Locale(identifier: "en_US")))
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+    }
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.08)
+    window.layoutIfNeeded()
+    r.record(key + ".frames", journal.frames, as: .geometry)
+    let found: [[Double]] = bars(window).map { bar -> [Double] in
+        let frame = bar.convert(bar.bounds, to: window)
+        return [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)]
+    }
+    r.record(key + ".barCount", found.count)
+    if !found.isEmpty { r.record(key + ".bars", found, as: .geometry) }
+}
+
+@MainActor
 func probe_SwiftUI_SafeAreaInsets_padding_accumulates_with_device(_ r: Recorder) {
     observe(r, "one") { journal in Reader(journal: journal, name: "view").safeAreaPadding(.bottom, 20) }
     observe(r, "larger") { journal in Reader(journal: journal, name: "view").safeAreaPadding(.bottom, 50) }
@@ -67,5 +97,33 @@ func probe_SwiftUI_SafeAreaInsets_padding_accumulates_with_device(_ r: Recorder)
     }
     observe(r, "negativeSide") { journal in
         red.measured("view", journal).safeAreaPadding(.horizontal, -15).measured("result", journal)
+    }
+    observeBars(r, "navigation.inset") { journal in
+        NavigationStack {
+            red.measured("view", journal).navigationTitle("Title")
+        }
+        .measured("container", journal)
+        .safeAreaInset(edge: .bottom, spacing: 0) { blue.frame(height: 50).measured("inset", journal) }
+    }
+    observeBars(r, "navigation.padding") { journal in
+        NavigationStack {
+            red.measured("view", journal).navigationTitle("Title")
+        }
+        .measured("container", journal)
+        .safeAreaPadding(.bottom, 50)
+    }
+    observeBars(r, "tab.inset") { journal in
+        TabView {
+            red.measured("view", journal).tabItem { Text("One") }
+        }
+        .measured("container", journal)
+        .safeAreaInset(edge: .bottom, spacing: 0) { blue.frame(height: 50).measured("inset", journal) }
+    }
+    observeBars(r, "tab.padding") { journal in
+        TabView {
+            red.measured("view", journal).tabItem { Text("One") }
+        }
+        .measured("container", journal)
+        .safeAreaPadding(.bottom, 50)
     }
 }

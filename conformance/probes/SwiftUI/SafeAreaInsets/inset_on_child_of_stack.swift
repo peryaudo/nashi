@@ -83,4 +83,36 @@ func probe_SwiftUI_SafeAreaInsets_inset_on_child_of_stack(_ r: Recorder) {
             red.measured("last", journal)
         }
     }
+    for (key, spacing) in [("twoContents.bottom", CGFloat(0)), ("twoContents.bottomSpaced", CGFloat(5))] {
+        observe(r, key) { journal in
+            red.measured("view", journal)
+                .safeAreaInset(edge: .bottom, spacing: spacing) {
+                    blue.frame(height: 1).measured("barFirst", journal)
+                    green.frame(height: 40).measured("barSecond", journal)
+                }
+                .measured("result", journal)
+        }
+    }
+    observe(r, "twoContents.leading") { journal in
+        red.measured("view", journal)
+            .safeAreaInset(edge: .leading, spacing: 0) {
+                blue.frame(width: 1, height: 100).measured("barFirst", journal)
+                green.frame(width: 40, height: 60).measured("barSecond", journal)
+            }
+            .measured("result", journal)
+    }
+    observe(r, "group.inset") { journal in
+        Group {
+            red.measured("first", journal)
+            green.measured("second", journal)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { blue.frame(height: 50).measured("bar", journal) }
+    }
+    observe(r, "group.padding") { journal in
+        Group {
+            red.measured("first", journal)
+            green.measured("second", journal)
+        }
+        .safeAreaPadding(.bottom, 40)
+    }
 }
