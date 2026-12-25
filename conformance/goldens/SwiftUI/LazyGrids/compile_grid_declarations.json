@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/LazyGrids/compile_grid_declarations",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b71561e3147de624cce4957df027caa457062cfc397142a4400f8a40b3e78da9"
+}

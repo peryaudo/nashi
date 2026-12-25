@@ -1,0 +1,110 @@
+{
+  "probe": "SwiftUI/LazyGrids/scroll_to_cell_and_header",
+  "records": [
+    {
+      "key": "columnsCellContent",
+      "kind": "geometry",
+      "value": [300.0, 4577.0]
+    },
+    {
+      "key": "columnsCellOffset",
+      "kind": "geometry",
+      "value": [0.0, 1424.0]
+    },
+    {
+      "key": "columnsCellTarget",
+      "kind": "geometry",
+      "value": {
+        "r125": [154.0, 61.862069, 50.0, 40.0]
+      }
+    },
+    {
+      "key": "columnsHeaderContent",
+      "kind": "geometry",
+      "value": [300.0, 4577.0]
+    },
+    {
+      "key": "columnsHeaderOffset",
+      "kind": "geometry",
+      "value": [0.0, 2445.0]
+    },
+    {
+      "key": "columnsHeaderTarget",
+      "kind": "geometry",
+      "value": {
+        "h3": [0.0, 332.105263, 300.0, 30.0]
+      }
+    },
+    {
+      "key": "columnsBackContent",
+      "kind": "geometry",
+      "value": [300.0, 4577.0]
+    },
+    {
+      "key": "columnsBackOffset",
+      "kind": "geometry",
+      "value": [0.0, -22.0]
+    },
+    {
+      "key": "columnsBackTarget",
+      "kind": "geometry",
+      "value": {
+        "r7": [154.0, 192.0, 50.0, 40.0]
+      }
+    },
+    {
+      "key": "rowsCellContent",
+      "kind": "geometry",
+      "value": [4710.0, 300.0]
+    },
+    {
+      "key": "rowsCellOffset",
+      "kind": "geometry",
+      "value": [1488.666667, 0.0]
+    },
+    {
+      "key": "rowsCellTarget",
+      "kind": "geometry",
+      "value": {
+        "r125": [-0.030303, 216.0, 40.0, 50.0]
+      }
+    },
+    {
+      "key": "rowsHeaderContent",
+      "kind": "geometry",
+      "value": [4710.0, 300.0]
+    },
+    {
+      "key": "rowsHeaderOffset",
+      "kind": "geometry",
+      "value": [2502.666667, 0.0]
+    },
+    {
+      "key": "rowsHeaderTarget",
+      "kind": "geometry",
+      "value": {
+        "h3": [267.176594, 62.0, 30.0, 300.0]
+      }
+    },
+    {
+      "key": "rowsBackContent",
+      "kind": "geometry",
+      "value": [4710.0, 300.0]
+    },
+    {
+      "key": "rowsBackOffset",
+      "kind": "geometry",
+      "value": [49.0, 0.0]
+    },
+    {
+      "key": "rowsBackTarget",
+      "kind": "geometry",
+      "value": {
+        "r7": [129.888889, 216.0, 40.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f4f706574057398adb425ec8a9dd2e0674319812387f80a6d2e4328b8352c77"
+}

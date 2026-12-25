@@ -1,0 +1,153 @@
+{
+  "probe": "SwiftUI/LazyGrids/pinned_headers",
+  "records": [
+    {
+      "key": "zeroRest",
+      "kind": "geometry",
+      "value": {
+        "h0": [0.0, 62.0, 300.0, 24.0],
+        "r0": [76.0, 86.0, 70.0, 40.0],
+        "r1": [154.0, 86.0, 70.0, 40.0],
+        "r2": [76.0, 126.0, 70.0, 40.0],
+        "r3": [154.0, 126.0, 70.0, 40.0],
+        "r4": [76.0, 166.0, 70.0, 40.0],
+        "r5": [154.0, 166.0, 70.0, 40.0],
+        "r6": [76.0, 206.0, 70.0, 40.0],
+        "r7": [154.0, 206.0, 70.0, 40.0],
+        "r8": [76.0, 246.0, 70.0, 40.0],
+        "r9": [154.0, 246.0, 70.0, 40.0]
+      }
+    },
+    {
+      "key": "zeroAt100Content",
+      "kind": "geometry",
+      "value": [300.0, 854.0]
+    },
+    {
+      "key": "zeroAt100Offset",
+      "kind": "geometry",
+      "value": [0.0, 38.0]
+    },
+    {
+      "key": "zeroAt100Frames",
+      "kind": "geometry",
+      "value": {
+        "f0": [0.0, 226.0, 300.0, 16.0],
+        "h0": [0.0, 62.0, 300.0, 24.0],
+        "h1": [0.0, 242.0, 300.0, 24.0]
+      }
+    },
+    {
+      "key": "zeroAt265Content",
+      "kind": "geometry",
+      "value": [300.0, 854.0]
+    },
+    {
+      "key": "zeroAt265Offset",
+      "kind": "geometry",
+      "value": [0.0, 203.0]
+    },
+    {
+      "key": "zeroAt265Frames",
+      "kind": "geometry",
+      "value": {
+        "f0": [0.0, 61.0, 300.0, 16.0],
+        "h0": [0.0, 37.0, 300.0, 24.0],
+        "h1": [0.0, 77.0, 300.0, 24.0]
+      }
+    },
+    {
+      "key": "zeroAt300Content",
+      "kind": "geometry",
+      "value": [300.0, 854.0]
+    },
+    {
+      "key": "zeroAt300Offset",
+      "kind": "geometry",
+      "value": [0.0, 238.0]
+    },
+    {
+      "key": "zeroAt300Frames",
+      "kind": "geometry",
+      "value": {
+        "f0": [0.0, 26.0, 300.0, 16.0],
+        "h0": [0.0, 2.0, 300.0, 24.0],
+        "h1": [0.0, 62.0, 300.0, 24.0]
+      }
+    },
+    {
+      "key": "spacedRest",
+      "kind": "geometry",
+      "value": {
+        "h0": [0.0, 62.0, 300.0, 24.0],
+        "r0": [76.0, 95.0, 70.0, 40.0],
+        "r1": [154.0, 95.0, 70.0, 40.0],
+        "r2": [76.0, 144.0, 70.0, 40.0],
+        "r3": [154.0, 144.0, 70.0, 40.0],
+        "r4": [76.0, 193.0, 70.0, 40.0],
+        "r5": [154.0, 193.0, 70.0, 40.0],
+        "r6": [76.0, 242.0, 70.0, 40.0],
+        "r7": [154.0, 242.0, 70.0, 40.0]
+      }
+    },
+    {
+      "key": "spacedAt130Content",
+      "kind": "geometry",
+      "value": [300.0, 1151.0]
+    },
+    {
+      "key": "spacedAt130Offset",
+      "kind": "geometry",
+      "value": [0.0, 68.0]
+    },
+    {
+      "key": "spacedAt130Frames",
+      "kind": "geometry",
+      "value": {
+        "f0": [0.0, 259.0, 300.0, 16.0],
+        "h0": [0.0, 62.0, 300.0, 24.0]
+      }
+    },
+    {
+      "key": "spacedAt290Content",
+      "kind": "geometry",
+      "value": [300.0, 1151.0]
+    },
+    {
+      "key": "spacedAt290Offset",
+      "kind": "geometry",
+      "value": [0.0, 228.0]
+    },
+    {
+      "key": "spacedAt290Frames",
+      "kind": "geometry",
+      "value": {
+        "f0": [0.0, 99.0, 300.0, 16.0],
+        "h0": [0.0, 62.0, 300.0, 24.0],
+        "h1": [0.0, 124.0, 300.0, 24.0]
+      }
+    },
+    {
+      "key": "spacedAt340Content",
+      "kind": "geometry",
+      "value": [300.0, 1151.0]
+    },
+    {
+      "key": "spacedAt340Offset",
+      "kind": "geometry",
+      "value": [0.0, 278.0]
+    },
+    {
+      "key": "spacedAt340Frames",
+      "kind": "geometry",
+      "value": {
+        "f0": [0.0, 49.0, 300.0, 16.0],
+        "h0": [0.0, 16.0, 300.0, 24.0],
+        "h1": [0.0, 74.0, 300.0, 24.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a610cd97478c88e4bdb8170868af401cc8c67a393858fc4d3a9850e94fcc2d"
+}

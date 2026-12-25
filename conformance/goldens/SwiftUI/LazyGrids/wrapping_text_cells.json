@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/LazyGrids/wrapping_text_cells",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "narrow",
+      "kind": "geometry",
+      "value": {
+        "color": [175.0, 125.0, 90.0, 19.0],
+        "long": [81.166667, 62.0, 77.666667, 57.0],
+        "middle": [76.5, 125.0, 87.0, 19.0],
+        "short": [205.666667, 81.0, 28.666667, 19.0]
+      }
+    },
+    {
+      "key": "wide",
+      "kind": "geometry",
+      "value": {
+        "color": [175.0, 106.0, 150.0, 19.0],
+        "long": [19.0, 62.0, 142.0, 38.0],
+        "middle": [46.5, 106.0, 87.0, 19.0],
+        "short": [235.666667, 71.5, 28.666667, 19.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "329f6cca80ba4994a18cdac53b715707cf0914b823fd03760fde58bdc0056dbd"
+}

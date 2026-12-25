@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/LazyGrids/cell_proposal",
+  "records": [
+    {
+      "key": "fixedColumns",
+      "kind": "geometry",
+      "value": {
+        "color": [149.0, 62.0, 100.0, 10.0],
+        "ideal": [149.0, 77.0, 100.0, 45.0],
+        "minimum": [41.0, 77.0, 100.0, 45.0],
+        "reader": [41.0, 62.0, 100.0, 10.0]
+      }
+    },
+    {
+      "key": "fixedRows",
+      "kind": "geometry",
+      "value": {
+        "color": [0.0, 211.0, 10.0, 100.0],
+        "ideal": [15.0, 211.0, 45.0, 100.0],
+        "minimum": [15.0, 103.0, 45.0, 100.0],
+        "reader": [0.0, 103.0, 10.0, 100.0]
+      }
+    },
+    {
+      "key": "flexibleColumns",
+      "kind": "geometry",
+      "value": {
+        "color": [149.0, 62.0, 141.0, 10.0],
+        "ideal": [149.0, 77.0, 141.0, 45.0],
+        "minimum": [0.0, 77.0, 141.0, 45.0],
+        "reader": [0.0, 62.0, 141.0, 10.0]
+      }
+    },
+    {
+      "key": "flexibleRows",
+      "kind": "geometry",
+      "value": {
+        "color": [0.0, 211.0, 10.0, 141.0],
+        "ideal": [15.0, 211.0, 45.0, 141.0],
+        "minimum": [15.0, 62.0, 45.0, 141.0],
+        "reader": [0.0, 62.0, 10.0, 141.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "328bb40eab6786300dd1054d7aa81976e16008cd75f868ea06ddeb57a870ff5a"
+}

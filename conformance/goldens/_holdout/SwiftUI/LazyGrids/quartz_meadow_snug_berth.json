@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/LazyGrids/quartz_meadow_snug_berth",
+  "records": [
+    {
+      "key": "first",
+      "kind": "geometry",
+      "value": {
+        "c0": [0.0, 129.0, 26.0, 14.0],
+        "c1": [130.0, 62.0, 44.0, 33.0],
+        "c2": [198.0, 62.0, 52.0, 81.0]
+      }
+    },
+    {
+      "key": "second",
+      "kind": "geometry",
+      "value": {
+        "c0": [84.0, 95.5, 26.0, 14.0],
+        "c1": [146.0, 62.0, 44.0, 33.0],
+        "c2": [198.0, 62.0, 52.0, 81.0]
+      }
+    },
+    {
+      "key": "third",
+      "kind": "geometry",
+      "value": {
+        "c0": [42.0, 95.5, 26.0, 14.0],
+        "c1": [114.0, 86.0, 44.0, 33.0],
+        "c2": [198.0, 62.0, 52.0, 81.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e21fdf18e5a716d9a9c7a2248bb26c3be29f23d5c1d0db8bcb208ccd4c6f4eb1"
+}

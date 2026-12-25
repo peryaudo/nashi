@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/LazyGrids/grid_item_defaults_and_equality",
+  "records": [
+    {
+      "key": "plainIsDefaultFlexible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainIsZeroMinimum",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainHasNoSpacing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainHasNoAlignment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameItems",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentSpacing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nilAgainstZeroSpacing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentAlignment",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adaptiveDefaultMaximum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kindsDiffer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changedEqualsBuilt",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9db46789cd4583950b56448cfa9326a1c9eaf5e881899567d5e70e708b8e268"
+}
