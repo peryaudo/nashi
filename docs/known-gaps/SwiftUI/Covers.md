@@ -39,5 +39,6 @@ Pages under https://developer.apple.com/documentation/swiftui.
 - What a custom detent reads for `dynamicTypeSize` and `verticalSizeClass` through its context. The target declares neither key, nor the window's trait overrides. A custom detent that logs both in a
   window with a larger type size, and on a compact height, would settle it.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Covers.swift`:145: Keyboard avoidance in a floating sheet: where a text field low in a `.medium` or `.height(_:)` sheet goes while the keyboard is up. The target does not move the content.
-- What `GeometryProxy.size` and `frame(in: .local)` give inside a floating sheet. The target gives the sizes of the layout, before the scale. A probe that records both beside `frame(in: .global)` in a
-  sheet at `medium` would settle it.
+- Review finding open, not verified against the oracle: what `GeometryProxy.size` and `frame(in: .local)` give inside a floating sheet. No golden records them. The target gives the sizes of the
+  layout, before the scale (402 by 300 for the size at `.height(300)`, beside a global width of 386). A GeometryReader as the content of a sheet at `.medium` and at `.height(300)` that records
+  both beside `frame(in: .global)` would settle it.
