@@ -40,16 +40,16 @@ private func nashiSetHostedNavigationBarHidden(_ controller: UINavigationControl
             case .automatic, nil: mode
             }
         }
+        let hides = screen.bars.hides(.navigation)
         // A principal view makes room for a large title as a title does.
         hasPrincipal = screen.toolbar.contains { $0.placement == .principal }
-        largeTitle = !compactHeight && titleMode != .inline
+        largeTitle = !compactHeight && !hides && titleMode != .inline
             && (titleMode == .large || screen.defersRootBar || hasPrincipal
                 || (hasTitle && !(screens[0].title ?? "").isEmpty))
         // The visible screen's word on the tab bar goes to the tab view around the stack.
         if let tab = screen.bars.visibility[.tab], outer?.visibility[.tab] == nil { outer?.visibility[.tab] = tab }
         // A presented search hides the bar.
         let presentsSearch = screen.search?.session.active == true
-        let hides = screen.bars.hides(.navigation)
         let shows = hasTitle || screens.count > 1 || screen.toolbar.contains { $0.isAtTop } || screen.search != nil
             || screen.bars.visibility[.navigation] == .visible
         height = presentsSearch || hides ? 0 : largeTitle ? 106 : (shows ? 54 : 0)

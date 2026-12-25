@@ -23,6 +23,9 @@ compile on the target.
 - A `Spacer` among the navigation bar's items traps. A `toolbarBackground` of a style that is no `Color` traps once it would be drawn.
 - A `ToolbarContent` type of the app's own, with a `body`, traps with `ToolbarContent.body`.
 - `UIToolbar`: the bar of a `bottomBar` item outside every stack is a private view (see the probes below).
+- `SwiftUI/Toolbars/keyboard_item_with_focus` brings the keyboard up beside a `keyboard` item and traps with
+  `ToolbarItemPlacement.keyboard`: the target has no keyboard toolbar. Its golden keeps the item's content at the
+  origin and reports no bar, so it does not say where the simulator draws the item.
 
 ## Drawing
 
@@ -31,8 +34,6 @@ compile on the target.
 
 ## Probes that wait for another area
 
-- `SwiftUI/Toolbars/keyboard_item_with_focus` focuses a `TextField` through `@FocusState`. The target declares neither, so the probe does not build
-  there until a text input area declares them. No other view the target has brings up a SwiftUI keyboard toolbar.
 - `SwiftUI/Toolbars/bottom_item_without_stack` records a view whose class reflects as `UIToolbar`. The target declares no such class (it is not in
   `api-docs/UIKit.json`), so it records no bar; frames and safe area are the recorded ones.
 

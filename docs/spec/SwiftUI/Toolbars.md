@@ -213,6 +213,7 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
   label in a shared shape.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
 - The overflow button's mark, label and menu.
+- A screen with a title, or a list, under a hidden navigation bar (no large title is used): the content's frame and safe area there.
 
 ## Probe coverage
 

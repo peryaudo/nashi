@@ -93,6 +93,19 @@ private final class HeldField: UITextField {
     override func resignFirstResponder() -> Bool { false }
 }
 
+// A list under a hidden navigation bar, where a title has nowhere to show.
+private struct HiddenList: View {
+    let title: String
+
+    var body: some View {
+        NavigationStack {
+            List { Text("Row") }
+                .navigationTitle(title)
+                .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+}
+
 // A button that brings the keyboard up, beside a keyboard item the target cannot show.
 private struct Typing: View {
     let stacked: Bool
@@ -131,6 +144,8 @@ private struct Typing: View {
             case "lone-hidden-inside": Lone(hiddenInside: true)
             case "lone-hidden-around": Lone().toolbar(.hidden, for: .bottomBar)
             case "tabbed": Tabbed()
+            case "hidden-list": HiddenList(title: "Settings")
+            case "hidden-list-untitled": HiddenList(title: "")
             case "typing": Typing(stacked: false)
             case "typing-stacked": Typing(stacked: true)
             default: Root()

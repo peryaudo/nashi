@@ -4110,6 +4110,19 @@ precondition(germanSize.width > englishSize.width)
                 finally:
                     os.kill(pid, signal.SIGKILL)
 
+            # A title does not show over a list whose navigation bar is hidden: not one pixel differs.
+            tops = []
+            for screen in ("hidden-list", "hidden-list-untitled"):
+                environment["NASHI_TOOLBAR_SCREEN"] = screen
+                session, pid = launch()
+                try:
+                    pixel = picture(session, screen)
+                    tops.append([pixel(x / 3, y / 3) for y in range(0, 900, 2) for x in range(0, 1206, 2)])
+                finally:
+                    os.kill(pid, signal.SIGKILL)
+            self.assertGreater(len(set(tops[1])), 2)
+            self.assertEqual(sum(a != b for a, b in zip(*tops)), 0)
+
             # The modifiers inside a tab reach the bar of the stack around the tab view.
             environment["NASHI_TOOLBAR_SCREEN"] = "tabbed"
             session, pid = launch()
