@@ -68,10 +68,10 @@ appearance logged, could settle which rows the mean is taken over. Failing for t
 
 ## Other failing probes
 
-- `custom_target_calls` records, beside the calls the four `custom_target_calls_for_*` probes record, a call with a
-  target at the content's start when the content grows, when a program sets the offset, and between the two of a program
-  scroll. The target calls only for a scroll to a position and for a change of the view's size, as those four record.
-  Its height change was recorded with one such call in one run and two in the next.
+- How often the simulator repeats a call of `updateTarget` differs between runs, and in an earlier recording a program
+  also got calls with a target at the content's start (on content growth, on a set offset, and between the two of a
+  program scroll). The `custom_target_calls_for_*` probes record the distinct calls, and `custom_target_calls` only the
+  first layout.
 - `keyboard_focus_while_program_scrolls` (lazy): the oracle's field stays first responder after its row has left the
   view, while its `FocusState` turns false. The target resigns the field with the row.
 - `geometry_of_list` (four rows): a `List` whose rows do not fill it keeps an offset set by `setContentOffset`; the

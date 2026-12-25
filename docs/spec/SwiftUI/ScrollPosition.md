@@ -140,6 +140,8 @@ No probe or recording drags, so these are Nashi's choices on top of the pages; u
   `Binding(get:set:)` records each write.
 - Use rows of fixed, unequal heights so that neighbouring answers differ by more than a pixel, a screen with safe areas,
   and offsets just either side of a half row.
+- The simulator does not repeat a call of `updateTarget` the same number of times in every run (one call in one
+  recording and two in another for one height change; oracle observation). Record the distinct calls, not their count.
 
 ## Observed
 

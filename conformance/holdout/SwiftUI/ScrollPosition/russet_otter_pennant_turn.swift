@@ -260,6 +260,13 @@ private struct Spy: ScrollTargetBehavior {
     }
 }
 
+// How often one call repeats differs from run to run, so each distinct call is recorded once.
+private func distinct(_ calls: [String]) -> [String] {
+    calls.reduce(into: []) { kept, call in
+        if !kept.contains(call) { kept.append(call) }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_ScrollPosition_russet_otter_pennant_turn(_ r: Recorder) {
     let journal = Journal()
@@ -270,7 +277,7 @@ func probe_SwiftUI_ScrollPosition_russet_otter_pennant_turn(_ r: Recorder) {
     mounted(screen) { window, view in
         @MainActor func take(_ key: String) {
             settle(window)
-            r.record(key, spy.log)
+            r.record(key, distinct(spy.log))
             recordOffset(r, key + "Offset", view)
             spy.log = []
         }

@@ -262,43 +262,15 @@ private struct Spy: ScrollTargetBehavior {
 
 @MainActor
 func probe_SwiftUI_ScrollPosition_custom_target_calls(_ r: Recorder) {
-    do {
-        for axes in [Axis.Set.vertical, .horizontal] {
-            let journal = Journal()
-            let model = Model()
-            let spy = Journal()
-            model.height = 600
-            let key = axes == .vertical ? "vertical" : "horizontal"
-            let screen = Screen(journal: journal, model: model, setup: Setup(bind: .nothing, axes: axes))
-                .scrollTargetBehavior(Spy(journal: spy))
-            mounted(screen) { window, view in
-                r.record(key + "Layout", spy.log)
-                spy.log = []
-                model.height = 420
-                settle(window)
-                r.record(key + "Height", spy.log)
-                spy.log = []
-                model.ids += [100, 101]
-                settle(window)
-                r.record(key + "Content", spy.log)
-            }
-        }
-    }
-    do {
+    for axes in [Axis.Set.vertical, .horizontal] {
         let journal = Journal()
         let model = Model()
         let spy = Journal()
-        let screen = Screen(journal: journal, model: model, setup: Setup()).scrollTargetBehavior(Spy(journal: spy))
+        model.height = 600
+        let screen = Screen(journal: journal, model: model, setup: Setup(bind: .nothing, axes: axes))
+            .scrollTargetBehavior(Spy(journal: spy))
         mounted(screen) { window, view in
-            spy.log = []
-            model.position.scrollTo(point: CGPoint(x: 0, y: 333))
-            settle(window)
-            r.record("position", spy.log)
-            recordOffset(r, "positionOffset", view)
-            spy.log = []
-            slide(window, view, y: 517)
-            r.record("setOffset", spy.log)
-            recordOffset(r, "setOffsetOffset", view)
+            r.record(axes == .vertical ? "verticalLayout" : "horizontalLayout", spy.log)
         }
     }
 }

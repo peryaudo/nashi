@@ -260,6 +260,13 @@ private struct Spy: ScrollTargetBehavior {
     }
 }
 
+// How often one call repeats differs from run to run, so each distinct call is recorded once.
+private func distinct(_ calls: [String]) -> [String] {
+    calls.reduce(into: []) { kept, call in
+        if !kept.contains(call) { kept.append(call) }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_ScrollPosition_custom_target_calls_for_content_change(_ r: Recorder) {
     for (key, axes) in [("vertical", Axis.Set.vertical), ("horizontal", Axis.Set.horizontal)] {
@@ -278,7 +285,7 @@ func probe_SwiftUI_ScrollPosition_custom_target_calls_for_content_change(_ r: Re
                     model.ids.removeLast(12)
                 }
                 settle(window)
-                r.record("\(key)\(input)", spy.log)
+                r.record("\(key)\(input)", distinct(spy.log))
                 recordOffset(r, "\(key)\(input)Offset", view)
             }
         }
