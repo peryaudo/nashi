@@ -392,6 +392,15 @@ private struct GridKey: Equatable {
         }.max() ?? defaultTrackSpacing
     }
 
+    /// The first line of each kind with its length at this breadth, which stands for its kind until the lines
+    /// are measured.
+    func samples(_ lines: [Line], _ tracks: [Track], breadth: CGFloat) -> [(line: Line, length: CGFloat)] {
+        var seen: Set<LazyRole> = []
+        return lines.filter { seen.insert($0.role).inserted }.map {
+            ($0, measure($0, tracks, breadth: breadth, appearing: false).length)
+        }
+    }
+
     func gap(before line: Line) -> CGFloat {
         if let spacing { return max(0, spacing) }
         return state.gaps[key(line)] ?? defaultTrackSpacing
@@ -454,10 +463,9 @@ private struct GridKey: Equatable {
         let lines = lines(of: cells, across: columns.count)
         // Lengths measured across another breadth do not hold.
         if let key = state.key, key != GridKey(cross: breadth, items: items) {
-            var units: [LazyRole: CGFloat] = [:]
-            for line in lines where units[line.role] == nil {
-                units[line.role] = measure(line, columns, breadth: breadth, appearing: false).length
-            }
+            let units = Dictionary(uniqueKeysWithValues: samples(lines, columns, breadth: breadth).map {
+                ($0.line.role, $0.length)
+            })
             var total: CGFloat = 0
             for (index, line) in lines.enumerated() { total += (index > 0 ? gap(before: line) : 0) + units[line.role]! }
             state.reported = total + total / CGFloat(max(1, deferral.reached)) * CGFloat(deferral.unbuilt)
@@ -489,6 +497,13 @@ private struct GridKey: Equatable {
             rearranged = state.key.map { $0.items == items } == true
             state.key = gridKey
             state.forget()
+            // The kept row's new place counts a header before it by its own length, not as a row.
+            if rearranged {
+                for sample in samples(lines, columns, breadth: breadth) {
+                    state.lengths[key(sample.line)] = sample.length
+                    state.roles[key(sample.line)] = sample.line.role
+                }
+            }
         }
         let unit = firstLength(lines, columns, breadth: breadth)
         func intersects(_ start: CGFloat, _ length: CGFloat) -> Bool {

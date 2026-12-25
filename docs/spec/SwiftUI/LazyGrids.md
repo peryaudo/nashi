@@ -112,7 +112,9 @@ Column wording is for `LazyVGrid`; a `LazyHGrid` does the same with rows and its
 - O15. A changed `columns` array rebuilds the rows and keeps the offset within the new content (`columns_change`). A
   changed width or height keeps the first row on screen in its place (`width_change`,
   `offset_kept_when_width_changes_columns`); an offset past the new end is only brought back to it
-  (`offset_kept_when_height_changes_rows`).
+  (`offset_kept_when_height_changes_rows`). An unscrolled grid of sections stays at its start across a change of
+  breadth, its header at its own length (`sectioned_content_size_after_columns_width_change`,
+  `sectioned_content_size_after_rows_height_change`).
 - O16. An adaptive item that its maximum holds short leaves the rest to the later items
   (`adaptive_capped_before_flexible`). A flexible item whose maximum equals its minimum has that length
   (`flexible_maximum_at_minimum`). A grid beside a color in a stack takes its share of the length across it and only
@@ -127,14 +129,11 @@ Column wording is for `LazyVGrid`; a `LazyHGrid` does the same with rows and its
 ## Not known
 
 The recordings follow no rule found for: the content size after scrolling a grid of several sections or of rows of
-growing lengths; which of two columns cut by an edge a `LazyHGrid` mounts after a long jump, in one record of one
+growing lengths, or some content sizes of a grid of sections after its breadth changes
+(`sectioned_content_size_after_*`); which of two columns cut by an edge a `LazyHGrid` mounts after a long jump, in one record of one
 length; and the offsets `scrollTo` reaches to cells not yet built. Nashi takes a header's and footer's own lengths once a
 later section than the first layout's is built, takes each section not evaluated as the mean of those that are, and
 has `scrollTo` evaluate every section to find its view. See [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
-
-Asked and not yet answered: the content size and offset of an unscrolled grid of sections before and after a change of
-breadth that changes its column or row count (`sectioned_content_size_after_columns_width_change`,
-`sectioned_content_size_after_rows_height_change`).
 
 ## Not probed
 

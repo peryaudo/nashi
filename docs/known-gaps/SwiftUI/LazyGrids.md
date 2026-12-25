@@ -33,6 +33,8 @@ frames match except where a row says otherwise.
 | `content_size_row_steps_three_sections_*`, spacing 0: content length once section 1 is built | 735 (columns), 739 (rows) | 720 |
 | the same, spacing 8 | 894 (columns, section 1), 890 (rows, section 2) | 880 once section 1 is built |
 | the same four probes, spacing 8: cells built as a section is reached | one cell of its first row | both a pass later |
+| `sectioned_content_size_after_columns_width_change`, `..._rows_height_change`: three sections, content length at breadths 190 and 340 | 1287, 806 | 1329, 884 |
+| the same: two sections, content length at breadth 250 | 381 | 374 |
 | `pinned_headers`: content height, spacing 0 and 9 | 854, 1151 | 840, 1047 |
 | `pinned_footers_and_both`: content height, footers (at rest, scrolled) and both (at 100, further) | 845, 845, 973, 973 | 920, 840, 1058, 978 |
 | `pinned_in_rows`: content width, headers, footers (at rest, at 310) and both | 814, 1128, 1128, 1035 | 904, 1104, 1024, 955 |
@@ -42,8 +44,9 @@ frames match except where a row says otherwise.
 
 The content length of a grid of several sections changes when a later section is first built, by amounts that differ
 between columns and rows, and that of rows of growing lengths follows the estimate of a SwiftUI grid; no rule found gives
-either. `scroll_to_cell_and_header` follows from it. What a change of breadth does to the content length of an
-unscrolled grid of sections is asked by `sectioned_content_size_after_*`, which have no golden yet.
+either. `scroll_to_cell_and_header` follows from it. No rule found gives
+the content length that `sectioned_content_size_after_*` record after a change of breadth either; their offsets,
+frames and built cells match.
 
 The column a `LazyHGrid` mounts last after a long jump: of the columns cut by the far edge, the recorded ones mount one
 with 20 or 30 points showing and leave out one with 10 (150 long, jump of 500). Jumps that cut the far column by 5 to 30
