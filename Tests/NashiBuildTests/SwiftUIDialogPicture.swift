@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: Apache-2.0
+// An alert, an alert with a text field and a confirmation dialog in the picture of a session, and what
+// taps on them do (docs/spec/SwiftUI/Dialogs.md).
+import SwiftUI
+
+private func log(_ line: String) {
+    print(line)
+    fflush(nil)
+}
+
+private struct Root: View {
+    @State private var asking = true
+    @State private var naming = false
+    @State private var choosing = false
+    @State private var name = ""
+
+    var body: some View {
+        ZStack {
+            VStack(spacing: 0) {
+                Color.white.frame(height: 40)
+                Button("Name") { naming = true }
+                Spacer()
+            }
+            Button("Open") { choosing = true }
+                .confirmationDialog("Share photo", isPresented: $choosing, titleVisibility: .visible) {
+                    Button("Copy link") { log("copy") }
+                    Button("Remove", role: .destructive) { log("remove") }
+                } message: {
+                    Text("Anyone with the link can see it.")
+                }
+        }
+        .alert("Delete draft", isPresented: $asking) {
+            Button("Delete", role: .destructive) { log("delete") }
+            Button("Keep", role: .cancel) { log("keep") }
+        } message: {
+            Text("This cannot be undone.")
+        }
+        .alert("Sign in", isPresented: $naming) {
+            TextField("Account", text: $name)
+            Button("Enter") { log("enter") }
+        }
+        .onChange(of: asking) { log("asking \(asking)") }
+        .onChange(of: choosing) { log("choosing \(choosing)") }
+    }
+}
+
+@main private struct DialogPictureApp: App {
+    var body: some Scene { WindowGroup { Root() } }
+}

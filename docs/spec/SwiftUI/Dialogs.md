@@ -6,7 +6,7 @@ either while a Boolean binding is true or, with `presenting:`, while it is true 
 Evaluation and identity are in [ViewCore](ViewCore.md) and [Updates](Updates.md), button roles in [Buttons](Buttons.md), a text field's binding in [TextFields](TextFields.md), and the other modal
 presentations in [Sheet](Sheet.md) and [Covers](Covers.md).
 
-No oracle answer is recorded for this area yet. Everything below is either documented (with its page) or listed under "Unspecified" as not probed.
+The oracle answers are under "Oracle answers", what the target does is under "Target behavior", and what no probe holds is under "Not probed".
 
 ## Scope
 
@@ -73,74 +73,71 @@ button on the leading side or at the bottom; on an action sheet destructive butt
 
 ## What a probe can do
 
-A probe can set the binding and the value from code and read the tree, so presentation and closing by code can be recorded at every step. No touch can be delivered
-([TouchEvents](../../spec/UIKit/TouchEvents.md)). Whether `accessibilityActivate()` on a button's element runs the action of an alert is not known: an attempt on a tab bar found no element
-([TabView](TabView.md)). A field's text might be set through the public text input methods of the `UITextField` found in the window; not tried. Where neither works, the behavior of a tap is held by
-a session test of the target.
+A probe sets the binding and the value from code and reads the tree. `accessibilityActivate()` on a label of an open alert or dialog, or on a view that holds it, returns `false` and runs nothing
+(`activate_alert_buttons`, `activate_dialog_buttons`, `activate_again`), so what a tap does is held by the session test `Tests/NashiBuildTests/test_dialog_picture.py`.
 
-## Unspecified: confirm with a probe
-
-Each entry names the answers that a probe has to tell apart. None has a golden.
+## Oracle answers
 
 Tree and presentation:
 
-- Q1. Where an open alert, and an open dialog, stand in the window's tree: a second subtree beside the presenter's (as for the sheet) or a child of it; which public classes and frames it has; whether
-  there is a dimming view and its color; and which of the texts and buttons appear as views, layers or accessibility elements. Whether the presenter's frames or accessibility elements change.
-- Q2. Frames of the alert's plate, title, message, field and buttons for short and long texts: width fixed or following the content; button row side by side for two buttons and stacked otherwise, or
-  decided by the length of the titles; where long texts wrap and whether the plate scrolls.
-- Q3. The form of a confirmation dialog on the oracle's iPhone under iOS 26: a sheet at the bottom edge, a popover or plate anchored at the view that carries the modifier, or a centered plate;
-  and whether the anchoring view's place changes the frames (two places of the modified view).
-- Q4. Whether the change to the presented state is in the tree in the same step as the write or only after a run-loop turn, and the same for closing; `onAppear`/`onDisappear` of the presenter and
-  any content (none expected to be called, not confirmed).
-- Q5. When the `actions` and `message` closures and the presenter's `body` run: while not presented (never or on every evaluation), on presentation, and after a change of state the closures read
-  while open (content updates or stays). The counts.
-- Q6. Two presentation modifiers true at the same time (two alerts on one view or on parent and child, an alert with a dialog, an alert over a sheet or inside sheet content): which shows, what
-  happens to the other binding (kept or written false), and whether the second shows after the first closes.
-- Q7. Presented from the start (the binding true at mount): whether it shows and in which step.
+- An open alert or dialog is a second subtree of the window, on a controller that is presented: style `custom` for an alert, `popover` for a dialog; the controller's view is the plate
+  (`presenter_while_open`, `alert_tree_snapshot`, `dialog_tree_snapshot`). An alert has a full-screen view of black at 0.2 behind it; a dialog does not dim the page (`drawn_dimming`).
+- A binding that is true at mount shows the dialog at once (`initially_presented`). The presenter gets no `onAppear` or `onDisappear` call (`presenter_while_open`).
+- When code writes `false` while it is open, the dialog closes and `false` is written to the binding twice (`code_driven_presentation`, `presenter_while_open`).
+- `actions` and `message` run when the modifier is built, on every evaluation of the presenter's body, open or not (`closure_counts`). An open dialog keeps the texts and buttons it opened
+  with (`content_updates_while_open`).
+- While one is open, another alert that is asked for is not shown, and is not shown later when the first closes (`queued_alerts_same_view`, `alert_and_dialog_one_view`); of two asked at once
+  the one attached first to the view shows. In one order (dialog open, alert asked for) the alert appears after the dialog closes (`alert_and_dialog_one_view`, one input; see the gaps file).
+- An alert asked for on the presenter of an open sheet closes the sheet, writing its binding once, and then shows (`alert_with_sheet`).
 
 Buttons and order:
 
-- Q8. The order of buttons for each mix of roles: none, `cancel`, `destructive`, with two, three and more buttons, and for each declaration order (cancel first or last). Whether the order is the
-  declaration order, or cancel moves to an end, or destructive moves; whether alerts and dialogs differ; the layout direction of a side-by-side pair.
-- Q9. Two buttons with role `cancel`: both shown, one only, or a trap.
-- Q10. The added buttons: the title of the standard "OK" of an alert with no actions, and whether a button list with only a destructive or only plain buttons gets a "Cancel" added in an alert (D7 says
-  not) or in a dialog (D8 says so), and whether it is visible on the oracle's device or only dismissal by a tap outside (D9 style).
-- Q11. An empty `actions` closure in a confirmation dialog: only the dismiss action, or nothing at all.
-- Q12. Which button is prominent or bold: the cancel one, the first, the one with `defaultAction`, none; the text colors of default, cancel and destructive buttons, enabled and `.disabled(true)`.
+- An alert with two buttons that fit has them side by side, the cancel one left, else in declaration order; three or more are stacked in declaration order with the cancel button last
+  (`order_alert_pairs`, `order_alert_three`, `order_alert_many`, `frames_alert_long_buttons`). Destructive buttons are not moved.
+- A dialog on the oracle's device stacks its buttons in declaration order and leaves cancel buttons out, and also disabled ones (`order_dialog`, `order_again`, `button_text_styles`).
+- Of several cancel buttons only the last is kept (`two_cancel_alert`, `two_cancel_dialog`).
+- An alert or dialog with no actions gets "OK". An alert with a destructive button and no cancel button gets "Cancel"; a dialog never gets one (`added_buttons_alert`, `added_buttons_dialog`,
+  `added_buttons_again`, `empty_dialog_actions`).
+- A button shows the first `Text` of its label, and is left out if there is none. In an alert a loose `Text` and a `Toggle`'s label show as buttons; in a dialog they are left out; pictures and
+  colors are left out in both (`button_label_kinds`, `contents_in_alerts_again`, `contents_in_dialogs_again`, `views_that_are_not_buttons`).
+- No button or title is bold except the title. All have the label color, a message the secondary label color (`button_text_styles`).
 
-Contents (D11, D12):
+Titles and messages:
 
-- Q13. A label that is not a single `Text` (`Label`, `Image` with text, a custom view): the button shown with its text only, left out whole, or shown; a non-button view among the actions (a `Text`,
-  a `Toggle`): left out or shown; `Group`, `ForEach`, `if` around buttons: flattened.
-- Q14. A message of styled `Text` (bold, color, font), of several `Text` views, and an empty one: the style dropped, the texts joined or only the first taken, no message row.
-- Q15. A title that is empty, or a `Text` with modifiers: no title row or an empty one; the style kept or dropped.
-- Q16. A title or message given as a string key with format arguments or Markdown: how it is shown.
-
-Confirmation dialog title:
-
-- Q17. For `automatic`, `visible` and `hidden` on the oracle's iPhone: whether the title shows, with and without a message; whether `hidden` hides the message too.
+- A message is the first `Text` of its builder; an empty one gives no row. Without a title the message takes the title's place and size (`message_forms`, `message_and_title_forms_again`,
+  `title_forms`). Styles of a title or message `Text` change no frame.
+- A dialog shows its title only for `titleVisibility` `.visible`; the message shows in every case (`title_visibility`, `title_visibility_again`).
+- A title key is not read as Markdown; a message, a button's title and a title resource are (`title_interpolation_and_markdown`, `message_and_title_forms_again`).
 
 `presenting:`:
 
-- Q18. `isPresented` true with a `nil` value: nothing shown, and the binding kept true or written false; whether it appears when the value arrives later.
-- Q19. The value changed or set to `nil` while open: content stays, updates, or the alert closes (D4 says later changes are ignored).
-- Q20. Which value the closures of a second presentation get.
+- With a `nil` value the alert opens all the same, with the title and "OK", and keeps that content when a value arrives (`presenting_nil_then_value`, `presenting_again`). The value of the opening
+  stays until it closes (`presenting_value_changes`).
 
 Text fields:
 
-- Q21. `TextField` and `SecureField` among the actions of an alert: the frame and place (above the buttons), the prompt as placeholder, one and two fields, the order when written after the buttons;
-  whether a text field in a confirmation dialog is left out.
-- Q22. Writes to the field's binding: on every change of the text, or on commit or on a button; the value shown when the binding already holds text; whether the field keeps the focus and shows a keyboard.
-- Q23. A button disabled by the field's text (`.disabled(name.isEmpty)`): whether it updates while the alert is open.
+- Fields stand between the message and the buttons, 35 high and 13 apart, in declaration order, and the first takes the focus, with the plate centered above the keyboard. The binding is written
+  with the field's text when it gains the focus, on every change and when it loses the focus (`field_layout`, `field_writes`, `field_again`). A dialog leaves fields out (`field_in_dialog`).
 
-Actions:
+## Target behavior
 
-- Q24. On activation of a button: the order of the action's call, the write of `false` to the binding and the removal from the tree; the number of writes; and what `isPresented` reads inside the action.
-  With `presenting:`, whether the value is still the presented one inside the action.
-- Q25. An action that sets `isPresented` to true again, or presents another alert: the new one shows or the dismissal wins.
-- Q26. Closing by code (`false` written while open): no action called, and no extra write by SwiftUI.
-- Q27. Whether a tap on the dimming area closes an alert or a dialog on the oracle's device, and what it writes.
+`Sources/SwiftUI/DialogContent.swift` reads the builders, `DialogView.swift` opens and closes, `DialogPresentation.swift` builds the views.
 
-Look (read from the simulator's picture, not by probes of single pixels):
+- Plate and places, from `frames_*`: an alert is 320 wide, centered in the safe area (above the keyboard with fields); texts are 30 in from its sides, buttons 48 high, 16 in and 8 apart. A dialog
+  is 240 wide, wider for a long button title, at most the screen less 36.
+- A dialog is a popover: above the view it is attached to when it fits 10 inside the safe area, else below, else beside it, else from 10 below the safe area's top; a view that fills the screen has
+  it in the middle (`frames_dialog_anchor`, `frames_dialog_long_texts`, `drawn_around_plate`).
+- A tap on a button runs the action, then writes `false` to the binding and closes. A tap outside a dialog writes `false` and closes, and runs no action. A tap outside an alert does nothing.
+- A button follows the `disabled` of the latest evaluation; titles and actions stay those of the opening.
+- A dialog's labels get their accessibility entries when it opens, and its buttons are accessibility elements with the button trait.
+- The plate is opaque with a soft shadow and no glass (ADR-0301).
 
-- Q28. Whether the open alert and dialog have a soft shadow on iOS, the color of the dimming, the corner radius of the plate and the plates of the buttons.
+## Not probed
+
+- A tap: the order of the action, the write and the removal, what `isPresented` reads inside the action, whether an action that presents again wins, and what a tap outside writes or runs (Q24, Q25, Q27).
+  A probe cannot deliver one; the target writes `false` once, after the action.
+- Whether `disabled` follows a text field's binding while the alert is open (Q23): no probe reads the button's enabled state.
+- The title length at which two alert buttons stack; the target stacks when a title is wider than its button less 24.
+- The default button chosen by `keyboardShortcut(.defaultAction)` (Q12): not declared.
+- A dialog whose button list is taller than the screen, and an alert that is: nothing scrolls.
+- An alert asked for over a full-screen cover; the target closes it as it closes a sheet.

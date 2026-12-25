@@ -117,7 +117,7 @@ private func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat, 
     var itemID: AnyHashable?
     private weak var controller: UIViewController?
     private let isCover: Bool
-    private let dismiss: @MainActor () -> Void
+    let dismiss: @MainActor () -> Void
     private var detents: Set<PresentationDetent> = [.large]
     private var selection: Binding<PresentationDetent>?
     private var current: PresentationDetent?

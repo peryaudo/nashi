@@ -256,3 +256,4 @@ SwiftUI/ScrollContainers
 SwiftUI/AppStorage
 SwiftUI/TextContents
 UIKit/ElevatedLevel
+SwiftUI/Dialogs
