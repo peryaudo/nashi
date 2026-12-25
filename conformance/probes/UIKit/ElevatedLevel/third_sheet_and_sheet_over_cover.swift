@@ -190,7 +190,7 @@ func probe_UIKit_ElevatedLevel_third_sheet_and_sheet_over_cover(_ r: Recorder) {
         let sheet = UIViewController()
         show(sheet, from: cover, as: .pageSheet, in: window)
         r.record("overCoverLevels", [level(cover), level(sheet)])
-        r.record("overCoverFrame", frame(cover.view, window), as: .geometry)
+        r.record("coverUnderFrame", frame(cover.view, window), as: .geometry)
         sample(r, "overCover", sheet.view, window)
         close(window)
     }
