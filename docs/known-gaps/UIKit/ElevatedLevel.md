@@ -5,13 +5,26 @@
 
 - `UITraitOverrides` declares `userInterfaceLevel` only; its other traits, its subscripts, `contains(_:)` and
   `remove(_:)` are not declared.
-- `currentContext` and `overCurrentContext` from a presented controller trap; only the window's root presents them.
 - `fullScreenCover(item:onDismiss:content:)` is not declared; `SwiftUI/Covers` takes it. The dismissal and
   callbacks of a cover are not checked by this area.
 - A `UILabel` an app makes draws no text, in a sheet or elsewhere: the gap is that of the label, not of the level.
-- A third sheet, a sheet over a full-screen cover and the lower sheet under another are not recorded
-  (`docs/spec/UIKit/ElevatedLevel.md`, "Not probed").
 - A review finding that names a holdout probe is open, not verified against the oracle: The levels that a child of a navigation controller presented as a page sheet reads in `viewDidLoad` and `viewWillAppear`, from its own traits and from `UITraitCollection.current`.
 - Review finding open, not verified against the oracle: `docs/spec/UIKit/ElevatedLevel.md`:62: For `present(_:animated:completion:)` from the window's root with `currentContext` or `overCurrentContext`: whether the presenter's view stays in the window, and which appearance callbacks the presenter gets on presentation and dismissal.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/AssetImages.swift`:124: For `Image(uiImage:)` of an image whose tint is a system background color, shown in a sheet in the dark style: which components the tint is drawn with (the target uses those of the base level).
-- Review finding open, not verified against the oracle: `Sources/UIKit/UIViewController.swift`:466: For a `pageSheet` or `formSheet` presentation, or a SwiftUI sheet, on iPhone in landscape: the `userInterfaceLevel` of the presented content and the background it is drawn with (the target gives the base level).
+
+## Public probes left failing
+
+- `containers_in_sheet` waits for `UITabBarController`.
+- `drawn_colors_in_sheet` waits for `UIRectFill`, which `api-docs/UIKit.json` does not list.
+- `moved_and_reused_after_sheet` waits for `UITraitUserInterfaceLevel` and `UIView.registerForTraitChanges`
+  (`UIKit/UITraitCollection`).
+- `representable_in_swiftui_presented` waits for `UIViewRepresentable` and `UIViewControllerRepresentable`.
+- `swiftui_styles_presented` waits for `ShapeStyle.background`.
+- `third_sheet_and_sheet_over_cover`: with three sheets the oracle draws the two lower ones 370 points wide,
+  from 72 and 62; the target leaves them at their own frames (402 wide, from 62 and 72). One recording of three
+  sheets gives no rule: the lower sheet's frame with two and with four would settle it. Over a full-screen cover
+  the oracle records (0.078431, 0.098039, 0.070588) inside the sheet and (0.043137, 0.058824, 0.035294) above
+  it, where the target gives the sheet's elevated background; no rule found explains these.
+
+Probes that draw a full window more than once run past the time limit in a Work step's unoptimized build
+(`harness/build-kinds.md`) and pass in the full build.

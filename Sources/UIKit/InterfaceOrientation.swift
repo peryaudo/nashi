@@ -74,11 +74,11 @@ internal enum InterfaceGeometry {
     // What a sheet over a compact height is told it turns to, though it fills the window.
     private static let compactSheetTransitionSize = CGSize(width: 414, height: 394)
 
-    // A sheet over a sheet starts 10 points lower (docs/spec/UIKit/ElevatedLevel.md).
-    static func sheetFrame(in window: UIWindow, overSheet: Bool) -> CGRect {
+    // A sheet from a presented controller starts 10 points lower (docs/spec/UIKit/ElevatedLevel.md).
+    static func sheetFrame(in window: UIWindow, lowered: Bool) -> CGRect {
         var frame = window.bounds
         if orientation.isLandscape { return frame }
-        let top = window.safeAreaInsets.top + (overSheet ? 10 : 0)
+        let top = window.safeAreaInsets.top + (lowered ? 10 : 0)
         frame.origin.y += top
         frame.size.height -= top
         return frame
@@ -258,16 +258,14 @@ internal enum InterfaceGeometry {
             controller = current.presentedViewController
         }
         for wrapper in window.subviews.compactMap({ $0 as? WindowPresentationView }) {
-            // The orientation decides a sheet's level.
-            defer { wrapper.userInterfaceStyleDidChange() }
-            guard wrapper.dimsBehindSheet else {
+            guard wrapper.restsAsSheet else {
                 wrapper.frame = window.bounds
                 wrapper.subviews.first?.frame = wrapper.bounds
                 continue
             }
             if let card = wrapper.subviews.first as? WindowPresentationView {
                 wrapper.frame = window.bounds
-                card.frame = sheetFrame(in: window, overSheet: wrapper.coversSheet)
+                card.frame = sheetFrame(in: window, lowered: wrapper.isLowered)
                 var container: UIView = card
                 while let inner = container.subviews.first {
                     inner.frame = container.bounds
@@ -275,7 +273,7 @@ internal enum InterfaceGeometry {
                     container = inner
                 }
             } else {
-                wrapper.frame = sheetFrame(in: window, overSheet: wrapper.coversSheet)
+                wrapper.frame = sheetFrame(in: window, lowered: wrapper.isLowered)
                 wrapper.subviews.first?.frame = wrapper.bounds
             }
             wrapper.refreshSafeArea()
@@ -336,10 +334,19 @@ extension UIViewController {
     }
 
     public var traitCollection: UITraitCollection {
-        if let view = viewIfLoaded { return view.traitCollection }
+        if let view = viewIfLoaded {
+            // A view's own written level does not reach its controller.
+            let inherited: UIUserInterfaceLevel = view.isElevatedByPlace ? .elevated : .base
+            let traits = view.traitCollection
+            let level = traitOverrides.level ?? inherited
+            if level == traits.userInterfaceLevel { return traits }
+            var values = traits.values
+            values.userInterfaceLevel = level
+            return UITraitCollection(values: values)
+        }
         var values = TraitValues.device
         if let level = traitOverrides.level { values.userInterfaceLevel = level }
-        else if presentationElevates { values.userInterfaceLevel = .elevated }
+        else if isPresentedElevated { values.userInterfaceLevel = .elevated }
         InterfaceGeometry.apply(&values)
         if overrideUserInterfaceStyle != .unspecified { values.userInterfaceStyle = overrideUserInterfaceStyle }
         return UITraitCollection(values: values)

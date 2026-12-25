@@ -68,7 +68,8 @@ internal func nashiPlaceSheet(_ controller: UIViewController, _ height: CGFloat,
         card.center = CGPoint(x: screen.midX, y: screen.maxY - inset - card.bounds.height * scale / 2)
         card.cutFloatingSheetCorners(bottomRadius: (62 - inset) / scale)
     } else {
-        var frame = InterfaceGeometry.sheetFrame(in: window)
+        let wrapper = card.superview as? WindowPresentationView ?? card
+        var frame = InterfaceGeometry.sheetFrame(in: window, lowered: wrapper.isLowered)
         if height < maximum {
             frame = CGRect(x: 0, y: screen.maxY - height - safe.bottom, width: screen.width, height: height + safe.bottom)
         }

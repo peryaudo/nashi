@@ -155,19 +155,21 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         didSet { if isPresentedElevated != oldValue { viewIfLoaded?.userInterfaceStyleDidChange() } }
     }
     internal func leavePresentationLevel() { isPresentedElevated = false }
-    // In landscape a sheet is a cover, which does not raise the level (docs/spec/UIKit/ElevatedLevel.md).
-    internal var presentationElevates: Bool {
-        guard isPresentedElevated else { return false }
-        let isSheet = modalPresentationStyle == .formSheet || modalPresentationStyle == .pageSheet
-        return !(isSheet && InterfaceGeometry.orientation.isLandscape)
-    }
     private var ownTraitOverrides = UITraitOverrides()
     public var traitOverrides: UITraitOverrides {
         get { ownTraitOverrides }
         set {
             ownTraitOverrides = newValue
-            viewIfLoaded?.userInterfaceStyleDidChange()
+            // The controller reads a written level at once, its view in a window at its next layout
+            // (docs/spec/UIKit/ElevatedLevel.md, U9).
+            if viewIfLoaded?.window == nil { applyTraitOverrides() } else { viewIfLoaded?.setNeedsLayout() }
         }
+    }
+    internal private(set) var levelForView: UIUserInterfaceLevel?
+    internal func applyTraitOverrides() {
+        guard levelForView != ownTraitOverrides.level else { return }
+        levelForView = ownTraitOverrides.level
+        viewIfLoaded?.userInterfaceStyleDidChange()
     }
     internal var coversPresenter: Bool { modalPresentationStyle == .fullScreen || modalPresentationStyle == .currentContext }
     private weak var presentationWindow: UIWindow?
@@ -203,8 +205,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         let root = window.rootViewController
         let style = target.modalPresentationStyle
         let isSheet = style == .formSheet || style == .pageSheet
-        // With no context below the root, the current context is the root's (ElevatedLevel.md).
-        let inContext = (style == .currentContext || style == .overCurrentContext) && self === root
+        // With no context below them, the root and a presented controller are the current context
+        // (docs/spec/UIKit/ElevatedLevel.md).
+        let inContext = (style == .currentContext || style == .overCurrentContext) && (self === root || presenter != nil)
         guard isSheet || inContext || style == .fullScreen || style == .overFullScreen else {
             nashiUnimplemented("UIViewController.present(_:animated:completion:)")
         }
@@ -284,8 +287,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     target.forwardWillAppear(flag, whileCurrent: current)
                     guard current() else { return }
                 }
+                // The sheet a context presentation is made in, whose place it takes.
+                let within = inContext ? nashiSheetCard(self) as? WindowPresentationView : nil
+                let outer = within?.superview as? WindowPresentationView ?? within
+                let inSheet = outer?.restsAsSheet == true
                 let overSheet = isSheet && (self.modalContainer as? WindowPresentationView)?.dimsBehindSheet == true
-                let frame = isSheet ? InterfaceGeometry.sheetFrame(in: window, overSheet: overSheet) : window.bounds
+                let lowered = isSheet ? self.presenter != nil : inSheet && outer?.isLowered == true
+                let frame = isSheet || inSheet ? InterfaceGeometry.sheetFrame(in: window, lowered: lowered) : window.bounds
                 let hostingSheet = isSheet && target.usesHostingSheetContainer
                 let wrapper = WindowPresentationView(frame: hostingSheet ? window.bounds : frame)
                 target.modalContainer = wrapper
@@ -322,11 +330,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 }
                 window.addSubview(wrapper)
                 guard current() else { return }
+                wrapper.restsAsSheet = isSheet || inSheet
+                wrapper.isLowered = lowered
                 if isSheet {
                     wrapper.coversSheet = overSheet
                     wrapper.dimsBehindSheet = true
-                    card.cutSheetCorners()
                 }
+                if wrapper.restsAsSheet { card.cutSheetCorners() }
                 if isSheet && self === root {
                     target.dimmedView = self.viewIfLoaded
                     self.viewIfLoaded?.dimsTintForSheet = true

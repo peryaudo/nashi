@@ -743,6 +743,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.layoutIfNeeded() }
     }
     fileprivate func layoutOwnViewIfNeeded() {
+        owningController?.applyTraitOverrides()
         ((self as? UIWindow) ?? window)?.hasEstablishedSafeArea = true
         retainSafeAreaInsets()
         let needsLayout = layoutPending
@@ -1131,8 +1132,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // docs/spec/UIKit/ElevatedLevel.md: a presented controller and a sheet's card are elevated, and
     // what lies below them in the hierarchy with them.
     internal var isElevated: Bool {
-        if let level = ownTraitOverrides.level ?? owningController?.traitOverrides.level { return level == .elevated }
-        return owningController?.presentationElevates == true || superview?.isElevated ?? coveredElevation
+        if let level = ownTraitOverrides.level ?? owningController?.levelForView { return level == .elevated }
+        return isElevatedByPlace
+    }
+    internal var isElevatedByPlace: Bool {
+        owningController?.isPresentedElevated == true || superview?.isElevated ?? coveredElevation
     }
     private var ownTraitOverrides = UITraitOverrides()
     public var traitOverrides: UITraitOverrides {
@@ -2285,11 +2289,11 @@ internal final class WindowPresentationView: UIView {
     internal var dimsBehindSheet = false { didSet { updateDimming() } }
     // Whether what this dims is itself a sheet.
     internal var coversSheet = false { didSet { updateDimming() } }
+    // The frame of a sheet, which a context presentation inside one takes too.
+    internal var restsAsSheet = false
+    internal var isLowered = false
     internal var isSheetCard = false
-    // In landscape a sheet fills the window as a cover does (docs/spec/UIKit/ElevatedLevel.md).
-    internal override var isElevated: Bool {
-        isSheetCard && !InterfaceGeometry.orientation.isLandscape || super.isElevated
-    }
+    internal override var isElevated: Bool { isSheetCard || super.isElevated }
     internal func cutSheetCorners() {
         layer.nashiCornerCut = Self.smoothCut(radius: 38, atBottom: false)
         layer.nashiScreenCornerCut = Self.smoothCut(radius: 62, atBottom: true)
