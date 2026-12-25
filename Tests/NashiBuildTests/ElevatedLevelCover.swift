@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// A full-screen cover is updated and closed while it has its presenter out of the window, from the root and
-// from a sheet; and the current context that a child of the root defines traps (docs/spec/UIKit/ElevatedLevel.md).
+// A SwiftUI full-screen cover is presented over the full screen, so that its presenter stays in the window, and
+// is updated and closed from there, from the root and from a sheet; and the current context that a child of the root defines traps (docs/spec/UIKit/ElevatedLevel.md).
 import Foundation
 import SwiftUI
 import UIKit
@@ -68,12 +68,13 @@ private struct InSheet: View {
     }
     wait("the cover is up") { chain().count == depth && Hooks.close != nil && chain().last!.view.window != nil }
     let presenter = chain().dropLast().last ?? host
-    precondition(presenter.view.window == nil, "the presenter is out of the window")
+    precondition(chain().last!.modalPresentationStyle == .overFullScreen, "the cover is over the full screen")
+    precondition(presenter.view.window === window, "the presenter stays in the window")
     Hooks.bump!()
     wait("the cover's content follows the presenter's state") { Hooks.seen.last == 1 }
     Hooks.close!()
     wait("the cover closes") { chain().count == depth - 1 && Hooks.dismissals == 1 }
-    precondition(presenter.view.window === window, "the presenter is back")
+    precondition(presenter.view.window === window, "the presenter is in the window after the cover")
     window.isHidden = true
 }
 

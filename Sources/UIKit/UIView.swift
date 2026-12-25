@@ -1128,8 +1128,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         coveredElevation = isElevated
         removeFromSuperview()
     }
-    // Out of the window because a cover lies over it, itself or with a view above it.
-    internal var isUnderCover: Bool { superview?.isUnderCover ?? (coveredUserInterfaceStyle != nil) }
     // docs/spec/UIKit/ElevatedLevel.md: a presented controller and a sheet's card are elevated, and
     // what lies below them in the hierarchy with them.
     internal var isElevated: Bool {
@@ -2327,11 +2325,6 @@ private final class WindowResponder: UIResponder {
 }
 
 // Nashi-owned Swift ABI entry points for SwiftUI's color scheme and interface level.
-@_silgen_name("_NashiIsUnderCover")
-@usableFromInline
-@MainActor
-internal func nashiIsUnderCover(_ view: UIView) -> Bool { view.isUnderCover }
-
 @_silgen_name("_NashiIsElevated")
 @usableFromInline
 @MainActor

@@ -6,8 +6,8 @@
 - `UITraitOverrides` declares `userInterfaceLevel` only; its other traits, its subscripts, `contains(_:)` and
   `remove(_:)` are not declared.
 - `currentContext` and `overCurrentContext` from a presented controller trap; only the window's root presents them.
-- `fullScreenCover(item:onDismiss:content:)` is not declared; `SwiftUI/Covers` takes it, with dismissal and the
-  callbacks of a cover, which this area does not check.
+- `fullScreenCover(item:onDismiss:content:)` is not declared; `SwiftUI/Covers` takes it. The dismissal and
+  callbacks of a cover are not checked by this area.
 - A `UILabel` an app makes draws no text, in a sheet or elsewhere: the gap is that of the label, not of the level.
 - A third sheet, a sheet over a full-screen cover and the lower sheet under another are not recorded
   (`docs/spec/UIKit/ElevatedLevel.md`, "Not probed").

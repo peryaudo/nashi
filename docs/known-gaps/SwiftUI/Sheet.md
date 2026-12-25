@@ -14,8 +14,8 @@ Detents, the drag indicator, interactive dismissal, the item form and the covers
 - Interactive dismissal: dismissing by a swipe down, with the write of `false` that SwiftUI then makes to the binding, and `interactiveDismissDisabled(_:)`. No probe can deliver a touch in the oracle's host
   app ([TouchEvents](../../spec/UIKit/TouchEvents.md)).
 - `sheet(item:onDismiss:content:)`.
-- Full-screen covers: `fullScreenCover(item:onDismiss:content:)`. `fullScreenCover(isPresented:onDismiss:content:)` is declared for the levels of
-  [UIKit/ElevatedLevel](../../spec/UIKit/ElevatedLevel.md); its dismissal and callbacks are not checked.
+- Full-screen covers: `fullScreenCover(item:onDismiss:content:)`. `fullScreenCover(isPresented:onDismiss:content:)` is declared under
+  [SwiftUI/EnvironmentActions](../../spec/SwiftUI/EnvironmentActions.md).
 
 ## Not named by the goal
 
