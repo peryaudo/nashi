@@ -75,26 +75,31 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
         let (child, drawLeaving) = engine.takingDepartures {
             engine.build(content, node: node.child(0), environment: environment, revision: revision)
         }
+        // Content left with nothing to draw leaves what departs from it to whatever is around.
+        let carrier = (child.members ?? [child]).firstIndex { $0.count > 0 }
+        if carrier == nil { engine.departures.append(drawLeaving) }
         // A layer's appearance actions run before the view's.
         let contentUpdates = engine.takeUpdates(from: position)
         func layered(_ base: ViewLayout, memberIndex: Int) -> ViewLayout {
-            let layer = engine.drawingDepartures {
+            func build() -> ViewLayout {
                 EvaluationContext.overlaysContent.withValue(true) {
                     stackAxis.$value.withValue(nil) {
                         engine.build(background, node: node.child(memberIndex + 1), environment: environment, revision: revision)
                     }
                 }
             }
+            // A layer around nothing may never be drawn itself.
+            let layer = carrier == nil ? build() : engine.drawingDepartures(build)
             return ViewLayout(count: base.count, options: base.options, transition: base.transition, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect, proposal in
                 let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
                 if inFront {
-                    if memberIndex == 0 { drawLeaving() }
+                    if memberIndex == carrier { drawLeaving() }
                     var preferences = base.render(in: rect, proposal: proposal)
                     merge(&preferences, layer.render(in: layerRect, proposal: rect.size))
                     return preferences
                 }
                 var preferences = layer.render(in: layerRect, proposal: rect.size)
-                if memberIndex == 0 { drawLeaving() }
+                if memberIndex == carrier { drawLeaving() }
                 let contentPreferences = base.render(in: rect, proposal: proposal)
                 if base.isScrollingList {
                     // A list contributes its default for keys produced only by its background.

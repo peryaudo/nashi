@@ -63,6 +63,45 @@ private struct Screen: View {
     }
 }
 
+/// Where the only view of some content can go, leaving that content with nothing to draw.
+private enum Around: CaseIterable {
+    case overlay, overlayOfGroups, background, backgroundWithLayerGoingToo
+}
+
+private struct Named: View {
+    let name: String
+    let journal: Journal
+    @State private var times = 0
+    var body: some View {
+        Color(UIColor.red).frame(width: 80, height: 40)
+            .onAppear {
+                times += 1
+                journal.log.append("\(name) appear \(times)")
+            }
+            .onDisappear { journal.log.append("\(name) disappear \(times)") }
+    }
+}
+
+private struct Emptied: View {
+    let around: Around
+    let journal: Journal
+    @State private var shown = true
+    private var only: some View { Group { if shown { Named(name: "content", journal: journal) } } }
+    var body: some View {
+        journal.show = { shown = $0 }
+        return VStack {
+            switch around {
+            case .overlay: only.overlay { Color.clear }
+            case .overlayOfGroups: Group { only }.overlay { Color.clear }
+            case .background: only.background { Color.clear }
+            case .backgroundWithLayerGoingToo:
+                only.background { if shown { Named(name: "layer", journal: journal) } }
+            }
+            Color(UIColor.blue).frame(width: 80, height: 40)
+        }
+    }
+}
+
 @MainActor private func settle(_ window: UIWindow) {
     for _ in 0..<5 {
         window.layoutIfNeeded()
@@ -114,5 +153,31 @@ private struct Screen: View {
         second.released = true
         settle(window)
         require(journal.log == ["disappear 1"], "removal ended: \(journal.log)")
+
+        for around in Around.allCases {
+            removalEnds(around, in: window)
+        }
+    }
+
+    /// A removal with an animation ends, and the view that comes back is a new one.
+    private static func removalEnds(_ around: Around, in window: UIWindow) {
+        let journal = Journal()
+        window.rootViewController = UIHostingController(rootView: Emptied(around: around, journal: journal))
+        settle(window)
+        // A layer around nothing is not drawn, so only the content is sure to say it left.
+        let content = { journal.log.filter { $0.hasPrefix("content") } }
+        require(content() == ["content appear 1"], "\(around) mounting: \(journal.log)")
+        journal.log = []
+        let dial = Dial()
+        withAnimation(Animation(Held(dial: dial))) { journal.show?(false) }
+        settle(window)
+        require(content() == [], "\(around) held removal: \(journal.log)")
+        dial.released = true
+        settle(window)
+        require(content() == ["content disappear 1"], "\(around) removal ended: \(journal.log)")
+        journal.log = []
+        journal.show?(true)
+        settle(window)
+        require(content() == ["content appear 1"], "\(around) return: \(journal.log)")
     }
 }

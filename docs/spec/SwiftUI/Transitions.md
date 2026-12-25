@@ -83,7 +83,8 @@ Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the h
 each effect (offset, scale, opacity) are animated as any other value of a view is (O9). The two directions share them where both make the same kinds of change in the same
 order, and each has its own where they differ, which no recording shows. A leaving view is drawn from its last layout, without being evaluated again, under the opacity, scale,
 blur and offset of the modifiers that were around it, by the animation of the change that removed it (O3), beneath the content
-of the stack, overlay or background around it (O4, O11). A transition reaches through modifiers and custom views (O12) and stops at `VStack`, `HStack` and `ZStack`; the one nearest to the view counts (O12).
+of the stack, overlay or background around it (O4, O11). An overlay or background whose content has nothing left to draw leaves the leaving
+view to what is around it, so that the removal ends (U15). A transition reaches through modifiers and custom views (O12) and stops at `VStack`, `HStack` and `ZStack`; the one nearest to the view counts (O12).
 
 ## Questions put to the probes
 
