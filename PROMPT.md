@@ -202,6 +202,8 @@ Each role's model is written in exactly one place, the `model:` field of its def
 
 Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.
 
+**The design is held at three places (ADR-0351).** Before the planner writes a goal it reads the lines of §6, §8 and §9.1 that name the item's module or subject; the goal carries what they demand or names the section, and departs from a line only together with an ADR and the change of that line. For the reviewer a departure from these lines is a must-fix finding: one the diff makes goes to its owner, one the goal itself asks for goes to the planner. An ADR written inside an item that chooses a format, a dependency or an architecture names the lines it was held against, and the planner reads such ADRs in its daily review.
+
 The planner orders the backlog: product items (those that change `Sources/` or add probes) come before process items, and a process item is queued only when a judge is wrong, a rule of §2 is at stake, or a product item cannot run. It keeps `BACKLOG.md` and `docs/known-gaps.md` to what is live; pruned content is deleted, not archived.
 
 ### 4.5 Flows
@@ -474,7 +476,7 @@ Fuzzers to build at a minimum:
 - **L1 Runtime:** The objc4 port, Blocks, autorelease pools, weak references, the Swift–ObjC bridge, `NashiRuntime` (unimplemented traps, the virtual clock, main RunLoop integration).
 - **L2 Foundations:** The ObjC-layer Foundation (§6.1), `NSAttributedString`, `UserDefaults`, `Bundle`, the sandbox directory layout, `Timer`, `URLSession` (with response injection), `Combine`, `Observation` integration, `os.Logger`.
 - **L3 Graphics:** `CoreGraphics` (geometry types, transforms, paths, bitmap drawing, fill/stroke/clip/gradients/shadows/blending, color spaces, images), `ImageIO` (using existing FOSS codecs: decoding of PNG, JPEG, GIF, and WebP, and encoding of PNG and JPEG), `QuartzCore` (`CALayer` and the major subclasses, implicit and explicit animations, transactions, timing functions, `CADisplayLink`, compositing). All time is the virtual clock.
-- **L3' Text:** Font parsing, glyph rasterization, and shaping are left to existing FOSS; on top of that, implement the APIs and behavior of `CoreText` (fonts, lines, framesetters, line breaking, truncation). Values observed through public APIs, such as line-break positions and truncation results, are matched to the oracle. The test fonts are used as the substitute for the system font.
+- **L3' Text:** Font parsing, glyph rasterization, and shaping are left to existing FOSS; on top of that, implement the APIs and behavior of `CoreText` (fonts, lines, framesetters, line breaking, truncation). Values observed through public APIs, such as line-break positions and truncation results, are matched to the oracle. The product brings openly licensed fonts in place of the system font (ADR-0270, ADR-0295, ADR-0307), and the judge compares what depends on them loosely (§7.1).
 - **L4 UIKit:** App and scene lifecycle. The responder chain, hit testing, touch delivery, gesture recognizers. `UIView` and the drawing and layout cycles. Auto Layout (constraint solver, anchors, layout guides, safe area, `UIStackView`). View controller containment, modals, and transitions; navigation; tabs. `UIScrollView` (inertia, bounce). `UITableView`, `UICollectionView` (flow, compositional, diffable data source). Labels, text input, the keyboard. The full set of controls. `UIImage`, `UIColor` (dynamic colors), `UIFont`, Dynamic Type, traits, `UIAppearance`. Alerts. Accessibility. The rendering of system UI may be a simple look of our own, but its visible parts are drawn and not left out (§1), and the public structure, frames, and contributions to the safe area and layout margins must match.
 - **L5 SwiftUI:** `View`, `ViewBuilder`, modifiers. State management and differential updates via a dependency graph. Layout (size proposals, Stacks, `Grid`, `Layout`, `GeometryReader`, alignment guides). `Text`, `Image`, `Shape`, `Canvas`, `Color`. Animations, transactions, gestures. `List`, `ScrollView`, `NavigationStack`, `TabView`, `sheet`, `alert`, `Form`, controls. UIKit integration. `App` / `Scene`. Container types are built on top of L4. For material and glass-effect modifiers, match the shape of the API and the effect on layout, and draw a plausible look (a translucent fill, a rim, a soft shadow) instead of nothing (§1); its pixels are not matched.
 - **L6 System services (fakes):** `CoreLocation`, `UserNotifications`, `StoreKit`, `PhotosUI`, `AVFoundation`, permission dialogs, `MapKit`, `WebKit`. Match the shape of the API; responses are injected from `nashi`. Default responses match the initial state (for permissions, not determined). `CoreData` and `SwiftData` are not fakes; they are implemented on top of SQLite.
@@ -503,6 +505,9 @@ nashi build [<path>] [--scheme <s>] [--target <t>] [--configuration debug|releas
                                      Build a SwiftPM package or .xcodeproj. Diagnostics are returned as (file, line, message) tuples
 nashi test [<path>] [--filter <pattern>] [--ui]
                                      Run XCTest. With --ui, also run XCUITest-compatible tests
+nashi build --plan [--leave-out-missing] [<path>]
+                                     Print how the project description is read, without building
+nashi install <app-id> <executable>  Register a prebuilt executable under an app ID, for `nashi run <app-id>` (ADR-0215)
 nashi clean [<path>]                 Delete build products
 ```
 
@@ -511,9 +516,10 @@ nashi clean [<path>]                 Delete build products
 nashi run [<path>] [--name <session>] [--device <preset>] [--appearance light|dark]
           [--locale <id>] [--timezone <id>] [--text-size <category>]
           [--arg <a>]... [--env <K=V>]... [--url <url>] [--window]
-          [--network stub|live] [--audio off|device]
+          [--network stub|live] [--audio off|device] [--fixtures <dir>] [--wait]
                                      Build (if needed), launch, and print the session ID. With --window, also open a GTK window
                                      Defaults: stub answers requests by injected responses only, off opens no sound device (ADR-0313)
+                                     --fixtures answers every request from a directory; --wait returns when the app exits
 nashi sessions                       List running sessions
 nashi stop [<session>] [--all]       Terminate a session
 nashi relaunch [--keep-data]         Relaunch the app with the same settings
@@ -523,7 +529,9 @@ nashi relaunch [--keep-data]         Relaunch the app with the same settings
 ```
 nashi ui [--depth <n>] [--max-nodes <n>] [--all]
                                      Return an overview of the accessibility elements as an indented listing with references (@e1…)
-nashi tree [--layers]                The entire view hierarchy (same schema as the oracle's snapshot)
+nashi tree [--layers] [--no-client|--bring-client]
+                                     The entire view hierarchy (same schema as the oracle's snapshot). The last two read it
+                                     without, or bring, the accessibility client (docs/spec/NashiHost/SessionRequests.md)
 nashi inspect <selector>             All properties of one element
 nashi screenshot [-o <file.png>] [--element <selector>] [--scale 1|2|3]
                                      Write a PNG and print its path
@@ -565,6 +573,7 @@ nashi set locale <id>
 nashi open-url <url>
 nashi lifecycle background|foreground|terminate|memory-warning
 nashi push <payload.json>            Deliver a remote notification
+nashi notification tap <identifier>  Tap a delivered notification (ADR-0324)
 nashi permission <service> grant|deny|reset
 nashi location <lat>,<lon>
 nashi network offline|online

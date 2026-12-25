@@ -4,6 +4,29 @@ Format: number, date, purpose, situation, decision, rationale, rejected alternat
 
 Numbers are not reused. This file holds the decisions in force that nothing else states. The planner's daily review deletes an ADR that is no longer needed (PROMPT.md §4.6, ADR-0147): one that nothing outside this file cites, one whose rule is a tool with tests, one that records a single incident or a settled rule; an ADR that sources, the harness, `PROMPT.md` or `CLAUDE.md` cite by number goes only after the citation is rewritten, and an ADR that stays is reworded to read without the deleted one. The text of a deleted ADR is in git's history (those deleted on 2026-12-07 with the machinery the overhaul of ADR-0064 removed, cycles, shards, the merge queue, the build daemon and usage records, are on `backup/main-before-rewrite`). The order of the backlog and the reason an item waits are written in its line and its commit message, and an incident in the commit that answers it, not in an ADR. Where a kept ADR names a cycle, a shard or the queue, that is how the decision was reached then; the rules themselves are in `PROMPT.md` and the role prompts now, where an agent definition under `.claude/agents/` states each rule an ADR cites as R<n>.
 
+## ADR-0351 — Items are held against the design of PROMPT.md, and what an audit of main found
+
+- Purpose: no item departs unseen from what PROMPT.md §6, §8 and §9.1 ask for, and each departure on main on 2026-12-24 has an item or a decision (the console, on the human's question how the SQLite of §8 L6 could be ignored).
+- Situation (2026-12-24, planner). The planner queued `SwiftData/StoreOnDisk` with a format of Nashi's own, the implementer recorded it in ADR-0273, and the reviewer judged the diff by that goal. No role compared the goal with §8.
+- Decision (1), the planner. It reads the lines that name the module or the subject before it writes a goal; the goal carries them or names the section. In force now (PROMPT.md §4.4).
+- Decision (2), the reviewer. The flow puts the lines into its task, found from the item's module by one script, so that nothing rests on memory. A departure the diff makes goes to the owner as any finding; one that the goal asks for ends the run for the planner, since no worker can repair a goal. `harness/design-lines` builds it.
+- Decision (3), ADRs of items. One that chooses a format, a dependency or an architecture has a line that names the lines of PROMPT.md it was held against. The reviewer checks that, since no script can tell which ADR makes such a choice; the planner reads them in its daily review.
+- The audit, by reading `Sources/`, `nashi`, the gaps files and the backlog; nothing was run. Departures, each with what follows:
+  - L6, SQLite: `SwiftData/StoreInSQLite` (ADR-0350).
+  - L1, L3 and §8.1, one virtual clock: `Date()`, the run loop, animations, `TimelineView`, audio positions and notifications read the machine's clock or one of their own. `NashiHost/VirtualClock` and `NashiHost/RealtimeClock` are queued (ADR-0313).
+  - L2, `os.Logger`: there is no module `os` and no gaps file says so, though 12 target apps import `os` or `OSLog`. `harness/logging-modules` and `os/Logger`. The M4 record stands: it counted Foundation's names.
+  - §8.1, one table of commands from which `nashi help` and `docs/cli.md` come, and errors with a hint: the command is a Python program at the root with neither, and `Sources/nashi/main.swift` only traps. `nashi/CommandTable`.
+  - §8.1, commands without a place in the specification: `install`, `notification tap` and the options `--plan`, `--leave-out-missing`, `--fixtures`, `--wait`, `--no-client` and `--bring-client`. The tests, the recordings of apps or the launch of prebuilt programs use them. They stay and §8.1 now names them; this record is the ADR it asks for.
+  - L3', "the test fonts are used as the substitute for the system font": superseded by the fonts of ADR-0270, ADR-0295 and ADR-0307. The line is corrected.
+- Read as no departure:
+  - L5, containers on top of L4: SwiftUI's `List` stands on `UIScrollView`, text fields on `UITextField`, form controls on `UISwitch`, `UISlider` and `UISegmentedControl`. The recorded trees show no `UICollectionView` or `UITableView` by a public name under a list, so a list needs neither. The line asks for L4's views where a recording shows them.
+  - The command in Python: §6.1 fixes the language of the frameworks, not of the command; the app's process is Swift.
+  - §6.3: ten areas with probes, two of `CoreGraphics` and eight of `UIKit`, are not listed for the target. §7.6 allows that until an item implements them; M6 and M10 are not complete with them unlisted.
+  - L2 and L6, real network and sound: `--network live` and `--audio device` stand beside the injected defaults (ADR-0313).
+- Not built yet, and no departure, since their milestone is to come: storyboard and xib, Auto Layout, tables, collections and tabs of UIKit (M9, M10), the layer subclasses and `CADisplayLink` (M8), `Grid` and `Layout` (M11), `CoreData`, `CoreLocation`, `StoreKit`, `PhotosUI`, `MapKit` and `WebKit` (M12), `nashi test`, `mcp` and the other missing commands (M13).
+- Rejected: a role of its own that compares each item with the design (a further session for every item); the whole of §8 in every reviewer's task (most of it is about other modules).
+- Not verified: whether the behavior of what exists fulfils its line in detail, which the probes judge; the state on arm64.
+
 ## ADR-0350 — One SQLite store under SwiftData and Core Data
 
 - Purpose: make PROMPT.md §8 L6, "`CoreData` and `SwiftData` are not fakes; they are implemented on top of SQLite", true with one store layer, and say where it stands, on which dependency and in which order (the console, on the human's question, 2026-12-24).
