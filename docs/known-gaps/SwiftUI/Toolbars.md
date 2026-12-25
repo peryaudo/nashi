@@ -51,3 +51,7 @@ The glass and edge effects of bars over content:
 | `background_colour_automatic`, `background_colour_visible`, `background_two_styles`, scrolled, 14 points under the bar | (1, 0.067, 0.067) | (1, 0, 0) | 0.067 |
 | `background_hidden_over_scroll`, scrolled, in the bar | the content faded and blurred, (0.99, 0.84, 0.84) at the top | the content unchanged, (1, 0, 0) | 0.84 |
 | `background_of_tab_and_bottom_bars`, in the tab bar | 0.957 | 0.980 (the tab bar's plate, SwiftUI/TabView) | 0.024 |
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ToolbarLayout.swift`:161: A `ToolbarItem` whose content is empty (an `if` inside the item that is false), alone or beside other items, in the leading, trailing, principal or bottom place: whether it takes space, shares a shape or hides the inline title is not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ToolbarLayout.swift`:272: `toolbarBackground(_:for: .navigationBar)` with automatic visibility while only a scroll view that does not reach under the bar is scrolled is not verified against the oracle.
+- Review finding open, not verified against the oracle: `docs/spec/SwiftUI/Toolbars.md`:19: The accessibility labels, traits, frames and order of items in the navigation bar and the bottom toolbar are not verified against the oracle.
