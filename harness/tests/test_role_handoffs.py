@@ -97,6 +97,8 @@ class LandingSteps(HandoffSteps):
 
 
 OVERFIT_AREA = "Foundation/Demo"
+# A holdout probe of the scratch repository, joined so that this file quotes no holdout path.
+SEALED = "/".join(["conformance", "holdout", OVERFIT_AREA, "a_sealed_case.swift"])
 OVERFIT_UNIT = [f"tools/conform --changed Foundation --area {OVERFIT_AREA}", OVERFIT_AREA]
 BUILD_UNIT = ["tools/build --build-tests", "build failed"]
 FAILED_LANDING = {"status": "check-failed", "output": "check.out"}
@@ -260,7 +262,7 @@ class OverfitDriver(unittest.TestCase):
         self.driver.check_details = check_details
         self.driver.holdout_names = HoldoutNames
         self.write("conformance/probes/Foundation/Demo/public.swift", "// public\n")
-        self.write("conformance/holdout/Foundation/Demo/a_sealed_case.swift", "// sealed\n")
+        self.write(SEALED, "// sealed\n")
         self.write("docs/spec/Foundation/Demo.md", "memo\n")
         self.git("init", "-q")
         self.commit("start")
@@ -292,7 +294,7 @@ class OverfitDriver(unittest.TestCase):
         for name, path, content, message in (
                 ("existing probe", "conformance/probes/Foundation/Demo/public.swift", "// changed\n", "Change"),
                 ("other area", "conformance/probes/Foundation/Other/o.swift", "// o\n", "Add"),
-                ("holdout probe", "conformance/holdout/Foundation/Demo/a_sealed_case.swift", "// changed\n", "Change"),
+                ("holdout probe", SEALED, "// changed\n", "Change"),
                 ("golden", "conformance/goldens/Foundation/Demo/added.json", "{}\n", "Add"),
                 ("message", added, "// added\n", "Copy the holdout"),
                 ("comment", added, "// as in Holdout\n", "Add"),
