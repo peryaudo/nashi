@@ -129,3 +129,5 @@ Nothing yet.
 - `Scene.defaultAppStorage(_:)` (D8, U13): a probe cannot run a scene. An app recording that reads a key in the window, with the scene modified and
   with and without an inner modifier on the view, would settle it.
 - A change made by another process or an app extension sharing an app group: needs two processes on one store.
+- U26: a probe cannot record a diagnostic, and one that does not compile stops the oracle run of the whole area. The declarations have only the
+  `Int` and `String` initializers, after D3.

@@ -10,4 +10,4 @@ declaration on the target:
 
 ## Not verified against the oracle
 
-- The cases under "Not probed" of the memo: `Scene.defaultAppStorage(_:)` and changes by another process.
+- The cases under "Not probed" of the memo: `Scene.defaultAppStorage(_:)`, changes by another process and the diagnostic for another raw value type.
