@@ -8,8 +8,13 @@ incremental and full builds.
 ## Units
 
 Each is made by one step, in this order: the units of `build-frameworks` (below), `Symbols`,
-`CoreImage`, `QuartzCore`, `UIKit`, the other modules of `TARGET_SWIFT_MODULES`, each
+`CoreImage`, `QuartzCore`, `NashiPublicSuffixes`, `UIKit`, the other modules of `TARGET_SWIFT_MODULES`, each
 executable. ProbeKit, the probe host and the stages are not units: they are made as before.
+
+`NashiPublicSuffixes` is the list of domain suffixes of `ThirdParty/effective-tld-names` (MPL-2.0,
+unmodified) and `Sources/UIKit/PublicSuffixes`, compiled without optimization into a static library
+that `UIKit` links and does not export (`Sources/UIKit/build-module`). It is made when its sources,
+the script or what it reads changes; `UIKit` claims the same sources, since it links them.
 
 ## The units of the frameworks
 
@@ -193,7 +198,48 @@ compiler's statistics (`-stats-output-dir`, `-driver-time-compilation`), summed 
 | serialization and symbol graph | 4 |
 | linking | 0.1 |
 
-`EffectiveTLDNames.swift` alone takes 19 s and `UIView.swift` 10 s. Nothing of this was changed.
+`EffectiveTLDNames.swift` alone takes 19 s and `UIView.swift` 10 s.
+
+### `UIKit` with jobs side by side and the suffix list apart
+
+`build-module` gives the compiler `-j` with the number of `harness/compiler_threads.py`: the rule
+`build-frameworks` has, one thread per GiB of the memory limit among its bounds, so 30 jobs under
+the 30 GiB of `harness/limited` and 32 here without a limit. One thread is the serial build.
+
+2026-12-25, 32 CPUs shared with other work, the full build's compiler (`-O`), load as noted
+(1-minute, start to end). Wall and processor seconds; memory is the highest sum of the
+proportional set sizes of all processes of the command, sampled every 0.2 s. The load moved far
+during these runs, so only pairs at similar load compare.
+
+The jobs first, `build-module` alone for `UIKit`, the list still a source of `UIKit`:
+
+| jobs | wall, s | processor, s | memory, GiB | load |
+|---|---|---|---|---|
+| 1 | 182 | 172 | 0.50 | 68 to 34 |
+| 32 | 88 | 225 | 1.67 | 73 to 70 |
+
+Then the list apart. The file alone takes 26 s with `-O` and 2 s with `-Onone`. With 32 jobs,
+one after the other at load 32 to 39: 42 s with the list in `UIKit`, 23 s without it, so apart
+it saves 42 - 23 - 2 = 17 s of a full build of `UIKit`, above the 5 s it had to. Nothing was
+repeated: no run could bring 17 s near 5 s.
+
+One job and 32 of the script as it is (load 46 to 89, then 89 to 83: 446 s and 60 s) gave the same
+`UIKit.swiftmodule`, the same exported symbols, which are those from before, and the same public
+declarations of `UIKit` in the symbol graph. The graph's entries for C types of the system differ
+between two builds in any case, also two with one number of jobs.
+
+The whole of `tools/build`, once before and once after:
+
+| build | wall, s | processor, s | memory, GiB | load | `UIKit` unit, s |
+|---|---|---|---|---|---|
+| every unit, before | 1024 | 1389 | 1.81 | 20 to 79 | 378 |
+| every unit, after | 993 | 1552 | 1.86 | 60 to 37 | 38 (and 3 for the list) |
+| one line in a body of `UIKit`, before | 177 | 166 | 0.52 | 41 to 43 | |
+| one line in a body of `UIKit`, after | 32 | 176 | 1.76 | 39 to 37 | |
+
+The two full builds do not compare as a whole: the frameworks, which nothing here changes, ran
+far slower in the second (`FoundationEssentials` 251 s against 158 s). A Work step's build
+(`-Onone`) made `UIKit` in 36 s before and 7 s after (one run each).
 
 ### The units after the frameworks
 

@@ -2224,3 +2224,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): a review finding that comes back with nothing new (the unchanged tree, a goal finding's problem text again, the reviewer's `repeated` mark, or the probe author's `alreadyAnswered`) is classed by the classification of disputes: `probe-only` becomes a gaps line, any other ends the run `stuck` (`harness/item-result.md`, "Findings that come back").
 - Decision (3): no gaps line says that a finding named a holdout probe.
 - Reversal: end the run at every repeat of a review finding, as before.
+
+## ADR-0365 — `UIKit` is compiled by jobs side by side, its suffix list as a module of its own
+
+- Context: `build-module` gave the compiler no `-j`, so the jobs of `UIKit` ran one after another. With jobs side by side the largest, the list of domain suffixes (MPL-2.0, ADR-0332), held up the rest.
+- Decision: the number of jobs is that of `harness/compiler_threads.py`, the rule `build-frameworks` had, moved there. The list, unmodified and in its own file, is compiled with `Sources/UIKit/PublicSuffixes` and without optimization into the module `NashiPublicSuffixes`, a unit of its own, as a static library that `libUIKit.so` links and does not export. It saved 17 s of 42 s of a full build of `UIKit` with 32 jobs, above the 5 s asked (`harness/target-reuse.md`).
+- Rejected: a shared library of its own (another file for every program to find and other exports of `libUIKit.so`); any shorter or generated form of the table (PROMPT.md §2.2.4).
+- Consequence: `UIKit` imports the module with `internal import`, which no client of `UIKit` loads.
+- Reversal: give the file to the compile of `UIKit` again and drop the unit.
