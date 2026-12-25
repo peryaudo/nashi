@@ -34,15 +34,33 @@ class MenuPictureTests(unittest.TestCase):
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
 
             def command(*args):
-                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                deadline = time.monotonic() + HANG_LIMIT
+                while True:
+                    result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                            capture_output=True, text=True, timeout=HANG_LIMIT)
+                    # A reading changes nothing, and a loaded machine can outlast its 5 seconds.
+                    if (args[0] in ("tree", "screenshot") and "timed out" in result.stderr
+                            and time.monotonic() < deadline):
+                        continue
+                    break
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
             command("install", "menus-picture", executable)
-            identifier = command("run", "menus-picture").strip()
-            session = Path(scratch) / ".nashi/sessions" / identifier
-            self.addCleanup(os.kill, int((session / "pid").read_text()), signal.SIGKILL)
+            session = None
+
+            def launch(*arguments, frames):
+                nonlocal session
+                options = [option for argument in arguments for option in ("--arg", argument)]
+                identifier = command("run", "menus-picture", *options).strip()
+                session = Path(scratch) / ".nashi/sessions" / identifier
+                self.addCleanup(os.kill, int((session / "pid").read_text()), signal.SIGKILL)
+                wait_for(lambda: len(placed()) == frames, "frames")
+                return placed()
+
+            def placed():
+                return {line.split()[1]: [float(value) for value in line.split()[2:]]
+                        for line in lines() if line.startswith("frame ")}
 
             def lines():
                 return (session / "output.log").read_text().splitlines()
@@ -56,9 +74,7 @@ class MenuPictureTests(unittest.TestCase):
                     self.assertLess(time.monotonic(), deadline, what)
                     time.sleep(0.05)
 
-            wait_for(lambda: len([line for line in lines() if line.startswith("frame ")]) == 5, "frames")
-            frames = {line.split()[1]: [float(value) for value in line.split()[2:]]
-                      for line in lines() if line.startswith("frame ")}
+            frames = launch(frames=5)
 
             def middle(name):
                 x, y, width, height = frames[name]
@@ -69,7 +85,7 @@ class MenuPictureTests(unittest.TestCase):
                     yield node
                     for child in node.get("children", []):
                         yield from visit(child)
-                document = json.loads(command("tree"))
+                document = json.loads(command("tree", "--session", session.name))
                 for root in document if isinstance(document, list) else [document]:
                     yield from visit(root)
 
@@ -82,17 +98,25 @@ class MenuPictureTests(unittest.TestCase):
                         if node.get("accessibility", {}).get("traits", 0) & BUTTON}
 
             def tap(x, y):
-                command("tap", f"{x},{y}")
+                # On the live stream, with times of its own: no load can make it a long press.
+                client.tap(x, y, time.monotonic())
+                client.wait_until_read()
 
-            client = Client(session)
-            self.addCleanup(client.close)
-            # The client's fingers are taken once it has a picture.
-            client.settle()
+            client = None
+
+            def connect():
+                nonlocal client
+                client = Client(session)
+                self.addCleanup(client.close)
+                # The client's fingers are taken once it has a picture.
+                client.settle()
+
+            connect()
             picture = []
 
             def look():
                 image = Path(scratch) / "picture.png"
-                command("screenshot", "-o", str(image))
+                command("screenshot", "-o", str(image), "--session", session.name)
                 picture[:] = [png_pixels(image.read_bytes())]
 
             def pixel(x, y):
@@ -116,13 +140,19 @@ class MenuPictureTests(unittest.TestCase):
             # A tap opens a menu without a primary action, and its items stand in the order declared
             # under their source.
             self.assertEqual(texts(), {})
+            # The closed views draw their labels where they stand.
+            look()
+            for name, ink in (("Actions", (0, 136, 255)), ("Primary", (0, 136, 255)), ("Hold", (0, 0, 0)),
+                              ("Tappable", (0, 136, 255)), ("Empty", (0, 0, 0))):
+                self.assertGreater(inked(frames[name], ink, 60), 8, name)
             tap(*middle("Actions"))
             found = texts()
-            self.assertEqual(sorted(found), sorted(["First", "Delete", "Group", "Star", "Off", "More"]))
-            tops = [found[title][1] for title in ("First", "Delete", "Group", "Star", "Off", "More")]
+            order = ["First", "Delete", "Share", "With others", "Group", "Star", "Off", "More"]
+            self.assertEqual(sorted(found), sorted(order))
+            tops = [found[title][1] for title in order]
             self.assertEqual(tops, sorted(tops))
             self.assertGreater(found["First"][1], frames["Actions"][1] + frames["Actions"][3])
-            self.assertEqual(sorted(entries()), sorted(["First", "Delete", "Star", "Off", "More"]))
+            self.assertEqual(sorted(entries()), sorted(["First", "Delete", "Share", "Star", "Off", "More"]))
             self.assertTrue(entries()["Off"]["accessibility"]["traits"] & (1 << 8))
             # Every part is drawn where the tree has it: titles, the header, the destructive title in
             # red, the symbol before its title, the submenu's chevron and the shadow around the plate.
@@ -132,6 +162,19 @@ class MenuPictureTests(unittest.TestCase):
                 self.assertGreater(inked(found[title], ink, 60), 8, title)
             self.assertGreater(inked(found["Group"], (138, 138, 142), 40), 8)
             self.assertEqual(inked(found["First"], (255, 56, 60), 60), 0)
+            # A subtitle stands under its title, in the secondary color.
+            self.assertGreater(inked(found["Share"], (0, 0, 0), 60), 8)
+            self.assertGreater(inked(found["With others"], (138, 138, 142), 40), 8)
+            self.assertEqual(inked(found["With others"], (0, 0, 0), 60), 0)
+            # A line stands between the groups, before the header and before the submenu.
+            lines_drawn = [node["rootFrame"] for node in nodes()
+                           if node["rootFrame"][2:] == [250, 1]]
+            self.assertEqual(len(lines_drawn), 2)
+            for x, y, width, _ in lines_drawn:
+                self.assertLess(sum(pixel(x + width / 2, y + 0.5)), 3 * 250)
+                self.assertGreater(sum(pixel(x + width / 2, y - 2.5)), 3 * 250)
+            self.assertTrue(found["Delete"][1] < lines_drawn[0][1] < found["Group"][1])
+            self.assertTrue(found["Off"][1] < lines_drawn[1][1] < found["More"][1])
             star = found["Star"]
             self.assertGreater(inked([star[0] - 36, star[1] - 2, 26, star[3] + 4], (0, 0, 0), 90), 8)
             plate = [node for node in nodes() if node["layer"]["cornerRadius"] == 14]
@@ -152,6 +195,11 @@ class MenuPictureTests(unittest.TestCase):
             tap(*middle_of(found["More"]))
             inner = texts()
             self.assertEqual(sorted(inner), ["Custom", "Deep", "More"])
+            look()
+            head = inner["More"]
+            self.assertLess(head[1], inner["Deep"][1])
+            self.assertGreater(inked(head, (0, 0, 0), 60), 8, "the submenu's heading")
+            self.assertGreater(inked([head[0] - 36, head[1] - 2, 26, head[3] + 4], (0, 0, 0), 140), 4, "its chevron")
             tap(*middle_of(inner["Custom"]))
             wait_for(lambda: ran() == ["custom"], ran())
             self.assertEqual(texts(), {})
@@ -195,6 +243,10 @@ class MenuPictureTests(unittest.TestCase):
             lifted = pictures[0]["rootFrame"]
             self.assertLess(lifted[1], found["Copy"][1])
             self.assertGreater(inked(lifted, (0, 0, 0), 90), 8, "the lifted view's text")
+            # The app behind is dimmed, and the lifted view casts a shadow on it.
+            far = pixel(30, 150)
+            self.assertLess(far[0], 230)
+            self.assertLess(sum(pixel(lifted[0] - 6, lifted[1] + lifted[3] / 2)), sum(far) - 3)
             tap(*middle_of(found["Copy"]))
             wait_for(lambda: ran()[-1] == "copy", ran())
 
@@ -213,6 +265,9 @@ class MenuPictureTests(unittest.TestCase):
             columns, rows = [x for x, _ in green], [y for _, y in green]
             self.assertTrue(90 <= max(columns) - min(columns) <= 100, (min(columns), max(columns)))
             self.assertTrue(50 <= max(rows) - min(rows) <= 60, (min(rows), max(rows)))
+            # The preview's own shape rounds it: its corner is not green, the middle of its top is.
+            self.assertNotIn((min(columns), min(rows)), green)
+            self.assertNotIn((max(columns), min(rows)), green)
             self.assertLess(max(rows), found["Other"][1])
             self.assertEqual(len(ran()), count)
             tap(5, 860)
@@ -223,6 +278,41 @@ class MenuPictureTests(unittest.TestCase):
             release("Empty")
             client.wait_until_read()
             self.assertEqual(texts(), {})
+
+            # A view too tall to be lifted whole is made smaller, and the menu keeps its room.
+            launch("tall", frames=0)
+            connect()
+            client.touch(Client.BEGAN, 0, 201, 450)
+            time.sleep(1.5)
+            client.touch(Client.ENDED, 0, 201, 450)
+            client.wait_until_read()
+            found = texts()
+            self.assertIn("Tall item", found)
+            self.assertLess(found["Tall item"][1] + found["Tall item"][3], 840)
+            tap(*middle_of(found["Tall item"]))
+            wait_for(lambda: ran() == ["tall"], ran())
+
+            # A menu above its source keeps the declared order in a list, and turns it elsewhere.
+            for mode, declared in (("list", True), ("low", False)):
+                low = launch(mode, frames=1)["Low"]
+                connect()
+                tap(low[0] + low[2] / 2, low[1] + low[3] / 2)
+                # A list is a scroll view, which may hand a tap on after it has answered a reading.
+                wait_for(lambda: "One" in texts(), mode)
+                found = texts()
+                self.assertLess(found["One"][1], low[1], mode)
+                self.assertEqual(found["One"][1] < found["Two"][1], declared, mode)
+
+            # A drag of a sheet from a view with a context menu opens nothing, however long it lasts.
+            launch("sheet", frames=1)
+            connect()
+            client.touch(Client.BEGAN, 0, 201, 200)
+            client.touch(Client.MOVED, 0, 201, 260)
+            time.sleep(1.5)
+            self.assertNotIn("Held", texts())
+            client.touch(Client.ENDED, 0, 201, 260)
+            client.wait_until_read()
+            self.assertNotIn("Held", texts())
 
 
 def middle_of(frame):

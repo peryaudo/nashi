@@ -479,7 +479,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
         }
         if isButton {
             // Only `Button` is a bar's button; a navigation link is not.
-            let button = marksBarButton ? BarButton(isText: Content.self == ButtonFace<Text>.self, isImage: child.isImage) : nil
+            let button = marksBarButton ? BarButton(isImage: child.isImage) : nil
             if child.count == 0 {
                 return ViewLayout(barButton: button, count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all).textless()
             }

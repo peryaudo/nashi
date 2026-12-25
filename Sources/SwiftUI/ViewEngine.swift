@@ -897,6 +897,7 @@ private final class UnresolvedBlurLayer: CALayer {
     }
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         if dragging == nil, let touch = touches.first, engine.presentation?.touchMoved(touch) == true {
+            menuHold.cancel()
             pressed?.press?(false)
             pressed = nil
             return

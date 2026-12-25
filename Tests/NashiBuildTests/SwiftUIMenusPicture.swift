@@ -33,6 +33,10 @@ private struct Root: View {
             Menu("Actions") {
                 Button("First") { log("first") }
                 Button("Delete", role: .destructive) { log("delete") }
+                Button {} label: {
+                    Text("Share")
+                    Text("With others")
+                }
                 Section("Group") {
                     Button("Star", systemImage: "star") { log("star") }
                     Button("Off") { log("off") }.disabled(true)
@@ -47,12 +51,66 @@ private struct Root: View {
             Button("Tappable") { log("tappable") }
                 .contextMenu { Button("Other") { log("other") } } preview: {
                     Color(red: 0, green: 1, blue: 0).frame(width: 100, height: 60)
+                        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 30))
                 }.placed("Tappable")
             Text("Empty").contextMenu {}.placed("Empty")
         }
     }
 }
 
+/// A view with a context menu that is taller than a preview may be.
+private struct Tall: View {
+    var body: some View {
+        Color(red: 0, green: 0, blue: 1).frame(width: 300, height: 760)
+            .contextMenu { Button("Tall item") { log("tall") } }
+    }
+}
+
+/// Two menus near the bottom, which open above their sources: one in a list, one in none.
+private struct Low: View {
+    let inList: Bool
+
+    var menu: some View {
+        Menu("Low") {
+            Button("One") {}
+            Button("Two") {}
+        }.placed("Low")
+    }
+
+    var body: some View {
+        if inList {
+            List {
+                ForEach(0..<13, id: \.self) { Text("Row \($0)") }
+                menu
+            }
+        } else {
+            VStack {
+                Spacer()
+                menu
+            }
+        }
+    }
+}
+
+private struct Dragged: View {
+    var body: some View {
+        Color.white.sheet(isPresented: .constant(true)) {
+            Color(red: 1, green: 1, blue: 0).contextMenu { Button("Held") {} }
+                .placed("Sheet")
+        }
+    }
+}
+
 @main private struct MenusPictureApp: App {
-    var body: some Scene { WindowGroup { Root() } }
+    var body: some Scene {
+        WindowGroup {
+            switch CommandLine.arguments.dropFirst().first {
+            case "tall": Tall()
+            case "list": Low(inList: true)
+            case "low": Low(inList: false)
+            case "sheet": Dragged()
+            default: Root()
+            }
+        }
+    }
 }

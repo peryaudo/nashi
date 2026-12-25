@@ -84,7 +84,7 @@ public extension View {
     weak var engine: ViewEngine?
     weak var node: ViewNode?
     var anchor = CGRect.zero
-    var inList = false
+    var scrolls = false
     weak var overlay: MenuOverlay?
 
     func open(at rect: CGRect, isContextMenu: Bool) {
@@ -99,11 +99,11 @@ public extension View {
         self.overlay = overlay
         let source = engine.globalRect(rect)
         if isContextMenu {
-            let lifted = preview.map { overlay.hosted($0, node: node, environment: environment) }
+            let lifted = preview.map { overlay.hosted($0, shape: previewShape, node: node, environment: environment) }
                 ?? overlay.picture(of: source, shape: previewShape)
             overlay.present(entries, at: source, preview: lifted, keepsOrder: true)
         } else {
-            overlay.present(entries, at: source, preview: nil, keepsOrder: inList)
+            overlay.present(entries, at: source, preview: nil, keepsOrder: scrolls)
         }
     }
 }
@@ -116,7 +116,6 @@ private nonisolated struct MenuLayoutView<Label: View, Content: View>: View, Lay
         let source = node.updateValue as? MenuSource ?? MenuSource()
         node.updateValue = source
         (source.content, source.environment, source.engine, source.node) = (menu.content, environment, engine, node)
-        source.inList = engine.isBuildingList
         nonisolated(unsafe) let primary = menu.primaryAction
         let action: @MainActor () -> Void = {
             if let primary { primary() } else { source.open(at: source.anchor, isContextMenu: false) }
@@ -128,6 +127,7 @@ private nonisolated struct MenuLayoutView<Label: View, Content: View>: View, Lay
             let preferences = button.draw(rect, proposal)
             guard !HiddenLayout.active else { return preferences }
             source.anchor = rect
+            source.scrolls = engine.drawsInScrollingContent
             if primary != nil && environment.isEnabled {
                 engine.appendHoldRegion(node: node, layout: button, in: rect) {
                     source.open(at: rect, isContextMenu: false)
@@ -188,6 +188,16 @@ extension EnvironmentValues {
 // MARK: - The long press
 
 private extension ViewEngine {
+    /// Whether what is drawn now is content of a scroll view, a list's rows among it (memo D9).
+    var drawsInScrollingContent: Bool {
+        var view = drawingView ?? host
+        while let current = view {
+            if current is UIScrollView { return true }
+            view = current.superview
+        }
+        return false
+    }
+
     /// A region of no taps is one a long press opens a menu from. It is mapped and clipped as the
     /// regions of taps are.
     func appendHoldRegion(node: ViewNode, layout: ViewLayout, in rect: CGRect, _ open: @escaping () -> Void) {
@@ -486,18 +496,39 @@ private final class MenuOverlay: UIView {
         for appear in reader.appears { appear() }
     }
 
-    /// A custom preview, hosted at the size of its content (memo D12).
-    func hosted(_ preview: any View, node: ViewNode, environment: EnvironmentValues) -> UIView {
+    /// The most room a preview takes, so that the menu keeps its own.
+    private var previewLimit: CGSize {
+        CGSize(width: available.width, height: available.height * MenuMetrics.previewShare)
+    }
+
+    /// A custom preview, hosted at the size of its content (memo D12). One with a shape of its own
+    /// is a picture of it in that shape.
+    func hosted(_ preview: any View, shape: (any Shape)?, node: ViewNode, environment: EnvironmentValues) -> UIView {
         let engine = ViewEngine()
         engine.inheritedEnvironment = environment.outsideTabContent
         let controller = UIHostingController(rootView: node.sheetContent { AnyView(preview) }, engine: engine)
         previewController = controller
-        let area = available
-        let limit = CGSize(width: area.width, height: area.height * MenuMetrics.previewShare)
+        let limit = previewLimit
         var size = controller.sizeThatFits(in: limit)
         size = CGSize(width: min(max(1, size.width), limit.width), height: min(max(1, size.height), limit.height))
         let content: UIView = controller.view
         content.frame = CGRect(origin: .zero, size: size)
+        if let shape {
+            // Inside the safe area, which a hosting view would otherwise keep its content out of.
+            content.frame.origin = available.origin
+            addSubview(content)
+            content.layoutIfNeeded()
+            let outline = shape.path(in: content.bounds).cgPath(at: .zero)
+            let image = UIGraphicsImageRenderer(size: size).image { context in
+                context.cgContext.addPath(outline)
+                context.cgContext.clip()
+                _ = content.drawHierarchy(in: content.bounds, afterScreenUpdates: true)
+            }
+            content.removeFromSuperview()
+            let view = UIImageView(image: image)
+            view.frame = content.bounds
+            return shadowed(view, outline: outline)
+        }
         content.layer.cornerRadius = MenuMetrics.cornerRadius
         content.clipsToBounds = true
         content.isUserInteractionEnabled = false
@@ -505,18 +536,21 @@ private final class MenuOverlay: UIView {
                                                  cornerHeight: MenuMetrics.cornerRadius, transform: nil))
     }
 
-    /// The view itself as it stands, in its preview shape (memo D13).
+    /// The view itself as it stands, in its preview shape (memo D13), made smaller where it would
+    /// leave the menu no room.
     func picture(of rect: CGRect, shape: (any Shape)?) -> UIView {
         guard let window, rect.width >= 1, rect.height >= 1 else { return UIView() }
-        let bounds = CGRect(origin: .zero, size: rect.size)
-        let radius = min(MenuMetrics.cornerRadius, min(rect.width, rect.height) / 2)
+        let scale = min(1, previewLimit.width / rect.width, previewLimit.height / rect.height)
+        let bounds = CGRect(x: 0, y: 0, width: rect.width * scale, height: rect.height * scale)
+        let radius = min(MenuMetrics.cornerRadius, min(bounds.width, bounds.height) / 2)
         let outline = shape?.path(in: bounds).cgPath(at: .zero)
             ?? CGPath(roundedRect: bounds, cornerWidth: radius, cornerHeight: radius, transform: nil)
         // The overlay is not yet part of what is drawn.
         isHidden = true
-        let image = UIGraphicsImageRenderer(size: rect.size).image { context in
+        let image = UIGraphicsImageRenderer(size: bounds.size).image { context in
             context.cgContext.addPath(outline)
             context.cgContext.clip()
+            context.cgContext.scaleBy(x: scale, y: scale)
             context.cgContext.translateBy(x: -rect.minX, y: -rect.minY)
             _ = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }

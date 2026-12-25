@@ -79,11 +79,11 @@ Closed menu
   navigation bar a label stands as a button's (`toolbar_item_shape_label`, `toolbar_item_text_label`).
 - Q7. The content closures run when the menu is made, those of a submenu too; the bodies and `onAppear` of views in them do not run before
   it opens, also after a change of state (`content_closures_before_opening`, `content_after_state_change`).
-- Q13. A lone `Button` or `Menu` at either end of an inline navigation bar whose label is a `Text` in a face of its own, bare or under a
-  modifier, has a shape 16 points from the bar's edge that reaches 16 points beyond the label on each side, at labels 20, 40, 60 and 100
-  points wide (`toolbar_lone_buttons_bare_text`, `toolbar_lone_buttons_modified_text`, `toolbar_lone_menus_text`).
-  For a `Text` in the system face at such an item, the shape, the ink and the label's frame at two lengths are asked by
-  `SwiftUI/SystemFont/lone_bar_button_system_text` and `lone_bar_menu_system_text`; the oracle has not answered them.
+- Q13. A lone `Button` or `Menu` at either end of an inline navigation bar whose label is a `Text`, bare or under a modifier, in a face of
+  its own or in the system's, has a shape 16 points from the bar's edge that reaches 16 points beyond the label on each side
+  (`toolbar_lone_buttons_bare_text`, `toolbar_lone_buttons_modified_text`, `toolbar_lone_menus_text`, at labels 20, 40, 60 and 100 points
+  wide; `SwiftUI/SystemFont/lone_bar_button_system_text` and `lone_bar_menu_system_text`, at `Go` and `Settings list`). In the system's face
+  iOS gives these two labels 22 and 89 points.
 - Q14. A shape with `.secondary` or `.tertiary` in the label of a `Button` or a `Menu` is painted at a half or a quarter of the button's
   color, the accent color or the tint (`hierarchical_levels_in_button_and_menu`).
 
@@ -110,14 +110,16 @@ These are choices, not facts about iOS; a recording of the open menu replaces wh
 
 - C1. A tap opens a menu without a primary action. With one, a tap runs it, and a long press of half a second opens the menu, while the finger stays.
 - C2. A long press of the same length on a view with a context menu opens it. A short tap goes to the view as without the modifier, and the long press
-  does not also run the view's action.
+  does not also run the view's action. A drag of a sheet that starts
+  there ends the press.
 - C3. The open menu is a plain plate with a soft shadow, next to its source and inside the safe area, over everything of the app. A context menu dims
   the app and shows the preview, with its own soft shadow, beside it.
 - C4. Each item is an element in the tree with the button trait and its title as label, and its title is a text there, so
   `nashi tap 'text="<title>"'` reaches it; a section header is text in
   the tree. A tap on an item runs the action once and closes the whole menu (D8). A tap on a submenu entry shows the submenu's items and keeps the menu
   open. A tap outside closes the menu and reaches nothing under it.
-- C5. The order follows D9: declared order top to bottom for a menu under its source or presented from scrollable content, reversed for one over it.
+- C5. The order follows D9: declared order top to bottom for a menu under its source or presented from scrollable content (a source drawn in a
+  scroll view, a list among them), reversed for one over it.
 - C6. A disabled menu does not open, and a disabled item runs nothing.
 
 ## Declarations

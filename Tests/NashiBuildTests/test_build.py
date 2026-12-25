@@ -4429,10 +4429,10 @@ precondition(germanSize.width > englishSize.width)
                 return session, pid
 
             plate, white, blue = (251, 251, 255), (255, 255, 255), (0, 64, 191)
-            # The frames of the labels: 14 points inside their shapes, which start 16 points from the
-            # leading edge of the bar, or 16 inside those that start 28 from the edge of the bottom. The trailing shape ends with the
+            # The frames of the labels: 16 points inside their shapes, which start 16 points from the
+            # leading edge of the bar, or 28 from the edge of the bottom. The trailing shape ends with the
             # overflow button, 46 wide and 8 after its neighbor, whose label stands 11 inside.
-            texts = {"Cancel": (30, 74, 53, 20), "Middle": (176, 74, 50, 20), "Done": (280, 74, 41, 20),
+            texts = {"Cancel": (32, 74, 53, 20), "Middle": (176, 74, 50, 20), "Done": (280, 74, 41, 20),
                      "Left": (44, 812, 29, 20), "Off": (179, 812, 23, 20), "Switch": (308, 812, 50, 20)}
             command("install", "toolbar-picture", executable)
             session, pid = launch()

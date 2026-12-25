@@ -18,7 +18,6 @@ internal typealias Preferences = [ObjectIdentifier: PreferenceValue]
 
 // What a bar reads to pad a button through the views and modifiers around it.
 internal struct BarButton {
-    var isText: Bool
     var isImage: Bool
 }
 
