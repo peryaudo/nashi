@@ -254,3 +254,8 @@ How a change is heard depends on the key:
   such a key on `standard`: the target does not hear it.
 - A `Date` NaN written twice: the target counts it as equal.
 - A write inside `withAnimation`: whether the dependent content animates.
+- A property that is not mounted, after it or another property wrote its key and the key was then removed by writing `nil` through an optional
+  property over a registered value: the target reads the store each time, so it gives the registered value. Reading both forms of an unmounted
+  property after each of those steps would settle it.
+- A key that starts with `"@"` and has no dot, or a dotted key after a write through an object never given to a property, when the view is
+  evaluated for another reason: the target shows the value it last read. A view with a `@State` beside the property would settle both.
