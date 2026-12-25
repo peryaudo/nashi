@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/Text/wrap_short_end_two_words",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoFrame",
+      "kind": "geometry",
+      "value": [106.0, 428.5, 172.666667, 45.0]
+    },
+    {
+      "key": "twoLineCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "twoLines",
+      "kind": "geometry",
+      "value": [
+        [107.333333, 435.666667, 164.666667, 11.333333],
+        [106.666667, 458.333333, 48.333333, 11.333333]
+      ]
+    },
+    {
+      "key": "threeFrame",
+      "kind": "geometry",
+      "value": [106.0, 417.333333, 172.666667, 67.333333]
+    },
+    {
+      "key": "threeLineCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "threeLines",
+      "kind": "geometry",
+      "value": [
+        [106.666667, 424.333333, 143.0, 11.333333],
+        [107.333333, 447.0, 164.666667, 11.333333],
+        [106.666667, 469.333333, 48.333333, 11.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfbbb0b4f8c060ecf65dee230909ee0f81d1aa68eb1f31a531bbb03212a1574d"
+}

@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/Text/plum_ferry_gazette",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "markFrame",
+      "kind": "geometry",
+      "value": [101.0, 428.5, 132.333333, 45.0]
+    },
+    {
+      "key": "markLineCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "markLines",
+      "kind": "geometry",
+      "value": [
+        [102.333333, 435.666667, 103.333333, 11.333333],
+        [102.333333, 455.333333, 130.333333, 14.333333]
+      ]
+    },
+    {
+      "key": "widerFrame",
+      "kind": "geometry",
+      "value": [93.5, 428.5, 167.0, 45.0]
+    },
+    {
+      "key": "widerLineCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "widerLines",
+      "kind": "geometry",
+      "value": [
+        [95.0, 435.666667, 158.666667, 11.333333],
+        [94.333333, 458.333333, 109.666667, 11.333333]
+      ]
+    },
+    {
+      "key": "pairFrame",
+      "kind": "geometry",
+      "value": [101.0, 428.5, 174.666667, 45.0]
+    },
+    {
+      "key": "pairLineCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "pairLines",
+      "kind": "geometry",
+      "value": [
+        [102.333333, 435.666667, 166.666667, 11.333333],
+        [102.333333, 458.333333, 52.333333, 11.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c7a48ccdb757e6cf1b6960c29e2f89d19220690eed231013d1c6b589f41da9f"
+}

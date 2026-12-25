@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/Text/wrap_short_end_spaced_mark",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoFrame",
+      "kind": "geometry",
+      "value": [106.0, 428.5, 128.0, 45.0]
+    },
+    {
+      "key": "twoLineCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "twoLines",
+      "kind": "geometry",
+      "value": [
+        [107.333333, 435.666667, 92.0, 11.333333],
+        [106.666667, 455.333333, 125.666667, 14.333333]
+      ]
+    },
+    {
+      "key": "threeFrame",
+      "kind": "geometry",
+      "value": [106.0, 417.333333, 172.666667, 67.333333]
+    },
+    {
+      "key": "threeLineCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "threeLines",
+      "kind": "geometry",
+      "value": [
+        [106.666667, 424.333333, 143.0, 11.333333],
+        [107.333333, 447.0, 164.666667, 11.333333],
+        [106.666667, 466.333333, 53.333333, 14.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cf00d3bbc12f884431b374e20c878a3e15047b642266989268575ec01b5e59f"
+}

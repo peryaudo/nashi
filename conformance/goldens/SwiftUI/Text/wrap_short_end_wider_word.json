@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/Text/wrap_short_end_wider_word",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoFrame",
+      "kind": "geometry",
+      "value": [101.0, 428.5, 150.333333, 45.0]
+    },
+    {
+      "key": "twoLineCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "twoLines",
+      "kind": "geometry",
+      "value": [
+        [102.333333, 435.666667, 142.0, 11.333333],
+        [101.666667, 458.333333, 137.333333, 11.333333]
+      ]
+    },
+    {
+      "key": "threeFrame",
+      "kind": "geometry",
+      "value": [101.0, 417.333333, 200.0, 67.333333]
+    },
+    {
+      "key": "threeLineCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "threeLines",
+      "kind": "geometry",
+      "value": [
+        [101.666667, 424.333333, 193.0, 11.333333],
+        [102.333333, 447.0, 192.0, 11.333333],
+        [101.666667, 469.333333, 87.333333, 11.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afe471f1452e1704133be6392ed8c3a0ec251a82d4a0ee8df91b8208c8a359db"
+}
