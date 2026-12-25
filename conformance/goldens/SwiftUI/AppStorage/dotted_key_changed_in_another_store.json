@@ -1,0 +1,71 @@
+{
+  "probe": "SwiftUI/AppStorage/dotted_key_changed_in_another_store",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "holder": ["0 0"],
+        "maybe": ["1 0"],
+        "plain": ["1 0"]
+      }
+    },
+    {
+      "key": "givenSet",
+      "kind": "value",
+      "value": {
+        "holder": ["0 0"],
+        "maybe": ["1 0"],
+        "plain": ["1 0"]
+      }
+    },
+    {
+      "key": "tickedAfterGivenSet",
+      "kind": "value",
+      "value": {
+        "holder": ["0 0"],
+        "maybe": ["1 0", "1 1"],
+        "plain": ["1 0", "1 1"]
+      }
+    },
+    {
+      "key": "unknownSet",
+      "kind": "value",
+      "value": {
+        "holder": ["0 0"],
+        "maybe": ["1 0", "1 1"],
+        "plain": ["1 0", "1 1"]
+      }
+    },
+    {
+      "key": "tickedAfterUnknownSet",
+      "kind": "value",
+      "value": {
+        "holder": ["0 0"],
+        "maybe": ["1 0", "1 1", "1 2"],
+        "plain": ["1 0", "1 1", "1 2"]
+      }
+    },
+    {
+      "key": "givenRemoved",
+      "kind": "value",
+      "value": {
+        "holder": ["0 0"],
+        "maybe": ["1 0", "1 1", "1 2"],
+        "plain": ["1 0", "1 1", "1 2"]
+      }
+    },
+    {
+      "key": "tickedAfterGivenRemoved",
+      "kind": "value",
+      "value": {
+        "holder": ["0 0"],
+        "maybe": ["1 0", "1 1", "1 2", "1 3"],
+        "plain": ["1 0", "1 1", "1 2", "1 3"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcc1541392007a7210327cecf7b873eb599ea9ef037c95659063004aefb7e009"
+}

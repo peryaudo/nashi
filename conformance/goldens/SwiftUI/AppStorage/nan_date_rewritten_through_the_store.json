@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AppStorage/nan_date_rewritten_through_the_store",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "maybe": ["100.0 0"],
+        "plain": ["100.0 0"]
+      }
+    },
+    {
+      "key": "notANumber",
+      "kind": "value",
+      "value": {
+        "maybe": ["100.0 0", "nan 0"],
+        "plain": ["100.0 0", "nan 0"]
+      }
+    },
+    {
+      "key": "notANumberAgain",
+      "kind": "value",
+      "value": {
+        "maybe": ["100.0 0", "nan 0"],
+        "plain": ["100.0 0", "nan 0"]
+      }
+    },
+    {
+      "key": "notANumberThird",
+      "kind": "value",
+      "value": {
+        "maybe": ["100.0 0", "nan 0"],
+        "plain": ["100.0 0", "nan 0"]
+      }
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": {
+        "maybe": ["100.0 0", "nan 0", "50.0 0"],
+        "plain": ["100.0 0", "nan 0", "50.0 0"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f8bf0af2d840eb001f2ba36d2972c1f1e00ad2ae8f7c4133fca51ec1a24ba79"
+}

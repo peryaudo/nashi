@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/AppStorage/unmounted_removal_over_a_registered_value",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "heldForms": ["5", "5", "registered", "registered"],
+        "newForms": ["5", "5", "registered", "registered"],
+        "objects": ["5", "registered"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "heldForms": ["8", "8", "written", "written"],
+        "newForms": ["8", "8", "written", "written"],
+        "objects": ["8", "written"]
+      }
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": {
+        "heldForms": ["8", "nil", "registered", "registered"],
+        "newForms": ["5", "5", "registered", "registered"],
+        "objects": ["5", "registered"]
+      }
+    },
+    {
+      "key": "writtenOptional",
+      "kind": "value",
+      "value": {
+        "heldForms": ["8", "9", "again", "again"],
+        "newForms": ["9", "9", "again", "again"],
+        "objects": ["9", "again"]
+      }
+    },
+    {
+      "key": "clearedByAnother",
+      "kind": "value",
+      "value": {
+        "heldForms": ["8", "9", "registered", "nil"],
+        "newForms": ["5", "5", "registered", "registered"],
+        "objects": ["5", "registered"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66d06c0cca11c96aadbc638905e79c9e5965debf4582d7c20bf2d8a8acdad69f"
+}

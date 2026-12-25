@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/AppStorage/added_suite_write_of_a_plain_key",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0"],
+        "plain": ["0 0"]
+      }
+    },
+    {
+      "key": "suiteAdded",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0"],
+        "plain": ["0 0"]
+      }
+    },
+    {
+      "key": "addedSet",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0"],
+        "plain": ["0 0"]
+      }
+    },
+    {
+      "key": "tickedAfterAddedSet",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "nil 1"],
+        "plain": ["0 0", "0 1"]
+      }
+    },
+    {
+      "key": "addedSetAgain",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "nil 1"],
+        "plain": ["0 0", "0 1"]
+      }
+    },
+    {
+      "key": "tickedAfterAddedSetAgain",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "nil 1", "nil 2"],
+        "plain": ["0 0", "0 1", "0 2"]
+      }
+    },
+    {
+      "key": "addedRemoved",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "nil 1", "nil 2"],
+        "plain": ["0 0", "0 1", "0 2"]
+      }
+    },
+    {
+      "key": "tickedAfterAddedRemoved",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "nil 1", "nil 2", "nil 3"],
+        "plain": ["0 0", "0 1", "0 2", "0 3"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16b206df63a33f3d8376851bb5ae1915bd3914e07e7a039ba2874f18658b06b7"
+}

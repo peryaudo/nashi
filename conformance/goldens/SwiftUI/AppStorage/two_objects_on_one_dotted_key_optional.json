@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/AppStorage/two_objects_on_one_dotted_key_optional",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "left": ["1 0"],
+        "right": ["1 0"]
+      }
+    },
+    {
+      "key": "leftProperty",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0"],
+        "right": ["1 0"]
+      }
+    },
+    {
+      "key": "leftObject",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0"],
+        "right": ["1 0"]
+      }
+    },
+    {
+      "key": "rightProperty",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0"],
+        "right": ["1 0", "8 0"]
+      }
+    },
+    {
+      "key": "rightObject",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0"],
+        "right": ["1 0", "8 0", "4 0"]
+      }
+    },
+    {
+      "key": "rightObjectEqual",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0"],
+        "right": ["1 0", "8 0", "4 0", "4 0"]
+      }
+    },
+    {
+      "key": "leftObjectRemoved",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0", "nil 0"],
+        "right": ["1 0", "8 0", "4 0", "4 0"]
+      }
+    },
+    {
+      "key": "rightPropertyAgain",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0", "nil 0"],
+        "right": ["1 0", "8 0", "4 0", "4 0", "8 0"]
+      }
+    },
+    {
+      "key": "leftPropertyNil",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0", "nil 0", "nil 0"],
+        "right": ["1 0", "8 0", "4 0", "4 0", "8 0"]
+      }
+    },
+    {
+      "key": "ticked",
+      "kind": "value",
+      "value": {
+        "left": ["1 0", "nil 0", "3 0", "nil 0", "nil 0", "nil 1"],
+        "right": ["1 0", "8 0", "4 0", "4 0", "8 0", "8 1"]
+      }
+    },
+    {
+      "key": "held",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41783b2ffcc5a0d3563f096169a55c73d474c68952e01cf867d1ddee85548da8"
+}

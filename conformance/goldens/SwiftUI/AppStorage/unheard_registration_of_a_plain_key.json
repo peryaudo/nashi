@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AppStorage/unheard_registration_of_a_plain_key",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0"],
+        "plain": ["0 0"]
+      }
+    },
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "5 0"],
+        "plain": ["0 0", "5 0"]
+      }
+    },
+    {
+      "key": "tickedAfterRegistered",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "5 0", "5 1"],
+        "plain": ["0 0", "5 0", "5 1"]
+      }
+    },
+    {
+      "key": "registeredAgain",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "5 0", "5 1", "7 1"],
+        "plain": ["0 0", "5 0", "5 1", "7 1"]
+      }
+    },
+    {
+      "key": "tickedAfterRegisteredAgain",
+      "kind": "value",
+      "value": {
+        "maybe": ["nil 0", "5 0", "5 1", "7 1", "7 2"],
+        "plain": ["0 0", "5 0", "5 1", "7 1", "7 2"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7724f04d00431eb2939713fdd70b779cd553d7c6b0b10b7c073d1aaf7f4ca2e"
+}

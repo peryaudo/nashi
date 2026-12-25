@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AppStorage/unheard_persistent_domain_of_a_plain_key",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "maybe": ["1 0"],
+        "plain": ["1 0"]
+      }
+    },
+    {
+      "key": "domainSet",
+      "kind": "value",
+      "value": {
+        "maybe": ["1 0"],
+        "plain": ["1 0"]
+      }
+    },
+    {
+      "key": "tickedAfterDomainSet",
+      "kind": "value",
+      "value": {
+        "maybe": ["1 0", "1 1"],
+        "plain": ["1 0", "1 1"]
+      }
+    },
+    {
+      "key": "domainRemoved",
+      "kind": "value",
+      "value": {
+        "maybe": ["1 0", "1 1"],
+        "plain": ["1 0", "1 1"]
+      }
+    },
+    {
+      "key": "tickedAfterDomainRemoved",
+      "kind": "value",
+      "value": {
+        "maybe": ["1 0", "1 1", "1 2"],
+        "plain": ["1 0", "1 1", "1 2"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dec8ae901d14d25340ce55db99ddced086cea78d544a2775977aa2ae5fb9059a"
+}
