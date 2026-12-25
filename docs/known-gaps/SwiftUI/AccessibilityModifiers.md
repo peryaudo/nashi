@@ -37,8 +37,7 @@ Under an accessibility client (the memo, "Under an accessibility client" and "No
   `ForEach`, `Section` or `Group` of a list's rows.
 - A navigation container's content has no hosting view of its own, so its elements are listed by the outer view, and
   the navigation bar lists no title.
-- A list row holding a toggle is taller than on the oracle and a slider sits lower in its row, so the elements from
-  there on lie lower.
+- A slider sits lower in its list row than on the oracle, so its element lies lower.
 - A label from a `LocalizedStringKey` with markdown keeps the markup, as `Text` does on the target; the oracle reads it
   without.
 - Text frames follow the target's fonts.
