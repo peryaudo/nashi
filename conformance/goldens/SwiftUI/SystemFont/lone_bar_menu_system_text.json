@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/SystemFont/lone_bar_menu_system_text",
+  "records": [
+    {
+      "key": "bareshortShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 69.0],
+        [332.0, 385.0]
+      ]
+    },
+    {
+      "key": "bareshortInkSpans",
+      "kind": "geometry",
+      "value": [
+        [33.0, 52.0],
+        [349.0, 368.0]
+      ]
+    },
+    {
+      "key": "barelongShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 136.0],
+        [265.0, 385.0]
+      ]
+    },
+    {
+      "key": "barelongInkSpans",
+      "kind": "geometry",
+      "value": [
+        [33.0, 120.0],
+        [282.0, 369.0]
+      ]
+    },
+    {
+      "key": "modifiedshortShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 69.0],
+        [332.0, 385.0]
+      ]
+    },
+    {
+      "key": "modifiedshortInkSpans",
+      "kind": "geometry",
+      "value": [
+        [33.0, 52.0],
+        [349.0, 368.0]
+      ]
+    },
+    {
+      "key": "modifiedshortFrames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 73.833333, 22.0, 20.333333],
+        "trailing": [348.0, 73.833333, 22.0, 20.333333]
+      }
+    },
+    {
+      "key": "modifiedlongShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 136.0],
+        [265.0, 385.0]
+      ]
+    },
+    {
+      "key": "modifiedlongInkSpans",
+      "kind": "geometry",
+      "value": [
+        [33.0, 120.0],
+        [282.0, 369.0]
+      ]
+    },
+    {
+      "key": "modifiedlongFrames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 73.833333, 89.0, 20.333333],
+        "trailing": [281.0, 73.833333, 89.0, 20.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b966f82e4fa4c4d60b39308ef80b86c4e54e0d40863bf432dfd14b1cca105d2"
+}
