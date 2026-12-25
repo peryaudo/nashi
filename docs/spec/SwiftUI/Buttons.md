@@ -227,4 +227,5 @@ role. `Button(action:label:)` stays where it was. `ButtonStyleConfiguration.Labe
 The entries of the types of this area, their members and conformances are under `SwiftUI/Buttons`. Members of `Button`, `View` and `EnvironmentValues` are
 entered under `SwiftUI/Button`, `SwiftUI/View` and `SwiftUI/EnvironmentValues`, the areas of those types. `ButtonBorderShape`'s conformances to
 `Animatable`, `InsettableShape`, `Shape` and `View` are listed and not declared ([gaps](../../known-gaps/SwiftUI/Buttons.md)); their compile probe,
-`compile_ButtonBorderShape_shape`, is not written.
+`compile_ButtonBorderShape_shape`, is not written: the public probes stand at the area's limit of 70 and 25, and the conformances are beside
+the goal of the area. The item that declares them writes it.
