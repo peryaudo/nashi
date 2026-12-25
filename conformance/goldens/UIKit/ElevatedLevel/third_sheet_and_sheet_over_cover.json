@@ -1,0 +1,89 @@
+{
+  "probe": "UIKit/ElevatedLevel/third_sheet_and_sheet_over_cover",
+  "records": [
+    {
+      "key": "threeLevels",
+      "kind": "value",
+      "value": [
+        [1, 1],
+        [1, 1],
+        [1, 1]
+      ]
+    },
+    {
+      "key": "threeFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 72.0, 370.0, 747.363184],
+        [16.0, 62.0, 370.0, 738.159204],
+        [0.0, 72.0, 402.0, 802.0]
+      ]
+    },
+    {
+      "key": "threeInWindow",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "threeAbove",
+      "kind": "sample",
+      "value": [
+        [0.078431, 0.078431, 0.082353, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdFrame",
+      "kind": "geometry",
+      "value": [0.0, 72.0, 402.0, 802.0]
+    },
+    {
+      "key": "thirdInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "thirdAbove",
+      "kind": "sample",
+      "value": [0.078431, 0.078431, 0.082353, 1.0]
+    },
+    {
+      "key": "overCoverLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1]
+      ]
+    },
+    {
+      "key": "coverUnderFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "overCoverFrame",
+      "kind": "geometry",
+      "value": [0.0, 72.0, 402.0, 802.0]
+    },
+    {
+      "key": "overCoverInside",
+      "kind": "sample",
+      "value": [
+        [0.078431, 0.098039, 0.070588, 1.0],
+        [0.078431, 0.098039, 0.070588, 1.0]
+      ]
+    },
+    {
+      "key": "overCoverAbove",
+      "kind": "sample",
+      "value": [0.043137, 0.058824, 0.035294, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29a84bfe1821ac43fbe9391136a2f38234a2f809ebbd8e8aee63b69cccc992ae"
+}
