@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftUI/Menus/hierarchical_levels_in_button_and_menu",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "secondaryButton": [171.0, 313.0, 60.0, 24.0],
+        "secondaryButtonTinted": [171.0, 457.0, 60.0, 24.0],
+        "secondaryMenu": [171.0, 349.0, 60.0, 24.0],
+        "secondaryMenuTinted": [171.0, 493.0, 60.0, 24.0],
+        "tertiaryButton": [171.0, 385.0, 60.0, 24.0],
+        "tertiaryButtonTinted": [171.0, 529.0, 60.0, 24.0],
+        "tertiaryMenu": [171.0, 421.0, 60.0, 24.0],
+        "tertiaryMenuTinted": [171.0, 565.0, 60.0, 24.0]
+      }
+    },
+    {
+      "key": "Color_secondaryButton",
+      "kind": "sample",
+      "value": [0.501961, 0.764706, 1.0, 1.0]
+    },
+    {
+      "key": "Color_secondaryMenu",
+      "kind": "sample",
+      "value": [0.501961, 0.764706, 1.0, 1.0]
+    },
+    {
+      "key": "Color_tertiaryButton",
+      "kind": "sample",
+      "value": [0.74902, 0.882353, 1.0, 1.0]
+    },
+    {
+      "key": "Color_tertiaryMenu",
+      "kind": "sample",
+      "value": [0.74902, 0.882353, 1.0, 1.0]
+    },
+    {
+      "key": "Color_secondaryButtonTinted",
+      "kind": "sample",
+      "value": [0.54902, 0.8, 0.65098, 1.0]
+    },
+    {
+      "key": "Color_secondaryMenuTinted",
+      "kind": "sample",
+      "value": [0.54902, 0.8, 0.65098, 1.0]
+    },
+    {
+      "key": "Color_tertiaryButtonTinted",
+      "kind": "sample",
+      "value": [0.776471, 0.901961, 0.823529, 1.0]
+    },
+    {
+      "key": "Color_tertiaryMenuTinted",
+      "kind": "sample",
+      "value": [0.776471, 0.901961, 0.823529, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df96a54d85866ddb45dcc469c80d0cbc1987fbc1ac3f012aba11e846a9dc0bd"
+}

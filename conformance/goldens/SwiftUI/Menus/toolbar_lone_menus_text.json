@@ -1,0 +1,117 @@
+{
+  "probe": "SwiftUI/Menus/toolbar_lone_menus_text",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare20ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 67.0],
+        [334.0, 385.0]
+      ]
+    },
+    {
+      "key": "bare20InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "modified20ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 67.0],
+        [334.0, 385.0]
+      ]
+    },
+    {
+      "key": "modified20InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "modified20Frames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 74.0, 20.0, 20.0],
+        "trailing": [350.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "bare100ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 147.0],
+        [254.0, 385.0]
+      ]
+    },
+    {
+      "key": "bare100InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [54.0, 69.0],
+        [74.0, 89.0],
+        [94.0, 109.0],
+        [114.0, 129.0],
+        [272.0, 287.0],
+        [292.0, 307.0],
+        [312.0, 327.0],
+        [332.0, 347.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "bare100Frames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 74.0, 20.0, 20.0],
+        "trailing": [350.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "modified100ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 147.0],
+        [254.0, 385.0]
+      ]
+    },
+    {
+      "key": "modified100InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [54.0, 69.0],
+        [74.0, 89.0],
+        [94.0, 109.0],
+        [114.0, 129.0],
+        [272.0, 287.0],
+        [292.0, 307.0],
+        [312.0, 327.0],
+        [332.0, 347.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "modified100Frames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 74.0, 100.0, 20.0],
+        "trailing": [270.0, 74.0, 100.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "407cedbd480cdd2a052ada5ca8e7db54a368f06f08acc790fffc2b0245b9e0c1"
+}

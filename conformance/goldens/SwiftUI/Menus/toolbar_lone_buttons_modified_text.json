@@ -1,0 +1,123 @@
+{
+  "probe": "SwiftUI/Menus/toolbar_lone_buttons_modified_text",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width20ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 67.0],
+        [334.0, 385.0]
+      ]
+    },
+    {
+      "key": "width20InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "width20Frames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 74.0, 20.0, 20.0],
+        "trailing": [350.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "width40ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 87.0],
+        [314.0, 385.0]
+      ]
+    },
+    {
+      "key": "width40InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [54.0, 69.0],
+        [332.0, 347.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "width40Frames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 74.0, 20.0, 20.0],
+        "trailing": [350.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "width60ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 107.0],
+        [294.0, 385.0]
+      ]
+    },
+    {
+      "key": "width60InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [54.0, 69.0],
+        [74.0, 89.0],
+        [312.0, 327.0],
+        [332.0, 347.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "width60Frames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 74.0, 40.0, 20.0],
+        "trailing": [330.0, 74.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "width100ShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 147.0],
+        [254.0, 385.0]
+      ]
+    },
+    {
+      "key": "width100InkSpans",
+      "kind": "geometry",
+      "value": [
+        [34.0, 49.0],
+        [54.0, 69.0],
+        [74.0, 89.0],
+        [94.0, 109.0],
+        [114.0, 129.0],
+        [272.0, 287.0],
+        [292.0, 307.0],
+        [312.0, 327.0],
+        [332.0, 347.0],
+        [352.0, 367.0]
+      ]
+    },
+    {
+      "key": "width100Frames",
+      "kind": "geometry",
+      "value": {
+        "leading": [32.0, 74.0, 60.0, 20.0],
+        "trailing": [310.0, 74.0, 60.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58617b73b8ffabb36805ac0eedb756ebecd11ceeb79fef62ab3a89429d83c849"
+}
