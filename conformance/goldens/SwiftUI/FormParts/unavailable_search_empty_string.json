@@ -51,9 +51,37 @@
       "key": "equalsQuotedCandidate",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "plainBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "plainBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 386.666667, 46.0, 46.333333],
+        [147.333333, 456.333333, 108.333333, 16.333333],
+        [68.666667, 483.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "plainBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "equalsPlainCandidate",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
-  "screenshots": ["search", "candidate"],
-  "source_sha256": "8826301050d8d716c8f01a487b1693141fe63021ea59d315c8f74f0abcf3ae55"
+  "screenshots": ["search", "candidate", "plain"],
+  "source_sha256": "dd5671cac0c309d019759e9b7ddaf58d6875a81dd89dbecc786dea36eca5135b"
 }
