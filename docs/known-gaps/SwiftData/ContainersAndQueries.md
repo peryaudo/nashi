@@ -15,3 +15,4 @@
   fetched row (`SwiftData/Query/delete_visible`, `animation_query_delete`); `SwiftData/Query/remote_delete_membership` records only the
   results. Settling this needs new probes, and the probe set is closed.
 - Review finding open, not verified against the oracle: `Sources/SwiftData/ContainerModifiers.swift`:96: Open, not verified against the oracle: the model context seen by the content of `View.modelContainer(for:)` whose container cannot be made, when an outer view or scene has already set a container.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewNode.swift`:536: Open, not verified against the oracle: whether a view with an animated `@Query` draws a change in the query's animation when the change leaves that query's results alone, for example an insert, save or property write of a model of another type in the same container.
