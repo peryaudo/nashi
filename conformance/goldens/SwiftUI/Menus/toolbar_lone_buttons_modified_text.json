@@ -52,8 +52,8 @@
       "key": "width40Frames",
       "kind": "geometry",
       "value": {
-        "leading": [32.0, 74.0, 20.0, 20.0],
-        "trailing": [350.0, 74.0, 20.0, 20.0]
+        "leading": [32.0, 74.0, 40.0, 20.0],
+        "trailing": [330.0, 74.0, 40.0, 20.0]
       }
     },
     {
@@ -80,8 +80,8 @@
       "key": "width60Frames",
       "kind": "geometry",
       "value": {
-        "leading": [32.0, 74.0, 40.0, 20.0],
-        "trailing": [330.0, 74.0, 40.0, 20.0]
+        "leading": [32.0, 74.0, 60.0, 20.0],
+        "trailing": [310.0, 74.0, 60.0, 20.0]
       }
     },
     {
@@ -112,12 +112,12 @@
       "key": "width100Frames",
       "kind": "geometry",
       "value": {
-        "leading": [32.0, 74.0, 60.0, 20.0],
-        "trailing": [310.0, 74.0, 60.0, 20.0]
+        "leading": [32.0, 74.0, 100.0, 20.0],
+        "trailing": [270.0, 74.0, 100.0, 20.0]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "58617b73b8ffabb36805ac0eedb756ebecd11ceeb79fef62ab3a89429d83c849"
+  "source_sha256": "9cff92c68a8c06d8ed49277aa20e2f63548f6e12e8322624ea11c888b3e72f05"
 }

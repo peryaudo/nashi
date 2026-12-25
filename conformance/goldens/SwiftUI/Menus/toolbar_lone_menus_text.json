@@ -71,14 +71,6 @@
       ]
     },
     {
-      "key": "bare100Frames",
-      "kind": "geometry",
-      "value": {
-        "leading": [32.0, 74.0, 20.0, 20.0],
-        "trailing": [350.0, 74.0, 20.0, 20.0]
-      }
-    },
-    {
       "key": "modified100ShapeSpans",
       "kind": "geometry",
       "value": [
@@ -113,5 +105,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "407cedbd480cdd2a052ada5ca8e7db54a368f06f08acc790fffc2b0245b9e0c1"
+  "source_sha256": "28301ef732f114965ab483f5153e9c6c8194fb78ce2ff6245a8734f098e8c845"
 }
