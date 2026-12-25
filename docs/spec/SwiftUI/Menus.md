@@ -3,7 +3,7 @@
 
 Spec memo for `Menu` (title, label, primary action, sections, nested menus) and for `contextMenu`, with and without a preview, on iPhone. Buttons and their
 roles are in [Buttons](Buttons.md), `Label` and symbol images in [SymbolImages](SymbolImages.md), sections of a list in [List](List.md), a key and a string
-in [Text](Text.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Menus.md). The oracle has not run for this area.
+in [Text](Text.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Menus.md). The oracle's answers are under "Oracle answers".
 
 ## Scope
 
@@ -61,34 +61,37 @@ The pages describe a later SDK than the pinned oracle (iOS 26.2). They write `Co
   instance its corner radius, and not the hit testing: touch and hold anywhere on the view still opens the menu [cm] [shape]. The same kind shapes the
   lifted preview shown on the way to a custom one [cmp].
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-No public call delivers a touch, so probes see the closed state, and what `accessibilityActivate()` on an element does.
+The probes named are under `SwiftUI/Menus`. No public call delivers a touch, so they see the closed state, and what `accessibilityActivate()` does.
 
 Closed menu
 
-- Q1. The frame of a closed menu with a title and with a label of its own: equal to a borderless `Button` with the same label, to the bare `Text` or
-  `Label`, or larger (room for an indicator). At two or more titles of different lengths, in a stack.
-- Q2. The label's color: the accent color, a `.tint`, or the primary color; in light and dark; under `disabled(true)`.
-- Q3. Whether a `primaryAction` changes the closed frame, color or accessibility.
-- Q4. A `systemImage:` menu in a stack: title and icon both, or one of them; frames against a `Label` of the same parts.
-- Q5. In a `List` row: the label's place, color and row height against a `Button` row. In a navigation bar: the item's frame, and icon or title.
-- Q6. Accessibility of the closed menu: one element or one for each label view; its label and traits (button or not).
-- Q7. Whether the content closure runs, and the body and `onAppear` of views in it, before the menu opens; and again after a state change.
+- Q1. A closed menu has the frame of a borderless `Button` with the same label: no room for an indicator, a title wraps as a button's does, a
+  flexible label stays flexible (`title_frames_beside_button_and_text`, `narrow_offer_title_frames`, `flexible_label_offers`,
+  `label_builder_shape_frames`).
+- Q2. The label takes the accent color, a `.tint`, a foreground style, and the disabled colors as a button's does (`label_colors_*`). In the
+  label, `.secondary` on a shape is the second level of the button's color (`label_colors_under_foreground_style`). The `bordered`, prominent
+  and `plain` styles apply (`bordered_button_style_menus`, `plain_button_style_menus`).
+- Q3. A `primaryAction` changes neither frame nor color (`primary_action_title_frames`, `primary_action_label_colors`).
+- Q4. A `systemImage:` menu shows icon and title, as a `Label` of the same parts (`system_image_title_frames`, `system_image_forms_in_a_row`).
+- Q5. In a `List` row it is placed and colored as a `Button` row (`list_row_title_frames_and_colors`, `list_row_custom_labels`). In a
+  navigation bar a label stands as a button's (`toolbar_item_shape_label`, `toolbar_item_text_label`).
+- Q7. The content closures run when the menu is made, those of a submenu too; the bodies and `onAppear` of views in them do not run before
+  it opens, also after a change of state (`content_closures_before_opening`, `content_after_state_change`).
 
 Context menu on a closed view
 
-- Q8. Whether the modifier changes the view's frame, color, accessibility element (label, traits, custom actions) or hit testing, on a `Text` and on a
-  `Button`, with items and with an empty closure.
-- Q9. Whether `menuItems` and `preview` run, and `onAppear` in the preview, before activation.
+- Q8. The modifier changes no frame, color or flexibility, on a `Text`, a `Button`, a list row or a `Menu`, with items, with an empty closure
+  and with a preview (`context_menu_*`).
+- Q9. `menuItems` and `preview` run when the modifier is made; the preview's body does not run before it opens
+  (`context_menu_closures_before_opening`, `context_menu_after_state_change`).
 
 Activation
 
-- Q10. `accessibilityActivate()` on the element of a menu without a primary action: its result, and whether elements for the items then exist in any
-  window. With a primary action: whether the action runs and nothing is presented. On a view with a context menu: the result and what is presented.
-- Q11. If Q10 presents a menu: item labels (a subtitle inside the label or apart), section headers, submenu entries, frames and width, the order against
-  declaration order with the menu under its source, over it, and inside a `ScrollView` (D9), and the order of sections under priority order.
-- Q12. If Q10 presents a menu: what `accessibilityActivate()` on an item does (calls, closing), and whether `accessibilityPerformEscape()` closes it.
+- Q10. In the probes' host no view answers `accessibilityActivate()`, lists an element or presents anything, for a menu with and without a
+  primary action, a disabled one, and a context menu (`activate_*`). So nothing is learned of Q6 (the closed menu's accessibility) or of Q11
+  and Q12 (the open menu's items, their order, their activation and escape).
 
 Not probed (no input of a probe settles these): the duration of the long press; whether the tap outside that closes a menu also reaches what is under
 it; the place of menu and preview on the screen after a real touch; the animation; what of the screen is dimmed or blurred behind a context menu;
@@ -96,14 +99,15 @@ whether an open menu redraws when state changes.
 
 ## Choices on the target
 
-These are choices, not facts about iOS; a recording under Q10 to Q12 replaces what it contradicts.
+These are choices, not facts about iOS; a recording of the open menu replaces what it contradicts.
 
-- C1. A tap opens a menu without a primary action. With one, a tap runs it, and a long press of half a second (`nashi tap --long`) opens the menu.
+- C1. A tap opens a menu without a primary action. With one, a tap runs it, and a long press of half a second opens the menu, while the finger stays.
 - C2. A long press of the same length on a view with a context menu opens it. A short tap goes to the view as without the modifier, and the long press
   does not also run the view's action.
-- C3. The open menu is a plain plate with a soft shadow, next to its source and inside the safe area, over everything of the app. A context menu shows
-  the preview, with its own soft shadow, beside it.
-- C4. Each item is an element in the tree with the button trait and its title as label, so `nashi tap "<title>"` reaches it; a section header is text in
+- C3. The open menu is a plain plate with a soft shadow, next to its source and inside the safe area, over everything of the app. A context menu dims
+  the app and shows the preview, with its own soft shadow, beside it.
+- C4. Each item is an element in the tree with the button trait and its title as label, and its title is a text there, so
+  `nashi tap 'text="<title>"'` reaches it; a section header is text in
   the tree. A tap on an item runs the action once and closes the whole menu (D8). A tap on a submenu entry shows the submenu's items and keeps the menu
   open. A tap outside closes the menu and reaches nothing under it.
 - C5. The order follows D9: declared order top to bottom for a menu under its source or presented from scrollable content, reversed for one over it.
@@ -111,7 +115,7 @@ These are choices, not facts about iOS; a recording under Q10 to Q12 replaces wh
 
 ## Declarations
 
-- `Sources/SwiftUI/Menus.swift` declares every member of this area, each trapping.
-- The string and resource forms are marked disfavored, so that a literal makes a key. The compile probe `compile_menus` should show that the literal
-  forms of each title initializer are unambiguous, and `compile_context_menus` that both `contextMenu` forms resolve.
+- `Sources/SwiftUI/Menus.swift` has every member of this area and the open menu.
+- The string and resource forms are marked disfavored, so that a literal makes a key (`compile_menus`); both `contextMenu` forms resolve
+  (`compile_context_menus`).
 - The `image:` forms are not declared (the gaps file). `Section`, `Divider`, `Button` and `ContentShapeKinds.contextMenuPreview` are declared elsewhere.

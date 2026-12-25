@@ -882,6 +882,7 @@ private final class UnresolvedBlurLayer: CALayer {
     }
     private var pressed: ViewEngine.TapRegion?
     private var dragging: FormDragRegion?
+    private let menuHold = MenuHold()
     private var lastTap: (ObjectIdentifier, TimeInterval, Int)?
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
@@ -890,8 +891,9 @@ private final class UnresolvedBlurLayer: CALayer {
         engine.touchList(at: point)
         dragging = engine.dragRegions.first { $0.thumb.contains(point) }
         if let dragging { dragging.editing(true); return }
-        pressed = engine.tapRegions.first { $0.contains(point) }
+        pressed = engine.tapRegions.first { $0.count > 0 && $0.contains(point) }
         pressed?.press?(true)
+        menuHold.began(touch, at: point, in: engine) { [weak self] in self?.pressed?.press?(false); self?.pressed = nil }
     }
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         if dragging == nil, let touch = touches.first, engine.presentation?.touchMoved(touch) == true {
@@ -904,9 +906,11 @@ private final class UnresolvedBlurLayer: CALayer {
             let point = engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)
             pressed.press?(engine.tapRegions.contains { $0.node == pressed.node && $0.contains(point) })
         }
+        if let touch = touches.first { menuHold.moved(engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)) }
     }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
         engine.presentation?.touchCancelled()
+        menuHold.cancel()
         pressed?.press?(false)
         pressed = nil
         let previous = dragging
@@ -923,6 +927,7 @@ private final class UnresolvedBlurLayer: CALayer {
         let previous = pressed
         previous?.press?(false)
         pressed = nil
+        if let touch = touches.first, menuHold.ended(touch) { return }
         if let touch = touches.first, engine.presentation?.touchEnded(touch) == true { return }
         guard let touch = touches.first, let previous,
               let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.contains(engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)) }) else { return }

@@ -258,3 +258,4 @@ SwiftUI/TextContents
 UIKit/ElevatedLevel
 SwiftUI/Dialogs
 SwiftUI/LazyGrids
+SwiftUI/Menus

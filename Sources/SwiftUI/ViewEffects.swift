@@ -443,7 +443,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
     var rect = CGRect.null
 }
 
-private extension Path {
+extension Path {
     func cgPath(at origin: CGPoint) -> CGPath {
         let result = CGMutablePath()
         func moved(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x + origin.x, y: p.y + origin.y) }

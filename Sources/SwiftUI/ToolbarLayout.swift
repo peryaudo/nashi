@@ -9,6 +9,7 @@ internal import NashiRuntime
 
 private protocol NavigationToolbarButton {}
 extension Button: NavigationToolbarButton {}
+extension Menu: NavigationToolbarButton {}
 
 @MainActor internal struct NavigationToolbarInput {
     let placement: ToolbarItemPlacementKind

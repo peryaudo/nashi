@@ -16,6 +16,7 @@ extension Optional: ListConditionalSection where Wrapped: ListSectionView {}
 
 @MainActor private protocol SingleListRow {}
 extension Color: SingleListRow {}
+extension Menu: SingleListRow {}
 extension NavigationLink: SingleListRow {}
 extension Text: SingleListRow {}
 extension Rectangle: SingleListRow {}
@@ -53,6 +54,7 @@ extension TapLayoutView: ListRowWrapper { typealias WrappedRow = Content }
 extension BlurLayoutView: ListRowWrapper { typealias WrappedRow = Content }
 extension ListTraitView: ListRowWrapper { typealias WrappedRow = Content }
 extension ButtonLayout: ListRowWrapper { typealias WrappedRow = Label }
+extension ContextMenuView: ListRowWrapper { typealias WrappedRow = Content }
 
 @MainActor internal func singleListRow<V: View>(_ view: V) -> Bool {
     singleListRowType(V.self)
