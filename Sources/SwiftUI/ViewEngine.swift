@@ -735,7 +735,7 @@ internal struct SafeArea {
             if var property = value as? any ExternalMountProperty {
                 var storage = node.externalProperties[fieldPath]
                 property.mount(environment: environment, storage: &storage, initialRender: !hasRendered, invalidate: { [weak node] in
-                    node?.deliverExternalChange()
+                    node?.deliverExternalChange(at: fieldPath)
                 }, refresh: { node.needsInstallationRefresh = true; node.dirty = true })
                 node.externalProperties[fieldPath] = storage
                 return property as! any DynamicProperty

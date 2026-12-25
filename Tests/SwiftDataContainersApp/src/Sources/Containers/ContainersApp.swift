@@ -45,6 +45,7 @@ enum NotesSchema: VersionedSchema {
     static var lines: [String: String] = [:]
     static var setups = 0
     static var innerContext: ModelContext?
+    static var ready: ModelContainer?
 
     static func report(_ step: String) {
         for key in lines.keys.sorted() { record("\(step) \(key)=\(lines[key]!)") }
@@ -149,6 +150,7 @@ struct RootView: View {
 
     private func steps() async {
         record("appear main=\(context === context.container.mainContext) autosave=\(context.autosaveEnabled)")
+        record("appear ready=\(context === Board.ready!.mainContext)")
         record("appear entities=\(context.container.schema.entities.map(\.name).sorted())")
         await pause()
         Board.report("start")
@@ -192,19 +194,29 @@ struct RootView: View {
     }
 }
 
+// The inner of the two scene modifiers, with a ready container, decides what the window reads.
 @main struct ContainersApp: App {
+    private let container: ModelContainer
+
+    init() {
+        container = try! ModelContainer(
+            for: Item.self, Tag.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        for item in [Item("charlie", rank: 3), Item("alpha", rank: 1, done: true), Item("bravo", rank: 2)] {
+            container.mainContext.insert(item)
+        }
+        container.mainContext.insert(Tag("seed"))
+        Board.ready = container
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
         }
+        .modelContainer(container)
         .modelContainer(for: [Item.self, Tag.self], inMemory: true) { result in
             switch result {
-            case .success(let container):
-                record("scene setup autosave=\(container.mainContext.autosaveEnabled)")
-                for item in [Item("charlie", rank: 3), Item("alpha", rank: 1, done: true), Item("bravo", rank: 2)] {
-                    container.mainContext.insert(item)
-                }
-                container.mainContext.insert(Tag("seed"))
+            case .success(let outer):
+                record("scene setup autosave=\(outer.mainContext.autosaveEnabled) ready=\(outer === Board.ready)")
             case .failure:
                 record("scene setup failed")
             }

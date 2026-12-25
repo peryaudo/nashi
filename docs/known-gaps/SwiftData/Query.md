@@ -5,7 +5,7 @@ The area covers `Query` with a filter and a sort order in a view under `modelCon
 
 ## Animation and dynamic descriptors
 
-- `animation` and a non-nil `transaction` change nothing: the target draws no animation
+- What is drawn while an animated query's change moves is not verified against the oracle
   ([ContainersAndQueries](ContainersAndQueries.md)).
 - **Dynamic descriptors:** the update behavior for limit, offset, prefetching and pending-changes options is outside the probe
   coverage. A query built again with another filter or order is covered.

@@ -16,6 +16,7 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
                 transaction: Transaction? = nil) where Result == [Element] {
         self.mounted = QueryMount(descriptor: FetchDescriptor(predicate: filter, sortBy: descriptors))
         self.empty = []
+        mounted.transaction = transaction
     }
 
     public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>,
@@ -53,29 +54,28 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
     public init(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil) where Result == [Element] {
         self.mounted = QueryMount(descriptor: descriptor)
         self.empty = []
+        mounted.transaction = transaction
     }
 
-    // The target draws no animation (`withAnimation` only runs its body), so an
-    // update with an animation or a transaction is the update without one.
     public init(_ descriptor: FetchDescriptor<Element>, animation: Animation) where Result == [Element] {
-        self.init(descriptor)
+        self.init(descriptor, transaction: Transaction(animation: animation))
     }
 
     public init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [],
                 animation: Animation) where Result == [Element] {
-        self.init(filter: filter, sort: descriptors)
+        self.init(filter: filter, sort: descriptors, transaction: Transaction(animation: animation))
     }
 
     public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>,
                        order: SortOrder = .forward, animation: Animation)
         where Result == [Element], Value: Comparable {
-        self.init(filter: filter, sort: keyPath, order: order)
+        self.init(filter: filter, sort: keyPath, order: order, transaction: Transaction(animation: animation))
     }
 
     public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>,
                        order: SortOrder = .forward, animation: Animation)
         where Result == [Element], Value: Comparable {
-        self.init(filter: filter, sort: keyPath, order: order)
+        self.init(filter: filter, sort: keyPath, order: order, transaction: Transaction(animation: animation))
     }
 
     public var wrappedValue: Result {
@@ -103,6 +103,7 @@ extension Query: DynamicProperty {}
     let descriptor: FetchDescriptor<Element>
     var storage: QueryStorage<Element>?
     var sortResults: (([Element]) -> [Element])?
+    var transaction: Transaction?
 
     init(descriptor: FetchDescriptor<Element>) {
         self.descriptor = descriptor
@@ -117,10 +118,12 @@ extension Query: DynamicProperty {}
         let context = (environment as! EnvironmentValues).modelContext
         if let existing = storage as? QueryStorage<Element>, existing.context === context {
             self.storage = existing
+            existing.changeTransaction = transaction
             if existing.consumeRefresh() { refresh() }
         } else {
             let replacing = storage != nil
             let mounted = QueryStorage<Element>(context: context, invalidate: invalidate)
+            mounted.changeTransaction = transaction
             self.storage = mounted
             storage = mounted
             if replacing {
@@ -147,14 +150,17 @@ internal enum QueryChange {
     static let notification = Notification.Name("NashiSwiftData.QueryChange")
     static func post(_ context: ModelContext, repeats: Int = 1, deleted: Set<UUID> = [], committed: Bool = false,
                      updatesOnly: Bool = false) {
-        NotificationCenter.default.post(name: notification, object: context,
-                                        userInfo: ["repeats": repeats, "deleted": deleted, "committed": committed,
-                                                   "updatesOnly": updatesOnly])
+        deliveringExternalChangesTogether {
+            NotificationCenter.default.post(name: notification, object: context,
+                                            userInfo: ["repeats": repeats, "deleted": deleted, "committed": committed,
+                                                       "updatesOnly": updatesOnly])
+        }
     }
 }
 
-private final class QueryStorage<Element: PersistentModel>: ExternalMountStorage, @unchecked Sendable {
+private final class QueryStorage<Element: PersistentModel>: ExternalMountStorage, TransactionalMountStorage, @unchecked Sendable {
     let context: ModelContext?
+    @MainActor var changeTransaction: Transaction?
     var results: [Element] = []
     var error: (any Error)?
     private let lock = NSLock()

@@ -91,16 +91,27 @@ internal import NashiRuntime
     }
     // A change made off the main thread reaches the view before the task awaiting its maker resumes:
     // the main queue runs this block, and the update with it, ahead of that task.
-    nonisolated func deliverExternalChange() {
+    nonisolated func deliverExternalChange(at slot: [Int]) {
         if Thread.isMainThread {
-            inputChanged()
+            MainActor.assumeIsolated { externalInputChanged(at: slot) }
+        } else if let batch = ExternalChangeBatch.current {
+            batch.changes.append((WeakNode(self), slot))
         } else {
             DispatchQueue.main.async { [weak self] in
                 MainActor.assumeIsolated {
-                    self?.inputChanged()
+                    self?.externalInputChanged(at: slot)
                     self?.engine?.host?.window?.layoutIfNeeded()
                 }
             }
+        }
+    }
+    func externalInputChanged(at slot: [Int]) {
+        guard let transaction = (externalProperties[slot] as? any TransactionalMountStorage)?.changeTransaction else {
+            return inputChanged()
+        }
+        withTransaction(transaction) {
+            if engine?.host?.window != nil { engine?.animation.journal.changedResults() }
+            inputChanged()
         }
     }
     // A change of state or of an observed value, as against the target's own reevaluations.

@@ -29,14 +29,20 @@ in `api-docs/SwiftData.json` gives the declaration's page.
 - A container is made when the modifier's view or scene is first evaluated, so the content's first evaluation already has its context.
   `onSetup` runs afterwards, in a task of the main actor.
 - `Schema(versionedSchema:)` is the schema of the schema's `models` with its `versionIdentifier`.
-- An `animation` or a `transaction` changes nothing: the target draws no animation (`withAnimation` only runs its body).
+- A query's `animation`, or its non-nil `transaction`, is the transaction in which its view is told of a change of results, so that what
+  the change alters is drawn in it, as a write inside `withTransaction` is. Other news of the same turn that brings no transaction (another
+  query of the view, an observed model) is drawn with it. What a model actor's save tells the queries reaches the main thread together
+  (unit test `testHostedQueryDrawsItsChangesWithItsAnimation`).
 
 ## App observations
 
-`Tests/SwiftDataContainersApp` is recorded on the oracle in its `recorded-launch.json`, and the target's launch log had the same lines.
+`Tests/SwiftDataContainersApp` is recorded on the oracle in its `recorded-launch.json`, and the target's launch log had the same lines
+for the app as it was, whose scene had `modelContainer(for:inMemory:onSetup:)` alone: the root view had the container's `mainContext`,
+with autosave on, and what `onSetup` inserted was in the queries' first recorded results.
 
-- A scene's `modelContainer(for:inMemory:onSetup:)` gives the root view the container's `mainContext`, with autosave on; what `onSetup`
-  inserted is in the queries' first recorded results.
+The scene now has `modelContainer(_:)` with a ready container inside that modifier. Its recording is still to be compared; on the
+target the window reads the ready container's `mainContext`, and the outer modifier's `onSetup` gets another container.
+
 - A container on a child view, made with types and `isAutosaveEnabled: false`, is another container than the scene's: its view has that
   `mainContext`, its queries show its own store, and `onSetup` ran once. An insert through that context is followed by that view's query
   and not by the scene's.
@@ -84,7 +90,8 @@ The answers refer to the public goldens of the area; the app's are above.
 ## Not probed
 
 - `onSetup` for a view that never appears, and its moment relative to a scene's activation.
-- A query with a non-nil `transaction`: app code on the target cannot make a `Transaction`.
+- What is on screen during the animation of a query's change, and which animation draws when two queries of a view bring different ones
+  (the target takes the first told). An app that reads a view's presentation while it moves would settle both.
 - `isUndoEnabled: true`.
 - `body` counts at a save that deletes, other than the recorded local deletes of a fetched row. The target evaluates twice more if a row
   the query had fetched is not among the deleted ones, and once more otherwise. The inputs that would settle it are in the

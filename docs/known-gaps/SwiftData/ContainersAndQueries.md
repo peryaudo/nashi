@@ -4,9 +4,8 @@
 [Memo](../../spec/SwiftData/ContainersAndQueries.md). The queries themselves are [Query](Query.md), the store [Store](Store.md).
 
 - `isUndoEnabled: true` traps: the target has no undo manager.
-- `animation` and `transaction` of a query have no visible effect, as `withAnimation` has none.
-- `Transaction` has no public initializer on the target (it belongs to SwiftUI), so `@Query(transaction:)` cannot be written with a
-  value made by app code; `transaction: nil` in the other forms works.
+- Not verified against the oracle: what is drawn while the change of an animated query moves. What the target animates is what
+  `withAnimation` animates there ([Animations](../SwiftUI/Animations.md)).
 - The sixteen macros with `sectionBy` date from iOS 27.0 and are not declared.
 - Migration plans stay with [Store](Store.md).
 - Not verified against the oracle: what the memo lists under "Not probed".

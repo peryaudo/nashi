@@ -30,6 +30,8 @@ internal enum CurrentTransaction {
         var writes: [Write] = []
         /// Whether a change came from elsewhere than a state, whose value cannot be put back.
         var external = false
+        /// Whether it holds results that bring a transaction of their own.
+        var results = false
     }
     private var groups: [Group] = []
     private var later: [Write] = []
@@ -59,7 +61,22 @@ internal enum CurrentTransaction {
 
     /// A change a view has been told of. That of a state has opened its group already.
     func changed() {
-        if !exchanging && open() { groups[groups.count - 1].external = true }
+        guard !exchanging else { return }
+        // Results with a transaction of their own are told again without one, by the models that
+        // changed and by other observers of them: that is the same change.
+        if let last = groups.last, last.results, last.writes.isEmpty, Self.same(CurrentTransaction.value, Transaction()) { return }
+        if open() { groups[groups.count - 1].external = true }
+    }
+
+    /// A change that results told of with their own transaction, the current one. What the same turn
+    /// has told of in none is drawn with it.
+    func changedResults() {
+        guard !exchanging else { return }
+        if let last = groups.last, last.external, last.writes.isEmpty, Self.same(last.transaction, Transaction()) {
+            groups[groups.count - 1].transaction = CurrentTransaction.value
+        }
+        changed()
+        groups[groups.count - 1].results = true
     }
 
     /// The transaction of the next pass, with the states of the groups after it put back.

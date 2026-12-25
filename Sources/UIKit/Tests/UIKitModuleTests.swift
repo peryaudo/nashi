@@ -4225,6 +4225,92 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(refused.everything.contains("Animation.spring with a response this short for its damping"), refused.everything)
     }
 
+    func testHostedQueryDrawsItsChangesWithItsAnimation() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftData
+            import SwiftUI
+            import UIKit
+            import Foundation
+            @_silgen_name("_NashiHoldAnimationClock") @MainActor func holdClock(_ held: Bool)
+            @_silgen_name("_NashiAdvanceAnimationClock") @MainActor func advanceClock(_ seconds: TimeInterval)
+            @Model final class Item {
+                var name: String
+                init(_ name: String) { self.name = name }
+            }
+            @ModelActor actor Writer {
+                func insert() throws {
+                    modelContext.insert(Item("a"))
+                    try modelContext.save()
+                }
+            }
+            func square(_ faded: Bool) -> some View { Color(UIColor.red).frame(width: 40, height: 40).opacity(faded ? 0.2 : 1) }
+            struct Plain: View {
+                @Query var items: [Item]
+                var body: some View { square(!items.isEmpty) }
+            }
+            struct AnimatedFirst: View {
+                @Query(animation: .linear(duration: 1)) var animated: [Item]
+                @Query var plain: [Item]
+                var body: some View { square(!animated.isEmpty && !plain.isEmpty) }
+            }
+            struct PlainFirst: View {
+                @Query var plain: [Item]
+                @Query(animation: .linear(duration: 1)) var animated: [Item]
+                var body: some View { square(!plain.isEmpty && !animated.isEmpty) }
+            }
+            struct Transacted: View {
+                @Query(sort: \\Item.name, transaction: Transaction(animation: .linear(duration: 1))) var items: [Item]
+                var body: some View { square(!items.isEmpty) }
+            }
+            @MainActor func verify() async {
+                holdClock(true)
+                let container = try! ModelContainer(for: Item.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+                let root: AnyView
+                switch CommandLine.arguments[1] {
+                case "plain": root = AnyView(Plain())
+                case "animated-first": root = AnyView(AnimatedFirst())
+                case "plain-first": root = AnyView(PlainFirst())
+                default: root = AnyView(Transacted())
+                }
+                let host = UIHostingController(rootView: root.modelContainer(container))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                if CommandLine.arguments[2] == "actor" {
+                    try! await Writer(modelContainer: container).insert()
+                } else {
+                    container.mainContext.insert(Item("a"))
+                }
+                window.layoutIfNeeded()
+                func opacity() -> Float { host.view.layer.sublayers!.map(\\.opacity).min()! }
+                advanceClock(0.5)
+                print(opacity() > 0.4 && opacity() < 0.8 ? "on-the-way" : opacity() < 0.21 ? "arrived" : "other \\(opacity())")
+                advanceClock(1)
+                precondition(abs(opacity() - 0.2) < 0.001, "not ended: \\(opacity())")
+            }
+            Task { @MainActor in
+                await verify()
+                exit(0)
+            }
+            RunLoop.main.run()
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-query-animation", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        for (view, expected) in [("plain", "arrived"), ("animated-first", "on-the-way"), ("plain-first", "on-the-way"),
+                                 ("transaction", "on-the-way")] {
+            for writer in ["main", "actor"] {
+                let ran = try execute([program.path, view, writer])
+                XCTAssertEqual(ran.status, 0, "\(view) \(writer): \(ran.everything)")
+                XCTAssertEqual(ran.output, expected + "\n", "\(view) \(writer): \(ran.everything)")
+            }
+        }
+    }
+
     func testHostedSwitchWrittenInOnAppearShowsNoChange() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
