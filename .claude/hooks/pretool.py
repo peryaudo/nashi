@@ -9,6 +9,7 @@ The hook stops mistakes by cooperating agents; it parses shell text heuristicall
 sandbox. The judges (make check at landing, adversarial review, the nightly) are the second line.
 """
 import ast
+import contextlib
 import fnmatch
 import getopt
 import json
@@ -472,15 +473,21 @@ def check_owned_path(path, cwd, *, read=False, link_entry=False):
     target = os.path.abspath(os.path.join(cwd, path))
     parent = os.path.dirname(target)
     message = "during a rebase resolution, use only the paths assigned to this role"
+
+    def refuse(rule):
+        assigned = ", ".join(json.loads(os.environ["NASHI_REBASE_PATHS"]))
+        deny(f"during a rebase resolution, {rule}; the assigned paths are {assigned}; {message}",
+             journal_message=message)
+
     if (".." in path.split("/") or os.path.realpath(cwd) != cwd
             or target not in allowed or os.path.realpath(parent) != parent):
-        deny(message)
+        refuse(f"path rule: {path!r} is not an assigned path written directly")
     try:
         mode = os.lstat(target).st_mode
     except FileNotFoundError:
         return
     if not stat.S_ISREG(mode) and not (link_entry and stat.S_ISLNK(mode)):
-        deny(message)
+        refuse(f"path rule: {path!r} is not a regular file")
 
 
 
@@ -516,7 +523,8 @@ def check_rebase_git(args, cwd):
         return
     if sub == "diff" and rest[:2] == ["--no-ext-diff", "--no-textconv"] and len(rest) == 4:
         ours, theirs = rest[2:]
-        if ours.startswith(":2:") and theirs == ":3:" + ours[3:]:
+        # During a rebase stage 1 is the base, 2 main's side and 3 the worker's own.
+        if (ours[:3], theirs[:3]) in {(":1:", ":2:"), (":1:", ":3:"), (":2:", ":3:")} and ours[3:] == theirs[3:]:
             if ours[3:] not in json.loads(os.environ["NASHI_REBASE_PATHS"]):
                 deny("during a rebase resolution, use only the paths assigned to this role")
             return
@@ -537,39 +545,129 @@ REBASE_QUOTED_WORD = r"""(?:'[^']*'|"[^"\x24\x60\\]*")"""
 REBASE_PATH_WORD = r"(?:[a-zA-Z0-9_./+@%-]|" + REBASE_QUOTED_WORD + r")+"
 
 
+# A search pattern: in double quotes a backslash stays only where the shell leaves it as it is.
+REBASE_PATTERN_WORD = r"""(?:'[^']*'|"(?:[^"\x24\x60\\]|\\[^\x24\x60"\\\n])*")"""
+# sed's text addresses end at the first slash that no backslash precedes.
+REBASE_SED_ADDRESS = r"/(?:[^/\\\n']|\\[^\n'])+/"
+REBASE_SED_SCRIPT = (r"""(['"])[0-9]+,[0-9]+p(?:;[0-9]+,[0-9]+p)*\1|[0-9]+,[0-9]+p|'[0-9]+p'|"[0-9]+p\""""
+                     + rf"|'{REBASE_SED_ADDRESS},(?:{REBASE_SED_ADDRESS}|\$)p'")
+# rg's -E names an encoding and takes a value, so it is not among rg's switches.
+REBASE_SEARCH_SWITCHES = {"grep": "nEFicw", "rg": "nFicw"}
+REBASE_READ_PROGRAMS = {"cat", "head", "tail", "nl", "wc", "stat", "cmp", "diff", "git", "echo", "printf", "pwd"}
+REBASE_GIT_READS = {"status", "diff", "ls-files", "show"}
+REBASE_GIT_GLOBALS = {"--no-optional-locks", "--literal-pathspecs", "--no-pager"}
+REBASE_SEARCH_MESSAGE = "during a rebase resolution, use a quoted search pattern or a literal sed range and assigned files"
+REBASE_JOIN_MESSAGE = "during a rebase resolution, join or pipe only admitted reads"
+
+
+def rebase_search_deny(rule):
+    deny(f"during a rebase resolution, {rule}; {REBASE_SEARCH_MESSAGE}", journal_message=REBASE_SEARCH_MESSAGE)
+
+
+def rebase_join_deny(rule):
+    deny(f"during a rebase resolution, {rule}; {REBASE_JOIN_MESSAGE}", journal_message=REBASE_JOIN_MESSAGE)
+
+
+def check_rebase_search_options(prog, args):
+    """Takes the reading options off the front of args."""
+    switches = REBASE_SEARCH_SWITCHES[prog]
+    numbered = False
+    while args and args[0].startswith("-"):
+        option = args.pop(0)
+        if option == "--":
+            args.insert(0, option)
+            break
+        name, equals, count = option.partition("=")
+        cluster = re.fullmatch(rf"-([{switches}]*)(?:([ABC])([0-9]*))?", option)
+        if name in REBASE_CONTEXT_OPTIONS and name.startswith("--"):
+            if not equals:
+                count = args.pop(0) if args else ""
+        elif cluster and option != "-":
+            letters, context, count = cluster.groups()
+            # A rule an earlier hook test holds: -n and -E stand apart.
+            if "n" in letters and "E" in letters:
+                rebase_search_deny(f"option rule: {option} joins -n with -E; give them apart, as in -n -E")
+            numbered = numbered or "n" in letters or "c" in letters
+            if not context:
+                continue
+            count = count or (args.pop(0) if args else "")
+        elif option in REBASE_FIXED_OPTIONS:
+            continue
+        else:
+            rebase_search_deny(f"option rule: {option} is not an admitted option of {prog}")
+        if not re.fullmatch(r"[0-9]+", count):
+            rebase_search_deny(f"option rule: {option} needs a literal count of context lines")
+    if not numbered:
+        rebase_search_deny(f"option rule: {prog} needs -n or -c")
+
+
 def check_rebase_search(tokens, cwd):
     prog, *args = tokens
-    message = "during a rebase resolution, use a quoted search pattern or a literal sed range and assigned files"
     if prog == "sed":
-        if len(args) < 3 or args[0] != "-n" or not re.fullmatch(r"""(['"])[0-9]+,[0-9]+p(?:;[0-9]+,[0-9]+p)*\1|[0-9]+,[0-9]+p""", args[1]):
-            deny(message)
+        if args[:1] != ["-n"]:
+            rebase_search_deny("option rule: sed takes -n first and no other option")
+        if len(args) > 1 and args[1].startswith("-"):
+            rebase_search_deny(f"option rule: {args[1]} is not an admitted option of sed")
+        if len(args) < 2 or not re.fullmatch(REBASE_SED_SCRIPT, args[1]):
+            rebase_search_deny("range rule: give '<line>p', '<first>,<last>p', '/<text>/,/<text>/p' or "
+                               "'/<text>/,$p', and no other sed command")
         paths = args[2:]
     else:
-        flags = REBASE_FIXED_OPTIONS + (("-E",) if prog == "grep" else ())
-        if prog == "grep" and args[:2] == ["-E", "-n"]:
-            args[:2] = ["-n", "-E"]
-        if not args or args.pop(0) != "-n":
-            deny(message)
-        while args and args[0] in {*flags, *REBASE_CONTEXT_OPTIONS}:
-            option = args.pop(0)
-            if option not in flags and (
-                    not args or not re.fullmatch(r"[0-9]+", args.pop(0))):
-                deny(message)
+        check_rebase_search_options(prog, args)
         end_options = args[:1] == ["--"]
         if end_options:
             args.pop(0)
-        if len(args) < 2 or not re.fullmatch(REBASE_QUOTED_WORD, args[0]):
-            deny(message)
+        if not args or not re.fullmatch(REBASE_PATTERN_WORD, args[0]):
+            rebase_search_deny("pattern quoting rule: quote the pattern in '...', or in \"...\" without $, a backquote "
+                               "or a backslash before $, a backquote, \", \\ or a newline")
         if not end_options and args[0][1:-1].startswith("-"):
-            deny(message)
+            rebase_search_deny("pattern rule: put -- before a pattern that starts with -")
         paths = args[1:]
+    if not paths:
+        rebase_search_deny("path rule: name an assigned file")
     for path in paths:
         if not re.fullmatch(REBASE_PATH_WORD, path):
-            deny(message)
+            rebase_search_deny(f"path rule: {path} is not a literal path")
         path = shlex.split(path)[0]
         if not path or path.startswith("-"):
-            deny(message)
+            rebase_search_deny("option rule: options stand before the pattern or range")
         check_owned_path(path, cwd, read=True)
+
+
+def split_rebase_line(line):
+    """The commands that ; or && join, each as the commands that | joins; quoted operators split nothing."""
+    if lex(line) is None:
+        return [[line]]
+    groups, start = [[]], 0
+    for match in SHELL_TOKEN.finditer(line):
+        if match.group() in {";", "&&", "|"}:
+            groups[-1].append(line[start:match.start()].strip(" \t"))
+            if match.group() != "|":
+                groups.append([])
+            start = match.end()
+    groups[-1].append(line[start:].strip(" \t"))
+    return groups
+
+
+@contextlib.contextmanager
+def naming_refused_command(command):
+    try:
+        yield
+    except Rejection as error:
+        rule = str(error).removeprefix("during a rebase resolution, ")
+        deny(f"during a rebase resolution, refused command `{command}`: {rule}",
+             journal_message=error.journal_message)
+
+
+def check_rebase_filter(command):
+    tokens = lex(command) or []
+    if tokens == ["wc", "-l"]:
+        return
+    if (tokens[:1] in (["head"], ["tail"])
+            and (len(tokens) == 3 and tokens[1] == "-n" and re.fullmatch(r"[0-9]+", tokens[2])
+                 or len(tokens) == 2 and re.fullmatch(r"-n?[0-9]+", tokens[1]))):
+        return
+    rebase_join_deny("pipe rule: only head -n <lines>, tail -n <lines> or wc -l may follow a pipe")
 
 
 def check_rebase_bash(raw, cwd):
@@ -579,27 +677,63 @@ def check_rebase_bash(raw, cwd):
     if heredoc:
         lines = body.split("\n")
         if not newline or lines[-1] != heredoc[1] or lines.count(heredoc[1]) != 1:
-            deny("during a rebase resolution, use a single quoted here-document")
+            with naming_refused_command(header):
+                deny("during a rebase resolution, use a single quoted here-document")
         header = header[:heredoc.start()]
     elif newline:
         header = raw
-    directory = None
-    if header.startswith("cd "):
-        prefix, _, header = header.partition(" && ")
-        if "\n" in prefix or re.search(r"[;&|()$\x60*?\[\]{}~\\#\r]", prefix):
-            deny("during a rebase resolution, use the literal item worktree directory")
-        directory = shlex.split(prefix)[1:]
-        if directory[:1] == ["--"]:
-            directory = directory[1:]
-        if (len(directory) != 1 or not directory[0].startswith(("/", "./"))
-                or ".." in directory[0].split("/")
-                or os.path.abspath(os.path.join(cwd, directory[0])) != rebase_worktree()
-                or os.path.realpath(rebase_worktree()) != rebase_worktree()):
-            deny("during a rebase resolution, use the item worktree directory")
+    groups = split_rebase_line(header)
+    if groups[0][0].startswith("cd "):
+        prefix = groups[0][0]
+        with naming_refused_command(prefix):
+            if len(groups[0]) > 1:
+                rebase_join_deny("pipe rule: cd is no read to pipe")
+            if "\n" in prefix or re.search(r"[;&|()$\x60*?\[\]{}~\\#\r]", prefix):
+                deny("during a rebase resolution, use the literal item worktree directory")
+            directory = shlex.split(prefix)[1:]
+            if directory[:1] == ["--"]:
+                directory = directory[1:]
+            if (len(directory) != 1 or not directory[0].startswith(("/", "./"))
+                    or ".." in directory[0].split("/")
+                    or os.path.abspath(os.path.join(cwd, directory[0])) != rebase_worktree()
+                    or os.path.realpath(rebase_worktree()) != rebase_worktree()):
+                deny("during a rebase resolution, use the item worktree directory")
         cwd = rebase_worktree()
+        groups = groups[1:]
+        if not groups:
+            if heredoc:
+                deny("during a rebase resolution, use an explicit file command")
+            return
+    joined = len(groups) > 1 or len(groups[0]) > 1
+    if joined and heredoc:
+        with naming_refused_command(header):
+            rebase_join_deny("redirection rule: a joined or piped command takes no here-document")
+    for command, *filters in groups:
+        with naming_refused_command(command):
+            check_rebase_command(command, cwd, newline=bool(newline), heredoc=bool(heredoc), joined=joined)
+        for index, filtered in enumerate(filters):
+            with naming_refused_command(filtered):
+                if index:
+                    rebase_join_deny("pipe rule: one pipe at most follows a read")
+                check_rebase_filter(filtered)
+
+
+def check_rebase_command(header, cwd, *, newline, heredoc, joined):
     tokens = lex(header)
+    if joined:
+        if not tokens:
+            rebase_join_deny("joined command rule: an empty command is no read")
+        if any(set(token) <= set("<>&|") and set(token) & set("<>") for token in tokens):
+            rebase_join_deny("redirection rule: a joined or piped command takes no redirection")
+        program = tokens[0]
+        if program not in REBASE_READ_PROGRAMS | {"grep", "rg", "sed"}:
+            rebase_join_deny(f"joined command rule: {program} is no read")
+        if program == "git":
+            subcommand = next((word for word in tokens[1:] if word not in REBASE_GIT_GLOBALS), "")
+            if subcommand not in REBASE_GIT_READS:
+                rebase_join_deny(f"joined command rule: git {subcommand} is no read")
     if tokens and tokens[0] in {"grep", "rg", "sed"}:
-        if heredoc or "\r" in re.sub(REBASE_QUOTED_WORD, "", header):
+        if heredoc or "\r" in re.sub(REBASE_PATTERN_WORD, "", header):
             deny("during a rebase resolution, search and print assigned files directly")
         check_rebase_search(tokens, cwd)
         return
@@ -607,8 +741,6 @@ def check_rebase_bash(raw, cwd):
         deny("during a rebase resolution, use one explicit file command at a time")
     if re.search(REBASE_SHELL_SYNTAX, header):
         deny("during a rebase resolution, use literal paths and a single file command")
-    if not header and directory is not None and not heredoc:
-        return
     if not tokens:
         deny("during a rebase resolution, use an explicit file command")
     args = []
@@ -637,7 +769,9 @@ def check_rebase_bash(raw, cwd):
         if option == "--":
             break
         if option not in REBASE_FILE_OPTIONS[prog]:
-            deny("during a rebase resolution, use explicit file commands with scoped options")
+            scoped = "during a rebase resolution, use explicit file commands with scoped options"
+            deny(f"during a rebase resolution, option rule: {option} is not an admitted option of {prog}; {scoped}",
+                 journal_message=scoped)
         if option == "-n" and prog in {"head", "tail"}:
             if not args or not args.pop(0).isdigit():
                 deny("during a rebase resolution, give a literal line count")
@@ -1966,7 +2100,7 @@ def rebase_read_hint(event, role, *, explicit_cd=False):
 JOURNAL_OPTIONS = {
     option for options in (*REBASE_GIT_OPTIONS.values(), *REBASE_FILE_OPTIONS.values())
     for option in options if option.startswith("-")
-} | {"-F", "-A", "-B", "-C", "-E", "-nE", "-nF", "-i", "-r", "-R", "-f", "-q",
+} | {"-F", "-A", "-B", "-C", "-E", "-nE", "-nF", "-i", "-w", "-r", "-R", "-f", "-q",
      "--fixed-strings", "--after-context", "--before-context", "--context",
      "--force", "--no-optional-locks", "--literal-pathspecs", "--no-pager"}
 JOURNAL_PROGRAMS = set(REBASE_FILE_OPTIONS) | {

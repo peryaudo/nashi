@@ -24,10 +24,16 @@ DRIVERS = ("api-docs-merge", "lines-merge", "appends-merge")
 NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
 
 
-def rebase_read_help(owned, *, codex_worktree=None):
+def rebase_read_help(owned, main_diff=None, *, codex_worktree=None):
     prefix = shlex.join(["cd", "--", str(codex_worktree)]) + " && " if codex_worktree else ""
-    commands = "".join("  " + prefix + command + "\n" for command in rebase_read_examples(owned))
-    return ("Use one command at a time. Read with a quoted search pattern, a literal sed range or "
+    commands = "".join("  " + prefix + command + "\n"
+                       for command in rebase_read_examples(owned, main_diff))
+    command_rules = (
+        "Use one command at a time. " if codex_worktree else
+        "Run one read, or join reads with ; or &&, and pipe a read only into head -n <lines>, "
+        "tail -n <lines> or wc -l. "
+    )
+    return (command_rules + "Read with a quoted search pattern, a literal sed range or "
             "these other forms, naming only the files assigned to you (adjust files, counts and "
             "patterns as needed; the merge driver snapshots named below are also readable):\n"
             + commands)
@@ -295,9 +301,8 @@ def resolve(driver, root, item, error, report):
                 task = (f"Resolve this rebase stop for commit {head}. Your paths are {compact(owned)}. "
                         "Keep both sides' intent. Touch only these paths. Leave the resolutions unstaged. "
                         f"Run each Codex file command starting with `{shlex.join(['cd', '--', str(worktree)])} && ` "
-                        f"and omit the workdir argument. Use absolute Codex patch paths under {worktree}/. "
-                        + rebase_read_help(owned, codex_worktree=worktree)
-                        + "Use the edit tools or explicit paths with cp, rm, tee or file redirection "
+                        f"and omit the workdir argument. Use absolute Codex patch paths under {worktree}/. ")
+                rules = ("Use the edit tools or explicit paths with cp, rm, tee or file redirection "
                         "for edits. "
                         "To take a whole side, use git checkout or git restore with --ours or "
                         "--theirs and -- <paths>. "
@@ -317,6 +322,7 @@ def resolve(driver, root, item, error, report):
                     snapshot.write_bytes(change)
                     snapshot.chmod(0o400)
                     inputs = [str(snapshot)]
+                    task += rebase_read_help(owned, str(snapshot), codex_worktree=worktree) + rules
                     task += f"Changes on the main side for your paths: read {snapshot}\n"
                     for number, (path, detail) in enumerate(driver_paths.items()):
                         task += driver_task(driver, item, Path(directory), number, path, detail, inputs, error)

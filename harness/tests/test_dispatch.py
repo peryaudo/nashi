@@ -9409,6 +9409,126 @@ class DispatcherWatchTest(Scratch):
                             self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.events(), [])
 
+    def rebase_both_hooks(self, command, expected, *, owned, main, **extra):
+        worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        results = []
+        for hook in ("pretool.py", "codex.py"):
+            with self.subTest(hook=hook, command=command):
+                result = self.worker_hook(command, hook=hook, cwd=worktree,
+                                          NASHI_REBASE_PATHS=json.dumps(owned),
+                                          NASHI_REBASE_INPUTS=json.dumps([str(main)]), **extra)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                results.append(result.stderr)
+        return results
+
+    def rebase_read_fixture(self):
+        worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        main = Path(self.root, "main.diff")
+        owned = ["api-docs/assigned.json", "api-docs/It's [second].json"]
+        for path in [*(worktree / name for name in owned), worktree / "api-docs/neighbour.json", main]:
+            write(path, "<<<<<<< ours\n=======\n>>>>>>> theirs\n")
+        return worktree, owned, main
+
+    def test_rebase_reading_forms_are_admitted_by_both_hooks(self):
+        worktree, owned, main = self.rebase_read_fixture()
+        path, snapshot = owned[0], shlex.quote(str(main))
+        diff = "git diff --no-ext-diff --no-textconv"
+        search = f"grep -n 'x' {path}"
+        for command in (
+            f"{diff} :1:{path} :3:{path}", f"{diff} :1:{path} :2:{path}", f"{diff} :2:{path} :3:{path}",
+            f"cat {path}; wc -l {path}", f"{search} && cat {snapshot}", f"{search}; {search} && {search}",
+            f"git show :1:{path} && git status --short -- {path}", f"cd {worktree} && {search}; cat {path}",
+            f"cd {worktree}; cat {path}", f'grep -n "a\\|b" {path}', f'rg -n "\\.x\\s" {path}',
+            f"sed -n '/^<<<<<<</,/^>>>>>>>/p' {path}", f"sed -n '/a\\/b;c/,$p' {path}", f"sed -n '7p' {path}",
+            f'sed -n "7p" {snapshot}', f"grep -ni 'x' {path}", f"grep -w -c -F 'x' {path}",
+            f"grep -F -i -n 'x' {path}", f"grep -A2 -in 'x' {path}", f"grep -inwA 2 'x' {path}",
+            f"grep --context=2 -n -C3 'x' {path}", f"rg -c 'x' {path}", f"rg -inFw -B1 'x' {path}",
+            f"{search} | head -n 3", f"cat {path} | tail -5", f"{diff} :1:{path} :3:{path} | head -n40",
+            f"sed -n '1,9p' {path} | wc -l", f"{search} | wc -l; cat {path} | head -n 1",
+            f"grep -n 'a;b|c&&d' {path}",
+        ):
+            self.rebase_both_hooks(command, 0, owned=owned, main=main)
+        self.assertEqual(self.events(), [])
+
+    def test_rebase_refusals_name_the_command_and_the_rule_in_both_hooks(self):
+        worktree, owned, main = self.rebase_read_fixture()
+        path, other = owned[0], "api-docs/neighbour.json"
+        diff = "git diff --no-ext-diff --no-textconv"
+        read = f"cat {path}"
+        unassigned = f"is not an assigned path written directly; the assigned paths are {', '.join(owned)}"
+        cases = [
+            (f"{diff} :1:{other} :3:{other}", None, "only the paths assigned to this role"),
+            (f"{diff} :3:{path} :1:{path}", None, "the flow owns Git's index"),
+            (f"{diff} :1:{path} :3:{other}", None, "the flow owns Git's index"),
+            (f"{read}; cat {other}", f"cat {other}", unassigned),
+            (f"{read} && cat {path} {other}", f"cat {path} {other}", unassigned),
+            (f"{read}; grep -n 'x' {other}", f"grep -n 'x' {other}", unassigned),
+            (f"{read} && rm {path}", f"rm {path}", "joined command rule: rm is no read"),
+            (f"{read}; cp {path} {path}", f"cp {path} {path}", "joined command rule: cp is no read"),
+            (f"{read} && git add -- {path}", f"git add -- {path}", "joined command rule: git add is no read"),
+            (f"{read}; git checkout --ours -- {path}", None, "git checkout is no read"),
+            (f"{read}; git rebase --continue", None, "git rebase is no read"),
+            (f"git add -- {path}", None, "the flow owns Git's index"),
+            (f"{read}; cd {worktree}", None, "cd is no read"),
+            (f"{read};", None, "an empty command is no read"),
+            (f"{read}; {read} > {path}", None, "redirection rule"),
+            (f"{read} < {path} | head -n 1", None, "redirection rule"),
+            (f"{read} && cat > {path} <<'EOF'\nx\nEOF", None, "takes no here-document"),
+            (f"{read} | cat {path}", f"cat {path}", "pipe rule"),
+            (f"{read} | head {path}", f"head {path}", "pipe rule"),
+            (f"{read} | head -n 1 {other}", None, "pipe rule"),
+            (f"{read} | wc -c", "wc -c", "pipe rule"),
+            (f"{read} | tee {path}", f"tee {path}", "pipe rule"),
+            (f"{read} | head -n 1 | wc -l", "wc -l", "one pipe at most"),
+            (f"rm {path} | head -n 1", f"rm {path}", "rm is no read"),
+            (f"{read} || {read}", None, "literal paths and a single file command"),
+            (f"{read} & {read}", None, "literal paths and a single file command"),
+            (f"{read}\n{read}", None, "one explicit file command at a time"),
+            (f"{read}; cat $(cat {other})", None, "literal paths"),
+            (f'grep -n "$(cat {other})" {path}', None, "pattern quoting rule"),
+            (f'grep -n "a\\$b" {path}', None, "pattern quoting rule"),
+            (f'grep -n "a\\\\b" {path}', None, "pattern quoting rule"),
+            (f"grep -n x {path}", None, "pattern quoting rule"),
+            (f"grep -n -v 'x' {path}", None, "option rule: -v is not an admitted option of grep"),
+            (f"grep -n -r 'x' {path}", None, "option rule: -r is not"),
+            (f"rg -n -E 'x' {path}", None, "option rule: -E is not an admitted option of rg"),
+            (f"grep -En 'x' {path}", None, "-En joins -n with -E"),
+            (f"grep -i 'x' {path}", None, "grep needs -n or -c"),
+            (f"grep -n -A 'x' {path}", None, "-A needs a literal count"),
+            (f"cat -A {path}", None, "option rule: -A is not an admitted option of cat"),
+            (f"sed -n 7p {path}", None, "range rule"),
+            (f"sed -n '/a/p' {path}", None, "range rule"),
+            (f"sed -n '/a/,/b/d' {path}", None, "range rule"),
+            (f"sed -n '/a/,/b/p;w {other}' {path}", None, "range rule"),
+            (f"sed -n '/a/w/,/b/p' {path}", None, "range rule"),
+            (f"sed -n '/a/,7p' {path}", None, "range rule"),
+            (f'sed -n "/a/,$p" {path}', None, "range rule"),
+            (f"sed -n -i '7p' {path}", None, "option rule: -i is not an admitted option of sed"),
+        ]
+        for command, named, rule in cases:
+            for stderr in self.rebase_both_hooks(command, 2, owned=owned, main=main):
+                self.assertIn("during a rebase resolution, refused command `", stderr)
+                self.assertIn(f"refused command `{named or ''}", stderr)
+                self.assertIn(rule, stderr)
+        self.assertEqual(len(self.events()), 2 * len(cases))
+        for row in self.events():
+            self.assertNotIn("assigned.json", row["message"])
+
+    def test_rebase_task_shows_every_new_reading_form(self):
+        owners = self.load_script("harness/rebase_owners.py")
+        worktree, owned, main = self.rebase_read_fixture()
+        text = owners.rebase_read_help(owned, str(main))
+        commands = [line[2:] for line in text.splitlines() if line.startswith("  ")]
+        forms = [r":1:\S+ :3:", r":1:\S+ :2:", r"; (grep|sed) ", r" && ", r'"[^"]*\\\|', r"sed -n '/[^']*/,/[^']*/p'",
+                 r"sed -n '/[^']*/,\$p'", r"sed -n '\d+p'", r"grep -\w{2,}", r"rg -\w{2,}", r"-[ABC]\d",
+                 r" \| head -n \d+$", r" \| tail -n \d+$", r" \| wc -l$"]
+        for form in forms:
+            with self.subTest(form=form):
+                self.assertTrue(any(re.search(form, command) for command in commands), commands)
+        self.assertTrue(any(shlex.quote(str(main)) in command for command in commands), commands)
+        for command in commands:
+            self.rebase_both_hooks(command, 0, owned=owned, main=main)
+
     def test_rebase_refusal_ends_with_one_admitted_command_on_named_assigned_path(self):
         worktree = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
         path = "api-docs/Assigned File.json"
