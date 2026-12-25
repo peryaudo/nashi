@@ -73,3 +73,4 @@ No probe can deliver a touch: the pressed state, `isPressed` during a touch, the
   records it; the target draws such a label at three quarters opacity, as recorded for a `foregroundStyle`
   (`disabled_under_foreground_style`), and leaves the platter as it is. Samples of the middle of each such label and of the platter would
   settle it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Buttons.swift`:426: A bordered or borderedProminent button under buttonBorderShape(.circle) whose label is a system image Label reached through Button(configuration) in a PrimitiveButtonStyle, or a Label with a modifier such as font(_:) applied; the target draws title and icon, not the icon alone.
