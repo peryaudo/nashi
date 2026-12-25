@@ -60,3 +60,5 @@ The choices listed under "Not probed" in the memo: corner curves, a negative or 
 
 No probe can deliver a touch: the pressed state, `isPressed` during a touch, the moment the action runs and the look while pressed are choices
 ("Not probed: the pressed state" in the memo).
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Buttons.swift`:407: The accessibility label of a bordered or borderedProminent `Button(_:systemImage:action:)` under `buttonBorderShape(.circle)`, which shows its icon alone; the target gives the button no title label.
