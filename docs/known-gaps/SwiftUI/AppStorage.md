@@ -23,3 +23,5 @@ declaration on the target:
 an animation: the oracle records 40.0, 50.0 and 80.0, the target 2 values. The same change of a `@State` in the same probes does so too: the
 target declares no `Animatable.animatableData` (area `SwiftUI/Animatable`) and interpolates no custom `Animatable` view
 ([Animations](Animations.md)). That a write inside `withAnimation` carries its transaction is shown by `writes_inside_an_animation`.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/AppStorage.swift`:266: What an `AppStorage` property that is not mounted gives after `UserDefaults.set` or `removeObject` changes its key following a write through that same property; the target gives the value last written through the property.
