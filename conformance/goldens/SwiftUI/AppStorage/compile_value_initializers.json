@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AppStorage/compile_value_initializers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "216525a08f42a86127f10110b3a97f74de1f5c9ddd4a9bf2266c777e7d7c5eaf"
+}

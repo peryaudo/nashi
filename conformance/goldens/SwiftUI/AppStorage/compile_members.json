@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AppStorage/compile_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c89c464d3a52cb43229f93265790c87ac2b4ae6ac243206979b32982b8046733"
+}

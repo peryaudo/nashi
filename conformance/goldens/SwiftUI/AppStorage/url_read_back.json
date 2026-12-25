@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/AppStorage/url_read_back",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "file": ["url file:///nashi/sample/x.txt|url file:///nashi/sample/x.txt"],
+        "junk": ["url https://example.com/own|nil"],
+        "pathString": ["url file:///nashi/sample/text|url file:///nashi/sample/text"],
+        "web": ["url https://example.com/a?b=1|url https://example.com/a?b=1"],
+        "webString": ["url file:///https:/example.com/text|url file:///https:/example.com/text"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36b0471cd7acead454c85483f8c90bbb70badfb2555d10d03b763390048bf474"
+}

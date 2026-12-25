@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/AppStorage/write_during_body",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "5"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "inBody": ["value 5 stored 5"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "count": {
+          "object": {
+            "number": 5
+          },
+          "persistent": {
+            "number": 5
+          },
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14012ef072cd4b49b4beab07e4dfc9a74a8e9c31ec0cb6e68411d17f0f99ebc4"
+}

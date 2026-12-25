@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftUI/AppStorage/written_value_forms",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["false|0|0.5|0.5||data []|date 0.0|off|one|nil"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "probe": ["false|0|0.5|0.5||data []|date 0.0|off|one|nil", "true|41|2.75|3.0|written|data [9, 8, 7]|date 1234.5|high|three|1"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "blob": {
+          "object": {
+            "data": [9, 8, 7]
+          },
+          "persistent": {
+            "data": [9, 8, 7]
+          },
+          "registered": "absent"
+        },
+        "count": {
+          "object": {
+            "number": 41
+          },
+          "persistent": {
+            "number": 41
+          },
+          "registered": "absent"
+        },
+        "flag": {
+          "object": {
+            "number": true
+          },
+          "persistent": {
+            "number": true
+          },
+          "registered": "absent"
+        },
+        "level": {
+          "object": {
+            "number": 3
+          },
+          "persistent": {
+            "number": 3
+          },
+          "registered": "absent"
+        },
+        "maybe": {
+          "object": {
+            "number": 1
+          },
+          "persistent": {
+            "number": 1
+          },
+          "registered": "absent"
+        },
+        "mode": {
+          "object": {
+            "string": "high"
+          },
+          "persistent": {
+            "string": "high"
+          },
+          "registered": "absent"
+        },
+        "name": {
+          "object": {
+            "string": "written"
+          },
+          "persistent": {
+            "string": "written"
+          },
+          "registered": "absent"
+        },
+        "ratio": {
+          "object": {
+            "number": 2.75
+          },
+          "persistent": {
+            "number": 2.75
+          },
+          "registered": "absent"
+        },
+        "when": {
+          "object": {
+            "date": 1234.5
+          },
+          "persistent": {
+            "date": 1234.5
+          },
+          "registered": "absent"
+        },
+        "whole": {
+          "object": {
+            "number": 3.0
+          },
+          "persistent": {
+            "number": 3.0
+          },
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d822e09019ae48d69237f4bf0e37fd2334b217db36afb566bd34cebb235bab08"
+}

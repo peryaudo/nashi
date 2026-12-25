@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/AppStorage/background_thread_write",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "view": ["0"]
+      }
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "view": ["0", "3"]
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": {
+        "view": ["0", "3"]
+      }
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": {
+        "view": ["0", "3", "4"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "atOnce": ["1", "2", "2"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2169d1f0c4d0ec6d046107fd5e8c9cf666fec56cf93e6b469ede54d1b4fc1ee9"
+}

@@ -1,0 +1,82 @@
+{
+  "probe": "SwiftUI/AppStorage/evaluations_without_body_read",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "action": [""],
+        "appear": [""],
+        "child": ["0"],
+        "passer": [""],
+        "unread": [""]
+      }
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "action": [""],
+        "appear": [""],
+        "child": ["0", "1"],
+        "passer": [""],
+        "unread": [""]
+      }
+    },
+    {
+      "key": "actionRead",
+      "kind": "value",
+      "value": {
+        "action": [""],
+        "appear": [""],
+        "child": ["0", "1"],
+        "passer": [""],
+        "unread": [""]
+      }
+    },
+    {
+      "key": "actionWrite",
+      "kind": "value",
+      "value": {
+        "action": [""],
+        "appear": [""],
+        "child": ["0", "1", "11"],
+        "passer": [""],
+        "unread": [""]
+      }
+    },
+    {
+      "key": "directAfterRead",
+      "kind": "value",
+      "value": {
+        "action": [""],
+        "appear": [""],
+        "child": ["0", "1", "11", "2"],
+        "passer": [""],
+        "unread": [""]
+      }
+    },
+    {
+      "key": "actionReadAgain",
+      "kind": "value",
+      "value": {
+        "action": [""],
+        "appear": [""],
+        "child": ["0", "1", "11", "2"],
+        "passer": [""],
+        "unread": [""]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "appear": ["0"],
+        "read": ["1", "2"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a964469ebaa7c2701267999ee89c9987c1d7c8f83cdadccc32572404eae4ed8f"
+}

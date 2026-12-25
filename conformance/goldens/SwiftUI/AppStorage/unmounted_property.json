@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AppStorage/unmounted_property",
+  "records": [
+    {
+      "key": "presetRead",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "laterRead",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": [12, 12, 12]
+    },
+    {
+      "key": "boundWritten",
+      "kind": "value",
+      "value": [15, 15, 15]
+    },
+    {
+      "key": "optionalRead",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "optionalWritten",
+      "kind": "value",
+      "value": ["detached", "detached"]
+    },
+    {
+      "key": "standardRead",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "standardStored",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5deafec585f7f69a962cd6dd71270cbc8c38c3c0618c365b941e74574a25e639"
+}

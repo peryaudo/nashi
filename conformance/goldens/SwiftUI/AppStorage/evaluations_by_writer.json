@@ -1,0 +1,57 @@
+{
+  "probe": "SwiftUI/AppStorage/evaluations_by_writer",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["0"]
+      }
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "1"]
+      }
+    },
+    {
+      "key": "propertyEqual",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "1"]
+      }
+    },
+    {
+      "key": "binding",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "1", "2"]
+      }
+    },
+    {
+      "key": "bindingEqual",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "1", "2"]
+      }
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "1", "2", "3"]
+      }
+    },
+    {
+      "key": "directEqual",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "1", "2", "3"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e5efbe8deff93b30b2b06fef0fe55a7d9cf809b53b80942adec827a27d630cc"
+}

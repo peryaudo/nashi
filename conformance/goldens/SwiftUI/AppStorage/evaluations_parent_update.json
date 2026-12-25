@@ -1,0 +1,52 @@
+{
+  "probe": "SwiftUI/AppStorage/evaluations_parent_update",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "initial": ["0"],
+        "key": ["1"],
+        "parent": ["0"],
+        "same": ["1"],
+        "store": ["1"]
+      }
+    },
+    {
+      "key": "firstBump",
+      "kind": "value",
+      "value": {
+        "initial": ["0", "1"],
+        "key": ["1", "1", "1"],
+        "parent": ["0", "1"],
+        "same": ["1", "1"],
+        "store": ["1", "1", "1"]
+      }
+    },
+    {
+      "key": "secondBump",
+      "kind": "value",
+      "value": {
+        "initial": ["0", "1", "2"],
+        "key": ["1", "1", "1", "1", "1"],
+        "parent": ["0", "1", "2"],
+        "same": ["1", "1", "1"],
+        "store": ["1", "1", "1", "1", "1"]
+      }
+    },
+    {
+      "key": "thirdBump",
+      "kind": "value",
+      "value": {
+        "initial": ["0", "1", "2", "3"],
+        "key": ["1", "1", "1", "1", "1", "1", "1"],
+        "parent": ["0", "1", "2", "3"],
+        "same": ["1", "1", "1", "1"],
+        "store": ["1", "1", "1", "1", "1", "1", "1"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcfd6acc7c526802b43bbbee7969dbd9f34e3016aef5002ef6c5e4c617713873"
+}

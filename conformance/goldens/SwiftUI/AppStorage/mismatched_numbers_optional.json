@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/AppStorage/mismatched_numbers_optional",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["5|2|1|true|true|true|3.0|1.5"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f28e939cdd983f4ae032d63ee8983949afd7d67f3d468c9b26e89745f49b655e"
+}

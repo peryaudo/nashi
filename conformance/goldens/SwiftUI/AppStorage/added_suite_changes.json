@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/AppStorage/added_suite_changes",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "standard": ["0"],
+        "suite": ["0"]
+      }
+    },
+    {
+      "key": "suiteSet",
+      "kind": "value",
+      "value": {
+        "standard": ["0"],
+        "suite": ["0", "1"]
+      }
+    },
+    {
+      "key": "addedSet",
+      "kind": "value",
+      "value": {
+        "standard": ["0"],
+        "suite": ["0", "1"]
+      }
+    },
+    {
+      "key": "added",
+      "kind": "value",
+      "value": {
+        "standard": ["0"],
+        "suite": ["0", "1"]
+      }
+    },
+    {
+      "key": "addedChanged",
+      "kind": "value",
+      "value": {
+        "standard": ["0"],
+        "suite": ["0", "1"]
+      }
+    },
+    {
+      "key": "standardSet",
+      "kind": "value",
+      "value": {
+        "standard": ["0", "4"],
+        "suite": ["0", "1"]
+      }
+    },
+    {
+      "key": "standardRemoved",
+      "kind": "value",
+      "value": {
+        "standard": ["0", "4", "3"],
+        "suite": ["0", "1"]
+      }
+    },
+    {
+      "key": "suiteRemoved",
+      "kind": "value",
+      "value": {
+        "standard": ["0", "4", "3"],
+        "suite": ["0", "1"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60b96925cb9eda87d4414e422ebd4fe3ba936a2ab06dfab4c956beba418cbd59"
+}

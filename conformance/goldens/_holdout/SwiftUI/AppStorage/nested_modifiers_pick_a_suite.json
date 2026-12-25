@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/AppStorage/nested_modifiers_pick_a_suite",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "deep": ["20"],
+        "given": ["10"],
+        "middle": ["10"]
+      }
+    },
+    {
+      "key": "deep",
+      "kind": "value",
+      "value": {
+        "deep": ["20", "120"],
+        "given": ["10"],
+        "middle": ["10"]
+      }
+    },
+    {
+      "key": "given",
+      "kind": "value",
+      "value": {
+        "deep": ["20", "120"],
+        "given": ["10", "110"],
+        "middle": ["10", "110"]
+      }
+    },
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": {
+        "deep": ["20", "120"],
+        "given": ["10", "110", "210"],
+        "middle": ["10", "110", "210"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "deep": ["10|120"],
+        "given": ["110|120"],
+        "middle": ["210|120"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6974f76b608b6a800ea4370cf1f7f9bb0bc31f0e78f4ac3fa68fbed8b088c123"
+}

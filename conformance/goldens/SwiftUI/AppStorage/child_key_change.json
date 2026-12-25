@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/AppStorage/child_key_change",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "child": ["1"],
+        "parent": ["first"]
+      }
+    },
+    {
+      "key": "switched",
+      "kind": "value",
+      "value": {
+        "child": ["1", "2", "2"],
+        "parent": ["first", "second"]
+      }
+    },
+    {
+      "key": "oldChanged",
+      "kind": "value",
+      "value": {
+        "child": ["1", "2", "2"],
+        "parent": ["first", "second"]
+      }
+    },
+    {
+      "key": "newChanged",
+      "kind": "value",
+      "value": {
+        "child": ["1", "2", "2", "12"],
+        "parent": ["first", "second"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "child": ["1", "2", "2", "12", "112"],
+        "parent": ["first", "second"]
+      }
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "child": ["1", "2", "2", "12", "112", "11", "11"],
+        "parent": ["first", "second", "first"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "held": ["11 112"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9437ffca2dc850256cb31fcc4502dd51f7abfdfc635d469f3f2c9dd9f56a34f3"
+}

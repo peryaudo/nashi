@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AppStorage/registered_fallback_values",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["31|registered|high|31|registered|high"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "nashi.as.registered.count": {
+          "object": {
+            "number": 31
+          },
+          "persistent": "absent",
+          "registered": {
+            "number": 31
+          }
+        },
+        "nashi.as.registered.mode": {
+          "object": {
+            "string": "high"
+          },
+          "persistent": "absent",
+          "registered": {
+            "string": "high"
+          }
+        },
+        "nashi.as.registered.name": {
+          "object": {
+            "string": "registered"
+          },
+          "persistent": "absent",
+          "registered": {
+            "string": "registered"
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e64a29a1bfdb5d60e6f6b9736443aee9cad74449e17a5fa2c8c129b458035952"
+}

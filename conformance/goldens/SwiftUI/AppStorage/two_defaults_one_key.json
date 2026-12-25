@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/AppStorage/two_defaults_one_key",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "pair": ["1|2"],
+        "third": ["3"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "pair": ["1|2", "10|10"],
+        "third": ["3", "10"]
+      }
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": {
+        "pair": ["1|2", "10|10", "1|2"],
+        "third": ["3", "10", "3"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8dce3e273fb29d2f6e3de23bc2d99285f468224bfbc261f34f254faed842093"
+}

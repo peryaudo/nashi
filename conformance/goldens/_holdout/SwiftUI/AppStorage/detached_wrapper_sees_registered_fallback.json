@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AppStorage/detached_wrapper_sees_registered_fallback",
+  "records": [
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": ["one", "nil"]
+    },
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": ["three", "three"]
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": ["two", "two", "2"]
+    },
+    {
+      "key": "erased",
+      "kind": "value",
+      "value": ["two", "nil", "3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "047c88cb0954213b5565c8763cf5c41bee12e17de5d222da1599a26f5356d4c5"
+}

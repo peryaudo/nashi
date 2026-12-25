@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/AppStorage/url_written_form",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["nil|nil"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "probe": ["nil|nil", "url https://example.com/a?b=1|url file:///nashi/sample/x.txt"]
+      }
+    },
+    {
+      "key": "webObject",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "setWebObject",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "webSameData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "webURL",
+      "kind": "value",
+      "value": "https://example.com/a?b=1"
+    },
+    {
+      "key": "fileObject",
+      "kind": "value",
+      "value": {
+        "string": "/nashi/sample/x.txt"
+      }
+    },
+    {
+      "key": "setFileObject",
+      "kind": "value",
+      "value": {
+        "string": "/nashi/sample/x.txt"
+      }
+    },
+    {
+      "key": "fileSameData",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fileURL",
+      "kind": "value",
+      "value": "file:///nashi/sample/x.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5742e426c05dec372b647934bd68093bdef10990d23490162d798ff9f634405f"
+}

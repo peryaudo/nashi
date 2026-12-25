@@ -1,0 +1,69 @@
+{
+  "probe": "SwiftUI/AppStorage/outside_edits_reach_the_reader",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "view": ["-1"]
+      }
+    },
+    {
+      "key": "replacedDomain",
+      "kind": "value",
+      "value": {
+        "view": ["-1", "6"]
+      }
+    },
+    {
+      "key": "asText",
+      "kind": "value",
+      "value": {
+        "view": ["-1", "6"]
+      }
+    },
+    {
+      "key": "sameAsNumber",
+      "kind": "value",
+      "value": {
+        "view": ["-1", "6"]
+      }
+    },
+    {
+      "key": "emptiedDomain",
+      "kind": "value",
+      "value": {
+        "view": ["-1", "6", "-1"]
+      }
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": {
+        "view": ["-1", "6", "-1"]
+      }
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": {
+        "view": ["-1", "6", "-1"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "asText": ["at once 2"],
+        "emptiedDomain": ["at once 2"],
+        "removed": ["at once 3"],
+        "replacedDomain": ["at once 1"],
+        "sameAsNumber": ["at once 2"],
+        "set": ["at once 3"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e42db6cba313f3a9bd0d95565180cf62ea6323050aac01e801a144986d4df540"
+}

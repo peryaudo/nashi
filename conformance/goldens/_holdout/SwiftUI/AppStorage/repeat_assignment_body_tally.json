@@ -1,0 +1,57 @@
+{
+  "probe": "SwiftUI/AppStorage/repeat_assignment_body_tally",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["start"]
+      }
+    },
+    {
+      "key": "initialOnAbsent",
+      "kind": "value",
+      "value": {
+        "probe": ["start", "start"]
+      }
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": {
+        "probe": ["start", "start", "start"]
+      }
+    },
+    {
+      "key": "bound",
+      "kind": "value",
+      "value": {
+        "probe": ["start", "start", "start", "bound"]
+      }
+    },
+    {
+      "key": "boundEqual",
+      "kind": "value",
+      "value": {
+        "probe": ["start", "start", "start", "bound"]
+      }
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": {
+        "probe": ["start", "start", "start", "bound", "bound"]
+      }
+    },
+    {
+      "key": "directEqual",
+      "kind": "value",
+      "value": {
+        "probe": ["start", "start", "start", "bound", "bound"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb908b30e6a0ad07eebe50d5e798d894bf5b4155331fb193ab495259abb53062"
+}

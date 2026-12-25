@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/AppStorage/optional_absent_key",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["nil|nil|nil|nil|nil|nil|nil|nil|nil"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "blob": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "count": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "flag": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "level": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "link": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "mode": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "name": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "ratio": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "when": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fc3a845f7f5aa394bcc5876ac2015690cd9d4c2931d052311ffd062681756a0"
+}

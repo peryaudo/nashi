@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/AppStorage/rekeyed_child_after_parent_refresh",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "child": ["0"],
+        "parent": ["0"]
+      }
+    },
+    {
+      "key": "round1",
+      "kind": "value",
+      "value": {
+        "child": ["0", "1"],
+        "parent": ["0", "1"]
+      }
+    },
+    {
+      "key": "round2",
+      "kind": "value",
+      "value": {
+        "child": ["0", "1", "2", "2"],
+        "parent": ["0", "1", "2"]
+      }
+    },
+    {
+      "key": "oldKey",
+      "kind": "value",
+      "value": {
+        "child": ["0", "1", "2", "2"],
+        "parent": ["0", "1", "2"]
+      }
+    },
+    {
+      "key": "newKey",
+      "kind": "value",
+      "value": {
+        "child": ["0", "1", "2", "2", "32"],
+        "parent": ["0", "1", "2"]
+      }
+    },
+    {
+      "key": "round3",
+      "kind": "value",
+      "value": {
+        "child": ["0", "1", "2", "2", "32", "3", "3"],
+        "parent": ["0", "1", "2", "3"]
+      }
+    },
+    {
+      "key": "oldStore",
+      "kind": "value",
+      "value": {
+        "child": ["0", "1", "2", "2", "32", "3", "3"],
+        "parent": ["0", "1", "2", "3"]
+      }
+    },
+    {
+      "key": "newStore",
+      "kind": "value",
+      "value": {
+        "child": ["0", "1", "2", "2", "32", "3", "3", "34"],
+        "parent": ["0", "1", "2", "3"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78a1bd2821727105776efe500b00b45b5cafbfb12e91ed0f3f47fe04d6274ef9"
+}

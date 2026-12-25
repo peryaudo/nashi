@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/AppStorage/readers_and_bystanders_tally",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "far": ["0"],
+        "inner": ["0"],
+        "outer": [""],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "silentWrote",
+      "kind": "value",
+      "value": {
+        "far": ["0"],
+        "inner": ["0", "70"],
+        "outer": [""],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "innerWrote",
+      "kind": "value",
+      "value": {
+        "far": ["0"],
+        "inner": ["0", "70", "170"],
+        "outer": [""],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "unrelated",
+      "kind": "value",
+      "value": {
+        "far": ["0"],
+        "inner": ["0", "70", "170"],
+        "outer": [""],
+        "silent": [""]
+      }
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "far": ["0"],
+        "inner": ["0", "70", "170", "3"],
+        "outer": [""],
+        "silent": [""]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8557b41a96e6cd433d275541ef41c801edf7d9aaf018b6c8ef25173dc3397eb4"
+}

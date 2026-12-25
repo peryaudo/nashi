@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/AppStorage/externally_stored_values",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["true|-12|6.25|outside|data [4, 5]|date 99.5|high|three"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceac649ccabcd527d15ca580ba8dec5d301f9cb5857fffa71a7058693b16d751"
+}

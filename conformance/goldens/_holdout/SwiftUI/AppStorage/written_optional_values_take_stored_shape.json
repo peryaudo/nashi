@@ -1,0 +1,100 @@
+{
+  "probe": "SwiftUI/AppStorage/written_optional_values_take_stored_shape",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["nil|nil|nil|nil|nil|nil|nil|nil"]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "probe": ["nil|nil|nil|nil|nil|nil|nil|nil", "false|-3|-8.0||data []|date -77.25|off|two"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "blob": {
+          "object": {
+            "data": []
+          },
+          "persistent": {
+            "data": []
+          },
+          "registered": "absent"
+        },
+        "count": {
+          "object": {
+            "number": -3
+          },
+          "persistent": {
+            "number": -3
+          },
+          "registered": "absent"
+        },
+        "flag": {
+          "object": {
+            "number": false
+          },
+          "persistent": {
+            "number": false
+          },
+          "registered": "absent"
+        },
+        "level": {
+          "object": {
+            "number": 2
+          },
+          "persistent": {
+            "number": 2
+          },
+          "registered": "absent"
+        },
+        "mode": {
+          "object": {
+            "string": "off"
+          },
+          "persistent": {
+            "string": "off"
+          },
+          "registered": "absent"
+        },
+        "name": {
+          "object": {
+            "string": ""
+          },
+          "persistent": {
+            "string": ""
+          },
+          "registered": "absent"
+        },
+        "ratio": {
+          "object": {
+            "number": -8.0
+          },
+          "persistent": {
+            "number": -8.0
+          },
+          "registered": "absent"
+        },
+        "when": {
+          "object": {
+            "date": -77.25
+          },
+          "persistent": {
+            "date": -77.25
+          },
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc31f849970e84e7b474f84e24a98384c666a7da03885c1f9b4e2148b52878ed"
+}

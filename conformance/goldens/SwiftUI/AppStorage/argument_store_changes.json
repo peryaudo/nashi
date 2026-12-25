@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/AppStorage/argument_store_changes",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "child": ["first"],
+        "owner": [""]
+      }
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second"],
+        "owner": ["", ""]
+      }
+    },
+    {
+      "key": "firstChanged",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second"],
+        "owner": ["", ""]
+      }
+    },
+    {
+      "key": "secondChanged",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed"],
+        "owner": ["", ""]
+      }
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child"],
+        "owner": ["", ""]
+      }
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "child": ["first", "second", "second", "second changed", "from child", "first changed", "first changed"],
+        "owner": ["", "", ""]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "held": ["first changed|from child"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f1ab5ff812ed45a7d9e3d68d66ff5d72e1d8e8e04436b69cefc30d7e6832448"
+}

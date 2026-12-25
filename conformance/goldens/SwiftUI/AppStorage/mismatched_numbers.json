@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/AppStorage/mismatched_numbers",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["5|2|1|true|true|true|3.0|1.5"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "boolOne": {
+          "object": {
+            "number": 1
+          },
+          "persistent": {
+            "number": 1
+          },
+          "registered": "absent"
+        },
+        "boolTwo": {
+          "object": {
+            "number": 2
+          },
+          "persistent": {
+            "number": 2
+          },
+          "registered": "absent"
+        },
+        "boolYes": {
+          "object": {
+            "string": "YES"
+          },
+          "persistent": {
+            "string": "YES"
+          },
+          "registered": "absent"
+        },
+        "doubleInt": {
+          "object": {
+            "number": 3
+          },
+          "persistent": {
+            "number": 3
+          },
+          "registered": "absent"
+        },
+        "doubleString": {
+          "object": {
+            "string": "1.5"
+          },
+          "persistent": {
+            "string": "1.5"
+          },
+          "registered": "absent"
+        },
+        "intBool": {
+          "object": {
+            "number": true
+          },
+          "persistent": {
+            "number": true
+          },
+          "registered": "absent"
+        },
+        "intDouble": {
+          "object": {
+            "number": 2.67
+          },
+          "persistent": {
+            "number": 2.67
+          },
+          "registered": "absent"
+        },
+        "intString": {
+          "object": {
+            "string": "5"
+          },
+          "persistent": {
+            "string": "5"
+          },
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a955d9b6fd95bb714d0781cdef4d5b7d11876e5271c616e0c1a98b3e0bba296"
+}

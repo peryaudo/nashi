@@ -1,0 +1,102 @@
+{
+  "probe": "SwiftUI/AppStorage/foreign_settings_through_typed_properties",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["0|-3|false|false|1.0|4.25|data [7]|nil|nil"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "a": {
+          "object": {
+            "string": "12abc"
+          },
+          "persistent": {
+            "string": "12abc"
+          },
+          "registered": "absent"
+        },
+        "b": {
+          "object": {
+            "number": -3.9
+          },
+          "persistent": {
+            "number": -3.9
+          },
+          "registered": "absent"
+        },
+        "c": {
+          "object": {
+            "number": 0
+          },
+          "persistent": {
+            "number": 0
+          },
+          "registered": "absent"
+        },
+        "d": {
+          "object": {
+            "string": "no"
+          },
+          "persistent": {
+            "string": "no"
+          },
+          "registered": "absent"
+        },
+        "e": {
+          "object": {
+            "number": true
+          },
+          "persistent": {
+            "number": true
+          },
+          "registered": "absent"
+        },
+        "f": {
+          "object": {
+            "number": 4.25
+          },
+          "persistent": {
+            "number": 4.25
+          },
+          "registered": "absent"
+        },
+        "g": {
+          "object": {
+            "number": 12
+          },
+          "persistent": {
+            "number": 12
+          },
+          "registered": "absent"
+        },
+        "h": {
+          "object": {
+            "string": "2001-01-01"
+          },
+          "persistent": {
+            "string": "2001-01-01"
+          },
+          "registered": "absent"
+        },
+        "i": {
+          "object": {
+            "number": false
+          },
+          "persistent": {
+            "number": false
+          },
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b8691996fabc93c665d19f464e21f42c1ed700481a80134e00783dd78c40086"
+}

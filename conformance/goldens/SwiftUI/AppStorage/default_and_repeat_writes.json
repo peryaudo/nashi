@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftUI/AppStorage/default_and_repeat_writes",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["5"]
+      }
+    },
+    {
+      "key": "defaultToAbsent",
+      "kind": "value",
+      "value": {
+        "probe": ["5", "5"]
+      }
+    },
+    {
+      "key": "defaultAgain",
+      "kind": "value",
+      "value": {
+        "probe": ["5", "5"]
+      }
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": {
+        "probe": ["5", "5", "6"]
+      }
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": {
+        "probe": ["5", "5", "6"]
+      }
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "probe": ["5", "5", "6"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "defaultAgain": ["posts 2 stored 5"],
+        "defaultToAbsent": ["posts 1 stored 5"],
+        "direct": ["posts 5 stored 6"],
+        "new": ["posts 3 stored 6"],
+        "same": ["posts 4 stored 6"],
+        "start": ["posts 0 stored nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3209588b2c5b0ae67be87beccd479f007aee33a567ffd3cd12bd86209c719d20"
+}

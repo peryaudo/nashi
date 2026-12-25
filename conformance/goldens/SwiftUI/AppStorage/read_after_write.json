@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/AppStorage/read_after_write",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["0"]
+      }
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": {
+        "probe": ["0", "21"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "before": ["value 0 binding 0 store 0"],
+        "bound": ["value 8 binding 8 store 8"],
+        "direct": ["value 8 binding 8 store 13"],
+        "property": ["value 5 binding 5 store 5"],
+        "removed": ["value 8 binding 8 store 0"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d0be5ebc2c10784d95d49e9567f4ce6bfd6814eb14c83986fa1eb45b38a675f"
+}

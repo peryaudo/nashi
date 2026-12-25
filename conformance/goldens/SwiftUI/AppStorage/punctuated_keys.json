@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftUI/AppStorage/punctuated_keys",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0"],
+        "plain": ["0"],
+        "spaced": ["0"]
+      }
+    },
+    {
+      "key": "direct plain",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0"],
+        "plain": ["0", "1"],
+        "spaced": ["0"]
+      }
+    },
+    {
+      "key": "direct dotted",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1"],
+        "plain": ["0", "1"],
+        "spaced": ["0"]
+      }
+    },
+    {
+      "key": "direct atSign",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1"],
+        "plain": ["0", "1"],
+        "spaced": ["0"]
+      }
+    },
+    {
+      "key": "direct spaced",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1"],
+        "plain": ["0", "1"],
+        "spaced": ["0", "1"]
+      }
+    },
+    {
+      "key": "property plain",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1"],
+        "plain": ["0", "1", "101"],
+        "spaced": ["0", "1"]
+      }
+    },
+    {
+      "key": "property dotted",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1", "101"],
+        "plain": ["0", "1", "101"],
+        "spaced": ["0", "1"]
+      }
+    },
+    {
+      "key": "property atSign",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1", "101", "101"],
+        "plain": ["0", "1", "101"],
+        "spaced": ["0", "1"]
+      }
+    },
+    {
+      "key": "property spaced",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1", "101", "101", "101"],
+        "plain": ["0", "1", "101"],
+        "spaced": ["0", "1", "101"]
+      }
+    },
+    {
+      "key": "again plain",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1", "101", "101", "101", "101"],
+        "plain": ["0", "1", "101", "7"],
+        "spaced": ["0", "1", "101"]
+      }
+    },
+    {
+      "key": "again dotted",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1", "101", "101", "101", "101", "7"],
+        "plain": ["0", "1", "101", "7"],
+        "spaced": ["0", "1", "101"]
+      }
+    },
+    {
+      "key": "again atSign",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1", "101", "101", "101", "101", "7", "7"],
+        "plain": ["0", "1", "101", "7"],
+        "spaced": ["0", "1", "101"]
+      }
+    },
+    {
+      "key": "again spaced",
+      "kind": "value",
+      "value": {
+        "atSign": ["0"],
+        "dotted": ["0", "0", "1", "1", "1", "1", "101", "101", "101", "101", "7", "7", "7"],
+        "plain": ["0", "1", "101", "7"],
+        "spaced": ["0", "1", "101", "7"]
+      }
+    },
+    {
+      "key": "held",
+      "kind": "value",
+      "value": [7, 7, 7, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cf2b1c1302ca2e6451b50a0021072c976739952e28fee37ad7a0e3bed76abbc"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/AppStorage/unknown_raw_values",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "optional": ["nil|nil|nil|three"],
+        "plain": ["low|two|low|three"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "levelCase": {
+          "object": {
+            "number": 99
+          },
+          "persistent": {
+            "number": 99
+          },
+          "registered": "absent"
+        },
+        "levelKind": {
+          "object": {
+            "string": "3"
+          },
+          "persistent": {
+            "string": "3"
+          },
+          "registered": "absent"
+        },
+        "modeCase": {
+          "object": {
+            "string": "zz"
+          },
+          "persistent": {
+            "string": "zz"
+          },
+          "registered": "absent"
+        },
+        "modeKind": {
+          "object": {
+            "number": 3
+          },
+          "persistent": {
+            "number": 3
+          },
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07ef52cefac8890fc137cca4ed8ff4fa8afed03f8c73ab69c0c7fb4ff34fa532"
+}

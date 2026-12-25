@@ -1,0 +1,85 @@
+{
+  "probe": "SwiftUI/AppStorage/store_selection",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "chain": ["b"],
+        "explicit": ["c"],
+        "farther": ["a"],
+        "nearer": ["b"],
+        "outside": ["none"]
+      }
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": {
+        "chain": ["b"],
+        "explicit": ["c", "from explicit"],
+        "farther": ["a"],
+        "nearer": ["b"],
+        "outside": ["none"]
+      }
+    },
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": {
+        "chain": ["b", "from chain"],
+        "explicit": ["c", "from explicit"],
+        "farther": ["a"],
+        "nearer": ["b", "from chain"],
+        "outside": ["none"]
+      }
+    },
+    {
+      "key": "nearer",
+      "kind": "value",
+      "value": {
+        "chain": ["b", "from chain", "from nearer"],
+        "explicit": ["c", "from explicit"],
+        "farther": ["a"],
+        "nearer": ["b", "from chain", "from nearer"],
+        "outside": ["none"]
+      }
+    },
+    {
+      "key": "farther",
+      "kind": "value",
+      "value": {
+        "chain": ["b", "from chain", "from nearer"],
+        "explicit": ["c", "from explicit"],
+        "farther": ["a", "from farther"],
+        "nearer": ["b", "from chain", "from nearer"],
+        "outside": ["none"]
+      }
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": {
+        "chain": ["b", "from chain", "from nearer"],
+        "explicit": ["c", "from explicit"],
+        "farther": ["a", "from farther"],
+        "nearer": ["b", "from chain", "from nearer"],
+        "outside": ["none", "from outside"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "chain": ["a|from chain|from explicit|nil"],
+        "explicit": ["a|b|from explicit|nil"],
+        "farther": ["from farther|from nearer|from explicit|nil"],
+        "nearer": ["a|from nearer|from explicit|nil"],
+        "outside": ["from farther|from nearer|from explicit|from outside"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58c047caaa46c6e8651f97822e10a93c7cd37663e445fb929475f52772c46464"
+}

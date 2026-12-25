@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/AppStorage/evaluations_of_equal_values",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "blob": ["data []"],
+        "flag": ["false"],
+        "link": ["url https://example.com/o"],
+        "name": [""],
+        "ratio": ["0.5"],
+        "when": ["date 0.0"]
+      }
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": {
+        "blob": ["data []", "data [3]"],
+        "flag": ["false", "true"],
+        "link": ["url https://example.com/o", "url https://example.com/n"],
+        "name": ["", "next"],
+        "ratio": ["0.5", "1.5"],
+        "when": ["date 0.0", "date 50.0"]
+      }
+    },
+    {
+      "key": "equalProperty",
+      "kind": "value",
+      "value": {
+        "blob": ["data []", "data [3]"],
+        "flag": ["false", "true"],
+        "link": ["url https://example.com/o", "url https://example.com/n"],
+        "name": ["", "next"],
+        "ratio": ["0.5", "1.5"],
+        "when": ["date 0.0", "date 50.0"]
+      }
+    },
+    {
+      "key": "equalDirect",
+      "kind": "value",
+      "value": {
+        "blob": ["data []", "data [3]"],
+        "flag": ["false", "true"],
+        "link": ["url https://example.com/o", "url https://example.com/n"],
+        "name": ["", "next"],
+        "ratio": ["0.5", "1.5"],
+        "when": ["date 0.0", "date 50.0"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e3880ed756ab52fd4e7f7a1192521e552bce3f239ef93a667445110a3bdf6dd"
+}

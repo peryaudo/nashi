@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/AppStorage/unlisted_raw_setting_and_erasure",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["high|nil"]
+      }
+    },
+    {
+      "key": "erased",
+      "kind": "value",
+      "value": {
+        "probe": ["high|nil", "high|nil"]
+      }
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": {
+        "probe": ["high|nil", "high|nil", "low|nil"]
+      }
+    },
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": {
+        "probe": ["high|nil", "high|nil", "low|nil", "low|one"]
+      }
+    },
+    {
+      "key": "unlisted",
+      "kind": "value",
+      "value": {
+        "probe": ["high|nil", "high|nil", "low|nil", "low|one", "low|nil"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "level": {
+          "object": {
+            "number": -1
+          },
+          "persistent": {
+            "number": -1
+          },
+          "registered": "absent"
+        },
+        "mode": {
+          "object": {
+            "string": "low"
+          },
+          "persistent": {
+            "string": "low"
+          },
+          "registered": "absent"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da723f6c9040ae8447aca53f3fdfba14761815c252a391cb1b8cdda56b315530"
+}

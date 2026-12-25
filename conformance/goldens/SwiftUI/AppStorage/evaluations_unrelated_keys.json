@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/AppStorage/evaluations_unrelated_keys",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "view": ["0"]
+      }
+    },
+    {
+      "key": "otherKey",
+      "kind": "value",
+      "value": {
+        "view": ["0"]
+      }
+    },
+    {
+      "key": "otherStore",
+      "kind": "value",
+      "value": {
+        "view": ["0"]
+      }
+    },
+    {
+      "key": "standardOtherKey",
+      "kind": "value",
+      "value": {
+        "view": ["0"]
+      }
+    },
+    {
+      "key": "ownKey",
+      "kind": "value",
+      "value": {
+        "view": ["0", "4"]
+      }
+    },
+    {
+      "key": "otherKeyAgain",
+      "kind": "value",
+      "value": {
+        "view": ["0", "4"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60d4f883569147da5204f720a5c0f56ea9248e38247fddb2403df2ee4c763d30"
+}

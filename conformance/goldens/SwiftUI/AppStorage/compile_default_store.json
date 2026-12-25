@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AppStorage/compile_default_store",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c2a0e4a8712e13fe1459bcfeb1b4be597070484a0fa01ecfb0b4b6160be601"
+}

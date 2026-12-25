@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AppStorage/compile_optional_initializers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b0a2170c9a71f82392cfeb0ac941fab1e8b3e78d406ca10818174a57a920305"
+}

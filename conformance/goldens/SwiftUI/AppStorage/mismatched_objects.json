@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/AppStorage/mismatched_objects",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "optional": ["7|1|nil|nil|nil|0"],
+        "plain": ["7|1|url https://example.com/own|data [0]|date 1.0|0"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b73ab04ee8eff711f80429c964883c5292b4358872f8bcb1e3f9aed2af20ebdb"
+}

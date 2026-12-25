@@ -1,0 +1,52 @@
+{
+  "probe": "SwiftUI/AppStorage/nil_write_removes",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "probe": ["4|set|high|url https://example.com/z"]
+      }
+    },
+    {
+      "key": "erased",
+      "kind": "value",
+      "value": {
+        "probe": ["4|set|high|url https://example.com/z", "nil|registered|nil|nil"]
+      }
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "nashi.as.nil.count": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "nashi.as.nil.link": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "nashi.as.nil.mode": {
+          "object": "absent",
+          "persistent": "absent",
+          "registered": "absent"
+        },
+        "nashi.as.nil.name": {
+          "object": {
+            "string": "registered"
+          },
+          "persistent": "absent",
+          "registered": {
+            "string": "registered"
+          }
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24e379182119bbb280a97e26abafc21aab2e3df1e5eb1085992423780d4d96a6"
+}

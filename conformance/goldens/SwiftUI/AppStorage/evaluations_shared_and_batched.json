@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftUI/AppStorage/evaluations_shared_and_batched",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "batch": ["0"],
+        "different": ["0"],
+        "same": ["0"]
+      }
+    },
+    {
+      "key": "onceWrite",
+      "kind": "value",
+      "value": {
+        "batch": ["0", "100"],
+        "different": ["0"],
+        "same": ["0", "100"]
+      }
+    },
+    {
+      "key": "several",
+      "kind": "value",
+      "value": {
+        "batch": ["0", "100", "3"],
+        "different": ["0"],
+        "same": ["0", "100", "3"]
+      }
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": {
+        "batch": ["0", "100", "3", "3"],
+        "different": ["0"],
+        "same": ["0", "100", "3", "3"]
+      }
+    },
+    {
+      "key": "directTwice",
+      "kind": "value",
+      "value": {
+        "batch": ["0", "100", "3", "3", "21"],
+        "different": ["0"],
+        "same": ["0", "100", "3", "3", "21"]
+      }
+    },
+    {
+      "key": "directRestored",
+      "kind": "value",
+      "value": {
+        "batch": ["0", "100", "3", "3", "21", "21"],
+        "different": ["0"],
+        "same": ["0", "100", "3", "3", "21", "21"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb68c160b19285216092d6d263f5c0fa4618194784af9a611a990eb496e1d48a"
+}

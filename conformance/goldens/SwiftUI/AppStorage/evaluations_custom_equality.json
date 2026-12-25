@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/AppStorage/evaluations_custom_equality",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "coded": ["a1"],
+        "flag": ["true"]
+      }
+    },
+    {
+      "key": "alike",
+      "kind": "value",
+      "value": {
+        "coded": ["a1", "a2"],
+        "flag": ["true"]
+      }
+    },
+    {
+      "key": "alikeDirect",
+      "kind": "value",
+      "value": {
+        "coded": ["a1", "a2", "a3"],
+        "flag": ["true"]
+      }
+    },
+    {
+      "key": "unlike",
+      "kind": "value",
+      "value": {
+        "coded": ["a1", "a2", "a3", "b1"],
+        "flag": ["true"]
+      }
+    },
+    {
+      "key": "oneOverTrue",
+      "kind": "value",
+      "value": {
+        "coded": ["a1", "a2", "a3", "b1"],
+        "flag": ["true"]
+      }
+    },
+    {
+      "key": "trueOverOne",
+      "kind": "value",
+      "value": {
+        "coded": ["a1", "a2", "a3", "b1"],
+        "flag": ["true"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f51d68aa261b4a6dd8a93e929a664fc8e3400f3817a04dad95fceb386aba557d"
+}

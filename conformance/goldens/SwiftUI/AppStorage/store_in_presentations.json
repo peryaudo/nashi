@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/AppStorage/store_in_presentations",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "root": ["inner"]
+      }
+    },
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": {
+        "destination": ["outer"],
+        "root": ["inner"]
+      }
+    },
+    {
+      "key": "popped",
+      "kind": "value",
+      "value": {
+        "destination": ["outer"],
+        "root": ["inner"]
+      }
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": {
+        "destination": ["outer"],
+        "modal": ["outer"],
+        "root": ["inner"]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "destination": ["outer"],
+        "modal": ["outer", "outer2"],
+        "root": ["inner"]
+      }
+    },
+    {
+      "key": "closed",
+      "kind": "value",
+      "value": {
+        "destination": ["outer"],
+        "modal": ["outer", "outer2"],
+        "root": ["inner"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9b6ff7f8d843e9198c2227518bc9136e97685c29b29b643ac798510af872b40"
+}
