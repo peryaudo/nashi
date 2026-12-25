@@ -251,7 +251,7 @@ func probe_SwiftUI_ScrollPosition_kestrel_marsh_signal_chain(_ r: Recorder) {
         Screen(journal: journal, model: model, setup: Setup(lazy: true, phases: true))
     }
     mounted(screen, animated: true) { window, view in
-        func take(_ key: String, _ moves: Bool, _ scroll: () -> Void) {
+        @MainActor func take(_ key: String, _ moves: Bool, _ scroll: () -> Void) {
             journal.log = []
             scroll()
             if moves {

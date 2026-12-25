@@ -251,7 +251,7 @@ func probe_SwiftUI_ScrollPosition_phase_of_animated_reader_scroll(_ r: Recorder)
         Screen(journal: journal, model: model, setup: Setup(bind: .nothing, phases: true))
     }
     mounted(screen, animated: true) { window, view in
-        func take(_ key: String, _ scroll: () -> Void) {
+        @MainActor func take(_ key: String, _ scroll: () -> Void) {
             journal.log = []
             scroll()
             ProbeRunLoop.run(until: { journal.log.last?.contains(">idle") == true }, timeout: 0.35)

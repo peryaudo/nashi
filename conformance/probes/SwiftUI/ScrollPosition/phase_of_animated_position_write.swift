@@ -247,7 +247,7 @@ func probe_SwiftUI_ScrollPosition_phase_of_animated_position_write(_ r: Recorder
     let model = Model()
     
     mounted(Screen(journal: journal, model: model, setup: Setup(phases: true)), animated: true) { window, view in
-        func take(_ key: String, _ scroll: () -> Void) {
+        @MainActor func take(_ key: String, _ scroll: () -> Void) {
             journal.log = []
             scroll()
             ProbeRunLoop.run(until: { journal.log.last?.contains(">idle") == true }, timeout: 0.35)

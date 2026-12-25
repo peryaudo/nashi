@@ -274,7 +274,7 @@ func probe_SwiftUI_ScrollPosition_keyboard_focus_while_program_scrolls(_ r: Reco
         let model = Model()
         let log = Journal()
         mounted(Form(model: model, mode: entry.1, lazy: index % 2 == 1, log: log)) { window, view in
-            func responding() -> Bool {
+            @MainActor func responding() -> Bool {
                 descendants(view).contains { ($0 as? UITextField)?.isFirstResponder == true }
             }
             var states = [responding()]
