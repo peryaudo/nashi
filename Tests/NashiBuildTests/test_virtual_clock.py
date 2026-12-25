@@ -189,7 +189,6 @@ class VirtualClockTests(unittest.TestCase):
     def test_manual_mode_moves_only_by_command(self):
         with self.app() as (command, lines, launch):
             launch()
-            command("tree")
             self.assertEqual(command("clock"), "time: 2026-01-01T12:00:00.500000Z\nmode: settled\n")
             command("clock", "mode", "manual")
             lines()

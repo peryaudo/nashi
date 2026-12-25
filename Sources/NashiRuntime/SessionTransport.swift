@@ -144,7 +144,7 @@ public final class SessionTransport {
             let connection = try duplicate(client)
             let done: @Sendable () -> Void = { Self.finish(connection, clock: clock, reporting: true) }
             switch operation {
-            case .status: done()
+            case .status: clock.rest(done)
             case .advance(let nanoseconds): clock.advance(by: nanoseconds, done)
             case .set(let seconds): clock.set(wall: seconds, done)
             case .mode(let mode): clock.setMode(mode, done)

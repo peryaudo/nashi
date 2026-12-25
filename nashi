@@ -2513,8 +2513,7 @@ def clock_session(root, args):
     else:
         payload = "status"
     directory = session_directory(root, args.session)
-    if args.operation is not None:
-        rest(directory, "clock")
+    rest(directory, "clock")
     report = session_request(directory, 20, "clock", payload.encode("ascii")).decode("utf-8").split()
     if len(report) != 2:
         raise ValueError("invalid clock response")

@@ -7,10 +7,16 @@ Behavior: [the virtual clock](../../spec/NashiHost/VirtualClock.md).
   or how it relates to `ProcessInfo.systemUptime`, whose scale Nashi gives it.
 - No animation is drawn over time yet (`SwiftUI/Animations`), so none reads the clock.
 - A repeating timer of `DispatchSource.makeTimerSource` keeps the machine's time: the clock would have to run its
-  handler for every period it passes, which arming the source once for now does not. So do `DispatchTime.now()`,
-  `DispatchWallTime.now()`, `ContinuousClock.now` and `SuspendingClock.now`, which the waits of semaphores, groups and
-  libdispatch are measured on and which a clock that stands still would never end. A `DispatchTime.now() + d` given to
-  the queue's scheduler of Combine is not on that scheduler's scale.
+  handler for every period it passes, which arming the source once for now does not.
+- `DispatchTime.now()`, `DispatchWallTime.now()`, `ContinuousClock.now` and `SuspendingClock.now` read the machine's
+  clock. The waits of semaphores, groups and libdispatch are measured on the first two, and a clock that stands still
+  would never end those. The last two are read inside the toolchain's `libswift_Concurrency.so` by a direct call to its
+  own `swift_get_time`, which a definition in NashiRuntime does not stand before.
+- So `Task.sleep(until:)`, `Clock.sleep(until:)`, `asyncAfter` and a timer source do not follow the clock when their
+  deadline is made from an earlier one or from an earlier reading, not from a `now` of this call (`base += .seconds(1)`
+  in a loop). The delay is measured from the machine's now, which stays behind the session's clock: the ticks of such a
+  loop fall further and further apart, and two runs differ. A `DispatchTime.now() + d` given to the queue's scheduler
+  of Combine is not on that scheduler's scale.
 - `asyncAfter`, `Task.sleep` and one-shot timer sources follow the clock in a program that links NashiRuntime before
   libdispatch, which what `nashi build` makes does.
 - Their delays are rounded up to 10 ms, since the machine's time the caller took to hand them on must not show; a
