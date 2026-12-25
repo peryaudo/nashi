@@ -57,3 +57,4 @@ Single pixels of text and corner edges (PROMPT.md §7.6):
 - `labeled_long_value_alignment`: the rows of glyph ink counted as separators differ by up to 2/3 point; the row's frame matches.
 - `form_colors_dark`: a card corner's pixel is 0.015686 against 0.031373.
 - `toggle_long_title_wraps`: a row of glyph ink is counted as a sixth separator against five; frames and switches match.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/FormParts.swift`:195: LabeledContent in a list row whose label nests a Label inside another view, such as an HStack of a Text and a Label with a system image: the position of the label and of the nested icon.
