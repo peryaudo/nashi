@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_label_parts_frames",
+  "records": [
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "description": [146.0, 474.0, 110.0, 18.0],
+        "icon": [176.0, 390.0, 50.0, 40.0],
+        "label": [136.0, 390.0, 130.0, 81.0],
+        "title": [136.0, 445.0, 130.0, 26.0],
+        "whole": [41.0, 201.0, 320.0, 500.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "021da1e266b763832676a26a97de69954da5eb300bd913e660b718b8fbf20a71"
+}

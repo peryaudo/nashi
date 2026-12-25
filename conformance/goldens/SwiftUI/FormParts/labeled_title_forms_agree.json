@@ -9,21 +9,22 @@
     {
       "key": "contentCount",
       "kind": "value",
-      "value": 5
+      "value": 6
     },
     {
       "key": "content",
       "kind": "geometry",
       "value": {
-        "keyContent": [176.833333, 379.5, 48.333333, 19.0],
-        "keyValue": [176.833333, 441.5, 48.333333, 19.0],
-        "resourceContent": [176.833333, 503.5, 48.333333, 19.0],
-        "stringContent": [163.666667, 410.5, 74.666667, 19.0],
-        "stringValue": [163.666667, 472.5, 74.666667, 19.0]
+        "defaultControl": [149.166667, 519.0, 103.666667, 19.0],
+        "keyContent": [135.833333, 364.0, 130.333333, 19.0],
+        "keyValue": [135.833333, 426.0, 130.333333, 19.0],
+        "resourceContent": [149.166667, 488.0, 103.666667, 19.0],
+        "stringContent": [140.666667, 395.0, 120.666667, 19.0],
+        "stringValue": [140.666667, 457.0, 120.666667, 19.0]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "617e48db7ab1e7fd90bdf506c97315021b47f896835ee3300c5143909a3a5082"
+  "source_sha256": "7fd3ade10c739fab2cc57a98fc13b19955982f406b0ad83ef0dce46074f14984"
 }

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_content_two_views",
+  "records": [
+    {
+      "key": "formCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "form",
+      "kind": "geometry",
+      "value": {
+        "row": [32.0, 112.0, 338.0, 58.0],
+        "rowFirst": [290.0, 112.0, 50.0, 20.0],
+        "rowLabel": [32.0, 129.0, 60.0, 24.0],
+        "rowSecond": [290.0, 140.0, 80.0, 30.0]
+      }
+    },
+    {
+      "key": "outsideCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "outside",
+      "kind": "geometry",
+      "value": {
+        "stack": [51.0, 436.0, 300.0, 30.0],
+        "stackFirst": [213.0, 441.0, 50.0, 20.0],
+        "stackLabel": [51.0, 439.0, 60.0, 24.0],
+        "stackSecond": [271.0, 436.0, 80.0, 30.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e147a393e2caf643b0a959d2c77f70b7ab97591f7b9d4820b8be8c0a8aa715ba"
+}

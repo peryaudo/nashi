@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_outside_title_and_subtitle",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "subtitle": [51.0, 451.333333, 131.666667, 19.0],
+        "title": [51.0, 431.666667, 58.666667, 19.0],
+        "value": [311.0, 441.0, 40.0, 20.0],
+        "whole": [51.0, 431.666667, 300.0, 38.666667]
+      }
+    },
+    {
+      "key": "titleInkBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "titleInkBands",
+      "kind": "geometry",
+      "value": [
+        [52.333333, 434.666667, 57.333333, 16.0]
+      ]
+    },
+    {
+      "key": "titleInkBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "subtitleInkBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subtitleInkBands",
+      "kind": "geometry",
+      "value": [
+        [51.666667, 454.333333, 130.0, 16.0]
+      ]
+    },
+    {
+      "key": "subtitleInkBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed4b6ec238d9f0cc0e55333f14fe6e6e32e6f74e4104537d051ae7ce54990c11"
+}

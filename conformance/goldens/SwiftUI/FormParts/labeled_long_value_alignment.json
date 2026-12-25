@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_long_value_alignment",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 110.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [33.333333, 141.333333, 290.0],
+        [37.666667, 145.0, 285.0],
+        [33.333333, 149.0, 291.333333],
+        [33.0, 160.333333, 308.333333],
+        [33.0, 164.0, 310.0]
+      ]
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "row": [32.0, 112.0, 316.666667, 80.0]
+      }
+    },
+    {
+      "key": "valueBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "valueBands",
+      "kind": "geometry",
+      "value": [
+        [94.333333, 138.0, 230.666667, 16.0],
+        [93.333333, 157.0, 249.666667, 16.0],
+        [92.0, 176.0, 72.666667, 16.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc80eede599e2765b67bb2b26fa8c9a5a2dc2f938c882c5b7b9aec6d6f674ab0"
+}

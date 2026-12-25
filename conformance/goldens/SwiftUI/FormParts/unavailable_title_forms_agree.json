@@ -7,38 +7,22 @@
       "value": 2
     },
     {
-      "key": "stringBandCount",
+      "key": "keyEqualsGroupedString",
       "kind": "value",
-      "value": 2
+      "value": true
     },
     {
-      "key": "resourceBandCount",
+      "key": "keyEqualsPlainString",
       "kind": "value",
-      "value": 2
+      "value": false
     },
     {
-      "key": "keyBands",
-      "kind": "geometry",
-      "value": [
-        [178.333333, 402.666667, 45.333333, 52.333333],
-        [179.333333, 477.666667, 43.666667, 17.0]
-      ]
-    },
-    {
-      "key": "stringBands",
-      "kind": "geometry",
-      "value": [
-        [178.333333, 402.666667, 45.333333, 52.333333],
-        [159.333333, 477.666667, 83.333333, 17.0]
-      ]
-    },
-    {
-      "key": "resourceEqualsKey",
+      "key": "resourceEqualsDefaultValue",
       "kind": "value",
       "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fbe5ba44fa2423adac0b125bad46428b85656fe3bb5fd31c08390cc50d74fa61"
+  "source_sha256": "994eee13d67529e10ab97ac1ee602bebe76d82c1b0280598ff7f272e44c4ecec"
 }
