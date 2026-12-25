@@ -3,9 +3,9 @@
 (harness/target-reuse.md).
 
 A scratch tree holds the real tools/build, harness/build_units.py and Sources/UIKit/build-module,
-a few lines of Swift for every module, and a stand-in for build-frameworks that compiles a module
-Base with a C header. The compiler is Nashi's. The command nashi of the tree prints what it reads
-of the chain Base -> UIKit -> SwiftUI -> nashi.
+a few lines of Swift for every module, and a stand-in for build-frameworks whose units are a C
+header, a C object and the modules Bottom, Middle and Base, each importing the one before. The compiler is Nashi's. The command nashi of the tree prints what it reads
+of the chain Bottom -> Middle -> Base -> UIKit -> SwiftUI -> nashi.
 """
 import importlib.machinery
 import importlib.util
@@ -30,30 +30,82 @@ COPIED = ("tools/build", "harness/checkout_env.py", "harness/target_modules.py",
 
 FRAMEWORKS = '''#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-import json, os, shutil, subprocess, sys
+import importlib.machinery, importlib.util, json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The bottom of the frameworks, their middle and their end, behind a C header and a C object.
+UNIT_NAMES = ("frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base")
 
 def kept_swiftc():
     return %(swiftc)r
 
+def loaded(path):
+    loader = importlib.machinery.SourceFileLoader("stand_in_build_units", path)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(module)
+    return module
+
 def main():
+    sys.dont_write_bytecode = True
+    build_units = loaded(os.path.join(HERE, "..", "..", "harness", "build_units.py"))
     shaper = subprocess.run([os.path.join(HERE, "..", "..", "tools", "build-harfbuzz")], capture_output=True, text=True, check=True)
     shaped = json.loads(shaper.stdout)["swiftc_flags"]
     out = sys.argv[sys.argv.index("--out") + 1]
-    shutil.rmtree(out, True)
-    include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
-    os.makedirs(os.path.join(include, "CBase"))
-    os.makedirs(lib)
-    for name in ("base.h", "module.modulemap"):
-        shutil.copy(os.path.join(HERE, "c", name), os.path.join(include, "CBase", name))
+    with open(sys.argv[sys.argv.index("--reuse") + 1]) as f:
+        request = json.load(f)
+    include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     triple = os.uname().machine + "-nashi-linux-gnu"
-    # CryptoKit links the C interface to libcrypto: an empty one.
-    subprocess.run(["ar", "rcs", os.path.join(lib, "libNashiCrypto.a")], check=True)
-    subprocess.run([kept_swiftc(), "-target", triple, "-module-name", "Base", "-package-name", "NashiUI", "-parse-as-library", "-O", "-wmo",
-                    "-enable-library-evolution", "-emit-module", "-emit-module-path", os.path.join(include, "Base.swiftmodule"),
-                    "-emit-library", "-module-link-name", "Base", "-module-cache-path", os.path.join(out, "module-cache"),
-                    "-I", include, *shaped, os.path.join(HERE, "Base.swift"), "-o", os.path.join(lib, "libBase.so")], check=True)
-    flags = {"version": 1, "triple": triple, "swiftc": kept_swiftc(), "clang": os.path.join(os.path.dirname(kept_swiftc()), "clang"),
+    clang = os.path.join(os.path.dirname(kept_swiftc()), "clang")
+    linked = os.path.join(objects, "linked.o")
+
+    def empty():
+        shutil.rmtree(out, True)
+
+    def headers(trace):
+        os.makedirs(os.path.join(include, "CBase"))
+        os.makedirs(lib, exist_ok=True)
+        for name in ("base.h", "module.modulemap"):
+            shutil.copy(os.path.join(HERE, "c", name), os.path.join(include, "CBase", name))
+        # CryptoKit links the C interface to libcrypto: an empty one.
+        subprocess.run(["ar", "rcs", os.path.join(lib, "libNashiCrypto.a")], check=True)
+
+    def compiled_object(trace):
+        os.makedirs(objects, exist_ok=True)
+        subprocess.run([clang, "--no-default-config", "-target", triple, "-fPIC", "-c", os.path.join(HERE, "object", "linked.c"), "-o", linked], check=True)
+        os.makedirs(os.path.join(include, "CObject"))
+        for name in sorted(os.listdir(os.path.join(HERE, "object"))):
+            if name.endswith((".h", ".modulemap")):
+                shutil.copy(os.path.join(HERE, "object", name), os.path.join(include, "CObject", name))
+
+    def swift(module, sources, extra, linked_files=()):
+        command = [kept_swiftc(), "-target", triple, "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", "-O", "-wmo",
+                   "-enable-library-evolution", "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
+                   "-emit-library", "-module-link-name", module, "-module-cache-path", os.path.join(out, "module-cache"),
+                   "-I", include, "-L", lib, "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", *extra, *sources,
+                   *(word for path in linked_files for word in ("-Xlinker", path)),
+                   "-o", os.path.join(lib, "lib%%s.so" %% module)]
+
+        def build(trace):
+            subprocess.run(command[:1] + ["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] + command[1:], check=True)
+
+        outputs = [os.path.join("include", module + suffix) for suffix in (".swiftmodule", ".swiftdoc", ".swiftsourceinfo")]
+        return build_units.Unit("frameworks." + module.lower(), build=build, outputs=outputs + [os.path.join("lib", "lib%%s.so" %% module)],
+                                claims=[os.path.join(HERE, module.lower()), *(source for source in sources if os.path.dirname(source) == HERE)],
+                                command=command, linked=lambda: linked_files)
+
+    def sources(directory):
+        return [os.path.join(HERE, directory, name) for name in sorted(os.listdir(os.path.join(HERE, directory)))]
+
+    units = [
+        build_units.Unit("frameworks.headers", build=headers, claims=[os.path.join(HERE, "c")],
+                         outputs=[os.path.join("include", "CBase"), os.path.join("lib", "libNashiCrypto.a")]),
+        build_units.Unit("frameworks.object", build=compiled_object, claims=[os.path.join(HERE, "object")],
+                         outputs=[os.path.join("include", "CObject"), os.path.join("obj", "linked.o")]),
+        swift("Bottom", sources("bottom"), []),
+        swift("Middle", sources("middle"), ["-lBottom"]),
+        swift("Base", [os.path.join(HERE, "Base.swift"), *sources("base")], ["-lMiddle", "-lBottom", *shaped], [linked]),
+    ]
+    build_units.make_units(request, out, units, empty)
+    flags = {"version": 1, "triple": triple, "swiftc": kept_swiftc(), "clang": clang,
              "swiftc_flags": ["-I", include, "-module-cache-path", os.path.join(out, "module-cache")], "clang_flags": [],
              "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
     with open(os.path.join(out, "flags.json"), "w") as f:
@@ -62,11 +114,34 @@ def main():
 if __name__ == "__main__":
     main()
 '''
-BASE = '''// SPDX-License-Identifier: Apache-2.0
+BOTTOM = '''// SPDX-License-Identifier: Apache-2.0
 import CBase
 
+#if canImport(Base)
+private let later = 9
+#else
+private let later = 0
+#endif
+public func bottomBody() -> Int { 0 + later }
+public func bottomHeader() -> Int { Int(base_constant()) }
+@inlinable public func bottomInline() -> Int { 0 }
+package func bottomPackage() -> Int { 4 }
+'''
+MIDDLE = '''// SPDX-License-Identifier: Apache-2.0
+import Bottom
+
+public func middleBody() -> Int { bottomBody() + 0 }
+public func middleHeader() -> Int { bottomHeader() }
+@inlinable public func middleInline() -> Int { bottomInline() + 0 }
+package func middlePackage() -> Int { 4 }
+'''
+BASE = '''// SPDX-License-Identifier: Apache-2.0
+import CBase
+import CObject
+import Middle
+
 public func baseBody() -> Int { 1 }
-public func baseHeader() -> Int { Int(base_constant()) + shaped() }
+public func baseHeader() -> Int { middleHeader() + middleBody() + middleInline() + Int(linked_value()) + shaped() }
 #if SHAPED
 private func shaped() -> Int { 1 + 2 }
 #else
@@ -76,6 +151,7 @@ private func shaped() -> Int { 0 }
 package func basePackage() -> Int { 4 }
 '''
 HEADER = "// SPDX-License-Identifier: Apache-2.0\nstatic inline int base_constant(void) { return 2; }\n"
+OBJECT = "// SPDX-License-Identifier: Apache-2.0\nint linked_value(void) { return 0; }\n"
 UIKIT = '''// SPDX-License-Identifier: Apache-2.0
 import Base
 
@@ -137,6 +213,12 @@ class ReuseTests(unittest.TestCase):
         write("Sources/ObjCRuntime/Base.swift", BASE)
         write("Sources/ObjCRuntime/c/base.h", HEADER)
         write("Sources/ObjCRuntime/c/module.modulemap", 'module CBase { header "base.h" export * }\n')
+        write("Sources/ObjCRuntime/object/linked.c", OBJECT)
+        write("Sources/ObjCRuntime/object/linked.h", "// SPDX-License-Identifier: Apache-2.0\nint linked_value(void);\n")
+        write("Sources/ObjCRuntime/object/module.modulemap", 'module CObject { header "linked.h" export * }\n')
+        write("Sources/ObjCRuntime/bottom/Bottom.swift", BOTTOM)
+        write("Sources/ObjCRuntime/middle/Middle.swift", MIDDLE)
+        write("Sources/ObjCRuntime/base/Extra.swift", "// SPDX-License-Identifier: Apache-2.0\nfunc baseExtra() {}\n")
         for module in ("ImageIO", "CoreFoundation", "NashiRuntime", "CoreGraphics", "Foundation"):
             (tree / "Sources" / module).mkdir(parents=True)
         for module in (*inventory["TARGET_SWIFT_MODULES"], "QuartzCore"):
@@ -207,26 +289,141 @@ class ReuseTests(unittest.TestCase):
 
     def test_a_body_of_the_frameworks(self):
         self.change("Sources/ObjCRuntime/Base.swift", "Int { 1 }", "Int { 7 }")
-        self.check(["frameworks"], "7230 5 6\n")
+        self.check(["frameworks.base"], "7230 5 6\n")
+
+    def test_a_body_at_the_bottom_of_the_frameworks(self):
+        self.change("Sources/ObjCRuntime/bottom/Bottom.swift", "0 + later", "1 + later")
+        self.check(["frameworks.bottom"], "1330 5 6\n")
+
+    def test_a_body_in_the_middle_of_the_frameworks(self):
+        self.change("Sources/ObjCRuntime/middle/Middle.swift", "bottomBody() + 0", "bottomBody() + 1")
+        self.check(["frameworks.middle"], "1330 5 6\n")
+
+    def test_a_later_module_is_not_offered_to_an_earlier_unit(self):
+        # Base.swiftmodule of the earlier build is there; a build of everything makes Bottom before it.
+        self.change("Sources/ObjCRuntime/bottom/Bottom.swift", "0 + later", "2 + later")
+        self.assertTrue((self.tree / ".build/nashi-target/frameworks/include/Base.swiftmodule").is_file())
+        self.check(["frameworks.bottom"], "1430 5 6\n")
+
+    def test_public_and_package_declarations_of_the_frameworks(self):
+        cases = (("bottom/Bottom.swift", "package func bottomPackage", "public func bottomNew() {}\npackage func bottomPackage", "frameworks.bottom"),
+                 ("middle/Middle.swift", "package func middlePackage", "public func middleNew() {}\npackage func middlePackage", "frameworks.middle"),
+                 ("Base.swift", "package func basePackage", "public func baseNew() {}\npackage func basePackage", "frameworks.base"),
+                 ("bottom/Bottom.swift", "bottomPackage() -> Int { 4 }", "bottomPackage(_ x: Int = 4) -> Int { x }", "frameworks.bottom"),
+                 ("middle/Middle.swift", "middlePackage() -> Int { 4 }", "middlePackage(_ x: Int = 4) -> Int { x }", "frameworks.middle"),
+                 ("Base.swift", "basePackage() -> Int { 4 }", "basePackage(_ x: Int = 4) -> Int { x }", "frameworks.base"))
+        for path, old, new, unit in cases:
+            with self.subTest(new=new):
+                self.setUp()
+                self.change("Sources/ObjCRuntime/" + path, old, new)
+                units = self.check(None, "1230 5 6\n")
+                self.assertEqual(units[0], unit)
+                self.assertNotIn("frameworks.headers", units)
+
+    def test_an_inlinable_body_at_the_bottom_reaches_a_unit_that_loads_it_through_another(self):
+        self.change("Sources/ObjCRuntime/bottom/Bottom.swift", "bottomInline() -> Int { 0 }", "bottomInline() -> Int { 6 }")
+        units = self.check(None, "1830 5 6\n")
+        self.assertIn("frameworks.base", units)
+        self.assertNotIn("frameworks.object", units)
+
+    def test_an_inlinable_body_in_the_middle_of_the_frameworks(self):
+        self.change("Sources/ObjCRuntime/middle/Middle.swift", "bottomInline() + 0", "bottomInline() + 4")
+        units = self.check(None, "1630 5 6\n")
+        self.assertIn("frameworks.base", units)
+        self.assertNotIn("frameworks.bottom", units)
+
+    def test_a_linked_object(self):
+        self.change("Sources/ObjCRuntime/object/linked.c", "return 0", "return 5")
+        units = self.check(None, "1730 5 6\n")
+        self.assertEqual(units, ["frameworks.object", "frameworks.base"])
+
+    def test_a_new_and_a_deleted_file_in_the_frameworks(self):
+        for unit in ("bottom", "middle", "base"):
+            with self.subTest(unit=unit):
+                self.setUp()
+                more = self.tree / "Sources/ObjCRuntime" / unit / "More.swift"
+                more.write_text("// SPDX-License-Identifier: Apache-2.0\nfunc more%s() {}\n" % unit)
+                self.assertEqual(self.check(None, "1230 5 6\n")[0], "frameworks." + unit)
+                more.unlink()
+                self.assertEqual(self.check(None, "1230 5 6\n")[0], "frameworks." + unit)
+
+    def test_a_unit_made_again_removes_its_old_files_and_no_other(self):
+        include = self.tree / ".build/nashi-target/frameworks/include"
+        header = self.tree / "Sources/ObjCRuntime/object/more.h"
+        header.write_text("// SPDX-License-Identifier: Apache-2.0\n")
+        self.build()
+        self.assertTrue((include / "CObject/more.h").is_file())
+        header.unlink()
+        self.build()
+        self.assertFalse((include / "CObject/more.h").exists())
+        self.assertTrue((include / "CBase/base.h").is_file())
+        self.assertTrue((include / "Base.swiftmodule").is_file())
+        self.assertEqual(self.program(), "1230 5 6\n")
+
+    def test_a_file_that_no_unit_made_fails_the_build(self):
+        self.change("Sources/ObjCRuntime/build-frameworks", '        os.makedirs(os.path.join(include, "CBase"))\n',
+                    '        os.makedirs(os.path.join(include, "CBase"))\n        open(os.path.join(include, "stray.h"), "w").close()\n')
+        _, report = self.build(status=3)
+        self.assertIn("include/stray.h was made by no unit", Path(report["log"]).read_text())
+
+    def test_a_stopped_build_in_the_frameworks(self):
+        for unit in ("frameworks.bottom", "frameworks.middle", "frameworks.base"):
+            with self.subTest(unit=unit):
+                self.setUp()
+                (self.records() / "building.json").write_text(json.dumps({"unit": unit}))
+                self.assertEqual(self.build()[0], self.later(unit))
+                self.assertEqual(self.program(), "1230 5 6\n")
+                (self.records() / (unit + ".json")).unlink()
+                self.assertEqual(self.build()[0], self.later(unit))
+
+    def test_a_compile_error_in_the_frameworks_keeps_the_later_units(self):
+        for unit, path in (("bottom", "bottom/Bottom.swift"), ("middle", "middle/Middle.swift"), ("base", "Base.swift")):
+            with self.subTest(unit=unit):
+                self.setUp()
+                source = self.tree / "Sources/ObjCRuntime" / path
+                text = source.read_text()
+                source.write_text(text + "func broken() { nothing() }\n")
+                self.build(status=3)
+                self.assertTrue((self.tree / ".build/nashi-target/frameworks/lib/libBase.so").is_file() or unit == "base")
+                source.write_text(text)
+                self.assertEqual(self.build()[0], ["frameworks." + unit])
+                self.assertEqual(self.program(), "1230 5 6\n")
+
+    def test_a_damaged_output_of_the_frameworks_is_made_again(self):
+        for unit, library in (("bottom", "libBottom.so"), ("middle", "libMiddle.so"), ("base", "libBase.so")):
+            with self.subTest(unit=unit):
+                self.setUp()
+                (self.tree / ".build/nashi-target/frameworks/lib" / library).write_bytes(b"cut")
+                self.assertEqual(self.build()[0], ["frameworks." + unit])
+                self.assertEqual(self.program(), "1230 5 6\n")
+
+    def test_the_check_reports_a_differing_interface_of_a_unit_of_the_frameworks(self):
+        record = self.records() / "frameworks.middle.json"
+        saved = json.loads(record.read_text())
+        saved["interface"] = "0" * 64
+        record.write_text(json.dumps(saved))
+        _, report = self.build("force")
+        self.assertEqual(report["interface_differences"], ["frameworks.middle"])
 
     def test_a_public_declaration(self):
         self.change("Sources/UIKit/UIKit.swift", "package func uiPackage", "public func uiNew() {}\npackage func uiPackage")
         units = self.check(None, "1230 5 6\n")
         self.assertIn("UIKit", units)
         self.assertIn("SwiftUI", units)
-        self.assertNotIn("frameworks", units)
+        self.assertEqual([unit for unit in units if unit.startswith("frameworks")], [])
         self.assertNotIn("QuartzCore", units)
 
     def test_an_inlinable_body(self):
         self.change("Sources/UIKit/UIKit.swift", "uiInline() -> Int { 5 }", "uiInline() -> Int { 8 }")
         units = self.check(None, "1230 8 6\n")
         self.assertIn("SwiftUI", units)
-        self.assertNotIn("frameworks", units)
+        self.assertEqual([unit for unit in units if unit.startswith("frameworks")], [])
 
     def test_an_inlinable_body_of_the_frameworks(self):
         self.change("Sources/ObjCRuntime/Base.swift", "Int { 3 }", "Int { 9 }")
         units = self.check(None, "1290 5 6\n")
         self.assertIn("UIKit", units)
+        self.assertIn("frameworks.base", units)
 
     def test_a_package_declaration(self):
         self.change("Sources/UIKit/UIKit.swift", "package func uiPackage() -> Int { 6 }",
@@ -241,14 +438,14 @@ class ReuseTests(unittest.TestCase):
 
     def test_a_flag(self):
         self.change("Sources/ObjCRuntime/build-frameworks", '"-wmo",', '"-wmo", "-D", "OTHER",')
-        self.assertIn("frameworks", self.check(None, "1230 5 6\n"))
+        self.assertIn("frameworks.base", self.check(None, "1230 5 6\n"))
         self.change("tools/build", '"-parse-as-library", "-O", "-whole-module-optimization"', '"-parse-as-library", "-Onone", "-whole-module-optimization"')
         self.assertGreater(len(self.check(None, "1230 5 6\n")), 5)
 
     def test_the_shaper_the_frameworks_run_is_a_tool_of_theirs(self):
         self.change("tools/build-harfbuzz", '"swiftc_flags": []', '"swiftc_flags": ["-D", "SHAPED"]')
         units = self.check(None, "1530 5 6\n")
-        self.assertIn("frameworks", units)
+        self.assertIn("frameworks.base", units)
 
     def test_a_new_and_a_deleted_file(self):
         (self.tree / "Sources/SwiftUI/More.swift").write_text("// SPDX-License-Identifier: Apache-2.0\nfunc more() {}\n")
@@ -261,14 +458,14 @@ class ReuseTests(unittest.TestCase):
 
     def test_a_file_that_no_rule_knows_makes_everything(self):
         (self.tree / "ThirdParty/some-font/font.ttf").write_text("another font\n")
-        self.assertIn("frameworks", self.check(None, "1230 5 6\n"))
+        self.assertIn("frameworks.base", self.check(None, "1230 5 6\n"))
         self.assertGreater(len(self.build("force")[0]), 5)
         (self.tree / "ThirdParty/some-font/font.ttf").write_text("a third font\n")
         self.assertEqual(self.build()[0][-1], "nashi")
         self.assertEqual(self.build()[0], [])
 
     def later(self, unit):
-        names = ["frameworks", "Symbols", "CoreImage", "QuartzCore", "UIKit"]
+        names = ["frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base", "Symbols", "CoreImage", "QuartzCore", "UIKit"]
         inventory = runpy.run_path(str(ROOT / "harness/target_modules.py"))
         names += [name for name in inventory["TARGET_SWIFT_MODULES"] if name not in names] + list(inventory["TARGET_EXECUTABLES"])
         return names[names.index(unit):]
@@ -301,7 +498,7 @@ class ReuseTests(unittest.TestCase):
         self.assertEqual(self.build("1")[0], [])
         self.change("Sources/SwiftUI/A.swift", '"\\(uiBody())', '"c\\(uiBody())')
         self.assertEqual(self.build()[0], ["SwiftUI"])
-        self.assertEqual(self.build("1")[0], self.later("frameworks"))
+        self.assertEqual(self.build("1")[0], self.later("frameworks.headers"))
         self.assertEqual(self.build("1")[0], [])
 
     def test_the_check_reports_an_interface_that_differs_from_the_record(self):
@@ -350,6 +547,69 @@ class ReuseTests(unittest.TestCase):
     def test_every_unit_takes_only_its_words(self):
         _, report = self.build("yes", status=3)
         self.assertIn("NASHI_EVERY_UNIT is 'yes'", report["tail"])
+
+
+class DeclarationTests(unittest.TestCase):
+    """What the units of the real build-frameworks say they read."""
+
+    @classmethod
+    def setUpClass(cls):
+        path = str(ROOT / "Sources/ObjCRuntime/build-frameworks")
+        loader = importlib.machinery.SourceFileLoader("build_frameworks_declarations", path)
+        frameworks = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+        loader.exec_module(frameworks)
+        cls.names = frameworks.UNIT_NAMES
+        units_of = frameworks.build_units()
+        planned = []
+        # Plan the build as tools/build asks for it and make nothing.
+        units_of.make_units = lambda request, out, units, empty: planned.extend(units)
+        frameworks.build_units = lambda: units_of
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-declarations-")
+        cls.addClassCleanup(scratch.cleanup)
+        cls.out = Path(scratch.name) / "out"
+        frameworks.build(str(cls.out), frameworks.kept_swiftc(), HANG_LIMIT, str(ROOT / "ThirdParty"), None,
+                         str(ROOT / "Sources/Foundation"), None, str(ROOT / "Sources"), {})
+        cls.units = {unit.name: unit for unit in planned}
+
+    def test_the_units_are_those_named(self):
+        self.assertEqual(tuple(self.units), self.names)
+
+    def test_every_source_and_search_directory_of_a_command_is_claimed(self):
+        checked = 0
+        for name, unit in self.units.items():
+            claims = [str(claim) for claim in unit.claims]
+            words = [word for command in unit.command if isinstance(command, list) for word in command]
+            for index, word in enumerate(words):
+                if not word.startswith((str(ROOT / "Sources") + os.sep, str(ROOT / "ThirdParty") + os.sep)):
+                    continue
+                inside = any(word == claim or word.startswith(claim + os.sep) for claim in claims)
+                # A search directory is read as far as what is claimed in it.
+                if os.path.isdir(word) and index and words[index - 1] in ("-I", "-iquote", "-isystem"):
+                    inside = inside or any(claim.startswith(word + os.sep) for claim in claims)
+                self.assertTrue(inside, "%s does not claim %s" % (name, word))
+                checked += 1
+        self.assertGreater(checked, 300)
+
+    def test_static_archives_and_objects_of_a_link_are_inputs(self):
+        object_of_the_runtime = str(self.out / "lib/swift/nashi" / os.uname().machine / "objcrt.o")
+        swift = self.names[self.names.index("frameworks.NashiRuntime"):]
+        for name in self.names:
+            self.assertEqual(object_of_the_runtime in self.units[name].linked(), name in swift, name)
+        self.assertIn(str(self.out / "obj/Foundation-AppleICUResources.o"), self.units["frameworks.Foundation"].linked())
+        archives = [os.path.basename(path) for path in self.units["frameworks.NashiFontBackend"].linked()]
+        self.assertIn("libnashi-harfbuzz.a", archives)
+
+    def test_a_command_does_not_depend_on_what_the_output_directory_holds_yet(self):
+        # A first build plans before the host plugins are staged, a later one after.
+        words = [word for unit in self.units.values() for command in unit.command if isinstance(command, list) for word in command]
+        servers = {words[index + 1].split("#")[1] for index, word in enumerate(words) if word == "-external-plugin-path"}
+        self.assertEqual(len(servers), 1)
+        self.assertTrue(os.path.isfile(servers.pop()))
+
+    def test_no_output_is_that_of_two_units(self):
+        outputs = [path for unit in self.units.values() for path in unit.outputs]
+        for path in outputs:
+            self.assertEqual([other for other in outputs if other == path or other.startswith(path + os.sep)], [path])
 
 
 if __name__ == "__main__":

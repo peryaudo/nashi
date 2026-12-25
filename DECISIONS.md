@@ -2131,3 +2131,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Rejected: comparing times of files (a body change of an early module still makes all); a build system over the target's modules (SwiftPM cannot build them); a cache shared between worktrees (the item excludes it); dividing the frameworks into several units (another item).
 - Consequence: swiftdoc and swiftsourceinfo files are no part of an interface.
 - Reversal: delete `harness/build_units.py` and call each step unconditionally.
+
+## ADR-0359 — The frameworks of the Nashi target are units of their own
+
+- Date: 2026-12-25.
+- Purpose: a changed line in a module of `build-frameworks` made the whole step again, 528 of 547 s (item `harness/framework-units`).
+- Decision (1): the script's steps are units of `harness/build_units.py` with records of their own, under the rule of `harness/target-reuse.md`; the script alone still makes everything.
+- Decision (2): the units share `include/` and `lib/`. Each declares what it makes there, and what later units made lies aside while a unit is made, so that an incremental build offers a compiler what a full one does.
+- Decision (3): units are made one after another. A full build of the script before took 226 s and of the units 222 s at one load, so running units side by side saves nothing near 10 %.
+- Rejected: a directory of its own for each unit (changes the layout that clients and `flags.json` name); side by side with the Swift compilers' threads divided (no measured need, and every stopped unit would have to stay in doubt).
+- Reversal: pass no `--reuse` and record the script as one unit again.

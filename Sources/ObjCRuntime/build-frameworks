@@ -5,7 +5,7 @@
     Sources/ObjCRuntime/build-frameworks --out <dir> [--swiftc <swiftc>] [--timeout <seconds>]
                                          [--third-party <dir>] [--official-swiftc <swiftc>]
                                          [--foundation <dir>] [--value-types <earlier>]
-                                         [--modules <dir>]
+                                         [--modules <dir>] [--reuse <request>]
     Sources/ObjCRuntime/build-frameworks --threads
 
 The package (Package.swift) is still built with the official toolchain, which has no
@@ -81,8 +81,11 @@ are taken as they are from <earlier>, the output directory of an earlier run, wi
 code in them (with neither --third-party nor --official-swiftc, which name what builds them);
 everything else is built, with host plugins from the official swiftc on PATH.
 
-That build is made by every run: nothing of an earlier one is kept. The C sources are compiled
-through ccache when it is installed, which shares one cache among all worktrees.
+Without --reuse that build is made by every run: nothing of an earlier one is kept. With --reuse,
+which tools/build alone passes, the units of UNIT_NAMES whose records say they would come out the
+same are kept (harness/target-reuse.md, "The units of the frameworks"; harness/build_units.py).
+The C sources are compiled through ccache when it is installed, which shares one cache among all
+worktrees.
 
 The compilers use the threads the limits of the process allow, and `--threads` prints that number
 and builds nothing. It is the
@@ -91,19 +94,14 @@ it in whole CPUs, one for each THREAD_MEMORY of the memory limit of those cgroup
 address space, one for each THREAD_TASKS of their limit of tasks (harness/limited sets
 NASHI_MEM_MAX and NASHI_TASKS_MAX), NASHI_COMPILER_THREADS when it is set, and at least one. A module compiled whole
 (-wmo) is given them as -num-threads, one compiled file by file as -j, and the number bounds all
-that runs: a Swift compiler holds every thread, a C compiler or a step of this tool's own one, and
-steps run at once only as far as what they hold adds up to no more, each in a thread of this tool
-of its own. The steps that need nothing of each other may run at once: the value types (their C
-sources and _FoundationCollections, then each module after the one it imports, then each file or
-directory of them renamed into place whole), NashiRuntime and the
-Objective-C sources of ObjectiveC (then ObjectiveC and Combine, which import NashiRuntime),
-CoreGraphics, and the Objective-C sources of Foundation; FoundationEssentials, which holds Nashi's sources of
-<foundation>/ValueTypes/Essentials besides swift-foundation's and imports ObjectiveC, after
-ObjectiveC; Foundation is built last, against all of them. With one thread
-nothing runs at once and no compiler is given a number: that is the serial build, which
-NASHI_COMPILER_THREADS=1 asks for. After any step fails none is started, those running are waited
-for, and of the steps that failed the first in the order of the serial build is the one the
-diagnostic names.
+that runs: a Swift compiler holds every thread, a C compiler or a step of this tool's own one.
+The units are made one after another, in the order of UNIT_NAMES; the C compilers of one unit run
+at once as far as what they hold adds up to no more, each in a thread of this tool of its own.
+FoundationEssentials, which holds Nashi's sources of <foundation>/ValueTypes/Essentials besides
+swift-foundation's, imports ObjectiveC; Foundation is built against all the value types, and
+ImageIO and CoreFoundation import Foundation. With one thread nothing runs at once and no compiler
+is given a number: that is the serial build, which NASHI_COMPILER_THREADS=1 asks for. After a step
+fails none is started and those running are waited for.
 
 Objective-C sources are compiled without automatic reference counting; assembly is written per
 architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64, *-x86_64.S on x86_64).
@@ -125,6 +123,7 @@ on standard error); 2 for a wrong command line; 3 when there is no toolchain to 
 Nashi's compilers, or the official toolchain of the pinned release with its ICU.
 """
 import argparse
+import contextlib
 import importlib.machinery
 import importlib.util
 import json
@@ -192,6 +191,11 @@ THREAD_MEMORY = 1024 ** 3
 # thread, the frontend and the driver it runs in, and the thread of this tool that waits for them.
 THREAD_TASKS = 4
 CGROUPS, PROC_CGROUP = "/sys/fs/cgroup", "/proc/self/cgroup"
+# The units of a build with --reuse, in the order they are made (the names of their records).
+UNIT_NAMES = tuple("frameworks." + name for name in (
+    "headers", "host-plugins", "runtime", "c-interfaces", "locale-data", "NashiRuntime", "ObjectiveC", "Combine",
+    "NashiSwiftDataSupport", "FoundationCollections", "FoundationEssentials", "FoundationInternationalization",
+    "CoreGraphics", "Foundation", "NashiFontBackend", "ImageIO", "CoreFoundation"))
 
 
 class Failed(Exception):
@@ -534,12 +538,18 @@ def official_unicode(official):
     return headers, library
 
 
+def plugin_server(official):
+    """The plugin server of the official toolchain whose swiftc is `official`."""
+    compiler = official or shutil.which("swiftc")
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(compiler))), "bin", "swift-plugin-server")
+
+
 def stage_host_plugins(out, official, timeout):
     # The target compiler is built without SwiftSyntax. Build host plugins
     # with the pinned host compiler and SwiftSyntax.
     compiler = official or shutil.which("swiftc")
     usr = os.path.dirname(os.path.dirname(os.path.realpath(compiler)))
-    server = os.path.join(usr, "bin", "swift-plugin-server")
+    server = plugin_server(official)
     host = os.path.join(usr, "lib", "swift", "host")
     if not os.path.isfile(server) or not os.access(server, os.X_OK):
         raise NoToolchain("no executable plugin server at %s" % server)
@@ -563,12 +573,13 @@ def stage_host_plugins(out, official, timeout):
     os.symlink(server, os.path.join(out, "swift-plugin-server"))
 
 
-def swift_resources(out):
-    # Keep cached Clang modules with the staged headers they were built from.
+def swift_resources(out, official):
+    # Keep cached Clang modules with the staged headers they were built from. The plugin server is
+    # named by where it lies, not by the link of `out`, which may not be made yet.
     return ["-resource-dir", os.path.join(out, "lib", "swift"),
             "-module-cache-path", os.path.join(out, "obj", "module-cache"),
             "-external-plugin-path", "%s#%s" % (os.path.realpath(os.path.join(out, "host-plugins")),
-                                                os.path.realpath(os.path.join(out, "swift-plugin-server")))]
+                                                os.path.realpath(plugin_server(official)))]
 
 
 def build_objc4(out, clang, machine, threads, timeout):
@@ -603,45 +614,77 @@ def build_objc4(out, clang, machine, threads, timeout):
                 os.symlink(os.path.join(source, name), os.path.join(target, name))
 
 
-def value_type_steps(third_party, foundation_sources, derived, work, swiftc, clang, triple, threads, out):
-    """The commands that build the modules of the value types into `work`: a list of stages, in
-    order, each a list of commands that need nothing of each other. A module is compiled whole and
-    linked by one command, with `threads` threads."""
-    include, lib, objects = (os.path.join(work, name) for name in ("include", "lib", "obj"))
+def build_units():
+    """harness/build_units.py, which holds the units and the rule for keeping one."""
+    path = os.path.join(os.path.dirname(SOURCES), "harness", "build_units.py")
+    loader = importlib.machinery.SourceFileLoader("nashi_build_units", path)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    sys.dont_write_bytecode = True
+    loader.exec_module(module)
+    return module
+
+
+def module_outputs(module, library=None):
+    """What a Swift compiler makes of `module` below the output directory."""
+    return [os.path.join("include", module + suffix) for suffix in (".swiftmodule", ".swiftdoc", ".swiftsourceinfo")] \
+        + [os.path.join("lib", "lib%s.so" % (library or module))]
+
+
+def traced(command, trace):
+    """`command`, a swiftc, that also writes the modules it loads to `trace` when there is one."""
+    return command[:1] + (["-emit-loaded-module-trace", "-emit-loaded-module-trace-path", trace] if trace else []) + command[1:]
+
+
+def without_threads(commands):
+    """`commands` without their numbers of threads, which change how a module is compiled and not what it is."""
+    return [[word for index, word in enumerate(command)
+             if word not in ("-j", "-num-threads") and (index == 0 or command[index - 1] not in ("-j", "-num-threads"))]
+            for command in commands]
+
+
+def together(commands, timeout, threads):
+    """Run compiler commands that need nothing of each other, as many at once as the threads allow."""
+    at_once([Step(lambda command=command: run(command, timeout), compiler_weight(command, threads)) for command in commands], threads)
+
+
+def value_types(Unit, out, third_party, foundation_sources, derived, swiftc, clang, triple, unicode, timeout, threads, resources):
+    """The units that build the modules of the value types: _FoundationCollections with the C modules,
+    FoundationEssentials, then FoundationInternationalization. A module is compiled whole and linked
+    by one command, with `threads` threads."""
+    include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
+    objects = os.path.join(out, "obj", "value-types")
+    headers, library = unicode
     foundation = os.path.join(third_party, "swift-foundation", "Sources")
     collections = os.path.join(third_party, "swift-collections", "Sources")
-    first = []
     shims = os.path.join(foundation, "_FoundationCShims")
-    shim_objects = []
+    shim_commands, shim_objects = [], []
     for source in regular_files(shims, ".c"):
         target = os.path.join(objects, os.path.basename(source) + ".o")
-        first.append([clang, "-target", triple, "-fPIC", "-O2", "-w", "-D_GNU_SOURCE", "-fno-omit-frame-pointer",
-                      "-I", os.path.join(include, SHIM_HEADERS), "-c", source, "-o", target])
+        shim_commands.append([clang, "-target", triple, "-fPIC", "-O2", "-w", "-D_GNU_SOURCE", "-fno-omit-frame-pointer",
+                              "-I", os.path.join(include, SHIM_HEADERS), "-c", source, "-o", target])
         shim_objects.append(target)
     if not shim_objects:
         raise Failed("%s holds no *.c file" % shims)
     for source in derived["FoundationEssentials"]:
         if source.endswith(".c"):
             target = os.path.join(objects, "derived", os.path.relpath(source, third_party) + ".o")
-            os.makedirs(os.path.dirname(target), exist_ok=True)
-            first.append([clang, "-target", triple, "-fPIC", "-O2", "-D_GNU_SOURCE",
-                          "-I", include, "-c", source, "-o", target])
+            shim_commands.append([clang, "-target", triple, "-fPIC", "-O2", "-D_GNU_SOURCE",
+                                  "-I", include, "-c", source, "-o", target])
             shim_objects.append(target)
-    stages = [first]
 
-    def module(stage, name, sources, options, linked):
+    def module(name, sources, options, linked):
         if not sources:
             raise Failed("no *.swift file was found for the module %s below %s" % (name, third_party))
-        stage.append([swiftc, "-target", triple, *swift_resources(out), "-module-name", name, "-parse-as-library", "-O", "-wmo", *threads_option("-num-threads", threads),
-                      "-enable-library-evolution", "-suppress-warnings", "-swift-version", "5", "-module-link-name", name, *options, "-I", include,
-                      "-emit-module", "-emit-module-path", os.path.join(include, name + ".swiftmodule"), "-emit-library", "-L", lib,
-                      "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined",
-                      *sources, *linked, "-o", os.path.join(lib, "lib%s.so" % name)])
+        return [swiftc, "-target", triple, *resources, "-module-name", name, "-parse-as-library", "-O", "-wmo", *threads_option("-num-threads", threads),
+                "-enable-library-evolution", "-suppress-warnings", "-swift-version", "5", "-module-link-name", name, *options, "-I", include,
+                "-emit-module", "-emit-module-path", os.path.join(include, name + ".swiftmodule"), "-emit-library", "-L", lib,
+                "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined",
+                *sources, *linked, "-o", os.path.join(lib, "lib%s.so" % name)]
 
     # The module imports no C library, and on x86_64 rounding a Double (ceil) is a call into the
     # C library's math, which aarch64 does with an instruction: the library names libm itself.
-    module(first, "_FoundationCollections", [os.path.join(collections, name) for name in tree_files(collections, ".swift")],
-           ["-DCOLLECTIONS_SINGLE_MODULE", "-Xfrontend", "-allowable-client", "-Xfrontend", "FoundationEssentials"], ["-lm"])
+    collected = module("_FoundationCollections", [os.path.join(collections, name) for name in tree_files(collections, ".swift")],
+                       ["-DCOLLECTIONS_SINGLE_MODULE", "-Xfrontend", "-allowable-client", "-Xfrontend", "FoundationEssentials"], ["-lm"])
     previews = []
     for version, introduced in FOUNDATION_AVAILABILITY:
         previews += ["-Xfrontend", "-enable-experimental-feature", "-Xfrontend", "AvailabilityMacro=FoundationPreview %s:%s" % (version, introduced)]
@@ -649,16 +692,16 @@ def value_type_steps(third_party, foundation_sources, derived, work, swiftc, cla
     # FoundationEssentials also holds Nashi's own sources of ESSENTIALS_SOURCES, the classes its
     # declarations name that swift-foundation leaves to Apple's framework build (the payload of
     # formatted(_:) of JSONEncoder.DateEncodingStrategy and JSONDecoder.DateDecodingStrategy);
-    # they import ObjectiveC from `out`.
+    # they import ObjectiveC.
     # Their classes carry Apple's Objective-C names, which the compiler takes from a module that
     # does not import Foundation only under -disable-objc-attr-requires-foundation-module.
     # FoundationInternationalization imports FoundationEssentials, and with it ObjectiveC.
     nashi_sources = regular_files(os.path.join(foundation_sources, *ESSENTIALS_SOURCES), ".swift")
-    objective_c = ["-I", os.path.join(out, "include"), "-L", os.path.join(out, "lib")]
+    compiled = {}
     for name, linked in (("FoundationEssentials", [word for path in shim_objects for word in ("-Xlinker", path)]
-                          + ["-l_FoundationCollections", "-l_FoundationICU", *objective_c, "-D", "NASHI_DATE_FORMATTER", "-D", "NASHI_FOUNDATION_COMBINE_OVERLAY",
+                          + ["-l_FoundationCollections", "-l_FoundationICU", "-D", "NASHI_DATE_FORMATTER", "-D", "NASHI_FOUNDATION_COMBINE_OVERLAY",
                              "-Xfrontend", "-disable-objc-attr-requires-foundation-module", *nashi_sources]),
-                         ("FoundationInternationalization", ["-lFoundationEssentials", "-l_FoundationCollections", "-l_FoundationICU", *objective_c])):
+                         ("FoundationInternationalization", ["-lFoundationEssentials", "-l_FoundationCollections", "-l_FoundationICU"])):
         # The sources use their own newer declarations without a guard, as a build of the
         # framework for its own OS may; the declarations keep their versions for the clients.
         options = ["-package-name", "SwiftFoundation", "-Xcc", "-D_GNU_SOURCE", "-Xcc", "-fno-omit-frame-pointer",
@@ -671,12 +714,44 @@ def value_type_steps(third_party, foundation_sources, derived, work, swiftc, cla
         for feature in FOUNDATION_UPCOMING:
             options += ["-enable-upcoming-feature", feature]
         directory = os.path.join(foundation, name)
-        stages.append([])
         sources = [os.path.join(directory, source) for source in tree_files(directory, ".swift")]
         sources += regular_files(os.path.join(foundation_sources, *NASHI_VALUE_TYPE_SOURCES[name]), ".swift") if name in NASHI_VALUE_TYPE_SOURCES else []
         sources += [source for source in derived[name] if source.endswith(".swift")]
-        module(stages[-1], name, sources, options + previews, linked)
-    return stages
+        compiled[name] = module(name, sources, options + previews, linked)
+
+    def collect(trace):
+        for directory, source in ((SHIM_HEADERS, os.path.join(shims, "include")), (ICU_HEADERS, headers)):
+            for name in tree_files(source):
+                os.makedirs(os.path.dirname(os.path.join(include, directory, name)), exist_ok=True)
+                shutil.copyfile(os.path.join(source, name), os.path.join(include, directory, name))
+        shutil.copyfile(library, os.path.join(lib, "lib_FoundationICU.so"))
+        run(traced(collected, trace), timeout)
+
+    def essentials(trace):
+        for target in shim_objects:
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+        together(shim_commands, timeout, threads)
+        run(traced(compiled["FoundationEssentials"], trace), timeout)
+
+    def derived_directories(module_name):
+        return [os.path.join(third_party, name, "Sources", module_name) for name in DERIVED_DIRECTORIES]
+
+    return [
+        Unit("FoundationCollections", build=collect, command=without_threads([collected]),
+             claims=[collections, os.path.join(shims, "include")],
+             outputs=[os.path.join("include", SHIM_HEADERS), os.path.join("include", ICU_HEADERS),
+                      os.path.join("lib", "lib_FoundationICU.so"), *module_outputs("_FoundationCollections")]),
+        Unit("FoundationEssentials", build=essentials, command=without_threads(shim_commands + [compiled["FoundationEssentials"]]),
+             claims=[os.path.join(foundation, "FoundationEssentials"), shims, os.path.join(foundation_sources, *ESSENTIALS_SOURCES),
+                     *derived_directories("FoundationEssentials")],
+             outputs=module_outputs("FoundationEssentials")),
+        Unit("FoundationInternationalization", build=lambda trace: run(traced(compiled["FoundationInternationalization"], trace), timeout),
+             command=without_threads([compiled["FoundationInternationalization"]]),
+             claims=[os.path.join(foundation, "FoundationInternationalization"),
+                     os.path.join(foundation_sources, *NASHI_VALUE_TYPE_SOURCES["FoundationInternationalization"]),
+                     *derived_directories("FoundationInternationalization")],
+             outputs=module_outputs("FoundationInternationalization")),
+    ]
 
 
 def entry_files(entry):
@@ -714,39 +789,8 @@ def put(entry, out):
     shutil.rmtree(staging)
 
 
-def value_types(out, third_party, foundation_sources, derived, swiftc, clang, triple, unicode, timeout, threads, objective_c):
-    """The steps that build the modules and the libraries of the value types below `out`/obj and
-    then put them into `out`/include and `out`/lib; FoundationEssentials after the step
-    `objective_c`, which puts the module ObjectiveC into `out`."""
-    headers, library = unicode
-    shims = os.path.join(third_party, "swift-foundation", "Sources", "_FoundationCShims", "include")
-    work = os.path.join(out, "obj", "value-types-build")
-    for name in ("include", "lib", "obj"):
-        os.makedirs(os.path.join(work, name))
-    for directory, source in ((SHIM_HEADERS, shims), (ICU_HEADERS, headers)):
-        os.makedirs(os.path.join(work, "include", directory))
-        for name in tree_files(source):
-            os.makedirs(os.path.dirname(os.path.join(work, "include", directory, name)), exist_ok=True)
-            shutil.copyfile(os.path.join(source, name), os.path.join(work, "include", directory, name))
-    shutil.copyfile(library, os.path.join(work, "lib", "lib_FoundationICU.so"))
-    steps, before = [], []
-    for stage in value_type_steps(third_party, foundation_sources, derived, work, swiftc, clang, triple, threads, out):
-        made = [Step(lambda step=step: run(step, timeout), compiler_weight(step, threads), before + ([objective_c] if before else [])) for step in stage]
-        steps += made
-        before = made
-
-    def keep():
-        shutil.rmtree(os.path.join(work, "obj"))
-        if not entry_files(work):
-            raise Failed("the build of the value types ended without a file it must make")
-        put(work, out)
-        shutil.rmtree(work)
-    steps.append(Step(keep, 1, before))
-    return steps
-
-
-def taken_value_types(out, earlier):
-    """The step that puts the modules and the libraries of the value types of `earlier`, the
+def taken_value_types(Unit, out, earlier):
+    """The unit that puts the modules and the libraries of the value types of `earlier`, the
     output directory of an earlier run, into `out`/include and `out`/lib, as they are."""
     def take():
         work = os.path.join(out, "obj", "value-types-build")
@@ -763,7 +807,7 @@ def taken_value_types(out, earlier):
             shutil.copymode(os.path.join(earlier, "lib", "lib%s.so" % name), os.path.join(work, "lib", "lib%s.so" % name))
         put(work, out)
         shutil.rmtree(work)
-    return [Step(take, 1)]
+    return [Unit("value-types", build=lambda trace: take(), outputs=[])]
 
 
 def directory_named(path, option):
@@ -781,6 +825,22 @@ def within(path, directory):
     """Whether `path` is `directory` or lies below it, once the links of both are followed."""
     path, directory = os.path.realpath(path), os.path.realpath(directory)
     return os.path.commonpath([path, directory]) == directory
+
+
+def files_but(top, others):
+    """Every entry of `top` that is no directory, without what lies in the directories `others`, each
+    the parts of a path below it: what Foundation may read of its own directory."""
+    left = {os.path.join(top, *other) for other in others}
+    return [os.path.join(directory, name) for directory, names, files in os.walk(top)
+            if not any(directory == other or directory.startswith(other + os.sep) for other in left)
+            for name in sorted(files + [name for name in names if os.path.islink(os.path.join(directory, name))])]
+
+
+def static_libraries(flags):
+    """The static libraries that the -L and -l of link flags name."""
+    directories = [flag[2:] for flag in flags if flag.startswith("-L")]
+    return [path for flag in flags if flag.startswith("-l") for directory in directories
+            for path in [os.path.join(directory, "lib%s.a" % flag[2:])] if os.path.isfile(path)]
 
 
 def compiler_weight(command, threads):
@@ -913,7 +973,7 @@ def build_apple_icu_data(third_party, objects, command, target, timeout):
     run(command(source, target), timeout, cache=False)
 
 
-def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier, modules):
+def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier, modules, reuse=None):
     machine = platform.machine()
     triple = "%s-nashi-linux-gnu" % machine
     clang = os.path.join(os.path.dirname(swiftc), "clang")
@@ -962,24 +1022,46 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                        for flag in pkg_config_flags("--libs", package, timeout)]
     if gif.returncode == 1:
         codec_libraries.append("-lgif")
-    empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
-    os.makedirs(lib)
-    os.makedirs(objects)
-    stage_headers(include, foundation_sources, modules)
     if machine not in ASSEMBLY_NAMES:
         raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))
-    stage_host_plugins(out, official, timeout)
-    build_objc4(out, clang, machine, threads, timeout)
+    units_of = build_units()
+    resources = swift_resources(out, official)
+    # The object that registers an image with the runtime is linked into every Swift library.
+    registration = os.path.join(out, "lib", "swift", "nashi", machine, "objcrt.o")
+
+    def prepared():
+        for directory in (include, lib, objects):
+            os.makedirs(directory, exist_ok=True)
+
+    def Unit(name, *, build, outputs, claims=(), command=(), linked=lambda: (), swift=True):
+        def built(trace):
+            prepared()
+            build(trace)
+        return units_of.Unit("frameworks." + name, build=built, outputs=outputs, claims=claims, command=list(command),
+                             linked=lambda: [*linked(), *([registration] if swift else [])])
 
     # A module that others compile against at any deployment version is built with library
     # evolution, as the standard library of the target is (toolchain/README.md).
-    def swift_library(module, library, sources, extra):
-        run([swiftc, "-target", triple, *swift_resources(out), "-module-name", module, "-parse-as-library", "-O", *threads_option("-j", threads), "-enable-library-evolution",
-             "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
-             "-emit-library", "-module-link-name", library, "-I", include, "-L", lib,
-             "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,
-             "-Xlinker", "--no-undefined", *extra, *sources, "-o", os.path.join(lib, "lib%s.so" % library)], timeout)
+    def swift_command(module, library, sources, extra):
+        return [swiftc, "-target", triple, *resources, "-module-name", module, "-parse-as-library", "-O", *threads_option("-j", threads), "-enable-library-evolution",
+                "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
+                "-emit-library", "-module-link-name", library, "-I", include, "-L", lib,
+                "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,
+                "-Xlinker", "--no-undefined", *extra, *sources, "-o", os.path.join(lib, "lib%s.so" % library)]
+
+    def swift_unit(name, module, library, sources, extra, *, claims, before=(), first=None, linked=lambda: ()):
+        """A unit of one Swift library; `before` are C commands and `first` a step of this tool that come first."""
+        command = swift_command(module, library, sources, extra)
+
+        def built(trace):
+            if first is not None:
+                first()
+            together(before, timeout, threads)
+            run(traced(command, trace), timeout)
+
+        return Unit(name, build=built, outputs=module_outputs(module, library), claims=claims,
+                    command=without_threads([*before, command]), linked=linked)
 
     def compiled(source, target, *extra):
         """The command that compiles an Objective-C or assembly source."""
@@ -998,9 +1080,6 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
             made.append(target)
         return commands, made
 
-    def compiling(commands, after=()):
-        return [Step(lambda command=command: run(command, timeout), 1, after) for command in commands]
-
     ffi_source = os.path.join(foundation_sources, "Predicate", "PredicateInvocation.m")
     runtime_commands, runtime_objects = objective_c(HERE, "ObjectiveC")
     foundation_swift = [source for source in derived["Foundation"] if source.endswith(".swift")]
@@ -1008,7 +1087,6 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     for source in derived["Foundation"]:
         if source.endswith(".m"):
             target = os.path.join(objects, "derived", os.path.relpath(source, third_party) + ".o")
-            os.makedirs(os.path.dirname(target), exist_ok=True)
             foundation_commands.append(compiled(source, target, "-iquote", foundation_sources))
             foundation_objects.append(target)
     for part in parts(foundation_sources):
@@ -1018,18 +1096,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         foundation_objects += made
     nashi_runtime = regular_files(os.path.join(SOURCES, "NashiRuntime"), ".swift")
     runtime_swift = regular_files(HERE, ".swift")
-
-    # The steps in the order of the serial build. NashiRuntime and the objects of ObjectiveC come
-    # before ObjectiveC, which imports NashiRuntime; Foundation is compiled against all the others,
-    # which need nothing of each other. A Swift compiler holds all the threads, a C compiler one.
-    runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, png_flags), threads)] + compiling(runtime_commands)
-    objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
-                              threads, runtime)
     combine_directory = os.path.join(SOURCES, "Combine")
     combine_sources = [os.path.join(combine_directory, name) for name in tree_files(combine_directory, ".swift")]
-    combine_module = Step(lambda: swift_library("Combine", "Combine", combine_sources,
-                                               ["-swift-version", "6", "-whole-module-optimization"]),
-                          threads, runtime[:1])
     graphics_directory = os.path.join(modules, "CoreGraphics")
     graphics_sources = [os.path.join(graphics_directory, name) for name in tree_files(graphics_directory, ".swift")]
     # CoreGraphics shares package-only rendering helpers with QuartzCore and UIKit.
@@ -1043,44 +1111,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     graphics_flags += ["-I", os.path.join(graphics_directory, "Clipper"), "-lstdc++"]
     for argument in ("--whole-archive", clipper_archive, "--no-whole-archive", "--exclude-libs", os.path.basename(clipper_archive)):
         graphics_flags += ["-Xlinker", argument]
-    clipper_step = Step(lambda: build_clipper_archive(ROOT, modules, objects, timeout), 1)
     swiftdata_support = regular_files(os.path.join(HERE, "HostPlugins", "SwiftDataSupport"), ".swift")
-    swiftdata_support_module = Step(lambda: swift_library("NashiSwiftDataSupport", "NashiSwiftDataSupport",
-                                                         swiftdata_support, []), threads)
-    steps = runtime + [objective_c_module, combine_module, swiftdata_support_module]
-    if earlier is not None:
-        made_value_types = taken_value_types(out, earlier)
-    else:
-        made_value_types = value_types(out, third_party, foundation_sources, derived, swiftc, clang, triple, unicode, timeout, threads, objective_c_module)
-    steps += made_value_types
-    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], graphics_flags + ["-lFoundationEssentials"]), threads, [*made_value_types[-1:], clipper_step])
-    steps += [clipper_step, graphics_module]
-    # Foundation's headers include C types of _FoundationCShims (NSRange), which the last step of
-    # the value types puts into `out`/include.
-    steps += compiling(foundation_commands, made_value_types[-1:])
-    steps.append(Step(lambda: build_public_suffix_library(clang, triple, include, lib, timeout), 1))
-    steps.append(Step(lambda: build_interface_library(
-        clang, triple, include, lib, os.path.join(SOURCES, "Foundation", "Curl"), "CNashiCurl", "NashiCurl", curl_flags, timeout), 1))
-    steps.append(Step(lambda: build_interface_library(
-        clang, triple, include, lib, os.path.join(SOURCES, "CryptoKit", "Crypto"), "CNashiCrypto", "NashiCrypto", crypto_flags, timeout), 1))
-    # Only the functions each interface's header exports are visible. miniaudio's warnings are not
-    # Nashi's, and it opens a sound library only when a device is asked for, so none is linked.
-    steps.append(Step(lambda: build_interface_library(
-        clang, triple, include, lib, os.path.join(HERE, "AudioBackend"), "CNashiAudio", "NashiAudio",
-        ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout, autolink=True), 1))
-    if os.path.join(foundation_sources, "LocaleData", "AppleICULocaleData.swift") in foundation_swift:
-        apple_data_object = os.path.join(objects, "Foundation-AppleICUResources.o")
-        foundation_objects.append(apple_data_object)
-        steps.append(Step(lambda: build_apple_icu_data(third_party, objects, compiled, apple_data_object, timeout), 1))
-    # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
-    # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
-    # formatters call ICU, whose module map names no library to link. It is of the package of the
-    # value types, whose `package` members the conversion of Data reads
-    # (ThirdParty/swift-foundation/README.md).
-    steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
-                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL", "-lNashiCurl",
-                                             "-Xcc", "-DNASHI_FOUNDATION_BUNDLE_INITIALIZER",
-                                             "-package-name", "SwiftFoundation", "-DNASHI_PREDICATE_LOCALIZED_SEARCH", *ffi_libraries]), threads, list(steps)))
+
     # UIKit and CoreText need the same process-wide font registry and shaper.
     shaper_command = [os.path.join(ROOT, "tools", "build-harfbuzz")]
     try:
@@ -1094,31 +1126,130 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         raise Failed("build-harfbuzz: %s" % error)
     font_sources = regular_files(os.path.join(HERE, "FontBackend"), ".swift")
-    steps.append(Step(lambda: swift_library("NashiFontBackend", "NashiFontBackend", font_sources,
-                                            shaper_flags["swiftc_flags"] + shaper_flags["link_flags"]),
-                      threads, steps[-1:]))
+
+    def headers(trace):
+        stage_headers(include, foundation_sources, modules)
+
+    units = [Unit("headers", build=headers, swift=False,
+                  claims=[os.path.join(HERE, "include"), os.path.join(modules, "CoreGraphics", "include"), os.path.join(modules, "ImageIO", "include"),
+                          *(os.path.join(part, "include") for part in parts(foundation_sources))],
+                  outputs=[os.path.join("include", name) for name in ("objc", "Foundation", "CoreGraphics", "ImageIO", "module.modulemap")])]
+    macros = os.path.join(PINNED, "ThirdParty", "swift-foundation", "Sources", "FoundationMacros")
+    units.append(Unit("host-plugins", build=lambda trace: stage_host_plugins(out, official, timeout), swift=False,
+                      claims=[os.path.join(HERE, "HostPlugins"), macros], outputs=["host-plugins", "swift-plugin-server"]))
+    units.append(Unit("runtime", build=lambda trace: build_objc4(out, clang, machine, threads, timeout), swift=False,
+                      claims=[os.path.join(PINNED, "ThirdParty", "objc4")], outputs=[os.path.join("lib", "swift"), os.path.join("obj", "objc4")]))
+
+    interfaces = [
+        lambda: build_public_suffix_library(clang, triple, include, lib, timeout),
+        lambda: build_interface_library(
+            clang, triple, include, lib, os.path.join(SOURCES, "Foundation", "Curl"), "CNashiCurl", "NashiCurl", curl_flags, timeout),
+        lambda: build_interface_library(
+            clang, triple, include, lib, os.path.join(SOURCES, "CryptoKit", "Crypto"), "CNashiCrypto", "NashiCrypto", crypto_flags, timeout),
+        # Only the functions each interface's header exports are visible. miniaudio's warnings are not
+        # Nashi's, and it opens a sound library only when a device is asked for, so none is linked.
+        lambda: build_interface_library(
+            clang, triple, include, lib, os.path.join(HERE, "AudioBackend"), "CNashiAudio", "NashiAudio",
+            ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout, autolink=True),
+    ]
+    units.append(Unit("c-interfaces", build=lambda trace: at_once([Step(call) for call in interfaces], threads), swift=False,
+                      command=[curl_flags, crypto_flags],
+                      claims=[os.path.join(ROOT, "ThirdParty", "libpsl"), os.path.join(SOURCES, "Foundation", "Curl"),
+                              os.path.join(SOURCES, "CryptoKit", "Crypto"), os.path.join(HERE, "AudioBackend"),
+                              os.path.join(ROOT, "ThirdParty", "miniaudio")],
+                      outputs=[os.path.join("include", name) for name in ("CNashiPSL", "CNashiCurl", "CNashiCrypto", "CNashiAudio")]
+                      + [os.path.join("lib", "lib%s.so" % name) for name in ("NashiPSL", "NashiCurl", "NashiCrypto", "NashiAudio")]))
+    apple_data_object = os.path.join(objects, "Foundation-AppleICUResources.o")
+    apple_data = os.path.join(foundation_sources, "LocaleData", "AppleICULocaleData.swift") in foundation_swift
+    if apple_data:
+        foundation_objects.append(apple_data_object)
+    units.append(Unit("locale-data", swift=False,
+                      build=lambda trace: build_apple_icu_data(third_party, objects, compiled, apple_data_object, timeout) if apple_data else None,
+                      command=[apple_data], claims=[os.path.join(third_party, "icu", "LocaleData")],
+                      outputs=[os.path.relpath(apple_data_object, out), os.path.join("obj", "apple-icu")]))
+    units.append(swift_unit("NashiRuntime", "NashiRuntime", "NashiRuntime", nashi_runtime, png_flags,
+                            claims=[os.path.join(SOURCES, "NashiRuntime"), os.path.join(SOURCES, "NashiHost", "PNG")]))
+    units.append(swift_unit("ObjectiveC", "ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"],
+                            before=runtime_commands,
+                            claims=[os.path.join(HERE, name) for name in sorted(os.listdir(HERE)) if name.endswith((".swift", ".m", ".S", ".h"))]))
+    units.append(swift_unit("Combine", "Combine", "Combine", combine_sources, ["-swift-version", "6", "-whole-module-optimization"],
+                            claims=[combine_directory]))
+    units.append(swift_unit("NashiSwiftDataSupport", "NashiSwiftDataSupport", "NashiSwiftDataSupport", swiftdata_support, [],
+                            claims=[os.path.join(HERE, "HostPlugins", "SwiftDataSupport")]))
+    if earlier is not None:
+        units += taken_value_types(Unit, out, earlier)
+    else:
+        units += value_types(Unit, out, third_party, foundation_sources, derived, swiftc, clang, triple, unicode, timeout, threads, resources)
+    units.append(swift_unit("CoreGraphics", "CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], graphics_flags + ["-lFoundationEssentials"],
+                            first=lambda: build_clipper_archive(ROOT, modules, objects, timeout),
+                            claims=[graphics_directory, os.path.join(ROOT, "ThirdParty", "clipper2"),
+                                    *(os.path.join(third_party, name, "Sources", "CoreGraphics") for name in DERIVED_DIRECTORIES)]))
+    # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
+    # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
+    # formatters call ICU, whose module map names no library to link. It is of the package of the
+    # value types, whose `package` members the conversion of Data reads
+    # (ThirdParty/swift-foundation/README.md).
+    units.append(swift_unit("Foundation", "Foundation", "Foundation", foundation_swift + foundation_objects,
+                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL", "-lNashiCurl",
+                             "-Xcc", "-DNASHI_FOUNDATION_BUNDLE_INITIALIZER",
+                             "-package-name", "SwiftFoundation", "-DNASHI_PREDICATE_LOCALIZED_SEARCH", *ffi_libraries],
+                            before=foundation_commands,
+                            first=lambda: [os.makedirs(os.path.dirname(target), exist_ok=True) for target in foundation_objects],
+                            claims=[*files_but(foundation_sources, [ESSENTIALS_SOURCES, *NASHI_VALUE_TYPE_SOURCES.values()]),
+                                    *(os.path.join(third_party, name, "Sources", "Foundation") for name in (*DERIVED_DIRECTORIES, "swift-foundation"))],
+                            linked=lambda: [apple_data_object] if apple_data else []))
+    units.append(swift_unit("NashiFontBackend", "NashiFontBackend", "NashiFontBackend", font_sources,
+                            shaper_flags["swiftc_flags"] + shaper_flags["link_flags"],
+                            claims=[os.path.join(HERE, "FontBackend"), os.path.join(HERE, "HarfBuzz"), os.path.join(SOURCES, "CoreGraphics", "FreeType"),
+                                    os.path.join(ROOT, "ThirdParty", "harfbuzz"), os.path.join(ROOT, "tools", "build-harfbuzz")],
+                            linked=lambda: static_libraries(shaper_flags["link_flags"])))
     image_directory = os.path.join(modules, "ImageIO")
     image_sources = [os.path.join(image_directory, name) for name in tree_files(image_directory, ".swift")]
     codec_flags = ["-package-name", "NashiUI", "-import-underlying-module", "-lm", "-I", os.path.join(image_directory, "Codecs")]
     codec_flags += [argument for flag in codec_cflags for argument in ("-Xcc", flag)]
     codec_flags += ["-Xlinker", "--no-as-needed", *codec_libraries, "-Xlinker", "--as-needed"]
-    steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, codec_flags), threads, steps[-1:]))
+    codec_test = os.path.join(HERE, "Tests", "Programs", "ImageCodecs", "main.c")
+    codec_check = [clang, "-target", triple, "-Wall", "-Werror",
+                   "-I", os.path.join(SOURCES, "ImageIO", "Codecs"), *codec_cflags,
+                   codec_test, *codec_libraries, "-lm", "-Wl,--no-as-needed",
+                   "-L", os.path.join(objects, "objc4", "lib"), "-lobjc",
+                   "-Wl,-rpath,$ORIGIN/objc4/lib", "-o", os.path.join(objects, "image-codecs-test")]
+    image = swift_unit("ImageIO", "ImageIO", "ImageIO", image_sources, codec_flags,
+                       claims=[image_directory, os.path.join(SOURCES, "ImageIO", "Codecs"), codec_test])
+    built_image = image.build
+
+    def image_and_check(trace):
+        built_image(trace)
+        run(codec_check, timeout)
+
+    image.build, image.command = image_and_check, image.command + [codec_check]
+    image.outputs += (os.path.join("obj", "image-codecs-test"),)
+    units.append(image)
     core_foundation_directory = os.path.join(modules, "CoreFoundation")
     core_foundation_sources = [os.path.join(core_foundation_directory, name) for name in tree_files(core_foundation_directory, ".swift")]
-    steps.append(Step(lambda: swift_library("CoreFoundation", "CoreFoundation", core_foundation_sources, ["-package-name", "NashiUI"]), threads, steps[-1:]))
-    codec_test = os.path.join(HERE, "Tests", "Programs", "ImageCodecs", "main.c")
-    steps.append(Step(lambda: run([clang, "-target", triple, "-Wall", "-Werror",
-                                  "-I", os.path.join(SOURCES, "ImageIO", "Codecs"), *codec_cflags,
-                                  codec_test, *codec_libraries, "-lm", "-Wl,--no-as-needed",
-                                  "-L", os.path.join(objects, "objc4", "lib"), "-lobjc",
-                                  "-Wl,-rpath,$ORIGIN/objc4/lib", "-o", os.path.join(objects, "image-codecs-test")],
-                                 timeout), 1))
-    at_once(steps, threads)
+    units.append(swift_unit("CoreFoundation", "CoreFoundation", "CoreFoundation", core_foundation_sources, ["-package-name", "NashiUI"],
+                            claims=[core_foundation_directory]))
 
-    os.makedirs(os.path.join(out, "toolchain"))
-    os.symlink(os.path.dirname(os.path.dirname(swiftc)), os.path.join(out, "toolchain", "usr"))
+    if reuse is None:
+        empty(out)
+        for unit in units:
+            unit.build(None)
+    else:
+        if tuple(unit.name for unit in units) != UNIT_NAMES:
+            raise Failed("the units of the build are not those of UNIT_NAMES")
+        try:
+            units_of.make_units(reuse, out, units, lambda: empty(out))
+        except units_of.Unreadable as error:
+            raise Failed(str(error))
+
+    toolchain, usr = os.path.join(out, "toolchain", "usr"), os.path.dirname(os.path.dirname(swiftc))
+    if not (os.path.islink(toolchain) and os.readlink(toolchain) == usr):
+        os.makedirs(os.path.dirname(toolchain), exist_ok=True)
+        with contextlib.suppress(FileNotFoundError):
+            os.remove(toolchain)
+        os.symlink(usr, toolchain)
     flags = {"version": 1, "triple": triple, "swiftc": swiftc, "clang": clang,
-             "swiftc_flags": ["-I", include, *swift_resources(out)], "clang_flags": ["-isystem", include],
+             "swiftc_flags": ["-I", include, *resources], "clang_flags": ["-isystem", include],
              "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
     with open(os.path.join(out, "flags.json"), "w") as f:
         json.dump(flags, f, indent=1)
@@ -1136,6 +1267,7 @@ def main():
     parser.add_argument("--foundation", default=os.path.join(SOURCES, "Foundation"), help="the directory of the parts of Foundation (default: Sources/Foundation)")
     parser.add_argument("--modules", default=SOURCES, help="the directory that holds CoreGraphics, ImageIO and CoreFoundation (default: Sources/)")
     parser.add_argument("--value-types", help="the output directory of an earlier run, whose value types are taken instead of built")
+    parser.add_argument("--reuse", help="the request of tools/build to keep the units that would come out the same (harness/build_units.py)")
     args = parser.parse_args()
     if args.threads and len(sys.argv) != 2:
         parser.error("--threads takes no other argument")
@@ -1143,6 +1275,8 @@ def main():
         parser.error("the following arguments are required: --out")
     if args.value_types is not None and (args.third_party is not None or args.official_swiftc is not None):
         parser.error("--value-types builds no value types: --third-party and --official-swiftc name what builds them")
+    if args.reuse is not None and args.value_types is not None:
+        parser.error("--reuse keeps the units of a build of everything and takes no --value-types")
     if args.timeout < 1:
         parser.error("--timeout must be at least 1")
     try:
@@ -1150,7 +1284,14 @@ def main():
             print(allowed_threads())
             return 0
         swiftc = os.path.abspath(args.swiftc) if args.swiftc else kept_swiftc()
-        build(os.path.abspath(args.out), swiftc, args.timeout, os.path.join(PINNED, "ThirdParty") if args.third_party is None else args.third_party, args.official_swiftc, args.foundation, args.value_types, args.modules)
+        request = None
+        if args.reuse is not None:
+            try:
+                with open(args.reuse) as f:
+                    request = json.load(f)
+            except (OSError, ValueError) as error:
+                raise Failed("%s cannot be read: %s" % (args.reuse, error))
+        build(os.path.abspath(args.out), swiftc, args.timeout, os.path.join(PINNED, "ThirdParty") if args.third_party is None else args.third_party, args.official_swiftc, args.foundation, args.value_types, args.modules, request)
     except NoToolchain as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return NO_TOOLCHAIN

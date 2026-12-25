@@ -8,6 +8,7 @@ and one of its interface, which is what a later unit may read of it.
 import hashlib
 import json
 import os
+import shutil
 import stat
 import time
 
@@ -94,15 +95,27 @@ def include_directories(arguments, top):
     return found
 
 
-def searched(directories, top):
-    """What the directories offer: (their headers and module maps, their Swift modules), each {path: digest}."""
+def is_below(path, directories):
+    """Whether `path` is one of `directories` or lies in one."""
+    return any(path == directory or path.startswith(directory + os.sep) for directory in directories)
+
+
+def offered(files):
+    """(The headers and module maps, the Swift modules) among {path: digest} that a compile may read."""
     headers, modules = {}, {}
-    for directory in directories:
-        for path, value in listing(directory, top).items():
-            if path.endswith(UNREAD):
-                continue
+    for path, value in files.items():
+        if not path.endswith(UNREAD):
             (modules if ".swiftmodule" in path else headers)[path] = value
     return headers, modules
+
+
+def searched(directories, top, exclude=()):
+    """What the directories offer: (their headers and module maps, their Swift modules), each {path:
+    digest}; without what lies at a path of `exclude`, relative to `top`."""
+    files = {}
+    for directory in directories:
+        files.update({path: value for path, value in listing(directory, top).items() if not is_below(path, exclude)})
+    return offered(files)
 
 
 def interface(out, top, extra=None):
@@ -112,8 +125,8 @@ def interface(out, top, extra=None):
 
 
 def read_modules(trace, top, modules):
-    """The Swift modules below `top` that the compile which wrote `trace` loaded, of `modules`, those
-    it was offered; all of them when it wrote no trace."""
+    """The Swift modules below `top` that the compile which wrote `trace` loaded, directly or through
+    another module, of `modules`, those it was offered; all of them when it wrote no trace."""
     if not os.path.isfile(trace):
         return modules
     try:
@@ -185,6 +198,9 @@ class Units:
             for name in self.names[stopped:]:
                 self.forget(name)
             os.remove(self.marker)
+        if unclaimed is None:
+            # Units of a step that the caller has asked about the unclaimed files for.
+            return
         other = os.path.join(self.records, "unclaimed")
         value = digest(unclaimed)
         try:
@@ -213,14 +229,15 @@ class Units:
             f.write(text)
         os.rename(path + ".tmp", path)
 
-    def unit(self, name, *, inputs, directories, outputs, out, build, extra_interface=None):
+    def unit(self, name, *, inputs, directories, outputs, out, build, extra_interface=None, exclude=()):
         """Keeps the unit `name`, or makes it with `build`. `inputs` is all its step reads besides the
-        directories of the earlier units, `directories`; `outputs` are the paths it makes, `out` the
-        directory whose include/ is its interface."""
+        directories of the earlier units, `directories`, of which `exclude` names, relative to the
+        top, what later units make there; `outputs` are the paths it makes, `out` the directory whose
+        include/ is its interface, or None when its interface is what it has among `outputs`."""
         record = read_record(self.records, name)
         if record is None:
             self.rest = True
-        headers, modules = searched(directories, self.top)
+        headers, modules = searched(directories, self.top, exclude)
         fixed = digest([inputs, headers, sorted({path.split(".swiftmodule")[0].rsplit(os.sep, 1)[-1] for path in modules})])
         same = (record is not None and not record.get("failed") and record["inputs"] == fixed
                 and all(modules.get(path) == value for path, value in record["read"].items()))
@@ -242,8 +259,13 @@ class Units:
         made = {}
         for output in outputs:
             made.update(listing(output, self.top))
+        if out is None:
+            include = [os.path.relpath(path, self.top) for path in directories]
+            own = digest([*offered({path: value for path, value in made.items() if is_below(path, include)}), extra_interface])
+        else:
+            own = interface(out, self.top, extra_interface)
         new = {"version": VERSION, "inputs": fixed, "read": read_modules(self.trace_path(name), self.top, modules), "outputs": made,
-               "interface": interface(out, self.top, extra_interface)}
+               "interface": own}
         if same and record["interface"] != new["interface"]:
             self.differences.append(name)
             self.say("warning: the interface of %s differs from the one recorded for the same inputs: a defect of the reuse of units (harness/target-reuse.md)" % name)
@@ -251,3 +273,91 @@ class Units:
         os.remove(self.marker)
         self.made.append(name)
         self.say("unit %s: made in %.1f s" % (name, time.monotonic() - started))
+
+
+class Unit:
+    """A unit of a step that makes several into one directory, `out`, whose include/ and lib/ they
+    share (harness/target-reuse.md, "The units of the frameworks").
+
+    `claims` are the files and directories its build reads, `outputs` the paths below `out` it makes,
+    which are no other unit's, `command` what its build runs, without numbers of threads, and `linked`
+    gives the static archives and objects its link takes besides its sources. `build` makes the
+    outputs; it is given the file a Swift compiler is to write the loaded modules to, or None."""
+
+    def __init__(self, name, *, build, outputs, claims=(), command=(), linked=lambda: ()):
+        self.name, self.build, self.linked = name, build, linked
+        self.outputs, self.claims, self.command = tuple(outputs), tuple(claims), command
+
+
+def remove(path):
+    if os.path.isdir(path) and not os.path.islink(path):
+        shutil.rmtree(path)
+    elif os.path.lexists(path):
+        os.remove(path)
+
+
+def make_units(request, out, units, empty):
+    """Keeps or makes each of `units`, in this order, into `out`, by what `request` says:
+    {"top", "records", "every", "tools", "framework_sources", "forget", "report"}. `empty` makes `out`
+    an empty directory; it is called when no unit of what is there can be kept."""
+    top, every = request["top"], request["every"]
+    notes = []
+    made = Units(top, request["records"], [unit.name for unit in units], every, None, notes.append)
+    include = os.path.join(out, "include")
+    claimed = []
+    for unit in units:
+        found = {}
+        for claim in unit.claims:
+            found.update(listing(claim, top))
+        claimed.append(found)
+    taken = set().union(*claimed)
+    # What the step may read and no unit claims cannot be told apart: every unit reads it.
+    rest = {path: value for path, value in request["framework_sources"].items() if path not in taken}
+    owned = [os.path.join(out, path) for unit in units for path in unit.outputs]
+    hidden = os.path.join(out, ".hidden")
+    remove(hidden)
+    if every or read_record(made.records, units[0].name) is None or not os.path.isdir(out):
+        empty()
+
+    def build_one(index, unit, trace):
+        for path in request["forget"]:
+            remove(path)
+        earlier = read_record(made.records, unit.name)
+        later = [os.path.join(out, path) for other in units[index + 1:] for path in other.outputs]
+        moved = []
+        try:
+            # A compile finds nothing a later unit made before: the same as in a build of everything.
+            for number, path in enumerate(path for path in later if os.path.lexists(path)):
+                os.makedirs(hidden, exist_ok=True)
+                os.rename(path, os.path.join(hidden, str(number)))
+                moved.append((os.path.join(hidden, str(number)), path))
+            mine = [os.path.join(out, path) for path in unit.outputs]
+            for path in (earlier or {}).get("outputs", {}):
+                path = os.path.normpath(os.path.join(top, path))
+                if is_below(path, mine):
+                    remove(path)
+            for path in mine:
+                remove(path)
+            unit.build(trace)
+        finally:
+            for aside, path in reversed(moved):
+                remove(path)
+                os.rename(aside, path)
+            remove(hidden)
+
+    try:
+        for index, unit in enumerate(units):
+            # Neither what the unit made itself nor what a later one made is something it reads.
+            absent = [os.path.relpath(os.path.join(out, path), top) for other in units[index:] for path in other.outputs]
+            linked = {os.path.relpath(path, top): file_digest(path) for path in unit.linked()}
+            made.unit(unit.name,
+                      inputs={"tools": request["tools"], "command": unit.command, "sources": claimed[index], "rest": rest, "linked": linked},
+                      directories=[include], outputs=[os.path.join(out, path) for path in unit.outputs], out=None,
+                      build=lambda trace, index=index, unit=unit: build_one(index, unit, trace), exclude=absent)
+        for directory in (include, os.path.join(out, "lib")):
+            for path in listing(directory, top):
+                if not is_below(os.path.normpath(os.path.join(top, path)), owned):
+                    raise Unreadable("%s was made by no unit" % path)
+    finally:
+        with open(request["report"], "w") as f:
+            json.dump({"made": made.made, "kept": made.kept, "differences": made.differences, "rest": made.rest, "notes": notes}, f)

@@ -7,9 +7,41 @@ incremental and full builds.
 
 ## Units
 
-Each is made by one step, in this order: the frameworks of `build-frameworks`, `Symbols`,
+Each is made by one step, in this order: the units of `build-frameworks` (below), `Symbols`,
 `CoreImage`, `QuartzCore`, `UIKit`, the other modules of `TARGET_SWIFT_MODULES`, each
 executable. ProbeKit, the probe host and the stages are not units: they are made as before.
+
+## The units of the frameworks
+
+`UNIT_NAMES` of `Sources/ObjCRuntime/build-frameworks` names them, in the order they are made:
+`headers`, `host-plugins`, `runtime` (objc4), `c-interfaces` (PSL, curl, crypto, audio),
+`locale-data`, `NashiRuntime`, `ObjectiveC`, `Combine`, `NashiSwiftDataSupport`,
+`FoundationCollections` (with the C modules and ICU), `FoundationEssentials`,
+`FoundationInternationalization`, `CoreGraphics` (with its Clipper2 archive), `Foundation`,
+`NashiFontBackend`, `ImageIO` (with the codec test program) and `CoreFoundation`, each name after
+`frameworks.`. The C parts come first, so that no module is one they are offered. `ImageIO` and
+`CoreFoundation` import `Foundation` and so come after it; they read nothing of the font backend,
+and the trace shows it: a change of the font backend keeps them.
+
+`tools/build` passes `--reuse <request>` (`harness/build_units.py`, `make_units`) and takes back the
+units made, kept and differing. Run with `--out` alone, the script makes everything.
+
+`include/` and `lib/` are shared. A unit names what it makes there (`outputs`) and its record lists
+those files; made again, it removes them and no other. A file there that no unit made fails the
+build. While a unit is made, what later units made earlier lies aside (`.hidden/`), so that it is
+offered what a build of everything offers (`canImport` of a later module is false). Its digests
+leave out its own outputs and those of later units.
+
+A unit's `inputs` also hold the content of its sources and headers outside `include/`, its
+commands without numbers of threads, the archives and objects linked into it (`objcrt.o` into
+every Swift library, the harfbuzz archive, the locale data), the sources of the macro plugins,
+and every file of the frameworks' sources that no unit claims. Every file of `toolchain/` is one of
+those, and so is the script itself.
+
+Units are made one after another. The script before them ran only the C compilers side by side
+with one another, since a Swift compiler holds every thread: a full build of it took 226 s and of
+the units 222 s at the same load (below), so side by side saves nothing near the 10 % it would
+take. The C compilers of one unit still run at once.
 
 ## Record, version 1
 
@@ -27,11 +59,12 @@ executable. ProbeKit, the probe host and the stages are not units: they are made
 - the tools: `tools/build`, `harness/build_units.py`, `harness/target_modules.py`; the names, sizes
   and times of the files of Nashi's and the official toolchain; `/var/lib/dpkg/status` (system
   headers, libraries and tools); the include and pkg-config variables of the environment;
-- for a unit after the frameworks: the sources of the macro plugins, every header and module map
-  in the `-I` directories inside the worktree, and the names of the Swift modules there.
+- the sources of the macro plugins, every header and module map in the `-I` directories inside the
+  worktree, and the names of the Swift modules there.
 
-`read` holds the Swift modules of the worktree that the compiler loaded
-(`-emit-loaded-module-trace`). Libraries are in neither.
+`read` holds the Swift modules of the worktree that the compiler loaded, directly or through another
+module (`-emit-loaded-module-trace`); a unit without a Swift compile is offered none. Shared
+libraries are in neither.
 
 ## Kept or made
 
@@ -74,29 +107,74 @@ Measured with Nashi's compiler, a module built with library evolution:
 
 ## Times
 
-2026-12-24, 32 CPUs shared with other work (load 40 to 80), seconds per unit, a build of everything
-(1324 s in all, with the package build beside it):
+2026-12-25, 32 CPUs shared with other work.
 
-| unit | s | unit | s |
-|---|---|---|---|
-| frameworks | 857 | SwiftData | 25 |
-| UIKit | 232 | QuartzCore | 18 |
-| SwiftUI | 92 | Security | 9 |
-| CoreText | 35 | UserNotifications, AVFAudio | 7, 5 |
-| Combine | 24 | each of the other eight | under 4 |
+### The frameworks before they were units
 
-After one changed line in a function body, the whole of `tools/build`:
+Wall / processor seconds of each step of the script as it was, by a wrapper that took the time
+of every process (load 50, 31, 42 and 51). Its steps side by side make the rows add up to more
+than the whole. Each line meant the whole step.
 
-| line in | units made | unit, s | build, s |
-|---|---|---|---|
-| `SwiftUI` | `SwiftUI` | 78 | 90 |
-| `UIKit` | `UIKit` | 212 | 223 |
-| `Foundation` | the frameworks | 528 | 547 |
+| step | full | `CoreGraphics` line | `Foundation` line | `ObjCRuntime` line |
+|---|---|---|---|---|
+| host plugins | 6 / 3 | 5 / 3 | 3 / 3 | 6 / 3 |
+| runtime (objc4) | 18 / 49 | 16 / 49 | 11 / 47 | 20 / 49 |
+| harfbuzz archive (cached later) | 64 / 36 | 0 / 0 | 0 / 0 | 0 / 0 |
+| `NashiRuntime` | 12 / 17 | 7 / 16 | 3 / 10 | 10 / 16 |
+| `ObjectiveC` | 2 / 1 | 0 / 1 | 0 / 0 | 1 / 1 |
+| `Combine` | 52 / 36 | 21 / 20 | 19 / 19 | 40 / 32 |
+| `_FoundationCollections` | 46 / 48 | 20 / 33 | 21 / 35 | 40 / 46 |
+| `FoundationEssentials` | 295 / 274 | 125 / 187 | 104 / 175 | 269 / 262 |
+| `FoundationInternationalization` | 80 / 84 | 34 / 51 | 36 / 55 | 92 / 85 |
+| `CoreGraphics`, Clipper2 | 31 / 108 | 13 / 76 | 16 / 88 | 34 / 106 |
+| C interfaces | 38 / 24 | 12 / 13 | 14 / 14 | 31 / 23 |
+| locale data | 2 / 1 | 1 / 1 | 1 / 1 | 2 / 1 |
+| `Foundation` | 44 / 437 | 25 / 396 | 32 / 406 | 43 / 429 |
+| `NashiFontBackend` | 12 / 16 | 9 / 12 | 12 / 16 | 10 / 16 |
+| `ImageIO` | 19 / 42 | 14 / 40 | 19 / 42 | 14 / 42 |
+| `CoreFoundation` | 1 / 1 | 1 / 1 | 2 / 1 | 2 / 1 |
+| the whole script | 709 / 1177 | 298 / 899 | 289 / 913 | 602 / 1111 |
 
-The last one also shows the frameworks writing the same interface twice: nothing after them was
-made again. They are one unit; dividing them is another item.
+### After one changed line in a function body
 
-A second build of everything over those records (`NASHI_EVERY_UNIT=force`, 901 s at another load)
-made all nineteen units with the same interfaces: the compiler writes each twice alike.
+The whole of `tools/build`, before and after (before: the step's 528 of 547 s of 2026-12-24;
+after: load 6 to 15):
 
-With nothing changed the whole of `tools/build` takes 9 s.
+| line in | units made before | build before, s | units made after | unit, s | build after, s |
+|---|---|---|---|---|---|
+| `CoreGraphics` | the frameworks | the script alone 298 | `frameworks.CoreGraphics` | 11 | 17 |
+| `Foundation` | the frameworks | 547 | `frameworks.Foundation` | 16 | 22 |
+| `ObjCRuntime` | the frameworks | the script alone 602 | `frameworks.ObjectiveC` | 0.4 | 6 |
+
+`Foundation` takes 16 of the 22 s by itself. Of a build of every unit of the frameworks (222 s of
+the script, 795 processor seconds, load 12; the script before them 226 s and 822 s)
+`FoundationEssentials` takes about 95 s by itself and `FoundationInternationalization` 31 s: a
+change that reaches the interface of `FoundationEssentials` still costs most of the step.
+
+With nothing changed the whole of `tools/build` takes 2 to 9 s. A build of every unit
+(`NASHI_EVERY_UNIT=force`) over the records of an incremental one found no interface that differs.
+
+### `UIKit`
+
+2026-12-24: one changed line cost 212 s. 2026-12-25 at load 14, its compiler alone took 119 s:
+85 frontend jobs, one after another (`build-module` passes no `-j`), 115 s in all. By the
+compiler's statistics (`-stats-output-dir`, `-driver-time-compilation`), summed over the jobs:
+
+| phase | s |
+|---|---|
+| parsing and import resolution | 6 |
+| type checking and semantic analysis | 10 |
+| SIL generation | 8 |
+| SIL optimization, with 2 s of mandatory passes | 68 |
+| LLVM and code generation (IRGen 2 s) | 22 |
+| serialization and symbol graph | 4 |
+| linking | 0.1 |
+
+`EffectiveTLDNames.swift` alone takes 19 s and `UIView.swift` 10 s. Nothing of this was changed.
+
+### The units after the frameworks
+
+2026-12-24, load 40 to 80, seconds per unit of a build of everything: `UIKit` 232, `SwiftUI` 92,
+`CoreText` 35, `SwiftData` 25, `Combine` 24, `QuartzCore` 18, `Security` 9, `UserNotifications` 7,
+`AVFAudio` 5, each of the other eight under 4. After one changed line in a function body:
+`SwiftUI` 78 s of a 90 s build, `UIKit` 212 of 223.

@@ -11,7 +11,7 @@ Exit codes: 0 success, 1 tests failed, 3 build failed, 2 a request that cannot b
 A build of the worktree is four steps, good only when all that are run are (1 runs beside 2 and 3):
 1. the package (Package.swift) with the official toolchain: `swift build`;
 2. every module of Sources/ for the Nashi target with Nashi's compilers, into .build/nashi-target/
-   (Sources/ObjCRuntime/build-frameworks, which also builds Foundation's CNashiPSL dependency,
+   (Sources/ObjCRuntime/build-frameworks, which keeps and makes units of its own and also builds Foundation's CNashiPSL dependency,
    Sources/UIKit/build-module for QuartzCore and UIKit, and one compiler command for
    each remaining Swift module and the nashi executable), which leaves .build/nashi-target/flags.json.
    Each of these units is kept when it would come out the same, unless NASHI_EVERY_UNIT says
@@ -300,16 +300,19 @@ def unclaimed_files():
             for path, value in build_units.listing(os.path.join(WT, top), WT).items() if path not in claimed}
 
 
-def frameworks_swiftc(build_frameworks):
-    """The swiftc build-frameworks will use, or None when it cannot be told."""
+def frameworks_told(build_frameworks):
+    """The swiftc build-frameworks will use, or None when it cannot be told, and the names of its units."""
+    swiftc, names = None, ()
     try:
         loader = importlib.machinery.SourceFileLoader("nashi_build_frameworks", build_frameworks)
         spec = importlib.util.spec_from_loader(loader.name, loader)
         module = importlib.util.module_from_spec(spec)
         loader.exec_module(module)
-        return module.kept_swiftc()
+        names = tuple(getattr(module, "UNIT_NAMES", ()))
+        swiftc = module.kept_swiftc()
     except Exception:
-        return None
+        pass
+    return swiftc, names
 
 
 def build_tools(swiftc):
@@ -333,6 +336,18 @@ def every_unit():
     return value
 
 
+def read_report(path):
+    """What build-frameworks says of its units."""
+    try:
+        with open(path) as f:
+            said = json.load(f)
+        if set(said) != {"made", "kept", "differences", "rest", "notes"}:
+            raise ValueError("other keys")
+        return said
+    except (OSError, ValueError, TypeError) as error:
+        raise Failed("%s is not a report of the units of the frameworks: %s" % (path, error))
+
+
 def target_modules(log_path, threads):
     """Step 2: every module of Sources/ for the Nashi target; a unit whose record says it would come
     out the same is kept (harness/target-reuse.md). Returns the units whose interface differs from
@@ -342,7 +357,9 @@ def target_modules(log_path, threads):
     all_made = os.path.join(TARGET_OUT, "all-made")
     every = every_unit()
     later = tuple(module for module in TARGET_SWIFT_MODULES if module not in TARGET_UIKIT_IMPORTS)
-    names = ["frameworks", *TARGET_UIKIT_IMPORTS, "QuartzCore", "UIKit", *later, *TARGET_EXECUTABLES]
+    build_frameworks = os.path.join(sources, "ObjCRuntime", "build-frameworks")
+    swiftc, framework_units = frameworks_told(build_frameworks)
+    names = [*framework_units, *TARGET_UIKIT_IMPORTS, "QuartzCore", "UIKit", *later, *TARGET_EXECUTABLES]
     # Like a rule of make, nothing is made while flags.json is newer than every source and what
     # the records name is whole; for the checks, only if no unit of it was kept.
     if (every != "force" and (not every or os.path.isfile(all_made))
@@ -394,8 +411,7 @@ def target_modules(log_path, threads):
             lines = said.decode(errors="replace").splitlines()
             raise Failed("%s ended with status 0 but wrote output:\n%s" % (tool, "\n".join(lines[-10:])))
 
-    build_frameworks = os.path.join(sources, "ObjCRuntime", "build-frameworks")
-    tools = build_tools(frameworks_swiftc(build_frameworks))
+    tools = build_tools(swiftc)
     plugins = claimed_files(PLUGIN_SOURCES)
     tools_for_later = dict(tools, plugins=plugins)
 
@@ -403,15 +419,34 @@ def target_modules(log_path, threads):
         def made(trace):
             invalidate()
             build(trace)
-        units.unit(name, inputs={"tools": tools if name == "frameworks" else tools_for_later, "command": command,
+        units.unit(name, inputs={"tools": tools_for_later, "command": command,
                                  "sources": claimed_files(claims), "more": inputs},
                    directories=build_units.include_directories(flags["swiftc_flags"], WT) if flags else [],
                    outputs=outputs, out=out, build=made, extra_interface=plugin)
 
-    command = [build_frameworks, "--out", frameworks]
-    make("frameworks", claims=FRAMEWORK_SOURCES, command=command, flags=None, out=frameworks,
-         outputs=[os.path.join(frameworks, name) for name in ("include", "lib", "flags.json", "toolchain", "host-plugins", "swift-plugin-server")],
-         build=lambda trace: script(*command), plugin=plugins)
+    # build-frameworks keeps and makes its own units (harness/build_units.py).
+    earlier = (final, all_made, os.path.join(TARGET_OUT, "ProbeKit", "flags.json"))
+    request, report = (os.path.join(TARGET_OUT, "frameworks-%s.json" % name) for name in ("request", "report"))
+    with open(request, "w") as f:
+        json.dump({"top": WT, "records": TARGET_OUT, "every": every != "", "tools": tools_for_later,
+                   "framework_sources": claimed_files(FRAMEWORK_SOURCES), "forget": list(earlier), "report": report}, f)
+    if os.path.lexists(report):
+        os.remove(report)
+    if not framework_units:
+        invalidate()
+    try:
+        script(build_frameworks, "--out", frameworks, "--reuse", request)
+    finally:
+        said = read_report(report) if framework_units and os.path.lexists(report) else None
+        for text in said["notes"] if said else ():
+            note(text)
+    if framework_units:
+        if said is None:
+            raise Failed("%s wrote no report of its units" % os.path.relpath(build_frameworks, WT))
+        units.made += said["made"]
+        units.kept += said["kept"]
+        units.differences += said["differences"]
+        units.rest = units.rest or said["rest"]
     flags = read_flags(os.path.join(frameworks, "flags.json"))
 
     def swift_unit(module, flags, private_flags=None):
