@@ -247,12 +247,20 @@ extension Toggle where Label == SwiftUI.Label<Text, Image> {
 
 // MARK: - A list's scroll view
 
-extension ListScrollContainer {
+extension ListEditingScrollContainer {
     /// A list bounces vertically even when its rows fit (public probe `form_short_content_scrolling`).
-    static func forList() -> ListScrollContainer {
-        let scroll = ListScrollContainer(frame: .zero)
+    static func forList() -> ListEditingScrollContainer {
+        let scroll = ListEditingScrollContainer(frame: .zero)
         scroll.alwaysBounceVertical = true
         return scroll
+    }
+}
+
+extension ListScrollContainer {
+    /// A list's scroll view scrolls (public probe `form_short_content_scrolling`); turning that off is not built.
+    var listScrollsEnabled: Bool { true }
+    func setListScrollsEnabled(_ enabled: Bool) {
+        if !enabled { nashiUnimplemented("UIScrollView.isScrollEnabled") }
     }
 }
 

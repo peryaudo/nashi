@@ -184,10 +184,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     }
 
     override var adjustedContentInset: UIEdgeInsets { insets }
-    override var isScrollEnabled: Bool {
-        get { true }
-        set { if !newValue { nashiUnimplemented("UIScrollView.isScrollEnabled") } }
-    }
+    override var isScrollEnabled: Bool { get { listScrollsEnabled } set { setListScrollsEnabled(newValue) } }
     // S31: the recorded lists have no content inset, so their safe area is the adjusted inset.
     override var safeAreaInsets: UIEdgeInsets { insets }
 
@@ -401,12 +398,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let top = rect.minY <= bounds.minY + safe.top ? safe.top : 0
             let bottom = rect.maxY >= bounds.maxY - safe.bottom ? safe.bottom : 0
             let viewport = CGRect(x: rect.minX, y: rect.minY - top, width: rect.width, height: rect.height + top + bottom)
-            let scroll = node.listScroll as? ListEditingScrollContainer ?? {
-                let created = ListEditingScrollContainer(frame: .zero)
-                // A list bounces vertically even when its rows fit (SwiftUI/FormParts `form_short_content_scrolling`).
-                created.alwaysBounceVertical = true
-                return created
-            }()
+            let scroll = node.listScroll as? ListEditingScrollContainer ?? ListEditingScrollContainer.forList()
             node.listScroll = scroll
             scroll.engine = engine
             scroll.refreshAction = environment[RefreshHandlerKey.self]
