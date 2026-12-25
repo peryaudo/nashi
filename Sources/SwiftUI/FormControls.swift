@@ -179,7 +179,9 @@ extension Toggle: LayoutView {
         let value = EvaluationContext.evaluate(on: node) { isOn.wrappedValue }
         let label = titledLabel(label, engine: engine, node: node.child(0), environment: environment, revision: revision)
         let reserved: CGFloat = 69
-        let minimumHeight = minimumToggleHeight(engine: engine, environment: environment)
+        // In a list's row a switch without a label is the row's content itself (SwiftUI/Tint/toggle_track_written_form_light).
+        let alone = label.count == 0 && engine.isBuildingList && !environment[ListHeaderKey.self]
+        let minimumHeight = alone ? 28 : minimumToggleHeight(engine: engine, environment: environment)
         func labelSize(_ offer: CGSize) -> CGSize {
             label.size(CGSize(width: offer.width.isNaN ? .nan : max(0, offer.width - reserved), height: offer.height))
         }
@@ -190,7 +192,7 @@ extension Toggle: LayoutView {
             let size = labelSize(rect.size)
             let labelRect = placed(size, in: rect, alignment: .leading, environment: environment)
             guard !HiddenLayout.active else { return label.render(in: labelRect) }
-            let slot = placed(CGSize(width: 61, height: 28), in: rect, alignment: .trailing, environment: environment)
+            let slot = placed(CGSize(width: 61, height: 28), in: rect, alignment: alone ? .leading : .trailing, environment: environment)
             let controlRect = CGRect(origin: slot.origin, size: CGSize(width: 63, height: 28))
             let control = node.hostedSwitch ?? UISwitch(frame: .zero)
             node.hostedSwitch = control
