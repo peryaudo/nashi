@@ -114,13 +114,16 @@ Probe names are under `SwiftUI/TextContents/`.
   `date_style_equality`, `attributed_equality`, `sum_equality`). An empty attributed string is 0 by 14 (`attributed_empty_and_breaks`).
 - U7: `date` is the long form, `time` the short one with U+202F before PM under `en_US` (`date_style_date_forms`, `date_style_time_forms`).
 - U8: `relative` shows the largest unit that is not zero and the next one even at zero, short, truncated, without a direction: "1 min, 0 sec", "2 hr, 23 min"
-  (`date_style_relative`, `date_style_updates`).
+  (`date_style_relative`, `date_style_updates`). Beside days a zero hour is not shown: "1 day", "17 days" (`date_style_unit_boundaries`).
 - U9: `offset` shows one full unit, "−2 hours" for a date ahead (U+2212) and "+5 seconds" for one past; "+0 seconds" at the date (`date_style_offset`, the titles).
 - U10: `timer` counts down to and up from the date without a sign, "m:ss" under an hour, else "h:mm:ss" past a day too (`date_style_timer`).
 - U11, U12: the strings change with the clock while `body` is not evaluated, and take their own width only (`date_style_updates`, `date_style_offered_width`).
 - U14: the attribute's font wins; `bold()` and `fontWeight` of the text reach a run with its own font (`attributed_font_precedence`, `attributed_weight_on_own_font`).
 - U15: a line is as high as the greatest ascent and descent of its runs, a baseline offset counted (`attributed_line_metrics`).
 - U16: `kern` and `tracking` add to every character, the last too; `tracking` replaces `kern` (`attributed_kern_and_tracking`).
+- A line keeps room for a shifted run where it would stand unshifted, a lone one too. `Text.tracking(_:)` replaces an attribute's `kern` and `Text.kerning(_:)` does
+  not; an attribute's `tracking` or `baselineOffset` wins over the modifier; a part's modifier wins over the whole's (`attributed_spacing_against_modifiers`).
+- Under `lineLimit(1)` a text of several styles is cut in the middle as a plain one is (`styled_parts_under_line_limit`).
 - U17 (in part): emphasis is the italic face, strong emphasis the bold one, code a fixed-width face (`markdown_emphasis`). In a registered font a code run has the metrics of
   Menlo at the font's size (at 20 points ascender 18.564453, descender 4.716797, advance 12.041016); in the system font it is the system monospaced face
   (`attributed_intent_emphasis`, `markdown_emphasis`). The target lays a code run out with Menlo's metrics and draws its glyphs with its own monospaced face.
@@ -218,7 +221,9 @@ takes the general forms from the locale data of ICU and Foundation, and the prob
 
 ## Not probed
 
-- Whether a bare URL or address is made a link (it has the size of plain text either way); the target makes none. Weeks in `relative` and `offset`; the target counts days. Where the underline and strikethrough lie in other fonts and at sizes other than 20 and 40
+- Whether a bare URL or address is made a link (it has the size of plain text either way); the target makes none. Weeks in `relative` and `offset`; the target counts days. A zero second unit of `relative` other
+  than "0 sec" after minutes and "0 hr" after days: the target drops it beside years, months and days and keeps it beside hours ("2 hr, 0 min"); `relative` at
+  2 hours, 1 year and 3 months would settle it. Head truncation and `minimumScaleFactor` of a text of several styles. Where the underline and strikethrough lie in other fonts and at sizes other than 20 and 40
   points; the target takes the font's underline metrics, and half the x-height for a strikethrough. A character other than U+202F that a registered font lacks.
 - A probe runs in a host window without an accessibility client, so no probe reads a label. The public probes learn a string by the size of the text against
   candidate strings, and read it from the title of a navigation bar given `navigationTitle("\(text)")`; the labels come from the app recording.

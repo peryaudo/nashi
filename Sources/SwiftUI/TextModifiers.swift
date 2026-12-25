@@ -159,6 +159,8 @@ internal struct TextLineDecoration: Equatable, Sendable {
 @usableFromInline internal struct OwnTextModifiers: Equatable, Sendable {
     @usableFromInline init() {}
     var kerning: CGFloat?
+    var tracking: CGFloat?
+    var baselineOffset: CGFloat?
     var underline: TextLineDecoration?
     var strikethrough: TextLineDecoration?
 }
@@ -187,7 +189,8 @@ internal struct TextLayoutModifiers {
         truncation = environment.truncationMode
         textCase = environment.textCase
         locale = environment.locale
-        let kerning = text.own.kerning ?? environment.textKerning
+        // Tracking replaces kerning (attributed_spacing_against_modifiers).
+        let kerning = text.own.tracking ?? text.own.kerning ?? environment.textKerning
         self.kerning = kerning.isFinite ? kerning : 0
         underline = text.own.underline ?? environment.textUnderline
         strikethrough = text.own.strikethrough ?? environment.textStrikethrough
@@ -292,7 +295,7 @@ extension Text {
 
 /// The greatest number up to `limit` that fits, where all below one that fits do; 0 where none does.
 /// It tries no more than a few times what fits.
-private func longest(_ limit: Int, fits: (Int) -> Bool) -> Int {
+internal func longest(_ limit: Int, fits: (Int) -> Bool) -> Int {
     var low = 0, stride = 1
     var over = limit + 1
     while over > limit && low < limit {

@@ -45788,6 +45788,42 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/timezone",
       "area": "SwiftUI/EnvironmentValues"
+    },
+    {
+      "name": "Text.tracking(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func tracking(_ tracking: CGFloat) -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/tracking(_:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": "SwiftUI/TextContents/attributed_spacing_against_modifiers"
+    },
+    {
+      "name": "Text.baselineOffset(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func baselineOffset(_ baselineOffset: CGFloat) -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/baselineoffset(_:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": "SwiftUI/TextContents/attributed_spacing_against_modifiers"
     }
   ]
 }

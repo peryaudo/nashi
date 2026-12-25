@@ -20,7 +20,7 @@ target. "Declared" here means that it traps when used.
 
 - A line style whose pattern is none of the five traps where it would be drawn. A gradient over text with a colored part traps, and so does a text in a sum or interpolation whose gradient, or paint
   under a gradient, differs from the whole text's (`Text.foregroundStyle(_:) with a gradient on part of a text`).
-- A text whose parts differ in style traps where `minimumScaleFactor` or a truncation mode other than `tail` would act on it, and under a reserving or ranged
+- A text whose parts differ in style traps where `minimumScaleFactor` would act on it, and under a reserving or ranged
   `lineLimit` of two lines or more. Its underlines and strikethroughs are drawn as an attribute's are, a little apart from where a plain text's are.
 - `GraphicsContext` text and a `TextField` prompt draw one style: a text whose parts differ from the whole's style traps there (`GraphicsContext.resolve(_:) with a
   text of several styles`, `TextField prompt with a text of several styles`).
@@ -38,9 +38,14 @@ All are public probes under `conformance/probes/SwiftUI/TextContents/`.
 | Probe | Waits for |
 |---|---|
 | `attributed_intent_emphasis`, `attributed_intent_html_and_breaks` | `InlinePresentationIntent` and `inlinePresentationIntent` ([AttributedString](../../spec/Foundation/AttributedString.md)) |
-| `markdown_in_button_and_label` | `Label`, and the title initializers of `Button` for these arguments |
-| `attributed_uikit_attributes`, `attributed_paragraph_style` | UIKit's attribute scope (Foundation's and UIKit's areas): `AttributedString(NSAttributedString)` keeps Foundation's attributes only, so UIKit's font, background and paragraph style of a bridged string do not show |
+| `attributed_uikit_attributes`, `attributed_paragraph_style`, `attributed_uikit_line_and_spacing` | UIKit's attribute scope (Foundation's and UIKit's areas): `AttributedString(NSAttributedString)` keeps Foundation's attributes only, so UIKit's font, background, kern, baseline offset, lines and paragraph style of a bridged string do not show |
 
+
+### No rule found (PROMPT.md §7.6, "When no rule explains the recordings")
+
+| Probe | Recorded | The target gives | Would settle it |
+|---|---|---|---|
+| `date_style_relative_other_locales` | under `ja_JP` an `offset` 5 days past is "5日以上" ("−3時間" ahead, and "+5 Tage" under `de_DE`) | "+5日" | past `offset` strings in more locales |
 
 ### Single pixels (PROMPT.md §7.6, "Single pixels in a line of an app")
 

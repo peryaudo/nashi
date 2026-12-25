@@ -261,6 +261,20 @@ extension AttributeDynamicLookup {
     }
 }
 
+public extension Text {
+    nonisolated func tracking(_ tracking: CGFloat) -> Text {
+        var result = self
+        result.own.tracking = result.own.tracking ?? tracking
+        return result
+    }
+
+    nonisolated func baselineOffset(_ baselineOffset: CGFloat) -> Text {
+        var result = self
+        result.own.baselineOffset = result.own.baselineOffset ?? baselineOffset
+        return result
+    }
+}
+
 /// A stretch of a text before its environment gives it a font and a color.
 private struct TextPart {
     var string: String
@@ -296,6 +310,8 @@ private struct TextPart {
 
     private mutating func take(_ outer: OwnTextModifiers) {
         own.kerning = own.kerning ?? outer.kerning
+        own.tracking = own.tracking ?? outer.tracking
+        own.baselineOffset = own.baselineOffset ?? outer.baselineOffset
         own.underline = own.underline ?? outer.underline
         own.strikethrough = own.strikethrough ?? outer.strikethrough
     }
@@ -475,7 +491,7 @@ extension Text {
     /// Whether the text needs more than one string in one style: nil for a verbatim or plain
     /// looked-up string, which `Text` shows by itself.
     fileprivate func styledParts(in environment: EnvironmentValues) -> [TextPart]? {
-        if source == nil {
+        if source == nil && (own.baselineOffset ?? 0) == 0 {
             guard let localized, !localized.pieces.isEmpty || mayStyle(translatedFormat(localized, in: environment)) else { return nil }
         }
         return parts(in: environment)
@@ -504,7 +520,8 @@ private func dateString(_ date: Date, style: Text.DateStyle, locale: Locale, zon
         // Counts down to a date and up from it, without a sign (date_style_timer).
         return Duration.seconds(seconds).formatted(.time(pattern: seconds < 3600 ? .minuteSecond : .hourMinuteSecond).locale(locale))
     case .relative:
-        // The largest unit and the next one, zero or not, without a direction (date_style_relative).
+        // The largest unit and the next one, without a direction (date_style_relative). A zero
+        // unit of time stays; a zero one beside days or more goes (date_style_unit_boundaries).
         return unitsString(from: min(date, now), to: max(date, now), calendar: calendar, locale: locale, count: 2, wide: false)
     case .offset:
         // How far now is from the date: negative before it (date_style_relative_strings_in_title).
@@ -524,7 +541,8 @@ private func unitsString(from start: Date, to end: Date, calendar: Calendar, loc
     let first = order.firstIndex { distance.value(for: $0.component) != 0 } ?? order.count - 1
     var components = DateComponents()
     var allowed: NSCalendar.Unit = []
-    for unit in order[first..<min(order.count, first + count)] {
+    for (index, unit) in order.enumerated() where index >= first && index < first + count {
+        if index > first && first <= 2 && distance.value(for: unit.component) == 0 { continue }
         components.setValue(distance.value(for: unit.component) ?? 0, for: unit.component)
         allowed.formUnion(unit.unit)
     }
@@ -660,7 +678,7 @@ private struct StyledRun {
 }
 
 extension TextPart {
-    @MainActor func styled(in environment: EnvironmentValues, inList: Bool) -> StyledRun {
+    @MainActor func styled(in environment: EnvironmentValues) -> StyledRun {
         let base = attributeFont ?? (font ?? environment.font) ?? (environment[ListHeaderKey.self] ? .headline : .body)
         let styling = styling.over(environment.textStyling)
         var resolved = styling.applied(to: base, weight: weight).resolved(environment.sizeCategory)
@@ -677,8 +695,6 @@ extension TextPart {
             shown = environment.resolved(color.uiColor)
         } else if link && paint == nil {
             shown = environment.tintColor ?? environment.resolved(.systemBlue)
-        } else if environment.isButtonLabel && paint == nil && environment.foregroundPaint == nil {
-            shown = environment.textColor(own: nil, inList: inList)
         } else {
             shown = environment.textMaskColor(own: paint)
         }
@@ -696,10 +712,11 @@ extension TextPart {
         run.underline = line(underline, own.underline ?? environment.textUnderline)
         run.strikethrough = line(strikethrough, own.strikethrough ?? environment.textStrikethrough)
         run.attributed = underline != nil || strikethrough != nil || kern != nil || tracking != nil
-        // Tracking replaces kerning where both are set (attributed_kern_and_tracking).
+        // Tracking replaces kerning where both are set, and an attribute wins over the same
+        // modifier (attributed_spacing_against_modifiers).
         let kerning = own.kerning ?? environment.textKerning
-        run.spacing = tracking ?? kern ?? (kerning.isFinite ? kerning : 0)
-        run.baselineOffset = baselineOffset ?? 0
+        run.spacing = tracking ?? own.tracking ?? kern ?? (kerning.isFinite ? kerning : 0)
+        run.baselineOffset = baselineOffset ?? own.baselineOffset ?? 0
         if menlo {
             let size = run.font.pointSize
             run.spacing += Menlo.advance * size - run.face.measure(" ", member: "Text glyph measurement").0 * run.scale
@@ -792,8 +809,9 @@ private struct StyledLayout {
     }
     func metrics(_ runs: [StyledRun], _ style: StyledRun) -> (ascent: CGFloat, height: CGFloat, step: CGFloat) {
         let all = runs.isEmpty ? [style] : runs
-        let ascent = all.map { $0.ascender + $0.baselineOffset }.max()!
-        let descent = all.map { $0.lineHeight - $0.ascender - $0.baselineOffset }.max()!
+        // A shifted run keeps room where it would stand unshifted (attributed_spacing_against_modifiers).
+        let ascent = all.map { $0.ascender + max(0, $0.baselineOffset) }.max()!
+        let descent = all.map { $0.lineHeight - $0.ascender - min(0, $0.baselineOffset) }.max()!
         let leading = all.map { $0.step - $0.lineHeight }.max()!
         return (ascent, ascent + descent, ascent + descent + leading)
     }
@@ -811,31 +829,8 @@ private struct StyledLayout {
     let truncated = placed.count < lines.count
     if truncated {
         if modifiers.scaleFactor < 1 { nashiUnimplemented("View.minimumScaleFactor(_:) on a text of several styles") }
-        if modifiers.truncation != .tail { nashiUnimplemented("View.truncationMode(_:) on a text of several styles") }
-        let rest = lines[placed.count - 1].rest
-        let length = rest.reduce(0) { $0 + $1.string.count }
-        func cut(_ count: Int) -> [StyledRun] {
-            var left = count
-            var kept: [StyledRun] = []
-            for run in rest where left > 0 {
-                var part = run
-                part.string = String(run.string.prefix(left))
-                left -= part.string.count
-                kept.append(part)
-            }
-            while let last = kept.last, last.string.last?.isWhitespace != false {
-                if last.string.isEmpty { kept.removeLast() } else { kept[kept.count - 1].string.removeLast() }
-            }
-            var mark = kept.last ?? lines[placed.count - 1].style
-            mark.string = "\u{2026}"
-            return kept + [mark]
-        }
-        var low = 0, high = length
-        while low < high {
-            let middle = (low + high + 1) / 2
-            if advance(cut(middle)) <= limit { low = middle } else { high = middle - 1 }
-        }
-        shown[placed.count - 1] = cut(low)
+        shown[placed.count - 1] = truncatedRuns(lines[placed.count - 1].rest, empty: lines[placed.count - 1].style,
+                                                mode: modifiers.truncation, limit: limit)
     }
     let widths = shown.map { runs -> (full: CGFloat, visible: CGFloat) in
         (advance(runs), advance(trimmed(runs)))
@@ -849,6 +844,51 @@ private struct StyledLayout {
     let width = Text.boundedWidth(result.map(\.frame), limit: limit)
     let height = placed.last.map { $0.top + $0.height } ?? 0
     return StyledLayout(size: CGSize(width: limit == 0 ? 0 : rounded(width), height: rounded(height)), lines: result)
+}
+
+/// `truncatedLine` over runs: the ellipsis takes the style of what it follows, or at the head
+/// of what follows it.
+@MainActor private func truncatedRuns(_ rest: [StyledRun], empty: StyledRun, mode: Text.TruncationMode,
+                                      limit: CGFloat) -> [StyledRun] {
+    let total = rest.reduce(0) { $0 + $1.string.count }
+    func part(_ from: Int, _ to: Int) -> [StyledRun] {
+        var start = 0
+        return rest.compactMap { run in
+            let count = run.string.count
+            defer { start += count }
+            let lower = max(0, from - start), upper = min(count, to - start)
+            guard lower < upper else { return nil }
+            var kept = run
+            kept.string = String(run.string.dropFirst(lower).prefix(upper - lower))
+            return kept
+        }
+    }
+    func cut(front: Int, back: Int) -> [StyledRun] {
+        let head = trimmed(part(0, front))
+        var tail = part(total - back, total)
+        while let first = tail.first, first.string.first?.isWhitespace != false {
+            if first.string.isEmpty { tail.removeFirst() } else { tail[0].string.removeFirst() }
+        }
+        var mark = head.last ?? tail.first ?? empty
+        mark.string = "\u{2026}"
+        return head + [mark] + tail
+    }
+    if mode != .tail {
+        let whole = trimmed(rest)
+        if advance(whole) <= limit { return whole }
+    }
+    switch mode {
+    case .tail:
+        return cut(front: longest(total) { advance(cut(front: $0, back: 0)) <= limit }, back: 0)
+    case .head:
+        return cut(front: 0, back: longest(total) { advance(cut(front: 0, back: $0)) <= limit })
+    case .middle:
+        var mark = rest.first ?? empty
+        mark.string = "\u{2026}"
+        let half = (limit - advance([mark])) / 2
+        let front = trimmed(part(0, longest(total) { advance(part(0, $0)) <= half })).reduce(0) { $0 + $1.string.count }
+        return cut(front: front, back: longest(total - front) { advance(cut(front: front, back: $0)) <= limit })
+    }
 }
 
 /// Where the links of a layout lie, from the text's origin.
@@ -984,10 +1024,10 @@ extension Text {
         guard let parts = styledParts(in: environment) else { return resolvedContent(in: environment) }
         var empty = TextPart(string: "")
         empty.take(self)
-        let whole = empty.styled(in: environment, inList: false)
-        let differs = parts.filter { !$0.string.isEmpty }.map { $0.styled(in: environment, inList: false) }.contains {
+        let whole = empty.styled(in: environment)
+        let differs = parts.filter { !$0.string.isEmpty }.map { $0.styled(in: environment) }.contains {
             !$0.shapes(as: whole) || $0.color != whole.color || $0.paint != whole.paint || $0.link || $0.background != nil
-                || $0.underline != whole.underline || $0.strikethrough != whole.strikethrough
+                || $0.underline != whole.underline || $0.strikethrough != whole.strikethrough || $0.baselineOffset != 0
         }
         if differs { nashiUnimplemented("\(api) with a text of several styles") }
         return parts.map(\.string).joined()
@@ -1004,11 +1044,10 @@ extension ViewEngine {
             node.updateValue = clock
             clock.arm(after: interval)
         }
-        let inList = isBuildingList
-        var runs = parts.map { $0.styled(in: environment, inList: inList) }.filter { !$0.string.isEmpty }
+        var runs = parts.map { $0.styled(in: environment) }.filter { !$0.string.isEmpty }
         var empty = TextPart(string: "")
         empty.take(text)
-        let fallback = empty.styled(in: environment, inList: inList)
+        let fallback = empty.styled(in: environment)
         let content = runs.map(\.string).joined()
         let alignment = environment.multilineTextAlignment, direction = environment.layoutDirection
         let first = runs.first ?? fallback
@@ -1030,13 +1069,13 @@ extension ViewEngine {
             ? { Text.measure(content, font: first.font, face: first.face, proposal: $0, alignment: alignment, direction: direction, modifiers: modifiers) }
             : { styled($0).size }
         var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: sizing,
-                                rowIdentity: inList ? ObjectIdentifier(node) : nil,
+                                rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil,
                                 textSpacing: TextSpacing(font: first.font, scale: UIScreen.main.scale), draw: { rect, proposal in
             guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
             if !content.isEmpty { self.recordRowTextFrame?(rect) }
             self.accessibility.text(content, enabled: environment.isEnabled, changing: interval != nil, in: rect)
             // Opening a link needs `openURL`, which is not declared. A button takes the taps of its label.
-            if environment.isEnabled && !environment.isButtonLabel && runs.contains(where: \.link) {
+            if environment.isEnabled && environment.buttonContent == nil && runs.contains(where: \.link) {
                 for area in linkAreas(styled(rect.size)) {
                     self.tapRegions.append(.init(node: ObjectIdentifier(node), rect: area.offsetBy(dx: rect.minX, dy: rect.minY), count: 1,
                                                  action: .gesture({ nashiUnimplemented("OpenURLAction.callAsFunction(_:)") }), masks: []))
