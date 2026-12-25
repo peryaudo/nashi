@@ -37,9 +37,91 @@
         "result": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0],
         "view": [0.0, 62.0, 402.0, 778.0, 62.0, 0.0, 34.0, 0.0]
       }
+    },
+    {
+      "key": "navigation.inset.frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0],
+        "inset": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 168.0, 402.0, 672.0, 168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "navigation.inset.barCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "navigation.inset.bars",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "navigation.padding.frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0],
+        "view": [0.0, 168.0, 402.0, 672.0, 168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "navigation.padding.barCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "navigation.padding.bars",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "tab.inset.frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0],
+        "inset": [0.0, 790.0, 402.0, 50.0, 0.0, 0.0, 34.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 729.0, 62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "tab.inset.barCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tab.inset.bars",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0]
+      ]
+    },
+    {
+      "key": "tab.padding.frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 62.0, 402.0, 728.0, 62.0, 0.0, 84.0, 0.0],
+        "view": [0.0, 62.0, 402.0, 729.0, 62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "tab.padding.barCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tab.padding.bars",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b7de1d4a5ebb1d9f2739acde952b803ffc5143416927c397f0155161655c6fb2"
+  "source_sha256": "b3612fab4cacc6b4c9e1503d3dffb6f92f3a1e24271e61eb20cb1a8f9499338c"
 }
