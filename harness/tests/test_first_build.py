@@ -439,7 +439,7 @@ class FirstBuildOfTheTool(unittest.TestCase):
 # What the real steps of the frameworks read, below the worktree.
 REAL = ("Sources/ObjCRuntime/build-frameworks", "Sources/ObjCRuntime/HostPlugins", "harness/relocation.py",
         "tools/build-harfbuzz", "toolchain/SWIFT_VERSION", "ThirdParty/objc4", "ThirdParty/harfbuzz",
-        "ThirdParty/swift-foundation/Sources/FoundationMacros")
+        "ThirdParty/swift-foundation/Sources/FoundationMacros", "ThirdParty/icu/LocaleData")
 C_SOURCE = """// SPDX-License-Identifier: Apache-2.0
 const char *where(void) { return __FILE__; }
 """
@@ -498,6 +498,13 @@ class RealStepsAtTwoPaths(unittest.TestCase):
                        timeout=HANG_LIMIT)
         steps.build_objc4(str(out), clang, machine, threads, HANG_LIMIT)
         steps.stage_host_plugins(str(out), cls.official, HANG_LIMIT)
+
+        def assemble(source, target, *extra):
+            return [clang, "--no-default-config", "-target", triple, "-fPIC", "-O2", "-Wall", "-Werror", *extra,
+                    "-c", source, "-o", target]
+
+        steps.build_apple_icu_data(str(root / "ThirdParty"), str(out / "obj"), assemble,
+                                   str(out / "obj/Foundation-AppleICUResources.o"), HANG_LIMIT)
         steps.run([clang, "--no-default-config", "-target", triple, "-fPIC", "-O2", "-g", "-c", str(root / "Sources/where.c"),
                    "-o", str(out / "obj/where.o")], HANG_LIMIT)
 
@@ -547,6 +554,7 @@ class RealStepsAtTwoPaths(unittest.TestCase):
         self.assertEqual(sorted(first), sorted(second))
         for name in ("lib/libPlain.so", "lib/libValue.so", "include/Plain.swiftmodule", "obj/where.o", "harfbuzz",
                      "obj/objc4/lib/libobjc.so.A", "obj/objc4/lib/objcrt.o", "host-plugins/libNashiSwiftUIMacros.so",
+                     "obj/apple-icu/data.S", "obj/Foundation-AppleICUResources.o",
                      "lib/swift/nashi/libobjc.so"):
             self.assertIn(name, first)
         for root, outputs in zip(self.roots, (first, second)):
