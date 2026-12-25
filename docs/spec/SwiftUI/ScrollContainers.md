@@ -204,6 +204,10 @@ Indicators and updates
 - S23. The raw values are 0 and 1 for `Axis`, 1 and 2 for both option sets, and the four visibilities are unequal
   (`compile_axis_and_option_sets`, `compile_reader_indicators_and_footers`).
 
+- Where a pinned header and a pinned footer stand while another part of their section pushes them, in a `LazyVStack` with
+  an explicit and with the default non-zero spacing: whether the spacing lies between the two (the later mounts of
+  `pinned_both_vertical`).
+
 ## Not probed
 
 - The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and

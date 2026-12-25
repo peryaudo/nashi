@@ -176,6 +176,21 @@ private struct Sections: View {
     }
 }
 
+private struct SpacedSections: View {
+    let journal: Journal
+    var body: some View {
+        ForEach(0..<5, id: \.self) { section in
+            Section {
+                ForEach(section * 100..<section * 100 + 5, id: \.self) { i in Row(journal: journal, name: "r\(i)") }
+            } header: {
+                Row(journal: journal, name: "h\(section)", height: 36, color: .blue)
+            } footer: {
+                Row(journal: journal, name: "f\(section)", height: 24, color: .green)
+            }
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_ScrollContainers_pinned_both_vertical(_ r: Recorder) {
     let journal = Journal()
@@ -189,5 +204,26 @@ func probe_SwiftUI_ScrollContainers_pinned_both_vertical(_ r: Recorder) {
         capture(r, "step1", journal, view, watch: ["h0", "h1", "h2", "f0", "f1", "f2", "r0", "r100"])
         slide(window, view, y: 700)
         capture(r, "step2", journal, view, watch: ["h0", "h1", "h2", "f0", "f1", "f2", "r0", "r100"])
+    }
+    // The same pushes where the stack's spacing is not zero, given or left to the default: at these offsets a
+    // header at the top and a footer at the bottom are each being pushed by another part of their section.
+    for (key, spacing) in [("spaced", CGFloat(10)), ("unset", nil)] as [(String, CGFloat?)] {
+        let spaced = Journal()
+        mounted(ScrollView(.vertical) {
+            LazyVStack(spacing: spacing, pinnedViews: [.sectionHeaders, .sectionFooters]) { SpacedSections(journal: spaced) }
+        }) { window, view in
+            let watch = ["h0", "h1", "h2", "h3", "f0", "f1", "f2", "f3", "r0", "r4", "r100", "r300"]
+            for offset in [CGFloat(285), 310, 330] {
+                slide(window, view, y: offset)
+                let name = "\(key)\(Int(offset))"
+                let at = scrollViews(view).map { Double($0.contentOffset.y) }
+                r.record(name + "Offsets", at, as: at.isEmpty ? .value : .geometry)
+                var frames: [String: [Double]] = [:]
+                for part in watch where spaced.alive.contains(part) {
+                    if let frame = spaced.frames[part] { frames[part] = numbers(frame) }
+                }
+                r.record(name + "Frames", frames, as: frames.isEmpty ? .value : .geometry)
+            }
+        }
     }
 }
