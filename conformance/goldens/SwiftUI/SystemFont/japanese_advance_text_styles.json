@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/SystemFont/japanese_advance_text_styles",
+  "records": [
+    {
+      "key": "body.ひらがなカタカナ",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 8],
+            "width": 129.333333
+          }
+        ],
+        "width": 129.333333
+      }
+    },
+    {
+      "key": "body.東京都渋谷区",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 101.333333
+          }
+        ],
+        "width": 101.333333
+      }
+    },
+    {
+      "key": "body.Tokyo 東京のかな",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 11],
+            "width": 131.666667
+          }
+        ],
+        "width": 131.666667
+      }
+    },
+    {
+      "key": "headline.ひらがなカタカナ",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 8],
+            "width": 129.333333
+          }
+        ],
+        "width": 129.333333
+      }
+    },
+    {
+      "key": "headline.東京都渋谷区",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 101.333333
+          }
+        ],
+        "width": 101.333333
+      }
+    },
+    {
+      "key": "headline.Tokyo 東京のかな",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 11],
+            "width": 133.666667
+          }
+        ],
+        "width": 133.666667
+      }
+    },
+    {
+      "key": "caption.ひらがなカタカナ",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 8],
+            "width": 91.333333
+          }
+        ],
+        "width": 91.333333
+      }
+    },
+    {
+      "key": "caption.東京都渋谷区",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 6],
+            "width": 71.666667
+          }
+        ],
+        "width": 71.666667
+      }
+    },
+    {
+      "key": "caption.Tokyo 東京のかな",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 11],
+            "width": 95.0
+          }
+        ],
+        "width": 95.0
+      }
+    },
+    {
+      "key": "largeTitle.ひらがなカタカナ",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 8],
+            "width": 256.666667
+          }
+        ],
+        "width": 256.666667
+      }
+    },
+    {
+      "key": "largeTitle.東京都渋谷区",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 6],
+            "width": 193.333333
+          }
+        ],
+        "width": 193.333333
+      }
+    },
+    {
+      "key": "largeTitle.Tokyo 東京のかな",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 11],
+            "width": 253.666667
+          }
+        ],
+        "width": 253.666667
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00a89cdd0454653e5a5f26d9931c57652e9841ccee3527b3bde11f7b89cb08a9"
+}
