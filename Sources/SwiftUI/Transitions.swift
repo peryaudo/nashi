@@ -424,6 +424,15 @@ extension ViewEngine {
         return layout
     }
 
+    /// Builds the content of an overlay or background, and takes over the views leaving from inside it.
+    func buildingLayeredContent(_ build: () -> ViewLayout) -> (ViewLayout, ContentDepartures) {
+        let (content, draw) = takingDepartures(build)
+        // Content left with nothing to draw leaves what departs from it to whatever is around.
+        let carrier = (content.members ?? [content]).firstIndex { $0.count > 0 }
+        if carrier == nil { departures.append(draw) }
+        return (content, ContentDepartures(engine: self, carrier: carrier, draw: draw))
+    }
+
     /// Draws the leaving views no layout of their own has taken.
     func drawRemainingDepartures() {
         let remaining = departures
@@ -437,5 +446,28 @@ extension ViewEngine {
             for child in node.children.values { forget(child) }
         }
         forget(root)
+    }
+}
+
+/// The views leaving from inside the content of an overlay or background.
+struct ContentDepartures {
+    fileprivate let engine: ViewEngine
+    fileprivate let carrier: Int?
+    fileprivate let draw: @MainActor () -> Void
+
+    /// A member of the content; the one that carries the leaving views draws them just beneath itself.
+    @MainActor func carried(by member: ViewLayout, at index: Int) -> ViewLayout {
+        guard index == carrier else { return member }
+        var carrying = member
+        carrying.draw = { rect, proposal in
+            draw()
+            return member.draw(rect, proposal)
+        }
+        return carrying
+    }
+
+    /// Builds a layer, which draws what leaves from inside it unless it is around nothing and may never be drawn.
+    @MainActor func layer(_ build: () -> ViewLayout) -> ViewLayout {
+        carrier == nil ? build() : engine.drawingDepartures(build)
     }
 }
