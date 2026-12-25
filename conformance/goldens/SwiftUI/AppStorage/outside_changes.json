@@ -65,9 +65,32 @@
       }
     },
     {
+      "key": "beforeUnmountedProperty",
+      "kind": "value",
+      "value": {
+        "view": ["0", "1", "0", "40", "50", "40"]
+      }
+    },
+    {
+      "key": "unmountedProperty",
+      "kind": "value",
+      "value": {
+        "view": ["0", "1", "0", "40", "50", "40"]
+      }
+    },
+    {
+      "key": "afterUnmountedProperty",
+      "kind": "value",
+      "value": {
+        "view": ["0", "1", "0", "40", "50", "40"]
+      }
+    },
+    {
       "key": "notes",
       "kind": "value",
       "value": {
+        "afterUnmountedProperty": ["at once 6"],
+        "beforeUnmountedProperty": ["at once 6"],
         "domainRemoved": ["at once 5"],
         "domainSet": ["at once 4"],
         "otherObject": ["at once 2"],
@@ -75,11 +98,12 @@
         "registeredByOtherObject": ["at once 6"],
         "registeredByStandard": ["at once 6"],
         "removed": ["at once 2"],
-        "sameObject": ["at once 1"]
+        "sameObject": ["at once 1"],
+        "unmountedProperty": ["at once 6"]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "926c040bead371275809c32011fdd2284e73aeb36d5b3e079cece4f9ae7ed653"
+  "source_sha256": "7edf0d78404d92327e7f6dd848716eb69885557011062c06413c7d884e8ffbfb"
 }
