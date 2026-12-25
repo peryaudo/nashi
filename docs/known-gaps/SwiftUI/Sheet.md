@@ -7,6 +7,8 @@ S/modal-presentations name the rest.
 
 ## Left out by the item's goal
 
+Detents, the drag indicator, interactive dismissal, the item form and the covers below are the subject of [Covers](../../spec/SwiftUI/Covers.md).
+
 - Detents: `presentationDetents(_:)`, `presentationDetents(_:selection:)`, `PresentationDetent` with its members, `CustomPresentationDetent`, `presentationDragIndicator(_:)`,
   `presentationContentInteraction(_:)` and `PresentationContentInteraction`. The sheet here has only its default, the large detent.
 - Interactive dismissal: dismissing by a swipe down, with the write of `false` that SwiftUI then makes to the binding, and `interactiveDismissDisabled(_:)`. No probe can deliver a touch in the oracle's host

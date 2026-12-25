@@ -42354,6 +42354,405 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/borderedbuttonstyle/init(tint:)",
       "area": "SwiftUI/Buttons"
+    },
+    {
+      "name": "View.sheet(item:onDismiss:content:)",
+      "kind": "method",
+      "declaration": "nonisolated func sheet<Item, Content>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content) -> some View where Item : Identifiable, Content : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/sheet(item:ondismiss:content:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "View.fullScreenCover(item:onDismiss:content:)",
+      "kind": "method",
+      "declaration": "nonisolated func fullScreenCover<Item, Content>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content) -> some View where Item : Identifiable, Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/fullscreencover(item:ondismiss:content:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "View.presentationDetents(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func presentationDetents(_ detents: Set<PresentationDetent>) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/presentationdetents(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "View.presentationDetents(_:selection:)",
+      "kind": "method",
+      "declaration": "nonisolated func presentationDetents(_ detents: Set<PresentationDetent>, selection: Binding<PresentationDetent>) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/presentationdetents(_:selection:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "View.presentationDragIndicator(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func presentationDragIndicator(_ visibility: Visibility) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/presentationdragindicator(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "View.interactiveDismissDisabled(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func interactiveDismissDisabled(_ isDisabled: Bool = true) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent",
+      "kind": "struct",
+      "declaration": "struct PresentationDetent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations",
+      "membersTranscribed": true
+    },
+    {
+      "name": "PresentationDetent:Equatable",
+      "kind": "conformance",
+      "declaration": "extension PresentationDetent : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent:Hashable",
+      "kind": "conformance",
+      "declaration": "extension PresentationDetent : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PresentationDetent : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension PresentationDetent : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent.large",
+      "kind": "property",
+      "declaration": "static let large: PresentationDetent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/large",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent.medium",
+      "kind": "property",
+      "declaration": "static let medium: PresentationDetent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/medium",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent.custom(_:)",
+      "kind": "method",
+      "declaration": "static func custom<D>(_ type: D.Type) -> PresentationDetent where D : CustomPresentationDetent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/custom(_:)",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent.fraction(_:)",
+      "kind": "method",
+      "declaration": "static func fraction(_ fraction: CGFloat) -> PresentationDetent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/fraction(_:)",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent.height(_:)",
+      "kind": "method",
+      "declaration": "static func height(_ height: CGFloat) -> PresentationDetent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/height(_:)",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent.Context",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup struct Context",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/context",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations",
+      "membersTranscribed": true
+    },
+    {
+      "name": "PresentationDetent.Context.maxDetentValue",
+      "kind": "property",
+      "declaration": "var maxDetentValue: CGFloat { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/context/maxdetentvalue",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "PresentationDetent.Context.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(dynamicMember keyPath: KeyPath<EnvironmentValues, T>) -> T { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/presentationdetent/context/subscript(dynamicmember:)",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
+    },
+    {
+      "name": "CustomPresentationDetent",
+      "kind": "protocol",
+      "declaration": "protocol CustomPresentationDetent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/custompresentationdetent",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CustomPresentationDetent.height(in:)",
+      "kind": "method",
+      "declaration": "static func height(in context: Self.Context) -> CGFloat?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/custompresentationdetent/height(in:)",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations",
+      "requirementOf": "CustomPresentationDetent"
+    },
+    {
+      "name": "CustomPresentationDetent.Context",
+      "kind": "typealias",
+      "declaration": "typealias Context = PresentationDetent.Context",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/custompresentationdetent/context",
+      "area": "SwiftUI/Covers",
+      "compileProbe": "SwiftUI/Covers/compile_presentations"
     }
   ]
 }
