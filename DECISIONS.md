@@ -72,7 +72,12 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 - Decision (3): nothing of a probe run is kept, so that no trace of the holdout reaches a worktree by this way (PROMPT.md §7.4).
 - Decision (4): `harness/first-build` measures first and lands only its numbers if the gain is small.
 - Rejected: keeping worktrees warm or in a pool (PROMPT.md §4.3; what an item left behind would reach the next); a cache by hash of many builds; hard links; copying the build of a running item.
-- Not verified: where the time of a first build goes, and which units work at another path.
+- Measured since: ADR-0358.
+- Amended 2026-12-25 (planner; the console's request). `harness/work-build-speed` found that Work steps save two thirds of their processor time with a compiler without assertions and `-Onone`, but that the first Work build of each item then makes every module anew, about 300 processor seconds, beside a full tree that no Work step uses.
+- Decision (5): a second build of main is kept, in the kind of Work steps, and only the first build of that kind in a worktree reads it (`harness/first-work-build`; PROMPT.md §4.8). There are two builds, one of each kind, and still no key and no choice between several.
+- Decision (6): this one build need not be made from scratch after each landing. It is made in a checkout of its own, which keeps its units by their digests and makes all of them once a day. Decision (2) holds unchanged for the full kind. The difference is allowed because nothing that judges reads the Work kind: a wrong output there can mislead a Work step until the next full making, and the check, which makes everything itself, still finds what is wrong with the item.
+- Rejected: making it from scratch after each landing (about as many landings as starts, so nothing is saved but the wait); keeping the first item's own Work build (a worker's tree would reach every other item); making it inside the landing, which would hold the next one up.
+- Not verified: how much a day's landings cost in that checkout; the item measures it first.
 
 ## ADR-0355 — An overfit failure goes to the probe author, and only its area is run again
 
