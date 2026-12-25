@@ -794,6 +794,10 @@ class Runner:
         # Everything that may name a holdout probe lies below a path the hooks close (R56).
         self.sealed_parts = self.work_parts + ("conformance", "holdout")
         self.sealed = os.path.join(self.root, *self.sealed_parts)
+        # What one kind of build left is read by no run of the other (harness/build-kinds.md).
+        self.build_kind = "work" if os.environ.get("NASHI_BUILD_KIND") == "work" else "full"
+        self.kind_suffix = "-work" if self.build_kind == "work" else ""
+        self.list_name = "excluded%s.json" % self.kind_suffix
         self.results = os.path.join(self.sealed, "results")
         self.public_results = os.path.join(self.root, *self.work_parts, "results")
         self.budget = Budget()
@@ -1306,7 +1310,7 @@ class Runner:
         return self.area_parts or self.sealed_parts
 
     def list_path(self):
-        return os.path.join(self.root, *self.kept_parts(), "excluded.json")
+        return os.path.join(self.root, *self.kept_parts(), self.list_name)
 
     def shared_record(self):
         """The record shared with the other worktrees of the repository, below its main
@@ -1324,7 +1328,7 @@ class Runner:
                 sys.stderr.write("conform: git does not say where the repository of this tree is (%s); this run shares no record of probes "
                                  "that do not compile with other worktrees\n" % one_line(err.strip() or "status %s" % status))
             else:
-                self.shared = Shared(os.path.join(os.path.dirname(common), *SHARED_PARTS), self.kind)
+                self.shared = Shared(os.path.join(os.path.dirname(common), *SHARED_PARTS), self.kind + self.kind_suffix)
         return self.shared
 
     def write_stage(self, probes):
@@ -2536,7 +2540,7 @@ class Runner:
                 kept["carried"] += [identifier for identifier in held["carried"] if mine(identifier)]
             merged = {"cache": CACHE_VERSION, "signature": self.normal["signature"], "sources": self.normal["sources"], "probes": kept["probes"],
                       "found": kept["found"], "earlier": sorted(set(kept["earlier"])), "carried": sorted(set(kept["carried"]) & set(kept["probes"]))}
-            self.replace(os.path.join(self.sealed, "excluded.json"), list_bytes(merged))
+            self.replace(os.path.join(self.sealed, self.list_name), list_bytes(merged))
 
     def at_once_parts(self, parts, own, probes, part_of):
         """Builds, self-checks and runs the parts at once, each in a slot of the pool with a
@@ -2566,7 +2570,7 @@ class Runner:
                 directory = self.own(self.sealed_parts + ("parts", "%d" % index))
                 data = list_bytes(self.normal) if index > 0 else first
                 if data is not None:
-                    self.replace(os.path.join(directory, "excluded.json"), data)
+                    self.replace(os.path.join(directory, self.list_name), data)
             done, stops = [None] * len(parts), [None] * len(parts)
             order = queue.Queue()
             for index in range(len(parts)):
@@ -2632,12 +2636,31 @@ class Runner:
     def requested(self, probe):
         return not self.requested_areas or "/".join(probe.id.split("/")[:2]) in self.requested_areas
 
+    def forget_other_kind(self):
+        """Empties the results and forgets the session's run when a run of the other kind of
+        build left them. The runners of both builds of one run judge one directory of results,
+        beside which its kind is kept; a tree without that record holds results of a full run."""
+        marker = os.path.join(os.path.dirname(self.results), "results-kind")
+        kept = "full"
+        if os.path.lexists(marker):
+            try:
+                kept = read_regular(marker, "the record of the kind of the results").decode("utf-8", "replace")
+            except ValueError as error:
+                raise Stop(FAILED, str(error))
+        if kept == self.build_kind:
+            return
+        for path in (self.results, self.public_results):
+            self.empty(tuple(os.path.relpath(path, self.root).split(os.sep)))
+        self.forget_session()
+        self.replace(marker, self.build_kind.encode())
+
     def settle(self, prefix, kinds, timeout, modules=None):
         """The run itself, under the lock. Returns the directory of the results to judge and
         the ids of the probes the build left out."""
         self.own(self.sealed_parts)
         self.own(self.sealed_parts + ("results",))
         self.own(self.work_parts + ("results",))
+        self.forget_other_kind()
         session = os.environ.get(SESSION) or None
         if session is not None and not SESSION_NAME.match(session):
             raise Stop(UNUSABLE, "%s names no session: it is 16 to 64 lowercase hexadecimal digits" % SESSION)

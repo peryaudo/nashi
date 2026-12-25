@@ -4,10 +4,9 @@
 `full` is made by the compiler with assertions and `-O`; `work`, which serves the Work steps alone,
 by the compiler without assertions and `-Onone`. NASHI_BUILD_KIND asks for one; unset means full.
 """
-import importlib.machinery
-import importlib.util
 import os
 import shutil
+import subprocess
 import sys
 
 VARIABLE = "NASHI_BUILD_KIND"
@@ -15,6 +14,7 @@ FULL, WORK = "full", "work"
 KINDS = (FULL, WORK)
 # The build directory of each kind's compiler below $NASHI_TOOLCHAIN_DIR (toolchain/build).
 COMPILER_DIRECTORY = {FULL: "build", WORK: "build-noassert"}
+USABLE_SECONDS = 120
 MARKER = "kind"  # in a target tree: the kind whose outputs it holds
 # In a target tree: what a caller stages to be built, which is no output of either kind.
 STAGE = "stage"
@@ -35,37 +35,22 @@ def optimization(kind):
     return "-Onone" if kind == WORK else "-O"
 
 
-def toolchain_tool(root):
-    """toolchain/build of the checkout at `root`, as a module."""
-    path = os.path.join(root, "toolchain", "build")
-    loader = importlib.machinery.SourceFileLoader("nashi_toolchain_build", path)
-    spec = importlib.util.spec_from_loader(loader.name, loader)
-    tool = importlib.util.module_from_spec(spec)
-    sys.dont_write_bytecode = True
-    loader.exec_module(tool)
-    return tool
-
-
 def effective(root, environ=None):
-    """(kind, why): the kind asked for when this machine can make it, else full and the reason. The
-    compiler without assertions serves only when it was built from the sources of the other."""
+    """(kind, why): the kind asked for when this machine can make it, else full and the reason.
+    toolchain/build says whether the compiler without assertions serves (--work-usable)."""
+    environ = dict(os.environ if environ is None else {**os.environ, **environ})
     if asked(environ) == FULL:
         return FULL, None
+    command = [sys.executable, "-B", os.path.join(root, "toolchain", "build"), "--work-usable"]
     try:
-        tool = toolchain_tool(root)
-        home = tool.toolchain_dir()
-        records = []
-        for kind in (FULL, WORK):
-            build = os.path.join(home, COMPILER_DIRECTORY[kind])
-            tool.good_stdlib(build)
-            tool.good_clang(build)
-            records.append(tool.good_compiler(build)[1].get("sources"))
-    except Exception as error:  # any reason at all: the full build serves a Work step too
+        done = subprocess.run(command, env=environ, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                              errors="replace", timeout=USABLE_SECONDS)
+    except (OSError, subprocess.TimeoutExpired) as error:  # the full build serves a Work step too
         return FULL, "no usable compiler without assertions (%s)" % error
-    if records[0] != records[1]:
-        return FULL, ("the compiler without assertions was built from other sources; "
-                      "run toolchain/build --without-assertions")
-    return WORK, None
+    if done.returncode == 0:
+        return WORK, None
+    why = done.stderr.strip().removeprefix("toolchain/build: ") or "toolchain/build ended with status %d" % done.returncode
+    return FULL, "no usable compiler without assertions (%s)" % why
 
 
 def switch(target, kind):

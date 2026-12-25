@@ -702,6 +702,27 @@ class Building(Case):
         self.assertTrue(os.path.isfile(os.path.join(other, "nashi-built.json")))
         self.assertFalse(os.path.exists(os.path.join(self.build, "nashi-built.json")))
 
+    def test_a_work_step_is_usable_only_with_both_compilers_of_the_same_sources(self):
+        def refused(part):
+            done = self.tool("--work-usable")
+            self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+            self.assertIn(part, done.stderr)
+
+        status, text = self.run_to_end()
+        self.assertEqual(status, 0, text)
+        refused("build-noassert")
+        self.assertEqual(self.tool(*self.sources(), "--without-assertions").returncode, 0)
+        self.wait(lambda: self.tool("--status", "--without-assertions").returncode != 4, "the job to end")
+        done = self.tool("--work-usable")
+        self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "", ""))
+        path = os.path.join(self.root, "build-noassert", "nashi-built.json")
+        with open(path) as f:
+            record = json.load(f)
+        record["sources"] = {"swift": "other"}
+        with open(path, "w") as f:
+            json.dump(record, f)
+        refused("other sources")
+
     def test_a_job_is_refused_while_a_job_of_the_other_kind_holds_the_patched_copies(self):
         lock = os.open(os.path.join(self.root, "nashi-copies.lock"), os.O_RDWR | os.O_CREAT, 0o644)
         self.addCleanup(os.close, lock)

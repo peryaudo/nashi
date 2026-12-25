@@ -638,6 +638,49 @@ class Seconds(PackageCase):
         self.assertLess(10 * len(needed), 250)
 
 
+class Kinds(PackageCase):
+    """What a run of one kind of build left is read by no run of the other (harness/build-kinds.md)."""
+
+    PROBES = ["Other/Area/broken", "Other/Area/fine"]
+
+    def setUp(self):
+        super().setUp()
+        self.tree.probe("Other/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.probe("Other/Area/fine")
+
+    def run_as(self, kind):
+        with unittest.mock.patch.dict(os.environ, NASHI_BUILD_KIND=kind):
+            return self.run_printing()[0]
+
+    def kind_of_the_results(self):
+        with open(self.tree.path(".build", "conform", "conformance", "holdout", "results-kind")) as f:
+            return f.read()
+
+    def assertBuiltAgain(self, first, second):
+        from_nothing = [([], self.PROBES), ([], ["Other/Area/fine"])]
+        self.assertEqual(self.run_as(first), from_nothing)
+        # Its own kind leaves it out at no build.
+        self.assertEqual(self.run_as(first), [([], ["Other/Area/fine"])])
+        self.assertEqual(self.run_as(second), from_nothing)
+        self.assertEqual(self.kind_of_the_results(), second)
+
+    def test_what_a_work_run_found_not_to_compile_the_full_run_builds(self):
+        self.assertBuiltAgain("work", "full")
+
+    def test_what_a_full_run_found_not_to_compile_the_work_run_builds(self):
+        self.assertBuiltAgain("full", "work")
+
+    def test_a_run_of_the_other_kind_begins_with_no_result_of_this_one(self):
+        self.run_as("work")
+        stale = self.tree.path(".build", "conform", "results", "Other", "Area", "stale.json")
+        with open(stale, "w") as f:
+            f.write("{}")
+        self.run_as("work")
+        self.assertTrue(os.path.exists(stale))
+        self.run_as("full")
+        self.assertFalse(os.path.exists(stale))
+
+
 class Format(PackageCase):
     def cache(self):
         return self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")

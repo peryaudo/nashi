@@ -11,7 +11,7 @@ ends `tools/build` with status 2. `harness/agent-run` sets `work` for the implem
 for every other session. `tools/check`, `harness/land`, `tools/nightly`, `harness/failure-origin`
 and the writing modes of `tools/conform` set `full`.
 
-`work` is made only when both compilers are good (`toolchain/build`, "The last good build") and
+`work` is made only when `toolchain/build --work-usable` ends with status 0: both compilers are good (`toolchain/build`, "The last good build") and
 were built from the same sources; else the build is `full` and says why. The second compiler is
 made by `toolchain/build --without-assertions`, from the same pins, patches and options, in a build
 directory of its own with its own log, record and kept copies; it is no part of the product. A
@@ -30,17 +30,23 @@ kind in the file `kind`; the other lies beside it as `.build/nashi-target-<kind>
 renames them under its lock before it builds, so the paths in records and `flags.json` stand.
 `.build/nashi-target/stage`, the probes `tools/conform` stages to be built, goes with the path. A
 tree without `kind` is `full`. A link, a file in a tree's place, an unreadable marker or a tree in
-the way ends the build with status 3 and is left as it is. The record of a run of `tools/conform`
-in a session is of one kind.
+the way ends the build with status 3 and is left as it is.
+
+## Probe runs
+
+What one kind of build left in `.build/conform` is read by no run of the other. Each kind has its
+own list of probes that do not compile (`excluded.json`, `excluded-work.json`) and its own record
+shared between worktrees. `results-kind`, beside the results that are judged, holds the kind that
+wrote them; a run of the other kind first empties them and forgets the session's run.
 
 ## A check that fails
 
-When a public probe or a Python test fails in `tools/check` and a `work` build can be made, the
-failed areas and tests run once more with it. What passes there fails by the kind of build and is
-named, one line each:
+When a public probe fails `tools/check` (`FAIL`, `TRAP` or `NO_GOLDEN`) or `check-suites` names a
+failed case, and a `work` build can be made, the failed areas and cases run once more with it.
+What that run shows passing fails by the kind of build and is named, one line each:
 
 ```
-make check: passes with the build of a Work step: <Module>/<Area>/<probe> | <module.Class.method>
+make check: passes with the build of a Work step: <Module>/<Area>/<probe> | <module.Class.method> | <Suite>/<test>
 ```
 
 A run that judges nothing gives `make check: not told apart by the kind of build: <reason>`. Holdout

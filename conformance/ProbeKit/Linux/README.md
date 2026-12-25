@@ -214,6 +214,10 @@ adds to a type of another one and that a probe uses without its source holding t
 name, which the compiler allows once another file of the stage imports the module) leaves the
 list as it is; removing `excluded.json` makes the next run find every probe again.
 
+Under `NASHI_BUILD_KIND=work` the list is `excluded-work.json` and the shared record that of its
+own name, and a run of the other kind of build than the last one empties the results first
+(`harness/build-kinds.md`): what is said of `excluded.json` here holds for each list.
+
 `excluded.json` is `{"cache": 3, "signature", "sources", "probes", "found", "earlier", "carried"}`: `signature` is that
 of the tree the list was written for, `sources` that of its probes of both sets without the
 package, `probes` maps the id of each probe found not to compile to

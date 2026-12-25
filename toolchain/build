@@ -9,6 +9,9 @@ library of that target with Objective-C interop.
     toolchain/build --status [--without-assertions]
                                                    say what the last job did, or that one is running
 
+`--work-usable` writes nothing and ends with status 0 when a Work step can be built: both
+compilers are good and were built from the same sources; else it says why and ends with status 1.
+
 `--without-assertions` builds the second compiler, for the Work steps (harness/build-kinds.md):
 the same sources, patches and options but `--no-assertions` and `LLVM_ENABLE_ASSERTIONS=FALSE`.
 Everything below that is said of $NASHI_TOOLCHAIN_DIR/build holds for it in
@@ -1635,13 +1638,31 @@ def status(options):
     return 0 if int(match.group(1)) == 0 else 1
 
 
+def work_usable():
+    """Whether the compiler without assertions serves a Work step: both compilers are good and
+    were built from the same sources."""
+    records = []
+    for name in (BUILD_DIR, NOASSERT_DIR):
+        build = os.path.join(toolchain_dir(), name)
+        good_stdlib(build)
+        good_clang(build)
+        records.append(good_compiler(build)[1].get("sources"))
+    if records[0] != records[1]:
+        raise Failed("the compiler without assertions was built from other sources; run toolchain/build --without-assertions")
+    return 0
+
+
 def parse(argv):
-    options = {"status": False, "without_assertions": False, "jobs": None, "pins": None, "patches": None, "objc4": None}
+    options = {"status": False, "work_usable": False, "without_assertions": False, "jobs": None, "pins": None, "patches": None, "objc4": None}
     args = list(argv)
     while args:
         arg = args.pop(0)
         if arg == "--without-assertions":
             options["without_assertions"] = True
+        elif arg == "--work-usable":
+            if argv != [arg]:
+                raise Usage("--work-usable takes no other option")
+            options["work_usable"] = True
         elif arg == "--status":
             options["status"] = True
         elif arg in ("--jobs", "--pins", "--patches", "--objc4"):
@@ -1665,6 +1686,8 @@ def parse(argv):
 def main(argv):
     try:
         options = parse(argv)
+        if options["work_usable"]:
+            return work_usable()
         return status(options) if options["status"] else start(options)
     except Failed as error:
         print("toolchain/build: %s" % error, file=sys.stderr)
