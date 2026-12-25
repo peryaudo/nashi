@@ -84,7 +84,7 @@ Declared and partly done:
 
 Declared, trapping with their names:
 
-- `Label(title:icon:)`, `Label(_:image:)` with a string name.
+- `Label(_:image:)` with a string name.
 
 In api-docs, not declared, since the types of their signatures do not exist in the target:
 

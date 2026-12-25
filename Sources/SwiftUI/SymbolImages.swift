@@ -142,7 +142,7 @@ public nonisolated struct Label<Title, Icon>: View where Title : View, Icon : Vi
     internal let title: Title
     internal let icon: Icon
     public nonisolated init(@ViewBuilder title: () -> Title, @ViewBuilder icon: () -> Icon) {
-        nashiUnimplemented("Label.init(title:icon:)")
+        self.init(title: title(), icon: icon())
     }
     internal init(title: Title, icon: Icon) { (self.title, self.icon) = (title, icon) }
     public var body: some View { return nashiUnimplemented("Label.body", returning: EmptyView.self) }

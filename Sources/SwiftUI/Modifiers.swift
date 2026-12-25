@@ -13,7 +13,7 @@ extension _ViewModifier_Content: LayoutView {
         let modifier = owner.value!
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
-        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), isScrollingList: child.isScrollingList, sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight,
+        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), isScrollingList: child.isScrollingList, sizing: child.sizing, textSpacing: child.textSpacing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight,
                           draw: { child.render(in: $0, proposal: $1) }).withBaselines(of: child).keepingListTraits(of: child)
     }
 }

@@ -112,9 +112,13 @@ LabeledContent
 - U9. In a row the label leads and the value trails, centered on each other; the value takes the secondary label color
   (`labeled_form_custom_views`, `labeled_form_title_value_colors`).
 - U10. Outside a form it takes all the offered width; under `fixedSize()` it is label, 8 points and value (`labeled_outside_form_extent`,
-  `labeled_outside_value_color`).
+  `labeled_outside_value_color`). Several value views stack in a row, leading and 8 points apart, and stand side by side outside
+  (`labeled_content_two_views`). In a row where label and value do not fit on a line, the value stands 4 points under the label, both
+  leading (`labeled_long_value_alignment`).
 - U11. Two long texts divide the width as an `HStack` with 8 points between does (`labeled_long_texts_share_width`).
-- U12. A subtitle is 4 points under the title, 18 points high and drawn at half the label's opacity (`labeled_title_and_subtitle`).
+- U12. In a row a subtitle is 4 points under the title, 18 points high and drawn at half the label's opacity
+  (`labeled_title_and_subtitle`). Outside a form it is at the text spacing under the title, in the secondary label color
+  (`labeled_outside_title_and_subtitle`).
 - U13. In a list the frame of a `Label` used as the label is its title's, 40 points in; the icon stands in the column before it. Outside a
   list it is laid out as any label (`labeled_symbol_label_in_form`, `labeled_symbol_label_outside`).
 - U14. `value:format:` shows what the format style makes of the value (`labeled_number_format_text`, `labeled_percent_format_text`).
@@ -133,7 +137,7 @@ ContentUnavailableView
   (`unavailable_custom_slot_frames`, `unavailable_offer_in_stacks`).
 - U19, U20. The parts are a centered column: the label, 3 points, then the description and 20 points where there is one, then the actions 15
   points apart. An empty `Text` still is a description (`unavailable_custom_slot_frames`, `unavailable_omitted_slot_placement`). A title
-  `Label` has its icon over its title, at a 48-point symbol in the secondary color with the title in bold `title2`; the description is
+  `Label` has its icon 15 points over its title (`unavailable_label_parts_frames`), at a 48-point symbol in the secondary color with the title in bold `title2`; the description is
   `subheadline` in the secondary color unless a foreground style is set around the view; actions are `subheadline` and tinted
   (`unavailable_symbol_title_parts`, `unavailable_custom_text_styling`, `unavailable_long_texts_wrap`).
 - U21. A custom `label:` that is a `Text` takes `title2`, not bold (`unavailable_custom_text_styling`).
@@ -147,13 +151,10 @@ ContentUnavailableView
 
 Nashi does the following, which no recording shows.
 
-- Outside a list row a second `Text` of a label is not styled as a subtitle. `SwiftUI/FormControls/toggle_text_labels` shows it for a
-  toggle with a set font; no probe shows a labeled content there.
-- A value of several views stacks them vertically and trailing; wrapped value text keeps the leading alignment.
-- `value:format:` formats with the format style's own locale, not the environment's. A record with an environment locale other than the
-  device's would settle it.
-- The 14 points between the icon and title of an unavailable content's label come from the whole column's height in the symbol probes;
-  a probe reading the icon's and title's frames would settle it.
+- Outside a list row a toggle's second `Text` is not styled as a subtitle; `SwiftUI/FormControls/toggle_text_labels` records its frames,
+  not its color.
+- `value:format:` formats with the format style's own locale, not the environment's. `labeled_format_environment_locale` does not
+  settle it: the English and German strings have the same ink box in the test font.
 - The wording of `search` in another locale than English; an existing `image:` set.
 
 ## How to observe

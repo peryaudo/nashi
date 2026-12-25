@@ -87,79 +87,103 @@ private enum LabeledContentLabelKey: EnvironmentKey {
 @MainActor private protocol TitleAndSubtitle: ContainerView {}
 extension TupleView: TitleAndSubtitle {}
 
-/// The views of a label builder: with two or more in a list's row, a title over subtitles (memo,
-/// D6, D11 and U12); elsewhere they stack as views do (public probes `toggle_text_labels` and
-/// `toggle_multiple_children` of SwiftUI/FormControls).
-@MainActor internal func titledLabel<V: View>(_ label: V, engine: ViewEngine, node: ViewNode,
-                                              environment: EnvironmentValues, revision: Int) -> ViewLayout {
-    guard let tuple = label as? any TitleAndSubtitle, engine.isBuildingList && !environment[ListHeaderKey.self] else {
+/// The views of a label builder. In a list's row, two or more are a title over subtitles (memo,
+/// D6, D11 and U12). Elsewhere they stack as views do; a labeled content still gives the later
+/// ones the secondary color (public probe `labeled_outside_title_and_subtitle`).
+@MainActor internal func titledLabel<V: View>(_ label: V, engine: ViewEngine, node: ViewNode, environment: EnvironmentValues,
+                                              revision: Int, secondaryOutsideList: Bool = false) -> ViewLayout {
+    let inRow = engine.isBuildingList && !environment[ListHeaderKey.self]
+    guard let tuple = label as? any TitleAndSubtitle, inRow || secondaryOutsideList else {
         let built = engine.build(label, node: node, environment: environment, revision: revision)
         guard let members = built.members else { return built }
         return stackLayout(members, axis: false, spacing: nil, alignment: .leading, environment: environment)
     }
     var subtitle = environment
-    subtitle.font = .subheadline
-    subtitle.foregroundPaint = .faded(environment.foregroundPaint ?? .color(Color(UIColor.label)), level: 1)
+    if inRow {
+        subtitle.font = .subheadline
+        subtitle.foregroundPaint = .faded(environment.foregroundPaint ?? .color(Color(UIColor.label)), level: 1)
+    } else {
+        subtitle.foregroundPaint = ForegroundPaint.level(1).over(environment.foregroundPaint)
+    }
     let parts = tuple.children().enumerated().map { index, child in
         engine.build(child.view, node: node.child(index), environment: index == 0 ? environment : subtitle,
                      revision: revision)
     }
-    // The recordings put 4 points between a title and its subtitle.
-    return stackLayout(parts, axis: false, spacing: 4, alignment: .leading, environment: environment)
+    // A row puts 4 points between a title and its subtitle.
+    return stackLayout(parts, axis: false, spacing: inRow ? 4 : nil, alignment: .leading, environment: environment)
 }
 
 extension LabeledContent: LayoutView where Label : View, Content : View {
-    /// The label leading and the value trailing, 8 points or more apart, centered on each other.
+    /// The label leading and the value trailing, 8 points or more apart, centered on each other. In
+    /// a list's row where the two do not fit on a line, the value stands 4 points under the label
+    /// (public probe `labeled_long_value_alignment`).
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let inRow = engine.isBuildingList && !environment[ListHeaderKey.self]
         var labelEnvironment = environment
         labelEnvironment[LabeledContentLabelKey.self] = true
         let outer = HangingIcon.column
         HangingIcon.column = false
         let title = titledLabel(self.label, engine: engine, node: node.child(0), environment: labelEnvironment,
-                                revision: revision)
+                                revision: revision, secondaryOutsideList: true)
         let column: CGFloat = HangingIcon.column ? 40 : 0
         HangingIcon.column = outer
         var valueEnvironment = environment
         valueEnvironment.foregroundPaint = ForegroundPaint.level(1).over(environment.foregroundPaint)
         var value = engine.build(content, node: node.child(1), environment: valueEnvironment, revision: revision)
+        // Several views stack in a row and stand side by side elsewhere (public probe `labeled_content_two_views`).
         if let members = value.members {
-            value = stackLayout(members, axis: false, spacing: nil, alignment: .trailing, environment: valueEnvironment)
+            value = stackLayout(members, axis: !inRow, spacing: nil, alignment: inRow ? .leading : .center,
+                                environment: valueEnvironment)
         }
         let gap: CGFloat = 8
-        @MainActor func sizes(_ offer: CGSize) -> (title: CGSize, value: CGSize) {
-            let width = offer.width.isNaN || offer.width == .greatestFiniteMagnitude
-                ? offer.width : max(0, offer.width - column - gap)
+        @MainActor func unbounded(_ width: CGFloat) -> Bool { width.isNaN || width == .greatestFiniteMagnitude }
+        @MainActor func sizes(_ offer: CGSize) -> (title: CGSize, value: CGSize, stacked: Bool) {
             func measure(_ layout: ViewLayout, _ width: CGFloat) -> CGSize {
                 layout.size(CGSize(width: width, height: offer.height))
             }
-            guard width.isFinite && width != .greatestFiniteMagnitude else {
-                return (measure(title, width), measure(value, width))
+            guard offer.width.isFinite && !unbounded(offer.width) else { return (measure(title, offer.width), measure(value, offer.width), false) }
+            let available = max(0, offer.width - column)
+            if inRow {
+                func ideal(_ layout: ViewLayout) -> CGFloat { layout.size(CGSize(width: CGFloat.nan, height: .nan)).width }
+                if ideal(title) + gap + ideal(value) > available {
+                    return (measure(title, available), measure(value, available), true)
+                }
             }
+            let width = max(0, available - gap)
             // The less flexible of the two is offered half; the other takes what it leaves.
             func flexibility(_ layout: ViewLayout) -> CGFloat {
                 measure(layout, .infinity).width - measure(layout, 0).width
             }
             if flexibility(title) <= flexibility(value) {
                 let first = measure(title, width / 2)
-                return (first, measure(value, max(0, width - first.width)))
+                return (first, measure(value, max(0, width - first.width)), false)
             }
             let first = measure(value, width / 2)
-            return (measure(title, max(0, width - first.width)), first)
+            return (measure(title, max(0, width - first.width)), first, false)
         }
+        let below: CGFloat = 4
         return ViewLayout(count: 1, sizing: { offer in
             let parts = sizes(offer)
+            if parts.stacked {
+                return CGSize(width: column + max(parts.title.width, parts.value.width),
+                              height: parts.title.height + below + parts.value.height)
+            }
             let natural = column + parts.title.width + gap + parts.value.width
-            let width = offer.width.isNaN || offer.width == .greatestFiniteMagnitude ? natural : max(natural, offer.width)
+            let width = unbounded(offer.width) ? natural : max(natural, offer.width)
             return CGSize(width: width, height: max(parts.title.height, parts.value.height))
-        }, draw: { rect, _ in
-            let parts = sizes(rect.size)
+        }, draw: { rect, proposal in
+            // A stacked pair is narrower than its offer, so it is measured by the offer again.
+            let parts = sizes(CGSize(width: max(rect.width, proposal.width), height: rect.height))
             let rtl = environment.layoutDirection == .rightToLeft
-            let titleX = rtl ? rect.maxX - column - parts.title.width : rect.minX + column
-            let valueX = rtl ? rect.minX : rect.maxX - parts.value.width
-            var preferences = title.render(in: CGRect(x: titleX, y: rect.midY - parts.title.height / 2,
-                                                      width: parts.title.width, height: parts.title.height))
-            merge(&preferences, value.render(in: CGRect(x: valueX, y: rect.midY - parts.value.height / 2,
-                                                        width: parts.value.width, height: parts.value.height)))
+            func place(_ size: CGSize, leading: CGFloat, y: CGFloat) -> CGRect {
+                CGRect(x: rtl ? rect.maxX - leading - size.width : rect.minX + leading, y: y,
+                       width: size.width, height: size.height)
+            }
+            let titleY = parts.stacked ? rect.minY : rect.midY - parts.title.height / 2
+            let valueY = parts.stacked ? rect.minY + parts.title.height + below : rect.midY - parts.value.height / 2
+            var preferences = title.render(in: place(parts.title, leading: column, y: titleY))
+            let valueLeading = parts.stacked ? column : rect.width - parts.value.width
+            merge(&preferences, value.render(in: place(parts.value, leading: valueLeading, y: valueY)))
             return preferences
         })
     }
@@ -319,8 +343,8 @@ extension ContentUnavailableView: LayoutView {
 }
 
 extension Label {
-    /// The icon at 48 points in the secondary color over the title (public probes
-    /// `unavailable_symbol_title_parts`, `unavailable_title_without_description`).
+    /// The icon, a symbol at 48 points in the secondary color, 15 points over the title (public probes
+    /// `unavailable_label_parts_frames`, `unavailable_symbol_title_parts`).
     @MainActor func unavailableLayout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues,
                                       revision: Int) -> ViewLayout? {
         guard environment[UnavailableLabelKey.self] else { return nil }
@@ -333,7 +357,7 @@ extension Label {
         iconEnvironment.foregroundPaint = .color(Color(UIColor.secondaryLabel))
         let icon = engine.build(self.icon, node: node.child(0), environment: iconEnvironment, revision: revision)
         let title = engine.build(self.title, node: node.child(1), environment: titleEnvironment, revision: revision)
-        let gap: CGFloat = 14
+        let gap: CGFloat = 15
         @MainActor func sizes(_ offer: CGSize) -> (icon: CGSize, title: CGSize) {
             (icon.size(CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude)),
              title.size(offer))
