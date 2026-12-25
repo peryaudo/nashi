@@ -77,6 +77,11 @@ def main():
                 shutil.copy(os.path.join(HERE, "object", name), os.path.join(include, "CObject", name))
 
     def swift(module, sources, extra, linked_files=()):
+        # What the system says of this module's flags, as pkg-config does: in no unit's files.
+        answers = os.path.join(HERE, "..", "..", "answers", module)
+        if os.path.isfile(answers):
+            with open(answers) as f:
+                extra = [*extra, *f.read().split()]
         command = [kept_swiftc(), "-target", triple, "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", "-O", "-wmo",
                    "-enable-library-evolution", "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
                    "-emit-library", "-module-link-name", module, "-module-cache-path", os.path.join(out, "module-cache"),
@@ -122,7 +127,12 @@ private let later = 9
 #else
 private let later = 0
 #endif
-public func bottomBody() -> Int { 0 + later }
+#if FLAGGED
+private let flagged = 1
+#else
+private let flagged = 0
+#endif
+public func bottomBody() -> Int { 0 + later + flagged }
 public func bottomHeader() -> Int { Int(base_constant()) }
 @inlinable public func bottomInline() -> Int { 0 }
 package func bottomPackage() -> Int { 4 }
@@ -130,7 +140,12 @@ package func bottomPackage() -> Int { 4 }
 MIDDLE = '''// SPDX-License-Identifier: Apache-2.0
 import Bottom
 
-public func middleBody() -> Int { bottomBody() + 0 }
+#if FLAGGED
+private let flagged = 1
+#else
+private let flagged = 0
+#endif
+public func middleBody() -> Int { bottomBody() + 0 + flagged }
 public func middleHeader() -> Int { bottomHeader() }
 @inlinable public func middleInline() -> Int { bottomInline() + 0 }
 package func middlePackage() -> Int { 4 }
@@ -141,7 +156,12 @@ import CObject
 import Middle
 
 public func baseBody() -> Int { 1 }
-public func baseHeader() -> Int { middleHeader() + middleBody() + middleInline() + Int(linked_value()) + shaped() }
+#if FLAGGED
+private let flagged = 1
+#else
+private let flagged = 0
+#endif
+public func baseHeader() -> Int { middleHeader() + middleBody() + middleInline() + Int(linked_value()) + Int(linked_constant()) + shaped() + flagged }
 #if SHAPED
 private func shaped() -> Int { 1 + 2 }
 #else
@@ -151,6 +171,8 @@ private func shaped() -> Int { 0 }
 package func basePackage() -> Int { 4 }
 '''
 HEADER = "// SPDX-License-Identifier: Apache-2.0\nstatic inline int base_constant(void) { return 2; }\n"
+LINKED_HEADER = ("// SPDX-License-Identifier: Apache-2.0\nint linked_value(void);\n"
+                 "static inline int linked_constant(void) { return 0; }\n")
 OBJECT = "// SPDX-License-Identifier: Apache-2.0\nint linked_value(void) { return 0; }\n"
 UIKIT = '''// SPDX-License-Identifier: Apache-2.0
 import Base
@@ -217,7 +239,7 @@ class ReuseTests(unittest.TestCase):
         write("Sources/ObjCRuntime/c/base.h", HEADER)
         write("Sources/ObjCRuntime/c/module.modulemap", 'module CBase { header "base.h" export * }\n')
         write("Sources/ObjCRuntime/object/linked.c", OBJECT)
-        write("Sources/ObjCRuntime/object/linked.h", "// SPDX-License-Identifier: Apache-2.0\nint linked_value(void);\n")
+        write("Sources/ObjCRuntime/object/linked.h", LINKED_HEADER)
         write("Sources/ObjCRuntime/object/module.modulemap", 'module CObject { header "linked.h" export * }\n')
         write("Sources/ObjCRuntime/bottom/Bottom.swift", BOTTOM)
         write("Sources/ObjCRuntime/middle/Middle.swift", MIDDLE)
@@ -481,6 +503,26 @@ class ReuseTests(unittest.TestCase):
         self.assert_every_framework_unit(self.check(None, "1230 5 6\n"))
         self.change("tools/build", '"-parse-as-library", "-O", "-whole-module-optimization"', '"-parse-as-library", "-Onone", "-whole-module-optimization"')
         self.assertGreater(len(self.check(None, "1230 5 6\n")), 5)
+
+    def test_a_flag_of_one_unit_of_the_frameworks(self):
+        # Only the command of the unit changes: no file that it or every unit reads.
+        for module, unit in (("Bottom", "frameworks.bottom"), ("Middle", "frameworks.middle"), ("Base", "frameworks.base")):
+            with self.subTest(unit=unit):
+                self.setUp()
+                answers = self.tree / "answers" / module
+                answers.parent.mkdir()
+                answers.write_text("-D FLAGGED\n")
+                # A newer time of a source, with the same content, has the build ask the units.
+                os.utime(self.tree / "Sources/ObjCRuntime/Base.swift")
+                units = self.check(None, "1330 5 6\n")
+                self.assertEqual(units[0], unit)
+
+    def test_a_c_header_that_a_later_unit_of_the_frameworks_makes(self):
+        self.change("Sources/ObjCRuntime/object/linked.h", "return 0", "return 5")
+        units = self.check(None, "1730 5 6\n")
+        self.assertEqual(units[0], "frameworks.object")
+        self.assertIn("frameworks.base", units)
+        self.assertNotIn("frameworks.headers", units)
 
     def test_the_shaper_the_frameworks_run_is_a_tool_of_theirs(self):
         self.change("tools/build-harfbuzz", '"swiftc_flags": []', '"swiftc_flags": ["-D", "SHAPED"]')
