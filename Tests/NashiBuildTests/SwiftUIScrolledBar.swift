@@ -132,9 +132,7 @@ import CoreGraphics
     }
 
     private static func settle(_ window: UIWindow) {
-        window.layoutIfNeeded()
-        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
-        window.layoutIfNeeded()
+        waitForDeferredWork(window)
     }
 
     private static func all(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap { all($0) } }

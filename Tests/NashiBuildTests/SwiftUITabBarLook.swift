@@ -10,10 +10,7 @@ private func require(_ condition: Bool, _ message: String) {
 }
 
 @MainActor private func settle(_ window: UIWindow) {
-    for _ in 0..<5 {
-        window.layoutIfNeeded()
-        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
-    }
+    waitForDeferredWork(window, seconds: 0.1)
 }
 
 @MainActor private func shown<Content: View>(_ root: Content, style: UIUserInterfaceStyle = .light) -> UIWindow {

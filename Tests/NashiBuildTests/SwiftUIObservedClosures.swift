@@ -51,10 +51,7 @@ private struct Pushing: View {
 }
 
 @MainActor private func settle(_ window: UIWindow) {
-    for _ in 0..<3 {
-        window.layoutIfNeeded()
-        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
-    }
+    waitForDeferredWork(window, seconds: 0.15)
 }
 
 @MainActor private func mount<V: View>(_ view: V) -> UIWindow {

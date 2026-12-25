@@ -75,10 +75,7 @@ private struct WidthFollowingPanel: View {
         window.rootViewController = host
         window.makeKeyAndVisible()
         defer { window.isHidden = true; window.rootViewController = nil }
-        for _ in 0..<3 {
-            window.layoutIfNeeded()
-            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
-        }
+        waitForDeferredWork(window, seconds: 0.06)
         check(window)
     }
 

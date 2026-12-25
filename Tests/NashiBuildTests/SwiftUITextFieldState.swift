@@ -118,9 +118,7 @@ private struct Listed: View {
         window.makeKeyAndVisible()
         defer { window.isHidden = true; window.rootViewController = nil }
         func settle() {
-            window.layoutIfNeeded()
-            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
-            window.layoutIfNeeded()
+            waitForDeferredWork(window)
         }
         settle()
         check(window, settle)

@@ -87,7 +87,8 @@ class Session:
 
     def ended(self):
         """The log of the process, which the client's arrival ends."""
-        for _ in range(20):
+        deadline = time.monotonic() + HANG_LIMIT
+        while time.monotonic() < deadline:
             result = subprocess.run([REPOSITORY / "nashi", "tree"], cwd=self.directory, env=self.environment,
                                     capture_output=True, text=True, timeout=HANG_LIMIT)
             if result.returncode != 0:
@@ -95,23 +96,24 @@ class Session:
             time.sleep(0.5)
         self.case.fail("the process did not end" + self.log())
 
-    def settled(self):
-        """The tree once two readings half a second apart agree, twice over.
+    def settled(self, unlike=None):
+        """The tree once two readings half a second apart agree, twice over, and it is not `unlike`.
 
         The first agreement of a session brings the client and answers with the screen without it.
         """
         previous, agreements = None, 0
-        for _ in range(20):
+        deadline = time.monotonic() + HANG_LIMIT
+        while time.monotonic() < deadline:
             tree = json.loads(self.command("tree"))
             if tree == previous:
                 agreements += 1
-                if agreements == 2:
+                if agreements >= 2 and tree != unlike:
                     return tree
                 previous = None
             else:
                 previous = tree
             time.sleep(0.5)
-        self.case.fail("the tree never settled" + self.log())
+        self.case.fail("the tree never settled, or never changed" + self.log())
 
 
 class AccessibilityModifierTests(unittest.TestCase):
@@ -128,7 +130,7 @@ class AccessibilityModifierTests(unittest.TestCase):
                 for number in PAGES:
                     # The button at the top shows the next page.
                     session.command("tap", "201,84")
-                    tree = session.settled()
+                    tree = session.settled(unlike=previous)
                     self.assertNotEqual(tree, previous, "page %d did not appear" % number)
                     previous = tree
                     with self.subTest(page=number):

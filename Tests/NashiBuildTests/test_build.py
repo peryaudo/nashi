@@ -168,6 +168,39 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 """
 
 
+def eventually(check):
+    """What `check` gives once none of its assertions fails; after HANG_LIMIT the last failure stands."""
+    deadline = time.monotonic() + HANG_LIMIT
+    while True:
+        try:
+            return check()
+        # The last two come of looking up a node that is not there yet.
+        except (AssertionError, IndexError, StopIteration):
+            if time.monotonic() > deadline:
+                raise
+            time.sleep(0.05)
+
+
+def settled_screen(command, loaded):
+    """Waits until `loaded` passes on the screen's tree and two readings agree. The readings are
+    unobserved, so none of them counts towards bringing the accessibility client."""
+    previous = None
+
+    def check():
+        nonlocal previous
+        last, previous = previous, json.loads(command("tree", "--no-client"))
+        loaded(previous)
+        assert previous == last, "the screen still changes"
+
+    eventually(check)
+
+
+def tree_nodes(node):
+    yield node
+    for child in node["children"]:
+        yield from tree_nodes(child)
+
+
 class BuildTests(unittest.TestCase):
     def make_package(self, scratch, manifest=MANIFEST):
         package = Path(scratch) / "Minimal App"
@@ -2584,7 +2617,8 @@ import Glibc
 print("Headless session")
 fflush(nil)
 if CommandLine.arguments.contains("wait") {
-    sleep(30)
+    // Longer than the test can take: it ends this session itself.
+    sleep(3600)
 }
 ''')
             launcher = REPOSITORY / "nashi"
@@ -2605,8 +2639,8 @@ if CommandLine.arguments.contains("wait") {
             try:
                 os.kill(pid, 0)
                 log = first_directory / "output.log"
-                deadline = time.monotonic() + 5
-                while not log.read_text() and time.monotonic() < deadline:
+                deadline = time.monotonic() + HANG_LIMIT
+                while log.read_text() != "Headless session\n" and time.monotonic() < deadline:
                     time.sleep(0.01)
                 self.assertEqual(log.read_text(), "Headless session\n")
                 first_data = command("fs", "path")["path"]
@@ -3036,7 +3070,7 @@ precondition(germanSize.width > englishSize.width)
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"],
-                 str(HERE / "SwiftUIFirstScreenLayout.swift"),
+                 str(HERE / "SwiftUIFirstScreenLayout.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3090,21 +3124,38 @@ precondition(germanSize.width > englishSize.width)
                 return [line for line in (latest / "output.log").read_text().splitlines() if line.startswith("tab ")]
 
             try:
-                time.sleep(2)
+                def loaded(tree):
+                    strings = [node["text"]["string"] for node in tree_nodes(tree) if node.get("text")]
+                    self.assertTrue({"Harbour", "One", "Two", "3"} <= set(strings), strings)
+                    self.assertEqual(events(), ["tab appear one"])
+
+                settled_screen(command, loaded)
                 command("tree", "--bring-client")
-                items, texts = read()
-                self.assertEqual([item[:3] for item in items], [("One", None, selected), ("Two", "3", button)])
-                self.assertLess(items[0][3], items[1][3])
-                self.assertIn("Harbour", texts)
+
+                def first():
+                    items, texts = read()
+                    self.assertEqual([item[:3] for item in items], [("One", None, selected), ("Two", "3", button)])
+                    self.assertLess(items[0][3], items[1][3])
+                    self.assertIn("Harbour", texts)
+
+                eventually(first)
                 command("tap", "244,822")
-                items, texts = read()
-                self.assertEqual([item[:3] for item in items], [("One", None, button), ("Two", "3", selected)])
-                self.assertNotIn("Harbour", texts)
-                self.assertEqual(events(), ["tab appear one", "tab write 2", "tab appear two", "tab disappear one"])
+
+                def second():
+                    items, texts = read()
+                    self.assertEqual([item[:3] for item in items], [("One", None, button), ("Two", "3", selected)])
+                    self.assertNotIn("Harbour", texts)
+                    self.assertEqual(events(), ["tab appear one", "tab write 2", "tab appear two", "tab disappear one"])
+
+                eventually(second)
                 command("tap", "158,822")
-                items, texts = read()
-                self.assertIn("Harbour", texts)
-                self.assertEqual(events()[4:], ["tab write 1", "tab appear one", "tab disappear two"])
+
+                def third():
+                    items, texts = read()
+                    self.assertIn("Harbour", texts)
+                    self.assertEqual(events()[4:], ["tab write 1", "tab appear one", "tab disappear two"])
+
+                eventually(third)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
@@ -3114,7 +3165,7 @@ precondition(germanSize.width > englishSize.width)
             flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
-                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITabBarLook.swift"),
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITabBarLook.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3181,7 +3232,11 @@ precondition(germanSize.width > englishSize.width)
                     session = command("run", "tab-bar-picture", "--appearance", style).strip()
                     pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
                     try:
-                        time.sleep(2)
+                        def loaded(tree):
+                            strings = {node["text"]["string"] for node in tree_nodes(tree) if node.get("text")}
+                            self.assertEqual(strings, {"3", "Home", "Profile", "Saved", "Search"})
+
+                        settled_screen(command, loaded)
                         tree = list(nodes(json.loads(command("tree"))))
                         image = Path(scratch) / f"{style}.png"
                         command("screenshot", "-o", str(image))
@@ -3238,7 +3293,6 @@ precondition(germanSize.width > englishSize.width)
                     yield from nodes(child)
 
             def read():
-                time.sleep(0.5)
                 tree = list(nodes(json.loads(command("tree"))))
                 fields = [node for node in tree if node["class"] == "UITextField"]
                 elements = [element for node in tree for element in node.get("accessibilityElements", [])]
@@ -3246,7 +3300,6 @@ precondition(germanSize.width > englishSize.width)
                 return fields, elements, labels
 
             def shot(name):
-                time.sleep(0.5)
                 image = Path(scratch) / f"{name}.png"
                 command("screenshot", "-o", str(image))
                 return png_pixels(image.read_bytes())
@@ -3264,92 +3317,127 @@ precondition(germanSize.width > englishSize.width)
             session = command("run", "text-fields").strip()
             pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
             try:
-                time.sleep(2)
+                def loaded(tree):
+                    self.assertEqual(sum(node["class"] == "UITextField" for node in tree_nodes(tree)), 3)
+
+                settled_screen(command, loaded)
                 # A second reading of an unchanged screen brings the accessibility client.
                 command("tree")
                 command("tree")
-                fields, elements, labels = read()
-                self.assertEqual(len(fields), 3)
-                name, mail, secret = [node["rootFrame"] for node in fields]
-                self.assertEqual([frame[0] for frame in (name, mail, secret)], [20, 20, 20])
-                self.assertEqual([frame[2] for frame in (name, mail, secret)], [362, 362, 362])
-                self.assertEqual(mail[3], 34)
-                entries = [(element["value"], element["traits"]) for element in elements
-                           if element["traits"] in (262144, 2359296, 17039360)]
-                self.assertEqual(entries, [("Name", 262144), ("you@example.org", 262144),
-                                           ("first\nsecond", 262144), ("Password", 17039360)])
-                self.assertIn("focus none", labels)
-                pixel = shot("rest")
-                # Placeholders are gray, typed text darker; the vertical field has two lines.
-                for frame in (name, mail, secret):
-                    self.assertGreater(inked(pixel, frame, 230, inset=2), 30)
-                    self.assertEqual(inked(pixel, frame, 100, inset=2), 0)
-                notes = next(element["frame"] for element in elements if element["value"] == "first\nsecond")
-                half = notes[3] / 2
-                for top in (notes[1], notes[1] + half):
-                    self.assertGreater(inked(pixel, [notes[0], top, notes[2], half], 100), 30)
-                # The rounded border: a line along the top of the second field and of no other.
-                middle = round((mail[0] + mail[2] / 2) * 3)
-                self.assertLess(pixel(middle, round(mail[1] * 3))[0], 240)
-                self.assertEqual(pixel(middle, round(name[1] * 3))[0], 255)
-                keys = pixel(201 * 3, 700 * 3)[:3]
+
+                def resting():
+                    fields, elements, labels = read()
+                    self.assertEqual(len(fields), 3)
+                    name, mail, secret = [node["rootFrame"] for node in fields]
+                    self.assertEqual([frame[0] for frame in (name, mail, secret)], [20, 20, 20])
+                    self.assertEqual([frame[2] for frame in (name, mail, secret)], [362, 362, 362])
+                    self.assertEqual(mail[3], 34)
+                    entries = [(element["value"], element["traits"]) for element in elements
+                               if element["traits"] in (262144, 2359296, 17039360)]
+                    self.assertEqual(entries, [("Name", 262144), ("you@example.org", 262144),
+                                               ("first\nsecond", 262144), ("Password", 17039360)])
+                    self.assertIn("focus none", labels)
+                    pixel = shot("rest")
+                    # Placeholders are gray, typed text darker; the vertical field has two lines.
+                    for frame in (name, mail, secret):
+                        self.assertGreater(inked(pixel, frame, 230, inset=2), 30)
+                        self.assertEqual(inked(pixel, frame, 100, inset=2), 0)
+                    notes = next(element["frame"] for element in elements if element["value"] == "first\nsecond")
+                    half = notes[3] / 2
+                    for top in (notes[1], notes[1] + half):
+                        self.assertGreater(inked(pixel, [notes[0], top, notes[2], half], 100), 30)
+                    # The rounded border: a line along the top of the second field and of no other.
+                    middle = round((mail[0] + mail[2] / 2) * 3)
+                    self.assertLess(pixel(middle, round(mail[1] * 3))[0], 240)
+                    self.assertEqual(pixel(middle, round(name[1] * 3))[0], 255)
+                    keys = pixel(201 * 3, 700 * 3)[:3]
+                    return name, mail, secret, keys
+
+                name, mail, secret, keys = eventually(resting)
 
                 command("tap", center(name))
-                fields, elements, labels = read()
-                self.assertIn("focus name", labels)
-                self.assertEqual([element["traits"] for element in elements if element["value"] == "Name"], [2359296])
+
+                def name_focused():
+                    fields, elements, labels = read()
+                    self.assertIn("focus name", labels)
+                    self.assertEqual([element["traits"] for element in elements if element["value"] == "Name"], [2359296])
+
+                eventually(name_focused)
                 command("type", "Ada")
-                fields, elements, labels = read()
-                self.assertIn("submits 0 Ada ", labels)
-                self.assertEqual([element["value"] for element in elements if element["traits"] == 2359296], ["Ada"])
-                pixel = shot("typed")
-                self.assertGreater(inked(pixel, fields[0]["rootFrame"], 100), 30)
-                self.assertNotEqual(pixel(201 * 3, 700 * 3)[:3], keys, "no keyboard")
 
+                def name_typed():
+                    fields, elements, labels = read()
+                    self.assertIn("submits 0 Ada ", labels)
+                    self.assertEqual([element["value"] for element in elements if element["traits"] == 2359296], ["Ada"])
+                    pixel = shot("typed")
+                    self.assertGreater(inked(pixel, fields[0]["rootFrame"], 100), 30)
+                    self.assertNotEqual(pixel(201 * 3, 700 * 3)[:3], keys, "no keyboard")
+
+                eventually(name_typed)
                 command("tap", center(mail))
-                fields, elements, labels = read()
-                self.assertIn("focus mail", labels)
-                command("type", "x\n")
-                fields, elements, labels = read()
-                # The return key runs the action and takes the focus and the keyboard away.
-                self.assertIn("submits 1 Ada x", labels)
-                self.assertIn("focus none", labels)
-                self.assertEqual([element for element in elements if element["traits"] == 2359296], [])
-                pixel = shot("returned")
-                self.assertEqual(pixel(201 * 3, 700 * 3)[:3], keys, "the keyboard stayed")
 
+                def mail_focused():
+                    fields, elements, labels = read()
+                    self.assertIn("focus mail", labels)
+
+                eventually(mail_focused)
+                command("type", "x\n")
+
+                def submitted():
+                    fields, elements, labels = read()
+                    # The return key runs the action and takes the focus and the keyboard away.
+                    self.assertIn("submits 1 Ada x", labels)
+                    self.assertIn("focus none", labels)
+                    self.assertEqual([element for element in elements if element["traits"] == 2359296], [])
+                    pixel = shot("returned")
+                    self.assertEqual(pixel(201 * 3, 700 * 3)[:3], keys, "the keyboard stayed")
+
+                eventually(submitted)
                 command("tap", center(secret))
                 command("type", "pw")
-                fields, elements, labels = read()
-                self.assertEqual([element["value"] for element in elements if element["traits"] == 19136512],
-                                 ["\u2022\u2022"])
-                secret = fields[2]["rootFrame"]
-                self.assertEqual(secret[3], 22)
-                pixel = shot("secret")
-                self.assertGreater(inked(pixel, secret, 100), 30)
-                # Two dots: nothing is inked farther along the field.
-                self.assertEqual(inked(pixel, [secret[0] + 60, secret[1], secret[2] - 60, secret[3]], 100), 0)
 
-                # The written traits join the field's own.
-                long = [element for element in elements if element["value"] == "one\ntwo"]
-                self.assertEqual([element["traits"] for element in long], [262144 | 65536])
-                frame = long[0]["frame"]
-                self.assertEqual(frame[3], 40)
+                def secret_typed():
+                    fields, elements, labels = read()
+                    self.assertEqual([element["value"] for element in elements if element["traits"] == 19136512],
+                                     ["\u2022\u2022"])
+                    secret = fields[2]["rootFrame"]
+                    self.assertEqual(secret[3], 22)
+                    pixel = shot("secret")
+                    self.assertGreater(inked(pixel, secret, 100), 30)
+                    # Two dots: nothing is inked farther along the field.
+                    self.assertEqual(inked(pixel, [secret[0] + 60, secret[1], secret[2] - 60, secret[3]], 100), 0)
 
-                def blue(pixel):
+                eventually(secret_typed)
+
+                def blue(pixel, frame):
                     x, y, width, height = frame
                     return sum(pixel(column, row)[2] > 200 and pixel(column, row)[0] < 80
                                for row in range(round(y * 3), round((y + height) * 3))
                                for column in range(round(x * 3), round((x + width) * 3)))
 
-                self.assertEqual(blue(shot("long")), 0)
+                def written_traits():
+                    fields, elements, labels = read()
+                    # The written traits join the field's own.
+                    long = [element for element in elements if element["value"] == "one\ntwo"]
+                    self.assertEqual([element["traits"] for element in long], [262144 | 65536])
+                    frame = long[0]["frame"]
+                    self.assertEqual(frame[3], 40)
+                    self.assertEqual(blue(shot("long"), frame), 0)
+                    return frame
+
+                frame = eventually(written_traits)
+
                 command("tap", center(frame))
                 # An insertion point stands after the typed text, which is on the last line shown.
                 command("type", "\nthree")
-                fields, elements, labels = read()
-                pixel = shot("long-typed")
-                self.assertGreater(blue(pixel), 60)
-                self.assertGreater(inked(pixel, [frame[0], frame[1] + 18, frame[2], frame[3] - 18], 100), 30)
+
+                def typed_on():
+                    fields, elements, labels = read()
+                    pixel = shot("long-typed")
+                    self.assertGreater(blue(pixel, frame), 60)
+                    self.assertGreater(inked(pixel, [frame[0], frame[1] + 18, frame[2], frame[3] - 18], 100), 30)
+
+                eventually(typed_on)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
@@ -3359,7 +3447,7 @@ precondition(germanSize.width > englishSize.width)
             flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
-                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITextFieldState.swift"),
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITextFieldState.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3502,7 +3590,7 @@ precondition(germanSize.width > englishSize.width)
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"],
-                 str(HERE / "SwiftUIShapeDrawing.swift"),
+                 str(HERE / "SwiftUIShapeDrawing.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3634,7 +3722,7 @@ precondition(germanSize.width > englishSize.width)
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"],
-                 str(HERE / "SwiftUIObservedClosures.swift"),
+                 str(HERE / "SwiftUIObservedClosures.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3651,7 +3739,7 @@ precondition(germanSize.width > englishSize.width)
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"],
-                 str(HERE / "SwiftUIScrolledBar.swift"),
+                 str(HERE / "SwiftUIScrolledBar.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3675,8 +3763,22 @@ precondition(germanSize.width > englishSize.width)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
-            self.assertEqual(run.returncode, 0, run.stderr)
+
+            def run(*mode):
+                # One wait of the program may last HANG_LIMIT and then names what did not advance.
+                return subprocess.run([executable, str(HANG_LIMIT), *mode], env=environment, capture_output=True,
+                                      text=True, timeout=2 * HANG_LIMIT)
+
+            passed = run()
+            self.assertEqual(passed.returncode, 0, passed.stderr)
+            views = "bare, stacked, custom, button, around"
+            for mode, diagnostic in (
+                    ("hidden-goes-on", "A row out of sight reads no more entries: went on: " + views),
+                    ("return-stays-still", "A row back in sight advances again: did not advance: " + views)):
+                with self.subTest(mode):
+                    broken = run(mode)
+                    self.assertLess(broken.returncode, 0, broken.stderr)
+                    self.assertIn(diagnostic, broken.stderr)
 
     def test_swiftui_overlay_control_frames(self):
         with tempfile.TemporaryDirectory(prefix="nashi-overlay-control-frames-") as scratch:
@@ -3685,7 +3787,7 @@ precondition(germanSize.width > englishSize.width)
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"],
-                 str(HERE / "SwiftUIOverlayControlFrames.swift"),
+                 str(HERE / "SwiftUIOverlayControlFrames.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3702,7 +3804,7 @@ precondition(germanSize.width > englishSize.width)
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"],
-                 str(HERE / "SwiftUIPushedScreens.swift"),
+                 str(HERE / "SwiftUIPushedScreens.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3719,7 +3821,7 @@ precondition(germanSize.width > englishSize.width)
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-parse-as-library", *flags["swiftc_flags"],
-                 str(HERE / "SwiftUIAccessibilityEnvironment.swift"),
+                 str(HERE / "SwiftUIAccessibilityEnvironment.swift"), str(HERE / "DeferredWork.swift"),
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
@@ -3759,7 +3861,13 @@ precondition(germanSize.width > englishSize.width)
             session = command("run", "client-field").strip()
             pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
             try:
-                time.sleep(2)
+                # The search field comes with the list that replaces the progress view.
+                def loaded(tree):
+                    found = magnifiers(tree)
+                    self.assertEqual(len(found), 1, found)
+                    self.assertAlmostEqual(found[0], 62 / 3, delta=1e-4)
+
+                settled_screen(command, loaded)
                 widths = [magnifiers(json.loads(command("tree"))) for _ in range(3)]
                 for found, width in zip(widths, (62 / 3, 62 / 3, 61 / 3)):
                     self.assertEqual(len(found), 1, widths)
@@ -3796,7 +3904,13 @@ precondition(germanSize.width > englishSize.width)
             session = command("run", "client-field").strip()
             pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
             try:
-                time.sleep(2)
+                # The search field comes with the list that replaces the progress view.
+                def loaded(tree):
+                    found = magnifiers(tree)
+                    self.assertEqual(len(found), 1, found)
+                    self.assertAlmostEqual(found[0], 62 / 3, delta=1e-4)
+
+                settled_screen(command, loaded)
                 command("tree", "--no-client", "--bring-client", status=2)
                 flags = ["--no-client"] * 3 + ["--bring-client", "--no-client"]
                 widths = [magnifiers(json.loads(command("tree", flag))) for flag in flags]

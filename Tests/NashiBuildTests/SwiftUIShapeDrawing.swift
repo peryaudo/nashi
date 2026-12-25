@@ -434,9 +434,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         var bytes: [UInt8] = []
         let width = Int(window.bounds.width), height = Int(window.bounds.height)
         func render() {
-            window.layoutIfNeeded()
-            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
-            window.layoutIfNeeded()
+            waitForDeferredWork(window)
             let format = UIGraphicsImageRendererFormat()
             format.scale = 1
             format.opaque = false

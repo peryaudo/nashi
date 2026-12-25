@@ -52,10 +52,7 @@ private struct LoadingList: View {
     }
 
     private static func settle(_ window: UIWindow) {
-        for _ in 0..<5 {
-            window.layoutIfNeeded()
-            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
-        }
+        waitForDeferredWork(window, seconds: 0.1)
     }
 
     private static func shown(_ controller: UIViewController) -> UIWindow {

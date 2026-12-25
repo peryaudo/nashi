@@ -63,10 +63,7 @@ private struct Installed<Content: View>: View {
     window.makeKeyAndVisible()
     defer { window.isHidden = true; window.rootViewController = nil }
     func settle() -> Int {
-        for _ in 0..<5 {
-            window.layoutIfNeeded()
-            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
-        }
+        waitForDeferredWork(window, seconds: 0.1)
         return readings.values[name]?.count ?? 0
     }
     let mounted = settle()
@@ -88,10 +85,7 @@ private struct Installed<Content: View>: View {
         window.makeKeyAndVisible()
         defer { window.isHidden = true; window.rootViewController = nil }
         func settle() {
-            for _ in 0..<5 {
-                window.layoutIfNeeded()
-                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
-            }
+            waitForDeferredWork(window, seconds: 0.1)
         }
         func expect(_ names: Set<String>) {
             let read = Set(readings.values.keys)

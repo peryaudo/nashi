@@ -348,8 +348,7 @@ private extension View {
         }
         mounted(content("Elm", prompt: "Find a tree")) { host, window in
             host.rootView = content("", prompt: "Find a tree")
-            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
-            window.layoutIfNeeded()
+            waitForDeferredWork(window)
             let field = descendants(host.view, of: UISearchTextField.self).first!
             let strongest = pixels(field, in: CGRect(x: 37, y: 4, width: 90, height: 21)).max { $0[3] < $1[3] }!
             precondition(field.text == "" && isPrompt(strongest), "a cleared field draws no placeholder: \(strongest)")
