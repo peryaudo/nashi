@@ -39,9 +39,11 @@ if mode == "named" {
         let latinFont = UIFont(name: latinName, size: 17)!
         let japaneseFont = UIFont(name: japaneseName, size: 17)!
         let measured = size(mixed, system)
-        precondition(close(measured.width, size(latin, latinFont).width + size(japanese, japaneseFont).width))
-        // The seven kana and kanji take one em each.
-        precondition(close(size(japanese, system).width, 7 * 17))
+        precondition(close(measured.width, size(latin, latinFont).width + size(japanese, system).width))
+        // The face by name takes one em for each of the seven kana and kanji. The system font
+        // sets the two kanji and the five kana as narrow as iOS does at 17.
+        precondition(close(size(japanese, japaneseFont).width, 7 * 17))
+        precondition(close(size(japanese, system).width, 17 * (2 * 1019.0 / 1028 + 5 * 2067.0 / 2179)))
         precondition(measured.height == system.lineHeight)
         precondition(size(latin, system).width == size(latin, latinFont).width)
     }
