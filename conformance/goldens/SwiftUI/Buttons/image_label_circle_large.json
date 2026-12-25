@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Buttons/image_label_circle_large",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedShape": [164.0, 493.0, 74.0, 44.0],
+        "borderedSystem": [170.166667, 371.666667, 61.666667, 54.666667],
+        "prominentShape": [164.0, 543.0, 74.0, 44.0],
+        "prominentSystem": [170.166667, 432.333333, 61.666667, 54.666667],
+        "shapeLabel": [90.0, 345.666667, 222.0, 20.0],
+        "systemLabel": [96.166667, 315.0, 209.666667, 24.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99510c03442bfe5b7b48676b668fb5a4b44b627c80ce64a9b1b9c1635ad44f83"
+}

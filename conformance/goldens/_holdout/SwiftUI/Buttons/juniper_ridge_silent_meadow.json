@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Buttons/juniper_ridge_silent_meadow",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedShape": [185.0, 476.0, 32.0, 40.0],
+        "borderedSystem": [177.5, 402.666667, 47.0, 30.666667],
+        "prominentShape": [185.0, 522.0, 32.0, 40.0],
+        "prominentSystem": [177.5, 439.333333, 47.0, 30.666667],
+        "shapeLabel": [106.0, 366.666667, 190.0, 30.0],
+        "systemLabel": [98.5, 340.0, 205.0, 20.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36fe337d097e6e674217f7ce7fc2b37c64d4d545f3a786a96c284e0821c337c7"
+}
