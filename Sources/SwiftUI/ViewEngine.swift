@@ -21,6 +21,8 @@ internal struct SafeArea {
     let frame: CGRect
     let container: UIEdgeInsets
     let keyboard: CGFloat
+    // How much of the insets modifiers have added to the screen's.
+    var added = UIEdgeInsets.zero
 
     // Content that ends at or above the keyboard is inset by it; content that reaches
     // past its top has ignored it.

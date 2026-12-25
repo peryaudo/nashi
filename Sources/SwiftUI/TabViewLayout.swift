@@ -414,6 +414,6 @@ extension TabView: LayoutView {
                 }
             }
             return preferences
-        })
+        }).leavingAddedAreas(engine)
     }
 }

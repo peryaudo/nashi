@@ -737,7 +737,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 }
             }
             return preferences
-        })
+        }).leavingAddedAreas(engine)
     }
 }
 

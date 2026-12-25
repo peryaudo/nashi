@@ -14,23 +14,22 @@ https://developer.apple.com/documentation/swiftui.
 
 - `scroll_inset_edges`, `scroll_safe_area_padding`, `scroll_ignores_safe_area` and `scroll_keyboard_inset` (the memo's U24-U27) wait for
   `ScrollView`, which `SwiftUI/ScrollContainers` declares. What a scroll view does under an added area is to be checked when it lands.
-- `inset_default_spacing_beside_text`: the oracle puts 4.041992 points between the view and a 17 point BIZ UDGothic `Text` of an inset above
-  or below it; the target puts its stack distance, 12.03 above the text and 13.98 below it. A recording of the default distance between a
-  color and such a text in a `VStack`, both orders, and of insets with other fonts and sizes would settle whether the stack rule or the
-  inset's own is wrong.
-- `keyboard_list_inset`: the oracle counts a second scroll view, 402 by 22 at (0, 62), while the text field is edited. The target's
-  `UITextField` has none. Every value of the list's own scroll view matches.
+- `inset_default_spacing_beside_text`: beside a 17 point BIZ UDGothic `Text` the oracle puts 4.041992 points from a color above it (in a
+  `VStack` and in insets on both edges) and 5.992676 from a color below it; the target's stacks put 12.03 and 13.98. The insets now take the
+  stack's distance, so what differs is the stack's spacing of a custom font, a rule fitted to the system font
+  ([Text](../../spec/SwiftUI/Text.md), L9). The three sizes recorded (2.77474, 4.041992, 7.750651) do not fix a rule. Recordings of a color
+  and a `Text` of several custom fonts at many sizes would settle it.
+- `padding_accumulates_with_device`: every frame matches. Its `tab.inset` and `tab.padding` records find a `UITabBar` by class name and
+  its frame (0, 791, 402, 83); the target draws the bar without that UIKit type ([TabView](TabView.md)), so it counts none.
 
 ## Traps
 
-- Several views as the content or the modified view of `safeAreaInset`, or under `safeAreaPadding`.
 - A spacing or length that is not finite.
 
 ## Not verified
 
 - The default spacing beside a `Text` in the system body and title fonts. A system-font probe belongs under `SwiftUI/SystemFont`, and
   the area's public probes are at their limit of 40.
-- A `NavigationStack` or `TabView` inside an added area: they lay out from the device's insets, not the added ones. Around one, an inset is
-  taken from the safe area the screen has.
+- A `NavigationStack` or `TabView` inside a top or side inset: recorded at the bottom only.
 - A list's scroll indicator beside an added side area.
 - A keyboard of another height, and landscape.

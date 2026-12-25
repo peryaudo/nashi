@@ -99,8 +99,8 @@ Probe names are under `SwiftUI/SafeAreaInsets/`. Frames are on the 402 by 874 sc
 - U4, U5. The result is as long as the view, the spacing and the content, and as wide as the wider of the two. The view is centered across it
   and the content is aligned to the view, not to the space offered, also when it is wider than the view (`inset_fixed_view_alignment`,
   `inset_alignment_narrow_and_wide`, `inset_leading_alignment`).
-- U6. `nil` spacing is 8 beside a color (`inset_spacing_values`). Beside a `Text` under or over the view it is 4.041992 for 17 point
-  BIZ UDGothic (`inset_default_spacing_beside_text`); no rule is known for that figure, and the target takes the distance a `VStack` would.
+- U6. `nil` spacing is 8 beside a color (`inset_spacing_values`). A `Text` in the content above or below the view keeps, on either edge, the
+  distance it has from a color above it in a `VStack` (U28).
   Spacing is part of what is added to the safe area, and a negative one reduces it. An `if` that is false keeps a written spacing and no
   other; a written `EmptyView` leaves the view no length at all (`inset_empty_content`). The target offers the content the space less the
   spacing, which is what makes the latter come out.
@@ -144,17 +144,18 @@ Probe names are under `SwiftUI/SafeAreaInsets/`. Frames are on the 402 by 874 sc
 - U22. `safeAreaPadding(.bottom, 20)` gives 355 (`keyboard_bottom_padding`).
 - U23. A list with a bottom inset has `adjustedContentInset.bottom` 385 (`keyboard_list_inset`).
 
+### Text, containers and several views
+
+- U28. Beside 17 point BIZ UDGothic the default distance is 4.041992 from a color above the text, in a `VStack` and in insets on both edges,
+  and 5.992676 from a color below it in a `VStack`; at 12 and 34 points an inset gives 2.77474 and 7.750651
+  (`inset_default_spacing_beside_text`). The target takes its stack distance for that font, which differs (see the gaps file).
+- U29. A `NavigationStack` or `TabView` inside an added area lays out from the screen's safe area: its content and bars stand where they
+  would without the inset or padding, while its own frame is the narrowed one (`padding_accumulates_with_device`). The recordings are of
+  the bottom edge; the target does the same on every edge.
+- U30. Several views as inset content lie over each other as in a `ZStack`. A `Group` of two views under `safeAreaInset` or
+  `safeAreaPadding` is stacked as its container stacks and inset as one view (`inset_on_child_of_stack`).
+
 ## Unspecified: confirm with a probe
-
-### Asked after the first recordings
-
-- U28. The default spacing beside a `Text`: a color and the text in a `VStack` with no spacing written, both orders, and insets above and below
-  with BIZ UDGothic at 12 and 34 points beside 17 (`inset_default_spacing_beside_text`). The system body and title fonts are not asked: a
-  system-font probe stands under `SwiftUI/SystemFont` and the area's public probes are at their limit of 40.
-- U29. A bottom inset and bottom padding around a `NavigationStack` and a `TabView`: the frames and safe areas of the content, the container and
-  the inset content, and the bars' frames (`padding_accumulates_with_device`).
-- U30. Two views as the content of `safeAreaInset`, and `safeAreaInset` and `safeAreaPadding` on a `Group` of two views: each child's frame
-  (`inset_on_child_of_stack`).
 
 ### ScrollView (probes apart)
 
@@ -168,7 +169,8 @@ The goldens of the `scroll_` probes hold these; the target has no `ScrollView` y
 
 ## Not probed
 
-- A `NavigationStack` or `TabView` with an added area inside it: the bars' places.
+- A `NavigationStack` or `TabView` inside a top or side inset.
+- Several views of content with a leading, trailing, top or bottom alignment, and a `Group` inside an `HStack` or `ZStack`.
 - Body evaluation counts when the inset content changes size.
 - Other screen sizes and landscape.
 - A spacing or a length that is not finite; the target traps.

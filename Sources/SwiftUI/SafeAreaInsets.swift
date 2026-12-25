@@ -62,9 +62,29 @@ extension ViewEngine {
             container: UIEdgeInsets(top: outer.top + added.top, left: outer.left + added.left,
                                     bottom: (covered ? area.container.bottom : outer.bottom) + added.bottom,
                                     right: outer.right + added.right),
-            keyboard: covered ? outer.bottom + added.bottom : 0)
+            keyboard: covered ? outer.bottom + added.bottom : 0,
+            added: UIEdgeInsets(top: area.added.top + added.top, left: area.added.left + added.left,
+                                bottom: area.added.bottom + added.bottom, right: area.added.right + added.right))
         defer { addedArea = previous }
         return draw(inner)
+    }
+
+    /// Draws what takes no part in added areas: from a safe edge of theirs `rect` reaches to the screen's again
+    /// (SwiftUI/SafeAreaInsets/padding_accumulates_with_device).
+    func drawLeavingAddedAreas(in rect: CGRect, _ draw: (CGRect) -> Preferences) -> Preferences {
+        guard let area = addedArea else { return draw(rect) }
+        let insets = area.insets(endingAt: rect.maxY)
+        func restored(_ distance: CGFloat, _ inset: CGFloat, _ added: CGFloat) -> CGFloat {
+            abs(distance - inset) < 0.001 ? added : 0
+        }
+        let top = restored(rect.minY - area.frame.minY, insets.top, area.added.top)
+        let bottom = restored(area.frame.maxY - rect.maxY, insets.bottom, area.added.bottom)
+        let left = restored(rect.minX - area.frame.minX, insets.left, area.added.left)
+        let right = restored(area.frame.maxX - rect.maxX, insets.right, area.added.right)
+        addedArea = nil
+        defer { addedArea = area }
+        return draw(CGRect(x: rect.minX - left, y: rect.minY - top,
+                           width: rect.width + left + right, height: rect.height + top + bottom))
     }
 
     /// How far a list in `rect` reaches sideways: over the added areas it ends at.
@@ -75,10 +95,30 @@ extension ViewEngine {
     }
 }
 
-/// The one view of a modified view or of inset content; what several would do is not recorded.
-private func single(_ layout: ViewLayout, _ api: String) -> ViewLayout {
-    if let members = layout.members, members.count > 1 { nashiUnimplemented("\(api) of several views") }
-    return layout
+extension ViewLayout {
+    /// This layout drawn as a container that lays out from the screen's safe area alone.
+    @MainActor func leavingAddedAreas(_ engine: ViewEngine) -> ViewLayout {
+        var result = self
+        let draw = draw
+        result.draw = { rect, proposal in
+            engine.drawLeavingAddedAreas(in: rect) { draw($0, $0 == rect ? proposal : $0.size) }
+        }
+        return result
+    }
+}
+
+/// Several views as one (SwiftUI/SafeAreaInsets/inset_on_child_of_stack): in a stack along `axis`, or
+/// over each other without one.
+@MainActor private func combined(_ layout: ViewLayout, axis: Bool?, alignment: Alignment,
+                                 environment: EnvironmentValues) -> ViewLayout {
+    guard let members = layout.members, members.count > 1 else { return layout }
+    return stackLayout(members, axis: axis, spacing: nil, alignment: alignment, environment: environment)
+}
+
+/// A modified view of several views is stacked as the container around it stacks.
+@MainActor private func modified(_ layout: ViewLayout, environment: EnvironmentValues) -> ViewLayout {
+    combined(layout, axis: EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false,
+             alignment: .center, environment: environment)
 }
 
 private func offered(_ offer: CGFloat, less amount: CGFloat) -> CGFloat {
@@ -91,8 +131,8 @@ private nonisolated struct SafeAreaPaddingView<Content: View>: View, LayoutView 
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = single(engine.build(content, node: node.child(0), environment: environment, revision: revision),
-                           "View.safeAreaPadding(_:)")
+        let child = modified(engine.build(content, node: node.child(0), environment: environment, revision: revision),
+                             environment: environment)
         // A negative length adds nothing (SwiftUI/SafeAreaInsets/padding_accumulates_with_device).
         func amount(_ length: CGFloat) -> CGFloat {
             guard length.isFinite else { nashiUnimplemented("View.safeAreaPadding(_:) with a length that is not finite") }
@@ -128,19 +168,23 @@ private nonisolated struct SafeAreaInsetView<Content: View, Inset: View>: View, 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let api = "View.safeAreaInset(edge:alignment:spacing:content:)"
         if let spacing, !spacing.isFinite { nashiUnimplemented("\(api) with a spacing that is not finite") }
-        let child = single(engine.build(content, node: node.child(0), environment: environment, revision: revision), api)
-        let bar = single(EvaluationContext.overlaysContent.withValue(true) {
+        let child = modified(engine.build(content, node: node.child(0), environment: environment, revision: revision),
+                             environment: environment)
+        let bar = combined(EvaluationContext.overlaysContent.withValue(true) {
             stackAxis.$value.withValue(nil) {
                 engine.build(inset, node: node.child(1), environment: environment, revision: revision)
             }
-        }, api)
+        }, axis: nil, alignment: alignment, environment: environment)
         // A written `EmptyView` takes what it is offered; content that comes to no view takes nothing
         // (SwiftUI/SafeAreaInsets/inset_empty_content).
         let empty = Inset.self == EmptyView.self
         let vertical = edge == .top || edge == .bottom
         let before = edge == .top || edge == .leading
+        // A text in the content keeps the distance above it on either vertical edge
+        // (SwiftUI/SafeAreaInsets/inset_default_spacing_beside_text).
+        let follows = !before || vertical && bar.textSpacing != nil
         let gap = spacing ?? (bar.count == 0 && !empty ? 0
-            : defaultStackGap(before ? bar : child, before ? child : bar, axis: !vertical))
+            : defaultStackGap(follows ? child : bar, follows ? bar : child, axis: !vertical))
         func along(_ size: CGSize) -> CGFloat { vertical ? size.height : size.width }
         func across(_ size: CGSize) -> CGFloat { vertical ? size.width : size.height }
         func make(_ along: CGFloat, _ across: CGFloat) -> CGSize {
