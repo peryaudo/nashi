@@ -174,6 +174,8 @@ gesture written after `position` meets the child where it is drawn, not the rest
 - U18, U19, for a gesture written outside the modifier, by taps delivered from outside the process (`Tests/ViewEffectTouchApp/recorded-trees.json`, one step a tap):
   - A clip does not bound the gesture: the corner outside a `Circle` clip and the overflow cut off by `clipped()` both receive the tap.
   - `allowsHitTesting(false)` followed by a padding or a frame leaves the gesture around it nothing: no tap on the view or beside it is received.
+  - A `contentShape(Rectangle())` written around that padding, inside the gesture, gives the gesture the shape: a tap on the view and one in the padding are both
+    received.
   - `position` inside a frame: the child receives the tap, the empty space 79 points away does not.
   - A scale bounds the gesture to what is drawn: a tap 21 points beside the scaled view, inside its layout rect, is not received.
 

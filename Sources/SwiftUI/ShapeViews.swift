@@ -83,6 +83,8 @@ internal nonisolated struct ContentShapeLayoutView<Content: View, S: Shape>: Vie
             result.hitShape = { rect in shape.path(in: CGRect(origin: .zero, size: rect.size)) }
             result.hitEvenOdd = eoFill
             result.traits.area = nil
+            // The shape is met even around content that allows no hit testing.
+            result.traits.ignoresHits = false
             result.draw = { rect, proposal in
                 let start = engine.tapRegions.count
                 let preferences = layout.draw(rect, proposal)
