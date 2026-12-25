@@ -120,6 +120,26 @@ Count the evaluations of each `body`, one action at a time.
 - U25. Whether `AppStorage` is `Sendable` for a non-`Sendable` value, and whether its members can be used outside the main actor (compile probes).
 - U26. Which of `Int` and `String` initializers a raw-representable type with another raw value gets: expected a compile error; the diagnostic.
 
+## Domain of the rules
+
+The inputs the rules above range over. It is the list to hold a probe set against: a rule seen on one member of a line is not shown for the
+others. It states no answer.
+
+- Forms: the 18 initializers of D3, which are nine value types (`Bool`, `Int`, `Double`, `String`, `URL`, `Data`, `Date`, raw value `Int`, raw
+  value `String`), each with a default and optional. A raw-representable may be an enumeration or a structure, with its own `==` or not.
+- State of the key when read: absent; registered only; stored with the property's type; stored with each other type; both registered and stored.
+- Writes through the property and through `$value`: a new value, the stored value again, the default over an absent key, `nil` (optional forms).
+- Writes from elsewhere: `set`, `set(url:)`, `removeObject`, `register(defaults:)`, `setPersistentDomain`, `removePersistentDomain`; through the
+  property's store object, another object of the suite that a property was or was not given, another store; on the main or a background thread;
+  inside an action or between actions.
+- Store: none given (`standard`), the argument, the modifier, both, nested modifiers; inside a sheet or destination; changed while mounted, to
+  another suite or to a new object of the same suite.
+- Keys: plain, with a space, a dot, a leading `"@"`, a later `"@"`, both `"@"` and a dot.
+- Readers: in `body`, through a binding in a child, only in an action, not at all, several on one key; a parent evaluated again; a changed key.
+- Sequences: a change that nothing evaluated for, then another evaluation, then a write back of the earlier value.
+
+The entries of "Not probed" that a view can reach belong to this domain too.
+
 ## Compile probes named by the API entries
 
 `api-docs/SwiftUI.json` names `compile_value_initializers`, `compile_optional_initializers`, `compile_members`,
