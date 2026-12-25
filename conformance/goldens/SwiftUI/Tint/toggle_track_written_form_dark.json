@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Tint/toggle_track_written_form_dark",
+  "records": [
+    {
+      "key": "bound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onFrame",
+      "kind": "geometry",
+      "value": [32.0, 112.0, 63.0, 28.0]
+    },
+    {
+      "key": "onSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "offFrame",
+      "kind": "geometry",
+      "value": [32.0, 112.0, 63.0, 28.0]
+    },
+    {
+      "key": "offSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.352941, 0.352941, 0.368627, 1.0],
+        [0.352941, 0.352941, 0.368627, 1.0]
+      ]
+    },
+    {
+      "key": "againFrame",
+      "kind": "geometry",
+      "value": [32.0, 112.0, 63.0, 28.0]
+    },
+    {
+      "key": "againSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d19dc128b9fb230049a3bd844c80c55c413cfc1b9990a5db9d2eaf7d1e84745"
+}
