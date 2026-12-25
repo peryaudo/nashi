@@ -35,7 +35,24 @@ The golden of `UIKit/UITraitCollection/resolved_system_colors_contrast_and_level
 | `secondarySystemBackground`, `secondarySystemGroupedBackground` | 0.109804, 0.109804, 0.117647 | 0.172549, 0.172549, 0.180392 |
 | `tertiarySystemBackground`, `tertiarySystemGroupedBackground` | 0.172549, 0.172549, 0.180392 | 0.227451, 0.227451, 0.235294 |
 
-So this area adds no probe for the color components.
+The same golden gives the other colors the goal names. Each is the same at both levels in both styles (components as red, green, blue, alpha; grays with one value for all three are written once):
+
+| Color | Light | Dark |
+|---|---|---|
+| `label` | 0, alpha 1 | 1, alpha 1 |
+| `secondaryLabel` | 0.235294, 0.235294, 0.262745, 0.6 | 0.921569, 0.921569, 0.960784, 0.6 |
+| `tertiaryLabel` | 0.235294, 0.235294, 0.262745, 0.298039 | 0.921569, 0.921569, 0.960784, 0.298039 |
+| `quaternaryLabel` | 0.235294, 0.235294, 0.262745, 0.176471 | 0.921569, 0.921569, 0.960784, 0.156863 |
+| `systemFill` | 0.470588, 0.470588, 0.501961, 0.2 | 0.470588, 0.470588, 0.501961, 0.36 |
+| `secondarySystemFill` | 0.470588, 0.470588, 0.501961, 0.16 | 0.470588, 0.470588, 0.501961, 0.32 |
+| `tertiarySystemFill` | 0.462745, 0.462745, 0.501961, 0.12 | 0.462745, 0.462745, 0.501961, 0.24 |
+| `quaternarySystemFill` | 0.454902, 0.454902, 0.501961, 0.08 | 0.462745, 0.462745, 0.501961, 0.18 |
+| `separator` | 0.235294, 0.235294, 0.262745, 0.12 | 0.329412, 0.329412, 0.345098, 0.5 |
+| `opaqueSeparator` | 0.776471, 0.776471, 0.784314, 1 | 0.219608, 0.219608, 0.227451, 1 |
+
+The backgrounds in the light style are 1 for `systemBackground`, `tertiarySystemBackground` and `secondarySystemGroupedBackground`, and 0.94902, 0.94902, 0.968627 for the other three.
+
+That golden resolves a color against a trait collection the probe builds. It does not show which collection a presented hierarchy, a drawn view or SwiftUI content resolves with; the area's probes ask that.
 
 ## Oracle answers
 
@@ -47,7 +64,7 @@ Each answer names the public probes that show it. They answer the questions this
 | U2 | `viewDidLoad` and `viewWillAppear` read the presentation's level in the receiver's traits, while `UITraitCollection.current` still holds what the caller set; `layoutSubviews` and `draw(_:)` read it in both | the same probes, record `...Callbacks` |
 | U3 | A sheet over a sheet is elevated, as is the lower one. A full-screen cover over a sheet is at base: the level is not inherited from the presenter. The presenter it takes out of the window keeps its level and its dark style | `sheet_over_sheet_levels`, `full_screen_over_sheet_levels`, `sheet_over_full_screen_levels` |
 | U4 | A child and a view added later are elevated at once. A detached one reads base, as does a view moved to the presenter | `child_and_late_view_in_sheet` |
-| U5 | `.base` on a presented controller does not reach what it presents next; `.elevated` on the window reaches every presentation; on the root it does not reach a full-screen presentation, and a later page sheet is elevated by itself | `override_base_on_presented`, `override_elevated_on_window`, `override_elevated_on_root` |
+| U5 | `.base` written on a page-sheet controller before it is presented holds for it, its view and child, and does not reach what it presents next; `.elevated` on the window reaches every presentation; on the root it does not reach a full-screen presentation, and a later page sheet is elevated by itself | `override_base_on_presented`, `override_elevated_on_window`, `override_elevated_on_root` |
 | U6 | A sheet with no background set draws `systemBackground` at the elevated level; a full-screen cover with none set draws nothing | `drawn_page_sheet_*`, `drawn_full_screen_*`, `drawn_stacked_sheets_*` |
 | U7 | SwiftUI sheets are elevated and covers are not, alone and over a sheet, and the content resolves its colors so | `swiftui_sheet_*`, `swiftui_cover_*`, `swiftui_sheet_over_sheet_*`, `swiftui_cover_over_sheet_*` |
 
@@ -79,8 +96,36 @@ style and by 0.286 in the dark one (`drawn_stacked_sheets_*`, `swiftui_sheet_ove
 
 Popovers, alerts, interactive dismissal, landscape and iPad, and the high-contrast style in a presentation have no probe in this area.
 
+## Inputs the rules cover
+
+What the public probes vary, so that the combinations they leave out can be seen.
+
+| Dimension | Asked by a public probe | Not asked |
+|---|---|---|
+| Style of the screen | light and dark set on the window; the three override probes are dark only | a style written on the presented controller or view, or changed while something is up |
+| Presentation | the seven styles of U1, unanimated, from the window's root; a sheet over a sheet, a cover over a sheet, a sheet over a cover | a cover over a cover, `overFullScreen` over a sheet, a third level, animated presentation, a second presentation of a dismissed controller |
+| What is presented | a plain view controller with a subview, a child added after, SwiftUI content of `.sheet(isPresented:)` and `.fullScreenCover(isPresented:)` | a navigation or tab bar controller, a hosting controller presented by UIKit, a representable inside a SwiftUI sheet, `item:` forms, detents |
+| Where an override is written | window, root controller, presented controller before presentation | a view, a controller already presented, `.elevated` on a full-screen presented controller |
+| Color | `systemBackground`, `systemGroupedBackground`, a marked dynamic color, the sheet's own default | the other colors of the table above through a presented hierarchy, a `draw(_:)` fill, a layer color, a label's text |
+
 ## Not probed
 
-- The level of a sheet in landscape, and after a turn with a sheet up: a level read and a picture there would settle it.
-- A third sheet over two, and a sheet over a full-screen cover as drawn: the target places and dims a third sheet as the second, and a sheet over a cover as a first one. A recording of the picture of each would settle it.
-- What the lower sheet itself does while another lies over it (its frame and size): the probes sample one point of it above the upper sheet.
+Each of these is Unspecified: confirm with a probe. No page read here answers them.
+
+- P1. Sheet in another style than its window: a dark presented controller (`overrideUserInterfaceStyle`) over a light window, and the reverse. The dimming above it is that of the window's style or of the sheet's (0.8 against 0.52 of white in the first case), and the sheet's default background follows its own style or the window's.
+- P2. Style of the window changed while a sheet is up: the sheet's default background, a background color set on it and the dimming change at once, or keep the earlier style.
+- P3. A navigation controller or tab bar controller presented as a sheet: whether its view, its child, the bar and a view pushed later read elevated, and what the child reads in `viewDidLoad` and `viewWillAppear`, in its traits and in `UITraitCollection.current`; which background each draws.
+- P4. A hosting controller presented by UIKit as a page sheet and as a full-screen: the marked color and the default background of its SwiftUI content, which are the same as for a SwiftUI sheet or are not.
+- P5. A representable's view or controller inside a SwiftUI sheet and cover: the level it reads when made and when updated.
+- P6. Which level a secondary, grouped, fill, label or separator color takes in a sheet when it is a view's `backgroundColor`, is set as fill in `draw(_:)`, or is used as `Color(uiColor:)` or a SwiftUI style (`.background`, `.fill.tertiary`, `.primary`): the elevated components or the base ones.
+- P7. A layer color taken from a dynamic color in `viewDidLoad` of a sheet's controller (`cgColor`): the elevated components, the base ones, or those of the current collection then.
+- P8. A view moved from the presenter into a sheet and back: the level it reads and draws with at once and after layout, and whether `registerForTraitChanges` for the level calls its handler.
+- P9. `.base` or `.elevated` written on a view inside a sheet or a cover, and on a controller after it is presented: the level of the view, its subviews and the sheet's default background (the written one, or the presentation's).
+- P10. `.elevated` on a full-screen presented controller with no background set: it draws nothing as in U6, or `systemBackground` at the elevated level.
+- P11. `overFullScreen` over a sheet, and a cover over a cover: elevated as the lower one, or at base as U3.
+- P12. A controller dismissed from a sheet and then presented full-screen, added as a child of the root, or made a window's root: base, or elevated still.
+- P13. A level read between `present` and its completion, and during an animated presentation and dismissal: base, elevated or unspecified.
+- P14. A sheet with `presentationDetents` of `.medium`: the level of its content and the color it draws.
+- P15. The level of a sheet in landscape, and after a turn with a sheet up: a level read and a picture there would settle it.
+- P16. A third sheet over two, and a sheet over a full-screen cover as drawn: the target places and dims a third sheet as the second, and a sheet over a cover as a first one. A recording of the picture of each would settle it.
+- P17. What the lower sheet itself does while another lies over it (its frame and size): the probes sample one point of it above the upper sheet.
