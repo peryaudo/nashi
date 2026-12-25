@@ -4,7 +4,7 @@
 Spec memo for `Form` with sections, `LabeledContent`, `Toggle` with a title and with an image, and `ContentUnavailableView` in all its forms.
 A list and its sections are in [List](List.md), the switch and its value in [FormControls](FormControls.md), `Label` and symbol images in
 [SymbolImages](SymbolImages.md), a key and a string in [Text](Text.md). What is left out is in
-[the gaps file](../../known-gaps/SwiftUI/FormParts.md). The oracle has not run for this area.
+[the gaps file](../../known-gaps/SwiftUI/FormParts.md). The oracle's answers are under "Recorded behavior".
 
 ## Scope
 
@@ -79,7 +79,7 @@ frame changes for it. The decision of how far a background reaches is shared, no
 
 ## Declarations
 
-- `Sources/SwiftUI/FormParts.swift` declares every member below; all of them trap. `Toggle` itself and `init(isOn:label:)` were there before.
+- `Sources/SwiftUI/FormParts.swift` declares and implements every member below. `Toggle` itself and `init(isOn:label:)` were there before.
 - The string and resource forms are marked disfavored, as `Text.init(_:)` is, so that a literal makes a key. A compile probe should show that
   `Toggle("a", isOn:)`, `Toggle("a", systemImage: "b", isOn:)`, `LabeledContent("a", value: "b")` and
   `ContentUnavailableView("a", systemImage: "b")` are unambiguous.
@@ -88,51 +88,73 @@ frame changes for it. The decision of how far a background reaches is shared, no
 - Entries: `ContentUnavailableView` and `SearchUnavailableContent` are under `SwiftUI/FormParts`. The types not transcribed whole, with their
   members, are under areas that are not targets: `SwiftUI/Form`, `SwiftUI/LabeledContent`, `SwiftUI/Toggle`.
 
-## Unspecified: confirm with a probe
+## Recorded behavior
+
+Each answer names the public probe under `conformance/probes/SwiftUI/FormParts/` that shows it. Frames are on a 402 by 874 screen.
 
 Form and sections
 
-- U1. Which list style a form takes: compare the frames of the rows of a `Form`, of a `List` with `.listStyle(.grouped)` and of a `List` with no
-  style, holding the same content of fixed size (horizontal margin, first row's top, sample points at a row's corners for rounding).
-- U2. Height and place of a section header, of a section without one and of the gap between sections; whether the header's text is shown as
-  written or in capitals (width of a lowercase header against the same text outside, and its accessibility label).
-- U3. Height and insets of a row holding a `Text`, a `Toggle`, a `LabeledContent` and a `Button`; where the separator starts and ends.
-- U4. Colors of the form's background and of a row, light and dark (sample points).
-- U5. Whether a form whose rows fit is a scrolling container, and its content size and insets alone and in a `NavigationStack`.
-- U6. The `body` counts of the form's owner and of a row after a bound value changes, for one row of three.
-- U7. What a `Button` and a `Label` look like in a form row against the same in a `List` (color, icon column).
-- U8. Views that are not in a section, mixed with sections; a `ForEach` and a false `if` among them (row and group frames).
+- U1. A form is laid out as a `List` with no style, an inset grouped one: the same card and rows; `.listStyle(.grouped)` differs
+  (`form_against_list_styles`).
+- U2. Header, headerless gap and card places are those of a list. A lowercase header is as wide as the same text outside, so it is shown as
+  written (`form_section_header_frames`, `form_section_headless_gap`, `form_header_letter_case`).
+- U3. Rows are at least 52 points, content plus 30; the separator starts at the row's first text (`form_row_kind_heights`,
+  `form_separator_extent`).
+- U4. Background and row are the grouped background colors, light and dark (`form_colors_light`, `form_colors_dark`).
+- U5. A form is a scrolling container even when its rows fit, and bounces vertically (`form_short_content_scrolling`,
+  `form_short_content_in_stack`).
+- U6. A write evaluates the owner and the row that reads the value once each (`form_bound_value_body_counts`).
+- U7. A button and a label look in a form row as in a list (`form_button_and_label_rows`).
+- U8. Loose views in a row share a section between the sections; a false `if` adds no row (`form_loose_views_and_groups`).
 
 LabeledContent
 
-- U9. In a form row: the frames of label and value (leading and trailing edges, or a fixed gap), the value's color, and where a value that is a
-  color of fixed size stands.
-- U10. Outside a form (in a `VStack`, in an `HStack`, under `fixedSize()`): whether it takes all the offered width or label plus gap plus value,
-  the gap, and the value's color.
-- U11. A label and a value too long for one line: which wraps or truncates, and how the width is divided.
-- U12. Title and subtitle in the label: their spacing, fonts and colors, and the value's vertical place beside the pair.
-- U13. A `Label` with a symbol as the label, in a form and outside: the icon's place and color.
-- U14. The string that `value:format:` shows for `.number` and `.percent`, in the oracle's locale.
+- U9. In a row the label leads and the value trails, centered on each other; the value takes the secondary label color
+  (`labeled_form_custom_views`, `labeled_form_title_value_colors`).
+- U10. Outside a form it takes all the offered width; under `fixedSize()` it is label, 8 points and value (`labeled_outside_form_extent`,
+  `labeled_outside_value_color`).
+- U11. Two long texts divide the width as an `HStack` with 8 points between does (`labeled_long_texts_share_width`).
+- U12. A subtitle is 4 points under the title, 18 points high and drawn at half the label's opacity (`labeled_title_and_subtitle`).
+- U13. In a list the frame of a `Label` used as the label is its title's, 40 points in; the icon stands in the column before it. Outside a
+  list it is laid out as any label (`labeled_symbol_label_in_form`, `labeled_symbol_label_outside`).
+- U14. `value:format:` shows what the format style makes of the value (`labeled_number_format_text`, `labeled_percent_format_text`).
 
 Toggle
 
-- U15. A titled toggle in a form row: the frame of title and switch, and the switch's distance from the row's trailing edge; outside a form,
-  whether `Toggle(_:isOn:)` lays out as `Toggle(isOn:label:)` with that `Text` does.
-- U16. `Toggle(_:systemImage:isOn:)` and a toggle whose label is an `Image`: icon frame, gap to the title and color, in a form and outside.
-- U17. A title and a subtitle: spacing, fonts, colors and the switch's vertical place.
+- U15. In a list row the toggle is as high as its label and the switch is centered on it, overhanging; outside, the titled form lays out as
+  `Toggle(isOn:label:)` (`toggle_titled_form_row`, `toggle_title_outside_form`).
+- U16. A symbol toggle's label is a list's `Label` in a row; an image label stands without a column (`toggle_symbol_form_row`,
+  `toggle_image_only_label`).
+- U17. Title and subtitle are as in U12, with the switch centered on the pair (`toggle_title_and_subtitle`).
 
 ContentUnavailableView
 
-- U18. Its size under a fixed frame, under `fixedSize()`, in a `VStack` with a sibling and as the overlay of a list: all of the offer on both
-  axes, on one, or its content's size.
-- U19. The frames of icon, title, description and actions: their sizes, spacing, side margins and alignment, fonts and colors; how two actions
-  stand, and how a long title or description wraps.
-- U20. What an omitted description or actions leave out: whether the other parts stand as if the slot did not exist.
-- U21. The same view with a custom `label:` that is not a `Label`, against the title forms (font and color applied to it or not).
-- U22. The title, description and symbol of `search(text:)` for a word, for the empty string and for a string with spaces and quotes, read as
-  accessibility labels and frames; whether it has actions.
-- U23. `search` outside a searchable hierarchy, and inside one with the empty query and with a query set through the binding: its strings.
-- U24. `image:` with an asset image of a known size: whether it is drawn at its own size or scaled, and tinted or not.
+- U18. It takes all of a finite offer on both axes; under `fixedSize()` it is its content with 32 points at the sides and 16 above and below
+  (`unavailable_custom_slot_frames`, `unavailable_offer_in_stacks`).
+- U19, U20. The parts are a centered column: the label, 3 points, then the description and 20 points where there is one, then the actions 15
+  points apart. An empty `Text` still is a description (`unavailable_custom_slot_frames`, `unavailable_omitted_slot_placement`). A title
+  `Label` has its icon over its title, at a 48-point symbol in the secondary color with the title in bold `title2`; the description is
+  `subheadline` in the secondary color unless a foreground style is set around the view; actions are `subheadline` and tinted
+  (`unavailable_symbol_title_parts`, `unavailable_custom_text_styling`, `unavailable_long_texts_wrap`).
+- U21. A custom `label:` that is a `Text` takes `title2`, not bold (`unavailable_custom_text_styling`).
+- U22, U23. `search(text:)` has the title "No Results for “query”", spaces and quotes kept, the magnifying glass and "Check the spelling or
+  try a new search."; an empty query gives "No Results". `search` takes the query of the searchable hierarchy around it, and outside one is
+  as for an empty query (`unavailable_search_word`, `unavailable_search_spaces_and_quotes`, `unavailable_search_empty_string`,
+  `unavailable_search_environment`).
+- U24. A missing image name shows no icon and keeps the space under it (`unavailable_missing_image_name`). An existing image set is open.
+
+## Not probed
+
+Nashi does the following, which no recording shows.
+
+- Outside a list row a second `Text` of a label is not styled as a subtitle. `SwiftUI/FormControls/toggle_text_labels` shows it for a
+  toggle with a set font; no probe shows a labeled content there.
+- A value of several views stacks them vertically and trailing; wrapped value text keeps the leading alignment.
+- `value:format:` formats with the format style's own locale, not the environment's. A record with an environment locale other than the
+  device's would settle it.
+- The 14 points between the icon and title of an unavailable content's label come from the whole column's height in the symbol probes;
+  a probe reading the icon's and title's frames would settle it.
+- The wording of `search` in another locale than English; an existing `image:` set.
 
 ## How to observe
 

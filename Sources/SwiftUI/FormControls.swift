@@ -166,17 +166,15 @@ extension Divider: LayoutView {
 extension Toggle: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let value = EvaluationContext.evaluate(on: node) { isOn.wrappedValue }
-        var label = engine.build(label, node: node.child(0), environment: environment, revision: revision)
-        if let members = label.members {
-            label = stackLayout(members, axis: false, spacing: nil, alignment: .leading, environment: environment)
-        }
+        let label = titledLabel(label, engine: engine, node: node.child(0), environment: environment, revision: revision)
         let reserved: CGFloat = 69
+        let minimumHeight = minimumToggleHeight(engine: engine, environment: environment)
         func labelSize(_ offer: CGSize) -> CGSize {
             label.size(CGSize(width: offer.width.isNaN ? .nan : max(0, offer.width - reserved), height: offer.height))
         }
         return ViewLayout(count: 1, sizing: { offer in
             let measured = labelSize(offer)
-            return CGSize(width: max(reserved + measured.width, formWidth(offer.width, ideal: 0)), height: max(28, measured.height))
+            return CGSize(width: max(reserved + measured.width, formWidth(offer.width, ideal: 0)), height: max(minimumHeight, measured.height))
         }, draw: { rect, _ in
             let size = labelSize(rect.size)
             let labelRect = placed(size, in: rect, alignment: .leading, environment: environment)

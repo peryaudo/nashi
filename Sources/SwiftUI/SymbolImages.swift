@@ -156,6 +156,7 @@ extension Label: LayoutView {
     /// The icon, 8 points, the title, on the title's first baseline. A list row gives the icon a
     /// column of 40 points and is as high as the title (memo, "Label").
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        if let column = unavailableLayout(engine: engine, node: node, environment: environment, revision: revision) { return column }
         let inBar = environment[BarItemKey.self]
         let inList = !inBar && engine.isBuildingList && !environment[ListHeaderKey.self]
         var iconEnvironment = environment
@@ -170,6 +171,7 @@ extension Label: LayoutView {
         let icon = engine.build(self.icon, node: node.child(0), environment: iconEnvironment, revision: revision)
         if inBar { return icon }
         let title = engine.build(self.title, node: node.child(1), environment: environment, revision: revision)
+        if inList, let hung = hangingIconLayout(icon: icon, title: title, environment: environment) { return hung }
         let rtl = environment.layoutDirection == .rightToLeft
         @MainActor func parts(_ offer: CGSize) -> (icon: CGSize, lead: CGFloat, title: CGSize, ascent: CGFloat, size: CGSize) {
             let iconSize = icon.size(CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude))

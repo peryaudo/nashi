@@ -3209,6 +3209,125 @@ precondition(germanSize.width > englishSize.width)
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_swiftui_form_parts_picture_and_taps(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-form-parts-") as scratch:
+            executable = Path(scratch) / "form-parts"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIFormParts.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "form-parts", executable)
+            session = command("run", "form-parts").strip()
+            latest = Path(scratch) / ".nashi/sessions" / session
+            pid = int((latest / "pid").read_text())
+
+            def events():
+                return [line for line in (latest / "output.log").read_text().splitlines() if line.startswith("form ")]
+
+            def picture():
+                image = Path(scratch) / "window.png"
+                command("screenshot", "-o", image)
+                return png_pixels(image.read_bytes())
+
+            # The box in points of the pixels in a region that differ from the ground, and the one that differs most.
+            def ink(pixel, left, top, right, bottom, ground):
+                found, strongest, most = [], None, 0
+                for y in range(top * 3, bottom * 3):
+                    for x in range(left * 3, right * 3):
+                        color = pixel(x, y)
+                        far = sum(abs(a - b) for a, b in zip(color, ground))
+                        if far > 40:
+                            found.append((x / 3, y / 3))
+                            if far > most:
+                                strongest, most = color, far
+                self.assertTrue(found, (left, top, right, bottom))
+                return (min(x for x, _ in found), min(y for _, y in found),
+                        max(x for x, _ in found), max(y for _, y in found)), strongest
+
+            def near(color, expected):
+                self.assertLess(sum(abs(a - b) for a, b in zip(color, expected)), 30, (color, expected))
+
+            def inside(box, left, top, right, bottom):
+                self.assertTrue(left <= box[0] and top <= box[1] and box[2] <= right and box[3] <= bottom,
+                                (box, (left, top, right, bottom)))
+
+            ground, white, black = (242, 242, 247), (255, 255, 255), (0, 0, 0)
+            gray, blue, green = (138, 138, 142), (0, 136, 255), (52, 199, 89)
+            try:
+                time.sleep(2)
+                pixel = picture()
+                # The ground and the two cards: rows of 52 points from 97.
+                near(pixel(8 * 3, 500 * 3), ground)
+                for y in (101, 297):
+                    near(pixel(200 * 3, y * 3), white)
+                near(pixel(200 * 3, 320 * 3), ground)
+                # A title, its switch; a symbol, its title and switch.
+                box, color = ink(pixel, 32, 105, 200, 141, white)
+                inside(box, 32, 110, 100, 136)
+                near(color, black)
+                near(pixel(318 * 3, 123 * 3), green)
+                box, color = ink(pixel, 32, 157, 64, 193, white)
+                inside(box, 32, 162, 60, 188)
+                box, color = ink(pixel, 68, 157, 200, 193, white)
+                inside(box, 72, 162, 130, 188)
+                near(pixel(318 * 3, 175 * 3), green)
+                # A title and its value, a button's title, the header and the last row.
+                box, color = ink(pixel, 20, 207, 160, 247, white)
+                inside(box, 32, 215, 90, 240)
+                near(color, black)
+                box, color = ink(pixel, 240, 207, 382, 247, white)
+                inside(box, 300, 215, 370, 240)
+                near(color, gray)
+                box, color = ink(pixel, 20, 259, 160, 299, white)
+                inside(box, 32, 266, 90, 293)
+                near(color, blue)
+                box, color = ink(pixel, 20, 312, 160, 350, ground)
+                inside(box, 32, 312, 90, 350)
+                box, color = ink(pixel, 20, 360, 160, 395, white)
+                inside(box, 32, 362, 80, 395)
+
+                command("tap", "340,123")
+                time.sleep(1)
+                command("tap", "340,175")
+                time.sleep(1)
+                self.assertEqual(events(), ["form sound false", "form trash false"])
+                pixel = picture()
+                self.assertGreater(sum(abs(a - b) for a, b in zip(pixel(318 * 3, 123 * 3), green)), 60)
+                command("tap", "50,279")
+                time.sleep(1)
+                self.assertEqual(events()[2:], ["form open"])
+
+                # The icon, title, description and action of the unavailable content, centered in that order.
+                pixel = picture()
+                boxes = []
+                for top, bottom, expected in ((360, 440, gray), (440, 471, black), (471, 497, gray), (503, 540, blue)):
+                    box, color = ink(pixel, 0, top, 402, bottom, white)
+                    near(color, expected)
+                    self.assertAlmostEqual((box[0] + box[2]) / 2, 201, delta=2)
+                    boxes.append(box)
+                for above, below in zip(boxes, boxes[1:]):
+                    self.assertLess(above[3], below[1])
+                self.assertGreater(boxes[0][3] - boxes[0][1], 40)
+                action = boxes[-1]
+                command("tap", "%d,%d" % ((action[0] + action[2]) / 2, (action[1] + action[3]) / 2))
+                time.sleep(1)
+                self.assertEqual(events()[3:], ["form add"])
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_tab_view_taps_and_accessibility(self):
         with tempfile.TemporaryDirectory(prefix="nashi-tab-view-") as scratch:
             executable = Path(scratch) / "tab-view"
