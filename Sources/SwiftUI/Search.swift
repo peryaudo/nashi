@@ -444,17 +444,17 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
             : CGRect(x: 13, y: 9, width: CGFloat(62) / 3, height: CGFloat(58) / 3)
     }
 
-    // The set's filled circle with a cross cut out of it, as large as the image view allows.
+    // The set's filled circle with a cross cut out of it, where the symbol of the image view's size is
+    // drawn: 20 points square at medium weight, else regular.
     private static func clearImage(size: CGSize) -> UIImage? {
-        SystemIcon.image(named: "xmark.circle.fill", weight: .regular, size: size,
-                         fitting: CGRect(origin: .zero, size: size),
-                         color: UIColor(white: 0.55, alpha: 1).cgColor, scale: 3)
+        SystemIcon.mark(named: "xmark.circle.fill", pointSize: 17, weight: size.height == 20 ? .medium : .regular,
+                        scale: .medium, size: size, color: UIColor(white: 0.55, alpha: 1).cgColor, screenScale: 3)
     }
 
-    // The set's magnifying glass, thin, as large as the image view's larger recorded box allows.
+    // The set's magnifying glass where the symbol of the image view's larger recorded size is drawn.
     private static func magnifierImage(tint: UIColor) -> UIImage? {
-        let size = CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
-        return SystemIcon.image(named: "magnifyingglass", weight: .light, size: size,
-                                fitting: CGRect(origin: .zero, size: size), color: tint.cgColor, scale: 3)
+        SystemIcon.mark(named: "magnifyingglass", pointSize: 17, weight: .medium, scale: .medium,
+                        size: CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3), color: tint.cgColor,
+                        screenScale: 3)
     }
 }

@@ -708,7 +708,7 @@ internal struct SafeArea {
         let rightToLeft = environment.layoutDirection == .rightToLeft
         let traits = environment.colorTraits
         let color = UIColor.tertiaryLabel.resolvedColor(with: traits).cgColor
-        let mark = SystemIcon.image(named: "chevron.right", weight: .regular, size: size,
+        let mark = SystemIcon.image(named: "chevron.right", weight: .semibold, size: size,
                                     fitting: CGRect(origin: .zero, size: size),
                                     color: enabled ? color : color.copy(alpha: color.alpha / 2)!,
                                     scale: scale, mirrored: rightToLeft)!

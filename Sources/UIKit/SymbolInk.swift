@@ -4,6 +4,28 @@
 import Foundation
 import CoreGraphics
 
+extension SystemIcon {
+    /// The mark of a control in an image of `size` points: the icon of `name` in the box of its symbol's
+    /// image under the configuration, the box taken as parts of that image. Nil where the table lacks the
+    /// name, no size or box is recorded for it, or `image(named:weight:size:fitting:color:scale:mirrored:)` is nil.
+    package static func mark(named name: String, pointSize: CGFloat, weight: UIImage.SymbolWeight,
+                             scale: UIImage.SymbolScale, size: CGSize, color: CGColor, screenScale: CGFloat,
+                             mirrored: Bool = false) -> UIImage? {
+        let weightValue = min(max(weight.rawValue, 1), 9), scaleValue = min(max(scale.rawValue, 1), 3)
+        guard let recording = SymbolRecordings.shared.of(name) else { return nil }
+        let values = recording.values(pointSize: Double(pointSize), weight: weightValue, scale: scaleValue)
+        let image = CGSize(width: values.w / 3, height: values.h / 3)
+        guard image.width > 0, image.height > 0,
+              let box = SymbolInk.box(of: name, imageSize: image, pointSize: Double(pointSize),
+                                      weight: weightValue, scale: scaleValue) else { return nil }
+        let x = size.width / image.width, y = size.height / image.height
+        return SystemIcon.image(named: name, weight: UIImage.SymbolWeight.fontWeights[weightValue - 1], size: size,
+                                fitting: CGRect(x: box.minX * x, y: box.minY * y, width: box.width * x,
+                                                height: box.height * y),
+                                color: color, scale: screenScale, mirrored: mirrored)
+    }
+}
+
 enum SymbolInk {
     private static let recordedPointSizes: [Double] = [17, 34, 100]
 

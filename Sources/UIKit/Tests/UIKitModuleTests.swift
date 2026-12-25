@@ -8472,6 +8472,28 @@ final class SystemIconDrawingTests: XCTestCase {
                 precondition(drawn("sidebar.right", .regular, mirrored: false) == expected("side_navigation", "side_navigation_wght300_24px.svg", mirrored: true))
                 precondition(drawn("sidebar.right", .regular, mirrored: true) == drawn("sidebar.left", .regular, mirrored: false))
                 precondition(drawn("xmark", .thin, mirrored: false) != drawn("xmark", .bold, mirrored: false))
+                // A control's mark fills the box of the symbol image its view has the size of (4, 3, 51, 51
+                // of 59 by 57 pixels), and takes the box along when the view is larger.
+                for times in [1, 2] {
+                    let size = CGSize(width: CGFloat(59 * times) / 3, height: CGFloat(19 * times))
+                    let mark = SystemIcon.mark(named: "xmark.circle.fill", pointSize: 17, weight: .regular, scale: .medium,
+                                               size: size, color: UIColor.red.cgColor, screenScale: 3)!.cgImage!
+                    precondition(mark.width == 59 * times && mark.height == 57 * times)
+                    let target = CGContext(data: nil, width: mark.width, height: mark.height, bitsPerComponent: 8,
+                                           bytesPerRow: mark.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                           bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    target.draw(mark, in: CGRect(x: 0, y: 0, width: mark.width, height: mark.height))
+                    let alpha = target.data!.assumingMemoryBound(to: UInt8.self)
+                    let inked = (0..<mark.width * mark.height).filter { alpha[$0 * 4 + 3] != 0 }
+                    let across = inked.map { $0 % mark.width }, down = inked.map { $0 / mark.width }
+                    let found = [across.min()!, down.min()!, across.max()! - across.min()! + 1, down.max()! - down.min()! + 1]
+                    for (value, recorded) in zip(found, [4, 3, 51, 51]) {
+                        precondition(abs(value - recorded * times) <= 1, "mark \\(times): \\(found)")
+                    }
+                }
+                precondition(SystemIcon.mark(named: "no.such.name", pointSize: 17, weight: .regular, scale: .medium,
+                                             size: CGSize(width: 20, height: 20), color: UIColor.red.cgColor,
+                                             screenScale: 3) == nil)
                 let box = SystemIcon.path(named: "xmark", weight: .regular, in: CGRect(x: 10, y: 20, width: 24, height: 24))!.boundingBoxOfPath
                 precondition(CGRect(x: 10, y: 20, width: 24, height: 24).contains(box) && box.width > 8)
                 // The battery lies on its side and stays in its square, so its place in the status bar holds.

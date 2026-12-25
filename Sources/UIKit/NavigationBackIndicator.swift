@@ -41,7 +41,7 @@ internal final class NavigationBackIndicator: UIView {
     }
     override func layoutSubviews() { glyph.image = mark() }
 
-    // The set's chevron in the image view's whole box (PROMPT.md §2.2 item 10). In the light style it
+    // The set's chevron where the symbol of the image view's size is drawn (PROMPT.md §2.2 item 10). In the light style it
     // has the darkest color of SwiftUI/SystemFont/return_mark_dark_standing, under a tint too
     // (return_mark_ink_tinted). A SwiftUI stack's mark has the recorded color of dark_back_button_points
     // in the dark style; UIKit's bar, which is not observed there, keeps the tint.
@@ -54,9 +54,10 @@ internal final class NavigationBackIndicator: UIView {
         } else {
             color = tintColor.resolvedColor(with: styleTraits).cgColor
         }
-        return SystemIcon.image(named: "chevron.backward", weight: .regular, size: glyph.bounds.size,
-                                fitting: glyph.bounds, color: color,
-                                scale: window?.screen.scale ?? UIScreen.main.scale)
+        // The image view's box is that of the symbol at 17 points, semibold and large.
+        return SystemIcon.mark(named: "chevron.backward", pointSize: 17, weight: .semibold, scale: .large,
+                               size: glyph.bounds.size, color: color,
+                               screenScale: window?.screen.scale ?? UIScreen.main.scale)
     }
 }
 

@@ -252,12 +252,16 @@ private struct SymbolBox {
         let resolved = color.resolvedColor(with: traits)
         if let name = item.symbol {
             let box = SymbolBox(name)
-            // The bar takes the filled form where the set has one (memo D8).
-            let ink = CGRect(x: (box.size.width - 22) / 2, y: (box.size.height - 22) / 2, width: 22, height: 22)
-            let filled = SystemIcon.image(named: name + ".fill", weight: .regular, size: box.size, fitting: ink,
-                                          color: resolved.cgColor, scale: scale)
-            guard let image = filled ?? SystemIcon.image(named: name, weight: .regular, size: box.size, fitting: ink,
-                                                         color: resolved.cgColor, scale: scale) else {
+            // The bar takes the filled form where the set has one (memo D8). Where the symbol has no
+            // recorded box, the icon takes a square of 22 points, a choice of the target's look.
+            func drawn(_ name: String) -> UIImage? {
+                let ink = CGRect(x: (box.size.width - 22) / 2, y: (box.size.height - 22) / 2, width: 22, height: 22)
+                return SystemIcon.mark(named: name, pointSize: 17, weight: .regular, scale: .medium, size: box.size,
+                                       color: resolved.cgColor, screenScale: scale)
+                    ?? SystemIcon.image(named: name, weight: .regular, size: box.size, fitting: ink,
+                                        color: resolved.cgColor, scale: scale)
+            }
+            guard let image = drawn(name + ".fill") ?? drawn(name) else {
                 nashiUnimplemented("Tab.init(_:systemImage:content:)")
             }
             let view = UIImageView(image: image)
