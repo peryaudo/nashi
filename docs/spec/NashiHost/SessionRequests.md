@@ -272,8 +272,9 @@ of type 2, like the cancel that the app makes itself, has the time at which it i
 not run backward by it either. Taps of two clients are on clocks of their own; one whose timestamp lies before the
 last tap's starts a new count.
 
-Nashi has no virtual clock yet ([known gaps](../../known-gaps/NashiHost/LiveSession.md)). The one of
-`NashiHost/VirtualClock` has to let the time between two messages of a finger pass on it.
+The session's clock is the [virtual clock](VirtualClock.md): under `settled` it runs with the machine's while a finger is
+down, so the time between two messages of a finger passes on it. Under `manual` it stands still, and only the times a
+client sends differ.
 
 The fingers of all clients that are down are one multi-finger sequence: one `UIEvent` holds their touches. A `began`
 goes where a tap at that point would ([TouchEvents](../UIKit/TouchEvents.md)); it does nothing off the screen, while the

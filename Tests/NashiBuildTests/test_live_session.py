@@ -161,10 +161,17 @@ BUSY_APP = (STYLED_LIST_APP
              """@main struct StyledListApp: App {
     init() {
         let busy = ProcessInfo.processInfo.environment["NASHI_SESSION_DIRECTORY"]! + "/busy"
-        Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
-            guard FileManager.default.fileExists(atPath: busy) else { return }
-            log("busy")
-            while FileManager.default.fileExists(atPath: busy) { Thread.sleep(forTimeInterval: 0.01) }
+        // A thread looks in the machine's time: a `Timer` rests with the session's clock between inputs.
+        DispatchQueue.global().async {
+            while true {
+                if FileManager.default.fileExists(atPath: busy) {
+                    DispatchQueue.main.sync {
+                        log("busy")
+                        while FileManager.default.fileExists(atPath: busy) { Thread.sleep(forTimeInterval: 0.01) }
+                    }
+                }
+                Thread.sleep(forTimeInterval: 0.05)
+            }
         }
     }
 """))
