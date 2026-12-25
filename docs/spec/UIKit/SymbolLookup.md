@@ -124,8 +124,28 @@ U8), centered, and often not: badges and slashes, among others, differ.
 - The set's weight for Apple's is chosen by the covered share of the box over 34 outline symbols:
   ADR-0367.
 - `speaker.wave.3.fill` takes its sizes from the same recording (ADR-0367).
+- The marks of the controls and the tab bar's symbols take the box of the symbol image whose size their
+  view has: `magnifyingglass` and `xmark.circle.fill` at 17 points, `chevron.backward` semibold large.
 - Not probed: the box at weights and scales beyond the 34 outline symbols' nine weights at 34 points,
   and at point sizes other than 17, 34 and 100. A recording of those boxes would settle it.
+
+### Beside the simulator
+
+Nashi's session pictures of 2026-12-25 (commit `8dfa2abb2e`) beside the simulator's, in the bucket under
+`shots/linux/549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4/UIKit/SymbolExtent/8dfa2abb2eecb943eb758b8821c5892911b9e058/`,
+kept 30 days; the simulator is on the left:
+
+- `pair_launch.png`, `pair_search.png`, `pair_country.png`, `pair_flag.png`, `pair_close.png`,
+  `pair_back.png`: the first app's scenario (`apps/clean-architecture-swiftui`). The clear, disclosure
+  and back marks fill the simulator's box within 2 pixels, the magnifier within 2. The share of the box
+  covered, simulator and Nashi: magnifier 0.25 and 0.23, clear 0.70 and 0.70, disclosure 0.35 and 0.39,
+  back 0.30 and 0.37.
+- `pair_unavailable.png`: `ContentUnavailableView.search`, the simulator's from the probe
+  `SwiftUI/FormParts/unavailable_search_word`. The magnifier's box is the same, 138 by 139 pixels;
+  covered 0.245 and 0.221.
+- `sheet.png`, Nashi's alone: the speakers with two waves, `heart` in the nine weights and stretched
+  resizable symbols over their frames. No simulator picture of these exists. A stretched symbol's edges
+  are soft, since its bitmap is enlarged.
 
 ## Sizes on the target (U6)
 
