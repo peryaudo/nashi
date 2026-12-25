@@ -238,18 +238,24 @@ set should ask for them; the target takes what such probes show as general rules
 
 ### Combinations the public set does not ask for
 
-Held against the public probes on 2026-12-24. The first group has a rule above that only other inputs were recorded for:
+Held against the public probes on 2026-12-24; the probes named here were then added for what was not asked, and wait for their goldens. The
+first group has a rule above that only other inputs were recorded for:
 
 - A role's color against a `foregroundStyle` (recorded without a border only; see U-D1 for the bordered styles).
-- The dark scheme: `plain`, `cancel` under any style, a destructive role under `bordered` and `borderedProminent`, a disabled `plain`, a list row.
-- Disabled: an image label and a system image form under each style; `Button(configuration)`; an inner `disabled(false)` under a built-in style.
-- An image as the label: `borderless`, `plain`, disabled, destructive.
+- The dark scheme: `plain`, `cancel` under any style, a destructive role under `bordered` and `borderedProminent`, a disabled `plain`, a list row
+  (`dark_scheme_role_colors`).
+- Disabled: an image label and a system image form under each style; `Button(configuration)`; an inner `disabled(false)` under a built-in style
+  (`image_label_unbordered_states`, `image_forms_disabled_colors`, `disabled_rebuilt_and_reenabled`).
+- An image as the label: `borderless`, `plain`, disabled, destructive (`image_label_unbordered_states`).
 - Border shapes on `bordered` with a text or color label (the shape samples are of `borderedProminent`, the `bordered` ones of system image
-  forms); a shape together with a role or `disabled`; a title form under `circle` (a text title, one line and wrapped); `circle` at `mini`,
-  `small` and `extraLarge`; a given radius at a size other than `regular`.
-- A built-in style inside another built-in style (`plain` inside `bordered` and the reverse).
+  forms); a shape together with a role or `disabled` (`bordered_shape_text_and_color`); a title form under `circle`, one line and wrapped
+  (`title_forms_in_circle`); `circle` at `mini`, `small` and `extraLarge`; a given radius at a size other than `regular`
+  (`shape_at_control_sizes`).
+- A built-in style inside another built-in style (`plain` inside `bordered` and the reverse) (`builtin_inside_builtin`).
 
-The second group has no rule; each is Unspecified: confirm with a probe.
+The second group has no rule; each is Unspecified: confirm with a probe. In order they are asked by `bordered_foreground_style`,
+`disabled_under_foreground_style`, `plain_under_tint`, `disabled_under_tint`, `prominent_tinted_dark_scheme`, `custom_style_size_shape` and
+`configuration_button_size_shape`.
 
 - U-D1. `bordered` and `borderedProminent` under a `foregroundStyle` around the button, and on the label: the content takes that style, or keeps
   the style's own color (accent, red, white); and the fill follows it, or stays. Samples of content and fill tell these apart.
