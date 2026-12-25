@@ -217,10 +217,15 @@ app whose own code changes state in every pass keeps the rule of [ViewCore](View
 
 ## Not probed
 
-- The screen of five `Section`s in a `ForEach`, each with rows of height 56 under `id(_:)`, in a `LazyVStack` that
-  `scrollTo(_:anchor:)` moves from `onAppear`: no probe records it. The resting offset, the frames of the target and the
-  pinned header and the rows on screen for a target in the second or third section, with anchor `.center` and nil, with
-  an identifier no view has, without sections but with a nested `ForEach`, and after a second `scrollTo` would settle it.
+- `scrollTo(_:anchor:)` from `onAppear` into five `Section`s of a `ForEach`, rows of height 56 under `id(_:)`, in a
+  `LazyVStack`: asked of the oracle, with no golden yet. The resting offset, the target row, the pinned header and the rows
+  on screen are recorded for a target in the third section with anchor `.center`
+  (`scroll_to_section_row_from_on_appear`) and nil (`scroll_to_section_row_without_anchor`), for one in the second
+  (`scroll_to_second_section_row`), without sections but with a nested `ForEach`
+  (`scroll_to_nested_row_without_sections`), for an identifier no view has
+  (`scroll_to_absent_identifier_in_sections`) and for a second call after the screen came to rest
+  (`scroll_to_again_after_resting_in_sections`). The headers are a `Text` in a frame 28 points high; one at its own
+  height is not recorded.
 - The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and
   `content_size_with_sections_and_single_views`. The size and built views after each single row is built would settle it.
 - A pinned footer pushed out of the bounds, a pinned header of a vertical view pushed wholly out: positions at offsets
