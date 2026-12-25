@@ -1,0 +1,70 @@
+{
+  "probe": "SwiftUI/Buttons/image_forms_disabled_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automatic": [156.166667, 321.0, 89.666667, 24.666667],
+        "bordered": [144.166667, 437.0, 113.666667, 38.666667],
+        "borderless": [156.166667, 398.333333, 89.666667, 24.666667],
+        "destructive": [144.166667, 542.333333, 113.666667, 38.666667],
+        "plain": [156.166667, 359.666667, 89.666667, 24.666667],
+        "prominent": [144.166667, 489.666667, 113.666667, 38.666667]
+      }
+    },
+    {
+      "key": "step0Samples_automatic",
+      "kind": "sample",
+      "value": [
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plain",
+      "kind": "sample",
+      "value": [
+        [0.498039, 0.498039, 0.498039, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderless",
+      "kind": "sample",
+      "value": [
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_bordered",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominent",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_destructive",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4042689706c4be0ce4556e268e5446a9f55d0939a1c9d5ca4026df95eaa4235e"
+}

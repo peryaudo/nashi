@@ -1,0 +1,155 @@
+{
+  "probe": "SwiftUI/Buttons/dark_scheme_role_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automaticCancel": [141.0, 379.0, 120.0, 40.0],
+        "borderedCancel": [129.0, 475.0, 144.0, 54.0],
+        "borderedDestructive": [129.0, 599.0, 144.0, 54.0],
+        "borderlessCancel": [141.0, 427.0, 120.0, 40.0],
+        "plainCancel": [141.0, 283.0, 120.0, 40.0],
+        "plainDestructive": [141.0, 235.0, 120.0, 40.0],
+        "plainDisabled": [141.0, 331.0, 120.0, 40.0],
+        "plainTitle": [141.0, 187.0, 120.0, 40.0],
+        "prominentCancel": [129.0, 537.0, 144.0, 54.0],
+        "prominentDestructive": [129.0, 661.0, 144.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Samples_plainTitle",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.862745, 0.862745, 0.862745, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainDestructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.862745, 0.862745, 0.862745, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainCancel",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.862745, 0.862745, 0.862745, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainDisabled",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.431373, 0.431373, 0.431373, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_automaticCancel",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.568627, 1.0, 1.0],
+        [0.0, 0.490196, 0.862745, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessCancel",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.568627, 1.0, 1.0],
+        [0.0, 0.490196, 0.862745, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedCancel",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.568627, 1.0, 1.0],
+        [0.14902, 0.14902, 0.160784, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominentCancel",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.568627, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedDestructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [0.14902, 0.14902, 0.160784, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominentDestructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.258824, 0.270588, 1.0]
+      ]
+    },
+    {
+      "key": "liststep0Frames",
+      "kind": "geometry",
+      "value": {
+        "rowCancel": [32.0, 252.0, 120.0, 40.0],
+        "rowDestructive": [32.0, 182.0, 120.0, 40.0],
+        "rowDisabled": [32.0, 322.0, 120.0, 40.0],
+        "rowPlain": [32.0, 392.0, 120.0, 40.0],
+        "rowTitle": [32.0, 112.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "liststep0Samples_rowTitle",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.568627, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "liststep0Samples_rowDestructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0]
+      ]
+    },
+    {
+      "key": "liststep0Samples_rowCancel",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.568627, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "liststep0Samples_rowDisabled",
+      "kind": "sample",
+      "value": [
+        [0.333333, 0.333333, 0.337255, 1.0]
+      ]
+    },
+    {
+      "key": "liststep0Samples_rowPlain",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "938e9ff8cb4381012270b34bcaa07cef9518581f4dae3f63f0f6143cc886ac00"
+}

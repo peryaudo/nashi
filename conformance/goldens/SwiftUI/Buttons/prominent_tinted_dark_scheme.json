@@ -1,0 +1,64 @@
+{
+  "probe": "SwiftUI/Buttons/prominent_tinted_dark_scheme",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "destructive": [129.0, 560.0, 144.0, 54.0],
+        "green": [129.0, 288.0, 144.0, 54.0],
+        "navy": [129.0, 424.0, 144.0, 54.0],
+        "white": [129.0, 492.0, 144.0, 54.0],
+        "yellow": [129.0, 356.0, 144.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Samples_green",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.701961, 0.25098, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_yellow",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.980392, 0.85098, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_navy",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.098039, 0.45098, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_white",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_destructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.701961, 0.25098, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f37e9c52eed1cc87dfab9d56ae50ef2f13c36a31988e471d119119f0a37b5244"
+}

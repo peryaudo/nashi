@@ -1,0 +1,94 @@
+{
+  "probe": "SwiftUI/Buttons/image_label_unbordered_states",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedDestructive": [167.0, 600.0, 68.0, 40.0],
+        "borderedDisabled": [167.0, 550.0, 68.0, 40.0],
+        "borderlessDestructive": [179.0, 514.0, 44.0, 26.0],
+        "borderlessDisabled": [179.0, 478.0, 44.0, 26.0],
+        "borderlessMasked": [179.0, 442.0, 44.0, 26.0],
+        "borderlessOwn": [179.0, 406.0, 44.0, 26.0],
+        "plainDestructive": [179.0, 370.0, 44.0, 26.0],
+        "plainDisabled": [179.0, 334.0, 44.0, 26.0],
+        "plainMasked": [179.0, 298.0, 44.0, 26.0],
+        "plainOwn": [179.0, 262.0, 44.0, 26.0]
+      }
+    },
+    {
+      "key": "step0Samples_plainOwn",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.470588, 0.823529, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainMasked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainDisabled",
+      "kind": "sample",
+      "value": [
+        [0.576471, 0.733333, 0.909804, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainDestructive",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessOwn",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.470588, 0.823529, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessMasked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessDisabled",
+      "kind": "sample",
+      "value": [
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessDestructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedDisabled",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedDestructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81341eeb8b4b3184ec6c4982403bd61fa292b293c900106100f7520aeafba40b"
+}

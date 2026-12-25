@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/Buttons/builtin_inside_builtin",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automaticInBordered": [141.0, 519.0, 120.0, 40.0],
+        "borderedInPlain": [129.0, 329.0, 144.0, 54.0],
+        "borderedInProminent": [129.0, 573.0, 144.0, 54.0],
+        "borderlessInProminent": [141.0, 397.0, 120.0, 40.0],
+        "plainInBordered": [141.0, 275.0, 120.0, 40.0],
+        "prominentInBorderless": [129.0, 451.0, 144.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Samples_plainInBordered",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.137255, 0.137255, 0.137255, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedInPlain",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessInProminent",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.137255, 0.596078, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominentInBorderless",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_automaticInBordered",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.137255, 0.596078, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedInProminent",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72702b237e7e1ee3920dd8c2793c3939d3065a589de5b7dead64462c95dec4ce"
+}

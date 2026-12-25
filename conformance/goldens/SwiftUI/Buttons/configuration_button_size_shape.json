@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/Buttons/configuration_button_size_shape",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "insideOnly": [141.0, 419.0, 120.0, 64.0],
+        "outsideAndInside": [141.0, 503.0, 120.0, 64.0],
+        "outsideOnly": [141.0, 335.0, 120.0, 64.0]
+      }
+    },
+    {
+      "key": "step0Samples_outsideOnly",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_insideOnly",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_outsideAndInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f042a75c5daf1640a950b49b4912e983be9b48807624ebe778d3279f792c12fe"
+}

@@ -1,0 +1,100 @@
+{
+  "probe": "SwiftUI/Buttons/title_forms_in_circle",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "literalOne": [159.0, 264.0, 84.0, 34.0],
+        "prominentWrapped": [156.0, 584.0, 90.0, 54.0],
+        "resourceOne": [149.0, 344.0, 104.0, 34.0],
+        "roleOne": [159.0, 384.0, 84.0, 34.0],
+        "stringOne": [169.0, 304.0, 64.0, 34.0],
+        "textInside": [151.0, 551.0, 100.0, 20.0],
+        "textLabel": [139.0, 544.0, 124.0, 34.0],
+        "wrappedLiteral": [163.0, 424.0, 76.0, 54.0],
+        "wrappedString": [163.0, 484.0, 76.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Samples_literalOne",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_stringOne",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_resourceOne",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_roleOne",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_wrappedLiteral",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_wrappedString",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_textLabel",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominentWrapped",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b61e8b3a4ee05c4e037909b0666704d94354349790de53ad034892b9cdb1622a"
+}

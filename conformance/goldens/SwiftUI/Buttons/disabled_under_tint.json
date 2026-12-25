@@ -1,0 +1,82 @@
+{
+  "probe": "SwiftUI/Buttons/disabled_under_tint",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automatic": [141.0, 241.0, 120.0, 40.0],
+        "bordered": [129.0, 403.0, 144.0, 54.0],
+        "borderedDestructive": [129.0, 539.0, 144.0, 54.0],
+        "borderless": [141.0, 295.0, 120.0, 40.0],
+        "plain": [141.0, 349.0, 120.0, 40.0],
+        "prominent": [129.0, 471.0, 144.0, 54.0],
+        "prominentDestructive": [129.0, 607.0, 144.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Samples_automatic",
+      "kind": "sample",
+      "value": [
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [0.803922, 0.803922, 0.807843, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderless",
+      "kind": "sample",
+      "value": [
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [0.803922, 0.803922, 0.807843, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plain",
+      "kind": "sample",
+      "value": [
+        [0.498039, 0.498039, 0.498039, 1.0],
+        [0.568627, 0.568627, 0.568627, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_bordered",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominent",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedDestructive",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominentDestructive",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04aee80b4f0cfd499012616cbb211af0598e88511191f336267b0c3f128123d2"
+}
