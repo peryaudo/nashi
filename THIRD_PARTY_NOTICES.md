@@ -216,6 +216,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/IndexPaths/NSIndexPath.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/IndexPath.swift`)
 - `Sources/Foundation/Formatter/NumberFormat.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFNumberFormatter.c`)
 - `Sources/Foundation/Locale/LocaleBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Locale/Locale_ObjC.swift`)
+- `Sources/UIKit/InterfaceOrientation.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFBundle_InfoPlist.c`)
 - `Sources/Foundation/Number/NSLocale.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Locale/Locale_ObjC.swift`)
 - `Sources/Foundation/Measurement/NSMeasurement.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSMeasurement.swift`)
 - `Sources/Foundation/Measurement/Units.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/Unit.swift`)
