@@ -373,3 +373,9 @@ boxes of its text, and of the rows beside it, differ in width by up to 2.67 poin
 font's widths alone: every top, height and gap matches, and the differences are in x and width of the text, the stack
 and, in the row, the neighbors. For `Ag` the oracle and target widths are: largeTitle 41 and 41.666667, title 33.666667
 and 34.333333, title2 26.333333 and 27, title3 24 and 24.666667, headline 21.666667 and 22.666667.
+
+## Large title over a scroll view
+
+- `scroll_view_large_title_width`: the oracle records the large title label "Rows" 87 points wide over a horizontal
+  `ScrollView`, the target 91. The label's origin and height agree (`SwiftUI/ScrollContainers/large_title_over_scroll_view`).
+  The width depends on the configured system font's metrics.

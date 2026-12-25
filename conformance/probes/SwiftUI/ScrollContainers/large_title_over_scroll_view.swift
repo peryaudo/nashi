@@ -163,7 +163,8 @@ private func barHeights(_ view: UIView) -> [Double] {
     descendants(view).compactMap { $0 as? UINavigationBar }.map { Double($0.frame.height) }
 }
 
-// The frames in the window of the title's labels that show.
+// The origin and height in the window of the title's labels that show. A label's width is the system font's, which
+// SystemFont/scroll_view_large_title_width records.
 @MainActor
 private func titleFrames(_ view: UIView) -> [[Double]] {
     // The large title need not be a view of the bar, so every label of the screen is looked at.
@@ -176,7 +177,8 @@ private func titleFrames(_ view: UIView) -> [[Double]] {
         }
         return label.text == "Rows"
     }
-    return shown.map { numbers($0.convert($0.bounds, to: nil)) }.sorted { ($0[1], $0[0]) < ($1[1], $1[0]) }
+    let frames = shown.map { $0.convert($0.bounds, to: nil) }.sorted { ($0.minY, $0.minX) < ($1.minY, $1.minX) }
+    return frames.map { [Double($0.minX), Double($0.minY), Double($0.height)] }
 }
 
 @MainActor

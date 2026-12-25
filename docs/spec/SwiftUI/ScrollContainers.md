@@ -171,7 +171,8 @@ Lazy stacks
 - A lazy stack in a horizontal view that stands wholly below what a vertical view shows builds and mounts the columns its
   own scroll view holds (`built_at_first_columns`).
 - A horizontal `ScrollView` under a large navigation title leaves the bar's large title as it is, slid or not
-  (`large_title_over_scroll_view`).
+  (`large_title_over_scroll_view`, the label's origin and height; its width, which is the system font's, is
+  `SystemFont/scroll_view_large_title_width`).
 
 `scrollTo`
 
