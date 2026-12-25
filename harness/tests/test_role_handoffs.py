@@ -420,7 +420,7 @@ class StartBase(unittest.TestCase):
         run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
         self.assertEqual(run["result"]["status"], "landed", run["result"])
         commands = [event.get("command", "") for event in run["events"]]
-        build = commands.index("make build")
+        build = commands.index("NASHI_BUILD_KIND=work make build")
         request, = [i for i, c in enumerate(commands) if c.startswith("harness/oracle-request ")]
         check, = [i for i, c in enumerate(commands) if c == "tools/conform --goldens"]
         self.assertLess(build, request)
