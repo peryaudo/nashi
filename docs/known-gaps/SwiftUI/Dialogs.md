@@ -23,4 +23,7 @@ S/view-presentation name these.
 
 ## Not observed
 
-The oracle has no recording of this area yet; the memo's "Unspecified" list holds the open points.
+The oracle has no recording of this area yet; the memo's "Unspecified" list holds the open points. Two answers have no probe:
+
+- Q12, the default button chosen by `keyboardShortcut(.defaultAction)`: the member is not declared, so no probe names it.
+- Q27, a tap on the dimming area: no public call delivers a touch.
