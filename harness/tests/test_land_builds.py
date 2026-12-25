@@ -78,7 +78,8 @@ class LandBuilds(unittest.TestCase):
             self.write(path, text)
             if text.startswith("#!"):
                 (self.root / path).chmod(0o755)
-        self.env = {key: value for key, value in os.environ.items() if not key.startswith(("NASHI_RUN", "NASHI_ITEM"))}
+        self.env = {key: value for key, value in os.environ.items()
+                    if not key.startswith(("NASHI_RUN", "NASHI_ITEM", "NASHI_STATE_DIR"))}
         self.git("init", "-qb", "main")
         self.git("config", "user.name", "Test")
         self.git("config", "user.email", "test@example.invalid")
