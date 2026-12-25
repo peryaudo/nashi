@@ -1,0 +1,69 @@
+{
+  "probe": "SwiftUI/AppStorage/equal_write_dotted_key",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "dotted": ["0"],
+        "plain": ["0"]
+      }
+    },
+    {
+      "key": "dotted new",
+      "kind": "value",
+      "value": {
+        "dotted": ["0", "5"],
+        "plain": ["0"]
+      }
+    },
+    {
+      "key": "dotted equal",
+      "kind": "value",
+      "value": {
+        "dotted": ["0", "5", "5"],
+        "plain": ["0"]
+      }
+    },
+    {
+      "key": "dotted equalAgain",
+      "kind": "value",
+      "value": {
+        "dotted": ["0", "5", "5", "5"],
+        "plain": ["0"]
+      }
+    },
+    {
+      "key": "plain new",
+      "kind": "value",
+      "value": {
+        "dotted": ["0", "5", "5", "5", "5"],
+        "plain": ["0", "5"]
+      }
+    },
+    {
+      "key": "plain equal",
+      "kind": "value",
+      "value": {
+        "dotted": ["0", "5", "5", "5", "5", "5"],
+        "plain": ["0", "5"]
+      }
+    },
+    {
+      "key": "plain equalAgain",
+      "kind": "value",
+      "value": {
+        "dotted": ["0", "5", "5", "5", "5", "5", "5"],
+        "plain": ["0", "5"]
+      }
+    },
+    {
+      "key": "held",
+      "kind": "value",
+      "value": [5, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cc0d26b7eebff8e7b876e5d04d100eac4a12dde03f6c38d06bb94eae004a22a"
+}

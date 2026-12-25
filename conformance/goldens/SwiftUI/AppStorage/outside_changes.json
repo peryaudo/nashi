@@ -51,6 +51,20 @@
       }
     },
     {
+      "key": "registeredByOtherObject",
+      "kind": "value",
+      "value": {
+        "view": ["0", "1", "0", "40", "50", "40"]
+      }
+    },
+    {
+      "key": "registeredByStandard",
+      "kind": "value",
+      "value": {
+        "view": ["0", "1", "0", "40", "50", "40"]
+      }
+    },
+    {
       "key": "notes",
       "kind": "value",
       "value": {
@@ -58,6 +72,8 @@
         "domainSet": ["at once 4"],
         "otherObject": ["at once 2"],
         "registered": ["at once 3"],
+        "registeredByOtherObject": ["at once 6"],
+        "registeredByStandard": ["at once 6"],
         "removed": ["at once 2"],
         "sameObject": ["at once 1"]
       }
@@ -65,5 +81,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ac93fcef05caebc177ec64202c07281e73f868c8b7c63c748a53d2207e51ec1d"
+  "source_sha256": "926c040bead371275809c32011fdd2284e73aeb36d5b3e079cece4f9ae7ed653"
 }
