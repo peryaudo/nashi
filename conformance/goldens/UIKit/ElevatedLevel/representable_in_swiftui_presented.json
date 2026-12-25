@@ -1,0 +1,116 @@
+{
+  "probe": "UIKit/ElevatedLevel/representable_in_swiftui_presented",
+  "records": [
+    {
+      "key": "itemLog",
+      "kind": "value",
+      "value": {
+        "controllerDidLoad": [1],
+        "controllerMake": [1],
+        "controllerUpdate": [1],
+        "controllerWillAppear": [1],
+        "viewLayout": [1],
+        "viewMake": [1],
+        "viewUpdate": [0]
+      }
+    },
+    {
+      "key": "itemLevels",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "itemFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "itemInside",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.227451, 0.227451, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "itemAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "coverLog",
+      "kind": "value",
+      "value": {
+        "controllerDidLoad": [0],
+        "controllerMake": [0],
+        "controllerUpdate": [0],
+        "controllerWillAppear": [0],
+        "viewLayout": [0],
+        "viewMake": [0],
+        "viewUpdate": [0]
+      }
+    },
+    {
+      "key": "coverLevels",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "coverFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "coverInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.172549, 0.172549, 0.180392, 1.0]
+      ]
+    },
+    {
+      "key": "coverAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mediumLog",
+      "kind": "value",
+      "value": {
+        "controllerDidLoad": [1],
+        "controllerMake": [1],
+        "controllerUpdate": [1],
+        "controllerWillAppear": [1],
+        "viewLayout": [1],
+        "viewMake": [1],
+        "viewUpdate": [0]
+      }
+    },
+    {
+      "key": "mediumLevels",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "mediumFrame",
+      "kind": "geometry",
+      "value": [8.0, 415.026534, 386.0, 450.973466]
+    },
+    {
+      "key": "mediumInside",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.223529, 0.223529, 0.223529, 1.0]
+      ]
+    },
+    {
+      "key": "mediumAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cdca942491dec829a143f683797f743e8a3420402749da13a3b73881a79c241"
+}

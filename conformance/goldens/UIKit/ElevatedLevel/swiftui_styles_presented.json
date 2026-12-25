@@ -1,0 +1,134 @@
+{
+  "probe": "UIKit/ElevatedLevel/swiftui_styles_presented",
+  "records": [
+    {
+      "key": "sheetBackgroundFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetBackgroundInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "sheetBackgroundAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "sheetTertiaryFillFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetTertiaryFillInside",
+      "kind": "sample",
+      "value": [
+        [0.196078, 0.196078, 0.211765, 1.0],
+        [0.196078, 0.196078, 0.211765, 1.0]
+      ]
+    },
+    {
+      "key": "sheetTertiaryFillAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "sheetPrimaryFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetPrimaryInside",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "sheetPrimaryAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "sheetSeparatorFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetSeparatorInside",
+      "kind": "sample",
+      "value": [
+        [0.219608, 0.219608, 0.231373, 1.0],
+        [0.219608, 0.219608, 0.231373, 1.0]
+      ]
+    },
+    {
+      "key": "sheetSeparatorAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "sheetImageFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetImageInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "sheetImageAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "coverBackgroundFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "coverBackgroundInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "coverBackgroundAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "coverGroupedFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "coverGroupedInside",
+      "kind": "sample",
+      "value": [
+        [0.172549, 0.172549, 0.180392, 1.0],
+        [0.172549, 0.172549, 0.180392, 1.0]
+      ]
+    },
+    {
+      "key": "coverGroupedAbove",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d0c038b8e0a944ebb1e1fdbdeb4223a6a3945456de4c5ba1146f3d3d22de839"
+}

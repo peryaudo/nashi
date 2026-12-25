@@ -1,0 +1,62 @@
+{
+  "probe": "UIKit/ElevatedLevel/override_on_view_in_presented",
+  "records": [
+    {
+      "key": "sheetLevels",
+      "kind": "value",
+      "value": [1, 0, 0, 1]
+    },
+    {
+      "key": "sheetDrawn",
+      "kind": "sample",
+      "value": [
+        [0.172549, 0.172549, 0.180392, 1.0],
+        [0.172549, 0.172549, 0.180392, 1.0],
+        [0.227451, 0.227451, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "fullLevels",
+      "kind": "value",
+      "value": [0, 1, 1, 0]
+    },
+    {
+      "key": "fullDrawn",
+      "kind": "sample",
+      "value": [
+        [0.227451, 0.227451, 0.235294, 1.0],
+        [0.227451, 0.227451, 0.235294, 1.0],
+        [0.172549, 0.172549, 0.180392, 1.0]
+      ]
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": [
+        [1, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "bothFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "bothInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "bothAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.478431]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1f9724727b9bd1f54567a5efe0b92c89d559c335621ec67461d75cbe5b268b2"
+}

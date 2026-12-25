@@ -1,0 +1,132 @@
+{
+  "probe": "UIKit/ElevatedLevel/hosting_controller_presented",
+  "records": [
+    {
+      "key": "sheetUnfilledLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1]
+      ]
+    },
+    {
+      "key": "sheetUnfilledHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetUnfilledFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetUnfilledInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "sheetUnfilledAbove",
+      "kind": "sample",
+      "value": [0.058824, 0.058824, 0.062745, 1.0]
+    },
+    {
+      "key": "sheetMarkedLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1]
+      ]
+    },
+    {
+      "key": "sheetMarkedHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetMarkedFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetMarkedInside",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "sheetMarkedAbove",
+      "kind": "sample",
+      "value": [0.058824, 0.058824, 0.062745, 1.0]
+    },
+    {
+      "key": "fullUnfilledLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "fullUnfilledHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fullUnfilledFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "fullUnfilledInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "fullUnfilledAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fullMarkedLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "fullMarkedHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fullMarkedFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "fullMarkedInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "fullMarkedAbove",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee1a682cfd805e32bc8c690ba54392a5ada2a96aa9c38b5f842937fab94ff4e7"
+}

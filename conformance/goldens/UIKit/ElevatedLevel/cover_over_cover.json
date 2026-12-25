@@ -1,0 +1,148 @@
+{
+  "probe": "UIKit/ElevatedLevel/cover_over_cover",
+  "records": [
+    {
+      "key": "fullOverFullCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fullOverFullLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "fullOverFullResolved",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "fullOverFullAfter",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "overFullOverFullCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overFullOverFullLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "overFullOverFullResolved",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "overFullOverFullAfter",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "overFullOverOverFullCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overFullOverOverFullLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "overFullOverOverFullResolved",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "overFullOverOverFullAfter",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "fullOverOverFullCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fullOverOverFullLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "fullOverOverFullResolved",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "fullOverOverFullAfter",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "sheetOverOverFullCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sheetOverOverFullLevels",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [1, 1]
+      ]
+    },
+    {
+      "key": "sheetOverOverFullResolved",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "sheetOverOverFullAfter",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [0, 0],
+        [1, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ae3cb9f6b064663ccdf84a24ae69519a0a828bee56630226701056c1ee90d8d"
+}

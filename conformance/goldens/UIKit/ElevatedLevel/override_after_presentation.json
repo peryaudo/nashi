@@ -1,0 +1,121 @@
+{
+  "probe": "UIKit/ElevatedLevel/override_after_presentation",
+  "records": [
+    {
+      "key": "sheetBaseAtOnce",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "sheetBase",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "sheetBaseFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheetBaseInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "sheetBaseAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.478431]
+    },
+    {
+      "key": "sheetElevated",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "fullElevated",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "fullElevatedHasBackground",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullElevatedFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "fullElevatedInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "fullElevatedAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "laterOverFull",
+      "kind": "value",
+      "value": [
+        [1, 1],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "laterOverFullFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "laterOverFullInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "laterOverFullAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "windowBaseUnderSheet",
+      "kind": "value",
+      "value": [
+        [1, 1],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "windowBaseUnderSheetFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "windowBaseUnderSheetInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "windowBaseUnderSheetAbove",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.478431]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "664c95566e25f0c00120bb41d4554ba94a3a354ebb91acaa4881e6619b4dd3c4"
+}

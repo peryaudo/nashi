@@ -1,0 +1,140 @@
+{
+  "probe": "UIKit/ElevatedLevel/system_colors_through_presented",
+  "records": [
+    {
+      "key": "lightcover",
+      "kind": "color",
+      "value": {
+        "fill": [0.470588, 0.470588, 0.501961, 0.2],
+        "groupedBackground": [0.94902, 0.94902, 0.968627, 1.0],
+        "label": [0.0, 0.0, 0.0, 1.0],
+        "opaqueSeparator": [0.776471, 0.776471, 0.784314, 1.0],
+        "quaternaryFill": [0.454902, 0.454902, 0.501961, 0.08],
+        "quaternaryLabel": [0.235294, 0.235294, 0.262745, 0.176471],
+        "secondaryBackground": [0.94902, 0.94902, 0.968627, 1.0],
+        "secondaryFill": [0.470588, 0.470588, 0.501961, 0.16],
+        "secondaryGrouped": [1.0, 1.0, 1.0, 1.0],
+        "secondaryLabel": [0.235294, 0.235294, 0.262745, 0.6],
+        "separator": [0.235294, 0.235294, 0.262745, 0.12],
+        "systemBackground": [1.0, 1.0, 1.0, 1.0],
+        "tertiaryBackground": [1.0, 1.0, 1.0, 1.0],
+        "tertiaryFill": [0.462745, 0.462745, 0.501961, 0.12],
+        "tertiaryGrouped": [0.94902, 0.94902, 0.968627, 1.0],
+        "tertiaryLabel": [0.235294, 0.235294, 0.262745, 0.298039]
+      }
+    },
+    {
+      "key": "lightstacked",
+      "kind": "color",
+      "value": {
+        "fill": [0.470588, 0.470588, 0.501961, 0.2],
+        "groupedBackground": [0.94902, 0.94902, 0.968627, 1.0],
+        "label": [0.0, 0.0, 0.0, 1.0],
+        "opaqueSeparator": [0.776471, 0.776471, 0.784314, 1.0],
+        "quaternaryFill": [0.454902, 0.454902, 0.501961, 0.08],
+        "quaternaryLabel": [0.235294, 0.235294, 0.262745, 0.176471],
+        "secondaryBackground": [0.94902, 0.94902, 0.968627, 1.0],
+        "secondaryFill": [0.470588, 0.470588, 0.501961, 0.16],
+        "secondaryGrouped": [1.0, 1.0, 1.0, 1.0],
+        "secondaryLabel": [0.235294, 0.235294, 0.262745, 0.6],
+        "separator": [0.235294, 0.235294, 0.262745, 0.12],
+        "systemBackground": [1.0, 1.0, 1.0, 1.0],
+        "tertiaryBackground": [1.0, 1.0, 1.0, 1.0],
+        "tertiaryFill": [0.462745, 0.462745, 0.501961, 0.12],
+        "tertiaryGrouped": [0.94902, 0.94902, 0.968627, 1.0],
+        "tertiaryLabel": [0.235294, 0.235294, 0.262745, 0.298039]
+      }
+    },
+    {
+      "key": "lightstackedInDraw",
+      "kind": "color",
+      "value": {
+        "fill": [0.470588, 0.470588, 0.501961, 0.2],
+        "groupedBackground": [0.94902, 0.94902, 0.968627, 1.0],
+        "label": [0.0, 0.0, 0.0, 1.0],
+        "opaqueSeparator": [0.776471, 0.776471, 0.784314, 1.0],
+        "quaternaryFill": [0.454902, 0.454902, 0.501961, 0.08],
+        "quaternaryLabel": [0.235294, 0.235294, 0.262745, 0.176471],
+        "secondaryBackground": [0.94902, 0.94902, 0.968627, 1.0],
+        "secondaryFill": [0.470588, 0.470588, 0.501961, 0.16],
+        "secondaryGrouped": [1.0, 1.0, 1.0, 1.0],
+        "secondaryLabel": [0.235294, 0.235294, 0.262745, 0.6],
+        "separator": [0.235294, 0.235294, 0.262745, 0.12],
+        "systemBackground": [1.0, 1.0, 1.0, 1.0],
+        "tertiaryBackground": [1.0, 1.0, 1.0, 1.0],
+        "tertiaryFill": [0.462745, 0.462745, 0.501961, 0.12],
+        "tertiaryGrouped": [0.94902, 0.94902, 0.968627, 1.0],
+        "tertiaryLabel": [0.235294, 0.235294, 0.262745, 0.298039]
+      }
+    },
+    {
+      "key": "darkcover",
+      "kind": "color",
+      "value": {
+        "fill": [0.470588, 0.470588, 0.501961, 0.36],
+        "groupedBackground": [0.0, 0.0, 0.0, 1.0],
+        "label": [1.0, 1.0, 1.0, 1.0],
+        "opaqueSeparator": [0.219608, 0.219608, 0.227451, 1.0],
+        "quaternaryFill": [0.462745, 0.462745, 0.501961, 0.18],
+        "quaternaryLabel": [0.921569, 0.921569, 0.960784, 0.156863],
+        "secondaryBackground": [0.109804, 0.109804, 0.117647, 1.0],
+        "secondaryFill": [0.470588, 0.470588, 0.501961, 0.32],
+        "secondaryGrouped": [0.109804, 0.109804, 0.117647, 1.0],
+        "secondaryLabel": [0.921569, 0.921569, 0.960784, 0.6],
+        "separator": [0.329412, 0.329412, 0.345098, 0.5],
+        "systemBackground": [0.0, 0.0, 0.0, 1.0],
+        "tertiaryBackground": [0.172549, 0.172549, 0.180392, 1.0],
+        "tertiaryFill": [0.462745, 0.462745, 0.501961, 0.24],
+        "tertiaryGrouped": [0.172549, 0.172549, 0.180392, 1.0],
+        "tertiaryLabel": [0.921569, 0.921569, 0.960784, 0.298039]
+      }
+    },
+    {
+      "key": "darkstacked",
+      "kind": "color",
+      "value": {
+        "fill": [0.470588, 0.470588, 0.501961, 0.36],
+        "groupedBackground": [0.109804, 0.109804, 0.117647, 1.0],
+        "label": [1.0, 1.0, 1.0, 1.0],
+        "opaqueSeparator": [0.219608, 0.219608, 0.227451, 1.0],
+        "quaternaryFill": [0.462745, 0.462745, 0.501961, 0.18],
+        "quaternaryLabel": [0.921569, 0.921569, 0.960784, 0.156863],
+        "secondaryBackground": [0.172549, 0.172549, 0.180392, 1.0],
+        "secondaryFill": [0.470588, 0.470588, 0.501961, 0.32],
+        "secondaryGrouped": [0.172549, 0.172549, 0.180392, 1.0],
+        "secondaryLabel": [0.921569, 0.921569, 0.960784, 0.6],
+        "separator": [0.329412, 0.329412, 0.345098, 0.5],
+        "systemBackground": [0.109804, 0.109804, 0.117647, 1.0],
+        "tertiaryBackground": [0.227451, 0.227451, 0.235294, 1.0],
+        "tertiaryFill": [0.462745, 0.462745, 0.501961, 0.24],
+        "tertiaryGrouped": [0.227451, 0.227451, 0.235294, 1.0],
+        "tertiaryLabel": [0.921569, 0.921569, 0.960784, 0.298039]
+      }
+    },
+    {
+      "key": "darkstackedInDraw",
+      "kind": "color",
+      "value": {
+        "fill": [0.470588, 0.470588, 0.501961, 0.36],
+        "groupedBackground": [0.109804, 0.109804, 0.117647, 1.0],
+        "label": [1.0, 1.0, 1.0, 1.0],
+        "opaqueSeparator": [0.219608, 0.219608, 0.227451, 1.0],
+        "quaternaryFill": [0.462745, 0.462745, 0.501961, 0.18],
+        "quaternaryLabel": [0.921569, 0.921569, 0.960784, 0.156863],
+        "secondaryBackground": [0.172549, 0.172549, 0.180392, 1.0],
+        "secondaryFill": [0.470588, 0.470588, 0.501961, 0.32],
+        "secondaryGrouped": [0.172549, 0.172549, 0.180392, 1.0],
+        "secondaryLabel": [0.921569, 0.921569, 0.960784, 0.6],
+        "separator": [0.329412, 0.329412, 0.345098, 0.5],
+        "systemBackground": [0.109804, 0.109804, 0.117647, 1.0],
+        "tertiaryBackground": [0.227451, 0.227451, 0.235294, 1.0],
+        "tertiaryFill": [0.462745, 0.462745, 0.501961, 0.24],
+        "tertiaryGrouped": [0.227451, 0.227451, 0.235294, 1.0],
+        "tertiaryLabel": [0.921569, 0.921569, 0.960784, 0.298039]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5adb3840909ed66a5d1103103d11c37dbb460cf81f1fefb2cfce92ad5f3cf990"
+}

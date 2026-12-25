@@ -1,0 +1,72 @@
+{
+  "probe": "UIKit/ElevatedLevel/moved_and_reused_after_sheet",
+  "records": [
+    {
+      "key": "onRoot",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "intoSheetAtOnce",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "intoSheet",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "intoSheetCalls",
+      "kind": "value",
+      "value": [
+        [0, 1]
+      ]
+    },
+    {
+      "key": "intoSheetResolved",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "backAtOnce",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "backCalls",
+      "kind": "value",
+      "value": [
+        [1, 0]
+      ]
+    },
+    {
+      "key": "sheetThenFull",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "dismissedAgain",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "sheetThenChild",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "sheetThenRoot",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "814ca2f16c1ca6396d2c4d4c706fd511c86f7f39d685be725f5d629fd917aff1"
+}
