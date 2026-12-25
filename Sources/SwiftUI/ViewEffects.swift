@@ -108,9 +108,10 @@ extension ViewEngine {
         return view == nil ? nil : drawingView
     }
 
-    /// Draws into a view of its own, which `configure` then clips, transforms or filters.
-    func drawGroup(_ api: String, _ draw: () -> Preferences,
-                   configure: (EffectGroupView, UIView) -> Void) -> Preferences {
+    /// Draws into a view of its own, which `configure` then clips, transforms or filters. A view leaving
+    /// from inside keeps all of that; `transform` is the map `configure` applies, if it applies one.
+    func drawGroup(_ api: String, transform: CGAffineTransform = .identity, _ draw: () -> Preferences,
+                   configure: @escaping @MainActor (EffectGroupView, UIView) -> Void) -> Preferences {
         guard !HiddenLayout.active, let host else { return draw() }
         let destination = drawingView ?? host
         let group = EffectGroupView(frame: destination.bounds)
@@ -123,7 +124,10 @@ extension ViewEngine {
         drawingView = group
         let outside = host.subviews.filter { $0 !== group }.map(ObjectIdentifier.init)
         let persistent = persistentViewDraws
-        let preferences = draw()
+        let outer = effectTransform
+        effectTransform = transform.concatenating(outer)
+        let preferences = noting({ self.drawGroup(api, transform: transform, $0, configure: configure) }, draw)
+        effectTransform = outer
         drawingView = previous
         // A part that puts itself in the hosting view, or stays there as a navigation view does, would
         // be drawn without the effect. One that has moved into the group, as a kept text field does, is inside it.
@@ -345,11 +349,9 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
         // The identity changes nothing, so it holds UIKit content too.
         guard !transform.isIdentity else { return layout.draw(rect, proposal) }
         let api = "View.scaleEffect(x:y:anchor:)"
-        let outer = engine.effectTransform
         let taps = engine.tapRegions, drags = engine.dragRegions.count, searches = engine.searchInputRegions.count
         engine.tapRegions = []
-        engine.effectTransform = transform.concatenating(outer)
-        let preferences = engine.drawGroup(api, { layout.draw(rect, proposal) }) { group, destination in
+        let preferences = engine.drawGroup(api, transform: transform, { layout.draw(rect, proposal) }) { group, destination in
             group.composes = true
             if engine.scaleInPlace(group, by: transform, in: destination) { return }
             guard transform.a * transform.d - transform.b * transform.c != 0 else {
@@ -364,7 +366,6 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
                 .concatenating(CGAffineTransform(translationX: shift.x - origin.x, y: shift.y - origin.y))
             group.layer.setAffineTransform(local)
         }
-        engine.effectTransform = outer
         engine.tapRegions = taps + engine.tapRegions.compactMap { $0.mapped(by: transform) }
         // A slider or a search field under a turn or a scale is not mapped to its touches.
         guard drags == engine.dragRegions.count && searches == engine.searchInputRegions.count else {
@@ -393,7 +394,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
 
     /// Filters each drawn part by itself, as opacity fades each.
     @MainActor private func filtered(_ layout: ViewLayout, in rect: CGRect, proposal: CGSize, engine: ViewEngine,
-                                     api: String, _ apply: (CALayer) -> Void) -> Preferences {
+                                     api: String, _ apply: @escaping (CALayer) -> Void) -> Preferences {
         engine.drawGroup(api, { layout.draw(rect, proposal) }) { group, _ in
             for layer in group.layer.sublayers ?? [] { eachPart(layer, engine: engine, apply) }
         }
