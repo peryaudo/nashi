@@ -2,6 +2,7 @@
 import Foundation
 import UIKit
 import SwiftUI
+import CoreText
 import ProbeKit
 
 private final class Journal: @unchecked Sendable {
@@ -55,6 +56,32 @@ private func observe<V: View>(_ r: Recorder, _ key: String, points: [CGPoint] = 
     }
 }
 
+// Registers the Liberation Sans test face for the time of `observe`, and records whether it can be had by name.
+@MainActor
+private func withTestFace(_ r: Recorder, _ observe: () -> Void) {
+    let file = "LiberationSans-Regular"
+    let manager = FileManager.default
+    var url = Bundle.main.url(forResource: file, withExtension: "ttf")
+    if url == nil {
+        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + file + ".ttf")
+            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
+            let parent = directory.deletingLastPathComponent()
+            if parent == directory { break }
+            directory = parent
+        }
+    }
+    guard let url else { r.record("testFontAvailable", false); return }
+    let added = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    defer { if added { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) } }
+    guard UIFont(name: "LiberationSans", size: 20)?.fontName == "LiberationSans" else {
+        r.record("testFontAvailable", false); return
+    }
+    r.record("testFontAvailable", true)
+    observe()
+}
+
 @MainActor
 func probe_SwiftUI_SafeAreaInsets_inset_default_spacing_beside_text(_ r: Recorder) {
     let font = Font.custom("BIZUDGothic-Regular", fixedSize: 17)
@@ -95,7 +122,7 @@ func probe_SwiftUI_SafeAreaInsets_inset_default_spacing_beside_text(_ r: Recorde
         }
     }
     // The default distances above and below a text over many sizes. Each column stands alone at the top of one host.
-    for (key, name) in [("gothic", "BIZUDGothic-Regular"), ("sans", "LiberationSans")] {
+    func columns(_ key: String, _ name: String) {
         observe(r, "sizes." + key) { journal in
             ZStack(alignment: .top) {
                 ForEach(8..<49, id: \.self) { size in
@@ -109,4 +136,6 @@ func probe_SwiftUI_SafeAreaInsets_inset_default_spacing_beside_text(_ r: Recorde
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
     }
+    columns("gothic", "BIZUDGothic-Regular")
+    withTestFace(r) { columns("sans", "LiberationSans") }
 }

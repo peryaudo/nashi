@@ -148,8 +148,9 @@ Probe names are under `SwiftUI/SafeAreaInsets/`. Frames are on the 402 by 874 sc
 
 - U28. A `Text` in a font other than the system's keeps, from a view that is not a text, its descender and a tenth of its size, the latter
   rounded up to a third of a point, above it; below it the same with the ascender less the capital height added. This holds at every whole size
-  from 8 to 48 in BIZ UDGothic, and in the Helvetica the oracle gives for the name `LiberationSans`, and in insets at 12, 17 and 34 points on
-  both edges (`inset_default_spacing_beside_text`). The system font keeps its own rule ([Text](Text.md), L9).
+  from 8 to 48 in BIZ UDGothic, and in insets at 12, 17 and 34 points on both edges (`inset_default_spacing_beside_text`). An earlier form of
+  the probe named `LiberationSans` without registering it, and the Helvetica the oracle then gave held the same rule. The probe now registers
+  the Liberation Sans test face for its second column. The system font keeps its own rule ([Text](Text.md), L9).
 - U29. A `NavigationStack` or `TabView` inside an added area lays out from the screen's safe area: its content and bars stand where they
   would without the inset or padding, while its own frame is the narrowed one (`padding_accumulates_with_device`). The recordings are of
   the bottom edge; the target does the same on every edge.
