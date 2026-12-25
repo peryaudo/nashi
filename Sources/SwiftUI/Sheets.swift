@@ -40,6 +40,7 @@ private func nashiConfigureHostedSheet(_ controller: UIViewController)
         controller = UIHostingController(rootView: content, engine: engine)
         controller.modalPresentationStyle = isCover ? .overFullScreen : .formSheet
         inherit(environment)
+        engine.presentation = PresentationState(controller: controller, isCover: isCover) { dismissal.whole?.perform() }
         if !isCover { nashiConfigureHostedSheet(controller) }
     }
 }
@@ -86,6 +87,8 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                 mount.close(engine: engine, node: node, binding: binding, onDismiss: onDismiss)
             }
         }
-        return engine.build(presenter, node: presenterNode, environment: environment, revision: revision)
+        var result = engine.build(presenter, node: presenterNode, environment: environment, revision: revision)
+        result.keepWhole()
+        return result
     }
 }

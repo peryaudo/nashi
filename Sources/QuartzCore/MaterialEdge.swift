@@ -48,7 +48,7 @@ extension CALayer {
         let thickness = size.height / CGFloat(slices)
         let scale = castDeviation * CGFloat(2).squareRoot()
         // What each slice gives to each column, before its weight in a row.
-        let across = (0..<slices).map { slice -> [CGFloat] in
+        let across = (0..<(radius == 0 ? 1 : slices)).map { slice -> [CGFloat] in
             let y = (CGFloat(slice) + 0.5) * thickness
             let depth = max(0, radius - min(y, size.height - y))
             let inset = radius - (radius * radius - depth * depth).squareRoot()
@@ -68,9 +68,11 @@ extension CALayer {
                 let distance: CGFloat = (y - center) / scale
                 return CGFloat(exp(Double(-distance * distance))) * norm
             }
+            // A square-cornered shape, as large as a sheet, has every slice alike.
+            let total = radius == 0 ? weights.reduce(0, +) : 0
             for column in 0..<columns {
-                var coverage: CGFloat = 0
-                for slice in 0..<slices { coverage += weights[slice] * across[slice][column] }
+                var coverage = total * across[0][column]
+                if radius != 0 { for slice in 0..<slices { coverage += weights[slice] * across[slice][column] } }
                 field[row * columns + column] = UInt8((coverage * castOpacity * 255).rounded())
             }
         }

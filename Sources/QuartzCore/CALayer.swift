@@ -59,6 +59,7 @@ open class CALayer: NSObject, NSSecureCoding {
     // and the outlines that cut this layer and its sublayers within the corner rectangles.
     // The screen's cut shows only in a picture of the screen.
     package var nashiBackdropAlpha: CGFloat = 0
+    package var nashiSheetLook = NashiSheetLook()
     package var nashiCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
     package var nashiScreenCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
     // A shape on a bar's material casts a soft shadow and has a thin rim (MaterialEdge.swift).
@@ -1002,9 +1003,11 @@ open class CALayer: NSObject, NSSecureCoding {
             ctx.fill(superlayer.bounds.offsetBy(dx: bounds.minX - frame.minX, dy: bounds.minY - frame.minY))
         }
         let screenCut = ctx.nashiPicturesScreen ? nashiScreenCornerCut?(bounds) : nil
-        let cuts = [nashiCornerCut?(bounds), screenCut].compactMap { $0 }
+        let cuts = [nashiCornerCut?(bounds), screenCut, nashiSheetLook.bottomCut?(bounds)].compactMap { $0 }
+        if nashiSheetLook.castsShadow { renderMaterialShadow(in: ctx) }
         if !cuts.isEmpty { ctx.clip(to: bounds) }
         renderComposed(in: ctx, cutBy: cuts[...])
+        renderSheetGrabber(in: ctx)
     }
 
     private func renderComposed(in ctx: CGContext, cutBy cuts: ArraySlice<(outline: CGPath, corners: [CGRect])>) {

@@ -75,7 +75,7 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2). Th
 
 ## Declarations
 
-In `Sources/SwiftUI/Covers.swift`, each trapping: `View.sheet(item:onDismiss:content:)`, `View.fullScreenCover(item:onDismiss:content:)`, both `View.presentationDetents`,
+In `Sources/SwiftUI/Covers.swift`: `View.sheet(item:onDismiss:content:)`, `View.fullScreenCover(item:onDismiss:content:)`, both `View.presentationDetents`,
 `View.presentationDragIndicator(_:)`, `View.interactiveDismissDisabled(_:)`, `PresentationDetent` with its members and `Context`, and `CustomPresentationDetent`. The two forms with `isPresented:` are
 declared elsewhere already. The entries of the `View` methods are under `SwiftUI/View`, the rest under `SwiftUI/Covers`; all new entries name the compile probe `SwiftUI/Covers/compile_presentations`.
 
@@ -176,4 +176,47 @@ interactive dismissal disabled.
 
 ## Oracle answers
 
-None yet.
+Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public probes of this area.
+
+### Covers and items
+
+- C1. A cover's content fills the safe region, 0, 62, 402, 778, with insets 62 and 34, and the whole screen when it ignores safe areas; fixed content is centered on the screen
+  (`cover_flexible_round_trip`, `cover_ignoring_safe_area`, `cover_fixed_content`). The controller's style is `overFullScreen` (5).
+- C2, C3. The presenter keeps its frames and runs no `onDisappear` or second `onAppear`, under a cover and under a sheet at either height (`sheet_presenter_lifecycle_*`, `cover_*`).
+- C4. A dismissal by the binding writes once, then runs `onDismiss`, then the content's `onDisappear`.
+- C5. An environment value written around a cover reaches its content (`cover_environment_preference`).
+- I1. Item to `nil`: a write of `nil`, `onDismiss`, `onDisappear` (`*_item_round_trip`).
+- I2. For a sheet, another `id` runs `onDismiss`, the old `onDisappear` and the new `onAppear`, with no write (`sheet_item_new_id`). A cover records no `onDismiss` and keeps the old content
+  off the bottom of the screen (`cover_item_new_id`); no rule for that was found, so the target does what it does for a sheet.
+- I3. A change in another property builds the content again in the same presentation, its state kept (`*_item_same_id_changed`).
+- I4. `nil` and then another value in one turn is I2; a value and then `nil` shows nothing; another value and the first one back in one turn changes nothing.
+- I5, I6. An item set at the mount presents (`sheet_item_initially_set`); `dismiss` in item content writes `nil` at once and once more on closing (`*_item_dismiss_action`).
+
+### Detents
+
+- T1. A sheet lower than the large one floats: it is laid out 402 points wide, as high as the detent plus the bottom safe area of 34, and scaled to 386 by 8 points from the sides and bottom. Its
+  content has a bottom inset of 34 and no other (`detent_medium`, `detent_height_tall`, `detent_fraction_half`). The large one fills 0, 62, 402, 812.
+- T2. `maxDetentValue` is 778, `fraction(f)` is `f` times it and `height(h)` leaves the bottom safe area out (`custom_half_of_maximum`). `medium` is 1307/3 points high (`detent_medium`).
+- Heights of 0, 10 and 30 points float 28 points in, scaled to 346 wide, with no bottom inset (`detent_height_zero`, `detent_fraction_zero`, `custom_*`).
+- T3. `height(0)` rests at 10 points; `fraction(0)` and a custom `nil` at 0, also beside another detent, where they are the lowest; `height(2000)`, `fraction(1)` and `fraction(2)` are the large
+  sheet.
+- T4. A custom detent reads the environment's default values, not what is written around the sheet or inside it (`custom_call_count`, `custom_follows_presenter_state`).
+- T5–T9. Without a selection, or with one outside the set, the lowest detent shows first. A selection in the set is where the sheet rests; one outside it moves nothing while the shown detent is
+  in the set. A removed current detent gives way to the lowest. SwiftUI writes the selection in none of these cases (`selection_*`, `several_detents_*`).
+- T10. A child's detents count, the outer of two nested modifiers wins, and a cover ignores them (`detents_*`).
+- T11. Detents are equal by kind and value; `fraction(1)` is not equal to `large`; custom ones by type (`detent_equality`).
+- T12. The presenter is dimmed as behind a large sheet, at every detent (`dimming_by_detent`).
+
+### Drawing and dismissal
+
+- W1. A floating sheet's corners are smooth ones of radius 38 at the top and 54 on the screen at the bottom (for the 8 point inset), and it casts a soft shadow (`drawn_partial_*`). The target
+  draws the shadow of the bars' material.
+- W2. The indicator is a pill of 36 by 5 points, 5 below the top, scaled with the sheet, that takes 56.5/255 from what is under it; `automatic` shows it with more than one detent
+  (`indicator_*`).
+- N1, N2. With `interactiveDismissDisabled` the binding and `dismiss` work as without it, and the controller's `isModalInPresentation` follows the argument (`disabled_*`).
+
+## The target's own drags
+
+A drag past 10 points that is mostly vertical moves the sheet: down, or up when there is more than one detent. At its end the reach is the distance and a fifth of a second more at the drag's mean
+speed. A drag down that leaves less than half of the lowest detent dismisses, with one write of `false` or `nil`, then `onDismiss` and `onDisappear`; otherwise the sheet rests at the detent nearest
+the reach and writes it to the selection when it is another. A disabled sheet follows a quarter of the way down and never dismisses. A full-screen cover takes no drag.

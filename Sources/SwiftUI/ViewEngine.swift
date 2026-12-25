@@ -248,6 +248,7 @@ internal struct SafeArea {
     var inheritedEnvironment: EnvironmentValues?
     let environmentActions = EnvironmentActionState()
     var detachedSheetInsets: UIEdgeInsets?
+    var presentation: PresentationState?
     // Set until the turn after the host's content is installed.
     private var holdsAccessibilityWrites = true
     private var releaseScheduled = false
@@ -304,6 +305,8 @@ internal struct SafeArea {
         defer { rendering = false; hasRendered = true }
         var currentView = view
         var currentFrame = rect
+        let endPresentationRender = presentation?.beginRender(self, frame: &currentFrame)
+        defer { endPresentationRender?() }
         // A target safety measure, not an oracle limit (ViewCore F2): a loop that does not
         // rest gives up the turn and goes on in a later one.
         let passBudget = 1 << 16
@@ -348,6 +351,7 @@ internal struct SafeArea {
             systemParts = SystemPartsPreference { rendered[$0]?.value }
             if let host { accessibility.publish(to: host) }
             environmentActions.apply(rendered, to: self)
+            presentation?.apply(rendered, to: self)
             let actions = preferenceActions
             preferenceActions.removeAll()
             for action in actions { action() }
@@ -854,7 +858,8 @@ private final class UnresolvedBlurLayer: CALayer {
     private var lastTap: (ObjectIdentifier, TimeInterval, Int)?
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
-        let point = touch.location(in: window)
+        engine.presentation?.touchBegan(touch)
+        let point = engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)
         engine.touchList(at: point)
         dragging = engine.dragRegions.first { $0.thumb.contains(point) }
         if let dragging { dragging.editing(true); return }
@@ -862,12 +867,19 @@ private final class UnresolvedBlurLayer: CALayer {
         pressed?.press?(true)
     }
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if let dragging, let touch = touches.first { dragging.move(touch.location(in: window)) }
+        if dragging == nil, let touch = touches.first, engine.presentation?.touchMoved(touch) == true {
+            pressed?.press?(false)
+            pressed = nil
+            return
+        }
+        if let dragging, let touch = touches.first { dragging.move(engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)) }
         if let pressed, let touch = touches.first {
-            pressed.press?(engine.tapRegions.contains { $0.node == pressed.node && $0.contains(touch.location(in: window)) })
+            let point = engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)
+            pressed.press?(engine.tapRegions.contains { $0.node == pressed.node && $0.contains(point) })
         }
     }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        engine.presentation?.touchCancelled()
         pressed?.press?(false)
         pressed = nil
         let previous = dragging
@@ -877,15 +889,16 @@ private final class UnresolvedBlurLayer: CALayer {
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         if let active = dragging {
             dragging = nil
-            if let touch = touches.first { active.move(touch.location(in: window)) }
+            if let touch = touches.first { active.move(engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)) }
             active.editing(false)
             return
         }
         let previous = pressed
         previous?.press?(false)
         pressed = nil
+        if let touch = touches.first, engine.presentation?.touchEnded(touch) == true { return }
         guard let touch = touches.first, let previous,
-              let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.contains(touch.location(in: window)) }) else { return }
+              let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.contains(engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)) }) else { return }
         let count: Int
         // Times of two clients are on clocks of their own: a tap that seems to come before the last one starts anew.
         if let lastTap, lastTap.0 == region.node, 0...0.3 ~= touch.timestamp - lastTap.1 {

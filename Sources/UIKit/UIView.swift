@@ -2249,9 +2249,11 @@ open class UIWindow: UIView {
 internal final class WindowPresentationView: UIView {
     // docs/spec/SwiftUI/Sheet.md, "Drawing": none of these is a layer value of the tree.
     internal var dimsBehindSheet = false { didSet { updateDimming() } }
-    internal func cutSheetCorners() {
+    // A floating sheet shows its bottom corners in every drawing; another's are the screen's.
+    internal func cutSheetCorners(floatingBottomRadius: CGFloat? = nil) {
         layer.nashiCornerCut = Self.smoothCut(radius: 38, atBottom: false)
-        layer.nashiScreenCornerCut = Self.smoothCut(radius: 62, atBottom: true)
+        layer.nashiScreenCornerCut = floatingBottomRadius == nil ? Self.smoothCut(radius: 62, atBottom: true) : nil
+        layer.nashiSheetLook.bottomCut = floatingBottomRadius.map { Self.smoothCut(radius: $0, atBottom: true) }
     }
     private static func smoothCut(radius: CGFloat, atBottom: Bool) -> (CGRect) -> (outline: CGPath, corners: [CGRect]) {
         { bounds in

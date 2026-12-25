@@ -26,7 +26,7 @@ extension GeometryReader: LayoutView {
                 // `applying` rounds the size even under the identity.
                 let modelGlobal = engine.effectTransform.isIdentity ? model : model.applying(engine.effectTransform)
                 node.body = EvaluationContext.deferredOwner.withValue(owner) {
-                    EvaluationContext.evaluate(on: node) { content(GeometryProxy(rect: model, globalRect: modelGlobal, safeAreaInsets: insets)) }
+                    EvaluationContext.evaluate(on: node) { content(GeometryProxy(rect: model, globalRect: engine.globalRect(modelGlobal), safeAreaInsets: insets)) }
                 }
             }
             return EvaluationContext.overlaysContent.withValue(true) {
