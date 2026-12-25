@@ -177,6 +177,8 @@ Nashi does the following, which no recording shows.
   A resource is told apart by a key no table holds with a `defaultValue:` of other words.
 - How `ContentUnavailableView` lays out the icon and title of its label is read with a `Label` of custom views, apart
   from the symbol art and the default font. The title forms and `search` can only be read as ink, which shows both.
+- `labeled_long_value_alignment` shows a row with a long value and, in a form of its own, a row with a long title and a
+  short value, to show whether the value goes under the title in both.
 
 ## What a tap changes (not probed)
 

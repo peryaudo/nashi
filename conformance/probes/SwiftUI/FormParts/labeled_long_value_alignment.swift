@@ -357,5 +357,19 @@ func probe_SwiftUI_FormParts_labeled_long_value_alignment(_ r: Recorder) {
             }
             recordInk(r, "value", canvas, [row[0] + 60, row[1] - 2, row[2] - 58, row[3] + 4], colors: false)
         }
+        let other = Journal()
+        present(Form {
+            Section {
+                LabeledContent {
+                    Text("ok").measured("shortValue", other)
+                } label: {
+                    Text("A title of so many words that it cannot possibly stand beside even a short value on one line")
+                        .measured("longTitle", other)
+                }
+                .measured("titleRow", other)
+            }
+        }.font(testFont)) { _ in
+            recordFrames(r, "longTitle", other)
+        }
     }
 }
