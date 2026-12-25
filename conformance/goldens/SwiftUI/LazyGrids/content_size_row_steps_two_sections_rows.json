@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/LazyGrids/content_size_row_steps_two_sections_rows",
+  "records": [
+    {
+      "key": "zeroContent",
+      "kind": "geometry",
+      "value": [624.0, 624.0, 624.0, 566.0, 566.0, 566.0, 566.0, 566.0, 566.0, 566.0]
+    },
+    {
+      "key": "zeroOffsets",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 80.0, 120.0, 160.0, 200.0, 240.0, 280.0, 320.0, 360.0]
+    },
+    {
+      "key": "zeroAlive",
+      "kind": "value",
+      "value": ["h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h1 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101", "f0 h1 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103", "f0 h1 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105", "f0 h1 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107", "h1 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111", "f1 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    },
+    {
+      "key": "zeroBuilt",
+      "kind": "value",
+      "value": ["f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    },
+    {
+      "key": "spacedContent",
+      "kind": "geometry",
+      "value": [744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0]
+    },
+    {
+      "key": "spacedOffsets",
+      "kind": "geometry",
+      "value": [0.0, 48.0, 96.0, 144.0, 192.0, 240.0, 288.0, 336.0, 384.0, 432.0]
+    },
+    {
+      "key": "spacedAlive",
+      "kind": "value",
+      "value": ["h0 r0 r1 r2 r3 r4 r5 r6 r7", "r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h1 r6 r7 r8 r9 r10 r11 r100 r101", "f0 h1 r8 r9 r10 r11 r100 r101 r102 r103", "f0 h1 r10 r11 r100 r101 r102 r103 r104 r105", "h1 r100 r101 r102 r103 r104 r105 r106 r107", "r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    },
+    {
+      "key": "spacedBuilt",
+      "kind": "value",
+      "value": ["f0 h0 r0 r1 r2 r3 r4 r5 r6 r7", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    },
+    {
+      "key": "zeroPinnedContent",
+      "kind": "geometry",
+      "value": [624.0, 624.0, 624.0, 566.0, 566.0, 566.0, 566.0, 566.0, 566.0, 566.0]
+    },
+    {
+      "key": "zeroPinnedOffsets",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 80.0, 120.0, 160.0, 200.0, 240.0, 280.0, 320.0, 360.0]
+    },
+    {
+      "key": "zeroPinnedAlive",
+      "kind": "value",
+      "value": ["h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h0 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h0 h1 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101", "f0 h0 h1 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103", "f0 h0 h1 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105", "f0 h0 h1 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107", "h1 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "h1 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111", "f1 h1 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    },
+    {
+      "key": "zeroPinnedBuilt",
+      "kind": "value",
+      "value": ["f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    },
+    {
+      "key": "spacedPinnedContent",
+      "kind": "geometry",
+      "value": [744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0, 744.0]
+    },
+    {
+      "key": "spacedPinnedOffsets",
+      "kind": "geometry",
+      "value": [0.0, 48.0, 96.0, 144.0, 192.0, 240.0, 288.0, 336.0, 384.0, 432.0]
+    },
+    {
+      "key": "spacedPinnedAlive",
+      "kind": "value",
+      "value": ["h0 r0 r1 r2 r3 r4 r5 r6 r7", "h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "h0 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h0 r4 r5 r6 r7 r8 r9 r10 r11", "f0 h0 h1 r6 r7 r8 r9 r10 r11 r100 r101", "f0 h0 h1 r8 r9 r10 r11 r100 r101 r102 r103", "f0 h0 h1 r10 r11 r100 r101 r102 r103 r104 r105", "h1 r100 r101 r102 r103 r104 r105 r106 r107", "h1 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "h1 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    },
+    {
+      "key": "spacedPinnedBuilt",
+      "kind": "value",
+      "value": ["f0 h0 r0 r1 r2 r3 r4 r5 r6 r7", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9", "f0 h0 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109", "f0 f1 h0 h1 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r110 r111"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "009a31b018a63ac29c22d73486b6c9b17c97b2972a48cac9d39547d7091a516f"
+}
