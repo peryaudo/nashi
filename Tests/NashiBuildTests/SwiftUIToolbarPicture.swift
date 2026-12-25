@@ -85,6 +85,11 @@ private struct Tabbed: View {
     }
 }
 
+// A field that keeps its status unless it is made to give it up.
+private final class HeldField: UITextField {
+    override func resignFirstResponder() -> Bool { false }
+}
+
 // A button that brings the keyboard up, beside a keyboard item the target cannot show.
 private struct Typing: View {
     let stacked: Bool
@@ -103,8 +108,13 @@ private struct Typing: View {
 
     private func type() {
         let window = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.windows.first
-        let field = UITextField(frame: CGRect(x: 100, y: 200, width: 200, height: 34))
+        let field = HeldField(frame: CGRect(x: 100, y: 200, width: 200, height: 34))
         window?.addSubview(field)
+        _ = field.becomeFirstResponder()
+        let asked = window?.endEditing(false) == true
+        let held = field.isFirstResponder
+        let forced = window?.endEditing(true) == true
+        report("ended \(asked) \(held) \(forced) \(field.isFirstResponder)")
         report(field.becomeFirstResponder() ? "type" : "no keyboard")
     }
 }

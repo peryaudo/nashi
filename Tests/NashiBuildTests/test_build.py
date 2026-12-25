@@ -4120,6 +4120,8 @@ precondition(germanSize.width > englishSize.width)
                                    cwd=scratch, env=environment, capture_output=True, timeout=HANG_LIMIT)
                     time.sleep(0.5)
                     log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+                    # The window ends the editing of a field inside it, against its will only when forced.
+                    self.assertIn("ran ended false true true false\n", log, screen)
                     self.assertIn("ran type\n", log, screen)
                     self.assertIn("unimplemented API reached: ToolbarItemPlacement.keyboard (", log, screen)
                 finally:
