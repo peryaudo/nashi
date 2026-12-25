@@ -95,6 +95,8 @@ class OneTest(unittest.TestCase):
         for unit in ("frameworks", "QuartzCore", "UIKit", *inventory["TARGET_SWIFT_MODULES"], *inventory["TARGET_EXECUTABLES"]):
             cls.write(".build/nashi-target/records/%s.json" % unit,
                       json.dumps(dict(version=1, inputs="", read={}, outputs={}, interface="")))
+        # None of them was kept, so they are up to date under the checks' NASHI_EVERY_UNIT too.
+        cls.write(".build/nashi-target/all-made", "")
         cls.write(".build/nashi-target/flags.json", json.dumps(dict(
             version=1, triple="stand-in", swiftc="/bin/true", clang="/bin/true",
             swiftc_flags=[], clang_flags=[], link_flags=[])))
