@@ -155,6 +155,20 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         didSet { if isPresentedElevated != oldValue { viewIfLoaded?.userInterfaceStyleDidChange() } }
     }
     internal func leavePresentationLevel() { isPresentedElevated = false }
+    // In landscape a sheet is a cover, which does not raise the level (docs/spec/UIKit/ElevatedLevel.md).
+    internal var presentationElevates: Bool {
+        guard isPresentedElevated else { return false }
+        let isSheet = modalPresentationStyle == .formSheet || modalPresentationStyle == .pageSheet
+        return !(isSheet && InterfaceGeometry.orientation.isLandscape)
+    }
+    private var ownTraitOverrides = UITraitOverrides()
+    public var traitOverrides: UITraitOverrides {
+        get { ownTraitOverrides }
+        set {
+            ownTraitOverrides = newValue
+            viewIfLoaded?.userInterfaceStyleDidChange()
+        }
+    }
     internal var coversPresenter: Bool { modalPresentationStyle == .fullScreen || modalPresentationStyle == .currentContext }
     private weak var presentationWindow: UIWindow?
     private weak var presentationRoot: UIViewController?

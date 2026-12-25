@@ -448,3 +448,20 @@ extension UITraitCollection {
         return UITraitCollection(values: replaced)
     }
 }
+
+/// The traits written on a view or a view controller. Only the interface level is declared
+/// (docs/spec/UIKit/ElevatedLevel.md, U5).
+public struct UITraitOverrides {
+    internal var level: UIUserInterfaceLevel?
+
+    public var userInterfaceLevel: UIUserInterfaceLevel {
+        get {
+            guard let level else { nashiUnimplemented("UITraitOverrides.userInterfaceLevel") }
+            return level
+        }
+        set {
+            guard newValue != .unspecified else { nashiUnimplemented("UITraitOverrides.userInterfaceLevel") }
+            level = newValue
+        }
+    }
+}

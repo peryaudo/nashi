@@ -592,6 +592,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
             view.coveredUserInterfaceStyle = nil
+            view.coveredElevation = false
             view.refreshStyle(from: previousStyle)
             view.refreshSafeArea()
             if newWindow != nil {
@@ -1118,18 +1119,31 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         if superview == nil, let coveredUserInterfaceStyle { return coveredUserInterfaceStyle }
         return inheritedUserInterfaceStyle
     }
-    // A presenter that a full-screen cover takes out of the window keeps its style
+    // A presenter that a full-screen cover takes out of the window keeps its style and level
     // (docs/spec/UIKit/ElevatedLevel.md).
     private var coveredUserInterfaceStyle: UIUserInterfaceStyle?
+    private var coveredElevation = false
     internal func removeAsCovered() {
         coveredUserInterfaceStyle = effectiveUserInterfaceStyle
+        coveredElevation = isElevated
         removeFromSuperview()
     }
     // Out of the window because a cover lies over it, itself or with a view above it.
     internal var isUnderCover: Bool { superview?.isUnderCover ?? (coveredUserInterfaceStyle != nil) }
     // docs/spec/UIKit/ElevatedLevel.md: a presented controller and a sheet's card are elevated, and
     // what lies below them in the hierarchy with them.
-    internal var isElevated: Bool { owningController?.isPresentedElevated == true || superview?.isElevated == true }
+    internal var isElevated: Bool {
+        if let level = ownTraitOverrides.level ?? owningController?.traitOverrides.level { return level == .elevated }
+        return owningController?.presentationElevates == true || superview?.isElevated ?? coveredElevation
+    }
+    private var ownTraitOverrides = UITraitOverrides()
+    public var traitOverrides: UITraitOverrides {
+        get { ownTraitOverrides }
+        set {
+            ownTraitOverrides = newValue
+            userInterfaceStyleDidChange()
+        }
+    }
     // The style and level the app's methods last ran for, and the device's changes seen by then.
     private var appliedUserInterfaceStyle = DeviceAppearance.style
     private var appliedElevation = false
@@ -2274,7 +2288,10 @@ internal final class WindowPresentationView: UIView {
     // Whether what this dims is itself a sheet.
     internal var coversSheet = false { didSet { updateDimming() } }
     internal var isSheetCard = false
-    internal override var isElevated: Bool { isSheetCard || super.isElevated }
+    // In landscape a sheet fills the window as a cover does (docs/spec/UIKit/ElevatedLevel.md).
+    internal override var isElevated: Bool {
+        isSheetCard && !InterfaceGeometry.orientation.isLandscape || super.isElevated
+    }
     internal func cutSheetCorners() {
         layer.nashiCornerCut = Self.smoothCut(radius: 38, atBottom: false)
         layer.nashiScreenCornerCut = Self.smoothCut(radius: 62, atBottom: true)

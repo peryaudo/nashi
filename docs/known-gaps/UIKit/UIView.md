@@ -152,7 +152,6 @@ UIKit and QuartzCore declarations. The probes are retained in the area.
 - `UIFocusEffect` and `UIFocusGroupPriority`: `compile_UIView_focusEffect`, `compile_UIView_focusGroupPriority`.
 - `UIHoverStyle`: `compile_UIView_hoverStyle`.
 - `UIContentSizeCategory`: `compile_UIView_maximumContentSizeCategory`, `compile_UIView_minimumContentSizeCategory`.
-- `UITraitOverrides`: `compile_UIView_traitOverrides`.
 - The corresponding UIKit protocols: `compile_UIView_conforms_UIAccessibilityIdentification`,
   `compile_UIView_conforms_UIActivityItemsConfigurationProviding`, `compile_UIView_conforms_UIAppearance`,
   `compile_UIView_conforms_UIAppearanceContainer`, `compile_UIView_conforms_UICoordinateSpace`,

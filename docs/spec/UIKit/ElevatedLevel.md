@@ -47,7 +47,7 @@ Each answer names the public probes that show it. They answer the questions this
 | U2 | `viewDidLoad` and `viewWillAppear` read the presentation's level in the receiver's traits, while `UITraitCollection.current` still holds what the caller set; `layoutSubviews` and `draw(_:)` read it in both | the same probes, record `...Callbacks` |
 | U3 | A sheet over a sheet is elevated, as is the lower one. A full-screen cover over a sheet is at base: the level is not inherited from the presenter. The presenter it takes out of the window keeps its level and its dark style | `sheet_over_sheet_levels`, `full_screen_over_sheet_levels`, `sheet_over_full_screen_levels` |
 | U4 | A child and a view added later are elevated at once. A detached one reads base, as does a view moved to the presenter | `child_and_late_view_in_sheet` |
-| U5 | `.base` on a presented controller does not reach what it presents next; `.elevated` on the window reaches every presentation; on the root it does not reach a full-screen presentation, and a later page sheet is elevated by itself. Not implemented (`docs/known-gaps/UIKit/ElevatedLevel.md`) | `override_base_on_presented`, `override_elevated_on_window`, `override_elevated_on_root` |
+| U5 | `.base` on a presented controller does not reach what it presents next; `.elevated` on the window reaches every presentation; on the root it does not reach a full-screen presentation, and a later page sheet is elevated by itself | `override_base_on_presented`, `override_elevated_on_window`, `override_elevated_on_root` |
 | U6 | A sheet with no background set draws `systemBackground` at the elevated level; a full-screen cover with none set draws nothing | `drawn_page_sheet_*`, `drawn_full_screen_*`, `drawn_stacked_sheets_*` |
 | U7 | SwiftUI sheets are elevated and covers are not, alone and over a sheet, and the content resolves its colors so | `swiftui_sheet_*`, `swiftui_cover_*`, `swiftui_sheet_over_sheet_*`, `swiftui_cover_over_sheet_*` |
 
@@ -58,7 +58,10 @@ style and by 0.286 in the dark one (`drawn_stacked_sheets_*`, `swiftui_sheet_ove
 
 ## In the target
 
-- The level is that of the nearest presented controller's view or sheet at or above a view, else base. A controller that becomes a window's root or another's child drops the level of an earlier presentation; no probe asks what iOS does there.
+- The level is that of the nearest written override, presented controller's view or sheet at or above a view, else base; a view's own override goes before its controller's, and a written one before the presentation's.
+- `UITraitOverrides` declares the level alone.
+- In landscape a sheet fills the window as a full-screen cover does, and is at base: the documentation says a sheet becomes a full-screen cover in a vertically compact environment (https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)), and a cover is at base (U1). Listed under "Not probed".
+- A controller that becomes a window's root or another's child drops the level of an earlier presentation; no probe asks what iOS does there.
 - A SwiftUI view that a full-screen cover takes out of the window goes on following its state, so that the cover is updated and closed from there; no probe asks what such a view evaluates on iOS.
 - A child of the root that defines a context, or has such an ancestor below the root, traps when it asks for a current-context presentation.
 - `currentContext` and `overCurrentContext` are presented from the window's root alone, where the root is the context whatever `definesPresentationContext` holds: they then cover as `fullScreen` and `overFullScreen` do. From a presented controller they trap.
@@ -78,5 +81,6 @@ Popovers, alerts, interactive dismissal, landscape and iPad, and the high-contra
 
 ## Not probed
 
+- The level of a sheet in landscape, and after a turn with a sheet up: a level read and a picture there would settle it.
 - A third sheet over two, and a sheet over a full-screen cover as drawn: the target places and dims a third sheet as the second, and a sheet over a cover as a first one. A recording of the picture of each would settle it.
 - What the lower sheet itself does while another lies over it (its frame and size): the probes sample one point of it above the upper sheet.

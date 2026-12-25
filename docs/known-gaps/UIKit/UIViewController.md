@@ -84,7 +84,7 @@ and is dimmed for every style. `UIView.tintAdjustmentMode` stays unimplemented.
   of alpha 1 and lacks that additional child.
 - `viewWillTransition(to:with:)` and `willTransition(to:with:)`, which the class has from `UIContentContainer`, and the requirements of
   `UITraitEnvironment` and `UITraitChangeObservable`. They belong to those protocols and have no entries.
-- `traitOverrides`, `updateTraitsIfNeeded()`, `overrideUserInterfaceStyle`, `setOverrideTraitCollection(_:forChild:)`,
+- `updateTraitsIfNeeded()`, `overrideUserInterfaceStyle`, `setOverrideTraitCollection(_:forChild:)`,
   `overrideTraitCollection(forChild:)`.
 - Rotation: supported, preferred and locked orientations and the deprecated rotation members.
 - `preferredContentSize`, `show(_:sender:)`, `showDetailViewController(_:sender:)`, `targetViewController(forAction:sender:)`, the
@@ -116,7 +116,7 @@ Their types are not in the module, so their compile probes fail there: `UIStoryb
 `NSDirectionalEdgeInsets`, `NSDirectionalRectEdge`, `UIRectEdge`, the interface orientation types, `UIModalTransitionStyle`, the
 transitioning protocols, the presentation controllers, `UISplitViewController`,
 `UITabBarController`, `UITab`, `UITabBarItem`, `UIContentConfiguration`,
-`UIContentUnavailableConfigurationState`, `UIUserInterfaceStyle`, `UITraitOverrides`, the status bar types, `UIKeyCommand`,
+`UIContentUnavailableConfigurationState`, `UIUserInterfaceStyle`, the status bar types, `UIKeyCommand`,
 `UIViewControllerRestoration`. The nested types `Transition`, `ViewLoading` and `ShowDetailTargetDidChangeMessage` are not declared either.
 `UIBarButtonItem` is declared by `UIKit/UIBarButtonItem` (`docs/spec/UIKit/UIBarButtonItem.md`); the members that
 name it, `toolbarItems`, `setToolbarItems(_:animated:)` and `editButtonItem`, are not declared yet.
@@ -133,7 +133,7 @@ The compile probes waiting for these types are named below (the
   `toolbarItems`, `setToolbarItems_animated`, `editButtonItem`.
 - Layout, traits and orientation types: `edgesForExtendedLayout`,
   `systemMinimumLayoutMargins`, `preferredInterfaceOrientationForPresentation`,
-  `supportedInterfaceOrientations`, `traitOverrides`,
+  `supportedInterfaceOrientations`,
   `overrideUserInterfaceStyle`, `preferredScreenEdgesDeferringSystemGestures`,
   `preferredStatusBarStyle`, `preferredStatusBarUpdateAnimation`,
   `contentScrollView_for`, `setContentScrollView_for`.

@@ -31,8 +31,8 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 - `lookup_made_up`: the made-up name of "Names" above.
 - `view_baseline_anchors`: names `NSLayoutConstraint` and the layout anchors
   (`UIKit/LayoutConstraints`), which the target does not declare yet.
-- `view_preferred_text_style_category`: names `UIView.traitOverrides`
-  (`UIKit/UITraitCollection`), whose type the target does not declare yet.
+- `view_preferred_text_style_category`: writes a content size category to `UIView.traitOverrides`, whose type
+  declares the interface level alone (`UIKit/ElevatedLevel`).
 
 ## Drawing and members outside the area
 

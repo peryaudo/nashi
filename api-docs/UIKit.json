@@ -65640,6 +65640,36 @@
       "url": "https://developer.apple.com/documentation/uikit/uiscene/didenterbackgroundnotification",
       "area": "UIKit/UIScene",
       "compileProbe": null
+    },
+    {
+      "name": "UITraitOverrides",
+      "kind": "struct",
+      "declaration": "struct UITraitOverrides",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitoverrides-swift.struct",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/ElevatedLevel/override_base_on_presented"
+    },
+    {
+      "name": "UITraitOverrides.userInterfaceLevel",
+      "kind": "property",
+      "declaration": "var userInterfaceLevel: UIUserInterfaceLevel { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimutabletraits/userinterfacelevel",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/ElevatedLevel/override_elevated_on_window"
     }
   ]
 }

@@ -1,14 +1,10 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/ElevatedLevel
 
-## Probes left failing
-
-- `override_base_on_presented`, `override_elevated_on_root`, `override_elevated_on_window`: they write a level
-  with `traitOverrides`, whose type `UITraitOverrides` belongs to another area and is not declared
-  (`docs/known-gaps/UIKit/UIView.md`). What they record is in U5 of `docs/spec/UIKit/ElevatedLevel.md`.
-
 ## Not covered
 
+- `UITraitOverrides` declares `userInterfaceLevel` only; its other traits, its subscripts, `contains(_:)` and
+  `remove(_:)` are not declared.
 - `currentContext` and `overCurrentContext` from a presented controller trap; only the window's root presents them.
 - `fullScreenCover(item:onDismiss:content:)` is not declared; `SwiftUI/Covers` takes it, with dismissal and the
   callbacks of a cover, which this area does not check.

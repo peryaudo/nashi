@@ -258,6 +258,8 @@ internal enum InterfaceGeometry {
             controller = current.presentedViewController
         }
         for wrapper in window.subviews.compactMap({ $0 as? WindowPresentationView }) {
+            // The orientation decides a sheet's level.
+            defer { wrapper.userInterfaceStyleDidChange() }
             guard wrapper.dimsBehindSheet else {
                 wrapper.frame = window.bounds
                 wrapper.subviews.first?.frame = wrapper.bounds
@@ -336,6 +338,8 @@ extension UIViewController {
     public var traitCollection: UITraitCollection {
         if let view = viewIfLoaded { return view.traitCollection }
         var values = TraitValues.device
+        if let level = traitOverrides.level { values.userInterfaceLevel = level }
+        else if presentationElevates { values.userInterfaceLevel = .elevated }
         InterfaceGeometry.apply(&values)
         if overrideUserInterfaceStyle != .unspecified { values.userInterfaceStyle = overrideUserInterfaceStyle }
         return UITraitCollection(values: values)
