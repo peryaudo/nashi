@@ -10,8 +10,9 @@ struct SymbolMetrics {
     let insets: UIEdgeInsets
     let baseline: CGFloat
 
-    /// The values of `name` under `values`, by the size rule. A name without a recorded size traps.
-    static func of(_ name: String, _ values: SymbolValues, traits: UITraitCollection?) -> SymbolMetrics {
+    /// The point size, the weight (1 to 9) and the scale (1 to 3) that `values` ask for.
+    static func asked(_ values: SymbolValues, traits: UITraitCollection?)
+        -> (pointSize: Double, weight: Int, scale: Int) {
         let requested = Double(values.pointSize ?? values.textStyle?.nashiPointSize(traits: traits) ?? 17)
         // Zero, negative and NaN point sizes are no point size.
         let pointSize = requested > 0 ? requested : 17
@@ -19,7 +20,12 @@ struct SymbolMetrics {
             : values.textStyle?.baseWeight.symbolWeight() ?? .regular
         let scale = values.scale == .unspecified || values.scale == .default ? .medium : values.scale
         // A raw value outside the cases sizes as the nearest case.
-        let heft = min(max(weight.rawValue, 1), 9), step = min(max(scale.rawValue, 1), 3)
+        return (pointSize, min(max(weight.rawValue, 1), 9), min(max(scale.rawValue, 1), 3))
+    }
+
+    /// The values of `name` under `values`, by the size rule. A name without a recorded size traps.
+    static func of(_ name: String, _ values: SymbolValues, traits: UITraitCollection?) -> SymbolMetrics {
+        let (pointSize, heft, step) = asked(values, traits: traits)
         guard let recording = SymbolRecordings.shared.of(name) else {
             nashiUnimplemented("UIImage.size of the symbol \(name), which has no recorded size")
         }

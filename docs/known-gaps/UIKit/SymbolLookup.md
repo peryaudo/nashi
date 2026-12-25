@@ -17,6 +17,15 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
   the domain.
 - Zero, negative or NaN point sizes with a weight or scale given; point sizes above 1e300.
 
+## Drawn size
+
+- The icon fills the recorded box in one direction alone, since it keeps the set's proportions.
+- Off the recorded boxes (weights and scales other than regular medium, point sizes other than 17, 34
+  and 100) the box follows the natural size and may be off by pixels (ADR-0367).
+- The covered share of an icon is near the simulator's over many icons together and differs by icon;
+  Apple's ultraLight is lighter than the set's lightest weight (0.112 of the box against 0.168), and
+  thin takes that weight too.
+
 ## Names
 
 - A name the simulator gives an image for, with no icon (`docs/known-gaps/UIKit/UIImage.md` lists

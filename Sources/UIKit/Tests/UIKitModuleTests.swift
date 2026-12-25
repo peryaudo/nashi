@@ -8456,11 +8456,11 @@ final class SystemIconDrawingTests: XCTestCase {
             }
             MainActor.assumeIsolated {
                 let cases: [(String, UIFont.Weight, Bool, String, String)] = [
-                    ("xmark", .regular, false, "close", "close_24px.svg"),
-                    ("checkmark.circle.fill", .bold, false, "check_circle", "check_circle_wght700fill1_24px.svg"),
+                    ("xmark", .regular, false, "close", "close_wght300_24px.svg"),
+                    ("checkmark.circle.fill", .bold, false, "check_circle", "check_circle_wght500fill1_24px.svg"),
                     ("chevron.right", .black, true, "chevron_right", "chevron_right_wght700_24px.svg"),
                     ("chevron.right", .ultraLight, false, "chevron_right", "chevron_right_wght100_24px.svg"),
-                    ("sparkles", .light, false, "auto_awesome", "auto_awesome_wght300_24px.svg"),
+                    ("sparkles", .light, false, "auto_awesome", "auto_awesome_wght200_24px.svg"),
                     ("play.fill", UIFont.Weight(100), false, "play_arrow", "play_arrow_wght700fill1_24px.svg"),
                 ]
                 for (name, weight, mirrored, icon, file) in cases {
@@ -8469,7 +8469,7 @@ final class SystemIconDrawingTests: XCTestCase {
                     precondition(stride(from: 0, to: pixels.count, by: 4).contains { pixels[$0..<$0 + 4].elementsEqual([255, 0, 0, 255]) }, name)
                 }
                 precondition(drawn("chevron.right", .regular, mirrored: true) != drawn("chevron.right", .regular, mirrored: false))
-                precondition(drawn("sidebar.right", .regular, mirrored: false) == expected("side_navigation", "side_navigation_24px.svg", mirrored: true))
+                precondition(drawn("sidebar.right", .regular, mirrored: false) == expected("side_navigation", "side_navigation_wght300_24px.svg", mirrored: true))
                 precondition(drawn("sidebar.right", .regular, mirrored: true) == drawn("sidebar.left", .regular, mirrored: false))
                 precondition(drawn("xmark", .thin, mirrored: false) != drawn("xmark", .bold, mirrored: false))
                 let box = SystemIcon.path(named: "xmark", weight: .regular, in: CGRect(x: 10, y: 20, width: 24, height: 24))!.boundingBoxOfPath
@@ -8503,6 +8503,76 @@ final class SystemIconDrawingTests: XCTestCase {
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         let ran = try execute([compiled.program.path])
         XCTAssertEqual(ran.output, "drawn\n", ran.everything)
+        XCTAssertTrue(ran.status == 0 && !ran.signalled, ran.everything)
+    }
+
+    /// `UIImage`'s drawing of a symbol fills the box the simulator's fills, within a pixel in the
+    /// direction that bounds it and no more than a pixel past it in the other; a bold icon covers more
+    /// of its box than a thin one.
+    func testSymbolsFillTheRecordedBox() throws {
+        let names = ["heart.fill", "circle.fill", "square", "trash", "star", "bell", "bell.badge", "camera",
+                     "magnifyingglass", "speaker.wave.3.fill"]
+        let recorded = repository.appendingPathComponent("Tests/SymbolExtentApp/recorded-launch.json")
+        let json = try JSONSerialization.jsonObject(with: Data(contentsOf: recorded)) as? [String: Any]
+        let lines = try XCTUnwrap(json?["lines"] as? [String])
+        let cases = try names.map { name -> String in
+            let line = try XCTUnwrap(lines.first { $0.hasPrefix("box \(name) ") }, name)
+            let boxes = line.split(separator: " ").dropFirst(2).map { field in
+                "[" + field.split(separator: ":")[1].split(separator: ",").joined(separator: ", ") + "]"
+            }
+            XCTAssertEqual(boxes.count, 3, line)
+            return "(\"\(name)\", [\(boxes.joined(separator: ", "))])"
+        }
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            /// The box of the pixels with any alpha, from the top left corner, and their share of it.
+            @MainActor func ink(_ name: String, _ size: CGFloat, _ weight: UIImage.SymbolWeight) -> ([Int], Double) {
+                let configuration = UIImage.SymbolConfiguration(pointSize: size, weight: weight, scale: .medium)
+                let image = UIImage(systemName: name, withConfiguration: configuration)!.cgImage!
+                let width = image.width, height = image.height
+                let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                        space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                var left = width, top = height, right = -1, bottom = -1, sum = 0
+                for y in 0..<height {
+                    for x in 0..<width where bytes[(y * width + x) * 4 + 3] != 0 {
+                        sum += Int(bytes[(y * width + x) * 4 + 3])
+                        (left, top, right, bottom) = (min(left, x), min(top, y), max(right, x), max(bottom, y))
+                    }
+                }
+                precondition(right >= 0, "nothing drawn for \\(name)")
+                let box = [left, top, right - left + 1, bottom - top + 1]
+                return (box, Double(sum) / 255 / Double(box[2] * box[3]))
+            }
+            MainActor.assumeIsolated {
+                let cases: [(String, [[Int]])] = [\(cases.joined(separator: ",\n"))]
+                var checked = 0
+                for (name, boxes) in cases {
+                    for (size, expected) in zip([17.0, 34, 100], boxes) {
+                        let drawn = ink(name, size, .regular).0
+                        var fits = false
+                        for axis in 0..<2 {
+                            // How far the size and the center are off, across and then down.
+                            let over: Int = drawn[axis + 2] - expected[axis + 2]
+                            let twice: Int = 2 * (drawn[axis] - expected[axis]) + over
+                            precondition(over <= 1 && abs(twice) <= 2, "\\(name) \\(size): \\(drawn) for \\(expected)")
+                            fits = fits || abs(over) <= 1
+                        }
+                        precondition(fits, "\\(name) \\(size): \\(drawn) for \\(expected)")
+                        checked += 1
+                    }
+                }
+                precondition(ink("heart", 100, .thin).1 < ink("heart", 100, .bold).1 * 0.6)
+                print("checked", checked)
+            }
+            """
+        let compiled = try build.compile(source, name: "symbol-boxes", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertEqual(ran.output, "checked 30\n", ran.everything)
         XCTAssertTrue(ran.status == 0 && !ran.signalled, ran.everything)
     }
 

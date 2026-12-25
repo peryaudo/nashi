@@ -78,6 +78,16 @@ extension EnvironmentValues {
 }
 
 extension Image {
+    /// A resizable symbol's natural size, which is not its plain size; zero for a name without a symbol.
+    private nonisolated static func naturalSize(_ symbol: SystemSymbol, _ found: Bool, _ pointSize: CGFloat,
+                                                _ weight: UIImage.SymbolWeight, _ scale: UIImage.SymbolScale) -> CGSize {
+        guard found else { return .zero }
+        guard let size = SymbolNaturalSize.of(symbol.name, pointSize: pointSize, weight: weight, scale: scale) else {
+            nashiUnimplemented("Image.resizable() natural size of \(symbol.name)")
+        }
+        return size
+    }
+
     @MainActor internal func symbolLayout(_ symbol: SystemSymbol, engine: ViewEngine,
                                           environment: EnvironmentValues) -> ViewLayout {
         // A symbol's own colors are not observed; as a template it takes the style as without a mode.
@@ -107,19 +117,21 @@ extension Image {
             guard caps != nil else { return plain }
             func dimension(_ value: CGFloat, _ axis: KeyPath<CGSize, CGFloat>) -> CGFloat {
                 guard value.isNaN || value == .greatestFiniteMagnitude else { return max(0, value) }
-                return natural()[keyPath: axis]
-            }
-            // A resizable symbol's natural size is not its plain size.
-            func natural() -> CGSize {
-                guard found != nil else { return .zero }
-                guard let size = SymbolNaturalSize.of(symbol.name, pointSize: pointSize, weight: weight, scale: scale) else {
-                    nashiUnimplemented("Image.resizable() natural size of \(symbol.name)")
-                }
-                return size
+                return Self.naturalSize(symbol, found != nil, pointSize, weight, scale)[keyPath: axis]
             }
             return CGSize(width: dimension(offer.width, \.width), height: dimension(offer.height, \.height))
         }, zeroSpacingEdges: [.top, .bottom], draw: { rect, _ in
             guard var image = found, !rect.isEmpty else { return [:] }
+            // Resized whole, the natural size's part in the middle of the image fills the frame.
+            if let caps, mode == .stretch, caps == EdgeInsets() {
+                let shown = Self.naturalSize(symbol, true, pointSize, weight, scale)
+                let x = rect.width / shown.width, y = rect.height / shown.height
+                engine.drawImage(image.resizableImage(withCapInsets: .zero, resizingMode: .stretch), in: CGRect(
+                    x: rect.minX - (image.size.width - shown.width) / 2 * x,
+                    y: rect.minY - (image.size.height - shown.height) / 2 * y,
+                    width: image.size.width * x, height: image.size.height * y))
+                return [:]
+            }
             if let caps {
                 image = image.resizableImage(withCapInsets: UIEdgeInsets(top: caps.top, left: caps.leading, bottom: caps.bottom, right: caps.trailing),
                                              resizingMode: mode == .stretch ? .stretch : .tile)

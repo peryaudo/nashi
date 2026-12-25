@@ -110,6 +110,23 @@ are of iOS 26.0, and their pages give declarations only.
   (`equality_distinct_names`); an automatic symbol without a tint or configured color draws as a
   template.
 
+## The drawn box
+
+The box of colored pixels inside a symbol's image, as the simulator drew it, is recorded by the app
+`Tests/SymbolExtentApp` (`recorded-launch.json`) for every name of `SystemIconTable` at 17, 34 and 100
+points, regular and medium. It is often the natural size of the resizable symbol (`SwiftUI/SymbolImages`,
+U8), centered, and often not: badges and slashes, among others, differ.
+
+- The icon is scaled by one factor for both directions to the largest extent that lies in the box, and
+  centered there. Its proportions are the set's, so it fills the box in one direction alone.
+- At another weight, scale or point size, the box keeps its size and center as parts of the natural
+  size; between 17, 34 and 100 points those parts lie on a line (ADR-0367).
+- The set's weight for Apple's is chosen by the covered share of the box over 34 outline symbols:
+  ADR-0367.
+- `speaker.wave.3.fill` takes its sizes from the same recording (ADR-0367).
+- Not probed: the box at weights and scales beyond the 34 outline symbols' nine weights at 34 points,
+  and at point sizes other than 17, 34 and 100. A recording of those boxes would settle it.
+
 ## Sizes on the target (U6)
 
 The values of one image are its width, height, the four `alignmentRectInsets` (which may be

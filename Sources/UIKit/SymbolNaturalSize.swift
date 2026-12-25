@@ -16,7 +16,7 @@ package enum SymbolNaturalSize {
             lock.lock()
             defer { lock.unlock() }
             if let made = read[name] { return made }
-            guard let text = nashiSymbolNaturalSizes[name] else { return nil }
+            guard let text = nashiSymbolNaturalSizes[name] ?? nashiSymbolNaturalSizesFromApps[name] else { return nil }
             let made = SymbolRecording(text, fields: 2)
             read[name] = made
             return made

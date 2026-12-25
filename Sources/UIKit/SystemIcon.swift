@@ -109,11 +109,11 @@ package enum SystemIcon {
         return chords
     }
 
-    /// The set's weight for Apple's: the nine named weights in order on its seven, the two heaviest
-    /// on the set's heaviest (ADR-0302).
+    /// The set's weight for Apple's: for each of the nine named weights, the one whose icons cover a part
+    /// of their boxes nearest to what the simulator's cover (ADR-0367).
     private static func setWeight(_ weight: UIFont.Weight) -> Int {
-        let named: [(UIFont.Weight, Int)] = [(.ultraLight, 100), (.thin, 200), (.light, 300), (.regular, 400),
-                                             (.medium, 500), (.semibold, 600), (.bold, 700), (.heavy, 700), (.black, 700)]
+        let named: [(UIFont.Weight, Int)] = [(.ultraLight, 100), (.thin, 100), (.light, 200), (.regular, 300),
+                                             (.medium, 300), (.semibold, 400), (.bold, 500), (.heavy, 600), (.black, 700)]
         return named.min { abs($0.0.rawValue - weight.rawValue) < abs($1.0.rawValue - weight.rawValue) }!.1
     }
 

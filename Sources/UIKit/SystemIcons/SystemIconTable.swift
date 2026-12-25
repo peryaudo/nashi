@@ -643,6 +643,7 @@ package enum SystemIconTable {
         "rectangle.stack.fill": "stacks",
         "speaker.slash.fill": "volume_off",
         "speaker.wave.2.fill": "volume_up",
+        "speaker.wave.3.fill": "volume_up",
         "square.and.arrow.down.fill": "download",
         "square.and.arrow.up.fill": "share",
         "square.stack.3d.up.fill": "layers",

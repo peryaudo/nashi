@@ -353,20 +353,22 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         return mode == .alwaysTemplate || nashiTint == nil
     }
 
-    // The icon for the name in the recorded size, in the first configured color or else black.
+    // The icon for the name in the recorded size and box, in the first configured color or else black.
     private var symbolImage: CGImage? {
-        guard let symbolName, let metrics = symbolMetrics else { return nil }
+        guard let symbolName, let configuration = symbolConfiguration, let metrics = symbolMetrics else { return nil }
         renderLock.lock()
         defer { renderLock.unlock() }
         if let rendering { return rendering }
         guard SystemIconTable.icon(for: symbolName) != nil else {
             nashiUnimplemented("UIImage.cgImage of \(symbolName), which SystemIconTable lacks")
         }
-        let raw = symbolConfiguration?.symbolValues.weight.rawValue ?? 0
-        // As in sizing: unspecified is regular, and a raw value outside the cases the nearest case.
-        let weight = UIImage.SymbolWeight.fontWeights[raw == 0 ? 3 : min(max(raw, 1), 9) - 1]
-        rendering = SystemIcon.image(named: symbolName, weight: weight, size: metrics.size,
-                                     fitting: CGRect(origin: .zero, size: metrics.size),
+        let asked = SymbolMetrics.asked(configuration.symbolValues, traits: configuration.traitCollection)
+        guard let box = SymbolInk.box(of: symbolName, imageSize: metrics.size, pointSize: asked.pointSize,
+                                      weight: asked.weight, scale: asked.scale) else {
+            nashiUnimplemented("UIImage.cgImage of \(symbolName), which has no recorded box")
+        }
+        rendering = SystemIcon.image(named: symbolName, weight: UIImage.SymbolWeight.fontWeights[asked.weight - 1],
+                                     size: metrics.size, fitting: box,
                                      color: (symbolColor ?? UIColor.black).cgColor, scale: storedScale)?.cgImage
         return rendering
     }

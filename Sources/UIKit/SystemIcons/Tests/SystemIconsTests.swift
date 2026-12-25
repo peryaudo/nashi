@@ -95,7 +95,7 @@ final class SystemIconsTests: XCTestCase {
     }
 
     func testTheSpeakersWithWavesShowTheSetsMostWaves() {
-        for name in ["speaker.wave.2", "speaker.wave.2.fill", "speaker.wave.3"] {
+        for name in ["speaker.wave.2", "speaker.wave.2.fill", "speaker.wave.3", "speaker.wave.3.fill"] {
             XCTAssertEqual(SystemIconTable.icon(for: name)?.icon, "volume_up", name)
         }
         XCTAssertEqual(SystemIconTable.icon(for: "speaker.wave.2.fill")?.filled, true)

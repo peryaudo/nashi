@@ -3,7 +3,8 @@
 // The symbol sizes under Sources/UIKit are held against the public goldens of the `table_*` probes
 // they come from, in both directions, and the line between recorded sizes is held against
 // docs/spec/UIKit/SymbolLookup.md. The test is here because nothing under Sources/ may refer to a
-// golden.
+// golden. What a test app records, the drawn boxes and the sizes of names no probe asks, is held
+// against its recording.
 
 import Foundation
 import XCTest
@@ -92,6 +93,38 @@ let huge = made.values(pointSize: 1.7976931348623157e308, weight: 4, scale: 2)
 print("huge", huge.w.isFinite && huge.w >= 0 && huge.top.isFinite)
 """#
 
+private let boxComparison = #"""
+import Foundation
+
+let json = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
+let lines = (json as! [String: Any])["lines"] as! [String]
+var boxes: [String: String] = [:], sizes: [String: [String]] = [:]
+for line in lines {
+    let fields = line.split(separator: " ").map(String.init)
+    if fields[0] == "box", nashiSymbolSizes[fields[1]] ?? nashiSymbolSizesFromApps[fields[1]] != nil,
+       fields.dropFirst(2).allSatisfy({ $0.contains(":") }) {
+        let value = fields.dropFirst(2).map { $0.split(separator: ":")[1].replacingOccurrences(of: ",", with: " ") }
+        precondition(boxes.updateValue(value.joined(separator: ","), forKey: fields[1]) == nil, line)
+    }
+    // A size line holds commas between entries and spaces within them.
+    if fields[0] == "size" {
+        let text = line.split(separator: " ", maxSplits: 3)[3]
+        precondition(Int(fields[2]) == sizes[fields[1], default: []].count, line)
+        sizes[fields[1], default: []].append(String(text))
+    }
+}
+var problems = Set(boxes.keys).union(nashiSymbolBoxes.keys).filter { boxes[$0] != nashiSymbolBoxes[$0] }
+    .map { "box not as recorded: \($0)" }
+var parts = 0
+for (name, text) in nashiSymbolSizesFromApps {
+    if nashiSymbolSizes[name] != nil { problems.append("in both: \(name)") }
+    if sizes[name]?.joined(separator: "|") != text { problems.append("sizes not as recorded: \(name)") }
+    parts += sizes[name]?.count ?? 0
+}
+print("names", boxes.count, "sizes", nashiSymbolSizesFromApps.count, "parts", parts)
+print(problems.sorted().prefix(5).joined(separator: "; "))
+"""#
+
 final class SymbolRecordingSourcesTests: XCTestCase {
     func testTheRecordingsAreThoseOfTheirProbes() throws {
         var root = URL(fileURLWithPath: #filePath)
@@ -103,7 +136,7 @@ final class SymbolRecordingSourcesTests: XCTestCase {
         let main = scratch.appendingPathComponent("main.swift")
         try comparison.write(to: main, atomically: false, encoding: .utf8)
         let program = scratch.appendingPathComponent("compare").path
-        let sources = ["SymbolSizeRule.swift", "SymbolSizeData.swift"]
+        let sources = ["SymbolSizeRule.swift", "SymbolSizeData.swift", "SymbolAppSizeData.swift"]
             .map { root.appendingPathComponent("Sources/UIKit/\($0)").path }
         _ = try run(["/usr/bin/env", "swiftc", "-o", program, main.path] + sources, in: scratch)
         let goldens = root.appendingPathComponent("conformance/goldens/UIKit/SymbolLookup").path
@@ -116,6 +149,27 @@ final class SymbolRecordingSourcesTests: XCTestCase {
             above [2004, 6, 16, 0, 0, 0, 1]
             below [0, 6, -6, 0, 0, 0, 1]
             huge true
+
+            """)
+    }
+
+    func testTheBoxesAndTheAppSizesAreThoseOfTheAppRecording() throws {
+        var root = URL(fileURLWithPath: #filePath)
+        for _ in 0..<3 { root.deleteLastPathComponent() }
+        let scratch = FileManager.default.temporaryDirectory
+            .appendingPathComponent("nashi-symbol-boxes-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: scratch) }
+        let main = scratch.appendingPathComponent("main.swift")
+        try boxComparison.write(to: main, atomically: false, encoding: .utf8)
+        let program = scratch.appendingPathComponent("compare").path
+        let sources = ["SymbolSizeData.swift", "SymbolAppSizeData.swift", "SymbolBoxData.swift"]
+            .map { root.appendingPathComponent("Sources/UIKit/\($0)").path }
+        _ = try run(["/usr/bin/env", "swiftc", "-o", program, main.path] + sources, in: scratch)
+        let recording = root.appendingPathComponent("Tests/SymbolExtentApp/recorded-launch.json").path
+        XCTAssertEqual(try run([program, recording], in: scratch), """
+            names 630 sizes 1 parts 4
+
 
             """)
     }
