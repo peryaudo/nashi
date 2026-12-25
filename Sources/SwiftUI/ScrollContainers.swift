@@ -957,6 +957,7 @@ private enum LazyRole: Hashable {
 
 @MainActor private final class LazyState {
     var cross: CGFloat?
+    var reported: CGFloat = 0
     var lengths: [ObjectIdentifier: CGFloat] = [:]
     var widths: [ObjectIdentifier: CGFloat] = [:]
     var gaps: [ObjectIdentifier: CGFloat] = [:]
@@ -1134,11 +1135,17 @@ extension IdentityView: NamedView {
         return max(total, items.indices.dropFirst().reduce(first) { $0 + gap(before: $1) + row })
     }
 
+    /// A vertical stack's height is a whole number of points (Text memo, the lazy stack's spacing).
+    func reportedLength() -> CGFloat { horizontal ? length() : (length() - 0.001).rounded(.up) }
+
     func sizing(_ offer: CGSize) -> CGSize {
         let finite = across(offer).isFinite && across(offer) != .greatestFiniteMagnitude
-        prepare(cross: finite ? across(offer) : .nan)
+        let cross = finite ? max(0, across(offer)) : .nan
+        prepare(cross: cross)
         let widest = items.compactMap { state.widths[ObjectIdentifier($0.node)] }.max() ?? 0
-        return size(length(), finite ? max(0, across(offer)) : widest)
+        state.reported = reportedLength()
+        // A vertical stack is no narrower than its widest view (Text memo); a horizontal one answers what it is offered.
+        return size(state.reported, !finite ? widest : horizontal ? cross : max(cross, widest))
     }
 
     func draw(_ rect: CGRect) -> Preferences {
@@ -1233,6 +1240,8 @@ extension IdentityView: NamedView {
                 item.node.leaveListViewport()
             }
             state.visible = now
+            // Outside a scroll view nothing else lays the stack out again with what drawing measured.
+            if scope == nil && reportedLength() != state.reported { engine.invalidate() }
             if let last = appearing.last(where: { !isPinned(items[$0]) }) { state.lastVisible = last }
         }
         // A row that leaves the data is gone with its measure.

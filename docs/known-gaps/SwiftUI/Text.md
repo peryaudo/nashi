@@ -82,9 +82,8 @@ See [SystemFont](SystemFont.md) for the additional system-font probe results.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Fonts.swift`:274: Text("a").bold(false) inside a view with .fontWeight(.heavy): the target drops the view's weight and draws the regular face.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Fonts.swift`:326: View.fontWeight(_:) on Text and on TextField: only its effect on symbol images is recorded, and the target ignores it on TextField.
 
-- `LazyVStack` is here only as far as the stack spacing needs it. `pinnedViews` other than the empty set and `PinnedScrollableViews.sectionHeaders` and
-  `sectionFooters` trap with their names; lazy mounting, pinned headers and the cases under "Not probed in `LazyVStack`" in the memo are open.
+- `LazyVStack` is [ScrollContainers](ScrollContainers.md)'s; the cases under "Not probed in `LazyVStack`" in the memo are open.
 - Open, not verified against the oracle: the default distances beside a text inside a frame that constrains its height (`frame(height:)`, `minHeight`, `maxHeight`). The target drops them.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Modifiers.swift`:193: `VStack` default spacing between two `Text`s when one is inside `frame(width:)`, `frame(maxWidth:)` or `frame(minWidth:)`, and between a `Text` in `frame(maxWidth:)`, `frame(minWidth:)` or `frame(idealHeight:)` and a view that is no text.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Modifiers.swift`:193: `VStack` default spacing between an `HStack` of only `Text`s, one or more of them inside `frame(width:)` or `frame(maxWidth:)`, and another such row or a `Text`.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/LazyStacks.swift`:9: The raw type of `PinnedScrollableViews` (`rawValue`, `init(rawValue:)`); the target takes `UInt32`.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:57: The raw type of `PinnedScrollableViews` (`rawValue`, `init(rawValue:)`); the target takes `UInt32`.

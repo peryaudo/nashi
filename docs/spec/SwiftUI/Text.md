@@ -332,7 +332,8 @@ sum of the views and gaps rounded up to a whole point, with the views from the t
 
 Not probed in `LazyVStack` (`SwiftUI/ScrollContainers` owns them): the height a flexible view gets (the target proposes
 none), a view wider than the proposal (the target takes the view's width), an `alignment` other than center and an
-explicit `spacing` (as in `VStack`), content taller than the screen (the target mounts every view), and the raw type
+explicit `spacing` (as in `VStack`), content taller than the screen outside a scroll view (the target mounts the views on
+the screen, sizes the stack from those it has drawn and estimates the rest), and the raw type
 of `PinnedScrollableViews` (the target takes `UInt32`). Each is settled by frames, or for the last by a compile probe.
 
 Not probed: a frame that constrains the height of a text (the target drops the distances; settled by the gaps beside
