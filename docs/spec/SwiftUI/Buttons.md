@@ -97,6 +97,9 @@ The forms with an `ImageResource` are not declared ([gaps](../../known-gaps/Swif
 - V7. `trigger()` runs the action of each new initializer once per call (`image_forms_trigger`, `image_forms_trigger_disabled`).
 - V8. Bordered buttons of these forms stand 8 apart and from views; a text's spacing is its own (`image_bordered_row_spacing`,
   `image_bordered_column_spacing`).
+- V9. Unspecified: confirm with a probe. Whether a `Label` given to `Button(action:label:)` also shows its icon alone under `circle`, with a system
+  image or a view of its own as the icon: the button's size beside the same `Label` at regular and large control size
+  (`image_label_circle_regular`, `image_label_circle_large`). V2 and V3 rest on the system image initializers only.
 
 A tap cannot be delivered by a probe (below). What a tap does, one call of the action and none when disabled, is held by the session test with
 injected touches.
