@@ -129,7 +129,7 @@ def checkout(root, commit):
             index_lock = git(tree, "rev-parse", "--path-format=absolute", "--git-path", "index.lock")
             if os.path.lexists(index_lock):
                 os.remove(index_lock)
-            git(tree, "checkout", "--quiet", "--force", "--detach", commit)
+            git(tree, "checkout", "--quiet", "--detach", commit)
             return tree
         except ValueError as error:
             print("work_build: the checkout is made anew: %s" % error, file=sys.stderr)
