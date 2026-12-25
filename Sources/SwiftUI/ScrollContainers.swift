@@ -165,6 +165,8 @@ extension IdentityView: IdentifyingContainer {}
 internal struct ScrollTag {
     let node: ObjectIdentifier
     let id: AnyHashable
+    /// Whether the view is in a section of a vertical lazy stack that pins its headers.
+    var underPinnedHeaders = false
 }
 
 /// What a scroll view's content reports while it is laid out, and what its lazy stacks ask of it.
@@ -218,24 +220,35 @@ internal struct ScrollTag {
     let container = ScrollViewContainer(frame: .zero)
     /// The targets of the last pass, in the content's coordinates.
     var targets: [(tag: ScrollTag, rect: CGRect)] = []
-    var pending: (id: AnyHashable, anchor: UnitPoint?)?
+    var pending: (id: AnyHashable, anchor: UnitPoint?, appearing: Bool)?
     var installed = false
+    /// The pass of the engine that first showed the view.
+    var firstRender = 0
 
     func contains(_ id: AnyHashable) -> Bool { targets.contains { $0.tag.id == id } }
+
+    /// Asks the next pass to scroll. A call in the pass that first shows the view is one from its appearing.
+    func scroll(to id: AnyHashable, anchor: UnitPoint?, engine: ViewEngine) {
+        pending = (id, anchor, engine.isRendering && engine.renderCount == firstRender)
+        engine.invalidate()
+    }
 }
 
 /// The frame of the first view with `id`: its parts together.
-@MainActor private func targetFrame(of id: AnyHashable, in targets: [(tag: ScrollTag, rect: CGRect)]) -> CGRect? {
+@MainActor private func targetFrame(of id: AnyHashable,
+                                    in targets: [(tag: ScrollTag, rect: CGRect)]) -> (rect: CGRect, tag: ScrollTag)? {
     guard let first = targets.first(where: { $0.tag.id == id }) else { return nil }
-    return targets.filter { $0.tag.node == first.tag.node }.reduce(first.rect) { $0.union($1.rect) }
+    return (targets.filter { $0.tag.node == first.tag.node }.reduce(first.rect) { $0.union($1.rect) }, first.tag)
 }
 
 /// One axis of `scrollTo`. `lead` and `trail` are the insets and `length` the scroll view's length.
+/// An anchor is a unit point of the view inside its insets, or of its `wholeLength` from the leading inset on.
 private func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat, anchor: CGFloat?,
-                            length: CGFloat, content: CGFloat, lead: CGFloat, trail: CGFloat) -> CGFloat {
+                            length: CGFloat, content: CGFloat, lead: CGFloat, trail: CGFloat,
+                            wholeLength: Bool = false) -> CGFloat {
     var result = offset
     if let anchor {
-        result = start + anchor * extent - (lead + anchor * (length - lead - trail))
+        result = start + anchor * extent - (lead + anchor * (wholeLength ? length : length - lead - trail))
     } else if start + extent > offset + length - trail {
         result = start + extent - (length - trail)
     } else if start < offset + lead {
@@ -539,14 +552,17 @@ extension ScrollView: LayoutView {
                     }
                     jumping = true
                     content = contentSize(offer)
-                    guard let target = targetFrame(of: pending.id, in: targets(at: offset)) else { break }
+                    guard let found = targetFrame(of: pending.id, in: targets(at: offset)) else { break }
+                    let target = found.rect
+                    // ScrollContainers memo, S20: the recorded call from onAppear.
+                    let wholeLength = pending.appearing && found.tag.underPinnedHeaders
                     let next = CGPoint(
                         x: !horizontal ? start.x : scrolledOffset(start.x, start: target.minX, extent: target.width,
                             anchor: pending.anchor?.x, length: viewport.width, content: content.width,
                             lead: adjusted.left, trail: adjusted.right),
                         y: !vertical ? start.y : scrolledOffset(start.y, start: target.minY, extent: target.height,
                             anchor: pending.anchor?.y, length: viewport.height, content: content.height,
-                            lead: adjusted.top, trail: adjusted.bottom))
+                            lead: adjusted.top, trail: adjusted.bottom, wholeLength: wholeLength))
                     if next == offset { break }
                     offset = next
                 }
@@ -555,6 +571,7 @@ extension ScrollView: LayoutView {
                 scroll.contentOffset = offset
                 scroll.settleTitle()
             }
+            if !state.installed { state.firstRender = engine.renderCount }
             state.installed = true
             for view in scroll.subviews { view.removeFromSuperview() }
             let holder = UIView(frame: CGRect(x: 0, y: 0, width: max(content.width, viewport.width),
@@ -640,8 +657,7 @@ extension ScrollViewReader: LayoutView {
     for candidate in found {
         if let state = candidate.updateValue as? ScrollState {
             guard state.contains(id) || revealGridSections(under: candidate) else { continue }
-            state.pending = (id, anchor)
-            engine.invalidate()
+            state.scroll(to: id, anchor: anchor, engine: engine)
             return
         }
         if let list = candidate.listScroll, let row = listRow(of: id, list: list, under: candidate) {
@@ -650,8 +666,7 @@ extension ScrollViewReader: LayoutView {
         }
     }
     if found.isEmpty, let state = (node.updateValue as? ReaderState)?.enclosing, state.contains(id) {
-        state.pending = (id, anchor)
-        engine.invalidate()
+        state.scroll(to: id, anchor: anchor, engine: engine)
     }
 }
 
@@ -1371,7 +1386,9 @@ extension IdentityView: NamedView {
         }
         for (index, item) in items.enumerated() {
             for id in item.ids {
-                scope?.targets.append((ScrollTag(node: ObjectIdentifier(item.node), id: id), frame(index)))
+                let pinnedSection = !horizontal && item.section != nil && pinned.contains(.sectionHeaders)
+                scope?.targets.append((ScrollTag(node: ObjectIdentifier(item.node), id: id,
+                                                 underPinnedHeaders: pinnedSection), frame(index)))
             }
         }
         // Pinned views are drawn over the rows.

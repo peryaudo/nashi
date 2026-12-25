@@ -193,6 +193,13 @@ Lazy stacks
   it (`reader_with_two_scroll_views`, `nested_readers`, `reader_inside_scroll_view`).
 - S20. The offset changes after the call returns. A call from `onAppear` works; a row inserted in the same step is not
   found (`offset_when_scroll_to_returns`, `scroll_to_from_on_appear`, `scroll_to_row_inserted_in_same_step`).
+  Called from `onAppear` as the scroll view first shows, for a view in a section of a `LazyVStack` with pinned headers,
+  anchor `.center` brings the view's middle half the scroll view's whole height below the top inset, not to the middle of
+  the region of S15, 48 points higher here (`scroll_to_section_row_from_on_appear`, `scroll_to_second_section_row`).
+  The same stack called again at rest, and a nested `ForEach` without sections, follow S15
+  (`scroll_to_again_after_resting_in_sections`, `scroll_to_nested_row_without_sections`); no anchor follows S15
+  (`scroll_to_section_row_without_anchor`), and a missing identifier does nothing
+  (`scroll_to_absent_identifier_in_sections`).
 
 Indicators and updates
 
@@ -217,15 +224,10 @@ app whose own code changes state in every pass keeps the rule of [ViewCore](View
 
 ## Not probed
 
-- `scrollTo(_:anchor:)` from `onAppear` into five `Section`s of a `ForEach`, rows of height 56 under `id(_:)`, in a
-  `LazyVStack`: asked of the oracle, with no golden yet. The resting offset, the target row, the pinned header and the rows
-  on screen are recorded for a target in the third section with anchor `.center`
-  (`scroll_to_section_row_from_on_appear`) and nil (`scroll_to_section_row_without_anchor`), for one in the second
-  (`scroll_to_second_section_row`), without sections but with a nested `ForEach`
-  (`scroll_to_nested_row_without_sections`), for an identifier no view has
-  (`scroll_to_absent_identifier_in_sections`) and for a second call after the screen came to rest
-  (`scroll_to_again_after_resting_in_sections`). The headers are a `Text` in a frame 28 points high; one at its own
-  height is not recorded.
+- The case of S20 with an anchor other than `.center` and nil (`.top` gives the same offset by either rule, `.bottom`
+  does not), with unpinned or no headers but sections, with pinned footers, in a `LazyHStack`, and with headers at their
+  own height. The target applies S20's whole height only to sections of a `LazyVStack` with pinned headers, for any
+  anchor.
 - The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and
   `content_size_with_sections_and_single_views`. The size and built views after each single row is built would settle it.
 - A pinned footer pushed out of the bounds, a pinned header of a vertical view pushed wholly out: positions at offsets

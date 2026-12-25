@@ -914,10 +914,11 @@ class LiveSessionTests(unittest.TestCase):
             client = self.client(session)
             client.settle()
             red, green, blue = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255)
-            # The safe area runs from 62 to 840, so the target's 56 points stand at 423 to 479. Above it are
-            # three rows of its section and then the section's header, 215 to 255.
-            self.assertEqual([client.pixel(200, y) for y in (422, 424, 478, 480)], [red, green, green, red])
-            self.assertEqual([client.pixel(200, y) for y in (214, 216, 254, 256)], [red, blue, blue, red])
+            # As recorded (scroll_to_section_row_from_on_appear), the target's middle is half the screen's 874
+            # points below the safe area's top at 62: its 56 points stand at 471 to 527. Above it are three rows
+            # of its section and then the section's header, 263 to 303.
+            self.assertEqual([client.pixel(200, y) for y in (470, 472, 526, 528)], [red, green, green, red])
+            self.assertEqual([client.pixel(200, y) for y in (262, 264, 302, 304)], [red, blue, blue, red])
 
     def test_a_search_field_over_a_scroll_view_takes_the_touch(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-search-") as scratch:

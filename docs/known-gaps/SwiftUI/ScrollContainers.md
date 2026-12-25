@@ -72,8 +72,8 @@ Recordings that could settle it: the content size and built views after each row
 and three sections of equal rows.
 
 - A report that the screen of `scrollTo` from `onAppear` into a `LazyVStack` of sections never draws was not
-  reproduced: the target draws it, with the target row in the middle of the safe area. No cause was removed. A screen
-  whose layout asks for passes without end now traps (the memo, "A layout that does not rest").
+  reproduced: the target draws it, and rests where the recordings put it (the memo, S20). No cause of the report was
+  removed. A screen whose layout asks for passes without end now traps (the memo, "A layout that does not rest").
 
 ## Choices no recording holds
 
