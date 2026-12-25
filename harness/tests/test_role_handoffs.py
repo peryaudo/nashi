@@ -593,6 +593,20 @@ class ReturnedFindings(unittest.TestCase):
                     self.assertIn(REFUSAL, self.result["reason"])
                     self.assertFalse(any(e.get("command", "").startswith("harness/land ") for e in self.events))
 
+    def test_a_finding_the_author_path_classed_is_not_classed_again(self):
+        finding = dict(PROBE_REVIEW, problem="The empty input has no probe.")
+        self.run_steps(ReturnedSteps(
+            [{"findings": [finding]}, {"findings": [finding]}, classified(),
+             {"findings": [dict(finding, repeated=True)]}, {"findings": []}],
+            authors=[work(REFUSAL), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])], changing=True))
+        self.assertEqual(self.result["status"], "landed", self.result)
+        reviews = self.tasks("reviewer")
+        self.assertEqual(sum(t.startswith("Classify the disputes") for t in reviews), 1)
+        self.assertEqual(len(self.tasks("probe-author")), 2)
+        writes = [t for t in self.tasks("implementer") if "classified the disputes below" in t]
+        self.assertEqual(len(writes), 1)
+        self.assertEqual(writes[0].count("Disputed probe finding "), 1)
+
     def test_an_implementer_dispute_of_each_class_is_a_gap_or_stops_the_landing(self):
         for kind in ("probe-only", "violation", "crash", "lost-data", "wrong-result"):
             with self.subTest(kind=kind):

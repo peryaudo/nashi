@@ -574,6 +574,7 @@ class Item(ItemStart):
                           f"Probe author's answer:\n{self.probe_answers[number].summary}")
                 self.class_as_gaps({number: reason}, {number: ""},
                                    {number: (reason, "answered review finding raised again")})
+                self.gapped.add(findings[match - first]["problem"])
                 disputed = True
         if unmet := authored.get("unmet"):
             self.stuck(unmet)
