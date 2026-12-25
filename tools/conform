@@ -918,15 +918,24 @@ class AreaRunner(runner.Runner):
             self.replace(path, kept)
         return super().write_stage(probes)
 
+    def forget_other_kind(self):
+        emptied = super().forget_other_kind()
+        # What the other build's session would judge again went with the results.
+        if emptied and self.other is not None:
+            self.other.forget_session()
+        return emptied
+
     def settle(self, prefix, kinds, timeout, modules=None):
         if self.other is not None and not self.other_empties:
             # What a run that was ended left staged for the other build is no part of this one's.
             self.other.unstage()
             if self.at_once:
                 self.unstage()
-        self.ready.set()
         for parts in self.results_parts:
             self.own(parts)
+        # Before `ready` lets the other runner begin: the results are shared, and are emptied by one alone.
+        self.forget_other_kind()
+        self.ready.set()
         self.wrote = frozenset()
         settled = super().settle(prefix, kinds, timeout, modules)
         # As the runner selects what it runs: every probe of its build under the filter, of the sets and the modules asked for.

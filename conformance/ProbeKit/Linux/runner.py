@@ -2638,8 +2638,9 @@ class Runner:
 
     def forget_other_kind(self):
         """Empties the results and forgets the session's run when a run of the other kind of
-        build left them. The runners of both builds of one run judge one directory of results,
-        beside which its kind is kept; a tree without that record holds results of a full run."""
+        build left them, and says whether it did. The runners of both builds of one run judge one
+        directory of results, beside which its kind is kept; a tree without that record holds
+        results of a full run. Two runners must not be in here at once (tools/conform)."""
         marker = os.path.join(os.path.dirname(self.results), "results-kind")
         kept = "full"
         if os.path.lexists(marker):
@@ -2648,11 +2649,12 @@ class Runner:
             except ValueError as error:
                 raise Stop(FAILED, str(error))
         if kept == self.build_kind:
-            return
+            return False
         for path in (self.results, self.public_results):
             self.empty(tuple(os.path.relpath(path, self.root).split(os.sep)))
         self.forget_session()
         self.replace(marker, self.build_kind.encode())
+        return True
 
     def settle(self, prefix, kinds, timeout, modules=None):
         """The run itself, under the lock. Returns the directory of the results to judge and

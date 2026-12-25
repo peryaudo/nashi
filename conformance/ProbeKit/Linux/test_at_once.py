@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import sys
+import time
 import unittest
 import unittest.mock
 
@@ -473,8 +474,8 @@ class BothBuildsAtOnce(unittest.TestCase):
         made.write("gateway.sleep", "0.6")
         return made
 
-    def run_areas(self, made, at_once, prefix=None):
-        conform = command()
+    def run_areas(self, made, at_once, prefix=None, conform=None):
+        conform = conform or command()
         listed = frozenset({"Tgt/Area", "Tgt/More"})
         pair = []
         for on_target in (False, True):
@@ -509,6 +510,48 @@ class BothBuildsAtOnce(unittest.TestCase):
         self.assertEqual(lines(at_once, "meet.missed"), [])
         self.assertEqual(len(lines(at_once, "base.calls")), 1)
         self.assertEqual(lines(at_once, "slots.violations"), [])
+
+    def test_after_a_run_of_the_other_kind_the_two_runners_empty_the_shared_results_once(self):
+        made = self.make()
+        sealed = (".build", "conform", "conformance", "holdout")
+        with unittest.mock.patch.dict(os.environ, NASHI_BUILD_KIND="work"):
+            self.run_areas(made, True)
+        stale = made.path(".build", "conform", "results", "stale.json")
+        with open(stale, "w") as f:
+            f.write("{}")
+        conform = command()
+        emptied, empty = [], conform.runner.Runner.empty
+
+        def slow(one, parts):
+            if parts[-1] != "results":
+                return empty(one, parts)
+            emptied.append(parts)
+            path = one.own(parts)
+            shutil.rmtree(path)
+            time.sleep(1)  # a second emptying at the same time would fail here
+            os.mkdir(path)
+            return path
+
+        with unittest.mock.patch.dict(os.environ, NASHI_BUILD_KIND="full"), unittest.mock.patch.object(conform.runner.Runner, "empty", slow):
+            self.run_areas(made, True, conform=conform)
+        self.assertEqual(sorted(emptied), [(".build", "conform", "conformance", "holdout", "results"), (".build", "conform", "results")])
+        self.assertFalse(os.path.exists(stale))
+        self.assertEqual(json.loads(made.result("Tgt/Area/one"))["records"][0]["value"], 7)
+        with open(made.path(*sealed, "results-kind")) as f:
+            self.assertEqual(f.read(), "full")
+
+    def test_the_runner_that_empties_the_results_forgets_the_other_builds_session_too(self):
+        for prefix, other in (("Mod/Area", (".build", "conform", "target")), ("Tgt/Area", (".build", "conform"))):
+            with self.subTest(prefix=prefix):
+                made = self.make()
+                with unittest.mock.patch.dict(os.environ, NASHI_BUILD_KIND="work"):
+                    self.run_areas(made, True)
+                record = made.path(*other, "conformance", "holdout", "session.json")
+                with open(record, "w") as f:
+                    f.write("{}")
+                with unittest.mock.patch.dict(os.environ, NASHI_BUILD_KIND="full"):
+                    self.run_areas(made, True, prefix=prefix)
+                self.assertFalse(os.path.exists(record))
 
     def test_a_run_of_the_target_alone_empties_what_an_ended_run_left_in_the_toolchains_stage(self):
         made = self.make()

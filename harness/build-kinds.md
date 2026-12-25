@@ -37,7 +37,8 @@ the way ends the build with status 3 and is left as it is.
 What one kind of build left in `.build/conform` is read by no run of the other. Each kind has its
 own list of probes that do not compile (`excluded.json`, `excluded-work.json`) and its own record
 shared between worktrees. `results-kind`, beside the results that are judged, holds the kind that
-wrote them; a run of the other kind first empties them and forgets the session's run.
+wrote them; a run of the other kind first empties them and forgets the session's runs of both
+builds. Where both builds run, one runner does so before the other begins.
 
 ## A check that fails
 
