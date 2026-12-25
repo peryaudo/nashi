@@ -74,6 +74,8 @@ Each answer names the public probes that show it. They answer the questions this
 | U12 | A sheet in another style than its window draws its background in its own style, and dims as the window's style does; a style changed under a sheet is followed at once | `sheet_in_other_style`, `style_changed_under_sheet` |
 | U13 | A controller dismissed from a sheet and then presented full-screen, added as a child or made a root is at base. A view moved into a sheet reads elevated at once | `moved_and_reused_after_sheet` |
 | U14 | Covers over covers stay at base. With three sheets all are elevated, and the two below the top one are drawn 370 points wide, 16 in from the sides, the lowest from 72 and the middle one from 62 | `cover_over_cover`, `third_sheet_and_sheet_over_cover` |
+| U15 | In a sheet, a view's background color and a `draw(_:)` fill resolve at the elevated level. A layer's `cgColor` taken in `viewDidLoad` is that of `UITraitCollection.current` as the caller set it, so light in a dark window here | `drawn_colors_in_sheet` |
+| U16 | From the root, `currentContext` takes the presenter's view out of the window, with its disappearance callbacks and, on dismissal, its appearance ones; `overCurrentContext` leaves it in, with none | `context_presentations_over_sheet` |
 
 ## Dimming
 
@@ -101,7 +103,7 @@ style and by 0.286 in the dark one (`drawn_stacked_sheets_*`, `swiftui_sheet_ove
 
 ## Not covered
 
-Popovers, alerts, interactive dismissal, landscape and iPad, and the high-contrast style in a presentation have no probe in this area.
+Popovers, alerts, interactive dismissal, iPad, and the high-contrast style in a presentation have no probe in this area.
 
 ## Inputs the rules cover
 

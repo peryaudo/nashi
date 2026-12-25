@@ -9,7 +9,6 @@
   callbacks of a cover are not checked by this area.
 - A `UILabel` an app makes draws no text, in a sheet or elsewhere: the gap is that of the label, not of the level.
 - A review finding that names a holdout probe is open, not verified against the oracle: The levels that a child of a navigation controller presented as a page sheet reads in `viewDidLoad` and `viewWillAppear`, from its own traits and from `UITraitCollection.current`.
-- Review finding open, not verified against the oracle: `docs/spec/UIKit/ElevatedLevel.md`:62: For `present(_:animated:completion:)` from the window's root with `currentContext` or `overCurrentContext`: whether the presenter's view stays in the window, and which appearance callbacks the presenter gets on presentation and dismissal.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/AssetImages.swift`:124: For `Image(uiImage:)` of an image whose tint is a system background color, shown in a sheet in the dark style: which components the tint is drawn with (the target uses those of the base level).
 - Open, not verified against the oracle: the frames, converted to the window, of the lower sheets under another page
   sheet. No rule is established. A recording of every sheet's frame with two and with four page sheets up
