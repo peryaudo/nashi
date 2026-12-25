@@ -873,6 +873,46 @@ extension ScrollIndicatorsView: RowModifier {
         return apply(row)
     }
 }
+extension ValueAnimationView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ValueAnimationView<Row, Value>(content: row, animation: animation, value: value) }
+        return apply(row)
+    }
+}
+extension ScaleEffectView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ScaleEffectView<Row>(content: row, x: x, y: y, anchor: anchor) }
+        return apply(row)
+    }
+}
+extension PickerStyleLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { PickerStyleLayoutView<Row, Style>(content: row, style: style) }
+        return apply(row)
+    }
+}
+extension ProgressStyleLayoutView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ProgressStyleLayoutView<Row, Style>(content: row, style: style) }
+        return apply(row)
+    }
+}
+extension ListTraitView: RowModifier {
+    static var rowsType: any View.Type { Content.self }
+    var rows: any View { content }
+    func modifying(_ row: any View) -> any View {
+        func apply<Row: View>(_ row: Row) -> any View { ListTraitView<Row>(content: row, traits: traits) }
+        return apply(row)
+    }
+}
 extension ModifiedContent: RowModifier where Content: View, Modifier == AccessibilityAttachmentModifier {
     static var rowsType: any View.Type { Content.self }
     var rows: any View { content }

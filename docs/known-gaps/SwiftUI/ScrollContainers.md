@@ -51,13 +51,10 @@ and three sections of equal rows.
   visible after a finger has scrolled and until the program scrolls; iOS fades it away after a moment.
 - A tap reaches only what the scroll view shows, and a pinned view before what it covers.
 - A lazy stack looks through the framework's own modifiers to the collection under them. A `ForEach` or `Group` under a
-  custom `ViewModifier`, `id(_:)`, `tag(_:)` or a navigation modifier is one row, built at once; so is a view in
-  `AnyView` inside a custom view's body.
+  custom `ViewModifier`, `id(_:)`, `tag(_:)`, `focused(_:equals:)` or a navigation modifier is one row, built at once;
+  so is a view in `AnyView` inside a custom view's body.
 - A `NavigationStack` screen takes no touches itself, so its scroll views are hit-tested from the hosting view. A `List`
   in one is not reached this way (`SwiftUI/List`).
 - A form's controls in a scroll view that does not fill the screen are not cut at its bounds.
 - A `scrollTo` of a `List` moves once the list has laid out, by the rows' frames.
 - `LazyHStack(alignment:)` with a text baseline traps.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEngine.swift`:806: A touch on the search field or its close button of a NavigationStack screen with `searchable(text:)` whose content is a `ScrollView`: the scroll views are hit-tested before the search field, so the field is expected not to receive it.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:742: A `ForEach` or `Group` under `animation(_:value:)` or `scaleEffect(_:anchor:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:734: A `ForEach` or `Group` under `pickerStyle(_:)`, `progressViewStyle(_:)`, `focused(_:equals:)` or a `listRow` modifier inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.

@@ -851,14 +851,13 @@ private final class UnresolvedBlurLayer: CALayer {
         // Hosted navigation handles SwiftUI gestures in this view, while its
         // UIKit search field needs direct input and responder focus.
         guard hit === self else { return hit }
-        if let inside = engine.scrollViewHit(point, from: self, with: event) { return inside }
         for region in engine.searchInputRegions.reversed() {
             if let input = region.hitTest(region.convert(point, from: self), with: event),
                input is NavigationSearchFieldContent || input is NavigationSearchCloseButton {
                 return input
             }
         }
-        return hit
+        return engine.scrollViewHit(point, from: self, with: event) ?? hit
     }
     private var pressed: ViewEngine.TapRegion?
     private var dragging: FormDragRegion?

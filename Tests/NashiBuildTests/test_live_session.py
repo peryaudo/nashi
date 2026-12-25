@@ -306,6 +306,8 @@ struct Strip: View {
                                 Color(red: 1, green: 0, blue: 0).frame(width: 200, height: 40)
                             }
                             .padding(.leading, 20)
+                            .scaleEffect(1).animation(.default, value: 0).listRowSeparator(.hidden)
+                            .pickerStyle(.segmented).progressViewStyle(.circular)
                             .onTapGesture { print("row"); fflush(nil) }
                         }
                         ScrollView(.horizontal) {
@@ -319,6 +321,29 @@ struct Strip: View {
             }
         }
     }
+}
+"""
+
+
+SCROLL_SEARCH_APP = """import SwiftUI
+
+struct Searching: View {
+    @State private var query = ""
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                ForEach(0..<40, id: \\.self) { index in
+                    Text("Row \\(index)").frame(maxWidth: .infinity, minHeight: 44)
+                }
+            }
+            .searchable(text: $query)
+            .onChange(of: query) { print(query); fflush(nil) }
+        }
+    }
+}
+
+@main struct ScrollSearchApp: App {
+    var body: some Scene { WindowGroup { Searching() } }
 }
 """
 
@@ -852,6 +877,21 @@ class LiveSessionTests(unittest.TestCase):
             self.assertTrue(inked(171, 70, 60, 30, client.pixel(100, 84)), "the title in the bar")
             self.assertTrue(along_side(300))
             self.assertFalse(along_side(800))
+
+    def test_a_search_field_over_a_scroll_view_takes_the_touch(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-search-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_SEARCH_APP, name="ScrollSearchApp.swift")
+            client = self.client(session)
+            client.settle()
+
+            # The field of a phone's screen stands at the bottom, over the rows the scroll view shows.
+            client.touch(Client.BEGAN, 0, 200, 822)
+            client.touch(Client.ENDED, 0, 200, 822)
+            client.wait_until_read()
+            client.settle()
+            client.key(True, "a")
+            client.key(False, "a")
+            self.assertEqual(self.logged(session, 1), ["a"])
 
     def test_a_drag_scrolls_a_list(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-list-") as scratch:
