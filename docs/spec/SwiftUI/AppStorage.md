@@ -160,10 +160,12 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
 
 - U14. A view follows what is done through its own store object: `set`, `removeObject`, `register(defaults:)`, `setPersistentDomain` and
   `removePersistentDomain`, evaluated after the action and not inside it. A `set` through another object of the same suite evaluates nothing,
-  against what D1 suggests (`outside_changes`).
+  and neither does `register(defaults:)` through another object of the suite or through `standard`, against what D1 suggests
+  (`outside_changes`).
 - U15. A write from a background thread reaches the view later, not before the writer returns (`background_thread_write`).
 - U16. A key with a space behaves as a plain one. A key that starts with `"@"` never evaluates its view, not even after the property's own
-  write. A view with a dotted key is evaluated after every change to the store, also of other keys (`punctuated_keys`).
+  write. A view with a dotted key is evaluated after every change to the store, also of other keys and also a write of an equal value
+  (`punctuated_keys`, `equal_write_dotted_key`).
 - U17. Another key and another store evaluate nothing (`evaluations_unrelated_keys`). `addSuite(named:)`, `removeSuite(named:)` and a write
   through the added suite's object evaluate no reader of `standard` (`added_suite_changes`).
 
@@ -197,7 +199,6 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
   written through the property and the store, would settle them.
 - A dotted key when another store object, or another store, changes: the target evaluates only for a changed value of its key or a post of its
   own store object.
-- `register(defaults:)` through another object than the property's store: the target does not follow it.
 - A stored value changed between two that are no case of a raw-representable (`"zz"` to `"yy"`): the target evaluates the readers.
 - A `String` or `Data` property over `Data` or a number, and an `Int` property over a string that is no number: the target follows the typed
   getter. A `Double` or `Date` NaN written twice: the target counts it as equal.
