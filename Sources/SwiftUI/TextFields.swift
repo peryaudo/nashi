@@ -87,17 +87,6 @@ extension SecureField where Label == Text {
     }
 }
 
-@frozen public enum Axis: Hashable, CaseIterable, Sendable, BitwiseCopyable, CustomStringConvertible {
-    case horizontal, vertical
-
-    public var description: String {
-        switch self {
-        case .horizontal: "horizontal"
-        case .vertical: "vertical"
-        }
-    }
-}
-
 public protocol TextFieldStyle {}
 
 public struct DefaultTextFieldStyle: TextFieldStyle {

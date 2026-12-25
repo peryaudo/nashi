@@ -44,8 +44,8 @@ footers, their texts and a visible indicator are drawn is held by a unit test on
 
 ## Declarations
 
-- `Sources/SwiftUI/ScrollContainers.swift` holds the area. `Section` stores its footer; a `List` given a section with a
-  footer traps until `SwiftUI/ListStyling`.
+- `Sources/SwiftUI/ScrollContainers.swift` holds the area. The `Section` initializers with a footer, and a footer in a
+  `List`, are `SwiftUI/ListStyling`'s.
 - `Axis` is declared here, being the type of `ScrollView.axes`. `Axis` and `Axis.Set` have `Int8` raw values and
   `PinnedScrollableViews` `UInt32` ones (`compile_axis_and_option_sets`).
 - The pages show the builders as `ContentBuilder`; Nashi writes `ViewBuilder`, as elsewhere.

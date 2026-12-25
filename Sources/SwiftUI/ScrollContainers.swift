@@ -155,22 +155,6 @@ public extension View {
     }
 }
 
-public extension Section {
-    init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer)
-    where Parent == EmptyView, Content : View, Footer : View {
-        self.header = EmptyView()
-        self.content = content()
-        self.footer = footer()
-    }
-
-    init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer)
-    where Parent : View, Content : View, Footer : View {
-        self.header = header()
-        self.content = content()
-        self.footer = footer()
-    }
-}
-
 // MARK: - Targets of scrollTo
 
 /// Marks the views a container identifies: a `ForEach` element and a view with `id(_:)`.
@@ -732,9 +716,8 @@ extension EmptyView: FlattenedView {}
 }
 extension Section: FlattenedSection {
     var parts: (header: any View, content: any View, footer: any View)? {
-        guard let header = header as? any View, let content = content as? any View,
-              let footer = footer as? any View else { return nil }
-        return (header, content, footer)
+        guard let header = header as? any View, let content = content as? any View else { return nil }
+        return (header, content, footer.flatMap { $0 as? any View } ?? EmptyView())
     }
 }
 
