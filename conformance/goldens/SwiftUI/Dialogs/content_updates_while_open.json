@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alert.first.labels",
+      "key": "alert.first.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.first.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Step 0", "Round 0", "Go 0"]
     },
     {
       "key": "alert.revised.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alert.revised.labels",
+      "key": "alert.revised.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.revised.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Step 0", "Round 0", "Go 0"]
     },
     {
       "key": "dialog.first.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "dialog.first.labels",
+      "key": "dialog.first.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.first.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Step 0", "Round 0", "Go 0"]
     },
     {
       "key": "dialog.revised.events",
@@ -112,17 +97,12 @@
       "value": true
     },
     {
-      "key": "dialog.revised.labels",
+      "key": "dialog.revised.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.revised.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Step 0", "Round 0", "Go 0"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9cfaae6920cdf02b955879d796079e4d2d0dcc33b5a7884dfcb78fb7c3964093"
+  "source_sha256": "676a24015a4e06002e021a95d4779c4bd0f9a478c22b76defaa24b5b76a8f812"
 }

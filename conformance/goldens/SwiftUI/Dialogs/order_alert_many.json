@@ -22,19 +22,19 @@
       "value": true
     },
     {
-      "key": "plain.labels",
+      "key": "plain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "plain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Zebra", "Apple", "Mango"]
     },
     {
       "key": "plain.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 353.666667, 260.0, 20.333333],
+        [178.0, 408.0, 46.0, 20.333333],
+        [178.333333, 464.0, 45.333333, 20.333333],
+        [174.333333, 520.0, 53.666667, 20.333333]
+      ]
     },
     {
       "key": "cancelMiddle.events",
@@ -57,19 +57,19 @@
       "value": true
     },
     {
-      "key": "cancelMiddle.labels",
+      "key": "cancelMiddle.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "cancelMiddle.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Zebra", "Mango", "Back"]
     },
     {
       "key": "cancelMiddle.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 353.666667, 260.0, 20.333333],
+        [178.0, 408.0, 46.0, 20.333333],
+        [174.333333, 464.0, 53.666667, 20.333333],
+        [181.666667, 520.0, 38.666667, 20.333333]
+      ]
     },
     {
       "key": "mixed.events",
@@ -92,22 +92,24 @@
       "value": true
     },
     {
-      "key": "mixed.labels",
+      "key": "mixed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "mixed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "One", "Two", "Four", "Five", "Three"]
     },
     {
       "key": "mixed.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 297.666667, 260.0, 20.333333],
+        [185.0, 352.0, 32.333333, 20.333333],
+        [185.0, 408.0, 32.333333, 20.333333],
+        [183.333333, 464.0, 35.666667, 20.333333],
+        [185.333333, 520.0, 31.666667, 20.333333],
+        [178.333333, 576.0, 45.666667, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c3ee85ca2f6d0db66db1214a084529abe3b715c374ed212c5d550a0e576900a5"
+  "source_sha256": "dc6187c4370cdd2b448a0518e66f114e46c1924d891f96e5bd629072b62d0a55"
 }

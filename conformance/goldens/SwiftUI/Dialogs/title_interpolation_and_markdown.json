@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "keys.labels",
+      "key": "keys.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "keys.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Keep 3 of five", "Strong and leaning", "Yes"]
     },
     {
       "key": "swapped.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "swapped.labels",
+      "key": "swapped.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "swapped.traits",
-      "kind": "value",
-      "value": []
+      "value": ["*Soft* `code` words", "Total 2.500000 at 7", "Use 12 files"]
     },
     {
       "key": "strings.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "strings.labels",
+      "key": "strings.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "strings.traits",
-      "kind": "value",
-      "value": []
+      "value": ["**Raw** _marks_", "**Raw** _marks_", "**Raw** _marks_"]
     },
     {
       "key": "resource.events",
@@ -112,17 +97,12 @@
       "value": true
     },
     {
-      "key": "resource.labels",
+      "key": "resource.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "resource.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Resource title", "Resource button"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5eea98a47abe82cf20aee835e77e25fa1315b602aebfff7f89ba36e20f04111a"
+  "source_sha256": "b07aa8f60e63d073a3bf95b524fcd629312b41791d0bde80e230a8f2c1f2832d"
 }

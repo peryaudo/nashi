@@ -22,19 +22,16 @@
       "value": true
     },
     {
-      "key": "empty.labels",
+      "key": "empty.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "empty.traits",
-      "kind": "value",
-      "value": []
+      "value": ["OK"]
     },
     {
       "key": "empty.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [189.0, 441.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "emptyWithMessage.events",
@@ -57,19 +54,17 @@
       "value": true
     },
     {
-      "key": "emptyWithMessage.labels",
+      "key": "emptyWithMessage.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "emptyWithMessage.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Only a message", "OK"]
     },
     {
       "key": "emptyWithMessage.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 409.666667, 260.0, 20.333333],
+        [189.0, 464.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "dialogEmpty.events",
@@ -92,19 +87,16 @@
       "value": true
     },
     {
-      "key": "dialogEmpty.labels",
+      "key": "dialogEmpty.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogEmpty.traits",
-      "kind": "value",
-      "value": []
+      "value": ["OK"]
     },
     {
       "key": "dialogEmpty.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [188.0, 378.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "styled.events",
@@ -127,19 +119,17 @@
       "value": true
     },
     {
-      "key": "styled.labels",
+      "key": "styled.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "styled.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Big red title", "OK"]
     },
     {
       "key": "styled.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 409.666667, 260.0, 20.333333],
+        [189.0, 464.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "dialogStyled.events",
@@ -162,22 +152,20 @@
       "value": true
     },
     {
-      "key": "dialogStyled.labels",
+      "key": "dialogStyled.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogStyled.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Slanted title", "OK"]
     },
     {
       "key": "dialogStyled.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [188.0, 378.333333, 24.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e317af8bd4c0245b9150a40ccd912d1d103f6c3567dcb38d03f7d04928bdafbc"
+  "source_sha256": "932c0593a1d481b74b5b126fbe233dd2f466eaef173e5474a0d591b8f28b2a81"
 }

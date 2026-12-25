@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "city.opened.labels",
+      "key": "city.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "city.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["City", "Keep"]
     },
     {
       "key": "city.opened.fields.count",
@@ -82,14 +77,9 @@
       "value": true
     },
     {
-      "key": "city.typed.labels",
+      "key": "city.typed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "city.typed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["City", "Keep"]
     },
     {
       "key": "city.typed.fields.count",
@@ -119,12 +109,12 @@
     {
       "key": "city.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "city.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "city.after.events",
@@ -147,14 +137,9 @@
       "value": true
     },
     {
-      "key": "city.after.labels",
+      "key": "city.after.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "city.after.traits",
-      "kind": "value",
-      "value": []
+      "value": ["City", "Keep"]
     },
     {
       "key": "pin.opened.events",
@@ -177,14 +162,9 @@
       "value": true
     },
     {
-      "key": "pin.opened.labels",
+      "key": "pin.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "pin.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pin code", "Back", "Submit"]
     },
     {
       "key": "pin.became",
@@ -212,14 +192,9 @@
       "value": true
     },
     {
-      "key": "pin.typed0.labels",
+      "key": "pin.typed0.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "pin.typed0.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pin code", "Back", "Submit"]
     },
     {
       "key": "pin.typed1.events",
@@ -242,14 +217,9 @@
       "value": true
     },
     {
-      "key": "pin.typed1.labels",
+      "key": "pin.typed1.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "pin.typed1.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pin code", "Back", "Submit"]
     },
     {
       "key": "pin.erased.events",
@@ -272,17 +242,12 @@
       "value": true
     },
     {
-      "key": "pin.erased.labels",
+      "key": "pin.erased.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "pin.erased.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pin code", "Entry", "Back", "Submit"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4fd594b423fab04ecf4e3af5d3e1c51abe526cdbf7f89a3b9cfcaa1c6d313c8d"
+  "source_sha256": "a4d30c9bffddc4e53167dfecead2e6fd9cbbe66f34390bff53ef08e5cb001948"
 }

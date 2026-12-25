@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Dialogs/poplar_cellar_daybreak",
+  "records": [
+    {
+      "key": "mixed.one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.one.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "mixed.one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.one.texts",
+      "kind": "value",
+      "value": ["Done Beta"]
+    },
+    {
+      "key": "mixed.two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed.two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "mixed.two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixed.two.texts",
+      "kind": "value",
+      "value": ["Done Beta"]
+    },
+    {
+      "key": "mixed.shutTwo.events",
+      "kind": "value",
+      "value": ["second=false", "second=false"]
+    },
+    {
+      "key": "mixed.shutTwo.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "mixed.shutTwo.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mixed.shutTwo.texts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85af607892d1f02f48a0d58de95dc3e53092170940d91ee63918e7f41a70c2d0"
+}

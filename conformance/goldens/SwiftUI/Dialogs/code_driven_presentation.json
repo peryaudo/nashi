@@ -1,0 +1,158 @@
+{
+  "probe": "SwiftUI/Dialogs/code_driven_presentation",
+  "records": [
+    {
+      "key": "alert.open.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.open.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.open.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.open.texts",
+      "kind": "value",
+      "value": ["Notice", "OK"]
+    },
+    {
+      "key": "alert.shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "alert.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alert.shut.texts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.again.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.again.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "alert.again.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alert.again.texts",
+      "kind": "value",
+      "value": ["Notice", "OK"]
+    },
+    {
+      "key": "dialog.open.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.open.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.open.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.open.texts",
+      "kind": "value",
+      "value": ["Archive"]
+    },
+    {
+      "key": "dialog.shut.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "dialog.shut.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.shut.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dialog.shut.texts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.again.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.again.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "dialog.again.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dialog.again.texts",
+      "kind": "value",
+      "value": ["Archive"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e3a386e5e9f38e98891b138d620a285098bb9b6f8add397729952ebfea99d85"
+}

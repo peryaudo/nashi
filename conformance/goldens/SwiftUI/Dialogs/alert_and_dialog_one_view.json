@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "dialogInTurn.one.labels",
+      "key": "dialogInTurn.one.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogInTurn.one.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Done Alpha"]
     },
     {
       "key": "dialogInTurn.two.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "dialogInTurn.two.labels",
+      "key": "dialogInTurn.two.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogInTurn.two.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Done Alpha"]
     },
     {
       "key": "dialogInTurn.shutOne.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "dialogInTurn.shutOne.labels",
+      "key": "dialogInTurn.shutOne.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogInTurn.shutOne.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Beta", "Done Beta"]
     },
     {
       "key": "alertInTurn.one.events",
@@ -112,14 +97,9 @@
       "value": true
     },
     {
-      "key": "alertInTurn.one.labels",
+      "key": "alertInTurn.one.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertInTurn.one.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Alpha", "Done Alpha"]
     },
     {
       "key": "alertInTurn.two.events",
@@ -142,14 +122,9 @@
       "value": true
     },
     {
-      "key": "alertInTurn.two.labels",
+      "key": "alertInTurn.two.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertInTurn.two.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Alpha", "Done Alpha"]
     },
     {
       "key": "alertInTurn.shutOne.events",
@@ -172,12 +147,7 @@
       "value": false
     },
     {
-      "key": "alertInTurn.shutOne.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertInTurn.shutOne.traits",
+      "key": "alertInTurn.shutOne.texts",
       "kind": "value",
       "value": []
     },
@@ -202,14 +172,9 @@
       "value": true
     },
     {
-      "key": "atOnce.both.labels",
+      "key": "atOnce.both.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "atOnce.both.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Done Alpha"]
     },
     {
       "key": "atOnce.shutBoth.events",
@@ -232,17 +197,12 @@
       "value": false
     },
     {
-      "key": "atOnce.shutBoth.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "atOnce.shutBoth.traits",
+      "key": "atOnce.shutBoth.texts",
       "kind": "value",
       "value": []
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "104d5c2265738fb6cbd2804779a56530192d5a9b53d0640ca07671bf486a4e47"
+  "source_sha256": "386ac9ac7e0055740ee294da433e271923382883ec9f98a5b2eccdb12afaae31"
 }

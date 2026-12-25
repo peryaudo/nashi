@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alertTwoDestructive.labels",
+      "key": "alertTwoDestructive.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertTwoDestructive.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Drop", "Burn", "Cancel"]
     },
     {
       "key": "alertTwoPlain.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alertTwoPlain.labels",
+      "key": "alertTwoPlain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertTwoPlain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Left", "Right"]
     },
     {
       "key": "alertCancel.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "alertCancel.labels",
+      "key": "alertCancel.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertCancel.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Again", "Never mind"]
     },
     {
       "key": "alertNone.events",
@@ -112,14 +97,9 @@
       "value": true
     },
     {
-      "key": "alertNone.labels",
+      "key": "alertNone.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertNone.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Offline", "OK"]
     },
     {
       "key": "dialogDestructive.events",
@@ -142,14 +122,9 @@
       "value": true
     },
     {
-      "key": "dialogDestructive.labels",
+      "key": "dialogDestructive.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogDestructive.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Drop", "Burn"]
     },
     {
       "key": "dialogEmpty.events",
@@ -172,17 +147,12 @@
       "value": true
     },
     {
-      "key": "dialogEmpty.labels",
+      "key": "dialogEmpty.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogEmpty.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Blank", "OK"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "db4f9ee587f7e120b6965e1ca09bd922c08ff2558bef2f3c99fc4f92cb3a1586"
+  "source_sha256": "52edfb89de1fe01112e0245c306a9f6aae3bef61164d69c6d3a44c0c94c594b2"
 }

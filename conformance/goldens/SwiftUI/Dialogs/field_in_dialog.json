@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "one.labels",
+      "key": "one.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "one.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Rename", "Apply"]
     },
     {
       "key": "one.fields.count",
@@ -77,14 +72,9 @@
       "value": true
     },
     {
-      "key": "two.labels",
+      "key": "two.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "two.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Apply"]
     },
     {
       "key": "two.fields.count",
@@ -114,5 +104,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7062fa3f9a6ae79e057b7ca6230ba22aa441ec68943fda3c50666f3d02b8c3f1"
+  "source_sha256": "2cb827e1cc0cb366514cb226d4d4dcecec8754be4bd88359096741ff358c7ddf"
 }

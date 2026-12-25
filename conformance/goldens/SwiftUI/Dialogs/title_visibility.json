@@ -22,19 +22,17 @@
       "value": true
     },
     {
-      "key": "automaticMessage.labels",
+      "key": "automaticMessage.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "automaticMessage.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Explained", "Go"]
     },
     {
       "key": "automaticMessage.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [189.0, 378.333333, 22.333333, 20.333333]
+      ]
     },
     {
       "key": "visibleMessage.events",
@@ -57,19 +55,18 @@
       "value": true
     },
     {
-      "key": "visibleMessage.labels",
+      "key": "visibleMessage.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "visibleMessage.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Heading", "Explained", "Go"]
     },
     {
       "key": "visibleMessage.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 298.0, 180.0, 20.333333],
+        [110.0, 326.0, 180.0, 18.0],
+        [189.0, 378.333333, 22.333333, 20.333333]
+      ]
     },
     {
       "key": "hiddenMessage.events",
@@ -92,19 +89,17 @@
       "value": true
     },
     {
-      "key": "hiddenMessage.labels",
+      "key": "hiddenMessage.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "hiddenMessage.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Explained", "Go"]
     },
     {
       "key": "hiddenMessage.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [189.0, 378.333333, 22.333333, 20.333333]
+      ]
     },
     {
       "key": "automaticBare.events",
@@ -127,19 +122,16 @@
       "value": true
     },
     {
-      "key": "automaticBare.labels",
+      "key": "automaticBare.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "automaticBare.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Go"]
     },
     {
       "key": "automaticBare.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [189.0, 378.0, 22.333333, 20.333333]
+      ]
     },
     {
       "key": "visibleBare.events",
@@ -162,19 +154,17 @@
       "value": true
     },
     {
-      "key": "visibleBare.labels",
+      "key": "visibleBare.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "visibleBare.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Heading", "Go"]
     },
     {
       "key": "visibleBare.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [189.0, 378.333333, 22.333333, 20.333333]
+      ]
     },
     {
       "key": "hiddenBare.events",
@@ -197,22 +187,19 @@
       "value": true
     },
     {
-      "key": "hiddenBare.labels",
+      "key": "hiddenBare.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "hiddenBare.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Go"]
     },
     {
       "key": "hiddenBare.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [189.0, 378.0, 22.333333, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "361bcdcfa14d14262e49d999bc66a3a4489d50282172d724cba6ec3f54624f17"
+  "source_sha256": "b55e2ecd1176fb25b9ecb4e6015e8317083358ac9ebc8c3a2125142ae2d501ba"
 }

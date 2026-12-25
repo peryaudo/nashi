@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "first.labels",
+      "key": "first.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "first.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Rename", "Remove", "Share"]
     },
     {
       "key": "first.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [168.333333, 266.0, 63.333333, 20.333333],
+        [168.666667, 322.0, 62.666667, 20.333333],
+        [177.333333, 378.0, 45.333333, 20.333333]
+      ]
     },
     {
       "key": "second.events",
@@ -57,22 +56,19 @@
       "value": true
     },
     {
-      "key": "second.labels",
+      "key": "second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Remove"]
     },
     {
       "key": "second.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [168.666667, 378.0, 62.666667, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ccc500ba067691d1fae61a54e9ac823cd4e4f14adc802c2280069f0bdb9a06e3"
+  "source_sha256": "a9b2de6ade4d651e4ed0463f4c9ad64aadcac330983dce06c6e53e3b3d2df350"
 }

@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alert.labels",
+      "key": "alert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Styles", "Words", "Plain", "Erase", "Locked", "Sealed", "Back"]
     },
     {
       "key": "alert.Styles.count",
@@ -192,14 +187,9 @@
       "value": true
     },
     {
-      "key": "dialog.labels",
+      "key": "dialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Styles", "Words", "Plain", "Erase"]
     },
     {
       "key": "dialog.Styles.count",
@@ -299,5 +289,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "32ee4289d06a025e5de878f9616a4cf6cdca2d3b034138a94f0edb7dca50701e"
+  "source_sha256": "420075d995b261d1bd17665b79ddf719de33185bd4691625df9f4c21234a40f6"
 }

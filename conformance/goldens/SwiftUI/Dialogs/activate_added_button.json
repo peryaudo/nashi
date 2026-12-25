@@ -4,12 +4,12 @@
     {
       "key": "alert.OK.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "alert.OK.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "alert.OK.atOnce",
@@ -42,14 +42,9 @@
       "value": true
     },
     {
-      "key": "alert.OK.labels",
+      "key": "alert.OK.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.OK.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Plain", "OK"]
     },
     {
       "key": "dialog.Cancel.matches",
@@ -92,17 +87,12 @@
       "value": true
     },
     {
-      "key": "dialog.Cancel.labels",
+      "key": "dialog.Cancel.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.Cancel.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f0992e54a12e296888da92dc6341f7ab9cd2df19f89744148aa7521f6f307e3b"
+  "source_sha256": "0c45c124a952198d32be6453baf5444973cfb555eda54b0b2f351163c4fa6aa6"
 }

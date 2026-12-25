@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alert.nilValue.labels",
+      "key": "alert.nilValue.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.nilValue.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "alert.arrived.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alert.arrived.labels",
+      "key": "alert.arrived.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.arrived.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "dialog.nilValue.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "dialog.nilValue.labels",
+      "key": "dialog.nilValue.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.nilValue.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "dialog.arrived.events",
@@ -112,17 +97,12 @@
       "value": true
     },
     {
-      "key": "dialog.arrived.labels",
+      "key": "dialog.arrived.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.arrived.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d8177d608543fb009ae3c99927da62305fe948db473f54e0c21403b0d00fdb25"
+  "source_sha256": "23b17dbb63458d158a9757b61c601860c5ee74ad4744342f402072731f6be28d"
 }

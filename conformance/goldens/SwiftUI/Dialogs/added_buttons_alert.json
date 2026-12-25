@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "none.labels",
+      "key": "none.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "none.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Empty", "OK"]
     },
     {
       "key": "noneWithMessage.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "noneWithMessage.labels",
+      "key": "noneWithMessage.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "noneWithMessage.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Empty", "Note", "OK"]
     },
     {
       "key": "destructive.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "destructive.labels",
+      "key": "destructive.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "destructive.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Cancel", "Erase"]
     },
     {
       "key": "plain.events",
@@ -112,14 +97,9 @@
       "value": true
     },
     {
-      "key": "plain.labels",
+      "key": "plain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "plain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Send"]
     },
     {
       "key": "cancel.events",
@@ -142,17 +122,12 @@
       "value": true
     },
     {
-      "key": "cancel.labels",
+      "key": "cancel.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "cancel.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Back"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b50bdea192a221e8ee9cbe21935effe7a3fc1f23bcfa4411417228c6ecc0b596"
+  "source_sha256": "0ec75036b181f3d2910132e818b3c591ee0dfdfd36ca742ac102ab270a9637df"
 }

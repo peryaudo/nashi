@@ -22,19 +22,19 @@
       "value": true
     },
     {
-      "key": "kinds.labels",
+      "key": "kinds.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "kinds.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pin it", "Ring", "Top word", "Tinted"]
     },
     {
       "key": "kinds.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.666667, 210.0, 38.666667, 20.333333],
+        [182.666667, 266.0, 35.0, 20.333333],
+        [164.0, 322.0, 72.333333, 20.333333],
+        [175.0, 378.0, 50.0, 20.333333]
+      ]
     },
     {
       "key": "others.events",
@@ -57,19 +57,16 @@
       "value": true
     },
     {
-      "key": "others.labels",
+      "key": "others.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "others.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Kept"]
     },
     {
       "key": "others.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [182.0, 378.0, 36.333333, 20.333333]
+      ]
     },
     {
       "key": "containers.events",
@@ -92,22 +89,21 @@
       "value": true
     },
     {
-      "key": "containers.labels",
+      "key": "containers.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "containers.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Lane 1", "Lane 2", "Only"]
     },
     {
       "key": "containers.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [175.0, 266.0, 50.0, 20.333333],
+        [174.0, 322.0, 52.333333, 20.333333],
+        [182.0, 378.0, 36.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6a11e332325d7ebd65be81c2d56bb797ef8636e30c740b942c87034da326e770"
+  "source_sha256": "79da303f0189b7585fdc5ec1c4f9094cc1fe09edeca5310e6bfe2a5a3e0d9be1"
 }

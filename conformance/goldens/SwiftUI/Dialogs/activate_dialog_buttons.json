@@ -4,12 +4,12 @@
     {
       "key": "a.Send.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "a.Send.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "a.Send.atOnce",
@@ -42,14 +42,9 @@
       "value": true
     },
     {
-      "key": "a.Send.labels",
+      "key": "a.Send.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Send.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send"]
     },
     {
       "key": "a.Back.matches",
@@ -92,24 +87,19 @@
       "value": true
     },
     {
-      "key": "a.Back.labels",
+      "key": "a.Back.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Back.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send"]
     },
     {
       "key": "b.Erase.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Erase.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Erase.atOnce",
@@ -142,24 +132,19 @@
       "value": true
     },
     {
-      "key": "b.Erase.labels",
+      "key": "b.Erase.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Erase.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Erase", "Silent"]
     },
     {
       "key": "b.Silent.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Silent.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Silent.atOnce",
@@ -192,17 +177,12 @@
       "value": true
     },
     {
-      "key": "b.Silent.labels",
+      "key": "b.Silent.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Silent.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Erase", "Silent"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fe55c050de19741ad8f433869cacb4820e4bfa2c76c8c76a6a43425f3ab41479"
+  "source_sha256": "c2ac69af0bd39740f119963341d94a53e635b2c069ae4993541381e093630fb4"
 }

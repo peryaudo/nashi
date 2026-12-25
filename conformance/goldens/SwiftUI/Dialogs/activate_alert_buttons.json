@@ -4,12 +4,12 @@
     {
       "key": "a.Send.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "a.Send.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "a.Send.atOnce",
@@ -42,24 +42,19 @@
       "value": true
     },
     {
-      "key": "a.Send.labels",
+      "key": "a.Send.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Send.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Back", "Send"]
     },
     {
       "key": "a.Back.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "a.Back.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "a.Back.atOnce",
@@ -92,24 +87,19 @@
       "value": true
     },
     {
-      "key": "a.Back.labels",
+      "key": "a.Back.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Back.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Back", "Send"]
     },
     {
       "key": "b.Erase.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Erase.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Erase.atOnce",
@@ -142,24 +132,19 @@
       "value": true
     },
     {
-      "key": "b.Erase.labels",
+      "key": "b.Erase.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Erase.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Erase", "Silent", "Cancel"]
     },
     {
       "key": "b.Silent.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Silent.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Silent.atOnce",
@@ -192,17 +177,12 @@
       "value": true
     },
     {
-      "key": "b.Silent.labels",
+      "key": "b.Silent.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Silent.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Order", "Erase", "Silent", "Cancel"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "db44779ecf464eca42c6a963ca6adc521786af3b6fe7685cb27c8ce6528af3d6"
+  "source_sha256": "3c13bf7ae77a7036acf4a729839bce70c35c3fc5fe900b2b5ec09cad710ff39e"
 }

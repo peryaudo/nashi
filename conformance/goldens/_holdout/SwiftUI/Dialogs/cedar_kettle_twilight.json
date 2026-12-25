@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alertNone.labels",
+      "key": "alertNone.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertNone.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Printer offline", "OK"]
     },
     {
       "key": "alertDestructive.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alertDestructive.labels",
+      "key": "alertDestructive.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertDestructive.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Printer offline", "Cancel", "Forget printer"]
     },
     {
       "key": "dialogDestructive.events",
@@ -82,17 +72,12 @@
       "value": true
     },
     {
-      "key": "dialogDestructive.labels",
+      "key": "dialogDestructive.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogDestructive.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Forget printer", "Forget network"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "561d9b7aa58532316ff1bd95e2661b72997db237e59f102c1174f30f45db6d09"
+  "source_sha256": "2c5ee5b00083e77554cdebe97b4edfa4f96ffaaa8c3017a4a06d9fd959410680"
 }

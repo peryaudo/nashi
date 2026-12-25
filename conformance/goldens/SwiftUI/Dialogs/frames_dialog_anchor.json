@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "top.labels",
+      "key": "top.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "top.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Move item", "Up", "Down"]
     },
     {
       "key": "top.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [111.0, 137.0, 180.0, 20.333333],
+        [189.666667, 189.333333, 22.666667, 20.333333],
+        [178.666667, 245.333333, 44.666667, 20.333333]
+      ]
     },
     {
       "key": "bottom.events",
@@ -57,19 +56,18 @@
       "value": true
     },
     {
-      "key": "bottom.labels",
+      "key": "bottom.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "bottom.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Move item", "Up", "Down"]
     },
     {
       "key": "bottom.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [111.0, 629.0, 180.0, 20.333333],
+        [189.666667, 681.333333, 22.666667, 20.333333],
+        [178.666667, 737.333333, 44.666667, 20.333333]
+      ]
     },
     {
       "key": "trailing.events",
@@ -92,22 +90,21 @@
       "value": true
     },
     {
-      "key": "trailing.labels",
+      "key": "trailing.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "trailing.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Move item", "Up", "Down"]
     },
     {
       "key": "trailing.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [124.0, 314.0, 180.0, 20.333333],
+        [202.666667, 366.333333, 22.666667, 20.333333],
+        [191.666667, 422.333333, 44.666667, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6817aac192e2ca0319dd4aebdc34f7108d9d5d48bc0d2162c0cadb56f9547ffe"
+  "source_sha256": "08df4de97ed23d6742ddc131a1205dcc9eaefb9a25e91adea3eae2c491c9a02b"
 }

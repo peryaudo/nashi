@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alert.opened.labels",
+      "key": "alert.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 1", "Open map 1"]
     },
     {
       "key": "alert.changed.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alert.changed.labels",
+      "key": "alert.changed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.changed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 1", "Open map 1"]
     },
     {
       "key": "alert.removed.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "alert.removed.labels",
+      "key": "alert.removed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.removed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 1", "Open map 1"]
     },
     {
       "key": "alert.shut.events",
@@ -112,12 +97,7 @@
       "value": false
     },
     {
-      "key": "alert.shut.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.shut.traits",
+      "key": "alert.shut.texts",
       "kind": "value",
       "value": []
     },
@@ -142,14 +122,9 @@
       "value": true
     },
     {
-      "key": "alert.second.labels",
+      "key": "alert.second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About cup 5", "Open cup 5"]
     },
     {
       "key": "dialog.opened.events",
@@ -172,14 +147,9 @@
       "value": true
     },
     {
-      "key": "dialog.opened.labels",
+      "key": "dialog.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 1", "Open map 1"]
     },
     {
       "key": "dialog.changed.events",
@@ -202,14 +172,9 @@
       "value": true
     },
     {
-      "key": "dialog.changed.labels",
+      "key": "dialog.changed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.changed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 1", "Open map 1"]
     },
     {
       "key": "dialog.removed.events",
@@ -232,14 +197,9 @@
       "value": true
     },
     {
-      "key": "dialog.removed.labels",
+      "key": "dialog.removed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.removed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 1", "Open map 1"]
     },
     {
       "key": "dialog.shut.events",
@@ -262,12 +222,7 @@
       "value": false
     },
     {
-      "key": "dialog.shut.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.shut.traits",
+      "key": "dialog.shut.texts",
       "kind": "value",
       "value": []
     },
@@ -292,17 +247,12 @@
       "value": true
     },
     {
-      "key": "dialog.second.labels",
+      "key": "dialog.second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About cup 5", "Open cup 5"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c149432f4308c2445b2408def0c1cbadbe566ea6bc94709c35394bf982831f20"
+  "source_sha256": "e425d57826e7722e2f82c35e3749814c5e941000088a830173765d2bb5bdbaad"
 }

@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "styled.labels",
+      "key": "styled.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "styled.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Note", "Heavy red words", "OK"]
     },
     {
       "key": "styled.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 397.0, 260.0, 20.333333],
+        [71.0, 424.666667, 260.0, 18.0],
+        [189.0, 477.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "several.events",
@@ -57,19 +56,18 @@
       "value": true
     },
     {
-      "key": "several.labels",
+      "key": "several.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "several.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Note", "First line", "OK"]
     },
     {
       "key": "several.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 397.0, 260.0, 20.333333],
+        [71.0, 424.666667, 260.0, 18.0],
+        [189.0, 477.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "empty.events",
@@ -92,19 +90,17 @@
       "value": true
     },
     {
-      "key": "empty.labels",
+      "key": "empty.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "empty.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Note", "OK"]
     },
     {
       "key": "empty.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 409.666667, 260.0, 20.333333],
+        [189.0, 464.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "dialogStyled.events",
@@ -127,19 +123,18 @@
       "value": true
     },
     {
-      "key": "dialogStyled.labels",
+      "key": "dialogStyled.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogStyled.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Note", "Slanted words", "OK"]
     },
     {
       "key": "dialogStyled.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 298.0, 180.0, 20.333333],
+        [110.0, 326.0, 180.0, 18.0],
+        [188.0, 378.333333, 24.0, 20.333333]
+      ]
     },
     {
       "key": "dialogSeveral.events",
@@ -162,22 +157,20 @@
       "value": true
     },
     {
-      "key": "dialogSeveral.labels",
+      "key": "dialogSeveral.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogSeveral.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Note", "OK"]
     },
     {
       "key": "dialogSeveral.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [188.0, 378.333333, 24.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c233951682fbd7d88b6312d5aa1bad54e116d45ce37dddbd454547ababc6537f"
+  "source_sha256": "c4bf73f9a439085ddd048ae44cca6008245d805efb0f56582d35b123d751cfbb"
 }

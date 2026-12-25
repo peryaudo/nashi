@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Dialogs/queued_alerts_same_view",
+  "records": [
+    {
+      "key": "inTurn.one.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inTurn.one.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "inTurn.one.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inTurn.one.texts",
+      "kind": "value",
+      "value": ["Alpha", "Done Alpha"]
+    },
+    {
+      "key": "inTurn.two.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inTurn.two.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "inTurn.two.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inTurn.two.texts",
+      "kind": "value",
+      "value": ["Alpha", "Done Alpha"]
+    },
+    {
+      "key": "inTurn.shutOne.events",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "inTurn.shutOne.state",
+      "kind": "value",
+      "value": {
+        "first": "false",
+        "item": "nil",
+        "second": "true",
+        "text": ""
+      }
+    },
+    {
+      "key": "inTurn.shutOne.presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inTurn.shutOne.texts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c909f0ba83efb66be569d863ad6524b250de52f2ead0b48aad996604caa2f1"
+}

@@ -22,12 +22,7 @@
       "value": true
     },
     {
-      "key": "pair.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "pair.traits",
+      "key": "pair.texts",
       "kind": "value",
       "value": []
     },
@@ -57,22 +52,19 @@
       "value": true
     },
     {
-      "key": "withPlain.labels",
+      "key": "withPlain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "withPlain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send"]
     },
     {
       "key": "withPlain.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.0, 378.0, 40.333333, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8ac7db7b7ba433a00f883c765742e490eeed9b8b804de7be292818bfdf72290b"
+  "source_sha256": "fb1b0d5a2f8f0c2afe9459581b8a9ab6e686f49889e4c9e7bd9124783b6e69b0"
 }

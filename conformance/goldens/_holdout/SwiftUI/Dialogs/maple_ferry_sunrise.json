@@ -22,19 +22,19 @@
       "value": true
     },
     {
-      "key": "first.labels",
+      "key": "first.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "first.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Playlist", "Remove", "Rename", "Not now"]
     },
     {
       "key": "first.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 353.666667, 260.0, 20.333333],
+        [169.666667, 408.0, 62.666667, 20.333333],
+        [169.333333, 464.0, 63.333333, 20.333333],
+        [168.666667, 520.0, 65.0, 20.333333]
+      ]
     },
     {
       "key": "second.events",
@@ -57,22 +57,23 @@
       "value": true
     },
     {
-      "key": "second.labels",
+      "key": "second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Folder", "Rename", "Share", "Remove", "Not now"]
     },
     {
       "key": "second.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 325.666667, 260.0, 20.333333],
+        [169.333333, 380.0, 63.333333, 20.333333],
+        [178.333333, 436.0, 45.333333, 20.333333],
+        [169.666667, 492.0, 62.666667, 20.333333],
+        [168.666667, 548.0, 65.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c889975efed4fc741cbeb962da358318e206a17e4ddb88c5dc34bedbdb1552c6"
+  "source_sha256": "650feba62aba5447573246e15968cc6b861116070f7334f1727559d806aacd61"
 }

@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "nick.opened.labels",
+      "key": "nick.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "nick.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Nickname", "Keep"]
     },
     {
       "key": "nick.opened.fields.count",
@@ -82,14 +77,9 @@
       "value": true
     },
     {
-      "key": "nick.typed.labels",
+      "key": "nick.typed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "nick.typed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Nickname", "Keep"]
     },
     {
       "key": "nick.typed.fields.count",
@@ -119,12 +109,12 @@
     {
       "key": "nick.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "nick.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "nick.after.events",
@@ -147,14 +137,9 @@
       "value": true
     },
     {
-      "key": "nick.after.labels",
+      "key": "nick.after.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "nick.after.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Nickname", "Keep"]
     },
     {
       "key": "limit.opened.events",
@@ -177,14 +162,9 @@
       "value": true
     },
     {
-      "key": "limit.opened.labels",
+      "key": "limit.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "limit.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Tag", "Back", "Submit"]
     },
     {
       "key": "limit.became",
@@ -212,14 +192,9 @@
       "value": true
     },
     {
-      "key": "limit.typed0.labels",
+      "key": "limit.typed0.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "limit.typed0.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Tag", "Back", "Submit"]
     },
     {
       "key": "limit.typed1.events",
@@ -242,14 +217,9 @@
       "value": true
     },
     {
-      "key": "limit.typed1.labels",
+      "key": "limit.typed1.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "limit.typed1.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Tag", "Back", "Submit"]
     },
     {
       "key": "limit.erased.events",
@@ -272,17 +242,12 @@
       "value": true
     },
     {
-      "key": "limit.erased.labels",
+      "key": "limit.erased.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "limit.erased.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Tag", "Entry", "Back", "Submit"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "80e12037abdaf58b4739fa0f8e4487bb76e7cb79c27f94f49105c89c0683924f"
+  "source_sha256": "051cb7a51f700accf512cfdaa93328533bb2c61b9bc69ca34fbc4abda84e3f9a"
 }

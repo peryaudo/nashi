@@ -22,12 +22,7 @@
       "value": true
     },
     {
-      "key": "inside.sheet.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "inside.sheet.traits",
+      "key": "inside.sheet.texts",
       "kind": "value",
       "value": []
     },
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "inside.alert.labels",
+      "key": "inside.alert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "inside.alert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["From sheet", "Done inside"]
     },
     {
       "key": "inside.shutAlert.events",
@@ -82,12 +72,7 @@
       "value": true
     },
     {
-      "key": "inside.shutAlert.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "inside.shutAlert.traits",
+      "key": "inside.shutAlert.texts",
       "kind": "value",
       "value": []
     },
@@ -112,12 +97,7 @@
       "value": true
     },
     {
-      "key": "behind.sheet.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "behind.sheet.traits",
+      "key": "behind.sheet.texts",
       "kind": "value",
       "value": []
     },
@@ -142,14 +122,9 @@
       "value": true
     },
     {
-      "key": "behind.alert.labels",
+      "key": "behind.alert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "behind.alert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["From presenter", "Done outside"]
     },
     {
       "key": "behind.shutSheet.events",
@@ -172,17 +147,12 @@
       "value": true
     },
     {
-      "key": "behind.shutSheet.labels",
+      "key": "behind.shutSheet.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "behind.shutSheet.traits",
-      "kind": "value",
-      "value": []
+      "value": ["From presenter", "Done outside"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "949bd5b65cd53938535e047ddbf4c37cc6acfe686ee7eaa9ce089f34dc6c3e8e"
+  "source_sha256": "c29d339025c268526030d8212059859b65623eca6573ef0ac625d771d98cc518"
 }

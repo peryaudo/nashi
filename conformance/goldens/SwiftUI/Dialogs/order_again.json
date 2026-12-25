@@ -22,19 +22,20 @@
       "value": true
     },
     {
-      "key": "alert.labels",
+      "key": "alert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Second", "Share", "Wipe", "Copy", "Stop"]
     },
     {
       "key": "alert.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 325.666667, 260.0, 20.333333],
+        [178.333333, 380.0, 45.333333, 20.333333],
+        [181.0, 436.0, 40.0, 20.333333],
+        [180.666667, 492.0, 40.666667, 20.333333],
+        [182.666667, 548.0, 36.666667, 20.333333]
+      ]
     },
     {
       "key": "alertTwo.events",
@@ -57,19 +58,18 @@
       "value": true
     },
     {
-      "key": "alertTwo.labels",
+      "key": "alertTwo.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertTwo.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Second", "Stop", "Wipe"]
     },
     {
       "key": "alertTwo.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 409.666667, 260.0, 20.333333],
+        [108.666667, 464.0, 36.666667, 20.333333],
+        [255.0, 464.0, 40.0, 20.333333]
+      ]
     },
     {
       "key": "dialog.events",
@@ -92,19 +92,18 @@
       "value": true
     },
     {
-      "key": "dialog.labels",
+      "key": "dialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Wipe", "Share", "Copy"]
     },
     {
       "key": "dialog.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.0, 266.0, 40.0, 20.333333],
+        [177.333333, 322.0, 45.333333, 20.333333],
+        [179.666667, 378.0, 40.666667, 20.333333]
+      ]
     },
     {
       "key": "dialogTwo.events",
@@ -127,22 +126,19 @@
       "value": true
     },
     {
-      "key": "dialogTwo.labels",
+      "key": "dialogTwo.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialogTwo.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Share"]
     },
     {
       "key": "dialogTwo.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [177.333333, 378.0, 45.333333, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9e523ae72570cf2dace3e34ed1000c40f4573d62c30bee6bc4154a1e8a74b4f4"
+  "source_sha256": "297a8d6e6893d8d8324d78e615672e1c992f419b0f11ac4a45399ce35860fffa"
 }

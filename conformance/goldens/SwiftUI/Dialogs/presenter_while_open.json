@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Dialogs/presenter_while_open",
+  "records": [
+    {
+      "key": "alert.beforeViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.openEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.openViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alert.windowTexts",
+      "kind": "value",
+      "value": ["Heads up", "Fine"]
+    },
+    {
+      "key": "alert.style",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "alert.controllerFrame",
+      "kind": "geometry",
+      "value": [41.0, 388.0, 320.0, 126.0]
+    },
+    {
+      "key": "alert.closeEvents",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    },
+    {
+      "key": "dialog.beforeViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.openEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.openViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dialog.windowTexts",
+      "kind": "value",
+      "value": ["Fine"]
+    },
+    {
+      "key": "dialog.style",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "dialog.controllerFrame",
+      "kind": "geometry",
+      "value": [81.0, 333.0, 240.0, 80.0]
+    },
+    {
+      "key": "dialog.closeEvents",
+      "kind": "value",
+      "value": ["first=false", "first=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62779084b0db1b24822a77a0ab64808fcbf830bca7815d0b86af7062843bb07b"
+}

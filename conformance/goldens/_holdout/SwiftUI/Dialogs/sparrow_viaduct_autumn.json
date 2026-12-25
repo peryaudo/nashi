@@ -22,19 +22,19 @@
       "value": true
     },
     {
-      "key": "message.labels",
+      "key": "message.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "message.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Low storage", "Some photos could not be saved to this phone. Some photos could not be saved to this phone. Some photos could not be saved to this phone. ", "Ignore", "Manage"]
     },
     {
       "key": "message.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 367.0, 260.0, 20.333333],
+        [71.0, 394.666667, 260.0, 78.0],
+        [102.0, 507.0, 50.0, 20.333333],
+        [243.666667, 507.0, 62.666667, 20.333333]
+      ]
     },
     {
       "key": "three.events",
@@ -57,22 +57,22 @@
       "value": true
     },
     {
-      "key": "three.labels",
+      "key": "three.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "three.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Low storage", "Manage", "Remind me about this again tomorrow", "Ignore"]
     },
     {
       "key": "three.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 353.666667, 260.0, 20.333333],
+        [169.666667, 408.0, 62.666667, 20.333333],
+        [69.0, 464.0, 264.0, 20.333333],
+        [176.0, 520.0, 50.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "02bf58dba5741b58c336674e45f73c84d202e77c073355cca2b9d2f7c7075934"
+  "source_sha256": "f0998a9c404bc2eb97263f2b8d6c1ddcd341aa092bf678288be57ef7871c038f"
 }

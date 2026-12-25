@@ -4,12 +4,12 @@
     {
       "key": "alert.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "alert.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "alert.events",
@@ -32,24 +32,19 @@
       "value": true
     },
     {
-      "key": "alert.labels",
+      "key": "alert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 3", "Open map 3"]
     },
     {
       "key": "dialog.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "dialog.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "dialog.events",
@@ -72,17 +67,12 @@
       "value": true
     },
     {
-      "key": "dialog.labels",
+      "key": "dialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About map 3", "Open map 3"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8b95d7d7f9dbb434fc3bf7641bddddeba377b1870d8ec2f0f63719eb9a7bf3ca"
+  "source_sha256": "3047e3f3c093dd43ad241b37fbfedd1196de95617f819040e4d5ee2e48d8d6e2"
 }

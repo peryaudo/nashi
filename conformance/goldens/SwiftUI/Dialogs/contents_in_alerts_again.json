@@ -22,19 +22,20 @@
       "value": true
     },
     {
-      "key": "kinds.labels",
+      "key": "kinds.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "kinds.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Kinds", "Pin it", "Ring", "Top word", "Tinted"]
     },
     {
       "key": "kinds.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 325.666667, 260.0, 20.333333],
+        [181.666667, 380.0, 38.666667, 20.333333],
+        [183.666667, 436.0, 35.0, 20.333333],
+        [165.0, 492.0, 72.333333, 20.333333],
+        [176.0, 548.0, 50.0, 20.333333]
+      ]
     },
     {
       "key": "others.events",
@@ -57,19 +58,19 @@
       "value": true
     },
     {
-      "key": "others.labels",
+      "key": "others.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "others.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Mixed", "Stray", "Wifi", "Kept"]
     },
     {
       "key": "others.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 353.666667, 260.0, 20.333333],
+        [180.333333, 408.0, 41.333333, 20.333333],
+        [186.0, 464.0, 30.333333, 20.333333],
+        [183.0, 520.0, 36.333333, 20.333333]
+      ]
     },
     {
       "key": "containers.events",
@@ -92,22 +93,22 @@
       "value": true
     },
     {
-      "key": "containers.labels",
+      "key": "containers.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "containers.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Lanes", "Lane 1", "Lane 2", "Only"]
     },
     {
       "key": "containers.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 353.666667, 260.0, 20.333333],
+        [176.0, 408.0, 50.0, 20.333333],
+        [175.0, 464.0, 52.333333, 20.333333],
+        [183.0, 520.0, 36.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b873e85e1cf9a70e4b29e4ca97355f18fb6dee2cb85a00f5b84226dd84813952"
+  "source_sha256": "3b41fd30f093a42395575df098a0c0bf63cfbef7b42df5eaba8ad4fba24e7b91"
 }

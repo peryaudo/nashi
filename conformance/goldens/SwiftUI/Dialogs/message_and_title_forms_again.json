@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "styled.labels",
+      "key": "styled.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "styled.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Memo", "Blue words", "OK"]
     },
     {
       "key": "styled.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 397.0, 260.0, 20.333333],
+        [71.0, 424.666667, 260.0, 18.0],
+        [189.0, 477.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "several.events",
@@ -57,19 +56,18 @@
       "value": true
     },
     {
-      "key": "several.labels",
+      "key": "several.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "several.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Memo", "Up", "OK"]
     },
     {
       "key": "several.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 397.0, 260.0, 20.333333],
+        [71.0, 424.666667, 260.0, 18.0],
+        [189.0, 477.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "emptyDialog.events",
@@ -92,19 +90,17 @@
       "value": true
     },
     {
-      "key": "emptyDialog.labels",
+      "key": "emptyDialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "emptyDialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Memo", "OK"]
     },
     {
       "key": "emptyDialog.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [188.0, 378.333333, 24.0, 20.333333]
+      ]
     },
     {
       "key": "emptyTitleDialog.events",
@@ -127,19 +123,17 @@
       "value": true
     },
     {
-      "key": "emptyTitleDialog.labels",
+      "key": "emptyTitleDialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "emptyTitleDialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Text alone", "OK"]
     },
     {
       "key": "emptyTitleDialog.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [188.0, 378.333333, 24.0, 20.333333]
+      ]
     },
     {
       "key": "styledTitle.events",
@@ -162,19 +156,17 @@
       "value": true
     },
     {
-      "key": "styledTitle.labels",
+      "key": "styledTitle.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "styledTitle.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Small bold title", "OK"]
     },
     {
       "key": "styledTitle.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 409.666667, 260.0, 20.333333],
+        [189.0, 464.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "interpolated.events",
@@ -197,22 +189,21 @@
       "value": true
     },
     {
-      "key": "interpolated.labels",
+      "key": "interpolated.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "interpolated.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Page 4 of **nine**", "See notes 8", "OK"]
     },
     {
       "key": "interpolated.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 397.0, 260.0, 20.333333],
+        [71.0, 424.666667, 260.0, 18.0],
+        [189.0, 477.0, 24.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "466196478e11799034b7225fd1fbd3eccd08958becce068551b4e2a616d5110b"
+  "source_sha256": "9dbcdfc3027958b32d6adcb90ea04586b117f7320009e98c32f4b1c5005b0fcb"
 }

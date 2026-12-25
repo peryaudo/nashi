@@ -22,19 +22,19 @@
       "value": true
     },
     {
-      "key": "three.labels",
+      "key": "three.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "three.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Rate us", "Now", "Later", "Never"]
     },
     {
       "key": "three.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 353.666667, 260.0, 20.333333],
+        [183.666667, 408.0, 35.0, 20.333333],
+        [180.666667, 464.0, 40.666667, 20.333333],
+        [178.0, 520.0, 46.333333, 20.333333]
+      ]
     },
     {
       "key": "five.events",
@@ -57,22 +57,24 @@
       "value": true
     },
     {
-      "key": "five.labels",
+      "key": "five.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "five.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pick a size", "XS", "S", "M", "L", "XL"]
     },
     {
       "key": "five.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 297.666667, 260.0, 20.333333],
+        [190.0, 352.0, 22.0, 20.333333],
+        [195.666667, 408.0, 10.666667, 20.333333],
+        [193.666667, 464.0, 14.666667, 20.333333],
+        [196.333333, 520.0, 9.666667, 20.333333],
+        [190.666667, 576.0, 21.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1eea30fea5d1d5294d97bab167ea48a264cacf5458ddd8cae156932cba21147a"
+  "source_sha256": "c1ba1f8e0d3edd717b6bb8e176def8769a0545414b6c4ce05a512580cfeb47ad"
 }

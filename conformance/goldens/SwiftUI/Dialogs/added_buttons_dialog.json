@@ -22,19 +22,16 @@
       "value": true
     },
     {
-      "key": "destructive.labels",
+      "key": "destructive.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "destructive.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Erase"]
     },
     {
       "key": "destructive.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [178.333333, 378.0, 43.666667, 20.333333]
+      ]
     },
     {
       "key": "plain.events",
@@ -57,19 +54,16 @@
       "value": true
     },
     {
-      "key": "plain.labels",
+      "key": "plain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "plain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send"]
     },
     {
       "key": "plain.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.0, 378.0, 40.333333, 20.333333]
+      ]
     },
     {
       "key": "twoPlain.events",
@@ -92,19 +86,17 @@
       "value": true
     },
     {
-      "key": "twoPlain.labels",
+      "key": "twoPlain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "twoPlain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send", "Print"]
     },
     {
       "key": "twoPlain.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.0, 322.0, 40.333333, 20.333333],
+        [181.666667, 378.0, 37.0, 20.333333]
+      ]
     },
     {
       "key": "cancel.events",
@@ -127,12 +119,7 @@
       "value": true
     },
     {
-      "key": "cancel.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "cancel.traits",
+      "key": "cancel.texts",
       "kind": "value",
       "value": []
     },
@@ -162,22 +149,19 @@
       "value": true
     },
     {
-      "key": "cancelPlain.labels",
+      "key": "cancelPlain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "cancelPlain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send"]
     },
     {
       "key": "cancelPlain.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.0, 378.0, 40.333333, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "179e56f42895cd12a39c8fed60775e5c0e16ac34a15894bc6fcf088563bf9a68"
+  "source_sha256": "438bc7261f65390895180cecfa5bc6a6bc2f64440699edcb2f996c0f5e571b1d"
 }

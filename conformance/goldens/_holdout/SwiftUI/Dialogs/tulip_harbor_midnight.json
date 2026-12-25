@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "shown.labels",
+      "key": "shown.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "shown.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Export archive", "Takes a minute.", "Proceed"]
     },
     {
       "key": "shown.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 298.0, 180.0, 20.333333],
+        [110.0, 326.0, 180.0, 18.0],
+        [167.666667, 378.333333, 65.0, 20.333333]
+      ]
     },
     {
       "key": "concealed.events",
@@ -57,19 +56,16 @@
       "value": true
     },
     {
-      "key": "concealed.labels",
+      "key": "concealed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "concealed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Proceed"]
     },
     {
       "key": "concealed.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [167.666667, 378.0, 65.0, 20.333333]
+      ]
     },
     {
       "key": "standard.events",
@@ -92,22 +88,20 @@
       "value": true
     },
     {
-      "key": "standard.labels",
+      "key": "standard.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "standard.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Takes a minute.", "Proceed"]
     },
     {
       "key": "standard.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [167.666667, 378.333333, 65.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "36209738e9f0699fc8b0f91502fe9cafee6cb6db8d933c11d8e089a8f4858863"
+  "source_sha256": "eebd08fdc245c4023541ca2da122a6a4b38008d1a5d9546fc7b38da280e0112a"
 }

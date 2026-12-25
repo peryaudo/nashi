@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alert.mounted.labels",
+      "key": "alert.mounted.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.mounted.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Welcome", "Begin"]
     },
     {
       "key": "alert.later.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alert.later.labels",
+      "key": "alert.later.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.later.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Welcome", "Begin"]
     },
     {
       "key": "dialog.mounted.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "dialog.mounted.labels",
+      "key": "dialog.mounted.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.mounted.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Blank page"]
     },
     {
       "key": "dialog.later.events",
@@ -112,17 +97,12 @@
       "value": true
     },
     {
-      "key": "dialog.later.labels",
+      "key": "dialog.later.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.later.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Blank page"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d6d88871dadd23fee9272f35992c86d38e3137c6b8b4bb2ee7c9f539c923a249"
+  "source_sha256": "89dc1de206c828b9cd0e6d2176daf5cd393746e363aee56d1b82a1215fbb0bd3"
 }

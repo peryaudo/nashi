@@ -43,7 +43,14 @@
                 "bounds": [0.0, 0.0, 402.0, 874.0],
                 "children": [
                   {
-                    "accessibilityElements": [],
+                    "accessibilityElements": [
+                      {
+                        "frame": [182.166667, 440.833333, 37.666667, 20.333333],
+                        "label": "Base",
+                        "traits": 64,
+                        "value": null
+                      }
+                    ],
                     "alpha": 1.0,
                     "backgroundColor": [1.0, 1.0, 1.0, 1.0],
                     "bounds": [0.0, 0.0, 402.0, 874.0],
@@ -396,6 +403,12 @@
                                                 "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                               },
                                               {
+                                                "accessibility": {
+                                                  "frame": [110.0, 222.0, 180.0, 20.333333],
+                                                  "label": "Share photo",
+                                                  "traits": 64,
+                                                  "value": null
+                                                },
                                                 "alpha": 1.0,
                                                 "backgroundColor": [0.0, 0.0, 0.0, 0.0],
                                                 "bounds": [0.0, 0.0, 180.0, 20.333333],
@@ -418,6 +431,12 @@
                                                 "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                               },
                                               {
+                                                "accessibility": {
+                                                  "frame": [110.0, 250.0, 180.0, 38.0],
+                                                  "label": "Anyone with the link can see it.",
+                                                  "traits": 64,
+                                                  "value": null
+                                                },
                                                 "alpha": 1.0,
                                                 "backgroundColor": [0.0, 0.0, 0.0, 0.0],
                                                 "bounds": [0.0, 0.0, 180.0, 38.0],
@@ -611,6 +630,12 @@
                                                 "bounds": [0.0, 0.0, 208.0, 104.0],
                                                 "children": [
                                                   {
+                                                    "accessibility": {
+                                                      "frame": [96.0, 308.333333, 208.0, 48.0],
+                                                      "label": "Copy link",
+                                                      "traits": 1,
+                                                      "value": null
+                                                    },
                                                     "alpha": 1.0,
                                                     "backgroundColor": null,
                                                     "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -653,6 +678,12 @@
                                                         "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                                       },
                                                       {
+                                                        "accessibility": {
+                                                          "frame": [96.0, 308.333333, 208.0, 48.0],
+                                                          "label": "Copy link",
+                                                          "traits": 1,
+                                                          "value": null
+                                                        },
                                                         "alpha": 1.0,
                                                         "backgroundColor": null,
                                                         "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -663,6 +694,12 @@
                                                             "bounds": [0.0, 0.0, 72.0, 48.0],
                                                             "children": [
                                                               {
+                                                                "accessibility": {
+                                                                  "frame": [164.0, 322.333333, 72.0, 20.333333],
+                                                                  "label": "Copy link",
+                                                                  "traits": 64,
+                                                                  "value": null
+                                                                },
                                                                 "alpha": 1.0,
                                                                 "backgroundColor": [0.0, 0.0, 0.0, 0.0],
                                                                 "bounds": [0.0, 0.0, 72.0, 20.333333],
@@ -727,6 +764,12 @@
                                                     "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                                   },
                                                   {
+                                                    "accessibility": {
+                                                      "frame": [96.0, 364.333333, 208.0, 48.0],
+                                                      "label": "Remove",
+                                                      "traits": 1,
+                                                      "value": null
+                                                    },
                                                     "alpha": 1.0,
                                                     "backgroundColor": null,
                                                     "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -769,6 +812,12 @@
                                                         "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                                       },
                                                       {
+                                                        "accessibility": {
+                                                          "frame": [96.0, 364.333333, 208.0, 48.0],
+                                                          "label": "Remove",
+                                                          "traits": 1,
+                                                          "value": null
+                                                        },
                                                         "alpha": 1.0,
                                                         "backgroundColor": null,
                                                         "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -779,6 +828,12 @@
                                                             "bounds": [0.0, 0.0, 62.666667, 48.0],
                                                             "children": [
                                                               {
+                                                                "accessibility": {
+                                                                  "frame": [168.666667, 378.333333, 62.666667, 20.333333],
+                                                                  "label": "Remove",
+                                                                  "traits": 64,
+                                                                  "value": null
+                                                                },
                                                                 "alpha": 1.0,
                                                                 "backgroundColor": [0.0, 0.0, 0.0, 0.0],
                                                                 "bounds": [0.0, 0.0, 62.666667, 20.333333],
@@ -1113,7 +1168,14 @@
                 "bounds": [0.0, 0.0, 402.0, 874.0],
                 "children": [
                   {
-                    "accessibilityElements": [],
+                    "accessibilityElements": [
+                      {
+                        "frame": [182.166667, 440.833333, 37.666667, 20.333333],
+                        "label": "Base",
+                        "traits": 64,
+                        "value": null
+                      }
+                    ],
                     "alpha": 1.0,
                     "backgroundColor": [1.0, 1.0, 1.0, 1.0],
                     "bounds": [0.0, 0.0, 402.0, 874.0],
@@ -1619,6 +1681,12 @@
                                                 "bounds": [0.0, 0.0, 208.0, 104.0],
                                                 "children": [
                                                   {
+                                                    "accessibility": {
+                                                      "frame": [96.0, 308.0, 208.0, 48.0],
+                                                      "label": "Name",
+                                                      "traits": 1,
+                                                      "value": null
+                                                    },
                                                     "alpha": 1.0,
                                                     "backgroundColor": null,
                                                     "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -1661,6 +1729,12 @@
                                                         "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                                       },
                                                       {
+                                                        "accessibility": {
+                                                          "frame": [96.0, 308.0, 208.0, 48.0],
+                                                          "label": "Name",
+                                                          "traits": 1,
+                                                          "value": null
+                                                        },
                                                         "alpha": 1.0,
                                                         "backgroundColor": null,
                                                         "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -1671,6 +1745,12 @@
                                                             "bounds": [0.0, 0.0, 46.0, 48.0],
                                                             "children": [
                                                               {
+                                                                "accessibility": {
+                                                                  "frame": [177.0, 322.0, 46.0, 20.333333],
+                                                                  "label": "Name",
+                                                                  "traits": 64,
+                                                                  "value": null
+                                                                },
                                                                 "alpha": 1.0,
                                                                 "backgroundColor": [0.0, 0.0, 0.0, 0.0],
                                                                 "bounds": [0.0, 0.0, 46.0, 20.333333],
@@ -1735,6 +1815,12 @@
                                                     "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                                   },
                                                   {
+                                                    "accessibility": {
+                                                      "frame": [96.0, 364.0, 208.0, 48.0],
+                                                      "label": "Date",
+                                                      "traits": 1,
+                                                      "value": null
+                                                    },
                                                     "alpha": 1.0,
                                                     "backgroundColor": null,
                                                     "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -1777,6 +1863,12 @@
                                                         "tintColor": [0.0, 0.478431, 1.0, 1.0]
                                                       },
                                                       {
+                                                        "accessibility": {
+                                                          "frame": [96.0, 364.0, 208.0, 48.0],
+                                                          "label": "Date",
+                                                          "traits": 1,
+                                                          "value": null
+                                                        },
                                                         "alpha": 1.0,
                                                         "backgroundColor": null,
                                                         "bounds": [0.0, 0.0, 208.0, 48.0],
@@ -1787,6 +1879,12 @@
                                                             "bounds": [0.0, 0.0, 36.666667, 48.0],
                                                             "children": [
                                                               {
+                                                                "accessibility": {
+                                                                  "frame": [181.666667, 378.0, 36.666667, 20.333333],
+                                                                  "label": "Date",
+                                                                  "traits": 64,
+                                                                  "value": null
+                                                                },
                                                                 "alpha": 1.0,
                                                                 "backgroundColor": [0.0, 0.0, 0.0, 0.0],
                                                                 "bounds": [0.0, 0.0, 36.666667, 20.333333],
@@ -2082,5 +2180,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "312322874533a61726467330cbbd8037d8ea9d1dcb3f342beec55e17d9c82cd5"
+  "source_sha256": "70b1197f5f80254e8c436a75cf2322db3e5c6a57a5b4c5e595bd807cf20cb7b1"
 }

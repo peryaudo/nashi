@@ -4,12 +4,12 @@
     {
       "key": "a.Wipe.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "a.Wipe.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "a.Wipe.atOnce",
@@ -42,24 +42,19 @@
       "value": true
     },
     {
-      "key": "a.Wipe.labels",
+      "key": "a.Wipe.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Wipe.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Article", "Publish", "Wipe", "Hold"]
     },
     {
       "key": "a.Publish.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "a.Publish.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "a.Publish.atOnce",
@@ -92,24 +87,19 @@
       "value": true
     },
     {
-      "key": "a.Publish.labels",
+      "key": "a.Publish.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Publish.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Article", "Publish", "Wipe", "Hold"]
     },
     {
       "key": "b.Block.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Block.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Block.atOnce",
@@ -142,24 +132,19 @@
       "value": true
     },
     {
-      "key": "b.Block.labels",
+      "key": "b.Block.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Block.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Mute", "Block"]
     },
     {
       "key": "b.Mute.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Mute.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Mute.atOnce",
@@ -192,17 +177,12 @@
       "value": true
     },
     {
-      "key": "b.Mute.labels",
+      "key": "b.Mute.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Mute.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Mute", "Block"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "809fd4a0ce3738935f3f702df6a60bee48564cbebbbdad02615f7997057235c8"
+  "source_sha256": "703759021ed60b92b5494023440f8f5d8e72b74362f549376bd1648b281eb330"
 }

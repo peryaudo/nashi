@@ -4,12 +4,12 @@
     {
       "key": "a.Drop.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "a.Drop.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "a.Drop.atOnce",
@@ -42,24 +42,19 @@
       "value": true
     },
     {
-      "key": "a.Drop.labels",
+      "key": "a.Drop.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Drop.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Again", "Upload", "Drop", "Skip"]
     },
     {
       "key": "a.Skip.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "a.Skip.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "a.Skip.atOnce",
@@ -92,24 +87,19 @@
       "value": true
     },
     {
-      "key": "a.Skip.labels",
+      "key": "a.Skip.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "a.Skip.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Again", "Upload", "Drop", "Skip"]
     },
     {
       "key": "b.Hide.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Hide.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Hide.atOnce",
@@ -142,24 +132,19 @@
       "value": true
     },
     {
-      "key": "b.Hide.labels",
+      "key": "b.Hide.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Hide.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pin", "Hide"]
     },
     {
       "key": "b.Pin.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "b.Pin.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "b.Pin.atOnce",
@@ -192,17 +177,12 @@
       "value": true
     },
     {
-      "key": "b.Pin.labels",
+      "key": "b.Pin.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "b.Pin.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pin", "Hide"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7dd76ee835821583187b8dfa719c360adae5a27092c3cc7bf7ba2182d7d9e874"
+  "source_sha256": "7f2854b1592ed19e7940541eed7c27d3a4010cfa09c8e5d7e0bad13014d87e6f"
 }

@@ -22,19 +22,16 @@
       "value": true
     },
     {
-      "key": "cancelFirst.labels",
+      "key": "cancelFirst.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "cancelFirst.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Send"]
     },
     {
       "key": "cancelFirst.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.0, 378.0, 40.333333, 20.333333]
+      ]
     },
     {
       "key": "destructivePlain.events",
@@ -57,19 +54,17 @@
       "value": true
     },
     {
-      "key": "destructivePlain.labels",
+      "key": "destructivePlain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "destructivePlain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Erase", "Keep"]
     },
     {
       "key": "destructivePlain.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [178.333333, 322.0, 43.666667, 20.333333],
+        [180.333333, 378.0, 39.666667, 20.333333]
+      ]
     },
     {
       "key": "cancelDestructivePlain.events",
@@ -92,19 +87,17 @@
       "value": true
     },
     {
-      "key": "cancelDestructivePlain.labels",
+      "key": "cancelDestructivePlain.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "cancelDestructivePlain.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Erase", "Keep"]
     },
     {
       "key": "cancelDestructivePlain.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [178.333333, 322.0, 43.666667, 20.333333],
+        [180.333333, 378.0, 39.666667, 20.333333]
+      ]
     },
     {
       "key": "plainCancelDestructive.events",
@@ -127,19 +120,17 @@
       "value": true
     },
     {
-      "key": "plainCancelDestructive.labels",
+      "key": "plainCancelDestructive.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "plainCancelDestructive.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Keep", "Erase"]
     },
     {
       "key": "plainCancelDestructive.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.333333, 322.0, 39.666667, 20.333333],
+        [178.333333, 378.0, 43.666667, 20.333333]
+      ]
     },
     {
       "key": "mixed.events",
@@ -162,22 +153,22 @@
       "value": true
     },
     {
-      "key": "mixed.labels",
+      "key": "mixed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "mixed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["One", "Two", "Four", "Five"]
     },
     {
       "key": "mixed.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [184.0, 210.0, 32.333333, 20.333333],
+        [184.0, 266.0, 32.333333, 20.333333],
+        [182.333333, 322.0, 35.666667, 20.333333],
+        [184.333333, 378.0, 31.666667, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "562027a77085acd7945ebfa5a560ba18b346d9aeba42d6d468be46d70002c807"
+  "source_sha256": "a17837102d4db1e868402389623e6a609c9e6d313d0da149625691777f20958e"
 }

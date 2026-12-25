@@ -4,12 +4,12 @@
     {
       "key": "reopenAlert.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "reopenAlert.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "reopenAlert.events",
@@ -32,24 +32,19 @@
       "value": true
     },
     {
-      "key": "reopenAlert.labels",
+      "key": "reopenAlert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "reopenAlert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Alpha", "Next"]
     },
     {
       "key": "otherFromAlert.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "otherFromAlert.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "otherFromAlert.events",
@@ -72,24 +67,19 @@
       "value": true
     },
     {
-      "key": "otherFromAlert.labels",
+      "key": "otherFromAlert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "otherFromAlert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Alpha", "Next"]
     },
     {
       "key": "reopenDialog.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "reopenDialog.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "reopenDialog.events",
@@ -112,24 +102,19 @@
       "value": true
     },
     {
-      "key": "reopenDialog.labels",
+      "key": "reopenDialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "reopenDialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Next"]
     },
     {
       "key": "otherFromDialog.tap.matches",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
       "key": "otherFromDialog.tap.returned",
       "kind": "value",
-      "value": null
+      "value": false
     },
     {
       "key": "otherFromDialog.events",
@@ -152,17 +137,12 @@
       "value": true
     },
     {
-      "key": "otherFromDialog.labels",
+      "key": "otherFromDialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "otherFromDialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Next"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fb1968b2de748eafb43c340f0e7fabcd736b9aaddb165e5bd9b1f66b61f7eadf"
+  "source_sha256": "debc211fbaea531cf56c17a67e758fd7c5651dd3a27260c27d1342be001b3f01"
 }

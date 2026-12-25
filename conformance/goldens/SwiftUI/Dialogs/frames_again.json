@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "alertTitle.labels",
+      "key": "alertTitle.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertTitle.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Your subscription could not be renewed because the card has expired", "Stop", "Retry"]
     },
     {
       "key": "alertTitle.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 387.666667, 260.0, 64.333333],
+        [108.666667, 486.0, 36.666667, 20.333333],
+        [254.0, 486.0, 42.0, 20.333333]
+      ]
     },
     {
       "key": "alertMessage.events",
@@ -57,19 +56,18 @@
       "value": true
     },
     {
-      "key": "alertMessage.labels",
+      "key": "alertMessage.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alertMessage.traits",
-      "kind": "value",
-      "value": []
+      "value": ["No route", "Check the address and the network before trying again. Check the address and the network before trying again. Check the address and the network before trying again. ", "OK"]
     },
     {
       "key": "alertMessage.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 357.0, 260.0, 20.333333],
+        [71.0, 384.666667, 260.0, 98.0],
+        [189.0, 517.0, 24.0, 20.333333]
+      ]
     },
     {
       "key": "dialog.events",
@@ -92,22 +90,20 @@
       "value": true
     },
     {
-      "key": "dialog.labels",
+      "key": "dialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Wipe", "Share"]
     },
     {
       "key": "dialog.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [180.0, 322.0, 40.0, 20.333333],
+        [177.333333, 378.0, 45.333333, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "76e615317ad61e905093bf79f04fe1995dd091f76dea0518c8ef6c72a4ba0beb"
+  "source_sha256": "3e93702ae81d8b9a58e1536237dca4203339367cfbc70a0d1622a5206a380df3"
 }

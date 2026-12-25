@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alert.opened.labels",
+      "key": "alert.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About atlas 7", "Open atlas 7"]
     },
     {
       "key": "alert.changed.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alert.changed.labels",
+      "key": "alert.changed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.changed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About atlas 7", "Open atlas 7"]
     },
     {
       "key": "alert.shut.events",
@@ -82,12 +72,7 @@
       "value": false
     },
     {
-      "key": "alert.shut.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.shut.traits",
+      "key": "alert.shut.texts",
       "kind": "value",
       "value": []
     },
@@ -112,14 +97,9 @@
       "value": true
     },
     {
-      "key": "alert.second.labels",
+      "key": "alert.second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About globe 9", "Open globe 9"]
     },
     {
       "key": "dialog.opened.events",
@@ -142,14 +122,9 @@
       "value": true
     },
     {
-      "key": "dialog.opened.labels",
+      "key": "dialog.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About atlas 7", "Open atlas 7"]
     },
     {
       "key": "dialog.changed.events",
@@ -172,14 +147,9 @@
       "value": true
     },
     {
-      "key": "dialog.changed.labels",
+      "key": "dialog.changed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.changed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About atlas 7", "Open atlas 7"]
     },
     {
       "key": "dialog.shut.events",
@@ -202,12 +172,7 @@
       "value": false
     },
     {
-      "key": "dialog.shut.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.shut.traits",
+      "key": "dialog.shut.texts",
       "kind": "value",
       "value": []
     },
@@ -232,17 +197,12 @@
       "value": true
     },
     {
-      "key": "dialog.second.labels",
+      "key": "dialog.second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About globe 9", "Open globe 9"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ce5ac78bd65eb12388fc8ce3afd59d6f258eb15afb1bd2788be29ad5f8cce72e"
+  "source_sha256": "0aced0fe7fed06335a05a81684c898a2bbf57a9e3a3914875d99f23f64fe1fbd"
 }

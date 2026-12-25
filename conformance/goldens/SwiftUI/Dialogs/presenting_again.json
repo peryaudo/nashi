@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "alert.nilValue.labels",
+      "key": "alert.nilValue.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.nilValue.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "alert.arrived.events",
@@ -52,14 +47,9 @@
       "value": true
     },
     {
-      "key": "alert.arrived.labels",
+      "key": "alert.arrived.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.arrived.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "alert.changed.events",
@@ -82,14 +72,9 @@
       "value": true
     },
     {
-      "key": "alert.changed.labels",
+      "key": "alert.changed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.changed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "alert.shut.events",
@@ -112,12 +97,7 @@
       "value": false
     },
     {
-      "key": "alert.shut.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.shut.traits",
+      "key": "alert.shut.texts",
       "kind": "value",
       "value": []
     },
@@ -142,14 +122,9 @@
       "value": true
     },
     {
-      "key": "alert.second.labels",
+      "key": "alert.second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About lock 6", "Open lock 6"]
     },
     {
       "key": "dialog.nilValue.events",
@@ -172,14 +147,9 @@
       "value": true
     },
     {
-      "key": "dialog.nilValue.labels",
+      "key": "dialog.nilValue.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.nilValue.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "dialog.arrived.events",
@@ -202,14 +172,9 @@
       "value": true
     },
     {
-      "key": "dialog.arrived.labels",
+      "key": "dialog.arrived.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.arrived.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "dialog.changed.events",
@@ -232,14 +197,9 @@
       "value": true
     },
     {
-      "key": "dialog.changed.labels",
+      "key": "dialog.changed.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.changed.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "OK"]
     },
     {
       "key": "dialog.shut.events",
@@ -262,12 +222,7 @@
       "value": false
     },
     {
-      "key": "dialog.shut.labels",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.shut.traits",
+      "key": "dialog.shut.texts",
       "kind": "value",
       "value": []
     },
@@ -292,17 +247,12 @@
       "value": true
     },
     {
-      "key": "dialog.second.labels",
+      "key": "dialog.second.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.second.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Item", "About lock 6", "Open lock 6"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9f72665eb3920e7b356adc89bd36b60ba7fe9b69c565cd6e4afb73990c73cda8"
+  "source_sha256": "dad448c00ed8d3c9b6cb1ae9eaa7963ff8242d75261cf2f42ce0926994caa778"
 }

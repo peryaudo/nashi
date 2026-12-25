@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "longTexts.labels",
+      "key": "longTexts.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "longTexts.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Choose what happens to the recordings that were made this week", "Recordings take up space on the device and in the cloud. Recordings take up space on the device and in the cloud. Recordings take up space on the device and in the cloud. ", "Keep them on this device until there is room in the cloud again"]
     },
     {
       "key": "longTexts.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [47.0, 216.0, 306.0, 42.333333],
+        [47.0, 266.0, 306.0, 78.0],
+        [45.0, 378.333333, 310.0, 20.333333]
+      ]
     },
     {
       "key": "manyButtons.events",
@@ -57,22 +56,25 @@
       "value": true
     },
     {
-      "key": "manyButtons.labels",
+      "key": "manyButtons.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "manyButtons.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Red", "Orange", "Yellow", "Green", "Teal", "Blue", "Indigo"]
     },
     {
       "key": "manyButtons.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [184.666667, 102.0, 30.666667, 20.333333],
+        [171.333333, 158.0, 57.666667, 20.333333],
+        [175.0, 214.0, 50.0, 20.333333],
+        [176.333333, 270.0, 47.333333, 20.333333],
+        [184.333333, 326.0, 31.666667, 20.333333],
+        [183.0, 382.0, 34.333333, 20.333333],
+        [175.666667, 438.0, 48.666667, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "989c2fbe1ca29384f099b12240e732a6baf3ae628b1da998a02d8d3c2e68904d"
+  "source_sha256": "c470287d6081511193df97f4f5abe2ab1fcec8bd8f07c3533d9aefbbcd4ecc5f"
 }

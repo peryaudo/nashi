@@ -22,14 +22,9 @@
       "value": true
     },
     {
-      "key": "empty.opened.labels",
+      "key": "empty.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "empty.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Name it", "Entry", "Back", "Submit"]
     },
     {
       "key": "empty.became",
@@ -57,14 +52,9 @@
       "value": true
     },
     {
-      "key": "empty.typed0.labels",
+      "key": "empty.typed0.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "empty.typed0.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Name it", "Back", "Submit"]
     },
     {
       "key": "empty.typed1.events",
@@ -87,14 +77,9 @@
       "value": true
     },
     {
-      "key": "empty.typed1.labels",
+      "key": "empty.typed1.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "empty.typed1.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Name it", "Back", "Submit"]
     },
     {
       "key": "empty.erased.events",
@@ -117,14 +102,9 @@
       "value": true
     },
     {
-      "key": "empty.erased.labels",
+      "key": "empty.erased.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "empty.erased.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Name it", "Entry", "Back", "Submit"]
     },
     {
       "key": "long.opened.events",
@@ -147,14 +127,9 @@
       "value": true
     },
     {
-      "key": "long.opened.labels",
+      "key": "long.opened.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "long.opened.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Short code", "Back", "Submit"]
     },
     {
       "key": "long.became",
@@ -182,14 +157,9 @@
       "value": true
     },
     {
-      "key": "long.typed0.labels",
+      "key": "long.typed0.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "long.typed0.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Short code", "Back", "Submit"]
     },
     {
       "key": "long.typed1.events",
@@ -212,14 +182,9 @@
       "value": true
     },
     {
-      "key": "long.typed1.labels",
+      "key": "long.typed1.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "long.typed1.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Short code", "Back", "Submit"]
     },
     {
       "key": "long.erased.events",
@@ -242,17 +207,12 @@
       "value": true
     },
     {
-      "key": "long.erased.labels",
+      "key": "long.erased.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "long.erased.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Short code", "Back", "Submit"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3de6b3874c245518e2963e81d7a48a3efba60e5a09b03a4504a1d8d98d16ab4b"
+  "source_sha256": "051c5a49c17f7610a8a78c6db050567d82e3091df19a05b8007b8fc4bbff252b"
 }

@@ -22,19 +22,20 @@
       "value": true
     },
     {
-      "key": "alert.labels",
+      "key": "alert.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "alert.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Built", "In group", "Each A", "Each B", "If true"]
     },
     {
       "key": "alert.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 325.666667, 260.0, 20.333333],
+        [168.666667, 380.0, 64.666667, 20.333333],
+        [174.0, 436.0, 54.0, 20.333333],
+        [174.333333, 492.0, 53.333333, 20.333333],
+        [178.0, 548.0, 46.333333, 20.333333]
+      ]
     },
     {
       "key": "dialog.events",
@@ -57,22 +58,24 @@
       "value": true
     },
     {
-      "key": "dialog.labels",
+      "key": "dialog.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "dialog.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Pair A", "Pair B", "Row 0", "Row 1", "Row 2", "Otherwise"]
     },
     {
       "key": "dialog.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [177.333333, 102.0, 45.666667, 20.333333],
+        [177.333333, 158.0, 45.333333, 20.333333],
+        [176.0, 214.0, 48.333333, 20.333333],
+        [177.333333, 270.0, 45.333333, 20.333333],
+        [176.333333, 326.0, 47.666667, 20.333333],
+        [160.0, 382.0, 80.0, 20.333333]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "af66ba2139f52e953d3e162a6cf6ef4c5d18c0a5ac83e5c04d296d66d17d2e5c"
+  "source_sha256": "9d28b01d97462cae1a6caaad38dc42fbf7e3f1d9a5462e27fe070b20444781a5"
 }

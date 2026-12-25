@@ -22,19 +22,18 @@
       "value": true
     },
     {
-      "key": "one.labels",
+      "key": "one.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "one.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Sign in", "Account", "Enter"]
     },
     {
       "key": "one.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 227.333333, 260.0, 20.333333],
+        [71.0, 278.0, 260.0, 20.333333],
+        [180.333333, 345.666667, 41.666667, 20.333333]
+      ]
     },
     {
       "key": "one.fields.count",
@@ -89,19 +88,21 @@
       "value": true
     },
     {
-      "key": "two.labels",
+      "key": "two.texts",
       "kind": "value",
-      "value": []
-    },
-    {
-      "key": "two.traits",
-      "kind": "value",
-      "value": []
+      "value": ["Sign in", "Use your account.", "Account", "Password", "Back", "Enter"]
     },
     {
       "key": "two.frames",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [
+        [71.0, 190.333333, 260.0, 20.333333],
+        [71.0, 218.333333, 260.0, 18.0],
+        [71.0, 267.0, 260.0, 20.333333],
+        [71.0, 315.0, 260.0, 20.333333],
+        [107.666667, 382.666667, 38.666667, 20.333333],
+        [254.333333, 382.666667, 41.666667, 20.333333]
+      ]
     },
     {
       "key": "two.fields.count",
@@ -139,5 +140,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "11a9ec28823789d00acf1cff4edbcf260dadb71df4346ffc12fe9b2be12d3856"
+  "source_sha256": "0fbb83aad769e1d4c722a2c0cb5c500cfd7ba1d832cbf0920db5de7d51c15c05"
 }

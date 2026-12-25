@@ -1,0 +1,109 @@
+{
+  "probe": "SwiftUI/Dialogs/lantern_quarry_spring",
+  "records": [
+    {
+      "key": "several.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "several.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "several.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "several.texts",
+      "kind": "value",
+      "value": ["Summary", "Alpha part", "OK"]
+    },
+    {
+      "key": "several.frames",
+      "kind": "geometry",
+      "value": [
+        [71.0, 397.0, 260.0, 20.333333],
+        [71.0, 424.666667, 260.0, 18.0],
+        [189.0, 477.0, 24.0, 20.333333]
+      ]
+    },
+    {
+      "key": "emptyTitle.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyTitle.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "emptyTitle.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyTitle.texts",
+      "kind": "value",
+      "value": ["Body alone", "OK"]
+    },
+    {
+      "key": "emptyTitle.frames",
+      "kind": "geometry",
+      "value": [
+        [110.0, 326.0, 180.0, 20.333333],
+        [188.0, 378.333333, 24.0, 20.333333]
+      ]
+    },
+    {
+      "key": "markdown.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "markdown.state",
+      "kind": "value",
+      "value": {
+        "first": "true",
+        "item": "nil",
+        "second": "false",
+        "text": ""
+      }
+    },
+    {
+      "key": "markdown.presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "markdown.texts",
+      "kind": "value",
+      "value": ["Keep 21 of **them**", "Read this first", "OK"]
+    },
+    {
+      "key": "markdown.frames",
+      "kind": "geometry",
+      "value": [
+        [71.0, 397.0, 260.0, 20.333333],
+        [71.0, 424.666667, 260.0, 18.0],
+        [189.0, 477.0, 24.0, 20.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bd15db9e2d241bba32d09bb7a83f28ba977c6f19e07de8926572ba9ab8cc492"
+}
