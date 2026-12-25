@@ -7,52 +7,12 @@
       "value": []
     },
     {
-      "key": "verticalHeight",
-      "kind": "value",
-      "value": ["target rect=[0.0, 0.0, 402.0, 420.0] anchor=nil original rect=[0.0, 0.0, 402.0, 420.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 420.0] axes=2 leftToRight=true", "target rect=[0.0, 0.0, 402.0, 420.0] anchor=nil original rect=[0.0, 0.0, 402.0, 420.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 420.0] axes=2 leftToRight=true"]
-    },
-    {
-      "key": "verticalContent",
-      "kind": "value",
-      "value": ["target rect=[0.0, 0.0, 402.0, 420.0] anchor=nil original rect=[0.0, 0.0, 402.0, 420.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3272.0] container=[402.0, 420.0] axes=2 leftToRight=true"]
-    },
-    {
       "key": "horizontalLayout",
       "kind": "value",
       "value": []
-    },
-    {
-      "key": "horizontalHeight",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "horizontalContent",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "position",
-      "kind": "value",
-      "value": ["target rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) original rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 leftToRight=true", "target rect=[0.0, 0.0, 402.0, 778.0] anchor=nil original rect=[0.0, 0.0, 402.0, 778.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 leftToRight=true", "target rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) original rect=[0.0, 333.0, 402.0, 778.0] anchor=(0.0,0.0) velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 leftToRight=true"]
-    },
-    {
-      "key": "positionOffset",
-      "kind": "geometry",
-      "value": [0.0, 271.0]
-    },
-    {
-      "key": "setOffset",
-      "kind": "value",
-      "value": ["target rect=[0.0, 0.0, 402.0, 778.0] anchor=nil original rect=[0.0, 0.0, 402.0, 778.0] anchor=nil velocity=[0.0, 0.0] content=[402.0, 3168.0] container=[402.0, 778.0] axes=2 leftToRight=true"]
-    },
-    {
-      "key": "setOffsetOffset",
-      "kind": "geometry",
-      "value": [0.0, 455.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a31bf636007dc84298cb423a321c6c9d377d5b71510d2ae3eb706fc7b617baec"
+  "source_sha256": "e5a979eb550e81bfbc913e47d9dba2bbdbf5fc667581c1f59ecdb24c355de6be"
 }

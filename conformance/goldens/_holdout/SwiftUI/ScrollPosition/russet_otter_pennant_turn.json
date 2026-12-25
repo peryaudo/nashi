@@ -4,7 +4,7 @@
     {
       "key": "point",
       "kind": "value",
-      "value": ["target rect=[0.0, 745.0, 402.0, 560.0] anchor=(0.0,0.0) original rect=[0.0, 745.0, 402.0, 560.0] anchor=(0.0,0.0) velocity=[0.0, 0.0] content=[402.0, 2566.0] container=[402.0, 560.0] axes=2 leftToRight=true", "target rect=[0.0, 745.0, 402.0, 560.0] anchor=(0.0,0.0) original rect=[0.0, 745.0, 402.0, 560.0] anchor=(0.0,0.0) velocity=[0.0, 0.0] content=[402.0, 2566.0] container=[402.0, 560.0] axes=2 leftToRight=true"]
+      "value": ["target rect=[0.0, 745.0, 402.0, 560.0] anchor=(0.0,0.0) original rect=[0.0, 745.0, 402.0, 560.0] anchor=(0.0,0.0) velocity=[0.0, 0.0] content=[402.0, 2566.0] container=[402.0, 560.0] axes=2 leftToRight=true"]
     },
     {
       "key": "pointOffset",
@@ -44,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "923500b6bd5c33181ac51756b3d02973f1fd281567f4d86ed528755ab95f2149"
+  "source_sha256": "d43c3616b37dd361c6f61724fac617b4aa08f1939095727eaed88b3a37bbd9d3"
 }
