@@ -59,7 +59,7 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
 
 ## Behavior not recorded
 
-The choices listed under "Not probed" in the memo: a fixed color or original image in a disabled bordered button, corner curves, a negative or NaN radius, and the label color of a template image (and of
+The choices listed under "Not probed" in the memo: corner curves, a negative or NaN radius, and the label color of a template image (and of
 a destructive symbol) in an untinted borderless navigation bar button.
 
 ## Not verified against the oracle
@@ -68,3 +68,8 @@ No probe can deliver a touch: the pressed state, `isPressed` during a touch, the
 ("Not probed: the pressed state" in the memo).
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Buttons.swift`:407: The accessibility label of a bordered or borderedProminent `Button(_:systemImage:action:)` under `buttonBorderShape(.circle)`, which shows its icon alone; the target gives the button no title label.
+- Review finding open, not verified against the oracle: `View.buttonStyle(_:)` with `.bordered` or `.borderedProminent` under
+  `disabled(true)`, with a label of a color of its own (a `Color`, a shape filled with a given color) or an `.alwaysOriginal` image. No probe
+  records it; the target draws such a label at three quarters opacity, as recorded for a `foregroundStyle`
+  (`disabled_under_foreground_style`), and leaves the platter as it is. Samples of the middle of each such label and of the platter would
+  settle it.
