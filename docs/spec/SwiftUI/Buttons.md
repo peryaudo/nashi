@@ -12,7 +12,8 @@ button's label in [Shapes](Shapes.md), a touch in [TouchEvents](../UIKit/TouchEv
 To match: frames of buttons, labels and neighbors; the values a style and a label read; the calls of an action through `trigger()`; sample points
 of the flat fills and colors. Single pixels (antialiased outlines, the pressed effect's blend) are bounded by PROMPT.md §7.6, "Single pixels in a
 line of an app". A unit test on a session's picture finds each drawn part (border fill, title, label shape) by color inside its frame.
-At most 70 public probes, and for the forms of "Title and system image forms" at most 25 further ones (ADR-0299).
+At most 70 public probes, and for the forms of "Title and system image forms" at most 25 further ones (ADR-0299); beyond these, up to
+fifteen public probes for what the public set leaves out of "Domain of the rules" (ADR-0355).
 
 ## Sources
 
@@ -217,6 +218,50 @@ No probe can hold a finger down, and the app scenario runner taps only. So the f
 - The action runs on a lift on the button, never for a disabled one.
 - The built-in styles show the press at half opacity, the bordered ones their platter too (D9 says only that an effect may show).
 - A primitive style's button gets no press or tap handling of its own; only what the style adds acts.
+
+## Domain of the rules
+
+The inputs that the rules of this memo speak of. A rule holds for every value of an axis and every combination it does not limit, so the public
+set should ask for them; the target takes what such probes show as general rules, never as values of single cases.
+
+| Axis | Values |
+|---|---|
+| Form | `action:label:`, `role:action:label:`, title and `role:` title, system image and `role:` system image, `Button(configuration)` |
+| Title | key, `String` value, `LocalizedStringResource`; one line or wrapped |
+| Label | text, system image with title, image, shape or color, several views, none; fixed, flexible, below a platter's smallest look |
+| Role | none, `cancel`, `destructive` |
+| Style | none, `automatic`, `plain`, `borderless`, `bordered`, `borderedProminent`, own `ButtonStyle`, own `PrimitiveButtonStyle`; nested |
+| Border shape | unset, `automatic`, `capsule`, `circle`, `roundedRectangle`, a given radius; nested |
+| Control size | unset and the five cases; nested |
+| State and look | enabled, disabled, `disabled(false)` inside `disabled(true)`; light, dark; no tint, a tint; a `foregroundStyle` |
+| Place | stack, `List` row, navigation bar |
+
+### Combinations the public set does not ask for
+
+Held against the public probes on 2026-12-24. The first group has a rule above that only other inputs were recorded for:
+
+- A role's color against a `foregroundStyle` (recorded without a border only; see U-D1 for the bordered styles).
+- The dark scheme: `plain`, `cancel` under any style, a destructive role under `bordered` and `borderedProminent`, a disabled `plain`, a list row.
+- Disabled: an image label and a system image form under each style; `Button(configuration)`; an inner `disabled(false)` under a built-in style.
+- An image as the label: `borderless`, `plain`, disabled, destructive.
+- Border shapes on `bordered` with a text or color label (the shape samples are of `borderedProminent`, the `bordered` ones of system image
+  forms); a shape together with a role or `disabled`; a title form under `circle` (a text title, one line and wrapped); `circle` at `mini`,
+  `small` and `extraLarge`; a given radius at a size other than `regular`.
+- A built-in style inside another built-in style (`plain` inside `bordered` and the reverse).
+
+The second group has no rule; each is Unspecified: confirm with a probe.
+
+- U-D1. `bordered` and `borderedProminent` under a `foregroundStyle` around the button, and on the label: the content takes that style, or keeps
+  the style's own color (accent, red, white); and the fill follows it, or stays. Samples of content and fill tell these apart.
+- U-D2. `foregroundStyle` on a disabled button, `plain`, `borderless` and `bordered`: the content takes the style, a dimmed form of it, or the
+  disabled color.
+- U-D3. A tint on a `plain` button's title and shape: unchanged primary, or the tint; with a destructive role, primary, tint or red.
+- U-D4. A tint on a disabled button, `borderless` and `borderedProminent`: the disabled colors of the untinted button, or colors from the tint.
+- U-D5. A tinted `borderedProminent` in the dark scheme: fill the tint as given or another shade; content white or not.
+- U-D6. A custom style under `buttonBorderShape` and `controlSize`: the body's frame and pixels are unchanged, or the button adds a platter,
+  clip or padding.
+- U-D7. `Button(configuration)` under `controlSize` and `buttonBorderShape` set inside the style's body, or outside the button: which value the
+  rebuilt button takes, read from its frame and corners.
 
 ## Declarations
 
