@@ -6,7 +6,7 @@ import SwiftUI
 // effect. Each row is 70 points high and centered, so the scenario's points find it; the text below
 // the rows counts the taps each gesture received.
 private struct Root: View {
-    @State private var counts = Array(repeating: 0, count: 10)
+    @State private var counts = Array(repeating: 0, count: 11)
 
     var body: some View {
         VStack(spacing: 0) {
@@ -31,6 +31,8 @@ private struct Root: View {
                 .onTapGesture { counts[8] += 1 })
             row(Color.blue.frame(width: 60, height: 60).clipShape(Circle()).padding(5)
                 .onTapGesture { counts[9] += 1 })
+            row(Color.blue.frame(width: 100, height: 40).allowsHitTesting(false).padding(15).contentShape(Rectangle())
+                .onTapGesture { counts[10] += 1 })
             Text(counts.map(String.init).joined(separator: " "))
             Spacer()
         }

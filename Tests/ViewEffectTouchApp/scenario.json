@@ -21,6 +21,8 @@
     {"id": "scaled-padding-outside-drawn", "action": "tap", "point": [0.39801, 0.680778], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
     {"id": "positioned-child", "action": "tap", "point": [0.375622, 0.76087], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
     {"id": "positioned-space", "action": "tap", "point": [0.646766, 0.76087], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-    {"id": "circle-padding-corner", "action": "tap", "point": [0.432836, 0.810069], "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+    {"id": "circle-padding-corner", "action": "tap", "point": [0.432836, 0.810069], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "disallowed-shaped-view", "action": "tap", "point": [0.5, 0.921053], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "disallowed-shaped-space", "action": "tap", "point": [0.350746, 0.921053], "wait": {"snapshot": {"fixtures": [], "changed": false}}}
   ]
 }
