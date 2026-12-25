@@ -221,8 +221,10 @@ internal nonisolated struct ToolbarPreferenceView<Content: View>: View, LayoutVi
     let preference: ToolbarPreference
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        if let scope = engine.toolbarScope { preference.apply(to: scope) }
-        return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        engine.withToolbarScope { scope in
+            preference.apply(to: scope)
+            return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        }
     }
 }
 

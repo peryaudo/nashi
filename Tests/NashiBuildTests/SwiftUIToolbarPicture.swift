@@ -56,8 +56,11 @@ private struct Banner: View {
 
 // A bottom toolbar outside every stack.
 private struct Lone: View {
+    var hiddenInside = false
+
     var body: some View {
         Color.white
+            .toolbar(hiddenInside ? .hidden : .automatic, for: .bottomBar)
             .toolbar {
                 ToolbarItem(placement: .bottomBar) { Button(action: { report("solo") }) { Text("Solo") } }
                 ToolbarItemGroup(placement: .keyboard) {
@@ -125,6 +128,8 @@ private struct Typing: View {
             switch ProcessInfo.processInfo.environment["NASHI_TOOLBAR_SCREEN"] {
             case "banner": Banner()
             case "lone": Lone()
+            case "lone-hidden-inside": Lone(hiddenInside: true)
+            case "lone-hidden-around": Lone().toolbar(.hidden, for: .bottomBar)
             case "tabbed": Tabbed()
             case "typing": Typing(stacked: false)
             case "typing-stacked": Typing(stacked: true)

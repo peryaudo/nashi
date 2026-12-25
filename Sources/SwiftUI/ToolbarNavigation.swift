@@ -59,6 +59,16 @@ private func nashiSetHostedNavigationBarHidden(_ controller: UINavigationControl
 }
 
 extension ViewEngine {
+    /// Builds with a scope for what the modifiers ask of the bars, one of its own where no screen or
+    /// tab has one: it serves the toolbars outside them.
+    func withToolbarScope<Result>(_ build: (ToolbarScope) -> Result) -> Result {
+        let outer = toolbarScope
+        let scope = outer ?? ToolbarScope()
+        toolbarScope = scope
+        defer { toolbarScope = outer }
+        return build(scope)
+    }
+
     /// Forgets what a screen's content asked of its bars before the screen is built again.
     func restartToolbar(of screen: NavigationScreen) {
         screen.toolbar.removeAll()

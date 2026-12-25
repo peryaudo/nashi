@@ -323,6 +323,13 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
     let toolbar: Items
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        engine.withToolbarScope { scope in
+            layout(engine: engine, node: node, environment: environment, revision: revision, scope: scope)
+        }
+    }
+
+    @MainActor private func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int,
+                                   scope: ToolbarScope) -> ViewLayout {
         let contentNode = node.child(0)
         node.retiresToolbarLast = engine.navigationScreen != nil
         let mount = node.updateValue as? UnattachedToolbar ?? UnattachedToolbar()
@@ -362,7 +369,8 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
             screen.toolbar += items.map { var item = $0; item.modifier = modifier; return item }
             return child
         }
-        return mount.layout(child: child, items: items, engine: engine, node: node, environment: environment)
+        return mount.layout(child: child, items: items, scope: scope, engine: engine, node: node,
+                            environment: environment)
     }
 }
 
@@ -372,17 +380,16 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
     var previous: [any View]?
     let views = ToolbarViews()
 
-    func layout(child: ViewLayout, items: [NavigationToolbarLayout], engine: ViewEngine, node: ViewNode,
-                environment: EnvironmentValues) -> ViewLayout {
-        let scope = engine.toolbarScope
-        let hasBar = items.contains { $0.isAtBottom && $0.isShown }
+    func layout(child: ViewLayout, items: [NavigationToolbarLayout], scope: ToolbarScope, engine: ViewEngine,
+                node: ViewNode, environment: EnvironmentValues) -> ViewLayout {
+        let hasBar = !scope.hides(.bottom) && items.contains { $0.isAtBottom && $0.isShown }
         node.removal = { [views] in views.remove() }
         var result = child
         if hasBar {
             result.sizing = { offer in CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height)) }
         }
         result.draw = { [views] rect, _ in
-            let shown = hasBar && !HiddenLayout.active && scope?.hides(.bottom) != true && engine.host != nil
+            let shown = hasBar && !HiddenLayout.active && engine.host != nil
             var preferences: Preferences = [:]
             var barFrame = CGRect.zero
             if shown, let host = engine.host {

@@ -4098,6 +4098,18 @@ precondition(germanSize.width > englishSize.width)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
+            # A hidden bottom bar outside a stack is neither drawn nor tapped, on either side of its toolbar.
+            for screen in ("lone-hidden-inside", "lone-hidden-around"):
+                environment["NASHI_TOOLBAR_SCREEN"] = screen
+                session, pid = launch()
+                try:
+                    pixel = picture(session, screen)
+                    for point in ((201, 796), (201, 816), (201, 836), (201, 843)):
+                        self.assertEqual(pixel(*point), white, (screen, point))
+                    self.assertEqual(tap(session, 201, 816), [], screen)
+                finally:
+                    os.kill(pid, signal.SIGKILL)
+
             # The modifiers inside a tab reach the bar of the stack around the tab view.
             environment["NASHI_TOOLBAR_SCREEN"] = "tabbed"
             session, pid = launch()
