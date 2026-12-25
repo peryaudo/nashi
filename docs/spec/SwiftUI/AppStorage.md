@@ -91,6 +91,7 @@ means what `object(forKey:)` and `persistentDomain(forName:)` of the store answe
 - U14. After `set` through the same `UserDefaults` object, through another object for the same suite, `removeObject`, `register(defaults:)`,
   `setPersistentDomain` and `removePersistentDomain`: does the reader show the new value, and is it evaluated at once or after the next step?
   Also `register(defaults:)` through another object than the property's store, the same suite's or `standard`.
+  Also a write through an object given only to the initializer of a property that never mounts, before and after it is given.
 - U15. The same for a write from a background thread.
 - U16. Keys containing a dot, a leading `@` or a space: does a write from elsewhere update the view as for a plain key? Compare `"a.b"`, `"@a"`,
   `"a b"` with `"ab"`, each written both through the property and through the store.

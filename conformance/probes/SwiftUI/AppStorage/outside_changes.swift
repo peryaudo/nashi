@@ -83,6 +83,9 @@ func probe_SwiftUI_AppStorage_outside_changes(_ r: Recorder) {
         store.register(defaults: registration)
         store.removePersistentDomain(forName: "nashi.appstorage.outside_changes")
     }
+    // Given to the initializer of a property that never mounts, and to nothing else.
+    let unmounted = UserDefaults(suiteName: "nashi.appstorage.outside_changes")!
+    var kept: [AppStorage<Int>] = []
     let journal = Journal()
     func step(_ name: String, _ action: @escaping () -> Void) -> (String, () -> Void) {
         (name, { action(); journal.note(name, "at once \(journal.reads["view"]?.count ?? 0)") })
@@ -95,6 +98,9 @@ func probe_SwiftUI_AppStorage_outside_changes(_ r: Recorder) {
         step("domainSet", { store.setPersistentDomain([key: 50], forName: "nashi.appstorage.outside_changes") }),
         step("domainRemoved", { store.removePersistentDomain(forName: "nashi.appstorage.outside_changes") }),
         step("registeredByOtherObject", { other.register(defaults: [key: 60]) }),
-        step("registeredByStandard", { UserDefaults.standard.register(defaults: [key: 70]) })
+        step("registeredByStandard", { UserDefaults.standard.register(defaults: [key: 70]) }),
+        step("beforeUnmountedProperty", { unmounted.set(80, forKey: key) }),
+        step("unmountedProperty", { kept.append(AppStorage(wrappedValue: 0, key, store: unmounted)) }),
+        step("afterUnmountedProperty", { unmounted.set(81, forKey: key) })
     ])
 }
