@@ -38,3 +38,4 @@ Pages under https://developer.apple.com/documentation/swiftui.
 
 - What a custom detent reads for `dynamicTypeSize` and `verticalSizeClass` through its context. The target declares neither key, nor the window's trait overrides. A custom detent that logs both in a
   window with a larger type size, and on a compact height, would settle it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Covers.swift`:145: Keyboard avoidance in a floating sheet: where a text field low in a `.medium` or `.height(_:)` sheet goes while the keyboard is up. The target does not move the content.
