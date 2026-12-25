@@ -220,13 +220,15 @@ private struct Drawing {
     let rowBytes: Int
     let bytes: [UInt8]
 
+    /// The window, or only its top `rows` points.
     @MainActor
-    init?(_ window: UIWindow) {
+    init?(_ window: UIWindow, rows: Int? = nil) {
         let format = UIGraphicsImageRendererFormat()
         format.scale = CGFloat(Drawing.scale)
         format.opaque = false
         format.preferredRange = .standard
-        let size = window.bounds.size
+        var size = window.bounds.size
+        if let rows { size.height = CGFloat(rows) }
         let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }
@@ -298,11 +300,8 @@ func probe_SwiftUI_Covers_dimming_by_detent(_ r: Recorder) {
         Step(immediate: true) { journal.select?(.large) },
         Step(immediate: true) { journal.select?(.height(200)) },
     ], also: { phase, window, presented in
-        guard presented != nil, let frame = journal.frames["modal"],
-              let drawing = Drawing(window) else { return }
-        let x = frame[0] + frame[2] / 2
-        let y = frame[1] + frame[3] / 2
-        let fill = drawing.color(x, y)
+        guard presented != nil, journal.frames["modal"] != nil,
+              let drawing = Drawing(window, rows: 152) else { return }
         r.record(phase + "Behind", [drawing.color(201, 20), drawing.color(100, 90), drawing.color(350, 150)],
                  as: .sample)
     })

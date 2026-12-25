@@ -173,7 +173,9 @@ above, beside and below, and the rectangle and middle color of whatever differs 
 Some probes go further in one presentation. `detent_height_small`, `detent_height_tall` and `detent_height_zero` change the single height of the shown sheet: 200, 150, 100, 60, 40; 500, 600, 700,
 750, 770; and 0, 1, 5, 15, 20. `custom_call_count` counts the calls of `height(in:)` in each phase by itself (presentation, a state change of the presenter, a selection change, dismissal), first with
 one custom detent beside `large` and then with two. `custom_half_of_maximum` presents a second time in a dark window and records the color scheme the detent and the content read.
-`indicator_visible_one_detent` goes on in a dark window over a mid gray and a black content.
+`selection_starts_in_set` goes on with a height of 30 beside a selected height of 389 and beside a selected `large`. `indicator_visible_medium_sheet` shows the indicator over one
+content in the light window; a form that went on in a dark window was quarantined, so nothing records the indicator in a dark one. `dimming_by_detent` draws only the top 152 points,
+where its sample points lie.
 
 The holdout coverage in SwiftUI/Covers (under `conformance/holdout/`) repeats, with other sizes, heights, identifiers and colors: a cover with a Boolean and its environment and preference, items with both
 presentations (including a change of `id` and of another property, and `dismiss`), single detents, a selection changed from code, custom detents, detent equality, the indicator with the dimming, and

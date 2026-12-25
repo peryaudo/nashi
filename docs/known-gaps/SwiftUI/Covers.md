@@ -25,7 +25,8 @@ Pages under https://developer.apple.com/documentation/swiftui.
   The target calls it when it places the sheet. The counts follow no rule from these recordings. The same probe records, when the sheet with the two custom detents (heights 389 and 30) is
   presented with the taller one selected, content that fills the card with no bottom inset; the target gives it the inset of 34, as for every other sheet of that height. A recording of a set with
   a detent of 30 and a taller selected one could settle that.
-- `indicator_visible_one_detent` is quarantined (the oracle's runs did not agree) and has no golden.
+- `indicator_visible_one_detent`, which also drew the indicator in a dark window, was quarantined (the oracle's runs did not agree) and discarded.
+  `indicator_visible_medium_sheet` records the light window alone; the indicator in dark appearance stays unrecorded.
 
 ## Not observed
 

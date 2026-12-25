@@ -156,7 +156,7 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
     UIView.setAnimationsEnabled(false)
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.06)
         window.layoutIfNeeded()
     }
     defer {
@@ -216,16 +216,30 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
 func probe_SwiftUI_Covers_selection_starts_in_set(_ r: Recorder) {
     let journal = Journal()
     journal.labels = [("large", .large), ("medium", .medium), ("h200", .height(200)),
-                      ("h300", .height(300)), ("h450", .height(450))]
+                      ("h300", .height(300)), ("h450", .height(450)),
+                      ("h30", .height(30)), ("h389", .height(389))]
     observe(r, journal, detent: .large, make: { journal, flag, _, selected, revision in
         let detentBinding = selected()
         return AnyView(Measured(journal: journal, name: "root")
             .sheet(isPresented: flag, onDismiss: { journal.events.append("onDismiss") }) {
                 Measured(journal: journal, name: "modal")
-                    .presentationDetents([.medium, .large], selection: detentBinding)
+                    .presentationDetents(revision == 0 ? [.medium, .large]
+                        : revision == 1 ? [.height(30), .height(389)] : [.height(30), .large], selection: detentBinding)
             })
     }, steps: [
         Step { journal.show?(true) },
+        Step(immediate: true) { journal.show?(false) },
+        Step {
+            journal.revise?()
+            journal.select?(.height(389))
+            journal.show?(true)
+        },
+        Step(immediate: true) { journal.show?(false) },
+        Step {
+            journal.revise?()
+            journal.select?(.large)
+            journal.show?(true)
+        },
         Step(immediate: true) { journal.show?(false) },
     ])
 }
