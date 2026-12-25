@@ -71,28 +71,47 @@ private struct Reader: View {
     }
 }
 
+// Keeps every store handed out, one list for each reader.
+private final class Made: @unchecked Sendable {
+    let suite: String
+    var stores: [String: [UserDefaults]] = [:]
+    init(_ suite: String) { self.suite = suite }
+    func store(_ label: String) -> UserDefaults {
+        let store = UserDefaults(suiteName: suite)!
+        stores[label, default: []].append(store)
+        return store
+    }
+}
 
 private struct Owner: View {
     let journal: Journal
     let stores: [UserDefaults]
+    let made: Made
     @State private var index = 0
+    @State private var round = 0
     var body: some View {
-        journal.body("owner")
+        journal.body("owner", "\(round)")
         journal.actions["switch"] = { index = 1 - index }
-        return Reader(journal, "child").defaultAppStorage(stores[index])
+        journal.actions["again"] = { round += 1 }
+        return VStack {
+            Reader(journal, "child").defaultAppStorage(stores[index])
+            Reader(journal, "renewed").defaultAppStorage(made.store("renewed"))
+        }
     }
 }
 
 @MainActor
 func probe_SwiftUI_AppStorage_environment_store_changes(_ r: Recorder) {
-    let names = ["nashi.appstorage.environment_store_changes.a", "nashi.appstorage.environment_store_changes.b"]
+    let names = ["nashi.appstorage.environment_store_changes.a", "nashi.appstorage.environment_store_changes.b", "nashi.appstorage.environment_store_changes.fresh"]
     let stores = names.map(emptySuite)
     defer { for (store, name) in zip(stores, names) { store.removePersistentDomain(forName: name) } }
     stores[0].set("first", forKey: "name")
     stores[1].set("second", forKey: "name")
+    stores[2].set("fresh", forKey: "name")
+    let made = Made(names[2])
     let journal = Journal()
 
-    mount(Owner(journal: journal, stores: stores), journal, r, steps: [
+    mount(Owner(journal: journal, stores: stores, made: made), journal, r, steps: [
         ("second", { journal.actions["switch"]?() }),
         ("firstChanged", { stores[0].set("first changed", forKey: "name") }),
         ("secondChanged", { stores[1].set("second changed", forKey: "name") }),
@@ -100,6 +119,15 @@ func probe_SwiftUI_AppStorage_environment_store_changes(_ r: Recorder) {
             journal.actions["child"]?()
             journal.note("held", stores.map { $0.string(forKey: "name") ?? "nil" }.joined(separator: "|"))
         }),
-        ("back", { journal.actions["switch"]?() })
+        ("back", { journal.actions["switch"]?() }),
+        ("again", { journal.actions["again"]?() }),
+        ("againOnceMore", { journal.actions["again"]?() }),
+        ("renewedFirstObject", { made.stores["renewed"]?.first?.set("first object of renewed", forKey: "name") }),
+        ("renewedNewestObject", { made.stores["renewed"]?.last?.set("newest object of renewed", forKey: "name") }),
+        ("renewedProperty", {
+            journal.actions["renewed"]?()
+            journal.note("freshHeld", UserDefaults(suiteName: made.suite)!.string(forKey: "name") ?? "nil")
+        })
     ])
+    r.record("distinctObjects", ["renewed"].map { made.stores[$0].map { $0.count > 1 && $0.first !== $0.last } ?? false })
 }

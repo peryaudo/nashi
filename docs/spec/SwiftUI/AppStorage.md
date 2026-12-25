@@ -82,6 +82,8 @@ means what `object(forKey:)` and `persistentDomain(forName:)` of the store answe
   on one chain and across levels; a sibling outside the modified view; content of a sheet and a pushed destination under the modifier.
 - U12. A `defaultAppStorage` or `store` argument that changes at run time: does the property read the new store, follow its changes, and stop
   following the old one?
+  Also a new `UserDefaults` object for the same suite on each evaluation of the parent, as the argument (a `ForEach` row too) and as the
+  modifier's store: how often the reader is evaluated, and whether writes through the first and the newest object are followed.
 - U13. `Scene.defaultAppStorage` with a view's own modifier inside (needs an app recording; see "Not probed").
 
 ### Changes from elsewhere
