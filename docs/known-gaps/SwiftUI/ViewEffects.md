@@ -17,12 +17,16 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewEffects.md
 - `Angle.init(_:)` from `Angle2D`; the `Codable` and `Animatable` conformances of `Angle`. `UnitPoint` is declared with the gradients.
 - `Color`, which the default shadow color and the examples of these pages use: it belongs to the area of `Color`, and this area declares none of it.
 
-## Not verified against the oracle
+## Touch
 
-The public probes of touch record `hitTest(_:with:)` on represented views, which the target cannot build (below), and no probe delivers a touch to a gesture.
-`Tests/ViewEffectTouchApp` taps gestures written outside these modifiers; its recording settles them. Before it, the target delivers a tap to the gesture
-around a view that disallows hit testing (on the view and in the padding or frame around it), at the corner of a `Circle` clip and in the empty space around a
-positioned view inside a frame.
+The public probes of touch record `hitTest(_:with:)` on represented views, which the target cannot build (below). `Tests/ViewEffectTouchApp/recorded-trees.json`
+records taps on gestures written outside these modifiers. The target agrees with it except for two taps.
+
+- A tap 25 points beside a clipped frame, on content that overflows the frame: iOS delivers it, the target does not. The clip does not bound the gesture on either;
+  the target's gestures cover the layout rect and not what overflows it, with a clip or without. It belongs to the gestures' own rule.
+- A tap 15 points beside a view turned by 90 degrees (60 by 20, on the side it covered before the turn): iOS delivers it, the target does not. One 21 points beside
+  a view scaled by a half is not delivered. No rule is established: a tolerance around a touch would explain it, and taps at graded distances from a plain view and
+  from a turned one would settle it.
 
 ## Single pixels (PROMPT.md §7.6)
 
@@ -43,8 +47,8 @@ point aside. The substitute's widths are judged as system-font text is; nothing 
 
 - A part that puts itself in the hosting view (a navigation stack or a tab view) traps under an effect.
 - A slider or a search field under a scale or a rotation traps; a `View.blur` around an effect that keeps a view of its own traps when drawn.
-- A gesture written outside a scale, a rotation or `position` follows the drawn child only when no padding, frame or background stands between them; else it
-  covers the layout rect.
+- A gesture written outside a scale or a rotation follows the drawn child only when no padding, frame or background stands between them; else it covers the layout
+  rect. Outside `position` it follows the child through a padding or a frame, without a transform or content shape of the child's own.
 - `zIndex` on a child of a `Group` of several views is lost under a padding or a frame written around the group.
 - `contentShape` with kinds other than `interaction` shapes nothing: previews and pointer effects are not there, and the accessibility frame stays the view's.
 
@@ -63,5 +67,3 @@ These do not build on the target until the named type or member is declared (Scr
   `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`, `hit_disabled_container`, `hit_disabled_front_sibling`,
   `hit_follows_zindex`, `hit_gesture_content_clipped`, `hit_gesture_content_disallowed`, `hit_shadow_region`, `hit_toggle_allows`,
   `hit_under_position_and_offset`, `hit_under_rotation`, `hit_under_scale`.
-
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEffects.swift`:112: Whether a tap gesture written after `.allowsHitTesting(false).padding()` or `.allowsHitTesting(false).frame(width:height:)` receives a touch; the target currently delivers it.

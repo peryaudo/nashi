@@ -55,7 +55,7 @@ internal import NashiRuntime
     var barButton: BarButton?
     var isHidden = false
     var isImage = false
-    var zIndex: Double?
+    var effectTraits = EffectTraits()
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var imageRaster: ImageRaster?
     var environmentInput: EnvironmentValues?

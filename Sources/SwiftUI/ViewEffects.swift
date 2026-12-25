@@ -52,6 +52,8 @@ public extension View {
 internal struct EffectTraits {
     var zIndex: Double?
     var ignoresHits = false
+    /// Whether `area` is where `position` put the view, wherever the rect around it lies.
+    var positioned = false
     /// The part of the view's layout rect that a gesture around it covers, once the view is drawn.
     var area: (@MainActor (CGRect) -> CGRect)?
     /// Where a region of the view's layout rect is drawn, as a map of the window.
@@ -88,13 +90,23 @@ extension StyleLayoutView: TraitCarrier {}
 extension ModifiedContent: TraitCarrier {}
 extension _ViewModifier_Content: TraitCarrier {}
 
+/// A padding or a frame, which adds nothing of its own for a touch to meet.
+internal protocol EmptySurround {}
+extension LayoutModifierView: EmptySurround {}
+
 extension ViewEngine {
     /// The engine whose render is under way.
     static weak var drawing: ViewEngine?
 
     func carryTraits(of view: any View, node: ViewNode, into layout: inout ViewLayout) {
-        if view is any TraitCarrier { layout.traits.zIndex = layout.traits.zIndex ?? node.children[0]?.zIndex }
-        node.zIndex = layout.traits.zIndex
+        if view is any TraitCarrier, let inner = node.children[0]?.effectTraits {
+            layout.traits.zIndex = layout.traits.zIndex ?? inner.zIndex
+            if view is any EmptySurround {
+                layout.traits.ignoresHits = layout.traits.ignoresHits || inner.ignoresHits
+                if inner.positioned { (layout.traits.area, layout.traits.positioned) = (inner.area, true) }
+            }
+        }
+        node.effectTraits = layout.traits
     }
 
     /// The part of the window, in layout coordinates, that can show what is drawn here.
@@ -428,6 +440,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
         result.traits.zIndex = layout.traits.zIndex
         result.traits.ignoresHits = layout.traits.ignoresHits
         result.traits.area = { _ in layout.traits.area?(child.rect) ?? child.rect }
+        result.traits.positioned = true
         if let inner = layout.traits.transform {
             let onChild: @MainActor (CGRect) -> CGAffineTransform = { _ in inner(child.rect) }
             result.traits.transform = onChild

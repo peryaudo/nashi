@@ -4207,12 +4207,12 @@ precondition(germanSize.width > englishSize.width)
                 self.assertTrue(inked((52, 199, 89), 300, 690, 70, 60), "control under an effect in a list row")
                 self.assertTrue(inked((52, 199, 89), 300, 800, 70, 60), "control in a list under an effect")
                 for point in ("70,450", "165,405", "275,405", "60,550", "220,550", "330,550",
-                              "50,620", "110,620", "170,620"):
+                              "50,620", "110,620", "170,620", "260,620", "233,593", "325,605", "375,640"):
                     command("tap", point)
                 events = [line for line in (latest / "output.log").read_text().splitlines() if line.startswith("effect ")]
                 self.assertEqual(events, ["effect behind", "effect scaled within", "effect scaled without",
                                           "effect raised", "effect last", "effect placed back",
-                                          "effect placed front"])
+                                          "effect placed front", "effect placed in a frame"])
             finally:
                 os.kill(pid, signal.SIGKILL)
 

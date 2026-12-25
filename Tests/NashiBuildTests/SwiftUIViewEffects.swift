@@ -60,6 +60,10 @@ private struct Touched: View {
                 box(red, 40, 40).position(x: 30, y: 30).onTapGesture { log("placed back") }
                 box(red, 40, 40).position(x: 150, y: 30).onTapGesture { log("placed front") }
             }.frame(width: 200, height: 60).at(20, 590)
+            box(red, 40, 40).allowsHitTesting(false).padding(5).frame(width: 60, height: 60)
+                .onTapGesture { log("nothing around it") }.at(230, 590)
+            box(red, 40, 30).position(x: 20, y: 15).frame(width: 80, height: 60).padding(5)
+                .onTapGesture { log("placed in a frame") }.at(300, 585)
             // A control under an effect in a row stays in its row.
             List {
                 Toggle(isOn: .constant(true)) { Text("On") }.brightness(0)

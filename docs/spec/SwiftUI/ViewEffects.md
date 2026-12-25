@@ -171,6 +171,12 @@ Probe names are under `SwiftUI/ViewEffects/`.
 The target takes the recorded rules of `hitTest` for gestures too: a transform moves a region, a clip and a shadow leave it, the front sibling is met first, and a
 gesture written after `position` meets the child where it is drawn, not the rest of the frame (`hit_under_position_and_offset`).
 
+- U18, U19, for a gesture written outside the modifier, by taps delivered from outside the process (`Tests/ViewEffectTouchApp/recorded-trees.json`, one step a tap):
+  - A clip does not bound the gesture: the corner outside a `Circle` clip and the overflow cut off by `clipped()` both receive the tap.
+  - `allowsHitTesting(false)` followed by a padding or a frame leaves the gesture around it nothing: no tap on the view or beside it is received.
+  - `position` inside a frame: the child receives the tap, the empty space 79 points away does not.
+  - A scale bounds the gesture to what is drawn: a tap 21 points beside the scaled view, inside its layout rect, is not received.
+
 ## How to observe
 
 - Frames by `GeometryReader` and a `PreferenceKey`; drawing by `drawHierarchy` into an sRGB bitmap of one pixel per point, as in [Shapes](Shapes.md#how-to-observe),
@@ -182,7 +188,5 @@ gesture written after `position` meets the child where it is drawn, not the rest
 ## Not probed
 
 Animations of any of these values; a feedback of a measured frame into `position` or a scale. Non-finite arguments and a negative shadow radius trap on the target
-with the modifier's name. Also open: whether a clip bounds the region of a gesture (a tap outside a circle on a clipped view with `onTapGesture`, delivered to the
-app). Likewise whether a tap gesture written after `.allowsHitTesting(false).padding()` or `.allowsHitTesting(false).frame(width:height:)` receives a tap on the
-view or on the space around it (D13): a delivered tap with a counter would tell the answers apart.
-`Tests/ViewEffectTouchApp` delivers these taps, and others on gestures outside a clip, a scale, a rotation and `position`, for the oracle to record.
+with the modifier's name. Open: a tap 15 points beside a turned view, outside it and inside its unturned rect, is received.
+Whether a touch has a tolerance around it is not known; taps at graded distances from a plain view would settle it.
