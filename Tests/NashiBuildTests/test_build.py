@@ -3785,7 +3785,7 @@ precondition(germanSize.width > englishSize.width)
                 labels = read()
                 drawn(labels, "values false 7 2.5 low nil", "converted 5 2 low 31",
                       "stored absent absent absent absent absent 31", "others 3 true 1.5",
-                      "read 1.0 1 nil", "forms absent absent absent", "early 5 5", "row 3", "scoped 8",
+                      "read 1.0 1 nil", "forms absent absent absent", "early 5 5", "scene 1", "row 3", "scoped 8",
                       "Write", "Outside", "Twin", "Erase")
                 before = evaluations()
                 self.assertGreater(before, 0)
@@ -3798,6 +3798,11 @@ precondition(germanSize.width > englishSize.width)
                       "forms 9.0 [8, 7] /n/x", "early 5 5", "Write")
                 labels = tap(labels, "Outside")
                 drawn(labels, "values true 50 2.75 high 1", "stored 1 50 2.75 high 1 31")
+                # A scene's store built anew for each evaluation of the app's body: the app comes to rest.
+                labels = tap(labels, "scene 1")
+                drawn(labels, "scene 2")
+                labels = tap(labels, "scene 2")
+                drawn(labels, "scene 3")
                 # With a store built anew for each view value the screen comes to rest and follows writes.
                 labels = tap(labels, "row 3")
                 drawn(labels, "row 4")

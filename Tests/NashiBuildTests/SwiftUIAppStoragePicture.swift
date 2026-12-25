@@ -53,6 +53,8 @@ private struct Scoped: View {
 
 private struct Root: View {
     let store: UserDefaults
+    let sceneCount: Int
+    let bump: () -> Void
     @AppStorage("flag") private var flag = false
     @AppStorage("count") private var count = 7
     @AppStorage("ratio") private var ratio = 2.5
@@ -88,6 +90,7 @@ private struct Root: View {
             Text("read \(String(when.timeIntervalSinceReferenceDate)) \(String(blob.count)) \(link?.path ?? "nil")")
             Text("forms \(forms)")
             Early(store: store)
+            Button(action: bump) { Text("scene \(sceneCount)") }
             ForEach(["row"], id: \.self) { Row($0) }
             ForEach(["scoped"], id: \.self) { _ in
                 Scoped().defaultAppStorage(UserDefaults(suiteName: group)!)
@@ -109,6 +112,16 @@ private struct Root: View {
     }
 }
 
+// A scene whose own store is built anew every time the app's body is evaluated.
+private struct Main: Scene {
+    let store: UserDefaults
+    @AppStorage("scene", store: UserDefaults(suiteName: group)) private var count = 1
+
+    var body: some Scene {
+        WindowGroup { Root(store: store, sceneCount: count, bump: { count += 1 }) }
+    }
+}
+
 @main private struct AppStoragePictureApp: App {
     private let store: UserDefaults
 
@@ -126,7 +139,7 @@ private struct Root: View {
     }
 
     var body: some Scene {
-        WindowGroup { Root(store: store) }
+        Main(store: store)
             .defaultAppStorage(store)
     }
 }

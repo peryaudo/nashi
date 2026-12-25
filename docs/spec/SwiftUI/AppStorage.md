@@ -200,6 +200,8 @@ Probe names are those of `conformance/probes/SwiftUI/AppStorage/`.
 
 - `Scene.defaultAppStorage(_:)` (D8, U13): a probe cannot run a scene. An app recording that reads a key in the window, with the scene modified and
   with and without an inner modifier on the view, would settle it.
+- A property of a `Scene` given another key or store: the target follows the new one without a second evaluation of the scene, which would
+  evaluate the app's body again and build another store without end. A probe cannot run a scene.
 - A change made by another process or an app extension sharing an app group: needs two processes on one store.
 - U26: a probe cannot record a diagnostic, and one that does not compile stops the oracle run of the whole area. The declarations have only the
   `Int` and `String` initializers, after D3.

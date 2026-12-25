@@ -254,8 +254,9 @@ extension AppStorage: MountProperty {
         let mounted = AppStorageLocation(store: store, key: key, codec: codec)
         location = mounted
         node.externalProperties[slot] = mounted
-        // A new key or store evaluates the view a second time.
-        if existing != nil {
+        // A new key or store evaluates the view a second time. A scene or app node keeps no previous view and
+        // gets none: the app's body, evaluated again, would make another store and never come to rest.
+        if existing != nil && node.previous != nil {
             node.needsInstallationRefresh = true
             node.dirty = true
         }
