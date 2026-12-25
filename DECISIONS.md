@@ -1880,6 +1880,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Speed: main is searched only for what would otherwise be refused: `Sources/` first, then the rest, and `conformance/`, its bulk, last.
 - Not covered: the commits of the flow and the console, binary files of the clone, and file names.
 - Amended 2026-12-24 (planner; `NashiHost/SessionOrientation`, stuck): the check also refuses long names of Apple's public API that a private app uses and main does not hold. The planner read such names from Apple's documentation and tried to commit them as a list; its session is checked too and was refused. The refusal is respected: no name is split, respelled or written without its quotes to pass. How public names come to main is for the console or the human to decide, whose commits the check does not cover. Until then an item that needs one lands without that part, which waits on a line of its own (`NashiHost/ListedOrientations`).
+- Answered 2026-12-24 by the human, through the console: a list of Apple's public property-list and entitlement names, taken from its documentation alone and without a word on which app uses which, may stand on main. The console commits it as `docs/spec/nashi/PropertyListKeys.md`. The check and PROMPT.md §9.2 stay as they are; `NashiHost/ListedOrientations` is queued again once the memo is on main.
 
 ## ADR-0321 — Recorded apps and the keychain host carry their entitlements in a linked section, unsigned
 
