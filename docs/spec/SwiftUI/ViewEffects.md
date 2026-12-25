@@ -192,3 +192,5 @@ gesture written after `position` meets the child where it is drawn, not the rest
 Animations of any of these values; a feedback of a measured frame into `position` or a scale. Non-finite arguments and a negative shadow radius trap on the target
 with the modifier's name. Open: a tap 15 points beside a turned view, outside it and inside its unturned rect, is received.
 Whether a touch has a tolerance around it is not known; taps at graded distances from a plain view would settle it.
+A `contentShape` directly after `allowsHitTesting(false)`, with no padding between, inside a gesture, is taken to receive taps as the padded one does; a tap on
+`view.allowsHitTesting(false).contentShape(Rectangle()).onTapGesture` would settle it.
