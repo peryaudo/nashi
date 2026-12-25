@@ -145,6 +145,35 @@ the write of D15, then `onDismiss` and `onDisappear` in the order recorded for a
 its speed, and writes it to the selection; with the modifier of D12 a drag never dismisses and writes nothing to the Boolean or item; a full-screen cover has no drag dismissal.
 A recording of a test app under XCUITest that drags, logging the writes and calls, would settle the thresholds and the order.
 
+## Probe coverage
+
+There are 60 public probes, one of them the compile probe. Each behavioral probe mounts in a visible light window with animations off. After the mount and after each settled step it records the journal
+since the step before (lifecycle calls, `onDismiss` and binding writes), the values of the states, the presented controller (presence, style, frame) and the last global frame and safe area insets of each
+measured view. Steps that call `dismiss`, write the binding or change an item or a selection also record the journal before settling.
+
+| Public probes (prefix or name) | Open points |
+|---|---|
+| `cover_flexible_round_trip`, `cover_fixed_content`, `cover_ignoring_safe_area` | C1, C2, C4 |
+| `cover_environment_preference` | C5 |
+| `sheet_presenter_lifecycle_*` | C3 |
+| `*_item_round_trip`, `*_item_new_id`, `*_item_same_id_changed`, `sheet_item_reopened`, `sheet_item_nil_then_other`, `sheet_item_value_then_nil`, `cover_item_replaced_and_restored`, `sheet_item_initially_set`, `*_item_dismiss_action` | I1–I6 |
+| `detent_*`, except `detent_equality` | T1, T3 |
+| `custom_*` | T2–T4 |
+| `several_detents_*`, `selection_*` | T5–T9 |
+| `detents_*` | T10 |
+| `detent_equality` | T11 |
+| `dimming_by_detent` | T12 |
+| `drawn_partial_edges`, `drawn_partial_surroundings` | W1 |
+| `indicator_*` | W2 |
+| `disabled_*` | N1, N2 |
+
+The drawing probes read `drawHierarchy(in:afterScreenUpdates:)` at three pixels per point: where the sheet's color starts from each side, the cuts on the diagonal of two left corners, presenter samples
+above, beside and below, and the rectangle and middle color of whatever differs from the content near its top.
+
+The holdout coverage in SwiftUI/Covers (under `conformance/holdout/`) repeats, with other sizes, heights, identifiers and colors: a cover with a Boolean and its environment and preference, items with both
+presentations (including a change of `id` and of another property, and `dismiss`), single detents, a selection changed from code, custom detents, detent equality, the indicator with the dimming, and
+interactive dismissal disabled.
+
 ## Oracle answers
 
 None yet.
