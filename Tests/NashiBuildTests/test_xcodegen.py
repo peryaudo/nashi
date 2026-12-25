@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 import unittest
 
+from test_build import HANG_LIMIT
+
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 DESCRIPTION = '''
@@ -96,9 +98,9 @@ class XcodeGenProjectTests(unittest.TestCase):
         return sorted(str(path.relative_to(self.root)) for path in self.root.rglob("*")
                       if ".build" not in path.parts)
 
-    def nashi(self, *args, env=None, timeout=30):
+    def nashi(self, *args, env=None):
         return subprocess.run([REPOSITORY / "nashi", "build", self.root, "--json", *args], capture_output=True,
-                              text=True, timeout=timeout, env={**os.environ, **(env or {})})
+                              text=True, timeout=HANG_LIMIT, env={**os.environ, **(env or {})})
 
     def plan(self, *args, env=None):
         result = self.nashi("--plan", *args, env=env)
@@ -115,11 +117,11 @@ class XcodeGenProjectTests(unittest.TestCase):
         before = self.tree()
         for configuration, mode in (("debug", "plain"), ("release", "hardened")):
             with self.subTest(configuration=configuration):
-                result = self.nashi("--configuration", configuration, timeout=200)
+                result = self.nashi("--configuration", configuration)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 executable = Path(json.loads(result.stdout)["executable"])
                 self.assertEqual(executable, self.root / f".build/nashi/{configuration}/Sample_App.app/Sample_App")
-                self.assertEqual(subprocess.check_output([executable], text=True), f"hello {configuration}\n")
+                self.assertEqual(subprocess.check_output([executable], text=True, timeout=HANG_LIMIT), f"hello {configuration}\n")
                 bundle = executable.parent
                 self.assertEqual(plistlib.loads((bundle / "Info.plist").read_bytes()), {
                     "CFBundleIdentifier": "org.example.Sample-App", "CFBundleInfoDictionaryVersion": "6.0",

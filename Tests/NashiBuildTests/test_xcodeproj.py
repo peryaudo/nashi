@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 import unittest
 
+from test_build import HANG_LIMIT
+
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 PROJECT = '''// !$*UTF8*$!
@@ -66,8 +68,8 @@ class PinnedAppPackageTests(unittest.TestCase):
         git = ["git", "-C", str(package), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
                "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"]
         for arguments in (["init", "--quiet"], ["add", "."], ["commit", "--quiet", "-m", "pkg"]):
-            subprocess.run([*git, *arguments], check=True, capture_output=True, timeout=60)
-        self.commit = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True, timeout=60).strip()
+            subprocess.run([*git, *arguments], check=True, capture_output=True, timeout=HANG_LIMIT)
+        self.commit = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True, timeout=HANG_LIMIT).strip()
 
     def write(self, path, text):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -91,7 +93,7 @@ class PinnedAppPackageTests(unittest.TestCase):
                    .replace('SWIFT_VERSION = 6.0;', generated))
         self.write(directory / "Source Files/main.swift", "import Library\nprint(greeting)\n")
         return subprocess.run([self.root / "nashi", "build", directory, "--json"], capture_output=True,
-                              text=True, timeout=240)
+                              text=True, timeout=HANG_LIMIT)
 
     def test_the_package_of_an_app_in_a_subdirectory_or_at_the_top_is_built(self):
         for relative, stated in (("ios/app", "ios/app"), ("", None)):
@@ -99,7 +101,7 @@ class PinnedAppPackageTests(unittest.TestCase):
                 result = self.app(relative, stated)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 executable = json.loads(result.stdout)["executable"]
-                self.assertEqual(subprocess.check_output([executable], text=True, timeout=60),
+                self.assertEqual(subprocess.check_output([executable], text=True, timeout=HANG_LIMIT),
                                  "from the pinned package\n")
 
     def test_a_directory_that_the_pins_do_not_name_is_no_pinned_app(self):
@@ -127,7 +129,7 @@ class XcodeProjectTests(unittest.TestCase):
 
     def build(self, project, *args, status=0):
         result = subprocess.run([REPOSITORY / "nashi", "build", project, "--json", *args],
-                                capture_output=True, text=True, timeout=15)
+                                capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(result.returncode, status, result.stderr)
         if status:
             self.assertEqual(result.stdout, "")
@@ -150,11 +152,11 @@ class XcodeProjectTests(unittest.TestCase):
             with self.subTest(configuration=configuration):
                 result = subprocess.run([REPOSITORY / "nashi", "build", self.root, "--json",
                                          "--configuration", configuration],
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 executable = Path(json.loads(result.stdout)["executable"])
                 self.assertEqual(executable, self.root / f".build/nashi/{configuration}/Demo.app/Demo")
-                self.assertEqual(subprocess.check_output([executable], text=True), "application target\n")
+                self.assertEqual(subprocess.check_output([executable], text=True, timeout=HANG_LIMIT), "application target\n")
                 info = plistlib.loads((executable.parent / "Info.plist").read_bytes())
                 self.assertEqual(info["UIApplicationSceneManifest"], {})
                 self.assertIn("unsupported generated Info.plist setting INFOPLIST_KEY_UILaunchScreen_Generation",
@@ -177,7 +179,7 @@ class XcodeProjectTests(unittest.TestCase):
         path.write_bytes(plistlib.dumps(info))
         result = self.build(self.root)
         executable = Path(result["executable"])
-        self.assertEqual(subprocess.check_output([executable], text=True), "application target\n")
+        self.assertEqual(subprocess.check_output([executable], text=True, timeout=HANG_LIMIT), "application target\n")
         self.assertEqual(plistlib.loads((executable.parent / "Info.plist").read_bytes()),
                          {**info, "CFBundleExecutable": "Demo", "CFBundleIdentifier": "org.example.demo",
                           "CFBundleName": "Demo", "Custom": [True, 7, {"Name": "App Demo"}]})

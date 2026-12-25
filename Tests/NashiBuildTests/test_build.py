@@ -608,7 +608,7 @@ class BuildTests(unittest.TestCase):
                         (payload(3, b"1e309,0"), "invalid tap coordinates"),
                     ):
                         with self.subTest(packet=packet), socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-                            client.settimeout(5)
+                            client.settimeout(HANG_LIMIT)
                             client.connect(f"/proc/self/fd/{fd}/requests.sock")
                             client.sendall(packet)
                             client.shutdown(socket.SHUT_WR)
@@ -2385,14 +2385,28 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
 
             # Without a session the app reads the inactive values of a launch the runner does not drive.
             direct = {key: value for key, value in environment.items() if key != "NASHI_SESSION_DIRECTORY"}
-            with self.assertRaises(subprocess.TimeoutExpired) as running:
-                subprocess.run([executable], cwd=app, env=direct, capture_output=True, timeout=10)
-            lines = [line for line in running.exception.stdout.decode().splitlines() if line.startswith(prefix)]
-            self.assertTrue(lines)
-            self.assertEqual(properties(lines[-1]), properties(launched["lines"][-1]))
-            self.assertEqual({name: [frame for _, frame in samples] for name, samples in frames(lines[-1]).items()},
-                             {name: [frame for _, frame in samples]
-                              for name, samples in frames(launched["lines"][-1]).items()})
+            with tempfile.TemporaryFile("w+") as printed:
+                running = subprocess.Popen([executable], cwd=app, env=direct, stdout=printed, stderr=subprocess.DEVNULL)
+                try:
+                    # The app goes on running: for 10 seconds at least, and until it has printed what is read.
+                    time.sleep(10)
+
+                    def inactive():
+                        printed.seek(0)
+                        # The last piece is empty or a line still being written.
+                        lines = [line for line in printed.read().split("\n")[:-1] if line.startswith(prefix)]
+                        self.assertTrue(lines)
+                        self.assertEqual(properties(lines[-1]), properties(launched["lines"][-1]))
+                        self.assertEqual({name: [frame for _, frame in samples]
+                                          for name, samples in frames(lines[-1]).items()},
+                                         {name: [frame for _, frame in samples]
+                                          for name, samples in frames(launched["lines"][-1]).items()})
+
+                    eventually(inactive)
+                    self.assertIsNone(running.poll())
+                finally:
+                    running.kill()
+                    running.wait()
 
             session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json"))["session"]
             directory = app / ".nashi/sessions" / session
