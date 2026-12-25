@@ -46894,6 +46894,342 @@
       "compileProbe": "SwiftUI/LazyGrids/compile_grid_declarations",
       "requirementOf": "View",
       "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the type."
+    },
+    {
+      "name": "Menu",
+      "kind": "struct",
+      "declaration": "nonisolated struct Menu<Label, Content> where Label : View, Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "membersTranscribed": true
+    },
+    {
+      "name": "Menu:View",
+      "kind": "conformance",
+      "declaration": "extension Menu : View",
+      "where": "Label : View, Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus"
+    },
+    {
+      "name": "Menu.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: some View { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus"
+    },
+    {
+      "name": "Menu.init(content:label:)",
+      "kind": "init",
+      "declaration": "nonisolated init(@ContentBuilder content: () -> Content, @ContentBuilder label: () -> Label)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(content:label:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(content:label:primaryAction:)",
+      "kind": "init",
+      "declaration": "nonisolated init(@ContentBuilder content: () -> Content, @ContentBuilder label: () -> Label, primaryAction: @escaping () -> Void)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(content:label:primaryaction:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, @ContentBuilder content: () -> Content) where Label == Text",
+      "where": "Label == Text, Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:content:)-7v768",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:content:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, @ContentBuilder content: () -> Content) where Label == Text, S : StringProtocol",
+      "where": "Label == Text, Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:content:)-7tkrw",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, @ContentBuilder content: () -> Content) where Label == Text",
+      "where": "Label == Text, Content : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:content:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:content:primaryAction:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, @ContentBuilder content: () -> Content, primaryAction: @escaping () -> Void) where Label == Text",
+      "where": "Label == Text, Content : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:content:primaryaction:)-1349t",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:content:primaryAction:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, @ContentBuilder content: () -> Content, primaryAction: @escaping () -> Void) where Label == Text, S : StringProtocol",
+      "where": "Label == Text, Content : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:content:primaryaction:)-1t1lw",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:content:primaryAction:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, @ContentBuilder content: () -> Content, primaryAction: @escaping () -> Void) where Label == Text",
+      "where": "Label == Text, Content : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:content:primaryaction:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:systemImage:content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, @ContentBuilder content: () -> Content)",
+      "where": "Label == Label<Text, Image>, Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:systemimage:content:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:systemImage:content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init<S>(_ title: S, systemImage: String, @ContentBuilder content: () -> Content) where S : StringProtocol",
+      "where": "Label == Label<Text, Image>, Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:systemimage:content:)-7axwe",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:systemImage:content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, @ContentBuilder content: () -> Content)",
+      "where": "Label == Label<Text, Image>, Content : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:systemimage:content:)-14tk5",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:systemImage:content:primaryAction:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleKey: LocalizedStringKey, systemImage: String, @ContentBuilder content: () -> Content, primaryAction: @escaping () -> Void)",
+      "where": "Label == Label<Text, Image>, Content : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:systemimage:content:primaryaction:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "Menu.init(_:systemImage:content:primaryAction:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, systemImage: String, @ContentBuilder content: () -> Content, primaryAction: @escaping () -> Void)",
+      "where": "Label == Label<Text, Image>, Content : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/menu/init(_:systemimage:content:primaryaction:)-5tlic",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "View.contextMenu(menuItems:)",
+      "kind": "method",
+      "declaration": "nonisolated func contextMenu<MenuItems>(@ContentBuilder menuItems: () -> MenuItems) -> some View where MenuItems : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/contextmenu(menuitems:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_context_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
+    },
+    {
+      "name": "View.contextMenu(menuItems:preview:)",
+      "kind": "method",
+      "declaration": "nonisolated func contextMenu<M, P>(@ContentBuilder menuItems: () -> M, @ContentBuilder preview: () -> P) -> some View where M : View, P : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/contextmenu(menuitems:preview:)",
+      "area": "SwiftUI/Menus",
+      "compileProbe": "SwiftUI/Menus/compile_context_menus",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration writes ViewBuilder."
     }
   ]
 }
