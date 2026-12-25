@@ -13,7 +13,8 @@ To match: frames of buttons, labels and neighbors; the values a style and a labe
 of the flat fills and colors. Single pixels (antialiased outlines, the pressed effect's blend) are bounded by PROMPT.md §7.6, "Single pixels in a
 line of an app". A unit test on a session's picture finds each drawn part (border fill, title, label shape) by color inside its frame.
 At most 70 public probes, and for the forms of "Title and system image forms" at most 25 further ones (ADR-0299); beyond these, up to
-fifteen public probes for what the public set leaves out of "Domain of the rules" (ADR-0355).
+fifteen public probes for what the public set leaves out of "Domain of the rules" (ADR-0355), and at most eight for the label font that no one
+sets ("Label font by control size").
 
 ## Sources
 
@@ -194,6 +195,19 @@ Radius, navigation bar, links and styles' own environment
   (`bordered_content_colors`, `prominent_content_colors`, `bordered_tinted`).
 - Outside a list a `NavigationLink` is drawn and styled as a button is, and `trigger()` in a primitive style pushes
   (`style_on_button_itself`).
+
+## Label font by control size
+
+A label that sets no font: seven public probes ask which system text style iOS gives it, by the size of a `Text` of the same string in each
+candidate style, measured beside it. They await the oracle; no rule is stated yet.
+
+| Probe | Asks |
+|---|---|
+| `default_font_bordered`, `default_font_unbordered` | the five control sizes under `bordered`, `borderedProminent`; `borderless`, `plain`, no style |
+| `default_font_larger_category`, `default_font_accessibility_category` | `mini`, `small`, `regular` under `extraExtraExtraLarge` and `accessibilityLarge` |
+| `default_font_system_image` | title and icon of the system image form, a `Label` in each style, a `Text` outside a button |
+| `default_font_set_font` | a font around the button, on the label, both; a bold weight around the button |
+| `default_font_places` | a `List` row, a navigation bar item, a custom `ButtonStyle`, `Button(configuration)` in a primitive style |
 
 ## Not probed
 
