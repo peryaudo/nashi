@@ -312,12 +312,43 @@ private func markdownParts(_ markdown: String) -> [TextPart] {
     return parts.all
 }
 
+/// Calls `literal` with the text between the specifiers of a format, and `specifier` with each one.
+private func scanFormat(_ format: String, literal: (Substring) -> Void, specifier: (String) -> Void) {
+    var rest = format[...]
+    while let percent = rest.firstIndex(of: "%") {
+        literal(rest[..<percent])
+        var end = rest.index(after: percent)
+        // Position, flags, width, precision and length, up to the conversion.
+        while end < rest.endIndex, "0123456789$.+-# 'lhqzjtL".contains(rest[end]) { end = rest.index(after: end) }
+        guard end < rest.endIndex, "@dDiuUxXoOfFeEgGaAcCsSp%".contains(rest[end]) else {
+            literal(rest[percent..<end])
+            rest = rest[end...]
+            continue
+        }
+        specifier(String(rest[percent...end]))
+        rest = rest[rest.index(after: end)...]
+    }
+    literal(rest)
+}
+
+/// The format with every specifier's argument position written in it, in the order of the source:
+/// Markdown does not show every specifier, one in a link's destination for one.
+private func numbered(_ format: String) -> String {
+    var result = ""
+    var next = 0
+    scanFormat(format, literal: { result += $0 }, specifier: { specifier in
+        guard !specifier.hasSuffix("%"), !specifier.contains("$") else { return result += specifier }
+        next += 1
+        result += "%\(next)$" + specifier.dropFirst()
+    })
+    return result
+}
+
 /// Puts the arguments at the specifiers of a format, each in the style of the part that names it.
 private struct Substitution {
     let arguments: [any CVarArg]
     let pieces: [Int: Text]
     let environment: EnvironmentValues
-    var next = 0
     var parts: [TextPart] = []
 
     mutating func append(_ part: TextPart) {
@@ -329,31 +360,20 @@ private struct Substitution {
             parts.append(piece)
             literal = ""
         }
-        var rest = part.string[...]
-        while let percent = rest.firstIndex(of: "%") {
-            literal += rest[..<percent]
-            var end = rest.index(after: percent)
-            // Position, flags, width, precision and length, up to the conversion.
-            while end < rest.endIndex, "0123456789$.+-# 'lhqzjtL".contains(rest[end]) { end = rest.index(after: end) }
-            guard end < rest.endIndex, "@dDiuUxXoOfFeEgGaAcCsSp%".contains(rest[end]) else {
-                literal += rest[percent..<end]
-                rest = rest[end...]
-                continue
-            }
-            var specifier = String(rest[percent...end])
-            rest = rest[rest.index(after: end)...]
+        scanFormat(part.string, literal: { literal += $0 }, specifier: { specifier in
+            var specifier = specifier
             if specifier.hasSuffix("%") {
                 literal += "%"
-                continue
+                return
             }
-            var position = next
-            if let dollar = specifier.firstIndex(of: "$"), let number = Int(specifier[specifier.index(after: specifier.startIndex)..<dollar]) {
-                position = number - 1
-                specifier.removeSubrange(specifier.index(after: specifier.startIndex)...dollar)
-            } else {
-                next += 1
+            // `numbered` wrote a position in each specifier that had none.
+            guard let dollar = specifier.firstIndex(of: "$"),
+                  let number = Int(specifier[specifier.index(after: specifier.startIndex)..<dollar]),
+                  arguments.indices.contains(number - 1) else {
+                nashiUnimplemented("Text(_:) with a specifier without an argument")
             }
-            guard arguments.indices.contains(position) else { nashiUnimplemented("Text(_:) with a specifier without an argument") }
+            let position = number - 1
+            specifier.removeSubrange(specifier.index(after: specifier.startIndex)...dollar)
             if let text = pieces[position] {
                 flush()
                 for var inner in text.parts(in: environment) {
@@ -363,8 +383,7 @@ private struct Substitution {
             } else {
                 literal += String(format: specifier, locale: environment.locale, arguments: [arguments[position]])
             }
-        }
-        literal += rest
+        })
         flush()
     }
 }
@@ -387,7 +406,8 @@ extension Text {
                 parts = [TextPart(string: content)]
                 break
             }
-            let format = translatedFormat(localized, in: environment)
+            var format = translatedFormat(localized, in: environment)
+            if !localized.arguments.isEmpty { format = numbered(format) }
             let marked = mayStyle(format) ? markdownParts(format) : [TextPart(string: format)]
             if localized.arguments.isEmpty {
                 // A key without arguments is no format: its percent signs stand for themselves.
@@ -566,6 +586,7 @@ private struct StyledRun {
     var face: FontFace
     var color: UIColor
     var ownColor = false
+    var paint: ForegroundPaint? = nil
     var link = false
     var background: UIColor? = nil
     var underline: Decoration? = nil
@@ -623,6 +644,7 @@ extension TextPart {
         var run = StyledRun(string: string, font: resolved.font, face: resolved.face, color: shown,
                             ascender: resolved.font.ascender, lineHeight: resolved.font.lineHeight, step: lineStep(resolved.font))
         run.ownColor = color != nil || link
+        run.paint = paint
         run.link = link
         run.background = background.map { environment.resolved($0.uiColor) }
         run.underline = decoration(underline, color: shown, environment: environment)
@@ -943,8 +965,14 @@ extension ViewEngine {
                 : styledImage(styledLayout(runs, empty: fallback, proposal: rect.size, alignment: alignment, direction: direction),
                               rect: rect, visible: visible)
             guard let image else { return [:] }
-            // A gradient would paint over the colors the parts have of their own.
-            if runs.contains(where: \.ownColor) && environment.foregroundGradient(own: text.foreground) != nil {
+            // A gradient is painted over the whole text: over no part that has another paint or color.
+            let whole = environment.foregroundGradient(own: text.foreground)
+            if runs.contains(where: { environment.foregroundGradient(own: $0.paint) != nil || whole != nil })
+                && runs.contains(where: { $0.paint?.over(environment.foregroundPaint) ?? environment.foregroundPaint
+                    != text.foreground?.over(environment.foregroundPaint) ?? environment.foregroundPaint }) {
+                nashiUnimplemented("Text.foregroundStyle(_:) with a gradient on part of a text")
+            }
+            if runs.contains(where: \.ownColor) && whole != nil {
                 nashiUnimplemented("View.foregroundStyle(_:) with a gradient over colored text")
             }
             if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) {

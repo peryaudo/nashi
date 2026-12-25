@@ -141,6 +141,9 @@ Probe names are under `SwiftUI/TextContents/`.
 - U33: a sum wraps and kerns as the one string (`sum_wrapping`): words fill each line in turn, a short last word stays alone after two or more full lines, and the width
   is not more than the proposal when only a line's trailing space passes it.
 
+The target numbers a format's specifiers in the order of the source before it reads the Markdown, so that one in a link's destination, which is not shown, still takes
+its argument; no probe holds one.
+
 ## Unspecified: confirm with a probe
 
 Where a set of outputs follows no rule (the words of a date style per locale), the values probed are only samples of a domain that the probes do not record whole; the target

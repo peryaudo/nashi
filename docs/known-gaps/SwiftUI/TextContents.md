@@ -17,7 +17,8 @@ target. "Declared" here means that it traps when used.
 - The coding conformances (`DecodableAttributedStringKey`, `EncodableAttributedStringKey`) of the SwiftUI keys: an attributed string that holds them is not coded.
 - `AttributedString(markdown:)` and its options are Foundation's and trap ([AttributedString](../../spec/Foundation/AttributedString.md), "Markdown").
 
-- A line style whose pattern is none of the five traps where it would be drawn. A gradient over text with a colored part traps.
+- A line style whose pattern is none of the five traps where it would be drawn. A gradient over text with a colored part traps, and so does a text in a sum or interpolation whose gradient, or paint
+  under a gradient, differs from the whole text's (`Text.foregroundStyle(_:) with a gradient on part of a text`).
 - A bare URL or e-mail address in a literal is not made a link.
 - Under an accessibility client, a screen with no accessibility modifier lists its texts only when it holds texts alone; beside controls, images or shapes, in lists,
   and on screens presented over another, it lists nothing.
