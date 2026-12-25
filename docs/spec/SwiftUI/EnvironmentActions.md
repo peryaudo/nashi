@@ -21,6 +21,11 @@ In the goldens of the five probes a record of counts is one whose value maps rea
 by a unit test there, because a probe that fails guards nothing. The test builds and runs these five probes alone, not the area, and stays well inside its time
 limit on a loaded machine. A difference in one of those other records is a defect, not a gap.
 
+The test starts neither `tools/conform` nor any other program that takes a lock of its worktree: `make check` runs the probes beside the unit tests and holds
+`runner.lock` meanwhile, so such a call could only wait until its time limit. It builds the sources of the five probes with `ProbeKit` for the target in a
+directory of its own, runs them there, and compares their records with the goldens by `tools/comparator/compare.py`, the records of counts left out. It passes
+while another process holds `runner.lock`, and fails when a record that is no count is changed.
+
 | Probe | Records of counts | Every other record |
 |---|---|---|
 | `dismiss_reader_body_counts` | `mounted`, `present`, `close`, `push`, `presentPushed`, `closePushed`, `pop`, and `mounted`, `present`, `close` after `unbound_` and `bare_` | the keys ending `Presented` |
