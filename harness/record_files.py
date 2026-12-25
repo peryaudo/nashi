@@ -27,7 +27,7 @@ READERS = re.compile(
     r"|oracle/OracleHost|fuzz|tools/comparator|tools/api-usage|tools/swift-decls|tools/jpeg-flow|apps)/"
     r"|(?:Package\.(?:swift|resolved)|Makefile|nashi|nashi_notifications\.py|dev"
     r"|tools/(?:build|build-harfbuzz|gen-registry|conform|app-scenario)"
-    r"|harness/(?:env\.sh|limited|oracle-request|(?:build_kind|build_units|check_details|check_worker|checkout_env|first_build"
+    r"|harness/(?:env\.sh|limited|oracle-request|(?:build_kind|build_units|check_details|check_worker|checkout_env|compiler_threads|first_build"
     r"|flaky_observations|flaky_tests|hang_limit|holdout_names|relocation|replay_cases|target_modules|xcodegen_project)\.py))\Z")
 # The named exceptions, each a mention by which no build, test or judgment depends on the file's text.
 ALLOWED = {

@@ -516,17 +516,19 @@ class FirstBuildOfTheTool(unittest.TestCase):
         self.assertFalse(any("kept build" in line for line in lines))
 
     def content(self, path):
-        """The bytes of an output; of a linked image or a static library without what two compiles at
-        one path differ in too: the module hash, and of an image the symbol table, which names the
-        compiler's temporary objects."""
+        """The bytes of an output; of a linked image without what two compiles at one path differ in
+        too: the symbol table, which names the compiler's temporary objects, and the module hash. The
+        suffix module's library is compiled in each build and keeps the module hash alone of these."""
         data = path.read_bytes()
-        if not data.startswith((b"\x7fELF", b"!<arch>\n")):
+        if path.name == "libNashiPublicSuffixes.a":
+            strip = ["-D"]
+        elif data.startswith(b"\x7fELF"):
+            strip = ["--strip-all", "--remove-section=.note.gnu.build-id"]
+        else:
             return data
         made = self.scratch / "stripped"
-        # A library's objects keep the symbols they are linked by.
-        strip = ["--strip-all"] if data.startswith(b"\x7fELF") else ["-D", "--strip-unneeded"]
-        subprocess.run(["objcopy", *strip, "--remove-section=.swift_modhash", "--remove-section=.note.gnu.build-id",
-                        str(path), str(made)], check=True, capture_output=True, timeout=HANG_LIMIT)
+        subprocess.run(["objcopy", *strip, "--remove-section=.swift_modhash", str(path), str(made)],
+                       check=True, capture_output=True, timeout=HANG_LIMIT)
         return made.read_bytes()
 
     def test_two_builds_of_one_tree_at_two_paths_make_the_same_outputs(self):
