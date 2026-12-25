@@ -22,10 +22,10 @@ Unattributed member references excluded: 716367.
 | ImageIO | 171 | 163 | 163 | 100.0% | 20/20 | 100.0% |
 | NashiHost | 0 | 0 | 0 | N/A | 0/0 | N/A |
 | Network | 23 | 22 | 22 | 100.0% | 3/3 | 100.0% |
-| QuartzCore | 424 | 403 | 403 | 100.0% | 24/24 | 100.0% |
+| QuartzCore | 446 | 425 | 425 | 100.0% | 26/26 | 100.0% |
 | Security | 165 | 165 | 165 | 100.0% | 9/9 | 100.0% |
-| SwiftData | 447 | 425 | 389 | 91.5% | 15/21 | 71.4% |
-| SwiftUI | 77793 | 73913 | 24624 | 33.3% | 44/126 | 34.9% |
+| SwiftData | 447 | 425 | 398 | 93.6% | 17/21 | 80.9% |
+| SwiftUI | 78700 | 74810 | 24970 | 33.3% | 50/139 | 35.9% |
 | UIKit | 32297 | 30685 | 22439 | 73.1% | 122/194 | 62.8% |
 | UserNotifications | 600 | 573 | 531 | 92.6% | 21/26 | 80.7% |
 
@@ -126,20 +126,18 @@ None.
 
 ## SwiftData
 
-Unimplemented rows in the top 95% (6).
+Unimplemented rows in the top 95% (4).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
 | ModelContainer.init(for:configurations:) | members | 11 | SwiftData/Store: an unimplemented trap names ModelContainer.init(for:configurations:) |
 | Schema.init(_:) | members | 7 | SwiftData/Store: an unimplemented trap names Schema.init(_:version:) |
-| Schema.init(versionedSchema:) | members | 6 | SwiftData/Store: an unimplemented trap names Schema.init(versionedSchema:) |
 | ModelConfiguration.init(isStoredInMemoryOnly:cloudKitDatabase:) | members | 5 | SwiftData/Store: an unimplemented trap names ModelConfiguration.init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:) |
 | VersionedSchema | types | 4 | SwiftData/Migration: api-docs names no compile probe<br>SwiftData/Migration: area is not listed in conformance/TARGET_AREAS.txt |
-| Query.init(sort:) | members | 3 | SwiftData/Query: an unimplemented trap names Query.init(filter:sort:animation:)<br>SwiftData/Query: an unimplemented trap names Query.init(filter:sort:order:animation:)<br>SwiftData/Query: an unimplemented trap names Query.init(filter:sort:transaction:) |
 
 ## SwiftUI
 
-Unimplemented rows in the top 95% (82).
+Unimplemented rows in the top 95% (89).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
@@ -162,7 +160,7 @@ Unimplemented rows in the top 95% (82).
 | Image.init(_:) | members | 512 | SwiftUI/Image: area is not listed in conformance/TARGET_AREAS.txt |
 | RoundedRectangle.init(cornerRadius:) | members | 493 | SwiftUI/RoundedRectangle: area is not listed in conformance/TARGET_AREAS.txt |
 | PreviewProvider | types | 472 | SwiftUI/Previews: area is not listed in conformance/TARGET_AREAS.txt |
-| Button.init(_:) | members | 458 | No area: no api-docs entry |
+| Button.init(_:) | members | 458 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
 | Rectangle | types | 437 | SwiftUI/Rectangle: area is not listed in conformance/TARGET_AREAS.txt |
 | Rectangle.init() | members | 437 | SwiftUI/Rectangle: area is not listed in conformance/TARGET_AREAS.txt |
 | Group | types | 423 | SwiftUI/Group: area is not listed in conformance/TARGET_AREAS.txt |
@@ -195,15 +193,17 @@ Unimplemented rows in the top 95% (82).
 | Capsule.init() | members | 168 | SwiftUI/Capsule: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.PrimaryText | types | 167 | No area: no api-docs entry |
 | Image.init(uiImage:) | members | 165 | SwiftUI/Image: area is not listed in conformance/TARGET_AREAS.txt |
-| Button.init(_:role:) | members | 164 | No area: no api-docs entry |
+| Button.init(_:role:) | members | 164 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
 | List | types | 163 | SwiftUI/ListType: area is not listed in conformance/TARGET_AREAS.txt |
 | Picker | types | 162 | SwiftUI/Picker: area is not listed in conformance/TARGET_AREAS.txt |
-| Toggle.init(_:isOn:) | members | 148 | No area: no api-docs entry |
+| Toggle.init(_:isOn:) | members | 148 | SwiftUI/Toggle: area is not listed in conformance/TARGET_AREAS.txt |
 | EdgeInsets.init(top:leading:bottom:trailing:) | members | 145 | SwiftUI/EdgeInsets: area is not listed in conformance/TARGET_AREAS.txt |
 | UIHostingController.init(rootView:) | members | 144 | SwiftUI/UIHostingController: area is not listed in conformance/TARGET_AREAS.txt |
+| Form | types | 141 | SwiftUI/Form: area is not listed in conformance/TARGET_AREAS.txt |
 | Gradient | types | 141 | SwiftUI/Gradient: an unimplemented trap names Gradient<br>SwiftUI/Gradient: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.SubtitleText | types | 137 | No area: no api-docs entry |
 | List.init() | members | 134 | SwiftUI/ListType: area is not listed in conformance/TARGET_AREAS.txt |
+| Form.init() | members | 133 | SwiftUI/Form: area is not listed in conformance/TARGET_AREAS.txt |
 | Image.init(icon:) | members | 130 | No area: no api-docs entry |
 | Section.init(_:) | members | 115 | SwiftUI/Section: area is not listed in conformance/TARGET_AREAS.txt |
 | Toggle.init(isOn:) | members | 109 | SwiftUI/Toggle: area is not listed in conformance/TARGET_AREAS.txt |
@@ -214,10 +214,11 @@ Unimplemented rows in the top 95% (82).
 | UnitPoint | types | 97 | SwiftUI/UnitPoint: an unimplemented trap names UnitPoint<br>SwiftUI/UnitPoint: area is not listed in conformance/TARGET_AREAS.txt |
 | Animation | types | 84 | SwiftUI/Animation: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(_:icon:) | members | 84 | No area: no api-docs entry |
+| LazyVStack | types | 81 | SwiftUI/ScrollContainers: area is not listed in conformance/TARGET_AREAS.txt |
 | Angle | types | 76 | SwiftUI/Angle: area is not listed in conformance/TARGET_AREAS.txt |
 | ToolbarContent | types | 75 | SwiftUI/ToolbarContent: area is not listed in conformance/TARGET_AREAS.txt |
 | Label.init(_:icon:) | members | 72 | No area: no api-docs entry |
-| Label.init() | members | 68 | SwiftUI/Label: an unimplemented trap names Label.init(_:image:)<br>SwiftUI/Label: an unimplemented trap names Label.init(title:icon:)<br>SwiftUI/Label: api-docs names no compile probe<br>SwiftUI/Label: area is not listed in conformance/TARGET_AREAS.txt |
+| Label.init() | members | 68 | SwiftUI/Label: an unimplemented trap names Label.init(_:image:)<br>SwiftUI/Label: api-docs names no compile probe<br>SwiftUI/Label: area is not listed in conformance/TARGET_AREAS.txt |
 | Toggle.init(_:icon:isOn:) | members | 68 | No area: no api-docs entry |
 | UnitPoint.init(x:y:) | members | 68 | SwiftUI/UnitPoint: area is not listed in conformance/TARGET_AREAS.txt |
 | Path | types | 66 | SwiftUI/Path: area is not listed in conformance/TARGET_AREAS.txt |
@@ -225,6 +226,10 @@ Unimplemented rows in the top 95% (82).
 | NavigationLink.init(destination:) | members | 63 | SwiftUI/NavigationLink: area is not listed in conformance/TARGET_AREAS.txt |
 | Transaction.date | members | 61 | No area: no api-docs entry |
 | GeometryProxy | types | 58 | SwiftUI/GeometryProxy: area is not listed in conformance/TARGET_AREAS.txt |
+| Button.init(role:) | members | 54 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
+| ColorScheme | types | 48 | SwiftUI/EnvironmentTypes: area is not listed in conformance/TARGET_AREAS.txt |
+| Button.init(_:action:) | members | 47 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
+| EdgeInsets.init() | members | 47 | SwiftUI/EdgeInsets: area is not listed in conformance/TARGET_AREAS.txt |
 
 ## UIKit
 

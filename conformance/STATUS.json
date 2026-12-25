@@ -1,10 +1,10 @@
 {
  "holdout_total": {
-  "fail": 216,
+  "fail": 249,
   "no_golden": 0,
-  "pass": 11186,
+  "pass": 11275,
   "quarantined": 1,
-  "total": 11410,
+  "total": 11532,
   "trap": 7
  },
  "modules": {
@@ -2917,9 +2917,9 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 40,
+      "pass": 41,
       "quarantined": 0,
-      "total": 40,
+      "total": 41,
       "trap": 0
      }
     },
@@ -2991,9 +2991,9 @@
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 906,
+   "pass": 907,
    "quarantined": 0,
-   "total": 922,
+   "total": 923,
    "trap": 0
   },
   "Security": {
@@ -3035,6 +3035,25 @@
   },
   "SwiftData": {
    "areas": {
+    "ContainersAndQueries": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 9,
+      "quarantined": 0,
+      "total": 9,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 28,
+      "quarantined": 0,
+      "total": 28,
+      "trap": 0
+     }
+    },
     "FirstAppInventory": {
      "build": "target",
      "holdout": {
@@ -3116,15 +3135,15 @@
    "holdout": {
     "fail": 3,
     "no_golden": 0,
-    "pass": 28,
+    "pass": 37,
     "quarantined": 0,
-    "total": 31,
+    "total": 40,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 398,
+   "pass": 426,
    "quarantined": 0,
-   "total": 411,
+   "total": 439,
    "trap": 0
   },
   "SwiftUI": {
@@ -3224,6 +3243,25 @@
       "trap": 0
      }
     },
+    "Buttons": {
+     "build": "target",
+     "holdout": {
+      "fail": 5,
+      "no_golden": 0,
+      "pass": 18,
+      "quarantined": 0,
+      "total": 23,
+      "trap": 0
+     },
+     "public": {
+      "fail": 19,
+      "no_golden": 0,
+      "pass": 91,
+      "quarantined": 0,
+      "total": 110,
+      "trap": 0
+     }
+    },
     "Canvas": {
      "build": "target",
      "holdout": {
@@ -3246,9 +3284,9 @@
     "Color": {
      "build": "target",
      "holdout": {
-      "fail": 3,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 16,
+      "pass": 18,
       "quarantined": 0,
       "total": 19,
       "trap": 0
@@ -3278,6 +3316,25 @@
       "pass": 56,
       "quarantined": 0,
       "total": 56,
+      "trap": 0
+     }
+    },
+    "Covers": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 13,
+      "quarantined": 0,
+      "total": 14,
+      "trap": 0
+     },
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 59,
+      "quarantined": 0,
+      "total": 60,
       "trap": 0
      }
     },
@@ -3368,6 +3425,25 @@
       "trap": 0
      }
     },
+    "FormParts": {
+     "build": "target",
+     "holdout": {
+      "fail": 7,
+      "no_golden": 0,
+      "pass": 7,
+      "quarantined": 0,
+      "total": 14,
+      "trap": 0
+     },
+     "public": {
+      "fail": 25,
+      "no_golden": 0,
+      "pass": 35,
+      "quarantined": 0,
+      "total": 60,
+      "trap": 0
+     }
+    },
     "Gradients": {
      "build": "target",
      "holdout": {
@@ -3417,9 +3493,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 5,
+      "fail": 4,
       "no_golden": 0,
-      "pass": 74,
+      "pass": 75,
       "quarantined": 2,
       "total": 81,
       "trap": 0
@@ -3520,6 +3596,25 @@
       "trap": 0
      }
     },
+    "SafeAreaInsets": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 10,
+      "quarantined": 0,
+      "total": 11,
+      "trap": 0
+     },
+     "public": {
+      "fail": 5,
+      "no_golden": 0,
+      "pass": 35,
+      "quarantined": 0,
+      "total": 40,
+      "trap": 0
+     }
+    },
     "Searchable": {
      "build": "target",
      "holdout": {
@@ -3569,9 +3664,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 7,
+      "fail": 6,
       "no_golden": 0,
-      "pass": 79,
+      "pass": 80,
       "quarantined": 0,
       "total": 86,
       "trap": 0
@@ -3656,19 +3751,19 @@
     "SystemFont": {
      "build": "target",
      "holdout": {
-      "fail": 17,
+      "fail": 16,
       "no_golden": 0,
-      "pass": 27,
+      "pass": 28,
       "quarantined": 0,
       "total": 44,
       "trap": 0
      },
      "public": {
-      "fail": 121,
+      "fail": 122,
       "no_golden": 0,
-      "pass": 103,
+      "pass": 111,
       "quarantined": 0,
-      "total": 224,
+      "total": 233,
       "trap": 0
      }
     },
@@ -3694,19 +3789,19 @@
     "Text": {
      "build": "target",
      "holdout": {
-      "fail": 0,
+      "fail": 1,
       "no_golden": 0,
       "pass": 10,
       "quarantined": 0,
-      "total": 10,
+      "total": 11,
       "trap": 0
      },
      "public": {
-      "fail": 0,
+      "fail": 3,
       "no_golden": 0,
-      "pass": 54,
+      "pass": 63,
       "quarantined": 0,
-      "total": 54,
+      "total": 66,
       "trap": 0
      }
     },
@@ -3732,9 +3827,9 @@
     "TextModifiers": {
      "build": "target",
      "holdout": {
-      "fail": 2,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 19,
+      "pass": 20,
       "quarantined": 0,
       "total": 21,
       "trap": 0
@@ -3778,6 +3873,44 @@
       "trap": 0
      }
     },
+    "Toolbars": {
+     "build": "target",
+     "holdout": {
+      "fail": 4,
+      "no_golden": 0,
+      "pass": 11,
+      "quarantined": 0,
+      "total": 15,
+      "trap": 0
+     },
+     "public": {
+      "fail": 17,
+      "no_golden": 0,
+      "pass": 42,
+      "quarantined": 0,
+      "total": 60,
+      "trap": 1
+     }
+    },
+    "Transitions": {
+     "build": "target",
+     "holdout": {
+      "fail": 12,
+      "no_golden": 0,
+      "pass": 1,
+      "quarantined": 0,
+      "total": 13,
+      "trap": 0
+     },
+     "public": {
+      "fail": 48,
+      "no_golden": 0,
+      "pass": 2,
+      "quarantined": 0,
+      "total": 50,
+      "trap": 0
+     }
+    },
     "Updates": {
      "build": "target",
      "holdout": {
@@ -3816,6 +3949,25 @@
       "trap": 0
      }
     },
+    "ViewEffects": {
+     "build": "target",
+     "holdout": {
+      "fail": 7,
+      "no_golden": 0,
+      "pass": 15,
+      "quarantined": 0,
+      "total": 22,
+      "trap": 0
+     },
+     "public": {
+      "fail": 28,
+      "no_golden": 0,
+      "pass": 52,
+      "quarantined": 0,
+      "total": 80,
+      "trap": 0
+     }
+    },
     "WitnessInventory": {
      "build": "target",
      "holdout": {
@@ -3836,20 +3988,20 @@
      }
     }
    },
-   "fail": 290,
+   "fail": 435,
    "holdout": {
-    "fail": 59,
+    "fail": 93,
     "no_golden": 0,
-    "pass": 574,
+    "pass": 653,
     "quarantined": 0,
-    "total": 633,
+    "total": 746,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 3112,
+   "pass": 3447,
    "quarantined": 3,
-   "total": 3406,
-   "trap": 1
+   "total": 3887,
+   "trap": 2
   },
   "UIKit": {
    "areas": {
@@ -3864,9 +4016,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 7,
+      "fail": 5,
       "no_golden": 0,
-      "pass": 52,
+      "pass": 54,
       "quarantined": 0,
       "total": 59,
       "trap": 0
@@ -4104,20 +4256,20 @@
     "SystemFont": {
      "build": "target",
      "holdout": {
-      "fail": 4,
+      "fail": 3,
       "no_golden": 0,
-      "pass": 30,
+      "pass": 31,
       "quarantined": 0,
       "total": 34,
       "trap": 0
      },
      "public": {
-      "fail": 30,
+      "fail": 27,
       "no_golden": 0,
-      "pass": 140,
+      "pass": 167,
       "quarantined": 0,
-      "total": 170,
-      "trap": 0
+      "total": 195,
+      "trap": 1
      }
     },
     "SystemFontMetrics": {
@@ -4534,20 +4686,20 @@
      }
     }
    },
-   "fail": 457,
+   "fail": 452,
    "holdout": {
-    "fail": 48,
+    "fail": 47,
     "no_golden": 0,
-    "pass": 984,
+    "pass": 985,
     "quarantined": 0,
     "total": 1035,
     "trap": 3
    },
    "no_golden": 0,
-   "pass": 6378,
+   "pass": 6407,
    "quarantined": 0,
-   "total": 6844,
-   "trap": 9
+   "total": 6869,
+   "trap": 10
   },
   "UserNotifications": {
    "areas": {
@@ -4618,11 +4770,11 @@
   }
  },
  "total": {
-  "fail": 1152,
+  "fail": 1292,
   "no_golden": 0,
-  "pass": 55548,
+  "pass": 55941,
   "quarantined": 4,
-  "total": 56734,
-  "trap": 30
+  "total": 57269,
+  "trap": 32
  }
 }

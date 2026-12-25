@@ -25,11 +25,11 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 | ImageIO | 1140 | 1122 | 98.4% |
 | NashiHost | 25 | 25 | 100.0% |
 | Network | 20 | 18 | 90.0% |
-| QuartzCore | 922 | 906 | 98.3% |
+| QuartzCore | 923 | 907 | 98.3% |
 | Security | 40 | 40 | 100.0% |
-| SwiftData | 411 | 398 | 96.8% |
-| SwiftUI | 3406 | 3112 | 91.4% |
-| UIKit | 6844 | 6378 | 93.2% |
+| SwiftData | 439 | 426 | 97.0% |
+| SwiftUI | 3887 | 3447 | 88.7% |
+| UIKit | 6869 | 6407 | 93.3% |
 | UserNotifications | 229 | 229 | 100.0% |
 <!-- status:end -->
 
