@@ -122,7 +122,8 @@ Count the evaluations of each `body`, one action at a time.
 
 ## Answered by the oracle
 
-Nothing yet.
+- U25, first half: `AppStorage<Value>` is not `Sendable` when `Value` is a non-`Sendable` class. The compiler rejected a probe that required it
+  ("does not conform to the 'Sendable' protocol"), against D2, so the conformance holds where `Value: Sendable`.
 
 ## Not probed
 

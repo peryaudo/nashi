@@ -43925,24 +43925,6 @@
       "compileProbe": "SwiftUI/AppStorage/compile_conformances_AppStorage"
     },
     {
-      "name": "AppStorage:Sendable",
-      "kind": "conformance",
-      "declaration": "extension AppStorage : Sendable",
-      "availability": {
-        "iOS": "14.0",
-        "iPadOS": "14.0",
-        "macCatalyst": "14.0",
-        "macOS": "11.0",
-        "tvOS": "14.0",
-        "visionOS": "1.0",
-        "watchOS": "7.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/appstorage",
-      "area": "SwiftUI/AppStorage",
-      "compileProbe": "SwiftUI/AppStorage/compile_conformances_AppStorage"
-    },
-    {
       "name": "AppStorage:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension AppStorage : SendableMetatype",
@@ -44364,6 +44346,24 @@
       "url": "https://developer.apple.com/documentation/swiftui/scene/defaultappstorage(_:)",
       "area": "SwiftUI/AppStorage",
       "compileProbe": "SwiftUI/AppStorage/compile_default_store"
+    },
+    {
+      "name": "AppStorage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AppStorage : Sendable where Value : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/appstorage",
+      "area": "SwiftUI/AppStorage",
+      "compileProbe": "SwiftUI/AppStorage/compile_conformances_AppStorage"
     }
   ]
 }
