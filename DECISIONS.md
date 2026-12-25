@@ -2073,6 +2073,9 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Rewritten: in `BACKLOG.md`, ids that have landed are gone from the `after=` lists. Merged: nothing.
 - Kept: the two stuck lines; `NashiHost/ListedOrientations` waits for the human's answer, `UIKit/SymbolImages` for nothing.
 - Not verified: of the ADRs that nothing outside this file and `BACKLOG.md` cites, about forty, only those with a single incident in the title were read for deletion. The grouping is the planner's reading of the reasons.
+- Amended 2026-12-25 (planner; the human's question through the console why `harness/work-build-speed` took five hours). Of these, 170 minutes went into eight kinds of build, one after another, three full rounds each, as the planner's goal asked. The choice was plain after the first round, and the pair that won was measured last.
+- Decision (5), rule for goals that ask for a measurement (PROMPT.md §4.4): one round of all candidates first, with the combination of the likely winners in it; then repeats only of those near the deciding bound; a stop as soon as the choice cannot change; and no measurement of what known numbers settle. The goals of `harness/uikit-jobs` and `harness/first-work-build` are rewritten by it.
+- What it gives up: a candidate whose first run was far off by chance is not looked at again. The load of the machine is noted beside each run, and processor time decides where it can.
 
 ## ADR-0339 — The overfit rule fails a landing only where the named gaps do not explain the difference of the rates
 

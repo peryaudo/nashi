@@ -204,6 +204,8 @@ Each role's standing instructions are in its agent definition, so the system pro
 
 **The design is held at three places (ADR-0351).** Before the planner writes a goal it reads the lines of §6, §8 and §9.1 that name the item's module or subject; the goal carries what they demand or names the section, and departs from a line only together with an ADR and the change of that line. For the reviewer a departure from these lines is a must-fix finding: one the diff makes goes to its owner, one the goal itself asks for goes to the planner. An ADR written inside an item that chooses a format, a dependency or an architecture names the lines it was held against, and the planner reads such ADRs in its daily review.
 
+**A measurement ends when the decision is plain (ADR-0337).** A goal that asks to choose by measuring names the deciding bound and has one round of all candidates first, the combination of the likely winners among them. Only candidates near the bound are repeated, and measuring stops as soon as no further run can change the choice. What known numbers can settle is computed and not measured.
+
 The planner orders the backlog: product items (those that change `Sources/` or add probes) come before process items, and a process item is queued only when a judge is wrong, a rule of §2 is at stake, or a product item cannot run. It keeps `BACKLOG.md` and `docs/known-gaps.md` to what is live; pruned content is deleted, not archived.
 
 ### 4.5 Flows
