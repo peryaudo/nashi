@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.append(str(HERE.parents[1] / "harness"))
 from check_details import PYTHON_FAILED, PYTHON_ID
+from checkout_env import tests_env
 
 
 def cases(suite):
@@ -42,6 +43,7 @@ def main(argv):
         sys.stderr.write("run_tests: usage: run_tests.py [--only <module.Class.method>...]\n")
         return 2
     wanted = set(argv[1:])
+    os.environ.update(tests_env(HERE.parents[1]))
     suite = unittest.defaultTestLoader.discover(str(HERE))
     if wanted:
         found = list(cases(suite))

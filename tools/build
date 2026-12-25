@@ -51,7 +51,7 @@ import time
 WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "harness"))
-from checkout_env import checkout_env
+from checkout_env import checkout_env, refused_under_tests, tests_env
 from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_UIKIT_IMPORTS, TARGET_EXECUTABLES
 
 LIMITED = os.path.join(WT, "harness", "limited")
@@ -88,11 +88,11 @@ def environment():
 ENV = environment()
 
 
-def run(args, log_path, cwd=None):
+def run(args, log_path, cwd=None, env=None):
     with open(log_path, "a") as log:
         log.write("$ " + " ".join(args) + "\n")
         log.flush()
-        return subprocess.run([LIMITED] + args, cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=ENV).returncode
+        return subprocess.run([LIMITED] + args, cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=env or ENV).returncode
 
 
 def swift_build(arguments, log_path, cwd=None):
@@ -414,7 +414,7 @@ def run_test_runners(runners, log_path):
     """Every runner at once, each as `swift test` runs it (its XCTest tests, then its Swift Testing
     tests), each under harness/limited; what each printed goes to the log whole, runner after runner."""
     def one(runner):
-        env = dict(ENV, NO_COLOR="1", LD_LIBRARY_PATH=os.pathsep.join(part for part in (ENV.get("LD_LIBRARY_PATH"), os.path.dirname(runner)) if part))
+        env = dict(tests_env(WT, ENV), NO_COLOR="1", LD_LIBRARY_PATH=os.pathsep.join(part for part in (ENV.get("LD_LIBRARY_PATH"), os.path.dirname(runner)) if part))
         parts = []
         for command, passing in (([runner], (0,)), ([runner, "--testing-library", "swift-testing"], (0, NO_TESTS_FOUND))):
             done = subprocess.run([LIMITED] + command, cwd=WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
@@ -473,6 +473,10 @@ def main():
         parser.error("--slot <n> goes with --stage and takes neither --test nor --filter; --cpus is a positive number")
     if args.macro_plugin_trial and (args.slot is not None or args.test or args.build_tests or args.filter):
         parser.error("--macro-plugin-trial cannot be combined with a slot or test build")
+    refused = refused_under_tests(WT, "tools/build", "build.lock (.build)")
+    if refused is not None:
+        print(refused, file=sys.stderr)
+        return 2
     args.test = args.test or bool(args.filter)
     threads = args.cpus or len(os.sched_getaffinity(0))
     ENV["NASHI_COMPILER_THREADS"] = "%d" % threads
@@ -527,7 +531,7 @@ def main():
                 say(log_path, "swift build ended with status %d" % status)
             if result["build_ok"] and args.test:
                 lock.close()  # the tests build nothing of the worktree
-                status = run(["swift", "test", "--skip-build", "--filter", args.filter], log_path) if args.filter else run_test_runners(test_runners(), log_path)
+                status = run(["swift", "test", "--skip-build", "--filter", args.filter], log_path, env=tests_env(WT, ENV)) if args.filter else run_test_runners(test_runners(), log_path)
                 result["tests_ok"] = status == 0
     except (Failed, OSError) as error:
         say(log_path, error if isinstance(error, Failed) else "%s: %s" % (error.filename or "a file", error.strerror))

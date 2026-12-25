@@ -93,6 +93,10 @@ def main(argv=None, root=None):
         # Runs of a random seed must never be judged again as a session's: no session is the sweep's.
         os.environ.pop(runner.SESSION, None)
         checkout = root or os.path.dirname(HERE)
+        refused = conform.refused_under_tests(checkout, "tools/seed-sweep", "runner.lock (.build/conform)")
+        if refused is not None:
+            print(refused, file=sys.stderr)
+            return 2
         os.environ.update(conform.checkout_env(checkout))
         return sweep(conform, checkout, runs, timeout)
     except Exception:

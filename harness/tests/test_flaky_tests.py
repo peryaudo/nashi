@@ -194,6 +194,7 @@ class FlakyCheckTest(unittest.TestCase):
         (directory / "harness").mkdir()
         shutil.copy2(ROOT / RUNNER, directory / RUNNER)
         shutil.copy2(ROOT / "harness/check_details.py", directory / "harness/check_details.py")
+        shutil.copy2(ROOT / "harness/checkout_env.py", directory / "harness/checkout_env.py")
         for name, body in files.items():
             (directory / "Tests/NashiBuildTests" / name).write_text("import os, signal, unittest\n" + body)
         done = subprocess.run([sys.executable, "-B", RUNNER, *args], cwd=directory,

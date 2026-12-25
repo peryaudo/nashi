@@ -3,6 +3,30 @@
 import os
 import sys
 
+# The worktrees whose unit tests or self-tests a process runs under, one root on each line. The
+# tools that take a lock `make check` holds while those tests run refuse such a root, since a test
+# that started one could only wait for it (ADR-0345).
+TESTS_OF = "NASHI_TESTS_OF"
+
+
+def tests_env(checkout, environ=None):
+    """The environment for the tests of the checkout, beside the marks already there."""
+    env = dict(os.environ if environ is None else environ)
+    roots = [root for root in env.get(TESTS_OF, "").split("\n") if root]
+    env[TESTS_OF] = "\n".join(dict.fromkeys([*roots, os.path.realpath(checkout)]))
+    return env
+
+
+def refused_under_tests(checkout, tool, lock):
+    """What `tool` says instead of running on the checkout under the mark of its tests, whether or
+    not `lock` is held now; None where the checkout has no mark."""
+    root = os.path.realpath(checkout)
+    if root not in os.environ.get(TESTS_OF, "").split("\n"):
+        return None
+    return ("%s: refused: this process runs under the tests of %s, and %s takes %s of that worktree, which `make check` "
+            "holds while tests run, so a test that starts it waits until its time limit. Build in a directory of the "
+            "test's own, or run it on another root (%s is set)." % (tool, root, tool, lock, TESTS_OF))
+
 
 def may_read_transcripts(role):
     # The reviewer can see holdout source in the item diff.

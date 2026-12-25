@@ -18,6 +18,10 @@ utilization of each phase, and writes them to .build/check-phases.json, which ha
 `tools/check --records` (`make check-records`) runs the checks that read a record file alone,
 which harness/land does where a passed check still stands (harness/land-result.md).
 
+The unit tests and self-tests run under NASHI_TESTS_OF (harness/checkout_env.py): tools/check,
+tools/conform, tools/build and the other tools that take its locks refuse their worktree under it
+(ADR-0345).
+
 Every selected test runs. A unit-test or tool self-test command that exits 1 with named failing
 cases passes as quarantined when every case is listed in harness/flaky-tests.txt. Lints, build,
 probes and hook tests are protected. Main adds entries through the flaky loop, and only the
@@ -36,6 +40,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(WT, "harness"))
 from check_details import APP_SCENARIO_LIVE, failed_output, public_output
 from holdout_names import HoldoutNames
+from checkout_env import refused_under_tests, tests_env
 import flaky_tests
 
 TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
@@ -87,7 +92,7 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 -B harness/tests/test_landing_clashes.py", "python3 harness/tests/test_land_records.py", "python3 harness/tests/test_land_trial.py", "python3 harness/tests/test_record_files.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
-              "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
+              "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
               BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 # The self-tests that read a record file of the repository (harness/record_files.py).
@@ -95,6 +100,9 @@ RECORD_TESTS = ["python3 harness/tests/test_appends_merge.py", "python3 harness/
                 "python3 harness/tests/test_dispatch.py ConsoleNameTests"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
 FUZZ_TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
+# The self-tests this file starts, which run under the mark of their worktree (harness/checkout_env.py).
+# `tools/conform --selftest` takes the worktree's locks itself and marks the tests it starts.
+SELF_TESTS = frozenset([*TOOL_TESTS, *RECORD_TESTS, *TOOLCHAIN_TESTS, FUZZ_TESTS, "tools/hook-test"]) - {"tools/conform --selftest"}
 # A change below these runs the smoke list: probes sampled across all modules.
 FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$)")
 MODULE = re.compile(r"(?:Sources|conformance/probes|conformance/holdout|conformance/goldens(?:/_holdout)?|conformance/regressions)/([A-Za-z][A-Za-z0-9_]*)/")
@@ -200,6 +208,8 @@ def cpu():
 
 
 def step(command, cwd=WT, env=None):
+    if command in SELF_TESTS:
+        env = tests_env(cwd, env)
     # Under harness/limited: in the slice of the builds and tests, with a memory limit of its own.
     done = subprocess.run(["harness/limited", "bash", "-c", command], cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
     return command, done.returncode, done.stdout
@@ -248,7 +258,16 @@ def main():
     if sys.argv[1:] == ["--observation-commands"]:
         print(json.dumps(sorted(OBSERVABLE)))
         return 0
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print(__doc__)
+        return 0
     validate_only = sys.argv[1:] == ["--validate-flaky-list"]
+    # A command line alone: the tests that call main() put stand-ins for what locks.
+    if __name__ == "__main__" and not validate_only:
+        refused = refused_under_tests(WT, "tools/check", "build.lock and runner.lock (.build)")
+        if refused is not None:
+            print(refused, file=sys.stderr)
+            return 2
     try:
         entries = flaky_entries()
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

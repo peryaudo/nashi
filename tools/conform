@@ -251,7 +251,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "fuzz", "minimize"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "harness"))
 from flaky_observations import record_areas  # noqa: E402
 from check_details import HOLDOUT_REPORT_DIR, HOLDOUT_REPORT_PREFIX, HOLDOUT_REPORT_SUFFIX  # noqa: E402
-from checkout_env import checkout_env  # noqa: E402
+from checkout_env import checkout_env, refused_under_tests, tests_env  # noqa: E402
 import compare  # noqa: E402
 import fuzzlib  # noqa: E402
 import fuzzlinux  # noqa: E402
@@ -338,7 +338,7 @@ def selftest():
     at that directory. A module in which no test ran fails, named. With NASHI_CONFORM_SERIAL
     the directories run one after another in one process each, as before; the tests themselves
     run with it set."""
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"})
+    env = tests_env(os.path.dirname(HERE), dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"}))
     # The tests run in no session of the caller's: each of their runs is made.
     env.pop(runner.SESSION, None)
     # A test that calls selftest() with subprocess.run replaced gets the serial run unless it asks
@@ -1200,7 +1200,7 @@ def fuzzer_checks(root):
     judges either: the tests of their machinery (fuzz/minimize/tests), run as the judges' own
     tests are, and then the self-check of every fuzzer of the tree (fuzz/<Module>/check.py),
     which builds it. Returns the exit code: 0 only when all of it passed."""
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"})
+    env = tests_env(os.path.dirname(HERE), dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"}))
     env.pop(runner.SESSION, None)
     tests = os.path.join(os.path.dirname(fuzzlib.__file__), "tests")
     status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", tests, "-p", "test_*.py"],
@@ -1576,6 +1576,15 @@ def forking():
         verify.subprocess = real
 
 
+def refused_command(root):
+    """Says so and is true where a command line that takes a lock of the tree runs under the mark of
+    its tests. The judges' tests that call main() put stand-ins for what locks."""
+    refused = __name__ == "__main__" and refused_under_tests(root, "tools/conform", "runner.lock (.build/conform) and build.lock")
+    if refused:
+        print(refused, file=sys.stderr)
+    return bool(refused)
+
+
 def main(argv=None):
     """The command, with the arguments of the command line or those given. Returns its exit code."""
     parser = argparse.ArgumentParser(description="Judge probes against goldens (PROMPT.md §7.3).")
@@ -1656,10 +1665,14 @@ def main(argv=None):
             parser.error("the retraction of chance passes is --retract-chance-passes --holdout --adr <n>")
         if args.timeout is None:
             args.timeout = runner.DEFAULT_TIMEOUT
+        if refused_command(os.path.dirname(HERE)):
+            return 2
         return retract_chance_passes(args, os.path.dirname(HERE))
     if args.changed is not None or args.smoke is not None:
         if args.timeout is None:
             args.timeout = runner.DEFAULT_TIMEOUT
+        if refused_command(os.path.dirname(HERE)):
+            return 2
         try:
             return changed(args, os.path.dirname(HERE))
         except judge.ConformError as error:
@@ -1679,6 +1692,8 @@ def main(argv=None):
             parser.error("--same-as-serial runs every probe of the tree twice and writes nothing; it takes --timeout, not --%s" % others[0].replace("_", "-"))
         if args.timeout is None:
             args.timeout = runner.DEFAULT_TIMEOUT
+        if refused_command(os.path.dirname(HERE)):
+            return 2
         return same_as_serial(args, os.path.dirname(HERE))
     if args.target_areas:
         others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
@@ -1692,6 +1707,8 @@ def main(argv=None):
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check") if getattr(args, name)]
         if others:
             parser.error("--regressions runs the regression cases of this tree and nothing else; it takes --modules and --json, not --%s" % others[0].replace("_", "-"))
+        if refused_command(os.path.dirname(HERE)):
+            return 2
         return regressions_alone(args, os.path.dirname(HERE))
     if args.fuzz is not None:
         others = [name for name in ("filter", "results", "root", "modules", "discard", "oracle_daemon") if getattr(args, name) is not None]
@@ -1702,6 +1719,9 @@ def main(argv=None):
             parser.error("--fuzz --check runs the tasks of fuzz/<Module>/check.py; it takes no --seeds, --input, or --output")
         if not args.check and (args.seeds is None) == (args.input is None):
             parser.error("--fuzz takes either --seeds <start> <count> or --input <batch file>, or --check")
+        # A judge's test reaches the runner, which refuses its build before it takes the lock.
+        if not os.environ.get(runner.SELFTEST) and refused_command(os.path.dirname(HERE)):
+            return 2
         return fuzz(args, os.path.dirname(HERE))
     if args.seeds is not None or args.input is not None or args.output is not None or args.check:
         parser.error("--seeds, --input, --output, and --check belong to --fuzz")
@@ -1736,6 +1756,9 @@ def main(argv=None):
         except OSError as error:
             print("conform: the conformance tree cannot be read or written: %s" % error.strerror, file=sys.stderr)
             return 2
+    # What is left runs probes or the tests that go before them.
+    if refused_command(args.root or os.path.dirname(HERE)):
+        return 2
     if args.selftest:
         return 1 if selftest() else 0
     mode = "ratchet" if args.ratchet else "gate" if args.gate else "verify" if args.verify_judges else "plain"
