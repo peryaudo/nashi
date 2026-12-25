@@ -69,6 +69,7 @@
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 353.253731, 386.0, 512.746269],
         "modal": [8.0, 353.253731, 386.0, 480.099502],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -77,6 +78,7 @@
       "key": "step0Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -115,6 +117,7 @@
       "key": "step1Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 257.233831, 386.0, 608.766169],
         "modal": [8.0, 257.233831, 386.0, 576.119403],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -123,6 +126,7 @@
       "key": "step1Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -161,6 +165,7 @@
       "key": "step2Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 161.21393, 386.0, 704.78607],
         "modal": [8.0, 161.21393, 386.0, 672.139303],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -169,6 +174,7 @@
       "key": "step2Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -207,6 +213,7 @@
       "key": "step3Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 113.20398, 386.0, 752.79602],
         "modal": [8.0, 113.20398, 386.0, 720.149254],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -215,6 +222,7 @@
       "key": "step3Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -253,6 +261,7 @@
       "key": "step4Frames",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 70.0, 402.0, 804.0],
         "modal": [0.0, 70.0, 402.0, 770.0],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -261,6 +270,7 @@
       "key": "step4Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -299,6 +309,7 @@
       "key": "step5Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 108.402985, 386.0, 757.597015],
         "modal": [8.0, 108.402985, 386.0, 724.950249],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -307,6 +318,7 @@
       "key": "step5Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -345,6 +357,7 @@
       "key": "step6Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 103.60199, 386.0, 762.39801],
         "modal": [8.0, 103.60199, 386.0, 729.751244],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -353,6 +366,7 @@
       "key": "step6Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -391,6 +405,7 @@
       "key": "step7Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 98.800995, 386.0, 767.199005],
         "modal": [8.0, 98.800995, 386.0, 734.552239],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
@@ -399,6 +414,7 @@
       "key": "step7Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
         "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
@@ -409,34 +425,36 @@
       "value": {}
     },
     {
-      "key": "step8ImmediateEvents",
+      "key": "step8Events",
       "kind": "value",
       "value": []
     },
     {
-      "key": "step8Events",
-      "kind": "value",
-      "value": ["write:false", "onDismiss", "disappear:modal"]
-    },
-    {
       "key": "step8State",
       "kind": "value",
-      "value": ["false", "nil", "-"]
+      "value": ["true", "nil", "-"]
     },
     {
       "key": "step8Presented",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "step8Style",
       "kind": "value",
-      "value": null
+      "value": 2
+    },
+    {
+      "key": "step8ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 97.840796, 386.0, 768.159204]
     },
     {
       "key": "step8Frames",
       "kind": "geometry",
       "value": {
+        "full": [8.0, 97.840796, 386.0, 768.159204],
+        "modal": [8.0, 97.840796, 386.0, 735.512438],
         "root": [0.0, 62.0, 402.0, 778.0]
       }
     },
@@ -444,6 +462,8 @@
       "key": "step8Insets",
       "kind": "geometry",
       "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
+        "modal": [0.0, 0.0, 34.0, 0.0],
         "root": [62.0, 0.0, 34.0, 0.0]
       }
     },
@@ -451,9 +471,197 @@
       "key": "step8Values",
       "kind": "value",
       "value": {}
+    },
+    {
+      "key": "step9Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step9State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step9Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step9Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step9ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 96.880597, 386.0, 769.119403]
+    },
+    {
+      "key": "step9Frames",
+      "kind": "geometry",
+      "value": {
+        "full": [8.0, 96.880597, 386.0, 769.119403],
+        "modal": [8.0, 96.880597, 386.0, 736.472637],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step9Insets",
+      "kind": "geometry",
+      "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step9Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step10Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step10State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step10Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step10Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step10ControllerFrame",
+      "kind": "geometry",
+      "value": [0.0, 72.0, 402.0, 802.0]
+    },
+    {
+      "key": "step10Frames",
+      "kind": "geometry",
+      "value": {
+        "full": [0.0, 72.0, 402.0, 802.0],
+        "modal": [0.0, 72.0, 402.0, 768.0],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step10Insets",
+      "kind": "geometry",
+      "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step10Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step11Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step11State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step11Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step11Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step11ControllerFrame",
+      "kind": "geometry",
+      "value": [0.0, 71.0, 402.0, 803.0]
+    },
+    {
+      "key": "step11Frames",
+      "kind": "geometry",
+      "value": {
+        "full": [0.0, 71.0, 402.0, 803.0],
+        "modal": [0.0, 71.0, 402.0, 769.0],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step11Insets",
+      "kind": "geometry",
+      "value": {
+        "full": [0.0, 0.0, 0.0, 0.0],
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step11Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step12ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step12Events",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "step12State",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "step12Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step12Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step12Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step12Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step12Values",
+      "kind": "value",
+      "value": {}
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "84352c35ee8510933d7156c47a0bcb31b8a2b5ceb254239b53cf1a3eea0350b8"
+  "source_sha256": "a963b6d375fd2eb5d34732f59f5c0316c15fad266f9739e15810bb9ec3110cc0"
 }
