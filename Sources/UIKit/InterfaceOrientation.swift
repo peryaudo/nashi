@@ -88,9 +88,30 @@ internal enum InterfaceGeometry {
             : CGSize(width: size.width, height: size.height - exclusion(for: .portrait).top)
     }
 
+    // What the app's Info.plist lists for this iPhone; an app that lists none supports every orientation.
+    private static var listedMask: UIInterfaceOrientationMask {
+        let key = "UISupportedInterfaceOrientations"
+        // The most specific variant first, in CoreFoundation's order (CFBundle_InfoPlist.c).
+        let variants = ["-iphoneos~iphone", "~iphone", "-iphoneos", ""]
+        let information = Bundle.main.infoDictionary ?? [:]
+        guard let variant = variants.first(where: { information[key + $0] != nil }),
+              let listed = information[key + variant] else { return .all }
+        guard let names = listed as? [String] else { nashiUnimplemented(key) }
+        let mask = names.reduce(into: UIInterfaceOrientationMask()) { mask, name in
+            switch name {
+            case "UIInterfaceOrientationPortrait": mask.insert(.portrait)
+            case "UIInterfaceOrientationPortraitUpsideDown": mask.insert(.portraitUpsideDown)
+            case "UIInterfaceOrientationLandscapeLeft": mask.insert(.landscapeLeft)
+            case "UIInterfaceOrientationLandscapeRight": mask.insert(.landscapeRight)
+            default: nashiUnimplemented(key)
+            }
+        }
+        return mask.isEmpty ? .all : mask
+    }
+
     static func applicationMask(for window: UIWindow?) -> UIInterfaceOrientationMask {
         let application = UIApplication.shared
-        return application.delegate?.application?(application, supportedInterfaceOrientationsFor: window) ?? .all
+        return application.delegate?.application?(application, supportedInterfaceOrientationsFor: window) ?? listedMask
     }
 
     // The root, or the topmost presented controller that fills the window.

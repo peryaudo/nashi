@@ -74,6 +74,18 @@ Launch log `Tests/OrientationApp.recorded-launch.json`.
   for a supported portrait and requests of landscape right and of both landscapes, listed as
   `landscapeLeft, landscapeRight`.
 
+## The list of `Info.plist`
+
+- The application's mask is the delegate's answer. Where the delegate gives none, it is what
+  `UISupportedInterfaceOrientations` lists, and 30 for an app that lists none. The key and its values are in
+  [PropertyListKeys.md](../nashi/PropertyListKeys.md), "Orientation".
+- Of the variants of the key that fit the session's iPhone the first of `-iphoneos~iphone`, `~iphone`,
+  `-iphoneos` and the plain key is read, and none for another device. This order is that of Apple's
+  CoreFoundation, `_CopySortedOverridesForBaseKey` in
+  https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFBundle_InfoPlist.c
+- A first root controller is loaded into a listed orientation, so an app that lists no portrait starts in
+  landscape, right where both landscapes are allowed (Nashi's own, not observed on the oracle).
+
 ## Documented
 
 - The delegate's answer, else `Info.plist`, is the application's mask; it and the mask of the root controller, or
@@ -107,6 +119,11 @@ Launch log `Tests/OrientationApp.recorded-launch.json`.
 - A navigation controller's or a container's part in the status bar: only `childForStatusBarHidden` is followed.
 - Which of two views decides `statusBarHidden` or `persistentSystemOverlays`: one that hides wins.
 - The preferred presentation orientation in landscape: it is the shown orientation.
+- An app with its own `Info.plist` list, no probe having one: whether its screen is already in landscape while
+  the application launches, before it has a root controller (the target's is portrait until then), and what the
+  default masks of controllers and of `UIApplication` are under each list. An app whose list and variants differ,
+  launched on the oracle without a delegate method, would settle both.
+- An empty list is taken as none. A value that is no list of names, or a name that is none of the four, traps.
 - Portrait upside down, the keyboard in landscape, and scroll indicators in landscape.
 - A change of the status bar's hiding does not lay out anything, as in portrait nothing moves.
 

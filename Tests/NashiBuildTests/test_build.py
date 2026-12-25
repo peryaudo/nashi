@@ -951,6 +951,108 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             self.assertEqual(size(), [402, 874])
             command("lifecycle", "terminate")
 
+    def test_info_plist_orientations_bound_what_a_session_turns_to(self):
+        upright, side = [402, 874], [874, 402]
+        names = lambda *names: ["UIInterfaceOrientation" + name for name in names]
+        portrait = names("Portrait")
+        both = names("Portrait", "LandscapeLeft", "LandscapeRight")
+        landscape = names("LandscapeLeft", "LandscapeRight")
+        key = "UISupportedInterfaceOrientations"
+        # The entries of each app's Info.plist, then its size at launch, turned on its side and upright.
+        apps = {
+            "fewer than the default": ({key: portrait}, upright, upright, upright),
+            "iPhone variant narrower": ({key: both, key + "~iphone": portrait}, upright, upright, upright),
+            "iPhone variant wider": ({key: portrait, key + "~iphone": both}, upright, side, upright),
+            "iPad variant only": ({key: both, key + "~ipad": portrait}, upright, side, upright),
+            "platform and device before device": (
+                {key: portrait, key + "~iphone": portrait, key + "-iphoneos~iphone": both}, upright, side, upright),
+            "only landscape": ({key: landscape}, side, side, side),
+            "delegate allows more": ({key: portrait, "DelegateAllowsAll": True}, upright, side, upright),
+        }
+        with tempfile.TemporaryDirectory(prefix="nashi-app-listed-orientations-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text("""import UIKit
+
+class ListedDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIViewController()
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+
+class AllowingDelegate: ListedDelegate {
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        .all
+    }
+}
+let allows = Bundle.main.object(forInfoDictionaryKey: "DelegateAllowsAll") != nil
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil,
+                  NSStringFromClass(allows ? AllowingDelegate.self : ListedDelegate.self))
+""")
+            plain = plistlib.loads((package / "Info.plist").read_bytes())
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=package,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def size():
+                return json.loads(command("tree"))["frame"][2:]
+
+            for app, (entries, launched, turned, returned) in apps.items():
+                with self.subTest(app):
+                    (package / "Info.plist").write_bytes(plistlib.dumps({**plain, **entries}))
+                    command("build")
+                    command("run")
+                    self.assertEqual(size(), launched)
+                    command("set", "orientation", "landscape")
+                    self.assertEqual(size(), turned)
+                    command("set", "orientation", "portrait")
+                    self.assertEqual(size(), returned)
+                    command("lifecycle", "terminate")
+
+    def test_swiftui_app_that_lists_only_landscape_starts_on_its_side(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-swiftui-landscape-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").unlink()
+            log = Path(scratch) / "offered.log"
+            (package / "Sources/MinimalApp/App.swift").write_text("""import SwiftUI
+
+@main struct MinimalApp: App {
+    var body: some Scene {
+        WindowGroup {
+            GeometryReader { proxy in
+                Color.clear.onAppear {
+                    try! "\\(Int(proxy.size.width)) by \\(Int(proxy.size.height))".write(
+                        toFile: "LOG", atomically: true, encoding: .utf8)
+                }
+            }
+        }
+    }
+}
+""".replace("LOG", str(log)))
+            plain = plistlib.loads((package / "Info.plist").read_bytes())
+            (package / "Info.plist").write_bytes(plistlib.dumps(
+                {**plain, "UISupportedInterfaceOrientations": ["UIInterfaceOrientationLandscapeRight"]}))
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=package,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("build")
+            command("run")
+            self.assertEqual(json.loads(command("tree"))["frame"][2:], [874, 402])
+            # The window's safe area in landscape.
+            self.assertEqual(log.read_text(), "750 by 382")
+            command("lifecycle", "terminate")
+
     def test_network_command_changes_what_path_monitors_report(self):
         # docs/spec/Network/PathMonitor.md, N1-N4: no golden can show an offline path.
         with tempfile.TemporaryDirectory(prefix="nashi-app-path-") as scratch:

@@ -7,6 +7,9 @@ Open, not verified against the oracle:
   controller returns `prefersStatusBarHidden` true, with the bar shown and hidden, and a plain parent whose child
   returns true without the parent overriding `childForStatusBarHidden`. It needs new probes.
 - The order of a turn's calls, the coordinator's blocks and `viewSafeAreaInsetsDidChange`.
+- No probe has a host whose `Info.plist` lists orientations, so the list's part is not verified against the oracle:
+  the screen's orientation during the launch of an app that lists no portrait, and the default masks under a
+  list, are not recorded.
 - A delegate that overrides the supported orientations is observed only by the launch log of
   `Tests/OrientationApp`, not by a probe.
 - Navigation containers and SwiftUI readers are probed in one landscape side only.
@@ -21,9 +24,9 @@ Not implemented (those declared trap with their name):
 
 - A refused geometry request whose requested or supported mask names portrait beside a landscape, portrait upside
   down or nothing traps (see the open point above on the error's description).
-- The app's own list of supported orientations in its `Info.plist` is not read; that is
-  `NashiHost/ListedOrientations`. A session turns by the masks of the delegate and the view controllers only, so an
-  app that lists fewer orientations and has no delegate method can still turn to all of them, without a trap.
+- An `UISupportedInterfaceOrientations` value that is no list of names, or holds a name that is none of the four,
+  traps with the key's name.
+- `Bundle.infoDictionary` keeps the variants of a key as written; only the orientation list is chosen among them.
 - `UIViewController.prefersInterfaceOrientationLocked`, `setNeedsUpdateOfPrefersInterfaceOrientationLocked()`,
   `childForInterfaceOrientationLock`, `UIApplication.invalidInterfaceOrientationException`,
   `UIApplication.statusBarHidden` and the other deprecated status bar and orientation members.
@@ -48,5 +51,7 @@ Not implemented (those declared trap with their name):
 - `UIView.autoresizingMask` with a flexible margin (traps); a mask only read from a loaded root view does not
   resize that view.
 - The software keyboard in landscape (traps), portrait upside down (traps).
-- The `INFOPLIST_KEY_UISupportedInterfaceOrientations` build settings of a project without the key in its plist.
+- The `INFOPLIST_KEY_UISupportedInterfaceOrientations` build settings, plain and by device, of a project without
+  the key in its plist: such an app lists none, so a session turns it to any orientation, with the build's
+  warning and no trap.
 - Review finding open, not verified against the oracle: `Sources/UIKit/InterfaceOrientation.swift`:85: The size `viewWillTransition(to:with:)` passes on a turn to a controller presented `.overFullScreen`, `.overCurrentContext` or `.custom`: the target passes the size it passes a sheet.
