@@ -156,7 +156,7 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
     UIView.setAnimationsEnabled(false)
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.06)
         window.layoutIfNeeded()
     }
     defer {
@@ -219,10 +219,14 @@ func probe_SwiftUI_Covers_detent_height_zero(_ r: Recorder) {
         AnyView(Measured(journal: journal, name: "root")
             .sheet(isPresented: flag, onDismiss: { journal.events.append("onDismiss") }) {
                 Measured(journal: journal, name: "modal")
-                    .presentationDetents([.height(0)])
+                    .presentationDetents([.height(([0, 1, 5, 15, 20] as [CGFloat])[min(revision, 4)])])
             })
     }, steps: [
         Step { journal.show?(true) },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
         Step(immediate: true) { journal.show?(false) },
     ])
 }

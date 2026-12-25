@@ -36,3 +36,8 @@ Pages under https://developer.apple.com/documentation/swiftui.
 - What a custom detent reads of the system's environment values (color scheme, size class, type size): the target gives the defaults.
 - The indicator in dark appearance (the target adds where light appearance takes), and the indicator's accessibility element, which the target does not give.
 - A drag that starts in a list or scroll view does not move the sheet.
+
+## Not probed
+
+- What a custom detent reads for `dynamicTypeSize` and `verticalSizeClass` through its context. The target declares neither key, nor the window's trait overrides. A custom detent that logs both in a
+  window with a larger type size, and on a compact height, would settle it.

@@ -156,7 +156,7 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
     UIView.setAnimationsEnabled(false)
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.06)
         window.layoutIfNeeded()
     }
     defer {
@@ -284,15 +284,20 @@ private func edges(_ drawing: Drawing, fill: [Double], column: Int, row: Int) ->
 @MainActor
 func probe_SwiftUI_Covers_indicator_visible_one_detent(_ r: Recorder) {
     let journal = Journal()
+    var sheetTop: Int?
     observe(r, journal, make: { journal, flag, _, selected, revision in
         AnyView(Measured(journal: journal, name: "root", color: Color(.sRGB, red: 0.9, green: 0.9, blue: 0.9), ignoresInsets: true)
             .sheet(isPresented: flag, onDismiss: { journal.events.append("onDismiss") }) {
-                Measured(journal: journal, name: "modal", color: Color(.sRGB, red: 0, green: 0.25, blue: 0.75), ignoresInsets: true)
+                Measured(journal: journal, name: "modal", color: [Color(.sRGB, red: 0, green: 0.25, blue: 0.75),
+                    Color(.sRGB, red: 0.5, green: 0.5, blue: 0.5), Color(.sRGB, red: 0, green: 0, blue: 0)][min(revision, 2)],
+                    ignoresInsets: true)
                     .presentationDetents([.medium])
                     .presentationDragIndicator(.visible)
             })
     }, steps: [
         Step { journal.show?(true) },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
     ], also: { phase, window, presented in
         guard presented != nil, let frame = journal.frames["modal"],
               let drawing = Drawing(window) else { return }
@@ -301,9 +306,13 @@ func probe_SwiftUI_Covers_indicator_visible_one_detent(_ r: Recorder) {
         let fill = drawing.color(x, y)
         r.record(phase + "Fill", fill, as: .sample)
         let column = Int(x * 3)
-        guard let found = edges(drawing, fill: fill, column: column, row: Int(y * 3)) else { return }
-        r.record(phase + "SheetTop", points(found[1]), as: .geometry)
-        let marked = (found[1] + 3..<found[1] + 72).filter {
+        if sheetTop == nil {
+            sheetTop = edges(drawing, fill: fill, column: column, row: Int(y * 3))?[1]
+        }
+        guard let top = sheetTop else { return }
+        r.record(phase + "SheetTop", points(top), as: .geometry)
+        if phase == "step0" { window.overrideUserInterfaceStyle = .dark }
+        let marked = (top + 3..<top + 72).filter {
             !near(drawing.pixel(column: column, row: $0), fill, 0.03)
         }
         guard let first = marked.first, let last = marked.last else {
@@ -316,7 +325,7 @@ func probe_SwiftUI_Covers_indicator_visible_one_detent(_ r: Recorder) {
         while left > column - 150, !near(drawing.pixel(column: left - 1, row: middle), fill, 0.03) { left -= 1 }
         while right < column + 150, !near(drawing.pixel(column: right + 1, row: middle), fill, 0.03) { right += 1 }
         r.record(phase + "Indicator", true)
-        r.record(phase + "IndicatorRect", [points(left), points(first - found[1]), points(right + 1 - left),
+        r.record(phase + "IndicatorRect", [points(left), points(first - top), points(right + 1 - left),
                                            points(last + 1 - first)], as: .geometry)
         r.record(phase + "IndicatorRGBA", drawing.pixel(column: column, row: middle), as: .sample)
     })

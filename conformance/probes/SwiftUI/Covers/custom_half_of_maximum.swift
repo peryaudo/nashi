@@ -156,7 +156,7 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
     UIView.setAnimationsEnabled(false)
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.06)
         window.layoutIfNeeded()
     }
     defer {
@@ -228,7 +228,11 @@ private enum Calls {
     nonisolated(unsafe) static var maxima: [Double] = []
     nonisolated(unsafe) static var numbers: [Int] = []
 
+    nonisolated(unsafe) static var schemes: [String] = []
+
     static func note(_ context: PresentationDetent.Context) {
+        let read = describeScheme(context.colorScheme)
+        if !schemes.contains(read) { schemes.append(read) }
         count += 1
         let maximum = Double(context.maxDetentValue)
         if maxima.last != maximum { maxima.append(maximum) }
@@ -240,6 +244,21 @@ private enum Calls {
         count = 0
         maxima = []
         numbers = []
+        schemes = []
+    }
+}
+
+private func describeScheme(_ scheme: ColorScheme) -> String {
+    scheme == .dark ? "dark" : "light"
+}
+
+private struct SchemeReader: View {
+    let journal: Journal
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        journal.values["content"] = describeScheme(scheme)
+        return Color.clear
     }
 }
 
@@ -273,6 +292,7 @@ func probe_SwiftUI_Covers_custom_half_of_maximum(_ r: Recorder) {
         AnyView(Measured(journal: journal, name: "root")
             .sheet(isPresented: flag, onDismiss: { journal.events.append("onDismiss") }) {
                 Measured(journal: journal, name: "modal")
+                    .overlay { SchemeReader(journal: journal) }
                     .environment(\.detentNumber, 90)
                     .presentationDetents([.custom(Half.self)])
             }
@@ -280,8 +300,15 @@ func probe_SwiftUI_Covers_custom_half_of_maximum(_ r: Recorder) {
     }, steps: [
         Step { journal.show?(true) },
         Step(immediate: true) { journal.show?(false) },
-    ], also: { phase, _, _ in
+        Step { journal.show?(true) },
+        Step(immediate: true) { journal.show?(false) },
+    ], also: { phase, window, _ in
         r.record(phase + "Maxima", Calls.maxima, as: Calls.maxima.isEmpty ? .value : .geometry)
         r.record(phase + "Numbers", Calls.numbers)
+        r.record(phase + "Schemes", Calls.schemes)
+        Calls.schemes = []
+        if phase == "step1" {
+            window.overrideUserInterfaceStyle = .dark
+        }
     })
 }

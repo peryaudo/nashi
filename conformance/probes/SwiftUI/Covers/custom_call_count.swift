@@ -156,7 +156,7 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
     UIView.setAnimationsEnabled(false)
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.06)
         window.layoutIfNeeded()
     }
     defer {
@@ -269,18 +269,34 @@ func probe_SwiftUI_Covers_custom_call_count(_ r: Recorder) {
     Calls.reset()
     defer { Calls.reset() }
     let journal = Journal()
-    observe(r, journal, make: { journal, flag, _, _, revision in
-        AnyView(Measured(journal: journal, name: "root")
+    journal.labels = [("large", .large), ("half", .custom(Half.self)), ("byNumber", .custom(ByNumber.self))]
+    observe(r, journal, detent: .custom(Half.self), make: { journal, flag, chosen, selected, revision in
+        let detentBinding = selected()
+        let two = chosen.wrappedValue != nil
+        let height: CGFloat? = revision == 0 ? nil : 300 + CGFloat(revision) * 10
+        return AnyView(Measured(journal: journal, name: "root", height: height)
             .sheet(isPresented: flag, onDismiss: { journal.events.append("onDismiss") }) {
                 Measured(journal: journal, name: "modal")
                     .environment(\.detentNumber, 90)
-                    .presentationDetents([.custom(Half.self)])
+                    .presentationDetents(two ? [.custom(Half.self), .custom(ByNumber.self)]
+                                             : [.custom(Half.self), .large], selection: detentBinding)
             }
             .environment(\.detentNumber, 17))
     }, steps: [
         Step { journal.show?(true) },
+        Step { journal.revise?() },
+        Step { journal.select?(.large) },
+        Step(immediate: true) { journal.show?(false) },
+        Step {
+            journal.select?(.custom(Half.self))
+            journal.setItem?(Item(id: 1))
+            journal.show?(true)
+        },
+        Step { journal.revise?() },
+        Step { journal.select?(.custom(ByNumber.self)) },
         Step(immediate: true) { journal.show?(false) },
     ], also: { phase, _, _ in
         r.record(phase + "Calls", Calls.count)
+        Calls.count = 0
     })
 }
