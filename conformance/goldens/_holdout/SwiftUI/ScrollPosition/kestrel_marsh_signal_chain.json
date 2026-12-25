@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/kestrel_marsh_signal_chain",
+  "records": [
+    {
+      "key": "jump",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "jumpOffset",
+      "kind": "geometry",
+      "value": [0.0, 220.0]
+    },
+    {
+      "key": "point",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pointOffset",
+      "kind": "geometry",
+      "value": [0.0, 75.0]
+    },
+    {
+      "key": "glide",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,75.0) velocity=(0.0,0.0)", "phase animating>idle offset=(0.0,868.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "glideOffset",
+      "kind": "geometry",
+      "value": [0.0, 868.0]
+    },
+    {
+      "key": "push",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,868.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "pushOffset",
+      "kind": "geometry",
+      "value": [0.0, 868.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79731407f68a70fbeaf8d0a11fb9acdf2e5a42ea417ca45d319191ba7f0bda5a"
+}

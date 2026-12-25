@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ScrollPosition/keyboard_focus_while_program_scrolls",
+  "records": [
+    {
+      "key": "automatic",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "automaticLog",
+      "kind": "value",
+      "value": ["focused true"]
+    },
+    {
+      "key": "immediately",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "immediatelyLog",
+      "kind": "value",
+      "value": ["focused true", "focused false"]
+    },
+    {
+      "key": "interactively",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "interactivelyLog",
+      "kind": "value",
+      "value": ["focused true"]
+    },
+    {
+      "key": "never",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "neverLog",
+      "kind": "value",
+      "value": ["focused true", "focused false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "011fcf08b5c905e961ed6bf6ec3e744c53649d564aa3a56c265bedd126e8281f"
+}

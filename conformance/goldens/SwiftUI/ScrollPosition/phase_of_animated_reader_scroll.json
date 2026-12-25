@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/phase_of_animated_reader_scroll",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,-62.0) velocity=(0.0,0.0)", "phase animating>idle offset=(0.0,1786.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "downOffset",
+      "kind": "geometry",
+      "value": [0.0, 1786.0]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,1786.0) velocity=(0.0,0.0)", "phase animating>idle offset=(0.0,-62.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "upOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb11a89eef3bd48b4092c7c09408282f27cb88fb0d6be72832ca6c3927e507cb"
+}

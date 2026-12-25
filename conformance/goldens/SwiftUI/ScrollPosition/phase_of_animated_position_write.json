@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/phase_of_animated_position_write",
+  "records": [
+    {
+      "key": "edge",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,-62.0) velocity=(0.0,0.0)", "phase animating>idle offset=(0.0,2328.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "edgeOffset",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "id",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,2328.0) velocity=(0.0,0.0)", "phase animating>idle offset=(0.0,202.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "idOffset",
+      "kind": "geometry",
+      "value": [0.0, 202.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74d7cc3ce3cedb705703fb0f6469f89a0441484dd10d6ae4e6323e938be3f73c"
+}

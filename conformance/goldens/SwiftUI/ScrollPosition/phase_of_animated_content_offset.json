@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollPosition/phase_of_animated_content_offset",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,-62.0) velocity=(0.0,0.0)", "phase animating>idle offset=(0.0,640.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "downOffset",
+      "kind": "geometry",
+      "value": [0.0, 640.0]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["phase idle>animating offset=(0.0,640.0) velocity=(0.0,0.0)", "phase animating>idle offset=(0.0,90.0) velocity=(0.0,0.0)"]
+    },
+    {
+      "key": "upOffset",
+      "kind": "geometry",
+      "value": [0.0, 90.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a41d042657bbb909c9947d998fa2cd78b4f666b84785d0b633bf572c229afed"
+}
