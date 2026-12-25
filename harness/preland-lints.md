@@ -9,6 +9,22 @@ The worker runs every command in `LINT` except the commands explicitly
 listed in `LAND_ONLY_LINTS`. It uses the checkout environment sourced by
 `make check`. The full check still runs all of `LINT`.
 
+The same process also runs the self-tests of `PRELAND_TESTS`, listed beside
+`LAND_ONLY_LINTS` in `tools/check`, after the lints in the report's order.
+Each runs only when `make check` would run it for the paths the rebased item
+changed since it left main; `test_record_files.py` also runs, in both, for a
+change to a build script under `Sources/`. `PRELAND_TESTS` holds self-tests
+that each took at most five seconds of processor time, all at most thirty, by
+one run of each on main, and `test_record_files.py` in any case. A test that
+starts a build, needs the target or waits for the machine's clock stays out.
+`make check` goes on running every one of them. A failed self-test is reported
+and repaired as a failed lint is, with the same exit codes and failure units.
+One whose every failed case is on the [flaky test
+list](check-signature.md#flaky-test-list), as `make check` reads it, passes
+with exit 0, and its row starts with a `preland-lints: QUARANTINED (flaky):`
+line. An invalid list found while a self-test fails adds a failed
+`tools/check --validate-flaky-list` row.
+
 The quick `tools/lint-integrity` check uses the SwiftSyntax declaration report
 it already reads for each module. It compares each qualified public name against
 that module's `api-docs` inventory, including the subclass's qualified name for
@@ -39,7 +55,7 @@ one JSON object on one line. The exit code and `status` must agree.
 | --- | --- | --- |
 | 0 | `clean` | Rebase-only or continuation mode completed. The flow can proceed. |
 | 0 | `passed` | `output` identifies the successful run. Proceed to `harness/land`. |
-| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. `reason` holds a bounded diagnostic tail of failed commands. Apply the routing and repeat rules below before retrying. |
+| 1 | `failed` | At least one lint or self-test exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. `reason` holds a bounded diagnostic tail of failed commands. Apply the routing and repeat rules below before retrying. |
 | 1 | `conflict` | The flow receives `item` and `pending: true` with Git paused and any driver diagnostics from the [landing result](land-result.md). Standalone calls abort and report `item`, `paths` and `protected`. |
 | 1 | `dirty` | Tracked changes or untracked files stopped the command before rebase and linting. Handle `item`, `paths` and `protected` as in [landing result version 1](land-result.md). |
 | 2 | `error` | Report `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
@@ -96,7 +112,8 @@ own `harness/` and `tools/`, in that order, plus Python’s standard library.
 The worker and its subprocesses do not inherit `PYTHONPATH` or `PYTHONHOME`.
 
 The worker takes one mode argument. For `preland-quick` it reads JSON
-`null` on stdin. In-flight root drivers may still request `preland` with
+`null` on stdin and runs the quick lints and the
+self-tests selected above. In-flight root drivers may still request `preland` with
 the same input for the original three commands. For `item` and `main` replay
 it reads a JSON object mapping each command in report order to its diagnostic lines. For a
 `tools/conform --changed` the value may instead be `{"areas": ["<Module>/<Area>", ...]}`, a nonempty
@@ -117,7 +134,7 @@ A quarantined replay returns a successful row with empty output for that command
 
 | `status` | Fields besides integer `version: 1` and `status` |
 | --- | --- |
-| `results` | `results` is an array of `[command, exit status, combined output]` rows. `preland-quick` returns the distinct quick commands in `LINT` order. Legacy `preland` returns the three distinct commands in `PRELAND_LINTS`, in order. Replay returns exactly the requested commands in order. |
+| `results` | `results` is an array of `[command, exit status, combined output]` rows. `preland-quick` returns the distinct quick commands in `LINT` order, then the selected self-tests in `PRELAND_TESTS` order. Legacy `preland` returns the three distinct commands in `PRELAND_LINTS`, in order. Replay returns exactly the requested commands in order. |
 | `load-error` | `reason` is the diagnostic from loading `tools/check`. No lint or replay command was run. |
 | `error` | `reason` describes a configuration or execution error in the worker. |
 | `unknown-command` | Replay only. `reason` identifies a rejected command report. |

@@ -6,9 +6,11 @@ The lint jobs start at once and run beside everything else; the build comes firs
 --build-tests), then the unit tests and the probes run at once. The probes are those of the
 modules the change affects, public and holdout (tools/conform --changed), with the smoke list
 conformance/SMOKE.txt when a foundational path changed. The self-tests of a tool run when the
-change touches the tools (TOOL_PATHS) and with FULL=1; the similarity work-budget test also
+change touches the tools (TOOL_PATHS) and with FULL=1 (harness/preland-lints runs the quick ones,
+PRELAND_TESTS, before the landing too); the similarity work-budget test also
 runs when Sources/ or ThirdParty/ changes, the api-docs merge driver's test when api-docs/ changes
-and the silent build tools' test when Sources/ObjCRuntime/build-frameworks changes; the unit
+and the silent build tools' test when Sources/ObjCRuntime/build-frameworks changes and the record
+files' test when a build script under Sources/ changes; the unit
 tests run when the change touches what the package's tests build or read (UNIT_PATHS) and with
 FULL=1. Fuzz self-checks run after the build for changes under fuzz/ or tools/comparator/ or to tools/conform, and with FULL=1. The live app scenario
 runs in its own phase after the other checks, including API usage. Any number of
@@ -68,6 +70,25 @@ LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tool
 LAND_ONLY_LINTS = (
     "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
 )
+# The self-tests of TOOL_TESTS that preland runs beside the lints, each when `make check` would run it
+# for the changed paths. Each took at most 5 s of processor time and all at most 30 s, one run of
+# each on main; test_record_files.py (7.7 s) is here all the same. A test that starts a build, needs
+# the target or waits for the machine's clock stays out.
+PRELAND_TESTS = (
+    "python3 harness/tests/test_record_files.py",  # 7.7 s
+    "python3 harness/tests/test_next_work.py",  # 3.8 s
+    "python3 -B harness/tests/test_app_recording.py",  # 3.5 s
+    "python3 -B harness/tests/test_api_docs_check.py",  # 2.9 s
+    "python3 harness/tests/test_lines_merge.py",  # 2.9 s
+    "python3 -B harness/tests/test_in_parts.py",  # 1.9 s
+    "python3 harness/tests/test_role_handoffs.py",  # 1.6 s
+    "python3 harness/tests/test_adr_purpose.py",  # 1.1 s
+    "python3 harness/tests/test_quarantined_probe_repair.py",  # 0.6 s
+    "python3 -B harness/tests/test_fuzz_flow.py",  # 0.5 s
+    "python3 -B harness/tests/test_build_kinds.py",  # 0.3 s
+    "python3 harness/tests/test_oracle_app_launch.py",  # 0.2 s
+    "python3 -B harness/tests/test_dev.py",  # 0.1 s
+)
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
 TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|dev\Z|conformance/ProbeKit/|oracle/|fuzz/)")
 # What the unit tests of the package (Package.swift) build or read: its targets, the sources the
@@ -79,12 +100,15 @@ API_DOCS_MERGE_TEST = "python3 harness/tests/test_api_docs_merge.py"
 BUILD_TOOLS_SILENT_TEST = "python3 harness/tests/test_build_tools_silent.py"
 ONE_TEST_TEST = "python3 -B harness/tests/test_one_test.py"
 FIRST_BUILD_TEST = "python3 -B harness/tests/test_first_build.py"
+RECORD_FILES_TEST = "python3 harness/tests/test_record_files.py"
 # The tool tests that also run for what they read or drive outside TOOL_PATHS.
 INPUT_TESTS = ((SIMILARITY_TEST, re.compile(r"(?:Sources|ThirdParty)/")),
                (API_DOCS_MERGE_TEST, re.compile(r"api-docs/")),
                (BUILD_TOOLS_SILENT_TEST, re.compile(r"Sources/ObjCRuntime/build-frameworks$")),
                (FIRST_BUILD_TEST, re.compile(r"(?:Sources/ObjCRuntime/(?:build-frameworks$|HostPlugins/)|Sources/UIKit/build-module$|ThirdParty/objc4/elf/)")),
-               (ONE_TEST_TEST, re.compile(r"(?:Makefile|toolchain/SWIFT_VERSION|Tests/NashiBuildTests/run_tests\.py)$")))
+               (ONE_TEST_TEST, re.compile(r"(?:Makefile|toolchain/SWIFT_VERSION|Tests/NashiBuildTests/run_tests\.py)$")),
+               # The build scripts under Sources/, whose imports of harness modules that test holds.
+               (RECORD_FILES_TEST, re.compile(r"Sources/(?:ObjCRuntime/build-frameworks|UIKit/build-module)$")))
 APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|harness/xcodegen_project\.py$|apps/clean-architecture-swiftui/)")
 APP_LAUNCH_LIVE = "python3 harness/tests/test_oracle_app_launch.py --live"
 APP_LAUNCH_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_launch\.py$|tools/app-launch-log$|oracle/OracleHost/(?:app_launch\.py$|run\.py$))")
@@ -94,7 +118,7 @@ APP_TREE_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/test
                             r"conformance/ProbeKit/Sources/|Tests/NashiBuildTests/MinimalApp/)")
 TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harness/tests/test_oracle_app_scenario.py", "python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
-              API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 -B harness/tests/test_overfit_check.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 -B harness/tests/test_landing_clashes.py", "python3 harness/tests/test_land_records.py", "python3 harness/tests/test_land_trial.py", "python3 harness/tests/test_record_files.py", "python3 harness/tests/test_profiler.py",
+              API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 -B harness/tests/test_overfit_check.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 -B harness/tests/test_landing_clashes.py", "python3 harness/tests/test_land_records.py", "python3 harness/tests/test_land_trial.py", RECORD_FILES_TEST, "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_build_units.py", "python3 -B harness/tests/test_build_kinds.py", FIRST_BUILD_TEST, "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
@@ -169,6 +193,12 @@ def tool_tests(changed, full):
     return [command for command, inputs in INPUT_TESTS if any(inputs.match(path) for path in changed)] + live
 
 
+def preland_tests(changed):
+    """The self-tests harness/preland-lints runs for these changed paths."""
+    selected = set(tool_tests(changed, False))
+    return [command for command in PRELAND_TESTS if command in selected]
+
+
 def fuzz_checks(root, changed, full):
     if not full and not any(path.startswith(("fuzz/", "tools/comparator/")) or path == "tools/conform" for path in changed):
         return []
@@ -204,6 +234,14 @@ def record_checks(changed, full):
 def git(*args, check=False):
     return subprocess.run(["git", "-C", WT] + list(args), capture_output=True, text=True,
                           errors="surrogateescape", check=check).stdout
+
+
+def changed_paths():
+    """The paths this worktree changed since it left main, committed or not."""
+    base = git("merge-base", "main", "HEAD").strip() or "HEAD"
+    tracked = git("diff", "--name-only", "--no-renames", "-z", base, check=True)
+    untracked = git("ls-files", "-z", "--others", "--exclude-standard", check=True)
+    return sorted((set(tracked.split("\0")) | set(untracked.split("\0"))) - {""})
 
 
 def cpu():
@@ -291,14 +329,11 @@ def main():
     os.environ["NASHI_EVERY_UNIT"] = "1"
     # Nor on a build of the kind of a Work step (harness/build-kinds.md).
     os.environ["NASHI_BUILD_KIND"] = "full"
-    base = git("merge-base", "main", "HEAD").strip() or "HEAD"
     try:
-        tracked = git("diff", "--name-only", "--no-renames", "-z", base, check=True)
-        untracked = git("ls-files", "-z", "--others", "--exclude-standard", check=True)
+        changed = changed_paths()
     except subprocess.CalledProcessError as error:
         print(f"make check: git {error.cmd[3]} failed (status {error.returncode})", file=sys.stderr)
         return 1
-    changed = sorted((set(tracked.split("\0")) | set(untracked.split("\0"))) - {""})
     if sys.argv[1:] == ["--records"]:
         return records_only(changed, full)
     with_probes = {name for name in os.listdir(os.path.join(WT, "conformance", "probes"))}

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 CHECK = runpy.run_path(str(ROOT / "tools/check"))
 from check_worker import UnknownCommand, validate
 from flow_common import check_owner
+from hang_limit import HANG_LIMIT
 
 TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
 COMBINE = "tools/conform --fuzz Combine --check"
@@ -80,10 +81,13 @@ class CheckOwners(unittest.TestCase):
         similarity = "python3 harness/tests/test_thirdparty_similarity.py"
         frameworks = "Sources/ObjCRuntime/build-frameworks"
         first = "python3 -B harness/tests/test_first_build.py"
+        records = "python3 harness/tests/test_record_files.py"
         self.assertEqual(select(["api-docs/Foundation.json"], False), [merge])
-        self.assertEqual(select([frameworks], False), [similarity, silent, first])
-        self.assertEqual(select(["api-docs/UIKit.json", frameworks], False), [similarity, merge, silent, first])
-        for path in ("ThirdParty/objc4/elf/build", "Sources/UIKit/build-module", "Sources/ObjCRuntime/HostPlugins/Macro.swift"):
+        self.assertEqual(select([frameworks], False), [similarity, silent, first, records])
+        self.assertEqual(select(["api-docs/UIKit.json", frameworks], False),
+                         [similarity, merge, silent, first, records])
+        self.assertEqual(select(["Sources/UIKit/build-module"], False), [similarity, first, records])
+        for path in ("ThirdParty/objc4/elf/build", "Sources/ObjCRuntime/HostPlugins/Macro.swift"):
             with self.subTest(path=path):
                 self.assertEqual(select([path], False), [similarity, first])
         for path in ("docs/api-docs/Foundation.json", "api-docs-notes.md"):
@@ -96,6 +100,48 @@ class CheckOwners(unittest.TestCase):
             with self.subTest(paths=paths, full=full):
                 selected = select(paths, full)
                 self.assertEqual((selected.count(merge), selected.count(silent)), (1, 1))
+
+    def test_preland_self_tests_are_selected_by_what_changed(self):
+        select, tests, records = CHECK["preland_tests"], list(CHECK["PRELAND_TESTS"]), CHECK["RECORD_FILES_TEST"]
+        self.assertIn(records, tests)
+        for path in ("tools/check", "harness/land", ".claude/hooks/pretool.py", "Makefile"):
+            with self.subTest(path=path):
+                self.assertEqual(select([path]), tests)
+        for path in ("Sources/Foundation/demo.swift", "api-docs/UIKit.json", "docs/spec/M/A.md", "BACKLOG.md"):
+            with self.subTest(path=path):
+                self.assertEqual(select([path]), [])
+        listed = subprocess.run(["git", "-C", ROOT, "ls-files", "-z", "--stage", "--", "Sources"], check=True,
+                                capture_output=True, text=True, timeout=HANG_LIMIT).stdout.split("\0")[:-1]
+        scripts = [entry.split("\t", 1)[1] for entry in listed if entry.startswith("100755 ")]
+        self.assertIn("Sources/UIKit/build-module", scripts)
+        for path in scripts:
+            with self.subTest(path=path):
+                self.assertEqual(select([path]), [records])
+
+    def test_every_preland_self_test_is_run_by_the_full_check(self):
+        main = CHECK["main"]
+        for path in ("tools/check", "Sources/UIKit/build-module"):
+            executed = []
+
+            def step(command):
+                executed.append(command)
+                return command, 0, ""
+
+            def git(*args, **options):
+                return {"merge-base": "base\n", "diff": path + "\0", "ls-files": "", "symbolic-ref": "item/a_b"}[args[0]]
+
+            def check_open(name, mode="r"):
+                if str(name).endswith("/.build/check-phases.json"):
+                    return io.StringIO()
+                return open(name, mode)
+
+            with self.subTest(path=path), patch.dict(main.__globals__, step=step, git=git, flaky_entries=lambda: {},
+                                                     open=check_open), \
+                    patch.dict(os.environ, FULL=""), redirect_stdout(io.StringIO()), patch("os.makedirs"):
+                self.assertEqual(main(), 0)
+                expected = CHECK["preland_tests"]([path])
+                self.assertTrue(expected)
+                self.assertEqual([command for command in expected if command not in executed], [])
 
     def test_app_tree_changes_run_the_live_oracle_judge(self):
         app_tree_judge = CHECK["APP_TREE_LIVE"]

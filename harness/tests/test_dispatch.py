@@ -414,6 +414,9 @@ class Scratch(ScratchDirectory):
             shutil.copy2(os.path.join(ROOT, name), os.path.join(self.root, name))
         write(Path(self.root, "harness/flaky-tests.txt"), "")
         write(Path(self.root, "conformance/quarantine.txt"), "")
+        # Stand-ins for the self-tests that harness/preland-lints runs beside the lints.
+        for command in load_check().PRELAND_TESTS:
+            write(Path(self.root, command.split()[-1]), "")
         write(os.path.join(self.root, "harness/agent-run"), AGENT_RUN, 0o755)
         write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
         write(Path(self.root, "harness/env.sh"), 'PATH="$PWD/test-bin:$PATH"\n')
@@ -7520,8 +7523,76 @@ exit 129
         self.assertEqual(answer["status"], "passed")
         check = load_check()
         expected = [f"$ {command} (exit 0)" for command in check.LINT if command not in check.LAND_ONLY_LINTS]
+        expected += [f"$ {command} (exit 0)" for command in check.PRELAND_TESTS]
         self.assertEqual([line for line in Path(answer["output"]).read_text().splitlines()
                           if line.startswith("$ ")], expected)
+
+    # A failing case of a self-test as unittest prints it.
+    FAILING_TEST = "import sys\nprint('FAIL: test_x (__main__.C.test_x)')\nsys.exit(1)\n"
+
+    def fail_self_tests(self, *commands):
+        paths = [command.split()[-1] for command in commands]
+        for path in paths:
+            write(Path(self.root, path), self.FAILING_TEST)
+        git(self.root, "commit", "-qm", "break self-tests", "--", *paths)
+
+    def item_changes(self, path):
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        write(wt / path, "changed\n")
+        git(wt, "add", "--", path)
+        git(wt, "commit", "-qm", "change " + path, "--", path)
+
+    def assert_self_test_stops(self, command):
+        answer = self.preland(1)
+        self.assertEqual(answer["status"], "failed")
+        report = Path(answer["output"]).read_text()
+        self.assertEqual([line for line in report.splitlines() if line.startswith("$ ") and line.endswith("(exit 1)")],
+                         [f"$ {command} (exit 1)"])
+        signature = subprocess.run(["harness/check-signature", answer["output"]],
+                                   cwd=Path(self.root, ".worktrees", ITEM.replace("/", "_")),
+                                   env=scratch_env(), capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(signature.returncode, 0, signature.stderr)
+        self.assertIn([command, "test_x (__main__.C.test_x)"], json.loads(signature.stdout)["units"])
+
+    def test_preland_stops_on_a_tool_self_test(self):
+        command = "python3 harness/tests/test_next_work.py"
+        self.assertIn(command, load_check().TOOL_TESTS)
+        self.fail_self_tests(command)
+        self.item_changes("tools/changed")
+        self.assert_self_test_stops(command)
+
+    def test_preland_stops_on_a_record_self_test(self):
+        command = "python3 harness/tests/test_quarantined_probe_repair.py"
+        self.assertIn(command, load_check().RECORD_TESTS)
+        self.fail_self_tests(command)
+        self.item_changes("harness/changed")
+        self.assert_self_test_stops(command)
+
+    def test_preland_stops_on_the_record_files_test_for_a_build_script(self):
+        command = load_check().RECORD_FILES_TEST
+        self.fail_self_tests(command)
+        self.item_changes("Sources/UIKit/build-module")
+        self.assert_self_test_stops(command)
+
+    def test_preland_runs_no_self_test_without_such_a_change(self):
+        tests = load_check().PRELAND_TESTS
+        self.fail_self_tests(*tests)
+        answer = self.preland(0)
+        self.assertEqual(answer["status"], "passed")
+        headers = [line for line in Path(answer["output"]).read_text().splitlines() if line.startswith("$ ")]
+        self.assertTrue(headers)
+        self.assertEqual([line for line in headers if any(command in line for command in tests)], [])
+
+    def test_preland_passes_a_self_test_that_main_lists_as_flaky(self):
+        command = "python3 harness/tests/test_next_work.py"
+        self.fail_self_tests(command)
+        write(Path(self.root, "harness/flaky-tests.txt"), f"{command}\ttest_x (__main__.C.test_x)\tharness/repair\n")
+        git(self.root, "commit", "-qm", "list a flaky test", "--", "harness/flaky-tests.txt")
+        self.item_changes("tools/changed")
+        answer = self.preland(0)
+        self.assertEqual(answer["status"], "passed")
+        self.assertIn(f"preland-lints: QUARANTINED (flaky): {command}: test_x (__main__.C.test_x)",
+                      Path(answer["output"]).read_text().splitlines())
 
     def test_preland_imports_new_names_from_existing_item_modules(self):
         wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))

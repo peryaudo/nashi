@@ -51,6 +51,10 @@ def preland(check, quick):
     if not set(selected).issubset(commands):
         raise ValueError("lint selection contains a command absent from LINT")
     commands = [command for command in commands if command not in selected] if quick else selected
+    tests = []
+    if quick:
+        tests = check["preland_tests"](check["changed_paths"]())
+        commands = [*commands, *tests]
     if not commands or (not quick and len(commands) != 3):
         raise ValueError("invalid number of pre-landing lint commands")
     for command in commands:
@@ -66,7 +70,33 @@ def preland(check, quick):
     results = check["phase"]("lint", commands, {})
     if [command for command, _, _ in results] != list(commands):
         raise ValueError("lint results do not match the requested commands")
+    if any(code for command, code, _ in results if command in tests):
+        results = without_flaky(results, tests, check)
     return results
+
+
+def without_flaky(results, tests, check):
+    """Passes a failed self-test whose every failed case is listed as flaky, as tools/check does."""
+    flaky = check["flaky_tests"]
+    errors = (OSError, ValueError, subprocess.CalledProcessError)
+    try:
+        entries = check["flaky_entries"]()
+    except errors as error:
+        return [*results, (flaky.VALIDATE, 1, f"flaky-tests: {error}")]
+    note = ""
+    try:
+        entries = entries | flaky.listed_since(check["WT"], check["QUARANTINABLE"])
+    except errors as error:
+        note = f"preland-lints: main's flaky tests were not read: {error}\n"
+    passed = []
+    for command, code, output in results:
+        if command in tests and code:
+            if cases := flaky.quarantined(command, code, output, entries):
+                code = 0
+                output = f"preland-lints: QUARANTINED (flaky): {command}: {', '.join(sorted(cases))}\n{output}"
+            output = note + output
+        passed.append((command, code, output))
+    return passed
 
 
 def script_lint(command, lines):
