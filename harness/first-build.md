@@ -3,7 +3,7 @@
 
 PROMPT.md §4.8, ADR-0357, ADR-0358. The code is `harness/first_build.py`;
 `harness/tests/test_first_build.py` compares what a copied build does with what a
-full build does, and what the real steps of the frameworks unit make at two paths.
+full build does, and what the real steps of the frameworks' units make at two paths.
 
 ## The kept build
 

@@ -7,44 +7,60 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 ## ADR-0358 — What a first build takes from the kept one, and what it cannot
 
 - Purpose: the numbers and the limits behind ADR-0357, so that nothing is kept that costs more than it saves (source: `harness/first-build`).
-- Measured (2026-12-25, 32 CPUs), seconds of wall time and of the processor time of all processes, each part of a build from nothing, with what says whether its outputs work at another path. Idle: load 2.7 at the start, when other processes held about three CPUs. Beside other runs: load 10 to 52.
+- Measured (2026-12-25, 32 CPUs), seconds of wall time and of the processor time of all processes, each part of a build from nothing with ccache as every build has it, the package built before the units so that each part has its own time, with what says whether its outputs work at another path. Idle: one build, load 2.3 at its start. Beside other runs: the mean of two builds started together at load 6, load 4 to 24 while they ran. A unit `frameworks.<name>` is one of `build-frameworks`.
   | part | idle wall | idle processor | beside wall | beside processor | works at another path |
   |---|---|---|---|---|---|
-  | package with the host's tools | 12 | 55 | 16 | 79 | not tried: not kept, by its time |
-  | frameworks | 245 | 825 | 637 | 1130 | yes, with every flag of decision (2); `.swiftsourceinfo` left out |
-  | Symbols | 0.2 | 0.2 | 0.6 | 0.3 | yes |
-  | CoreImage | 0.2 | 0.2 | 0.6 | 0.3 | yes |
-  | QuartzCore | 17 | 16 | 47 | 24 | yes; `flags.json` and symbol graphs written anew |
-  | UIKit | 100 | 99 | 169 | 145 | yes; `flags.json` and symbol graphs written anew |
-  | Combine | 9.5 | 23 | 10 | 24 | yes |
-  | CoreText | 16 | 20 | 17 | 21 | yes |
-  | SwiftUI | 45 | 78 | 46 | 81 | yes |
-  | SwiftData | 14 | 19 | 17 | 23 | yes |
-  | UserNotifications | 3.8 | 4.5 | 4.1 | 4.8 | yes |
-  | AVFAudio | 3.7 | 4.4 | 3.3 | 4.1 | yes |
+  | package | 11 | 58 | 13 | 72 | not tried: not kept, by its time |
+  | frameworks.headers | 0.0 | 0.0 | 0.0 | 0.0 | yes |
+  | frameworks.host-plugins | 8.3 | 8.3 | 8.7 | 8.7 | yes |
+  | frameworks.runtime | 5.3 | 38 | 6.3 | 41 | yes |
+  | frameworks.c-interfaces | 9.4 | 9.8 | 9.6 | 10 | yes |
+  | frameworks.locale-data | 0.7 | 0.7 | 0.8 | 0.7 | yes, with its data files named without a directory |
+  | frameworks.NashiRuntime | 2.8 | 8.1 | 2.9 | 8.5 | yes |
+  | frameworks.ObjectiveC | 0.3 | 0.4 | 0.3 | 0.4 | yes |
+  | frameworks.Combine | 17 | 17 | 17 | 17 | yes |
+  | frameworks.NashiSwiftDataSupport | 0.1 | 0.1 | 0.1 | 0.2 | yes |
+  | frameworks.FoundationCollections | 15 | 28 | 16 | 29 | yes |
+  | frameworks.FoundationEssentials | 87 | 152 | 91 | 160 | yes |
+  | frameworks.FoundationInternationalization | 28 | 44 | 28 | 45 | yes |
+  | frameworks.CoreGraphics | 11 | 68 | 13 | 78 | yes |
+  | frameworks.Foundation | 16 | 367 | 29 | 404 | yes |
+  | frameworks.NashiFontBackend | 4.7 | 8.2 | 4.5 | 8.0 | yes |
+  | frameworks.ImageIO | 5.8 | 22 | 5.9 | 22 | yes |
+  | frameworks.CoreFoundation | 0.5 | 0.5 | 0.5 | 0.5 | yes |
+  | Symbols | 0.2 | 0.2 | 0.2 | 0.2 | yes |
+  | CoreImage | 0.2 | 0.2 | 0.2 | 0.2 | yes |
+  | QuartzCore | 11 | 11 | 12 | 12 | yes; `flags.json` and symbol graphs written anew |
+  | UIKit | 94 | 94 | 97 | 97 | yes; `flags.json` and symbol graphs written anew |
+  | Combine | 9.1 | 23 | 9.6 | 24 | yes |
+  | CoreText | 16 | 20 | 16 | 20 | yes |
+  | SwiftUI | 45 | 81 | 46 | 82 | yes |
+  | SwiftData | 15 | 20 | 14 | 19 | yes |
+  | UserNotifications | 4.8 | 5.6 | 3.6 | 4.3 | yes |
+  | AVFAudio | 3.1 | 3.8 | 3.2 | 3.9 | yes |
   | AVFoundation | 0.2 | 0.2 | 0.2 | 0.2 | yes |
-  | Network | 0.4 | 0.4 | 0.5 | 0.4 | yes |
-  | Security | 4.3 | 4.3 | 4.7 | 4.6 | yes |
-  | CryptoKit | 1.7 | 1.6 | 1.8 | 1.8 | yes |
-  | DeviceCheck | 0.5 | 0.4 | 0.5 | 0.5 | yes |
-  | NashiHost | 0.5 | 0.4 | 0.5 | 0.4 | yes |
-  | nashi | 0.5 | 0.4 | 0.5 | 0.4 | yes |
-  | ProbeKit and the probe host | 3.9 | 3.4 | 3.0 | 2.5 | not tried: not kept, by its time |
+  | Network | 0.5 | 0.4 | 0.5 | 0.4 | yes |
+  | Security | 4.5 | 4.5 | 4.5 | 4.5 | yes |
+  | CryptoKit | 1.7 | 1.7 | 1.7 | 1.7 | yes |
+  | DeviceCheck | 0.5 | 0.5 | 0.5 | 0.5 | yes |
+  | NashiHost | 0.5 | 0.5 | 0.5 | 0.4 | yes |
+  | nashi | 0.4 | 0.4 | 0.5 | 0.4 | yes |
+  | ProbeKit and the probe host | 3.8 | 3.3 | 3.9 | 3.4 | not tried: not kept, by its time |
 
-  Idle, the units took 464 s and 1097 processor seconds. A whole `tools/build`, the package beside the units, took 526 s and 1241 processor seconds at load 11. That a unit works elsewhere was seen by building the tree at two paths and comparing every output of every unit and every record's inputs and interface; `harness/tests/test_first_build.py` compares the real steps of the frameworks that hold a path out, and whole builds of a made-up tree.
+  Idle, the units took 419 s and 1039 processor seconds; beside, 443 s and 1102. A whole `tools/build`, the package beside the units, took 436 s and 1112 processor seconds. That a unit works elsewhere was seen by building the tree at two paths of different length and comparing, for each of the 34 units, every output its record names and the record's inputs and interface: they are equal but for the differences of decision (2), and only `flags.json` and the symbol graphs of QuartzCore and UIKit hold the path. `harness/tests/test_first_build.py` compares the real steps that once held a path, the locale data among them, and whole builds of a made-up tree.
 - Decision (1): the units of the Nashi target are kept. The package build (5 to 6 % of the processor time) and ProbeKit with the probe host (under 1 %) take less than a tenth and are not.
-- Decision (2): a unit works at another path once the build keeps the path out, and it does so in every build: runtime search paths written from `$ORIGIN`, the compiler's own one for the resource directory replaced, sonames given, C sources compiled with `-ffile-prefix-map`, links in the output relative, and Swift sources named relative to the worktree, since the compiler puts the length of a source's name into its escaping-closure check. Swift modules, module maps and libraries then hold no path. Two builds at two paths differ only where two builds at one path differ too: the random name of a temporary object in a library's symbol table, `.swift_modhash`, and the order within some symbol graphs.
+- Decision (2): a unit works at another path once the build keeps the path out, and it does so in every build: runtime search paths written from `$ORIGIN`, the compiler's own one for the resource directory replaced, sonames given, C sources compiled with `-ffile-prefix-map`, links in the output relative, and Swift sources named relative to the worktree, since the compiler puts the length of a source's name into its escaping-closure check. Swift modules, module maps and libraries then hold no path. Two builds at two paths differ only where two builds at one path differ too: the random name of a temporary object in a library's symbol table, `.swift_modhash`, and, in symbol graphs, the order and which declarations imported from C UIKit's lists.
 - Decision (3): the module cache is not copied; a compile makes it anew. `flags.json` and the symbol graphs are text and are written anew for the worktree. A `.swiftsourceinfo` holds absolute paths that `-file-prefix-map` does not change and is left out; a compile against a kept module only lacks the notes that point at declarations.
 - Decision (4): whether the package's build or ProbeKit would work at another path was not tried, as neither takes enough to be kept.
-- First build of a new item against a full one:
+- First build of a new item against a full one, where a change is one function added to one source file:
   | first build of an item | wall | processor | processor saved |
   |---|---|---|---|
-  | full, as before | 526 | 1241 | |
-  | from the kept build, no change to main | 25 | 86 | 93 % |
-  | after a change in `SwiftUI` | 102 | 205 | 83 % |
-  | after a change in `Foundation` | 289 | 946 | 24 % |
+  | full, as before | 436 | 1112 | |
+  | from the kept build, no change to main | 25 | 83 | 93 % |
+  | after a change in `SwiftUI` | 84 | 183 | 84 % |
+  | after a change in `Foundation` | 238 | 972 | 13 % |
 
-  The last one makes the frameworks, one unit, again; dividing it is another item. Keeping took 0.5 s for 188 MB.
+  The change in `SwiftUI` makes `SwiftUI` and `SwiftData` again. The one in `Foundation` makes `frameworks.Foundation`, `frameworks.ImageIO`, `frameworks.CoreFoundation`, `QuartzCore`, `UIKit`, `CoreText`, `SwiftUI`, `SwiftData`, `UserNotifications`, `AVFAudio`, `AVFoundation`, `Security`, `CryptoKit` and `DeviceCheck` again; `frameworks.Foundation` alone takes a third of the processor time of a full build. Keeping took 0.6 s for 225 MB.
 - Rejected: patching paths inside binaries; `-avoid-emit-module-source-info` for every build (it would take the notes from every diagnostic, for good).
 
 ## ADR-0357 — The first build of an item may start from the last landing's build of main
