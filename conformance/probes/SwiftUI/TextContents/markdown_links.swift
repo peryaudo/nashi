@@ -238,5 +238,7 @@ func probe_SwiftUI_TextContents_markdown_links(_ r: Recorder) {
         match(r, "url", Text("go https://example.com/mm"), words(["go https://example.com/mm", "go"]))
         match(r, "mail", Text("to someone@example.com"), words(["to someone@example.com", "to"]))
         match(r, "image", Text("a ![Wave](https://example.com/i.png) b"), words(["a Wave b", "a  b", "a ![Wave](https://example.com/i.png) b", "a !Wave b"]))
+        // An interpolation in a link's destination, and one after the link.
+        match(r, "destination", Text("[open](https://example.com/\(1)) item \(2)"), words(["open item 2", "open item 1"]))
     }
 }

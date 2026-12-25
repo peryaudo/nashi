@@ -194,6 +194,7 @@ takes the general forms from the locale data of ICU and Foundation, and the prob
   own marks are shown as they are.
 - U27. A `String` variable and `verbatim:` with marks: shown as they are.
 - U28. Markdown characters that come from a number or a formatted value.
+- U25a. An interpolation in the destination of a link (`[open](https://example.com/\(1)) item \(2)`): whether the text after the link shows the second value (`markdown_links`).
 - U29. A literal inside `Button`, `Label` and `navigationTitle`: styled or not.
 
 ### Texts inside texts and sums
