@@ -22,7 +22,8 @@ sys.path.insert(0, str(ROOT / "harness"))
 from hang_limit import HANG_LIMIT
 
 COPIED = ("Makefile", "tools/build", "harness/env.sh", "harness/limited", "harness/checkout_env.py",
-          "harness/check_details.py", "harness/target_modules.py", "harness/build_units.py", "toolchain/SWIFT_VERSION",
+          "harness/check_details.py", "harness/target_modules.py", "harness/build_units.py",
+          "harness/first_build.py", "harness/relocation.py", "toolchain/SWIFT_VERSION",
           "Tests/NashiBuildTests/run_tests.py")
 
 PACKAGE = """// swift-tools-version: 6.0

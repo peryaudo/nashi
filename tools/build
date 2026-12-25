@@ -854,10 +854,8 @@ def main():
     parser.add_argument("--cpus", type=int)
     parser.add_argument("--keep-first-build", type=float, metavar="SINCE", help="keep this build for new worktrees (harness/land)")
     args = parser.parse_args()
-    if args.keep_first_build is not None:
-        if not args.keep_first_build >= 0:
-            parser.error("--keep-first-build takes a time in seconds since the epoch")
-        return keep_first_build(args.keep_first_build)
+    if args.keep_first_build is not None and not args.keep_first_build >= 0:
+        parser.error("--keep-first-build takes a time in seconds since the epoch")
     if (args.slot is None) != (args.stage is None) or (args.slot is not None and (args.test or args.filter or args.slot < 1)) or (args.cpus is not None and args.cpus < 1):
         parser.error("--slot <n> goes with --stage and takes neither --test nor --filter; --cpus is a positive number")
     if args.only is not None and (args.slot is not None or args.filter or args.build_tests or args.macro_plugin_trial):
@@ -868,6 +866,8 @@ def main():
     if refused is not None:
         print(refused, file=sys.stderr)
         return 2
+    if args.keep_first_build is not None:
+        return keep_first_build(args.keep_first_build)
     args.test = args.test or bool(args.filter)
     threads = args.cpus or len(os.sched_getaffinity(0))
     ENV["NASHI_COMPILER_THREADS"] = "%d" % threads

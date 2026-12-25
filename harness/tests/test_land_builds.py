@@ -204,6 +204,9 @@ class LandBuildsTests(LandBuilds):
 
     def test_a_landing_keeps_the_build_of_the_commit_that_became_main(self):
         self.item("First", "Sources/first.swift", "func first() {}\n")
+        # The check of an item leaves a target that was made from scratch.
+        self.during("check", "First", "mkdir -p .worktrees/Demo_First/.build/nashi-target\n"
+                                      ": > .worktrees/Demo_First/.build/nashi-target/all-made\n")
         began = time.time()
         report = self.land("First")
         self.assertEqual(report["first_build"], "kept", report)
@@ -215,7 +218,9 @@ class LandBuildsTests(LandBuilds):
     def test_a_landing_whose_build_is_not_of_main_keeps_nothing(self):
         self.item("First", "harness/notes.txt", "notes\n")
         # Code comes to main during the check of an item that has none: the landing does not build it.
-        self.during("check", "First", self.writes("Sources/other.swift"))
+        self.during("check", "First", "mkdir -p .worktrees/Demo_First/.build/nashi-target\n"
+                                      ": > .worktrees/Demo_First/.build/nashi-target/all-made\n"
+                                      + self.writes("Sources/other.swift"))
         report = self.land("First")
         self.assertEqual(report["status"], "merged", report)
         self.assertNotIn("first_build", report)

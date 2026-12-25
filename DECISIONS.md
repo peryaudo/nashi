@@ -4,6 +4,35 @@ Format: number, date, purpose, situation, decision, rationale, rejected alternat
 
 Numbers are not reused. This file holds the decisions in force that nothing else states. The planner's daily review deletes an ADR that is no longer needed (PROMPT.md §4.6, ADR-0147): one that nothing outside this file cites, one whose rule is a tool with tests, one that records a single incident or a settled rule; an ADR that sources, the harness, `PROMPT.md` or `CLAUDE.md` cite by number goes only after the citation is rewritten, and an ADR that stays is reworded to read without the deleted one. The text of a deleted ADR is in git's history (those deleted on 2026-12-07 with the machinery the overhaul of ADR-0064 removed, cycles, shards, the merge queue, the build daemon and usage records, are on `backup/main-before-rewrite`). The order of the backlog and the reason an item waits are written in its line and its commit message, and an incident in the commit that answers it, not in an ADR. Where a kept ADR names a cycle, a shard or the queue, that is how the decision was reached then; the rules themselves are in `PROMPT.md` and the role prompts now, where an agent definition under `.claude/agents/` states each rule an ADR cites as R<n>.
 
+## ADR-0358 — What a first build takes from the kept one, and what it cannot
+
+- Purpose: the numbers and the limits behind ADR-0357, so that nothing is kept that costs more than it saves (source: `harness/first-build`).
+- Measured (2026-12-25, 32 CPUs shared with other runs; no idle machine was to be had, the load was between 5 and 60), wall and processor seconds of all processes, two full builds:
+  | part | wall, 1 | processor, 1 | wall, 2 | processor, 2 |
+  |---|---|---|---|---|
+  | package with the host's tools | 43 | 103 | 16 | 79 |
+  | frameworks | 568 | 1033 | 637 | 1130 |
+  | UIKit | 144 | 135 | 169 | 145 |
+  | SwiftUI | 54 | 89 | 46 | 81 |
+  | the other 16 units | 80 | 101 | 108 | 110 |
+  | ProbeKit and the probe host | | | 3 | 3 |
+
+  Build 1 ran at load 15 to 60, build 2 at 10 to 52. A whole `tools/build`, the package beside the units, took 526 s and 1241 processor seconds at load 11.
+- Decision (1): the units of the Nashi target are kept. The package build (6 % of the processor time) and ProbeKit with the probe host (under 1 %) take less than a tenth and are not.
+- Decision (2): a unit works at another path once the build keeps the path out, and it does so in every build: runtime search paths written from `$ORIGIN`, the compiler's own one for the resource directory replaced, sonames given, C sources compiled with `-ffile-prefix-map`, links in the output relative, and Swift sources named relative to the worktree, since the compiler puts the length of a source's name into its escaping-closure check. Swift modules, module maps and libraries then hold no path. Two builds at two paths differ only where two builds at one path differ too: the random name of a temporary object in a library's symbol table, `.swift_modhash`, and the order within some symbol graphs.
+- Decision (3): the module cache is not copied; a compile makes it anew. `flags.json` and the symbol graphs are text and are written anew for the worktree. A `.swiftsourceinfo` holds absolute paths that `-file-prefix-map` does not change and is left out; a compile against a kept module only lacks the notes that point at declarations.
+- Decision (4): whether the package's build or ProbeKit would work at another path was not tried, as neither takes enough to be kept.
+- First build of a new item against a full one:
+  | first build of an item | wall | processor | processor saved |
+  |---|---|---|---|
+  | full, as before | 526 | 1241 | |
+  | from the kept build, no change to main | 25 | 86 | 93 % |
+  | after a change in `SwiftUI` | 102 | 205 | 83 % |
+  | after a change in `Foundation` | 289 | 946 | 24 % |
+
+  The last one makes the frameworks, one unit, again; dividing it is another item. Keeping took 0.5 s for 188 MB.
+- Rejected: patching paths inside binaries; `-avoid-emit-module-source-info` for every build (it would take the notes from every diagnostic, for good).
+
 ## ADR-0357 — The first build of an item may start from the last landing's build of main
 
 - Purpose: an item starts to work without building anew what main has just built (source: the human's word of 2026-12-25, "don't schedule anything new until the build speed issues are fully fixed", and the console's request, which counts an item's first build among them).

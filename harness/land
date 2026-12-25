@@ -607,7 +607,9 @@ def main():
         The merge is final."""
         if build_reads(built_tip, merged):
             return
-        keep_build()
+        # A worktree whose target was never built from scratch has nothing that could be kept.
+        if os.path.isfile(os.path.join(wt, ".build", "nashi-target", "all-made")):
+            keep_build()
         try:
             problem = built_main.add(root, merged)
         except (OSError, ValueError) as error:
