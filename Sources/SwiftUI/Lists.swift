@@ -383,7 +383,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
         let discovering = engine.isDiscoveringListRows
         engine.isBuildingList = true
         engine.isDiscoveringListRows = true
-        let content = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        // The margins are the list's own; a scroll view in a row has none of them.
+        var rows = environment
+        rows.listContentMargins = [:]
+        let content = engine.build(content, node: node.child(0), environment: rows, revision: revision)
         engine.isDiscoveringListRows = discovering
         engine.isBuildingList = prior
         engine.appendListUpdates(engine.takeUpdates(from: updatePosition))

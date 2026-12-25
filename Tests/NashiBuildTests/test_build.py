@@ -4502,7 +4502,10 @@ precondition(germanSize.width > englishSize.width)
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            run = subprocess.run([executable, "offsets"], capture_output=True, text=True, timeout=HANG_LIMIT)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+            run = subprocess.run([executable, "offsets"], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
             for case, message in (
                     ("move-offset", "move(fromOffsets:toOffset:) with an offset out of range"),
@@ -4510,9 +4513,11 @@ precondition(germanSize.width > englishSize.width)
                     ("remove-offset", "remove(atOffsets:) with an offset out of range"),
                     ("inset-nan", "View.listRowInsets(_:_:) with a non-finite length"),
                     ("insets-infinite", "View.listRowInsets(_:) with a non-finite length"),
-                    ("margin-infinite", "View.contentMargins(_:_:for:) with a non-finite length")):
+                    ("margin-infinite", "View.contentMargins(_:_:for:) with a non-finite length"),
+                    ("scroll-margins", "unimplemented API reached: ScrollView.contentMargins (declared at"),
+                    ("row-scroll-margins", "unimplemented API reached: ScrollView.contentMargins (declared at")):
                 with self.subTest(case):
-                    trapped = subprocess.run([executable, case], capture_output=True, text=True, timeout=HANG_LIMIT)
+                    trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertLess(trapped.returncode, 0, trapped.stderr)
                     self.assertIn(message, trapped.stderr)
 

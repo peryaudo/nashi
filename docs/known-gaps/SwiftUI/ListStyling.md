@@ -21,7 +21,8 @@ https://developer.apple.com/documentation/swiftui.
 
 - A swipe, the delete button and a drag of a row cannot be recorded: the oracle's host app delivers no touch.
 - `contentMargins` and `scrollContentBackground` are described for scrollable views in general; this item covers them on a `List`.
-  `ScrollView`, `Form` and `TextEditor` are not covered.
+  `ScrollView`, `Form` and `TextEditor` are not covered; a `ScrollView` given margins other than zero traps as
+  `ScrollView.contentMargins`.
 - `move(fromOffsets:toOffset:)` and `remove(atOffsets:)` with an offset out of range are not probed: the call may end the probe's process.
 - Body evaluations after a delete and between lists with and without `onDelete` or `onMove` are not recorded.
 

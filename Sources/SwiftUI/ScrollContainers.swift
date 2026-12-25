@@ -366,6 +366,11 @@ extension ScrollView: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let state = node.updateValue as? ScrollState ?? ScrollState()
         node.updateValue = state
+        // Only a list applies content margins.
+        let margins = environment.listContentMargins.values
+        if margins.contains(where: { [$0.top, $0.leading, $0.bottom, $0.trailing].contains { ($0 ?? 0) != 0 } }) {
+            nashiUnimplemented("ScrollView.contentMargins")
+        }
         let settings = environment[IndicatorSettings.self]
         func shows(_ axis: Axis.Set, _ setting: ScrollIndicatorVisibility) -> Bool {
             guard axes.contains(axis) else { return false }

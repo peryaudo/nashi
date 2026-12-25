@@ -9,7 +9,8 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ScrollContaine
 - `ScrollPosition`, `scrollPosition`, `defaultScrollAnchor`, `onScrollGeometryChange`, `onScrollPhaseChange`,
   `scrollTargetBehavior`, `scrollTargetLayout`, `scrollDismissesKeyboard`: `SwiftUI/ScrollPosition`.
 - `LazyVGrid`, `LazyHGrid`: `SwiftUI/LazyGrids`. `safeAreaInset`, `safeAreaPadding`: `SwiftUI/SafeAreaInsets`.
-- `scrollContentBackground`, `contentMargins`: `SwiftUI/ListStyling`.
+- `scrollContentBackground`, `contentMargins`: `SwiftUI/ListStyling`, which applies margins on a `List` only; a
+  `ScrollView` given margins other than zero traps as `ScrollView.contentMargins`.
 - `scrollDisabled` and `EnvironmentValues.isScrollEnabled`, `scrollClipDisabled`, `scrollBounceBehavior`,
   `scrollIndicatorsFlash`, `EnvironmentValues.horizontalScrollIndicatorVisibility` and
   `verticalScrollIndicatorVisibility`, `scrollTransition`, `onScrollVisibilityChange`, `onScrollTargetVisibilityChange`,
