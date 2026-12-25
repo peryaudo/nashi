@@ -37646,7 +37646,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/form",
       "area": "SwiftUI/Form",
-      "compileProbe": "SwiftUI/FormParts/compile_types",
+      "compileProbe": "SwiftUI/FormParts/compile_form_and_section",
       "membersTranscribed": false
     },
     {
@@ -37665,7 +37665,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/form",
       "area": "SwiftUI/Form",
-      "compileProbe": "SwiftUI/FormParts/compile_conformances"
+      "compileProbe": "SwiftUI/FormParts/compile_form_and_section"
     },
     {
       "name": "Form.init(content:)",
@@ -37683,7 +37683,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/form/init(content:)",
       "area": "SwiftUI/Form",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_form_and_section",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; Nashi writes ViewBuilder."
     },
     {
@@ -37703,7 +37703,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/Form",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_form_and_section",
       "note": "The member has no page under Form; the page is that of the View requirement. Availability is that of the type."
     },
     {
@@ -37722,7 +37722,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_types",
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content",
       "membersTranscribed": false
     },
     {
@@ -37742,7 +37742,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_conformances"
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content"
     },
     {
       "name": "LabeledContent.body",
@@ -37761,7 +37761,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content",
       "note": "The member has no page under LabeledContent; the page is that of the View requirement. Availability is that of the type."
     },
     {
@@ -37781,7 +37781,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(content:label:)",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; Nashi writes ViewBuilder."
     },
     {
@@ -37801,7 +37801,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:content:)",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; Nashi writes ViewBuilder."
     },
     {
@@ -37821,7 +37821,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:content:)-6g03w",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; Nashi writes ViewBuilder."
     },
     {
@@ -37841,7 +37841,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:content:)-4i07e",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; Nashi writes ViewBuilder."
     },
     {
@@ -37861,7 +37861,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:value:)-4wicl",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content"
     },
     {
       "name": "LabeledContent.init(_:value:)",
@@ -37880,7 +37880,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:value:)",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content"
     },
     {
       "name": "LabeledContent.init(_:value:)",
@@ -37899,7 +37899,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:value:)-90lg7",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content"
     },
     {
       "name": "LabeledContent.init(_:value:format:)",
@@ -37918,7 +37918,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:value:format:)",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content"
     },
     {
       "name": "LabeledContent.init(_:value:format:)",
@@ -37937,7 +37937,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:value:format:)-9xjga",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content"
     },
     {
       "name": "LabeledContent.init(_:value:format:)",
@@ -37956,7 +37956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/labeledcontent/init(_:value:format:)-72s6h",
       "area": "SwiftUI/LabeledContent",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_labeled_content"
     },
     {
       "name": "Toggle.init(_:isOn:)",
@@ -37975,7 +37975,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle/init(_:ison:)-8qx3l",
       "area": "SwiftUI/Toggle",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_toggle_titles"
     },
     {
       "name": "Toggle.init(_:isOn:)",
@@ -37994,7 +37994,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle/init(_:ison:)-2qurm",
       "area": "SwiftUI/Toggle",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_toggle_titles"
     },
     {
       "name": "Toggle.init(_:isOn:)",
@@ -38013,7 +38013,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle/init(_:ison:)",
       "area": "SwiftUI/Toggle",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_toggle_titles"
     },
     {
       "name": "Toggle.init(_:systemImage:isOn:)",
@@ -38032,7 +38032,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle/init(_:systemimage:ison:)",
       "area": "SwiftUI/Toggle",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_toggle_titles"
     },
     {
       "name": "Toggle.init(_:systemImage:isOn:)",
@@ -38051,7 +38051,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle/init(_:systemimage:ison:)-864oj",
       "area": "SwiftUI/Toggle",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_toggle_titles"
     },
     {
       "name": "Toggle.init(_:systemImage:isOn:)",
@@ -38070,7 +38070,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle/init(_:systemimage:ison:)-21pet",
       "area": "SwiftUI/Toggle",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_toggle_titles"
     },
     {
       "name": "ContentUnavailableView",
@@ -38088,7 +38088,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_types",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "membersTranscribed": true
     },
     {
@@ -38107,7 +38107,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_conformances"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.body",
@@ -38126,7 +38126,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "note": "The member has no page under ContentUnavailableView; the page is that of the View requirement. Availability is that of the type."
     },
     {
@@ -38145,7 +38145,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/init(label:description:actions:)",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; Nashi writes ViewBuilder."
     },
     {
@@ -38165,7 +38165,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/init(_:systemimage:description:)-4490a",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.init(_:systemImage:description:)",
@@ -38184,7 +38184,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/init(_:systemimage:description:)-6b6h",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.init(_:systemImage:description:)",
@@ -38203,7 +38203,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/init(_:systemimage:description:)",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.init(_:image:description:)",
@@ -38222,7 +38222,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/init(_:image:description:)-1mmir",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.init(_:image:description:)",
@@ -38241,7 +38241,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/init(_:image:description:)-7xnlo",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.init(_:image:description:)",
@@ -38260,7 +38260,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/init(_:image:description:)",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.search",
@@ -38279,7 +38279,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/search",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "ContentUnavailableView.search(text:)",
@@ -38298,7 +38298,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentunavailableview/search(text:)",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "SearchUnavailableContent",
@@ -38316,7 +38316,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchunavailablecontent",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_types",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "membersTranscribed": true
     },
     {
@@ -38335,7 +38335,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchunavailablecontent/label",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_types",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "membersTranscribed": true
     },
     {
@@ -38354,7 +38354,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchunavailablecontent/label",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_conformances"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "SearchUnavailableContent.Label.body",
@@ -38373,7 +38373,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "note": "The member has no page under SearchUnavailableContent.Label; the page is that of the View requirement. Availability is that of the type."
     },
     {
@@ -38392,7 +38392,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchunavailablecontent/description",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_types",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "membersTranscribed": true
     },
     {
@@ -38411,7 +38411,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchunavailablecontent/description",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_conformances"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "SearchUnavailableContent.Description.body",
@@ -38430,7 +38430,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "note": "The member has no page under SearchUnavailableContent.Description; the page is that of the View requirement. Availability is that of the type."
     },
     {
@@ -38449,7 +38449,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchunavailablecontent/actions",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_types",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "membersTranscribed": true
     },
     {
@@ -38468,7 +38468,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchunavailablecontent/actions",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_conformances"
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable"
     },
     {
       "name": "SearchUnavailableContent.Actions.body",
@@ -38487,7 +38487,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/FormParts",
-      "compileProbe": "SwiftUI/FormParts/compile_members",
+      "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "note": "The member has no page under SearchUnavailableContent.Actions; the page is that of the View requirement. Availability is that of the type."
     }
   ]

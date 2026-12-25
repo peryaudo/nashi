@@ -308,6 +308,38 @@ private func recordInk(_ r: Recorder, _ key: String, _ canvas: Canvas, _ rect: [
     }
 }
 
+// The ink of the middle band of the window, where this view's parts stand, in window points. Only
+// that band is drawn and read.
+@MainActor
+private func middleInk(_ window: UIWindow) -> (boxes: [[Double]], colors: [[Double]])? {
+    let top: CGFloat = 300
+    let size = CGSize(width: window.bounds.width, height: 300)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 3
+    format.opaque = false
+    format.preferredRange = .standard
+    let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        _ = window.drawHierarchy(in: CGRect(origin: CGPoint(x: 0, y: -top), size: window.bounds.size),
+                                 afterScreenUpdates: true)
+    }
+    let width = Int(size.width) * 3
+    let height = Int(size.height) * 3
+    guard let image = output.cgImage,
+          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else { return nil }
+    context.setBlendMode(.copy)
+    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let stride = context.bytesPerRow
+    let pointer = data.assumingMemoryBound(to: UInt8.self)
+    let bytes = Array(UnsafeBufferPointer(start: pointer, count: stride * height))
+    withExtendedLifetime(context) {}
+    let canvas = Canvas(width: width, height: height, stride: stride, bytes: bytes)
+    let found = bands(canvas, [0, 0, Double(size.width), Double(size.height)])
+    return (found.boxes.map { [$0[0], $0[1] + Double(top), $0[2], $0[3]] }, found.colors)
+}
+
 @MainActor
 private func picture(_ r: Recorder, _ key: String, _ view: some View) -> [[Double]] {
     var result: [[Double]] = []
@@ -315,8 +347,7 @@ private func picture(_ r: Recorder, _ key: String, _ view: some View) -> [[Doubl
         #if !NASHI_TARGET_PROBE_HOST
         r.screenshot(key, window)
         #endif
-        guard let canvas = draw(window) else { return }
-        let found = bands(canvas, [0, 100, Double(window.bounds.width), Double(window.bounds.height) - 200])
+        guard let found = middleInk(window) else { return }
         result = found.boxes
         r.record(key + "BandCount", found.boxes.count)
         if !found.boxes.isEmpty {
@@ -337,4 +368,10 @@ func probe_SwiftUI_FormParts_unavailable_search_empty_string(_ r: Recorder) {
         Text("Check the spelling or try a new search.")
     })
     r.record("equalsQuotedCandidate", !search.isEmpty && search == quoted)
+    let plain = picture(r, "plain", ContentUnavailableView {
+        Label("No Results", systemImage: "magnifyingglass")
+    } description: {
+        Text("Check the spelling or try a new search.")
+    })
+    r.record("equalsPlainCandidate", !search.isEmpty && search == plain)
 }

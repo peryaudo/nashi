@@ -20,6 +20,14 @@ func probe_SwiftUI_FormParts_compile_content_unavailable(_ r: Recorder) {
         let _: ContentUnavailableView<Text, EmptyView, EmptyView> = ContentUnavailableView { Text("label") }
         let _: ContentUnavailableView<SearchUnavailableContent.Label, SearchUnavailableContent.Description, SearchUnavailableContent.Actions> = ContentUnavailableView.search
         let _: ContentUnavailableView<SearchUnavailableContent.Label, SearchUnavailableContent.Description, SearchUnavailableContent.Actions> = ContentUnavailableView.search(text: title)
+        @MainActor func bodies(_ label: SearchUnavailableContent.Label, _ description: SearchUnavailableContent.Description,
+                               _ actions: SearchUnavailableContent.Actions) {
+            func view(_ value: some View) {}
+            view(label.body)
+            view(description.body)
+            view(actions.body)
+        }
+        _ = bodies
     }
     _ = reference
     r.record("compiles", true)

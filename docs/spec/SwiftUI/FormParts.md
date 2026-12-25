@@ -142,7 +142,9 @@ ContentUnavailableView
   (`unavailable_symbol_title_parts`, `unavailable_custom_text_styling`, `unavailable_long_texts_wrap`).
 - U21. A custom `label:` that is a `Text` takes `title2`, not bold (`unavailable_custom_text_styling`).
 - U22, U23. `search(text:)` has the title "No Results for “query”", spaces and quotes kept, the magnifying glass and "Check the spelling or
-  try a new search."; an empty query gives "No Results". `search` takes the query of the searchable hierarchy around it, and outside one is
+  try a new search." (`equalsQuotedCandidate` true in the word and the spaces probes). An empty query gives a shorter title;
+  that it is "No Results" is inferred from the width of its ink and is unverified until
+  `unavailable_search_empty_string` records `equalsPlainCandidate`. `search` takes the query of the searchable hierarchy around it, and outside one is
   as for an empty query (`unavailable_search_word`, `unavailable_search_spaces_and_quotes`, `unavailable_search_empty_string`,
   `unavailable_search_environment`).
 - U24. A missing image name shows no icon and keeps the space under it (`unavailable_missing_image_name`). An existing image set is open.
