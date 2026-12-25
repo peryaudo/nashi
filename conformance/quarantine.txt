@@ -2,3 +2,4 @@ Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did no
 SwiftUI/List/searchable_second_scroll_content oracle: 3 runs did not agree
 SwiftUI/List/searchable_second_scroll_frame oracle: 3 runs did not agree
 SwiftUI/Tint/toggle_track_turned_on oracle: 3 runs did not agree
+SwiftUI/Covers/indicator_visible_one_detent oracle: 3 runs did not agree

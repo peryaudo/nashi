@@ -51,6 +51,11 @@
       "value": []
     },
     {
+      "key": "initialSchemes",
+      "kind": "value",
+      "value": []
+    },
+    {
       "key": "step0Events",
       "kind": "value",
       "value": ["appear:modal"]
@@ -94,7 +99,9 @@
     {
       "key": "step0Values",
       "kind": "value",
-      "value": {}
+      "value": {
+        "content": "light"
+      }
     },
     {
       "key": "step0Maxima",
@@ -105,6 +112,11 @@
       "key": "step0Numbers",
       "kind": "value",
       "value": [3]
+    },
+    {
+      "key": "step0Schemes",
+      "kind": "value",
+      "value": ["light"]
     },
     {
       "key": "step1ImmediateEvents",
@@ -148,7 +160,9 @@
     {
       "key": "step1Values",
       "kind": "value",
-      "value": {}
+      "value": {
+        "content": "light"
+      }
     },
     {
       "key": "step1Maxima",
@@ -159,9 +173,138 @@
       "key": "step1Numbers",
       "kind": "value",
       "value": [3]
+    },
+    {
+      "key": "step1Schemes",
+      "kind": "value",
+      "value": ["light"]
+    },
+    {
+      "key": "step2Events",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "step2State",
+      "kind": "value",
+      "value": ["true", "nil", "-"]
+    },
+    {
+      "key": "step2Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step2Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step2ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 459.835821, 386.0, 406.164179]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 459.835821, 386.0, 373.517413],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step2Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {
+        "content": "dark"
+      }
+    },
+    {
+      "key": "step2Maxima",
+      "kind": "geometry",
+      "value": [778.0]
+    },
+    {
+      "key": "step2Numbers",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "step2Schemes",
+      "kind": "value",
+      "value": ["dark"]
+    },
+    {
+      "key": "step3ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step3Events",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "step3State",
+      "kind": "value",
+      "value": ["false", "nil", "-"]
+    },
+    {
+      "key": "step3Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step3Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step3Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "step3Values",
+      "kind": "value",
+      "value": {
+        "content": "dark"
+      }
+    },
+    {
+      "key": "step3Maxima",
+      "kind": "geometry",
+      "value": [778.0]
+    },
+    {
+      "key": "step3Numbers",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "step3Schemes",
+      "kind": "value",
+      "value": ["dark"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f26199ddeea41d15b25d064e46dd5872b4d86da791984b358462397bf42237b2"
+  "source_sha256": "c39b5b44d752d018429586213cddeaaa42818924ad7422e6e15386874d0d773d"
 }

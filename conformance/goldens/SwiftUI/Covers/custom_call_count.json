@@ -9,7 +9,7 @@
     {
       "key": "initialState",
       "kind": "value",
-      "value": ["false", "nil", "-"]
+      "value": ["false", "nil", "half"]
     },
     {
       "key": "initialPresented",
@@ -53,7 +53,7 @@
     {
       "key": "step0State",
       "kind": "value",
-      "value": ["true", "nil", "-"]
+      "value": ["true", "nil", "half"]
     },
     {
       "key": "step0Presented",
@@ -94,45 +94,47 @@
     {
       "key": "step0Calls",
       "kind": "value",
-      "value": 5
-    },
-    {
-      "key": "step1ImmediateEvents",
-      "kind": "value",
-      "value": []
+      "value": 9
     },
     {
       "key": "step1Events",
       "kind": "value",
-      "value": ["write:false", "onDismiss", "disappear:modal"]
+      "value": []
     },
     {
       "key": "step1State",
       "kind": "value",
-      "value": ["false", "nil", "-"]
+      "value": ["true", "nil", "half"]
     },
     {
       "key": "step1Presented",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "step1Style",
       "kind": "value",
-      "value": null
+      "value": 2
+    },
+    {
+      "key": "step1ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 459.835821, 386.0, 406.164179]
     },
     {
       "key": "step1Frames",
       "kind": "geometry",
       "value": {
-        "root": [0.0, 62.0, 402.0, 778.0]
+        "modal": [8.0, 459.835821, 386.0, 373.517413],
+        "root": [0.0, 296.0, 402.0, 310.0]
       }
     },
     {
       "key": "step1Insets",
       "kind": "geometry",
       "value": {
-        "root": [62.0, 0.0, 34.0, 0.0]
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
       }
     },
     {
@@ -143,10 +145,312 @@
     {
       "key": "step1Calls",
       "kind": "value",
-      "value": 8
+      "value": 0
+    },
+    {
+      "key": "step2Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step2State",
+      "kind": "value",
+      "value": ["true", "nil", "large"]
+    },
+    {
+      "key": "step2Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step2Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step2ControllerFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 62.0, 402.0, 778.0],
+        "root": [0.0, 296.0, 402.0, 310.0]
+      }
+    },
+    {
+      "key": "step2Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 34.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step2Calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step3ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step3Events",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "step3State",
+      "kind": "value",
+      "value": ["false", "nil", "large"]
+    },
+    {
+      "key": "step3Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step3Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 296.0, 402.0, 310.0]
+      }
+    },
+    {
+      "key": "step3Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step3Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step3Calls",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step4Events",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "step4State",
+      "kind": "value",
+      "value": ["true", "1a", "half"]
+    },
+    {
+      "key": "step4Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step4Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step4ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 459.835821, 386.0, 406.164179]
+    },
+    {
+      "key": "step4Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 459.835821, 386.0, 406.164179],
+        "root": [0.0, 296.0, 402.0, 310.0]
+      }
+    },
+    {
+      "key": "step4Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step4Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step4Calls",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "step5Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step5State",
+      "kind": "value",
+      "value": ["true", "1a", "half"]
+    },
+    {
+      "key": "step5Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step5Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step5ControllerFrame",
+      "kind": "geometry",
+      "value": [8.0, 459.835821, 386.0, 406.164179]
+    },
+    {
+      "key": "step5Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [8.0, 459.835821, 386.0, 406.164179],
+        "root": [0.0, 291.0, 402.0, 320.0]
+      }
+    },
+    {
+      "key": "step5Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step5Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step5Calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step6Events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step6State",
+      "kind": "value",
+      "value": ["true", "1a", "byNumber"]
+    },
+    {
+      "key": "step6Presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step6Style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step6ControllerFrame",
+      "kind": "geometry",
+      "value": [28.0, 820.179104, 346.0, 25.820896]
+    },
+    {
+      "key": "step6Frames",
+      "kind": "geometry",
+      "value": {
+        "modal": [28.0, 820.179104, 346.0, 25.820896],
+        "root": [0.0, 291.0, 402.0, 320.0]
+      }
+    },
+    {
+      "key": "step6Insets",
+      "kind": "geometry",
+      "value": {
+        "modal": [0.0, 0.0, 0.0, 0.0],
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step6Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step6Calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "step7ImmediateEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step7Events",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "step7State",
+      "kind": "value",
+      "value": ["false", "1a", "byNumber"]
+    },
+    {
+      "key": "step7Presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step7Style",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "step7Frames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 291.0, 402.0, 320.0]
+      }
+    },
+    {
+      "key": "step7Insets",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step7Values",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step7Calls",
+      "kind": "value",
+      "value": 6
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "97cb906b6569eb96794809eea9d371f8597cc39b3ba779cb81afa14331df87b0"
+  "source_sha256": "ff1dd3e6c040c7a222f0ae25c448d5a9569cc3f15345041ab01ee0ed5120bce4"
 }
