@@ -6,21 +6,6 @@ import CoreGraphics
 import QuartzCore
 internal import NashiRuntime
 
-@frozen public struct Angle: BitwiseCopyable, Comparable, Hashable, Sendable {
-    public var radians: Double
-    public var degrees: Double {
-        get { radians * 180 / .pi }
-        set { radians = newValue * .pi / 180 }
-    }
-    public init() { radians = 0 }
-    public init(radians: Double) { self.radians = radians }
-    public init(degrees: Double) { radians = degrees * .pi / 180 }
-    public static var zero: Angle { Angle() }
-    public static func degrees(_ degrees: Double) -> Angle { Angle(degrees: degrees) }
-    public static func radians(_ radians: Double) -> Angle { Angle(radians: radians) }
-    public static func < (lhs: Angle, rhs: Angle) -> Bool { lhs.radians < rhs.radians }
-}
-
 public struct ContentShapeKinds: OptionSet, Sendable {
     public var rawValue: Int
     public init(rawValue: Int) { self.rawValue = rawValue }
