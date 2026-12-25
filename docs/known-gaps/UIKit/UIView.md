@@ -191,6 +191,7 @@ A class whose default is true would take a second finger on the simulator that t
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:614: UIView.tintColorDidChange(): the number of calls a view with the inherited default tint gets when it is added to a superview whose tintAdjustmentMode is .dimmed, or moved from such a superview to a normal one.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:357: UIView.tintColor under a dark user interface style with the default tint: the value of a view whose tintAdjustmentMode is .dimmed, and of a subview of such a view that sets its own mode to .normal.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView+EndEditing.swift`:6: `UIView.endEditing(_:)`: its return value when nothing inside the receiver is first responder, and what `true` does to a responder that refuses to resign, are not verified against the oracle.
 
 ## `UILabel.backgroundColor` default
 
