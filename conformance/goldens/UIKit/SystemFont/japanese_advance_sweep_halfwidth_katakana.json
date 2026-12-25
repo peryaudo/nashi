@@ -1,0 +1,2303 @@
+{
+  "probe": "UIKit/SystemFont/japanese_advance_sweep_halfwidth_katakana",
+  "records": [
+    {
+      "key": "ｱ@10",
+      "kind": "text",
+      "value": {
+        "height": 11.933594,
+        "lines": [
+          {
+            "height": 11.933594,
+            "range": [0, 1],
+            "width": 4.800367
+          }
+        ],
+        "width": 4.800367
+      }
+    },
+    {
+      "key": "ｱx10@10",
+      "kind": "text",
+      "value": {
+        "height": 11.933594,
+        "lines": [
+          {
+            "height": 11.933594,
+            "range": [0, 10],
+            "width": 48.003671
+          }
+        ],
+        "width": 48.003671
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@10",
+      "kind": "text",
+      "value": {
+        "height": 11.933594,
+        "lines": [
+          {
+            "height": 11.933594,
+            "range": [0, 5],
+            "width": 24.001836
+          }
+        ],
+        "width": 24.001836
+      }
+    },
+    {
+      "key": "ｱ@11",
+      "kind": "text",
+      "value": {
+        "height": 13.126953,
+        "lines": [
+          {
+            "height": 13.126953,
+            "range": [0, 1],
+            "width": 5.280404
+          }
+        ],
+        "width": 5.280404
+      }
+    },
+    {
+      "key": "ｱx10@11",
+      "kind": "text",
+      "value": {
+        "height": 13.126953,
+        "lines": [
+          {
+            "height": 13.126953,
+            "range": [0, 10],
+            "width": 52.804039
+          }
+        ],
+        "width": 52.804039
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@11",
+      "kind": "text",
+      "value": {
+        "height": 13.126953,
+        "lines": [
+          {
+            "height": 13.126953,
+            "range": [0, 5],
+            "width": 26.402019
+          }
+        ],
+        "width": 26.402019
+      }
+    },
+    {
+      "key": "ｱ@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 5.754933
+          }
+        ],
+        "width": 5.754933
+      }
+    },
+    {
+      "key": "ｱx10@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 10],
+            "width": 57.549335
+          }
+        ],
+        "width": 57.549335
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 5],
+            "width": 28.774667
+          }
+        ],
+        "width": 28.774667
+      }
+    },
+    {
+      "key": "ｱ@13",
+      "kind": "text",
+      "value": {
+        "height": 15.513672,
+        "lines": [
+          {
+            "height": 15.513672,
+            "range": [0, 1],
+            "width": 6.228545
+          }
+        ],
+        "width": 6.228545
+      }
+    },
+    {
+      "key": "ｱx10@13",
+      "kind": "text",
+      "value": {
+        "height": 15.513672,
+        "lines": [
+          {
+            "height": 15.513672,
+            "range": [0, 10],
+            "width": 62.285452
+          }
+        ],
+        "width": 62.285452
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@13",
+      "kind": "text",
+      "value": {
+        "height": 15.513672,
+        "lines": [
+          {
+            "height": 15.513672,
+            "range": [0, 5],
+            "width": 31.142726
+          }
+        ],
+        "width": 31.142726
+      }
+    },
+    {
+      "key": "ｱ@14",
+      "kind": "text",
+      "value": {
+        "height": 16.707031,
+        "lines": [
+          {
+            "height": 16.707031,
+            "range": [0, 1],
+            "width": 6.707664
+          }
+        ],
+        "width": 6.707664
+      }
+    },
+    {
+      "key": "ｱx10@14",
+      "kind": "text",
+      "value": {
+        "height": 16.707031,
+        "lines": [
+          {
+            "height": 16.707031,
+            "range": [0, 10],
+            "width": 67.076641
+          }
+        ],
+        "width": 67.076641
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@14",
+      "kind": "text",
+      "value": {
+        "height": 16.707031,
+        "lines": [
+          {
+            "height": 16.707031,
+            "range": [0, 5],
+            "width": 33.53832
+          }
+        ],
+        "width": 33.53832
+      }
+    },
+    {
+      "key": "ｱ@15",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 1],
+            "width": 7.186783
+          }
+        ],
+        "width": 7.186783
+      }
+    },
+    {
+      "key": "ｱx10@15",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 10],
+            "width": 71.867829
+          }
+        ],
+        "width": 71.867829
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@15",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 5],
+            "width": 35.933915
+          }
+        ],
+        "width": 35.933915
+      }
+    },
+    {
+      "key": "ｱ@16",
+      "kind": "text",
+      "value": {
+        "height": 19.09375,
+        "lines": [
+          {
+            "height": 19.09375,
+            "range": [0, 1],
+            "width": 7.665902
+          }
+        ],
+        "width": 7.665902
+      }
+    },
+    {
+      "key": "ｱx10@16",
+      "kind": "text",
+      "value": {
+        "height": 19.09375,
+        "lines": [
+          {
+            "height": 19.09375,
+            "range": [0, 10],
+            "width": 76.659018
+          }
+        ],
+        "width": 76.659018
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@16",
+      "kind": "text",
+      "value": {
+        "height": 19.09375,
+        "lines": [
+          {
+            "height": 19.09375,
+            "range": [0, 5],
+            "width": 38.329509
+          }
+        ],
+        "width": 38.329509
+      }
+    },
+    {
+      "key": "ｱ@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 8.137219
+          }
+        ],
+        "width": 8.137219
+      }
+    },
+    {
+      "key": "ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 5],
+            "width": 40.686095
+          }
+        ],
+        "width": 40.686095
+      }
+    },
+    {
+      "key": "ｱ@18",
+      "kind": "text",
+      "value": {
+        "height": 21.480469,
+        "lines": [
+          {
+            "height": 21.480469,
+            "range": [0, 1],
+            "width": 8.615879
+          }
+        ],
+        "width": 8.615879
+      }
+    },
+    {
+      "key": "ｱx10@18",
+      "kind": "text",
+      "value": {
+        "height": 21.480469,
+        "lines": [
+          {
+            "height": 21.480469,
+            "range": [0, 10],
+            "width": 86.158788
+          }
+        ],
+        "width": 86.158788
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@18",
+      "kind": "text",
+      "value": {
+        "height": 21.480469,
+        "lines": [
+          {
+            "height": 21.480469,
+            "range": [0, 5],
+            "width": 43.079394
+          }
+        ],
+        "width": 43.079394
+      }
+    },
+    {
+      "key": "ｱ@19",
+      "kind": "text",
+      "value": {
+        "height": 22.673828,
+        "lines": [
+          {
+            "height": 22.673828,
+            "range": [0, 1],
+            "width": 9.094539
+          }
+        ],
+        "width": 9.094539
+      }
+    },
+    {
+      "key": "ｱx10@19",
+      "kind": "text",
+      "value": {
+        "height": 22.673828,
+        "lines": [
+          {
+            "height": 22.673828,
+            "range": [0, 10],
+            "width": 90.945388
+          }
+        ],
+        "width": 90.945388
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@19",
+      "kind": "text",
+      "value": {
+        "height": 22.673828,
+        "lines": [
+          {
+            "height": 22.673828,
+            "range": [0, 5],
+            "width": 45.472694
+          }
+        ],
+        "width": 45.472694
+      }
+    },
+    {
+      "key": "ｱ@20",
+      "kind": "text",
+      "value": {
+        "height": 23.867188,
+        "lines": [
+          {
+            "height": 23.867188,
+            "range": [0, 1],
+            "width": 9.573199
+          }
+        ],
+        "width": 9.573199
+      }
+    },
+    {
+      "key": "ｱx10@20",
+      "kind": "text",
+      "value": {
+        "height": 23.867188,
+        "lines": [
+          {
+            "height": 23.867188,
+            "range": [0, 10],
+            "width": 95.731987
+          }
+        ],
+        "width": 95.731987
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@20",
+      "kind": "text",
+      "value": {
+        "height": 23.867188,
+        "lines": [
+          {
+            "height": 23.867188,
+            "range": [0, 5],
+            "width": 47.865994
+          }
+        ],
+        "width": 47.865994
+      }
+    },
+    {
+      "key": "ｱ@21",
+      "kind": "text",
+      "value": {
+        "height": 25.060547,
+        "lines": [
+          {
+            "height": 25.060547,
+            "range": [0, 1],
+            "width": 10.022946
+          }
+        ],
+        "width": 10.022946
+      }
+    },
+    {
+      "key": "ｱx10@21",
+      "kind": "text",
+      "value": {
+        "height": 25.060547,
+        "lines": [
+          {
+            "height": 25.060547,
+            "range": [0, 10],
+            "width": 100.229463
+          }
+        ],
+        "width": 100.229463
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@21",
+      "kind": "text",
+      "value": {
+        "height": 25.060547,
+        "lines": [
+          {
+            "height": 25.060547,
+            "range": [0, 5],
+            "width": 50.114732
+          }
+        ],
+        "width": 50.114732
+      }
+    },
+    {
+      "key": "ｱ@22",
+      "kind": "text",
+      "value": {
+        "height": 26.253906,
+        "lines": [
+          {
+            "height": 26.253906,
+            "range": [0, 1],
+            "width": 10.46994
+          }
+        ],
+        "width": 10.46994
+      }
+    },
+    {
+      "key": "ｱx10@22",
+      "kind": "text",
+      "value": {
+        "height": 26.253906,
+        "lines": [
+          {
+            "height": 26.253906,
+            "range": [0, 10],
+            "width": 104.699403
+          }
+        ],
+        "width": 104.699403
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@22",
+      "kind": "text",
+      "value": {
+        "height": 26.253906,
+        "lines": [
+          {
+            "height": 26.253906,
+            "range": [0, 5],
+            "width": 52.349702
+          }
+        ],
+        "width": 52.349702
+      }
+    },
+    {
+      "key": "ｱ@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 10.945847
+          }
+        ],
+        "width": 10.945847
+      }
+    },
+    {
+      "key": "ｱx10@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 10],
+            "width": 109.458467
+          }
+        ],
+        "width": 109.458467
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 5],
+            "width": 54.729234
+          }
+        ],
+        "width": 54.729234
+      }
+    },
+    {
+      "key": "ｱ@24",
+      "kind": "text",
+      "value": {
+        "height": 28.640625,
+        "lines": [
+          {
+            "height": 28.640625,
+            "range": [0, 1],
+            "width": 11.421753
+          }
+        ],
+        "width": 11.421753
+      }
+    },
+    {
+      "key": "ｱx10@24",
+      "kind": "text",
+      "value": {
+        "height": 28.640625,
+        "lines": [
+          {
+            "height": 28.640625,
+            "range": [0, 10],
+            "width": 114.217531
+          }
+        ],
+        "width": 114.217531
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@24",
+      "kind": "text",
+      "value": {
+        "height": 28.640625,
+        "lines": [
+          {
+            "height": 28.640625,
+            "range": [0, 5],
+            "width": 57.108765
+          }
+        ],
+        "width": 57.108765
+      }
+    },
+    {
+      "key": "ｱ@25",
+      "kind": "text",
+      "value": {
+        "height": 29.833984,
+        "lines": [
+          {
+            "height": 29.833984,
+            "range": [0, 1],
+            "width": 11.897659
+          }
+        ],
+        "width": 11.897659
+      }
+    },
+    {
+      "key": "ｱx10@25",
+      "kind": "text",
+      "value": {
+        "height": 29.833984,
+        "lines": [
+          {
+            "height": 29.833984,
+            "range": [0, 10],
+            "width": 118.976595
+          }
+        ],
+        "width": 118.976595
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@25",
+      "kind": "text",
+      "value": {
+        "height": 29.833984,
+        "lines": [
+          {
+            "height": 29.833984,
+            "range": [0, 5],
+            "width": 59.488297
+          }
+        ],
+        "width": 59.488297
+      }
+    },
+    {
+      "key": "ｱ@26",
+      "kind": "text",
+      "value": {
+        "height": 31.027344,
+        "lines": [
+          {
+            "height": 31.027344,
+            "range": [0, 1],
+            "width": 12.373566
+          }
+        ],
+        "width": 12.373566
+      }
+    },
+    {
+      "key": "ｱx10@26",
+      "kind": "text",
+      "value": {
+        "height": 31.027344,
+        "lines": [
+          {
+            "height": 31.027344,
+            "range": [0, 10],
+            "width": 123.735659
+          }
+        ],
+        "width": 123.735659
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@26",
+      "kind": "text",
+      "value": {
+        "height": 31.027344,
+        "lines": [
+          {
+            "height": 31.027344,
+            "range": [0, 5],
+            "width": 61.867829
+          }
+        ],
+        "width": 61.867829
+      }
+    },
+    {
+      "key": "ｱ@27",
+      "kind": "text",
+      "value": {
+        "height": 32.220703,
+        "lines": [
+          {
+            "height": 32.220703,
+            "range": [0, 1],
+            "width": 12.849472
+          }
+        ],
+        "width": 12.849472
+      }
+    },
+    {
+      "key": "ｱx10@27",
+      "kind": "text",
+      "value": {
+        "height": 32.220703,
+        "lines": [
+          {
+            "height": 32.220703,
+            "range": [0, 10],
+            "width": 128.494722
+          }
+        ],
+        "width": 128.494722
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@27",
+      "kind": "text",
+      "value": {
+        "height": 32.220703,
+        "lines": [
+          {
+            "height": 32.220703,
+            "range": [0, 5],
+            "width": 64.247361
+          }
+        ],
+        "width": 64.247361
+      }
+    },
+    {
+      "key": "ｱ@28",
+      "kind": "text",
+      "value": {
+        "height": 33.414063,
+        "lines": [
+          {
+            "height": 33.414063,
+            "range": [0, 1],
+            "width": 13.325379
+          }
+        ],
+        "width": 13.325379
+      }
+    },
+    {
+      "key": "ｱx10@28",
+      "kind": "text",
+      "value": {
+        "height": 33.414063,
+        "lines": [
+          {
+            "height": 33.414063,
+            "range": [0, 10],
+            "width": 133.253786
+          }
+        ],
+        "width": 133.253786
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@28",
+      "kind": "text",
+      "value": {
+        "height": 33.414063,
+        "lines": [
+          {
+            "height": 33.414063,
+            "range": [0, 5],
+            "width": 66.626893
+          }
+        ],
+        "width": 66.626893
+      }
+    },
+    {
+      "key": "ｱ@29",
+      "kind": "text",
+      "value": {
+        "height": 34.607422,
+        "lines": [
+          {
+            "height": 34.607422,
+            "range": [0, 1],
+            "width": 13.787976
+          }
+        ],
+        "width": 13.787976
+      }
+    },
+    {
+      "key": "ｱx10@29",
+      "kind": "text",
+      "value": {
+        "height": 34.607422,
+        "lines": [
+          {
+            "height": 34.607422,
+            "range": [0, 10],
+            "width": 137.879761
+          }
+        ],
+        "width": 137.879761
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@29",
+      "kind": "text",
+      "value": {
+        "height": 34.607422,
+        "lines": [
+          {
+            "height": 34.607422,
+            "range": [0, 5],
+            "width": 68.939881
+          }
+        ],
+        "width": 68.939881
+      }
+    },
+    {
+      "key": "ｱ@30",
+      "kind": "text",
+      "value": {
+        "height": 35.800781,
+        "lines": [
+          {
+            "height": 35.800781,
+            "range": [0, 1],
+            "width": 14.249656
+          }
+        ],
+        "width": 14.249656
+      }
+    },
+    {
+      "key": "ｱx10@30",
+      "kind": "text",
+      "value": {
+        "height": 35.800781,
+        "lines": [
+          {
+            "height": 35.800781,
+            "range": [0, 10],
+            "width": 142.496558
+          }
+        ],
+        "width": 142.496558
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@30",
+      "kind": "text",
+      "value": {
+        "height": 35.800781,
+        "lines": [
+          {
+            "height": 35.800781,
+            "range": [0, 5],
+            "width": 71.248279
+          }
+        ],
+        "width": 71.248279
+      }
+    },
+    {
+      "key": "ｱ@31",
+      "kind": "text",
+      "value": {
+        "height": 36.994141,
+        "lines": [
+          {
+            "height": 36.994141,
+            "range": [0, 1],
+            "width": 14.710418
+          }
+        ],
+        "width": 14.710418
+      }
+    },
+    {
+      "key": "ｱx10@31",
+      "kind": "text",
+      "value": {
+        "height": 36.994141,
+        "lines": [
+          {
+            "height": 36.994141,
+            "range": [0, 10],
+            "width": 147.104176
+          }
+        ],
+        "width": 147.104176
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@31",
+      "kind": "text",
+      "value": {
+        "height": 36.994141,
+        "lines": [
+          {
+            "height": 36.994141,
+            "range": [0, 5],
+            "width": 73.552088
+          }
+        ],
+        "width": 73.552088
+      }
+    },
+    {
+      "key": "ｱ@32",
+      "kind": "text",
+      "value": {
+        "height": 38.1875,
+        "lines": [
+          {
+            "height": 38.1875,
+            "range": [0, 1],
+            "width": 15.170262
+          }
+        ],
+        "width": 15.170262
+      }
+    },
+    {
+      "key": "ｱx10@32",
+      "kind": "text",
+      "value": {
+        "height": 38.1875,
+        "lines": [
+          {
+            "height": 38.1875,
+            "range": [0, 10],
+            "width": 151.702616
+          }
+        ],
+        "width": 151.702616
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@32",
+      "kind": "text",
+      "value": {
+        "height": 38.1875,
+        "lines": [
+          {
+            "height": 38.1875,
+            "range": [0, 5],
+            "width": 75.851308
+          }
+        ],
+        "width": 75.851308
+      }
+    },
+    {
+      "key": "ｱ@33",
+      "kind": "text",
+      "value": {
+        "height": 39.380859,
+        "lines": [
+          {
+            "height": 39.380859,
+            "range": [0, 1],
+            "width": 15.629188
+          }
+        ],
+        "width": 15.629188
+      }
+    },
+    {
+      "key": "ｱx10@33",
+      "kind": "text",
+      "value": {
+        "height": 39.380859,
+        "lines": [
+          {
+            "height": 39.380859,
+            "range": [0, 10],
+            "width": 156.291877
+          }
+        ],
+        "width": 156.291877
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@33",
+      "kind": "text",
+      "value": {
+        "height": 39.380859,
+        "lines": [
+          {
+            "height": 39.380859,
+            "range": [0, 5],
+            "width": 78.145939
+          }
+        ],
+        "width": 78.145939
+      }
+    },
+    {
+      "key": "ｱ@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 16.102799
+          }
+        ],
+        "width": 16.102799
+      }
+    },
+    {
+      "key": "ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 5],
+            "width": 80.513997
+          }
+        ],
+        "width": 80.513997
+      }
+    },
+    {
+      "key": "ｱ@35",
+      "kind": "text",
+      "value": {
+        "height": 41.767578,
+        "lines": [
+          {
+            "height": 41.767578,
+            "range": [0, 1],
+            "width": 16.576411
+          }
+        ],
+        "width": 16.576411
+      }
+    },
+    {
+      "key": "ｱx10@35",
+      "kind": "text",
+      "value": {
+        "height": 41.767578,
+        "lines": [
+          {
+            "height": 41.767578,
+            "range": [0, 10],
+            "width": 165.764112
+          }
+        ],
+        "width": 165.764112
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@35",
+      "kind": "text",
+      "value": {
+        "height": 41.767578,
+        "lines": [
+          {
+            "height": 41.767578,
+            "range": [0, 5],
+            "width": 82.882056
+          }
+        ],
+        "width": 82.882056
+      }
+    },
+    {
+      "key": "ｱ@36",
+      "kind": "text",
+      "value": {
+        "height": 42.960938,
+        "lines": [
+          {
+            "height": 42.960938,
+            "range": [0, 1],
+            "width": 17.050023
+          }
+        ],
+        "width": 17.050023
+      }
+    },
+    {
+      "key": "ｱx10@36",
+      "kind": "text",
+      "value": {
+        "height": 42.960938,
+        "lines": [
+          {
+            "height": 42.960938,
+            "range": [0, 10],
+            "width": 170.500229
+          }
+        ],
+        "width": 170.500229
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@36",
+      "kind": "text",
+      "value": {
+        "height": 42.960938,
+        "lines": [
+          {
+            "height": 42.960938,
+            "range": [0, 5],
+            "width": 85.250115
+          }
+        ],
+        "width": 85.250115
+      }
+    },
+    {
+      "key": "ｱ@37",
+      "kind": "text",
+      "value": {
+        "height": 44.154297,
+        "lines": [
+          {
+            "height": 44.154297,
+            "range": [0, 1],
+            "width": 17.506654
+          }
+        ],
+        "width": 17.506654
+      }
+    },
+    {
+      "key": "ｱx10@37",
+      "kind": "text",
+      "value": {
+        "height": 44.154297,
+        "lines": [
+          {
+            "height": 44.154297,
+            "range": [0, 10],
+            "width": 175.066544
+          }
+        ],
+        "width": 175.066544
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@37",
+      "kind": "text",
+      "value": {
+        "height": 44.154297,
+        "lines": [
+          {
+            "height": 44.154297,
+            "range": [0, 5],
+            "width": 87.533272
+          }
+        ],
+        "width": 87.533272
+      }
+    },
+    {
+      "key": "ｱ@38",
+      "kind": "text",
+      "value": {
+        "height": 45.347656,
+        "lines": [
+          {
+            "height": 45.347656,
+            "range": [0, 1],
+            "width": 17.979807
+          }
+        ],
+        "width": 17.979807
+      }
+    },
+    {
+      "key": "ｱx10@38",
+      "kind": "text",
+      "value": {
+        "height": 45.347656,
+        "lines": [
+          {
+            "height": 45.347656,
+            "range": [0, 10],
+            "width": 179.798073
+          }
+        ],
+        "width": 179.798073
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@38",
+      "kind": "text",
+      "value": {
+        "height": 45.347656,
+        "lines": [
+          {
+            "height": 45.347656,
+            "range": [0, 5],
+            "width": 89.899036
+          }
+        ],
+        "width": 89.899036
+      }
+    },
+    {
+      "key": "ｱ@39",
+      "kind": "text",
+      "value": {
+        "height": 46.541016,
+        "lines": [
+          {
+            "height": 46.541016,
+            "range": [0, 1],
+            "width": 18.45296
+          }
+        ],
+        "width": 18.45296
+      }
+    },
+    {
+      "key": "ｱx10@39",
+      "kind": "text",
+      "value": {
+        "height": 46.541016,
+        "lines": [
+          {
+            "height": 46.541016,
+            "range": [0, 10],
+            "width": 184.529601
+          }
+        ],
+        "width": 184.529601
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@39",
+      "kind": "text",
+      "value": {
+        "height": 46.541016,
+        "lines": [
+          {
+            "height": 46.541016,
+            "range": [0, 5],
+            "width": 92.2648
+          }
+        ],
+        "width": 92.2648
+      }
+    },
+    {
+      "key": "ｱ@40",
+      "kind": "text",
+      "value": {
+        "height": 47.734375,
+        "lines": [
+          {
+            "height": 47.734375,
+            "range": [0, 1],
+            "width": 18.907756
+          }
+        ],
+        "width": 18.907756
+      }
+    },
+    {
+      "key": "ｱx10@40",
+      "kind": "text",
+      "value": {
+        "height": 47.734375,
+        "lines": [
+          {
+            "height": 47.734375,
+            "range": [0, 10],
+            "width": 189.077559
+          }
+        ],
+        "width": 189.077559
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@40",
+      "kind": "text",
+      "value": {
+        "height": 47.734375,
+        "lines": [
+          {
+            "height": 47.734375,
+            "range": [0, 5],
+            "width": 94.538779
+          }
+        ],
+        "width": 94.538779
+      }
+    },
+    {
+      "key": "ｱ@41",
+      "kind": "text",
+      "value": {
+        "height": 48.927734,
+        "lines": [
+          {
+            "height": 48.927734,
+            "range": [0, 1],
+            "width": 19.38045
+          }
+        ],
+        "width": 19.38045
+      }
+    },
+    {
+      "key": "ｱx10@41",
+      "kind": "text",
+      "value": {
+        "height": 48.927734,
+        "lines": [
+          {
+            "height": 48.927734,
+            "range": [0, 10],
+            "width": 193.804497
+          }
+        ],
+        "width": 193.804497
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@41",
+      "kind": "text",
+      "value": {
+        "height": 48.927734,
+        "lines": [
+          {
+            "height": 48.927734,
+            "range": [0, 5],
+            "width": 96.902249
+          }
+        ],
+        "width": 96.902249
+      }
+    },
+    {
+      "key": "ｱ@42",
+      "kind": "text",
+      "value": {
+        "height": 50.121094,
+        "lines": [
+          {
+            "height": 50.121094,
+            "range": [0, 1],
+            "width": 19.853144
+          }
+        ],
+        "width": 19.853144
+      }
+    },
+    {
+      "key": "ｱx10@42",
+      "kind": "text",
+      "value": {
+        "height": 50.121094,
+        "lines": [
+          {
+            "height": 50.121094,
+            "range": [0, 10],
+            "width": 198.531436
+          }
+        ],
+        "width": 198.531436
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@42",
+      "kind": "text",
+      "value": {
+        "height": 50.121094,
+        "lines": [
+          {
+            "height": 50.121094,
+            "range": [0, 5],
+            "width": 99.265718
+          }
+        ],
+        "width": 99.265718
+      }
+    },
+    {
+      "key": "ｱ@43",
+      "kind": "text",
+      "value": {
+        "height": 51.314453,
+        "lines": [
+          {
+            "height": 51.314453,
+            "range": [0, 1],
+            "width": 20.325838
+          }
+        ],
+        "width": 20.325838
+      }
+    },
+    {
+      "key": "ｱx10@43",
+      "kind": "text",
+      "value": {
+        "height": 51.314453,
+        "lines": [
+          {
+            "height": 51.314453,
+            "range": [0, 10],
+            "width": 203.258375
+          }
+        ],
+        "width": 203.258375
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@43",
+      "kind": "text",
+      "value": {
+        "height": 51.314453,
+        "lines": [
+          {
+            "height": 51.314453,
+            "range": [0, 5],
+            "width": 101.629188
+          }
+        ],
+        "width": 101.629188
+      }
+    },
+    {
+      "key": "ｱ@44",
+      "kind": "text",
+      "value": {
+        "height": 52.507813,
+        "lines": [
+          {
+            "height": 52.507813,
+            "range": [0, 1],
+            "width": 20.778339
+          }
+        ],
+        "width": 20.778339
+      }
+    },
+    {
+      "key": "ｱx10@44",
+      "kind": "text",
+      "value": {
+        "height": 52.507813,
+        "lines": [
+          {
+            "height": 52.507813,
+            "range": [0, 10],
+            "width": 207.783387
+          }
+        ],
+        "width": 207.783387
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@44",
+      "kind": "text",
+      "value": {
+        "height": 52.507813,
+        "lines": [
+          {
+            "height": 52.507813,
+            "range": [0, 5],
+            "width": 103.891693
+          }
+        ],
+        "width": 103.891693
+      }
+    },
+    {
+      "key": "ｱ@45",
+      "kind": "text",
+      "value": {
+        "height": 53.701172,
+        "lines": [
+          {
+            "height": 53.701172,
+            "range": [0, 1],
+            "width": 21.250574
+          }
+        ],
+        "width": 21.250574
+      }
+    },
+    {
+      "key": "ｱx10@45",
+      "kind": "text",
+      "value": {
+        "height": 53.701172,
+        "lines": [
+          {
+            "height": 53.701172,
+            "range": [0, 10],
+            "width": 212.505737
+          }
+        ],
+        "width": 212.505737
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@45",
+      "kind": "text",
+      "value": {
+        "height": 53.701172,
+        "lines": [
+          {
+            "height": 53.701172,
+            "range": [0, 5],
+            "width": 106.252868
+          }
+        ],
+        "width": 106.252868
+      }
+    },
+    {
+      "key": "ｱ@46",
+      "kind": "text",
+      "value": {
+        "height": 54.894531,
+        "lines": [
+          {
+            "height": 54.894531,
+            "range": [0, 1],
+            "width": 21.722809
+          }
+        ],
+        "width": 21.722809
+      }
+    },
+    {
+      "key": "ｱx10@46",
+      "kind": "text",
+      "value": {
+        "height": 54.894531,
+        "lines": [
+          {
+            "height": 54.894531,
+            "range": [0, 10],
+            "width": 217.228086
+          }
+        ],
+        "width": 217.228086
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@46",
+      "kind": "text",
+      "value": {
+        "height": 54.894531,
+        "lines": [
+          {
+            "height": 54.894531,
+            "range": [0, 5],
+            "width": 108.614043
+          }
+        ],
+        "width": 108.614043
+      }
+    },
+    {
+      "key": "ｱ@47",
+      "kind": "text",
+      "value": {
+        "height": 56.087891,
+        "lines": [
+          {
+            "height": 56.087891,
+            "range": [0, 1],
+            "width": 22.173474
+          }
+        ],
+        "width": 22.173474
+      }
+    },
+    {
+      "key": "ｱx10@47",
+      "kind": "text",
+      "value": {
+        "height": 56.087891,
+        "lines": [
+          {
+            "height": 56.087891,
+            "range": [0, 10],
+            "width": 221.734741
+          }
+        ],
+        "width": 221.734741
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@47",
+      "kind": "text",
+      "value": {
+        "height": 56.087891,
+        "lines": [
+          {
+            "height": 56.087891,
+            "range": [0, 5],
+            "width": 110.86737
+          }
+        ],
+        "width": 110.86737
+      }
+    },
+    {
+      "key": "ｱ@48",
+      "kind": "text",
+      "value": {
+        "height": 57.28125,
+        "lines": [
+          {
+            "height": 57.28125,
+            "range": [0, 1],
+            "width": 22.64525
+          }
+        ],
+        "width": 22.64525
+      }
+    },
+    {
+      "key": "ｱx10@48",
+      "kind": "text",
+      "value": {
+        "height": 57.28125,
+        "lines": [
+          {
+            "height": 57.28125,
+            "range": [0, 10],
+            "width": 226.452501
+          }
+        ],
+        "width": 226.452501
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@48",
+      "kind": "text",
+      "value": {
+        "height": 57.28125,
+        "lines": [
+          {
+            "height": 57.28125,
+            "range": [0, 5],
+            "width": 113.226251
+          }
+        ],
+        "width": 113.226251
+      }
+    },
+    {
+      "key": "ｱ@49",
+      "kind": "text",
+      "value": {
+        "height": 58.474609,
+        "lines": [
+          {
+            "height": 58.474609,
+            "range": [0, 1],
+            "width": 23.117026
+          }
+        ],
+        "width": 23.117026
+      }
+    },
+    {
+      "key": "ｱx10@49",
+      "kind": "text",
+      "value": {
+        "height": 58.474609,
+        "lines": [
+          {
+            "height": 58.474609,
+            "range": [0, 10],
+            "width": 231.170262
+          }
+        ],
+        "width": 231.170262
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@49",
+      "kind": "text",
+      "value": {
+        "height": 58.474609,
+        "lines": [
+          {
+            "height": 58.474609,
+            "range": [0, 5],
+            "width": 115.585131
+          }
+        ],
+        "width": 115.585131
+      }
+    },
+    {
+      "key": "ｱ@50",
+      "kind": "text",
+      "value": {
+        "height": 59.667969,
+        "lines": [
+          {
+            "height": 59.667969,
+            "range": [0, 1],
+            "width": 23.588802
+          }
+        ],
+        "width": 23.588802
+      }
+    },
+    {
+      "key": "ｱx10@50",
+      "kind": "text",
+      "value": {
+        "height": 59.667969,
+        "lines": [
+          {
+            "height": 59.667969,
+            "range": [0, 10],
+            "width": 235.888022
+          }
+        ],
+        "width": 235.888022
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@50",
+      "kind": "text",
+      "value": {
+        "height": 59.667969,
+        "lines": [
+          {
+            "height": 59.667969,
+            "range": [0, 5],
+            "width": 117.944011
+          }
+        ],
+        "width": 117.944011
+      }
+    },
+    {
+      "key": "ｱ@51",
+      "kind": "text",
+      "value": {
+        "height": 60.861328,
+        "lines": [
+          {
+            "height": 60.861328,
+            "range": [0, 1],
+            "width": 24.060578
+          }
+        ],
+        "width": 24.060578
+      }
+    },
+    {
+      "key": "ｱx10@51",
+      "kind": "text",
+      "value": {
+        "height": 60.861328,
+        "lines": [
+          {
+            "height": 60.861328,
+            "range": [0, 10],
+            "width": 240.605782
+          }
+        ],
+        "width": 240.605782
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@51",
+      "kind": "text",
+      "value": {
+        "height": 60.861328,
+        "lines": [
+          {
+            "height": 60.861328,
+            "range": [0, 5],
+            "width": 120.302891
+          }
+        ],
+        "width": 120.302891
+      }
+    },
+    {
+      "key": "ｱ@52",
+      "kind": "text",
+      "value": {
+        "height": 62.054688,
+        "lines": [
+          {
+            "height": 62.054688,
+            "range": [0, 1],
+            "width": 24.532354
+          }
+        ],
+        "width": 24.532354
+      }
+    },
+    {
+      "key": "ｱx10@52",
+      "kind": "text",
+      "value": {
+        "height": 62.054688,
+        "lines": [
+          {
+            "height": 62.054688,
+            "range": [0, 10],
+            "width": 245.323543
+          }
+        ],
+        "width": 245.323543
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@52",
+      "kind": "text",
+      "value": {
+        "height": 62.054688,
+        "lines": [
+          {
+            "height": 62.054688,
+            "range": [0, 5],
+            "width": 122.661771
+          }
+        ],
+        "width": 122.661771
+      }
+    },
+    {
+      "key": "ｱ@53",
+      "kind": "text",
+      "value": {
+        "height": 63.248047,
+        "lines": [
+          {
+            "height": 63.248047,
+            "range": [0, 1],
+            "width": 25.00413
+          }
+        ],
+        "width": 25.00413
+      }
+    },
+    {
+      "key": "ｱx10@53",
+      "kind": "text",
+      "value": {
+        "height": 63.248047,
+        "lines": [
+          {
+            "height": 63.248047,
+            "range": [0, 10],
+            "width": 250.041303
+          }
+        ],
+        "width": 250.041303
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@53",
+      "kind": "text",
+      "value": {
+        "height": 63.248047,
+        "lines": [
+          {
+            "height": 63.248047,
+            "range": [0, 5],
+            "width": 125.020652
+          }
+        ],
+        "width": 125.020652
+      }
+    },
+    {
+      "key": "ｱ@54",
+      "kind": "text",
+      "value": {
+        "height": 64.441406,
+        "lines": [
+          {
+            "height": 64.441406,
+            "range": [0, 1],
+            "width": 25.475906
+          }
+        ],
+        "width": 25.475906
+      }
+    },
+    {
+      "key": "ｱx10@54",
+      "kind": "text",
+      "value": {
+        "height": 64.441406,
+        "lines": [
+          {
+            "height": 64.441406,
+            "range": [0, 10],
+            "width": 254.759064
+          }
+        ],
+        "width": 254.759064
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@54",
+      "kind": "text",
+      "value": {
+        "height": 64.441406,
+        "lines": [
+          {
+            "height": 64.441406,
+            "range": [0, 5],
+            "width": 127.379532
+          }
+        ],
+        "width": 127.379532
+      }
+    },
+    {
+      "key": "ｱ@55",
+      "kind": "text",
+      "value": {
+        "height": 65.634766,
+        "lines": [
+          {
+            "height": 65.634766,
+            "range": [0, 1],
+            "width": 25.947682
+          }
+        ],
+        "width": 25.947682
+      }
+    },
+    {
+      "key": "ｱx10@55",
+      "kind": "text",
+      "value": {
+        "height": 65.634766,
+        "lines": [
+          {
+            "height": 65.634766,
+            "range": [0, 10],
+            "width": 259.476824
+          }
+        ],
+        "width": 259.476824
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@55",
+      "kind": "text",
+      "value": {
+        "height": 65.634766,
+        "lines": [
+          {
+            "height": 65.634766,
+            "range": [0, 5],
+            "width": 129.738412
+          }
+        ],
+        "width": 129.738412
+      }
+    },
+    {
+      "key": "ｱ@56",
+      "kind": "text",
+      "value": {
+        "height": 66.828125,
+        "lines": [
+          {
+            "height": 66.828125,
+            "range": [0, 1],
+            "width": 26.419458
+          }
+        ],
+        "width": 26.419458
+      }
+    },
+    {
+      "key": "ｱx10@56",
+      "kind": "text",
+      "value": {
+        "height": 66.828125,
+        "lines": [
+          {
+            "height": 66.828125,
+            "range": [0, 10],
+            "width": 264.194585
+          }
+        ],
+        "width": 264.194585
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@56",
+      "kind": "text",
+      "value": {
+        "height": 66.828125,
+        "lines": [
+          {
+            "height": 66.828125,
+            "range": [0, 5],
+            "width": 132.097292
+          }
+        ],
+        "width": 132.097292
+      }
+    },
+    {
+      "key": "ｱ@57",
+      "kind": "text",
+      "value": {
+        "height": 68.021484,
+        "lines": [
+          {
+            "height": 68.021484,
+            "range": [0, 1],
+            "width": 26.891235
+          }
+        ],
+        "width": 26.891235
+      }
+    },
+    {
+      "key": "ｱx10@57",
+      "kind": "text",
+      "value": {
+        "height": 68.021484,
+        "lines": [
+          {
+            "height": 68.021484,
+            "range": [0, 10],
+            "width": 268.912345
+          }
+        ],
+        "width": 268.912345
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@57",
+      "kind": "text",
+      "value": {
+        "height": 68.021484,
+        "lines": [
+          {
+            "height": 68.021484,
+            "range": [0, 5],
+            "width": 134.456173
+          }
+        ],
+        "width": 134.456173
+      }
+    },
+    {
+      "key": "ｱ@58",
+      "kind": "text",
+      "value": {
+        "height": 69.214844,
+        "lines": [
+          {
+            "height": 69.214844,
+            "range": [0, 1],
+            "width": 27.363011
+          }
+        ],
+        "width": 27.363011
+      }
+    },
+    {
+      "key": "ｱx10@58",
+      "kind": "text",
+      "value": {
+        "height": 69.214844,
+        "lines": [
+          {
+            "height": 69.214844,
+            "range": [0, 10],
+            "width": 273.630106
+          }
+        ],
+        "width": 273.630106
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@58",
+      "kind": "text",
+      "value": {
+        "height": 69.214844,
+        "lines": [
+          {
+            "height": 69.214844,
+            "range": [0, 5],
+            "width": 136.815053
+          }
+        ],
+        "width": 136.815053
+      }
+    },
+    {
+      "key": "ｱ@59",
+      "kind": "text",
+      "value": {
+        "height": 70.408203,
+        "lines": [
+          {
+            "height": 70.408203,
+            "range": [0, 1],
+            "width": 27.834787
+          }
+        ],
+        "width": 27.834787
+      }
+    },
+    {
+      "key": "ｱx10@59",
+      "kind": "text",
+      "value": {
+        "height": 70.408203,
+        "lines": [
+          {
+            "height": 70.408203,
+            "range": [0, 10],
+            "width": 278.347866
+          }
+        ],
+        "width": 278.347866
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@59",
+      "kind": "text",
+      "value": {
+        "height": 70.408203,
+        "lines": [
+          {
+            "height": 70.408203,
+            "range": [0, 5],
+            "width": 139.173933
+          }
+        ],
+        "width": 139.173933
+      }
+    },
+    {
+      "key": "ｱ@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 28.306563
+          }
+        ],
+        "width": 28.306563
+      }
+    },
+    {
+      "key": "ｱx10@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 10],
+            "width": 283.065626
+          }
+        ],
+        "width": 283.065626
+      }
+    },
+    {
+      "key": "ｱｲｼｯｰ@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 5],
+            "width": 141.532813
+          }
+        ],
+        "width": 141.532813
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d1ade40eb20de2d5f57325e49ef0dde4c68c446e9f933dc140562cbef079100"
+}

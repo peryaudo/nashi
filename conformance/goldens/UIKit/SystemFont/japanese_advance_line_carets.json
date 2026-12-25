@@ -1,0 +1,233 @@
+{
+  "probe": "UIKit/SystemFont/japanese_advance_line_carets",
+  "records": [
+    {
+      "key": "width@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 11],
+            "width": 118.48511
+          }
+        ],
+        "width": 118.48511
+      }
+    },
+    {
+      "key": "offset0@12",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "offset1@12",
+      "kind": "geometry",
+      "value": [11.394218]
+    },
+    {
+      "key": "offset2@12",
+      "kind": "geometry",
+      "value": [22.788435]
+    },
+    {
+      "key": "offset3@12",
+      "kind": "geometry",
+      "value": [34.706723]
+    },
+    {
+      "key": "offset4@12",
+      "kind": "geometry",
+      "value": [46.625011]
+    },
+    {
+      "key": "offset5@12",
+      "kind": "geometry",
+      "value": [58.543299]
+    },
+    {
+      "key": "offset6@12",
+      "kind": "geometry",
+      "value": [70.461587]
+    },
+    {
+      "key": "offset7@12",
+      "kind": "geometry",
+      "value": [81.855804]
+    },
+    {
+      "key": "offset8@12",
+      "kind": "geometry",
+      "value": [87.610738]
+    },
+    {
+      "key": "offset9@12",
+      "kind": "geometry",
+      "value": [99.004955]
+    },
+    {
+      "key": "offset10@12",
+      "kind": "geometry",
+      "value": [110.399173]
+    },
+    {
+      "key": "offset11@12",
+      "kind": "geometry",
+      "value": [118.48511]
+    },
+    {
+      "key": "width@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 11],
+            "width": 167.196349
+          }
+        ],
+        "width": 167.196349
+      }
+    },
+    {
+      "key": "offset0@17",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "offset1@17",
+      "kind": "geometry",
+      "value": [16.126205]
+    },
+    {
+      "key": "offset2@17",
+      "kind": "geometry",
+      "value": [32.252409]
+    },
+    {
+      "key": "offset3@17",
+      "kind": "geometry",
+      "value": [49.103577]
+    },
+    {
+      "key": "offset4@17",
+      "kind": "geometry",
+      "value": [65.954744]
+    },
+    {
+      "key": "offset5@17",
+      "kind": "geometry",
+      "value": [82.805911]
+    },
+    {
+      "key": "offset6@17",
+      "kind": "geometry",
+      "value": [99.657079]
+    },
+    {
+      "key": "offset7@17",
+      "kind": "geometry",
+      "value": [115.783283]
+    },
+    {
+      "key": "offset8@17",
+      "kind": "geometry",
+      "value": [123.920502]
+    },
+    {
+      "key": "offset9@17",
+      "kind": "geometry",
+      "value": [140.046707]
+    },
+    {
+      "key": "offset10@17",
+      "kind": "geometry",
+      "value": [156.172912]
+    },
+    {
+      "key": "offset11@17",
+      "kind": "geometry",
+      "value": [167.196349]
+    },
+    {
+      "key": "width@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 11],
+            "width": 327.329228
+          }
+        ],
+        "width": 327.329228
+      }
+    },
+    {
+      "key": "offset0@34",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "offset1@34",
+      "kind": "geometry",
+      "value": [32.080771]
+    },
+    {
+      "key": "offset2@34",
+      "kind": "geometry",
+      "value": [64.161542]
+    },
+    {
+      "key": "offset3@34",
+      "kind": "geometry",
+      "value": [96.372068]
+    },
+    {
+      "key": "offset4@34",
+      "kind": "geometry",
+      "value": [128.582595]
+    },
+    {
+      "key": "offset5@34",
+      "kind": "geometry",
+      "value": [160.793121]
+    },
+    {
+      "key": "offset6@34",
+      "kind": "geometry",
+      "value": [193.003647]
+    },
+    {
+      "key": "offset7@34",
+      "kind": "geometry",
+      "value": [225.084418]
+    },
+    {
+      "key": "offset8@34",
+      "kind": "geometry",
+      "value": [241.187218]
+    },
+    {
+      "key": "offset9@34",
+      "kind": "geometry",
+      "value": [273.267989]
+    },
+    {
+      "key": "offset10@34",
+      "kind": "geometry",
+      "value": [305.34876]
+    },
+    {
+      "key": "offset11@34",
+      "kind": "geometry",
+      "value": [327.329228]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85143797150a2448da7f4471c286e1af4043b4e6824fd1daeba1492900c0f55e"
+}

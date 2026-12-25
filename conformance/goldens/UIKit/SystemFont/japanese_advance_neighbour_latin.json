@@ -1,0 +1,2108 @@
+{
+  "probe": "UIKit/SystemFont/japanese_advance_neighbour_latin",
+  "records": [
+    {
+      "key": "regular.A@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 8.085938
+          }
+        ],
+        "width": 8.085938
+      }
+    },
+    {
+      "key": "regular.1@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 5.566406
+          }
+        ],
+        "width": 5.566406
+      }
+    },
+    {
+      "key": "regular.Aあ@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 19.480155
+          }
+        ],
+        "width": 19.480155
+      }
+    },
+    {
+      "key": "regular.あA@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 19.480155
+          }
+        ],
+        "width": 19.480155
+      }
+    },
+    {
+      "key": "regular.東A東@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 3],
+            "width": 31.922513
+          }
+        ],
+        "width": 31.922513
+      }
+    },
+    {
+      "key": "regular.12東京34@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 6],
+            "width": 51.891263
+          }
+        ],
+        "width": 51.891263
+      }
+    },
+    {
+      "key": "regular.Tokyo 東京@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 8],
+            "width": 60.621732
+          }
+        ],
+        "width": 60.621732
+      }
+    },
+    {
+      "key": "regular.あ@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.394218
+          }
+        ],
+        "width": 11.394218
+      }
+    },
+    {
+      "key": "regular.東@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "regular.12@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 12.808594
+          }
+        ],
+        "width": 12.808594
+      }
+    },
+    {
+      "key": "regular.34@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 15.246094
+          }
+        ],
+        "width": 15.246094
+      }
+    },
+    {
+      "key": "regular.東京@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 23.836576
+          }
+        ],
+        "width": 23.836576
+      }
+    },
+    {
+      "key": "regular.Tokyo@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 5],
+            "width": 33.410156
+          }
+        ],
+        "width": 33.410156
+      }
+    },
+    {
+      "key": "regular.Tokyo @12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 6],
+            "width": 36.785156
+          }
+        ],
+        "width": 36.785156
+      }
+    },
+    {
+      "key": "bold.A@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 8.789063
+          }
+        ],
+        "width": 8.789063
+      }
+    },
+    {
+      "key": "bold.1@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 6.140625
+          }
+        ],
+        "width": 6.140625
+      }
+    },
+    {
+      "key": "bold.Aあ@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 20.18328
+          }
+        ],
+        "width": 20.18328
+      }
+    },
+    {
+      "key": "bold.あA@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 20.18328
+          }
+        ],
+        "width": 20.18328
+      }
+    },
+    {
+      "key": "bold.東A東@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 3],
+            "width": 32.625638
+          }
+        ],
+        "width": 32.625638
+      }
+    },
+    {
+      "key": "bold.12東京34@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 6],
+            "width": 53.965482
+          }
+        ],
+        "width": 53.965482
+      }
+    },
+    {
+      "key": "bold.Tokyo 東京@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 8],
+            "width": 62.728177
+          }
+        ],
+        "width": 62.728177
+      }
+    },
+    {
+      "key": "bold.あ@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.394218
+          }
+        ],
+        "width": 11.394218
+      }
+    },
+    {
+      "key": "bold.東@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "bold.12@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 13.857422
+          }
+        ],
+        "width": 13.857422
+      }
+    },
+    {
+      "key": "bold.34@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 16.271484
+          }
+        ],
+        "width": 16.271484
+      }
+    },
+    {
+      "key": "bold.東京@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 2],
+            "width": 23.836576
+          }
+        ],
+        "width": 23.836576
+      }
+    },
+    {
+      "key": "bold.Tokyo@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 5],
+            "width": 35.797852
+          }
+        ],
+        "width": 35.797852
+      }
+    },
+    {
+      "key": "bold.Tokyo @12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 6],
+            "width": 38.891602
+          }
+        ],
+        "width": 38.891602
+      }
+    },
+    {
+      "key": "regular.A@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 11.023438
+          }
+        ],
+        "width": 11.023438
+      }
+    },
+    {
+      "key": "regular.1@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 7.454102
+          }
+        ],
+        "width": 7.454102
+      }
+    },
+    {
+      "key": "regular.Aあ@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 27.149642
+          }
+        ],
+        "width": 27.149642
+      }
+    },
+    {
+      "key": "regular.あA@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 27.149642
+          }
+        ],
+        "width": 27.149642
+      }
+    },
+    {
+      "key": "regular.東A東@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 3],
+            "width": 44.725772
+          }
+        ],
+        "width": 44.725772
+      }
+    },
+    {
+      "key": "regular.12東京34@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 6],
+            "width": 71.719913
+          }
+        ],
+        "width": 71.719913
+      }
+    },
+    {
+      "key": "regular.Tokyo 東京@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 8],
+            "width": 83.224796
+          }
+        ],
+        "width": 83.224796
+      }
+    },
+    {
+      "key": "regular.あ@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.126205
+          }
+        ],
+        "width": 16.126205
+      }
+    },
+    {
+      "key": "regular.東@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "regular.12@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.282227
+          }
+        ],
+        "width": 17.282227
+      }
+    },
+    {
+      "key": "regular.34@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.735352
+          }
+        ],
+        "width": 20.735352
+      }
+    },
+    {
+      "key": "regular.東京@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 33.702335
+          }
+        ],
+        "width": 33.702335
+      }
+    },
+    {
+      "key": "regular.Tokyo@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 5],
+            "width": 45.172852
+          }
+        ],
+        "width": 45.172852
+      }
+    },
+    {
+      "key": "regular.Tokyo @17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 6],
+            "width": 49.522461
+          }
+        ],
+        "width": 49.522461
+      }
+    },
+    {
+      "key": "bold.A@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 12.019531
+          }
+        ],
+        "width": 12.019531
+      }
+    },
+    {
+      "key": "bold.1@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 8.267578
+          }
+        ],
+        "width": 8.267578
+      }
+    },
+    {
+      "key": "bold.Aあ@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 28.145736
+          }
+        ],
+        "width": 28.145736
+      }
+    },
+    {
+      "key": "bold.あA@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 28.145736
+          }
+        ],
+        "width": 28.145736
+      }
+    },
+    {
+      "key": "bold.東A東@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 3],
+            "width": 45.721866
+          }
+        ],
+        "width": 45.721866
+      }
+    },
+    {
+      "key": "bold.12東京34@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 6],
+            "width": 74.658389
+          }
+        ],
+        "width": 74.658389
+      }
+    },
+    {
+      "key": "bold.Tokyo 東京@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 8],
+            "width": 86.208926
+          }
+        ],
+        "width": 86.208926
+      }
+    },
+    {
+      "key": "bold.あ@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.126205
+          }
+        ],
+        "width": 16.126205
+      }
+    },
+    {
+      "key": "bold.東@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "bold.12@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.768066
+          }
+        ],
+        "width": 18.768066
+      }
+    },
+    {
+      "key": "bold.34@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 22.187988
+          }
+        ],
+        "width": 22.187988
+      }
+    },
+    {
+      "key": "bold.東京@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 33.702335
+          }
+        ],
+        "width": 33.702335
+      }
+    },
+    {
+      "key": "bold.Tokyo@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 5],
+            "width": 48.55542
+          }
+        ],
+        "width": 48.55542
+      }
+    },
+    {
+      "key": "bold.Tokyo @17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 6],
+            "width": 52.506592
+          }
+        ],
+        "width": 52.506592
+      }
+    },
+    {
+      "key": "regular.A@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 14.800122
+          }
+        ],
+        "width": 14.800122
+      }
+    },
+    {
+      "key": "regular.1@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 10.250558
+          }
+        ],
+        "width": 10.250558
+      }
+    },
+    {
+      "key": "regular.Aあ@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 36.554597
+          }
+        ],
+        "width": 36.554597
+      }
+    },
+    {
+      "key": "regular.あA@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 36.554597
+          }
+        ],
+        "width": 36.554597
+      }
+    },
+    {
+      "key": "regular.東A東@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 3],
+            "width": 58.595235
+          }
+        ],
+        "width": 58.595235
+      }
+    },
+    {
+      "key": "regular.12東京34@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 6],
+            "width": 95.114877
+          }
+        ],
+        "width": 95.114877
+      }
+    },
+    {
+      "key": "regular.Tokyo 東京@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 8],
+            "width": 107.543725
+          }
+        ],
+        "width": 107.543725
+      }
+    },
+    {
+      "key": "regular.あ@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 21.754475
+          }
+        ],
+        "width": 21.754475
+      }
+    },
+    {
+      "key": "regular.東@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 21.897556
+          }
+        ],
+        "width": 21.897556
+      }
+    },
+    {
+      "key": "regular.12@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 23.448603
+          }
+        ],
+        "width": 23.448603
+      }
+    },
+    {
+      "key": "regular.34@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 27.871161
+          }
+        ],
+        "width": 27.871161
+      }
+    },
+    {
+      "key": "regular.東京@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 43.795113
+          }
+        ],
+        "width": 43.795113
+      }
+    },
+    {
+      "key": "regular.Tokyo@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 5],
+            "width": 58.559527
+          }
+        ],
+        "width": 58.559527
+      }
+    },
+    {
+      "key": "regular.Tokyo @23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 6],
+            "width": 63.748613
+          }
+        ],
+        "width": 63.748613
+      }
+    },
+    {
+      "key": "bold.A@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 16.121336
+          }
+        ],
+        "width": 16.121336
+      }
+    },
+    {
+      "key": "bold.1@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 11.177378
+          }
+        ],
+        "width": 11.177378
+      }
+    },
+    {
+      "key": "bold.Aあ@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 37.87581
+          }
+        ],
+        "width": 37.87581
+      }
+    },
+    {
+      "key": "bold.あA@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 37.87581
+          }
+        ],
+        "width": 37.87581
+      }
+    },
+    {
+      "key": "bold.東A東@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 3],
+            "width": 59.916449
+          }
+        ],
+        "width": 59.916449
+      }
+    },
+    {
+      "key": "bold.12東京34@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 6],
+            "width": 98.807148
+          }
+        ],
+        "width": 98.807148
+      }
+    },
+    {
+      "key": "bold.Tokyo 東京@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 8],
+            "width": 112.276145
+          }
+        ],
+        "width": 112.276145
+      }
+    },
+    {
+      "key": "bold.あ@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 21.754475
+          }
+        ],
+        "width": 21.754475
+      }
+    },
+    {
+      "key": "bold.東@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 1],
+            "width": 21.897556
+          }
+        ],
+        "width": 21.897556
+      }
+    },
+    {
+      "key": "bold.12@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 25.247315
+          }
+        ],
+        "width": 25.247315
+      }
+    },
+    {
+      "key": "bold.34@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 29.76472
+          }
+        ],
+        "width": 29.76472
+      }
+    },
+    {
+      "key": "bold.東京@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 2],
+            "width": 43.795113
+          }
+        ],
+        "width": 43.795113
+      }
+    },
+    {
+      "key": "bold.Tokyo@23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 5],
+            "width": 63.581692
+          }
+        ],
+        "width": 63.581692
+      }
+    },
+    {
+      "key": "bold.Tokyo @23",
+      "kind": "text",
+      "value": {
+        "height": 27.447266,
+        "lines": [
+          {
+            "height": 27.447266,
+            "range": [0, 6],
+            "width": 68.481032
+          }
+        ],
+        "width": 68.481032
+      }
+    },
+    {
+      "key": "regular.A@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 21.980469
+          }
+        ],
+        "width": 21.980469
+      }
+    },
+    {
+      "key": "regular.1@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 15.456055
+          }
+        ],
+        "width": 15.456055
+      }
+    },
+    {
+      "key": "regular.Aあ@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 54.06124
+          }
+        ],
+        "width": 54.06124
+      }
+    },
+    {
+      "key": "regular.あA@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 54.06124
+          }
+        ],
+        "width": 54.06124
+      }
+    },
+    {
+      "key": "regular.東A東@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 3],
+            "width": 86.401521
+          }
+        ],
+        "width": 86.401521
+      }
+    },
+    {
+      "key": "regular.12東京34@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 6],
+            "width": 140.937654
+          }
+        ],
+        "width": 140.937654
+      }
+    },
+    {
+      "key": "regular.Tokyo 東京@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 8],
+            "width": 157.423006
+          }
+        ],
+        "width": 157.423006
+      }
+    },
+    {
+      "key": "regular.あ@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.080771
+          }
+        ],
+        "width": 32.080771
+      }
+    },
+    {
+      "key": "regular.東@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "regular.12@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 35.079102
+          }
+        ],
+        "width": 35.079102
+      }
+    },
+    {
+      "key": "regular.34@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.4375
+          }
+        ],
+        "width": 41.4375
+      }
+    },
+    {
+      "key": "regular.東京@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 64.421053
+          }
+        ],
+        "width": 64.421053
+      }
+    },
+    {
+      "key": "regular.Tokyo@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 5],
+            "width": 85.647461
+          }
+        ],
+        "width": 85.647461
+      }
+    },
+    {
+      "key": "regular.Tokyo @34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 6],
+            "width": 93.001953
+          }
+        ],
+        "width": 93.001953
+      }
+    },
+    {
+      "key": "bold.A@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 23.914551
+          }
+        ],
+        "width": 23.914551
+      }
+    },
+    {
+      "key": "bold.1@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 16.701172
+          }
+        ],
+        "width": 16.701172
+      }
+    },
+    {
+      "key": "bold.Aあ@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 55.995322
+          }
+        ],
+        "width": 55.995322
+      }
+    },
+    {
+      "key": "bold.あA@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 55.995322
+          }
+        ],
+        "width": 55.995322
+      }
+    },
+    {
+      "key": "bold.東A東@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 3],
+            "width": 88.335603
+          }
+        ],
+        "width": 88.335603
+      }
+    },
+    {
+      "key": "bold.12東京34@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 6],
+            "width": 146.192049
+          }
+        ],
+        "width": 146.192049
+      }
+    },
+    {
+      "key": "bold.Tokyo 東京@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 8],
+            "width": 164.918611
+          }
+        ],
+        "width": 164.918611
+      }
+    },
+    {
+      "key": "bold.あ@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.080771
+          }
+        ],
+        "width": 32.080771
+      }
+    },
+    {
+      "key": "bold.東@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "bold.12@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.585938
+          }
+        ],
+        "width": 37.585938
+      }
+    },
+    {
+      "key": "bold.34@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 44.185059
+          }
+        ],
+        "width": 44.185059
+      }
+    },
+    {
+      "key": "bold.東京@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 64.421053
+          }
+        ],
+        "width": 64.421053
+      }
+    },
+    {
+      "key": "bold.Tokyo@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 5],
+            "width": 93.39209
+          }
+        ],
+        "width": 93.39209
+      }
+    },
+    {
+      "key": "bold.Tokyo @34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 6],
+            "width": 100.497559
+          }
+        ],
+        "width": 100.497559
+      }
+    },
+    {
+      "key": "regular.A@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 38.378906
+          }
+        ],
+        "width": 38.378906
+      }
+    },
+    {
+      "key": "regular.1@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 26.865234
+          }
+        ],
+        "width": 26.865234
+      }
+    },
+    {
+      "key": "regular.Aあ@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 94.881889
+          }
+        ],
+        "width": 94.881889
+      }
+    },
+    {
+      "key": "regular.あA@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 94.881889
+          }
+        ],
+        "width": 94.881889
+      }
+    },
+    {
+      "key": "regular.東A東@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 3],
+            "width": 151.611989
+          }
+        ],
+        "width": 151.611989
+      }
+    },
+    {
+      "key": "regular.12東京34@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 6],
+            "width": 246.621755
+          }
+        ],
+        "width": 246.621755
+      }
+    },
+    {
+      "key": "regular.Tokyo 東京@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 8],
+            "width": 274.893239
+          }
+        ],
+        "width": 274.893239
+      }
+    },
+    {
+      "key": "regular.あ@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.502983
+          }
+        ],
+        "width": 56.502983
+      }
+    },
+    {
+      "key": "regular.東@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "regular.12@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 61.083984
+          }
+        ],
+        "width": 61.083984
+      }
+    },
+    {
+      "key": "regular.34@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 72.304688
+          }
+        ],
+        "width": 72.304688
+      }
+    },
+    {
+      "key": "regular.東京@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 113.233083
+          }
+        ],
+        "width": 113.233083
+      }
+    },
+    {
+      "key": "regular.Tokyo@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 5],
+            "width": 149.091797
+          }
+        ],
+        "width": 149.091797
+      }
+    },
+    {
+      "key": "regular.Tokyo @60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 6],
+            "width": 161.660156
+          }
+        ],
+        "width": 161.660156
+      }
+    },
+    {
+      "key": "bold.A@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 41.791992
+          }
+        ],
+        "width": 41.791992
+      }
+    },
+    {
+      "key": "bold.1@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 29.0625
+          }
+        ],
+        "width": 29.0625
+      }
+    },
+    {
+      "key": "bold.Aあ@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 98.294975
+          }
+        ],
+        "width": 98.294975
+      }
+    },
+    {
+      "key": "bold.あA@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 98.294975
+          }
+        ],
+        "width": 98.294975
+      }
+    },
+    {
+      "key": "bold.東A東@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 3],
+            "width": 155.025075
+          }
+        ],
+        "width": 155.025075
+      }
+    },
+    {
+      "key": "bold.12東京34@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 6],
+            "width": 255.894216
+          }
+        ],
+        "width": 255.894216
+      }
+    },
+    {
+      "key": "bold.Tokyo 東京@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 8],
+            "width": 288.120778
+          }
+        ],
+        "width": 288.120778
+      }
+    },
+    {
+      "key": "bold.あ@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.502983
+          }
+        ],
+        "width": 56.502983
+      }
+    },
+    {
+      "key": "bold.東@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "bold.12@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 65.507813
+          }
+        ],
+        "width": 65.507813
+      }
+    },
+    {
+      "key": "bold.34@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 77.15332
+          }
+        ],
+        "width": 77.15332
+      }
+    },
+    {
+      "key": "bold.東京@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 2],
+            "width": 113.233083
+          }
+        ],
+        "width": 113.233083
+      }
+    },
+    {
+      "key": "bold.Tokyo@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 5],
+            "width": 162.758789
+          }
+        ],
+        "width": 162.758789
+      }
+    },
+    {
+      "key": "bold.Tokyo @60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 6],
+            "width": 174.887695
+          }
+        ],
+        "width": 174.887695
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74ce1cd6835829313cc45efceb6592c1e09192c2bddfdcd115197c6912318a12"
+}

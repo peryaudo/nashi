@@ -1,0 +1,2438 @@
+{
+  "probe": "UIKit/SystemFont/japanese_advance_weight_nine",
+  "records": [
+    {
+      "key": "ultraLight.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "ultraLight.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "ultraLight.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "ultraLight.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "ultraLight.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "ultraLight.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "ultraLight.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "ultraLight.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "ultraLight.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "thin.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "thin.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "thin.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "thin.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "thin.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "thin.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "thin.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "thin.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "thin.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "light.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "light.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "light.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "light.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "light.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "light.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "light.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "light.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "light.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "regular.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "regular.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "regular.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "regular.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "regular.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "regular.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "regular.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "regular.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "regular.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "medium.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "medium.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "medium.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "medium.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "medium.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "medium.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "medium.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "medium.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "medium.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "semibold.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "semibold.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "semibold.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "semibold.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "semibold.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "semibold.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "semibold.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "semibold.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "semibold.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "bold.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "bold.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "bold.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "bold.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "bold.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "bold.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "bold.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "bold.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "bold.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "heavy.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "heavy.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "heavy.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "heavy.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 161.262047
+          }
+        ],
+        "width": 161.262047
+      }
+    },
+    {
+      "key": "heavy.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "heavy.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "heavy.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "heavy.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "heavy.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 81.372189
+          }
+        ],
+        "width": 81.372189
+      }
+    },
+    {
+      "key": "black.ぬx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 166.879302
+          }
+        ],
+        "width": 166.879302
+      }
+    },
+    {
+      "key": "black.アx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 166.879302
+          }
+        ],
+        "width": 166.879302
+      }
+    },
+    {
+      "key": "black.っx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 166.879302
+          }
+        ],
+        "width": 166.879302
+      }
+    },
+    {
+      "key": "black.ーx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 166.879302
+          }
+        ],
+        "width": 166.879302
+      }
+    },
+    {
+      "key": "black.東x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "black.、x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "black.「x10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "black.Ａx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 168.511673
+          }
+        ],
+        "width": 168.511673
+      }
+    },
+    {
+      "key": "black.ｱx10@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 10],
+            "width": 84.180817
+          }
+        ],
+        "width": 84.180817
+      }
+    },
+    {
+      "key": "ultraLight.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "ultraLight.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "ultraLight.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "ultraLight.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "ultraLight.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "ultraLight.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "ultraLight.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "ultraLight.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "ultraLight.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "thin.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "thin.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "thin.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "thin.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "thin.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "thin.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "thin.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "thin.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "thin.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "light.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "light.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "light.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "light.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "light.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "light.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "light.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "light.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "light.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "regular.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "regular.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "regular.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "regular.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "regular.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "regular.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "regular.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "regular.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "regular.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "medium.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "medium.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "medium.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "medium.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "medium.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "medium.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "medium.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "medium.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "medium.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "semibold.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "semibold.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "semibold.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "semibold.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "semibold.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "semibold.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "semibold.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "semibold.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "semibold.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "bold.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "bold.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "bold.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "bold.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "bold.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "bold.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "bold.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "bold.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "bold.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "heavy.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "heavy.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "heavy.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "heavy.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "heavy.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "heavy.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "heavy.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "heavy.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "heavy.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    },
+    {
+      "key": "black.ぬx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "black.アx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "black.っx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "black.ーx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 320.80771
+          }
+        ],
+        "width": 320.80771
+      }
+    },
+    {
+      "key": "black.東x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "black.、x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "black.「x10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "black.Ａx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 322.105263
+          }
+        ],
+        "width": 322.105263
+      }
+    },
+    {
+      "key": "black.ｱx10@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 10],
+            "width": 161.027994
+          }
+        ],
+        "width": 161.027994
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae960c9b97237b4f5c617926942ea46290161e1202aa5af1e1c03efc37d9164a"
+}

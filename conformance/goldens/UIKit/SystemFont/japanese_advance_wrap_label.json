@@ -1,0 +1,638 @@
+{
+  "probe": "UIKit/SystemFont/japanese_advance_wrap_label",
+  "records": [
+    {
+      "key": "hiragana@12w100.lines",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "hiragana@12w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 71.666667,
+        "lines": [],
+        "width": 91.333333
+      }
+    },
+    {
+      "key": "hiragana@12w160.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hiragana@12w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [],
+        "width": 159.666667
+      }
+    },
+    {
+      "key": "hiragana@12w200.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hiragana@12w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [],
+        "width": 194.0
+      }
+    },
+    {
+      "key": "hiragana@12w257.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hiragana@12w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 28.666667,
+        "lines": [],
+        "width": 251.0
+      }
+    },
+    {
+      "key": "hiragana@12w343.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hiragana@12w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 28.666667,
+        "lines": [],
+        "width": 342.0
+      }
+    },
+    {
+      "key": "kanji@12w100.lines",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "kanji@12w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 71.666667,
+        "lines": [],
+        "width": 95.666667
+      }
+    },
+    {
+      "key": "kanji@12w160.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kanji@12w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 57.333333,
+        "lines": [],
+        "width": 155.0
+      }
+    },
+    {
+      "key": "kanji@12w200.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kanji@12w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [],
+        "width": 191.0
+      }
+    },
+    {
+      "key": "kanji@12w257.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kanji@12w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 28.666667,
+        "lines": [],
+        "width": 250.333333
+      }
+    },
+    {
+      "key": "kanji@12w343.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kanji@12w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 28.666667,
+        "lines": [],
+        "width": 334.0
+      }
+    },
+    {
+      "key": "sentence@12w100.lines",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "sentence@12w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 86.0,
+        "lines": [],
+        "width": 94.0
+      }
+    },
+    {
+      "key": "sentence@12w160.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sentence@12w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 57.333333,
+        "lines": [],
+        "width": 152.333333
+      }
+    },
+    {
+      "key": "sentence@12w200.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sentence@12w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [],
+        "width": 198.666667
+      }
+    },
+    {
+      "key": "sentence@12w257.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sentence@12w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 28.666667,
+        "lines": [],
+        "width": 246.333333
+      }
+    },
+    {
+      "key": "sentence@12w343.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sentence@12w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 28.666667,
+        "lines": [],
+        "width": 339.666667
+      }
+    },
+    {
+      "key": "hiragana@17w100.lines",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "hiragana@17w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 142.333333,
+        "lines": [],
+        "width": 97.0
+      }
+    },
+    {
+      "key": "hiragana@17w160.lines",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "hiragana@17w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 101.666667,
+        "lines": [],
+        "width": 145.333333
+      }
+    },
+    {
+      "key": "hiragana@17w200.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "hiragana@17w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 81.333333,
+        "lines": [],
+        "width": 193.666667
+      }
+    },
+    {
+      "key": "hiragana@17w257.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hiragana@17w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 242.0
+      }
+    },
+    {
+      "key": "hiragana@17w343.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hiragana@17w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [],
+        "width": 338.666667
+      }
+    },
+    {
+      "key": "kanji@17w100.lines",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "kanji@17w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 162.333333,
+        "lines": [],
+        "width": 84.333333
+      }
+    },
+    {
+      "key": "kanji@17w160.lines",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "kanji@17w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 101.666667,
+        "lines": [],
+        "width": 151.666667
+      }
+    },
+    {
+      "key": "kanji@17w200.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kanji@17w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 81.333333,
+        "lines": [],
+        "width": 185.666667
+      }
+    },
+    {
+      "key": "kanji@17w257.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kanji@17w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 253.0
+      }
+    },
+    {
+      "key": "kanji@17w343.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kanji@17w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [],
+        "width": 337.333333
+      }
+    },
+    {
+      "key": "sentence@17w100.lines",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "sentence@17w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 142.333333,
+        "lines": [],
+        "width": 99.666667
+      }
+    },
+    {
+      "key": "sentence@17w160.lines",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "sentence@17w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 101.666667,
+        "lines": [],
+        "width": 149.666667
+      }
+    },
+    {
+      "key": "sentence@17w200.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sentence@17w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 81.333333,
+        "lines": [],
+        "width": 198.666667
+      }
+    },
+    {
+      "key": "sentence@17w257.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sentence@17w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 249.333333
+      }
+    },
+    {
+      "key": "sentence@17w343.lines",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sentence@17w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 332.0
+      }
+    },
+    {
+      "key": "hiragana@34w100.lines",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "hiragana@34w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 568.333333,
+        "lines": [],
+        "width": 96.333333
+      }
+    },
+    {
+      "key": "hiragana@34w160.lines",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "hiragana@34w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 406.0,
+        "lines": [],
+        "width": 128.333333
+      }
+    },
+    {
+      "key": "hiragana@34w200.lines",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "hiragana@34w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 284.333333,
+        "lines": [],
+        "width": 192.666667
+      }
+    },
+    {
+      "key": "hiragana@34w257.lines",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "hiragana@34w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 203.0,
+        "lines": [],
+        "width": 256.666667
+      }
+    },
+    {
+      "key": "hiragana@34w343.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "hiragana@34w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 162.333333,
+        "lines": [],
+        "width": 321.0
+      }
+    },
+    {
+      "key": "kanji@34w100.lines",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "kanji@34w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 568.333333,
+        "lines": [],
+        "width": 96.666667
+      }
+    },
+    {
+      "key": "kanji@34w160.lines",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "kanji@34w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 406.0,
+        "lines": [],
+        "width": 129.0
+      }
+    },
+    {
+      "key": "kanji@34w200.lines",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "kanji@34w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 284.333333,
+        "lines": [],
+        "width": 193.333333
+      }
+    },
+    {
+      "key": "kanji@34w257.lines",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "kanji@34w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 243.666667,
+        "lines": [],
+        "width": 225.666667
+      }
+    },
+    {
+      "key": "kanji@34w343.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kanji@34w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 162.333333,
+        "lines": [],
+        "width": 322.333333
+      }
+    },
+    {
+      "key": "sentence@34w100.lines",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "sentence@34w100.measure",
+      "kind": "text",
+      "value": {
+        "height": 568.333333,
+        "lines": [],
+        "width": 96.666667
+      }
+    },
+    {
+      "key": "sentence@34w160.lines",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "sentence@34w160.measure",
+      "kind": "text",
+      "value": {
+        "height": 446.333333,
+        "lines": [],
+        "width": 129.0
+      }
+    },
+    {
+      "key": "sentence@34w200.lines",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "sentence@34w200.measure",
+      "kind": "text",
+      "value": {
+        "height": 284.333333,
+        "lines": [],
+        "width": 193.333333
+      }
+    },
+    {
+      "key": "sentence@34w257.lines",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "sentence@34w257.measure",
+      "kind": "text",
+      "value": {
+        "height": 243.666667,
+        "lines": [],
+        "width": 225.333333
+      }
+    },
+    {
+      "key": "sentence@34w343.lines",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "sentence@34w343.measure",
+      "kind": "text",
+      "value": {
+        "height": 203.0,
+        "lines": [],
+        "width": 322.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da381139460ee41054fda38f09b13c1a900192bf786757fa733e92aff53dd647"
+}

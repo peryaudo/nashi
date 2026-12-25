@@ -1,0 +1,848 @@
+{
+  "probe": "UIKit/SystemFont/japanese_advance_chars_kanji",
+  "records": [
+    {
+      "key": "一@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "二@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "十@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "口@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "日@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "人@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "東@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "京@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "都@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "渋@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "谷@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "区@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "鬱@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "驫@12",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 1],
+            "width": 11.918288
+          }
+        ],
+        "width": 11.918288
+      }
+    },
+    {
+      "key": "一@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "二@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "十@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "口@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "日@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "人@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "東@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "京@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "都@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "渋@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "谷@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "区@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "鬱@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "驫@17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 1],
+            "width": 16.851167
+          }
+        ],
+        "width": 16.851167
+      }
+    },
+    {
+      "key": "一@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "二@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "十@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "口@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "日@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "人@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "東@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "京@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "都@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "渋@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "谷@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "区@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "鬱@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "驫@34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 1],
+            "width": 32.210526
+          }
+        ],
+        "width": 32.210526
+      }
+    },
+    {
+      "key": "一@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "二@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "十@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "口@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "日@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "人@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "東@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "京@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "都@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "渋@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "谷@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "区@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "鬱@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    },
+    {
+      "key": "驫@60",
+      "kind": "text",
+      "value": {
+        "height": 71.601563,
+        "lines": [
+          {
+            "height": 71.601563,
+            "range": [0, 1],
+            "width": 56.616541
+          }
+        ],
+        "width": 56.616541
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37041d43d9d230dab2c65d55ed7b2cb58250a9e9236a185755efcbb81eaa79ef"
+}
