@@ -273,7 +273,7 @@ func probe_SwiftUI_ScrollPosition_phase_without_animation_and_plain_action(_ r: 
             r.record("plain", log.log)
             log.log = []
             withAnimation(.linear(duration: 0.1)) { model.position.scrollTo(edge: .top) }
-            ProbeRunLoop.run(until: { log.log.last?.hasSuffix(">idle") == true }, timeout: 0.35)
+            ProbeRunLoop.run(until: { log.log.last?.hasSuffix(">idle") == true }, timeout: 0.8)
             r.record("animated", log.log)
         }
     }

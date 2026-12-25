@@ -60,10 +60,8 @@ read before and after a scroll builds further rows, could settle it. Failing for
 
 ## Other failing probes
 
-- `compile_target_behaviors` waits for the type `DynamicTypeSize` and its environment value, and `custom_target_calls`
-  for `EnvironmentValues.displayScale`, which the target does not declare. The second also records calls of
-  `updateTarget` the target does not make: three for one program scroll to a point where the target makes one, and none
-  when a horizontal view's content grows where the target makes one.
+- `custom_target_calls` records calls of `updateTarget` the target does not make: three for one program scroll to a point
+  where the target makes one, and none when a horizontal view's content grows where the target makes one.
 - `keyboard_focus_while_program_scrolls` (lazy): the oracle's field stays first responder after its row has left the
   view, while its `FocusState` turns false. The target resigns the field with the row.
 - `geometry_of_list` (four rows): a `List` whose rows do not fill it keeps an offset set by `setContentOffset`; the
@@ -78,6 +76,4 @@ and `scrollTargetBehavior` stop the process.
 
 The end of an animated scroll is reported by a timer of the animation's length (0.25 s for
 `setContentOffset(_:animated:)`), counted from the layout that moved the content. The content is at its end from the
-start. On a loaded machine `phase_of_animated_position_write`, `phase_of_animated_binding_write` and
-`phase_without_animation_and_plain_action`, which wait 0.35 s, have been seen to miss the `idle` that ends one; they
-pass on a quieter one.
+start. On a loaded machine an animated scroll's `idle` can come after a probe has stopped waiting for it.

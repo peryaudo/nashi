@@ -250,7 +250,7 @@ func probe_SwiftUI_ScrollPosition_phase_of_animated_position_write(_ r: Recorder
         @MainActor func take(_ key: String, _ scroll: () -> Void) {
             journal.log = []
             scroll()
-            ProbeRunLoop.run(until: { journal.log.last?.contains(">idle") == true }, timeout: 0.35)
+            ProbeRunLoop.run(until: { journal.log.last?.contains(">idle") == true }, timeout: 0.45)
             r.record(key, journal.log)
             recordOffset(r, key + "Offset", view)
         }

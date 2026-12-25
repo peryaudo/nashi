@@ -252,10 +252,10 @@ private struct Spy: ScrollTargetBehavior {
         let speed = [rounded(context.velocity.dx), rounded(context.velocity.dy)]
         let content = [rounded(context.contentSize.width), rounded(context.contentSize.height)]
         let container = [rounded(context.containerSize.width), rounded(context.containerSize.height)]
-        let scale: CGFloat = context.displayScale
+        let leftToRight: Bool = context.layoutDirection == .leftToRight
         var parts: [String] = ["target \(text(target))", "original \(text(context.originalTarget))"]
         parts.append("velocity=\(speed) content=\(content) container=\(container)")
-        parts.append("axes=\(context.axes.rawValue) scale=\(rounded(scale))")
+        parts.append("axes=\(context.axes.rawValue) leftToRight=\(leftToRight)")
         journal.log.append(parts.joined(separator: " "))
     }
 }

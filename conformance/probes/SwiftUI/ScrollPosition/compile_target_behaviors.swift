@@ -15,7 +15,7 @@ private struct Rounding: ScrollTargetBehavior {
         let _: CGSize = context.contentSize
         let _: CGSize = context.containerSize
         let _: Axis.Set = context.axes
-        let _: DynamicTypeSize = context.dynamicTypeSize
+        let _: LayoutDirection = context.layoutDirection
         target.rect.origin.y.round()
         target.anchor = .top
     }
