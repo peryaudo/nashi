@@ -13,6 +13,10 @@
 - Open, not verified against the oracle: the frames, converted to the window, of the lower sheets under another page
   sheet. No rule is established. A recording of every sheet's frame with two and with four page sheets up
   (presented unanimated, from the root) would settle it; the probe set is closed, so none is asked for.
+- Open, not verified against the oracle: SwiftUI content of `.sheet(isPresented:)` in landscape, dark style. The
+  target gives the elevated level, as `sheet_in_landscape` records for a UIKit page sheet only. A recording after a
+  turn to landscape of the content's `userInterfaceLevel` and of a picture of a `List` in the sheet (ground color at
+  the left and right edges, a row's color) would settle it; the probe set is closed, so none is asked for.
 
 ## Public probes left failing
 
