@@ -206,8 +206,10 @@ Units of `without_replay` and `listed` are in neither. `seen_alone`, absent when
 `varying` units that a narrow replay called so. An `unavailable` answer has neither field, and an
 answer that replayed nothing has none.
 
-A replay of one case took SECONDS_ONE on an item tree that is built and SECONDS_FRESH on a fresh tree
-of main; the whole command takes WHOLE_TIME.
+On 2026-12-25 the replay of one XCTest case
+(`UnimplementedTests.testMessageNamesTheAPIAndWhereItIsDeclared`) took 9 s on an item tree that is
+built and 60 s on a fresh tree, about 70 s for both. The whole command on both trees took over 70
+minutes for `SwiftUI/Toolbars` on 2026-12-24 (the item's figure).
 
 ## Classification
 

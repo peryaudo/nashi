@@ -26,7 +26,7 @@ BUILD = "tools/build --build-tests"
 COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/commit-main", "harness/env.sh",
           "harness/checkout_env.py", "harness/check-signature", "harness/check_details.py", "harness/holdout_names.py",
           "harness/landing_clashes.py",
-          "harness/failure-origin", "harness/check_worker.py", "harness/flaky_tests.py",
+          "harness/failure-origin", "harness/replay_cases.py", "harness/check_worker.py", "harness/flaky_tests.py",
           "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py",
           "harness/record_files.py", "harness/land_trial.py", "harness/run_reaper.py", "harness/long_run_worker.py",
           "tools/check", "toolchain/SWIFT_VERSION",

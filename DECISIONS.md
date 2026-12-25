@@ -2127,3 +2127,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Consequence: the first Work build of an item is a build of every module, beside the full one its worktree began with (about 300 CPU s with `-Onone` and without assertions, measured), and the second tree takes its space. A change of the patch series needs `toolchain/build --without-assertions` again.
 - Not measured: the whole of the probes and tests with the Work build; a check that fails names what passes with it.
 - Reversal: make `harness/agent-run` set `full` for the implementer.
+
+## ADR-0362 — A failed test case is replayed by itself, unless a whole run speaks against it
+
+- Date: 2026-12-25.
+- Purpose: keep one failed case of a Swift suite from costing the whole suite on both trees (item `harness/origin-narrow-xctest`: over 70 minutes for `SwiftUI/Toolbars` on 2026-12-24).
+- Decision (1): where every unit of a `check-suites` command is a named Swift case or Python test, each tree runs them by the command of `make test ONLY=` (ADR-0354), and whatever that run or the report cannot settle runs the whole command (`harness/failure-origin.md`, "Narrow replay of test cases").
+- Decision (2): a case that would be the item's by its run alone runs whole when the ledger of flaky observations has a row of it from the last seven days. A row is a whole run that had it failing and a replay that did not, so it is what shows that running alone does not decide the case. Rejected: a new ledger of failures that replays on main saw (another format, for a case the two rules already cover when it varies).
+- Decision (3): the answer's `replayed` field names each unit under `narrow` or `whole`; the three lists of the verdict keep their shape, so the flow reads them as before.
+- Measured: one XCTest case, 9 s on a built tree and 60 s on a fresh one.
+
