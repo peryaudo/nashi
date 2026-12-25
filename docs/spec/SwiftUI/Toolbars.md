@@ -232,7 +232,8 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
 - A lone button in the bottom toolbar whose label is neither a text nor an image (the target gives it the navigation bar's 10), and a lone image
   wider than 32 points that is no system symbol.
-- A `Text` in the `status` placement: the target does not cut it. A view in a bar that is no button and no `Text` is offered the bar's width.
+- A `Text` in the `status` placement, not verified against the oracle ([gaps](../../known-gaps/SwiftUI/Toolbars.md)): the target does not cut it.
+  A view in a bar that is no button and no `Text` is offered the bar's width.
 - Four or more runs in the bottom toolbar (the free width is shared equally), and three runs too wide to keep the middle one centred.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
 - The overflow button's mark, label and menu.

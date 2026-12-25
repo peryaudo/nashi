@@ -38,6 +38,16 @@ compile on the target.
 - The target's window has no private view around each item inside a shared shape, nor the view 346 wide around bottom items cut by
   `Spacer`s; the shapes it draws are those of iOS.
 
+## A text in the `status` placement, not verified against the oracle
+
+- Open: a `Text` that is no button in `status`, short or too long, alone or beside a `bottomBar` item. `Tests/ToolbarWidthsApp` puts its texts in
+  `bottomBar` only, and `bottom_status_beside_action` puts a view of a fixed size in `status`, so no recording gives such a label's frame or its
+  shape's ends.
+- The target does not cut it: it offers the text the bar's width less 16 points at each end and the text's own sides, where a text in `bottomBar`
+  is offered 38 points. The shape has 5 points a side when alone and 13 when another `status` item shares it, and is at least 48 wide.
+- A recording of the label's frame and the shape's ends for a short and a too long `status` text in a font of `conformance/fonts`, alone and
+  beside a `bottomBar` text, would settle it.
+
 ## Drawing
 
 - The glass of bars and groups (ADR-0301): each shape is the plain plate (251, 251, 255) with its shadow and rim.
