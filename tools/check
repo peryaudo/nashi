@@ -70,7 +70,7 @@ LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tool
 LAND_ONLY_LINTS = (
     "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
 )
-# The self-tests of TOOL_TESTS that preland runs beside the lints, each when `make check` would run it
+# The self-tests of TOOL_TESTS and RECORD_TESTS that preland runs beside the lints, each when `make check` would run it
 # for the changed paths. Each took at most 5 s of processor time and all at most 30 s, one run of
 # each on main; test_record_files.py (7.7 s) is here all the same. A test that starts a build, needs
 # the target or waits for the machine's clock stays out.
@@ -80,6 +80,7 @@ PRELAND_TESTS = (
     "python3 -B harness/tests/test_app_recording.py",  # 3.5 s
     "python3 -B harness/tests/test_api_docs_check.py",  # 2.9 s
     "python3 harness/tests/test_lines_merge.py",  # 2.9 s
+    "python3 harness/tests/test_dispatch.py ConsoleNameTests",  # 2.5 s
     "python3 -B harness/tests/test_in_parts.py",  # 1.9 s
     "python3 harness/tests/test_role_handoffs.py",  # 1.6 s
     "python3 harness/tests/test_adr_purpose.py",  # 1.1 s
@@ -195,7 +196,7 @@ def tool_tests(changed, full):
 
 def preland_tests(changed):
     """The self-tests harness/preland-lints runs for these changed paths."""
-    selected = set(tool_tests(changed, False))
+    selected = {*tool_tests(changed, False), *record_checks(changed, False)}
     return [command for command in PRELAND_TESTS if command in selected]
 
 

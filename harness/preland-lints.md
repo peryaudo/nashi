@@ -11,6 +11,7 @@ listed in `LAND_ONLY_LINTS`. It uses the checkout environment sourced by
 
 The same process also runs the self-tests of `PRELAND_TESTS`, listed beside
 `LAND_ONLY_LINTS` in `tools/check`, after the lints in the report's order.
+They are entries of `TOOL_TESTS` and `RECORD_TESTS`.
 Each runs only when `make check` would run it for the paths the rebased item
 changed since it left main; `test_record_files.py` also runs, in both, for a
 change to a build script under `Sources/`. `PRELAND_TESTS` holds self-tests

@@ -141,7 +141,12 @@ class CheckOwners(unittest.TestCase):
                 self.assertEqual(main(), 0)
                 expected = CHECK["preland_tests"]([path])
                 self.assertTrue(expected)
-                self.assertEqual([command for command in expected if command not in executed], [])
+                # A record test may name one class of a file that the full check runs whole.
+                self.assertEqual([command for command in expected if command not in executed
+                                  and not (command in CHECK["RECORD_TESTS"] and command.rsplit(" ", 1)[0] in executed)], [])
+                for command in expected:
+                    validate({command: []}, CHECK)
+                    self.assertIsNotNone(check_owner(command), command)
 
     def test_app_tree_changes_run_the_live_oracle_judge(self):
         app_tree_judge = CHECK["APP_TREE_LIVE"]

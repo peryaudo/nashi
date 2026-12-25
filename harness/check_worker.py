@@ -108,7 +108,7 @@ def script_lint(command, lines):
 def validate(commands, check):
     # A diagnostic in a report must never become an arbitrary shell command.
     fixed = {check["BUILD"], check["SUITES"], check["API_USAGE"],
-             *check["LINT"], *check["TOOL_TESTS"], *check["TOOLCHAIN_TESTS"]}
+             *check["LINT"], *check["TOOL_TESTS"], *check["RECORD_TESTS"], *check["TOOLCHAIN_TESTS"]}
     if flaky := check.get("flaky_tests"):
         fixed.add(flaky.VALIDATE)
     if "FUZZ_TESTS" in check:

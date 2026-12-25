@@ -403,6 +403,12 @@ class ScratchCleanupTest(unittest.TestCase):
         remove.assert_called_once_with("/scratch")
 
 
+def test_file(command):
+    """The file a self-test command runs."""
+    path, = (word for word in command.split() if word.endswith(".py"))
+    return path
+
+
 class Scratch(ScratchDirectory):
     def setUp(self):
         super().setUp()
@@ -416,7 +422,7 @@ class Scratch(ScratchDirectory):
         write(Path(self.root, "conformance/quarantine.txt"), "")
         # Stand-ins for the self-tests that harness/preland-lints runs beside the lints.
         for command in load_check().PRELAND_TESTS:
-            write(Path(self.root, command.split()[-1]), "")
+            write(Path(self.root, test_file(command)), "")
         write(os.path.join(self.root, "harness/agent-run"), AGENT_RUN, 0o755)
         write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
         write(Path(self.root, "harness/env.sh"), 'PATH="$PWD/test-bin:$PATH"\n')
@@ -593,7 +599,7 @@ class ConsoleNameTests(unittest.TestCase):
         # Keep the historical name out of the test's own tracked text.
         retired = "super" + "visor"
         result = subprocess.run(
-            ["git", "grep", "-F", "-i", "-l", "-e", retired, "--",
+            ["git", "-c", "grep.threads=1", "grep", "-F", "-i", "-l", "-e", retired, "--",
              ":(exclude,top,literal)BACKLOG.md", ":(exclude,top,literal)NOTES_FOR_HUMAN.md"],
             cwd=ROOT, capture_output=True, text=True,
         )
@@ -7531,7 +7537,7 @@ exit 129
     FAILING_TEST = "import sys\nprint('FAIL: test_x (__main__.C.test_x)')\nsys.exit(1)\n"
 
     def fail_self_tests(self, *commands):
-        paths = [command.split()[-1] for command in commands]
+        paths = [test_file(command) for command in commands]
         for path in paths:
             write(Path(self.root, path), self.FAILING_TEST)
         git(self.root, "commit", "-qm", "break self-tests", "--", *paths)
@@ -7563,6 +7569,13 @@ exit 129
 
     def test_preland_stops_on_a_record_self_test(self):
         command = "python3 harness/tests/test_quarantined_probe_repair.py"
+        self.assertIn(command, load_check().RECORD_TESTS)
+        self.fail_self_tests(command)
+        self.item_changes("harness/changed")
+        self.assert_self_test_stops(command)
+
+    def test_preland_stops_on_the_console_name_test(self):
+        command = "python3 harness/tests/test_dispatch.py ConsoleNameTests"
         self.assertIn(command, load_check().RECORD_TESTS)
         self.fail_self_tests(command)
         self.item_changes("harness/changed")
