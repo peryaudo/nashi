@@ -23,7 +23,8 @@ S/view-presentation name these.
 
 ## Not observed
 
-The oracle has no recording of this area yet; the memo's "Unspecified" list holds the open points. Two answers have no probe:
+The memo's "Unspecified" list holds the open points. The oracle records no accessibility element of an open alert or dialog, so the probes read its texts from the labels of the view tree. These answers have no probe:
 
+- Q4, whether a change of the binding is in the tree in the same step as the write: the probe that asked did not record the same in three runs.
 - Q12, the default button chosen by `keyboardShortcut(.defaultAction)`: the member is not declared, so no probe names it.
 - Q27, a tap on the dimming area: no public call delivers a touch.

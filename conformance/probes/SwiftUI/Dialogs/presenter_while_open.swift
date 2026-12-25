@@ -139,6 +139,12 @@ private final class Stage {
         settle()
     }
 
+    // Longer than any transition, for a presentation that waits for another to leave.
+    func rest() {
+        ProbeRunLoop.run(for: 0.5)
+        settle()
+    }
+
     func close() {
         journal.first?(false)
         journal.second?(false)
@@ -161,36 +167,42 @@ private final class Stage {
     }
 }
 
+// The labels with a text in the view tree. The oracle records no accessibility element of an open
+// alert or dialog, and records its texts as UILabels.
 @MainActor
-private func elements(_ view: UIView, _ depth: Int = 0) -> [UIView] {
-    if view.isHidden || view.alpha < 0.01 || depth > 60 { return [] }
-    if view.isAccessibilityElement { return [view] }
-    if let listed = view.accessibilityElements, !listed.isEmpty {
-        return listed.flatMap { element in (element as? UIView).map { elements($0, depth + 1) } ?? [] }
-    }
-    let count = view.accessibilityElementCount()
-    if count != NSNotFound, count > 0 {
-        return (0..<min(count, 100)).flatMap { index in
-            (view.accessibilityElement(at: index) as? UIView).map { elements($0, depth + 1) } ?? []
-        }
-    }
-    return view.subviews.flatMap { elements($0, depth + 1) }
+private func labelViews(_ view: UIView) -> [UILabel] {
+    if view.isHidden || view.alpha < 0.01 { return [] }
+    var found: [UILabel] = []
+    if let label = view as? UILabel, !(label.text ?? "").isEmpty { found.append(label) }
+    for child in view.subviews { found += labelViews(child) }
+    return found
 }
 
-// The elements from top to bottom and then from left to right.
 @MainActor
-private func ordered(_ view: UIView) -> [UIView] {
-    elements(view).enumerated().sorted { first, second in
-        let a = first.element.accessibilityFrame
-        let b = second.element.accessibilityFrame
+private func frame(_ view: UIView, _ stage: Stage) -> CGRect {
+    view.convert(view.bounds, to: stage.window)
+}
+
+// The labels on top, from top to bottom and then from left to right.
+@MainActor
+private func ordered(_ stage: Stage) -> [UILabel] {
+    labelViews(stage.surface).enumerated().sorted { first, second in
+        let a = frame(first.element, stage)
+        let b = frame(second.element, stage)
         return (a.minY.rounded(), a.minX.rounded(), first.offset) < (b.minY.rounded(), b.minX.rounded(), second.offset)
     }.map { $0.element }
 }
 
-private func traitNames(_ traits: UIAccessibilityTraits) -> [String] {
-    let known: [(UIAccessibilityTraits, String)] = [(.button, "button"), (.selected, "selected"),
-        (.image, "image"), (.staticText, "staticText"), (.header, "header"), (.notEnabled, "notEnabled")]
-    return known.filter { traits.contains($0.0) }.map { $0.1 }
+// No public call delivers a touch: the accessibility action of the label or of a view that holds it.
+@MainActor
+private func press(_ label: UILabel, _ stage: Stage) -> Bool {
+    let top = stage.surface
+    var next: UIView? = label
+    while let view = next, view !== top {
+        if view.accessibilityActivate() { return true }
+        next = view.superview
+    }
+    return false
 }
 
 private func numbers(_ rect: CGRect) -> [Double] {
@@ -204,21 +216,19 @@ private func observe(_ r: Recorder, _ key: String, _ stage: Stage, frames: Bool 
     stage.journal.events = []
     r.record(key + ".state", stage.journal.state())
     r.record(key + ".presented", stage.presented)
-    let found = ordered(stage.surface)
-    r.record(key + ".labels", found.map { $0.accessibilityLabel ?? "" })
-    r.record(key + ".traits", found.map { traitNames($0.accessibilityTraits) })
+    let found = ordered(stage)
+    r.record(key + ".texts", found.map { $0.text ?? "" })
     if frames {
-        let rects = found.map { numbers($0.accessibilityFrame) }
+        let rects = found.map { numbers(frame($0, stage)) }
         r.record(key + ".frames", rects, as: rects.isEmpty ? .value : .geometry)
     }
 }
 
-// The public accessibility action of the element with this label: no public call delivers a touch.
 @MainActor
-private func activate(_ r: Recorder, _ key: String, _ label: String, _ stage: Stage) {
-    let found = ordered(stage.surface).filter { $0.accessibilityLabel == label }
+private func activate(_ r: Recorder, _ key: String, _ title: String, _ stage: Stage) {
+    let found = ordered(stage).filter { $0.text == title }
     r.record(key + ".matches", found.count)
-    r.record(key + ".returned", found.first?.accessibilityActivate())
+    r.record(key + ".returned", found.first.map { press($0, stage) })
     stage.closed()
 }
 
@@ -233,14 +243,20 @@ private func opened<Content: View>(_ r: Recorder, _ key: String, frames: Bool = 
     observe(r, key, stage, frames: frames)
 }
 
+// The frames of the presenter's own views, whatever their classes.
+@MainActor
+private func presenterViews(_ view: UIView, _ stage: Stage) -> [[Double]] {
+    view.subviews.map { numbers(frame($0, stage)) }
+}
+
 @MainActor
 func probe_SwiftUI_Dialogs_presenter_while_open(_ r: Recorder) {
     for key in ["alert", "dialog"] {
         let stage = Stage { c in
-            let base = Color.blue.frame(width: 120, height: 50)
+            let base = Text("Base").frame(width: 120, height: 50)
+                .background(Color.blue)
                 .onAppear { c.journal.events.append("appear") }
                 .onDisappear { c.journal.events.append("disappear") }
-                .accessibilityLabel("Base")
             return Group {
                 if key == "alert" {
                     base.alert("Heads up", isPresented: c.first) { Button("Fine") {} }
@@ -250,16 +266,18 @@ func probe_SwiftUI_Dialogs_presenter_while_open(_ r: Recorder) {
             }
         }
         defer { stage.close() }
-        func baseElements() -> [[Double]] {
-            elements(stage.window).filter { $0.accessibilityLabel == "Base" }.map { numbers($0.accessibilityFrame) }
+        func recordViews(_ name: String) {
+            let views = stage.host.map { presenterViews($0.view, stage) } ?? []
+            r.record(key + "." + name, views, as: views.isEmpty ? .value : .geometry)
         }
-        r.record(key + ".beforeBase", baseElements(), as: .geometry)
+        recordViews("beforeViews")
         stage.journal.events = []
         stage.journal.first?(true)
         stage.open()
         r.record(key + ".openEvents", stage.journal.events)
         stage.journal.events = []
-        r.record(key + ".windowElements", elements(stage.window).map { $0.accessibilityLabel ?? "" })
+        recordViews("openViews")
+        r.record(key + ".windowTexts", labelViews(stage.window).map { $0.text ?? "" })
         r.record(key + ".style", stage.host?.presentedViewController.map { $0.modalPresentationStyle.rawValue })
         if let view = stage.host?.presentedViewController?.view {
             r.record(key + ".controllerFrame", numbers(view.convert(view.bounds, to: stage.window)), as: .geometry)

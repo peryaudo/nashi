@@ -139,6 +139,12 @@ private final class Stage {
         settle()
     }
 
+    // Longer than any transition, for a presentation that waits for another to leave.
+    func rest() {
+        ProbeRunLoop.run(for: 0.5)
+        settle()
+    }
+
     func close() {
         journal.first?(false)
         journal.second?(false)
@@ -161,36 +167,42 @@ private final class Stage {
     }
 }
 
+// The labels with a text in the view tree. The oracle records no accessibility element of an open
+// alert or dialog, and records its texts as UILabels.
 @MainActor
-private func elements(_ view: UIView, _ depth: Int = 0) -> [UIView] {
-    if view.isHidden || view.alpha < 0.01 || depth > 60 { return [] }
-    if view.isAccessibilityElement { return [view] }
-    if let listed = view.accessibilityElements, !listed.isEmpty {
-        return listed.flatMap { element in (element as? UIView).map { elements($0, depth + 1) } ?? [] }
-    }
-    let count = view.accessibilityElementCount()
-    if count != NSNotFound, count > 0 {
-        return (0..<min(count, 100)).flatMap { index in
-            (view.accessibilityElement(at: index) as? UIView).map { elements($0, depth + 1) } ?? []
-        }
-    }
-    return view.subviews.flatMap { elements($0, depth + 1) }
+private func labelViews(_ view: UIView) -> [UILabel] {
+    if view.isHidden || view.alpha < 0.01 { return [] }
+    var found: [UILabel] = []
+    if let label = view as? UILabel, !(label.text ?? "").isEmpty { found.append(label) }
+    for child in view.subviews { found += labelViews(child) }
+    return found
 }
 
-// The elements from top to bottom and then from left to right.
 @MainActor
-private func ordered(_ view: UIView) -> [UIView] {
-    elements(view).enumerated().sorted { first, second in
-        let a = first.element.accessibilityFrame
-        let b = second.element.accessibilityFrame
+private func frame(_ view: UIView, _ stage: Stage) -> CGRect {
+    view.convert(view.bounds, to: stage.window)
+}
+
+// The labels on top, from top to bottom and then from left to right.
+@MainActor
+private func ordered(_ stage: Stage) -> [UILabel] {
+    labelViews(stage.surface).enumerated().sorted { first, second in
+        let a = frame(first.element, stage)
+        let b = frame(second.element, stage)
         return (a.minY.rounded(), a.minX.rounded(), first.offset) < (b.minY.rounded(), b.minX.rounded(), second.offset)
     }.map { $0.element }
 }
 
-private func traitNames(_ traits: UIAccessibilityTraits) -> [String] {
-    let known: [(UIAccessibilityTraits, String)] = [(.button, "button"), (.selected, "selected"),
-        (.image, "image"), (.staticText, "staticText"), (.header, "header"), (.notEnabled, "notEnabled")]
-    return known.filter { traits.contains($0.0) }.map { $0.1 }
+// No public call delivers a touch: the accessibility action of the label or of a view that holds it.
+@MainActor
+private func press(_ label: UILabel, _ stage: Stage) -> Bool {
+    let top = stage.surface
+    var next: UIView? = label
+    while let view = next, view !== top {
+        if view.accessibilityActivate() { return true }
+        next = view.superview
+    }
+    return false
 }
 
 private func numbers(_ rect: CGRect) -> [Double] {
@@ -204,21 +216,19 @@ private func observe(_ r: Recorder, _ key: String, _ stage: Stage, frames: Bool 
     stage.journal.events = []
     r.record(key + ".state", stage.journal.state())
     r.record(key + ".presented", stage.presented)
-    let found = ordered(stage.surface)
-    r.record(key + ".labels", found.map { $0.accessibilityLabel ?? "" })
-    r.record(key + ".traits", found.map { traitNames($0.accessibilityTraits) })
+    let found = ordered(stage)
+    r.record(key + ".texts", found.map { $0.text ?? "" })
     if frames {
-        let rects = found.map { numbers($0.accessibilityFrame) }
+        let rects = found.map { numbers(frame($0, stage)) }
         r.record(key + ".frames", rects, as: rects.isEmpty ? .value : .geometry)
     }
 }
 
-// The public accessibility action of the element with this label: no public call delivers a touch.
 @MainActor
-private func activate(_ r: Recorder, _ key: String, _ label: String, _ stage: Stage) {
-    let found = ordered(stage.surface).filter { $0.accessibilityLabel == label }
+private func activate(_ r: Recorder, _ key: String, _ title: String, _ stage: Stage) {
+    let found = ordered(stage).filter { $0.text == title }
     r.record(key + ".matches", found.count)
-    r.record(key + ".returned", found.first?.accessibilityActivate())
+    r.record(key + ".returned", found.first.map { press($0, stage) })
     stage.closed()
 }
 
@@ -247,9 +257,9 @@ func probe_SwiftUI_Dialogs_activate_dialog_buttons(_ r: Recorder) {
         stage.open()
         stage.journal.events = []
         do {
-            let found = ordered(stage.surface).filter { $0.accessibilityLabel == "Send" }
+            let found = ordered(stage).filter { $0.text == "Send" }
             r.record("a.Send.matches", found.count)
-            r.record("a.Send.returned", found.first?.accessibilityActivate())
+            r.record("a.Send.returned", found.first.map { press($0, stage) })
             r.record("a.Send.atOnce", stage.journal.events)
             r.record("a.Send.presentedAtOnce", stage.presented)
             stage.closed()
@@ -262,9 +272,9 @@ func probe_SwiftUI_Dialogs_activate_dialog_buttons(_ r: Recorder) {
         stage.open()
         stage.journal.events = []
         do {
-            let found = ordered(stage.surface).filter { $0.accessibilityLabel == "Back" }
+            let found = ordered(stage).filter { $0.text == "Back" }
             r.record("a.Back.matches", found.count)
-            r.record("a.Back.returned", found.first?.accessibilityActivate())
+            r.record("a.Back.returned", found.first.map { press($0, stage) })
             r.record("a.Back.atOnce", stage.journal.events)
             r.record("a.Back.presentedAtOnce", stage.presented)
             stage.closed()
@@ -286,9 +296,9 @@ func probe_SwiftUI_Dialogs_activate_dialog_buttons(_ r: Recorder) {
         stage.open()
         stage.journal.events = []
         do {
-            let found = ordered(stage.surface).filter { $0.accessibilityLabel == "Erase" }
+            let found = ordered(stage).filter { $0.text == "Erase" }
             r.record("b.Erase.matches", found.count)
-            r.record("b.Erase.returned", found.first?.accessibilityActivate())
+            r.record("b.Erase.returned", found.first.map { press($0, stage) })
             r.record("b.Erase.atOnce", stage.journal.events)
             r.record("b.Erase.presentedAtOnce", stage.presented)
             stage.closed()
@@ -301,9 +311,9 @@ func probe_SwiftUI_Dialogs_activate_dialog_buttons(_ r: Recorder) {
         stage.open()
         stage.journal.events = []
         do {
-            let found = ordered(stage.surface).filter { $0.accessibilityLabel == "Silent" }
+            let found = ordered(stage).filter { $0.text == "Silent" }
             r.record("b.Silent.matches", found.count)
-            r.record("b.Silent.returned", found.first?.accessibilityActivate())
+            r.record("b.Silent.returned", found.first.map { press($0, stage) })
             r.record("b.Silent.atOnce", stage.journal.events)
             r.record("b.Silent.presentedAtOnce", stage.presented)
             stage.closed()
