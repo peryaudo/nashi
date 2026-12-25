@@ -87,6 +87,36 @@ private struct Measured: View {
     }
 }
 
+/// The frame of a content that ignores safe areas, behind the measured one.
+private struct FullFrame: View {
+    let journal: Journal
+
+    var body: some View {
+        Color.clear
+            .background {
+                GeometryReader { proxy in
+                    let frame = proxy.frame(in: .global)
+                    let insets = proxy.safeAreaInsets
+                    Color.clear.preference(key: Readings.self, value: [Reading(name: "full",
+                        frame: [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)],
+                        insets: [Double(insets.top), Double(insets.leading), Double(insets.bottom),
+                                 Double(insets.trailing)])])
+                }
+            }
+            .onPreferenceChange(Readings.self) { readings in
+                for reading in readings {
+                    journal.frames[reading.name] = reading.frame
+                    journal.insets[reading.name] = reading.insets
+                }
+            }
+            .ignoresSafeArea()
+            .onDisappear {
+                journal.frames["full"] = nil
+                journal.insets["full"] = nil
+            }
+    }
+}
+
 private struct Owner: View {
     let journal: Journal
     let make: (Journal, Binding<Bool>, Binding<Item?>, () -> Binding<PresentationDetent>, Int) -> AnyView
@@ -156,7 +186,7 @@ private func observe(_ r: Recorder, _ journal: Journal, shown: Bool = false, ite
     UIView.setAnimationsEnabled(false)
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.06)
+        ProbeRunLoop.run(for: 0.05)
         window.layoutIfNeeded()
     }
     defer {
@@ -219,10 +249,13 @@ func probe_SwiftUI_Covers_detent_height_zero(_ r: Recorder) {
         AnyView(Measured(journal: journal, name: "root")
             .sheet(isPresented: flag, onDismiss: { journal.events.append("onDismiss") }) {
                 Measured(journal: journal, name: "modal")
-                    .presentationDetents([.height(([0, 1, 5, 15, 20, 70, 80, 90] as [CGFloat])[min(revision, 7)])])
+                    .background { FullFrame(journal: journal) }
+                    .presentationDetents([.height(([0, 1, 5, 15, 20, 70, 80, 90, 72, 76] as [CGFloat])[min(revision, 9)])])
             })
     }, steps: [
         Step { journal.show?(true) },
+        Step { journal.revise?() },
+        Step { journal.revise?() },
         Step { journal.revise?() },
         Step { journal.revise?() },
         Step { journal.revise?() },

@@ -170,8 +170,8 @@ measured view. Steps that call `dismiss`, write the binding or change an item or
 The drawing probes read `drawHierarchy(in:afterScreenUpdates:)` at three pixels per point: where the sheet's color starts from each side, the cuts on the diagonal of two left corners, presenter samples
 above, beside and below, and the rectangle and middle color of whatever differs from the content near its top.
 
-Some probes go further in one presentation. `detent_height_small`, `detent_height_tall` and `detent_height_zero` change the single height of the shown sheet: 200, 150, 100, 60, 40, 140, 130, 120, 110; 500, 600, 700,
-750, 770, 755, 760, 765; and 0, 1, 5, 15, 20, 70, 80, 90. `custom_call_count` counts the calls of `height(in:)` in each phase by itself (presentation, a state change of the presenter, a selection change, dismissal), first with
+Some probes go further in one presentation. `detent_height_small`, `detent_height_tall` and `detent_height_zero` change the single height of the shown sheet: 200, 150, 100, 60, 40, 140, 130, 120, 110, 101, 105; 500, 600,
+700, 750, 770, 755, 760, 765, 766, 767, 768, 769; and 0, 1, 5, 15, 20, 70, 80, 90, 72, 76. Each also records the frame of a content behind the measured one that ignores safe areas. `custom_call_count` counts the calls of `height(in:)` in each phase by itself (presentation, a state change of the presenter, a selection change, dismissal), first with
 one custom detent beside `large` and then with two. `custom_half_of_maximum` presents a second time in a dark window and records the color scheme the detent and the content read.
 `selection_starts_in_set` goes on with a height of 30 beside a selected height of 389 and beside a selected `large`. `indicator_visible_medium_sheet` shows the indicator over one
 content in the light window; a form that went on in a dark window was quarantined, so nothing records the indicator in a dark one. `dimming_by_detent` draws only the top 152 points,
