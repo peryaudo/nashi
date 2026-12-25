@@ -42,6 +42,7 @@ open class UserDefaults: NSObject {
     open func register(defaults registrationDictionary: [String: Any]) {
         let values = defaultsSnapshot(registrationDictionary)
         Self.shared.withLock { $0.registration.merge(values) { _, new in new } }
+        for key in values.keys.sorted() { nashiPostKeyChange(self, key) }
         postChange()
     }
 

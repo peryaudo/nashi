@@ -9,7 +9,7 @@ internal func nashiWritesSameSuite(_ first: UserDefaults, _ second: UserDefaults
 
 private let keyChanges = NotificationCenter()
 
-// For AppStorage, where Apple's observes a key of the store: a set or removal through any object of a suite.
+// For AppStorage, where Apple's observes a key of the store: a set, removal or registration through any object of a suite.
 @_silgen_name("_NashiUserDefaultsKeyChanges")
 @usableFromInline
 internal func nashiKeyChanges() -> NotificationCenter { keyChanges }

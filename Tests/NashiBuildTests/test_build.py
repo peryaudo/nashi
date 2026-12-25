@@ -22,6 +22,85 @@ HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parent.parent
 # Ends only what hangs: on a fully loaded machine a test program has outrun limits of 30 and 120 seconds.
 HANG_LIMIT = 300
+
+
+class WatchedSession:
+    """A `nashi` session whose app is judged by what it does while a command waits for it to rest."""
+
+    # More than a launch or an input of the watched apps can need, and far below what a loop reaches.
+    EVALUATIONS_OF_A_STEP = 200
+    PROCESSOR_SECONDS_OF_A_STEP = 60
+
+    def __init__(self, test, scratch):
+        self.test = test
+        self.scratch = Path(scratch)
+        self.environment = dict(os.environ,
+                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+        self.session = None
+        self.pid = None
+        self.begin_step()
+
+    def launch(self, name, executable):
+        self.command("install", name, executable)
+        self.session = self.command("run", name).strip()
+        self.pid = int((self.scratch / ".nashi/sessions" / self.session / "pid").read_text())
+
+    def evaluations(self):
+        if self.session is None:
+            return 0
+        return (self.scratch / ".nashi/sessions" / self.session / "output.log").read_text().count("ROW evaluated")
+
+    def processor_seconds(self):
+        if self.pid is None:
+            return 0
+        status = Path(f"/proc/{self.pid}/stat").read_text()
+        return sum(map(int, status.rpartition(")")[2].split()[11:13])) / os.sysconf("SC_CLK_TCK")
+
+    def begin_step(self):
+        self.step_evaluations = self.evaluations()
+        self.step_seconds = self.processor_seconds()
+
+    def judge(self):
+        evaluated = self.evaluations() - self.step_evaluations
+        if evaluated > self.EVALUATIONS_OF_A_STEP:
+            self.test.fail(f"the app never came to rest: {evaluated} evaluations in one step")
+        used = self.processor_seconds() - self.step_seconds
+        if used > self.PROCESSOR_SECONDS_OF_A_STEP:
+            self.test.fail(f"the app never came to rest: {used:.0f} s of processor time in one step")
+
+    def command(self, *args):
+        deadline = time.monotonic() + HANG_LIMIT
+        with tempfile.TemporaryFile("w+") as output, tempfile.TemporaryFile("w+") as errors:
+            process = subprocess.Popen([REPOSITORY / "nashi", *args], cwd=self.scratch, env=self.environment,
+                                       stdout=output, stderr=errors)
+            try:
+                while process.poll() is None:
+                    self.judge()
+                    if time.monotonic() > deadline:
+                        self.test.fail(f"hang: nashi {args[0]} did not return within {HANG_LIMIT} s")
+                    time.sleep(0.05)
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                    process.wait()
+            self.judge()
+            errors.seek(0)
+            self.test.assertEqual(process.returncode, 0, errors.read())
+            output.seek(0)
+            return output.read()
+
+    def rest(self):
+        """Waits for the rest the session reports (docs/spec/NashiHost/VirtualClock.md), until no evaluation
+        follows a report."""
+        deadline = time.monotonic() + HANG_LIMIT
+        while True:
+            before = self.evaluations()
+            self.command("clock")
+            if self.evaluations() == before:
+                return
+            if time.monotonic() > deadline:
+                self.test.fail(f"hang: the app did not stay at rest within {HANG_LIMIT} s")
 MANIFEST = """// swift-tools-version: 6.0
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
@@ -3702,43 +3781,27 @@ precondition(germanSize.width > englishSize.width)
                     self.assertTrue(225 < near < farther < 255, (near, farther, clear))
                     self.assertEqual(clear, 255)
 
+    def _compile_app_storage_app(self, source, scratch):
+        executable = Path(scratch) / Path(source).stem
+        flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+        compiled = subprocess.run(
+            [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+             "-parse-as-library", *flags["swiftc_flags"], str(HERE / source),
+             *flags["link_flags"], "-o", str(executable)],
+            capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(compiled.returncode, 0, compiled.stderr)
+        return executable
+
     def test_swiftui_app_storage_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-app-storage-") as scratch:
-            executable = Path(scratch) / "app-storage"
-            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
-            compiled = subprocess.run(
-                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
-                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIAppStoragePicture.swift"),
-                 *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=HANG_LIMIT)
-            self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            environment = dict(os.environ,
-                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-
-            def command(*args):
-                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                        capture_output=True, text=True, timeout=HANG_LIMIT)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                return result.stdout
+            executable = self._compile_app_storage_app("SwiftUIAppStoragePicture.swift", scratch)
+            watched = WatchedSession(self, scratch)
+            command = watched.command
 
             def nodes(node):
                 yield node
                 for child in node["children"]:
                     yield from nodes(child)
-
-            # A launch or an update is over once the app takes no more processor time for two seconds.
-            def rest():
-                def used():
-                    status = Path(f"/proc/{pid}/stat").read_text()
-                    return sum(map(int, status.rpartition(")")[2].split()[11:13]))
-
-                deadline = time.monotonic() + HANG_LIMIT
-                previous = -1
-                while (now := used()) != previous:
-                    self.assertLess(time.monotonic(), deadline, "the app never came to rest")
-                    previous = now
-                    time.sleep(2)
 
             def read():
                 return {element["label"]: element["frame"]
@@ -3747,8 +3810,9 @@ precondition(germanSize.width > englishSize.width)
 
             def tap(labels, label):
                 x, y, width, height = labels[label]
+                watched.begin_step()
                 command("tap", f"{x + width / 2},{y + height / 2}")
-                rest()
+                watched.rest()
                 return read()
 
             def inked(pixel, frame):
@@ -3757,9 +3821,6 @@ precondition(germanSize.width > englishSize.width)
                 return sum(min(pixel(column, row)[:3]) < 200
                            for row in range(round(y * 3), round((y + height) * 3))
                            for column in range(round(x * 3), round((x + width) * 3)))
-
-            def evaluations():
-                return (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text().count("ROW evaluated")
 
             def drawn(labels, *expected):
                 image = Path(scratch) / "screen.png"
@@ -3772,27 +3833,25 @@ precondition(germanSize.width > englishSize.width)
                 tops = [labels[label][1] for label in expected]
                 self.assertEqual(tops, sorted(tops))
 
-            command("install", "app-storage", executable)
-            session = command("run", "app-storage").strip()
-            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            watched.launch("app-storage", executable)
             try:
-                rest()
+                watched.rest()
                 # A second reading of an unchanged screen brings the accessibility client.
                 command("tree")
-                rest()
+                watched.rest()
                 command("tree")
-                rest()
+                watched.rest()
                 labels = read()
                 drawn(labels, "values false 7 2.5 low nil", "converted 5 2 low 31",
                       "stored absent absent absent absent absent 31", "others 3 true 1.5",
                       "read 1.0 1 nil", "forms absent absent absent", "early 5 5", "scene 1", "row 3", "scoped 8",
                       "Write", "Outside", "Twin", "Erase", "dotted 4 absent")
-                before = evaluations()
+                before = watched.evaluations()
                 self.assertGreater(before, 0)
                 labels = tap(labels, "Write")
                 # The parent is evaluated again, and the row twice for its new store object, then no more
                 # (golden SwiftUI/AppStorage/argument_store_changes).
-                self.assertEqual(evaluations(), before + 2)
+                self.assertEqual(watched.evaluations(), before + 2)
                 drawn(labels, "values true 41 2.75 high 1", "converted 5 2 low 31",
                       "stored 1 41 2.75 high 1 31", "others 3 true 1.5", "read 9.0 2 /n/x",
                       "forms 9.0 [8, 7] /n/x", "early 5 5", "Write")
@@ -3816,7 +3875,19 @@ precondition(germanSize.width > englishSize.width)
                 labels = tap(labels, "Erase")
                 drawn(labels, "values true 60 2.75 high nil", "stored 1 60 2.75 high absent 31")
             finally:
-                os.kill(pid, signal.SIGTERM)
+                os.kill(watched.pid, signal.SIGTERM)
+
+    def test_swiftui_app_storage_in_a_session_that_never_rests(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-storage-endless-") as scratch:
+            executable = self._compile_app_storage_app("SwiftUIAppStorageEndless.swift", scratch)
+            watched = WatchedSession(self, scratch)
+            try:
+                with self.assertRaisesRegex(AssertionError, r"never came to rest: \d+ evaluations in one step"):
+                    watched.launch("endless", executable)
+                    watched.rest()
+            finally:
+                if watched.pid is not None:
+                    os.kill(watched.pid, signal.SIGKILL)
 
     def test_swiftui_text_fields_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-text-fields-") as scratch:

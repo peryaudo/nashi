@@ -99,7 +99,7 @@ private func userDefaultsWritesSameSuite(_ first: UserDefaults, _ second: UserDe
 private func userDefaultsKeyChanges() -> NotificationCenter
 
 /// The store objects that a property has ever been given. A change posted by one of them is heard by every
-/// property of its suite (memo, "Changes from elsewhere").
+/// property of its suite whose key has no dot (memo, "Changes from elsewhere").
 private final class GivenStores: @unchecked Sendable {
     static let shared = GivenStores()
 
@@ -167,12 +167,18 @@ private final class GivenStores: @unchecked Sendable {
     }
 
     private func storeChanged(by poster: UserDefaults?, observedByKey: Bool) {
-        guard let poster, observedByKey || GivenStores.shared.contains(poster),
-              userDefaultsWritesSameSuite(poster, store) else { return }
+        guard let poster else { return }
+        // A dotted key is heard through the property's own store object only.
+        if key.contains(".") {
+            guard poster === store else { return }
+        } else {
+            guard observedByKey || GivenStores.shared.contains(poster),
+                  userDefaultsWritesSameSuite(poster, store) else { return }
+        }
         let next = codec.read(store, key).stored
         let targets: [ViewNode] = lock.withLock {
             // A dotted key is told of every change its store posts, equal or not.
-            guard next != stored || (key.contains(".") && poster === store) else { return [] }
+            guard next != stored || key.contains(".") else { return [] }
             stored = next
             stale = true
             readers = readers.filter { $0.value.value != nil }
@@ -213,6 +219,17 @@ private final class GivenStores: @unchecked Sendable {
     }
 }
 
+/// What was last written through a property that is not mounted, which it gives from then on.
+@usableFromInline internal final class UnmountedValue<Value>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var written: Value?
+
+    var last: Value? {
+        get { lock.withLock { written } }
+        set { lock.withLock { written = newValue } }
+    }
+}
+
 private enum DefaultAppStorageKey: EnvironmentKey {
     static var defaultValue: UserDefaults? { nil }
 }
@@ -230,12 +247,14 @@ private extension EnvironmentValues {
     private let argument: UserDefaults?
     private let codec: AppStorageCodec<Value>
     private var location: AppStorageLocation<Value>?
+    private let unmounted: UnmountedValue<Value>
 
     private init(_ defaultValue: Value, _ key: String, _ argument: UserDefaults?, _ codec: AppStorageCodec<Value>) {
         self.defaultValue = defaultValue
         self.key = key
         self.argument = argument
         self.codec = codec
+        unmounted = UnmountedValue<Value>()
     }
 
     // A property that is not mounted goes to its own store, or else the standard one.
@@ -244,10 +263,15 @@ private extension EnvironmentValues {
     public var wrappedValue: Value {
         get {
             if let location { return location.read() ?? defaultValue }
-            return codec.read(unmountedStore, key).value ?? defaultValue
+            return unmounted.last ?? codec.read(unmountedStore, key).value ?? defaultValue
         }
         nonmutating set {
-            if let location { location.write(newValue) } else { codec.write(newValue, unmountedStore, key) }
+            if let location {
+                location.write(newValue)
+            } else {
+                codec.write(newValue, unmountedStore, key)
+                unmounted.last = newValue
+            }
         }
     }
 
