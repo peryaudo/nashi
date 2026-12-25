@@ -125,7 +125,8 @@ No probe or recording drags, so these are Nashi's choices on top of the pages; u
   to `idle` when it lifts; a finger lifted before scrolling gives `tracking` then `idle`. With no deceleration,
   `decelerating` is not reported.
 - N3. While dragging, a position or id binding is written when the view it reports changes; `isPositionedByUser` becomes
-  true and `edge`, `point`, `x`, `y` become nil.
+  true and `edge`, `point`, `x`, `y` become nil. A position is marked so with no target layout too, with no view, once.
+  Only the views of a target layout are reported (D8, D9).
 - N4. A target behavior is applied when the finger lifts, and the content is put there at once. With no velocity, the
   nearest page or target view is chosen, and a custom behavior gets a zero velocity.
 - N5. `immediately` and the default dismiss the keyboard when a drag of the scroll view starts; `never` keeps it.
@@ -189,8 +190,11 @@ nothing) and D8 (a program's change of offset writes no binding).
   once: how often one repeats differs between runs).
 - When rows are inserted or removed before the ones showing, a lazy stack keeps those where they were
   (`lazy_rows_inserted_before_with_one_height`, `lazy_rows_removed_before_with_one_height`); an eager stack keeps the
-  offset (`rows_inserted_before_visible`). When a lazy stack's content changes, a point position is taken again as the
-  offset itself, without the top inset (`lazy_point_position_after_appending_rows`, `rows_appended_to_lazy_stack`).
+  offset (`rows_inserted_before_visible`). When a lazy stack's rows change, a point, x or y position is taken again as
+  the offset itself, without the inset (`lazy_point_position_after_appending_rows`,
+  `lazy_y_position_after_appending_rows`, `lazy_y_position_after_inserting_rows_before`); a change of the size estimate
+  alone moves nothing (`view_aligned_with_program_scroll`). On the target a `ScrollViewReader`'s scroll asked for in the
+  same update wins over keeping the rows, and an anchor the content was at decides alone (Nashi's choices).
 - A program's scroll keeps the keyboard in every mode (`keyboard_focus_while_program_scrolls`).
 - The modes, the roles and the phases are equal only to themselves (`value_equality_and_phase_descriptions`).
 

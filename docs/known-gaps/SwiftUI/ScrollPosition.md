@@ -54,6 +54,9 @@ appearance logged, could settle which rows the mean is taken over. Failing for t
 | `lazy_rows_inserted_before_with_mixed_heights` | offset 1006 after three rows | 994.333 |
 | `lazy_rows_removed_before_with_mixed_heights` | offset 802 after one row | 742 |
 | `lazy_point_position_after_appending_rows` | content 1560 at point 430 | 1582 |
+| `lazy_point_position_after_inserting_rows_before`, `lazy_y_position_after_inserting_rows_before` | offset 744 before, 910 after | 738, 901 |
+| `lazy_point_position_after_removing_rows_before`, `lazy_y_position_after_removing_rows_before` | offset 610 after removing at 690 | 604 |
+| `lazy_y_position_after_appending_rows` | offset 744 before rows are appended at 910 | 738 |
 | `rows_appended_to_lazy_stack` | offset at the end 1570 | 1536 |
 | `rows_inserted_before_visible` (lazy) | 946 and 406 | 901 and 394.333 |
 | `rows_removed_and_reordered` (lazy) | 622 and 82 | 604 and 98 |
@@ -69,6 +72,15 @@ appearance logged, could settle which rows the mean is taken over. Failing for t
 | `scroll_to_on_horizontal_view` (ids, lazy) | 1226, 623.333, 1814 | 1191.667, 606, 1792.667 |
 | `scroll_to_points_and_coordinates` (lazy end) | 2328 | 2292 |
 | `view_aligned_with_program_scroll` (id, lazy) | 246 | 306 |
+
+## A lazy stack's coordinate positions after other changes
+
+- `lazy_x_position_across_row_changes`: after rows are inserted before those showing, a horizontal stack's x position is
+  at its x plus the inserted widths (570 for 430), and the cross offset becomes 34 after rows are appended. The target
+  takes x itself, as a vertical stack's recordings give for y, and keeps the cross offset.
+- `lazy_y_position_across_successive_changes`: after rows are removed following an insertion and an append, the offset
+  is y less 156 and less 140 (234 for 390, 820 for 960). The target takes y. Recordings of each removal alone on both
+  axes, with rows of one height, could settle both.
 
 ## Other failing probes
 
@@ -87,3 +99,8 @@ and `scrollTargetBehavior` stop the process.
 The end of an animated scroll is reported by a timer of the animation's length (0.25 s for
 `setContentOffset(_:animated:)`), counted from the layout that moved the content. The content is at its end from the
 start. On a loaded machine an animated scroll's `idle` can come after a probe has stopped waiting for it.
+
+## Timing
+
+The end of an animated scroll is reported by a timer of the animation's length, counted from the layout that moved the
+content. On a heavily loaded machine an `idle` can come after a phase probe has stopped waiting for it.

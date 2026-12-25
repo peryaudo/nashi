@@ -493,6 +493,72 @@ struct Aligned: View {
 """
 
 
+SCROLL_ID_APP = """import SwiftUI
+
+struct Identified: View {
+    @State private var current: Int?
+
+    var body: some View {
+        ScrollView {
+            Color(red: 0, green: 0, blue: 1).frame(height: 150).id(100)
+            VStack(spacing: 0) {
+                ForEach(0..<20, id: \\.self) { index in
+                    (index % 2 == 0 ? Color(red: 1, green: 0, blue: 0) : Color(red: 0, green: 1, blue: 0))
+                        .frame(height: 100)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollPosition(id: $current)
+        .onChange(of: current) { _, new in print("at \\(new ?? -1)"); fflush(nil) }
+    }
+}
+
+@main struct ScrollIDApp: App {
+    var body: some Scene { WindowGroup { Identified() } }
+}
+"""
+
+SCROLL_ROWS_CHANGE_APP = """import SwiftUI
+
+struct Changing: View {
+    @State private var rows = Array(0..<30)
+    @State private var position = ScrollPosition(edge: .top)
+
+    func note(_ line: String) { print(line); fflush(nil) }
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            VStack(spacing: 0) {
+                HStack(spacing: 0) {
+                    Button { rows.append(rows.count); proxy.scrollTo(0) } label: { Color(red: 0, green: 0, blue: 1) }
+                    Button { rows.removeFirst() } label: { Color(red: 0, green: 0, blue: 0) }
+                }
+                .frame(height: 60)
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(rows, id: \\.self) { index in
+                            (index % 2 == 0 ? Color(red: 1, green: 0, blue: 0) : Color(red: 0, green: 1, blue: 0))
+                                .frame(height: 100)
+                        }
+                    }
+                }
+                .scrollPosition($position)
+                .onScrollGeometryChange(for: Int.self) { Int($0.contentOffset.y.rounded()) } action: { _, new in
+                    note("y \\(new)")
+                }
+                .onChange(of: position) { note("user \\(position.isPositionedByUser)") }
+            }
+        }
+    }
+}
+
+@main struct ScrollRowsChangeApp: App {
+    var body: some Scene { WindowGroup { Changing() } }
+}
+"""
+
+
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
 
@@ -1164,6 +1230,63 @@ class LiveSessionTests(unittest.TestCase):
             drag(400, 280)
             client.until(lambda: "focused false" in lines())
             self.assertEqual(lines(), ["focused true", "focused false"])
+
+    def test_drags_report_the_ids_of_the_target_layout_in_order(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-ids-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_ID_APP, name="ScrollIDApp.swift")
+            client = self.client(session)
+            client.settle()
+
+            def lines():
+                return (session / "output.log").read_text().splitlines()
+
+            # The blue header is outside the target layout: after 40 points it is nearest the top, and the
+            # first row is reported. Then the second and the fifth.
+            for count, (end, expected) in enumerate(((560, "at 0"), (400, "at 1"), (300, "at 4")), 1):
+                client.touch(Client.BEGAN, 0, 200, 600)
+                client.touch(Client.MOVED, 0, 200, end)
+                client.touch(Client.ENDED, 0, 200, end)
+                client.until(lambda: len(lines()) >= count)
+                client.settle()
+                self.assertEqual(lines()[-1], expected)
+            self.assertEqual(lines(), ["at 0", "at 1", "at 4"])
+
+    def test_a_reader_and_rows_that_leave_move_a_lazy_stack_a_finger_has_moved(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-change-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_ROWS_CHANGE_APP, name="ScrollRowsChangeApp.swift")
+            client = self.client(session)
+            client.settle()
+
+            def lines(start):
+                return [line for line in (session / "output.log").read_text().splitlines() if line.startswith(start)]
+
+            def drag(end):
+                client.touch(Client.BEGAN, 0, 200, 800)
+                for step in range(1, 4):
+                    client.touch(Client.MOVED, 0, 200, 800 + (end - 800) * step / 3)
+                client.touch(Client.ENDED, 0, 200, end)
+                client.settle()
+
+            def tap(x):
+                client.touch(Client.BEGAN, 0, x, 92)
+                client.touch(Client.ENDED, 0, x, 92)
+
+            # With no target layout there is no view to report, and the position is the user's once.
+            drag(500)
+            client.until(lambda: lines("y ")[-1:] == ["y 300"])
+            self.assertEqual(lines("user "), ["user true"])
+            # The reader's scroll holds in the update that also adds a row.
+            tap(100)
+            client.until(lambda: lines("y ")[-1:] == ["y 0"])
+            # At the end, a row that leaves above takes its height off the offset once.
+            for _ in range(6):
+                drag(200)
+            client.until(lambda: lines("y ")[-1:] == ["y 2382"])
+            client.settle()
+            tap(300)
+            client.until(lambda: lines("y ")[-1:] != ["y 2382"])
+            client.settle()
+            self.assertEqual(lines("y ")[-1], "y 2282")
 
     def test_a_drag_scrolls_a_list(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-list-") as scratch:

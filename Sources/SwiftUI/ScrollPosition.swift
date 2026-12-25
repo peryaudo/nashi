@@ -405,8 +405,11 @@ private nonisolated struct ScrollTargetLayoutView<Content: View>: View, LayoutVi
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let layout = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         return layout.drawn { draw in
-            if isEnabled { engine.scrollScope?.hasTargetLayout = true }
-            return draw()
+            guard isEnabled, let scope = engine.scrollScope else { return draw() }
+            let start = scope.targets.count
+            let preferences = draw()
+            for index in scope.targets.indices.dropFirst(start) { scope.targets[index].tag.inLayout = true }
+            return preferences
         }
     }
 }
@@ -681,7 +684,9 @@ internal struct ScrollRequest {
         case edge(Edge)
         /// The rows that showed stay where they were: `shown` are the targets of the last picture, of which
         /// `first` was the first on screen.
-        case keep(shown: [(tag: ScrollTag, rect: CGRect)], first: Int)
+        case keep(shown: [(tag: ScrollTag, rect: CGRect)], first: Int, from: CGPoint)
+        /// An edge or a coordinate applied once more, should the rows not be those of `shown`.
+        case again(ScrollPosition.Place, shown: [(tag: ScrollTag, rect: CGRect)])
     }
     var kind: Kind
     var behavior: (any ScrollTargetBehavior)?
@@ -689,21 +694,35 @@ internal struct ScrollRequest {
     var animation: Animation?
 
     var keepsPlace: Bool {
-        if case .keep = kind { return true }
-        return false
+        switch kind {
+        case .keep, .again: true
+        default: false
+        }
     }
 
     /// The offset asked for, from `start`; nil when the view asked for is not there.
-    @MainActor func offset(from start: CGPoint, targets: [(tag: ScrollTag, rect: CGRect)], pass: ScrollPass,
-                           hasTargetLayout: Bool) -> CGPoint? {
+    @MainActor func offset(from start: CGPoint, targets: [(tag: ScrollTag, rect: CGRect)],
+                           pass: ScrollPass) -> CGPoint? {
         var result: CGPoint
         switch kind {
         case .offset(let point):
             result = point
         case .edge(let edge):
             result = pass.isAt(edge)
-        case .keep(let shown, let first):
-            return pass.clamped(keptPlace(from: start, shown: shown, first: first, targets: targets))
+        case .keep(let shown, let first, let old):
+            guard let moved = keptMove(shown: shown, first: first, targets: targets) else { return start }
+            return pass.clamped(CGPoint(x: old.x + moved.width, y: old.y + moved.height))
+        case .again(let place, let shown):
+            guard identities(shown) != identities(targets) else { return start }
+            switch place {
+            case .edge(let edge): return pass.isAt(edge)
+            // A coordinate is now taken as the offset itself, without the inset
+            // (lazy_point_position_after_appending_rows, lazy_y_position_after_appending_rows).
+            case .point(let point): return pass.clamped(point)
+            case .x(let x): return CGPoint(x: pass.clamped(CGPoint(x: x, y: start.y)).x, y: start.y)
+            case .y(let y): return CGPoint(x: start.x, y: pass.clamped(CGPoint(x: start.x, y: y)).y)
+            case .nowhere, .view, .user: return start
+            }
         case .view(let id, let anchor), .read(let id, let anchor):
             var covering = false
             if case .view = kind { covering = true }
@@ -720,9 +739,14 @@ internal struct ScrollRequest {
                     lead: pass.insets.top, trail: pass.insets.bottom, covering: covering))
         }
         guard let behavior else { return result }
-        return pass.clamped(scrollSettled(result, by: behavior, pass: pass, targets: hasTargetLayout ? targets : [],
+        return pass.clamped(scrollSettled(result, by: behavior, pass: pass, targets: targets,
                                           environment: environment))
     }
+}
+
+/// The identities a picture's targets hold, which a row that is built adds none to.
+private func identities(_ targets: some Sequence<(tag: ScrollTag, rect: CGRect)>) -> Set<AnyHashable> {
+    Set(targets.map(\.tag.id))
 }
 
 /// A row as one picture and the next tell it: views may share an identity, so its node is told apart too.
@@ -732,20 +756,20 @@ private struct RowKey: Hashable {
     init(_ tag: ScrollTag) { (node, id) = (tag.node, tag.id) }
 }
 
-/// `start` moved by as much as the first row that showed, and is still there, has moved, when rows came
-/// or went before it (lazy_rows_inserted_before_with_one_height, lazy_rows_removed_before_with_one_height).
-private func keptPlace(from start: CGPoint, shown: [(tag: ScrollTag, rect: CGRect)], first: Int,
-                       targets: [(tag: ScrollTag, rect: CGRect)]) -> CGPoint {
+/// How far the first row that showed, and is still there, has moved, when rows came or went before it;
+/// nil when none did (lazy_rows_inserted_before_with_one_height, lazy_rows_removed_before_with_one_height).
+private func keptMove(shown: [(tag: ScrollTag, rect: CGRect)], first: Int,
+                      targets: [(tag: ScrollTag, rect: CGRect)]) -> CGSize? {
     let old = shown.map { RowKey($0.tag) }, new = targets.map { RowKey($0.tag) }
-    guard Set(old) != Set(new) else { return start }
+    guard identities(shown) != identities(targets) else { return nil }
     let places = Dictionary(new.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
     for index in old.indices.dropFirst(first) {
         guard let place = places[old[index]] else { continue }
-        guard Set(old[..<index]) != Set(new[..<place]) else { break }
-        return CGPoint(x: start.x + targets[place].rect.minX - shown[index].rect.minX,
-                       y: start.y + targets[place].rect.minY - shown[index].rect.minY)
+        guard identities(shown[..<index]) != identities(targets[..<place]) else { break }
+        return CGSize(width: targets[place].rect.minX - shown[index].rect.minX,
+                      height: targets[place].rect.minY - shown[index].rect.minY)
     }
-    return start
+    return nil
 }
 
 /// The frames of the views no other identified view holds: a target layout's own.
@@ -772,7 +796,7 @@ private func keptPlace(from start: CGPoint, shown: [(tag: ScrollTag, rect: CGRec
     var target = ScrollTarget(rect: CGRect(origin: origin, size: pass.region), anchor: anchor)
     let context = ScrollTargetBehaviorContext(originalTarget: target, velocity: .zero, contentSize: pass.content,
                                               containerSize: pass.region, axes: pass.axes, environment: environment,
-                                              views: outermost(targets).map(\.rect))
+                                              views: outermost(targets.filter(\.tag.inLayout)).map(\.rect))
     behavior.updateTarget(&target, context: context)
     guard target.rect.origin != origin, target.rect.minX.isFinite, target.rect.minY.isFinite else { return offset }
     return CGPoint(x: target.rect.minX - pass.insets.left, y: target.rect.minY - pass.insets.top)
@@ -800,8 +824,8 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
     private var pass: ScrollPass?
     private var animationStart: (offset: CGPoint, duration: TimeInterval)?
     /// What the last picture showed, for a finger.
-    private var shown: (targets: [(tag: ScrollTag, rect: CGRect)], hasTargetLayout: Bool,
-                        environment: EnvironmentValues) = ([], false, EnvironmentValues())
+    private var shown: (targets: [(tag: ScrollTag, rect: CGRect)], environment: EnvironmentValues)
+        = ([], EnvironmentValues())
 
     /// The offset of this pass before its requests are resolved, which it may add to.
     /// `old` is what the scroll view held before the pass.
@@ -840,14 +864,14 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
             if lazy, let ids { asked = .view(ids.erased, settings.boundAnchor ?? .top) }
         } else {
             if changed, let previous {
-                result = kept(offset, old: old.offset, previous: previous, pass: pass)
+                let followed: Bool
+                (result, followed) = kept(offset, old: old.offset, previous: previous, pass: pass)
                 if lazy {
                     switch bound?.place {
-                    case .edge(let edge): result = pass.isAt(edge)
-                    // The point is now taken as the offset itself (lazy_point_position_after_appending_rows).
-                    case .point(let point): if previous.content != pass.content { result = pass.clamped(point) }
+                    case .edge, .point, .x, .y:
+                        if previous.content != pass.content, let bound { asked = .again(bound.place, shown: shown.targets) }
                     default:
-                        if previous.content != pass.content { asked = rowsShown(at: old.offset, in: pass) }
+                        if previous.content != pass.content && !followed { asked = rowsShown(at: old.offset, in: pass) }
                     }
                 }
             }
@@ -872,7 +896,8 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
                 made.behavior = !first || behavior is ViewAlignedScrollTargetBehavior ? behavior : nil
                 made.animation = first ? nil : animation
             }
-            request = made
+            // Keeping the rows gives way to a scroll already asked for, such as a reader's.
+            if !made.keepsPlace || request == nil { request = made }
         } else if first, settings.behavior is ViewAlignedScrollTargetBehavior {
             request = ScrollRequest(kind: .offset(result), behavior: settings.behavior, environment: environment)
         }
@@ -892,7 +917,7 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
         guard start > 0, let first = shown.targets.firstIndex(where: {
             (horizontal ? $0.rect.maxX : $0.rect.maxY) > start
         }) else { return nil }
-        return .keep(shown: shown.targets, first: first)
+        return .keep(shown: shown.targets, first: first, from: offset)
     }
 
     private func target(of position: ScrollPosition, in pass: ScrollPass) -> ScrollRequest.Kind? {
@@ -907,19 +932,28 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
         }
     }
 
-    /// The offset after the content or the view changed size: content at an anchored place stays there.
-    private func kept(_ offset: CGPoint, old: CGPoint, previous: ScrollPass, pass: ScrollPass) -> CGPoint {
+    /// The offset after the content or the view changed size: content at an anchored place stays there,
+    /// and `followed` says that it was at one.
+    private func kept(_ offset: CGPoint, old: CGPoint, previous: ScrollPass,
+                      pass: ScrollPass) -> (CGPoint, followed: Bool) {
         var result = offset
+        var followed = false
         if let anchor = settings.anchor(for: .sizeChanges) {
             let before = previous.anchored(anchor), after = pass.clamped(pass.anchored(anchor))
-            if abs(old.x - before.x) < 0.5 && !pass.isShort(.horizontal) { result.x = after.x }
-            if abs(old.y - before.y) < 0.5 && !pass.isShort(.vertical) { result.y = after.y }
+            if abs(old.x - before.x) < 0.5 && !pass.isShort(.horizontal) {
+                result.x = after.x
+                followed = followed || pass.axes.contains(.horizontal)
+            }
+            if abs(old.y - before.y) < 0.5 && !pass.isShort(.vertical) {
+                result.y = after.y
+                followed = followed || pass.axes.contains(.vertical)
+            }
         }
         if let anchor = settings.anchor(for: .alignment) {
             if pass.isShort(.horizontal) { result.x = pass.anchored(anchor).x }
             if pass.isShort(.vertical) { result.y = pass.anchored(anchor).y }
         }
-        return result
+        return (result, followed)
     }
 
     /// Before the content is moved to where a request puts it.
@@ -928,9 +962,9 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
     }
 
     /// The pass has put the content in place.
-    func finish(_ scroll: ScrollViewContainer, targets: [(tag: ScrollTag, rect: CGRect)], hasTargetLayout: Bool,
+    func finish(_ scroll: ScrollViewContainer, targets: [(tag: ScrollTag, rect: CGRect)],
                 environment: EnvironmentValues) {
-        shown = (targets, hasTargetLayout, environment)
+        shown = (targets, environment)
         if let start = animationStart {
             animationStart = nil
             if start.offset != scroll.contentOffset {
@@ -957,7 +991,7 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
                 var current = pass
                 current.content = scroll.contentSize
                 let settled = current.clamped(scrollSettled(scroll.contentOffset, by: behavior, pass: current,
-                    targets: shown.hasTargetLayout ? shown.targets : [], environment: shown.environment))
+                    targets: shown.targets, environment: shown.environment))
                 if settled != scroll.contentOffset {
                     scroll.contentOffset = settled
                     report(scroll)
@@ -967,9 +1001,9 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
         dragged(finger, over: scroll, engine: scroll.engine, keyboard: settings.keyboard)
     }
 
-    /// The view of the target layout nearest the anchor's part of the region, as the user's scroll reports it.
+    /// What the user's scroll reports: the view of the target layout nearest the anchor's part of the region.
     private func report(_ scroll: ScrollViewContainer) {
-        guard let pass, shown.hasTargetLayout, settings.position != nil || settings.ids != nil else { return }
+        guard let pass, settings.position != nil || settings.ids != nil else { return }
         let anchor = settings.boundAnchor ?? .topLeading
         let horizontal = pass.axes == .horizontal
         let start = horizontal ? scroll.contentOffset.x + pass.insets.left : scroll.contentOffset.y + pass.insets.top
@@ -979,16 +1013,17 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
             let place = horizontal ? rect.minX + part * rect.width : rect.minY + part * rect.height
             return abs(place - start - part * length)
         }
-        guard let nearest = outermost(shown.targets).min(by: { distance($0.rect) < distance($1.rect) }) else { return }
-        let id = ScrollID(erased: nearest.tag.id)
-        if let binding = settings.ids, id != viewID {
+        let targets = outermost(shown.targets.filter(\.tag.inLayout))
+        let id = targets.min { distance($0.rect) < distance($1.rect) }.map { ScrollID(erased: $0.tag.id) }
+        if let binding = settings.ids, let id, id != viewID {
             viewID = id
             binding.set(id)
         }
         if let binding = settings.position {
             var value = binding.wrappedValue
-            if value.isPositionedByUser && value.viewID.map({ ScrollID(base: $0) }) == id { return }
-            value.report(value.idType == ObjectIdentifier(type(of: nearest.tag.id.base)) ? id : nil)
+            let reported = id.flatMap { value.idType == ObjectIdentifier(type(of: $0.erased.base)) ? $0 : nil }
+            if value.isPositionedByUser && value.viewID.map({ ScrollID(base: $0) }) == reported { return }
+            value.report(reported)
             position = value
             binding.wrappedValue = value
         }

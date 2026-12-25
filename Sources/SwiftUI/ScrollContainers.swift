@@ -167,6 +167,8 @@ internal struct ScrollTag {
     let id: AnyHashable
     /// Whether the view is in a section of a vertical lazy stack whose pinned headers are as wide as it.
     var underWidePinnedHeaders = false
+    /// Whether it is one of a scroll target layout's views.
+    var inLayout = false
 }
 
 /// What a scroll view's content reports while it is laid out, and what its lazy stacks ask of it.
@@ -178,7 +180,6 @@ internal struct ScrollTag {
     /// A programmatic jump builds only what it shows, not the rows it passes.
     var jumping = false
     var targets: [(tag: ScrollTag, rect: CGRect)] = []
-    var hasTargetLayout = false
     var hasLazyRows = false
     weak var state: ScrollState?
     init(visible: CGRect?, pinning: CGRect?) {
@@ -573,8 +574,7 @@ extension ScrollView: LayoutView {
                     content = contentSize(offer)
                     pass.content = content
                     let found = targets(at: offset)
-                    guard var next = pending.offset(from: start, targets: found, pass: pass,
-                                                    hasTargetLayout: scope.hasTargetLayout) else { break }
+                    guard var next = pending.offset(from: start, targets: found, pass: pass) else { break }
                     // ScrollContainers memo, S20: the recorded call from onAppear.
                     if vertical, let call = appearingCall, let anchor = call.anchor,
                        found.first(where: { $0.tag.id == call.id })?.tag.underWidePinnedHeaders == true,
@@ -601,8 +601,7 @@ extension ScrollView: LayoutView {
             let regionsBefore = engine.tapRegions.count
             let preferences = render(at: scroll.contentOffset, content: content, into: holder, jumping: jumping)
             state.targets = targets(at: scroll.contentOffset)
-            state.placement.finish(scroll, targets: state.targets, hasTargetLayout: scope.hasTargetLayout,
-                                   environment: environment)
+            state.placement.finish(scroll, targets: state.targets, environment: environment)
             // A tap reaches only what the scroll view shows.
             let mask = ViewEngine.HitMask(rect: viewport, path: Path(CGRect(origin: .zero, size: viewport.size)), evenOdd: false)
             for index in engine.tapRegions.indices.dropFirst(regionsBefore) { engine.tapRegions[index].masks.append(mask) }
