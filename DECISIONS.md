@@ -2227,6 +2227,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 ## ADR-0365 — `UIKit` is compiled by jobs side by side, its suffix list as a module of its own
 
+- Purpose: a build of `UIKit`, in a Work step as in a landing or the nightly, does not wait for one compiler job after another.
 - Context: `build-module` gave the compiler no `-j`, so the jobs of `UIKit` ran one after another. With jobs side by side the largest, the list of domain suffixes (MPL-2.0, ADR-0332), held up the rest.
 - Decision: the number of jobs is that of `harness/compiler_threads.py`, the rule `build-frameworks` had, moved there. The list, unmodified and in its own file, is compiled with `Sources/UIKit/PublicSuffixes` and without optimization into the module `NashiPublicSuffixes`, a unit of its own, as a static library that `libUIKit.so` links and does not export. It saved 17 s of 42 s of a full build of `UIKit` with 32 jobs, above the 5 s asked (`harness/target-reuse.md`).
 - Rejected: a shared library of its own (another file for every program to find and other exports of `libUIKit.so`); any shorter or generated form of the table (PROMPT.md §2.2.4).
