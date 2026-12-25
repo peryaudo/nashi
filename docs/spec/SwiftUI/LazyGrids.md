@@ -121,7 +121,8 @@ Column wording is for `LazyVGrid`; a `LazyHGrid` does the same with rows and its
 
 The recordings follow no rule found for: the content size after scrolling a grid of several sections or of rows of
 growing lengths; how far a jump has to go before the rows between stay unbuilt; and the offsets `scrollTo` reaches to
-cells not yet built. Nashi takes a header's and footer's own lengths once a later section than the first layout's is
+cells not yet built. The jumps are asked again of grids of other lengths
+(`cells_built_by_one_jump_in_short_*`, `cells_built_by_one_jump_in_long_*`). Nashi takes a header's and footer's own lengths once a later section than the first layout's is
 built, and builds every row a scroll passes. See [the gaps file](../../known-gaps/SwiftUI/LazyGrids.md).
 
 ## Not probed

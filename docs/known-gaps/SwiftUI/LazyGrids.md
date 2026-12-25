@@ -42,7 +42,8 @@ frames match except where a row says otherwise.
 
 After a jump of up to 900 points (800 from rest) the oracle builds every row passed, and after one of 1000 or more it
 leaves them unbuilt, in grids 300 points long. No other length is recorded, so what the distance is measured against is
-not known. Jumps in grids of other lengths, such as 150 and 600 points, could settle it.
+not known. `cells_built_by_one_jump_in_short_*` (150 points) and `cells_built_by_one_jump_in_long_*` (600 points for
+columns, 400 for rows) ask it; they have no golden yet.
 
 The content length of a grid of several sections changes when a later section is first built, by amounts that differ
 between columns and rows; no rule found gives them. The target builds the header and footer of every section of a
