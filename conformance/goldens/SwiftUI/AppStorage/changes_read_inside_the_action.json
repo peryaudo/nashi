@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/AppStorage/changes_read_inside_the_action",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "reader": ["nil"]
+      }
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": {
+        "reader": ["nil", "url file:///nashi/inside/three"]
+      }
+    },
+    {
+      "key": "setFile",
+      "kind": "value",
+      "value": {
+        "reader": ["nil", "url file:///nashi/inside/three", "url file:///nashi/inside/four"]
+      }
+    },
+    {
+      "key": "setWeb",
+      "kind": "value",
+      "value": {
+        "reader": ["nil", "url file:///nashi/inside/three", "url file:///nashi/inside/four", "url https://example.org/five"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "before": ["value nil store nil"],
+        "domainRemoved": ["value nil store nil"],
+        "domainSet": ["value nil store url file:///nashi/inside/two"],
+        "registered": ["value nil store url file:///nashi/inside/three"],
+        "setURL": ["value nil store url https://example.org/one"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91ffac0f41783867fe13b47dab2c436cb071f6276701dff314e31d446131a609"
+}

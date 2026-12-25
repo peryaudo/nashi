@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/AppStorage/keys_with_later_at_signs",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "both": ["0"],
+        "dotted": ["0"],
+        "later": ["0"],
+        "trailing": ["0"]
+      }
+    },
+    {
+      "key": "direct later",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0"],
+        "dotted": ["0", "0"],
+        "later": ["0", "1"],
+        "trailing": ["0"]
+      }
+    },
+    {
+      "key": "direct both",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1"],
+        "dotted": ["0", "0", "0"],
+        "later": ["0", "1"],
+        "trailing": ["0"]
+      }
+    },
+    {
+      "key": "direct dotted",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1"],
+        "dotted": ["0", "0", "0", "1"],
+        "later": ["0", "1"],
+        "trailing": ["0"]
+      }
+    },
+    {
+      "key": "direct trailing",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1"],
+        "dotted": ["0", "0", "0", "1", "1"],
+        "later": ["0", "1"],
+        "trailing": ["0", "1"]
+      }
+    },
+    {
+      "key": "property later",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1", "1"],
+        "dotted": ["0", "0", "0", "1", "1", "1"],
+        "later": ["0", "1", "101"],
+        "trailing": ["0", "1"]
+      }
+    },
+    {
+      "key": "property both",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1", "1", "101"],
+        "dotted": ["0", "0", "0", "1", "1", "1", "1"],
+        "later": ["0", "1", "101"],
+        "trailing": ["0", "1"]
+      }
+    },
+    {
+      "key": "property dotted",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1", "1", "101", "101"],
+        "dotted": ["0", "0", "0", "1", "1", "1", "1", "101"],
+        "later": ["0", "1", "101"],
+        "trailing": ["0", "1"]
+      }
+    },
+    {
+      "key": "property trailing",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1", "1", "101", "101", "101"],
+        "dotted": ["0", "0", "0", "1", "1", "1", "1", "101", "101"],
+        "later": ["0", "1", "101"],
+        "trailing": ["0", "1", "101"]
+      }
+    },
+    {
+      "key": "otherKeyOfUnknownObject",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1", "1", "101", "101", "101"],
+        "dotted": ["0", "0", "0", "1", "1", "1", "1", "101", "101"],
+        "later": ["0", "1", "101"],
+        "trailing": ["0", "1", "101"]
+      }
+    },
+    {
+      "key": "ownKeysOfUnknownObject",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1", "1", "101", "101", "101"],
+        "dotted": ["0", "0", "0", "1", "1", "1", "1", "101", "101"],
+        "later": ["0", "1", "101", "6"],
+        "trailing": ["0", "1", "101", "6"]
+      }
+    },
+    {
+      "key": "otherStore",
+      "kind": "value",
+      "value": {
+        "both": ["0", "0", "1", "1", "1", "1", "101", "101", "101"],
+        "dotted": ["0", "0", "0", "1", "1", "1", "1", "101", "101"],
+        "later": ["0", "1", "101", "6"],
+        "trailing": ["0", "1", "101", "6"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cffa558248577d2167b18d509a0ea6378d2b4914de7e28fe7331098f6169d9d"
+}

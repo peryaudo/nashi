@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/AppStorage/registered_other_types",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "optional": ["true|9.5|data [2, 2]|date 4444.0|url file:///nashi/registered/path|top"],
+        "plain": ["true|9.5|data [2, 2]|date 4444.0|url file:///nashi/registered/path|top"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af1b1fd7248c97fcff36ed908e9e13c41a96b5d59dc921dd94d5ced4efaf1cf"
+}

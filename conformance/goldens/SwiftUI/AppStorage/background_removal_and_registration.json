@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/AppStorage/background_removal_and_registration",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "reader": ["stored"]
+      }
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": {
+        "reader": ["stored", "own"]
+      }
+    },
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": {
+        "reader": ["stored", "own", "registered"]
+      }
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": {
+        "reader": ["stored", "own", "registered", "domain"]
+      }
+    },
+    {
+      "key": "unknownObject",
+      "kind": "value",
+      "value": {
+        "reader": ["stored", "own", "registered", "domain"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "domain": ["at once 3"],
+        "registered": ["at once 2"],
+        "removed": ["at once 1"],
+        "unknownObject": ["at once 4"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64631b88cc34caae852573a4cf4d8f6a59de9f6f1162fecf71b6868580817564"
+}

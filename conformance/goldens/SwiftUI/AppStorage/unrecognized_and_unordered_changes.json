@@ -1,0 +1,80 @@
+{
+  "probe": "SwiftUI/AppStorage/unrecognized_and_unordered_changes",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "color": ["red"],
+        "rank": ["mid"],
+        "ratio": ["1.0"]
+      }
+    },
+    {
+      "key": "otherUnknown",
+      "kind": "value",
+      "value": {
+        "color": ["red", "red"],
+        "rank": ["mid", "mid"],
+        "ratio": ["1.0"]
+      }
+    },
+    {
+      "key": "otherKind",
+      "kind": "value",
+      "value": {
+        "color": ["red", "red", "red"],
+        "rank": ["mid", "mid", "mid"],
+        "ratio": ["1.0"]
+      }
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": {
+        "color": ["red", "red", "red", "red"],
+        "rank": ["mid", "mid", "mid", "mid"],
+        "ratio": ["1.0"]
+      }
+    },
+    {
+      "key": "knownDefault",
+      "kind": "value",
+      "value": {
+        "color": ["red", "red", "red", "red", "red"],
+        "rank": ["mid", "mid", "mid", "mid", "mid"],
+        "ratio": ["1.0"]
+      }
+    },
+    {
+      "key": "notANumber",
+      "kind": "value",
+      "value": {
+        "color": ["red", "red", "red", "red", "red"],
+        "rank": ["mid", "mid", "mid", "mid", "mid"],
+        "ratio": ["1.0", "nan"]
+      }
+    },
+    {
+      "key": "notANumberAgain",
+      "kind": "value",
+      "value": {
+        "color": ["red", "red", "red", "red", "red"],
+        "rank": ["mid", "mid", "mid", "mid", "mid"],
+        "ratio": ["1.0", "nan"]
+      }
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": {
+        "color": ["red", "red", "red", "red", "red"],
+        "rank": ["mid", "mid", "mid", "mid", "mid"],
+        "ratio": ["1.0", "nan", "inf"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10ad8305c8a9eac61ea1e572562bf98b5b9228d9ce60d7ba6f85316c4400e7c1"
+}

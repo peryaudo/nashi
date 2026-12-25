@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/AppStorage/objects_from_other_objects",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "array": ["own|data [7]|date 7.0|url https://example.org/own|nil|nil|nil|nil"],
+        "boolean": ["0|data [7]|date 7.0|url https://example.org/own|0|nil|nil|nil"],
+        "data": ["own|data [104, 105]|date 7.0|url https://example.org/own|nil|data [104, 105]|nil|nil"],
+        "date": ["own|data [7]|date 88.0|url https://example.org/own|nil|nil|date 88.0|nil"],
+        "dictionary": ["own|data [7]|date 7.0|url https://example.org/own|nil|nil|nil|nil"],
+        "double": ["12.5|data [7]|date 7.0|url https://example.org/own|12.5|nil|nil|nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8eb255586c64c7101d1f779cfa89854ef193ebf762b4f67ae457142d3f9137a0"
+}

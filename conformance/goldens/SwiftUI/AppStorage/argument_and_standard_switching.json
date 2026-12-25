@@ -1,0 +1,85 @@
+{
+  "probe": "SwiftUI/AppStorage/argument_and_standard_switching",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "optionalArgument": ["environment"],
+        "owner": ["false"],
+        "standardArgument": ["none"],
+        "standardModifier": ["none"]
+      }
+    },
+    {
+      "key": "standardSet",
+      "kind": "value",
+      "value": {
+        "optionalArgument": ["environment"],
+        "owner": ["false"],
+        "standardArgument": ["none", "standard set"],
+        "standardModifier": ["none", "standard set"]
+      }
+    },
+    {
+      "key": "argumentGiven",
+      "kind": "value",
+      "value": {
+        "optionalArgument": ["environment", "argument", "argument"],
+        "owner": ["false", "true"],
+        "standardArgument": ["none", "standard set", "standard set"],
+        "standardModifier": ["none", "standard set", "standard set"]
+      }
+    },
+    {
+      "key": "argumentWritten",
+      "kind": "value",
+      "value": {
+        "optionalArgument": ["environment", "argument", "argument", "from optionalArgument"],
+        "owner": ["false", "true"],
+        "standardArgument": ["none", "standard set", "standard set"],
+        "standardModifier": ["none", "standard set", "standard set"]
+      }
+    },
+    {
+      "key": "argumentWithdrawn",
+      "kind": "value",
+      "value": {
+        "optionalArgument": ["environment", "argument", "argument", "from optionalArgument", "environment", "environment"],
+        "owner": ["false", "true", "false"],
+        "standardArgument": ["none", "standard set", "standard set", "standard set"],
+        "standardModifier": ["none", "standard set", "standard set", "standard set"]
+      }
+    },
+    {
+      "key": "oldArgumentChanged",
+      "kind": "value",
+      "value": {
+        "optionalArgument": ["environment", "argument", "argument", "from optionalArgument", "environment", "environment"],
+        "owner": ["false", "true", "false"],
+        "standardArgument": ["none", "standard set", "standard set", "standard set"],
+        "standardModifier": ["none", "standard set", "standard set", "standard set"]
+      }
+    },
+    {
+      "key": "standardRemoved",
+      "kind": "value",
+      "value": {
+        "optionalArgument": ["environment", "argument", "argument", "from optionalArgument", "environment", "environment"],
+        "owner": ["false", "true", "false"],
+        "standardArgument": ["none", "standard set", "standard set", "standard set", "none"],
+        "standardModifier": ["none", "standard set", "standard set", "standard set", "none"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "held": ["environment|from optionalArgument|standard set"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bba98dc48b2c6ca34c95606d115204c65784b59eda0b690cbafeb64dec10c8b"
+}

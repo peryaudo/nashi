@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/AppStorage/binding_writes_and_defaults",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "child flag": ["nil"],
+        "child link": ["url https://example.org/start"],
+        "child rank": ["mid"],
+        "child stamp": ["date 12.0"],
+        "owner": ["date 12.0|mid|url https://example.org/start|nil"]
+      }
+    },
+    {
+      "key": "defaultOverAbsent",
+      "kind": "value",
+      "value": {
+        "child flag": ["nil", "nil"],
+        "child link": ["url https://example.org/start", "url https://example.org/start"],
+        "child rank": ["mid", "mid"],
+        "child stamp": ["date 12.0", "date 12.0"],
+        "owner": ["date 12.0|mid|url https://example.org/start|nil", "date 12.0|mid|url https://example.org/start|nil"]
+      }
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": {
+        "child flag": ["nil", "nil", "false"],
+        "child link": ["url https://example.org/start", "url https://example.org/start", "url https://example.org/next"],
+        "child rank": ["mid", "mid", "low"],
+        "child stamp": ["date 12.0", "date 12.0", "date -3.0"],
+        "owner": ["date 12.0|mid|url https://example.org/start|nil", "date 12.0|mid|url https://example.org/start|nil", "date -3.0|low|url https://example.org/next|false"]
+      }
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": {
+        "child flag": ["nil", "nil", "false", "false"],
+        "child link": ["url https://example.org/start", "url https://example.org/start", "url https://example.org/next", "url https://example.org/next"],
+        "child rank": ["mid", "mid", "low", "low"],
+        "child stamp": ["date 12.0", "date 12.0", "date -3.0", "date -3.0"],
+        "owner": ["date 12.0|mid|url https://example.org/start|nil", "date 12.0|mid|url https://example.org/start|nil", "date -3.0|low|url https://example.org/next|false", "date -3.0|low|url https://example.org/next|false"]
+      }
+    },
+    {
+      "key": "erased",
+      "kind": "value",
+      "value": {
+        "child flag": ["nil", "nil", "false", "false", "nil"],
+        "child link": ["url https://example.org/start", "url https://example.org/start", "url https://example.org/next", "url https://example.org/next", "url https://example.org/next"],
+        "child rank": ["mid", "mid", "low", "low", "low"],
+        "child stamp": ["date 12.0", "date 12.0", "date -3.0", "date -3.0", "date -3.0"],
+        "owner": ["date 12.0|mid|url https://example.org/start|nil", "date 12.0|mid|url https://example.org/start|nil", "date -3.0|low|url https://example.org/next|false", "date -3.0|low|url https://example.org/next|false", "date -3.0|low|url https://example.org/next|nil"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "defaultOverAbsent": ["date|number 20|data|absent"],
+        "erased": ["date|number 10|data|absent"],
+        "new": ["date|number 10|data|number false"],
+        "repeated": ["date|number 10|data|number false"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7018b70e33383c23dabd1a2af857118c7b8cf8f9b2c268ab7cd06ffc0e9ab1de"
+}

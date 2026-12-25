@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/AppStorage/raw_cases_from_other_objects",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "array": ["blue|zero|nil|zero"],
+        "boolean": ["one|one|one|one"],
+        "data": ["blue|zero|nil|zero"],
+        "date": ["blue|zero|nil|zero"],
+        "double": ["blue|two|nil|two"],
+        "integer": ["one|one|one|one"],
+        "trailing": ["blue|zero|nil|zero"],
+        "word": ["blue|zero|nil|zero"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d16f7746b9728ef65db3772d961f70591349f2a9a27a82600400026869473846"
+}

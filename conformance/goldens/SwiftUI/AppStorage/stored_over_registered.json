@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/AppStorage/stored_over_registered",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "optional": ["0|nil|nil|nil|nil|nil"],
+        "plain": ["0|data [1]|date 1.0|url https://example.org/own|red|low"]
+      }
+    },
+    {
+      "key": "uncovered",
+      "kind": "value",
+      "value": {
+        "optional": ["0|nil|nil|nil|nil|nil", "64|data [6, 4]|date 640.0|url file:///nashi/registered/below|green|mid"],
+        "plain": ["0|data [1]|date 1.0|url https://example.org/own|red|low", "64|data [6, 4]|date 640.0|url file:///nashi/registered/below|green|mid"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1a6354126907ef9fa4fc283c2cb51f60833387a98b30d2b906925fca4b98bd4"
+}

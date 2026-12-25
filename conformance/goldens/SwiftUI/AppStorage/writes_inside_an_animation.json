@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AppStorage/writes_inside_an_animation",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "faded": ["1.0 1.0"]
+      }
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": {
+        "faded": ["1.0 1.0", "0.75 1.0"]
+      }
+    },
+    {
+      "key": "binding",
+      "kind": "value",
+      "value": {
+        "faded": ["1.0 1.0", "0.75 1.0", "0.5 1.0"]
+      }
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "faded": ["1.0 1.0", "0.75 1.0", "0.5 1.0", "0.25 1.0"]
+      }
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "faded": ["1.0 1.0", "0.75 1.0", "0.5 1.0", "0.25 1.0", "0.25 0.5"]
+      }
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2b5b9ae858d358bcc3250569cba93d851c0aed3cbe76ad0a32b9786bc6f8ba2"
+}

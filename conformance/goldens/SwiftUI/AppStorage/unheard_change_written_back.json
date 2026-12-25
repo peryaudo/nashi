@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/AppStorage/unheard_change_written_back",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0"],
+        "property": ["1 0"]
+      }
+    },
+    {
+      "key": "unheard",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0", "2 0"],
+        "property": ["1 0", "2 0"]
+      }
+    },
+    {
+      "key": "evaluatedForState",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0", "2 0", "2 1"],
+        "property": ["1 0", "2 0", "2 1"]
+      }
+    },
+    {
+      "key": "writtenBack",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0", "2 0", "2 1", "1 1"],
+        "property": ["1 0", "2 0", "2 1", "1 1"]
+      }
+    },
+    {
+      "key": "unheardRemoval",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0", "2 0", "2 1", "1 1", "0 1"],
+        "property": ["1 0", "2 0", "2 1", "1 1", "0 1"]
+      }
+    },
+    {
+      "key": "unheardDomain",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0", "2 0", "2 1", "1 1", "0 1"],
+        "property": ["1 0", "2 0", "2 1", "1 1", "0 1"]
+      }
+    },
+    {
+      "key": "evaluatedAgain",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0", "2 0", "2 1", "1 1", "0 1", "0 2"],
+        "property": ["1 0", "2 0", "2 1", "1 1", "0 1", "0 2"]
+      }
+    },
+    {
+      "key": "unheardDomainRemoval",
+      "kind": "value",
+      "value": {
+        "direct": ["1 0", "2 0", "2 1", "1 1", "0 1", "0 2"],
+        "property": ["1 0", "2 0", "2 1", "1 1", "0 1", "0 2"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9478a76fda88305543486488c2d28b4691300b80df86595322dfb3dcb0240938"
+}

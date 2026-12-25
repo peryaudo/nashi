@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/AppStorage/structure_raw_values",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "reader": ["14|8|mine|14|nil|nil"]
+      }
+    },
+    {
+      "key": "alikeWritten",
+      "kind": "value",
+      "value": {
+        "reader": ["14|8|mine|14|nil|nil", "24|8|mine|24|nil|nil"]
+      }
+    },
+    {
+      "key": "alikeStored",
+      "kind": "value",
+      "value": {
+        "reader": ["14|8|mine|14|nil|nil", "24|8|mine|24|nil|nil", "34|8|mine|34|nil|nil"]
+      }
+    },
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": {
+        "reader": ["14|8|mine|14|nil|nil", "24|8|mine|24|nil|nil", "34|8|mine|34|nil|nil", "34|6|given|34|6|given"]
+      }
+    },
+    {
+      "key": "filled",
+      "kind": "value",
+      "value": {
+        "reader": ["14|8|mine|14|nil|nil", "24|8|mine|24|nil|nil", "34|8|mine|34|nil|nil", "34|6|given|34|6|given", "34|100|theirs|34|100|theirs"]
+      }
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": {
+        "reader": ["14|8|mine|14|nil|nil", "24|8|mine|24|nil|nil", "34|8|mine|34|nil|nil", "34|6|given|34|6|given", "34|100|theirs|34|100|theirs", "3|8|mine|nil|nil|nil"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "alikeWritten": ["24|5|"],
+        "cleared": ["nil|nil|nil"],
+        "filled": ["34|100|theirs"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca1c17f61ff9d8d33f4a2a9b0c7468dc889fa736190ffef36165f143f6e2878b"
+}

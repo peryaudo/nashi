@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/AppStorage/optional_forms_storing",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "writer": ["nil|nil|nil|nil|nil|nil|nil|nil"]
+      }
+    },
+    {
+      "key": "filled",
+      "kind": "value",
+      "value": {
+        "writer": ["nil|nil|nil|nil|nil|nil|nil|nil", "true|6.0|filled|data [0, 255]|date 800000.25|blue|top|url ftp://files.example.org/q%20r"]
+      }
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": {
+        "writer": ["nil|nil|nil|nil|nil|nil|nil|nil", "true|6.0|filled|data [0, 255]|date 800000.25|blue|top|url ftp://files.example.org/q%20r", "nil|nil|nil|nil|nil|nil|nil|nil"]
+      }
+    },
+    {
+      "key": "notes",
+      "kind": "value",
+      "value": {
+        "cleared": ["flag absent|ratio absent|title absent|bytes absent|stamp absent|color absent|rank absent|link absent"],
+        "filled": ["flag number true|ratio number 6.0|title string filled|bytes data|stamp date|color string blue|rank number 30|link data"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f17a9b3dc36a288297e9a16d8e87973aff8f79e537e53ad8065180a3ee77c46"
+}
