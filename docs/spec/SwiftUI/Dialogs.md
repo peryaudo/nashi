@@ -125,6 +125,14 @@ Text fields:
 - Fields stand between the message and the buttons, 35 high and 13 apart, in declaration order, and the first takes the focus, with the plate centered above the keyboard. The binding is written
   with the field's text when it gains the focus, on every change and when it loses the focus (`field_layout`, `field_writes`, `field_again`). A dialog leaves fields out (`field_in_dialog`).
 
+Modifiers on the parts of an alert:
+
+- An accessibility label or value on a button, a field or the message shows in no view (`accessibility_label_on_parts`, `accessibility_value_on_parts`); a field states its text as its value.
+- `focused` moves no focus and its state stays unset, while `onChange(of:)` on a field runs as the text changes, and code that writes the binding changes the field (`field_focus_flag`,
+  `field_focus_among_two`).
+- A field takes its keyboard type, return key and capitalization; its return key runs no `onSubmit`, inside or outside the alert, and leaves the alert open
+  (`field_keyboard_traits_and_submit`).
+
 ## Target behavior
 
 `Sources/SwiftUI/DialogContent.swift` reads the builders, `DialogView.swift` opens and closes, `DialogPresentation.swift` builds the views.
@@ -140,10 +148,10 @@ Text fields:
 - A button follows the `disabled` of the latest evaluation; titles and actions stay those of the opening.
 - A dialog's labels get their accessibility entries when it opens, and its buttons are accessibility elements with the button trait.
 - The plate is opaque with a soft shadow and no glass (ADR-0301).
-- Modifiers on a button, a field or a message keep what they say: `accessibilityLabel` and `accessibilityValue` go to the view that shows the part, and `disabled` and the environment apply.
-  A field takes `keyboardType`, `submitLabel`, `textInputAutocapitalization` and `onSubmit` as a `TextField` of a page does; the return key runs the actions written inside the alert and ends
-  the editing. As in a page, no view holds an accessibility identifier or hint. `focused`, `onChange(of:)`, `modifier(_:)` with a modifier of the app's and the accessibility writes of traits,
-  hiding and children trap under their names.
+- On a button, a field or a message, `disabled` and the environment apply. An accessibility label or value written there states nothing, and no view holds an identifier or hint.
+  `focused` does nothing, `onChange(of:)` runs when a later evaluation has another value, and a field takes `keyboardType`, `submitLabel` and `textInputAutocapitalization`. A field states its
+  text, or its prompt while empty, as its accessibility value, and shows what code writes to its binding. `onSubmit` never runs. `modifier(_:)` with a modifier of the app's, `onChange` with
+  `initial: true` and the accessibility writes of traits, hiding and children trap under their names.
 
 ## Not probed
 
@@ -155,5 +163,5 @@ Text fields:
 - The default button chosen by `keyboardShortcut(.defaultAction)` (Q12): not declared.
 - Scrolling a tall dialog by touch, and whether an alert's title and message scroll with its buttons; in the target they do.
 - A waiting alert when a tap closes the dialog; the target shows it, with no write.
-- What iOS does with modifiers on the buttons, fields and message: accessibility properties, `focused`, `onChange(of:)`, keyboard traits and `onSubmit` (and whether an `onSubmit` outside the
-  alert reaches its fields; in the target it does not).
+- On the parts of an alert: accessibility traits, hiding and children, `modifier(_:)`, `onChange` with `initial: true`, and any of these modifiers in a confirmation dialog, which is taken to
+  treat them as an alert does. What a secure field or an empty one states as its value; the target does as a page does.

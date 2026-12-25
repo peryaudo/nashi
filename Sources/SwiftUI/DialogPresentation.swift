@@ -29,7 +29,9 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
     private let environment: EnvironmentValues
     private var buttons: [DialogButtonView] = []
     private var fields: [UITextField] = []
-    private var messageLabel: UILabel?
+    // What each field last took from or gave to its binding, and what shows a new value.
+    private var values: [String] = []
+    private var shows: [(String) -> Void] = []
 
     init(content: DialogContent, kind: DialogKind, anchor: CGRect, environment: EnvironmentValues) {
         self.content = content
@@ -43,6 +45,15 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
 
     func present(on root: UIViewController) {
         root.present(self, animated: false) { [weak self] in self?.assemble() }
+    }
+
+    // A field shows what code writes to its binding while the alert is open.
+    func show(_ texts: [String]) {
+        guard texts.count == values.count else { return }
+        for (index, text) in texts.enumerated() where text != values[index] {
+            values[index] = text
+            shows[index](text)
+        }
     }
 
     // A button follows the `disabled` of the latest evaluation; its title and action stay.
@@ -112,7 +123,6 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
             wrapper.addSubview(holder)
         }
         describe(view)
-        if let messageLabel { content.messageMarks?.describe(messageLabel) }
         _ = fields.first?.becomeFirstResponder()
     }
 
@@ -204,7 +214,6 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
             }
         }
         for text in texts { into.addSubview(text.label) }
-        if content.message != nil { messageLabel = texts.last?.label }
         if kind == .alert { into.addSubview(UIView(frame: CGRect(x: width / 2, y: 0, width: 0, height: 0))) }
         into.addSubview(UIView(frame: CGRect(x: 0, y: 0, width: width, height: 0)))
         if kind == .confirmation { into.addSubview(UIView(frame: CGRect(x: 0, y: 0, width: width, height: 0))) }
@@ -229,29 +238,40 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
         input.font = .systemFont(ofSize: 17)
         input.placeholder = field.placeholder
         input.isSecureTextEntry = field.secure
-        input.text = field.text.wrappedValue
+        let value = field.text.wrappedValue
+        input.text = value
         let placeholder = UILabel(frame: CGRect(x: 0, y: 22.0 / 3, width: frame.width, height: 61.0 / 3))
         placeholder.text = field.placeholder
-        placeholder.isHidden = !(input.text ?? "").isEmpty
         placeholder.isAccessibilityElement = false
         input.addSubview(placeholder)
-        let write = { [weak input, weak placeholder] in
+        // The field states its text, or its prompt while empty, as a `TextField` of a page does.
+        let state = { [weak input, weak placeholder] in
             guard let input else { return }
             let typed = input.text ?? ""
             placeholder?.isHidden = !typed.isEmpty
-            field.text.wrappedValue = typed
+            let shown = field.secure ? String(repeating: "\u{2022}", count: typed.count) : typed
+            input.accessibilityValue = !shown.isEmpty ? shown : field.placeholder.isEmpty ? nil : field.placeholder
+        }
+        state()
+        let index = values.count
+        values.append(value)
+        shows.append { [weak input] text in
+            input?.text = text
+            state()
+        }
+        let write = { [weak self, weak input] in
+            guard let input else { return }
+            state()
+            field.text.wrappedValue = input.text ?? ""
+            self?.values[index] = field.text.wrappedValue
         }
         let environment = field.marks.environment
         input.keyboardType = environment.textFieldKeyboard
         input.returnKeyType = environment.textFieldReturnKey
         input.autocapitalizationType = environment.textFieldCapitalization
         input.isEnabled = field.marks.enabled
-        // The return key does what it does in a `TextField` of a page.
-        nashiHostTextInput(input, write, { _ in write() }, { [weak input] in
-            for action in environment.submitActions.reversed() where action.triggers.contains(.text) { action.run() }
-            _ = input?.resignFirstResponder()
-        })
-        field.marks.describe(input)
+        // iOS runs no `onSubmit` for the return key of a field in an alert.
+        nashiHostTextInput(input, write, { _ in write() }, {})
         fields.append(input)
         return input
     }
@@ -306,7 +326,6 @@ private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
             let color: UIColor = !enabled ? .tertiaryLabel : action.role == .destructive ? .systemRed : .label
             draw(title, color: color, pitch: 22, environment: environment)
         }
-        action.marks.describe(button)
         button.tapped = { [weak self] in
             guard let self else { return }
             choose(self, action)

@@ -3,35 +3,23 @@
 // What an alert or a confirmation dialog shows, read from its views (docs/spec/SwiftUI/Dialogs.md,
 // "Target behavior").
 import Foundation
-import UIKit
 internal import NashiRuntime
 
 internal enum DialogKind {
     case alert, confirmation
 }
 
-// What the modifiers around a button, a field or a message say: the accessibility properties
-// written on it, and the environment and `disabled` it stands in.
+// What the modifiers around a button, a field or a message say: the environment and `disabled` it
+// stands in.
 internal struct DialogMarks {
     var environment: EnvironmentValues
     var enabled = true
-    var writes: [AccessibilityWrite] = []
+}
 
-    // Writes what was said onto the view that shows the part. An inner write wins, so it is last.
-    @MainActor func describe(_ view: UIView) {
-        for write in writes {
-            switch write {
-            // As in a page, nothing here holds an identifier or a hint.
-            case .identifier, .hint, .hintResource: break
-            case .label(let text): view.accessibilityLabel = text.resolvedContent(in: environment)
-            case .labelResource(let resource): view.accessibilityLabel = String(localized: resource)
-            case .value(let text): view.accessibilityValue = text.resolvedContent(in: environment)
-            case .valueResource(let resource): view.accessibilityValue = String(localized: resource)
-            case .addTraits, .removeTraits, .hidden, .element:
-                nashiUnimplemented("\(write.changingMember ?? "an accessibility modifier") in a dialog")
-            }
-        }
-    }
+// An `onChange(of:)` of the actions, which runs when a later evaluation has another value.
+@MainActor internal protocol DialogObserver {
+    var wrappedView: any View { get }
+    func change(from previous: any DialogObserver) -> (() -> Void)?
 }
 
 internal struct DialogAction {
@@ -39,7 +27,6 @@ internal struct DialogAction {
     var role: ButtonRole?
     var enabled: Bool
     var run: @MainActor () -> Void
-    var marks: DialogMarks
 }
 
 internal struct DialogField {
@@ -52,9 +39,9 @@ internal struct DialogField {
 internal struct DialogContent {
     var title: String?
     var message: String?
-    var messageMarks: DialogMarks?
     var actions: [DialogAction] = []
     var fields: [DialogField] = []
+    var observers: [any DialogObserver] = []
 }
 
 // The views as the builder of a dialog gave them.
@@ -77,33 +64,33 @@ internal struct DialogSource {
         let marks = DialogMarks(environment: inherited)
         if let message, let (text, marks) = firstText(message, marks) {
             let shown = text.resolvedContent(in: marks.environment)
-            if !shown.isEmpty { (result.message, result.messageMarks) = (shown, marks) }
+            if !shown.isEmpty { result.message = shown }
         }
-        if let actions { read(actions, marks, environment: environment, into: &result) }
+        if let actions { read(actions, marks, into: &result) }
         switch kind {
-        case .alert: result.actions = alertActions(result.actions, environment)
+        case .alert: result.actions = alertActions(result.actions)
         case .confirmation:
             // The empty list gets "OK"; a list of cancel buttons alone leaves nothing (the dialog is
             // closed by a tap outside). Disabled buttons are left out.
-            if result.actions.isEmpty { result.actions = [plainAction("OK", environment)] }
+            if result.actions.isEmpty { result.actions = [plainAction("OK")] }
             result.actions = result.actions.filter { $0.role != .cancel && $0.enabled }
             result.fields = []
         }
         return result
     }
 
-    private func alertActions(_ actions: [DialogAction], _ environment: EnvironmentValues) -> [DialogAction] {
+    private func alertActions(_ actions: [DialogAction]) -> [DialogAction] {
         var actions = actions
         if let last = actions.lastIndex(where: { $0.role == .cancel }) {
             actions = actions.enumerated().filter { $0.element.role != .cancel || $0.offset == last }.map(\.element)
         } else if actions.contains(where: { $0.role == .destructive }) {
-            actions.append(plainAction("Cancel", environment, role: .cancel))
+            actions.append(plainAction("Cancel", role: .cancel))
         }
-        return actions.isEmpty ? [plainAction("OK", environment)] : actions
+        return actions.isEmpty ? [plainAction("OK")] : actions
     }
 
-    private func plainAction(_ title: String, _ environment: EnvironmentValues, role: ButtonRole? = nil) -> DialogAction {
-        DialogAction(title: title, role: role, enabled: true, run: {}, marks: DialogMarks(environment: environment))
+    private func plainAction(_ title: String, role: ButtonRole? = nil) -> DialogAction {
+        DialogAction(title: title, role: role, enabled: true, run: {})
     }
 
     // What one modifier view says about its content, and the content; nil for any other view.
@@ -121,21 +108,27 @@ internal struct DialogSource {
             guard let attached = modified.dialogModifier as? AccessibilityAttachmentModifier else {
                 nashiUnimplemented("View.modifier(_:) in a dialog")
             }
-            marks.writes = attached.writes + marks.writes
+            // iOS states no label or value written on a part, and no view here holds an identifier or
+            // a hint.
+            for write in attached.writes {
+                switch write {
+                case .identifier, .hint, .hintResource, .label, .labelResource, .value, .valueResource: break
+                case .addTraits, .removeTraits, .hidden, .element:
+                    nashiUnimplemented("\(write.changingMember ?? "an accessibility modifier") in a dialog")
+                }
+            }
             return (modified.wrappedView, marks)
         }
         if let wrapper = view as? any DialogWrapper { return (wrapper.wrappedView, marks) }
-        if view is any DialogFocused { nashiUnimplemented("View.focused(_:equals:) in a dialog") }
-        if view is any DialogObserving { nashiUnimplemented("View.onChange(of:_:) in a dialog") }
+        if view is any DialogObserver { nashiUnimplemented("View.onChange(of:_:) in a dialog label") }
         return nil
     }
 
-    @MainActor private func read(_ view: any View, _ marks: DialogMarks, environment: EnvironmentValues,
-                                 into result: inout DialogContent) {
+    @MainActor private func read(_ view: any View, _ marks: DialogMarks, into result: inout DialogContent) {
         func add(_ label: any View, role: ButtonRole? = nil, run: @escaping @MainActor () -> Void = {}) {
             guard let (title, inner) = firstText(label, marks) else { return }
             result.actions.append(DialogAction(title: title.resolvedContent(in: inner.environment), role: role,
-                                               enabled: marks.enabled, run: run, marks: inner))
+                                               enabled: marks.enabled, run: run))
         }
         if let button = view as? any DialogButton {
             add(button.dialogLabel, role: button.dialogRole, run: button.dialogAction)
@@ -147,11 +140,14 @@ internal struct DialogSource {
         } else if let text = view as? Text {
             if kind == .alert { add(text) }
         } else if let container = view as? any ContainerView {
-            for child in container.children() { read(child.view, marks, environment: environment, into: &result) }
+            for child in container.children() { read(child.view, marks, into: &result) }
+        } else if let observer = view as? any DialogObserver {
+            result.observers.append(observer)
+            read(observer.wrappedView, marks, into: &result)
         } else if let (content, inner) = unwrapped(view, marks) {
-            read(content, inner, environment: environment, into: &result)
+            read(content, inner, into: &result)
         } else if let body = bodyOrNothing(view, of: "action") {
-            read(body, marks, environment: environment, into: &result)
+            read(body, marks, into: &result)
         }
     }
 
@@ -248,13 +244,21 @@ extension ModifiedContent: DialogModified where Content: View, Modifier: ViewMod
     fileprivate var dialogModifier: Any { modifier }
 }
 
-private protocol DialogFocused {}
-extension FocusedView: DialogFocused {}
-private protocol DialogObserving {}
-extension ChangeView: DialogObserving {}
+extension ChangeView: DialogObserver {
+    var wrappedView: any View { content }
+    func change(from previous: any DialogObserver) -> (() -> Void)? {
+        if initial { nashiUnimplemented("View.onChange(of:initial:_:) in a dialog") }
+        guard let previous = previous as? Self, previous.value != value else { return nil }
+        let callback = usesPreviousAction ? previous.action : action
+        let (old, new) = (previous.value, value)
+        return { callback(old, new) }
+    }
+}
 
 @MainActor private protocol DialogWrapper { var wrappedView: any View { get } }
 extension LayoutModifierView: DialogWrapper { fileprivate var wrappedView: any View { content } }
+// `focused` does nothing in an alert on iOS.
+extension FocusedView: DialogWrapper { fileprivate var wrappedView: any View { content } }
 extension AppearanceView: DialogWrapper { fileprivate var wrappedView: any View { content } }
 extension PreferenceView: DialogWrapper { fileprivate var wrappedView: any View { content } }
 extension StyleLayoutView: DialogWrapper { fileprivate var wrappedView: any View { content } }

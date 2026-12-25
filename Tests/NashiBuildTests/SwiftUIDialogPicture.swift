@@ -52,11 +52,12 @@ private struct Root: View {
         .alert("Sign in", isPresented: $naming) {
             TextField("Account", text: $name)
                 .keyboardType(.emailAddress).submitLabel(.done).textInputAutocapitalization(.never)
-                .onSubmit {
-                    logTraits()
-                    log("submit \(name)")
-                }
-            Button("Enter") { log("enter") }
+                .onSubmit { log("submit") }
+                .onChange(of: name) { _, new in log("name \(new)") }
+            Button("Enter") {
+                logTraits()
+                log("enter")
+            }
         }
         .alert("Sixteen", isPresented: $listing) {
             ForEach(1..<17, id: \.self) { number in Button("Entry \(number)") { log("entry \(number)") } }

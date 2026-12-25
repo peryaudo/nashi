@@ -107,15 +107,17 @@ class DialogPictureTests(unittest.TestCase):
             self.assertGreater(sum(luminance(color) < 215 for color in colors(FIELD[0], FIELD[1] + 8, 70, 20)), 8)
             self.assertLess(luminance(client.pixel(FIELD[0] + 200, FIELD[1] + 17)), 232)
             self.assertGreater(dark(ENTER), 8)
-            # The field's own modifiers: the keyboard's traits and the return key's action.
+            # The field's own modifiers: typing runs `onChange`, and the return key no `onSubmit`.
             for text in ("a", "\n"):
                 client.key(True, text)
                 client.key(False, text)
-            wait_for("submit a")
-            self.assertIn("traits true true true", (session / "output.log").read_text().splitlines())
+            wait_for("name a")
             client.settle()
             tap(*middle(ENTER))
             wait_for("enter")
+            typed = (session / "output.log").read_text().splitlines()
+            self.assertIn("traits true true true", typed)
+            self.assertNotIn("submit", typed)
             client.until(lambda: dark(FIELD_TITLE) == 0)
 
             # The dialog beside its button, without dimming the page, and closed by a tap outside.

@@ -23,11 +23,16 @@ S/view-presentation name these.
 
 - Markdown in a message, a button's title or a title resource: the marks show. It waits for the Markdown parser of `Text`, which the item SwiftUI/TextContents brings.
 - An alert over a UIKit controller that is presented by the hosting controller traps.
-- In a dialog, `focused(_:)`, `focused(_:equals:)`, `onChange(of:)`, `modifier(_:)` with a modifier of the app's, `accessibilityAddTraits`, `accessibilityRemoveTraits`, `accessibilityHidden` and
+- In a dialog, `modifier(_:)` with a modifier of the app's, `onChange(of:initial:_:)` with `initial: true`, `accessibilityAddTraits`, `accessibilityRemoveTraits`, `accessibilityHidden` and
   `accessibilityElement(children:)` trap.
 - An accessibility identifier or hint on a part of a dialog is held by no view, as in the rest of the target.
 
 ## Public probes left failing
+
+A UIKit member declared as a trap:
+
+- `field_keyboard_traits_and_submit`: it reads the `rawValue` of `UIKeyboardType`, `UIReturnKeyType` and `UITextAutocapitalizationType`, which UIKit declares and traps; no source at hand
+  gives the values of all their cases. What the alert's field takes of the three is checked by the session test.
 
 Markdown, waiting for SwiftUI/TextContents:
 

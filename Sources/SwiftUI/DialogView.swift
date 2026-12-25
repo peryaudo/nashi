@@ -12,6 +12,7 @@ internal import NashiRuntime
     var refused = false
     // Where the modified view stands in its host, for the popover of a confirmation dialog.
     var anchor = CGRect.null
+    var observers: [any DialogObserver] = []
 }
 
 internal nonisolated struct DialogView<Presenter: View, Actions: View, Message: View>: View, LayoutView {
@@ -46,7 +47,17 @@ internal nonisolated struct DialogView<Presenter: View, Actions: View, Message: 
                 }
             } else if let controller = state.controller {
                 controller.keptOpen = false
-                if !controller.closing { controller.enable(source.content(in: environment).actions) }
+                if !controller.closing {
+                    let content = source.content(in: environment)
+                    controller.enable(content.actions)
+                    controller.show(EvaluationContext.evaluate(on: node) { content.fields.map(\.text.wrappedValue) })
+                    if content.observers.count == state.observers.count {
+                        for (previous, observer) in zip(state.observers, content.observers) {
+                            if let call = observer.change(from: previous) { engine.enqueueUpdate(call) }
+                        }
+                    }
+                    state.observers = content.observers
+                }
             } else if !state.refused && !state.requested {
                 state.requested = true
                 node.removal = { [weak state] in state?.controller?.dismiss(animated: false) }
@@ -95,7 +106,9 @@ internal nonisolated struct DialogView<Presenter: View, Actions: View, Message: 
         }
         guard binding.wrappedValue, let window = owner.viewIfLoaded?.window else { return }
         let anchor = engine.host.map { $0.convert(state.anchor.isNull ? $0.bounds : state.anchor, to: window) }
-        let controller = DialogController(content: source.content(in: environment), kind: kind,
+        let content = source.content(in: environment)
+        state.observers = content.observers
+        let controller = DialogController(content: content, kind: kind,
                                           anchor: anchor ?? window.bounds, environment: environment)
         controller.choose = { [weak engine] controller, action in
             guard let engine, !controller.closing else { return }
