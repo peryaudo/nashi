@@ -196,6 +196,10 @@ class FlakyCheckTest(unittest.TestCase):
         shutil.copy2(ROOT / RUNNER, directory / RUNNER)
         shutil.copy2(ROOT / "harness/check_details.py", directory / "harness/check_details.py")
         shutil.copy2(ROOT / "harness/checkout_env.py", directory / "harness/checkout_env.py")
+        shutil.copy2(ROOT / "harness/hang_limit.py", directory / "harness/hang_limit.py")
+        # Stands in for the command that says how many test processes run at once.
+        (directory / "Sources/ObjCRuntime").mkdir(parents=True)
+        (directory / "Sources/ObjCRuntime/build-frameworks").write_text("print(2)\n")
         for name, body in files.items():
             (directory / "Tests/NashiBuildTests" / name).write_text("import os, signal, unittest\n" + body)
         done = subprocess.run([sys.executable, "-B", RUNNER, *args], cwd=directory,
@@ -232,9 +236,14 @@ class FlakyCheckTest(unittest.TestCase):
         ):
             with self.subTest(name=name):
                 self.assertEqual(self.runner(files), (2, []))
-        status, verdict = self.runner({"test_a.py": passing + "    def test_z(self): os.kill(os.getpid(), "
-                                                              "signal.SIGKILL)\n"})
-        self.assertEqual((status, verdict), (-9, []))
+
+    def test_runner_names_the_test_whose_process_is_killed_beside_the_other_failure(self):
+        files = {"test_a.py": "class A(unittest.TestCase):\n"
+                              "    def test_fail(self): self.fail('x')\n"
+                              "    def test_z(self): os.kill(os.getpid(), signal.SIGKILL)\n"}
+        self.assertEqual(self.runner(files), (1, ["nashi-python-tests: failed test_fail (test_a.A.test_fail)",
+                                                  "nashi-python-tests: failed test_z (test_a.A.test_z)",
+                                                  "nashi-python-tests: complete: 2 failed, each named"]))
 
     def test_runner_runs_only_the_requested_tests(self):
         files = {"test_a.py": "class A(unittest.TestCase):\n"

@@ -258,7 +258,7 @@ def run_all(tests):
     apart = [ids for ids in units.values() if is_apart(ids)]
     if units:
         count = processes()
-        sys.stderr.write(f"nashi-python-tests: {len(at_once)} processes, {count} at a time, then "
+        sys.stderr.write(f"run_tests: {len(at_once)} processes, {count} at a time, then "
                          f"{len(apart)} one by one\n")
         sys.stderr.flush()
         with concurrent.futures.ThreadPoolExecutor(max_workers=count) as pool:
