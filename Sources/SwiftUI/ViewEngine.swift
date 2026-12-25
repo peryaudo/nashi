@@ -417,7 +417,7 @@ internal struct SafeArea {
                         if initial && container.discoversChildrenBeforeLayout {
                             // A dynamically identified collection first discovers its child identities, then
                             // calls its content again; the views of the first call are the ones mounted
-                            // (SwiftUI/AppStorage, "Changes from elsewhere").
+                            // (SwiftUI/AppStorage, "The store").
                             for child in children { _ = node.child(child.key) }
                             _ = container.children(in: node)
                         }
