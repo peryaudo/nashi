@@ -162,7 +162,8 @@ oracle ([oracle/README.md](../../../oracle/README.md)); what `Tests/SwipeApp/rec
 - D-drag3. The content goes less far than the finger. A SwiftUI `Form` dragged by 300 points moved by 286.33, and a
   horizontal SwiftUI `ScrollView` dragged by 200 points moved by 185.33. A drag to the end stops at the end, and the drag
   back at the start. A paged `ScrollView` of 300-point pages dragged by 200 from its first page rests on the second, and
-  dragged by 30 rests where it was.
+  dragged by 30 rests where it was. The app was recorded twice, and the trees of all its steps are the same both times, so a
+  drag that rests ends where it ended before.
 
 - D-drag1. A scroll view follows fingers and moves its origin with them [SV]. To tell scrolling from the use of a
   subview it waits briefly; a finger that moves far enough makes it cancel the subview's tracking and scroll [SV]. The
