@@ -122,12 +122,12 @@ Splitting a line into runs
   measured with it; a symbol with an emoji form moves to AppleColorEmoji. U+FE00 moves nothing
   (`removed_hyphen_selector`).
 - U9. Runs and glyphs are in visual order, after the Unicode bidirectional algorithm with the direction of the
-  first strong character; indices descend in a right-to-left run, status 1. White space at the end of a
-  right-to-left line, a line feed included, stands at negative positions and apart from the text (a line feed
-  has no advance, so position 0); digits inside right-to-left text are a run of their own. U+202E has no glyph,
-  reverses what follows and belongs to the range of the run behind it (`hebrew_letters_alone`,
-  `hebrew_between_latin`, `removed_joiners`). `CTLineDraw` draws in the same order
-  (`draw_runs_against_line`).
+  first strong character; indices descend in a right-to-left run, status 1. A right-to-left line starts left of
+  its origin by the white space at its visual left end; white space that ends such a line in the string is also
+  a run of its own (a line feed has no advance). Digits inside right-to-left text are a run of their own
+  (`hebrew_letters_alone`, `hebrew_between_latin`). U+200E, U+200F and U+202E have no glyph, except 65535 at the
+  start of a line, and belong to the range of the run behind them, or of the one before at the end
+  (`hebrew_between_latin`, `removed_joiners`). `CTLineDraw` draws in the same order (`draw_runs_against_line`).
 
 Glyph data
 - U10. Glyphs are the shaped ones. A surrogate pair is one glyph; a composed pair is one glyph at the first
@@ -190,9 +190,9 @@ These trap in `CTRunLayout.swift` or `CTRun.swift`; each is named with the input
 - Ranges outside a run, buffers shorter than the range, and reading past the end through a `...Ptr` answer:
   no page allows them, and each may end the process. Settled by a range (count, 1) and (-1, 1) of a two-glyph
   run.
-- U+FE0F on a character with an emoji form (no emoji font); explicit direction controls other than U+202E:
+- U+FE0F on a character with an emoji form (no emoji font); the direction controls U+202A to U+202D and U+2066 to U+2069:
   settled by runs of "a" U+202B "bc" and "a" U+2067 "bc".
-- Removed characters other than joiners beside right-to-left text; separators or ignorables beside a tab; a line
+- Removed characters other than joiners and U+200E, U+200F and U+202E beside right-to-left text; separators or ignorables beside a tab; a line
   that cuts a surrogate pair.
 - Mark offsets under a font matrix with a nonzero `b`.
 - Vertical text, run delegates and the attributes that have no implementation
