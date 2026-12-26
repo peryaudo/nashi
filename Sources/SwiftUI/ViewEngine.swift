@@ -873,8 +873,8 @@ private final class UnresolvedBlurLayer: CALayer {
     required init?(coder: NSCoder) { nashiUnimplemented("HostingView.init(coder:)") }
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
-        // Hosted navigation handles SwiftUI gestures in this view, while its
-        // UIKit search field needs direct input and responder focus.
+        // Hosted navigation handles SwiftUI gestures in this view and takes no touches itself,
+        // while its UIKit inputs need direct input and responder focus.
         guard hit === self else { return hit }
         for region in engine.searchInputRegions.reversed() {
             if let input = region.hitTest(region.convert(point, from: self), with: event),
@@ -882,7 +882,29 @@ private final class UnresolvedBlurLayer: CALayer {
                 return input
             }
         }
-        return engine.scrollViewHit(point, from: self, with: event) ?? hit
+        return textInputHit(point, with: event) ?? engine.scrollViewHit(point, from: self, with: event) ?? hit
+    }
+    /// The part of a text input of this picture under `point`, the last drawn first.
+    private func textInputHit(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        for input in engine.textEntry.drawn.reversed() where isExposed(input, at: point, with: event) {
+            if let hit = input.hitTest(input.convert(point, from: self), with: event) { return hit }
+        }
+        return nil
+    }
+    /// Whether everything that holds `view` shows it at `point` and lets a touch through to it,
+    /// the view of a hosted navigation excepted, whose bar covers what is under it.
+    private func isExposed(_ view: UIView, at point: CGPoint, with event: UIEvent?) -> Bool {
+        var current = view
+        while current !== self {
+            let navigation = current.next as? UINavigationController
+            guard !current.isHidden, current.alpha > 0.01, current.isUserInteractionEnabled || navigation != nil,
+                  current.point(inside: current.convert(point, from: self), with: event),
+                  let parent = current.superview else { return false }
+            if let bar = navigation?.navigationBar, bar.superview === current, !view.isDescendant(of: bar),
+               bar.point(inside: bar.convert(point, from: self), with: event) { return false }
+            current = parent
+        }
+        return true
     }
     private var pressed: ViewEngine.TapRegion?
     private var dragging: FormDragRegion?

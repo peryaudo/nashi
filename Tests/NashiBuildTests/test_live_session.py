@@ -697,6 +697,118 @@ class Client:
         self.socket.sendall(struct.pack(">BBH", 3, 1 if down else 2, len(data)) + data)
 
 
+# A text field of each kind in each container of a navigation stack. The button at the trailing
+# edge shows the next case, the one at the leading edge gives the first field the focus, and typing
+# "0" or "!" writes the focus state or closes the sheet.
+FIELDS_APP = """import SwiftUI
+
+func log(_ line: String) { print(line); fflush(nil) }
+
+struct Asked: EnvironmentKey { static let defaultValue = 0 }
+extension EnvironmentValues {
+    var asked: Int { get { self[Asked.self] } set { self[Asked.self] = newValue } }
+}
+
+struct Fields: View {
+    let name: String
+    var button = false
+    var close: () -> Void = {}
+    @Environment(\\.asked) private var asked
+    @State private var one = ""
+    @State private var many = ""
+    @State private var secret = ""
+    @FocusState private var focus: Int?
+
+    var body: some View {
+        Group {
+            TextField("one", text: $one).focused($focus, equals: 1).submitLabel(.next)
+                .onSubmit { log("\\(name) submit \\(one)") }
+            TextField("many", text: $many, axis: .vertical).focused($focus, equals: 2)
+            SecureField("secret", text: $secret).focused($focus, equals: 3)
+                .onSubmit { log("\\(name) submit \\(secret)") }
+            if button { Button("focus") { focus = 1 } }
+        }
+        .onChange(of: one) { log("\\(name) one \\(one)") }
+        .onChange(of: many) { log("\\(name) many \\(many)") }
+        .onChange(of: secret) {
+            log("\\(name) secret \\(secret)")
+            if secret.hasSuffix("0") { focus = nil }
+            if secret.hasSuffix("!") { close() }
+        }
+        .onChange(of: focus) { log("\\(name) focus \\(focus ?? 0)") }
+        .onChange(of: asked) { focus = 1 }
+    }
+}
+
+struct Plain: View {
+    let name: String
+    var body: some View {
+        VStack { Fields(name: name); Spacer() }
+    }
+}
+
+struct ContentView: View {
+    @State private var shown = 0
+    @State private var asked = 0
+    @State private var sheet = false
+    @State private var cover = false
+    @State private var under = ""
+    @State private var query = ""
+
+    var body: some View {
+        Group {
+            switch shown {
+            case 0: NavigationStack { Plain(name: "root") }
+            case 1: NavigationStack {
+                ScrollView { Text("content") }.safeAreaInset(edge: .bottom) { VStack { Fields(name: "inset") } }
+            }
+            case 2: NavigationStack { VStack { ScrollView { Text("content") }; Fields(name: "under") } }
+            case 3: NavigationStack { List { Fields(name: "list") } }
+            case 4: NavigationStack { Form { Fields(name: "form") } }
+            case 5: NavigationStack { ScrollView { VStack { Fields(name: "scroll") } } }
+            case 6: NavigationStack {
+                VStack {
+                    NavigationLink("push") { Plain(name: "pushed") }
+                    TextField("below", text: $under).padding(.top, 300)
+                        .onChange(of: under) { log("below \\(under)") }
+                    Spacer()
+                }
+            }
+            case 7: TabView {
+                Tab("first", systemImage: "star") { NavigationStack { Plain(name: "first") } }
+                Tab("second", systemImage: "circle") { NavigationStack { Form { Fields(name: "second") } } }
+            }
+            case 8: NavigationStack {
+                VStack {
+                    Button("sheet") { sheet = true }
+                    Button("cover") { cover = true }
+                    Spacer()
+                }
+                .sheet(isPresented: $sheet) {
+                    NavigationStack { List { Fields(name: "sheet", button: true) { sheet = false } } }
+                }
+                .fullScreenCover(isPresented: $cover) {
+                    NavigationStack { Form { Fields(name: "cover") { cover = false } } }
+                }
+            }
+            default: NavigationStack {
+                List { Text("row") }.searchable(text: $query)
+                    .onChange(of: query) { log("search \\(query)") }
+            }
+            }
+        }
+        .environment(\\.asked, asked)
+        .overlay(alignment: .leading) { Button("focus") { asked += 1 } }
+        .overlay(alignment: .trailing) { Button("next") { shown += 1; log("case \\(shown)") } }
+    }
+}
+
+@main struct MinimalApp: App {
+    var body: some Scene { WindowGroup { ContentView() } }
+}
+"""
+
+
 class LiveSessionTests(unittest.TestCase):
     def launch(self, scratch, source, name="main.swift"):
         package = Path(scratch) / "Minimal App"
@@ -1159,6 +1271,139 @@ class LiveSessionTests(unittest.TestCase):
             # The header of "Teas", whose first rows are above the screen, is pinned at the safe area's top.
             pinned = [client.pixel(x, y) for x in range(20, 60) for y in range(70, 96)]
             self.assertGreater(sum(sum(pixel[:3]) < 100 for pixel in pinned), 40)
+
+    def fields_app(self, scratch):
+        """The app of FIELDS_APP with what its two tests do to it."""
+        command, session, _ = self.launch(scratch, FIELDS_APP, name="FieldsApp.swift")
+        command("tree")
+        seen = 0
+
+        def expect(*lines):
+            nonlocal seen
+            got = self.logged(session, seen + len(lines))[seen:]
+            self.assertEqual(got, list(lines))
+            seen += len(got)
+
+        def tap(x, y):
+            command("tap", f"{x},{y}")
+
+        def takes_nothing():
+            result = subprocess.run([REPOSITORY / "nashi", "type", "z", "--json"],
+                                    cwd=Path(scratch) / "Minimal App", capture_output=True, text=True,
+                                    timeout=HANG_LIMIT)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("session has no text input provider", result.stdout + result.stderr)
+
+        def next_case(number):
+            tap(385, 451)
+            expect(f"case {number}")
+
+        # `down` is where the three fields stand, `up` where they stand while the keyboard is up.
+        # With `focus`, where a button writes the focus state, the state is written both ways.
+        def fields(name, down, up=None, focus=None):
+            one = down[0]
+            _, many, secret = up or down
+            tap(100, one)
+            command("type", "a")
+            expect(f"{name} focus 1", f"{name} one a")
+            tap(100, many)
+            command("type", "b")
+            expect(f"{name} focus 2", f"{name} many b")
+            tap(100, secret)
+            command("type", "c")
+            expect(f"{name} focus 3", f"{name} secret c")
+            command("type", "\n")
+            expect(f"{name} submit c", f"{name} focus 0")
+            tap(100, one)
+            command("type", "\n")
+            expect(f"{name} focus 1", f"{name} submit a", f"{name} focus 0")
+            if focus is None:
+                return
+            takes_nothing()
+            tap(*focus)
+            expect(f"{name} focus 1")
+            command("type", "d")
+            expect(f"{name} one ad")
+            tap(100, secret)
+            command("type", "0")
+            expect(f"{name} focus 3", f"{name} secret c0", f"{name} focus 0")
+            takes_nothing()
+
+        return command, expect, tap, takes_nothing, next_case, fields
+
+    # Where the fields stand: in a list or a form, and in a plain stack under the bar.
+    ROWS, PLAIN = (123, 174, 227), (73, 102, 132)
+
+    def test_text_fields_in_a_navigation_stack_take_taps_and_text(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-fields-") as scratch:
+            *_, next_case, fields = self.fields_app(scratch)
+            bottom, above_keyboard = (770, 799, 830), (469, 498, 529)
+            fields("root", self.PLAIN, focus=(20, 451))
+            next_case(1)
+            fields("inset", bottom, above_keyboard)
+            next_case(2)
+            fields("under", bottom, above_keyboard)
+            next_case(3)
+            fields("list", self.ROWS)
+            next_case(4)
+            fields("form", self.ROWS)
+            next_case(5)
+            fields("scroll", self.PLAIN)
+
+    def test_text_fields_of_other_screens_of_a_navigation_stack(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-screens-") as scratch:
+            command, expect, tap, takes_nothing, next_case, fields = self.fields_app(scratch)
+            for number in range(1, 7):
+                next_case(number)
+
+            # A push takes the focus from the covered page, which takes nothing where its field was.
+            tap(100, 404)
+            command("type", "u")
+            expect("below u")
+            tap(201, 73)
+            takes_nothing()
+            tap(100, 404)
+            takes_nothing()
+            pushed = (127, 156, 186)
+            fields("pushed", pushed, focus=(20, 451))
+            tap(100, pushed[0])
+            command("type", "e")
+            expect("pushed focus 1", "pushed one ade")
+            # Back, with the field focused.
+            tap(38, 84)
+            takes_nothing()
+
+            # Nor does a tab that is not shown.
+            next_case(7)
+            tap(100, self.ROWS[2])
+            takes_nothing()
+            fields("first", self.PLAIN)
+            tap(244, 838)
+            tap(100, self.PLAIN[0])
+            takes_nothing()
+            fields("second", self.ROWS)
+            tap(158, 838)
+
+            next_case(8)
+            tap(201, 73)
+            # A sheet's content moves up after its first picture: the first tap settles it.
+            tap(100, 185)
+            command("type", "\n")
+            expect("sheet focus 1", "sheet submit ", "sheet focus 0")
+            fields("sheet", self.ROWS, focus=(50, 280))
+            tap(100, self.ROWS[2])
+            command("type", "!")
+            expect("sheet focus 3", "sheet secret c0!", "sheet focus 0")
+            tap(201, 95)
+            fields("cover", self.ROWS)
+            tap(100, self.ROWS[2])
+            command("type", "!")
+            expect("cover focus 3", "cover secret c!", "cover focus 0")
+
+            next_case(9)
+            tap(200, 822)
+            command("type", "a")
+            expect("search a")
 
     def test_a_search_field_over_a_scroll_view_takes_the_touch(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-search-") as scratch:

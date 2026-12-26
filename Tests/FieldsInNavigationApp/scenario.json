@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "logPrefix": "frame ",
+  "fixtures": [],
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false,
+      "match": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0, 1, 1]}]}}},
+    {"id": "tap-name", "action": "tap",
+      "coordinate": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0, 1, 0.5]}],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "type-name", "action": "type", "text": "Ada",
+      "coordinate": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0, 1, 0.5]}],
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "submit-name", "action": "type", "text": "\n",
+      "coordinate": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0, 1, 0.5]}],
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "push", "action": "tap",
+      "element": {"type": "button", "label": "Page"},
+      "wait": {"snapshot": {"fixtures": [], "changed": true,
+        "match": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0.5, 1, 1]}]}}},
+    {"id": "tap-note", "action": "tap",
+      "coordinate": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0.5, 1, 1]}],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "type-note", "action": "type", "text": "Bo",
+      "coordinate": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0.3, 1, 1]}],
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "submit-note", "action": "type", "text": "\n",
+      "coordinate": [{"classes": ["UITextField"], "width": [200, 402], "height": [10, 60], "region": [0, 0.3, 1, 1]}],
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+  ]
+}
