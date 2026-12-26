@@ -1,0 +1,18 @@
+{
+  "probe": "Symbols/SymbolEffects/names_visible_through_uikit",
+  "records": [
+    {
+      "key": "options",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "effect",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5c91d28b630103bbed5849da5abde81fa04ef1485c820a13c03c80b22c08ab7"
+}

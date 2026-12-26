@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b844a6bb41cee3eaf994b3d66bfdb0c9cef58aa20a8ac877ab5df9b334d58b0"
+}

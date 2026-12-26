@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98c80143693b16a3488efc781e10a93739d48db43f21b6cf54e6d9bf29475858"
+}

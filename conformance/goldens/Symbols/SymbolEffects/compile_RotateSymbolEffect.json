@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_RotateSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "880cdd2497b3551358e8f09b41d056cc5a48d776fd36a14e5061c87506fd07f5"
+}

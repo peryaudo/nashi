@@ -1,0 +1,58 @@
+{
+  "probe": "Symbols/SymbolEffects/options_chaining",
+  "records": [
+    {
+      "key": "speedReplaced",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speedMultiplied",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "speedBackToOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatingThenNot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notThenRepeating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countThenCount",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countThenRepeating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countThenNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speedCountOrders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speedKept",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8772898247c8c75f637e06390391901dffd78aea8038b0efea5442a8ee0e5b0"
+}

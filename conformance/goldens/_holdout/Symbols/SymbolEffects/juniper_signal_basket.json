@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/juniper_signal_basket",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de899d389ca18e57f191cd75e9cd60af141ebbecace4b753e3b558b9a5c2a25b"
+}

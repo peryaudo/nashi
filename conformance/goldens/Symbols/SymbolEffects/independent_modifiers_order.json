@@ -1,0 +1,38 @@
+{
+  "probe": "Symbols/SymbolEffects/independent_modifiers_order",
+  "records": [
+    {
+      "key": "bounceBothOrders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bounceBothAgainstUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bounceBothAgainstLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleBothOrders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scaleBothAgainstDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleBothAgainstWhole",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2a8780c1739c83d5bf9e2fbc7ee14a25bae8b4aae2dad70bab7da5f8a80e470"
+}

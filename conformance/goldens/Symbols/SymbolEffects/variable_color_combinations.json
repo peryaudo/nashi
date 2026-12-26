@@ -1,0 +1,78 @@
+{
+  "probe": "Symbols/SymbolEffects/variable_color_combinations",
+  "records": [
+    {
+      "key": "cumulativeDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "iterativeDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reversingDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nonReversingDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hideDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dimDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "iterativeThenCumulative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cumulativeThenIterative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reversingThenNot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hideThenDim",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reversingKeptAfterStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hideKeptAfterStyle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reversingAndDimOrders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cumulativeAndReversingDiffers",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed6cfab5254269c72c870606e27e089fc3f382a8c3822a43ae226a4c51c332da"
+}

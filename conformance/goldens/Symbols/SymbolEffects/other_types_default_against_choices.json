@@ -1,0 +1,118 @@
+{
+  "probe": "Symbols/SymbolEffects/other_types_default_against_choices",
+  "records": [
+    {
+      "key": "pulseLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pulseWhole",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "appearUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "appearLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "disappearDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "disappearWhole",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "breathePlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "breathePulse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rotateClockwise",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rotateCounter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "wiggleUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "wiggleLeft",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "drawOnIndividually",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "drawOnLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "drawOffReversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "drawOffNonReversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "breatheChoices",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "drawOffChoices",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pulseSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "automaticSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed9a18193bb84f1696865b4cf39415d625735160cdeeac724445567ed339515"
+}

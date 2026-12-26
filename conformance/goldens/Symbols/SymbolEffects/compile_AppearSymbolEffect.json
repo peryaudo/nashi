@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_AppearSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d009b08d0694805ce1a3400e22dbde3fdca1bdb29f0f56519e331dca3c13fcea"
+}

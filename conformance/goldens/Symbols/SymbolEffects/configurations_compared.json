@@ -1,0 +1,58 @@
+{
+  "probe": "Symbols/SymbolEffects/configurations_compared",
+  "records": [
+    {
+      "key": "bounceSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bounceUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bounceUpDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bouncePulse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleBounceUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaleLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layerAcrossTypes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "automaticReplace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "automaticBounce",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "colorStyles",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58d5b57ee058b8a5254242bbe87473b899ab266a3e0902f21ad171b5db9061f0"
+}

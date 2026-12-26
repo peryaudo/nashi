@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/amber_pocket_heron",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33c63567c613ed886f84ddca6d57cf14f3fd63b87095542cd6688cff04d74f3e"
+}

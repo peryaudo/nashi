@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dba628d280d9c5f6523f7e9544be0bdfc512470364ebcf85b01f2c5f763b5a04"
+}

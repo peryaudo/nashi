@@ -1,0 +1,58 @@
+{
+  "probe": "Symbols/SymbolEffects/options_speed_values",
+  "records": [
+    {
+      "key": "zeroMinusOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroMinusTwo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfTwo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTwo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hundredThousand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "billionHuge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tinyZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinityHuge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanItself",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fc2aac8392023c777144554ae42de186df98fa917e14796fe5ad27c7e6051ad"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Symbols/SymbolEffects/later_modifier_of_same_kind",
+  "records": [
+    {
+      "key": "bounceUpUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bounceUpDown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bounceDownUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bounceLayerWhole",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bounceWholeLayer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scaleUpDown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scaleDownDown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scaleLayerWhole",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09537a3726c3c415bf725dbd21d40b946aec2f9284a9f516e3b6d13583e71b32"
+}

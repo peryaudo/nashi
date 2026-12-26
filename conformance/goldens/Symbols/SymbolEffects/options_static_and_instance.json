@@ -1,0 +1,58 @@
+{
+  "probe": "Symbols/SymbolEffects/options_static_and_instance",
+  "records": [
+    {
+      "key": "nonRepeatingDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeatingDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "speedOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatingRepeatNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nonRepeatingAgainstRepeating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeatingInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonRepeatingInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speedInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatInstance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edbb61a0e1a28b789ca04cb25205d345e0fe00f099f8470f283c4d7f1b762bbd"
+}

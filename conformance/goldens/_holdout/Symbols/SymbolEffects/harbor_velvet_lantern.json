@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/harbor_velvet_lantern",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39a58cd95e0addbc7779d36666e1016deff2f9ecb27af4209a3a71d707803bea"
+}

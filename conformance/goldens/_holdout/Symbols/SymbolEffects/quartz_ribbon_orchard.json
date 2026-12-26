@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/quartz_ribbon_orchard",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d422ec6b4bbf402b063af8b1b51683524607629dad405db1700bd4def5d75a6"
+}

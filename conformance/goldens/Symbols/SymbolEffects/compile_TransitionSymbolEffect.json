@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_TransitionSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6068dc70a8aefa3923c73f046e106dbb418148544a8fcb1a17aa49e05c39154"
+}

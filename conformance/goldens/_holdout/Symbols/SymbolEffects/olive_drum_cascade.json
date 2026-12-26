@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/olive_drum_cascade",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6915aadf5e6c6a3f785f4d31d48239418bcd23648bef93657c5c57cee9dbd1d4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e2514d27d70c77389508de88ea561f5ffa5e1c290c9577c9694baea605d35fa"
+}

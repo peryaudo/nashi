@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_PulseSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c8eaea0ba55d613d066de644bd4b857cfa059dd37d6156bf4a24ace1e2a994"
+}

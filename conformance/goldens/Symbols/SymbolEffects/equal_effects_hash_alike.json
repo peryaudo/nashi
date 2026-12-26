@@ -1,0 +1,43 @@
+{
+  "probe": "Symbols/SymbolEffects/equal_effects_hash_alike",
+  "records": [
+    {
+      "key": "bounceUpTwice",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bounceBothOrders",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "colorStyle",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replaceDirection",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "configuration",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef05f2d9f7eca05f0e2f88a1e64a00de87fa330e337aa51f7994e68dec97845"
+}

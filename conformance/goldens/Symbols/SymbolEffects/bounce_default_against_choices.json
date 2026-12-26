@@ -1,0 +1,48 @@
+{
+  "probe": "Symbols/SymbolEffects/bounce_default_against_choices",
+  "records": [
+    {
+      "key": "up",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "byLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "wholeSymbol",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upAgainstDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layerAgainstWhole",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upAgainstByLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameUp",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bed47540d14bf7feae3bf8e224b244eb24b45e30f1b248cb6d628d7fa15c2af"
+}

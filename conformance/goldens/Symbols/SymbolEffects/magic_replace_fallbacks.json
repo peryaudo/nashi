@@ -1,0 +1,53 @@
+{
+  "probe": "Symbols/SymbolEffects/magic_replace_fallbacks",
+  "records": [
+    {
+      "key": "sameFallback",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherFallback",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultAgainstDownUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fallbackLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiverDirection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiverLayer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAlike",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurationFallbacks",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "configurationReplace",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b121e0365365522b7e408fffbc87d288b70002c1da8fe9dd89b0f230851467f7"
+}

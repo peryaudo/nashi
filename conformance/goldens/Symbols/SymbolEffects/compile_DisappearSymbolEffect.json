@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38345e9eb590baf62ecec361cc620ce78a483abaddcb75e485ecdaa488676016"
+}

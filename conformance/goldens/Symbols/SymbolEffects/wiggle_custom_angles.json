@@ -1,0 +1,68 @@
+{
+  "probe": "Symbols/SymbolEffects/wiggle_custom_angles",
+  "records": [
+    {
+      "key": "zeroRight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ninetyDown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfTurnLeft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minusNinetyUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroFullTurn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherAngle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "forwardRight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backwardLeft",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clockwiseCounter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterWins",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerOrders",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93e70d6d17f7a8f6ae4d100e11fd6cd554e0b8fc7f0eaf16913246c7f575d528"
+}

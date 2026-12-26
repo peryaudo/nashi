@@ -1,0 +1,73 @@
+{
+  "probe": "Symbols/SymbolEffects/options_repeat_behaviors",
+  "records": [
+    {
+      "key": "periodicRepeating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "periodicContinuous",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "periodicEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "continuousRepeating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "periodicCountThree",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "periodicSameDelay",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "periodicOtherDelay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "periodicNilZeroDelay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "periodicNegativeDelay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "periodicOtherCount",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "periodicZeroOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "instanceBehavior",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "behaviorThenNot",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f0cc80115ea76ba31bea986eeaed02b70e067336589943e6e5085caf96b96db"
+}

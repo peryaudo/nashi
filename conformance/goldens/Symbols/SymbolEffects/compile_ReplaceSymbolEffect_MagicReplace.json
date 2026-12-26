@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed252a568b211a09949af1789b23e0013cc4f2a91e82d7e6bb14e2e67e7f4b78"
+}

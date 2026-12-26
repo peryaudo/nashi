@@ -1,0 +1,68 @@
+{
+  "probe": "Symbols/SymbolEffects/replace_directions",
+  "records": [
+    {
+      "key": "downUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "offUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "staticDownUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "staticOffUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "staticUpUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downUpOffUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterWins",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerThenDirection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerAndDirectionAgainstDirection",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d296428109946133226546f274d61bf1fc097d3aca2123663c6e8ca04d041567"
+}

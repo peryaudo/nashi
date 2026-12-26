@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/marble_thistle_canoe",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c9a9bdb8e1855a6e97196110c41cfd42881bd9ecb941b8cf9bdff9ca726ac94"
+}

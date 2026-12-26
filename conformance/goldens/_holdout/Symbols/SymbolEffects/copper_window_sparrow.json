@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/copper_window_sparrow",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37643097ea33e0bf31a33311cc4ed8003223e96b6b365d960d1843fe2ea4ea0b"
+}

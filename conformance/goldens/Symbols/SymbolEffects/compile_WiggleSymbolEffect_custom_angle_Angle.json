@@ -1,0 +1,13 @@
+{
+  "probe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect_custom_angle_Angle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42666a61ca8cfcc95e96caef63bede82235212e198721e40352d9929e3d8e7df"
+}

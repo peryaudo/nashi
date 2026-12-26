@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/cedar_pilot_meadow",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9cb9d323df6ad5c13b2caaf23a0730cbd891833da9c4c1d22439e6bb10ce6f9"
+}

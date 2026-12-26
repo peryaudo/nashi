@@ -1,0 +1,28 @@
+{
+  "probe": "Symbols/SymbolEffects/walnut_compass_drizzle",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fourth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2760e1aa9baf2378ef3370bb35b2c19a72dc674b491b52a90b43ea0e0b123628"
+}

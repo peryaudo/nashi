@@ -1,0 +1,68 @@
+{
+  "probe": "Symbols/SymbolEffects/options_repeat_counts",
+  "records": [
+    {
+      "key": "zeroOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroMinusOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneMinusOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroMinusSeven",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nonRepeatingOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonRepeatingZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoThree",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoTwo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hundredThousand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "millionMax",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeatingMax",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75380eb5384baf8a14c0feb8419e3fc50fe2dc7e28daf1456ee4a75f694204cc"
+}
