@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/FormParts/indicator_rest_window",
+  "records": [
+    {
+      "key": "formScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "formScroll",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "formContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1043.0]
+    },
+    {
+      "key": "formAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "formSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "listScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "listScroll",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "listContentSize",
+      "kind": "geometry",
+      "value": [402.0, 988.0]
+    },
+    {
+      "key": "listAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "listSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "275e4f410b6241d43149acf26987d439102119b46562180f2dd47531fa4f75f5"
+}

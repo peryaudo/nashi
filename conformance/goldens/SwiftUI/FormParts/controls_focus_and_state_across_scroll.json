@@ -1,0 +1,186 @@
+{
+  "probe": "SwiftUI/FormParts/controls_focus_and_state_across_scroll",
+  "records": [
+    {
+      "key": "formAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formRestControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "shown", "not focused"],
+        ["UIActivityIndicatorView", "", "shown", "not focused"],
+        ["UISegmentedControl", "1", "shown", "not focused"],
+        ["UISegmentedControl", "0", "shown", "not focused"],
+        ["UISlider", "30", "shown", "not focused"],
+        ["UISlider", "70", "shown", "not focused"],
+        ["UISwitch", "off", "shown", "not focused"],
+        ["UISwitch", "on", "shown", "not focused"],
+        ["UITextField", "plain ", "shown", "focused"],
+        ["UITextField", "plain text", "shown", "not focused"],
+        ["UITextField", "secure pw", "shown", "not focused"],
+        ["UITextField", "secure ", "shown", "not focused"]
+      ]
+    },
+    {
+      "key": "formRestSameFieldFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formRestSameFieldInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formOffControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "hidden", "not focused"],
+        ["UIActivityIndicatorView", "", "hidden", "not focused"],
+        ["UISegmentedControl", "1", "hidden", "not focused"],
+        ["UISegmentedControl", "0", "hidden", "not focused"],
+        ["UISlider", "30", "hidden", "not focused"],
+        ["UISlider", "70", "hidden", "not focused"],
+        ["UISwitch", "off", "hidden", "not focused"],
+        ["UISwitch", "on", "hidden", "not focused"],
+        ["UITextField", "plain ", "shown", "focused"],
+        ["UITextField", "plain text", "hidden", "not focused"],
+        ["UITextField", "secure pw", "hidden", "not focused"],
+        ["UITextField", "secure ", "hidden", "not focused"]
+      ]
+    },
+    {
+      "key": "formOffSameFieldFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formOffSameFieldInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formBackControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "shown", "not focused"],
+        ["UIActivityIndicatorView", "", "shown", "not focused"],
+        ["UISegmentedControl", "0", "shown", "not focused"],
+        ["UISegmentedControl", "0", "shown", "not focused"],
+        ["UISlider", "90", "shown", "not focused"],
+        ["UISlider", "70", "shown", "not focused"],
+        ["UISwitch", "on", "shown", "not focused"],
+        ["UISwitch", "on", "shown", "not focused"],
+        ["UITextField", "plain ", "shown", "focused"],
+        ["UITextField", "plain later", "shown", "not focused"],
+        ["UITextField", "secure pw", "shown", "not focused"],
+        ["UITextField", "secure ", "shown", "not focused"]
+      ]
+    },
+    {
+      "key": "formBackSameFieldFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formBackSameFieldInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listRestControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "shown", "not focused"],
+        ["UIActivityIndicatorView", "", "shown", "not focused"],
+        ["UISegmentedControl", "1", "shown", "not focused"],
+        ["UISegmentedControl", "0", "shown", "not focused"],
+        ["UISlider", "30", "shown", "not focused"],
+        ["UISlider", "70", "shown", "not focused"],
+        ["UISwitch", "off", "shown", "not focused"],
+        ["UISwitch", "on", "shown", "not focused"],
+        ["UITextField", "plain ", "shown", "focused"],
+        ["UITextField", "plain text", "shown", "not focused"],
+        ["UITextField", "secure pw", "shown", "not focused"],
+        ["UITextField", "secure ", "shown", "not focused"]
+      ]
+    },
+    {
+      "key": "listRestSameFieldFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listRestSameFieldInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listOffControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "hidden", "not focused"],
+        ["UIActivityIndicatorView", "", "hidden", "not focused"],
+        ["UISegmentedControl", "1", "hidden", "not focused"],
+        ["UISegmentedControl", "0", "hidden", "not focused"],
+        ["UISlider", "30", "hidden", "not focused"],
+        ["UISlider", "70", "hidden", "not focused"],
+        ["UISwitch", "off", "hidden", "not focused"],
+        ["UISwitch", "on", "hidden", "not focused"],
+        ["UITextField", "plain ", "shown", "focused"],
+        ["UITextField", "plain text", "hidden", "not focused"],
+        ["UITextField", "secure pw", "hidden", "not focused"],
+        ["UITextField", "secure ", "hidden", "not focused"]
+      ]
+    },
+    {
+      "key": "listOffSameFieldFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listOffSameFieldInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listBackControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "hidden", "not focused"],
+        ["UIActivityIndicatorView", "", "hidden", "not focused"],
+        ["UISegmentedControl", "0", "shown", "not focused"],
+        ["UISegmentedControl", "0", "shown", "not focused"],
+        ["UISlider", "90", "shown", "not focused"],
+        ["UISlider", "70", "shown", "not focused"],
+        ["UISwitch", "on", "shown", "not focused"],
+        ["UISwitch", "on", "shown", "not focused"],
+        ["UITextField", "plain ", "shown", "focused"],
+        ["UITextField", "plain later", "shown", "not focused"],
+        ["UITextField", "secure pw", "shown", "not focused"],
+        ["UITextField", "secure ", "shown", "not focused"]
+      ]
+    },
+    {
+      "key": "listBackSameFieldFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listBackSameFieldInWindow",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8bb0aa1409fbf068d43f94c949d73237d63a09313101e9e3efa7f5dd4adba0e"
+}

@@ -1,0 +1,152 @@
+{
+  "probe": "SwiftUI/FormParts/controls_menu_picker_rows",
+  "records": [
+    {
+      "key": "formRestControls",
+      "kind": "value",
+      "value": [
+        ["UIButton", "", "in cell", "cell shown", "shown"],
+        ["UIButton", "", "in cell", "cell shown", "shown"]
+      ]
+    },
+    {
+      "key": "formRestFrames",
+      "kind": "geometry",
+      "value": [
+        [306.0, 106.0, 64.0, 34.333333],
+        [319.333333, 158.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "formRestInCell",
+      "kind": "geometry",
+      "value": [
+        [290.0, 9.0, 64.0, 34.333333],
+        [303.333333, 9.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "formOffControls",
+      "kind": "value",
+      "value": [
+        ["UIButton", "", "in cell", "cell hidden", "hidden"],
+        ["UIButton", "", "in cell", "cell hidden", "hidden"]
+      ]
+    },
+    {
+      "key": "formOffFrames",
+      "kind": "geometry",
+      "value": [
+        [306.0, -347.0, 64.0, 34.333333],
+        [319.333333, -295.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "formOffInCell",
+      "kind": "geometry",
+      "value": [
+        [290.0, 9.0, 64.0, 34.333333],
+        [303.333333, 9.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "formBackControls",
+      "kind": "value",
+      "value": [
+        ["UIButton", "", "in cell", "cell shown", "shown"],
+        ["UIButton", "", "in cell", "cell shown", "shown"]
+      ]
+    },
+    {
+      "key": "formBackFrames",
+      "kind": "geometry",
+      "value": [
+        [306.0, 71.0, 64.0, 34.333333],
+        [319.333333, 123.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "formBackInCell",
+      "kind": "geometry",
+      "value": [
+        [290.0, 9.0, 64.0, 34.333333],
+        [303.333333, 9.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "listRestControls",
+      "kind": "value",
+      "value": [
+        ["UIButton", "", "in cell", "cell shown", "shown"],
+        ["UIButton", "", "in cell", "cell shown", "shown"]
+      ]
+    },
+    {
+      "key": "listRestFrames",
+      "kind": "geometry",
+      "value": [
+        [322.0, 71.0, 64.0, 34.333333],
+        [335.333333, 123.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "listRestInCell",
+      "kind": "geometry",
+      "value": [
+        [322.0, 9.0, 64.0, 34.333333],
+        [335.333333, 9.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "listOffControls",
+      "kind": "value",
+      "value": [
+        ["UIButton", "", "in cell", "cell hidden", "hidden"],
+        ["UIButton", "", "in cell", "cell hidden", "hidden"]
+      ]
+    },
+    {
+      "key": "listOffFrames",
+      "kind": "geometry",
+      "value": [
+        [322.0, -347.0, 64.0, 34.333333],
+        [335.333333, -295.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "listOffInCell",
+      "kind": "geometry",
+      "value": [
+        [322.0, 9.0, 64.0, 34.333333],
+        [335.333333, 9.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "listBackControls",
+      "kind": "value",
+      "value": [
+        ["UIButton", "", "in cell", "cell shown", "shown"],
+        ["UIButton", "", "in cell", "cell shown", "shown"]
+      ]
+    },
+    {
+      "key": "listBackFrames",
+      "kind": "geometry",
+      "value": [
+        [322.0, 71.0, 64.0, 34.333333],
+        [335.333333, 123.0, 50.666667, 34.333333]
+      ]
+    },
+    {
+      "key": "listBackInCell",
+      "kind": "geometry",
+      "value": [
+        [322.0, 9.0, 64.0, 34.333333],
+        [335.333333, 9.0, 50.666667, 34.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a0a635c74c705868ef32cdbe87461dae4472e6e962a2dbcf604fe151121ea5f"
+}

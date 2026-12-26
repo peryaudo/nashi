@@ -1,0 +1,179 @@
+{
+  "probe": "SwiftUI/FormParts/controls_form_pushed",
+  "records": [
+    {
+      "key": "restControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "in cell", "cell shown", "shown"],
+        ["UIActivityIndicatorView", "", "in cell", "cell shown", "shown"],
+        ["UIButton", "", "no cell", "cell shown", "shown"],
+        ["UISegmentedControl", "1", "in cell", "cell shown", "shown"],
+        ["UISegmentedControl", "0", "in cell", "cell shown", "shown"],
+        ["UISlider", "30", "in cell", "cell shown", "shown"],
+        ["UISlider", "70", "in cell", "cell shown", "shown"],
+        ["UISwitch", "off", "in cell", "cell shown", "shown"],
+        ["UISwitch", "on", "in cell", "cell shown", "shown"],
+        ["UITextField", "plain ", "in cell", "cell shown", "shown"],
+        ["UITextField", "plain text", "in cell", "cell shown", "shown"],
+        ["UITextField", "secure pw", "in cell", "cell shown", "shown"],
+        ["UITextField", "secure ", "in cell", "cell shown", "shown"]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": [
+        [32.0, 729.0, 20.0, 20.0],
+        [77.333333, 781.0, 20.0, 20.0],
+        [16.0, 72.666667, 44.0, 23.0],
+        [32.0, 606.0, 338.0, 32.0],
+        [98.0, 667.0, 272.0, 32.0],
+        [32.0, 270.0, 338.0, 31.0],
+        [77.333333, 331.0, 292.666667, 31.0],
+        [309.0, 215.0, 63.0, 28.0],
+        [32.0, 392.0, 63.0, 28.0],
+        [32.0, 166.0, 338.0, 22.0],
+        [76.333333, 450.0, 293.666667, 22.0],
+        [32.0, 503.0, 338.0, 20.333333],
+        [95.0, 554.666667, 275.0, 21.0]
+      ]
+    },
+    {
+      "key": "restInCell",
+      "kind": "geometry",
+      "value": [
+        [16.0, 16.0, 20.0, 20.0],
+        [61.333333, 16.0, 20.0, 20.0],
+        [],
+        [16.0, 15.0, 338.0, 32.0],
+        [82.0, 15.0, 272.0, 32.0],
+        [16.0, 15.0, 338.0, 31.0],
+        [61.333333, 15.0, 292.666667, 31.0],
+        [293.0, 12.0, 63.0, 28.0],
+        [16.0, 15.0, 63.0, 28.0],
+        [16.0, 15.0, 338.0, 22.0],
+        [60.333333, 15.0, 293.666667, 22.0],
+        [16.0, 16.0, 338.0, 20.333333],
+        [79.0, 15.666667, 275.0, 21.0]
+      ]
+    },
+    {
+      "key": "offControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "in cell", "cell hidden", "hidden"],
+        ["UIActivityIndicatorView", "", "in cell", "cell hidden", "hidden"],
+        ["UIButton", "", "no cell", "cell shown", "shown"],
+        ["UISegmentedControl", "1", "in cell", "cell hidden", "hidden"],
+        ["UISegmentedControl", "0", "in cell", "cell hidden", "hidden"],
+        ["UISlider", "30", "in cell", "cell hidden", "hidden"],
+        ["UISlider", "70", "in cell", "cell hidden", "hidden"],
+        ["UISwitch", "off", "in cell", "cell hidden", "hidden"],
+        ["UISwitch", "on", "in cell", "cell hidden", "hidden"],
+        ["UITextField", "plain ", "in cell", "cell hidden", "hidden"],
+        ["UITextField", "plain text", "in cell", "cell hidden", "hidden"],
+        ["UITextField", "secure pw", "in cell", "cell hidden", "hidden"],
+        ["UITextField", "secure ", "in cell", "cell hidden", "hidden"]
+      ]
+    },
+    {
+      "key": "offFrames",
+      "kind": "geometry",
+      "value": [
+        [32.0, -340.0, 20.0, 20.0],
+        [77.333333, -288.0, 20.0, 20.0],
+        [16.0, 72.666667, 44.0, 23.0],
+        [32.0, -463.0, 338.0, 32.0],
+        [98.0, -402.0, 272.0, 32.0],
+        [32.0, -799.0, 338.0, 31.0],
+        [77.333333, -738.0, 292.666667, 31.0],
+        [309.0, -854.0, 63.0, 28.0],
+        [32.0, -677.0, 63.0, 28.0],
+        [32.0, -903.0, 338.0, 22.0],
+        [76.333333, -619.0, 293.666667, 22.0],
+        [32.0, -566.0, 338.0, 20.333333],
+        [95.0, -514.333333, 275.0, 21.0]
+      ]
+    },
+    {
+      "key": "offInCell",
+      "kind": "geometry",
+      "value": [
+        [16.0, 16.0, 20.0, 20.0],
+        [61.333333, 16.0, 20.0, 20.0],
+        [],
+        [16.0, 15.0, 338.0, 32.0],
+        [82.0, 15.0, 272.0, 32.0],
+        [16.0, 15.0, 338.0, 31.0],
+        [61.333333, 15.0, 292.666667, 31.0],
+        [293.0, 12.0, 63.0, 28.0],
+        [16.0, 15.0, 63.0, 28.0],
+        [16.0, 15.0, 338.0, 22.0],
+        [60.333333, 15.0, 293.666667, 22.0],
+        [16.0, 16.0, 338.0, 20.333333],
+        [79.0, 15.666667, 275.0, 21.0]
+      ]
+    },
+    {
+      "key": "backControls",
+      "kind": "value",
+      "value": [
+        ["UIActivityIndicatorView", "", "in cell", "cell shown", "shown"],
+        ["UIActivityIndicatorView", "", "in cell", "cell shown", "shown"],
+        ["UIButton", "", "no cell", "cell shown", "shown"],
+        ["UISegmentedControl", "1", "in cell", "cell shown", "shown"],
+        ["UISegmentedControl", "0", "in cell", "cell shown", "shown"],
+        ["UISlider", "30", "in cell", "cell shown", "shown"],
+        ["UISlider", "70", "in cell", "cell shown", "shown"],
+        ["UISwitch", "off", "in cell", "cell shown", "shown"],
+        ["UISwitch", "on", "in cell", "cell shown", "shown"],
+        ["UITextField", "plain ", "in cell", "cell shown", "shown"],
+        ["UITextField", "plain text", "in cell", "cell shown", "shown"],
+        ["UITextField", "secure pw", "in cell", "cell shown", "shown"],
+        ["UITextField", "secure ", "in cell", "cell shown", "shown"]
+      ]
+    },
+    {
+      "key": "backFrames",
+      "kind": "geometry",
+      "value": [
+        [32.0, 694.0, 20.0, 20.0],
+        [77.333333, 746.0, 20.0, 20.0],
+        [16.0, 72.666667, 44.0, 23.0],
+        [32.0, 571.0, 338.0, 32.0],
+        [98.0, 632.0, 272.0, 32.0],
+        [32.0, 235.0, 338.0, 31.0],
+        [77.333333, 296.0, 292.666667, 31.0],
+        [309.0, 180.0, 63.0, 28.0],
+        [32.0, 357.0, 63.0, 28.0],
+        [32.0, 131.0, 338.0, 22.0],
+        [76.333333, 415.0, 293.666667, 22.0],
+        [32.0, 468.0, 338.0, 20.333333],
+        [95.0, 519.666667, 275.0, 21.0]
+      ]
+    },
+    {
+      "key": "backInCell",
+      "kind": "geometry",
+      "value": [
+        [16.0, 16.0, 20.0, 20.0],
+        [61.333333, 16.0, 20.0, 20.0],
+        [],
+        [16.0, 15.0, 338.0, 32.0],
+        [82.0, 15.0, 272.0, 32.0],
+        [16.0, 15.0, 338.0, 31.0],
+        [61.333333, 15.0, 292.666667, 31.0],
+        [293.0, 12.0, 63.0, 28.0],
+        [16.0, 15.0, 63.0, 28.0],
+        [16.0, 15.0, 338.0, 22.0],
+        [60.333333, 15.0, 293.666667, 22.0],
+        [16.0, 16.0, 338.0, 20.333333],
+        [79.0, 15.666667, 275.0, 21.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37ada12a03b0c904017f594b6097f04f7ca124dcb2cb5417b5c8d7622c523b6b"
+}
