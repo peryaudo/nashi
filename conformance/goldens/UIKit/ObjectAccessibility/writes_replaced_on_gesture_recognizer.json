@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/ObjectAccessibility/writes_replaced_on_gesture_recognizer",
+  "records": [
+    {
+      "key": "written.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written.label",
+      "kind": "value",
+      "value": "Zoom"
+    },
+    {
+      "key": "written.value",
+      "kind": "value",
+      "value": "150 percent"
+    },
+    {
+      "key": "written.hint",
+      "kind": "value",
+      "value": "Double tap to reset"
+    },
+    {
+      "key": "written.traits",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "written.frame",
+      "kind": "geometry",
+      "value": [2.0, 3.5, 44.0, 44.0]
+    },
+    {
+      "key": "replaced.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replaced.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replaced.value",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "replaced.hint",
+      "kind": "value",
+      "value": "Double tap to reset"
+    },
+    {
+      "key": "replaced.traits",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "replaced.frame",
+      "kind": "geometry",
+      "value": [-20.0, 0.25, 1.0, 900.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70d749c90823c5e3d8ce6f2742c63756f5fbeb57578b23d5c1d2c6820aa2c1c1"
+}

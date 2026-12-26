@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_override_with_changing_answers",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "freshRecognizer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "freshNavigationItem",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91d9015e6d01c543d75d2a3328be0a495aa28c255295fd774de5c9a2e663e1db"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/override_in_control_subclass",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "4 of 5 stars"
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 4098
+    },
+    {
+      "key": "setterLog",
+      "kind": "value",
+      "value": ["element=true", "value=4", "traits=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "524e4e66dbfe307f9ef8545a4348d6bedf88b6322266998d7e6a6a729ee0b6ea"
+}
