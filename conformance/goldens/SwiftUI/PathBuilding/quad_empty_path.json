@@ -19,9 +19,47 @@
         "empty": false,
         "nullBounds": false
       }
+    },
+    {
+      "key": "leftBelow",
+      "kind": "value",
+      "value": {
+        "bounds": [-57.857143, 1.875, 57.857143, 49.592892],
+        "current": [],
+        "elements": [
+          {
+            "kind": "quad",
+            "points": [
+              [-40.0, 50.0],
+              [-90.0, 60.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, -51.391304, 40.0, 53.266304],
+        "current": [],
+        "elements": [
+          {
+            "kind": "quad",
+            "points": [
+              [40.0, -50.0],
+              [10.0, -60.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fe4253cb8609a04ccb4a67f89a158241d06829244cba4a0a19577706f8ad1fa0"
+  "source_sha256": "0efcf122f9dd490563accc5044d3a362586b94e2b8c71a004f38baeda10b7453"
 }

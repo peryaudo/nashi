@@ -138,9 +138,85 @@
         "empty": false,
         "nullBounds": false
       }
+    },
+    {
+      "key": "wholeQuadCutBefore",
+      "kind": "value",
+      "value": {
+        "bounds": [23.309113, 0.0, 176.690887, 40.0],
+        "current": [200.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [23.309113, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 0.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [150.0, 0.0],
+              [83.333336, 53.333332],
+              [116.666664, 53.333332]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [200.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "wholeQuadCutAfter",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 176.690887, 40.0],
+        "current": [176.690887, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 0.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [150.0, 0.0],
+              [83.333336, 53.333332],
+              [116.666664, 53.333332]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [176.690887, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6611cde624c9d07e6cc98436f6c5606c8afda72728d890ed177ab930d0029d97"
+  "source_sha256": "379c5cb2f4ca8e0367f0778ef59d53a973967c41bba7d387c0db6baebf261631"
 }
