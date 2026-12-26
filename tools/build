@@ -367,7 +367,7 @@ def toolchain():
 # The scripts and modules that step 2 runs or loads besides those below Sources/ and toolchain/.
 BUILD_SCRIPTS = ("tools/build", "tools/build-harfbuzz", "harness/limited", "harness/env.sh", "harness/build_kind.py",
                  "harness/build_units.py", "harness/checkout_env.py", "harness/first_build.py", "harness/relocation.py",
-                 "harness/target_modules.py")
+                 "harness/target_modules.py", "harness/compiler_threads.py")
 SOURCE_TREES = ("Sources", "ThirdParty", "toolchain")
 # The variables that the build scripts, the compilers and the system's tools read.
 BUILD_VARIABLES = re.compile(r"PATH|CC|CXX|CPP|AR|CFLAGS|CPPFLAGS|CXXFLAGS|LDFLAGS|SDKROOT|SOURCE_DATE_EPOCH|CCC_OVERRIDE_OPTIONS"

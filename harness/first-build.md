@@ -65,7 +65,7 @@ trees of the self-tests, the nightly and the replays of `harness/failure-origin`
 
   | kind of input | what its digest covers |
   |---|---|
-  | `files` | every file and link below `Sources/`, `ThirdParty/` and `toolchain/`, tracked or not, and `tools/build`, `tools/build-harfbuzz`, `harness/limited`, `harness/env.sh`, `harness/build_kind.py`, `build_units.py`, `checkout_env.py`, `first_build.py`, `relocation.py` and `target_modules.py`; their commands and flags are written there |
+  | `files` | every file and link below `Sources/`, `ThirdParty/` and `toolchain/`, tracked or not, and `tools/build`, `tools/build-harfbuzz`, `harness/limited`, `harness/env.sh`, `harness/build_kind.py`, `build_units.py`, `checkout_env.py`, `compiler_threads.py`, `first_build.py`, `relocation.py` and `target_modules.py`; their commands and flags are written there |
   | `compilers` | Nashi's and the official toolchain, by name, size and time of each file |
   | `system packages` | the same of `/var/lib/dpkg/status` |
   | `commands` | where `swiftc`, `clang`, `c++`, `ar`, `pkg-config`, `ccache` and `python3` are found on `PATH` |
