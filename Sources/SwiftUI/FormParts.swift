@@ -18,7 +18,12 @@ public nonisolated struct Form<Content>: View where Content : View {
     internal let content: Content
     public nonisolated init(@ViewBuilder content: () -> Content) { self.content = content() }
     // A form is laid out as a list with no style of its own (memo, D2 and U1).
-    public var body: some View { ListLayoutView(content: content) }
+    public var body: some View { ListLayoutView(content: content, isForm: true) }
+}
+
+/// Set for the rows of a form, where a control is not sized as in a list's row.
+internal enum FormRowKey: EnvironmentKey {
+    static let defaultValue = false
 }
 
 // MARK: - LabeledContent

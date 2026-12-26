@@ -85,7 +85,8 @@ environment locale or the format style's own is not verified against the oracle.
 
 ## Public probes left failing
 
-35 of the 60 public probes pass. The frames, rows and separators of the form probes match; what differs is below, read 2026-12-24.
+42 of the 72 public probes pass; the eight controls probes that fail are above. The frames, rows and separators of the
+other form probes match; what differs is below, read 2026-12-24.
 
 The substitute icons of the adopted set have other ink than Apple's symbols (PROMPT.md §2.2.10); frames of the parts match:
 

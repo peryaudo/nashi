@@ -162,7 +162,7 @@ Each control of a row of a `Form` or a plain `List` stands in the row's cell: `U
   while the rows are off shows after they return (`controls_focus_and_state_across_scroll`).
 - In a plain list a row with a slider is no higher than a row of text: the `UISlider` stands 10.67 points below the top
   of its cell, against 15 in a form (`controls_list_window`, `controls_form_window`). The target's slider takes 22
-  points of a plain list's row and its control reaches 4.5 points beyond them. What `GeometryReader` reports for such a
+  points of a list's row, and 31 of a form's, and its control reaches 4.5 points beyond them. What `GeometryReader` reports for such a
   slider is not probed.
 - A spinner's image view stands in its cell on the target as in the recorded trees, and leaves and returns with it; the
   target declares no `UIActivityIndicatorView` around it.

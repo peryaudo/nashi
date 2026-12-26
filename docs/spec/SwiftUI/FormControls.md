@@ -318,12 +318,14 @@ navigation container, whose own UIKit views the target does not fade.
 
 ## A slider in a list row
 
-`Tests/ElementsOfRowsApp` (page 16) and `Tests/AccessibilityModifiersApp` (page 26) record rows of a plain list that hold
+`Tests/ElementsOfRowsApp` (page 16) and `Tests/AccessibilityModifiersApp` (page 26) record rows of a default `List` that hold
 a slider, alone or after a `Text` in an `HStack`: the row has the 52 points of a row of one line of text, not the 31 of
-the slider and the row's 15 above and below, and the slider's 31 points lie about the row's middle. On the target a
-slider in a list row asks for 22 points, which is what those 52 leave, and draws 31 about their middle. Not probed: a
-slider beside other content of its row in a `VStack`, or in a row taller than 52 points; the target counts 22 there
-too, so the slider reaches 4.5 points past its place above and below.
+the slider and the row's 15 above and below, and the slider's 31 points lie about the row's middle. A plain list does
+the same (`SwiftUI/FormParts/controls_list_window`). In a `Form` the slider stands 15 points below the top of its cell
+(`controls_form_window`). On the target a slider in a list's row asks for 22 points, which is what those 52 leave, and
+draws 31 about their middle; in a form's row it asks for 31. Not probed: a slider beside other content of its row in a
+`VStack`, or in a row taller than 52 points; the target counts 22 in a list there too, so the slider reaches 4.5 points
+past its place above and below.
 
 ## Unspecified: remaining or additional cases
 

@@ -378,6 +378,7 @@ internal enum SectionCardCorner {
 
 internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     let content: Content
+    var isForm = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
@@ -391,6 +392,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
         // The margins are the list's own; a scroll view in a row has none of them.
         var rows = environment
         rows.listContentMargins = [:]
+        rows[FormRowKey.self] = isForm
         let content = engine.build(content, node: node.child(0), environment: rows, revision: revision)
         engine.isDiscoveringListRows = discovering
         engine.isBuildingList = prior
