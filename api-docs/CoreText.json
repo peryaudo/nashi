@@ -6452,6 +6452,1217 @@
       "url": "https://developer.apple.com/documentation/coretext/ctrungettextmatrix(_:)",
       "area": "CoreText/Runs",
       "compileProbe": "CoreText/Runs/compile_CTRunGetTextMatrix"
+    },
+    {
+      "name": "kCTParagraphStyleAttributeName",
+      "kind": "property",
+      "declaration": "let kCTParagraphStyleAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctparagraphstyleattributename",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyle",
+      "kind": "class",
+      "declaration": "class CTParagraphStyle",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstyle",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTParagraphStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyle : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstyle",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyle : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstyle",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyle.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTParagraphStyle, rhs: CTParagraphStyle) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyle.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyle.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyleCreate(_:_:)",
+      "kind": "function",
+      "declaration": "func CTParagraphStyleCreate(_ settings: UnsafePointer<CTParagraphStyleSetting>?, _ settingCount: Int) -> CTParagraphStyle",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylecreate(_:_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyleCreateCopy(_:)",
+      "kind": "function",
+      "declaration": "func CTParagraphStyleCreateCopy(_ paragraphStyle: CTParagraphStyle) -> CTParagraphStyle",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylecreatecopy(_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyleGetValueForSpecifier(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTParagraphStyleGetValueForSpecifier(_ paragraphStyle: CTParagraphStyle, _ spec: CTParagraphStyleSpecifier, _ valueBufferSize: Int, _ valueBuffer: UnsafeMutableRawPointer) -> Bool",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylegetvalueforspecifier(_:_:_:_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyleGetTypeID()",
+      "kind": "function",
+      "declaration": "func CTParagraphStyleGetTypeID() -> CFTypeID",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylegettypeid()",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions"
+    },
+    {
+      "name": "CTParagraphStyleSetting",
+      "kind": "struct",
+      "declaration": "struct CTParagraphStyleSetting",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylesetting",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTParagraphStyleSetting:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyleSetting : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylesetting",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyleSetting.init(spec:valueSize:value:)",
+      "kind": "init",
+      "declaration": "init(spec: CTParagraphStyleSpecifier, valueSize: Int, value: UnsafeRawPointer)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylesetting/init(spec:valuesize:value:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyleSetting_members"
+    },
+    {
+      "name": "CTParagraphStyleSetting.spec",
+      "kind": "property",
+      "declaration": "var spec: CTParagraphStyleSpecifier",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylesetting/spec",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyleSetting_members"
+    },
+    {
+      "name": "CTParagraphStyleSetting.valueSize",
+      "kind": "property",
+      "declaration": "var valueSize: Int",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylesetting/valuesize",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyleSetting_members"
+    },
+    {
+      "name": "CTParagraphStyleSetting.value",
+      "kind": "property",
+      "declaration": "var value: UnsafeRawPointer",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylesetting/value",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTParagraphStyleSetting_members"
+    },
+    {
+      "name": "CTTextAlignment",
+      "kind": "enum",
+      "declaration": "enum CTTextAlignment",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTTextAlignment:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTTextAlignment : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextAlignment:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTTextAlignment : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextAlignment:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTTextAlignment : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextAlignment:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTTextAlignment : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextAlignment:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTTextAlignment : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextAlignment:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTTextAlignment : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextAlignment.left",
+      "kind": "case",
+      "declaration": "case left",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/left",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTTextAlignment.right",
+      "kind": "case",
+      "declaration": "case right",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/right",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTTextAlignment.center",
+      "kind": "case",
+      "declaration": "case center",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/center",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTTextAlignment.justified",
+      "kind": "case",
+      "declaration": "case justified",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/justified",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTTextAlignment.natural",
+      "kind": "case",
+      "declaration": "case natural",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/natural",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTTextAlignment.kCTLeftTextAlignment",
+      "kind": "property",
+      "declaration": "static var kCTLeftTextAlignment: CTTextAlignment { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/kctlefttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "visionOS": "1.0"
+      },
+      "compileProbe": "CoreText/ParagraphStyles/compile_deprecated_members"
+    },
+    {
+      "name": "CTTextAlignment.kCTRightTextAlignment",
+      "kind": "property",
+      "declaration": "static var kCTRightTextAlignment: CTTextAlignment { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/kctrighttextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "visionOS": "1.0"
+      },
+      "compileProbe": "CoreText/ParagraphStyles/compile_deprecated_members"
+    },
+    {
+      "name": "CTTextAlignment.kCTCenterTextAlignment",
+      "kind": "property",
+      "declaration": "static var kCTCenterTextAlignment: CTTextAlignment { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/kctcentertextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "visionOS": "1.0"
+      },
+      "compileProbe": "CoreText/ParagraphStyles/compile_deprecated_members"
+    },
+    {
+      "name": "CTTextAlignment.kCTJustifiedTextAlignment",
+      "kind": "property",
+      "declaration": "static var kCTJustifiedTextAlignment: CTTextAlignment { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/kctjustifiedtextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "visionOS": "1.0"
+      },
+      "compileProbe": "CoreText/ParagraphStyles/compile_deprecated_members"
+    },
+    {
+      "name": "CTTextAlignment.kCTNaturalTextAlignment",
+      "kind": "property",
+      "declaration": "static var kCTNaturalTextAlignment: CTTextAlignment { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/kctnaturaltextalignment",
+      "area": "CoreText/ParagraphStyles",
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "visionOS": "1.0"
+      },
+      "compileProbe": "CoreText/ParagraphStyles/compile_deprecated_members"
+    },
+    {
+      "name": "CTTextAlignment.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt8)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/init(rawvalue:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTTextAlignment.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt8 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode",
+      "kind": "enum",
+      "declaration": "enum CTLineBreakMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTLineBreakMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBreakMode : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTLineBreakMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBreakMode : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTLineBreakMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBreakMode : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTLineBreakMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBreakMode : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTLineBreakMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTLineBreakMode : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTLineBreakMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTLineBreakMode : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTLineBreakMode.byWordWrapping",
+      "kind": "case",
+      "declaration": "case byWordWrapping",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode/bywordwrapping",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode.byCharWrapping",
+      "kind": "case",
+      "declaration": "case byCharWrapping",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode/bycharwrapping",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode.byClipping",
+      "kind": "case",
+      "declaration": "case byClipping",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode/byclipping",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode.byTruncatingHead",
+      "kind": "case",
+      "declaration": "case byTruncatingHead",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode/bytruncatinghead",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode.byTruncatingTail",
+      "kind": "case",
+      "declaration": "case byTruncatingTail",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode/bytruncatingtail",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode.byTruncatingMiddle",
+      "kind": "case",
+      "declaration": "case byTruncatingMiddle",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode/bytruncatingmiddle",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt8)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinebreakmode/init(rawvalue:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTLineBreakMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt8 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTWritingDirection",
+      "kind": "enum",
+      "declaration": "enum CTWritingDirection",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTWritingDirection:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTWritingDirection : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTWritingDirection:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTWritingDirection : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTWritingDirection:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTWritingDirection : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTWritingDirection:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTWritingDirection : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTWritingDirection:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTWritingDirection : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTWritingDirection:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTWritingDirection : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTWritingDirection.natural",
+      "kind": "case",
+      "declaration": "case natural",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection/natural",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTWritingDirection.leftToRight",
+      "kind": "case",
+      "declaration": "case leftToRight",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection/lefttoright",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTWritingDirection.rightToLeft",
+      "kind": "case",
+      "declaration": "case rightToLeft",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection/righttoleft",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTWritingDirection.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int8)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctwritingdirection/init(rawvalue:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTWritingDirection.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int8 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier",
+      "kind": "enum",
+      "declaration": "enum CTParagraphStyleSpecifier",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTParagraphStyleSpecifier:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyleSpecifier : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyleSpecifier : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyleSpecifier : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyleSpecifier : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyleSpecifier : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTParagraphStyleSpecifier : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.alignment",
+      "kind": "case",
+      "declaration": "case alignment",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/alignment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.firstLineHeadIndent",
+      "kind": "case",
+      "declaration": "case firstLineHeadIndent",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/firstlineheadindent",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.headIndent",
+      "kind": "case",
+      "declaration": "case headIndent",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/headindent",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.tailIndent",
+      "kind": "case",
+      "declaration": "case tailIndent",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/tailindent",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.tabStops",
+      "kind": "case",
+      "declaration": "case tabStops",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/tabstops",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.defaultTabInterval",
+      "kind": "case",
+      "declaration": "case defaultTabInterval",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/defaulttabinterval",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.lineBreakMode",
+      "kind": "case",
+      "declaration": "case lineBreakMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/linebreakmode",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.lineHeightMultiple",
+      "kind": "case",
+      "declaration": "case lineHeightMultiple",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/lineheightmultiple",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.maximumLineHeight",
+      "kind": "case",
+      "declaration": "case maximumLineHeight",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/maximumlineheight",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.minimumLineHeight",
+      "kind": "case",
+      "declaration": "case minimumLineHeight",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/minimumlineheight",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.lineSpacing",
+      "kind": "case",
+      "declaration": "case lineSpacing",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "3.2",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/linespacing",
+      "area": "CoreText/ParagraphStyles",
+      "deprecatedAt": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "visionOS": "1.0"
+      },
+      "compileProbe": "CoreText/ParagraphStyles/compile_deprecated_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.paragraphSpacing",
+      "kind": "case",
+      "declaration": "case paragraphSpacing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/paragraphspacing",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.paragraphSpacingBefore",
+      "kind": "case",
+      "declaration": "case paragraphSpacingBefore",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/paragraphspacingbefore",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.baseWritingDirection",
+      "kind": "case",
+      "declaration": "case baseWritingDirection",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/basewritingdirection",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.maximumLineSpacing",
+      "kind": "case",
+      "declaration": "case maximumLineSpacing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/maximumlinespacing",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.minimumLineSpacing",
+      "kind": "case",
+      "declaration": "case minimumLineSpacing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/minimumlinespacing",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.lineSpacingAdjustment",
+      "kind": "case",
+      "declaration": "case lineSpacingAdjustment",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/linespacingadjustment",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.lineBoundsOptions",
+      "kind": "case",
+      "declaration": "case lineBoundsOptions",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/lineboundsoptions",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.count",
+      "kind": "case",
+      "declaration": "case count",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/count",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/init(rawvalue:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTParagraphStyleSpecifier.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_enum_members"
+    },
+    {
+      "name": "CTTextTab",
+      "kind": "class",
+      "declaration": "class CTTextTab",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttab",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTTextTab:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTTextTab : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttab",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextTab:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTTextTab : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttab",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_conformances"
+    },
+    {
+      "name": "CTTextTab.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTTextTab, rhs: CTTextTab) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "CTTextTab.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "CTTextTab.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "kCTTabColumnTerminatorsAttributeName",
+      "kind": "property",
+      "declaration": "let kCTTabColumnTerminatorsAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kcttabcolumnterminatorsattributename",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "CTTextTabCreate(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTTextTabCreate(_ alignment: CTTextAlignment, _ location: Double, _ options: CFDictionary?) -> CTTextTab",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttabcreate(_:_:_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "CTTextTabGetAlignment(_:)",
+      "kind": "function",
+      "declaration": "func CTTextTabGetAlignment(_ tab: CTTextTab) -> CTTextAlignment",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttabgetalignment(_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "CTTextTabGetLocation(_:)",
+      "kind": "function",
+      "declaration": "func CTTextTabGetLocation(_ tab: CTTextTab) -> Double",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttabgetlocation(_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "CTTextTabGetOptions(_:)",
+      "kind": "function",
+      "declaration": "func CTTextTabGetOptions(_ tab: CTTextTab) -> CFDictionary?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttabgetoptions(_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "CTTextTabGetTypeID()",
+      "kind": "function",
+      "declaration": "func CTTextTabGetTypeID() -> CFTypeID",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttexttabgettypeid()",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
     }
   ]
 }

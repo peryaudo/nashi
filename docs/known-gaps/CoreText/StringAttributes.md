@@ -5,7 +5,8 @@ Read from the pages under https://developer.apple.com/documentation/coretext on 
 following has an api-docs entry or a declaration from this area.
 
 For a later item:
-- Paragraph style: `kCTParagraphStyleAttributeName` and `CTParagraphStyle`.
+- Paragraph style: `kCTParagraphStyleAttributeName` and `CTParagraphStyle` are
+  [CoreText/ParagraphStyles](../../spec/CoreText/ParagraphStyles.md).
 - Language: `kCTLanguageAttributeName`.
 - Run delegates: `kCTRunDelegateAttributeName` and `CTRunDelegate`.
 - `kCTBackgroundColorAttributeName`, whose page says nothing about it.

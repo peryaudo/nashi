@@ -8,8 +8,8 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 ## For a later item
 
 - **Attributes** of an attributed string other than `kCTFontAttributeName`: kerning, tracking, ligature,
-  colors, underline, baseline, superscript, language, writing direction, glyph info, run delegates, and
-  `CTParagraphStyle` with alignment, indents, tab stops, line spacing and line break mode. Strings with more
+  colors, underline, baseline, superscript, language, writing direction, glyph info and run delegates
+  (`CTParagraphStyle` is [CoreText/ParagraphStyles](../../spec/CoreText/ParagraphStyles.md)). Strings with more
   than one font. The default font of text without the attribute, which the documentation names as Helvetica 12
   and which is no test font. Nonempty strings with these unsupported attributes or without the font attribute reach
   `nashiUnimplemented`.
