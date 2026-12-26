@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ParagraphStyle/compile_CTTextAlignment_init_NSTextAlignment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99f12a47f2bccc0d41fefb24e2c9e5cbb6ea5c62bf4ae90a77db64e6e663656b"
+}
