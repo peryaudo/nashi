@@ -133,8 +133,8 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2); th
 - `colorSchemeContrast`, asset catalogue colours, and the `Color` system colours such as `.primary` (their pixels beneath a scheme).
 
 - Hierarchy compositing precision beyond the recorded swatches: the public `translucent_compositing` probe adds three alpha values and two coloured backgrounds. Other source colours, partially transparent destinations, and transparency layer combinations remain unmeasured.
-- UIKit-backed blur content (controls and subtrees that redirect drawing into another view) is outside the layer-only rasterization coverage. Its layout is retained, with an unsupported-operation diagnostic at rasterization. Similarly, hierarchy capture without a current image-renderer bitmap or with empty bounds is outside this area's capture coverage.
-- Blur outside ordinary sizes: negative, NaN and infinite radii, very large finite radii and view extents, and fractional device-pixel sampling. Nashi treats nonpositive and nonfinite radii as an identity, and limits raster allocation and convolution to ordinary extents. Inputs at the boundaries and a rendered asymmetric image would settle the remaining rendering choices.
+- Hierarchy capture without a current image-renderer bitmap or with empty bounds is outside this area's capture coverage.
+- Blur outside ordinary inputs is under "Not probed" in [ViewBlur](ViewBlur.md#not-probed).
 
 ## Oracle answers used in the implementation
 
@@ -145,7 +145,7 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2); th
 - S4: `scheme_update` records owner, dependent and independent body evaluations increasing together on each toggle; the root remains at one. The refreshed probe using `Color(UIColor.blue)` also passes on the target.
 - S6: `semantic_light` records RGBA (255,255,255,255), (255,255,255,255), (232,232,232,255); `semantic_dark` records (0,0,0,255), (44,44,46,255), (169,169,172,255) in swatch order.
 - S7: `semantic_update` records the owner increasing with each toggle, with the swatches body and root remaining at one. The fills are resolved at drawing time.
-- B6–B8: `blur_profile_2_opaque`, `blur_profile_2_transparent` and `blur_update_positive` record unchanged frames for the inside and outside of the blur. The opaque and transparent pixel profiles differ, and the update leaves the leaf body count at one while the owner's count increases. Nashi uses its own separable premultiplied sRGB Gaussian; the measured profiles are compared in the gaps file.
+- B6–B8: `blur_profile_2_opaque`, `blur_profile_2_transparent` and `blur_update_positive` record unchanged frames for the inside and outside of the blur. The opaque and transparent pixel profiles differ, and the update leaves the leaf body count at one while the owner's count increases. Nashi draws them as [ViewBlur](ViewBlur.md#drawing) says; the measured profiles are compared in the gaps file.
 
 ## Probe coverage
 

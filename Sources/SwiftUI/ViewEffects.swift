@@ -113,6 +113,20 @@ extension ViewEngine {
     func drawGroup(_ api: String, transform: CGAffineTransform = .identity, _ draw: () -> Preferences,
                    configure: @escaping @MainActor (EffectGroupView, UIView) -> Void) -> Preferences {
         guard !HiddenLayout.active, let host else { return draw() }
+        let kept = keptViews.count
+        return drawGroup(api, transform: transform, holding: draw) { group, destination, stayed in
+            // A part that puts itself in the hosting view, or stays there as a navigation view does, would
+            // be drawn without the effect.
+            guard kept == self.keptViews.count, stayed.isEmpty else { nashiUnimplemented(api) }
+            configure(group, destination)
+        }
+    }
+
+    /// `drawGroup`, telling `configure` the views the content added to the hosting view. One that has
+    /// moved into the group, as a kept text field does, is inside it.
+    func drawGroup(_ api: String, transform: CGAffineTransform = .identity, holding draw: () -> Preferences,
+                   configure: @escaping @MainActor (EffectGroupView, UIView, [UIView]) -> Void) -> Preferences {
+        guard !HiddenLayout.active, let host else { return draw() }
         let destination = drawingView ?? host
         let group = EffectGroupView(frame: destination.bounds)
         group.bounds = destination.bounds
@@ -123,18 +137,14 @@ extension ViewEngine {
         let previous = drawingView
         drawingView = group
         let outside = host.subviews.filter { $0 !== group }.map(ObjectIdentifier.init)
-        let persistent = persistentViewDraws
         let outer = effectTransform
         effectTransform = transform.concatenating(outer)
-        let preferences = noting({ self.drawGroup(api, transform: transform, $0, configure: configure) }, draw)
+        let preferences = noting({ self.drawGroup(api, transform: transform, holding: $0, configure: configure) }, draw)
         effectTransform = outer
         drawingView = previous
-        // A part that puts itself in the hosting view, or stays there as a navigation view does, would
-        // be drawn without the effect. One that has moved into the group, as a kept text field does, is inside it.
-        let remaining = host.subviews.filter { $0 !== group }.map(ObjectIdentifier.init)
-        let kept = Set(remaining)
-        guard persistent == persistentViewDraws, remaining == outside.filter(kept.contains) else { nashiUnimplemented(api) }
-        configure(group, destination)
+        let before = Set(outside)
+        let stayed = host.subviews.filter { $0 !== group && !before.contains(ObjectIdentifier($0)) }
+        configure(group, destination, stayed)
         return preferences
     }
 }

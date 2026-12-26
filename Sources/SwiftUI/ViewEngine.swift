@@ -10,8 +10,10 @@ import Combine
 internal import NashiRuntime
 
 // Internal Swift ABI entry point defined in QuartzCore/CALayer.swift.
-@_silgen_name("_NashiSetLayerGaussianBlur")
-private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
+@_silgen_name("_NashiAddLayerBlur")
+private func nashiAddLayerBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
+@_silgen_name("_NashiRemoveLayerBlurs")
+private func nashiRemoveLayerBlurs(_ layer: CALayer)
 
 @_silgen_name("_NashiSetLayerClipPath")
 internal func nashiSetLayerClipPath(_ layer: CALayer, _ path: CGPath)
@@ -50,8 +52,9 @@ internal struct SafeArea {
     var colorLayers: [CALayer] = []
     let animation = AnimationDriver()
     /// Counts what a draw puts on screen as UIKit views, which a scale cannot reach.
-    var placedViews: Int { formViews.count + indicatorViews.count + listContainers.count + persistentViewDraws }
-    var persistentViewDraws = 0
+    var placedViews: Int { formViews.count + indicatorViews.count + listContainers.count + keptViews.count }
+    /// The views this pass put or found in the hosting view, where they stay between passes.
+    var keptViews: [UIView] = []
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
     var scrollScope: ScrollScope?
@@ -71,12 +74,7 @@ internal struct SafeArea {
     var isDiscoveringListRows = false
     var isMeasuringListRow = false
     var recordRowTextFrame: ((CGRect) -> Void)?
-    private var drawingDestinationRevision = 0
-    var drawingView: UIView? {
-        didSet {
-            if oldValue !== drawingView { drawingDestinationRevision &+= 1 }
-        }
-    }
+    var drawingView: UIView?
     struct HitMask {
         let rect: CGRect
         let path: Path
@@ -369,6 +367,8 @@ internal struct SafeArea {
             textEntry.beginPass()
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
+            for view in keptViews { nashiRemoveLayerBlurs(view.layer) }
+            keptViews.removeAll()
             for view in indicatorViews { view.stop(); view.removeFromSuperview() }
             indicatorViews.removeAll()
             for container in listContainers { container.removeFromSuperview() }
@@ -649,38 +649,16 @@ internal struct SafeArea {
         destination.layer.addSublayer(layer)
         colorLayers.append(layer)
     }
-    func withBlur(_ radius: CGFloat, opaque: Bool, in rect: CGRect, _ draw: () -> Preferences) -> Preferences {
-        guard radius.isFinite, radius > 0, !rect.isEmpty, let host, !HiddenLayout.active else { return draw() }
-        let destination = drawingView ?? host
-        let destinationRevision = drawingDestinationRevision
-        let hostSubviews = host.subviews.map(ObjectIdentifier.init)
-        let destinationSubviews = destination.subviews.map(ObjectIdentifier.init)
-        let start = colorLayers.count
-        let preferences = noting({ self.withBlur(radius, opaque: opaque, in: rect, $0) }, draw)
-        let layers = Array(colorLayers.dropFirst(start))
-        let frame = destination.convert(rect, from: host.window)
-        if destinationRevision != drawingDestinationRevision || hostSubviews != host.subviews.map(ObjectIdentifier.init)
-            || destinationSubviews != destination.subviews.map(ObjectIdentifier.init)
-            || layers.contains(where: { $0.superlayer !== destination.layer }) {
-            // Preserve layout and report unsupported content when the hierarchy is rasterized.
-            let marker = UnresolvedBlurLayer()
-            marker.frame = frame
-            destination.layer.insertSublayer(marker, at: 0)
-            colorLayers.append(marker)
-            return preferences
+    /// Draws into a group that is blurred as one. What stays in the hosting view, as a navigation
+    /// view does, is blurred by itself.
+    func withBlur(_ radius: CGFloat, opaque: Bool, _ draw: () -> Preferences) -> Preferences {
+        let start = keptViews.count
+        return drawGroup("View.blur(radius:opaque:)", holding: draw) { group, _, stayed in
+            group.composes = true
+            var views = [group as UIView] + stayed
+            for view in self.keptViews.dropFirst(start) where !views.contains(view) { views.append(view) }
+            for view in views { nashiAddLayerBlur(view.layer, radius, opaque) }
         }
-        guard !layers.isEmpty else { return preferences }
-        let group = CALayer()
-        group.frame = frame
-        for layer in layers {
-            let local = layer.frame.offsetBy(dx: -frame.minX, dy: -frame.minY)
-            group.addSublayer(layer)
-            layer.frame = local
-        }
-        nashiSetLayerGaussianBlur(group, radius, opaque)
-        destination.layer.addSublayer(group)
-        colorLayers.replaceSubrange(start..., with: [group])
-        return preferences
     }
 
     /// Has `layer` paint its contents when they are first read, under the traits current now, by which a
@@ -921,13 +899,6 @@ internal struct SafeArea {
         var layout = build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
         if isBuildingList && layout.members == nil && layout.listEntries == nil { layout.rowIdentity = ObjectIdentifier(node) }
         return layout
-    }
-}
-
-private final class UnresolvedBlurLayer: CALayer {
-    override var backgroundColor: CGColor? {
-        get { nashiUnimplemented("View.blur(radius:opaque:)") }
-        set { nashiUnimplemented("View.blur(radius:opaque:)") }
     }
 }
 

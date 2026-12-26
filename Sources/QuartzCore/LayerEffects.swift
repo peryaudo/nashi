@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Shadows and color matrices on a composed layer, for SwiftUI's effects
+// Shadows, color matrices and blurs on a composed layer, for SwiftUI's effects
 // (docs/spec/SwiftUI/ViewEffects.md, "Drawing").
 import Foundation
 import CoreGraphics
@@ -10,6 +10,7 @@ internal enum NashiLayerEffect {
     /// Three rows of red, green, blue and a constant, on encoded unpremultiplied components.
     case colorMatrix([CGFloat])
     case shadow(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat, radius: CGFloat, offset: CGSize)
+    case blur(radius: CGFloat, opaque: Bool)
 }
 
 @_silgen_name("_NashiSetLayerClip")
@@ -53,6 +54,9 @@ extension CALayer {
     func renderEffects(in ctx: CGContext, _ render: (CGContext) -> Void) {
         let effect = nashiEffects.removeLast()
         defer { nashiEffects.append(effect) }
+        if case let .blur(radius, opaque) = effect {
+            return renderBlurred(radius: radius, opaque: opaque, in: ctx, render)
+        }
         ctx.saveGState()
         defer { ctx.restoreGState() }
         // The layer's own opacity fades it and its shadow together.
@@ -83,6 +87,8 @@ extension CALayer {
                                 dx: Int((offset.width * transform.a + offset.height * transform.c).rounded()),
                                 // The buffer's rows run against the device's y.
                                 dy: -Int((offset.width * transform.b + offset.height * transform.d).rounded()))
+            case .blur:
+                break
             }
         }
         ctx.endTransparencyLayer()
@@ -129,7 +135,7 @@ private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int,
         }
     }
     guard maxX >= 0 else { return }
-    let reach = Int((3 * sigma).rounded(.up))
+    let reach = nashiGaussianReach(sigma: Double(sigma))
     let left = max(0, minX + dx - reach), right = min(width - 1, maxX + dx + reach)
     let top = max(0, minY + dy - reach), bottom = min(height - 1, maxY + dy + reach)
     guard left <= right, top <= bottom else { return }
@@ -192,35 +198,23 @@ private struct NashiShadowKey: Equatable {
 
 /// The alpha of `key` moved and blurred, over the shadow's rectangle.
 private func nashiShadowPlane(_ key: NashiShadowKey) -> [Float] {
-    let (sigma, dx, dy, left, right, top, bottom) = (key.sigma, key.dx, key.dy, key.left, key.right, key.top, key.bottom)
-    let (minX, maxX, minY, maxY) = (0, key.width - 1, 0, key.alphas.count / key.width - 1)
-    let reach = Int((3 * sigma).rounded(.up))
-    var kernel: [Float] = (-reach...reach).map { reach == 0 ? 1 : Float(exp(-0.5 * pow(CGFloat($0) / sigma, 2))) }
-    let total = kernel.reduce(0, +)
-    kernel = kernel.map { $0 / total }
-    let columns = right - left + 1
-    var shadow = [Float](repeating: 0, count: columns * (bottom - top + 1))
-    // The source rows that reach the shadow, blurred across.
-    let firstRow = max(minY, top - dy - reach), lastRow = min(maxY, bottom - dy + reach)
-    guard firstRow <= lastRow else { return shadow }
-    var across = [Float](repeating: 0, count: columns * (lastRow - firstRow + 1))
-    for y in firstRow...lastRow {
-        for x in minX...maxX {
-            let value = Float(key.alphas[y * key.width + x])
-            if value == 0 { continue }
-            let first = max(left, x + dx - reach), last = min(right, x + dx + reach)
-            if first > last { continue }
-            for target in first...last {
-                across[(y - firstRow) * columns + target - left] += value * kernel[target - x - dx + reach]
-            }
-        }
+    let sigma = Double(key.sigma), reach = nashiGaussianReach(sigma: sigma)
+    // The box of the casting alpha and the reach around it, which holds all the blur carries.
+    let columns = key.width + 2 * reach, rows = key.alphas.count / key.width + 2 * reach
+    var around = [Float](repeating: 0, count: columns * rows)
+    for (index, value) in key.alphas.enumerated() {
+        around[(index / key.width + reach) * columns + index % key.width + reach] = Float(value)
     }
-    for y in top...bottom {
-        for offset in -reach...reach {
-            let source = y - dy - offset
-            guard source >= firstRow, source <= lastRow else { continue }
-            let weight = kernel[offset + reach]
-            for x in 0..<columns { shadow[(y - top) * columns + x] += weight * across[(source - firstRow) * columns + x] }
+    nashiGaussianBlur(&around, width: columns, height: rows, channels: 1, sigmaX: sigma, sigmaY: sigma)
+    let width = key.right - key.left + 1
+    var shadow = [Float](repeating: 0, count: width * (key.bottom - key.top + 1))
+    for y in key.top...key.bottom {
+        let row = y - key.dy + reach
+        guard row >= 0, row < rows else { continue }
+        for x in key.left...key.right {
+            let column = x - key.dx + reach
+            guard column >= 0, column < columns else { continue }
+            shadow[(y - key.top) * width + x - key.left] = around[row * columns + column]
         }
     }
     return shadow

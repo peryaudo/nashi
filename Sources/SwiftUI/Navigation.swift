@@ -591,7 +591,6 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: contentLeft - frame.minX, bottom: bottom + searchInset + bars.bottomInset, right: frame.maxX - contentRight), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
-                engine.persistentViewDraws += 1
                 let staysOnScreen = mount.visibleScreen == screenKeys.last
                 if !staysOnScreen {
                     mount.visibleScreen = screenKeys.last
@@ -618,6 +617,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     mount.automaticContainer?.removeFromSuperview()
                     if navigation.view.superview !== host { host.addSubview(navigation.view) }
                 }
+                engine.keptViews.append(automaticStyle ? navigation.view.superview ?? navigation.view : navigation.view)
                 if attaching { navigation.didMove(toParent: owner) }
                 let controllers = zip(screenKeys, screens).map { key, screen -> UIViewController in
                     let controller = mount.controllers[key] ?? NavigationHostingController(nibName: nil, bundle: nil)

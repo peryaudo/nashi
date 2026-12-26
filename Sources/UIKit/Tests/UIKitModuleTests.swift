@@ -3267,26 +3267,54 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
-    func testBlurRasterizationReportsUnsupportedViewContent() throws {
+    // The program prints, of what each half of the screen's columns shows, the box of the pixels
+    // that are not clear.
+    func testBlurRasterizationDrawsViewContentBlurred() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
         let source = """
             import SwiftUI
             import UIKit
             import CoreGraphics
+            @MainActor func content(_ kind: String) -> AnyView {
+                let square = Color(UIColor.blue).frame(width: 20, height: 20)
+                switch kind {
+                case "toggle": return AnyView(Toggle(isOn: .constant(true)) { square }.padding(40))
+                case "field": return AnyView(TextField("Name", text: .constant("Words")).textFieldStyle(.roundedBorder).padding(40))
+                case "scroll": return AnyView(ScrollView { square }.frame(width: 200, height: 100))
+                case "effect": return AnyView(square.scaleEffect(2).shadow(radius: 2))
+                case "navigation": return AnyView(NavigationStack { square.navigationTitle("Title") })
+                case "tabs": return AnyView(TabView { square.tabItem { Text("One") } })
+                default: return AnyView(List { Text("Row") })
+                }
+            }
             @MainActor func verify() {
-                let host = UIHostingController(rootView: Toggle(isOn: .constant(true)) {
-                    Color(UIColor.blue).frame(width: 20, height: 20)
-                }.blur(radius: 4))
+                let radius = CGFloat(Double(CommandLine.arguments[3])!)
+                let host = UIHostingController(rootView: content(CommandLine.arguments[2]).blur(radius: radius))
                 let window = UIWindow(frame: UIScreen.main.bounds)
                 window.rootViewController = host
                 window.makeKeyAndVisible()
+                host.view.backgroundColor = .clear
                 window.layoutIfNeeded()
                 if CommandLine.arguments[1] == "render" {
-                    let context = CGContext(data: nil, width: 16, height: 16, bitsPerComponent: 8,
+                    let width = Int(UIScreen.main.bounds.width), height = Int(UIScreen.main.bounds.height)
+                    let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                             bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
                     host.view.layer.render(in: context)
+                    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                    var partial = 0, drawn = 0
+                    var box = [width, height, -1, -1]
+                    for y in 0..<height {
+                        for x in 0..<width {
+                            let alpha = bytes[y * context.bytesPerRow + x * 4 + 3]
+                            if alpha == 0 { continue }
+                            drawn += 1
+                            if alpha < 255 { partial += 1 }
+                            box = [min(box[0], x), min(box[1], y), max(box[2], x), max(box[3], y)]
+                        }
+                    }
+                    print(box[0], box[1], box[2], box[3], partial, drawn)
                 }
             }
             MainActor.assumeIsolated { verify() }
@@ -3294,11 +3322,35 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let (compiled, program) = try build.compile(source, name: "swiftui-blur-view-content", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
-        let layout = try execute([program.path, "layout"])
-        XCTAssertTrue(layout.silentSuccess, layout.everything)
-        let render = try execute([program.path, "render"])
-        XCTAssertTrue(render.signalled, render.everything)
-        XCTAssertTrue(render.everything.contains("nashi: unimplemented API reached: View.blur(radius:opaque:) (declared at "), render.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let fonted = ["/usr/bin/env",
+                      "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                      "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                      program.path]
+        for kind in ["toggle", "field", "scroll", "effect", "navigation", "tabs", "list"] {
+            let layout = try execute(fonted + ["layout", kind, "4"])
+            XCTAssertTrue(layout.silentSuccess, "\(kind): \(layout.everything)")
+            let sharp = try execute(fonted + ["render", kind, "0"])
+            let blurred = try execute(fonted + ["render", kind, "4"])
+            for result in [sharp, blurred] {
+                XCTAssertEqual(result.status, 0, "\(kind): \(result.everything)")
+                XCTAssertFalse(result.signalled, "\(kind): \(result.everything)")
+                XCTAssertEqual(result.errors, "", kind)
+            }
+            let before = sharp.output.split(whereSeparator: \.isWhitespace).compactMap { Int($0) }
+            let after = blurred.output.split(whereSeparator: \.isWhitespace).compactMap { Int($0) }
+            XCTAssertEqual(before.count, 6, "\(kind): \(sharp.everything)")
+            XCTAssertEqual(after.count, 6, "\(kind): \(blurred.everything)")
+            guard before.count == 6, after.count == 6 else { continue }
+            // Content that fills the screen has no room to spread, only an edge to fade.
+            XCTAssertGreaterThan(after[4], before[4], "\(kind): \(before) \(after)")
+            if kind == "toggle" || kind == "field" || kind == "effect" {
+                XCTAssertLessThan(after[0], before[0], "\(kind): \(before) \(after)")
+                XCTAssertLessThan(after[1], before[1], "\(kind): \(before) \(after)")
+                XCTAssertGreaterThan(after[2], before[2], "\(kind): \(before) \(after)")
+                XCTAssertGreaterThan(after[3], before[3], "\(kind): \(before) \(after)")
+            }
+        }
     }
 
     func testDefaultRendererFormatPaintsWhatIsDrawn() throws {

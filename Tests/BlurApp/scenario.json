@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "project": "BlurApp.xcodeproj",
+  "target": "BlurApp",
+  "fixtures": [],
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "button-center", "action": "tap", "point": [0.5, 0.120137], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "button-halo", "action": "tap", "point": [0.360697, 0.120137], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "switch-center", "action": "tap", "point": [0.634328, 0.200229], "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+  ]
+}

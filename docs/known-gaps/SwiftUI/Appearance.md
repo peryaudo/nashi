@@ -11,7 +11,7 @@ https://developer.apple.com/documentation/swiftui.
   With it: calls of `body` per frame for a view that conforms to `Animatable`, calls of a `GeometryReader`'s closure and of `onPreferenceChange` during an animation, the moment of `onDisappear` after an animated
   removal, and what a second change does to a running animation.
 - Opacity applies to the existing drawn layers individually; compositing overlapping translucent layers as a single group is not covered by a pixel observation.
-- The pixels of a blur. Drawing a visible blur of nonzero radius traps on the target; see [Controls](Controls.md).
+- The pixels of a blur: see [ViewBlur](ViewBlur.md).
 - The mirroring that `flipsForRightToLeftLayoutDirection(true)` asks for where the direction is right to left: the pixels, and the fractional global frame changes inside the mirrored view (L3 of the memo). `flips_right_to_left` records the inner front and child origins shifted by 1/6 point with flipping on, whereas the target retains the original origins.
 
 ## Not verified against the oracle

@@ -1,0 +1,2 @@
+{"version": 1, "source": "Tests/BlurApp",
+ "recordings": [{"kind": "app-launch"}, {"kind": "app-scenario"}]}

@@ -502,11 +502,14 @@ internal nonisolated struct BlurLayoutView<Content: View>: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
-        guard radius != 0 else { return child }
         func mark(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
             result.draw = { rect, proposal in
-                engine.withBlur(radius, opaque: opaque, in: rect) { layout.draw(rect, proposal) }
+                // A negative or non-finite radius blurs nothing.
+                let model = radius.isFinite ? max(0, radius) : 0
+                let shown = engine.animation.shown([Double(model)], of: node, engine: engine)[0]
+                guard shown > 0 else { return layout.draw(rect, proposal) }
+                return engine.withBlur(shown, opaque: opaque) { layout.draw(rect, proposal) }
             }
             result.members = layout.members?.map(mark)
             return result
