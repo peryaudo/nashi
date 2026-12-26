@@ -232,12 +232,12 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 | U1, U2 | `appear_callbacks_around_inner_task`, `order_task_written_outside_appear`, `order_write_before_first_suspension` |
 | U3 | `nested_and_sibling_task_timing` |
 | U4 | `stacked_tasks_start_and_cancel`, `tasks_of_unlike_priority_each` |
-| U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window` |
+| U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window`, `tasks_in_sized_controller_without_window` |
 | U6 | `actor_of_closure_in_body`, `actor_of_passed_functions` |
 | U7, U8 | `priority_inside_the_action`, `name_inside_the_action` |
 | U9, U10 | `cancel_when_branch_removed`, `cancel_handler_on_id_change`, `sleep_in_view_that_stays`, `sleep_again_after_cancellation` |
-| U11 | `ignored_cancellation_writes_parent_state`, `ignored_cancellation_writes_own_state`, `id_change_with_ignored_cancellation` |
-| U12 | `cancel_on_root_replacement_and_release` |
+| U11 | `ignored_cancellation_writes_parent_state`, `ignored_cancellation_writes_own_state`, `id_change_with_ignored_cancellation`, `id_changes_twice_with_ignored_cancellation` |
+| U12 | `cancel_on_root_replacement_and_release`, `typed_root_replaced_then_controller_swapped_out` |
 | U13 to U15 | `id_change_order`, `id_several_writes_in_one_turn`, `id_changes_a_pass_apart`, `id_changes_well_apart`, `id_unchanged_while_body_reruns`, `id_custom_equality`, `id_optional_through_nil` |
 | U16 | `identity_change_and_branches`, `identity_of_a_stack_changed`, `removed_and_reinserted_three_times` |
 | U17 | `state_written_around_a_suspension`, `self_written_id_runs`, `model_written_id_runs` |
@@ -247,7 +247,7 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 | U21 | `sheet_content_and_presenter`, `cover_content_and_presenter` |
 | U22 | `pushed_screen_and_covered_screen` |
 | U23 | `tab_left_and_revisited`, `tabs_with_string_selection` |
-| U24 | `removal_held_in_transition`, `insertion_held_in_transition`, `brought_back_before_removal_ends` |
+| U24 | `removal_held_in_transition`, `insertion_held_in_transition`, `brought_back_before_removal_ends`, `removal_held_in_move`, `insertion_held_in_scale`, `brought_back_before_move_ends` |
 
 The area is in `conformance/TARGET_AREAS.txt`: its probes need the Nashi target.
 

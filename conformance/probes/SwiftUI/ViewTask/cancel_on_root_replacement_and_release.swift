@@ -42,7 +42,10 @@ func probe_SwiftUI_ViewTask_cancel_on_root_replacement_and_release(_ r: Recorder
     let journal = Journal()
     let controller = UIHostingController(rootView: AnyView(
         Color.red.frame(width: 40, height: 40).task { await waiting(journal, "first") }))
+    let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
+    let original = scene?.keyWindow
     var window: UIWindow? = UIWindow(frame: UIScreen.main.bounds)
+    defer { original?.makeKey() }
     window?.rootViewController = controller
     window?.makeKeyAndVisible()
     window?.layoutIfNeeded()
