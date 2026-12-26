@@ -946,6 +946,19 @@ class WholeInputs(unittest.TestCase):
             with mock.patch.dict(self.tool.ENV, {"NASHI_ITEM": "another/item", "NASHI_COMPILER_THREADS": "3"}):
                 self.assertEqual(other(), [])
 
+    def test_an_entry_of_a_search_path_that_a_shell_repeats_counts_once(self):
+        def told(value):
+            with mock.patch.dict(self.tool.ENV, {name: value for name in self.tool.SEARCH_PATHS}):
+                with mock.patch.object(self.tool, "WT", str(self.tree)):
+                    return self.inputs()["environment"], self.tool.toolchain()
+
+        once = told("/a:/b")
+        self.assertEqual(told("/a:/a:/b:/a"), once)
+        for other in ("/b:/a", "/a"):
+            now = told(other)
+            self.assertNotEqual(now[0], once[0], other)
+            self.assertNotEqual(now[1], once[1], other)
+
     def test_a_link_out_of_what_is_compared_and_an_untold_compiler_cannot_be_compared(self):
         link = self.tree / "ThirdParty/out"
         link.symlink_to("/usr/lib")

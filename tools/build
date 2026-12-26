@@ -345,6 +345,19 @@ def unit_names(framework_units):
     return [*framework_units, *(name for name in TARGET_UNITS if name != "frameworks")]
 
 
+# A shell that reads harness/env.sh, and ~/.nashi.env with it, again only repeats entries of these,
+# which changes nothing that is found.
+SEARCH_PATHS = ("PATH", "LD_LIBRARY_PATH") + tuple(name for name in build_units.ENVIRONMENT if name != "PKG_CONFIG_SYSROOT_DIR")
+
+
+def told(name):
+    """The variable `name` of the build's environment as it is compared: a search path without repeats."""
+    value = ENV.get(name)
+    if value is None or name not in SEARCH_PATHS:
+        return value
+    return os.pathsep.join(dict.fromkeys(value.split(os.pathsep)))
+
+
 def build_tools(swiftc):
     """What every unit is made with besides its own sources and command."""
     official = shutil.which("swiftc", path=ENV["PATH"])
@@ -355,7 +368,7 @@ def build_tools(swiftc):
             "swiftc": [swiftc, build_units.toolchain_identity(swiftc)] if swiftc else time.time_ns(),
             "official": [official, build_units.toolchain_identity(os.path.realpath(official))] if official else "absent",
             "system": build_units.digest(build_units.identity(build_units.SYSTEM_PACKAGES)),
-            "environment": {name: ENV.get(name) for name in build_units.ENVIRONMENT}}
+            "environment": {name: told(name) for name in build_units.ENVIRONMENT}}
 
 
 def toolchain():
@@ -393,9 +406,7 @@ def whole_inputs(swiftc):
             raise first_build.Unusable("%s links out of what is compared" % path)
     for script in BUILD_SCRIPTS:
         files.update(build_units.listing(os.path.join(WT, script), WT))
-    environment = {name: value for name, value in ENV.items() if BUILD_VARIABLES.fullmatch(name)}
-    # A shell that reads harness/env.sh again only repeats an entry.
-    environment["PATH"] = os.pathsep.join(dict.fromkeys(ENV.get("PATH", "").split(os.pathsep)))
+    environment = {name: told(name) for name in ENV if BUILD_VARIABLES.fullmatch(name)}
     tools = build_tools(swiftc)
     return {"files": build_units.digest(files),
             "compilers": build_units.digest([tools["swiftc"], tools["official"]]),

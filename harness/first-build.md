@@ -71,6 +71,10 @@ trees of the self-tests, the nightly and the replays of `harness/failure-origin`
   | `commands` | where `swiftc`, `clang`, `c++`, `ar`, `pkg-config`, `ccache` and `python3` are found on `PATH` |
   | `environment` | `PATH`, the variables of [target-reuse.md](target-reuse.md) and the others of `BUILD_VARIABLES` in `tools/build`, with the worktree's path written the same for every worktree |
 
+  In `PATH`, `LD_LIBRARY_PATH` and the search paths of [target-reuse.md](target-reuse.md) an
+  entry that stands twice counts once, here and in the toolchain's digest: a shell that reads
+  `harness/env.sh` again repeats one.
+
   A tree that is a link, a link out of the three trees, an entry that is no file, link or
   directory, or a compiler that cannot be told compares with nothing.
 - The toolchain of the manifest is the worktree's, and every file has its digest.
