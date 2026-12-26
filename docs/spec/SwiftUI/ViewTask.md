@@ -271,6 +271,10 @@ How the timed records are made:
 - `tasks_in_sized_controller_without_window` records, for a controller never put in a window, `onAppear` and the actions
   after `sizeThatFits` alone, after a bounds change with layout alone, after both, and after the controller's release
   (U5).
+- `task_in_controller_without_window` and `tasks_in_sized_controller_without_window` then write a `task(id:)` value,
+  wait without a layout, lay out again and release the controller, and record the ids that start, the cancellations and
+  `onDisappear`. Until they are recorded, the target's rendering on a new layout only, and no `onDisappear` at release,
+  are not known to hold.
 
 ## Not probed
 

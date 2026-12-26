@@ -27,6 +27,17 @@ private final class Journal: @unchecked Sendable {
 }
 
 @MainActor
+private func waiting(_ journal: Journal, _ name: String) async {
+    journal.note(name + " start")
+    do {
+        try await Task.sleep(for: .seconds(30))
+        journal.note(name + " slept")
+    } catch {
+        journal.note(name + (error is CancellationError ? " cancelled " : " failed ") + String(Task.isCancelled))
+    }
+}
+
+@MainActor
 private final class Driver {
     var set: (Int) -> Void = { _ in }
     var end: () -> Void = {}
@@ -55,15 +66,29 @@ private struct Stage<Content: View>: View {
 @MainActor
 func probe_SwiftUI_ViewTask_task_in_controller_without_window(_ r: Recorder) {
     let journal = Journal(), driver = Driver()
-    let root = Stage(driver) { _ in
+    let root = Stage(driver, start: 3) { value in
+        let current = value.wrappedValue
         Color.red.frame(width: 40, height: 40)
             .onAppear { journal.note("onAppear") }
+            .onDisappear { journal.note("onDisappear") }
             .task { journal.note("task") }
+            .task(id: current) { await waiting(journal, "id \(current)") }
     }
-    let controller = UIHostingController(rootView: root)
-    controller.view.frame = CGRect(x: 0, y: 0, width: 200, height: 200)
-    controller.view.layoutIfNeeded()
-    r.record("laidOut", journal.drain())
+    autoreleasepool {
+        let controller = UIHostingController(rootView: root)
+        controller.view.frame = CGRect(x: 0, y: 0, width: 200, height: 200)
+        controller.view.layoutIfNeeded()
+        r.record("laidOut", journal.drain())
+        ProbeRunLoop.run(for: 0.15)
+        r.record("later", journal.drain())
+        driver.set(4)
+        ProbeRunLoop.run(for: 0.1)
+        r.record("written", journal.drain())
+        controller.view.setNeedsLayout()
+        controller.view.layoutIfNeeded()
+        ProbeRunLoop.run(for: 0.1)
+        r.record("laidOutAgain", journal.drain())
+    }
     ProbeRunLoop.run(for: 0.15)
-    r.record("later", journal.drain())
+    r.record("released", journal.drain())
 }

@@ -43,19 +43,37 @@ private struct Seen {
     let actions = Journal()
 
     func record(_ r: Recorder, _ key: String) {
-        r.record(key + " onAppear", callbacks.drain())
+        r.record(key + " callbacks", callbacks.drain())
         r.record(key + " actions", actions.drain().sorted())
     }
 }
 
 @MainActor
-private func controller(_ seen: Seen) -> UIHostingController<AnyView> {
-    UIHostingController(rootView: AnyView(VStack(spacing: 0) {
-        Text("top")
-            .onAppear { seen.callbacks.note("top") }
-            .task(priority: .high) { await waiting(seen.actions, "plain") }
-        Text("bottom").task(id: 8) { await waiting(seen.actions, "keyed") }
-    }))
+private final class Writer {
+    var write: (Int) -> Void = { _ in }
+}
+
+private struct Pair: View {
+    let seen: Seen
+    let writer: Writer
+    @State private var key = 8
+
+    var body: some View {
+        writer.write = { key = $0 }
+        let current = key
+        return VStack(spacing: 0) {
+            Text("top")
+                .onAppear { seen.callbacks.note("top appeared") }
+                .onDisappear { seen.callbacks.note("top disappeared") }
+                .task(priority: .high) { await waiting(seen.actions, "plain") }
+            Text("bottom").task(id: current) { await waiting(seen.actions, "keyed \(current)") }
+        }
+    }
+}
+
+@MainActor
+private func controller(_ seen: Seen, _ writer: Writer = Writer()) -> UIHostingController<AnyView> {
+    UIHostingController(rootView: AnyView(Pair(seen: seen, writer: writer)))
 }
 
 @MainActor
@@ -70,12 +88,14 @@ private func lay(_ controller: UIViewController) {
     controller.view.layoutIfNeeded()
 }
 
-/// Which call on a controller that is never put in a window starts its two tasks, and whether releasing it cancels them.
+/// Which call on a controller that is never put in a window starts its two tasks, what a later write of the `id` does
+/// without and with another layout, and what releasing the controller does.
 @MainActor
 func probe_SwiftUI_ViewTask_tasks_in_sized_controller_without_window(_ r: Recorder) {
     let sizedOnly = Seen(), laidOnly = Seen(), both = Seen()
+    let writer = Writer()
     autoreleasepool {
-        let first = controller(sizedOnly), second = controller(laidOnly), third = controller(both)
+        let first = controller(sizedOnly), second = controller(laidOnly), third = controller(both, writer)
         size(first)
         sizedOnly.record(r, "sizeThatFits returned")
         lay(second)
@@ -88,6 +108,12 @@ func probe_SwiftUI_ViewTask_tasks_in_sized_controller_without_window(_ r: Record
         sizedOnly.record(r, "sizeThatFits later")
         laidOnly.record(r, "layout later")
         both.record(r, "both later")
+        writer.write(9)
+        ProbeRunLoop.run(for: 0.1)
+        both.record(r, "both written")
+        lay(third)
+        ProbeRunLoop.run(for: 0.1)
+        both.record(r, "both laid out again")
         withExtendedLifetime((first, second, third)) {}
     }
     ProbeRunLoop.run(for: 0.15)
