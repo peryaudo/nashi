@@ -118,6 +118,9 @@ keeps" as far as it speaks of the launch.
   row 17, and after `back` rows 13 to 17 after the slider. No rule for it follows.
 - Whether a cell is ever dropped or used again for another row: the 19 rows of that form all keep theirs.
   `Tests/ListCellsApp` asks this of 48 rows.
+- The item's goal asks for drags in that app, and it has none: it scrolls by animated `setContentOffset` from buttons,
+  since the scenario runner of the item's branch, which the recording runs, has no `swipe` action. What a finger's drags do
+  to the cells of a list that long is not recorded; the same app recorded with `swipe` steps would settle it.
 
 ## Collection links in an app root (M14)
 
