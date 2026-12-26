@@ -181,21 +181,29 @@ The whole command is replayed instead, on both trees, when:
 - a unit was called varying by a narrow replay at the item's previous landing;
 - the item tree or the root checkout has no `harness/replay_cases.py`, or the
   [replay record](#narrow-replay-of-a-probe-run) cannot be read;
-- the run of the cases gave no verdict in either tree: a named case is missing there, a build or the
+- a run of the cases, a [repeated one](#a-case-the-ledger-knows) among them, gave no verdict in either tree: a named case is missing there, a build or the
   run ended with a status other than 0 or 1, a named Swift case did not end, or a test run failed
   without naming a case;
-- a case that failed alone on the item and passed alone on main failed in a whole run of the last
-  seven days, so that its run alone is not enough to call it the item's. A ledger that cannot be read
-  has the same effect and is reported in `record_error`.
+- the ledger of observations, which a case that failed alone on the item and passed alone on main
+  is looked up in, cannot be read, which is reported in `record_error`.
 
-The last rule reads the [ledger](#unit-test-observations-version-1): a row of the case whose
-`time_ns` is at most seven days old, from any item, is a whole run on a tree of main (with that item's
-change) that had it failing. The nightly runs probes and no unit test, so its results, the ledger's
+### A case the ledger knows
+
+When a case fails alone on the item and passes alone on main, and the
+[ledger](#unit-test-observations-version-1) has a row of it from the last seven days, one run on each
+tree is not enough to call it the item's. A row is one of that case, from any item, whose `time_ns`
+is at most seven days old. The nightly runs probes and no unit test, so its results, the ledger's
 `nightly` rows, name areas and never a case.
 
+Such a case runs by itself twice more on each tree, by the same command and kind of build, on the two
+trees that are built already. If it failed all three times on the item and passed all three times on
+main, it is the item's. If either tree gave both results, it is `varying` and is observed as such.
+The whole command is not run for it in either case. A repeated run without a verdict leads to the
+whole command on both trees, as a first one does.
+
 A case that fails alone on the item and passes on main alone is otherwise the item's. A case that
-passes alone on the item is `varying` and named in `seen_alone`, and the replay record holds it, so
-that the next failure of it in this item runs whole.
+passes alone on the item, or that its repeated runs call `varying`, is named in `seen_alone`, and the
+replay record holds it, so that the next failure of it in this item runs whole.
 
 ### What a replay gave the verdict
 
@@ -203,8 +211,16 @@ An answer of replays has `"replayed": {"narrow": [...], "whole": [...]}`, which 
 that were replayed by what decided them: `narrow` for a run of the areas of a probe run or of the
 cases alone, `whole` for the command as reported, including one that ran whole after a narrow run.
 Units of `without_replay` and `listed` are in neither. `seen_alone`, absent when empty, lists the
-`varying` units that a narrow replay called so. An `unavailable` answer has neither field, and an
-answer that replayed nothing has none.
+`varying` units that a narrow replay called so.
+
+`repeated`, absent when empty, says for each case that [ran again](#a-case-the-ledger-knows), and was
+judged by those runs, how often it ran and failed on each tree, the first run included:
+
+```json
+{"repeated":[{"unit":["<command>","Suite.testOne"],"item":{"runs":3,"failed":3},"main":{"runs":3,"failed":0}}]}
+```
+
+An `unavailable` answer has none of these fields, and an answer that replayed nothing has none.
 
 On 2026-12-25 the replay of one XCTest case
 (`UnimplementedTests.testMessageNamesTheAPIAndWhereItIsDeclared`) took 9 s on an item tree that is
@@ -214,7 +230,8 @@ minutes for `SwiftUI/Toolbars` on 2026-12-24 (the item's figure).
 ## Classification
 
 - `varying` means the unit disappeared on the unchanged item, regardless
-  of the replay on main.
+  of the replay on main, or that the [repeated runs](#a-case-the-ledger-knows)
+  of a case gave both results on a tree.
 - `main` means the unit failed again on both trees.
 - `item` means it failed again on the item alone.
 

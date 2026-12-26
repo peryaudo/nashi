@@ -4453,7 +4453,8 @@ if {trigger} and not listing.exists():
     def one_test_stand_ins(self):
         """`tools/build --only` and check-suites as harness/replay_cases.py reads them. The cases
         each tree fails, lacks or crashes in come from <SIDE>_CASES, _MISSING and _CRASH, and
-        those the whole command fails from <SIDE>_WHOLE, separated by semicolons."""
+        those the whole command fails from <SIDE>_WHOLE, separated by semicolons. A name followed
+        by #<n> holds for the tree's nth run of those names only."""
         write(self.path / "tools/build", r'''#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 import os, sys
@@ -4464,7 +4465,11 @@ with open(os.environ["REPLAYS"], "a") as log:
 if "--only" not in args:
     sys.exit(int(os.environ["BUILD_STATUS"]))
 side = "main" if Path.cwd().name == "main" else "item"
-said = lambda name: os.environ.get(f"{side.upper()}_{name}", "").split(";")
+run = f"{os.getcwd()}|tools/build {' '.join(args)}"
+turn = str(Path(os.environ["REPLAYS"]).read_text().splitlines().count(run))
+def said(name):
+    entries = (entry.partition("#") for entry in os.environ.get(f"{side.upper()}_{name}", "").split(";"))
+    return [case for case, _, only in entries if only in ("", turn)]
 names = args[args.index("--only") + 1].split(",")
 if set(names) & set(said("MISSING")):
     print("tools/build: error: no XCTest test has the name " + names[0])
@@ -5188,22 +5193,70 @@ class NarrowCasesTest(FailureOriginTest.__base__):
         self.assertEqual(self.origin(self.swift, ITEM_WHOLE=self.swift),
                          (self.answer(item=[self.swift], whole=[self.swift]), self.whole_runs))
 
-    def test_a_case_a_whole_run_had_failing_this_week_is_decided_by_whole_runs(self):
-        self.failed_before(self.swift, 6)
-        narrow = [self.only("Suite/testOne")] * 2
-        # It fails alone on the item alone, and in the whole run on both trees.
+    def repeated(self, case, item, main):
+        return dict(unit=[self.suites, case], item=dict(runs=3, failed=item), main=dict(runs=3, failed=main))
+
+    def sides(self):
+        return ["main" if line.split("|")[0].endswith("/main") else "item"
+                for line in self.log.read_text().splitlines()]
+
+    def test_a_case_the_ledger_had_failing_this_week_runs_alone_twice_more_on_each_tree(self):
+        narrow = [self.only("Suite/testOne")] * 6
+        record = self.path / "harness/state/failure-origin" / (self.wt.name + ".json")
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        turns = lambda *runs: ";".join(f"Suite/testOne#{run}" for run in runs)
+        for name, trees, item, main in (
+                ("every run on the item alone", dict(ITEM_CASES="Suite/testOne"), 3, 0),
+                ("passed once on the item", dict(ITEM_CASES=turns(1, 3)), 2, 0),
+                ("passed both times more on the item", dict(ITEM_CASES=turns(1)), 1, 0),
+                ("failed once on main", dict(ITEM_CASES="Suite/testOne", MAIN_CASES=turns(3)), 3, 1),
+                ("failed both times more on main", dict(ITEM_CASES="Suite/testOne", MAIN_CASES=turns(2, 3)), 3, 2)):
+            with self.subTest(name):
+                record.unlink(missing_ok=True)
+                self.failed_before(self.swift, 6)
+                if (item, main) == (3, 0):
+                    expected = self.answer(item=[self.swift], narrow=[self.swift])
+                else:
+                    expected = self.answer(varying=[self.swift], narrow=[self.swift])
+                expected["repeated"] = [self.repeated(self.swift, item, main)]
+                # No whole run is made, and each tree runs the case three times.
+                self.assertEqual(self.origin(self.swift, **trees), (expected, narrow))
+                self.assertEqual(self.sides(), ["item", "main"] * 3)
+                observed = [json.loads(line) for line in ledger.read_text().splitlines()]
+                self.assertEqual([row["case"] for row in observed if row["item"] == ITEM],
+                                 [self.swift] if expected["varying"] else [])
+
+    def test_only_the_case_the_ledger_speaks_of_runs_again(self):
+        self.failed_before(self.other, 1)
+        both = self.only("Suite/testOne", "Suite/testTwo")
         self.assertEqual(
-            self.origin(self.swift, ITEM_CASES="Suite/testOne", ITEM_WHOLE=self.swift, MAIN_WHOLE=self.swift),
-            (self.answer(main=[self.swift], whole=[self.swift]), narrow + self.whole_runs))
+            self.origin(self.swift, self.other, ITEM_CASES="Suite/testOne;Suite/testTwo"),
+            (self.answer(item=[self.swift, self.other], narrow=[self.swift, self.other],
+                         repeated=[self.repeated(self.other, 3, 0)]),
+             [both] * 2 + [self.only("Suite/testTwo")] * 4))
+
+    def test_a_repeated_run_without_a_verdict_is_followed_by_whole_runs(self):
+        alone = self.only("Suite/testOne")
+        for name, trees, runs in (
+                ("missing on the item", dict(ITEM_MISSING="Suite/testOne#2"), 3),
+                ("crash on main", dict(ITEM_CASES="Suite/testOne", MAIN_CRASH="Suite/testOne#3"), 6)):
+            with self.subTest(name):
+                self.failed_before(self.swift, 6)
+                trees = dict(dict(ITEM_CASES="Suite/testOne", ITEM_WHOLE=self.swift), **trees)
+                self.assertEqual(self.origin(self.swift, **trees),
+                                 (self.answer(item=[self.swift], whole=[self.swift]),
+                                  [alone] * runs + self.whole_runs))
 
     def test_the_ledger_speaks_only_of_the_case_and_of_the_last_seven_days(self):
-        for case, days in ((self.swift, 8), (self.other, 1)):
+        for case, days, more in ((self.swift, 8, False), (self.other, 1, False), (self.swift, 6, True)):
             with self.subTest(case=case, days=days):
                 (self.path / "harness/state/failure-origin" / (self.wt.name + ".json")).unlink(missing_ok=True)
                 self.failed_before(case, days)
+                expected = self.answer(item=[self.swift], narrow=[self.swift])
+                if more:
+                    expected["repeated"] = [self.repeated(self.swift, 3, 0)]
                 self.assertEqual(self.origin(self.swift, ITEM_CASES="Suite/testOne"),
-                                 (self.answer(item=[self.swift], narrow=[self.swift]),
-                                  [self.only("Suite/testOne")] * 2))
+                                 (expected, [self.only("Suite/testOne")] * (6 if more else 2)))
 
     def test_an_unreadable_ledger_is_not_read_as_no_failure(self):
         ledger = self.path / "harness/state/flaky/observations.jsonl"
