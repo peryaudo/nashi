@@ -52,6 +52,8 @@ Use `git commit -m <message> -- <each file written out>` for every commit. The r
 
 Iterate with narrow commands in the worktree, which the flow has already built: `make build`, `make conform FILTER=<Module>/<Area>`, or `make conform FILTER=<Module>/<Area>/<probe>` for one probe. A unit test your step needs runs alone by `make test ONLY=<module.Class.method>` for a Python test of `Tests/NashiBuildTests`, or `make test ONLY=<Suite>` and `make test ONLY=<Suite>/<test>` for an XCTest suite or case. Several tests go into one call, separated by commas. The whole suite and the affected modules are run by `make check` at the landing, so do not run them in Work, unless the change is to the build or the tests themselves. Never run `make check`, `harness/land` or `harness/oracle-request`: the flow does. A `work` build is not optimized, so judge a timeout or a cost on a `full` build only (`NASHI_BUILD_KIND=full`).
 
+The machine is kept busy on purpose, so never sleep or poll its load to wait until it is calm. Measure a cost as processor time on a `full` build, run old and new code in turn at the same load, take the smallest of several runs of each, and state the load. Judge a goal's bound of time, also one that names an idle machine or seconds of the clock, by the ratio of new to old, while the limits that tests and probes hold stay as they are.
+
 Rules:
 - A declared but unimplemented API has the body `nashiUnimplemented("<Type.member>")` and nothing else (R8).
 - Never return a made-up value or silently do nothing where real behavior is missing (R9).
