@@ -2483,9 +2483,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout.splitlines(), [
@@ -3449,9 +3447,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
@@ -3828,7 +3824,7 @@ precondition(germanSize.width > englishSize.width)
                                NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
-            width, height, first, again = (float(value) for value in run.stdout.split())
+            width, height, first, again, unbounded, reasked = (float(value) for value in run.stdout.split())
             # 2000 characters of about 17 points fill between 100 and 150 lines of 300 points.
             self.assertGreater(width, 270)
             self.assertLessEqual(width, 300)
@@ -3837,6 +3833,7 @@ precondition(germanSize.width > englishSize.width)
             print(f"long text: first layout {first:.3f} s, again {again:.4f} s ", file=sys.stderr)
             self.assertLessEqual(first, 0.5)
             self.assertLess(again, first / 4)
+            self.assertLess(reasked, unbounded / 4)
 
     def test_swiftui_text_contents_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-text-contents-picture-") as scratch:
@@ -5037,9 +5034,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
             for case in ("system-design", "font-weight", "custom-weight"):
@@ -5122,9 +5117,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
@@ -5141,9 +5134,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
@@ -5191,9 +5182,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
@@ -5210,9 +5199,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
@@ -5229,9 +5216,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
@@ -5498,9 +5483,7 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             environment = dict(os.environ,
                                NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_REGULAR=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Regular.ttf"),
-                               NASHI_SYSTEM_FONT_JAPANESE_BOLD=str(REPOSITORY / "ThirdParty/biz-udgothic/BIZUDGothic-Bold.ttf"))
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             self.assertEqual(run.stdout.splitlines(), ["launch order checked"])

@@ -40,6 +40,11 @@ internal struct TextLayoutKey: Hashable {
     var scale: CGFloat
 }
 
+/// A proposal as a key: a dimension that is not finite bounds nothing, and NaN would equal nothing.
+internal func layoutKey(_ proposal: CGSize) -> [CGFloat] {
+    [proposal.width, proposal.height].map { $0.isFinite ? $0 : .infinity }
+}
+
 @MainActor internal var textLayouts = RecentValues<TextLayoutKey, (face: FontFace, result: TextLayoutResult)>()
 
 /// What the face of a character in a text follows from. The value keeps both faces alive.

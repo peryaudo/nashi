@@ -131,7 +131,7 @@ extension Text {
         let text = modifiers.cased(text)
         if modifiers.scaleFactor < 1 { return scaledLayout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers) }
         let scale = UIScreen.main.scale
-        let key = TextLayoutKey(text: text, font: font, tracked: nashiTrackedSize(font), face: ObjectIdentifier(face), proposal: [proposal.width, proposal.height],
+        let key = TextLayoutKey(text: text, font: font, tracked: nashiTrackedSize(font), face: ObjectIdentifier(face), proposal: layoutKey(proposal),
                                 alignment: alignment, direction: direction, lineLimit: modifiers.lineLimit, lineFloor: modifiers.lineFloor,
                                 spacing: modifiers.spacing, truncation: modifiers.truncation, kerning: modifiers.kerning, scale: scale)
         if let made = textLayouts[key] { return made.result }

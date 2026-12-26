@@ -780,13 +780,13 @@ private struct StyledShaping: Hashable {
     var length: Int
     var font: UIFont
     var face: ObjectIdentifier
-    var metrics: [CGFloat]
+    var metrics: [UInt64]
 
     init(_ run: StyledRun) {
         length = run.string.utf8.count
         font = run.font
         face = ObjectIdentifier(run.face)
-        metrics = [run.spacing, run.baselineOffset, run.ascender, nashiTrackedSize(run.font) ?? 0]
+        metrics = [run.spacing, run.baselineOffset, run.ascender, nashiTrackedSize(run.font) ?? 0].map { Double($0).bitPattern }
     }
 }
 
@@ -1101,9 +1101,9 @@ extension ViewEngine {
         // Sizing, baselines, links and drawing ask for the same sizes.
         var made: [[CGFloat]: StyledLayout] = [:]
         let styled = { (size: CGSize) in
-            if let layout = made[[size.width, size.height]] { return layout }
+            if let layout = made[layoutKey(size)] { return layout }
             let layout = styledLayout(runs, empty: fallback, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
-            made[[size.width, size.height]] = layout
+            made[layoutKey(size)] = layout
             return layout
         }
         let sizing: (CGSize) -> CGSize = uniform

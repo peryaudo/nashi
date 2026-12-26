@@ -16,9 +16,9 @@ private func processorTime() -> Double {
         let sentence = "火山灰の地層を顕微鏡で調べると、「軽石」や鉱物の粒がbasaltの破片と混じり、約7kmの範囲に積もっている。"
         let long = String(String(repeating: sentence, count: 2000 / sentence.count + 1).prefix(2000))
         precondition(long.count == 2000)
-        func size(_ string: String) -> CGSize {
+        func size(_ string: String, height: CGFloat = .greatestFiniteMagnitude) -> CGSize {
             UIHostingController(rootView: Text(verbatim: string).font(.system(size: 17)))
-                .sizeThatFits(in: CGSize(width: 300, height: CGFloat.greatestFiniteMagnitude))
+                .sizeThatFits(in: CGSize(width: 300, height: height))
         }
         // Loads the fonts.
         _ = size(sentence)
@@ -28,6 +28,12 @@ private func processorTime() -> Double {
         let second = size(long)
         let asked = processorTime()
         precondition(first == second)
-        print(Double(first.width), Double(first.height), made - start, asked - made)
+        // A dimension left unspecified, as a scroll view proposes its height.
+        let open = size(long, height: .nan)
+        let opened = processorTime()
+        let reopened = size(long, height: .nan)
+        let done = processorTime()
+        precondition(open == first && reopened == first)
+        print(Double(first.width), Double(first.height), made - start, asked - made, opened - asked, done - opened)
     }
 }
