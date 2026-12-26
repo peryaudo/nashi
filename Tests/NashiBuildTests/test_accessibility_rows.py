@@ -24,12 +24,6 @@ ACROSS.update({(15, 2, 0): 2.5, (15, 4, 2): 4, (15, 5, 2): 4, (16, 1, 1): 2})
 # Elements the target draws with stand-in symbols, a couple of points larger.
 SYMBOLS = {(page, 5, element) for page in range(5, 11) for element in (0, 2)}
 
-# How much lower, in points, the target puts an element of page 16: a list row holding a slider is 9 points
-# higher than the recording's, and the slider stands 13/3 lower in it.
-SHIFTS = {(16, 1, 0): 4.5, (16, 1, 1): 13 / 3, (16, 9, 0): 13 + 1 / 3}
-SHIFTS.update({(16, row, element): 9 for row in range(2, 9) for element in (0, 1)})
-SHIFTS.update({(16, row, element): 18 for row in range(10, 13) for element in (0, 1)})
-
 
 def visible(node):
     if not node.get("isHidden"):
@@ -87,7 +81,7 @@ class ElementsOfRowsTests(unittest.TestCase):
                 slack = 2.5 if key in SYMBOLS else 0.7
                 # Widths follow the fonts and the stand-in symbols: centres, tops and heights are compared.
                 self.assertAlmostEqual(x + width / 2, left + wide / 2, delta=ACROSS.get(key, 1.5), msg=where)
-                self.assertAlmostEqual(y + height / 2 - SHIFTS.get(key, 0), top + high / 2, delta=slack, msg=where)
+                self.assertAlmostEqual(y + height / 2, top + high / 2, delta=slack, msg=where)
                 self.assertAlmostEqual(height, high, delta=slack, msg=where)
 
 if __name__ == "__main__":

@@ -268,8 +268,12 @@ internal struct FormDragRegion {
 extension Slider: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
-        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect, _ in
+        // In a list row a slider asks for no more than the row's least height leaves between its insets
+        // (FormControls memo, "A slider in a list row"), and draws about the middle of what it got.
+        let inRow = engine.isBuildingList && !environment[ListHeaderKey.self]
+        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: inRow ? 22 : 31) }, draw: { placed, _ in
             guard !HiddenLayout.active else { return [:] }
+            let rect = inRow ? CGRect(x: placed.minX, y: placed.midY - 15.5, width: placed.width, height: 31) : placed
             let slider = node.hostedSlider ?? UISlider(frame: .zero)
             node.hostedSlider = slider
             for subview in slider.subviews { subview.removeFromSuperview() }

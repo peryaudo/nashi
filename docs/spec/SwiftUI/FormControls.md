@@ -316,6 +316,15 @@ Not probed: values between the ends on a narrow slider where the formula is nega
 settled by the filled track at 0.25 and 0.75 of widths 0 and 10. Not probed either: `opacity(_:)` on a container of a `List` or a
 navigation container, whose own UIKit views the target does not fade.
 
+## A slider in a list row
+
+`Tests/ElementsOfRowsApp` (page 16) and `Tests/AccessibilityModifiersApp` (page 26) record rows of a plain list that hold
+a slider, alone or after a `Text` in an `HStack`: the row has the 52 points of a row of one line of text, not the 31 of
+the slider and the row's 15 above and below, and the slider's 31 points lie about the row's middle. On the target a
+slider in a list row asks for 22 points, which is what those 52 leave, and draws 31 about their middle. Not probed: a
+slider beside other content of its row in a `VStack`, or in a row taller than 52 points; the target counts 22 there
+too, so the slider reaches 4.5 points past its place above and below.
+
 ## Unspecified: remaining or additional cases
 
 ### All controls

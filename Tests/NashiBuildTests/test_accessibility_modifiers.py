@@ -31,9 +31,6 @@ DIFFERENCES = {
 # The title the recording's navigation bar lists, by page and element; the target's bar lists none.
 NAVIGATION_TITLES = {(25, 8), (30, 4)}
 
-# How much lower, in points, the target puts an element: its slider is placed lower in its row.
-ROW_SHIFTS = {(26, 9): 31 / 3 - 6}
-
 # Elements whose frame holds the stand-in image, 20 points square, where the recording has a symbol's.
 IMAGES = {(2, 3), (6, 12), (6, 13), (15, 5), (23, 5), (24, 9)}
 
@@ -151,7 +148,7 @@ class AccessibilityModifierTests(unittest.TestCase):
             across = 2 if (number, index) == (26, 6) else 1.5
             self.assertAlmostEqual(x + width / 2, left + wide / 2, delta=across, msg="element %d" % index)
             slack = 2.5 if (number, index) in IMAGES else 0.7
-            self.assertAlmostEqual(y + height / 2 - ROW_SHIFTS.get((number, index), 0), top + high / 2,
+            self.assertAlmostEqual(y + height / 2, top + high / 2,
                                    delta=slack, msg="element %d" % index)
             self.assertAlmostEqual(height, high, delta=slack,
                                    msg="element %d" % index)
