@@ -486,6 +486,7 @@ open class RunLoop: NSObject {
             }
         }
         RunLoopLock.unlock()
+        if !due.isEmpty { SessionClock.shared?.taken() }
         due.removeAll()
         RunLoopLock.lock()
     }

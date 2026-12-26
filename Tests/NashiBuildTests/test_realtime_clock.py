@@ -104,7 +104,8 @@ LATE = 1.0
 class RealtimeClockTests(unittest.TestCase):
     @contextlib.contextmanager
     def app(self):
-        """The app built; gives a function that runs `nashi`, one that reads the log and one that launches."""
+        """The app built; gives a function that runs `nashi`, one that reads the log and one that launches,
+        which gives the app's process id."""
         with tempfile.TemporaryDirectory(prefix="nashi-realtime-") as scratch:
             package = test_build.BuildTests.make_package(self, scratch)
             log = Path(scratch) / "clock.log"
@@ -126,12 +127,18 @@ class RealtimeClockTests(unittest.TestCase):
                 log.write_text("")
                 session = command("run", *arguments).strip()
                 pids.append(int((package / ".nashi/sessions" / session / "pid").read_text()))
+                return pids[-1]
 
             try:
                 yield command, lines, launch
             finally:
                 for pid in pids:
                     os.kill(pid, signal.SIGKILL)
+
+    def sleeps(self, pid):
+        """How often the app's main thread has given up its processor to wait, however long it then waited for one."""
+        status = Path(f"/proc/{pid}/task/{pid}/status").read_text()
+        return int(status.split("\nvoluntary_ctxt_switches:")[1].split()[0])
 
     def read_clock(self, command):
         """The session's time in seconds and its mode, with the machine's time before and after the reading."""
@@ -220,19 +227,22 @@ class RealtimeClockTests(unittest.TestCase):
             self.assertLessEqual(resumed[0] - stopped[0], resumed[3] - stopped[3] + 0.01)
 
     def test_commands_return_while_something_is_always_due(self):
+        # A command that waited for the clock to rest would never answer here, and `command` fails one that
+        # does not. How long they take is the machine's: nothing here limits it.
         with self.app() as (command, lines, launch), tempfile.TemporaryDirectory(prefix="nashi-shots-") as shots:
-            launch("--arg", "busy")
+            pid = launch("--arg", "busy")
             command("clock", "mode", "realtime")
             first = self.read_clock(command)
-            started = time.monotonic()
             command("tap", "150,125")
             command("tree")
             self.red_edge(command, Path(shots))
+            slept = self.sleeps(pid)
             command("clock", "advance", "5")
+            # The timer is due at each of 5000 milliseconds. A wait of real time for each of them would be
+            # work of the advance that no processor shortens.
+            self.assertLess(self.sleeps(pid) - slept, 5000)
             self.assertEqual(self.red_edge(command, Path(shots))[0], 200)
             later = self.read_clock(command)
-            # Waiting for the clock to rest would end only at the limit of the request.
-            self.assertLess(time.monotonic() - started, 60)
             self.assert_follows(first, later, moved=5)
             self.assertEqual([line[0] for line in lines()][:1], ["tapped"])
             command("clock", "mode", "settled")

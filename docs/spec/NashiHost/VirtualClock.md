@@ -52,6 +52,10 @@ of the app runs or waits for a CPU, behind what is queued on the main queue, and
 gives 20 ms of real time more. Work that sleeps in the system longer than that, as a request to a far server, and waits
 for no deadline of the clock is not waited for. A thread that never stops is given up on after some seconds.
 
+Where only a timer of a run loop is due at the next deadline, the clock waits no real time for that: the loop says when
+it has fired the timer, and the next turn follows behind what is queued. So a fast timer costs a command its callouts
+and drawing, and a busy machine does not add a wait for each of its deadlines.
+
 A main run loop run from inside a block of the main queue (an input's handler, an `asyncAfter` block) can be served no
 command, so it moves the clock itself, in `manual` mode too: to its next timer, its limit or the next block the clock
 holds, whichever is first, once the other threads are idle. While the clock runs under a finger it waits for them

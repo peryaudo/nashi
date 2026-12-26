@@ -30,10 +30,13 @@ public final class SessionClock: @unchecked Sendable {
     /// The real time the driver gives other threads before it moves the clock or rests.
     private static let quiet = 20_000_000
     private static let turn = 1_000_000
-    /// How often the driver looks for what has come due while the clock runs with the machine's.
+    /// How often the driver looks for what has come due while the clock runs with the machine's,
+    /// and whether the owner of a due timer has taken it where that owner did not say so.
     private static let tick = 4_000_000
     /// The turns a source is given to take what it is due for.
     private static let patience = 2_000
+    /// The turns of the watch an owner is given to take what a stepping clock moved to.
+    private static let watches = 100
 
     private struct Item {
         var deadline: Int64
@@ -75,6 +78,10 @@ public final class SessionClock: @unchecked Sendable {
     private var spins = 0
     private var busyTurns = 0
     private var timer: (any DispatchSourceTimer)?
+    /// Whether the next turn of the driver is the owner's to ask for, by `taken`.
+    private var awaitingOwner = false
+    /// Asks for that turn when the owner does not, as long as the driver steps.
+    private var watch: (any DispatchSourceTimer)?
 
     /// Where `DispatchTime` stood when the session began.
     private let dispatchStart = DispatchTime.now().uptimeNanoseconds
@@ -146,6 +153,15 @@ public final class SessionClock: @unchecked Sendable {
     /// A source has a new deadline.
     public func changed() {
         kick()
+    }
+
+    /// A source has run what it was due for.
+    public func taken() {
+        locked {
+            guard awaitingOwner else { return }
+            awaitingOwner = false
+            goOn()
+        }
     }
 
     /// Runs `action`, on the driver's thread, when the clock has moved `nanoseconds` on.
@@ -354,6 +370,32 @@ public final class SessionClock: @unchecked Sendable {
         source.resume()
     }
 
+    /// The next turn behind what is queued on the main queue, with no wait. Called with the lock held.
+    private func goOn() {
+        DispatchQueue.main.async { [self] in step() }
+    }
+
+    /// Leaves the next turn to the owner of a due timer: a real wait for each of them, and for the
+    /// thread of libdispatch that arming a timer wakes, would cost more than what is run.
+    /// Called with the lock held.
+    private func awaitOwner() {
+        awaitingOwner = true
+        guard watch == nil else { return }
+        let source = DispatchSource.makeTimerSource(queue: .main)
+        source.schedule(deadline: .now() + .nanoseconds(Self.tick), repeating: .nanoseconds(Self.tick))
+        source.setEventHandler { [self] in DispatchQueue.main.async { [self] in watched() } }
+        watch = source
+        source.resume()
+    }
+
+    private func watched() {
+        let due = locked {
+            defer { awaitingOwner = false }
+            return awaitingOwner
+        }
+        if due { step() }
+    }
+
     private func step() {
         // A clock that runs with the machine's waits for no thread.
         if locked({ running }) { return move() }
@@ -391,8 +433,11 @@ public final class SessionClock: @unchecked Sendable {
         let waiting = watchers.compactMap { $0.next() }.min()
         var due: [Item] = []
         var finished: [@Sendable () -> Void] = []
+        var goingOn = false
+        var waitsForOwner = false
         let rested: Bool = locked {
             let running = self.running
+            awaitingOwner = false
             if running {
                 // What is due now was taken in an earlier turn and has run by this one.
                 let earliest = [items.first?.deadline, spins < Self.patience ? waiting : nil].compactMap { $0 }.min()
@@ -407,8 +452,12 @@ public final class SessionClock: @unchecked Sendable {
             // (a callout that runs the loop again) is given up on. A running clock does not hold
             // back a block that came due before it: a fast timer is due at every turn.
             if let waiting, waiting <= uptime, !running || items.first.map({ waiting <= $0.deadline }) ?? true {
-                if spins < Self.patience {
+                if spins < (running ? Self.patience : Self.watches) {
                     spins += 1
+                    if !running {
+                        awaitOwner()
+                        waitsForOwner = true
+                    }
                     return false
                 }
             } else {
@@ -428,6 +477,7 @@ public final class SessionClock: @unchecked Sendable {
                 }
                 uptime = targetSteps > Self.steps ? limit : next
                 quietDone = false
+                goingOn = true
                 return false
             }
             if !quietDone {
@@ -443,6 +493,8 @@ public final class SessionClock: @unchecked Sendable {
             driving = false
             timer?.cancel()
             timer = nil
+            watch?.cancel()
+            watch = nil
             finished = waiters.map(\.done)
             waiters = []
             return true
@@ -454,9 +506,13 @@ public final class SessionClock: @unchecked Sendable {
         // A clock that runs by itself brings more due, so the driver goes on.
         locked {
             if self.running {
+                watch?.cancel()
+                watch = nil
                 arm(spins > 0 && spins < Self.patience ? Self.turn / 5 : Self.tick)
-            } else if !rested {
-                arm(spins > 0 && spins < Self.patience ? Self.turn / 5 : quietDone ? Self.quiet : Self.turn)
+            } else if goingOn {
+                goOn()
+            } else if !rested && !waitsForOwner {
+                arm(quietDone ? Self.quiet : Self.turn)
             }
         }
         for done in finished { done() }
