@@ -1,0 +1,161 @@
+{
+  "probe": "SwiftUI/TabView/tint_bar_around_dark",
+  "records": [
+    {
+      "key": "mountedImageCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mountedfirstImage",
+      "kind": "sample",
+      "value": [1.0, 0.705882, 0.203922, 1.0]
+    },
+    {
+      "key": "mountedsecondImage",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "mountedthirdImage",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "mountedfirstTitle",
+      "kind": "sample",
+      "value": [1.0, 0.705882, 0.203922, 1.0]
+    },
+    {
+      "key": "mountedsecondTitle",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "mountedthirdTitle",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "mountednumberBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "mountedwordBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "switchedImageCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "switchedfirstImage",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "switchedsecondImage",
+      "kind": "sample",
+      "value": [1.0, 0.705882, 0.203922, 1.0]
+    },
+    {
+      "key": "switchedthirdImage",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "switchedfirstTitle",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "switchedsecondTitle",
+      "kind": "sample",
+      "value": [1.0, 0.705882, 0.203922, 1.0]
+    },
+    {
+      "key": "switchedthirdTitle",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "switchednumberBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "switchedwordBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "retintedImageCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "retintedfirstImage",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "retintedsecondImage",
+      "kind": "sample",
+      "value": [0.203922, 0.803922, 0.854902, 1.0]
+    },
+    {
+      "key": "retintedthirdImage",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "retintedfirstTitle",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "retintedsecondTitle",
+      "kind": "sample",
+      "value": [0.203922, 0.803922, 0.854902, 1.0]
+    },
+    {
+      "key": "retintedthirdTitle",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    },
+    {
+      "key": "retintednumberBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "retintedwordBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd622e586c25e87c96b26bf3f5a608b94fc4a8155cf111e686e39e80f29d01d2"
+}

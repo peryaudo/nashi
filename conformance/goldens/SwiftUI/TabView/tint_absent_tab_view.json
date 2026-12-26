@@ -1,0 +1,64 @@
+{
+  "probe": "SwiftUI/TabView/tint_absent_tab_view",
+  "records": [
+    {
+      "key": "barImageCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "barfirstImage",
+      "kind": "sample",
+      "value": [0.0, 0.494118, 0.960784, 1.0]
+    },
+    {
+      "key": "barsecondImage",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "barthirdImage",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "barfirstTitle",
+      "kind": "sample",
+      "value": [0.0, 0.494118, 0.960784, 1.0]
+    },
+    {
+      "key": "barsecondTitle",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "barthirdTitle",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "barnumberBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "barwordBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "shape",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6bcafab3164ae47ee8d955935694f9cbd32423d70cfdfb016e93043804aeb79"
+}

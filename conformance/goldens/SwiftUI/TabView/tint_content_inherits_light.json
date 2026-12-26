@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftUI/TabView/tint_content_inherits_light",
+  "records": [
+    {
+      "key": "selectedButton",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "selectedText",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "selectedShape",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "selectedTrack",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "laterButton",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "laterText",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "laterShape",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "laterTrack",
+      "kind": "sample",
+      "value": [0.74902, 0.14902, 0.301961, 1.0]
+    },
+    {
+      "key": "ownButton",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "ownText",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "ownShape",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "ownTrack",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "ownRetintedButton",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "ownRetintedText",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "ownRetintedShape",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "ownRetintedTrack",
+      "kind": "sample",
+      "value": [0.4, 0.25098, 0.8, 1.0]
+    },
+    {
+      "key": "againRetintedButton",
+      "kind": "sample",
+      "value": [0.14902, 0.45098, 0.45098, 1.0]
+    },
+    {
+      "key": "againRetintedText",
+      "kind": "sample",
+      "value": [0.14902, 0.45098, 0.45098, 1.0]
+    },
+    {
+      "key": "againRetintedShape",
+      "kind": "sample",
+      "value": [0.14902, 0.45098, 0.45098, 1.0]
+    },
+    {
+      "key": "againRetintedTrack",
+      "kind": "sample",
+      "value": [0.14902, 0.45098, 0.45098, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf270a5bb659043761b315ba9711371aa0737a65d5369f9d57f6206f8b73d991"
+}

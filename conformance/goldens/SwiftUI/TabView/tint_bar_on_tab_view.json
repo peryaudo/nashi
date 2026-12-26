@@ -1,0 +1,110 @@
+{
+  "probe": "SwiftUI/TabView/tint_bar_on_tab_view",
+  "records": [
+    {
+      "key": "aloneImageCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "alonefirstImage",
+      "kind": "sample",
+      "value": [0.509804, 0.258824, 0.011765, 1.0]
+    },
+    {
+      "key": "alonesecondImage",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "alonethirdImage",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "alonefirstTitle",
+      "kind": "sample",
+      "value": [0.509804, 0.258824, 0.011765, 1.0]
+    },
+    {
+      "key": "alonesecondTitle",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "alonethirdTitle",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "alonenumberBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "alonewordBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "bothImageCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bothfirstImage",
+      "kind": "sample",
+      "value": [0.509804, 0.258824, 0.011765, 1.0]
+    },
+    {
+      "key": "bothsecondImage",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "boththirdImage",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "bothfirstTitle",
+      "kind": "sample",
+      "value": [0.509804, 0.258824, 0.011765, 1.0]
+    },
+    {
+      "key": "bothsecondTitle",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "boththirdTitle",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    },
+    {
+      "key": "bothnumberBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "bothwordBadge",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c62bb18dddf0b284b868f88386e549f5d0afc65d91d7e2b38c5ffe896cb39dc9"
+}
