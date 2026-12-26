@@ -1,0 +1,96 @@
+{
+  "probe": "SwiftUI/Buttons/default_font_bar",
+  "records": [
+    {
+      "key": "bar_mini_noneStyles",
+      "kind": "value",
+      "value": {
+        "bar_title": "body"
+      }
+    },
+    {
+      "key": "bar_mini_noneHeights",
+      "kind": "geometry",
+      "value": {
+        "bar_button": 36.0,
+        "bar_title": 20.333333
+      }
+    },
+    {
+      "key": "bar_mini_nonePaddings",
+      "kind": "geometry",
+      "value": {
+        "bar": [24.0, 15.666667]
+      }
+    },
+    {
+      "key": "bar_mini_borderedStyles",
+      "kind": "value",
+      "value": {
+        "bar_title": "subheadline"
+      }
+    },
+    {
+      "key": "bar_mini_borderedHeights",
+      "kind": "geometry",
+      "value": {
+        "bar_button": 28.0,
+        "bar_title": 18.0
+      }
+    },
+    {
+      "key": "bar_mini_borderedPaddings",
+      "kind": "geometry",
+      "value": {
+        "bar": [20.0, 10.0]
+      }
+    },
+    {
+      "key": "bar_small_noneStyles",
+      "kind": "value",
+      "value": {
+        "bar_title": "body"
+      }
+    },
+    {
+      "key": "bar_small_noneHeights",
+      "kind": "geometry",
+      "value": {
+        "bar_button": 36.0,
+        "bar_title": 20.333333
+      }
+    },
+    {
+      "key": "bar_small_nonePaddings",
+      "kind": "geometry",
+      "value": {
+        "bar": [24.0, 15.666667]
+      }
+    },
+    {
+      "key": "bar_small_borderedStyles",
+      "kind": "value",
+      "value": {
+        "bar_title": "subheadline"
+      }
+    },
+    {
+      "key": "bar_small_borderedHeights",
+      "kind": "geometry",
+      "value": {
+        "bar_button": 28.0,
+        "bar_title": 18.0
+      }
+    },
+    {
+      "key": "bar_small_borderedPaddings",
+      "kind": "geometry",
+      "value": {
+        "bar": [20.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fed70c7110544a9627c59c88ba26682a58e868f2b86525a9052c03e17b15327a"
+}

@@ -2,85 +2,79 @@
   "probe": "SwiftUI/Buttons/default_font_places",
   "records": [
     {
-      "key": "list",
-      "kind": "geometry",
+      "key": "stylesStyles",
+      "kind": "value",
       "value": {
-        "mini_bordered_button": [32.0, 164.0, 186.666667, 28.0],
-        "mini_bordered_title": [42.0, 169.0, 166.666667, 18.0],
-        "mini_none_button": [32.0, 112.833333, 185.333333, 20.333333],
-        "mini_none_title": [32.0, 112.833333, 185.333333, 20.333333],
-        "small_bordered_button": [32.0, 274.0, 186.666667, 28.0],
-        "small_bordered_title": [42.0, 279.0, 166.666667, 18.0],
-        "small_none_button": [32.0, 222.833333, 185.333333, 20.333333],
-        "small_none_title": [32.0, 222.833333, 185.333333, 20.333333]
+        "mini_custom_title": "body",
+        "mini_outside": "body",
+        "mini_primitive_title": "subheadline",
+        "small_custom_title": "body",
+        "small_outside": "body",
+        "small_primitive_title": "subheadline"
       }
     },
     {
-      "key": "bar_mini_none",
+      "key": "stylesHeights",
       "kind": "geometry",
       "value": {
-        "button": [172.666667, 66.0, 209.333333, 36.0],
-        "title": [184.666667, 73.833333, 185.333333, 20.333333]
+        "mini_custom_button": 28.333333,
+        "mini_custom_title": 20.333333,
+        "mini_outside": 20.333333,
+        "mini_primitive_button": 28.0,
+        "mini_primitive_title": 18.0,
+        "small_custom_button": 28.333333,
+        "small_custom_title": 20.333333,
+        "small_outside": 20.333333,
+        "small_primitive_button": 28.0,
+        "small_primitive_title": 18.0
       }
     },
     {
-      "key": "bar_mini_bordered",
+      "key": "stylesPaddings",
       "kind": "geometry",
       "value": {
-        "button": [195.333333, 70.0, 186.666667, 28.0],
-        "title": [205.333333, 75.0, 166.666667, 18.0]
+        "mini_custom": [8.0, 8.0],
+        "mini_primitive": [20.0, 10.0],
+        "small_custom": [8.0, 8.0],
+        "small_primitive": [20.0, 10.0]
       }
     },
     {
-      "key": "bar_small_none",
-      "kind": "geometry",
+      "key": "listStyles",
+      "kind": "value",
       "value": {
-        "button": [172.666667, 66.0, 209.333333, 36.0],
-        "title": [184.666667, 73.833333, 185.333333, 20.333333]
+        "mini_bordered_title": "subheadline",
+        "mini_none_title": "body",
+        "small_bordered_title": "subheadline",
+        "small_none_title": "body"
       }
     },
     {
-      "key": "bar_small_bordered",
+      "key": "listHeights",
       "kind": "geometry",
       "value": {
-        "button": [195.333333, 70.0, 186.666667, 28.0],
-        "title": [205.333333, 75.0, 166.666667, 18.0]
+        "mini_bordered_button": 28.0,
+        "mini_bordered_title": 18.0,
+        "mini_none_button": 20.333333,
+        "mini_none_title": 20.333333,
+        "small_bordered_button": 28.0,
+        "small_bordered_title": 18.0,
+        "small_none_button": 20.333333,
+        "small_none_title": 20.333333
       }
     },
     {
-      "key": "styles",
+      "key": "listPaddings",
       "kind": "geometry",
       "value": {
-        "mini_custom_button": [104.5, 62.0, 193.333333, 28.333333],
-        "mini_custom_title": [108.5, 66.0, 185.333333, 20.333333],
-        "mini_outside": [108.5, 126.333333, 185.333333, 20.333333],
-        "mini_primitive_button": [107.833333, 94.333333, 186.666667, 28.0],
-        "mini_primitive_title": [117.833333, 99.333333, 166.666667, 18.0],
-        "small_custom_button": [104.5, 150.666667, 193.333333, 28.333333],
-        "small_custom_title": [108.5, 154.666667, 185.333333, 20.333333],
-        "small_outside": [108.5, 215.0, 185.333333, 20.333333],
-        "small_primitive_button": [107.833333, 183.0, 186.666667, 28.0],
-        "small_primitive_title": [117.833333, 188.0, 166.666667, 18.0],
-        "text_body": [108.5, 239.333333, 185.333333, 20.333333],
-        "text_bodyMedium": [106.166667, 416.666667, 190.0, 20.333333],
-        "text_bodySemibold": [104.5, 441.0, 193.333333, 20.333333],
-        "text_callout": [113.0, 263.666667, 176.333333, 19.333333],
-        "text_calloutMedium": [110.666667, 465.333333, 181.0, 19.333333],
-        "text_calloutSemibold": [109.166667, 488.666667, 184.0, 19.333333],
-        "text_caption": [132.333333, 328.666667, 137.666667, 14.333333],
-        "text_caption2": [137.333333, 347.0, 127.666667, 13.333333],
-        "text_footnote": [127.5, 309.0, 147.333333, 15.666667],
-        "text_footnoteMedium": [125.666667, 556.0, 151.0, 15.666667],
-        "text_footnoteSemibold": [124.5, 575.666667, 153.333333, 15.666667],
-        "text_headline": [104.5, 364.333333, 193.333333, 20.333333],
-        "text_subheadline": [117.833333, 287.0, 166.666667, 18.0],
-        "text_subheadlineMedium": [115.666667, 512.0, 171.0, 18.0],
-        "text_subheadlineSemibold": [114.333333, 534.0, 173.666667, 18.0],
-        "text_title3": [94.333333, 388.666667, 213.666667, 24.0]
+        "mini_bordered": [20.0, 10.0],
+        "mini_none": [0.0, 0.0],
+        "small_bordered": [20.0, 10.0],
+        "small_none": [0.0, 0.0]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d3f2c8bdfce9c1819179254e93f98264d4cb4e94bb38f82a6772635b201d18e4"
+  "source_sha256": "3b3fdcbd4296f8cf8549b8e2464d4641ab855a5106ee7c69653f046d32e44a54"
 }
