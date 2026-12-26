@@ -64,8 +64,7 @@ func recordEndings() {
     }
 }
 
-// A UIKit app that hosts the view: the simulator did not turn a SwiftUI `App` whose delegate answered the same
-// (docs/known-gaps/NashiHost/Orientation.md).
+// A UIKit app that hosts the view, its delegate answering all orientations as in Tests/XcodeGenRecordingApp.
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 

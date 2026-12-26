@@ -62,20 +62,20 @@ Not implemented (those declared trap with their name):
   warning and no trap.
 - Review finding open, not verified against the oracle: `Sources/UIKit/InterfaceOrientation.swift`:85: The size `viewWillTransition(to:with:)` passes on a turn to a controller presented `.overFullScreen`, `.overCurrentContext` or `.custom`: the target passes the size it passes a sheet.
 
-## A SwiftUI app that lists no orientations
+## Turns that the simulator's app did not follow
 
-An earlier `Tests/RelaunchApp` (commit 5b6a0ffc96, `Tests/RelaunchApp/recorded-trees.json` there) was a SwiftUI
-`App` with no `UISupportedInterfaceOrientations`, whose `UIApplicationDelegateAdaptor` delegate answered all
-orientations. The device was turned to landscape before any relaunch: the simulator's window stayed 402 by 874 at
-the turn and at every later step. The target turns such an app (874 by 402), so that scenario does not replay.
-The same view in a `UIHostingController` under a UIKit app delegate is what the test app is now. A recording of a
-SwiftUI `App` with the list in `Info.plist` and without it would settle the rule.
+Earlier scenarios of `Tests/RelaunchApp`, whose app answers all orientations to
+`application(_:supportedInterfaceOrientationsFor:)`, turned the device to landscape and the simulator's window stayed
+402 by 874 at that step and every later one. The target turns such an app (874 by 402), and `tools/app-scenario` makes
+each turn as its step says, so those scenarios do not replay. Each is the `recorded-trees.json` of the commit named:
 
-## A turn after a relaunch
+| Commit | App | The turn came |
+|---|---|---|
+| efca68bf46 | SwiftUI `App` | after a tap, a `relaunch` |
+| 5b6a0ffc96 | SwiftUI `App` | right after the launch |
+| 8d5e998350 | view hosted under a UIKit delegate | after a tap, a `relaunch` |
+| 7b9d3d87ab | view hosted under a UIKit delegate | right after the launch |
 
-An earlier scenario of `Tests/RelaunchApp` (commit 8d5e998350, `Tests/RelaunchApp/recorded-trees.json` there) turned
-the UIKit-hosted app to landscape after a `relaunch` step. The simulator's window stayed 402 by 874 at the turn, at
-the tap after it and after a second relaunch with the device on its side. The target turns such an app (874 by 402),
-so `tools/app-scenario`, which makes each turn as its step says, does not replay that scenario. The test app now
-turns before its first relaunch. A recording of one app turned once before and once after a relaunch would tell
-whether the relaunch is the cause.
+`Tests/XcodeGenRecordingApp`, a UIKit app answering the same, turns after a permission alert was answered. In none of
+the four had the running process been touched before the turn. Whether that is the cause is not known; an app recorded
+turned before and after a first tap would tell.

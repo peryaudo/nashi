@@ -629,9 +629,7 @@ launch arguments, and two arrays:
   With `logPrefix`, a step's lines are those since the first launch, over all processes. The device keeps
   its orientation and the app its answers to permission alerts: where the recording of the step shows a
   window wider than high, the replay turns the new session, which starts upright, after its launch.
-  A `rotate` step turns the session as it says, before and after a relaunch. In the simulator a `rotate`
-  after a relaunch has left the app upright (docs/known-gaps/NashiHost/Orientation.md), which the replay does
-  not follow, so a scenario turns the device before its first `relaunch`.
+  A `rotate` step turns the session as it says, before and after a relaunch.
   A wait's `fixtures` after a relaunch count what the new process was served; the run as a whole still
   requires each fixture to have been served to one of them.
   `Tests/RelaunchApp` is an example.
