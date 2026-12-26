@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/Runs/typographic_partial_ranges_offsets",
+  "records": [
+    {
+      "key": "run0.bounds",
+      "kind": "geometry",
+      "value": [153.207031, 47.074219, 11.019531, 1.701172]
+    },
+    {
+      "key": "run0.fromOne",
+      "kind": "geometry",
+      "value": [121.443359, 47.074219, 11.019531, 1.701172]
+    },
+    {
+      "key": "run0.lastOne",
+      "kind": "geometry",
+      "value": [14.447266, 47.074219, 11.019531, 1.701172]
+    },
+    {
+      "key": "run0.firstThree",
+      "kind": "geometry",
+      "value": [80.919922, 47.074219, 11.019531, 1.701172]
+    },
+    {
+      "key": "run1.bounds",
+      "kind": "geometry",
+      "value": [14.447266, 47.074219, 11.019531, 1.701172]
+    },
+    {
+      "key": "run2.bounds",
+      "kind": "geometry",
+      "value": [132.0, 58.072266, 7.927734, 0.0]
+    },
+    {
+      "key": "run2.fromOne",
+      "kind": "geometry",
+      "value": [99.0, 58.072266, 7.927734, 0.0]
+    },
+    {
+      "key": "run2.lastOne",
+      "kind": "geometry",
+      "value": [33.0, 58.072266, 7.927734, 0.0]
+    },
+    {
+      "key": "run2.firstThree",
+      "kind": "geometry",
+      "value": [99.0, 58.072266, 7.927734, 0.0]
+    },
+    {
+      "key": "line",
+      "kind": "geometry",
+      "value": [299.654297, 85.072266, 29.019531, 1.701172]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53fec900cff4d5b1068b0fa631d5bc22073b57668a78a1963ad00c55d2191199"
+}

@@ -1,0 +1,276 @@
+{
+  "probe": "CoreText/Runs/split_punctuation_japanese_faces",
+  "records": [
+    {
+      "key": "boldGothic.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "boldGothic.lineGlyphs",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "boldGothic.run0.count",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "boldGothic.run0.range",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "boldGothic.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    },
+    {
+      "key": "boldGothic.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "boldGothic.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "boldGothic.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [11.0, 0.0],
+        [22.0, 0.0],
+        [33.0, 0.0],
+        [44.0, 0.0],
+        [55.0, 0.0],
+        [66.0, 0.0],
+        [77.0, 0.0],
+        [88.0, 0.0],
+        [99.0, 0.0],
+        [110.0, 0.0],
+        [121.0, 0.0],
+        [132.0, 0.0],
+        [143.0, 0.0],
+        [154.0, 0.0],
+        [165.0, 0.0],
+        [176.0, 0.0],
+        [187.0, 0.0],
+        [198.0, 0.0]
+      ]
+    },
+    {
+      "key": "boldGothic.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0],
+        [11.0, 0.0]
+      ]
+    },
+    {
+      "key": "boldGothic.run0.bounds",
+      "kind": "geometry",
+      "value": [209.0, 19.357422, 2.642578, 0.0]
+    },
+    {
+      "key": "boldGothic.run0.glyphs",
+      "kind": "value",
+      "value": [54, 81, 86, 67, 78, 28, 2, 6, 23, 16, 26, 18, 14, 2, 70, 81, 80, 71, 33]
+    },
+    {
+      "key": "boldGothic.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "22.0"]
+    },
+    {
+      "key": "gothic.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gothic.lineGlyphs",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "gothic.run0.count",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "gothic.run0.range",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "gothic.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "key": "gothic.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gothic.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "gothic.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.0, 0.0],
+        [34.0, 0.0],
+        [51.0, 0.0],
+        [68.0, 0.0],
+        [85.0, 0.0],
+        [102.0, 0.0],
+        [119.0, 0.0],
+        [136.0, 0.0],
+        [153.0, 0.0],
+        [170.0, 0.0],
+        [187.0, 0.0],
+        [204.0, 0.0],
+        [221.0, 0.0],
+        [238.0, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0],
+        [17.0, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run0.bounds",
+      "kind": "geometry",
+      "value": [255.0, 29.916016, 4.083984, 0.0]
+    },
+    {
+      "key": "gothic.run0.glyphs",
+      "kind": "value",
+      "value": [61, 67, 13, 68, 63, 17, 93, 69, 95, 2, 12, 2, 70, 65, 71]
+    },
+    {
+      "key": "gothic.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "34.0"]
+    },
+    {
+      "key": "boldKana.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "boldKana.lineGlyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "boldKana.run0.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "boldKana.run0.range",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "boldKana.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "key": "boldKana.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "boldKana.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "boldKana.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [31.0, 0.0],
+        [62.0, 0.0],
+        [93.0, 0.0],
+        [124.0, 0.0],
+        [155.0, 0.0],
+        [186.0, 0.0]
+      ]
+    },
+    {
+      "key": "boldKana.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [31.0, 0.0],
+        [31.0, 0.0],
+        [31.0, 0.0],
+        [31.0, 0.0],
+        [31.0, 0.0],
+        [31.0, 0.0],
+        [31.0, 0.0]
+      ]
+    },
+    {
+      "key": "boldKana.run0.bounds",
+      "kind": "geometry",
+      "value": [217.0, 27.276367, 3.723633, 0.0]
+    },
+    {
+      "key": "boldKana.run0.glyphs",
+      "kind": "value",
+      "value": [3610, 449, 98, 419, 406, 2193, 99]
+    },
+    {
+      "key": "boldKana.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "31.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beafe6d57a77b746a6c91f09dce9d5baeeb1c9c9fdffb756b21d2a0214311f36"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/Runs/image_bounds_bold_transformed",
+  "records": [
+    {
+      "key": "latin.run0.fresh.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "latin.run0.fresh",
+      "kind": "value",
+      "value": [4.28125, -13.28125, 130.125, 57.3125]
+    },
+    {
+      "key": "latin.run0.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "latin.run0.moved",
+      "kind": "value",
+      "value": [45.28125, -36.28125, 130.125, 57.3125]
+    },
+    {
+      "key": "latin.run0.lastOne.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "latin.run0.lastOne",
+      "kind": "value",
+      "value": [166.25, -32.90625, 9.15625, 19.4375]
+    },
+    {
+      "key": "latin.run0.fromOne.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "latin.run0.fromOne",
+      "kind": "value",
+      "value": [87.71875, -36.28125, 87.6875, 47.8125]
+    },
+    {
+      "key": "kana.run0.fresh.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kana.run0.fresh",
+      "kind": "value",
+      "value": [7.15625, -4.53125, 172.75, 57.59375]
+    },
+    {
+      "key": "kana.run0.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kana.run0.moved",
+      "kind": "value",
+      "value": [48.15625, -27.53125, 172.75, 57.59375]
+    },
+    {
+      "key": "kana.run0.lastOne.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kana.run0.lastOne",
+      "kind": "value",
+      "value": [179.625, -27.28125, 41.28125, 56.875]
+    },
+    {
+      "key": "kana.run0.fromOne.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kana.run0.fromOne",
+      "kind": "value",
+      "value": [110.375, -27.28125, 110.53125, 56.875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceb0c89dba855342847c974df2a0132e2c0b59b1b83b8e89b338e29395cb86d5"
+}

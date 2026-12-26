@@ -1,0 +1,574 @@
+{
+  "probe": "CoreText/Runs/positions_kern_with_offset",
+  "records": [
+    {
+      "key": "liberation.runCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "liberation.lineGlyphs",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "liberation.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "liberation.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "liberation.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "liberation.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "liberation.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "liberation.run1.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "liberation.run1.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "liberation.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run1.keys",
+      "kind": "value",
+      "value": ["CTBaselineOffset", "NSFont", "NSKern"]
+    },
+    {
+      "key": "liberation.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "liberation.run2.range",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "liberation.run2.indices",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "liberation.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run2.keys",
+      "kind": "value",
+      "value": ["CTBaselineOffset", "NSFont"]
+    },
+    {
+      "key": "liberation.run3.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "liberation.run3.range",
+      "kind": "value",
+      "value": [5, 1]
+    },
+    {
+      "key": "liberation.run3.indices",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "liberation.run3.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run3.keys",
+      "kind": "value",
+      "value": ["CTBaselineOffset", "NSFont", "NSKern"]
+    },
+    {
+      "key": "liberation.run4.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "liberation.run4.range",
+      "kind": "value",
+      "value": [6, 2]
+    },
+    {
+      "key": "liberation.run4.indices",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "liberation.run4.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run4.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "liberation.run5.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "liberation.run5.range",
+      "kind": "value",
+      "value": [8, 1]
+    },
+    {
+      "key": "liberation.run5.indices",
+      "kind": "value",
+      "value": [8]
+    },
+    {
+      "key": "liberation.run5.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run5.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "liberation.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [30.5, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [30.5, 0.0],
+        [34.430664, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run0.bounds",
+      "kind": "geometry",
+      "value": [64.930664, 63.369141, 14.833984, 2.290039]
+    },
+    {
+      "key": "liberation.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [64.930664, 9.0]
+      ]
+    },
+    {
+      "key": "liberation.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [30.5, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run1.bounds",
+      "kind": "geometry",
+      "value": [30.5, 63.369141, 14.833984, 2.290039]
+    },
+    {
+      "key": "liberation.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [95.430664, 9.0],
+        [134.361328, 9.0]
+      ]
+    },
+    {
+      "key": "liberation.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [38.930664, 0.0],
+        [15.585938, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run2.bounds",
+      "kind": "geometry",
+      "value": [54.516602, 63.369141, 14.833984, 2.290039]
+    },
+    {
+      "key": "liberation.run3.positions",
+      "kind": "geometry",
+      "value": [
+        [149.947266, 9.0]
+      ]
+    },
+    {
+      "key": "liberation.run3.advances",
+      "kind": "geometry",
+      "value": [
+        [50.091797, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run3.bounds",
+      "kind": "geometry",
+      "value": [50.091797, 63.369141, 14.833984, 2.290039]
+    },
+    {
+      "key": "liberation.run4.positions",
+      "kind": "geometry",
+      "value": [
+        [200.039063, 0.0],
+        [269.510742, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run4.advances",
+      "kind": "geometry",
+      "value": [
+        [69.47168, 0.0],
+        [47.494141, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run4.bounds",
+      "kind": "geometry",
+      "value": [116.96582, 63.369141, 14.833984, 2.290039]
+    },
+    {
+      "key": "liberation.run5.positions",
+      "kind": "geometry",
+      "value": [
+        [317.004883, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run5.advances",
+      "kind": "geometry",
+      "value": [
+        [46.689453, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run5.bounds",
+      "kind": "geometry",
+      "value": [46.689453, 63.369141, 14.833984, 2.290039]
+    },
+    {
+      "key": "liberation.run0.glyphs",
+      "kind": "value",
+      "value": [55, 82]
+    },
+    {
+      "key": "liberation.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "70.0"]
+    },
+    {
+      "key": "liberation.run1.glyphs",
+      "kind": "value",
+      "value": [89]
+    },
+    {
+      "key": "liberation.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "70.0"]
+    },
+    {
+      "key": "liberation.run2.glyphs",
+      "kind": "value",
+      "value": [72, 3]
+    },
+    {
+      "key": "liberation.run2.font",
+      "kind": "value",
+      "value": ["LiberationSans", "70.0"]
+    },
+    {
+      "key": "liberation.run3.glyphs",
+      "kind": "value",
+      "value": [36]
+    },
+    {
+      "key": "liberation.run3.font",
+      "kind": "value",
+      "value": ["LiberationSans", "70.0"]
+    },
+    {
+      "key": "liberation.run4.glyphs",
+      "kind": "value",
+      "value": [58, 36]
+    },
+    {
+      "key": "liberation.run4.font",
+      "kind": "value",
+      "value": ["LiberationSans", "70.0"]
+    },
+    {
+      "key": "liberation.run5.glyphs",
+      "kind": "value",
+      "value": [60]
+    },
+    {
+      "key": "liberation.run5.font",
+      "kind": "value",
+      "value": ["LiberationSans", "70.0"]
+    },
+    {
+      "key": "kana.runCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kana.lineGlyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "kana.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kana.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "kana.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "kana.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kana.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "kana.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kana.run1.range",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "kana.run1.indices",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "kana.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kana.run1.keys",
+      "kind": "value",
+      "value": ["CTBaselineOffset", "NSFont"]
+    },
+    {
+      "key": "kana.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kana.run2.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "kana.run2.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "kana.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kana.run2.keys",
+      "kind": "value",
+      "value": ["CTBaselineOffset", "NSFont", "NSKern"]
+    },
+    {
+      "key": "kana.run3.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kana.run3.range",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "kana.run3.indices",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "kana.run3.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kana.run3.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "kana.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [48.0, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run0.bounds",
+      "kind": "geometry",
+      "value": [48.0, 42.234375, 5.765625, 0.0]
+    },
+    {
+      "key": "kana.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [48.0, -13.0]
+      ]
+    },
+    {
+      "key": "kana.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [48.0, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run1.bounds",
+      "kind": "geometry",
+      "value": [48.0, 42.234375, 5.765625, 0.0]
+    },
+    {
+      "key": "kana.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [96.0, -13.0]
+      ]
+    },
+    {
+      "key": "kana.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [41.0, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run2.bounds",
+      "kind": "geometry",
+      "value": [41.0, 42.234375, 5.765625, 0.0]
+    },
+    {
+      "key": "kana.run3.positions",
+      "kind": "geometry",
+      "value": [
+        [137.0, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run3.advances",
+      "kind": "geometry",
+      "value": [
+        [41.0, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run3.bounds",
+      "kind": "geometry",
+      "value": [41.0, 42.234375, 5.765625, 0.0]
+    },
+    {
+      "key": "kana.run0.glyphs",
+      "kind": "value",
+      "value": [441]
+    },
+    {
+      "key": "kana.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "48.0"]
+    },
+    {
+      "key": "kana.run1.glyphs",
+      "kind": "value",
+      "value": [435]
+    },
+    {
+      "key": "kana.run1.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "48.0"]
+    },
+    {
+      "key": "kana.run2.glyphs",
+      "kind": "value",
+      "value": [384]
+    },
+    {
+      "key": "kana.run2.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "48.0"]
+    },
+    {
+      "key": "kana.run3.glyphs",
+      "kind": "value",
+      "value": [452]
+    },
+    {
+      "key": "kana.run3.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "48.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea5a3a623d0c326d026022c400b9b8046b72bacbca05f4aee97bd37abf767cc"
+}

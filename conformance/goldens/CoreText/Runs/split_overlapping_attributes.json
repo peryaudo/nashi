@@ -1,0 +1,456 @@
+{
+  "probe": "CoreText/Runs/split_overlapping_attributes",
+  "records": [
+    {
+      "key": "overlap.runCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "overlap.lineGlyphs",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "overlap.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "overlap.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "overlap.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "overlap.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSUnderline"]
+    },
+    {
+      "key": "overlap.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "overlap.run1.range",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "overlap.run1.indices",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "overlap.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run1.keys",
+      "kind": "value",
+      "value": ["CTForegroundColor", "NSFont", "NSUnderline"]
+    },
+    {
+      "key": "overlap.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "overlap.run2.range",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "overlap.run2.indices",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "overlap.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run2.keys",
+      "kind": "value",
+      "value": ["CTForegroundColor", "NSFont"]
+    },
+    {
+      "key": "overlap.run3.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "overlap.run3.range",
+      "kind": "value",
+      "value": [4, 2]
+    },
+    {
+      "key": "overlap.run3.indices",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "overlap.run3.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run3.keys",
+      "kind": "value",
+      "value": ["CTForegroundColor", "NSFont", "NSKern"]
+    },
+    {
+      "key": "overlap.run4.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "overlap.run4.range",
+      "kind": "value",
+      "value": [6, 1]
+    },
+    {
+      "key": "overlap.run4.indices",
+      "kind": "value",
+      "value": [6]
+    },
+    {
+      "key": "overlap.run4.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run4.keys",
+      "kind": "value",
+      "value": ["CTForegroundColor", "CTTracking", "NSFont", "NSKern"]
+    },
+    {
+      "key": "overlap.run5.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "overlap.run5.range",
+      "kind": "value",
+      "value": [7, 2]
+    },
+    {
+      "key": "overlap.run5.indices",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "overlap.run5.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run5.keys",
+      "kind": "value",
+      "value": ["CTTracking", "NSFont", "NSKern"]
+    },
+    {
+      "key": "overlap.run6.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "overlap.run6.range",
+      "kind": "value",
+      "value": [9, 1]
+    },
+    {
+      "key": "overlap.run6.indices",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "overlap.run6.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run6.keys",
+      "kind": "value",
+      "value": ["CTTracking", "NSFont"]
+    },
+    {
+      "key": "overlap.run7.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "overlap.run7.range",
+      "kind": "value",
+      "value": [10, 1]
+    },
+    {
+      "key": "overlap.run7.indices",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "overlap.run7.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "overlap.run7.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "overlap.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [16.68457, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run0.bounds",
+      "kind": "geometry",
+      "value": [16.68457, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [16.68457, 0.0],
+        [31.68457, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [15.0, 0.0],
+        [16.68457, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run1.bounds",
+      "kind": "geometry",
+      "value": [31.68457, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [48.369141, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [9.990234, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run2.bounds",
+      "kind": "geometry",
+      "value": [9.990234, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run3.positions",
+      "kind": "geometry",
+      "value": [
+        [58.359375, 0.0],
+        [68.024414, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run3.advances",
+      "kind": "geometry",
+      "value": [
+        [9.665039, 0.0],
+        [19.68457, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run3.bounds",
+      "kind": "geometry",
+      "value": [29.349609, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run4.positions",
+      "kind": "geometry",
+      "value": [
+        [87.708984, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run4.advances",
+      "kind": "geometry",
+      "value": [
+        [18.68457, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run4.bounds",
+      "kind": "geometry",
+      "value": [18.68457, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run5.positions",
+      "kind": "geometry",
+      "value": [
+        [106.393555, 0.0],
+        [125.078125, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run5.advances",
+      "kind": "geometry",
+      "value": [
+        [18.68457, 0.0],
+        [8.665039, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run5.bounds",
+      "kind": "geometry",
+      "value": [27.349609, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run6.positions",
+      "kind": "geometry",
+      "value": [
+        [133.743164, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run6.advances",
+      "kind": "geometry",
+      "value": [
+        [18.68457, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run6.bounds",
+      "kind": "geometry",
+      "value": [18.68457, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run7.positions",
+      "kind": "geometry",
+      "value": [
+        [152.427734, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run7.advances",
+      "kind": "geometry",
+      "value": [
+        [16.68457, 0.0]
+      ]
+    },
+    {
+      "key": "overlap.run7.bounds",
+      "kind": "geometry",
+      "value": [16.68457, 27.158203, 6.357422, 0.981445]
+    },
+    {
+      "key": "overlap.run0.glyphs",
+      "kind": "value",
+      "value": [82]
+    },
+    {
+      "key": "overlap.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    },
+    {
+      "key": "overlap.run1.glyphs",
+      "kind": "value",
+      "value": [89, 72]
+    },
+    {
+      "key": "overlap.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    },
+    {
+      "key": "overlap.run2.glyphs",
+      "kind": "value",
+      "value": [85]
+    },
+    {
+      "key": "overlap.run2.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    },
+    {
+      "key": "overlap.run3.glyphs",
+      "kind": "value",
+      "value": [79, 68]
+    },
+    {
+      "key": "overlap.run3.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    },
+    {
+      "key": "overlap.run4.glyphs",
+      "kind": "value",
+      "value": [83]
+    },
+    {
+      "key": "overlap.run4.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    },
+    {
+      "key": "overlap.run5.glyphs",
+      "kind": "value",
+      "value": [83, 76]
+    },
+    {
+      "key": "overlap.run5.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    },
+    {
+      "key": "overlap.run6.glyphs",
+      "kind": "value",
+      "value": [81]
+    },
+    {
+      "key": "overlap.run6.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    },
+    {
+      "key": "overlap.run7.glyphs",
+      "kind": "value",
+      "value": [74]
+    },
+    {
+      "key": "overlap.run7.font",
+      "kind": "value",
+      "value": ["LiberationSans", "30.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbb9022a32b826e3b1deca728e974be998b2e1362759234167baafb7dfce1938"
+}
