@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_blank_pairs_under_middle",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle_cut81",
+      "kind": "geometry",
+      "value": 80.0
+    },
+    {
+      "key": "middle_cut101",
+      "kind": "geometry",
+      "value": 80.0
+    },
+    {
+      "key": "middle_cut121",
+      "kind": "geometry",
+      "value": 120.0
+    },
+    {
+      "key": "middle_cut131",
+      "kind": "geometry",
+      "value": 130.0
+    },
+    {
+      "key": "middle_none_none",
+      "kind": "geometry",
+      "value": 80.0
+    },
+    {
+      "key": "middle_one_none",
+      "kind": "geometry",
+      "value": 90.0
+    },
+    {
+      "key": "middle_none_one",
+      "kind": "geometry",
+      "value": 90.0
+    },
+    {
+      "key": "middle_one_one",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "middle_two_two",
+      "kind": "geometry",
+      "value": 120.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f0779adbc6475516f7d2c3c0723b1fe735c722ea688bcec4b7a3981b163d272"
+}

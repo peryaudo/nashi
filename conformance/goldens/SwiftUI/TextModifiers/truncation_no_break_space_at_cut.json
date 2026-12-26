@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_no_break_space_at_cut",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tail_cut61",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "tail_dropped",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "tail_kept",
+      "kind": "geometry",
+      "value": 60.0
+    },
+    {
+      "key": "head_cut61",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "head_dropped",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "head_kept",
+      "kind": "geometry",
+      "value": 60.0
+    },
+    {
+      "key": "middle_cut101",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "middle_dropped",
+      "kind": "geometry",
+      "value": 80.0
+    },
+    {
+      "key": "middle_kept",
+      "kind": "geometry",
+      "value": 100.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa711f2b92a58a6d94a36eba8505498e701076f6a8ca71b8a157c7a3f833b5dd"
+}

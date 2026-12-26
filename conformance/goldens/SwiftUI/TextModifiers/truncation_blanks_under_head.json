@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_blanks_under_head",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "head_cut51",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "head_cut61",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "head_cut71",
+      "kind": "geometry",
+      "value": 70.0
+    },
+    {
+      "key": "head_cut111",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "head_cut121",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "head_before",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "head_on_kept",
+      "kind": "geometry",
+      "value": 60.0
+    },
+    {
+      "key": "head_after",
+      "kind": "geometry",
+      "value": 70.0
+    },
+    {
+      "key": "head_between_none",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "head_between_one",
+      "kind": "geometry",
+      "value": 110.0
+    },
+    {
+      "key": "head_between_two",
+      "kind": "geometry",
+      "value": 120.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c66062fc3172cded740a0e8bd559a52c6d0f711d833761e230cb512d2184ff"
+}
