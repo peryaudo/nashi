@@ -18,6 +18,7 @@ final class ScenarioTests: XCTestCase {
         let service: String?
         let answer: String?
         let duration: Double?
+        let by: [Int]?
         let reactivate: Bool?
         let wait: Wait
     }
@@ -173,7 +174,18 @@ final class ScenarioTests: XCTestCase {
                     lines.append("(no window snapshot or application frame)")
                 }
                 try Data((lines.joined(separator: "\n") + "\n").utf8).write(to: actionDiagnostic, options: .atomic)
-                if let duration = step.duration {
+                if let by = step.by {
+                    let end = coordinate.withOffset(CGVector(dx: by[0], dy: by[1]))
+                    guard app.frame.contains(end.screenPoint) else {
+                        try failedWait("The swipe leaves the window")
+                        return
+                    }
+                    // 200 points a second at the pinned device's 3 pixels a point
+                    // (https://developer.apple.com/documentation/xcuiautomation/xcuigesturevelocity). The rest
+                    // before the lift leaves no content running on.
+                    coordinate.press(forDuration: 0, thenDragTo: end, withVelocity: XCUIGestureVelocity(rawValue: 600),
+                                     thenHoldForDuration: 0.5)
+                } else if let duration = step.duration {
                     coordinate.press(forDuration: duration)
                 } else {
                     coordinate.tap()
@@ -208,7 +220,7 @@ final class ScenarioTests: XCTestCase {
                         return
                     }
                 }
-            case "tap", "press", "type":
+            case "tap", "press", "swipe", "type":
                 let target = step.element.map { element($0, in: app) }
                 if let target, target.waitForExistence(timeout: step.coordinate == nil && step.point == nil ? 20 : 2), target.isHittable {
                     let snapshot = try requestSnapshot(timeout: 5)

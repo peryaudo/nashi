@@ -158,6 +158,16 @@ def coordinate(tree, selectors):
     return None
 
 
+def swipe_end(tree, start, by):
+    """Where a swipe of the offset `by` from `start` ends, or None outside the window."""
+    window = rect(tree)
+    if window is None:
+        return None
+    x, y, w, h = window
+    end = start[0] + by[0], start[1] + by[1]
+    return end if x <= end[0] < x + w and y <= end[1] < y + h else None
+
+
 ELEMENT_CLASSES = {"button": {"UIButton"}, "staticText": {"UILabel"},
                    "searchField": {"UISearchBar", "UITextField"}, "textField": {"UITextField"}, "image": {"UIImageView"}}
 
@@ -320,10 +330,20 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None):
             if point is None:
                 raise Plain(f"{label}: no matching input target")
             try:
-                held = ("--long", str(step["duration"])) if step["action"] == "press" else ()
-                command("tap", f"{point[0]},{point[1]}", *held)
+                if step["action"] == "swipe":
+                    end = swipe_end(tree, point, step["by"])
+                    if end is None:
+                        raise Plain(f"{label}: the swipe leaves the window")
+                    command("swipe", f"{point[0]},{point[1]}", f"{end[0]},{end[1]}",
+                            "--duration", str(math.hypot(*step["by"]) / app_scenario.SWIPE_SPEED),
+                            "--hold", str(app_scenario.SWIPE_REST))
+                else:
+                    held = ("--long", str(step["duration"])) if step["action"] == "press" else ()
+                    command("tap", f"{point[0]},{point[1]}", *held)
                 if step["action"] == "type":
                     command("type", "--", step["text"])
+            except Plain:
+                raise
             except (OSError, ValueError, subprocess.TimeoutExpired) as error:
                 raise failed("the input failed", error) from error
         try:

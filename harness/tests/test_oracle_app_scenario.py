@@ -795,6 +795,106 @@ class PressStepTests(unittest.TestCase):
                                                   unittest.mock.call("tap", f"{x},{y}")])
 
 
+class SwipeStepTests(unittest.TestCase):
+    SWIPE = {"id": "drag", "action": "swipe", "point": [0.5, 0.75], "by": [0, -300]}
+
+    def manifest(self, *steps):
+        return DeviceStepTests.manifest(self, *steps)["steps"][-1]
+
+    def test_a_swipe_names_its_place_as_a_tap_does_and_an_offset(self):
+        for target in ({"point": [0.5, 0.75]}, {"element": {"type": "button", "label": "Drag"}},
+                       {"coordinate": [{"width": [1, 2], "height": [1, 2], "region": [0, 0, 1, 1]}]}):
+            for by in ([0, -300], [20, 0], [-12, 16], [0, 218]):
+                with self.subTest(target=target, by=by):
+                    self.assertEqual(self.manifest({"id": "drag", "action": "swipe", "by": by, **target})["by"], by)
+
+    def test_a_drag_shorter_than_20_points_is_refused(self):
+        for by in ([19, 0], [0, -19], [0, 0], [14, 14]):
+            with self.subTest(by=by), self.assertRaisesRegex(ValueError, "swipe shorter than 20 points"):
+                self.manifest(dict(self.SWIPE, by=by))
+
+    def test_a_drag_that_leaves_the_window_is_refused(self):
+        # From (201, 655.5) on the window of 402 by 874, and from a place only the run knows.
+        element = {"type": "button", "label": "Drag"}
+        for by in ([201, 0], [-202, 0], [0, 219], [0, -656], [10 ** 400, 0]):
+            with self.subTest(by=by), self.assertRaisesRegex(ValueError, "swipe leaves the window"):
+                self.manifest(dict(self.SWIPE, by=by))
+        for by in ([402, 0], [0, -874]):
+            with self.subTest(by=by), self.assertRaisesRegex(ValueError, "swipe leaves the window"):
+                self.manifest({"id": "drag", "action": "swipe", "element": element, "by": by})
+        # On its side the window is 874 by 402.
+        turn = {"id": "turn", "action": "rotate", "orientation": "landscape"}
+        across = {"id": "drag", "action": "swipe", "element": element, "by": [500, 0]}
+        self.assertEqual(self.manifest(turn, across)["by"], [500, 0])
+        with self.assertRaisesRegex(ValueError, "swipe leaves the window"):
+            self.manifest(turn, dict(across, by=[0, 500]))
+
+    def test_other_offsets_and_unknown_fields_are_refused(self):
+        for by in (None, 300, [300], [0, 30, 0], [0, 30.0], [0, True], ["0", 30], [0, float("nan")]):
+            with self.subTest(by=by), self.assertRaisesRegex(ValueError, "swipe offset|scenario"):
+                self.manifest(dict(self.SWIPE, by=by))
+        for name, step, said in (
+                ("no offset", {k: v for k, v in self.SWIPE.items() if k != "by"}, "swipe offset"),
+                ("no target", {"id": "drag", "action": "swipe", "by": [0, 30]}, "action target"),
+                ("duration", dict(self.SWIPE, duration=1), "step fields"),
+                ("velocity", dict(self.SWIPE, velocity=100), "step fields"),
+                ("tap", dict(self.SWIPE, action="tap"), "step fields")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, said):
+                self.manifest(step)
+
+    def replay(self, step, after):
+        """Replays `step` on a session whose content follows the drags the replay makes, against a
+        recording whose content went `after` points down."""
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+
+        def tree(y):
+            window = snapshot_node("UIWindow", [snapshot_node("UIView", [])])
+            window["frame"] = window["rootFrame"] = [0, 0, 402, 874]
+            window["children"][0]["frame"] = window["children"][0]["rootFrame"] = [0, float(y), 100, 100]
+            return runner["compare"].loads(json.dumps(window))
+
+        position, calls = [400.0], []
+
+        def command(*arguments):
+            calls.append(arguments)
+            (x0, y0), (x1, y1) = (map(float, point.split(",")) for point in arguments[1:3])
+            position[0] += y1 - y0
+
+        def capture(*_):
+            return tree(position[0]), True
+
+        steps = [{"id": "launch", "action": "launch", "wait": {}}, {**step, "wait": {}}]
+        records = [{"tree": tree(400), "waitHeldAtFirstReading": True}, {"tree": tree(400 + after)}]
+        with patch.dict(runner["replay_steps"].__globals__, {"capture": capture}), \
+                redirect_stdout(io.StringIO()):
+            return runner["replay_steps"](command, steps, records), calls
+
+    def test_the_replay_ends_where_the_recording_did(self):
+        status, calls = self.replay(self.SWIPE, -300)
+        self.assertEqual(status, 0)
+        # 300 points at 200 a second, and the rest of half a second.
+        self.assertEqual(calls, [("swipe", "201.0,655.5", "201.0,355.5", "--duration", "1.5", "--hold", "0.5")])
+        self.assertEqual(self.replay(self.SWIPE, -290)[0], 1)
+
+    def test_the_replay_refuses_a_drag_that_leaves_the_window(self):
+        step = {"id": "drag", "action": "swipe", "coordinate": [
+            {"width": [1, 200], "height": [1, 200], "region": [0, 0, 1, 1]}], "by": [0, -500]}
+        with self.assertRaisesRegex(ValueError, "drag: the swipe leaves the window"):
+            self.replay(step, 0)
+
+    def test_the_runner_drags_at_the_replays_speed_and_rests_as_long(self):
+        swift = (ROOT / "oracle/OracleHost/Sources/AppScenario/ScenarioTests.swift").read_text()
+        # Points a second at the pinned device's 3 pixels a point.
+        self.assertIn("XCUIGestureVelocity(rawValue: %d)" % (app_scenario.SWIPE_SPEED * 3), swift)
+        self.assertIn("thenHoldForDuration: %s)" % app_scenario.SWIPE_REST, swift)
+        self.assertIn('case "tap", "press", "swipe", "type":', swift)
+
+    def test_the_apps_scenario_passes_the_check(self):
+        steps = app_scenario.manifest(ROOT / "Tests/SwipeApp")[0]["steps"]
+        self.assertEqual([step["action"] for step in steps],
+                         ["launch", "swipe", "swipe", "tap", "swipe", "swipe", "swipe", "swipe", "swipe"])
+
+
 class FailureHeadTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()

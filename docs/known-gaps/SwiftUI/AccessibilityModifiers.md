@@ -51,3 +51,6 @@ Under an accessibility client (the memo, "Under an accessibility client" and "No
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/AccessibilityElements.swift`:339: Under an accessibility client, the order of elements on one line under a right-to-left layout direction: the target lists them from the right.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/AccessibilityElements.swift`:157: Under an accessibility client, the label of a Button whose label holds a system symbol beside a text (star, chevron.right), and of a Label in a Button with the circle border shape: the target joins the symbol's label into the first and reads only the symbol's label for the second.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/AccessibilityElements.swift`:165: Under an accessibility client, the label of a Toggle whose label holds a system symbol (star, chevron.right) beside a text: the target joins the symbol's label into the toggle's label.
+- Seen in `Tests/SwipeApp`: a screen lists no element once every view with an accessibility modifier has left a `Form` by scrolling, and a
+  list row that holds a shape, color or scroll view traps under the accessibility client. The app keeps one modified text outside its form
+  and its two horizontal scroll views above it.

@@ -12,9 +12,11 @@ import os
 from pathlib import Path
 import plistlib
 import re
+import select
 import shutil
 import socket
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -26,6 +28,8 @@ from xml.parsers.expat import ExpatError
 LONGEST_ADVANCE = 366 * 86400
 # Seconds for the answer to a request that a session has taken. A dead app closes the connection.
 ANSWER_LIMIT = 600
+# A swipe is made in the time it says, so both of its times are bounded; the finger moves this often.
+LONGEST_SWIPE, SWIPE_RATE, SWIPE_ANSWER = 60, 20, 120
 REFERENCE_DATE = datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)
 
 
@@ -2738,6 +2742,106 @@ def positive_seconds(value):
     return seconds
 
 
+def swipe_point(value):
+    parts = value.split(",")
+    try:
+        x, y = map(float, parts)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected x,y coordinates") from None
+    if not math.isfinite(x) or not math.isfinite(y):
+        raise argparse.ArgumentTypeError("coordinates must be finite")
+    return x, y
+
+
+def swipe_session(root, args):
+    # Wire format: docs/spec/NashiHost/SessionRequests.md, "Live stream" and "Swipe".
+    for name, seconds in (("--duration", args.duration), ("--hold", args.hold)):
+        if seconds > LONGEST_SWIPE:
+            raise ValueError(f"nashi swipe {name} takes at most {LONGEST_SWIPE} seconds")
+    directory = session_directory(root, args.session)
+    rest(directory, "swipe")
+    for x, y in (args.start, args.end):
+        session_request(directory, 24, "swipe", f"{x},{y}".encode("ascii"))
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            client.settimeout(SWIPE_ANSWER)
+            client.connect(f"/proc/self/fd/{fd}/requests.sock")
+            client.sendall(bytes([14]))
+            send_finger(client, args.start, args.end, args.duration, args.hold)
+    finally:
+        os.close(fd)
+    rest(directory, "swipe")
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps({"ok": True}))
+
+
+def send_finger(client, start, end, duration, hold):
+    """Moves finger 0 of a live client along the straight way, at the pace it says it did, and returns
+    once the app has read it all. Pictures and errors that arrive meanwhile are read and let go."""
+    received = bytearray()
+
+    def drain(seconds):
+        """Reads for up to `seconds`; true when the app has closed the connection."""
+        deadline = time.monotonic() + seconds
+        while True:
+            wait = max(0, deadline - time.monotonic())
+            if select.select([client], [], [], wait)[0]:
+                chunk = client.recv(1 << 20)
+                if not chunk:
+                    return True
+                received.extend(chunk)
+                consume_live(received)
+            elif not wait:
+                return False
+
+    def touch(phase, at, point):
+        client.sendall(struct.pack(">BBBddd", 4, phase, 0, *point, at))
+
+    began = time.monotonic()
+
+    def until(at):
+        if drain(max(0, began + at - time.monotonic())):
+            raise ValueError("session closed the live stream during the swipe")
+
+    steps = max(1, math.ceil(duration * SWIPE_RATE))
+    touch(1, 0.0, start)
+    for step in range(1, steps + 1):
+        at = duration * step / steps
+        until(at)
+        touch(2, at, tuple(a + (b - a) * step / steps for a, b in zip(start, end)))
+    until(duration + hold)
+    touch(3, duration + hold, end)
+    # The app closes its end once it has read everything before the end of ours.
+    client.shutdown(socket.SHUT_WR)
+    # A loaded machine takes its time over the picture that a live client is sent first.
+    if not drain(SWIPE_ANSWER):
+        raise ValueError(f"session did not take the swipe within {SWIPE_ANSWER} seconds")
+
+
+def consume_live(received):
+    """Drops the whole messages at the front of `received`; a diagnostic of the app is raised."""
+    while received:
+        if received[0] == 1 and len(received) >= 29:
+            width, height = struct.unpack_from(">II", received, 1)
+            size = 29 + width * height * 4
+        elif received[0] == 2 and len(received) >= 5:
+            size = 5 + struct.unpack_from(">I", received, 1)[0]
+        elif received[0] in (1, 2):
+            return
+        else:
+            raise ValueError("invalid live stream message")
+        if len(received) < size:
+            return
+        if received[0] == 2:
+            raise ValueError(bytes(received[5:size]).decode("utf-8", "replace"))
+        del received[:size]
+
+
+def nonnegative_seconds(value):
+    return 0.0 if float(value) == 0 else positive_seconds(value)
+
+
 def input_session(root, args):
     if args.command == "tap":
         if args.count > 1:
@@ -2832,6 +2936,12 @@ def main():
     tap.add_argument("--count", type=positive_integer, default=1)
     tap.add_argument("--long", type=positive_seconds, metavar="SECONDS")
     tap.add_argument("--nth", type=positive_integer)
+    swipe = commands.add_parser("swipe", help="drag one finger across the screen")
+    swipe.add_argument("start", type=swipe_point, metavar="X1,Y1")
+    swipe.add_argument("end", type=swipe_point, metavar="X2,Y2")
+    swipe.add_argument("--duration", type=positive_seconds, default=0.5, metavar="SECONDS")
+    swipe.add_argument("--hold", type=nonnegative_seconds, default=0, metavar="SECONDS",
+                       help="rest the finger before it lifts, so that no content runs on")
     type_text = commands.add_parser("type", help="send text to the session's input provider")
     type_text.add_argument("text")
     type_text.add_argument("--into")
@@ -2856,7 +2966,7 @@ def main():
     clock = commands.add_parser("clock", help="show or move the session's clock")
     clock.add_argument("operation", nargs="?", choices=("advance", "set", "mode"))
     clock.add_argument("value", nargs="?")
-    for command in (tree, audio, screenshot, tap, type_text, lifecycle, network, appearance, orientation,
+    for command in (tree, audio, screenshot, tap, swipe, type_text, lifecycle, network, appearance, orientation,
                     clock, *notification_commands):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
@@ -2866,7 +2976,7 @@ def main():
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
     for command in (build, install, run, path, tree, audio, screenshot, tap, type_text, lifecycle, network, appearance,
-                    orientation, clock, view, *notification_commands):
+                    orientation, clock, swipe, view, *notification_commands):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -2899,6 +3009,8 @@ def main():
             observe_session(root, args)
         elif args.command == "audio":
             audio_session(root, args)
+        elif args.command == "swipe":
+            swipe_session(root, args)
         elif args.command in ("tap", "type"):
             input_session(root, args)
         elif args.command == "lifecycle":

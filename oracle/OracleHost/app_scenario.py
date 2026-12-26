@@ -30,6 +30,11 @@ DEVICE_ACTIONS = {"rotate": {"orientation": ("portrait", "landscape")},
                   "permission": {"service": ("notifications",), "answer": ("grant", "deny")}}
 SIDEWAYS_PERMISSION = ("permission step while the device is on its side: a tap on the right button of the "
                        "system's alert reaches the other one, so rotate to portrait first")
+# The portrait window of the pinned device (oracle/ORACLE_ENV.json; docs/spec/UIKit/AppLaunch.md).
+WINDOW = (402, 874)
+# A `swipe` step (oracle/README.md): the shortest way in points, the finger's speed in points a second
+# and the seconds it rests before it lifts. Sources/AppScenario/ScenarioTests.swift states the last two too.
+SWIPE_MINIMUM, SWIPE_SPEED, SWIPE_REST = 20, 200, 0.5
 
 
 def manifest(directory):
@@ -103,7 +108,7 @@ def manifest(directory):
         require(isinstance(step, dict) and name(step.get("id")) and step["id"] not in seen, "step id")
         seen.add(step["id"])
         action = step.get("action")
-        require(action == "launch" if index == 0 else action in ("tap", "press", "type", *DEVICE_ACTIONS), "action")
+        require(action == "launch" if index == 0 else action in ("tap", "press", "swipe", "type", *DEVICE_ACTIONS), "action")
         wait = step.get("wait")
         require(element(wait) or (isinstance(wait, dict) and set(wait) == {"snapshot"}
                 and structural_wait(wait["snapshot"]) and (index > 0 or not wait["snapshot"]["changed"])), "wait")
@@ -117,7 +122,7 @@ def manifest(directory):
         require(action != "permission" or not sideways, SIDEWAYS_PERMISSION)
         if action == "rotate":
             sideways = step["orientation"] == "landscape"
-        if action in ("tap", "press", "type"):
+        if action in ("tap", "press", "swipe", "type"):
             require("element" in step or "coordinate" in step or "point" in step, "action target")
             if "point" in step:
                 fields.add("point")
@@ -133,6 +138,18 @@ def manifest(directory):
             fields.add("duration")
             duration = step.get("duration")
             require(type(duration) in (int, float) and 0.5 <= duration <= 3, "press duration")
+        if action == "swipe":
+            fields.add("by")
+            by = step.get("by")
+            require(isinstance(by, list) and len(by) == 2 and all(type(n) is int for n in by), "swipe offset")
+            window = WINDOW[::-1] if sideways else WINDOW
+            # Before the length, which a number too large for a float would not have.
+            require(all(abs(n) < size for n, size in zip(by, window)), "swipe leaves the window")
+            require(math.hypot(*by) >= SWIPE_MINIMUM, "swipe shorter than %d points" % SWIPE_MINIMUM)
+            # Where the start is an element's or a selector's, the runner and the replay check the end.
+            if "point" in step and "element" not in step:
+                require(all(0 <= n * size + d < size for n, d, size in zip(step["point"], by, window)),
+                        "swipe leaves the window")
         if action == "type":
             fields.add("text")
             require(isinstance(step.get("text"), str) and step["text"], "typed text")

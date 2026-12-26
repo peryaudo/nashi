@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# An app of the item harness/scenario-swipe.
+name: Swipe
+options:
+  bundleIdPrefix: org.nashi
+targets:
+  Swipe:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}

@@ -32,7 +32,7 @@ private func noteSessionReading(_ window: UIWindow) throws {
 internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
     let application = UIApplication.shared
     switch request {
-    case .tap, .focus, .type, .orientation, .fingerDown:
+    case .tap, .focus, .type, .orientation, .fingerDown, .reaches:
         if application.isAway { return .failure("app is not in the foreground") }
     default:
         break
@@ -92,6 +92,10 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         window.layoutIfNeeded()
         guard window.screen.bounds.contains(CGPoint(x: x, y: y)) else { return .failure("tap lies outside the screen") }
         sessionTouches.deliver(.touch(SessionTouches.requested, .began, x: x, y: y, time: nil))
+        return .success([])
+    case .reaches(let x, let y):
+        guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
+        guard window.screen.bounds.contains(CGPoint(x: x, y: y)) else { return .failure("swipe leaves the screen") }
         return .success([])
     case .fingerUp(let x, let y):
         sessionTouches.deliver(.touch(SessionTouches.requested, .ended, x: x, y: y, time: nil))

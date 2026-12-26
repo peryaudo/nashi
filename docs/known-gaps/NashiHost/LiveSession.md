@@ -12,6 +12,8 @@ probes.
 - The status bar's time alone starts no new picture: in an app at rest the clients keep the minute of the last
   look until a commit, input, or a client that connects or goes away.
 - A SwiftUI view takes one finger at a time.
+- `nashi swipe <selector> <direction>` of PROMPT.md §8.1 is not built; only the form with two points is.
+- `nashi swipe` is sent the picture every live client gets on arrival, so each swipe costs at least that rendering.
 - An explicit `SessionRequestServer` serves no live stream.
 - Dragging a scroll view and several fingers are modeled without oracle recordings; see
   [UIScrollView](../../spec/UIKit/UIScrollView.md#dragging) and [TouchEvents](../../spec/UIKit/TouchEvents.md).

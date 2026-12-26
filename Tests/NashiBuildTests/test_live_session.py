@@ -268,6 +268,45 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 """
 
 
+# A scroll view with a mark at the top of its content, over a pad that says where and when each touch was.
+SWIPE_APP = """import UIKit
+import Foundation
+
+func log(_ line: String) { print(line); fflush(nil) }
+
+class Pad: UIView {
+    func note(_ phase: String, _ touches: Set<UITouch>) {
+        let touch = touches.first!
+        let place = touch.location(in: nil)
+        log("\\(phase) \\(Int(place.x.rounded())) \\(Int(place.y.rounded())) \\(touch.timestamp)")
+    }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { note("began", touches) }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { note("moved", touches) }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { note("ended", touches) }
+}
+
+class SwipeDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        controller.view.backgroundColor = .white
+        let scroll = UIScrollView(frame: CGRect(x: 0, y: 100, width: 402, height: 300))
+        scroll.contentSize = CGSize(width: 402, height: 1000)
+        scroll.addSubview(UIView(frame: CGRect(x: 0, y: 0, width: 402, height: 77)))
+        controller.view.addSubview(scroll)
+        let pad = Pad(frame: CGRect(x: 0, y: 500, width: 402, height: 150))
+        pad.backgroundColor = .red
+        controller.view.addSubview(pad)
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(SwipeDelegate.self))
+"""
+
 SCROLL_APP = """import SwiftUI
 
 @main struct ScrollApp: App {
@@ -1071,6 +1110,57 @@ class LiveSessionTests(unittest.TestCase):
             time.sleep(0.05)
         time.sleep(0.5)
         return (session / "output.log").read_text().splitlines()
+
+    def test_a_swipe_drags_a_finger_with_and_without_a_rest_before_it_lifts(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-swipe-") as scratch:
+            command, session, _ = self.launch(scratch, SWIPE_APP)
+
+            def offset():
+                nodes = [command("tree")]
+                for node in nodes:
+                    if node["rootFrame"][3] == 77:
+                        return 100 - node["rootFrame"][1]
+                    nodes.extend(node["children"])
+                self.fail("the content's mark is not in the tree")
+
+            self.assertEqual(offset(), 0)
+
+            def logged_after(count, *arguments):
+                command("swipe", *arguments)
+                return (session / "output.log").read_text().splitlines()[count:]
+
+            # The content has the finger's whole way, and stays where it was left, with the rest and without.
+            seen = 0
+            for end, rest, scrolled in (("201,200", ("--hold", "0.5"), 150), ("201,250", (), 250)):
+                self.assertEqual(logged_after(seen, "201,350", end, *rest), [])
+                self.assertEqual(offset(), scrolled)
+
+            for hold in (0.5, 0):
+                with self.subTest(hold=hold):
+                    lines = logged_after(seen, "100,550", "160,580", "--duration", "0.4", "--hold", str(hold))
+                    seen += len(lines)
+                    touches = [line.split() for line in lines]
+                    self.assertEqual([touches[0][:3], touches[-2][:3], touches[-1][:3]],
+                                     [["began", "100", "550"], ["moved", "160", "580"], ["ended", "160", "580"]])
+                    began, last, ended = (float(touches[i][3]) for i in (0, -2, -1))
+                    self.assertAlmostEqual(last - began, 0.4, delta=0.001)
+                    self.assertAlmostEqual(ended - last, hold, delta=0.001)
+
+            def refused(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", "swipe", *arguments], cwd=session.parents[2],
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertNotEqual(result.returncode, 0)
+                return result.stderr
+
+            self.assertIn("swipe leaves the screen", refused("100,550", "100,874"))
+            self.assertIn("swipe leaves the screen", refused("402,550", "100,550"))
+            self.assertIn("coordinates must be finite", refused("nan,550", "100,550"))
+            self.assertIn("expected x,y coordinates", refused("100", "100,550"))
+            self.assertIn("finite positive seconds", refused("100,550", "100,600", "--hold", "-1"))
+            self.assertIn("--duration takes at most 60", refused("100,550", "100,600", "--duration", "61"))
+            command("lifecycle", "background")
+            self.assertIn("app is not in the foreground", refused("100,550", "100,600"))
+            self.assertEqual((session / "output.log").read_text().splitlines()[seen:], [])
 
     def test_pictures_touches_and_keys(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-") as scratch:

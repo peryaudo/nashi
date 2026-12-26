@@ -21,6 +21,8 @@ public enum SessionRequest {
     /// A finger that stays on the screen between the two requests.
     case fingerDown(Double, Double)
     case fingerUp(Double, Double)
+    /// Asks whether a finger at the point would reach the app; nothing is touched.
+    case reaches(Double, Double)
     case type(String)
     case background, foreground, terminate
     case appearance(dark: Bool)
@@ -164,7 +166,7 @@ public final class SessionTransport {
             }
             live(try duplicate(client))
             return true
-        case 3, 4, 6, 22, 23:
+        case 3, 4, 6, 22, 23, 24:
             guard let size = readBytes(client, count: 4) else {
                 Self.sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))
                 return true
@@ -187,6 +189,7 @@ public final class SessionTransport {
                 case 3: decoded = .tap(x, y)
                 case 6: decoded = .focus(x, y)
                 case 22: decoded = .fingerDown(x, y)
+                case 24: decoded = .reaches(x, y)
                 default: decoded = .fingerUp(x, y)
                 }
             } else {

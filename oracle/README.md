@@ -497,12 +497,29 @@ launch arguments, and two arrays:
   run. For a prefix, all fixtures remain available and only those required
   by the selected snapshot waits must be served.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
-  followed by `tap`, `press`, `type`, `rotate` or `permission`), and a `wait` element query or snapshot wait.
-  Tap, press and type specify an `element`, `coordinate`, or direct `point`, and type
+  followed by `tap`, `press`, `swipe`, `type`, `rotate` or `permission`), and a `wait` element query or snapshot wait.
+  Tap, press, swipe and type specify an `element`, `coordinate`, or direct `point`, and type
   specifies nonempty `text`. `press` also has `duration`, a number of seconds from 0.5 to 3: the
   runner holds its finger at the place for that long (`press(forDuration:)`), and the replay runs
   `nashi tap <point> --long <duration>`. `Tests/PressMenuApp/recorded-trees.json` shows a context menu
   opened by such a step: its items are in the tree of the `menu` step, and the step after it taps one.
+  `swipe` drags one finger. It begins at the place a tap would take and goes by `by`, two whole numbers
+  of points `[dx, dy]`:
+
+  ```json
+  {"id": "up", "action": "swipe", "point": [0.5, 0.86], "by": [0, -300],
+   "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+  ```
+
+  The check refuses a way shorter than 20 points and one that leaves the window (402 by 874 points, 874 by
+  402 while the device is on its side); where the start is an element's or a selector's, the runner and the
+  replay fail a step that ends outside. The runner drags with
+  `press(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)` at 600 pixels a second (200 points)
+  and rests half a second before the finger lifts, so that no content runs on and the end does not depend
+  on the speed
+  (<https://developer.apple.com/documentation/xcuiautomation/xcuigesturevelocity>). The replay runs
+  `nashi swipe <x1>,<y1> <x2>,<y2> --duration <length / 200> --hold 0.5`, which moves a finger over the
+  same way by the messages of a live client (docs/spec/NashiHost/SessionRequests.md, "Swipe").
   Launch may specify
   Boolean `reactivate` to press Home after launch, wait for the app to enter
   the background, then activate the same app before waiting for its content.

@@ -310,6 +310,18 @@ A key going down types its text into the key window's focused `UIKeyInput` with 
 does; the text of the one character U+0008 calls `deleteBackward()` instead. A key going up does nothing, and so does a key while
 nothing is focused. In a one-line SwiftUI field a newline is the return key ([TextFields](../SwiftUI/TextFields.md)). `UIPress` events are not delivered ([gaps](../../known-gaps/NashiHost/LiveSession.md)).
 
+### Swipe
+
+`nashi swipe <x1>,<y1> <x2>,<y2> [--duration <seconds>] [--hold <seconds>]` (PROMPT.md §8.1) drags one finger
+between two screen points. First each point goes with request byte 24 and the payload and response of a tap: it
+touches nothing, and fails while the app is off the screen or where the point lies outside the screen; an explicit
+host server answers it with `session provides no live stream`. Then the command is a live client of its own. Its
+finger 0 comes down at the start, moves along the straight way in equal steps, 20 a second, over `--duration`
+(default 0.5), rests for `--hold` (default 0, when it lifts at the time of its last move) and ends at the second
+point, all in messages of type 4 sent as their times come. Each time is at most 60 seconds. The command then
+closes its sending side and returns when the app has closed the connection, which it does after reading every
+message before; a diagnostic of the app, or no end within 120 seconds, fails the command.
+
 ## Input requests (version 1 additive extension)
 
 Request bytes 3 (tap) and 4 (type) are followed by a four-byte unsigned
