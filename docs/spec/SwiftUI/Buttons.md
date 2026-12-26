@@ -227,8 +227,8 @@ other than `accessibilityLarge`.
 - The colors of a tinted bordered button in a navigation bar for any tint: `bordered_tinted` records content (4, 129, 59), darker than the
   tint (26, 140, 77), on (212, 233, 221). One tint gives no rule; the target draws the tint. Bar buttons with other tints would settle it.
 - A navigation bar button under no style in the dark scheme that the bar draws gray, and its title under a destructive role without a tint
-  (the target traps; under a tint the title is the tint's, [Tint](Tint.md)). A list's `NavigationLink` under a style of its own, and `controlSize` on a toggle, slider, picker or progress view (the target
-  traps).
+  (the target traps; under a tint the title is the tint's, [Tint](Tint.md)). A list's `NavigationLink` under a style of its own (the target
+  traps). The sizes of a toggle, slider, picker or progress view are in [FormControls](FormControls.md#control-sizes).
 - A template image in a borderless navigation bar button without a tint, and a symbol or image there under a destructive role: the target
   draws the label color, as a symbol takes there ([SymbolImages](SymbolImages.md)). Samples of both would settle it.
 - The exact corner curves: the target takes a continuous capsule and rounded rectangle and a circular circle; `shape_rounded_default`

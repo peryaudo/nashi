@@ -12,16 +12,23 @@ internal import NashiRuntime
     private var timer: Timer?
     private var spokes: [CALayer] = []
     private var phase = 0
+    /// The strongest spoke goes round clockwise; those behind it fade to a floor
+    /// (SwiftUI/FormControls/control_size_spinner).
     func animate(_ spokes: [CALayer]) {
         self.spokes = spokes
-        timer = Timer.scheduledTimer(withTimeInterval: 1 / 12, repeats: true) { [weak self] timer in
+        fade()
+        timer = Timer.scheduledTimer(withTimeInterval: 1 / Double(spokes.count), repeats: true) { [weak self] timer in
             guard let self else { timer.invalidate(); return }
             MainActor.assumeIsolated {
                 self.phase = (self.phase + 1) % self.spokes.count
-                for (index, spoke) in self.spokes.enumerated() {
-                    spoke.opacity = Float((index + self.phase) % self.spokes.count + 1) / Float(self.spokes.count)
-                }
+                self.fade()
             }
+        }
+    }
+    private func fade() {
+        for (index, spoke) in spokes.enumerated() {
+            let age = (phase - index + spokes.count) % spokes.count
+            spoke.opacity = max(0.32, 1 - 0.17 * Float(age))
         }
     }
     func stop() {
@@ -33,12 +40,21 @@ internal import NashiRuntime
 internal nonisolated struct CircularIndicator: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireRegularControlSize(environment)
-        return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
+        // SwiftUI/FormControls/control_size_spinner.
+        let side: CGFloat = switch environment.controlSize {
+        case .mini, .small: 14
+        case .regular: 20
+        case .large, .extraLarge: 37
+        }
+        return ViewLayout(count: 1, sizing: { _ in CGSize(width: side, height: side) }, draw: { rect, _ in
             engine.accessibility.progress(enabled: environment.isEnabled, in: rect)
-            // The dark color is SwiftUI/SystemFont/dark_picker_progress_points.
-            engine.drawIndicator(in: rect, tint: environment.tintColor, color: environment.spinnerColor(untinted: environment.colorScheme == .dark
-                ? UIColor(red: 110.0 / 255, green: 110.0 / 255, blue: 114.0 / 255, alpha: 1) : .gray))
+            // Untinted, the strongest spoke is the secondary label's color at the share a tint keeps in the light
+            // style (control_size_spinner); the dark color is SwiftUI/SystemFont/dark_picker_progress_points.
+            let image = node.hostedIndicator ?? UIImageView(frame: .zero)
+            node.hostedIndicator = image
+            engine.drawIndicator(image, in: rect, tint: environment.tintColor, color: environment.spinnerColor(untinted: environment.colorScheme == .dark
+                ? UIColor(red: 110.0 / 255, green: 110.0 / 255, blue: 114.0 / 255, alpha: 1)
+                : UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 0.6 * 0.855)))
             return [:]
         })
     }
@@ -174,7 +190,6 @@ extension Divider: LayoutView {
 
 extension Toggle: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireRegularControlSize(environment)
         let value = EvaluationContext.evaluate(on: node) { isOn.wrappedValue }
         let label = titledLabel(label, engine: engine, node: node.child(0), environment: environment, revision: revision)
         let reserved: CGFloat = 69
@@ -250,15 +265,16 @@ internal struct FormDragRegion {
 
 extension Slider: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireRegularControlSize(environment)
         let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
-            let slider = UISlider(frame: .zero)
+            let slider = node.hostedSlider ?? UISlider(frame: .zero)
+            node.hostedSlider = slider
+            for subview in slider.subviews { subview.removeFromSuperview() }
             slider.value = Float(fraction)
             // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
             slider.isAccessibilityElement = false
-            applyTint(environment.tintColor, to: slider)
+            slider.tintColor = environment.tintColor
             engine.drawControl(slider, in: rect)
             engine.accessibility.slider(slider, enabled: environment.isEnabled, in: rect)
             // The 37-point thumb keeps its size in a narrower slider: its travel is then negative.
@@ -291,7 +307,6 @@ extension Slider: LayoutView {
 
 extension Picker: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireRegularControlSize(environment)
         guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker.body") }
         let built = engine.build(content, node: node.child(0), environment: environment.outsideTabContent, revision: revision)
         // A view without a title, a label or a symbol among them, would be left out of the segments.
@@ -316,20 +331,29 @@ extension Picker: LayoutView {
         }.max() ?? 0
         // FormControls P1: all segments share an ideal width; short titles have a minimum.
         let ideal = max(32, (titleWidth + 20).rounded(.up))
-        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect, _ in
+        // SwiftUI/FormControls/control_size_picker.
+        let height: CGFloat = switch environment.controlSize {
+        case .mini, .small, .regular: 31
+        case .large, .extraLarge: 48
+        }
+        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: height) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
             engine.accessibility.picker(enabled: environment.isEnabled, in: rect)
-            let control = UISegmentedControl(frame: .zero)
+            let control = node.hostedSegments ?? UISegmentedControl(frame: .zero)
+            node.hostedSegments = control
+            for subview in control.subviews { subview.removeFromSuperview() }
+            // The layer the titles and capsules were drawn in.
+            for layer in control.layer.sublayers ?? [] { layer.removeFromSuperlayer() }
             let width = options.isEmpty ? 0 : rect.width / CGFloat(options.count)
             let segments = options.indices.map { index in
                 let left = (CGFloat(index) * width).rounded(.down)
                 let right = index == options.count - 1 ? rect.width : (CGFloat(index + 1) * width).rounded(.down)
-                return CGRect(x: left, y: 0, width: right - left, height: 32)
+                return CGRect(x: left, y: 0, width: right - left, height: height + 1)
             }
             nashiSetSegments(control, options.map(\.title), segments)
             control.selectedSegmentIndex = selected
-            control.layer.cornerRadius = 16
-            applyTint(environment.tintColor, to: control)
+            control.layer.cornerRadius = (height + 1) / 2
+            control.tintColor = environment.tintColor
             // The native control is one point taller than the SwiftUI layout slot.
             engine.drawControl(control, in: rect, overhang: CGSize(width: 0, height: 1))
             _ = formPart(in: control, frame: control.bounds, radius: .nan)

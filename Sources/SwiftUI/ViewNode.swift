@@ -39,7 +39,11 @@ internal import NashiRuntime
     var childViews: [Child]?
     var geometry: CGRect?
     var effectGeometry: CGRect?
+    // The other controls' public views, which stay the same from render to render.
     var hostedSwitch: UISwitch?
+    var hostedSlider: UISlider?
+    var hostedSegments: UISegmentedControl?
+    var hostedIndicator: UIImageView?
     var previousSwitchValue: Bool?
     // The engine's render that first drew the switch.
     var switchMountRender: Int?

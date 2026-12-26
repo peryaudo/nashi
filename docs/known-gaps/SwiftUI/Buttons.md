@@ -18,8 +18,7 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
 - `ButtonBorderShape` as a `Shape`, `InsettableShape`, `View` or `Animatable`.
 - `BorderedButtonStyle.init(tint:)` (watchOS only).
 - The styles `accessoryBar`, `accessoryBarAction`, `card`, `glass`, `glassProminent`, `link`.
-- `controlSize` other than `regular` on a toggle, slider, picker or progress view (traps with `View.controlSize(_:)`), and on a menu; a
-  button style on `Toggle` and `Menu`; `toggleStyle(.button)`.
+- `controlSize` other than `regular` on a menu; a button style on `Toggle` and `Menu`; `toggleStyle(.button)`.
 - A button style on a `List`'s `NavigationLink` (traps with `View.buttonStyle(_:)`).
 - A navigation bar button under no style that the bar draws gray, in the dark scheme (traps with `View.toolbar(content:)`); its title under a
   destructive role without a tint (traps with `ButtonRole.destructive`).

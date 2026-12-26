@@ -92,11 +92,6 @@ internal struct ButtonContent: Equatable {
     }
 }
 
-/// For a control other than a button, whose other sizes nothing records.
-@MainActor internal func requireRegularControlSize(_ environment: EnvironmentValues) {
-    guard environment.controlSize == .regular else { nashiUnimplemented("View.controlSize(_:)") }
-}
-
 public extension EnvironmentValues {
     var controlSize: ControlSize {
         get { self[ControlSizeKey.self] }

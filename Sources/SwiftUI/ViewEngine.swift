@@ -725,23 +725,29 @@ internal struct SafeArea {
         drawImage(mark, in: CGRect(origin: origin, size: size))
     }
 
-    func drawIndicator(in rect: CGRect, tint: UIColor?, color: UIColor) {
+    func drawIndicator(_ image: UIImageView, in rect: CGRect, tint: UIColor?, color: UIColor) {
         guard !HiddenLayout.active, let host else { return }
         let destination = drawingView ?? host
-        let container = IndicatorContainer(frame: destination.convert(rect, from: host.window))
+        let snapped = destination.convert(pixelAligned(rect), from: host.window)
+        let container = IndicatorContainer(frame: snapped)
         container.layer.anchorPoint = .zero
-        container.frame = destination.convert(rect, from: host.window)
+        container.frame = snapped
         applyTint(tint, to: container)
         let content = IndicatorContainer(frame: container.bounds)
-        let image = UIImageView(frame: content.bounds)
+        image.frame = content.bounds
+        for spoke in image.layer.sublayers ?? [] { spoke.removeFromSuperlayer() }
         var spokes: [CALayer] = []
-        for index in 0..<12 {
-            let angle = CGFloat(index) * .pi / 6
+        // Eight spokes in proportion to the indicator, the first at the top
+        // (SwiftUI/FormControls/control_size_spinner).
+        let side = min(rect.width, rect.height)
+        for index in 0..<8 {
+            let angle = CGFloat(index) * .pi / 4
             let spoke = CALayer()
             spoke.backgroundColor = color.cgColor
-            spoke.opacity = Float(index + 1) / 12
-            spoke.cornerRadius = 1
-            spoke.frame = CGRect(x: 9 + 7 * cos(angle), y: 9 + 7 * sin(angle), width: 2, height: 2)
+            spoke.cornerRadius = side * 0.05
+            spoke.bounds = CGRect(x: 0, y: 0, width: side * 0.1, height: side * 0.26)
+            spoke.position = CGPoint(x: side / 2 + side * 0.335 * sin(angle), y: side / 2 - side * 0.335 * cos(angle))
+            spoke.transform = CATransform3DMakeRotation(angle, 0, 0, 1)
             image.layer.addSublayer(spoke)
             spokes.append(spoke)
         }

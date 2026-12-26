@@ -32,7 +32,7 @@ The memo's section "Not probed: changes by a touch" says what is documented of t
 
 - `Toggle` with a title, an image or a symbol, for a collection of bindings (`sources:`), from a style's configuration, or for an app intent.
 - `Picker` with a label view (`selection:content:label:`), with an image or a symbol, for a collection (`sources:`), or with `currentValueLabel:`.
-- `labelsHidden()`, `controlSize(_:)`, `View.disabled(_:)` (declared), and the place of these controls in a `Form`, a `List`, a menu or a toolbar.
+- `labelsHidden()`, `View.disabled(_:)` (declared), and the place of these controls in a `Form`, a `List`, a menu or a toolbar.
 - `tag` read by another container, such as `TabView` or the selection of a `List`.
 - Accessibility: the label, value and traits of each control, and the change by VoiceOver.
 - `UIControl`, `UISwitch`, `UISlider`, `UISegmentedControl`: the memo's members read what SwiftUI shows. Coder initialization is declared and traps. Segments exist only as a `Picker` gives them. Target and action, tracking, state,
@@ -53,7 +53,7 @@ The public probes have oracle goldens. The touch test is `testHostedFormControlB
 
 After implementing the concrete segmented control and the public child views of the controls, the area judge reported 59 of 65 passing. The run including `toggle_initially_on_cycle` reports 60 of 66 passing. Both `toggle_initially_on_cycle` and `composition_live_tree` pass, including the state changes. The latest run adds six accessibility probes, all of which fail to compile, and reports 60 of 72 passing. The prior six failures remain open:
 
-- `composition_tree`: the image of the indicator starts at y = 501.333333 on the oracle and at 502.166667 on the target. The comparison now reaches that image after matching the three controls and their public children. The memo describes the unresolved rounding of the indicator's layout box. Control values and composed frames pass in probes of their own.
+- `composition_tree`: the image of the indicator starts at y = 501.333333 on the oracle and at 502.166667 on the target. Since the indicator's views are placed on whole pixels, as the hosted controls are, the target gives 502.333333. The comparison now reaches that image after matching the three controls and their public children. The memo describes the unresolved rounding of the indicator's layout box. Control values and composed frames pass in probes of their own.
 - `picker_ideal_size`: oracle width 186 points, target width 183 points. `picker_ideal_two_long`, `picker_ideal_two_mixed`: oracle width 124 points, target width 122 points. `picker_ideal_five_long`, `picker_ideal_five_mixed`: oracle width 310 points, target width 305 points. The equal-width short-title cases pass with 32 points per segment. The target's font and the unresolved metric rule leave a one-point-per-segment difference on the longer-title cases.
   The same five widths pass under `SwiftUI/SystemFont` with the limit for the system font; these five stay here unchanged.
 - Open are the mark of a picker without a selection and the rounding of segment edges at other widths.
@@ -117,12 +117,17 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
 
 ## Control sizes
 
-The probes named `control_size_*` ask for the sizes of the four controls
-([memo](../../spec/SwiftUI/FormControls.md#control-sizes)). `control_size_spinner` and `control_size_spinner_tint` have no golden yet, so the
-colors of the indicator are not verified against the oracle.
+`controlSize(_:)` reaches the four controls ([memo](../../spec/SwiftUI/FormControls.md#control-sizes)). Public probes left failing, or not listed:
 
-- `control_size_spinner_indicator` names `UIActivityIndicatorView`, which the target does not declare. It does not build there and waits for that
-  type from UIKit. The other `control_size_spinner*` probes ask for the indicator without naming it.
-- `control_size_picker_long_title` records an ideal width that follows the advances of the system face, which the target does not have.
-- Whether the same indicator view stays when the size changes is asked only of its image view (`control_size_change`).
-
+- `control_size_spinner`: the spoke samples turn with the time at which the oracle drew, and no rule gives that time: its light values lie half a step from
+  its dark ones. The oracle records, sorted, 164, 181, 198, 214, 223 (light) and 38, 59, 79, 99, 120 (dark) of 255; the target gives 155, 172, 189, 206, 223
+  and 35, 54, 73, 91, 110 at its first frame. The dark untinted color is the one `SystemFont/dark_picker_progress_points` records at another instant. A
+  recording that reads the indicator at a known moment of its turn could settle it.
+- `control_size_spinner_indicator` names `UIActivityIndicatorView`, which the target does not declare. It does not build there and waits for that type from
+  UIKit.
+- `control_size_spinner_tint` is quarantined and has no golden.
+- `control_size_picker_long_title`: the ideal width follows the advances of the system face, which the target does not have: 362 points on the oracle, 338 on
+  the target at every size, as for the `picker_ideal_*` probes above. Which font a `large` picker's titles take is recorded by no probe; the target keeps
+  the footnote.
+- `control_size_spinner`, `_toggle`, `_slider` and `_picker` draw the whole screen several times and can take more than the 10 seconds a probe gets on a
+  loaded machine. With a longer limit the last three pass.

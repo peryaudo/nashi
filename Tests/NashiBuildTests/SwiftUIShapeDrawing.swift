@@ -299,6 +299,7 @@ private let clear: Pixel = [0, 0, 0, 0]
             Button(action: {}) { Nested() }.tint(Color.red).tile("systemRed")
             Button(action: {}) { Text("MMMM") }.tint(Color(red)).tile("text")
             ProgressView().tint(Color(red)).tile("progress")
+            ProgressView().controlSize(.large).tint(Color(red)).tile("largeProgress")
             Nested().tile("search").searchable(text: .constant("")).tint(Color(red))
             Button(action: {}) { Nested().foregroundStyle(Color(red)) }.tint(Color(blue)).tile("styled")
             Button(action: {}) { Nested().foregroundStyle(.secondary).foregroundStyle(Color(red)) }.tile("level")
@@ -323,6 +324,12 @@ private let clear: Pixel = [0, 0, 0, 0]
             precondition((0..<60).contains { y in
                 (0..<100).contains { x in Int(pixel("progress", x, y)[0]) - Int(pixel("progress", x, y)[1]) > 40 }
             }, "a spinner takes the tint")
+            // A large spinner is 37 points, so its spokes reach farther than the 20 of a regular one.
+            let tintedColumns = (0..<100).filter { x in
+                (0..<60).contains { y in Int(pixel("largeProgress", x, y)[0]) - Int(pixel("largeProgress", x, y)[1]) > 40 }
+            }
+            precondition((29...37).contains((tintedColumns.last ?? 0) - (tintedColumns.first ?? 0) + 1),
+                         "a large spinner's size: \(tintedColumns)")
             expect(pixel("search", 20, 30), [0, 0, 0, 255], "a tint leaves a searchable shape")
         }
         // The tint colors the selected tab's item, a system image of the older form too, and no other.
@@ -511,7 +518,6 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
         case "styled-link": AnyView(NavigationStack { List { NavigationLink("a") { Nested() } }.buttonStyle(.bordered) })
-        case "sized-progress": AnyView(ProgressView().controlSize(.large).tile("t"))
         case "destructive-bar-title": AnyView(NavigationStack { Nested().toolbar { ToolbarItem { Button("a", role: .destructive) {} } } })
         default: preconditionFailure("unknown input " + input)
         }

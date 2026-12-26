@@ -428,8 +428,21 @@ with the written values and the calls of `onEditingChanged` shown on screen.
 ## Control sizes
 
 `controlSize(_:)` replaces the system size of the controls within a view ([Buttons](Buttons.md), D11). The pages cited there give no metric for a
-circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any size. The probes named `control_size_*` ask for them at `mini`, `small`,
-`regular`, `large` and `extraLarge`, in the light and the dark style. The answers are in their goldens; `control_size_spinner` and `_tint` still wait for theirs.
+circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any size. The goldens of the probes `control_size_*` record, at `mini`,
+`small`, `regular`, `large` and `extraLarge`, in the light and the dark style:
+
+- Spinner (`control_size_spinner`, `_spinner_neighbors`): 14 points square at `mini` and `small`, 20 at `regular`, 37 at `large` and `extraLarge`. It has
+  eight directions of spoke at every size, in proportion to the side, and none at the center. The strongest spoke is the secondary label's color at about
+  0.855 of its opacity, the spokes behind it fade to about a third of that. The values turn with the time of the recording, so those of the two styles differ.
+- Toggle and slider (`control_size_toggle`, `_toggle_stacks`, `_slider`, `_slider_stacks`): the same frames, public views and samples at all five sizes.
+- Segmented picker (`control_size_picker`, `_picker_stacks`): 31 points high up to `regular`, 48 at `large` and `extraLarge`; the control is a point higher, with
+  corners of half its height, and the selected capsule 2 points inside its segment. Short titles keep the 32-point minimum width at every size. No probe
+  separates the title's font by size.
+- `control_size_group`, `_nested`: one size reaches every control below it and the innermost wins. `control_size_change`: each public view stays the same
+  one when the size changes.
+
+The target draws the spinner's spokes as rounded bars from about 0.2 to 0.47 of the side, a turn a second, with its own direction of turning: the recordings
+show neither the outline of a spoke nor the motion.
 
 | Probe | What it records |
 |---|---|
@@ -441,6 +454,8 @@ circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any s
 | `control_size_toggle_stacks`, `_slider_stacks`, `_picker_stacks` | the places of neighbors with default spacing |
 | `control_size_picker_long_title` | the ideal size with one long title, which shows the title font |
 | `control_size_group`, `_nested`, `_change` | one size around all controls and a bordered button, the inner of two sizes, a size that changes while shown |
+
+`control_size_spinner_tint` is quarantined and records nothing.
 
 Widths of texts in the system face are not recorded where the control's own measure can be told without them.
 
