@@ -83,3 +83,4 @@ No probe can deliver a touch: the pressed state, `isPressed` during a touch, the
   (`disabled_under_foreground_style`), and leaves the platter as it is. Samples of the middle of each such label and of the platter would
   settle it.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Buttons.swift`:426: A bordered or borderedProminent button under buttonBorderShape(.circle) whose label is a system image Label reached through Button(configuration) in a PrimitiveButtonStyle, or a Label with a modifier such as font(_:) applied; the target draws title and icon, not the icon alone.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Buttons.swift`:312: The label font of a `borderedProminent` button, and of a button naming `.borderless`, with no font set at `controlSize` `mini` or `small` in a `List` row or a navigation bar: the target gives `subheadline` to the first and `body` to the second.
