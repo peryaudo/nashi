@@ -3,6 +3,8 @@
 import re
 
 CUT = "make check: ... earlier output omitted ..."
+# Starts each line of what a failed case said (check-signature.md). No such line names a unit.
+CASE_SAID = "case said: "
 APP_SCENARIO_LIVE = "python3 harness/tests/test_oracle_app_scenario.py --live"
 PRELAND_REPORT = "preland-lints: report version 2"
 PRELAND_COMPLETE = "preland-lints: complete"
@@ -218,8 +220,13 @@ def last_exception(lines):
     return next((line.strip() for line in after if line and not line[0].isspace()), None)
 
 
+def without_case_said(lines):
+    return [line for line in lines if not line.startswith(CASE_SAID)]
+
+
 def error_line(lines):
     """The line that stands for a failure that names no test, probe or area, or None."""
+    lines = without_case_said(lines)
     lines = [line for line in without_unittest_chatter(command_output(lines)) if not BUILD_SUMMARY.match(line)]
     # Output after the last traceback does not replace its exception.
     if exception := last_exception(lines):
@@ -273,6 +280,7 @@ def oracle_live_details(lines):
 
 
 def details(command, lines, preland):
+    lines = without_case_said(lines)
     if command == APP_SCENARIO_LIVE:
         return scenario_details(lines)
     if ORACLE_LIVE.match(command):
@@ -338,6 +346,20 @@ def successful_probe_output(command, text):
 
 def failed_output(command, text, held):
     """Keep complete failure lines before the tail (harness/check-signature.md, version 1)."""
+    # What the failed cases said has its own limit and takes nothing from that of the other output.
+    said = [line for line in text.split("\n")
+            if line.startswith(CASE_SAID) and not (held and held.named(line))]
+    text = "\n".join(without_case_said(text.split("\n")))
+    shown = shortened_output(command, text, held)
+    if not said:
+        return shown
+    lines = shown.split("\n")
+    named = [at for at, line in enumerate(lines) if line.startswith("check-suites: ")]
+    at = named[-1] + 1 if named else len(lines)
+    return "\n".join(lines[:at] + said + lines[at:])
+
+
+def shortened_output(command, text, held):
     if command != APP_SCENARIO_LIVE:
         # Before truncation can part a package warning's paths from it.
         text = "\n".join(command_output(text.split("\n")))

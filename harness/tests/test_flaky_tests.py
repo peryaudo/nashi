@@ -37,7 +37,8 @@ class FlakyCheckTest(unittest.TestCase):
         for name in ("tools/check", "tools/lint-integrity", "harness/check_details.py",
                      "harness/check-signature", "harness/flaky_tests.py", "harness/holdout_names.py",
                      "harness/build_kind.py", "harness/work_differences.py", "harness/listed_check.py",
-                     "harness/check_worker.py", "harness/checkout_env.py"):
+                     "harness/check_worker.py", "harness/checkout_env.py",
+                     "harness/case_said.py"):
             path = self.root / name
             path.parent.mkdir(exist_ok=True)
             shutil.copy2(ROOT / name, path)

@@ -42,7 +42,7 @@ import held_at_sign
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
+COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/case_said.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/early_check.py", "harness/check_events.py", "harness/preland_tests.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/land_trial.py", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/landing_line.py", "harness/landing_group.py", "harness/adr-purpose",
@@ -4563,6 +4563,9 @@ if swift:
             break
         result = "failed" if name in said("CASES") else "passed"
         status = status or int(result == "failed")
+        if result == "failed":
+            log.append(f"/w/T.swift:4: error: {case} : said on the {side} tree")
+            log.append(f"probe {os.environ.get('WITHHELD', '')}")
         log.append(f"Test Case '{case}' {result} (0.1 seconds)")
     if status:
         failed = True
@@ -4573,6 +4576,9 @@ if python:
     bad = [name for name in python if name in said("CASES")]
     if bad:
         failed = True
+        for name in bad:
+            log += ["=" * 70, f"FAIL: {name.rsplit('.', 1)[1]} ({name})", "-" * 70, f"said on the {side} tree"]
+        log += ["-" * 70, "Ran 1 test in 0.1s"]
         log += [f"nashi-python-tests: failed {name.rsplit('.', 1)[1]} ({name})" for name in bad]
         log.append(f"nashi-python-tests: complete: {len(bad)} failed, each named")
         log.append(f"tools/build: error: {command} ended with status 1")
@@ -4623,6 +4629,38 @@ sys.exit(int(bool(failed)))
                 self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()], runs)
         rows = [json.loads(line) for line in ledger.read_text().splitlines()]
         self.assertEqual([(row["command"], row["case"]) for row in rows], [(suites, case)] * 2)
+
+    def test_what_each_tree_s_failed_replay_said_is_kept_in_the_run_directory(self):
+        suites = self.one_test_stand_ins()
+        python, swift = "test_x (test_build.BuildTests.test_x)", "A.testOne"
+        report = "".join(f"check-suites: failed test case {name}\n" for name in (python, swift)).rstrip()
+        run = self.path / "harness/state/runs/kept"
+        run.mkdir(parents=True)
+        held = Path(HELD).stem
+
+        write(self.wt / ".build/check.out", CheckSignatureTest.check([(suites, report)]))
+
+        def origin(item_cases, main_cases):
+            (self.path / "harness/state/failure-origin" / (self.wt.name + ".json")).unlink(missing_ok=True)
+            env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", NASHI_RUN_DIR=str(run),
+                       ITEM_CASES=item_cases, MAIN_CASES=main_cases, WITHHELD=held)
+            ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                                 text=True, env=env, timeout=HANG_LIMIT)
+            self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+            self.assertNotIn("record_error", json.loads(ran.stdout))
+            return {path.name.rsplit("-", 1)[1]: path.read_text() for path in run.glob("replay-*.txt")}
+
+        kept = origin("test_build.BuildTests.test_x;A/testOne", "A/testOne")
+        self.assertEqual(sorted(kept), ["item.txt", "main.txt"])
+        for tree in ("item", "main"):
+            lines = kept[tree + ".txt"].split("\n")
+            self.assertEqual(lines[0], "$ " + suites)
+            self.assertIn(f"case said: /w/T.swift:4: error: A.testOne : said on the {tree} tree", lines)
+            self.assertNotIn(held, kept[tree + ".txt"])
+        self.assertIn("case said: FAIL: " + python, kept["item.txt"].split("\n"))
+        self.assertNotIn("FAIL: test_x", kept["main.txt"])
+        # A later reading of the report whose replays pass leaves nothing of the earlier one.
+        self.assertEqual(origin("", ""), {})
 
     def test_each_failed_landing_records_eligible_varying_cases_without_parameters(self):
         command = "python3 harness/tests/test_long_run.py"

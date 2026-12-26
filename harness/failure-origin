@@ -14,7 +14,8 @@ import time
 sys.dont_write_bytecode = True
 import built_main
 from built_main import BUILD
-from check_details import AREA, CHECK_SUITES, CUT, ESCAPES, HOLDOUT_RATCHET, REDACTED_PROBE, details
+from check_details import (AREA, CASE_SAID, CHECK_SUITES, CUT, ESCAPES, HOLDOUT_RATCHET, REDACTED_PROBE,
+                           details)
 from check_worker import CHANGED_PROBES, PROBE_ID, Unavailable, unique_fields, worker
 from flaky_observations import (append as record, eligible, landing_rows, ledger, observations,
                                 regular as regular_stream)
@@ -411,6 +412,32 @@ def listed_units(wt, commands, report, held):
             and case in details(command, commands[command], False)}
 
 
+def said_by_cases(results, filters):
+    """What the failed cases of these replays said, without what names a holdout probe."""
+    text = []
+    for command, code, output in results:
+        said = [line for line in output.split("\n") if line.startswith(CASE_SAID)] if code else []
+        if said:
+            shown = [line for line in said if not any(held.named(line) for held in filters)]
+            text += [f"$ {filters[0].safe(command)}", *shown]
+    return text
+
+
+def keep_said(landing, said):
+    """Writes what each tree's failed replays said into the item's run directory, which outlives the
+    worktree and its logs (failure-origin.md, "What the cases said")."""
+    run = os.environ.get("NASHI_RUN_DIR")
+    if not run:
+        return
+    for tree, text in said.items():
+        path = Path(run, f"replay-{landing}-{tree}.txt")
+        # An earlier reading of the same report must not speak for this one.
+        path.unlink(missing_ok=True)
+        if text:
+            with path.open("x", encoding="utf-8") as stream:
+                stream.write("".join(line + "\n" for line in text))
+
+
 def open_report(item):
     """Enter the item's worktree and read the failed landing's report."""
     slug = item.replace("/", "_")
@@ -554,18 +581,24 @@ def classify(item):
         requests[command] = {"areas": areas, **({"overfit": overfit} if overfit else {})}
         narrowed.add(held.safe(command))
 
+    said = dict(item=[], main=[])
+
     def run_item(wanted):
         status, results = worker(wt, "item", wanted)
         if status == "unknown-command":
             fail("unknown check command")
         if status != "results":
             raise Unavailable(replay_reason(status, results, "item"))
+        said["item"] += said_by_cases(results, [held])
         return results
 
     def run_main(main, wanted):
         status, results = worker(main, "main", wanted)
         if status != "results":
             raise Unavailable(replay_reason(status, results, "main"))
+        if any(line.startswith(CASE_SAID) for _, code, output in results if code for line in output.split("\n")):
+            # Main may have a holdout probe that the item's tree lacks.
+            said["main"] += said_by_cases(results, [held, HoldoutNames(main)])
         return results
 
     ledger_error, repeats, times_error = None, [], None
@@ -612,6 +645,16 @@ def classify(item):
             timed_answer.append(dict(unit=unit, **({"withheld": True} if withheld else times[probes[0]])))
             if verdict == "main":
                 timed_record[unit[1]] = sorted(hashlib.sha256(probe.encode()).hexdigest() for _, probe in probes)
+
+    said_error = None
+
+    def keep():
+        nonlocal said_error
+        try:
+            keep_said(landing_time, said)
+        except OSError as error:
+            diagnostic = "diagnostic redacted" if held.named(str(error)) else str(error)
+            said_error = "what the cases said: " + diagnostic
 
     def run_again(main, command, name):
         """Run a case that failed alone on the item and passed alone on main twice more on each tree.
@@ -770,7 +813,11 @@ def classify(item):
     except (OSError, subprocess.CalledProcessError, Unavailable) as error:
         reason = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"
         relist()
-        return answered(dict(item=sorted(original), main=[], varying=[], unavailable=reason))
+        keep()
+        answer = dict(item=sorted(original), main=[], varying=[], unavailable=reason)
+        if said_error:
+            answer["record_error"] = said_error
+        return answered(answer)
 
     def sides():
         repeated = original & branch
@@ -794,6 +841,7 @@ def classify(item):
             base_error = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"
 
     relist()
+    keep()
     answer = {key: sorted(group) for key, group in sides().items()}
     if repaired := sorted(repaired & original):
         answer["item"] = sorted(set(answer["item"]) - set(repaired))
@@ -812,6 +860,8 @@ def classify(item):
             answer["timed"] = rows
     if times_error:
         answer["record_error"] = "probe times: " + times_error
+    if said_error:
+        answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"), said_error)))
     if ledger_error:
         diagnostic = "flaky observations: ledger diagnostic redacted" if held.named(ledger_error) else ledger_error
         answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"), diagnostic)))

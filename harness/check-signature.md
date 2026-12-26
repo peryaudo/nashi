@@ -45,6 +45,29 @@ lint self-test failure summary contribute no additional units. `tools/check` nor
 output. The pre-landing report keeps complete redacted output, and the
 signature reader and failure replay apply the same rules to its transcript.
 
+### What a failed case said
+
+After the names of the failed cases, `check-suites` prints what each one said,
+from the whole log, each line after `case said: ` (`harness/case_said.py`):
+
+- for a Python test, its blocks of the runner's report, from the `FAIL:` or
+  `ERROR:` line to the next rule after the traceback;
+- for a Swift case, its `error:` lines, each with the lines of its message up
+  to the next test or runner line;
+- where the Python tests do not account for `testSwiftPMBuildCommand`, the
+  blocks of the report beside that case's error lines.
+
+A case has at most 40 lines, with the first and the last kept and the count of
+those left out between them, and all cases together at most 400. Short
+messages leave their share to long ones; where there is no room for every
+case, the last line counts those left out. A line over 4000 characters is cut
+in its middle, and control characters are written as escapes.
+
+No such line names a unit, gives an error line or counts as a crash. A line
+that names a holdout probe is withheld, as other output is. `tools/check`
+keeps these lines, after the last `check-suites: ` line of the command's
+block, outside the length to which it cuts the other output.
+
 ### Progress and tracebacks
 
 A progress line states how far a build is or how long something took,

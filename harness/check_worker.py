@@ -179,7 +179,9 @@ def replay_alone(command, probes, tree, env, check):
 def replay_tests(command, request, tree, env, check):
     """Run the named Python tests by themselves and, when asked, the whole command for its other units
     (check-signature.md, "Python tests of testSwiftPMBuildCommand")."""
-    from check_details import details, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED, PYTHON_RUNNER
+    from case_said import case_said
+    from check_details import (details, CASE_SAID, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED,
+                               PYTHON_RUNNER)
 
     if not (tree / PYTHON_RUNNER).is_file():
         return check["step"](command, tree, env)
@@ -191,6 +193,7 @@ def replay_tests(command, request, tree, env, check):
     if code not in (0, 1) or code == 1 and not any(PYTHON_COMPLETE.match(line) for line in lines):
         raise Unavailable(f"command replay exited {code}")
     names = [line[len(PYTHON_FAILED):] for line in lines if line.startswith(PYTHON_FAILED)]
+    said = case_said(lines, names)
     if request["whole"]:
         _, whole_code, whole = check["step"](command, tree, env)
         if whole_code not in (0, 1):
@@ -199,10 +202,11 @@ def replay_tests(command, request, tree, env, check):
             named = details(command, whole.split("\n"), False)
             if not named:
                 return command, whole_code, whole
+            said += [line for line in whole.split("\n") if line.startswith(CASE_SAID)]
             # The requested tests are judged by their own run alone.
             names += sorted(name for name in named
                             if not any(name.endswith(f"({test})") for test in request["tests"]))
-    report = [PYTHON_ACCOUNT, *(f"check-suites: failed test case {name}" for name in names)]
+    report = [PYTHON_ACCOUNT, *(f"check-suites: failed test case {name}" for name in names), *said]
     return command, int(bool(names)), "".join(line + "\n" for line in report) if names else ""
 
 

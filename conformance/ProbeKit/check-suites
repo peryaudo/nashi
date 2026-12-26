@@ -20,7 +20,8 @@ skipped test did not run: a suite counts only when every such pair of lines for 
 still prints `passed`, with a count of zero, and does not count; neither does one all of whose
 tests were skipped. The tests skipped in the named suites are counted on the OK line as skipped.
 On a test failure report the cases and suites from the entire log, including suites outside
-the required list (harness/check-signature.md, version 1).
+the required list, and after the cases what each failed one said (harness/check-signature.md,
+version 1).
 
 `--gateway <file>` runs another command in place of tools/build; the self-test uses it.
 
@@ -57,6 +58,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, "harness"))
 from check_details import (details, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED,
                            PYTHON_ID, PYTHON_SWIFT_CASE, XCTEST)
+from case_said import case_said
 
 GATEWAY = os.path.join(ROOT, "tools", "build")
 MAX_LOG_BYTES = 64 * 1024 * 1024
@@ -247,6 +249,8 @@ def check_log(result, suites, status):
         cases.update(dict.fromkeys(python))
     for case in cases:
         say("failed test case " + case)
+    for line in case_said(lines, cases):
+        sys.stderr.write(line + "\n")
     results = suite_results(lines)
     if status == FAILED or cases:
         # The gateway runs more XCTestCase classes than the required list.
@@ -445,6 +449,85 @@ class SelfTest(unittest.TestCase):
             "Test Suite 'All tests' failed")
         self.assertEqual(self.units(text), {self.CASE, "RegistryTests.testOne"})
 
+    # What a failed case said (check-signature.md).
+    BAR, RULE = "=" * 70 + "\n", "-" * 70 + "\n"
+
+    def python_report(self, *blocks):
+        """The end of run_tests.py's report, with a block of each (kind, description, trace)."""
+        return ("\n" + "".join(self.BAR + "%s: %s\n" % (kind, name) + self.RULE + trace + "\n"
+                               for kind, name, trace in blocks)
+                + self.RULE + "Ran 3 tests in 0.100s\n\nFAILED\n")
+
+    def said(self, text):
+        return [line[len("case said: "):] for line in self.failed_run(text)[0] if line.startswith("case said: ")]
+
+    def swift_log(self, *cases):
+        """A log in which each (name, message) failed."""
+        return self.LOG + "".join(
+            "Test Case '%s' started at 12:00\n/w/T.swift:4: error: %s : %s\n"
+            "Test Case '%s' failed (0.1 seconds)\n" % (name, name, message, name) for name, message in cases)
+
+    def test_a_failed_python_case_says_its_blocks_of_the_report(self):
+        trace = 'Traceback (most recent call last):\n  File "t.py", line 2, in test_x\nAssertionError: 1 != 2\n'
+        other = "Traceback (most recent call last):\nOSError: gone\n"
+        text = self.python_log((self.CASE, self.OTHER)).replace(
+            "nashi-python-tests: failed",
+            self.python_report(("FAIL", self.CASE + "\nThe docstring.", trace), ("ERROR", self.OTHER, other))
+            + "nashi-python-tests: failed", 1)
+        self.assertEqual(self.said(text), [
+            "FAIL: " + self.CASE, "The docstring.", "-" * 70, *trace.splitlines(),
+            "ERROR: " + self.OTHER, "-" * 70, *other.splitlines()])
+        # The names come first, then what each case said.
+        said, _ = self.failed_run(text)
+        self.assertEqual(said[1:4], [PYTHON_ACCOUNT, "check-suites: failed test case " + self.CASE,
+                                     "check-suites: failed test case " + self.OTHER])
+        # What the messages say names no further unit.
+        self.assertEqual(self.units(text), {self.CASE, self.OTHER})
+
+    def test_an_unaccounted_python_run_says_the_blocks_beside_its_swift_case(self):
+        text = self.python_log(("setUpClass (test_build.BuildTests)",)).replace(
+            "nashi-python-tests: failed",
+            self.python_report(("ERROR", "setUpClass (test_build.BuildTests)", "OSError: gone\n"))
+            + "nashi-python-tests: failed", 1)
+        said = self.said(text)
+        self.assertEqual(said[0], (self.ERROR % 1).rstrip("\n"))
+        self.assertEqual(said[-3:], ["ERROR: setUpClass (test_build.BuildTests)", "-" * 70, "OSError: gone"])
+
+    def test_two_swift_cases_that_fail_together_each_say_their_error_lines(self):
+        text = self.swift_log(("A.testOne", 'XCTAssertEqual failed: ("first\nsecond") - why'), ("B.testTwo", "no"))
+        self.assertEqual(self.said(text), [
+            '/w/T.swift:4: error: A.testOne : XCTAssertEqual failed: ("first', 'second") - why',
+            "/w/T.swift:4: error: B.testTwo : no"])
+
+    def test_a_long_message_keeps_its_first_and_last_line_within_the_limits(self):
+        message = "\n".join("line %d" % number for number in range(100))
+        said = self.said(self.swift_log(("A.testOne", message)))
+        self.assertEqual(len(said), 40)
+        self.assertEqual((said[0], said[-1]), ("/w/T.swift:4: error: A.testOne : line 0", "line 99"))
+        self.assertEqual(said[20], "... 61 lines omitted ...")
+        exact = "\n".join("line %d" % number for number in range(40))
+        self.assertEqual(len(self.said(self.swift_log(("A.testOne", exact)))), 40)
+        self.assertNotIn("omitted", "".join(self.said(self.swift_log(("A.testOne", exact)))))
+        # Eleven long cases share the 400 lines, and a short one keeps all it said.
+        cases = [("A.test%d" % number, message) for number in range(11)] + [("B.testShort", "no\nnever")]
+        said = self.said(self.swift_log(*cases))
+        self.assertLessEqual(len(said), 400)
+        self.assertGreater(len(said), 388)
+        for name, _ in cases[:11]:
+            at = said.index("/w/T.swift:4: error: %s : line 0" % name)
+            self.assertEqual(said[at + 35], "line 99")
+        self.assertEqual(said[-2:], ["/w/T.swift:4: error: B.testShort : no", "never"])
+        # More cases than lines: the rest is counted.
+        said = self.said(self.swift_log(*(("A.test%d" % number, message) for number in range(200))))
+        self.assertLessEqual(len(said), 400)
+        self.assertEqual(said[-1], "... the messages of 67 more cases omitted ...")
+
+    def test_a_line_of_a_message_is_bounded_and_printable(self):
+        said, = self.said(self.swift_log(("A.testOne", "a\x00" + "word " * 2000 + "end")))
+        self.assertLess(len(said), 4100)
+        self.assertIn("a\\x00", said)
+        self.assertTrue(said.endswith("end"), said[-20:])
+
     def test_a_suite_that_is_not_in_the_log_fails(self):
         self.write_log(self.LOG.replace("'RegistryTests'", "'RegistryTestsOld'"))
         self.fails("the build log shows no result for the suite RegistryTests; is its test target still in "
@@ -631,6 +714,8 @@ class SelfTest(unittest.TestCase):
                     "check-suites: failed test case Extra.testEarly\n"
                     "check-suites: failed test case Extra.testNext\n"
                     "check-suites: failed test case Interrupted.testBeforeExit\n"
+                    "case said: Tests.swift:4: error: Extra.testEarly : assertion failed\n"
+                    "case said: Tests.swift:8: error: Interrupted.testBeforeExit : failed\n"
                     f"check-suites: the build log shows no result for the suite Absent; is its test target still in Package.swift? (log {self.log})\n"
                     f"check-suites: the build log shows no result for the suite Interrupted; is its test target still in Package.swift? (log {self.log})\n"
                     f"check-suites: the suite Extra did not pass (log {self.log})\n", "RegistryTests", "Absent")

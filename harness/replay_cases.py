@@ -6,7 +6,8 @@ from pathlib import Path
 import re
 import shlex
 
-from check_details import (CUT, ESCAPES, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED, PYTHON_ID,
+from case_said import case_said
+from check_details import (CASE_SAID, CUT, ESCAPES, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED, PYTHON_ID,
                            PYTHON_RUNNER, TRACEBACK, XCTEST)
 from flaky_observations import regular
 
@@ -41,6 +42,8 @@ def report_is_whole(command, report):
     block = [ESCAPES.sub("", line) for line in report[report.index("$ " + command) + 1:report.index(end)]]
     # A traceback of a Python test that check-suites named is that test's own report.
     accounted = PYTHON_ACCOUNT in block
+    # A case's own message may hold what reads as a crash.
+    block = [line for line in block if not line.startswith(CASE_SAID)]
     return not any(line.startswith((CUT, NO_RESULT)) or CRASH.search(line)
                    or line.startswith(TRACEBACK) and not accounted for line in block)
 
@@ -106,5 +109,6 @@ def replay(command, names, tree, env, step):
         failed, why = judge(names, status, lines)
     if failed is None:
         return command, 2, NO_VERDICT + why + "\n"
-    report = [PYTHON_ACCOUNT, *(f"check-suites: failed test case {name}" for name in sorted(failed))]
+    report = [PYTHON_ACCOUNT, *(f"check-suites: failed test case {name}" for name in sorted(failed)),
+              *case_said(lines, sorted(failed))]
     return command, int(bool(failed)), "".join(line + "\n" for line in report) if failed else ""

@@ -245,6 +245,51 @@ class CheckOwners(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             yield json.loads(done.stdout)["units"]
 
+    def test_what_failed_cases_said_is_kept_whole_after_their_names_and_changes_no_unit(self):
+        from check_details import failed_output
+        command = CHECK["SUITES"]
+        names = ["check-suites: failed test case A.testOne",
+                 "check-suites: failed test case test_x (test_build.BuildTests.test_x)"]
+        said = ["case said: /w/T.swift:4: error: A.testOne : no",
+                "case said: /w/T.swift:9: error: Other.testQuoted : quoted by a message",
+                "case said: FAIL: test_quoted (test_build.BuildTests.test_quoted)",
+                "case said: check-suites: failed test case Quoted.testLine", "case said: FAIL Foundation/Demo/quoted",
+                *("case said: " + "m" * 300 for _ in range(100))]
+        tail = ["x" * 500] * 60
+        output = "\n".join([*names, *said, *tail])
+        shown = failed_output(command, output, CHECK["HoldoutNames"](str(ROOT))).split("\n")
+        start = shown.index(said[0])
+        self.assertEqual(shown[start - 2:start], names)
+        self.assertEqual(shown[start:start + len(said)], said)
+        # The tail keeps its own limit: the messages take nothing from it.
+        without = failed_output(command, "\n".join([*names, *tail]), CHECK["HoldoutNames"](str(ROOT)))
+        self.assertEqual(shown[:start] + shown[start + len(said):], without.split("\n"))
+        expected = [[command, "A.testOne"], [command, "test_x (test_build.BuildTests.test_x)"]]
+        for units in self.units_of(command, output):
+            self.assertEqual(units, expected)
+        for units in self.units_of(command, "\n".join([*names, *tail])):
+            self.assertEqual(units, expected)
+        # Nor do the messages of a suite that names no case become its error line.
+        silent = "check-suites: cannot check: the log is gone"
+        for units in self.units_of(command, silent + "\ncase said: stray"):
+            self.assertEqual(units, [[command, silent]])
+
+    def test_a_line_of_a_message_that_names_a_holdout_probe_is_withheld(self):
+        from check_details import failed_output
+        from holdout_names import HoldoutNames
+        with tempfile.TemporaryDirectory() as root:
+            for kind, name in (("holdout", "zz_withheld_name"), ("probes", "shown_name")):
+                probe = Path(root, "conformance", kind, "Demo", "Zed", name + ".swift")
+                probe.parent.mkdir(parents=True)
+                probe.write_text("")
+            output = "\n".join(["check-suites: failed test case A.testOne", "case said: first",
+                                "case said: probe zz_withheld_name gave 3", "case said: shown_name gave 4",
+                                "case said: last"])
+            shown = failed_output(CHECK["SUITES"], output, HoldoutNames(root))
+        self.assertNotIn("zz_withheld_name", shown)
+        self.assertEqual(shown.split("\n"), ["check-suites: failed test case A.testOne", "case said: first",
+                                             "case said: shown_name gave 4", "case said: last"])
+
     def test_the_live_scenario_judge_names_what_it_failed_on(self):
         from check_details import details
         judge = CHECK["APP_SCENARIO_LIVE"]
