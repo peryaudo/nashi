@@ -113,9 +113,19 @@ private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int,
     }
     var minX = width, minY = height, maxX = -1, maxY = -1
     for y in 0..<height {
-        for x in 0..<width where pixels[(y * width + x) * 4 + 3] != 0 {
-            (minX, maxX) = (min(minX, x), max(maxX, x))
-            (minY, maxY) = (min(minY, y), max(maxY, y))
+        let row = UnsafeRawPointer(pixels + y * width * 4)
+        var x = 0
+        while x < width {
+            // Two clear pixels at once: most of the layer is.
+            if x + 2 <= width && row.loadUnaligned(fromByteOffset: x * 4, as: UInt64.self) & 0xFF00_0000_FF00_0000 == 0 {
+                x += 2
+                continue
+            }
+            if pixels[(y * width + x) * 4 + 3] != 0 {
+                (minX, maxX) = (min(minX, x), max(maxX, x))
+                (minY, maxY) = (min(minY, y), max(maxY, y))
+            }
+            x += 1
         }
     }
     guard maxX >= 0 else { return }
@@ -123,33 +133,16 @@ private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int,
     let left = max(0, minX + dx - reach), right = min(width - 1, maxX + dx + reach)
     let top = max(0, minY + dy - reach), bottom = min(height - 1, maxY + dy + reach)
     guard left <= right, top <= bottom else { return }
-    var kernel: [Float] = (-reach...reach).map { reach == 0 ? 1 : Float(exp(-0.5 * pow(CGFloat($0) / sigma, 2))) }
-    let total = kernel.reduce(0, +)
-    kernel = kernel.map { $0 / total }
-    let columns = right - left + 1
-    // The source rows that reach the shadow, blurred across.
-    let firstRow = max(0, top - dy - reach), lastRow = min(height - 1, bottom - dy + reach)
-    guard firstRow <= lastRow else { return }
-    var across = [Float](repeating: 0, count: columns * (lastRow - firstRow + 1))
-    for y in firstRow...lastRow {
-        for x in minX...maxX {
-            let value = Float(pixels[(y * width + x) * 4 + 3])
-            if value == 0 { continue }
-            let first = max(left, x + dx - reach), last = min(right, x + dx + reach)
-            if first > last { continue }
-            for target in first...last {
-                across[(y - firstRow) * columns + target - left] += value * kernel[target - x - dx + reach]
-            }
-        }
+    var alphas = [UInt8]()
+    alphas.reserveCapacity((maxX - minX + 1) * (maxY - minY + 1))
+    for y in minY...maxY {
+        for x in minX...maxX { alphas.append(pixels[(y * width + x) * 4 + 3]) }
     }
-    var shadow = [Float](repeating: 0, count: columns * (bottom - top + 1))
-    for y in top...bottom {
-        for offset in -reach...reach {
-            let source = y - dy - offset
-            guard source >= firstRow, source <= lastRow else { continue }
-            let weight = kernel[offset + reach]
-            for x in 0..<columns { shadow[(y - top) * columns + x] += weight * across[(source - firstRow) * columns + x] }
-        }
+    let key = NashiShadowKey(alphas: alphas, width: maxX - minX + 1, sigma: sigma, dx: dx, dy: dy,
+                             left: left - minX, right: right - minX, top: top - minY, bottom: bottom - minY)
+    let columns = right - left + 1
+    let shadow = NashiShadowKey.kept(key) {
+        nashiShadowPlane(key)
     }
     let premultiplied = color.map { Float($0 * alpha) } + [Float(alpha)]
     for y in top...bottom {
@@ -162,4 +155,73 @@ private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int,
             }
         }
     }
+}
+
+/// All that the blurred alpha of a shadow follows from: the alpha that casts it, the blur, the
+/// offset, and where the shadow's rectangle lies from the box of that alpha.
+private struct NashiShadowKey: Equatable {
+    var alphas: [UInt8]
+    var width: Int
+    var sigma: CGFloat
+    var dx, dy, left, right, top, bottom: Int
+
+    /// The planes of the last few shadows, so that one that stays the same from picture to picture
+    /// is blurred once.
+    nonisolated(unsafe) private static var planes: [(key: NashiShadowKey, plane: [Float])] = []
+    private static let lock = NSLock()
+    private static let entries = 8
+    // A bound on the memory kept, not an observed limit.
+    private static let largest = 1 << 21
+
+    static func kept(_ key: NashiShadowKey, _ make: () -> [Float]) -> [Float] {
+        lock.lock()
+        defer { lock.unlock() }
+        if let index = planes.firstIndex(where: { $0.key == key }) {
+            let found = planes.remove(at: index)
+            planes.append(found)
+            return found.plane
+        }
+        let plane = make()
+        if plane.count <= largest {
+            planes.append((key, plane))
+            if planes.count > entries { planes.removeFirst() }
+        }
+        return plane
+    }
+}
+
+/// The alpha of `key` moved and blurred, over the shadow's rectangle.
+private func nashiShadowPlane(_ key: NashiShadowKey) -> [Float] {
+    let (sigma, dx, dy, left, right, top, bottom) = (key.sigma, key.dx, key.dy, key.left, key.right, key.top, key.bottom)
+    let (minX, maxX, minY, maxY) = (0, key.width - 1, 0, key.alphas.count / key.width - 1)
+    let reach = Int((3 * sigma).rounded(.up))
+    var kernel: [Float] = (-reach...reach).map { reach == 0 ? 1 : Float(exp(-0.5 * pow(CGFloat($0) / sigma, 2))) }
+    let total = kernel.reduce(0, +)
+    kernel = kernel.map { $0 / total }
+    let columns = right - left + 1
+    var shadow = [Float](repeating: 0, count: columns * (bottom - top + 1))
+    // The source rows that reach the shadow, blurred across.
+    let firstRow = max(minY, top - dy - reach), lastRow = min(maxY, bottom - dy + reach)
+    guard firstRow <= lastRow else { return shadow }
+    var across = [Float](repeating: 0, count: columns * (lastRow - firstRow + 1))
+    for y in firstRow...lastRow {
+        for x in minX...maxX {
+            let value = Float(key.alphas[y * key.width + x])
+            if value == 0 { continue }
+            let first = max(left, x + dx - reach), last = min(right, x + dx + reach)
+            if first > last { continue }
+            for target in first...last {
+                across[(y - firstRow) * columns + target - left] += value * kernel[target - x - dx + reach]
+            }
+        }
+    }
+    for y in top...bottom {
+        for offset in -reach...reach {
+            let source = y - dy - offset
+            guard source >= firstRow, source <= lastRow else { continue }
+            let weight = kernel[offset + reach]
+            for x in 0..<columns { shadow[(y - top) * columns + x] += weight * across[(source - firstRow) * columns + x] }
+        }
+    }
+    return shadow
 }

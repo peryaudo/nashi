@@ -41,14 +41,17 @@ internal struct PixelRect {
     }
 }
 
-/// Premultiplied RGBA pixels of a rectangle.
+/// Premultiplied RGBA pixels of a rectangle, a word each.
 internal struct Pixels {
     var rect: PixelRect
-    var data: [UInt8]
+    var data: [UInt32]
 
     init(_ rect: PixelRect) {
         self.rect = rect
-        data = [UInt8](repeating: 0, count: rect.count * 4)
+        data = [UInt32](repeating: 0, count: rect.count)
+    }
+    init(_ rect: PixelRect, _ data: [UInt32]) {
+        (self.rect, self.data) = (rect, data)
     }
 }
 
@@ -67,18 +70,34 @@ private func bitmap(_ width: Int, _ height: Int) -> CGContext? {
 
 private func read(_ context: CGContext, _ rect: PixelRect) -> Pixels {
     var result = Pixels(rect)
-    let bytes = context.data!.assumingMemoryBound(to: UInt8.self), stride = context.bytesPerRow
-    for row in 0..<rect.height {
-        for column in 0..<rect.width * 4 { result.data[row * rect.width * 4 + column] = bytes[row * stride + column] }
+    guard !rect.isEmpty else { return result }
+    let bytes = context.data!, stride = context.bytesPerRow
+    result.data.withUnsafeMutableBytes { target in
+        for row in 0..<rect.height {
+            (target.baseAddress! + row * rect.width * 4).copyMemory(from: bytes + row * stride, byteCount: rect.width * 4)
+        }
     }
     return result
 }
 
-private func write(_ pixels: Pixels, to context: CGContext) {
+/// The alpha byte of each pixel of the bitmap.
+private func alphas(_ context: CGContext, _ rect: PixelRect) -> [UInt8] {
     let bytes = context.data!.assumingMemoryBound(to: UInt8.self), stride = context.bytesPerRow
-    let width = pixels.rect.width * 4
-    for row in 0..<pixels.rect.height {
-        for column in 0..<width { bytes[row * stride + column] = pixels.data[row * width + column] }
+    return [UInt8](unsafeUninitializedCapacity: rect.count) { result, count in
+        for row in 0..<rect.height {
+            for column in 0..<rect.width { result[row * rect.width + column] = bytes[row * stride + column * 4 + 3] }
+        }
+        count = rect.count
+    }
+}
+
+private func write(_ pixels: Pixels, to context: CGContext) {
+    guard !pixels.rect.isEmpty else { return }
+    let bytes = context.data!, stride = context.bytesPerRow, width = pixels.rect.width * 4
+    pixels.data.withUnsafeBytes { source in
+        for row in 0..<pixels.rect.height {
+            (bytes + row * stride).copyMemory(from: source.baseAddress! + row * width, byteCount: width)
+        }
     }
 }
 
@@ -140,12 +159,17 @@ internal struct CanvasGeometry: Sendable {
     }
 
     /// How much of each pixel of `region` the filled or stroked path covers.
-    func coverage(of path: Path, _ operation: ShapeOperation, device: CGAffineTransform, region: PixelRect) -> [UInt8] {
+    /// With `exact` the coverage is that of the path drawn into a bitmap; else a curve's may be a level off.
+    func coverage(of path: Path, _ operation: ShapeOperation, device: CGAffineTransform, region: PixelRect,
+                  exact: Bool) -> [UInt8] {
         let none = [UInt8](repeating: 0, count: region.count)
         // A transform without an inverse leaves no area.
         guard path.paintedEdges(operation) != nil, device.isInvertible,
               let context = drawingContext(device, region: region) else { return none }
         add(path, to: context)
+        if case .fill(let style) = operation, style.isAntialiased, !exact {
+            return context.nashiFillCoverage(using: style.isEOFilled ? .evenOdd : .winding)
+        }
         let white = CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [1, 1, 1, 1])!
         switch operation {
         case .fill(let style):
@@ -161,7 +185,7 @@ internal struct CanvasGeometry: Sendable {
             context.setLineDash(phase: style.dashPhase, lengths: style.dash)
             context.strokePath()
         }
-        return alpha(read(context, region))
+        return alphas(context, region)
     }
 
     /// The pixels that may hold something of a user-space rectangle.
@@ -212,7 +236,7 @@ internal struct CanvasOperation {
         guard held > geometry.width * geometry.height * 8 else { return }
         let pixels = CanvasBitmap(geometry, painting: operations).pixels()
         operations = [CanvasOperation(clip: nil) { bitmap, _ in bitmap.fill(with: pixels) }]
-        held = pixels.data.count
+        held = pixels.data.count * 4
     }
 
     /// The image of what has been drawn so far; nil for a layer without pixels.
@@ -256,27 +280,37 @@ internal final class CanvasBitmap {
         return read(context, pixelBounds)
     }
 
-    /// Composites `source` with the mode and alpha, where `coverage`, of the source's rectangle, says how far.
-    func composite(_ source: Pixels, coverage: [UInt8]?, mode: CGBlendMode, alpha: Double) {
-        let area = source.rect.intersection(pixelBounds)
-        guard let context, !area.isEmpty, let layer = bitmap(area.width, area.height) else { return }
+    /// Composites the source of `rect` with the mode and alpha, where `coverage`, of that rectangle, says how far.
+    func composite(_ source: NashiPixelSource, of rect: PixelRect, coverage: [UInt8]?, mode: CGBlendMode, alpha: Double) {
+        let area = rect.intersection(pixelBounds)
+        guard let context, !area.isEmpty else { return }
+        let bytes = context.data!, stride = context.bytesPerRow
+        let first = (area.y - rect.y) * rect.width + area.x - rect.x
+        if mode == .normal {
+            // The bytes as drawing an image with this alpha fades them.
+            let faded: [UInt8]? = alpha == 1 ? nil : (0..<256).map { UInt8((min(1, max(0, Double($0) / 255 * alpha)) * 255).rounded()) }
+            nashiCompositeRows(source, sourceStride: rect.width, sourceStart: first, weights: coverage, faded: faded,
+                            into: bytes + area.y * stride + area.x * 4, stride: stride, width: area.width, height: area.height)
+            return
+        }
+        guard let layer = bitmap(area.width, area.height) else { return }
         var clipped = Pixels(area)
-        var mask = coverage.map { _ in [UInt8](repeating: 0, count: area.count) }
         for row in 0..<area.height {
-            let from = (row + area.y - source.rect.y) * source.rect.width + area.x - source.rect.x
-            clipped.data.replaceSubrange(row * area.width * 4..<(row + 1) * area.width * 4,
-                                         with: source.data[from * 4..<(from + area.width) * 4])
-            if let coverage { mask!.replaceSubrange(row * area.width..<(row + 1) * area.width, with: coverage[from..<from + area.width]) }
+            for column in 0..<area.width {
+                switch source {
+                case .solid(let color): clipped.data[row * area.width + column] = color
+                case .each(let pixels): clipped.data[row * area.width + column] = pixels[first + row * rect.width + column]
+                }
+            }
         }
         write(clipped, to: layer)
         guard let image = layer.makeImage() else { nashiUnimplemented("GraphicsContext") }
-        let bytes = context.data!.assumingMemoryBound(to: UInt8.self), stride = context.bytesPerRow
         var before: [UInt8] = []
-        if mask != nil {
+        if coverage != nil {
             before.reserveCapacity(area.count * 4)
             for row in area.y..<area.y + area.height {
-                let start = row * stride + area.x * 4
-                before.append(contentsOf: UnsafeBufferPointer(start: bytes + start, count: area.width * 4))
+                let start = bytes.assumingMemoryBound(to: UInt8.self) + row * stride + area.x * 4
+                before.append(contentsOf: UnsafeBufferPointer(start: start, count: area.width * 4))
             }
         }
         context.saveGState()
@@ -284,23 +318,20 @@ internal final class CanvasBitmap {
         context.setAlpha(CGFloat(alpha))
         context.draw(image, in: CGRect(x: area.x, y: height - area.y - area.height, width: area.width, height: area.height))
         context.restoreGState()
-        guard let mask else { return }
+        guard let coverage else { return }
+        let target = bytes.assumingMemoryBound(to: UInt8.self)
         for row in 0..<area.height {
             for column in 0..<area.width {
-                let weight = Int(mask[row * area.width + column])
+                let weight = Int(coverage[first + row * rect.width + column])
                 if weight == 255 { continue }
                 for channel in 0..<4 {
                     let index = (row + area.y) * stride + (column + area.x) * 4 + channel
                     let old = Int(before[(row * area.width + column) * 4 + channel])
-                    bytes[index] = UInt8((old * (255 - weight) + Int(bytes[index]) * weight + 127) / 255)
+                    target[index] = UInt8((old * (255 - weight) + Int(target[index]) * weight + 127) / 255)
                 }
             }
         }
     }
-}
-
-private func alpha(_ pixels: Pixels) -> [UInt8] {
-    (0..<pixels.rect.count).map { pixels.data[$0 * 4 + 3] }
 }
 
 private func product(_ a: UInt8, _ b: UInt8) -> UInt8 { UInt8((Int(a) * Int(b) + 127) / 255) }
@@ -315,6 +346,8 @@ internal struct CanvasFilter {
 private struct FilteredLayer {
     let pixels: Pixels
     let mode: CGBlendMode
+    /// Set where every pixel is this color as far as it is covered: its alpha says how far.
+    var color: UInt32? = nil
 }
 
 /// What a copy of a context has of its own.
@@ -437,6 +470,8 @@ private typealias RGBA = SIMD4<Double>
 
 private enum CanvasPaint {
     case solid(RGBA)
+    /// Stops, premultiplied and in order, along the line from `start` to `start + along`, ends held.
+    case linear(stops: [(location: Double, color: RGBA)], start: CGPoint, along: CGVector)
     /// The color at a point of user space.
     case varying((CGPoint) -> RGBA)
 }
@@ -467,21 +502,64 @@ private func sample(_ stops: [(location: Double, color: RGBA)], at t: Double) ->
     return mixed.w > 0 ? RGBA(mixed.x / mixed.w, mixed.y / mixed.w, mixed.z / mixed.w, mixed.w) : .zero
 }
 
+private func premultiplied(_ stops: [(location: Double, color: RGBA)]) -> [(location: Double, color: RGBA)] {
+    stops.map { stop in
+        var color = stop.color * stop.color.w
+        color.w = stop.color.w
+        return (stop.location, color)
+    }
+}
+
+/// The premultiplied color at `t` of premultiplied stops, as `sample` mixes them.
+@inline(__always) private func mix(_ stops: UnsafeBufferPointer<(location: Double, color: RGBA)>, at t: Double) -> RGBA {
+    let last = stops.count - 1
+    if !(t > stops[0].location) { return stops[0].color }
+    if t >= stops[last].location { return stops[last].color }
+    var low = 0, high = last
+    while high - low > 1 {
+        let middle = (low + high) / 2
+        if stops[middle].location <= t { low = middle } else { high = middle }
+    }
+    let a = stops[low], b = stops[high]
+    let fraction = b.location > a.location ? (t - a.location) / (b.location - a.location) : 1
+    return a.color + (b.color - a.color) * fraction
+}
+
+/// Sets each covered pixel of a region's words to what `color` gives for its column and row.
+@inline(__always) private func fillCovered(_ words: inout [UInt32], _ region: PixelRect, coverage: [UInt8],
+                                    _ color: (_ column: Int, _ row: Int) -> UInt32) {
+    words.withUnsafeMutableBufferPointer { words in
+        coverage.withUnsafeBufferPointer { coverage in
+            for row in 0..<region.height {
+                for column in 0..<region.width where coverage[row * region.width + column] != 0 {
+                    words[row * region.width + column] = color(column, row)
+                }
+            }
+        }
+    }
+}
+
 private func decoded(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
 private func encoded(_ v: Double) -> Double { v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1 / 2.4) - 0.055 }
+
+/// The stops of a shading gradient, their locations in order.
+private func shadingStops(_ gradient: Gradient, _ environment: EnvironmentValues) -> [(location: Double, color: RGBA)] {
+    var last = -Double.infinity
+    return gradient.stops.map { stop -> (location: Double, color: RGBA) in
+        guard stop.location.isFinite else { nashiUnimplemented("Gradient.Stop") }
+        last = max(last, Double(stop.location))
+        return (last, components(stop.color, environment))
+    }
+}
 
 /// A shading gradient: interpolated between its stops in sRGB, or in linear light.
 private func gradientColors(_ gradient: Gradient, _ options: GraphicsContext.GradientOptions,
                             _ environment: EnvironmentValues) -> (Double) -> RGBA {
     guard options.rawValue & ~7 == 0 else { nashiUnimplemented("GraphicsContext.GradientOptions") }
     let linear = options.contains(.linearColor)
-    var last = -Double.infinity
-    let stops = gradient.stops.map { stop -> (location: Double, color: RGBA) in
-        guard stop.location.isFinite else { nashiUnimplemented("Gradient.Stop") }
-        last = max(last, Double(stop.location))
-        var color = components(stop.color, environment)
-        if linear { color = RGBA(decoded(color.x), decoded(color.y), decoded(color.z), color.w) }
-        return (last, color)
+    var stops = shadingStops(gradient, environment)
+    if linear {
+        stops = stops.map { ($0.location, RGBA(decoded($0.color.x), decoded($0.color.y), decoded($0.color.z), $0.color.w)) }
     }
     return { t in
         var t = t
@@ -507,8 +585,14 @@ extension GraphicsContext {
             guard [start.x, start.y, end.x, end.y].allSatisfy(\.isFinite) else {
                 nashiUnimplemented("GraphicsContext.Shading.linearGradient(_:startPoint:endPoint:options:)")
             }
-            let colors = gradientColors(gradient, options, environment)
             let dx = end.x - start.x, dy = end.y - start.y, length = dx * dx + dy * dy
+            if options.rawValue == 0 && length > 0 {
+                let stops = shadingStops(gradient, environment)
+                if !stops.isEmpty {
+                    return .linear(stops: premultiplied(stops), start: start, along: CGVector(dx: dx, dy: dy))
+                }
+            }
+            let colors = gradientColors(gradient, options, environment)
             return .varying { colors(length > 0 ? Double(((($0.x - start.x) * dx + ($0.y - start.y) * dy) / length)) : 1) }
         case let .radial(gradient, center, start, end, options):
             guard [center.x, center.y, start, end].allSatisfy(\.isFinite), start >= 0, end >= 0 else {
@@ -692,14 +776,23 @@ extension GraphicsContext {
         case .stroke(let style):
             drawn = drawn.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
             // What Core Graphics refuses of a stroke, it refuses here: one pixel of it is made at once.
-            _ = geometry.coverage(of: path, operation, device: device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1))
+            _ = geometry.coverage(of: path, operation, device: device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1),
+                                  exact: true)
         }
         note(drawn)
+        // A blend other than the normal one, or an opaque blur, can widen a small difference.
+        let exact = state.blendMode != .normal || state.filters.contains {
+            switch $0.filter.kind {
+            case let .blur(_, opaque): return opaque
+            case let .shadow(_, _, _, mode, _): return mode != .normal
+            }
+        }
         let paint = paint(shading, bounds: path.boundingRect)
         let composition = composition(paintAlpha: paint.alpha, over: area)
         surface.record(clip: state.clip) { bitmap, mask in
-            let coverage = geometry.coverage(of: path, operation, device: device, region: area)
-            composition.composite(colors(paint, device: device, region: area), coverage: coverage, through: mask, onto: bitmap)
+            let coverage = geometry.coverage(of: path, operation, device: device, region: area, exact: exact)
+            composition.composite(colors(paint, device: device, region: area, coverage: coverage), of: area,
+                                  coverage: coverage, through: mask, onto: bitmap)
         }
     }
 
@@ -721,12 +814,13 @@ extension GraphicsContext {
                 var padded = Pixels(grown)
                 let shared = area.intersection(grown)
                 for row in shared.y..<shared.y + shared.height {
-                    let from = row * area.width * 4, to = ((row - grown.y) * grown.width - grown.x) * 4
-                    padded.data.replaceSubrange(to..<to + area.width * 4, with: pixels.data[from..<from + area.width * 4])
+                    let from = row * area.width, to = (row - grown.y) * grown.width - grown.x
+                    padded.data.replaceSubrange(to..<to + area.width, with: pixels.data[from..<from + area.width])
                 }
                 pixels = padded
             }
-            composition.composite(pixels, coverage: [UInt8](repeating: 255, count: pixels.rect.count), through: mask, onto: bitmap)
+            composition.composite(.each(pixels.data), of: pixels.rect,
+                                  coverage: [UInt8](repeating: 255, count: pixels.rect.count), through: mask, onto: bitmap)
         }
     }
 
@@ -761,19 +855,22 @@ extension GraphicsContext {
         // The image is drawn into a bitmap of the whole region, of which the call tries one pixel.
         requireDrawable(area, merges: true)
         let composition = composition(paintAlpha: paint?.alpha ?? 1, over: area)
-        surface.record(clip: state.clip, holding: made?.data.count ?? 0) { bitmap, mask in
-            var pixels = made ?? object()
-            let coverage = alpha(pixels)
+        surface.record(clip: state.clip, holding: (made?.data.count ?? 0) * 4) { bitmap, mask in
+            var pixels = (made ?? object()).data
+            let coverage = pixels.map { UInt8(truncatingIfNeeded: $0 >> 24) }
             if let paint {
-                pixels = colors(paint, device: device, region: area)
-            } else {
-                // The colors apart from the coverage.
-                for index in 0..<area.count where coverage[index] > 0 {
-                    let a = Int(pixels.data[index * 4 + 3])
-                    for channel in 0..<4 { pixels.data[index * 4 + channel] = UInt8(min(255, (Int(pixels.data[index * 4 + channel]) * 255 + a / 2) / a)) }
-                }
+                composition.composite(colors(paint, device: device, region: area, coverage: coverage), of: area,
+                                      coverage: coverage, through: mask, onto: bitmap)
+                return
             }
-            composition.composite(pixels, coverage: coverage, through: mask, onto: bitmap)
+            // The colors apart from the coverage.
+            for index in 0..<area.count where coverage[index] > 0 {
+                let value = pixels[index], a = value >> 24
+                var found: UInt32 = 0
+                for shift: UInt32 in [0, 8, 16, 24] { found |= min(255, ((value >> shift & 255) * 255 + a / 2) / a) << shift }
+                pixels[index] = found
+            }
+            composition.composite(.each(pixels), of: area, coverage: coverage, through: mask, onto: bitmap)
         }
     }
 
@@ -820,7 +917,9 @@ extension GraphicsContext {
         surface.record(clip: state.clip) { bitmap, mask in
             guard let context = geometry.drawingContext(device, region: area) else { return }
             fill(context)
-            composition.composite(colors(paint, device: device, region: area), coverage: alpha(read(context, area)), through: mask, onto: bitmap)
+            let coverage = alphas(context, area)
+            composition.composite(colors(paint, device: device, region: area, coverage: coverage), of: area,
+                                  coverage: coverage, through: mask, onto: bitmap)
         }
     }
 }
@@ -833,31 +932,58 @@ extension CanvasPaint {
     }
 }
 
-/// The paint's premultiplied colors over a region.
-private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: PixelRect) -> Pixels {
-    var result = Pixels(region)
-    func bytes(_ color: RGBA) -> (UInt8, UInt8, UInt8, UInt8) {
+/// The paint's premultiplied colors over a region, at least where `coverage` is not zero.
+private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: PixelRect,
+                    coverage: [UInt8]) -> NashiPixelSource {
+    func word(_ color: RGBA) -> UInt32 {
         let c = color.clamped(lowerBound: .zero, upperBound: .one)
-        return (UInt8((c.x * c.w * 255).rounded()), UInt8((c.y * c.w * 255).rounded()),
-                UInt8((c.z * c.w * 255).rounded()), UInt8((c.w * 255).rounded()))
-    }
-    func set(_ index: Int, _ value: (UInt8, UInt8, UInt8, UInt8)) {
-        (result.data[index * 4], result.data[index * 4 + 1], result.data[index * 4 + 2], result.data[index * 4 + 3]) = value
+        var scaled = c * c.w
+        scaled.w = c.w
+        return nashiPixel(scaled * 255)
     }
     switch paint {
     case .solid(let color):
-        let value = bytes(color)
-        for index in 0..<region.count { set(index, value) }
-    case .varying(let color):
+        return .solid(word(color))
+    case let .linear(stops, start, along):
+        // Along the line, the position grows by the same step from each pixel to the next.
         let inverse = device.inverted()
-        for row in 0..<region.height {
-            for column in 0..<region.width {
-                let pixel = CGPoint(x: CGFloat(region.x + column) + 0.5, y: CGFloat(region.y + row) + 0.5)
-                set(row * region.width + column, bytes(color(pixel.applying(inverse))))
+        let length = Double(along.dx * along.dx + along.dy * along.dy)
+        func position(_ x: CGFloat, _ y: CGFloat) -> Double {
+            let pixel = CGPoint(x: x, y: y).applying(inverse)
+            return Double((pixel.x - start.x) * along.dx + (pixel.y - start.y) * along.dy) / length
+        }
+        let origin = position(CGFloat(region.x) + 0.5, CGFloat(region.y) + 0.5)
+        let across = position(CGFloat(region.x) + 1.5, CGFloat(region.y) + 0.5) - origin
+        let down = position(CGFloat(region.x) + 0.5, CGFloat(region.y) + 1.5) - origin
+        var result = [UInt32](repeating: 0, count: region.count)
+        // Two stops apart are one segment, which needs no search.
+        if stops.count == 2 && stops[1].location > stops[0].location {
+            let from = stops[0].location, span = stops[1].location - from
+            let first = SIMD4<Float>(stops[0].color * 255), rest = SIMD4<Float>(stops[1].color * 255) - first
+            fillCovered(&result, region, coverage: coverage) { column, row in
+                let t = origin + Double(row) * down + Double(column) * across
+                return nashiPixel(first + rest * Float(min(1, max(0, (t - from) / span))))
+            }
+        } else {
+            stops.withUnsafeBufferPointer { stops in
+                fillCovered(&result, region, coverage: coverage) { column, row in
+                    nashiPixel(mix(stops, at: origin + Double(row) * down + Double(column) * across) * 255)
+                }
             }
         }
+        return .each(result)
+    case .varying(let color):
+        let inverse = device.inverted()
+        var result = [UInt32](repeating: 0, count: region.count)
+        for row in 0..<region.height {
+            let y = CGFloat(region.y + row) + 0.5
+            for column in 0..<region.width where coverage[row * region.width + column] != 0 {
+                let pixel = CGPoint(x: CGFloat(region.x + column) + 0.5, y: y)
+                result[row * region.width + column] = word(color(pixel.applying(inverse)))
+            }
+        }
+        return .each(result)
     }
-    return result
 }
 
 /// A filter with what it takes from the context it was added to and drawn with.
@@ -876,32 +1002,32 @@ private struct Composition {
 
     /// Draws what covers `coverage` of a region in the paint's colors there, as far as the mask of the
     /// whole layer lets it.
-    func composite(_ paint: Pixels, coverage: [UInt8], through clip: [UInt8]?, onto bitmap: CanvasBitmap) {
+    func composite(_ paint: NashiPixelSource, of rect: PixelRect, coverage: [UInt8], through clip: [UInt8]?,
+                   onto bitmap: CanvasBitmap) {
+        guard !rect.isEmpty else { return }
         let bounds = bitmap.pixelBounds
         // The clip over the paint's rectangle, none of it outside the layer.
         let mask: [UInt8]? = clip.map { mask in
-            var values = [UInt8](repeating: 0, count: paint.rect.count)
-            let area = paint.rect.intersection(bounds)
+            var values = [UInt8](repeating: 0, count: rect.count)
+            let area = rect.intersection(bounds)
             for row in area.y..<area.y + area.height {
                 for column in area.x..<area.x + area.width {
-                    values[(row - paint.rect.y) * paint.rect.width + column - paint.rect.x] = mask[row * bounds.width + column]
+                    values[(row - rect.y) * rect.width + column - rect.x] = mask[row * bounds.width + column]
                 }
             }
             return values
         }
         if filters.isEmpty {
             let weights = mask.map { zip($0, coverage).map(product) } ?? coverage
-            bitmap.composite(paint, coverage: weights, mode: mode, alpha: opacity)
+            bitmap.composite(paint, of: rect, coverage: weights, mode: mode, alpha: opacity)
             return
         }
-        var drawn = paint
-        for index in 0..<paint.rect.count {
-            for channel in 0..<4 { drawn.data[index * 4 + channel] = product(drawn.data[index * 4 + channel], coverage[index]) }
-        }
-        var layers = [FilteredLayer(pixels: drawn, mode: .normal)]
+        var color: UInt32?
+        if case .solid(let value) = paint { color = value }
+        var layers = [FilteredLayer(pixels: Pixels(rect, nashiCovered(paint, by: coverage)), mode: .normal, color: color)]
         for filter in filters { layers = apply(filter, to: layers) }
         for layer in apart ? layers.map(\.pixels) : [merged(layers)] {
-            bitmap.composite(layer, coverage: mask, mode: mode, alpha: opacity)
+            bitmap.composite(.each(layer.data), of: rect, coverage: mask, mode: mode, alpha: opacity)
         }
     }
 
@@ -910,7 +1036,12 @@ private struct Composition {
     private func apply(_ filter: PreparedFilter, to layers: [FilteredLayer]) -> [FilteredLayer] {
         switch filter {
         case let .blur(sigma, opaque):
-            return layers.map { FilteredLayer(pixels: blur($0.pixels, sigma, opaque), mode: $0.mode) }
+            return layers.map { layer in
+                if let color = layer.color, !opaque, color >> 24 > 0 {
+                    return FilteredLayer(pixels: blur(layer.pixels, of: color, sigma), mode: layer.mode, color: color)
+                }
+                return FilteredLayer(pixels: blur(layer.pixels, sigma, opaque), mode: layer.mode)
+            }
         case let .shadow(tint, sigma, moved, mode, options):
             let object = FilteredLayer(pixels: layers.count == 1 ? layers[0].pixels : merged(layers), mode: .normal)
             let shadow = FilteredLayer(pixels: shadow(of: object.pixels, tint, sigma, moved, options), mode: mode)
@@ -919,43 +1050,60 @@ private struct Composition {
         }
     }
 
+    /// The blur of one color's cover: only the alpha is blurred, and the color follows it.
+    private func blur(_ source: Pixels, of color: UInt32, _ sigma: (x: Double, y: Double)) -> Pixels {
+        let (width, height) = (source.rect.width, source.rect.height)
+        let alphas = blurred(source.data.map { Float($0 >> 24) }, width, height, sigma: sigma)
+        let channels = SIMD4<Float>(Float(color & 255), Float(color >> 8 & 255), Float(color >> 16 & 255), Float(color >> 24))
+            / Float(color >> 24)
+        return Pixels(source.rect, alphas.map { nashiPixel(channels * $0) })
+    }
+
     private func blur(_ source: Pixels, _ sigma: (x: Double, y: Double), _ opaque: Bool) -> Pixels {
         let (width, height) = (source.rect.width, source.rect.height)
-        var result = source
-        for channel in 0..<4 {
-            let plane = blurred((0..<source.rect.count).map { Float(source.data[$0 * 4 + channel]) }, width, height, sigma: sigma)
-            for index in 0..<source.rect.count { result.data[index * 4 + channel] = UInt8(min(255, max(0, plane[index].rounded()))) }
+        let samples = source.data.map { value in
+            SIMD4<Float>(SIMD4<UInt8>(UInt8(truncatingIfNeeded: value), UInt8(truncatingIfNeeded: value >> 8),
+                                      UInt8(truncatingIfNeeded: value >> 16), UInt8(truncatingIfNeeded: value >> 24)))
         }
-        guard opaque else { return result }
-        for index in 0..<source.rect.count {
-            let a = Int(result.data[index * 4 + 3])
-            guard a > 0 else { continue }
-            for channel in 0..<3 {
-                result.data[index * 4 + channel] = UInt8(min(255, (Int(result.data[index * 4 + channel]) * 255 + a / 2) / a))
+        let result = blurred(samples, width, height, sigma: sigma).map { sample -> UInt32 in
+            var value = nashiPixel(sample)
+            let a = value >> 24
+            if opaque && a > 0 {
+                for shift: UInt32 in [0, 8, 16] {
+                    let channel = min(255, ((value >> shift & 255) * 255 + a / 2) / a)
+                    value = value & ~(255 << shift) | channel << shift
+                }
+                value |= 0xFF00_0000
             }
-            result.data[index * 4 + 3] = 255
+            return value
         }
-        return result
+        return Pixels(source.rect, result)
     }
 
     private func shadow(of source: Pixels, _ tint: RGBA, _ sigma: (x: Double, y: Double), _ moved: (x: Int, y: Int),
                         _ options: GraphicsContext.ShadowOptions) -> Pixels {
         let (width, height) = (source.rect.width, source.rect.height)
-        var mask = (0..<source.rect.count).map { Float(source.data[$0 * 4 + 3]) }
+        var mask = source.data.map { Float($0 >> 24) }
         if options.contains(.invertsAlpha) {
             let full = Float(paintAlpha * 255)
             mask = mask.map { max(0, full - $0) }
         }
         mask = blurred(mask, width, height, sigma: sigma)
+        let channels = SIMD4<Double>(tint.x, tint.y, tint.z, 1)
         var shadow = Pixels(source.rect)
-        for row in 0..<height {
-            for column in 0..<width {
-                let x = column - moved.x, y = row - moved.y
-                // Beyond the region the mask goes on as at its edge.
-                let alpha = Double(mask[min(height - 1, max(0, y)) * width + min(width - 1, max(0, x))]) * tint.w
-                let index = (row * width + column) * 4
-                for channel in 0..<3 { shadow.data[index + channel] = UInt8((alpha * tint[channel]).rounded()) }
-                shadow.data[index + 3] = UInt8(alpha.rounded())
+        shadow.data.withUnsafeMutableBufferPointer { shadow in
+            mask.withUnsafeBufferPointer { mask in
+                // Where the mask stays the same, so does the shadow's color.
+                var last: (Float, UInt32) = (0, 0)
+                for row in 0..<height {
+                    // Beyond the region the mask goes on as at its edge.
+                    let from = min(height - 1, max(0, row - moved.y)) * width
+                    for column in 0..<width {
+                        let value = mask[from + min(width - 1, max(0, column - moved.x))]
+                        if value != last.0 { last = (value, nashiPixel(channels * (Double(value) * tint.w))) }
+                        shadow[row * width + column] = last.1
+                    }
+                }
             }
         }
         return shadow
@@ -964,6 +1112,17 @@ private struct Composition {
     /// Layers of one rectangle composited onto a transparent one, in order.
     private func merged(_ layers: [FilteredLayer]) -> Pixels {
         let rect = layers[0].pixels.rect
+        if layers.allSatisfy({ $0.mode == .normal }) && !rect.isEmpty {
+            var result = Pixels(rect)
+            result.data.withUnsafeMutableBytes { target in
+                for layer in layers {
+                    nashiCompositeRows(.each(layer.pixels.data), sourceStride: rect.width, sourceStart: 0, weights: nil,
+                                    faded: nil, into: target.baseAddress!, stride: rect.width * 4,
+                                    width: rect.width, height: rect.height)
+                }
+            }
+            return result
+        }
         guard let context = bitmap(rect.width, rect.height) else { return layers[0].pixels }
         for layer in layers {
             guard let source = bitmap(rect.width, rect.height) else { continue }
@@ -983,35 +1142,4 @@ extension GraphicsContext.BlendMode {
         }
         return mode
     }
-}
-
-/// Three box blurs, which approximate a Gaussian of this deviation in pixels
-/// (https://www.w3.org/TR/SVG11/filters.html#feGaussianBlurElement); the edges are held beyond.
-private func blurred(_ plane: [Float], _ width: Int, _ height: Int, sigma: (x: Double, y: Double)) -> [Float] {
-    // Each box as the distances it reaches back and ahead; none for a deviation too small to spread.
-    func boxes(_ sigma: Double) -> [(Int, Int)] {
-        let size = Int((sigma * 3 * (2 * Double.pi).squareRoot() / 4 + 0.5).rounded(.down))
-        guard size > 1 else { return [] }
-        let half = size / 2
-        return size % 2 == 1 ? [(half, half), (half, half), (half, half)] : [(half, half - 1), (half - 1, half), (half, half)]
-    }
-    var result = plane
-    var line = [Float]()
-    func pass(_ boxes: [(Int, Int)], start: Int, step: Int, count: Int) {
-        for (back, ahead) in boxes {
-            line = (0..<count).map { result[start + $0 * step] }
-            func value(_ index: Int) -> Float { line[min(count - 1, max(0, index))] }
-            var sum: Float = 0
-            for index in -back...ahead { sum += value(index) }
-            let length = Float(back + ahead + 1)
-            for index in 0..<count {
-                result[start + index * step] = sum / length
-                sum += value(index + ahead + 1) - value(index - back)
-            }
-        }
-    }
-    let across = boxes(sigma.x), down = boxes(sigma.y)
-    for row in 0..<height { pass(across, start: row * width, step: 1, count: width) }
-    for column in 0..<width { pass(down, start: column, step: width, count: height) }
-    return result
 }

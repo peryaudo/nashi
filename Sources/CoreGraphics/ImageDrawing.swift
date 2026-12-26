@@ -154,6 +154,42 @@ struct ImagePixels {
         }
     }
 
+    /// The samples as words of premultiplied RGBA, row by row, where the image's bytes are them but
+    /// for their order: eight bits a component, sRGB or device RGB, no decode array.
+    func words() -> [UInt32]? {
+        guard !converts, !image.isMask, table == nil, decode == nil, colorants == 3, components == 4,
+              image.bitsPerComponent == 8, image.bitsPerPixel == 32, image.pixelFormatInfo == .packed,
+              !halfFloat, image.width > 0, image.height > 0, bitOffset % 8 == 0 else { return nil }
+        let kind = image.alphaInfo, start = bitOffset / 8
+        // Red first in memory, or blue first: the two layouts of bitmaps here.
+        let blueFirst = little && kind == .premultipliedFirst
+        guard blueFirst || !little && (kind == .premultipliedLast || kind == .noneSkipLast) else { return nil }
+        let (width, height) = (image.width, image.height)
+        guard start >= 0, stride >= width * 4, bytes.count >= start + (height - 1) * stride + width * 4 else { return nil }
+        let opaque: UInt32 = kind == .noneSkipLast ? 0xFF00_0000 : 0
+        return bytes.withUnsafeBytes { bytes in
+            [UInt32](unsafeUninitializedCapacity: width * height) { words, count in
+                if !blueFirst && opaque == 0 {
+                    for row in 0..<height {
+                        UnsafeMutableRawPointer(words.baseAddress! + row * width)
+                            .copyMemory(from: bytes.baseAddress! + start + row * stride, byteCount: width * 4)
+                    }
+                    count = width * height
+                    return
+                }
+                for row in 0..<height {
+                    for column in 0..<width {
+                        let value = bytes.loadUnaligned(fromByteOffset: start + row * stride + column * 4, as: UInt32.self)
+                        words[row * width + column] = blueFirst
+                            ? value & 0xFF00_FF00 | (value & 255) << 16 | (value >> 16) & 255
+                            : value | opaque
+                    }
+                }
+                count = width * height
+            }
+        }
+    }
+
     private static func unit(_ value: Double) -> Double {
         value.isNaN ? 0 : min(1, max(0, value))
     }
@@ -262,6 +298,21 @@ struct ImagePixels {
 }
 
 extension CGContext {
+    /// Whether `count` bytes of a coverage, from `start` on, are all 255.
+    fileprivate static func isFull(_ coverage: UnsafeBufferPointer<UInt8>, from start: Int, count: Int) -> Bool {
+        let bytes = UnsafeRawBufferPointer(coverage)
+        var index = start
+        while index + 8 <= start + count {
+            if bytes.loadUnaligned(fromByteOffset: index, as: UInt64.self) != .max { return false }
+            index += 8
+        }
+        while index < start + count {
+            if bytes[index] != 255 { return false }
+            index += 1
+        }
+        return true
+    }
+
     public var interpolationQuality: CGInterpolationQuality {
         get { CGInterpolationQuality(rawValue: Int32(state.interpolationQuality))! }
         set {
@@ -622,6 +673,89 @@ extension CGContext {
                 let amount = Self.coverageProduct(coverage?[$0] ?? 255, state.clip?[$0] ?? 255)
                 return amount != 0 && amount != 255
             }
+        }
+        // An upright image drawn or scaled up over RGBA bytes: the same samples a word at a time.
+        if !composesPixels && mode == .normal && sourceMap == nil && !reduceX && !reduceY && directAxes && !byTiling
+            && state.alpha == 1 && state.blend == .normal && graySpace == nil && !drawingLittleEndian
+            && (drawingAlphaInfo == .premultipliedLast || drawingAlphaInfo == .noneSkipLast)
+            && (!forLayer || filtered || unitMapping), let words = source.words() {
+            var columns: [(left: Int, right: Int, weights: (Double, Double))] = []
+            var rows = columns
+            columns.reserveCapacity(pixelWidth)
+            rows.reserveCapacity(pixelHeight)
+            for column in 0..<pixelWidth {
+                let point = CGPoint(x: CGFloat(column)+0.5, y: 0.5).applying(inverse)
+                let x = (point.x-rect.minX)*CGFloat(image.width)/rect.width
+                guard filtered else {
+                    columns.append((nearestIndex(x, image.width), 0, (1, 0)))
+                    continue
+                }
+                let axis = LayerImageAxisSample(coordinate: Self.clamp((point.x-rect.minX)/rect.width)*CGFloat(image.width),
+                                                offset: 0, count: image.width, deviceScale: horizontalScale)
+                let filter = prepare(axis, reducing: false, index: column, cache: &horizontalFilters, scratch: &horizontalScratch)
+                let weights = nearestX ? filter.nearest : filter.phase
+                columns.append((filter.left, filter.right, (Double(weights.0), Double(weights.1))))
+            }
+            for row in 0..<pixelHeight {
+                let point = CGPoint(x: 0.5, y: CGFloat(pixelHeight-row)-0.5).applying(inverse)
+                let y = (rect.maxY-point.y)*CGFloat(image.height)/rect.height
+                guard filtered else {
+                    rows.append((nearestIndex(y, image.height), 0, (1, 0)))
+                    continue
+                }
+                let axis = LayerImageAxisSample(coordinate: Self.clamp((rect.maxY-point.y)/rect.height)*CGFloat(image.height),
+                                                offset: 0, count: image.height, deviceScale: verticalScale)
+                let filter = prepare(axis, reducing: false, index: row, cache: &verticalFilters, scratch: &verticalScratch)
+                let weights = nearestY ? filter.nearest : filter.phase
+                rows.append((filter.left, filter.right, (Double(weights.0), Double(weights.1))))
+            }
+            imageComponentConversions += 4 * words.count
+            // The arithmetic of the pixel by pixel path, so that no sample differs.
+            let units: [Double] = (0..<256).map { Double($0) / 255 }
+            func sample(_ index: Int) -> SIMD4<Double> {
+                let value = words[index]
+                return SIMD4(units[Int(value & 255)], units[Int(value >> 8 & 255)],
+                             units[Int(value >> 16 & 255)], units[Int(value >> 24)])
+            }
+            // The columns from which on a row is the image's own, one pixel for one.
+            let straight = !filtered && columns.indices.allSatisfy { columns[$0].left == columns[0].left + $0 }
+            var line = [UInt32](repeating: 0, count: pixelWidth)
+            var amounts = [UInt32](repeating: 0, count: pixelWidth)
+            let clip = state.clip
+            for row in 0..<pixelHeight {
+                guard let coverage, let reached = Self.reach(of: coverage, row: row, width: pixelWidth) else { continue }
+                let line32 = (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self)
+                if straight && clip == nil,
+                   coverage.withUnsafeBufferPointer({ Self.isFull($0, from: row * pixelWidth + reached.lowerBound, count: reached.count) }) {
+                    words.withUnsafeBufferPointer {
+                        nashiOverRow($0.baseAddress! + rows[row].left * image.width + columns[reached.lowerBound].left, faded: nil,
+                                     on: line32 + reached.lowerBound, count: reached.count)
+                    }
+                    continue
+                }
+                for column in reached {
+                    let index = row*pixelWidth+column
+                    let amount = Self.coverageProduct(coverage[index], clip?[index] ?? 255)
+                    amounts[column] = UInt32(amount) << 24
+                    guard amount != 0 else { continue }
+                    let across = columns[column], down = rows[row]
+                    guard filtered else {
+                        line[column] = words[down.left * image.width + across.left]
+                        continue
+                    }
+                    let top = down.left * image.width, bottom = down.right * image.width
+                    let upper = sample(top + across.left) * across.weights.0 + sample(top + across.right) * across.weights.1
+                    let lower = sample(bottom + across.left) * across.weights.0 + sample(bottom + across.right) * across.weights.1
+                    line[column] = nashiPixel((upper * down.weights.0 + lower * down.weights.1) * 255)
+                }
+                line.withUnsafeBufferPointer { line in
+                    amounts.withUnsafeBufferPointer { amounts in
+                        nashiMaskedRow(line.baseAddress! + reached.lowerBound, amounts: amounts.baseAddress! + reached.lowerBound,
+                                       on: line32 + reached.lowerBound, count: reached.count)
+                    }
+                }
+            }
+            return
         }
         var pixels = [UInt32](repeating: 0, count: pixelWidth)
         var maskPixels = [UInt32](repeating: 0, count: pixelWidth)

@@ -375,14 +375,21 @@ extension PathCore {
 
         func bitmap() -> [UInt8] {
             var result = [UInt8](repeating: 0, count: width * height)
-            let samples = scale * scale
-            for row in 0..<height {
-                var full = 0
-                for column in 0..<width {
-                    full += difference[row * (width + 1) + column]
-                    let offset = row * width + column
-                    let sum = partial[offset] + full
-                    result[offset] = UInt8(floorsArea ? min(255, sum / (2 * samples)) : (sum + samples / 2) / samples)
+            // The scales are powers of two, and the sums are not negative: a shift divides them.
+            let samples = scale * scale, shift = samples.trailingZeroBitCount
+            result.withUnsafeMutableBufferPointer { result in
+                partial.withUnsafeBufferPointer { partial in
+                    difference.withUnsafeBufferPointer { difference in
+                        for row in 0..<height {
+                            var full = 0
+                            for column in 0..<width {
+                                full += difference[row * (width + 1) + column]
+                                let offset = row * width + column
+                                let sum = partial[offset] + full
+                                result[offset] = UInt8(floorsArea ? min(255, sum >> (shift + 1)) : (sum + samples / 2) >> shift)
+                            }
+                        }
+                    }
                 }
             }
             return result
@@ -533,6 +540,52 @@ extension PathCore {
                     result.replaceSubrange(offset..<(offset + w), with: tile[(row * w)..<((row + 1) * w)])
                 }
             }
+        }
+        return result
+    }
+
+    /// The coverage of a curved shape from one rendering of its box on a grid an eighth of
+    /// `coverage`'s: within a level of it along the edges, at a small part of its cost. Nil for a
+    /// shape without curves, or one that reaches far past the bitmap.
+    func coarseCoverage(width: Int, height: Int, rule: CGPathFillRule) -> [UInt8]? {
+        guard outline().tags.contains(where: { $0 != 1 }) else { return nil }
+        let chords = chorded(near: CGRect(x: -1, y: -1, width: width + 2, height: height + 2)).outline()
+        let scale = 8, units = CGFloat(64 * scale)
+        let limit = CGFloat(1 << 12)
+        guard !chords.points.isEmpty, let count = Int16(exactly: chords.points.count),
+              let contourCount = Int16(exactly: chords.contours.count),
+              chords.points.allSatisfy({ abs($0.x) <= limit && abs($0.y) <= limit }) else { return nil }
+        let left = Int(max(0, min(CGFloat(width), chords.points.map(\.x).min()!.rounded(.down))))
+        let right = Int(max(0, min(CGFloat(width), chords.points.map(\.x).max()!.rounded(.up))))
+        let bottom = Int(max(0, min(CGFloat(height), chords.points.map(\.y).min()!.rounded(.down))))
+        let top = Int(max(0, min(CGFloat(height), chords.points.map(\.y).max()!.rounded(.up))))
+        var result = [UInt8](repeating: 0, count: width * height)
+        let (columns, rows) = (right - left, top - bottom)
+        guard columns > 0, rows > 0 else { return result }
+        var library: FT_Library?
+        guard FT_Init_FreeType(&library) == 0, let library else {
+            nashiUnimplemented("CGContext path rasterization")
+        }
+        defer { FT_Done_FreeType(library) }
+        var tags = chords.tags
+        var contours = chords.contours.map { Int16($0) }
+        var vectors = chords.points.map { point in
+            FT_Vector(x: Int(((point.x - CGFloat(left)) * units).rounded()),
+                      y: Int(((point.y - CGFloat(bottom)) * units).rounded()))
+        }
+        let box = vectors.withUnsafeMutableBufferPointer { vertices in
+            tags.withUnsafeMutableBufferPointer { curveTags in
+                contours.withUnsafeMutableBufferPointer { ends in
+                    var outline = FT_Outline(n_contours: contourCount, n_points: count, points: vertices.baseAddress,
+                        tags: curveTags.baseAddress, contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
+                    return Self.supersampledCoverage(library: library, outline: &outline, width: columns,
+                                                     height: rows, scale: scale, floorsArea: true)
+                }
+            }
+        }
+        for row in 0..<rows {
+            let offset = (height - top + row) * width + left
+            result.replaceSubrange(offset..<(offset + columns), with: box[(row * columns)..<((row + 1) * columns)])
         }
         return result
     }

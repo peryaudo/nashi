@@ -620,7 +620,8 @@ public final class CGContext: Hashable {
             let bitmapRow = drawingStorage.advanced(by: row * drawingStride).assumingMemoryBound(to: UInt8.self)
             var start: Int?
             var runCoverage: UInt8 = 0
-            for x in 0...pixelWidth {
+            guard let reached = Self.reach(of: coverage, row: row, width: pixelWidth) else { continue }
+            for x in reached.lowerBound...reached.upperBound {
                 let amount: UInt8 = x < pixelWidth ? Self.coverageProduct(coverage[row * pixelWidth + x], state.clip?[row * pixelWidth + x] ?? 255) : 0
                 let covered = amount != 0
                 if amount == runCoverage { continue }
@@ -675,6 +676,18 @@ public final class CGContext: Hashable {
                 start = covered ? x : nil
                 runCoverage = amount
             }
+        }
+    }
+    /// The columns of a row from the first that is covered to the one behind the last.
+    static func reach(of coverage: [UInt8], row: Int, width: Int) -> Range<Int>? {
+        coverage.withUnsafeBytes { bytes in
+            var first = row * width, end = first + width
+            while first + 8 <= end && bytes.loadUnaligned(fromByteOffset: first, as: UInt64.self) == 0 { first += 8 }
+            while first < end && bytes[first] == 0 { first += 1 }
+            if first == end { return nil }
+            while end - 8 >= first && bytes.loadUnaligned(fromByteOffset: end - 8, as: UInt64.self) == 0 { end -= 8 }
+            while bytes[end - 1] == 0 { end -= 1 }
+            return first - row * width ..< end - row * width
         }
     }
     static func coverageProduct(_ a: UInt8, _ b: UInt8) -> UInt8 {
@@ -857,6 +870,18 @@ public final class CGContext: Hashable {
         // Under normal, a row the layer left transparent leaves an RGB bitmap with alpha as it is. A group
         // is often a few pixels of a large bitmap, so such rows are not walked.
         let empty = mode == .normal && !skips ? [UInt8](repeating: 0, count: pixelWidth * 4) : nil
+        // A normal layer on RGBA bytes that no coverage gates is a source laid over its rows.
+        if mode == .normal && !skips && channels == [0, 1, 2, 3] && state.clip == nil && layer.mask == nil {
+            let alpha = state.alpha
+            let faded: [UInt8]? = alpha == 1 ? nil : (0..<256).map { UInt8((CGFloat($0) * alpha).rounded()) }
+            for row in 0..<pixelHeight {
+                if let empty, memcmp(layer.storage + row * pixelWidth * 4, empty, pixelWidth * 4) == 0 { continue }
+                nashiOverRow(source.withMemoryRebound(to: UInt32.self, capacity: pixelWidth * pixelHeight) { $0 + row * pixelWidth },
+                             faded: faded, on: (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self),
+                             count: pixelWidth)
+            }
+            return
+        }
         for row in 0..<pixelHeight {
             if let empty, memcmp(layer.storage + row * pixelWidth * 4, empty, pixelWidth * 4) == 0 { continue }
             for x in 0..<pixelWidth {

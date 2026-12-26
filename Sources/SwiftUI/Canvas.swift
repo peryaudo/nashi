@@ -108,7 +108,7 @@ extension Canvas: LayoutView {
         geometry.checkFill(of: path, style, device: device, region: geometry.pixelBounds)
         if !inverse { state.clipBounds = state.clipBounds.intersection(path.boundingRect.applying(state.transform)) }
         state.clip {
-            let mask = geometry.coverage(of: path, .fill(style), device: device, region: geometry.pixelBounds)
+            let mask = geometry.coverage(of: path, .fill(style), device: device, region: geometry.pixelBounds, exact: true)
             return inverse ? mask.map { 255 - $0 } : mask
         }
     }
@@ -128,7 +128,7 @@ extension Canvas: LayoutView {
             let pixels = CanvasBitmap(geometry, painting: operations).pixels()
             var mask = [UInt8](repeating: 0, count: geometry.width * geometry.height)
             for index in mask.indices {
-                let value = UInt8((Double(pixels.data[index * 4 + 3]) * factor).rounded())
+                let value = UInt8((Double(pixels.data[index] >> 24) * factor).rounded())
                 mask[index] = inverse ? 255 - value : value
             }
             return mask

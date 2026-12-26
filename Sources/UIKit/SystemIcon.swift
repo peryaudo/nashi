@@ -134,10 +134,19 @@ package enum SystemIcon {
         }
     }()
 
+    /// Each icon read once: the status bar asks for three with every picture of the screen.
+    nonisolated(unsafe) private static var outlines: [String: SystemIconOutline] = [:]
+    private static let outlinesLock = NSLock()
+
     private static func read(_ file: String) -> SystemIconOutline {
+        outlinesLock.lock()
+        defer { outlinesLock.unlock() }
+        if let outline = outlines[file] { return outline }
         guard let text = bundle.files[file] else { fatalError("SystemIcon: the icons lack \(file)") }
         do {
-            return try SystemIconOutline(svg: String(text))
+            let outline = try SystemIconOutline(svg: String(text))
+            outlines[file] = outline
+            return outline
         } catch {
             fatalError("SystemIcon: cannot read the icon \(file): \(error)")
         }

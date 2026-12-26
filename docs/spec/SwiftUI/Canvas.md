@@ -208,6 +208,40 @@ With a `TimelineView(.animation)` behind a full screen, what a pass costs is the
 build of kind `full`. In `realtime` a timeline shows the latest entry that has arrived, so a pass longer than 1/120 s leaves out the entries in between, and input is
 served between two passes; the same test shows it with a renderer that takes 0.2 s.
 
+## Speed
+
+A target's rule, with no oracle behind it: a screen full of drawing is to be drawn fast enough to watch. The screen measured is that of
+`Tests/NashiBuildTests/SwiftUIFrameCost.swift`: a full-screen canvas in `TimelineView(.animation)` with 150 translucent circles that the date moves, a third with a
+linear gradient, a sixth blurred and a sixth with a shadow, under a bobbing image of the screen's width and a capsule button with a shadow, at 402 by 874 points
+and three pixels to a point. The test starts the motion by a tap on the button, so that the session is at rest until then.
+
+The profile before was taken on `nashi screenshot` of the screen at one time, the figures after it on the frames of a live client, with timers in the code that were
+taken out again. The aim was 33 ms of the machine's time for one frame of a live client, and it is not reached. A frame without the PNG took about 21 s of processor time before and
+takes 330 to 390 ms now (build `full`, a machine of 32 processors with a load of 40 to 60). The test holds one and a half times that, 580 ms, where 250 ms was asked for:
+the coverage of the paths, the blurs and shadows of the canvas and the laying of its shapes over one another cannot get there as they are.
+
+| Part of one frame, processor time | Before | After |
+|---|---|---|
+| Canvas: laying each shape over the others (`CGContext.draw` of one image per shape before) | 15 s | 60 ms |
+| Canvas: blurs and shadows of 50 shapes | 0.4 s | 100 ms |
+| Canvas: coverage of 150 paths | 1.0 s | 80 ms |
+| Canvas: colors of the gradients | 0.15 s | 60 ms or less |
+| Screen: the canvas' image, the scaled image, layers and their shadows, status bar | 3.8 s | 90 ms |
+| The PNG, which a live client's frame has not | 0.75 s | unchanged |
+
+What is made of it, none of which moves a sample of the screen or of one of each filter, blend mode and gradient kind by more than a level of 255 (the test):
+
+- A canvas composites the normal mode and layers its filtered parts in rows of words itself; `CGContext` draws the other modes. A filled path takes its coverage
+  without a bitmap drawn and read back, a curved one on a grid an eighth as fine as `CGContext`'s; a blend other than the normal one and an opaque blur keep
+  `CGContext`'s grid, since they widen a difference.
+- A blur of one color's cover blurs the alpha alone. A gradient along a line steps from pixel to pixel.
+- `CGContext` draws an upright RGBA image, at its size or enlarged, and ends a normal transparency layer a row at a time, and walks no more of a row in a fill than
+  the coverage reaches.
+- The shadow of a layer is kept while the alpha that casts it, its radius and its offset stay; a system icon's outline is read once.
+
+Not done: the shadows and blurs of a canvas are not kept, since every shape of this screen moves from frame to frame, and no rows are shared between processors, since
+the parts left are one small shape after another, each over the ones before.
+
 ## Not probed
 
 Each of these takes what is named here, or traps with the member's name.
