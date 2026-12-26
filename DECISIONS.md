@@ -7,11 +7,11 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 ## ADR-0382 — The harness maximizes throughput; a busy machine is the means
 
 - Purpose: write down the objective by which the harness, and the console at its own discretion, decide how much runs at once (source: the human's instruction in the console, 2026-12-26: "adjust parallelism at your own discretion to maximize throughput. Maximizing throughput might need to be high level harness objective written down somewhere").
-- Situation: PROMPT.md §4.1 asked for cores and memory near 100% busy. In the night of 2026-12-25 they were, at a load of 100 to 280 on 32 processors, and the landings that touch SwiftUI failed one after another. Two faults on main began it, a slow stroke and symbol pictures kept without a bound. Load made it worse: the same probes took 2 to 7 s alone at a load of 10 to 14, and ran past their 10 s of processor time at a load of 37 and more. Each failed check cost most of an hour of the machine.
+- Situation: PROMPT.md §4.1 asked for cores and memory near 100% busy. In the night of 2026-12-25 they were, at a load of 100 to 280 on 32 processors, and the landings that touch SwiftUI failed one after another. Two faults on main began it, a slow stroke and symbol pictures kept without a bound. Pushing more landings beside them only repeated the failures, and unit tests with limits of elapsed time ran out too. Each failed check cost most of an hour of the machine.
 - Decision (1): the objective is finished items on main per hour, the highest priority first, with no judge weakened. Full use of the machine stays the usual means and gives way where it makes work repeat.
 - Decision (2): the console adjusts how many items run, and which, without asking, and reports what it holds back. The dispatcher's own rule of starting (§4.6) does not change.
 - Rejected: a fixed smaller number of items, since how much load does harm depends on what runs, and early phases load the machine little; a longer time limit or a repeat of probes that ran out of time, which would weaken the judge (ADR-0281).
-- Not verified: at what load landings begin to fail for load alone.
+- Not verified: at what load landings begin to fail for load alone. The first text of this ADR gave a factor of two to four for it; that compared a build of kind `work` (`-Onone`) with a full one (2026-12-26, 02:04: 21.3 s against about 2 s for one program at one load) and says nothing about load.
 
 ## ADR-0376 — The human's app runs: scenarios for each part kept in private, its network against a local server, its sound read as state
 
