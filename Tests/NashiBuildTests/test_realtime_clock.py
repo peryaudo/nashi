@@ -259,7 +259,7 @@ class RealtimeClockTests(unittest.TestCase):
             # work of the advance that no processor shortens. The blocks, one in 10 ms, still take one each.
             waited = int(waits.read_text()) - waited
             self.assertGreater(waited, 0)
-            self.assertLess(waited, 5000)
+            self.assertLess(waited, 2500)
             self.assert_follows(first, later, moved=5)
             self.assertEqual([line[0] for line in lines()][:1], ["tapped"])
             command("clock", "mode", "settled")
