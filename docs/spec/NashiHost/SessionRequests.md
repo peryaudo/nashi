@@ -348,8 +348,8 @@ above one and submission report unimplemented (exit 4) before
 sending any input until the corresponding delivery paths exist.
 
 A long tap (`--long <seconds>`, at most 366 days) holds a finger down at the
-point for that long on the session's clock. Request bytes 21 (finger down) and
-22 (finger up) have the payload and the response of a tap; the finger is one of
+point for that long on the session's clock. Request bytes 22 (finger down) and
+23 (finger up) have the payload and the response of a tap; the finger is one of
 its own beside those of the live clients, and goes where a `began` of theirs
 would. Between the two the launcher moves the clock by the duration (request
 20), so the held time passes on the virtual clock in every mode; under `settled`

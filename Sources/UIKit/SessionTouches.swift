@@ -11,7 +11,7 @@ internal let sessionTouches = SessionTouches()
 /// The fingers that are down are one multi-finger sequence with one event, as on one screen.
 @MainActor
 internal final class SessionTouches {
-    /// The finger of the requests 21 and 22; live clients are numbered from 1.
+    /// The finger of the requests 22 and 23; live clients are numbered from 1.
     static let requested = SessionFinger(client: 0, number: 0)
     private var fingers: [SessionFinger: UITouch] = [:] {
         // The settled clock runs while the app has a finger of a live client.

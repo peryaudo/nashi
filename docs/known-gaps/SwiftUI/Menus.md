@@ -34,7 +34,8 @@ collapsible section are not documented as items and trap too.
 - The open menu does not follow a change of state, and does not close when its source goes away; a tap closes it.
 
 - The views of an open context menu differ from iOS's: `tools/app-scenario --source-directory Tests/PressMenuApp --steps 1` passes `launch`
-  and fails at `menu`, where the recording has three `UIView`s as the first differing children and the target `UIImageView`s and `UILabel`s.
+  and fails at `menu`, after the press: `tree[0].children: expected nodes ["UIView", "UIView", "UIView"], got ["UIImageView", "UIImageView",
+  "UIImageView", "UILabel", "UILabel"]`.
   Its last step taps "Copy item" as a button, which the target's menu row is not.
 
 ## A slow tap in scrolling content
