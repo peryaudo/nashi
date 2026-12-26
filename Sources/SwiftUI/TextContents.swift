@@ -1123,6 +1123,8 @@ extension ViewEngine {
                 }
             }
             let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
+            // Of a text that shows nothing, no paint is asked about.
+            guard !visible.isEmpty, !uniform || !content.isEmpty else { return [:] }
             // Text in one color without lines under or through it is painted when a picture is read.
             if uniform && !modifiers.decorates && environment.foregroundGradient(own: text.foreground) == nil
                 && !runs.contains(where: { environment.foregroundGradient(own: $0.paint) != nil }) {
@@ -1146,11 +1148,9 @@ extension ViewEngine {
                 image.flatMap { environment.paintedText($0, own: text.foreground, visible: visible, mapping: rect) }
             }
             if uniform {
-                if !content.isEmpty && !visible.isEmpty {
-                    self.drawPicture(in: visible) {
-                        painted(Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible,
-                                           color: first.color, environment: environment, proposal: proposal, modifiers: modifiers))
-                    }
+                self.drawPicture(in: visible) {
+                    painted(Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible,
+                                       color: first.color, environment: environment, proposal: proposal, modifiers: modifiers))
                 }
             } else if let image = painted(styledImage(styled(rect.size), rect: rect, visible: visible, environment: environment)) {
                 self.drawImage(image, in: visible)

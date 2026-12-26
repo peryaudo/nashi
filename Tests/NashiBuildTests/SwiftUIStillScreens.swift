@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Two screens that keep still but for what one asks of them (test_still_screen_cost.py): a full screen of
 // pictures, texts and buttons, and, with the argument `page`, a list whose row opens a turned cover that
-// types a text beside a mark that changes without end. Each body that runs prints a line.
+// types a text beside a mark that changes without end. With `below`, a screen whose one text is scrolled
+// out of sight. Each body that runs prints a line.
 import SwiftUI
 import UIKit
 
@@ -115,6 +116,18 @@ private struct Rows: View {
     }
 }
 
+// Below the fold, a text in a gradient over a colored part, which has no drawing yet: it traps only where shown.
+private struct BelowTheFold: View {
+    var body: some View {
+        let _ = evaluated("below")
+        ScrollView {
+            Color.clear.frame(height: 2000)
+            (Text("red").foregroundColor(.red) + Text(" plain"))
+                .foregroundStyle(LinearGradient(colors: [.blue, .purple], startPoint: .leading, endPoint: .trailing))
+        }
+    }
+}
+
 private final class Delegate: NSObject, UIApplicationDelegate {
     static var orientations = UIInterfaceOrientationMask.portrait
 
@@ -137,7 +150,9 @@ private struct StillScreens: App {
 
     var body: some Scene {
         WindowGroup {
-            if CommandLine.arguments.contains("page") {
+            if CommandLine.arguments.contains("below") {
+                BelowTheFold()
+            } else if CommandLine.arguments.contains("page") {
                 Rows()
             } else {
                 TabView {
