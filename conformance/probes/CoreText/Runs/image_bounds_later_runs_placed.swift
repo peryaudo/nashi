@@ -158,7 +158,10 @@ func probe_CoreText_Runs_image_bounds_later_runs_placed(_ r: Recorder) {
     made.addAttribute(key(kCTSuperscriptAttributeName), value: -1, range: NSRange(location: 3, length: 1))
     made.addAttribute(key(kCTKernAttributeName), value: 8.0, range: NSRange(location: 4, length: 2))
     made.append(text("雨傘", font(gothic, 44)))
-    for (i, run) in runs(line(made)).enumerated() {
+    // The line outlives the calls on its runs.
+    let whole = line(made)
+    defer { withExtendedLifetime(whole) {} }
+    for (i, run) in runs(whole).enumerated() {
         guard let context = bitmap() else { return }
         let prefix = "run" + String(i)
         rect(prefix + ".whole", CTRunGetImageBounds(run, context, CFRangeMake(0, 0)))

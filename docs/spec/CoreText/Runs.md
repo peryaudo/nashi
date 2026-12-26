@@ -188,6 +188,18 @@ Objects and other lines
   justified line's advances hold the added room, and its trailing spaces have none (`truncated_line_runs`,
   `truncated_runs_long_token`, `justified_line_places`).
 
+## Ended the process
+
+Source: the oracle runs of this area, among them request 001798280446239-b6a574a9. No diagnostic names a cause.
+
+- `CTRunGetImageBounds` with a bitmap context, on `CTRun` objects held in a Swift array after the only reference
+  to their `CTLine`, a temporary, had gone: `image_bounds_later_runs_placed` (bold Liberation Sans 58 with a
+  baseline offset, superscript and kerning, then kana in BIZ UDGothic 44) ended the host process.
+  `image_bounds_context_settings` did the same in an earlier run and answered once its lines were kept.
+  Precondition (inferred from these two, not documented): the line that made the run is alive.
+- Bounding probes: `image_bounds_glyphs` and `image_bounds_bold_transformed` ask for the bounds with the line
+  in a local; `draw_runs_raised_and_spaced` draws runs taken from a temporary line and answered.
+
 ## Not probed
 
 These trap in `CTRunLayout.swift` or `CTRun.swift`; each is named with the inputs that would settle it.
