@@ -166,6 +166,7 @@ public final class CGImageSource: Hashable {
         return incremental ? establishedType : recognized
     }
     private var recognizedType: String? {
+        refuseHEIC(data)
         // U7, U10 and U39: recognition requires more than a format signature.
         if data.count >= 10 && data.starts(with: [137,80,78,71,13,10,26,10]) { return "public.png" }
         if data.count >= 5 && data.starts(with: [255,216,255]) {
@@ -175,6 +176,22 @@ public final class CGImageSource: Hashable {
         if data.count >= 18 && data.starts(with: "RIFF".utf8) && data.dropFirst(8).starts(with: "WEBP".utf8) { return "org.webmproject.webp" }
         return nil
     }
+}
+
+/// Traps on an HEIC file, which nothing reads yet: its first box is `ftyp` with a brand of HEVC
+/// still images, or with the general `mif1` and such a brand among the compatible ones.
+private func refuseHEIC(_ data: Data) {
+    guard data.count >= 12, data.dropFirst(4).starts(with: "ftyp".utf8) else { return }
+    let bytes = [UInt8](data.prefix(256))
+    func brand(_ offset: Int) -> String { String(decoding: bytes[offset..<offset + 4], as: UTF8.self) }
+    let size = bytes[0..<4].reduce(0) { $0 << 8 | Int($1) }
+    let compatible = stride(from: 16, through: min(size, bytes.count) - 4, by: 4).map(brand)
+    let still = ["heic", "heix"]
+    guard still.contains(brand(8)) || brand(8) == "mif1" && compatible.contains(where: still.contains) else { return }
+    if nashi_heif_present() == 0 {
+        nashiUnimplemented("CGImageSource: HEIC needs libheif, which this build did not find")
+    }
+    nashiUnimplemented("CGImageSource: HEIC")
 }
 
 public func CGImageSourceCreateWithData(_ data: CFData, _ options: CFDictionary?) -> CGImageSource? {

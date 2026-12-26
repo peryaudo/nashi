@@ -421,3 +421,7 @@ Used from the system installation by the `nashi` script (ADR-0319); not vendored
 
 GTK 4, LGPL-2.1-or-later, https://www.gtk.org/. The optional viewer of `nashi view` links the system installation
 dynamically (ADR-0375); not vendored.
+
+libheif and libde265, LGPL-3.0-or-later, https://github.com/strukturag/. Where the system has libheif, ImageIO links
+it dynamically, and libheif loads libde265 itself (ADR-0389); neither is vendored or shipped. The patents of HEVC are
+not licensed with Nashi.

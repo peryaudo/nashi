@@ -2,5 +2,6 @@
 module CNashiImageCodecs [system] {
     header "shim.h"
     header "encode.h"
+    header "heif.h"
     export *
 }

@@ -169,6 +169,52 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.assertIn(f"tools/build: error: {UIKIT} ended with status 7\n", report["tail"])
 
 
+class OptionalLibraryTests(unittest.TestCase):
+    """The optional libheif (ADR-0389), with and without it, whatever this machine has."""
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-optional-")
+        self.addCleanup(scratch.cleanup)
+        self.scratch = Path(scratch.name)
+        framework = runpy.run_path(str(ROOT / FRAMEWORKS))
+        self.flags, self.failed = framework["optional_pkg_config_flags"], framework["Failed"]
+
+    def found(self, **environment):
+        only = {"PKG_CONFIG_LIBDIR": str(self.scratch), "PKG_CONFIG_PATH": "", **environment}
+        with patch.dict(os.environ, only):
+            return self.flags("libheif", HANG_LIMIT)
+
+    def test_a_library_pkg_config_does_not_find_is_left_out(self):
+        self.assertIsNone(self.found())
+
+    def test_a_library_pkg_config_finds_gives_its_flags(self):
+        (self.scratch / "libheif.pc").write_text(
+            "Name: libheif\nDescription: stand-in\nVersion: 1\nCflags: -I/stand-in\nLibs: -lheif\n")
+        self.assertEqual(self.found(), (["-I/stand-in"], ["-lheif"]))
+
+    def test_a_pkg_config_that_cannot_answer_fails_the_build(self):
+        with self.assertRaisesRegex(self.failed, "pkg-config --exists libheif"):
+            self.found(PATH=str(self.scratch))
+        (self.scratch / "pkg-config").write_text("#!/bin/sh\nexit 2\n")
+        (self.scratch / "pkg-config").chmod(0o755)
+        with self.assertRaisesRegex(self.failed, "exited with status 2"):
+            self.found(PATH=str(self.scratch))
+
+    def test_the_interface_says_whether_it_was_built_with_the_library(self):
+        header = ROOT / "Sources/ImageIO/Codecs/heif.h"
+        include = self.scratch / "include/libheif"
+        include.mkdir(parents=True)
+        (include / "heif.h").write_text("static inline unsigned heif_get_version_number(void) { return 1; }\n")
+        program = self.scratch / "main.c"
+        program.write_text('#include <stdio.h>\n#include "%s"\n'
+                           'int main(void) { printf("%%d", nashi_heif_present()); return 0; }\n' % header)
+        for defines, said in (([], "0"), (["-DNASHI_HAVE_LIBHEIF", "-I", str(include.parent)], "1")):
+            built = self.scratch / ("present-" + said)
+            subprocess.run(["cc", "-Wall", "-Werror", *defines, str(program), "-o", str(built)],
+                           check=True, timeout=HANG_LIMIT)
+            self.assertEqual(subprocess.check_output([str(built)], text=True, timeout=HANG_LIMIT), said)
+
+
 class CoreGraphicsDependencyTests(unittest.TestCase):
     def test_raster_flags_reach_target_core_graphics(self):
         build = runpy.run_path(str(ROOT / FRAMEWORKS))["build"]

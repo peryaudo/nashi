@@ -2404,3 +2404,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Rationale: the texts of main are what the planner changes while a run goes on; the branch and the run's own copy of the goal do not show it.
 - Rejected: reading a count from the goal in the flow (the flow reads no number from prose); asking the probe author again on every return (a refusal for the matter would be asked for ever).
 - Reversal: drop `declinedForCount`; every return is then classed as before.
+
+## ADR-0389 — libheif is optional, and no AAC library passes
+
+- Date: 2026-12-26.
+- Purpose: HEIC and AAC carry patent royalties, so an app can read them only through a library a deployer chose to install (item `harness/optional-codecs`, PROMPT.md §2.3a).
+- Decision (1): `build-frameworks` asks `pkg-config` for `libheif` and, where it is found, defines `NASHI_HAVE_LIBHEIF` and links it into `ImageIO` dynamically. It is LGPL-3.0-or-later (§2.2 item 4) with the libde265 plugin as its HEVC decoder. The deployer licenses the patents. Nothing of either is in Nashi's artifacts.
+- Decision (2): no AAC library is looked for. The system's `libavcodec` is a GPL build, FAAD2 is GPL, and the license of libfdk-aac is on no list of §2.2 (`docs/spec/toolchain/optional-codecs.md`).
+- Rejected: opening libheif at run time by name (§2.3a asks for `pkg-config` and dynamic linking); linking `libavcodec` for its native AAC decoder; taking libfdk-aac by a reading of its BSD-like copyright section.
+- Reversal: drop the lines of `libheif` in `build-frameworks`, `Codecs/heif.h` and `refuseHEIC`.

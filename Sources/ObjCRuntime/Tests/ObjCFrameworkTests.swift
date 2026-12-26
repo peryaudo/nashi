@@ -195,6 +195,18 @@ final class FrameworkBuildTests: FrameworkTestCase {
         try expectChecks(10, of: program)
     }
 
+    /// With the optional libheif and without it the trap names what is missing (ADR-0389).
+    func testAnHEICImageTrapsAndNamesAMissingLibrary() throws {
+        let found = try execute(["/usr/bin/env", "pkg-config", "--exists", "libheif"])
+        XCTAssertTrue(found.status == 0 || found.status == 1, "pkg-config ended with status \(found.status): \(found.everything)")
+        let api = found.status == 0 ? "CGImageSource: HEIC" : "CGImageSource: HEIC needs libheif, which this build did not find"
+        let program = try frameworks().program("HEICRefusal", in: runtimePrograms)
+        try expectChecks(4, of: program)
+        for argument in ["heic", "heix", "mif1", "incremental"] {
+            try expectUnimplemented(api, of: program, reaching: argument)
+        }
+    }
+
     func testBuildHoldsTheModulesTheirLibrariesAndTheFlags() throws {
         let frameworks = try frameworks()
         let built = frameworks.built

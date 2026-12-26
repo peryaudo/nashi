@@ -353,6 +353,20 @@ def pkg_config_flags(option, package, timeout):
         raise Failed("%s: %s" % (" ".join(command), error))
 
 
+def optional_pkg_config_flags(package, timeout):
+    """The compile and link flags of an optional library, or None where pkg-config does not find it."""
+    command = ["pkg-config", "--exists", package]
+    try:
+        status = subprocess.run(command, timeout=timeout).returncode
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise Failed("%s: %s" % (" ".join(command), error))
+    if status == 1:
+        return None
+    if status != 0:
+        raise Failed("%s exited with status %d" % (" ".join(command), status))
+    return pkg_config_flags("--cflags", package, timeout), pkg_config_flags("--libs", package, timeout)
+
+
 def regular_files(directory, suffix):
     """The files of `directory` that end with `suffix`, sorted. Anything of that name that is not
     a regular file (a link, a directory) is an error: it would be built or left out unseen."""
@@ -1028,6 +1042,10 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                        for flag in pkg_config_flags("--libs", package, timeout)]
     if gif.returncode == 1:
         codec_libraries.append("-lgif")
+    heif = optional_pkg_config_flags("libheif", timeout)
+    if heif is not None:
+        codec_cflags += ["-DNASHI_HAVE_LIBHEIF", *heif[0]]
+        codec_libraries += heif[1]
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     if machine not in ASSEMBLY_NAMES:
         raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))

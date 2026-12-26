@@ -4,7 +4,8 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 
 | Gap | Reason | Since |
 |---|---|---|
-| HEIC / HEVC image decoding | Patent-royalty codec; never bundled. Available only as an optional external library when one is installed (PROMPT.md §2.3a, ADR-0012); absent otherwise. Not yet implemented. | 2026-11-23 |
+| HEIC / HEVC image decoding | Patent-royalty codec; never bundled. Available only as an optional external library when one is installed (PROMPT.md §2.3a, ADR-0012); absent otherwise. The build finds libheif (ADR-0389); no reader is written yet, and an HEIC file traps. | 2026-11-23 |
+| AAC audio | Patent-royalty codec, and no decoder library of the system passes PROMPT.md §2.2 (`docs/spec/toolchain/optional-codecs.md`, ADR-0389). `AVAudioPlayer` traps on it. | 2026-12-26 |
 | `String.LocalizationValue.StringInterpolation` interpolation members (`appendInterpolation` overloads) | No documentation page gives a declaration. Checked 2026-12-14: the type page and both member pages that Apple's old numeric URLs redirect to (`appendInterpolation(_:options:)`, `appendInterpolation(_:format:)`) answer HTTP 404, and swift-foundation does not declare the type. The Swift compiler requires at least one public, non-static `appendInterpolation` for the documented `StringInterpolationProtocol` conformance. Under ADR-0225 (corrected 2026-12-14) the type carries only the compiler's witness `appendInterpolation(_ values: Never...)`, `@available(*, unavailable)`, with a `nashiUnimplemented` body and an api-docs entry that cites the `StringInterpolationProtocol` page; it is not Apple's API. So `String(localized: "…\(x)…")` and interpolated `LocalizedStringResource` literals are unsupported until a documented declaration is available (docs/spec/Foundation/LocalizedStrings.md, "The interpolation type"). | 2026-12-14 |
 
 ## Combine/FuzzVirtualTime
