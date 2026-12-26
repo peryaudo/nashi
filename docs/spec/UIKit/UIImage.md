@@ -689,10 +689,11 @@ Own-words summaries of the pages, read 2026-12-26, with what the public probes r
   `UIImage!`.
 - The target traps for registration or removal under other traits or a configuration, for a
   retrieval by configuration, for light traits where only dark is registered, for coding, and
-  for every use of the asset an image has unasked. An image view and drawing follow the
-  appearance of an image whose asset holds both (the class page says an image view does).
-  `image_view_asset_appearance` records what the layer of an image view shows as the view's
-  style changes, for registered and retrieved images; not yet answered by the oracle.
+  for every use of the asset an image has unasked. An image view showing an image, registered
+  or retrieved, whose asset holds both appearances has the layer contents and the intrinsic
+  size of the variant of its own style, while `image` stays the assigned one
+  (`image_view_asset_appearance`). Drawing such an image follows the current appearance (not
+  probed).
 - https://developer.apple.com/documentation/uikit/uiaccessibilityidentification: a settable
   string that identifies an element. Unwritten it is `nil` on images of every source
   (`identifier_unwritten_images`) and on views, image views and labels
@@ -706,9 +707,8 @@ Own-words summaries of the pages, read 2026-12-26, with what the public probes r
 - A symbol has no thumbnail: `preparingThumbnail(of:)` answers `nil` (`identifier_copies`).
 - A copy made resizable is unequal to its source when asked from the copy (`identifier_copies`),
   while the source is equal to it (U51). The target takes the rule to be that a resizable
-  image equals only resizable ones. `identifier_copies` also asks both directions without an
-  identifier and with one, to tell this from an effect of the identifier; the oracle has not
-  answered that yet.
+  image equals only resizable ones; an identifier changes neither direction
+  (`identifier_copies`).
 
 ## Not probed
 

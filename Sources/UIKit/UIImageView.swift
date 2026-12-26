@@ -104,6 +104,7 @@ open class UIImageView: UIView {
     internal var sizingImage: UIImage? {
         (animationImages?.first ?? highlightedAnimationImages?.first ?? image ?? highlightedImage)?
             .nashiPreferring(preferredSymbolConfiguration)
+            .nashiVariant(dark: effectiveUserInterfaceStyle == .dark)
     }
 
     // UIImageView Q32–Q36, Q43: a change of the timing, the highlight or the array

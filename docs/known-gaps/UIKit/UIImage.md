@@ -72,7 +72,7 @@ absence of the JournalingSuggestions module, also observed in oracle request
 
 The target implements the construction, attribute, resizing, tint copy, drawing and encoding APIs,
 the last by `ImageIO`'s writer. The public probes below are unedited and unskipped. The target judge
-(`make conform FILTER=UIKit/UIImage`) reported `public 281/301 PASS (19 FAIL, 1 TRAP)`. IDs are
+(`make conform FILTER=UIKit/UIImage`) reported `public 282/302 PASS (19 FAIL, 1 TRAP)`. IDs are
 relative to `UIKit/UIImage/`. Besides the six compile probes and `identifier_unwritten_button` above, these remain.
 
 ### One sample of a stretched part is between two source pixels

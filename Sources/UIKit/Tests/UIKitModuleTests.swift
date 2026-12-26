@@ -1246,7 +1246,7 @@ final class UIKitImportTests: XCTestCase {
                 func shown() -> Int { (view.layer.contents as! CGImage).width }
                 precondition(shown() == 2)
                 view.overrideUserInterfaceStyle = .dark
-                precondition(shown() == 3)
+                precondition(shown() == 3 && view.intrinsicContentSize.width == 3 && view.image!.size.width == 2)
                 view.overrideUserInterfaceStyle = .light
                 precondition(shown() == 2)
                 switch CommandLine.arguments.dropFirst().first {
