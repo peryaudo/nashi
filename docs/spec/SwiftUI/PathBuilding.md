@@ -103,8 +103,8 @@ Arcs
 - An arc starts with a line on an open subpath, also of length zero, and with a move on an empty or closed path (`arc_start`, `arc_start_coincident`, `add_after_shape`, U7).
 - The angles of both forms are single-precision radians. A sweep against the asked direction wraps into it by whole turns: whole turns leave one turn, or nothing where
   the rounded angles fall short of them (90 to 450 degrees clockwise); a sweep in the asked direction keeps every turn. A sweep within 1e-6 of whole quarter turns has no
-  further curve. `addArc` from 0 to 360 degrees on an empty path also closes the subpath, in both directions, and on an open subpath does not (`arc_full_turns`,
-  `arc_unasked_direction`, `arc_sweeps`, `relative_turns`, U8).
+  further curve. `addArc` from 0 to 360 degrees on an empty or closed path also closes the subpath, in both directions, and on an open subpath or after a move does not (`arc_full_turns`,
+  `arc_unasked_direction`, `arc_sweeps`, `relative_turns`, U8). Only the start 0 with the end 360 closes, and `addRelativeArc` never does.
 - Radius 0 and a negative radius build the curves as computed; a transform applies to the points (`arc_radius`, `arc_transformed`, U9).
 - The tangent form reads the current point through the inverse of the transform; on an empty path and after a close that point is the origin, and on an empty path or after a
   close the arc starts with a move. Three points on a line give a line to the corner (`tangent_*`, U10).
@@ -118,6 +118,8 @@ Appending
   curves (`path_append_*`, U13).
 - `applying` and `offsetBy` transform the points; a shape's box is transformed, not recomputed, and an offset rectangle equals the rectangle built at the new place
   (`applying_elements`, `derived_bounds`, `offset_elements`, U14).
+- A continuous rounded rectangle under a translation or a positive axis-aligned scale is the rectangle built at the new place with the scaled corner size, which its sides
+  limit again; a moved one equals it (`offset_elements`). The target also keeps its drawn edge ([ShapeKinds](ShapeKinds.md)); no probe draws such a path.
 
 Stroking
 - `strokedPath` equals `stroke(style:)`'s `path(in:)`. For a polyline the box is that of the outline, a round cap or join counting as its whole disc; a curve's box grown
@@ -133,22 +135,20 @@ Trimming
 - `from <= 0` with `to >= 1` gives the path itself. A partial trim draws the closing edge of a closed subpath as a line, and adds a close
   after it where it keeps the subpath whole (`trim_closed_whole`, U18).
 - Each subpath's kept part starts with a move. A segment is kept when it starts before the end and ends after the start, so that an end that single precision puts past a
-  joint adds a piece of no length (`trim_subpaths`, U19).
+  joint adds a piece of no length (`trim_subpaths`, U19). From 0 a leading segment of no length is kept, as a capsule's side (`shape_trim_path`).
 - `from >= to` or a NaN gives an empty path. `from < to` with nothing between 0 and 1 gives no element, yet `isEmpty` is false. Values beyond 0 and 1 are clamped
   (`trim_fractions`, `trim_nan_fraction`, U20). The empty path stays empty, and a trim of a trim measures the trimmed path (`trim_empty_and_twice`, U21).
 
 Shape and drawing
 - `trim(from:to:).path(in:)` is `path(in:).trimmedPath(from:to:)`; the view is sized as the shape's own (`shape_trim_path`, `shape_trim_layout`, U22, U23).
+  This holds for a rounded rectangle of either corner style and a capsule, whose trimmed outlines are parts of `path(in:)` (`shape_trim_path`).
 - The ring and the filled curves are as drawn by Nashi's stroke and fill of these paths (`pixels_progress_ring`, `pixels_open_fill`, U24, U25).
 
 ## Unspecified
 
 - Where the offset of a curve is cut and where its control points lie (`stroked_curves`; [gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 - The arithmetic that puts the box of a small relative arc one unit of single precision from its height (`arc_radius`).
-- Records added after the answers above: whether a full turn closes its subpath with `addRelativeArc` from 0 or 360 degrees, and with `addArc` on a lone move, after a close
-  and from other whole-turn starts (`relative_turns`, `arc_full_turns`).
-- Records added after the answers above: the trim of a rounded rectangle (both corner styles) and a capsule, and whether an offset continuous shape equals the one built at
-  the new place (`shape_trim_path`, `offset_elements`).
+- Whether a `.circular` rounded rectangle under a non-uniform scale limits its corners anew, as the continuous one does; the target scales its points.
 
 ## Not probed
 

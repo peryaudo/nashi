@@ -38,8 +38,8 @@ public extension Path {
             if clockwise && delta > 0 { delta -= 2 * .pi }
             if !clockwise && delta <= 0 { delta += 2 * .pi }
         }
-        // Asked from 0 to 2 pi on an empty path the circle is closed (arc_full_turns).
-        let closes = elements.isEmpty && start == 0 && end == CGFloat(Float(2 * CGFloat.pi))
+        // Asked from 0 to 2 pi as a subpath of its own, the circle is closed (arc_full_turns).
+        let closes = (elements.isEmpty || elements.last == .closeSubpath) && start == 0 && end == CGFloat(Float(2 * CGFloat.pi))
         appendArc(center: center, radius: radius, start: start, delta: delta, transform: transform, api: api)
         if closes { append(.closeSubpath) }
     }
@@ -84,6 +84,17 @@ public extension Path {
     }
     func applying(_ transform: CGAffineTransform) -> Path {
         guard transform != .identity else { return self }
+        let axisAligned = transform.b == 0 && transform.c == 0
+        let upright = axisAligned && transform.a > 0 && transform.d > 0
+        // A continuous rounded rectangle that is moved or scaled upright is built anew, its corners
+        // limited by the new sides (offset_elements).
+        if upright && representation == .rounded, let corners = continuousCorners {
+            return Path {
+                $0.addRoundedRect(in: corners.rect.applying(transform),
+                                  cornerSize: CGSize(width: corners.radii.width * transform.a,
+                                                     height: corners.radii.height * transform.d))
+            }
+        }
         var result = self
         result.elements = elements.map {
             switch $0 {
@@ -95,11 +106,9 @@ public extension Path {
             case .closeSubpath: .closeSubpath
             }
         }
-        result.continuousCorners = nil
         // A shape's box is transformed, not the box of its curves (derived_bounds, ellipse_transformed).
         let box = (rectangleBounds ?? roundedBounds)?.applying(transform)
-        let axisAligned = transform.b == 0 && transform.c == 0
-        let upright = axisAligned && transform.a > 0 && transform.d > 0
+        result.continuousCorners = nil
         result.rectangleBounds = representation == .rectangle && upright ? box : nil
         result.roundedBounds = result.rectangleBounds == nil ? box : nil
         if !(representation == .rectangle ? upright : axisAligned) && !elements.isEmpty {
@@ -309,7 +318,8 @@ private struct PathTrim {
             for segment in subpath.segments {
                 let start = position, end = position + segment.length
                 position = end
-                guard end > low && start < high else {
+                // From the beginning, a leading segment of no length is kept too (shape_trim_path).
+                guard end > low || from <= 0, start < high else {
                     penDown = false
                     continue
                 }
