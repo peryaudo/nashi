@@ -58,9 +58,165 @@
         "empty": false,
         "nullBounds": false
       }
+    },
+    {
+      "key": "mid",
+      "kind": "value",
+      "value": {
+        "bounds": [67.878677, 42.121319, 4.242645, 0.878677],
+        "current": [67.878677, 42.121319],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [72.121323, 42.121319]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [67.878677, 42.121319],
+              [70.949745, 43.292892],
+              [69.050255, 43.292892]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "midFar",
+      "kind": "value",
+      "value": {
+        "bounds": [997.878662, 502.121307, 4.242676, 0.878723],
+        "current": [997.878662, 502.121307],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1002.121338, 502.121307]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [997.878662, 502.121307],
+              [1000.949768, 503.292908],
+              [999.050232, 503.292908]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": {
+        "bounds": [69.5, 42.121319, 1.0, 0.207104],
+        "current": [69.5, 42.121319],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [70.5, 42.121319]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [69.5, 42.121319],
+              [70.223854, 42.397461],
+              [69.776146, 42.397461]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "smallFar",
+      "kind": "value",
+      "value": {
+        "bounds": [999.5, 502.121307, 1.0, 0.207062],
+        "current": [999.5, 502.121307],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1000.5, 502.121307]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [999.5, 502.121307],
+              [1000.223877, 502.397461],
+              [999.776123, 502.397461]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": {
+        "bounds": [67.0, 42.121319, 6.0, 1.242641],
+        "current": [67.0, 42.121319],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [73.0, 42.121319]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [67.0, 42.121319],
+              [71.343147, 43.778175],
+              [68.656853, 43.778175]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "largeFar",
+      "kind": "value",
+      "value": {
+        "bounds": [997.0, 502.121307, 6.0, 1.242645],
+        "current": [997.0, 502.121307],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1003.0, 502.121307]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [997.0, 502.121307],
+              [1001.34314, 503.778168],
+              [998.65686, 503.778168]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "65f3598b693977e31b4d19c3c05f86e1d9925888289a598422781e9dcc879326"
+  "source_sha256": "0201f78f0403c6b3f15a54ccbf4861413160eab94730fcce57ea3933df0b43fe"
 }

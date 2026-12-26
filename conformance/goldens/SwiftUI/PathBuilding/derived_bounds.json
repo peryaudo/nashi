@@ -569,9 +569,86 @@
         "empty": false,
         "nullBounds": false
       }
+    },
+    {
+      "key": "circularScaled",
+      "kind": "value",
+      "value": {
+        "bounds": [16.0, 3.0, 200.0, 30.0],
+        "current": [216.0, 18.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [216.0, 18.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [216.0, 25.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [201.0, 33.0],
+              [216.0, 29.418278],
+              [209.284271, 33.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [31.0, 33.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [16.0, 25.0],
+              [22.715729, 33.0],
+              [16.0, 29.418278]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [16.0, 11.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [31.0, 3.0],
+              [16.0, 6.581722],
+              [22.715729, 3.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [201.0, 3.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [216.0, 11.0],
+              [209.284271, 3.0],
+              [216.0, 6.581722]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c3e44fd2c7a94dc5c3272ad19e3f6a34f2aee6ae611bd61a813ef6f816df5707"
+  "source_sha256": "8bedade8207fedfa12e56ab8ea821fb3ca2b2a059d76f93f6bcff112cb7eb809"
 }
