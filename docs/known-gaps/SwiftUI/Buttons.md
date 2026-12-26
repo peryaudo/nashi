@@ -44,11 +44,11 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
   removed), the target 184 and 219; as `title_markdown_marks`.
 - `resource_interpolated_frames`: does not build. It waits for the interpolation of values in Foundation's `String.LocalizationValue`
   ([LocalizedStrings gaps](../Foundation/LocalizedStrings.md)). iOS records `resourceText` 204 wide, `keyText` 244, `stringText` 234.
-- `default_font_bar`: a navigation bar button under no style. iOS recorded its frame 24 wider and 36 high around a title of 185.33 by 20.33
-  (in `default_font_places`, before the bar screens moved), the target's frame is the title's. It is not about the font: a bar button's
-  frame recorded at several label sizes could settle the rule.
-- The `default_font_*` probes now record text styles by name, heights and paddings; their new goldens are open, not verified against the
-  oracle. On a loaded machine a probe of several screens may come near the 10 seconds a probe gets.
+- `default_font_bar`: a navigation bar button under no style. The text style matches; the frame does not. iOS records it 36 high and 24
+  wider than its title of 185.33 by 20.33, the target gives the title's frame. It is not about the font, and one label size gives no rule: a
+  bar button's frame recorded at several label sizes could settle it.
+- `default_font_larger_category`, `default_font_set_font` and `default_font_bar` ran past the 10 seconds a probe gets on a loaded machine,
+  so their values are not all compared on the target.
 - `bordered_tinted`: a tinted bordered button in a navigation bar. iOS records content (4, 129, 59) over (212, 233, 221), the target draws
   the content in the tint, (26, 140, 77). No rule from one tint; bar buttons with several tints could settle it.
 - Single pixels at a platter's antialiased corners and in its shading (PROMPT.md §7.6, "Single pixels in a line of an app"), largest
