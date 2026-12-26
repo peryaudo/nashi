@@ -38,6 +38,12 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 ## Public probes left failing
 
 - `lookup_made_up`: the made-up name of "Names" above.
+- `drawn_box_thumb_sparkle`: the box of the drawn pixels. The oracle records Apple's drawing; the
+  target draws the set's icon, which may only be scaled evenly (PROMPT.md §2.2 item 10), so it falls
+  short of the box in one direction. At 100 points, simulator and Nashi, in pixels: `sparkle` height
+  286 and 258; `text.justify.left` width 296 and 254 (the largest difference, 42); `hand.thumbsup.fill`
+  height 300 and 264, and `hand.thumbsdown.fill` alike. `arrow.clockwise.circle.fill` matches. No
+  recording settles it.
 - `view_baseline_anchors`: names `NSLayoutConstraint` and the layout anchors
   (`UIKit/LayoutConstraints`), which the target does not declare yet.
 - `view_preferred_text_style_category`: writes a content size category to `UIView.traitOverrides`, whose type

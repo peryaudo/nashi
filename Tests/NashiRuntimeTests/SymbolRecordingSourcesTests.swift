@@ -30,14 +30,22 @@ func layout(_ family: String) -> [(Double, Int, Int)]? {
 var golden: [String: [Double]] = [:], missing: Set<String> = [], names: Set<String> = []
 var files = 0, problems: [String] = []
 for file in try! FileManager.default.contentsOfDirectory(atPath: folder.path).sorted() where file.hasPrefix("table_") {
-    guard file.hasSuffix(".json"), let rows = layout(file.dropLast(5).split(separator: "_").dropLast().joined(separator: "_")) else {
+    // A golden of one family keys its records by the name; `table_thumb_sparkle` holds every family and
+    // keys them by the family without `table_`, a space and the name.
+    let keyed = file == "table_thumb_sparkle.json"
+    let family = file.dropLast(5).split(separator: "_").dropLast().joined(separator: "_")
+    guard file.hasSuffix(".json"), keyed || layout(family) != nil else {
         problems.append("not a table golden: \(file)")
         continue
     }
     files += 1
     let json = try! JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(file))) as! [String: Any]
     for record in json["records"] as! [[String: Any]] {
-        let name = record["key"] as! String
+        let key = record["key"] as! String
+        let parts = key.split(separator: " ").map(String.init)
+        precondition(parts.count == (keyed ? 2 : 1), file)
+        let name = parts[parts.count - 1]
+        let rows = layout(keyed ? "table_" + parts[0] : family)!
         names.insert(name)
         var values = record["value"] as! [Any]
         if rows.count == 1 { values = [values] }
@@ -141,8 +149,8 @@ final class SymbolRecordingSourcesTests: XCTestCase {
         _ = try run(["/usr/bin/env", "swiftc", "-o", program, main.path] + sources, in: scratch)
         let goldens = root.appendingPathComponent("conformance/goldens/UIKit/SymbolLookup").path
         XCTAssertEqual(try run([program, goldens], in: scratch), """
-            files 307
-            names 631 nil 2 entries 136493
+            files 308
+            names 636 nil 2 entries 137578
 
             between [3001, 6, 30, 0, 0, 0, 1]
             sparse [504, 6, 1, 0, 0, 0, 1]
@@ -168,7 +176,7 @@ final class SymbolRecordingSourcesTests: XCTestCase {
         _ = try run(["/usr/bin/env", "swiftc", "-o", program, main.path] + sources, in: scratch)
         let recording = root.appendingPathComponent("Tests/SymbolExtentApp/recorded-launch.json").path
         XCTAssertEqual(try run([program, recording], in: scratch), """
-            names 630 sizes 1 parts 4
+            names 635 sizes 1 parts 4
 
 
             """)
