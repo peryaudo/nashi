@@ -7,7 +7,8 @@ The parts left out are in [the gaps file](../../known-gaps/SwiftUI/TabView.md). 
 ## Scope
 
 What must match: which tab content is built and shown, the `body` counts, `onAppear` and `onDisappear` around a change of the selection, the binding writes, the frames of the content and of the bar,
-what a tap on an item does, and the bar's entries for accessibility. The bar only has to look plausible (ADR-0301). At most 60 public probes.
+what a tap on an item does, and the bar's entries for accessibility. The bar only has to look plausible (ADR-0301). At most 60 public probes, and 8 more for
+the colors under a tint ([Under a tint](#under-a-tint)).
 
 ## Sources
 
@@ -112,6 +113,25 @@ The target's look, none of it recorded for this bar: a plate of one color with t
 ([NavigationStack, "The shadow and the rim"](NavigationStack.md#the-shadow-and-the-rim)), (251, 251, 255) in the light style and (25, 25, 25)
 in the dark one; no glass material. Titles and the badge's text are drawn in the frames of their labels.
 
+## Under a tint
+
+[View.tint(_:)](https://developer.apple.com/documentation/swiftui/view/tint(_:)) says the color replaces the accent color for the view and its
+contents, and [ShapeStyle.tint](https://developer.apple.com/documentation/swiftui/shapestyle/tint) that the style shows the current tint. Neither says
+what a tab bar colors. Unspecified, each asked by the named `tint_*` probe; none has a golden yet:
+
+- U1. The selected and the unselected items' images and titles and the plates and texts of a number and a text badge, at mount, after the binding selects
+  another tab and after the tint changes, in the light and the dark style, each with two tints of its own (`tint_bar_around_light`, `tint_bar_around_dark`).
+- U2. Whether a tint on the tab view colors the bar as one around it does, and which of the two wins (`tint_bar_on_tab_view`).
+- U3. Whether a tint on the selected tab's content, or on a view inside it, reaches the bar, with and without a tint around the tab view
+  (`tint_in_tab_content_alone`, `tint_in_tab_content_under_outer`).
+- U4. What a plain button's title, a switch that is on, a shape filled with `.tint` and a text in that style take in the selected tab and in tabs shown
+  later, under the tint around the tab view and under one of a tab's own, and after the outer one changes (`tint_content_inherits_light`,
+  `tint_content_inherits_dark`).
+- U5. The bar and a shape filled with `.tint` with no tint set (`tint_absent_tab_view`).
+
+Each sample of an image or title is the pixel of its frame farthest from the frame's corner; of a badge, the most saturated pixel and the one farthest
+from it in the middle of the text's frame. These probes draw the screen several times and take longer than a second on the target.
+
 ## Oracle answers
 
 Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
@@ -180,11 +200,12 @@ Each takes the behavior that assumes the least.
 - Under a tint: the target takes the tint of the tab view's own environment (set around it or on it) for the selected item's
   image and title, else the system's blue; a tint inside a tab's content leaves the bar alone and colors that content. The
   other items and the badges do not follow the tint. Only the selected image is recorded
-  (`SymbolImages/drawn_box_tab_items`). Samples of each part under two tints would settle it.
+  (`SymbolImages/drawn_box_tab_items`). The goldens of the `tint_*` probes are to settle it.
 
 ## Probe coverage
 
-The public probes are under `conformance/probes/SwiftUI/TabView/` (60). The holdout set covers the same behaviors with other inputs.
+The public probes are under `conformance/probes/SwiftUI/TabView/` (68). The holdout set covers the same behaviors with other inputs, except those of
+`tint_*`, which it does not cover.
 
 | Points | Public probes |
 |---|---|
@@ -199,6 +220,7 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (60). The hold
 | B1–B3 | `badge_*` |
 | A1, A2 | none (see below) |
 | T1, drawing | `unbound_selection_type`, `title_colors_*` |
+| U1–U5 | `tint_*` |
 
 How the probes observe, within what "How to observe" allows:
 
@@ -208,4 +230,4 @@ How the probes observe, within what "How to observe" allows:
 - The places of items beside a long title follow that title's width in the system font. `elements_*` record titles, rows, image sizes and whether each gap between images is wider than usual, and no horizontal place.
 - `bar_symbol_sizes` records the image view's size for 24 common symbol names, outlined and filled. It does not cover every symbol name: sizes of symbol images at large belong to the area of those images.
 - What a touch writes (on an item, on the selected item, between items) has no probe. It needs a real touch or a recording of an app under an accessibility client, and neither is a probe request.
-- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; no tree snapshot is taken, and no pixel of the bar is sampled.
+- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; no tree snapshot is taken, and only the `tint_*` probes sample pixels of the bar.
