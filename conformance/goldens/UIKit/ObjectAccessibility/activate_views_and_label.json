@@ -54,10 +54,10 @@
     {
       "key": "selectedSegment",
       "kind": "value",
-      "value": 2
+      "value": -1
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "eb26aef6585a5c0a8970b76ddefd923d18bed8d63a8124a76fd6fdb823a128f3"
+  "source_sha256": "c6e017cc1c397223ecf573d6294c5d1cf35c7fecefc99aa9f76efabbdfb8cfcd"
 }
