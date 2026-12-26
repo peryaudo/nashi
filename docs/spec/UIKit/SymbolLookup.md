@@ -128,6 +128,12 @@ U8), centered, and often not: badges and slashes, among others, differ.
   view has: `magnifyingglass` and `xmark.circle.fill` at 17 points, `chevron.backward` semibold large.
 - Not probed: the box at weights and scales beyond the 34 outline symbols' nine weights at 34 points,
   and at point sizes other than 17, 34 and 100. A recording of those boxes would settle it.
+- `sparkle`, `arrow.clockwise.circle.fill`, `text.justify.left`, `hand.thumbsup.fill` and
+  `hand.thumbsdown.fill` have no recorded size in the app's recording: the probes
+  `table_thumb_sparkle`, `SwiftUI/SymbolImages/natural_size_thumb_sparkle` and
+  `drawn_box_thumb_sparkle` ask their sizes over the closed domain, their natural sizes and their
+  boxes at 17, 34 and 100 points, regular and medium. An icon of another set keeps its proportions,
+  so `drawn_box_thumb_sparkle` may differ in the direction that does not bound the icon.
 
 ### Beside the simulator
 

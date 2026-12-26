@@ -186,6 +186,7 @@ scales, asked through `.font(.system(size:weight:))`, `imageScale` and `resizabl
 | `natural_size_integer_*` | regular, medium, each whole point size 8 to 100 |
 | `natural_size_styles_*` | 11, 12, 13, 15, 16, 17, 20, 22, 28, 34; regular, semibold, bold; small, medium, large; without regular medium |
 | `natural_size_weights_*` | 17 and 100; the nine weights; small, medium, large; without those of the two rows above |
+| `natural_size_thumb_sparkle` | the whole domain, for `sparkle`, `arrow.clockwise.circle.fill`, `text.justify.left`, `hand.thumbsup.fill`, `hand.thumbsdown.fill`; records `point_17`, `point_100`, `style_sizes` (without 17) and `integer_point` for each name, weights outside scales as in `table_thumb_sparkle` |
 
 Outside this domain the natural size is as open as the size itself (next section).
 
