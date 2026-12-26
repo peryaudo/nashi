@@ -47907,6 +47907,7 @@ SwiftUI/SymbolImages/label_in_toolbar_item
 SwiftUI/SymbolImages/label_parts_frames
 SwiftUI/SymbolImages/label_title_forms
 SwiftUI/SymbolImages/label_title_key_against_string
+SwiftUI/SymbolImages/label_title_markdown_key
 SwiftUI/SymbolImages/label_vstack_default_spacing
 SwiftUI/SymbolImages/label_wrapping_title
 SwiftUI/SymbolImages/last_baseline_large_symbol
@@ -47927,7 +47928,6 @@ SwiftUI/SymbolImages/natural_size_integer_008
 SwiftUI/SymbolImages/natural_size_integer_009
 SwiftUI/SymbolImages/natural_size_integer_010
 SwiftUI/SymbolImages/natural_size_integer_011
-SwiftUI/SymbolImages/natural_size_integer_012
 SwiftUI/SymbolImages/natural_size_integer_013
 SwiftUI/SymbolImages/natural_size_integer_014
 SwiftUI/SymbolImages/natural_size_integer_015
@@ -47970,7 +47970,6 @@ SwiftUI/SymbolImages/natural_size_integer_051
 SwiftUI/SymbolImages/natural_size_integer_052
 SwiftUI/SymbolImages/natural_size_integer_053
 SwiftUI/SymbolImages/natural_size_integer_054
-SwiftUI/SymbolImages/natural_size_integer_055
 SwiftUI/SymbolImages/natural_size_integer_056
 SwiftUI/SymbolImages/natural_size_integer_057
 SwiftUI/SymbolImages/natural_size_integer_058
@@ -47982,7 +47981,6 @@ SwiftUI/SymbolImages/natural_size_integer_063
 SwiftUI/SymbolImages/natural_size_integer_064
 SwiftUI/SymbolImages/natural_size_integer_065
 SwiftUI/SymbolImages/natural_size_integer_066
-SwiftUI/SymbolImages/natural_size_integer_067
 SwiftUI/SymbolImages/natural_size_integer_068
 SwiftUI/SymbolImages/natural_size_integer_069
 SwiftUI/SymbolImages/natural_size_integer_070
@@ -48148,7 +48146,6 @@ SwiftUI/SymbolImages/natural_size_styles_071
 SwiftUI/SymbolImages/natural_size_styles_072
 SwiftUI/SymbolImages/natural_size_styles_073
 SwiftUI/SymbolImages/natural_size_styles_074
-SwiftUI/SymbolImages/natural_size_styles_075
 SwiftUI/SymbolImages/natural_size_styles_076
 SwiftUI/SymbolImages/natural_size_styles_077
 SwiftUI/SymbolImages/natural_size_styles_078
@@ -48273,7 +48270,6 @@ SwiftUI/SymbolImages/natural_size_weights_038
 SwiftUI/SymbolImages/natural_size_weights_039
 SwiftUI/SymbolImages/natural_size_weights_040
 SwiftUI/SymbolImages/natural_size_weights_041
-SwiftUI/SymbolImages/natural_size_weights_042
 SwiftUI/SymbolImages/natural_size_weights_043
 SwiftUI/SymbolImages/natural_size_weights_044
 SwiftUI/SymbolImages/natural_size_weights_045

@@ -10048,6 +10048,7 @@ SwiftUI/SymbolImages/mauve_tapir_listening
 SwiftUI/SymbolImages/mossy_kingfisher_circling
 SwiftUI/SymbolImages/ochre_fountain_leaping
 SwiftUI/SymbolImages/olive_gecko_resting
+SwiftUI/SymbolImages/olive_starling_leaning
 SwiftUI/SymbolImages/pearl_orchard_rustling
 SwiftUI/SymbolImages/pewter_lynx_wandering
 SwiftUI/SymbolImages/quartz_heron_nodding

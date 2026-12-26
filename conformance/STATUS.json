@@ -1,8 +1,8 @@
 {
  "holdout_total": {
-  "fail": 249,
+  "fail": 248,
   "no_golden": 0,
-  "pass": 11275,
+  "pass": 11276,
   "quarantined": 1,
   "total": 11532,
   "trap": 7
@@ -3732,19 +3732,19 @@
     "SymbolImages": {
      "build": "target",
      "holdout": {
-      "fail": 2,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 111,
+      "pass": 112,
       "quarantined": 0,
       "total": 113,
       "trap": 0
      },
      "public": {
-      "fail": 6,
+      "fail": 10,
       "no_golden": 0,
       "pass": 510,
       "quarantined": 0,
-      "total": 516,
+      "total": 520,
       "trap": 0
      }
     },
@@ -3988,11 +3988,11 @@
      }
     }
    },
-   "fail": 435,
+   "fail": 439,
    "holdout": {
-    "fail": 93,
+    "fail": 92,
     "no_golden": 0,
-    "pass": 653,
+    "pass": 654,
     "quarantined": 0,
     "total": 746,
     "trap": 0
@@ -4000,7 +4000,7 @@
    "no_golden": 0,
    "pass": 3447,
    "quarantined": 3,
-   "total": 3887,
+   "total": 3891,
    "trap": 2
   },
   "UIKit": {
@@ -4770,11 +4770,11 @@
   }
  },
  "total": {
-  "fail": 1292,
+  "fail": 1296,
   "no_golden": 0,
   "pass": 55941,
   "quarantined": 4,
-  "total": 57269,
+  "total": 57273,
   "trap": 32
  }
 }
