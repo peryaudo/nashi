@@ -324,6 +324,10 @@ picture or the spacers at 477, the message keeps two lines. A color of ratio 2 g
 a text of one line, 20.333333 high, at offers of 30 and of 10. `squeezed_row_picture_and_text` records the picture at 172 by 86 and the text at 169.333333 by 181
 in a row 360 wide.
 
+The same column in an app (`Tests/SqueezedStacksApp/recorded-trees.json`) agrees. With the software keyboard up the stack is 477 points high, the message is one
+line and the picture stays 120 high; dismissed, the stack is 778 and the message two lines again. `Tests/NashiBuildTests/test_squeezed_stacks_app.py` holds the
+frames of the three steps on the target.
+
 Not probed: the order of two views of equal flexibility and different minimum answers; more than two views besides spacers where one that is served later has a
 larger minimum than its share. A column of a text, a fixed view and a flexible view at heights between their minimum and ideal sums would settle both.
 

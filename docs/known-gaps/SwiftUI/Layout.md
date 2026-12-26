@@ -47,6 +47,12 @@ missing stays so until the type's own area is queued:
 `Rectangle.body` gives `EmptyView` on the target in place of `_ShapeView`, which has no page
 ([WitnessInventory](WitnessInventory.md)).
 
+## The inside of a focused text field
+
+`tools/app-scenario --source-directory Tests/SqueezedStacksApp` passes `launch` and fails `focus` and `dismiss`: below the `UITextField` the recording has UIKit's
+private views of the caret and the selection, six of them plain `UIView`s, and the target makes none. The frames and accessibility entries of the app's views
+agree at all three steps (`Tests/NashiBuildTests/test_squeezed_stacks_app.py`). It is not a matter of how a stack shares its length.
+
 ## Stacks larger than their proposal, and rounding of UIKit views
 
 Open, not verified against the oracle. Both rules of
