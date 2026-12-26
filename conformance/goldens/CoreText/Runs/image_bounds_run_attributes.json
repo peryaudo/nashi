@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/Runs/image_bounds_run_attributes",
+  "records": [
+    {
+      "key": "plain.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "strokeAttribute.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "strokeAttribute",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "underline.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "underline",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "offset.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [8.203125, -11.751953, 113.183594, 89.550781]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c11115c30aabf816a6842c1f8d06fa5daeb383ab745c56e6ec9a237cc4dc41fe"
+}

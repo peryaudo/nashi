@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Runs/image_bounds_context_settings",
+  "records": [
+    {
+      "key": "fresh.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "position.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [38.203125, 19.248047, 113.183594, 89.550781]
+    },
+    {
+      "key": "scaled.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaled",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "translated.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "translated",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "textMatrix.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "textMatrix",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "stroke.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stroke",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    },
+    {
+      "key": "fillStroke.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fillStroke",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 113.183594, 89.550781]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3d0374d832dc12fb6aa830fc38ce4fb52eebfecc388075b2a825330debda259"
+}
