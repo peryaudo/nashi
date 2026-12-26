@@ -4,55 +4,21 @@ import UIKit
 import SwiftUI
 import ProbeKit
 
-private final class Sizes {
-    var values: [Int: CGSize] = [:]
-}
-
-private struct Item {
-    let id: Int
-    let name: String
-    let font: Font
-    let scale: Image.Scale
-}
-
-// The natural size of each resizable symbol: its size when neither axis is offered one.
+// The natural size of one resizable symbol: what it takes of an offer on neither axis. No window is
+// used, so that a probe of many names ends in time.
 @MainActor
-private func measure(_ items: [Item]) -> [Int: CGSize] {
-    let sizes = Sizes()
-    let host = UIHostingController(rootView: ZStack {
-        ForEach(items, id: \.id) { item in
-            Image(systemName: item.name)
-                .resizable()
-                .background(GeometryReader { proxy in
-                    let _ = (sizes.values[item.id] = proxy.size)
-                    Color.clear
-                })
-                .fixedSize()
-                .font(item.font)
-                .imageScale(item.scale)
-        }
-    })
-    let window = UIWindow(frame: UIScreen.main.bounds)
-    defer {
-        window.isHidden = true
-        window.rootViewController = nil
-    }
-    window.rootViewController = host
-    window.makeKeyAndVisible()
-    window.layoutIfNeeded()
-    // Driven in short turns, so that a probe of many names ends in time.
-    var turns = 0
-    repeat {
-        ProbeRunLoop.run(for: 0.005)
-        window.layoutIfNeeded()
-        turns += 1
-    } while sizes.values.count < items.count && turns < 10
-    return sizes.values
+private func natural(_ name: String, _ font: Font, _ scale: Image.Scale) -> CGSize {
+    let view = Image(systemName: name)
+        .resizable()
+        .font(font)
+        .imageScale(scale)
+        .fixedSize()
+    return UIHostingController(rootView: view).sizeThatFits(in: CGSize(width: 1000, height: 1000))
 }
 
 // Natural sizes of each name over the closed domain of docs/spec/UIKit/SymbolLookup.md. A value is
 // one string for a name and a part; its entries are joined by ",", each "width height" in whole
-// pixels of scale 3, "-" where no size was reported.
+// pixels of scale 3.
 @MainActor
 func probe_UIKit_CommonSymbols_natural_batch_3(_ r: Recorder) {
     let names: [String] = [
@@ -85,25 +51,15 @@ func probe_UIKit_CommonSymbols_natural_batch_3(_ r: Recorder) {
     }
     parts.append(("style_sizes", styles))
     parts.append(("integer_point", (8...100).map { (Font.system(size: CGFloat($0), weight: .regular), .medium) }))
-    // One host for each name keeps the number of views in one layout small.
     for name in names {
-        autoreleasepool {
-            var items: [Item] = []
-            for (_, configurations) in parts {
-                for (font, scale) in configurations {
-                    items.append(Item(id: items.count, name: name, font: font, scale: scale))
-                }
-            }
-            let found = measure(items)
-            var start = 0
-            for (part, configurations) in parts {
-                let entries = (start..<(start + configurations.count)).map { index -> String in
-                    guard let size = found[index] else { return "-" }
+        for (part, configurations) in parts {
+            let entries = configurations.map { font, scale -> String in
+                autoreleasepool {
+                    let size = natural(name, font, scale)
                     return "\(Int((size.width * 3).rounded())) \(Int((size.height * 3).rounded()))"
                 }
-                r.record("\(part) \(name)", entries.joined(separator: ","))
-                start += configurations.count
             }
+            r.record("\(part) \(name)", entries.joined(separator: ","))
         }
     }
 }

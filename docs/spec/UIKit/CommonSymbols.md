@@ -47,8 +47,9 @@ domain of [SymbolLookup](SymbolLookup.md):
 - `sizes_batch_0` to `_3`: width, height, the alignment rect insets top, left, bottom and right, and
   the baseline from the bottom of `UIImage(systemName:withConfiguration:)`.
 - `natural_batch_0` to `_7`: width and height of the resizable `Image(systemName:)` offered no size,
-  under `.font(.system(size:weight:))` and `imageScale`, one host for each name (the method of
-  `SwiftUI/SymbolImages/natural_size_thumb_sparkle`).
+  under `.font(.system(size:weight:))` and `imageScale`: the `sizeThatFits` of a
+  `UIHostingController` of the image with `fixedSize()`, offered 1000 by 1000, one controller for
+  each configuration and no window (the method of `Tests/SymbolExtentApp`).
 
 Each record is keyed `<part> <name>`, with the parts `point_17`, `point_100`, `style_sizes` and
 `integer_point` in the entry order of `Sources/UIKit/SymbolSizeData.swift`. A value is one string:
