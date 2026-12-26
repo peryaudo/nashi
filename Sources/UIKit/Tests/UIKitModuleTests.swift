@@ -4243,38 +4243,69 @@ final class SwiftUIAppSceneTests: XCTestCase {
                             UIColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
                                     blue: CGFloat(rgb & 255) / 255, alpha: 1)
                         }
+                        @discardableResult
+                        func checkInks(_ clockInk: Int, _ marksInk: Int, _ name: String) -> Picture {
+                            let picture = decode(request(directory))
+                            for (box, ink) in [(time, clockInk)] + marks.map({ ($0, marksInk) }) {
+                                let other = ink == white ? black : white
+                                let inked = box.y.reduce(0) { sum, y in sum + box.x.filter { picture[y][$0] == ink }.count }
+                                let wrong = box.y.reduce(0) { sum, y in sum + box.x.filter { picture[y][$0] == other }.count }
+                                precondition(inked > 100 && wrong == 0, "\\(name) \\(box): \\(inked), \\(wrong)")
+                            }
+                            return picture
+                        }
                         let indigo = 0x5856d6, paleYellow = 0xfffacc
-                        // Left and right halves, and the ink of the clock and of the marks. The two
-                        // grays lie on either side of the point where white stops contrasting more.
+                        // Left and right halves, and the ink of the clock and of the marks, in the order
+                        // drawn: 0x70 and 0x80 keep the ink that the tops before them brought.
                         let tops = [(indigo, indigo, white, white), (paleYellow, paleYellow, black, black),
-                                    (indigo, paleYellow, white, black), (paleYellow, indigo, black, white),
-                                    (0x707070, 0x707070, white, white), (0x808080, 0x808080, black, black)]
+                                    (0x707070, 0x707070, black, black), (0x606060, 0x606060, white, white),
+                                    (0x808080, 0x808080, white, white), (0xb0b0b0, 0xb0b0b0, white, white),
+                                    (0xf0f0f0, 0xf0f0f0, black, black), (0x808080, 0x808080, black, black),
+                                    (indigo, paleYellow, white, black), (0x808080, 0x808080, white, black),
+                                    (paleYellow, indigo, black, white), (0x808080, 0x808080, black, white)]
                         let right = onMain { () -> UIView in
                             let view = UIView(frame: CGRect(x: 201, y: 0, width: 201, height: 874))
                             controller.view.addSubview(view)
                             return view
                         }
                         for style in [UIUserInterfaceStyle.light, .dark] {
-                            for (leftGround, rightGround, clockInk, marksInk) in tops {
+                            for (index, (leftGround, rightGround, clockInk, marksInk)) in tops.enumerated() {
                                 onMain {
                                     window.overrideUserInterfaceStyle = style
                                     controller.view.backgroundColor = color(leftGround)
                                     right.backgroundColor = color(rightGround)
                                 }
-                                let picture = decode(request(directory))
-                                for (box, ink) in [(time, clockInk)] + marks.map({ ($0, marksInk) }) {
-                                    let other = white - ink
-                                    let inked = box.y.reduce(0) { sum, y in sum + box.x.filter { picture[y][$0] == ink }.count }
-                                    let wrong = box.y.reduce(0) { sum, y in sum + box.x.filter { picture[y][$0] == other }.count }
-                                    precondition(inked > 100 && wrong == 0,
-                                                 "\\(style.rawValue) \\(leftGround) \\(rightGround) \\(box): \\(inked), \\(wrong)")
-                                }
+                                let picture = checkInks(clockInk, marksInk, "\\(style.rawValue) top \\(index)")
                                 // The home indicator goes by the window's style.
                                 precondition(picture[2590][603] == (style == .dark ? white : black))
                             }
                         }
-                        onMain {
+                        // Only what lies under the time and the marks counts: a dark strip under the time
+                        // alone, and a dark content below the status bar.
+                        let strip = onMain { () -> UIView in
                             right.removeFromSuperview()
+                            controller.view.backgroundColor = color(0xf0f0f0)
+                            let strip = UIView(frame: CGRect(x: 0, y: 0, width: 130, height: 54))
+                            strip.backgroundColor = color(0x101010)
+                            controller.view.addSubview(strip)
+                            return strip
+                        }
+                        checkInks(white, black, "strip")
+                        onMain { strip.frame = CGRect(x: 0, y: 62, width: 402, height: 812) }
+                        checkInks(black, black, "below the bar")
+                        // Under a navigation bar the appearance decides, whatever the content is.
+                        for (style, ground, ink) in [(UIUserInterfaceStyle.light, 0x404040, black), (.dark, 0xc0c0c0, white)] {
+                            onMain {
+                                let content = UIViewController()
+                                content.view.backgroundColor = color(ground)
+                                window.overrideUserInterfaceStyle = style
+                                window.rootViewController = UINavigationController(rootViewController: content)
+                            }
+                            checkInks(ink, ink, "navigation \\(style.rawValue)")
+                        }
+                        onMain {
+                            window.rootViewController = controller
+                            strip.removeFromSuperview()
                             controller.view.backgroundColor = .black
                         }
                         // Drawing the window is not a picture of the screen.

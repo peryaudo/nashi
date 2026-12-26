@@ -43,31 +43,30 @@ package enum StatusBarClock {
     }
 }
 
-/// The gray level of the system's ink, black or white, whichever contrasts more with the mean
-/// luminance of what the picture holds in `rect` (docs/spec/NashiHost/SessionRequests.md).
+/// The gray levels of the time and of the marks in the last picture of the screen.
+@MainActor private var statusBarInk: (clock: CGFloat, marks: CGFloat)?
+
+/// The gray level of the status bar's ink over `rect`: white on a dark ground and black on a light
+/// one, by the mean luma of the picture's pixels there; between the two the `last` one stays
+/// (docs/spec/NashiHost/SessionRequests.md).
 @MainActor
-private func systemInk(over rect: CGRect, in context: CGContext) -> CGFloat {
-    guard let data = context.data else { fatalError("systemInk: the picture has no pixels to read") }
+private func statusInk(over rect: CGRect, in context: CGContext, after last: CGFloat) -> CGFloat {
+    guard let data = context.data else { fatalError("statusInk: the picture has no pixels to read") }
     let pixels = rect.applying(context.userSpaceToDeviceSpaceTransform).integral
         .intersection(CGRect(x: 0, y: 0, width: context.width, height: context.height))
-    guard !pixels.isEmpty else { fatalError("systemInk: \(rect) lies outside the picture") }
-    // Relative luminance, https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
-    func linear(_ byte: UInt8) -> Double {
-        let value = Double(byte) / 255
-        return value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
-    }
+    guard !pixels.isEmpty else { fatalError("statusInk: \(rect) lies outside the picture") }
     // Premultiplied RGBA, so a clear pixel counts as the black behind the screen.
     let bytes = data.assumingMemoryBound(to: UInt8.self)
-    var sum = 0.0
+    var sum = 0
     for row in Int(pixels.minY)..<Int(pixels.maxY) {
         for column in Int(pixels.minX)..<Int(pixels.maxX) {
             let offset = row * context.bytesPerRow + column * 4
-            sum += 0.2126 * linear(bytes[offset]) + 0.7152 * linear(bytes[offset + 1]) + 0.0722 * linear(bytes[offset + 2])
+            // Rec. 709 weights of the encoded values, in ten thousandths.
+            sum += 2126 * Int(bytes[offset]) + 7152 * Int(bytes[offset + 1]) + 722 * Int(bytes[offset + 2])
         }
     }
-    let luminance = sum / Double(pixels.width * pixels.height)
-    // Black's contrast (L + 0.05) / 0.05 against white's 1.05 / (L + 0.05).
-    return (luminance + 0.05) * (luminance + 0.05) >= 1.05 * 0.05 ? 0 : 1
+    let luma = Double(sum) / Double(pixels.width * pixels.height) / (10_000 * 255)
+    return luma < 0.4 ? 1 : luma > 0.7 ? 0 : last
 }
 
 private func gray(_ level: CGFloat) -> CGColor { CGColor(srgbRed: level, green: level, blue: level, alpha: 1) }
@@ -86,17 +85,24 @@ internal func drawSystemChrome(in context: CGContext, over window: UIWindow) {
     }
     capsule(deviceCutout(in: screen), CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1))
     let parts = systemParts(over: window)
+    let appearanceInk: CGFloat = window.effectiveUserInterfaceStyle == .dark ? 1 : 0
     if parts.homeIndicator {
         capsule(CGRect(x: screen.midX - 70, y: screen.maxY - 13, width: 140, height: 5),
-                gray(window.effectiveUserInterfaceStyle == .dark ? 1 : 0))
+                gray(appearanceInk))
     }
     guard parts.statusBar else { return }
 
-    // The clock and the marks each take their ink from what lies under them.
-    let clockInk = systemInk(over: CGRect(x: screen.minX + 43, y: 23, width: 64, height: 20), in: context)
-    let marksInk = systemInk(over: CGRect(x: screen.maxX - 114, y: 23, width: 74, height: 20), in: context)
+    // Under a navigation bar the ink is the appearance's. Elsewhere the clock and the marks each
+    // take theirs from what lies under them.
+    var ink = (clock: appearanceInk, marks: appearanceInk)
+    if (InterfaceGeometry.decidingController(of: window) as? UINavigationController)?.isNavigationBarHidden != false {
+        let last = statusBarInk ?? ink
+        ink.clock = statusInk(over: CGRect(x: screen.minX + 43, y: 23, width: 64, height: 20), in: context, after: last.clock)
+        ink.marks = statusInk(over: CGRect(x: screen.maxX - 114, y: 23, width: 74, height: 20), in: context, after: last.marks)
+    }
+    statusBarInk = ink
 
-    context.setFillColor(gray(marksInk))
+    context.setFillColor(gray(ink.marks))
     for (name, centre) in [("cellularbars", 104.0), ("wifi", 78.0), ("battery.100percent", 50.0)] {
         let box = CGRect(x: screen.maxX - centre - 10, y: 23, width: 20, height: 20)
         guard let mark = SystemIcon.path(named: name, weight: .regular, in: box) else {
@@ -107,7 +113,7 @@ internal func drawSystemChrome(in context: CGContext, over window: UIWindow) {
     }
 
     // Centred in the strip left of the pill, on the baseline the simulator's pictures show.
-    context.setFillColor(gray(clockInk))
+    context.setFillColor(gray(ink.clock))
     drawChromeText(StatusBarClock.text, font: StatusBarClock.font, centre: screen.minX + 74, baseline: 39, in: context)
 }
 

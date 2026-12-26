@@ -244,24 +244,40 @@ the other places follow them by eye. Those pictures show no home indicator, so i
 140 by 5 points, 8 above the bottom, are Nashi's own. The time needs the system
 font's bold face, which `nashi build` stages beside an app.
 
-The time and the marks are black or white by what the picture holds under them,
-in either appearance. Apple's page of the default style
-(https://developer.apple.com/documentation/uikit/uistatusbarstyle/default) says
-that it picks a light or dark look by itself and keeps it in contrast with the
-content below, without saying how. Nashi's rule: the mean WCAG relative
-luminance of the pixels under the time (64 by 20 points from 43, 23) and, apart
-from it, under the marks (74 by 20 from 114 left of the right edge, 23); black
-where black's contrast with that luminance is at least white's (at or above about
-0.179), else white. It holds no state, so the look turns back at the same
-luminance.
+The time and the marks each are black or white by what lies under them. Apple's page of the default style
+(https://developer.apple.com/documentation/uikit/uistatusbarstyle/default) says that it picks a light or dark look
+by itself and keeps it in contrast with the content below, without saying how. How it does is recorded from the
+simulator: `Tests/StatusBarContrastApp` puts tops under the bar step by step, and `recorded-pixels.json` there holds
+the pictures' numbers.
 
-Not probed (no recording shows the screen's status bar over these): where the
-look turns (tops of colors and grays from black to white, light and dark
-appearance); whether the time and the marks turn apart (a gradient from left to
-right, a dark strip under the time alone); whether it turns back at the same
-brightness (a picture scrolled up and back below the bar); a navigation bar; and
-whether the home indicator follows the content too (dark and light bottoms in
-both appearances).
+- Where the look turns (grays, and indigo, pale yellow, red, green and blue): black ink stays on grays `0x70` and
+  lighter and on pale yellow and green, and turns white on `0x60`, indigo, red and blue. White ink stays up to the
+  gray `0xb0` and turns black on white, pale yellow and green. Relative luminance does not order these (red's is
+  above `0x70`'s); the luma of the encoded values does.
+- It does not turn back at the same brightness. Content scrolled below the bar shows gray `0x80` with black ink
+  after white content and with white ink after black content.
+- Time and marks turn apart: over a gradient from black to white, and over a dark or light strip under the time
+  alone, they differ. The marks turn together.
+- Grays were recorded in both appearances. On `0x40` to `0x90` after white ink, white stays in the dark one, as on
+  `0x80` in the light one. The two sequences run in opposite directions, so each bound is seen in one appearance only,
+  or, above gray `0x80`, on colors in the light one.
+- Under a navigation controller's bar the look does not follow the content: in the light appearance it is black
+  over an indigo bar and over black content.
+- No recorded picture holds a home indicator.
+
+Nashi's rule: the mean Rec. 709 luma of the encoded pixels under the time (64 by 20 points from 43, 23) and, apart
+from it, under the marks (74 by 20 from 114 left of the right edge, 23); below 0.4 the ink is white, above 0.7
+black, and between the two it stays as the last picture had it, the first picture taking the appearance's ink
+(black in light, white in dark). The two bounds are round values inside what the recordings leave open (the first
+between the lumas of indigo and `0x70`, the second between `0xb0` and green). Where the deciding view controller
+is a navigation controller that shows its bar, both take the appearance's ink. The look is kept from picture to
+picture, so it follows the pictures drawn (screenshots and the live stream), not every frame.
+
+Not probed: the exact bounds (grays between `0x60` and `0x70` from black ink, and between `0xb0` and white from
+white ink); whether the second bound differs between the appearances; the ink of the first picture on a gray
+between the bounds; a change of appearance over such a gray; a navigation bar in the dark appearance, a hidden
+one, or one inside a tab bar controller or SwiftUI's `NavigationStack`; and the home indicator, which would need a
+picture that holds it (Nashi's follows the window's style).
 
 ## Live stream (version 1 additive extension)
 

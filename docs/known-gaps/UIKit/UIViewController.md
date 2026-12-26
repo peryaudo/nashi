@@ -55,17 +55,21 @@ the target follows the rule under I2 of the memo, which no recording confirms at
 The picture of the screen draws a status bar and a home indicator (`docs/spec/NashiHost/SessionRequests.md`). Each is left
 out where the app hides it (`prefersStatusBarHidden`, `childForStatusBarHidden`, `prefersHomeIndicatorAutoHidden`,
 `childForHomeIndicatorAutoHidden`, SwiftUI's `statusBarHidden(_:)` and `persistentSystemOverlays(_:)`). The time and the
-marks are black or white by the pixels under them; the home indicator follows the window's effective style.
+marks are black or white by the pixels under them, by a rule held against the simulator's recordings
+(`docs/spec/NashiHost/SessionRequests.md`); under a navigation bar they, and always the home indicator, follow the
+window's effective style.
 
 No app can ask for a look: `preferredStatusBarStyle`, `childForStatusBarStyle`, `modalPresentationCapturesStatusBarAppearance`
 and `preferredStatusBarUpdateAnimation` are not implemented, `setNeedsStatusBarAppearanceUpdate()` has nothing to update,
 and the `Info.plist` keys of the status bar are not read.
 
-The rule of the look is Nashi's own and not verified against the simulator in any case but two seen by eye (white over
-indigo and black over pale yellow in the light appearance). Unrecorded: where the look turns, in both appearances; whether
-the time and the marks turn apart; whether it turns back at the same brightness; a navigation bar or a scrolled picture
-below the bar; and whether the home indicator follows the content. `Tests/StatusBarContrastApp` asks for these as
-measurements of the simulator's pictures (`Tests/app-recordings/UIKit_StatusBarContrast.json`).
+- Between lumas 0.4 and 0.7 the ink is the last picture's. Nashi looks at the content when it draws a picture
+  (a screenshot or a live stream), the simulator continually, so content that passed beyond a bound between two
+  pictures is not remembered.
+- The two bounds are not recorded more closely than the memo states.
+- A navigation controller below a tab bar controller, or inside SwiftUI's `NavigationStack`, is not asked: the ink
+  follows the content. Neither is recorded.
+- The simulator's pictures hold no home indicator, so whether it follows the content is unknown.
 
 The time of a locale whose digits or other characters the system faces lack (`ar_EG`, `bn_BD`, `fa_IR` and `th_TH` among
 such locales) shows in Latin digits without the locale's other characters.
