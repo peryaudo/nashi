@@ -6,7 +6,7 @@ Spec memo for building and changing a `Path` (`addLines`, `addCurve`, `addQuadCu
 text form and drawing are in [Shapes](Shapes.md); ellipses and `stroke(style:)` in [ShapeKinds](ShapeKinds.md); Core Graphics' own building methods in
 [CGPath](../CoreGraphics/CGPath.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Shapes.md).
 
-The oracle has not run for this area. Nothing below is an oracle answer unless it cites a golden of another area.
+The oracle has run. "Oracle answers" states what its goldens of this area record; the documented behavior and the other goldens are as read before the run.
 
 ## Scope
 
@@ -86,65 +86,61 @@ For `trim`, record `trim(from:to:).path(in:)` for a rectangle with a nonzero ori
 with samples in each quadrant, at both ends of the dash and beyond them, and in the middle; a filled path of a quadratic and a cubic with samples on both sides of each
 curve and of the implicit closing edge. Sample away from expected edges, at the screen's scale.
 
-## Unspecified: confirm with a probe
+## Oracle answers
+
+The names are those of the probes of this area. Coordinates are those of `forEach`.
 
 Building
-- U1. `addLines`: with no point (nothing, or a move), with one (a lone move and its `boundingRect` and `currentPoint`), and on an open subpath (a second move, or a
-  joining line, D1).
-- U2. `addLines`, `addCurve`, `addQuadCurve` and arcs after `closeSubpath`, after `addRect` and after `addEllipse`: whether the next element is preceded by a move to
-  the subpath's start, and from which point it continues.
-- U3. `addCurve` and `addQuadCurve` on an empty path: nothing added, a move added first, or the process ends (one probe each).
-- U4. Whether `addQuadCurve` stays a `quadCurve` element, and `boundingRect` of a curve whose control points lie outside it, alone and after other elements
-  (tight box, box of the control points; [Shapes](Shapes.md) D7). Use a cubic with both extrema inside its span.
-- U5. A curve whose points coincide with the current point, and two moves then a curve: which elements are kept.
+- `addLines` appends a move and then lines, on any path; with no point it does nothing, with one a lone move (`lines_counts`, `lines_on_subpath`, U1).
+- A curve, line or `addLines` after a close appends no move for the curve or line; the current point is the closed subpath's start (`add_after_close`, `add_after_shape`, U2).
+- A curve on an empty path is the only element: there is no move and no current point, and `boundingRect` is that of the curve from (0, 1.875), the same for a cubic and a
+  quadratic (`curve_empty_path`, `quad_empty_path`, U3). (0, 1.875) is what the 8 bytes of a double 1 read as two floats give.
+- `addQuadCurve` stays a `quadCurve`; `boundingRect` is the tight box, two moves are both kept and count (`quad_bounds`, `curve_bounds`, `curve_degenerate`, U4, U5).
+- `boundingRect` is in single precision (`relative_turns`).
 
 Arcs
-- U6. The elements of `clockwise: false` and `true` from 0 to 90 degrees (which way y goes, D4), the number of cubics and their control points for 90, 135 and 270
-  degrees, and whether they equal `CGMutablePath`'s digits.
-- U7. The start: on an empty path, an open one, a closed one (D5 says a move, `CGPath` continues with a line), and when the current point is exactly the arc's start
-  (a line of length zero, or none).
-- U8. Sweeps in the unasked direction, equal angles, exactly ±360 and beyond (450, -450, 810 degrees) for both `clockwise` values and for `addRelativeArc`: how many
-  turns remain, and `currentPoint`.
-- U9. Radius 0 and a negative radius; with and without a `transform`, including a rotation and a reflection, and `boundingRect` under each (tight box of the curves,
-  or box of the control points, or of a transformed box).
-- U10. Tangent form: on an empty path (nothing, a move, or the process ends); the current point already at the first point of contact (line or none); three points on a line;
-  a radius of 0 and a radius longer than the sides; after a close; with a translating, scaling and singular transform (in which space the current point is read).
+- The cubics and handles are those of `CGMutablePath`, `clockwise: false` grows the angle (`arc_sweeps`, U6).
+- An arc starts with a line on an open subpath, also of length zero, and with a move on an empty or closed path (`arc_start`, `arc_start_coincident`, `add_after_shape`, U7).
+- A sweep against the asked direction wraps into it, and whole turns give one turn; a sweep in the asked direction keeps every turn. `addArc` from 0 to exactly 360 degrees
+  also closes the subpath, in both directions (`arc_full_turns`, `arc_unasked_direction`, `relative_turns`, U8).
+- Radius 0 and a negative radius build the curves as computed; a transform applies to the points (`arc_radius`, `arc_transformed`, U9).
+- The tangent form reads the current point through the inverse of the transform; on an empty path and after a close that point is the origin, and on an empty path or after a
+  close the arc starts with a move. Three points on a line give a line to the corner (`tangent_*`, U10).
 
 Appending
-- U11. `addEllipse` on an empty and on a non-empty path: elements, the start and direction, `boundingRect` (the rectangle as given, or a box of points), with a negative
-  size, a zero side, `.null`, and a rotation; whether the lone one equals `Path(ellipseIn:)`.
-- U12. `addRects` with no rectangle, with several, with a null one and a negative size, and under a transform; `boundingRect` and `currentPoint`; whether one rectangle
-  on an empty path equals `Path(rect)`.
-- U13. `addPath`: an empty path (nothing, or something), a lone move after a move, an appended path after a trailing move (kept or removed), an open and then a closed
-  appended path followed by a line, a path appended to itself, a transform, and `boundingRect` after appending an ellipse or rounded rectangle to an empty and a non-empty
-  path (with rotation).
+- `addEllipse` appends what `Path(ellipseIn:)` builds. Under a transform without rotation or shear it is the ellipse of the transformed rectangle; else its points are
+  transformed. `.null` adds nothing; a negative size is standardized (`ellipse_append`, `ellipse_degenerate`, `ellipse_transformed`, U11).
+- `addRects` is `addRect` for each. A null rectangle added to a path adds infinite points, makes `boundingRect` the box of all of single precision and leaves the current point
+  (`rects_append`, `rects_degenerate`, U12).
+- `addPath` concatenates the elements and drops no move; an empty path adds nothing. A path added to an empty one keeps its box, transformed; else the box is that of the
+  curves (`path_append_*`, U13).
+- `applying` and `offsetBy` transform the points; a shape's box is transformed, not recomputed, and an offset rectangle equals the rectangle built at the new place
+  (`applying_elements`, `derived_bounds`, `offset_elements`, U14).
 
-Derived
-- U14. `applying` and `offsetBy`: the elements; `boundingRect` of a circle rotated by 45 degrees (the tight box of side 100, or the box of the rotated square); of an
-  ellipse and a rounded rectangle offset; a singular transform; the empty path (still empty, `boundingRect` null); whether an offset `Path(rect)` equals
-  `Path` of the offset rectangle.
-- U15. `strokedPath`: whether its elements equal those of `Path.stroke(style:)`'s `path(in:)`; for an open polyline, a closed rectangle, a curve, a dashed style, a width
-  of 0 and an empty path; `boundingRect` and `currentPoint` of the result.
+Stroking
+- `strokedPath` equals `stroke(style:)`'s `path(in:)`. For an open polyline the box is that of the outline, a round cap counting as its whole disc; a curve's box grown by
+  half the width counts too; without width a box without area is null (`stroked_lines`, `stroked_curves`, U15). The offset of a curve is not reproduced
+  ([gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 
 Trimming
-- U16. The measure of the fraction: length along the path, or an equal share for each element. A path of two lines of lengths 10 and 90 trimmed to 0.5 ends at 50 along
-  by length and at the joint by elements. For a curve: a cubic with uneven speed (both control points near the start) tells length from the curve parameter.
-- U17. How a curve is cut: the element kind and control points of the piece (quadratics stay quadratics or become cubics), and whether a part of a whole circle's
-  quarter is the exact subdivision.
-- U18. `from: 0, to: 1`: the same elements, with the close, and equal to the path; `from: 0, to: 0.5` of a closed square: moves, lines and whether a close appears;
-  a trim that keeps a whole closed subpath (close kept, or a line to the start).
-- U19. Across subpaths: whether the gaps of moves count in the length, whether each kept piece starts with its own move, a subpath cut exactly at its end, lone moves and
-  zero-length segments.
-- U20. `from > to` (empty, swapped, or wrapped round), `from == to` (empty or a lone move), values below 0 and above 1 on either side (clamped, or wrapped), and NaN.
-  `isEmpty`, `currentPoint` and `boundingRect` of each.
-- U21. The empty path trimmed, and a trim of a trim (fractions of the already trimmed path).
+- Fractions are of the length of all subpaths, moves not counting. The arithmetic is single precision. A curve is measured by chords at equal parameter steps,
+  `ceil(sqrt(1.5 M))` of them for a cubic and `ceil(sqrt(0.5 M))` for a quadratic, where `M` is the length of the vector of the largest absolute second differences of the
+  control points in x and in y; the parameter is linear within a chord (`trim_measure`, `trim_curve_pieces`, `shape_trim_path`, U16).
+- A cut curve is a cubic, a quadratic included (`trim_curve_pieces`, U17).
+- `from <= 0` with `to >= 1` gives the path itself. A partial trim draws the closing edge of a closed subpath as a line (`trim_closed_whole`, U18).
+- Each subpath's kept part starts with a move. A segment is kept when it starts before the end and ends after the start, so that an end that single precision puts past a
+  joint adds a piece of no length (`trim_subpaths`, U19).
+- `from >= to` or a NaN gives an empty path. `from < to` with nothing between 0 and 1 gives no element, yet `isEmpty` is false. Values beyond 0 and 1 are clamped
+  (`trim_fractions`, `trim_nan_fraction`, U20). The empty path stays empty, and a trim of a trim measures the trimmed path (`trim_empty_and_twice`, U21).
 
 Shape and drawing
-- U22. `trim(from:to:).path(in:)`: equal to `path(in:).trimmedPath(from:to:)`, with the fractions taken along which path for a `Circle` in a rectangle of unequal sides.
-  Whether the defaults give the shape's own path.
-- U23. The size of the view of a trimmed `Circle` (the square of the smaller side as `Circle` takes, or the whole proposal) and under `fixedSize()`.
-- U24. The ring's pixels: where 0 lies and which way it runs, round caps at both ends, the butt cap, a fraction of 0 and of 1 (a seam or none with `.round`).
-- U25. The fill of an open curve and of a trimmed circle: closed implicitly by a straight edge.
+- `trim(from:to:).path(in:)` is `path(in:).trimmedPath(from:to:)`; the view is sized as the shape's own (`shape_trim_path`, `shape_trim_layout`, U22, U23).
+- The ring and the filled curves are as drawn by Nashi's stroke and fill of these paths (`pixels_progress_ring`, `pixels_open_fill`, U24, U25).
+
+## Unspecified
+
+The turns of a sweep of 720 degrees or more against the asked direction; whether a whole 0 to 360 `addArc` closes on a non-empty path, and from other start angles; a partial
+trim that keeps a closed subpath whole, or a whole quadratic segment.
 
 ## Not probed
 
