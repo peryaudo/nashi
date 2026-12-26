@@ -267,3 +267,4 @@ SwiftUI/TextLineBreaks
 SwiftUI/ViewBlur
 UIKit/UITextField
 UIKit/CommonSymbols
+Symbols/SymbolEffects

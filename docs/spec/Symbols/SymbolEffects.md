@@ -4,8 +4,8 @@
 Spec memo for the values of the `Symbols` module that `UIImageView` takes: the effect types, the
 protocols that class them, and the options. No effect is drawn here.
 
-State of this memo (2026-12-26): from the documentation, except where an item cites the oracle. The
-values and equality it records are in the goldens of `Symbols/SymbolEffects`.
+State of this memo (2026-12-26): declarations from the documentation; values and equality from the
+goldens of `Symbols/SymbolEffects` ("Values").
 
 ## Sources
 
@@ -90,35 +90,53 @@ Every type is `Equatable`, `Hashable` and `Sendable`. No type is discrete withou
 
 In Nashi every one of these methods traps with its name: nothing animates.
 
-## Unspecified: confirm with a probe
+## Values
 
-Equality (`==`) is the only public way to tell values apart. Each line gives the comparisons that
-separate the answers.
+Answers of the oracle to what the documentation leaves open; each names its probe. Equality (`==`) is
+the only public way to tell values apart.
 
-- U1. Default value against an explicit choice: `.bounce == .bounce.up`, `== .bounce.down`,
-  `== .bounce.byLayer`, `== .bounce.wholeSymbol`; the same for each modifier of each type.
-- U2. Repetition and override: `.bounce.up.up == .bounce.up`; `.bounce.up.down == .bounce.down`;
-  `.bounce.byLayer.wholeSymbol == .bounce.wholeSymbol`.
-- U3. Independent modifiers: `.bounce.up.byLayer == .bounce.byLayer.up`, and against `.bounce.up` alone.
-- U4. `.variableColor.iterative.cumulative == .variableColor.cumulative` and the reverse (D4), and
-  whether `reversing` and the inactive-layer choice survive it.
-- U5. Whether equal effects have equal `hashValue`s in one process (`Hashable` asks it; record it).
-- U6. `configuration`: equal for equal effects; whether it differs between `.bounce` and `.bounce.up`,
-  and between types (`.bounce.configuration == .pulse.configuration`, `.up` of bounce and of scale).
-- U7. `replace`: `.replace == .replace.downUp`; the static `ReplaceSymbolEffect.downUp` against
-  `.replace.downUp`; `.replace.magic(fallback: .replace.upUp)` against the same with `.replace.offUp`.
-- U8. Options: `default` against `nonRepeating`, `repeating`, `speed(1)`, `repeat(nil)`; `repeating`
-  against `repeat(nil)`; `nonRepeating` against `repeat(1)` and `repeat(0)`; each static member against
-  the instance member on `default`.
-- U9. Clamping: `repeat(0)` against `repeat(1)` and `repeat(-1)`; `repeat(1_000_000)` against
-  `repeat(Int.max)`; `speed(0)` against `speed(-1)`; `speed(1e9)` against `speed(1e300)`.
-- U10. Chaining: `speed(2).speed(3)` against `speed(3)` and `speed(6)`; `repeating.nonRepeating`
-  against `nonRepeating`; `speed(2).repeat(3)` against `repeat(3).speed(2)`.
-- U11. Behaviors: `repeat(.periodic)` against `repeating`, `repeat(.continuous)` and
-  `repeat(.periodic(nil, delay: nil))`; `repeat(.periodic(3))` against `repeat(3)`.
-  `RepeatBehavior` documents no conformance, so it is compared through the options.
-- U12. `custom(angle:)`: 0 against `right`, 90 against `down`, 0 against 360.
-- U13. Whether `import UIKit` alone makes the `Symbols` names visible. The existing probes import both.
+- U1. A default is its own value, different from every explicit choice: `.bounce != .bounce.up`, `.down`,
+  `.byLayer`, `.wholeSymbol`, and likewise for the other types (`bounce_default_against_choices`,
+  `other_types_default_against_choices`, `replace_directions`, `variable_color_combinations`).
+- U2. A later modifier of the same kind replaces the earlier: direction with direction, layer choice with
+  layer choice (`later_modifier_of_same_kind`, `replace_directions`).
+- U3. Modifiers of different kinds are both kept, in either order (`independent_modifiers_order`).
+- U4. Variable color has three kinds (`cumulative`/`iterative`, `reversing`/`nonReversing`,
+  `hideInactiveLayers`/`dimInactiveLayers`): each is replaced within itself and the others survive
+  (`variable_color_combinations`).
+- U5. Equal effects, options and configurations have equal hashes (`equal_effects_hash_alike`).
+- U6. Configurations are equal for equal effects and differ when the types or the choices differ, between
+  `.bounce` and `.bounce.up` too (`configurations_compared`).
+- U7. The static `ReplaceSymbolEffect.downUp`, `offUp` and `upUp` equal `.replace`'s. `magic(fallback:)`
+  is told apart by the fallback alone: the receiver's direction and layer choice do not count, and it
+  differs from `.replace` in its configuration (`replace_directions`, `magic_replace_fallbacks`).
+- U8. `default` equals `speed(1)` and `repeat(nil)`, not `repeating` or `nonRepeating`. Each static member
+  equals the instance member on `default` (`options_static_and_instance`).
+- U9. No clamping shows: `repeat` with 0, 1, -1, `Int.min`, `Int.max` and large counts are all different,
+  and so are `speed` with 0, negative, tiny, huge and infinite values; `speed(.nan)` does not equal itself
+  (`options_repeat_counts`, `options_speed_values`).
+- U10. A later speed replaces the earlier and a later repetition the earlier one; speed and repetition are
+  both kept (`options_chaining`).
+- U11. `repeating` is `repeat(.periodic)`, `nonRepeating` is `repeat(1)`, and `repeat(n)` is
+  `repeat(.periodic(n))`. `continuous` differs from `periodic`. A nil delay differs from 0, and a negative
+  delay from 0 (`options_repeat_behaviors`, `options_repeat_counts`).
+- U12. In `custom(angle:)`, `right` is 0, `down` 90, `left` 180 and `up` -90; 360 does not equal 0.
+  `forward`, `backward`, `clockwise` and `counterClockwise` are none of these (`wiggle_custom_angles`).
+- U13. `import UIKit` alone makes the `Symbols` names visible (`names_visible_through_uikit`).
+
+Nashi holds an effect as the choice made of each kind, and compares counts, speeds, delays and angles as
+the numbers given.
+
+## Not probed
+
+Nashi takes what each line says.
+
+- `custom(angle: 270)` against `up`: different, as 360 and 0 are.
+- `custom(angle:)` with NaN: not equal to itself, as `speed`.
+- `DrawOn` and `DrawOff`: `individually`, `byLayer` and `wholeSymbol` are one kind, the later replacing
+  the earlier; `reversed` and `nonReversed` are another. Would be settled by `.drawOn.byLayer.individually`
+  against `.individually` and `.byLayer`, and the same for `.drawOff`.
+- `RepeatBehavior.periodic(nil, delay: 1)` against `periodic`: different, the delay being kept.
 
 ## Not specified
 
@@ -133,6 +151,3 @@ of D2). The holdout set repeats a part of them with other inputs: modifier overr
 variable color combinations, configurations, repeat counts, speeds, repeat behaviors, replace and
 magic replace, and custom angles. It does not repeat the compile probes, the classes, the hashes, the
 static and instance options or U13.
-
-`names_visible_through_uikit` imports `UIKit` without `Symbols` (U13). It builds on the simulator
-(its golden), so `import UIKit` makes the names visible there; the target has to do the same.

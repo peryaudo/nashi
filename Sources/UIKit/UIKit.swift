@@ -6,6 +6,7 @@
 @_exported import Foundation
 @_exported import QuartzCore
 @_exported import ImageIO
+@_exported import Symbols
 
 @_cdecl("_NashiBundleMetadata_UIKit")
 @usableFromInline

@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// docs/spec/Symbols/SymbolEffects.md.
-
-internal import NashiRuntime
+// docs/spec/Symbols/SymbolEffects.md, "Values". An effect holds the choice made of each kind of
+// modifier, nil where none was made.
 
 public protocol SymbolEffect: Hashable, Sendable {
     var configuration: SymbolEffectConfiguration { get }
@@ -16,210 +15,311 @@ public protocol ContentTransitionSymbolEffect {}
 
 public protocol TransitionSymbolEffect {}
 
+extension SymbolEffect {
+    fileprivate func setting<Value>(_ choice: WritableKeyPath<Self, Value>, _ value: Value) -> Self {
+        var effect = self
+        effect[keyPath: choice] = value
+        return effect
+    }
+}
+
+enum SymbolEffectScope: Hashable, Sendable {
+    case byLayer, wholeSymbol, individually
+}
+
+enum SymbolEffectVerticalDirection: Hashable, Sendable {
+    case up, down
+}
+
 extension SymbolEffect where Self == AppearSymbolEffect {
-    public static var appear: AppearSymbolEffect { nashiUnimplemented("SymbolEffect.appear") }
+    public static var appear: AppearSymbolEffect { AppearSymbolEffect() }
 }
 
 extension SymbolEffect where Self == AutomaticSymbolEffect {
-    public static var automatic: AutomaticSymbolEffect { nashiUnimplemented("SymbolEffect.automatic") }
+    public static var automatic: AutomaticSymbolEffect { AutomaticSymbolEffect() }
 }
 
 extension SymbolEffect where Self == BounceSymbolEffect {
-    public static var bounce: BounceSymbolEffect { nashiUnimplemented("SymbolEffect.bounce") }
+    public static var bounce: BounceSymbolEffect { BounceSymbolEffect() }
 }
 
 extension SymbolEffect where Self == BreatheSymbolEffect {
-    public static var breathe: BreatheSymbolEffect { nashiUnimplemented("SymbolEffect.breathe") }
+    public static var breathe: BreatheSymbolEffect { BreatheSymbolEffect() }
 }
 
 extension SymbolEffect where Self == DisappearSymbolEffect {
-    public static var disappear: DisappearSymbolEffect { nashiUnimplemented("SymbolEffect.disappear") }
+    public static var disappear: DisappearSymbolEffect { DisappearSymbolEffect() }
 }
 
 extension SymbolEffect where Self == DrawOffSymbolEffect {
-    public static var drawOff: DrawOffSymbolEffect { nashiUnimplemented("SymbolEffect.drawOff") }
+    public static var drawOff: DrawOffSymbolEffect { DrawOffSymbolEffect() }
 }
 
 extension SymbolEffect where Self == DrawOnSymbolEffect {
-    public static var drawOn: DrawOnSymbolEffect { nashiUnimplemented("SymbolEffect.drawOn") }
+    public static var drawOn: DrawOnSymbolEffect { DrawOnSymbolEffect() }
 }
 
 extension SymbolEffect where Self == PulseSymbolEffect {
-    public static var pulse: PulseSymbolEffect { nashiUnimplemented("SymbolEffect.pulse") }
+    public static var pulse: PulseSymbolEffect { PulseSymbolEffect() }
 }
 
 extension SymbolEffect where Self == ReplaceSymbolEffect {
-    public static var replace: ReplaceSymbolEffect { nashiUnimplemented("SymbolEffect.replace") }
+    public static var replace: ReplaceSymbolEffect { ReplaceSymbolEffect() }
 }
 
 extension SymbolEffect where Self == RotateSymbolEffect {
-    public static var rotate: RotateSymbolEffect { nashiUnimplemented("SymbolEffect.rotate") }
+    public static var rotate: RotateSymbolEffect { RotateSymbolEffect() }
 }
 
 extension SymbolEffect where Self == ScaleSymbolEffect {
-    public static var scale: ScaleSymbolEffect { nashiUnimplemented("SymbolEffect.scale") }
+    public static var scale: ScaleSymbolEffect { ScaleSymbolEffect() }
 }
 
 extension SymbolEffect where Self == VariableColorSymbolEffect {
-    public static var variableColor: VariableColorSymbolEffect { nashiUnimplemented("SymbolEffect.variableColor") }
+    public static var variableColor: VariableColorSymbolEffect { VariableColorSymbolEffect() }
 }
 
 extension SymbolEffect where Self == WiggleSymbolEffect {
-    public static var wiggle: WiggleSymbolEffect { nashiUnimplemented("SymbolEffect.wiggle") }
+    public static var wiggle: WiggleSymbolEffect { WiggleSymbolEffect() }
 }
 
-public struct SymbolEffectConfiguration: Hashable, Sendable {}
+public struct SymbolEffectConfiguration: Hashable, Sendable {
+    fileprivate let effect: ErasedSymbolEffect
+
+    fileprivate init(effect: any SymbolEffect) {
+        self.effect = ErasedSymbolEffect(value: effect)
+    }
+}
+
+private struct ErasedSymbolEffect: Hashable, Sendable {
+    let value: any SymbolEffect
+
+    static func == (lhs: ErasedSymbolEffect, rhs: ErasedSymbolEffect) -> Bool {
+        AnyHashable(lhs.value) == AnyHashable(rhs.value)
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(AnyHashable(value))
+    }
+}
 
 public struct SymbolEffectOptions: Hashable, Sendable {
     public struct RepeatBehavior {
-        public static var continuous: SymbolEffectOptions.RepeatBehavior { nashiUnimplemented("SymbolEffectOptions.RepeatBehavior.continuous") }
-        public static var periodic: SymbolEffectOptions.RepeatBehavior { nashiUnimplemented("SymbolEffectOptions.RepeatBehavior.periodic") }
+        fileprivate let repetition: Repetition
+
+        public static var continuous: SymbolEffectOptions.RepeatBehavior { .init(repetition: .continuous) }
+        public static var periodic: SymbolEffectOptions.RepeatBehavior { periodic() }
         public static func periodic(_ count: Int? = nil, delay: Double? = nil) -> SymbolEffectOptions.RepeatBehavior {
-            nashiUnimplemented("SymbolEffectOptions.RepeatBehavior.periodic(_:delay:)")
+            .init(repetition: .periodic(count: count, delay: delay))
         }
     }
 
-    public static var `default`: SymbolEffectOptions { nashiUnimplemented("SymbolEffectOptions.default") }
-    public var nonRepeating: SymbolEffectOptions { nashiUnimplemented("SymbolEffectOptions.nonRepeating") }
-    public static var nonRepeating: SymbolEffectOptions { nashiUnimplemented("SymbolEffectOptions.nonRepeating") }
+    fileprivate enum Repetition: Hashable, Sendable {
+        case continuous
+        case periodic(count: Int?, delay: Double?)
+    }
+
+    private var repetition: Repetition?
+    private var rate = 1.0
+
+    private func repeating(as repetition: Repetition?) -> SymbolEffectOptions {
+        var options = self
+        options.repetition = repetition
+        return options
+    }
+
+    public static var `default`: SymbolEffectOptions { SymbolEffectOptions() }
+    public var nonRepeating: SymbolEffectOptions { `repeat`(1) }
+    public static var nonRepeating: SymbolEffectOptions { `default`.nonRepeating }
     public func `repeat`(_ count: Int?) -> SymbolEffectOptions {
-        nashiUnimplemented("SymbolEffectOptions.repeat(_:)")
+        repeating(as: count.map { .periodic(count: $0, delay: nil) })
     }
     public func `repeat`(_ behavior: SymbolEffectOptions.RepeatBehavior) -> SymbolEffectOptions {
-        nashiUnimplemented("SymbolEffectOptions.repeat(_:)")
+        repeating(as: behavior.repetition)
     }
     public static func `repeat`(_ count: Int?) -> SymbolEffectOptions {
-        nashiUnimplemented("SymbolEffectOptions.repeat(_:)")
+        `default`.`repeat`(count)
     }
     public static func `repeat`(_ behavior: SymbolEffectOptions.RepeatBehavior) -> SymbolEffectOptions {
-        nashiUnimplemented("SymbolEffectOptions.repeat(_:)")
+        `default`.`repeat`(behavior)
     }
-    public var repeating: SymbolEffectOptions { nashiUnimplemented("SymbolEffectOptions.repeating") }
-    public static var repeating: SymbolEffectOptions { nashiUnimplemented("SymbolEffectOptions.repeating") }
+    public var repeating: SymbolEffectOptions { `repeat`(.periodic) }
+    public static var repeating: SymbolEffectOptions { `default`.repeating }
     public func speed(_ speed: Double) -> SymbolEffectOptions {
-        nashiUnimplemented("SymbolEffectOptions.speed(_:)")
+        var options = self
+        options.rate = speed
+        return options
     }
     public static func speed(_ speed: Double) -> SymbolEffectOptions {
-        nashiUnimplemented("SymbolEffectOptions.speed(_:)")
+        `default`.speed(speed)
     }
 }
 
 public struct AutomaticSymbolEffect: SymbolEffect, ContentTransitionSymbolEffect, TransitionSymbolEffect {
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("AutomaticSymbolEffect.configuration") }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
 }
 
 public struct BounceSymbolEffect: SymbolEffect, DiscreteSymbolEffect, IndefiniteSymbolEffect {
-    public var byLayer: BounceSymbolEffect { nashiUnimplemented("BounceSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("BounceSymbolEffect.configuration") }
-    public var down: BounceSymbolEffect { nashiUnimplemented("BounceSymbolEffect.down") }
-    public var up: BounceSymbolEffect { nashiUnimplemented("BounceSymbolEffect.up") }
-    public var wholeSymbol: BounceSymbolEffect { nashiUnimplemented("BounceSymbolEffect.wholeSymbol") }
+    private var direction: SymbolEffectVerticalDirection?
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: BounceSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var down: BounceSymbolEffect { setting(\.direction, .down) }
+    public var up: BounceSymbolEffect { setting(\.direction, .up) }
+    public var wholeSymbol: BounceSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct PulseSymbolEffect: SymbolEffect, DiscreteSymbolEffect, IndefiniteSymbolEffect {
-    public var byLayer: PulseSymbolEffect { nashiUnimplemented("PulseSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("PulseSymbolEffect.configuration") }
-    public var wholeSymbol: PulseSymbolEffect { nashiUnimplemented("PulseSymbolEffect.wholeSymbol") }
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: PulseSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var wholeSymbol: PulseSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct VariableColorSymbolEffect: SymbolEffect, DiscreteSymbolEffect, IndefiniteSymbolEffect {
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("VariableColorSymbolEffect.configuration") }
-    public var cumulative: VariableColorSymbolEffect { nashiUnimplemented("VariableColorSymbolEffect.cumulative") }
-    public var dimInactiveLayers: VariableColorSymbolEffect { nashiUnimplemented("VariableColorSymbolEffect.dimInactiveLayers") }
-    public var hideInactiveLayers: VariableColorSymbolEffect { nashiUnimplemented("VariableColorSymbolEffect.hideInactiveLayers") }
-    public var iterative: VariableColorSymbolEffect { nashiUnimplemented("VariableColorSymbolEffect.iterative") }
-    public var nonReversing: VariableColorSymbolEffect { nashiUnimplemented("VariableColorSymbolEffect.nonReversing") }
-    public var reversing: VariableColorSymbolEffect { nashiUnimplemented("VariableColorSymbolEffect.reversing") }
+    private enum Style: Hashable, Sendable { case cumulative, iterative }
+    private enum InactiveLayers: Hashable, Sendable { case hidden, dimmed }
+
+    private var style: Style?
+    private var isReversing: Bool?
+    private var inactiveLayers: InactiveLayers?
+
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var cumulative: VariableColorSymbolEffect { setting(\.style, .cumulative) }
+    public var dimInactiveLayers: VariableColorSymbolEffect { setting(\.inactiveLayers, .dimmed) }
+    public var hideInactiveLayers: VariableColorSymbolEffect { setting(\.inactiveLayers, .hidden) }
+    public var iterative: VariableColorSymbolEffect { setting(\.style, .iterative) }
+    public var nonReversing: VariableColorSymbolEffect { setting(\.isReversing, false) }
+    public var reversing: VariableColorSymbolEffect { setting(\.isReversing, true) }
 }
 
 public struct ScaleSymbolEffect: SymbolEffect, IndefiniteSymbolEffect {
-    public var byLayer: ScaleSymbolEffect { nashiUnimplemented("ScaleSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("ScaleSymbolEffect.configuration") }
-    public var down: ScaleSymbolEffect { nashiUnimplemented("ScaleSymbolEffect.down") }
-    public var up: ScaleSymbolEffect { nashiUnimplemented("ScaleSymbolEffect.up") }
-    public var wholeSymbol: ScaleSymbolEffect { nashiUnimplemented("ScaleSymbolEffect.wholeSymbol") }
+    private var direction: SymbolEffectVerticalDirection?
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: ScaleSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var down: ScaleSymbolEffect { setting(\.direction, .down) }
+    public var up: ScaleSymbolEffect { setting(\.direction, .up) }
+    public var wholeSymbol: ScaleSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct AppearSymbolEffect: SymbolEffect, IndefiniteSymbolEffect, TransitionSymbolEffect {
-    public var byLayer: AppearSymbolEffect { nashiUnimplemented("AppearSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("AppearSymbolEffect.configuration") }
-    public var down: AppearSymbolEffect { nashiUnimplemented("AppearSymbolEffect.down") }
-    public var up: AppearSymbolEffect { nashiUnimplemented("AppearSymbolEffect.up") }
-    public var wholeSymbol: AppearSymbolEffect { nashiUnimplemented("AppearSymbolEffect.wholeSymbol") }
+    private var direction: SymbolEffectVerticalDirection?
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: AppearSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var down: AppearSymbolEffect { setting(\.direction, .down) }
+    public var up: AppearSymbolEffect { setting(\.direction, .up) }
+    public var wholeSymbol: AppearSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct DisappearSymbolEffect: SymbolEffect, IndefiniteSymbolEffect, TransitionSymbolEffect {
-    public var byLayer: DisappearSymbolEffect { nashiUnimplemented("DisappearSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("DisappearSymbolEffect.configuration") }
-    public var down: DisappearSymbolEffect { nashiUnimplemented("DisappearSymbolEffect.down") }
-    public var up: DisappearSymbolEffect { nashiUnimplemented("DisappearSymbolEffect.up") }
-    public var wholeSymbol: DisappearSymbolEffect { nashiUnimplemented("DisappearSymbolEffect.wholeSymbol") }
+    private var direction: SymbolEffectVerticalDirection?
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: DisappearSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var down: DisappearSymbolEffect { setting(\.direction, .down) }
+    public var up: DisappearSymbolEffect { setting(\.direction, .up) }
+    public var wholeSymbol: DisappearSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct ReplaceSymbolEffect: SymbolEffect, ContentTransitionSymbolEffect {
+    private enum Direction: Hashable, Sendable { case downUp, offUp, upUp }
+
+    private var direction: Direction?
+    private var scope: SymbolEffectScope?
+
     public struct MagicReplace: SymbolEffect, ContentTransitionSymbolEffect {
-        public var configuration: SymbolEffectConfiguration { nashiUnimplemented("ReplaceSymbolEffect.MagicReplace.configuration") }
+        fileprivate let fallback: ReplaceSymbolEffect
+
+        public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
     }
 
-    public var byLayer: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("ReplaceSymbolEffect.configuration") }
-    public var downUp: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.downUp") }
-    public static var downUp: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.downUp") }
+    public var byLayer: ReplaceSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var downUp: ReplaceSymbolEffect { setting(\.direction, .downUp) }
+    public static var downUp: ReplaceSymbolEffect { ReplaceSymbolEffect().downUp }
     public func magic(fallback: ReplaceSymbolEffect) -> ReplaceSymbolEffect.MagicReplace {
-        nashiUnimplemented("ReplaceSymbolEffect.magic(fallback:)")
+        MagicReplace(fallback: fallback)
     }
-    public var offUp: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.offUp") }
-    public static var offUp: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.offUp") }
-    public var upUp: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.upUp") }
-    public static var upUp: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.upUp") }
-    public var wholeSymbol: ReplaceSymbolEffect { nashiUnimplemented("ReplaceSymbolEffect.wholeSymbol") }
+    public var offUp: ReplaceSymbolEffect { setting(\.direction, .offUp) }
+    public static var offUp: ReplaceSymbolEffect { ReplaceSymbolEffect().offUp }
+    public var upUp: ReplaceSymbolEffect { setting(\.direction, .upUp) }
+    public static var upUp: ReplaceSymbolEffect { ReplaceSymbolEffect().upUp }
+    public var wholeSymbol: ReplaceSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct BreatheSymbolEffect: SymbolEffect, DiscreteSymbolEffect, IndefiniteSymbolEffect {
-    public var byLayer: BreatheSymbolEffect { nashiUnimplemented("BreatheSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("BreatheSymbolEffect.configuration") }
-    public var plain: BreatheSymbolEffect { nashiUnimplemented("BreatheSymbolEffect.plain") }
-    public var pulse: BreatheSymbolEffect { nashiUnimplemented("BreatheSymbolEffect.pulse") }
-    public var wholeSymbol: BreatheSymbolEffect { nashiUnimplemented("BreatheSymbolEffect.wholeSymbol") }
+    private enum Style: Hashable, Sendable { case plain, pulse }
+
+    private var style: Style?
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: BreatheSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var plain: BreatheSymbolEffect { setting(\.style, .plain) }
+    public var pulse: BreatheSymbolEffect { setting(\.style, .pulse) }
+    public var wholeSymbol: BreatheSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct RotateSymbolEffect: SymbolEffect, DiscreteSymbolEffect, IndefiniteSymbolEffect {
-    public var byLayer: RotateSymbolEffect { nashiUnimplemented("RotateSymbolEffect.byLayer") }
-    public var clockwise: RotateSymbolEffect { nashiUnimplemented("RotateSymbolEffect.clockwise") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("RotateSymbolEffect.configuration") }
-    public var counterClockwise: RotateSymbolEffect { nashiUnimplemented("RotateSymbolEffect.counterClockwise") }
-    public var wholeSymbol: RotateSymbolEffect { nashiUnimplemented("RotateSymbolEffect.wholeSymbol") }
+    private var isClockwise: Bool?
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: RotateSymbolEffect { setting(\.scope, .byLayer) }
+    public var clockwise: RotateSymbolEffect { setting(\.isClockwise, true) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var counterClockwise: RotateSymbolEffect { setting(\.isClockwise, false) }
+    public var wholeSymbol: RotateSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct WiggleSymbolEffect: SymbolEffect, DiscreteSymbolEffect, IndefiniteSymbolEffect {
-    public var backward: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.backward") }
-    public var byLayer: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.byLayer") }
-    public var clockwise: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.clockwise") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("WiggleSymbolEffect.configuration") }
-    public var counterClockwise: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.counterClockwise") }
-    public func custom(angle: Double) -> WiggleSymbolEffect {
-        nashiUnimplemented("WiggleSymbolEffect.custom(angle:)")
+    private enum Direction: Hashable, Sendable {
+        case clockwise, counterClockwise, forward, backward
+        case degrees(Double)
     }
-    public var down: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.down") }
-    public var forward: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.forward") }
-    public var left: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.left") }
-    public var right: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.right") }
-    public var up: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.up") }
-    public var wholeSymbol: WiggleSymbolEffect { nashiUnimplemented("WiggleSymbolEffect.wholeSymbol") }
+
+    private var direction: Direction?
+    private var scope: SymbolEffectScope?
+
+    public var backward: WiggleSymbolEffect { setting(\.direction, .backward) }
+    public var byLayer: WiggleSymbolEffect { setting(\.scope, .byLayer) }
+    public var clockwise: WiggleSymbolEffect { setting(\.direction, .clockwise) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var counterClockwise: WiggleSymbolEffect { setting(\.direction, .counterClockwise) }
+    public func custom(angle: Double) -> WiggleSymbolEffect {
+        setting(\.direction, .degrees(angle))
+    }
+    public var down: WiggleSymbolEffect { setting(\.direction, .degrees(90)) }
+    public var forward: WiggleSymbolEffect { setting(\.direction, .forward) }
+    public var left: WiggleSymbolEffect { setting(\.direction, .degrees(180)) }
+    public var right: WiggleSymbolEffect { setting(\.direction, .degrees(0)) }
+    public var up: WiggleSymbolEffect { setting(\.direction, .degrees(-90)) }
+    public var wholeSymbol: WiggleSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct DrawOnSymbolEffect: SymbolEffect, IndefiniteSymbolEffect, TransitionSymbolEffect {
-    public var byLayer: DrawOnSymbolEffect { nashiUnimplemented("DrawOnSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("DrawOnSymbolEffect.configuration") }
-    public var individually: DrawOnSymbolEffect { nashiUnimplemented("DrawOnSymbolEffect.individually") }
-    public var wholeSymbol: DrawOnSymbolEffect { nashiUnimplemented("DrawOnSymbolEffect.wholeSymbol") }
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: DrawOnSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var individually: DrawOnSymbolEffect { setting(\.scope, .individually) }
+    public var wholeSymbol: DrawOnSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
 
 public struct DrawOffSymbolEffect: SymbolEffect, IndefiniteSymbolEffect, TransitionSymbolEffect {
-    public var byLayer: DrawOffSymbolEffect { nashiUnimplemented("DrawOffSymbolEffect.byLayer") }
-    public var configuration: SymbolEffectConfiguration { nashiUnimplemented("DrawOffSymbolEffect.configuration") }
-    public var individually: DrawOffSymbolEffect { nashiUnimplemented("DrawOffSymbolEffect.individually") }
-    public var nonReversed: DrawOffSymbolEffect { nashiUnimplemented("DrawOffSymbolEffect.nonReversed") }
-    public var reversed: DrawOffSymbolEffect { nashiUnimplemented("DrawOffSymbolEffect.reversed") }
-    public var wholeSymbol: DrawOffSymbolEffect { nashiUnimplemented("DrawOffSymbolEffect.wholeSymbol") }
+    private var isReversed: Bool?
+    private var scope: SymbolEffectScope?
+
+    public var byLayer: DrawOffSymbolEffect { setting(\.scope, .byLayer) }
+    public var configuration: SymbolEffectConfiguration { SymbolEffectConfiguration(effect: self) }
+    public var individually: DrawOffSymbolEffect { setting(\.scope, .individually) }
+    public var nonReversed: DrawOffSymbolEffect { setting(\.isReversed, false) }
+    public var reversed: DrawOffSymbolEffect { setting(\.isReversed, true) }
+    public var wholeSymbol: DrawOffSymbolEffect { setting(\.scope, .wholeSymbol) }
 }
