@@ -252,6 +252,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "harness"))
 from flaky_observations import record_areas  # noqa: E402
 from check_details import HOLDOUT_REPORT_DIR, HOLDOUT_REPORT_PREFIX, HOLDOUT_REPORT_SUFFIX  # noqa: E402
 from checkout_env import checkout_env, refused_under_tests, tests_env  # noqa: E402
+import build_kind  # noqa: E402
 import compare  # noqa: E402
 import fuzzlib  # noqa: E402
 import fuzzlinux  # noqa: E402
@@ -431,14 +432,33 @@ def as_json(report, mode):
     }
 
 
-def print_report(report, mode, verbose, holdout_report=None):
+def unoptimized_areas(root, on_target):
+    """The areas of `on_target` whose probes ran a build that is not optimized: all of them when
+    the tree of the Nashi target holds the build of a Work step (harness/build-kinds.md)."""
+    if not on_target:
+        return frozenset()
+    try:
+        kind = build_kind.held(os.path.join(root, ".build", "nashi-target"))
+    except build_kind.Unusable as error:
+        raise judge.ConformError(str(error))
+    return frozenset(on_target) if kind == build_kind.WORK else frozenset()
+
+
+def print_details(entry, limit, unoptimized):
+    for detail in entry["details"][:limit]:
+        for line in detail.splitlines():
+            print("    " + one_line(line.expandtabs()))
+    if judge.area_of(entry["id"]) in unoptimized and any(detail.startswith(judge.TIMED_OUT) for detail in entry["details"]):
+        print("    this is a work build, which is not optimized: the time says nothing about a check; judge it with:")
+        print("    NASHI_BUILD_KIND=full make conform FILTER=%s" % entry["id"])
+
+
+def print_report(report, mode, verbose, holdout_report=None, unoptimized=frozenset()):
     for entry in report.entries:
         if entry["set"] != judge.PUBLIC or entry["id"] in report.pending_moves or (entry["result"] == judge.PASS and not verbose):
             continue
         print("%s %s" % (entry["result"], entry["id"]))
-        for detail in entry["details"][:None if verbose else 5]:
-            for line in detail.splitlines():
-                print("    " + one_line(line.expandtabs()))
+        print_details(entry, None if verbose else 5, unoptimized)
     for area in sorted(report.areas):
         print("%s: %s" % (area, "; ".join("%s %s" % (kind, summary(counts)) for kind, counts in report.areas[area].items())))
     if getattr(report, "target_areas", ()):
@@ -446,9 +466,7 @@ def print_report(report, mode, verbose, holdout_report=None):
     for violation in report.ratchet:
         if violation["set"] == judge.PUBLIC and violation["id"] not in report.pending_moves:
             print("RATCHET %s is listed in PASSING.txt and is now %s" % (violation["id"], violation["result"]))
-            for detail in violation["details"][:5]:
-                for line in detail.splitlines():
-                    print("    " + one_line(line.expandtabs()))
+            print_details(violation, 5, unoptimized)
     for area in sorted({judge.area_of(v["id"]) for v in report.ratchet if v["set"] == judge.HOLDOUT}):
         suffix = f"; report: {holdout_report}" if holdout_report else ""
         print(f"RATCHET a holdout probe of {area} that passed no longer passes{suffix}")
@@ -1461,7 +1479,8 @@ def changed(args, root):
         report.entries = [entry for entry in report.entries if entry["result"] == judge.PASS]
         total = {kind: sum(counts[kind]["total"] for counts in report.areas.values() if kind in counts) for kind in (judge.PUBLIC, judge.HOLDOUT)}
         report.areas = {}
-        print_report(report, "changed", False, landing_holdout_report(root, report))
+        print_report(report, "changed", False, landing_holdout_report(root, report),
+                     unoptimized_areas(root, getattr(session, "target_areas", ())))
         ok = not (report.ratchet or report.overfit or report.problems)
         print("conform: %s: %d public and %d holdout probes run; %s" % (prefix, total[judge.PUBLIC], total[judge.HOLDOUT],
                                                                          "no listed probe regressed" if ok else "FAILED"))
@@ -1896,7 +1915,7 @@ def main(argv=None):
         print(json.dumps(document, indent=1, sort_keys=True))
     else:
         if report is not None:
-            print_report(report, mode, args.verbose)
+            print_report(report, mode, args.verbose, unoptimized=unoptimized_areas(root, on_target))
         if modules is not None:
             if mode == "ratchet":
                 print("conform: judged: the probes of every module and the verification of the judges; "

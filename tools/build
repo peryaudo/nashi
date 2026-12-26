@@ -204,7 +204,7 @@ def swift_module(module, files, out, flags, threads, log_path, private_flags=Non
             *flags["link_flags"], *private_flags["link_flags"],
             "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
             *files, "-o", library]
-    command = [each for word in command for each in (build_kind.compile_options(KIND) if word == "-O" else (word,))]
+    command = [each for word in command for each in (build_kind.compile_options(KIND, module) if word == "-O" else (word,))]
     return relocation.relocatable(command, library, WT)
 
 

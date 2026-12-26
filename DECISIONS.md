@@ -2319,3 +2319,14 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Dependency: GTK 4 (LGPL-2.1-or-later), dynamically linked to the system's libraries, optional (PROMPT.md §2.2.4).
 - Rejected: building the viewer in `tools/build` (the build would depend on GTK); a viewer in Python with PyGObject (another dependency, and PROMPT.md §8.1 names a program of its own).
 - Reversal: drop `viewer-gtk/`, `nashi_viewer.py` and the two commands.
+
+## ADR-0385 — A work build optimizes CoreGraphics
+
+- Date: 2026-12-26.
+- Purpose: a probe that runs out of its time only because a Work step's build is not optimized must not send an implementer after it (item `harness/work-build-timeouts`; amends ADR-0360).
+- Measured: a window with two symbols, its picture by `drawHierarchy` and a 1206 by 2622 copy into a bitmap context took 16 to 18 s of processor time with the `work` build (13.6 to 15.7 in `CGContext.draw`), 6.1 to 6.6 s with `CoreGraphics` at `-O`, and 6.4 to 6.7 s with `QuartzCore` at `-O` as well, the two interleaved at one load.
+- Measured, processor seconds before and after, one round, both at `tools/build` with every unit made and then one body changed: first build 488 and 558; a step in `CoreGraphics` 36 and 106; a step in `SwiftUI` 48 and 52. The load rose from about 50 before to 60 to 140 after, which inflates the second figures.
+- Decision (1): a `work` build compiles `CoreGraphics` with `-O`, still without assertions (+70 s on the first build, under 120; +4 s on a `SwiftUI` step, under 10). `QuartzCore` stays `-Onone`: it brings the program nothing.
+- Decision (2): beside a public probe that ends with `timeout` on a `work` build, `tools/conform` says that the time says nothing about a check and gives the command for the `full` build. The verdict, the limit and the status stay.
+- Rejected: `-O` for every module (the cost ADR-0360 removed); a longer limit on `work` builds (it would change verdicts).
+- Reversal: empty `WORK_OPTIMIZED` in `harness/build_kind.py`.

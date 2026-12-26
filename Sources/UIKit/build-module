@@ -266,7 +266,7 @@ def build(frameworks, out, sources_directory, timeout, module, trace=None, suffi
         jobs = compiler_threads.allowed_threads()
     except compiler_threads.Refused as error:
         raise Failed(str(error))
-    compile_options = build_kind.compile_options(build_kind.effective(top)[0])
+    compile_options = build_kind.compile_options(build_kind.effective(top)[0], module)
     run(relocation.relocatable([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", *compile_options, *(["-j", str(jobs)] if jobs > 1 else []), "-enable-library-evolution",
          "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
          "-emit-symbol-graph", "-emit-symbol-graph-dir", symbols,

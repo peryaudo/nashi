@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """The two kinds of build of the Nashi target (harness/build-kinds.md)."""
+import contextlib
 import importlib.machinery
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
 import runpy
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -16,7 +19,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "harness"))
 import build_kind
+from target_modules import TARGET_SWIFT_MODULES, TARGET_TOOLS
 import work_differences
+
+sys.path.insert(0, str(ROOT / "tools/comparator"))
+import test_conform
 
 
 def load(path, name):
@@ -36,8 +43,11 @@ class Asked(unittest.TestCase):
         with self.assertRaises(build_kind.Unusable):
             build_kind.asked({"NASHI_BUILD_KIND": "Work"})
 
-    def test_work_is_unoptimized_and_full_is_optimized(self):
-        self.assertEqual((build_kind.optimization("work"), build_kind.optimization("full")), ("-Onone", "-O"))
+    def test_a_work_build_optimizes_core_graphics_alone_and_a_full_build_every_module(self):
+        modules = (*TARGET_TOOLS, *TARGET_SWIFT_MODULES, "Foundation", "FoundationEssentials")
+        self.assertEqual({module for module in modules if build_kind.optimization("work", module) == "-O"}, {"CoreGraphics"})
+        self.assertEqual({build_kind.optimization("work", module) for module in modules if module != "CoreGraphics"}, {"-Onone"})
+        self.assertEqual({build_kind.optimization("full", module) for module in modules}, {"-O"})
 
 
 # toolchain/build's answer to --work-usable, as a file beside it says it; test_build.py tests the answer.
@@ -156,7 +166,7 @@ class Switch(unittest.TestCase):
 
 
 class Build(unittest.TestCase):
-    def test_the_modules_of_a_work_build_are_compiled_without_optimization(self):
+    def test_each_module_of_a_work_build_is_compiled_with_its_own_optimization(self):
         build = load(ROOT / "tools/build", "nashi_tools_build")
         flags = {"swiftc": "swiftc", "triple": "t", "swiftc_flags": [], "link_flags": []}
         for kind, wanted, other in (("work", "-Onone", "-O"), ("full", "-O", "-Onone")):
@@ -165,6 +175,73 @@ class Build(unittest.TestCase):
             self.assertIn(wanted, command)
             self.assertNotIn(other, command)
             self.assertEqual("-assert-config" in command, kind == "work")
+
+    def test_no_build_of_the_frameworks_takes_the_unit_of_the_other_kind(self):
+        frameworks = load(ROOT / "Sources/ObjCRuntime/build-frameworks", "nashi_build_frameworks")
+        for kind, module, wanted in (("work", "CoreGraphics", ["-O", "-assert-config", "Release"]),
+                                     ("work", "Foundation", ["-Onone", "-assert-config", "Release"]),
+                                     ("full", "CoreGraphics", ["-O"]), ("full", "Foundation", ["-O"])):
+            with mock.patch.object(frameworks, "kind_of_build", lambda: kind):
+                self.assertEqual(frameworks.compile_options(module), wanted, (kind, module))
+
+
+class TimeoutNote(unittest.TestCase):
+    """What tools/conform says beside a probe that ran out of its time."""
+
+    NOTE = "    this is a work build, which is not optimized: the time says nothing about a check; judge it with:\n"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.tree = test_conform.Tree(self.tmp.name)
+        self.tree.probe("M/A/slow", status="timeout", detail="it ran out of its time")
+        self.tree.probe("M/A/wrong", actual=2)
+        self.tree.probe("M/A/" + test_conform.SECRET, kind=test_conform.HOLDOUT, status="timeout", detail="it ran out of its time")
+        self.conform = load(ROOT / "tools/conform", "nashi_tools_conform")
+
+    def said(self, tree_kind, on_target=("M/A",)):
+        if tree_kind is not None:
+            self.tree.write(self.tree.path(".build", "nashi-target", "kind"), tree_kind)
+        else:
+            os.makedirs(self.tree.path(".build", "nashi-target"), exist_ok=True)
+        session = types.SimpleNamespace(results=self.tree.results, target_areas=frozenset(on_target), left_out=frozenset(), close=lambda: None)
+        out = io.StringIO()
+        with mock.patch.object(self.conform, "run_probes", lambda *args, **kwargs: (session, None)), \
+                mock.patch.object(self.conform, "regressions", lambda *args, **kwargs: []), \
+                mock.patch.object(self.conform, "refused_command", lambda root: False), \
+                contextlib.redirect_stdout(out):
+            # The root is said after the parse, so that the run is this tree's own.
+            with mock.patch.object(self.conform, "HERE", self.tree.path("tools")):
+                self.assertEqual(self.conform.main(["--holdout", "--no-write"]), 1)
+        return out.getvalue()
+
+    def test_a_timeout_on_a_work_build_names_the_command_that_judges_it(self):
+        out = self.said("work")
+        self.assertIn('FAIL M/A/slow\n    the probe did not finish on Linux: status "timeout" "it ran out of its time"\n'
+                      + self.NOTE + "    NASHI_BUILD_KIND=full make conform FILTER=M/A/slow\n", out)
+        self.assertEqual(out.count("NASHI_BUILD_KIND"), 1)
+        self.assertNotIn(test_conform.SECRET, out)
+
+    def test_a_run_on_a_full_build_prints_what_it_prints_without_the_note(self):
+        work = self.said("work")
+        note = self.NOTE + "    NASHI_BUILD_KIND=full make conform FILTER=M/A/slow\n"
+        for kind in ("full", None):
+            if kind is None:
+                os.remove(self.tree.path(".build", "nashi-target", "kind"))
+            self.assertEqual(self.said(kind), work.replace(note, ""), kind)
+
+    def test_a_probe_of_an_area_not_built_for_the_target_gets_no_note(self):
+        self.assertNotIn("NASHI_BUILD_KIND", self.said("work", on_target=()))
+
+    def test_a_listed_probe_that_ran_out_of_its_time_gets_the_note_too(self):
+        violation = {"id": "M/A/slow", "set": test_conform.PUBLIC, "result": "FAIL",
+                     "details": [self.conform.judge.TIMED_OUT + '"x"']}
+        report = types.SimpleNamespace(entries=[], areas={}, ratchet=[violation], overfit=[], problems=[], pending_moves=set(),
+                                       ok=lambda: False)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.conform.print_report(report, "changed", False, unoptimized=frozenset({"M/A"}))
+        self.assertIn(self.NOTE + "    NASHI_BUILD_KIND=full make conform FILTER=M/A/slow\n", out.getvalue())
 
 
 class Callers(unittest.TestCase):

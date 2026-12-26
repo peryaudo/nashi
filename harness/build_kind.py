@@ -2,7 +2,8 @@
 """The two kinds of build of the Nashi target (harness/build-kinds.md).
 
 `full` is made by the compiler with assertions and `-O`; `work`, which serves the Work steps alone,
-by the compiler without assertions and `-Onone`. NASHI_BUILD_KIND asks for one; unset means full.
+by the compiler without assertions and `-Onone`, the modules of WORK_OPTIMIZED with `-O`.
+NASHI_BUILD_KIND asks for one; unset means full.
 """
 import os
 import shutil
@@ -16,6 +17,8 @@ KINDS = (FULL, WORK)
 COMPILER_DIRECTORY = {FULL: "build", WORK: "build-noassert"}
 USABLE_SECONDS = 120
 MARKER = "kind"  # in a target tree: the kind whose outputs it holds
+# The modules whose loops go over pixels, which a work build optimizes too (ADR-0385).
+WORK_OPTIMIZED = ("CoreGraphics",)
 # In a target tree: what a caller stages to be built, which is no output of either kind.
 STAGE = "stage"
 
@@ -31,15 +34,15 @@ def asked(environ=None):
     return value
 
 
-def optimization(kind):
-    return "-Onone" if kind == WORK else "-O"
+def optimization(kind, module):
+    return "-Onone" if kind == WORK and module not in WORK_OPTIMIZED else "-O"
 
 
-def compile_options(kind):
-    """How the Swift modules of the target are compiled. A work build keeps the assert
+def compile_options(kind, module):
+    """How the Swift module `module` of the target is compiled. A work build keeps the assert
     configuration of the full one: without it, a check the compiler adds holds the path of an
     imported header, and no kept build may hold a worktree's path (harness/first-build.md)."""
-    return [optimization(kind), "-assert-config", "Release"] if kind == WORK else [optimization(kind)]
+    return [optimization(kind, module), "-assert-config", "Release"] if kind == WORK else [optimization(kind, module)]
 
 
 def effective(root, environ=None):
@@ -60,28 +63,34 @@ def effective(root, environ=None):
     return FULL, "no usable compiler without assertions (%s)" % why
 
 
+def held(target):
+    """The kind whose outputs the target tree `target` holds, or None when there is no tree."""
+    if not os.path.lexists(target):
+        return None
+    if os.path.islink(target) or not os.path.isdir(target):
+        raise Unusable("%s is not a directory; move it away" % target)
+    marker = os.path.join(target, MARKER)
+    if not os.path.lexists(marker):
+        return FULL  # made before there were kinds
+    if os.path.islink(marker) or not os.path.isfile(marker):
+        raise Unusable("%s is not a regular file; move it away" % marker)
+    with open(marker, errors="replace") as f:
+        kind = f.read(16)
+    if kind not in KINDS:
+        raise Unusable("%s names no kind of build; remove %s" % (marker, target))
+    return kind
+
+
 def switch(target, kind):
     """Makes `target` the tree of `kind`: each kind has a tree of its own, so that nothing one
     made is read by the other. The one not in use lies beside `target` as <target>-<kind>."""
     marker = os.path.join(target, MARKER)
-    held = None
-    if os.path.lexists(target):
-        if os.path.islink(target) or not os.path.isdir(target):
-            raise Unusable("%s is not a directory; move it away" % target)
-        if os.path.lexists(marker):
-            if os.path.islink(marker) or not os.path.isfile(marker):
-                raise Unusable("%s is not a regular file; move it away" % marker)
-            with open(marker, errors="replace") as f:
-                held = f.read(16)
-            if held not in KINDS:
-                raise Unusable("%s names no kind of build; remove %s" % (marker, target))
-        else:
-            held = FULL  # made before there were kinds
-    changed = held is not None and held != kind
+    had = held(target)
+    changed = had is not None and had != kind
     if changed:
-        aside = "%s-%s" % (target, held)
+        aside = "%s-%s" % (target, had)
         if os.path.lexists(aside):
-            raise Unusable("%s is in the way of the tree of the %s build; remove it" % (aside, held))
+            raise Unusable("%s is in the way of the tree of the %s build; remove it" % (aside, had))
         os.rename(target, aside)
     kept = "%s-%s" % (target, kind)
     if not os.path.lexists(target) and os.path.lexists(kept):

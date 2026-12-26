@@ -4,7 +4,7 @@
 | Kind | Compiler | Swift modules of the target | Who builds it |
 |---|---|---|---|
 | `full` | `$NASHI_TOOLCHAIN_DIR/build`, with assertions | `-O` | `make check`, landings, the nightly, the replays of `harness/failure-origin`, every run that writes a record, and every step but Work |
-| `work` | `$NASHI_TOOLCHAIN_DIR/build-noassert`, `LLVM_ENABLE_ASSERTIONS=FALSE` | `-Onone -assert-config Release` | the implementer's steps |
+| `work` | `$NASHI_TOOLCHAIN_DIR/build-noassert`, `LLVM_ENABLE_ASSERTIONS=FALSE` | `-Onone -assert-config Release`; `CoreGraphics`, whose loops go over pixels, `-O -assert-config Release` (`WORK_OPTIMIZED` of `harness/build_kind.py`, ADR-0385) | the implementer's steps |
 
 `NASHI_BUILD_KIND` asks for a kind: `full`, `work`, or unset or empty for `full`. Another value
 ends `tools/build` with status 2. `harness/agent-run` sets `work` for the implementer and `full`
@@ -18,6 +18,16 @@ were built from the same sources; else the build is `full` and says why. The sec
 made by `toolchain/build --without-assertions`, from the same pins, patches and options, in a build
 directory of its own with its own log, record and kept copies; it is no part of the product. A
 change of the patch series needs both builds again. `ThirdParty` and the package are built as before.
+
+The kind stays part of what a unit is made from, the optimized ones too: its compiler and its
+command differ, so no `full` build takes a unit of a `work` build.
+
+## A probe that runs out of its time
+
+A time measured on a `work` build says nothing about a check. Beside a public probe that ends with
+`timeout` on one, `tools/conform` says so and gives the command that judges it,
+`NASHI_BUILD_KIND=full make conform FILTER=<Module>/<Area>/<probe>`. The verdict and the limit are
+the same in both kinds.
 
 ## Which kind an item begins with
 
