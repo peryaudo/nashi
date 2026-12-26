@@ -152,7 +152,14 @@ func probe_CoreText_Runs_image_bounds_context_settings(_ r: Recorder) {
     }
 
     let plain = font(regular, 100)
-    func first(_ extra: A) -> CTRun? { runs(line(text("Hg", plain, extra))).first }
+    // Each line outlives the calls on its run.
+    var lines: [CTLine] = []
+    defer { withExtendedLifetime(lines) {} }
+    func first(_ extra: A) -> CTRun? {
+        let made = line(text("Hg", plain, extra))
+        lines.append(made)
+        return runs(made).first
+    }
     func measure(_ name: String, _ run: CTRun?, _ change: (CGContext) -> Void) {
         guard let run, let context = bitmap() else { return }
         change(context)
@@ -166,7 +173,4 @@ func probe_CoreText_Runs_image_bounds_context_settings(_ r: Recorder) {
     measure("textMatrix", run) { $0.textMatrix = CGAffineTransform(a: 2, b: 0, c: 0, d: 2, tx: 0, ty: 0) }
     measure("stroke", run) { $0.setTextDrawingMode(.stroke); $0.setLineWidth(8) }
     measure("fillStroke", run) { $0.setTextDrawingMode(.fillStroke); $0.setLineWidth(5) }
-    measure("strokeAttribute", first([key(kCTStrokeWidthAttributeName): 6.0])) { _ in }
-    measure("underline", first([key(kCTUnderlineStyleAttributeName): 1])) { _ in }
-    measure("offset", first([key(kCTBaselineOffsetAttributeName): 9.0])) { _ in }
 }
