@@ -12000,6 +12000,23 @@ fi
 class AgentRunTest(ScratchDirectory):
     """The command line of each harness, from a copy of the script beside definitions made here."""
 
+    # Runs agent-run with its clock stopped until the sign exists and then past the step cap, so that
+    # a provoked cap does not run out before the stand-in has done what the case needs, on any load.
+    CAP_AT_SIGN = """
+import os, runpy, subprocess, sys, time
+sign, *sys.argv = sys.argv[1:]
+sys.path[0] = os.path.dirname(sys.argv[0])
+real, start, seen = time.monotonic, time.monotonic(), []
+def clock():
+    if not seen:
+        if not os.path.exists(sign):
+            return start
+        seen.append(real())
+    return start + int(os.environ["NASHI_AGENT_STEP_CAP_S"]) + real() - seen[0]
+time.monotonic = clock
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
     def setUp(self):
         super().setUp()
         git(self.root, "init", "-qb", "main")
@@ -12010,12 +12027,15 @@ class AgentRunTest(ScratchDirectory):
         write(os.path.join(self.root, ".claude/agents/nashi-implementer.md"), "---\nname: nashi-implementer\nmodel: gpt-6.3-astra\nharness: codex\neffort: high\n---\n\nImplement.\n")
         write(os.path.join(self.root, "CLAUDE.md"), "rules\n")
 
-    def run_it(self, *argv, env=None, stdin=""):
+    def run_it(self, *argv, env=None, stdin="", cap_at=None):
         home = os.path.join(self.root, "home")
         os.makedirs(home, exist_ok=True)
         base = scratch_env()
         base.pop("NASHI_CODEX_SANDBOX", None)
-        return subprocess.run([os.path.join(self.root, "harness/agent-run"), *argv], input=stdin, capture_output=True, text=True,
+        command = [os.path.join(self.root, "harness/agent-run"), *argv]
+        if cap_at:
+            command = [sys.executable, "-c", self.CAP_AT_SIGN, os.path.join(self.root, cap_at), *command]
+        return subprocess.run(command, input=stdin, capture_output=True, text=True,
                               env=dict(base, HOME=home, NASHI_RUN_DIR=self.root, **(env or {})), timeout=HANG_LIMIT)
 
     def command(self, *argv, env=None):
@@ -12239,6 +12259,10 @@ children = [
     for detached in (False, True)
 ]
 Path("child-pids").write_text(json.dumps(children))
+# The sign for the cap, given once this process has ended and left the others.
+subprocess.Popen([sys.executable, "-c",
+    f"import os, time; from pathlib import Path\\nwhile os.getppid() == {os.getpid()}: time.sleep(0.01)\\n"
+    "Path('session-ended').touch()"], start_new_session=True)
 if "-o" in sys.argv:
     Path(sys.argv[sys.argv.index("-o") + 1]).write_text("done")
 else:
@@ -12246,10 +12270,12 @@ else:
 """.replace("HANG_LIMIT", str(HANG_LIMIT)), 0o755)
                 ran = self.run_it(role, stdin="Work.", env={
                     "PATH": self.root + os.pathsep + os.environ["PATH"],
-                    "NASHI_AGENT_STEP_CAP_S": "5",  # limit: provoked, with time for the stand-in to start
-                })
+                    "NASHI_AGENT_STEP_CAP_S": "5",  # limit: provoked, run out by the stand-in's sign
+                }, cap_at="session-ended")
                 self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
                 self.assertIn("a descendant process ran past the 5-second step cap", ran.stderr)
+                self.assertTrue((root / "session-ended").exists())
+                (root / "session-ended").unlink()
                 for pid in json.loads((root / "child-pids").read_text()):
                     self.assertFalse(Path("/proc", str(pid)).exists(), pid)
                 step = json.loads((root / "steps.jsonl").read_text().splitlines()[-1])
@@ -12257,7 +12283,7 @@ else:
                 self.assertIs(step["ok"], False)
                 self.assertNotIn("continuations", step)
 
-    def codex_turns(self, script, *, item=None, stored=False, **settings):
+    def codex_turns(self, script, *, item=None, stored=False, cap_at=None, **settings):
         root = Path(self.root)
         args = []
         if stored:
@@ -12288,7 +12314,8 @@ answer.write_text(json.dumps({"summary": f"answer from turn {turn}"}))
         env = {"PATH": self.root + os.pathsep + os.environ["PATH"], **settings}
         if item:
             env["NASHI_ITEM"] = item
-        ran = self.run_it("implementer", "--schema", '{"type":"object"}', *args, stdin="Work.", env=env)
+        ran = self.run_it("implementer", "--schema", '{"type":"object"}', *args, stdin="Work.", env=env,
+                          cap_at=cap_at)
         turns = [json.loads(line) for line in (root / "turns.jsonl").read_text().splitlines()]
         steps = [json.loads(line) for line in (root / "steps.jsonl").read_text().splitlines()]
         self.assertEqual(len(steps), 1)
@@ -12342,8 +12369,11 @@ if turn == 0:
         self.assertEqual(continuation["reason"], "running command")
 
     def test_stored_codex_session_fails_at_the_step_cap_without_replay(self):
-        ran, turns, step = self.codex_turns("time.sleep(10)", stored=True,  # limit: outlasts the cap
-                                         NASHI_AGENT_STEP_CAP_S="1")  # limit: the sleeping stand-in runs it out
+        ran, turns, step = self.codex_turns("""
+Path("turn-recorded").touch()
+time.sleep(HANG_LIMIT)
+""".replace("HANG_LIMIT", str(HANG_LIMIT)), stored=True, cap_at="turn-recorded",
+            NASHI_AGENT_STEP_CAP_S="1")  # limit: provoked, run out by the stand-in's sign
         self.assertEqual((ran.returncode, ran.stdout), (1, ""))
         self.assertIn("the session ran past the 1-second step cap", ran.stderr)
         self.assertEqual(len(turns), 1)
