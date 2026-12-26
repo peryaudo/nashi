@@ -336,6 +336,7 @@ open class UITextField: UIControl, UIKeyInput {
 
     // The sublayer that holds what the field draws, above a subclass's draw(_:) and below its subviews.
     private var contentLayer: CALayer?
+    private var dotsLayer: CALayer?
     internal override var privateSublayer: CALayer? { contentLayer }
     // Set for a field whose owner shows the text and the insertion point itself.
     internal var isContentHosted = false { didSet { setNeedsLayout() } }
@@ -373,6 +374,7 @@ open class UITextField: UIControl, UIKeyInput {
         delegate?.textFieldShouldEndEditing?(self) ?? true
     }
     internal override func enabledDidChange() {
+        setNeedsLayout()
         if !isEnabled, isFirstResponder, canResignFirstResponder, isFirstResponder {
             _ = resignFirstResponder()
         }
@@ -473,8 +475,8 @@ open class UITextField: UIControl, UIKeyInput {
         // Every app callback runs before the layers change.
         editingViews?.isHidden = isContentHosted
         let selected = isFirstResponder ? cursor..<(selectionEnd ?? cursor) : nil
-        let image = isContentHosted ? nil : contentImage(selection: selected, editingViews: editingViews)
-        guard let image else {
+        let picture = isContentHosted ? nil : contentImage(selection: selected, editingViews: editingViews)
+        guard let picture else {
             contentLayer?.removeFromSuperlayer()
             contentLayer = nil
             return
@@ -485,8 +487,26 @@ open class UITextField: UIControl, UIKeyInput {
             layer.insertSublayer(target, at: 0)
         }
         target.frame = bounds
-        target.contentsScale = image.scale
-        target.contents = image.image
+        target.contentsScale = picture.scale
+        target.contents = picture.image
+        guard let dots = picture.dots else {
+            dotsLayer?.removeFromSuperlayer()
+            dotsLayer = nil
+            return
+        }
+        let over = dotsLayer ?? CALayer()
+        if dotsLayer == nil {
+            dotsLayer = over
+            target.addSublayer(over)
+        }
+        over.frame = CGRect(origin: .zero, size: bounds.size)
+        over.contentsScale = picture.scale
+        over.contents = dots
+    }
+
+    internal override func setHierarchyPictureContents(_ draws: Bool) {
+        dotsLayer?.isHidden = draws
+        super.setHierarchyPictureContents(draws)
     }
 }
 

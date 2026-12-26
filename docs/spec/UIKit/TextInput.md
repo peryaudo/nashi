@@ -108,25 +108,31 @@ What the oracle recorded (public probes of this area; screen scale 3):
 What the target does beyond the records:
 
 - One line in `font`, centered in its rectangle, `natural` and `justified` aligned as left, clipped to the rectangle. An
-  empty field shows the placeholder, also while it is first responder. Secure text is one bullet for each character.
+  empty field shows the placeholder, also while it is first responder. Secure text is one dot for each character.
 - While first responder, the line shifts left when needed to keep its insertion position inside the rectangle (R9).
   The caret and selection views follow [FieldEditingViews](FieldEditingViews.md).
-- The borders are a look of our own (ADR-0301). The rounded border's line is one pixel of the screen wide, in the
+- The `line` and `bezel` borders are a look of our own (ADR-0301). The rounded border's line is one pixel of the screen wide, in the
   one-line field, the vertical field and SwiftUI's fields alike.
 - Setting `textColor` to `nil` traps, as the documentation says it raises.
 
-Look of the field, asked of the oracle by nine public probes, not recorded yet. They draw at three pixels to a point:
+Look of the field, recorded at three pixels to a point. The one-line, vertical and SwiftUI fields share one border,
+and every field one kind of dot.
 
-- `look_border_edges_{light,dark}_{enabled,disabled}`: every pixel from 2 points outside to 4 inside the middle of the
-  top and left edges of an empty rounded field of 150 by 40 points, and the color at its middle, over white (light) or
-  black (dark) and over a saturated blue.
-- `look_border_corner_{light,dark}`: the pixel rows -1 to 11 across the top left corner and its diagonal, for the radius
-  and the line's width there.
-- `look_secure_dots_{17,34,51}`: the painted columns and rows, and the most opaque color, of 1, 3 and 6 secure
-  characters in a set text color with no border, both by `layer.render(in:)` and by `drawHierarchy`. A reading
-  without dots stands as recorded.
-
-The hosted fields are the `look_rounded_border_*` probes of `SwiftUI/TextFields`.
+- `look_border_edges_{light,dark}_{enabled,disabled}`: the rounded border's line is one pixel inside the edge, the
+  same over a white, a black and a blue background. Its gray lies 0.2 of the way from the style's background to the
+  label color (204 and 51 of 255), and 48/255 of the way when disabled (207 and 48). The inside is the background (255
+  and 0), shaded by 5/255 toward the label color when disabled (250 and 5). The hosted `look_rounded_border_line`,
+  `_line_dark` and `_secure` of `SwiftUI/TextFields` record the same.
+- `look_border_corner_{light,dark}`: the corner is that of `UIBezierPath(roundedRect:cornerRadius:)` with radius 5,
+  and the inside's with a radius one pixel less. Antialiased pixels differ by up to 9/255 (the gaps file).
+- `SwiftUI/TextFields/look_rounded_border_vertical` (light): the vertical field's line is one pixel wide, centered on
+  the edge, in `UIColor.opaqueSeparator`.
+- `look_secure_dots_{17,34,51}`: `layer.render(in:)` has one filled circle a character in the text color, and
+  `drawHierarchy` has nothing of them. In pixels, for 17, 34 and 51 points: a dot is 22, 42 and 63 wide and high; six
+  begin at 5, 35, 66, 97, 128, 159; 10, 72, 135, 198, 261, 324; and 15, 108, 201, 295, 388, 482; the rows are 50-72,
+  69-111 and 90-153. The target takes the diameter as 0.413 of the font size and the pitch as 0.611, with the dot in
+  the middle of its pitch and its center 0.345 of the size above the baseline; these are one proportion each, fitted
+  over the three sizes. The sixth dot of 17 and 34 points stands 2 pixels off.
 
 Measured on the simulator's picture: `Tests/TextFieldLookApp`, with the lines and rectangles of
 `Tests/app-recordings/UIKit_TextFieldLook.json` (the numbers go to `Tests/TextFieldLookApp/recorded-pixels.json`):

@@ -7,10 +7,22 @@ internal import NashiRuntime
 internal import NashiFontBackend
 
 internal let insertionPointWidth: CGFloat = 2
-private let roundedCornerRadius: CGFloat = 6
+private let roundedCornerRadius: CGFloat = 5
+// The dots of a secure field, in parts of the font size: one dot a character, in the middle of its
+// pitch, its center above the baseline.
+private let secureDotDiameter: CGFloat = 0.413
+private let secureDotPitch: CGFloat = 0.611
+private let secureDotRise: CGFloat = 0.345
+
+// A field's picture and, apart from it, the dots of a secure one, which `drawHierarchy` leaves out.
+internal struct UITextFieldPicture {
+    let image: CGImage
+    let dots: CGImage?
+    let scale: CGFloat
+}
 
 extension UITextField {
-    internal func contentImage(selection: Range<Int>?, editingViews: FieldEditingViews?) -> (image: CGImage, scale: CGFloat)? {
+    internal func contentImage(selection: Range<Int>?, editingViews: FieldEditingViews?) -> UITextFieldPicture? {
         let size = bounds.size, text = text ?? "", placeholder = placeholder ?? ""
         let showsPlaceholder = text.isEmpty && !placeholder.isEmpty
         let caretTint = hosting == nil && inheritsDefaultTint
@@ -20,17 +32,24 @@ extension UITextField {
         let scale = window?.screen.scale ?? UIScreen.main.scale
         guard size.width > 0, size.height > 0, bounds.minX.isFinite, bounds.minY.isFinite,
               size.width * scale <= 16_384, size.height * scale <= 16_384 else { return nil }
-        let shown = isSecureTextEntry ? String(repeating: "\u{2022}", count: text.count) : text
-        let textArea = shown.isEmpty && selection == nil ? CGRect.null : textRect(forBounds: bounds)
+        // The number of dots, or nil for a field that shows its text.
+        let secured = isSecureTextEntry ? text.count : nil
+        let shown = isSecureTextEntry ? "" : text
+        let textArea = text.isEmpty && selection == nil ? CGRect.null : textRect(forBounds: bounds)
         let placeholderArea = showsPlaceholder ? placeholderRect(forBounds: bounds) : .null
-        let font = shown.isEmpty && !showsPlaceholder && selection == nil ? nil : self.font
-        guard let context = CGContext(data: nil, width: Int((size.width * scale).rounded(.up)),
-                                      height: Int((size.height * scale).rounded(.up)), bitsPerComponent: 8,
-                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
-                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
-        else { nashiUnimplemented("UITextField drawing") }
-        // From here on the context has the bounds' points, y up from the bottom edge.
-        context.scaleBy(x: scale, y: scale)
+        let font = text.isEmpty && !showsPlaceholder && selection == nil ? nil : self.font
+        // A context with the bounds' points, y up from the bottom edge.
+        func canvas() -> CGContext {
+            guard let context = CGContext(data: nil, width: Int((size.width * scale).rounded(.up)),
+                                          height: Int((size.height * scale).rounded(.up)), bitsPerComponent: 8,
+                                          bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+            else { nashiUnimplemented("UITextField drawing") }
+            context.scaleBy(x: scale, y: scale)
+            return context
+        }
+        let context = canvas()
+        var dots: CGContext?
         drawBorder(in: context, size: size, scale: scale)
         let top = bounds.maxY
         func flipped(_ rect: CGRect) -> CGRect {
@@ -42,10 +61,14 @@ extension UITextField {
         }
         if let font, font.pointSize.isFinite, font.pointSize > 0 {
             // One line, centered in the rectangle; an overlong one starts at its left edge.
-            func draw(_ line: String, in rect: CGRect, font: UIFont, color: UIColor, selected: Range<Int>?) {
+            func draw(_ line: String, dotCount: Int?, in rect: CGRect, font: UIFont, color: UIColor, selected: Range<Int>?) {
                 let area = flipped(rect)
-                func advance(to offset: Int) -> CGFloat { drawnWidth(String(line.prefix(offset)), font: font) }
-                let width = drawnWidth(line, font: font)
+                let pitch = secureDotPitch * font.pointSize
+                func advance(to offset: Int) -> CGFloat {
+                    if let dotCount { return CGFloat(min(offset, dotCount)) * pitch }
+                    return drawnWidth(String(line.prefix(offset)), font: font)
+                }
+                let width = dotCount.map { CGFloat($0) * pitch } ?? drawnWidth(line, font: font)
                 let spare = max(0, area.width - width)
                 var x = area.minX
                 switch textAlignment {
@@ -64,6 +87,19 @@ extension UITextField {
                 context.translateBy(x: x, y: baseline)
                 if !line.isEmpty { nashiFillText(line, font: font, in: context, member: "UITextField drawing") }
                 context.restoreGState()
+                if let dotCount, dotCount > 0 {
+                    let layer = canvas(), diameter = secureDotDiameter * font.pointSize
+                    layer.clip(to: area)
+                    layer.setFillColor(color.resolvedColor(with: styleTraits).cgColor)
+                    // Only the dots that reach into the area: a text may be far longer than the field.
+                    let first = Int(min(CGFloat(dotCount), max(0, ((area.minX - x) / pitch).rounded(.down))))
+                    let end = Int(min(CGFloat(dotCount), max(0, ((area.maxX - x) / pitch).rounded(.up))))
+                    for index in first..<max(first, end) {
+                        layer.fillEllipse(in: CGRect(x: x + CGFloat(index) * pitch + (pitch - diameter) / 2,
+                                                     y: baseline + secureDotRise * font.pointSize - diameter / 2, width: diameter, height: diameter))
+                    }
+                    dots = layer
+                }
                 if let selected, let prefix, let editingViews {
                     let origin = bounds.minX + x
                     placeEditingViews(editingViews, selection: selected, in: rect, font: font, scale: scale,
@@ -72,15 +108,18 @@ extension UITextField {
                 context.restoreGState()
             }
             if showsPlaceholder, usable(placeholderArea) {
-                draw(placeholder, in: placeholderArea, font: hosting?.placeholderFont ?? font,
+                draw(placeholder, dotCount: nil, in: placeholderArea, font: hosting?.placeholderFont ?? font,
                      color: hosting?.placeholderColor ?? .placeholderText, selected: nil)
             }
             if usable(textArea) {
-                draw(shown, in: textArea, font: font, color: textColor ?? .label, selected: selection)
+                draw(shown, dotCount: secured, in: textArea, font: font, color: textColor ?? .label, selected: selection)
             }
         }
-        guard let image = context.makeImage() else { nashiUnimplemented("UITextField drawing") }
-        return (image, scale)
+        func picture(_ context: CGContext) -> CGImage {
+            guard let image = context.makeImage() else { nashiUnimplemented("UITextField drawing") }
+            return image
+        }
+        return UITextFieldPicture(image: picture(context), dots: dots.map(picture), scale: scale)
     }
 
     private func placeEditingViews(_ views: FieldEditingViews, selection: Range<Int>, in rect: CGRect,
@@ -148,28 +187,52 @@ extension UITextField {
             fill(.systemGray, CGRect(x: 0, y: size.height - 1, width: size.width, height: 1))
             fill(.systemGray, CGRect(x: 0, y: 0, width: 1, height: size.height))
         case .roundedRect:
-            drawRoundedFieldBorder(in: context, size: size, scale: scale,
-                                   inside: backgroundColor ?? .systemBackground, traits: styleTraits)
+            drawRoundedFieldBorder(in: context, size: size, scale: scale, inside: backgroundColor,
+                                   enabled: isEnabled, traits: styleTraits)
         default:
             nashiUnimplemented("UITextField.borderStyle")
         }
     }
 }
 
-// The rounded style's border and background, of a field and of a vertical field's view. The
-// border's line is one pixel of the screen.
-@MainActor internal func drawRoundedFieldBorder(in context: CGContext, size: CGSize, scale: CGFloat, inside: UIColor,
+// The rounded style's border and background, of a field and of a vertical field's view. The line is
+// one pixel of the screen: inside the edge for a field, centered on it for a vertical field
+// (SwiftUI/TextFields/look_rounded_border_vertical).
+@MainActor internal func drawRoundedFieldBorder(in context: CGContext, size: CGSize, scale: CGFloat,
+                                                inside: UIColor?, enabled: Bool, vertical: Bool = false,
                                                 traits: UITraitCollection) {
+    let rect = CGRect(origin: .zero, size: size), line = 1 / scale
+    func path(_ rect: CGRect, radius: CGFloat) -> CGPath {
+        UIBezierPath(roundedRect: rect, cornerRadius: radius).cgPath
+    }
     func fill(_ color: UIColor, _ rect: CGRect, radius: CGFloat) {
         guard rect.width > 0, rect.height > 0 else { return }
         context.setFillColor(color.resolvedColor(with: traits).cgColor)
-        context.addPath(UIBezierPath(roundedRect: rect, cornerRadius: radius).cgPath)
+        context.addPath(path(rect, radius: radius))
         context.fillPath()
     }
-    let rect = CGRect(origin: .zero, size: size)
-    fill(.systemGray4, rect, radius: roundedCornerRadius)
-    let line = 1 / scale
-    fill(inside, rect.insetBy(dx: line, dy: line), radius: roundedCornerRadius - line)
+    // The gray that lies `level` of the way from the style's background to its label color.
+    func gray(_ level: CGFloat) -> UIColor {
+        UIColor(white: traits.userInterfaceStyle == .dark ? level : 1 - level, alpha: 1)
+    }
+    func background(_ rect: CGRect, radius: CGFloat) {
+        fill(inside ?? .systemBackground, rect, radius: radius)
+        // A disabled field's own background is shaded a little.
+        if inside == nil && !enabled {
+            fill(UIColor(white: traits.userInterfaceStyle == .dark ? 1 : 0, alpha: 5.0 / 255), rect, radius: radius)
+        }
+    }
+    if vertical {
+        background(rect, radius: roundedCornerRadius)
+        guard rect.width > 0, rect.height > 0 else { return }
+        context.setStrokeColor(UIColor.opaqueSeparator.resolvedColor(with: traits).cgColor)
+        context.setLineWidth(line)
+        context.addPath(path(rect, radius: roundedCornerRadius))
+        context.strokePath()
+    } else {
+        fill(gray(enabled ? 0.2 : 48.0 / 255), rect, radius: roundedCornerRadius)
+        background(rect.insetBy(dx: line, dy: line), radius: roundedCornerRadius - line)
+    }
 }
 
 // Nashi-owned Swift ABI entry point for the hosted search field in SwiftUI.

@@ -7,7 +7,7 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 
 - A field with a vertical axis takes no submit label and no keyboard traits; its `UITextView` is one only for text,
   focus and typing, and its insertion point stands at the end of the text. The border of its `roundedBorder`
-  style is drawn as the one-line field's, with no recording of it, and a tap in the margin around its text does not
+  style is recorded only empty and in the light style, and a tap in the margin around its text does not
   focus it. `SecureField` does not clear on editing again.
 - A field under a bottom toolbar takes no tap anywhere in the toolbar's frame, beside its items too. What iOS does
   there is not recorded; an app recording that taps such a field could settle it.

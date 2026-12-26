@@ -1211,7 +1211,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         context.translateBy(x: rect.minX, y: rect.minY)
         context.scaleBy(x: rect.width / bounds.width, y: rect.height / bounds.height)
         context.translateBy(x: -bounds.minX, y: -bounds.minY)
+        setHierarchyPictureContents(true)
         layer.render(in: context)
+        setHierarchyPictureContents(false)
         context.restoreGState()
         return true
     }
@@ -1219,6 +1221,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // Held for one picture of the screen, then taken back.
     internal func setScreenPictureContents(_ shows: Bool) {
         for child in subviews { child.setScreenPictureContents(shows) }
+    }
+    // What `drawHierarchy` shows otherwise than a layer's rendering: a secure field leaves its dots out
+    // (UIKit/TextInput/look_secure_dots_17). Held for one drawing, then taken back.
+    internal func setHierarchyPictureContents(_ draws: Bool) {
+        for child in subviews { child.setHierarchyPictureContents(draws) }
     }
     internal func requireStillImages() {
         guard !isHidden else { return }

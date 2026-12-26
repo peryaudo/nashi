@@ -646,8 +646,43 @@ final class UIKitImportTests: XCTestCase {
                 precondition(height(ink(field, red)) == height(left))
                 field.isSecureTextEntry = true
                 let dots = ink(field, red)
-                precondition(!dots.xs.isEmpty && height(dots) < height(left) / 2 + 1, "dots \\(height(dots))")
+                precondition(!dots.xs.isEmpty && height(dots) < height(left) * 2 / 3, "dots \\(height(dots))")
+                // At 17 points a dot is 22 pixels wide and high at three pixels a point, and the next one
+                // begins 31 pixels on (UIKit/TextInput/look_secure_dots_17).
+                let close = CGContext(data: nil, width: 300, height: 120, bitsPerComponent: 8, bytesPerRow: 1200,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                close.translateBy(x: 0, y: 120)
+                close.scaleBy(x: 3, y: -3)
+                field.layer.render(in: close)
+                let fineDots = close.data!.assumingMemoryBound(to: UInt8.self)
+                func solid(_ x: Int, _ y: Int) -> Bool { fineDots[y * 1200 + x * 4 + 3] > 127 }
+                let columns = (0..<300).filter { x in (0..<120).contains { solid(x, $0) } }
+                let rows = (0..<120).filter { y in (0..<300).contains { solid($0, y) } }
+                let starts = columns.filter { !columns.contains($0 - 1) }
+                precondition(starts.count == 2 && (30...32).contains(starts[1] - starts[0]), "starts \\(starts)")
+                precondition((42...44).contains(columns.count) && (21...23).contains(rows.count),
+                             "dot size \\(columns.count) \\(rows.count)")
+                // The dots are in the layer's rendering and left out of the hierarchy's drawing, which
+                // keeps the text of a field that shows it.
+                func hierarchyPaints() -> Bool {
+                    let format = UIGraphicsImageRendererFormat()
+                    format.scale = 1
+                    let image = UIGraphicsImageRenderer(size: frame.size, format: format).image { _ in
+                        _ = field.drawHierarchy(in: frame, afterScreenUpdates: true)
+                    }
+                    let copy = CGContext(data: nil, width: 100, height: 40, bitsPerComponent: 8, bytesPerRow: 400,
+                                         space: CGColorSpaceCreateDeviceRGB(),
+                                         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    copy.draw(image.cgImage!, in: frame)
+                    let bytes = copy.data!.assumingMemoryBound(to: UInt8.self)
+                    return (0..<4000).contains { red(Int(bytes[$0 * 4]), Int(bytes[$0 * 4 + 1]), Int(bytes[$0 * 4 + 2]), 0) }
+                }
+                precondition(!hierarchyPaints(), "dots in the hierarchy's drawing")
+                precondition(!ink(field, red).xs.isEmpty, "dots gone after the hierarchy's drawing")
                 field.isSecureTextEntry = false
+                field.layoutIfNeeded()
+                precondition(hierarchyPaints(), "text left out")
 
                 field.text = ""
                 field.placeholder = "HH"
@@ -685,6 +720,13 @@ final class UIKitImportTests: XCTestCase {
                 func gray(_ row: Int) -> UInt8 { pixels[row * 400 * scale + 50 * scale * 4] }
                 precondition(scale > 1 && gray(0) < 230 && gray(1) == 255 && gray(40 * scale - 2) == 255
                                  && gray(40 * scale - 1) < 230, "line \\(gray(0)) \\(gray(1))")
+                precondition(gray(0) == 204 && gray(40 * scale / 2) == 255, "enabled \\(gray(0))")
+                rounded.isEnabled = false
+                rounded.layoutIfNeeded()
+                fine.clear(CGRect(x: 0, y: 0, width: 100, height: 40))
+                rounded.layer.render(in: fine)
+                precondition(gray(0) == 207 && gray(40 * scale / 2) == 250, "disabled \\(gray(0)) \\(gray(40 * scale / 2))")
+                rounded.isEnabled = true
                 for style in [UITextField.BorderStyle.line, .bezel] {
                     rounded.borderStyle = style
                     let framed = ink(rounded, painted)

@@ -174,16 +174,20 @@ extension UITextField: HostedTextInput {}
         contentLayer = nil
         let scale = window?.screen.scale ?? UIScreen.main.scale
         let size = around.size
-        guard usable, rounded || !shown.isEmpty, size.width * scale <= 16_384, size.height * scale <= 16_384 else { return }
-        guard let context = CGContext(data: nil, width: Int((size.width * scale).rounded(.up)),
-                                      height: Int((size.height * scale).rounded(.up)), bitsPerComponent: 8,
+        // The half of the rounded style's line that lies outside the holder.
+        let margin = rounded ? 1 / scale : 0
+        let drawn = CGSize(width: size.width + 2 * margin, height: size.height + 2 * margin)
+        guard usable, rounded || !shown.isEmpty, drawn.width * scale <= 16_384, drawn.height * scale <= 16_384 else { return }
+        guard let context = CGContext(data: nil, width: Int((size.width * scale).rounded(.up) + 2 * margin * scale),
+                                      height: Int((size.height * scale).rounded(.up) + 2 * margin * scale), bitsPerComponent: 8,
                                       bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
         else { nashiUnimplemented("UITextView drawing") }
         context.scaleBy(x: scale, y: scale)
+        context.translateBy(x: margin, y: margin)
         if rounded {
-            drawRoundedFieldBorder(in: context, size: size, scale: scale,
-                                   inside: backgroundColor ?? .systemBackground, traits: styleTraits)
+            drawRoundedFieldBorder(in: context, size: size, scale: scale, inside: backgroundColor,
+                                   enabled: isEnabled, vertical: true, traits: styleTraits)
         }
         // From here on the origin is the view's lower left corner.
         context.translateBy(x: bounds.minX - around.minX, y: around.maxY - bounds.maxY)
@@ -201,7 +205,7 @@ extension UITextField: HostedTextInput {}
         }
         guard let image = context.makeImage() else { nashiUnimplemented("UITextView drawing") }
         let target = CALayer()
-        target.frame = around
+        target.frame = around.insetBy(dx: -margin, dy: -margin)
         target.contentsScale = scale
         target.contents = image
         layer.insertSublayer(target, at: 0)
