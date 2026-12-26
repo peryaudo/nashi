@@ -68,7 +68,7 @@ class MenuPictureTests(unittest.TestCase):
                     self.assertLess(time.monotonic(), deadline, what)
                     time.sleep(0.05)
 
-            frames = launch(frames=5)
+            frames = launch(frames=6)
 
             def middle(name):
                 x, y, width, height = frames[name]
@@ -135,7 +135,7 @@ class MenuPictureTests(unittest.TestCase):
                 client.touch(Client.ENDED, 0, *middle(name))
 
             # A tap opens a menu without a primary action, and its items stand in the order declared
-            # under their source.
+            # from the top of their source down.
             self.assertEqual(texts(), {})
             # The closed views draw their labels where they stand.
             look()
@@ -148,7 +148,7 @@ class MenuPictureTests(unittest.TestCase):
             self.assertEqual(sorted(found), sorted(order))
             tops = [found[title][1] for title in order]
             self.assertEqual(tops, sorted(tops))
-            self.assertGreater(found["First"][1], frames["Actions"][1] + frames["Actions"][3])
+            self.assertGreater(found["First"][1], frames["Actions"][1])
             self.assertEqual(sorted(entries()), sorted(["First", "Delete", "Share", "Star", "Off", "More"]))
             self.assertTrue(entries()["Off"]["accessibility"]["traits"] & (1 << 8))
             # Every part is drawn where the tree has it: titles, the header, the destructive title in
@@ -165,25 +165,56 @@ class MenuPictureTests(unittest.TestCase):
             self.assertEqual(inked(found["With others"], (0, 0, 0), 60), 0)
             # A line stands between the groups, before the header and before the submenu.
             lines_drawn = [node["rootFrame"] for node in nodes()
-                           if node["rootFrame"][2:] == [250, 1]]
+                           if node["rootFrame"][2:] == [202, 1]]
             self.assertEqual(len(lines_drawn), 2)
             for x, y, width, _ in lines_drawn:
                 self.assertLess(sum(pixel(x + width / 2, y + 0.5)), 3 * 250)
-                self.assertGreater(sum(pixel(x + width / 2, y - 2.5)), 3 * 250)
+                self.assertEqual(pixel(x + width / 2, y - 2.5), (250, 250, 250))
             self.assertTrue(found["Delete"][1] < lines_drawn[0][1] < found["Group"][1])
             self.assertTrue(found["Off"][1] < lines_drawn[1][1] < found["More"][1])
             star = found["Star"]
             self.assertGreater(inked([star[0] - 36, star[1] - 2, 26, star[3] + 4], (0, 0, 0), 90), 8)
-            plate = [node for node in nodes() if node["layer"]["cornerRadius"] == 14]
+            plate = [node for node in nodes() if node["layer"]["cornerRadius"] == 34]
             self.assertEqual(len(plate), 1)
             left, top, width, height = plate[0]["rootFrame"]
             self.assertEqual(width, 250)
             more = found["More"]
-            self.assertGreater(inked([left + width - 30, more[1] - 2, 16, more[3] + 4], (0, 0, 0), 140), 4)
+            self.assertGreater(inked([left + width - 37, more[1] - 2, 13, more[3] + 4], (0, 0, 0), 140), 4)
             below = pixel(left + width / 2, top + height + 10)
             far = pixel(left + width / 2, 850)
             self.assertEqual(far, (255, 255, 255))
             self.assertLess(sum(below), sum(far) - 6, "no shadow under the plate")
+            # The plate lies on its source, top on top, and the source is not seen.
+            source = frames["Actions"]
+            self.assertAlmostEqual(top, source[1], delta=0.5)
+            self.assertEqual(inked(source, (0, 136, 255), 60), 0)
+            # Its corners have a radius of 34, not less: seven points in from both sides is outside.
+            self.assertNotEqual(pixel(left + 7, top + 7), (250, 250, 250))
+            self.assertEqual(pixel(left + width / 2, top + 2), (250, 250, 250))
+            # Separators stand 24 points in from both sides.
+            for x, y, line_width, _ in lines_drawn:
+                self.assertEqual((x - left, line_width), (24, 202))
+                self.assertLess(sum(pixel(x + 1, y + 0.5)), 3 * 250)
+                self.assertLess(sum(pixel(x + line_width - 2, y + 0.5)), 3 * 250)
+                self.assertEqual(pixel(x - 2, y + 0.5), (250, 250, 250))
+                self.assertEqual(pixel(x + line_width + 1, y + 0.5), (250, 250, 250))
+            # Rows are 42 points high, with 10 above the first, below the last and about a line.
+            rows = {name: node["rootFrame"] for name, node in entries().items()}
+            for name in ("First", "Delete", "Star", "Off", "More"):
+                self.assertEqual(rows[name][2:], [250, 42], name)
+            self.assertAlmostEqual(rows["First"][1] - top, 10, delta=0.5)
+            self.assertAlmostEqual(top + height - rows["More"][1] - rows["More"][3], 10, delta=0.5)
+            self.assertAlmostEqual(lines_drawn[0][1] - rows["Share"][1] - rows["Share"][3], 10, delta=0.5)
+            self.assertAlmostEqual(rows["More"][1] - lines_drawn[1][1] - 1, 10, delta=0.5)
+            # An icon moves in the items of its group alone.
+            for title, column in (("First", 28), ("Delete", 28), ("Share", 28), ("Group", 28), ("Star", 60),
+                                  ("Off", 60), ("More", 28)):
+                self.assertAlmostEqual(found[title][0] - left, column, delta=0.5, msg=title)
+            # The plate is just off white, and its shadow is faint and wide.
+            self.assertEqual(pixel(left + width - 40, rows["First"][1] + 20), (250, 250, 250))
+            beside = pixel(left - 2, top + height / 2)
+            self.assertTrue(3 * 238 < sum(beside) < 3 * 250, beside)
+            self.assertLess(sum(pixel(left - 20, top + height / 2)), 3 * 255)
 
             # A disabled item does nothing and keeps the menu open.
             tap(*middle_of(found["Off"]))
@@ -196,7 +227,7 @@ class MenuPictureTests(unittest.TestCase):
             head = inner["More"]
             self.assertLess(head[1], inner["Deep"][1])
             self.assertGreater(inked(head, (0, 0, 0), 60), 8, "the submenu's heading")
-            self.assertGreater(inked([head[0] - 36, head[1] - 2, 26, head[3] + 4], (0, 0, 0), 140), 4, "its chevron")
+            self.assertGreater(inked([left + width - 38, head[1] - 2, 14, head[3] + 4], (0, 0, 0), 140), 4, "its chevron")
             tap(*middle_of(inner["Custom"]))
             wait_for(lambda: ran() == ["custom"], ran())
             self.assertEqual(texts(), {})
@@ -209,9 +240,11 @@ class MenuPictureTests(unittest.TestCase):
             # A tap beside the menu closes it and reaches nothing under it.
             tap(*middle("Actions"))
             self.assertIn("First", texts())
-            tap(*middle("Actions"))
+            tap(*middle("Out"))
             self.assertEqual(texts(), {})
             self.assertEqual(ran(), ["custom", "first"])
+            tap(*middle("Out"))
+            wait_for(lambda: ran() == ["custom", "first", "out"], ran())
 
             # With a primary action a tap runs it; a long press opens the menu while the finger stays.
             tap(*middle("Primary"))

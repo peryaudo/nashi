@@ -26,6 +26,15 @@ collapsible section are not documented as items and trap too.
 
 ## The open menu
 
+What still differs from the recorded menus (`Tests/MenuLookApp`; the memo, M1 to M8):
+
+- No glass: the plate is plain, without iOS's light rim (at most 11 of 255 on the recorded lines, at a corner). Over the dimmed app iOS tints a
+  context menu's plate by what is behind it, 228 to 247 where the target keeps 250 (at most 22).
+- A preview made of the view itself is not scaled by 1.15, so it is smaller by that much and its menu stands up to 6 points higher for a view 80
+  high.
+- An open submenu replaces the menu: the menu is not kept behind it, narrowed to 242.5. The submenu's plate stands 3.5 points lower than on iOS.
+  Where a submenu of a menu that opened upward stands is not recorded; the target puts it by the same rule.
+- Scroll indicators and the animation are not compared; a context menu in the dark style is not recorded.
 - The preview of a context menu takes a `contentShape(.contextMenuPreview, _:)` only where it is written directly on the view, before
   `contextMenu`, or on the custom preview, which is then a still picture of itself in that shape. Elsewhere the preview has the target's
   rounded corners.
@@ -58,8 +67,8 @@ width of the system face in a bar is SwiftUI/SystemFont's.
 
 ## Not verified against the oracle
 
-No probe can deliver a touch: the open menu, the lifted preview, the gestures and closing are choices of the target (C1 to C6 of the memo) until a
-recording shows them. The glass material of iOS is not drawn (ADR-0301).
+No probe can deliver a touch: the gestures and closing are choices of the target (C1, C2, C4 and C6 of the memo). The look is recorded by a test
+app; a source in a scroll view above or below the middle, and a screen of another size, are not. The glass material of iOS is not drawn (ADR-0301).
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:228: A long press on a Button that lies over another view with contextMenu(menuItems:): whether the covered view's menu opens. The target opens it.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:156: contextMenu(menuItems:) written on a ForEach, Group, Section or multi-row custom view inside a List: a long press on a row. The target opens no menu.

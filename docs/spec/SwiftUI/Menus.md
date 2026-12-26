@@ -101,8 +101,27 @@ Activation
   and Q12 (the open menu's items, their order, their activation and escape).
 
 Not probed (no input of a probe settles these): the duration of the long press; whether the tap outside that closes a menu also reaches what is under
-it; the place of menu and preview on the screen after a real touch; the animation; what of the screen is dimmed or blurred behind a context menu;
-whether an open menu redraws when state changes.
+it; the animation; what is blurred behind a context menu; whether an open menu redraws when state changes.
+
+### The open menu
+
+A test app recorded in the simulator, `Tests/MenuLookApp` (`recorded-trees.json`, `recorded-pixels.json`; screen 402 by 874), shows the open menu.
+`Sources/SwiftUI/Menus.swift` (`MenuMetrics`) holds these lengths.
+
+- M1. The plate is 250 points wide, its corners have a radius of 34, and it is at most 520 high (the step `long`); more items scroll.
+- M2. It lies over its source: top on top for a source whose middle is above the middle of the screen (`top`, `left`, `right`, the menus at
+  y 224), bottom on bottom for one at the middle or below (`middle`, `bottom`). Upward, the order is the reverse of D9, each header over its group.
+- M3. It is centered on its source; where that would leave the screen it takes the source's leading or trailing edge (`left`, `right`).
+- M4. 10 points stand above the first row and below the last. A row is 42 high, with a subtitle 58; a header row is 85/3. A separator takes 21,
+  with a line of 1 point at 10, 24 in from both sides, black at 0.08 (white in the dark style).
+- M5. Titles begin 28 in from the plate's leading edge. In a group, between separators, where an item has an icon every title begins at 60 and
+  icons are centered at 36; other groups do not move (`one-icon`, `middle`). A submenu's chevron is centered 31 from the trailing edge.
+- M6. The plate is (250, 250, 250), in the dark style (15, 15, 15). Its shadow is faint and wide: beside the plate 244 on white, below 240, gone
+  about 40 points out.
+- M7. A context menu darkens the app to 206 of 255 and stands 16 points under the preview. A custom preview is centered on the view at its own
+  size; a preview made of the view itself is the view scaled by 1.15.
+- M8. An open submenu is a second plate over the menu, 250 wide, its first row the submenu's own entry in a heavier face with a chevron down, a
+  separator under it; the menu stays behind, 242.5 wide.
 
 ## Choices on the target
 
@@ -113,14 +132,14 @@ These are choices, not facts about iOS; a recording of the open menu replaces wh
   does not also run the view's action. A drag of a sheet that starts
   there ends the press, and once the menu has opened the finger drags the sheet no more. A drag of a scroll view that starts there scrolls it and
   opens nothing (`Tests/NashiBuildTests/test_menus_picture.py`).
-- C3. The open menu is a plain plate with a soft shadow, next to its source and inside the safe area, over everything of the app. A context menu dims
-  the app and shows the preview, with its own soft shadow, beside it.
+- C3. The open menu is a plain plate with a soft shadow, inside the safe area, over everything of the app (M1 to M7; no glass). The preview of
+  a context menu has its own shadow.
 - C4. Each item is an element in the tree with the button trait and its title as label, and its title is a text there, so
   `nashi tap 'text="<title>"'` reaches it; a section header is text in
   the tree. A tap on an item runs the action once and closes the whole menu (D8). A tap on a submenu entry shows the submenu's items and keeps the menu
   open. A tap outside closes the menu and reaches nothing under it.
-- C5. The order follows D9: declared order top to bottom for a menu under its source or presented from scrollable content (a source drawn in a
-  scroll view, a list among them), reversed for one over it.
+- C5. The order follows D9 and M2: declared order from the top for a menu that opens downward or is presented from scrollable content (a source
+  drawn in a scroll view, a list among them), reversed for one that opens upward.
 - C6. A disabled menu does not open, and a disabled item runs nothing.
 
 ## Declarations

@@ -55,6 +55,10 @@ private struct Root: View {
                 }.placed("Tappable")
             Text("Empty").contextMenu {}.placed("Empty")
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .bottomLeading) {
+            Button("Out") { log("out") }.placed("Out")
+        }
     }
 }
 

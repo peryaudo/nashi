@@ -449,14 +449,30 @@ extension AppearanceView: MenuScope {
 // MARK: - The open menu
 
 private enum MenuMetrics {
-    // The plate and its rows are choices of the target (memo C3); nothing records them.
+    // Recorded on iOS (Tests/MenuLookApp).
     static let width: CGFloat = 250
-    static let rowHeight: CGFloat = 44
-    static let margin: CGFloat = 8
-    static let inset: CGFloat = 16
-    static let iconColumn: CGFloat = 34
-    static let cornerRadius: CGFloat = 14
+    static let maxHeight: CGFloat = 520
+    static let cornerRadius: CGFloat = 34
+    static let padding: CGFloat = 10
+    static let rowHeight: CGFloat = 42
+    static let textPadding: CGFloat = 32 / 3
+    static let headerHeight: CGFloat = 85 / 3
+    static let separatorHeight: CGFloat = 21
+    static let separatorInset: CGFloat = 24
+    static let inset: CGFloat = 28
+    static let iconColumn: CGFloat = 32
+    static let iconCenter: CGFloat = 36
+    static let chevronCenter: CGFloat = 31
+    static let previewGap: CGFloat = 16
+    static let dimming: CGFloat = 49 / 255
+    static let shadowAlpha: CGFloat = 22 / 255
+    static let shadowOffset: CGFloat = 8
+    static let shadowBlur: CGFloat = 34
     static let shadowReach: CGFloat = 48
+    static let plate = UIColor { UIColor(white: $0.userInterfaceStyle == .dark ? 15 / 255 : 250 / 255, alpha: 1) }
+    static let separator = UIColor { UIColor(white: $0.userInterfaceStyle == .dark ? 1 : 0, alpha: 0.08) }
+    /// The target's own choice: the least distance to the edge of the safe area.
+    static let margin: CGFloat = 8
     /// The most a preview may take of the height, so that the menu keeps its place beside it.
     static let previewShare: CGFloat = 0.55
 }
@@ -488,7 +504,7 @@ private final class MenuOverlay: UIView {
     func present(_ entries: [MenuEntry], at source: CGRect, preview: UIView?, keepsOrder: Bool) {
         (self.entries, self.source, self.keepsOrder) = (entries, source, keepsOrder)
         if let preview {
-            backgroundColor = UIColor(white: 0, alpha: 0.2)
+            backgroundColor = UIColor(white: 0, alpha: MenuMetrics.dimming)
             lifted = preview
             addSubview(preview)
         }
@@ -577,7 +593,6 @@ private final class MenuOverlay: UIView {
 
     /// The shadow is drawn in a bitmap of its own: the contexts of UIKit cast none here. It has one
     /// pixel to the point, since a blur that soft looks the same and takes a ninth of the time.
-    /// Blur and offset are the target's own choice.
     private static func shadow(of outline: CGPath, size: CGSize) -> UIImage? {
         let width = Int(size.width.rounded(.up)), height = Int(size.height.rounded(.up))
         guard let cg = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
@@ -590,48 +605,65 @@ private final class MenuOverlay: UIView {
         cg.addRect(CGRect(origin: .zero, size: size).offsetBy(dx: -MenuMetrics.shadowReach, dy: -MenuMetrics.shadowReach))
         cg.addPath(outline)
         cg.clip(using: .evenOdd)
-        cg.setShadow(offset: CGSize(width: 0, height: -8), blur: 32,
-                     color: UIColor(white: 0, alpha: 0.25).cgColor)
+        // The fill is as faint as the shadow, so that nothing dark is left at the edge of the cut.
+        cg.setShadow(offset: CGSize(width: 0, height: -MenuMetrics.shadowOffset), blur: MenuMetrics.shadowBlur,
+                     color: UIColor.black.cgColor)
         cg.addPath(outline)
-        cg.setFillColor(UIColor.black.cgColor)
+        cg.setFillColor(UIColor(white: 0, alpha: MenuMetrics.shadowAlpha).cgColor)
         cg.fillPath()
         return cg.makeImage().map { UIImage(cgImage: $0, scale: 1, orientation: .up) }
     }
 
     // MARK: The plate
 
-    private func show(_ entries: [MenuEntry], under title: MenuItem? = nil) {
+    /// `entryTop` is where the row of an open submenu stood.
+    private func show(_ entries: [MenuEntry], under title: MenuItem? = nil, entryTop: CGFloat? = nil) {
         plate?.removeFromSuperview()
         let area = available
         let width = min(MenuMetrics.width, area.width)
-        // Where the plate goes decides the order: priority order keeps the first items closest to
-        // the source (memo D9).
-        var rows = makeRows(entries, under: title, width: width)
-        let height = rows.reduce(0) { $0 + $1.frame.height }
-        let previewHeight = lifted.map { $0.frame.height + MenuMetrics.margin } ?? 0
-        let gap = MenuMetrics.margin
+        // A source in the middle of the screen or below has its menu above it, and priority order then
+        // keeps the first items closest to the source (memo D9).
+        let above = lifted == nil && source.midY >= bounds.midY
+        let rows = makeRows(above && !keepsOrder ? reversed(entries) : entries, under: title, width: width)
+        let height = rows.reduce(2 * MenuMetrics.padding) { $0 + $1.frame.height }
+        let most = min(height, MenuMetrics.maxHeight, area.height)
+        var shown = most
+        // The source is drawn to whole pixels, and the plate covers all of them.
+        let scale = max(1, traitCollection.displayScale)
         var y: CGFloat
         if let lifted {
-            let top = max(area.minY, min(source.minY, area.maxY - previewHeight - min(height, area.height - previewHeight)))
+            let taken = lifted.frame.height + MenuMetrics.previewGap
+            let top = max(area.minY, min(source.midY - lifted.frame.height / 2,
+                                         area.maxY - taken - min(most, area.height - taken)))
             lifted.frame.origin = CGPoint(x: clamp(source.midX - lifted.frame.width / 2, lifted.frame.width, area.minX, area.maxX),
                                           y: top)
-            y = top + previewHeight
-        } else if source.maxY + gap + height <= area.maxY || area.maxY - source.maxY >= source.minY - area.minY {
-            y = source.maxY + gap
+            y = top + taken
+            shown = min(most, area.maxY - y)
+        } else if above {
+            let bottom = min((source.maxY * scale - 0.01).rounded(.up) / scale, area.maxY)
+            shown = min(most, bottom - area.minY)
+            y = bottom - shown
         } else {
-            y = source.minY - gap - min(height, source.minY - gap - area.minY)
-            if !keepsOrder { rows = makeRows(reversed(entries), under: title, width: width) }
+            y = max((source.minY * scale + 0.01).rounded(.down) / scale, area.minY)
+            shown = min(most, area.maxY - y)
         }
-        let room = lifted != nil || y >= source.maxY ? area.maxY - y : source.minY - gap - y
-        let shown = max(0, min(height, room))
-        let x = clamp(source.midX - width / 2, width, area.minX, area.maxX)
+        if let entryTop {
+            shown = most
+            y = clamp(entryTop - MenuMetrics.padding, shown, area.minY, area.maxY)
+        }
+        shown = max(0, shown)
+        // Centered on the source, or in line with its side where that would leave the screen.
+        var x = source.midX - width / 2
+        if x < area.minX { x = source.minX } else if x + width > area.maxX { x = source.maxX - width }
+        x = clamp(x, width, area.minX, area.maxX)
 
+        let radius = min(MenuMetrics.cornerRadius, shown / 2)
         let scroll = UIScrollView(frame: CGRect(x: 0, y: 0, width: width, height: shown))
-        scroll.backgroundColor = .secondarySystemGroupedBackground
-        scroll.layer.cornerRadius = MenuMetrics.cornerRadius
+        scroll.backgroundColor = MenuMetrics.plate
+        scroll.layer.cornerRadius = radius
         scroll.clipsToBounds = true
         scroll.contentSize = CGSize(width: width, height: height)
-        var offset: CGFloat = 0
+        var offset = MenuMetrics.padding
         for row in rows {
             row.frame.origin.y = offset
             offset += row.frame.height
@@ -639,9 +671,7 @@ private final class MenuOverlay: UIView {
         }
         scroll.frame.origin = CGPoint(x: x, y: y)
         let panel = shadowed(scroll, outline: CGPath(roundedRect: CGRect(x: 0, y: 0, width: width, height: shown),
-                                                     cornerWidth: min(MenuMetrics.cornerRadius, shown / 2),
-                                                     cornerHeight: min(MenuMetrics.cornerRadius, shown / 2),
-                                                     transform: nil))
+                                                     cornerWidth: radius, cornerHeight: radius, transform: nil))
         plate = panel
         addSubview(panel)
     }
@@ -666,59 +696,69 @@ private final class MenuOverlay: UIView {
 
     private func makeRows(_ entries: [MenuEntry], under title: MenuItem?, width: CGFloat) -> [UIView] {
         var rows: [UIView] = []
-        let hasIcons = title != nil || entries.contains { if case .item(let item) = $0 { item.icon != nil } else { false } }
         if let title {
             // The submenu's own entry heads its items, and leads back.
             var head = title
-            (head.icon, head.subtitle, head.submenu) = (UIImage(systemName: "chevron.down", withConfiguration: UIImage.SymbolConfiguration(pointSize: 13)), nil, nil)
-            rows.append(row(head, hasIcons: true, width: width) { [weak self] in
+            (head.icon, head.subtitle, head.submenu) = (nil, nil, nil)
+            rows.append(row(head, iconColumn: false, isHead: true, width: width) { [weak self] _ in
                 guard let self else { return }
                 self.show(self.entries)
             })
             rows.append(separator(width: width))
         }
-        for entry in entries {
-            switch entry {
-            case .separator:
-                rows.append(separator(width: width))
-            case .header(let text):
-                let label = nashiMakeDrawnLabel(CGRect(x: MenuMetrics.inset, y: 8, width: width - 2 * MenuMetrics.inset, height: 18))
-                label.text = text
-                label.font = .preferredFont(forTextStyle: .footnote)
-                label.textColor = .secondaryLabel
-                let view = MenuPanel(frame: CGRect(x: 0, y: 0, width: width, height: 30))
-                view.addSubview(label)
-                rows.append(view)
-            case .item(let item):
-                rows.append(row(item, hasIcons: hasIcons, width: width) { [weak self] in
-                    guard let self else { return }
-                    if let inner = item.submenu { return self.show(inner, under: item) }
-                    // The menu is gone before the app's code runs (memo D8).
-                    self.close()
-                    item.action()
-                })
+        // An icon moves in the items of its group alone.
+        for (index, group) in entries.split(omittingEmptySubsequences: false, whereSeparator: {
+            if case .separator = $0 { true } else { false }
+        }).enumerated() {
+            if index > 0 { rows.append(separator(width: width)) }
+            let hasIcons = group.contains { if case .item(let item) = $0 { item.icon != nil } else { false } }
+            for entry in group {
+                switch entry {
+                case .separator:
+                    break
+                case .header(let text):
+                    let label = nashiMakeDrawnLabel(CGRect(x: MenuMetrics.inset, y: 2,
+                                                           width: width - 2 * MenuMetrics.inset, height: 47 / 3))
+                    label.text = text
+                    label.font = .preferredFont(forTextStyle: .footnote)
+                    label.textColor = .secondaryLabel
+                    let view = MenuPanel(frame: CGRect(x: 0, y: 0, width: width, height: MenuMetrics.headerHeight))
+                    view.addSubview(label)
+                    rows.append(view)
+                case .item(let item):
+                    rows.append(row(item, iconColumn: hasIcons, isHead: false, width: width) { [weak self] row in
+                        guard let self else { return }
+                        if let inner = item.submenu {
+                            return self.show(inner, under: item, entryTop: row.convert(row.bounds, to: self).minY)
+                        }
+                        // The menu is gone before the app's code runs (memo D8).
+                        self.close()
+                        item.action()
+                    })
+                }
             }
         }
         return rows
     }
 
     private func separator(width: CGFloat) -> UIView {
-        let view = MenuPanel(frame: CGRect(x: 0, y: 0, width: width, height: 9))
-        let line = UIView(frame: CGRect(x: 0, y: 4, width: width, height: 1))
-        line.backgroundColor = .separator
+        let view = MenuPanel(frame: CGRect(x: 0, y: 0, width: width, height: MenuMetrics.separatorHeight))
+        let line = UIView(frame: CGRect(x: MenuMetrics.separatorInset, y: MenuMetrics.padding,
+                                        width: width - 2 * MenuMetrics.separatorInset, height: 1))
+        line.backgroundColor = MenuMetrics.separator
         view.addSubview(line)
         return view
     }
 
-    private func row(_ item: MenuItem, hasIcons: Bool, width: CGFloat,
-                     action: @escaping @MainActor () -> Void) -> UIView {
+    private func row(_ item: MenuItem, iconColumn: Bool, isHead: Bool, width: CGFloat,
+                     action: @escaping @MainActor (UIView) -> Void) -> UIView {
         let row = MenuRow(frame: .zero)
         let color: UIColor = !item.isEnabled ? .tertiaryLabel : item.isDestructive ? .systemRed : .label
-        let leading = MenuMetrics.inset + (hasIcons ? MenuMetrics.iconColumn : 0)
-        let trailing = MenuMetrics.inset + (item.submenu == nil ? 0 : 20)
+        let leading = MenuMetrics.inset + (iconColumn ? MenuMetrics.iconColumn : 0)
+        let trailing = MenuMetrics.inset + (item.submenu == nil && !isHead ? 0 : 20)
         let textWidth = width - leading - trailing
         var labels: [UILabel] = []
-        for (text, style, textColor) in [(item.title, UIFont.TextStyle.body, color),
+        for (text, style, textColor) in [(item.title, isHead ? UIFont.TextStyle.headline : .body, color),
                                          (item.subtitle, .footnote, item.isEnabled ? .secondaryLabel : color)] {
             guard let text else { continue }
             let label = nashiMakeDrawnLabel(.zero)
@@ -727,11 +767,11 @@ private final class MenuOverlay: UIView {
             label.textColor = textColor
             label.isAccessibilityElement = false
             let size = label.sizeThatFits(CGSize(width: textWidth, height: .greatestFiniteMagnitude))
-            label.frame = CGRect(x: leading, y: 0, width: textWidth, height: ceil(size.height))
+            label.frame = CGRect(x: leading, y: 0, width: textWidth, height: size.height)
             labels.append(label)
         }
         let textHeight = labels.reduce(0) { $0 + $1.frame.height }
-        let height = max(MenuMetrics.rowHeight, textHeight + 20)
+        let height = max(MenuMetrics.rowHeight, textHeight + 2 * MenuMetrics.textPadding)
         row.frame = CGRect(x: 0, y: 0, width: width, height: height)
         var y = (height - textHeight) / 2
         for label in labels {
@@ -748,10 +788,11 @@ private final class MenuOverlay: UIView {
                                 width: size.width, height: size.height)
             row.addSubview(view)
         }
-        if let icon = item.icon { mark(icon, centerX: MenuMetrics.inset + 12) }
-        if item.submenu != nil, let chevron = UIImage(systemName: "chevron.right",
-                                                   withConfiguration: UIImage.SymbolConfiguration(pointSize: 13)) {
-            mark(chevron, centerX: width - MenuMetrics.inset - 6)
+        if let icon = item.icon { mark(icon, centerX: MenuMetrics.iconCenter) }
+        if item.submenu != nil || isHead,
+           let chevron = UIImage(systemName: isHead ? "chevron.down" : "chevron.right",
+                                 withConfiguration: UIImage.SymbolConfiguration(pointSize: 13)) {
+            mark(chevron, centerX: width - MenuMetrics.chevronCenter)
         }
         row.isAccessibilityElement = true
         row.accessibilityLabel = item.title
@@ -778,7 +819,7 @@ private final class MenuPanel: UIView {
 }
 
 private final class MenuRow: UIView {
-    var action: (@MainActor () -> Void)?
+    var action: (@MainActor (UIView) -> Void)?
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         if action != nil { backgroundColor = .systemFill }
@@ -787,6 +828,6 @@ private final class MenuRow: UIView {
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         backgroundColor = nil
         guard let touch = touches.first, bounds.contains(touch.location(in: self)) else { return }
-        action?()
+        action?(self)
     }
 }
