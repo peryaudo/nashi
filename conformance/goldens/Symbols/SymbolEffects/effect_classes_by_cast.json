@@ -1,0 +1,83 @@
+{
+  "probe": "Symbols/SymbolEffects/effect_classes_by_cast",
+  "records": [
+    {
+      "key": "automatic",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "bounce",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "pulse",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "variableColor",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": [true, false, true, false, false]
+    },
+    {
+      "key": "appear",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    },
+    {
+      "key": "disappear",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    },
+    {
+      "key": "replace",
+      "kind": "value",
+      "value": [true, false, false, true, false]
+    },
+    {
+      "key": "magic",
+      "kind": "value",
+      "value": [true, false, false, true, false]
+    },
+    {
+      "key": "breathe",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "rotate",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "wiggle",
+      "kind": "value",
+      "value": [true, true, true, false, false]
+    },
+    {
+      "key": "drawOn",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    },
+    {
+      "key": "drawOff",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eb685a6777a43f81c62fb3e712296d108110ea9fe4aa06dd9aeb4d4caa954f5"
+}
