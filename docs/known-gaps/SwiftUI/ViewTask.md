@@ -19,6 +19,15 @@ and have no declaration on the target. Pages under https://developer.apple.com/d
 
 The two declared modifiers have their entries under `SwiftUI/View`, because `View` is not transcribed whole.
 
+## Public probes left failing
+
+- `sizing_alone_by_root_content` (PROMPT.md §7.6, no rule explains the recordings; a rare input: a controller that is
+  sized and kept, outside any window and never laid out). After `sizeThatFits` alone the oracle runs `onAppear` and the
+  action of a `Text` root only, and nothing for two colors in an `HStack`, for a `Text` with `onDisappear` or for a root
+  with `@State`; `tasks_in_sized_controller_without_window` records them for a root with `Text`, `@State` and
+  `onDisappear`. The target runs them for every root. Sizing the four roots in another order, each in a probe of its
+  own, would show whether the content or the order of sizing decides.
+
 ## Not covered on the target
 
 - `task` on the content of a `Menu` or on the content of a dialog.

@@ -95,7 +95,8 @@ What the goldens record. A question not named here has its answer in its probes'
 - U5 (oracle). On a controller never put in a window, a layout alone starts nothing, also after a state write and another
   layout (`task_in_controller_without_window`). After `sizeThatFits(in:)`, with or without a layout, `onAppear` runs
   and the actions start, not inside the call; a later write of the `id` restarts without a layout; releasing the
-  controller runs `onDisappear` and cancels (`tasks_in_sized_controller_without_window`).
+  controller runs `onDisappear` and cancels (`tasks_in_sized_controller_without_window`). Without a layout not every
+  root does so (`sizing_alone_by_root_content`).
 - U6 to U8 (oracle). An action written in `body` is on the main thread, also after suspensions; a passed `nonisolated`
   function and another actor's method are not, a `@MainActor` method is (`actor_of_closure_in_body`,
   `actor_of_passed_functions`). The priority is the one given, `userInitiated` without one
@@ -273,8 +274,9 @@ How the timed records are made:
   after `sizeThatFits` alone, after layout alone and after both, after a later write of the `id` without and with a
   layout, and after release (U5).
 - `sizing_alone_by_root_content` records `onAppear` and the action after `sizeThatFits` alone for roots with no state,
-  with no state but `onDisappear`, and with `@State` alone (U5). Until it is recorded, the target's starting of them in a
-  stateless root is not known to hold.
+  with no state but `onDisappear`, and with `@State` alone (U5). The plain `Text` root starts and the other three do not,
+  while `tasks_in_sized_controller_without_window` starts a root with `Text`, `@State` and `onDisappear`: no rule of the
+  root's content covers both, and the target starts every root (gaps file).
 
 ## Not probed
 
@@ -283,6 +285,5 @@ How the timed records are made:
 - The session's clock (R3): no probe drives a session.
 - U17: writes a few milliseconds apart, by the action or from outside. Chains with sleeps of 1, 8 and 20 ms would
   settle it.
-- U5: `sizeThatFits` on a controller outside a window whose content holds no state, and a controller taken into a window
-  after it was sized. The target treats content without state as it treats the probe's, and renders nothing outside a
-  window once the controller has been in one. Recording `onAppear` and an action in both would settle it.
+- U5: a controller taken into a window after it was sized. The target renders nothing outside a window once the
+  controller has been in one. Recording `onAppear` and an action there would settle it.
