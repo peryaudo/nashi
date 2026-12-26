@@ -425,6 +425,17 @@ The target decides these by the documentation, and where it is silent by the las
 What would settle them on the oracle is a real touch from outside of the process, by XCUITest: taps on the switch, on the label, on each segment and on the track, and a drag in three parts,
 with the written values and the calls of `onEditingChanged` shown on screen.
 
+## Not probed: control sizes
+
+`controlSize(_:)` replaces the system size of the controls within a view ([Buttons](Buttons.md), D11). The pages cited there give no metric for a
+circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any size, and every probe of this area records them at `regular`. Until
+recordings exist, the target ends the app with `View.controlSize(_:)` for the other sizes. The inputs that would settle it, each of the four controls at
+`mini`, `small`, `large` and `extraLarge` beside `regular`, in the light and the dark style:
+
+- the frame of the control, its neighbors in a stack with default spacing, its public UIKit views and sample points;
+- the spinner alone, beside a text and tinted; a toggle on and off, a slider at two values, a picker with two and with three segments;
+- one size set around a group of the four and a bordered button, the innermost of two sizes, and a size that changes while the control is shown.
+
 ## Probe coverage
 
 The compile probes exercise the new SwiftUI signatures and the documented UIKit
