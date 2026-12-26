@@ -24,7 +24,11 @@ extension Path {
     }
 
     public var boundingRect: CGRect {
-        rectangleBounds ?? roundedBounds ?? nashiSwiftUIPathBounds(geometryCommands)
+        if let box = rectangleBounds ?? roundedBounds { return box }
+        // A curve that is a path's first element is measured from (0, 1.875), whatever the curve
+        // (curve_empty_path, quad_empty_path).
+        if case .move = elements.first { return nashiSwiftUIPathBounds(geometryCommands) }
+        return nashiSwiftUIPathBounds(elements.isEmpty ? [] : [(0, [CGPoint(x: 0, y: 1.875)])] + geometryCommands)
     }
 
     internal func containsForHitTesting(_ point: CGPoint, evenOdd: Bool) -> Bool {
@@ -33,12 +37,16 @@ extension Path {
 
     public var currentPoint: CGPoint? {
         if let rectangleBounds { return rectangleBounds.origin }
-        if startsNowhere { return nil }
+        // Nor has a path that begins with a curve a current point (curve_empty_path).
+        guard case .move = elements.first, !startsNowhere else { return nil }
         var start: CGPoint?
         var current: CGPoint?
         for element in elements {
             switch element {
-            case .move(let p): start = p; current = p
+            case .move(let p):
+                // The corner of a null rectangle starts no subpath to return to (rects_degenerate).
+                if p.x != .infinity || p.y != .infinity { start = p }
+                current = p
             case .line(let p), .quadCurve(let p, _), .curve(let p, _, _): current = p
             case .closeSubpath: current = start
             }

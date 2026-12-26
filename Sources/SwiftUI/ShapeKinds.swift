@@ -417,9 +417,49 @@ extension Path {
     }
 }
 
+extension Path {
+    /// The first and last points of the subpaths that are not closed.
+    fileprivate var openEnds: [CGPoint] {
+        var ends: [CGPoint] = []
+        var first: CGPoint?, last = CGPoint.zero
+        for element in elements {
+            switch element {
+            case .move(let p):
+                if let first { ends += [first, last] }
+                first = p
+                last = p
+            case .line(let p), .quadCurve(let p, _), .curve(let p, _, _): last = p
+            case .closeSubpath: first = nil
+            }
+        }
+        if let first { ends += [first, last] }
+        return ends
+    }
+
+    /// The bounds of each curve of the path alone.
+    fileprivate var curveBoxes: [CGRect] {
+        var boxes: [CGRect] = []
+        var current = CGPoint.zero, start = CGPoint.zero
+        for element in elements {
+            switch element {
+            case .move(let p): current = p; start = p
+            case .line(let p): current = p
+            case .quadCurve(let p, _), .curve(let p, _, _):
+                var curve = Path()
+                curve.elements = [.move(to: current), element]
+                curve.representation = .elements
+                boxes.append(curve.boundingRect)
+                current = p
+            case .closeSubpath: current = start
+            }
+        }
+        return boxes
+    }
+}
+
 /// A stroked shape, whose fill is drawn as the stroke: a pen wider than a curve covers what the
 /// nonzero and even-odd rules leave out of the outline (pixels_stroked_style).
-private nonisolated protocol StrokeDrawnShape {
+nonisolated protocol StrokeDrawnShape {
     var style: StrokeStyle { get }
     /// Whether the traced path is one convex contour.
     var tracesConvex: Bool { get }
@@ -589,10 +629,12 @@ extension Path {
 }
 
 /// The outline of a stroked shape, which `stroke(style:)` gives.
-private nonisolated struct StrokedShape<Base: Shape>: SizedShape, StrokeDrawnShape {
+nonisolated struct StrokedShape<Base: Shape>: SizedShape, StrokeDrawnShape {
     let shape: Base
     let style: StrokeStyle
-    var tracesConvex: Bool { shape is any SizedShape && !(shape is any StrokeDrawnShape) }
+    var tracesConvex: Bool {
+        shape is any SizedShape && !(shape is any StrokeDrawnShape) && !(shape is any PartialShape)
+    }
     func traced(in rect: CGRect) -> Path { shape.path(in: rect) }
     var viewSizing: (@MainActor (CGSize) -> CGSize)? { (shape as? any SizedShape)?.viewSizing }
     func path(in rect: CGRect) -> Path {
@@ -605,10 +647,18 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape, StrokeDrawnSha
         var result = path.strokeOutline(style)
         if !result.elements.isEmpty {
             result.representation = .stroked
-            // The bounds hold the path's grown by half the width and the outline without dashes, miters
-            // included (stroked_style_dashed_path, stroked_style_rectangle_path).
-            result.roundedBounds = path.boundingRect.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
-                .union(path.penOutline(style).boundingBoxOfPath)
+            // The bounds hold the outline without dashes, miters included, and the box of each curve grown
+            // by half the width (stroked_style_dashed_path, stroked_style_rectangle_path). A round cap counts
+            // as its whole disc, and a pen without width has no bounds where it spans no area (SwiftUI/PathBuilding stroked_lines,
+            // stroked_curves).
+            let half = style.lineWidth / 2
+            let round = style.lineCap == .round
+            let discs = round ? path.openEnds.map { CGRect(origin: $0, size: .zero) } : []
+            var unbrokenStyle = style
+            if round { unbrokenStyle.lineCap = .butt }
+            let unbroken = path.penOutline(unbrokenStyle).boundingBoxOfPath
+            let box = (path.curveBoxes + discs).reduce(unbroken) { $0.union($1.insetBy(dx: -half, dy: -half)) }
+            result.roundedBounds = half == 0 && (box.width == 0 || box.height == 0) ? .null : box
         }
         return result
     }

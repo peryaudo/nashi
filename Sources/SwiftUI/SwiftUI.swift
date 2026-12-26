@@ -671,7 +671,7 @@ extension NavigationViewStyle where Self == StackNavigationViewStyle {
     @usableFromInline internal var roundedBounds: CGRect? = nil
     @usableFromInline internal var continuousCorners: ContinuousCorners? = nil
     @usableFromInline internal enum Representation: Equatable, Sendable {
-        case empty, rectangle, rounded, degenerateRounded, ellipse, stroked, elements
+        case empty, rectangle, rounded, degenerateRounded, ellipse, stroked, trimmedAway, elements
     }
 
     public init() {}
@@ -689,7 +689,7 @@ extension NavigationViewStyle where Self == StackNavigationViewStyle {
         guard !elements.isEmpty, end.x.isFinite && end.y.isFinite else { nashiUnimplemented("Path.addLine(to:)") }
         append(.line(to: end))
     }
-    private mutating func append(_ element: Element) {
+    internal mutating func append(_ element: Element) {
         representation = .elements
         rectangleBounds = nil
         roundedBounds = nil
@@ -702,16 +702,20 @@ extension NavigationViewStyle where Self == StackNavigationViewStyle {
         let points = [
             CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
             CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY)
-        ].map { $0.applying(transform) }
+        // A null rectangle's corners are infinite, which a multiplication by zero would lose.
+        ].map { transform == .identity ? $0 : $0.applying(transform) }
+        // Added to a path, a null rectangle makes the bounds those of all single precision (rects_degenerate).
+        let unbounded = rect.isNull && !elements.isEmpty
         representation = elements.isEmpty && transform.b == 0 && transform.c == 0 &&
             transform.a > 0 && transform.d > 0 ? .rectangle : .elements
         rectangleBounds = representation == .rectangle ? rect.applying(transform) : nil
-        roundedBounds = nil
+        let half = CGFloat(Float.greatestFiniteMagnitude) / 2
+        roundedBounds = unbounded ? CGRect(x: -half, y: -half, width: 2 * half, height: 2 * half) : nil
         elements += [.move(to: points[0]), .line(to: points[1]), .line(to: points[2]), .line(to: points[3]), .closeSubpath]
     }
     public nonisolated var body: AnyView { AnyView(DefaultShapeBody(shape: self)) }
     public nonisolated func path(in rect: CGRect) -> Path { self }
-    public var isEmpty: Bool { elements.isEmpty }
+    public var isEmpty: Bool { elements.isEmpty && representation != .trimmedAway }
     public func forEach(_ body: (Path.Element) -> Void) { elements.forEach(body) }
 
     @frozen public enum Element: BitwiseCopyable, Equatable, Sendable {

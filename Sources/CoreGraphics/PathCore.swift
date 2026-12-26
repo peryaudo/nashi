@@ -458,7 +458,12 @@ internal func pathCore(from commands: [(UInt8, [CGPoint])]) -> PathCore {
 @_silgen_name("_NashiSwiftUIPathBounds")
 @usableFromInline
 internal func nashiSwiftUIPathBounds(_ commands: [(UInt8, [CGPoint])]) -> CGRect {
-    pathCore(from: commands).finiteContours.curveBounds
+    let bounds = pathCore(from: commands).finiteContours.curveBounds
+    guard !bounds.isNull else { return bounds }
+    // SwiftUI's bounds are in single precision (SwiftUI/PathBuilding relative_turns, arc_radius).
+    let minX = Float(bounds.minX), minY = Float(bounds.minY)
+    return CGRect(x: CGFloat(minX), y: CGFloat(minY),
+                  width: CGFloat(Float(bounds.maxX) - minX), height: CGFloat(Float(bounds.maxY) - minY))
 }
 
 @_silgen_name("_NashiSwiftUIPathContains")
