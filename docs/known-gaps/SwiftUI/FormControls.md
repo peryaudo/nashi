@@ -141,7 +141,20 @@ middle by 60 points at 200 points a second, reads 64% on the simulator, the fill
 moved 41.56), and 70% on the target (the thumb moves the whole 60). One drag gives no rule; recordings of drags of several
 lengths and speeds would settle what the thumb does not follow.
 
-The same app shows, at every step, differences that no drag makes: the simulator has the `UISlider` inside the row's cell,
-the target beside the list; the hidden indicator of a horizontal `ScrollView` is 7 by 3 points at its trailing end, 84 (or
-73.67) by 3 at its leading end on the target; the form's hidden indicator lies 6 points lower; labels differ in width by up
-to 4 points (the fonts); and the target lists fewer of the form's rows off the screen.
+The goal of harness/scenario-swipe asks for this value to match, and it does not: the replay of the app fails from this step on.
+
+The same app's views differ from the simulator's apart from how far a drag carries the content, so its frames do not all
+match after any step (public views of `recorded-trees.json` against the target's):
+
+- The simulator has the `UISlider` and its parts inside the row's cell; the target has them beside the list, and has none
+  while the row is scrolled off.
+- A horizontal `ScrollView` shows one public indicator view on the simulator, 7 by 3 points at its trailing end while hidden.
+  The target shows its content view (1048 by 44 and 1200 by 100 points) and two indicator views, 84 (or 73.67) by 3.
+- The two keep different row cells off the screen. At launch the target has eight cells, at y 898.33 to 1262.33, that the
+  simulator has not; after the drags back, each has cells the other lacks.
+- The form's indicator differs: at (396, 808), 3 by 7, against y 802 at launch; after `back`, 3 by 270 at y 313.33 against
+  3 by 285.33 at y 285.33.
+
+The rows' accessibility elements off the screen differ too, and labels differ in width by up to 4 points (the fonts). The
+visible rows' frames agree where the drag ends at an end of the form. Matching the rest needs the view structure and cell
+lifetime of a SwiftUI `Form` and `ScrollView` as the simulator has them.
