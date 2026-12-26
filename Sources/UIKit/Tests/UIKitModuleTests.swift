@@ -4303,11 +4303,32 @@ final class SwiftUIAppSceneTests: XCTestCase {
                             }
                             checkInks(ink, ink, "navigation \\(style.rawValue)")
                         }
+                        // A smaller key window pictures only itself. The ink stays where the picture holds
+                        // nothing under the time or the marks: the lower half holds neither, the left half
+                        // only the time.
                         onMain {
                             window.rootViewController = controller
                             strip.removeFromSuperview()
-                            controller.view.backgroundColor = .black
+                            window.overrideUserInterfaceStyle = .light
+                            controller.view.backgroundColor = color(0xf0f0f0)
                         }
+                        checkInks(black, black, "before the smaller windows")
+                        for frame in [CGRect(x: 0, y: 437, width: 402, height: 437), CGRect(x: 0, y: 0, width: 200, height: 874)] {
+                            onMain {
+                                window.frame = frame
+                                controller.view.backgroundColor = color(0x101010)
+                            }
+                            let png = request(directory)
+                            let image = CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithData(Data(png) as CFData, nil)!, 0, nil)!
+                            precondition(image.width == Int(frame.width) * 3 && image.height == Int(frame.height) * 3,
+                                         "\\(frame): \\(image.width) by \\(image.height)")
+                        }
+                        onMain {
+                            window.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
+                            controller.view.backgroundColor = color(0x808080)
+                        }
+                        checkInks(white, black, "after the smaller windows")
+                        onMain { controller.view.backgroundColor = .black }
                         // Drawing the window is not a picture of the screen.
                         onMain {
                             let size = window.bounds.size

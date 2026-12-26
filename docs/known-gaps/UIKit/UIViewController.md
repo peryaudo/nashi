@@ -67,6 +67,8 @@ and the `Info.plist` keys of the status bar are not read.
   (a screenshot or a live stream), the simulator continually, so content that passed beyond a bound between two
   pictures is not remembered.
 - The two bounds are not recorded more closely than the memo states.
+- The picture is the key window's alone, so under a smaller key window the ink follows what that window holds of
+  each rectangle, not what lies behind it on the screen, and stays where it holds nothing of it.
 - A navigation controller below a tab bar controller, or inside SwiftUI's `NavigationStack`, is not asked: the ink
   follows the content. Neither is recorded.
 - The simulator's pictures hold no home indicator, so whether it follows the content is unknown.

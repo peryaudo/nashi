@@ -47,14 +47,15 @@ package enum StatusBarClock {
 @MainActor private var statusBarInk: (clock: CGFloat, marks: CGFloat)?
 
 /// The gray level of the status bar's ink over `rect`: white on a dark ground and black on a light
-/// one, by the mean luma of the picture's pixels there; between the two the `last` one stays
+/// one, by the mean luma of the picture's pixels there; between the two, and where the picture of a
+/// smaller key window holds none of `rect`, the `last` one stays
 /// (docs/spec/NashiHost/SessionRequests.md).
 @MainActor
 private func statusInk(over rect: CGRect, in context: CGContext, after last: CGFloat) -> CGFloat {
     guard let data = context.data else { fatalError("statusInk: the picture has no pixels to read") }
     let pixels = rect.applying(context.userSpaceToDeviceSpaceTransform).integral
         .intersection(CGRect(x: 0, y: 0, width: context.width, height: context.height))
-    guard !pixels.isEmpty else { fatalError("statusInk: \(rect) lies outside the picture") }
+    guard !pixels.isEmpty else { return last }
     // Premultiplied RGBA, so a clear pixel counts as the black behind the screen.
     let bytes = data.assumingMemoryBound(to: UInt8.self)
     var sum = 0
