@@ -86,5 +86,7 @@ app; a source in a scroll view above or below the middle, and a screen of anothe
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:626: A Menu with more items than fit, opened upward from a source at or below the middle of the screen: which items are visible when it opens. The target shows the top of the reversed list, so the first declared items are scrolled out of sight.
 - The Reader app scenario's hidden zero-size `UIImageView` in a `Menu` labeled with `Label` is absent on the target.
   The oracle recordings of `tree_label_menu`, `tree_text_menu` and `tree_image_menu` show no such view in the root, the trailing
-  navigation bar item, or the list row. The app scenario's condition for creating the hidden view remains unidentified.
+  navigation bar item, or the list row. The app scenario's condition for creating the hidden view remains unidentified; a
+  recording that could settle it reads the window tree of a `Menu` with a `Label`, a `Text` and an `Image` label at two sizes,
+  with any hidden image view and its frame.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:131: The window tree of a `Menu` in a navigation bar whose label is a `Label(_:systemImage:)`, or a `Label` with a modifier such as `labelStyle(_:)`: whether it holds an image view, and its frame.

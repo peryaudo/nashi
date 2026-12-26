@@ -350,7 +350,9 @@ there until a touch.
   length differences after turning back to portrait. The recorded thumb after the return was 1.33 points longer on iOS.
   See [the indicator findings below](#the-indicator-in-bars-and-after-turns-m14) for the later comparisons. Window-tree comparisons
   of lists under a tab bar, under other bars and without a bar, in both orientations and at several content heights, would clarify
-  when the List's edge-effect views appear.
+  when the List's edge-effect views appear. They would read the views at the bottom edge and the vertical indicator's frame, and
+  after a turn to landscape and back the indicator's frame and the content offset, with the list not scrolled beforehand.
+  The goal of `HumanApp/Reader` names and counts no probe, so that item added none for these.
 
 ## The cells an app's form keeps
 
