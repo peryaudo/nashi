@@ -171,6 +171,34 @@ class JoinedBranches(unittest.TestCase):
         self.check_both(DISPATCH, base.replace(second, second + added), base.replace(second, changed),
                         base.replace(second, changed + added))
 
+    def constant_edited_beside_new_tests(self, name):
+        """Each item edits a line of its own of one module constant and adds a test."""
+        lines = current(name).splitlines(True)
+        constant = ['FIXTURE_APP = """\\\n', "one\n", "two\n", "three\n", "four\n", "five\n", '"""\n', "\n", "\n"]
+        first_class = next(node for node in ast.parse("".join(lines)).body if isinstance(node, ast.ClassDef))
+        start = min(node.lineno for node in [first_class, *first_class.decorator_list]) - 1
+        lines[start:start] = constant
+        base = "".join(lines)
+        self.write(self.root, name, base)
+        self.git(self.root, "commit", "-q", "-m", "a constant", "--", name)
+        for item in self.items:
+            self.git(item, "reset", "-q", "--keep", "main")
+        at = end_of_last_class(lines)
+        def side(text, new):
+            changed = text.splitlines(True)
+            return "".join(changed[:at] + ["\n"] + new + changed[at:])
+        one = base.replace("one\ntwo\n", "one\ntwo of a\n")
+        two = base.replace("four\nfive\n", "four of b\nfive\n")
+        both = one.replace("four\nfive\n", "four of b\nfive\n")
+        self.check_both(name, side(one, method("a")), side(two, method("b")),
+                        side(both, method("a") + ["\n"] + method("b")))
+
+    def test_two_edits_of_one_live_session_constant_beside_new_tests_are_joined(self):
+        self.constant_edited_beside_new_tests(LIVE_SESSION)
+
+    def test_two_edits_of_one_dispatch_constant_beside_new_tests_are_joined(self):
+        self.constant_edited_beside_new_tests(DISPATCH)
+
     def test_two_tests_added_to_the_live_session_tests_are_joined(self):
         self.check_joined(LIVE_SESSION)
 

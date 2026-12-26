@@ -2325,3 +2325,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Rationale: the check had run everything that may not be listed, on the commit that lands; only the named cases that main excuses had failed. What may be listed is unchanged.
 - Rejected: continuing from the report alone (a build that failed leaves the unit tests and probes out, which only the check knows); asking failure origin inside `harness/land` (entries that come during its replays would be missed); pre-landing lints before the continuation (their rebase onto the list's commit leaves the checked tip).
 - Reversal: stop writing `continuable` in `harness/land`; the flow then lands anew.
+
+## ADR-0394 — A new test goes into a file of its own
+
+- Date: 2026-12-26.
+- Purpose: two items that each add tests no longer conflict over it (item `harness/tests-of-their-own`).
+- Decision (1): a new test goes into a file of its own by subject, unless it changes or extends a test that is there (the implementer's and the reviewer's definitions). `tools/check` runs every `harness/tests/test_*.py`, so no new file needs a line in a list that every item edits.
+- Decision (2): `tools/appends-merge` also joins `Tests/NashiBuildTests/test_live_session.py` and `harness/tests/test_dispatch.py`. For Python code it compares the test functions of the merged file, as Python's parser reads them, with those of the three files merged test by test: two changes of one test are a conflict even where their lines do not meet, and so is a result that would not hold both sides' tests whole with ours first. Every other statement, such as a constant that two items edit, is merged by its lines alone.
+- Rejected: the driver for `Sources/UIKit/Tests/UIKitModuleTests.swift`. It joins two tests appended to the last class, and it joins two lines added inside one test the same way. It has no Swift parser to tell them apart, so the file keeps git's merge.
+- Reversal: give the Swift file the driver once it can ask swift-syntax where each test begins and ends.

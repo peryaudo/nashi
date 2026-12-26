@@ -34,11 +34,12 @@ a removal against a change is a conflict. So is a longer text that keeps a line 
 which the shorter one does not: one side removed or rewrote it.
 The second case is not for a file of SOURCES: in code the longer of two changes need not mean both,
 so two changes of the same lines are a conflict there. The result of such a file must also be valid
-Python, and the statements of its module and of its classes, a method among them, must be those of
-the three files merged one statement at a time: each side's tests stand whole, ours before theirs
-where both were added at one place, and two changes of one test are a conflict even where their lines
-do not meet, while changes of two statements, neighbours or not, are none. A conflict otherwise.
-Python's own parser reads them; no file of another language is of SOURCES, for the driver cannot read
+Python, and its test functions, those of its classes among them, must be those of the three files
+merged one test at a time: each side's tests stand whole, ours before theirs where both were added at
+one place, and two changes of one test are a conflict even where their lines do not meet, while
+changes of two tests, neighbours or not, are none. A conflict otherwise. Any other statement, such as
+a constant that holds the source of an app, is merged by its lines alone. Python's own parser reads
+them; no file of another language is of SOURCES, for the driver cannot read
 where its tests begin and end. Of two insertions at one place of such a file the more deeply indented
 one is first, so that lines added at the end of a test stay in it beside a test added after it.
 Two entries may share lines of their bodies (two README changes that end with the same file, two
@@ -205,29 +206,22 @@ def head(lines):
     return next((line for line in lines if line.strip()), None)
 
 
-def statements(lines):
-    """The statements of the module and of its classes, in order, a class without its body before
-    those of the body: (what names it under its classes, its whole text as the parser reads it).
-    A function or class is named by its name, any other statement by its text."""
+def tests(lines):
+    """The test functions of the module and of its classes, in order: (its name under its classes,
+    its whole text as the parser reads it)."""
     def walk(body, under):
         for node in body:
-            name = getattr(node, "name", None)
             if isinstance(node, ast.ClassDef):
-                header = ast.ClassDef(name=name, bases=node.bases, keywords=node.keywords, body=[],
-                                      decorator_list=node.decorator_list)
-                yield under + "class " + name, under + ast.dump(header)
-                yield from walk(node.body, under + name + ".")
-            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                yield under + "def " + name, under + ast.dump(node)
-            else:
-                yield under + ast.dump(node), under + ast.dump(node)
+                yield from walk(node.body, under + node.name + ".")
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
+                yield under + node.name, ast.dump(node)
     return list(walk(ast.parse(b"".join(lines)).body, ""))
 
 
 def joined(base, ours, theirs):
-    """The three lists of statements merged one by one, or None where both sides changed one."""
+    """The three lists of tests merged one by one, or None where both sides changed one."""
     def changes(side):
-        """(what the side holds of each statement of the base, what it put before each and after all)"""
+        """(what the side holds of each test of the base, what it put before each and after all)"""
         kept, put = [None] * len(base), [[] for _ in range(len(base) + 1)]
         matcher = difflib.SequenceMatcher(None, [name for name, _ in base], [name for name, _ in side], autojunk=False)
         for tag, i1, i2, j1, j2 in matcher.get_opcodes():
@@ -290,17 +284,17 @@ def merge(base, ours, theirs, keys, source=False):
                 conflicts.append("the entry %s would be held %d times" % (json.dumps(key, ensure_ascii=False), count))
     if source and not conflicts:
         try:
-            merged = statements(result)
+            merged = tests(result)
         except (SyntaxError, ValueError) as error:
             conflicts.append("the merged file is not valid Python: %s" % error)
         else:
             try:
-                wanted = joined(statements(base), statements(ours), statements(theirs))
+                wanted = joined(tests(base), tests(ours), tests(theirs))
             except (SyntaxError, ValueError) as error:
                 conflicts.append("a file of the three is not valid Python: %s" % error)
             else:
                 if merged != wanted:
-                    conflicts.append("the merged lines do not hold each side's statements whole and in order")
+                    conflicts.append("the merged lines do not hold each side's tests whole and in order")
     return (None, conflicts) if conflicts else (result, [])
 
 
