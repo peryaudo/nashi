@@ -73,7 +73,7 @@ data = kept.read_bytes()
 if (stub / "hang").exists():
     pathlib.Path(sys.argv[3]).write_bytes(data)
     (stub / "reached").write_text(sys.argv[3])
-    time.sleep(600)
+    time.sleep(600)  # limit: stands for a bucket that hangs until the test sends the signal
 pathlib.Path(sys.argv[3]).write_bytes(data)
 '''
 
