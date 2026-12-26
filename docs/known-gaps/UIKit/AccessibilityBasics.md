@@ -99,9 +99,9 @@ rows stay open: they have no public view type to derive their properties from, a
 
 ## Element lists
 
-- `accessibilityElementCount()` and `accessibilityElement(at:)` answer as recorded for a new view, and are declared on
-  `UIView` alone. They end the process on a view that was given a list or that lists its own elements, and so does
-  writing a list to the latter. What a hosting view answers is not established; the target answers as for a new view.
+- `accessibilityElementCount()`, `accessibilityElement(at:)` and `index(ofAccessibilityElement:)` are declared on
+  `UIView` alone ([ObjectAccessibility](ObjectAccessibility.md) for a view given a list). They end the process on a view
+  that lists its own elements, and so does writing a list to it. What a hosting view answers is not established; the target answers as for a new view.
 
 ## Not declared, outside the area
 

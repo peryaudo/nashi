@@ -30,10 +30,10 @@ The area covers eight accessibility members of `NSObject`, and of `UIAccessibili
 
 - Settings cannot be switched on: no probe can change them on the oracle, and the target has no setting for them.
 - What these members read for an object that is no view under an accessibility client is not recorded.
-- Of bar button items, the unwritten label of a system item, an image item or a custom view, the traits of a disabled
-  item and of a custom view, and the element flag of a custom view end the process. `UITabBarItem` and other objects
-  that are no view read the defaults of `NSObject`.
-- The count and index of a view that was given a list, and the session's tree of one, end the process.
+- Under an accessibility client the label of a system bar button item other than `done` and `flexibleSpace` is not
+  recorded and ends the process. `UITabBarItem` and other objects that are no view read the defaults of `NSObject`.
+- The session's tree of a view that was given a list ends the process. So do the count, element and index of a view
+  that lists elements of its own.
 - `post(notification:argument:)` ends the process for `pauseAssistiveTechnology` and `resumeAssistiveTechnology`: their
   argument is an identifier of `AssistiveTechnologyIdentifier`, which is not declared.
 
@@ -54,3 +54,8 @@ launch that reads them before and after each call would settle it:
 | `hint_and_value_written_on_views` | `labelText` | "Changed" | nil |
 | `override_in_label_subclass` | `initial.element`, `.label`, `.traits` | false, "my Total", 65600 | true, "my nil", 65536 |
 | `override_in_switch_subclass` | `initial.element`, `.value`, `.traits`, `written.value` | false, "my 1", 9007199254806529, "my 1" | true, "my nil", 65536, "my seven" |
+
+`defaults_bar_button_items` and `defaults_nonview_uikit_objects` (its `barItem.element`, `.label` and `.traits`) record
+a bar button item read under an accessibility client: an element titled by the item, with trait `button`. The target,
+with no session, gives false, nil and no trait, which `defaults_system_item_labels` records for the same system item
+`done`. The same fresh-launch recording would settle it.

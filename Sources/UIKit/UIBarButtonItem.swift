@@ -159,37 +159,30 @@ open class UIBarButtonItem: UIBarItem {
     internal override var ignoresContent: Bool { systemItem != nil }
     internal override func enabledChanged() { (customView as? UIControl)?.isEnabled = isEnabled }
 
-    // docs/spec/UIKit/ObjectAccessibility.md, "Bar button items": an element that is a button and is named
-    // by its title. What a disabled item, a custom view and an item without a title read is not recorded.
+    // docs/spec/UIKit/ObjectAccessibility.md, "Bar button items": as a view does, an item reads the
+    // defaults of its class only while a session serves it, and those of NSObject otherwise.
     private var writtenIsAccessibilityElement: Bool?
     private var writtenAccessibilityLabel: String??
     private var writtenAccessibilityTraits: UIAccessibilityTraits?
     open override var isAccessibilityElement: Bool {
-        get {
-            if let writtenIsAccessibilityElement { return writtenIsAccessibilityElement }
-            if customView != nil { nashiUnimplemented("UIBarButtonItem.isAccessibilityElement with a custom view") }
-            return true
-        }
+        get { writtenIsAccessibilityElement ?? UIView.servesAccessibility }
         set { writtenIsAccessibilityElement = newValue }
     }
     open override var accessibilityLabel: String? {
         get {
             if let writtenAccessibilityLabel { return writtenAccessibilityLabel }
-            if customView != nil || systemItem != nil || (title == nil && image != nil) {
-                nashiUnimplemented("UIBarButtonItem.accessibilityLabel of an item without a title")
+            guard UIView.servesAccessibility else { return nil }
+            switch systemItem {
+            case nil: return title
+            case .done?: return "Done"
+            case .flexibleSpace?: return nil
+            default: nashiUnimplemented("UIBarButtonItem.accessibilityLabel of a system item")
             }
-            return title
         }
         set { writtenAccessibilityLabel = .some(newValue) }
     }
     open override var accessibilityTraits: UIAccessibilityTraits {
-        get {
-            if let writtenAccessibilityTraits { return writtenAccessibilityTraits }
-            if customView != nil || !isEnabled {
-                nashiUnimplemented("UIBarButtonItem.accessibilityTraits of a disabled or custom view item")
-            }
-            return .button
-        }
+        get { writtenAccessibilityTraits ?? (UIView.servesAccessibility ? .button : .none) }
         set { writtenAccessibilityTraits = newValue }
     }
 

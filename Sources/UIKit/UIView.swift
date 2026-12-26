@@ -1284,8 +1284,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { writtenAccessibilityFrame ?? (UIView.servesAccessibility ? screenRect(bounds) : .zero) }
         set { writtenAccessibilityFrame = newValue }
     }
-    // docs/spec/UIKit/AccessibilityBasics.md: what a new view answers. What a view that lists elements of
-    // its own, or one that was given a list, answers as a container is not specified.
+    // What a view that lists elements of its own answers as a container is not specified.
     private func requireNoElements(_ member: String) {
         if listedAccessibilityElements != nil { nashiUnimplemented(member) }
     }
@@ -1295,19 +1294,27 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             return super.accessibilityElements
         }
         set {
-            if newValue != nil { requireNoElements("UIView.accessibilityElements") }
+            if newValue != nil {
+                requireNoElements("UIView.accessibilityElements")
+                wasGivenAccessibilityElements = true
+            }
             super.accessibilityElements = newValue
         }
     }
+    // docs/spec/UIKit/ObjectAccessibility.md, "A view given a list".
+    private var wasGivenAccessibilityElements = false
     open func accessibilityElementCount() -> Int {
         requireNoElements("UIView.accessibilityElementCount()")
-        if accessibilityElements != nil { nashiUnimplemented("UIView.accessibilityElementCount()") }
-        return 0
+        return accessibilityElements?.count ?? (wasGivenAccessibilityElements ? NSNotFound : 0)
     }
     open func accessibilityElement(at index: Int) -> Any? {
         requireNoElements("UIView.accessibilityElement(at:)")
-        if accessibilityElements != nil { nashiUnimplemented("UIView.accessibilityElement(at:)") }
-        return nil
+        guard let elements = accessibilityElements, elements.indices.contains(index) else { return nil }
+        return elements[index]
+    }
+    open func index(ofAccessibilityElement element: Any) -> Int {
+        requireNoElements("UIView.index(ofAccessibilityElement:)")
+        return NSNotFound
     }
     // NSObject's member (docs/spec/UIKit/ObjectAccessibility.md): a view activates nothing of its own.
     open override func accessibilityActivate() -> Bool { false }

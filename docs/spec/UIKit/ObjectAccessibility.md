@@ -113,9 +113,13 @@ Each names the public probes that show it.
 - U15: the element is nil, and the call returns, at the index equal to the count and at -1 with a list, and at -1
   after `[]` and after nil (`view_list_index_out_of_range`).
 
-Unspecified until recorded: what `index(ofAccessibilityElement:)` of such a view returns for an object in the list
-(its first position, for one written twice, or another), for one not in it (`NSNotFound` or another value), and after
-`[]` and nil (`view_list_index_of_objects`; declaration from N/index(ofaccessibilityelement:), read 2026-12-26).
+- U17: `index(ofAccessibilityElement:)` of such a view returns `NSNotFound` for every object asked: one listed once,
+  one listed twice and one not listed, and so it does after `[]` and after nil (`view_list_index_of_objects`;
+  declaration from N/index(ofaccessibilityelement:), read 2026-12-26). The target returns it for every view that
+  lists no elements of its own.
+
+Not probed: the count of a view that was only ever given nil (the target keeps the 0 of a new view), and the index on
+a new view (`NSNotFound`, as above).
 
 ## Bar button items
 
@@ -126,11 +130,13 @@ Unspecified until recorded: what `index(ofAccessibilityElement:)` of such a view
   items `done` and `flexibleSpace`, and one with a custom label that has text. The labels are "Save" for the disabled
   item and "Done" for the system item `done`, and nil for the rest, the custom view's text included. A `UILabel` with
   text read as an element just before in the same probe (`labelElement`), so these were recorded in the state of the
-  next section; no recording holds them outside it.
+  next section.
+- U18 (`defaults_system_item_labels`): each of the 26 system items, `done` included, is no element and reads a nil
+  label and value and no trait. A `UILabel` with text read as no element just before (`labelElement`).
 
-The target answers these reads with the recorded values and keeps written ones. The labels of the system items are
-one string per case of `UIBarButtonItem.SystemItem`, a domain no rule generates: `defaults_system_item_labels` asks
-it whole.
+The two recordings of `done` differ with the label's, so an item follows the rule of the views: the target reads the
+values of U16 while a session serves it and those of `NSObject` otherwise, and keeps written ones. Under a session the
+labels of the system items other than `done` and `flexibleSpace` are not recorded and end the process.
 
 ## Defaults of labels and switches that differ between recordings
 
@@ -163,7 +169,7 @@ process when a session's tree is asked for and a view holds a written list.
 Public probes: `compile_*` for the declarations in `api-docs/UIKit.json`; `defaults_*` and `hint_defaults_*` (U1, U2);
 `writes_*`, `strings_*`, `elements_*`, `hint_and_value_*`, `frame_*` (U3–U5); `override_*` (U6); `activate_*`
 (U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). `defaults_bar_*` reads other bar button items (U16), and `view_list_*` the count and
-elements of a view given a list (U14, U15), `view_list_index_of_*` the index in it, and `defaults_system_*` every
-system item. `UITabBarItem` is not declared
+elements of a view given a list (U14, U15), `view_list_index_of_*` the index in it (U17), and
+`defaults_system_*` every system item (U18). `UITabBarItem` is not declared
 in `api-docs` and is not asked. Holdout probes repeat part of these
 behaviors with other inputs.
