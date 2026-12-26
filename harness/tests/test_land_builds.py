@@ -153,11 +153,8 @@ class LandBuilds(unittest.TestCase):
 
 
 class LineCase(LandBuilds):
-    # What the landings that `start` makes get after the item ID.
-    ARGUMENTS = ()
-
-    def start(self, name, prefix=()):
-        process = subprocess.Popen([*prefix, "harness/land", "Demo/" + name, *self.ARGUMENTS], cwd=self.root, env=self.env,
+    def start(self, name, prefix=(), arguments=()):
+        process = subprocess.Popen([*prefix, "harness/land", "Demo/" + name, *arguments], cwd=self.root, env=self.env,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
 
         def stop():
@@ -377,7 +374,8 @@ RANKED = ("## M1 First app first\n"
 class LineOrderTests(LineCase):
     """land-result.md, "The line": landings with an item command, which are not taken along."""
 
-    ARGUMENTS = ("--command", "true")
+    def start(self, name, prefix=()):
+        return super().start(name, prefix, ("--command", "true"))
 
     def test_the_first_rank_goes_first_then_who_waited_longest_and_a_killed_one_holds_up_nobody(self):
         with open(self.root / ".git/nashi-land.lock", "w") as line:
