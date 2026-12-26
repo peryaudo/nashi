@@ -122,7 +122,7 @@ Appending
 Stroking
 - `strokedPath` equals `stroke(style:)`'s `path(in:)`. For a polyline the box is that of the outline, a round cap or join counting as its whole disc; a curve's box grown
   by half the width counts too; without width a box without area is null (`stroked_lines`, `stroked_curves`, U15). The inner side of a join goes through the corner only
-  where both segments are too short for the offset sides to meet (`stroked_lines`). The offset of a curve is not reproduced
+  where both segments are too short for the offset sides to meet, in `CGPath`'s copy and in `strokedPath`: with one short segment, first or last, it does not (`stroked_lines`). The offset of a curve is not reproduced
   ([gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 
 Trimming
@@ -145,8 +145,6 @@ Shape and drawing
 
 - Where the offset of a curve is cut and where its control points lie (`stroked_curves`; [gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 - The arithmetic that puts the box of a small relative arc one unit of single precision from its height (`arc_radius`).
-- Whether a miter outline goes through the corner when only one of the two segments is shorter than half the width times the tangent of half the turn
-  (`stroked_lines`, asked of `CGPath` and `strokedPath`; added after the answers above).
 
 ## Not probed
 
