@@ -207,7 +207,7 @@ internal final class LiveLoad: @unchecked Sendable {
             if idle && !self.isAwaitingDelegate() { self.fail(.timedOut) } else { self.rearm() }
         }
         timer = item
-        LiveNetwork.schedule(item, on: session.work, at: .now() + deadline)
+        LiveNetwork.schedule(item, on: session.work, at: nashiMachineNow() + deadline)
     }
 
     private func active() {

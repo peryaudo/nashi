@@ -49,6 +49,98 @@ final class Flag: @unchecked Sendable {
     note("flag")
 }
 
+/// Each way to ask for a delay, with 50 ms of the machine's time between the `now` and the call.
+@MainActor func runPaused() {
+    func pause() { usleep(50_000) }
+    let dispatch = DispatchTime.now(), continuous = ContinuousClock.now, suspending = SuspendingClock.now
+    pause()
+    note("stands \\(dispatch == DispatchTime.now()) \\(continuous == ContinuousClock.now) \\(suspending == SuspendingClock.now)")
+    var deadline = DispatchTime.now() + .milliseconds(501)
+    pause()
+    DispatchQueue.main.asyncAfter(deadline: deadline) { note("deadline \\(elapsed())") }
+    var wall = DispatchWallTime.now() + .milliseconds(502)
+    pause()
+    DispatchQueue.main.asyncAfter(wallDeadline: wall) { note("wall-deadline \\(elapsed())") }
+    let source = DispatchSource.makeTimerSource(queue: .main)
+    deadline = .now() + .milliseconds(503)
+    pause()
+    source.schedule(deadline: deadline)
+    source.setEventHandler { note("source \\(elapsed())") }
+    source.resume()
+    let wallSource = DispatchSource.makeTimerSource(queue: .main)
+    wall = .now() + .milliseconds(504)
+    pause()
+    wallSource.schedule(wallDeadline: wall)
+    wallSource.setEventHandler { note("wall-source \\(elapsed())") }
+    wallSource.resume()
+    pausedSources = [source, wallSource]
+    _ = Task { @MainActor in
+        let end = ContinuousClock.now + .milliseconds(505)
+        pause()
+        try await ContinuousClock().sleep(until: end)
+        note("clock \\(elapsed())")
+    }
+    _ = Task { @MainActor in
+        let end = ContinuousClock.now + .milliseconds(506)
+        pause()
+        try await ContinuousClock().sleep(until: end, tolerance: .seconds(1))
+        note("clock-tolerant \\(elapsed())")
+    }
+    _ = Task { @MainActor in
+        let end = SuspendingClock.now + .milliseconds(507)
+        pause()
+        try await Task.sleep(until: end, clock: .suspending)
+        note("suspending \\(elapsed())")
+    }
+    _ = Task { @MainActor in
+        let end = SuspendingClock.now + .milliseconds(508)
+        pause()
+        try await Task.sleep(until: end, tolerance: .seconds(1), clock: .suspending)
+        note("suspending-tolerant \\(elapsed())")
+    }
+    // These take their `now` themselves.
+    _ = Task { @MainActor in
+        try await Task.sleep(nanoseconds: 509_000_000)
+        note("sleep \\(elapsed())")
+    }
+    _ = Task { @MainActor in
+        try await Task.sleep(for: .milliseconds(511), tolerance: .seconds(1))
+        note("sleep-for \\(elapsed())")
+    }
+    // What waits in the machine's time waits as long there, however far the session's now lies behind.
+    func machine() -> Double {
+        var time = timespec()
+        clock_gettime(CLOCK_MONOTONIC, &time)
+        return Double(time.tv_sec) + Double(time.tv_nsec) * 1.0e-9
+    }
+    func waits(_ name: String, _ wait: () -> Bool) {
+        usleep(200_000)
+        let start = machine()
+        let timedOut = wait()
+        note("\\(name) \\(timedOut) \\(machine() - start >= 0.09)")
+    }
+    waits("semaphore") { DispatchSemaphore(value: 0).wait(timeout: .now() + 0.1) == .timedOut }
+    waits("wall-semaphore") { DispatchSemaphore(value: 0).wait(wallTimeout: .now() + 0.1) == .timedOut }
+    waits("group") {
+        let group = DispatchGroup()
+        group.enter()
+        defer { group.leave() }
+        return group.wait(timeout: .now() + 0.1) == .timedOut
+    }
+    waits("repeating") {
+        let fired = DispatchSemaphore(value: 0)
+        let repeating = DispatchSource.makeTimerSource(queue: .global())
+        repeating.schedule(deadline: .now() + 0.1, repeating: 10)
+        repeating.setEventHandler { @Sendable in fired.signal() }
+        repeating.resume()
+        fired.wait()
+        repeating.cancel()
+        return true
+    }
+}
+
+nonisolated(unsafe) var pausedSources: [any DispatchSourceTimer] = []
+
 class ClockDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     let button = UIView()
@@ -71,6 +163,7 @@ class ClockDelegate: UIResponder, UIApplicationDelegate {
         self.window = window
         window.makeKeyAndVisible()
         note("launched \\(elapsed())")
+        if CommandLine.arguments.contains("paused") { runPaused() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { note("launch-after \\(elapsed())") }
         Timer.scheduledTimer(withTimeInterval: 30, repeats: false) { _ in note("thirty \\(elapsed())") }
         return true
@@ -234,6 +327,16 @@ class VirtualClockTests(unittest.TestCase):
             self.assertIn('"Fired"', fired_tree)
             # A tap that waited the five seconds out in machine time would take longer than this.
             self.assertLess(took, 4)
+
+    def test_the_time_between_a_now_and_the_call_does_not_enter_a_delay(self):
+        with self.app() as (command, lines, launch):
+            launch("--arg", "paused")
+            command("tree")
+            self.assertEqual(lines(), [
+                "launched 0", "stands true true true", "semaphore true true", "wall-semaphore true true",
+                "group true true", "repeating true true", "launch-after 500", "deadline 501", "wall-deadline 502",
+                "source 503", "wall-source 504", "clock 505", "clock-tolerant 506", "suspending 507",
+                "suspending-tolerant 508", "sleep 509", "sleep-for 511"])
 
     def test_manual_mode_moves_only_by_command(self):
         with self.app() as (command, lines, launch):

@@ -2528,3 +2528,13 @@ Accept LGPL builds of all four libraries and check their license functions again
 decoding. Keep the install separate from Nashi and put its library directories in the
 audio backend's run path. The decoder needs no network. See
 [Optional codecs](docs/spec/toolchain/optional-codecs.md) for host setup and patent terms.
+
+## ADR-0378 — A session's `now` is replaced where the toolchain reads it
+
+- Date: 2026-12-25.
+- Purpose: a delay asked for as `.now() + d` ends at exactly `d` on the session's clock, however long the machine takes over the call (item `harness/flaky-VirtualClockTests`).
+- Decision (1): NashiRuntime replaces `dispatch_time` and `dispatch_walltime`, so `now` is the session's, and the delay to a virtual deadline is not rounded. What still waits in the machine's time (repeating timer sources, `dispatch_semaphore_wait`, `dispatch_group_wait`) has its deadline converted by one function.
+- Decision (2): `ContinuousClock.now` and `SuspendingClock.now` read `swift_get_time`, which libswift_Concurrency calls directly. A constructor in NashiRuntime points that library's import of `clock_gettime`, which only `swift_get_time` uses, at a function of NashiRuntime. Rejected: a definition of `swift_get_time`, which the direct call does not reach; replacing `clock_gettime` for the whole process; building the concurrency library with patches.
+- Decision (3): a larger rounding step was rejected, since it changes short delays and only moves the limit.
+- Consequence: a loop that waits for `now` to pass a deadline, with nothing that moves the clock, does not end in a session, as one that waits for `Date()` already did not. A new toolchain is checked by `test_virtual_clock`.
+- Reversal: delete `SessionConcurrencyClock.swift` and the replacements of `dispatch_time` and `dispatch_walltime`.

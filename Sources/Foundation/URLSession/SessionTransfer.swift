@@ -295,14 +295,14 @@ internal final class SessionTransfer: @unchecked Sendable {
             self.complete(current, error: self.urlError(.timedOut, task: current))
         }
         resourceTimer = item
-        let deadline = DispatchTime.now() + limit
+        let deadline = nashiMachineNow() + limit
         resourceDeadline = deadline
         LiveNetwork.schedule(item, on: session.work, at: deadline)
     }
 
     /// Whether the resource limit has passed, whether or not its timer has been handled.
     private var isPastResourceLimit: Bool {
-        resourceDeadline.map { DispatchTime.now() >= $0 } ?? false
+        resourceDeadline.map { nashiMachineNow() >= $0 } ?? false
     }
 
     private func sent(_ total: Int64, task: URLSessionTask) {

@@ -122,9 +122,15 @@ func fetchCode(_ session: URLSession, _ request: URLRequest) async -> Int {
 }
 /// The code of a load that a limit of `limit` seconds ends: at its time on the machine's clock.
 func limited(_ limit: Double, _ session: URLSession, _ request: URLRequest) async -> Int {
-    let start = DispatchTime.now().uptimeNanoseconds
+    // `DispatchTime.now()` is the session's clock where there is one.
+    func machine() -> Double {
+        var time = timespec()
+        clock_gettime(CLOCK_MONOTONIC, &time)
+        return Double(time.tv_sec) + Double(time.tv_nsec) / 1e9
+    }
+    let start = machine()
     let result = await fetchCode(session, request)
-    let seconds = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9
+    let seconds = machine() - start
     // The server of a load that nothing ends gives up after 60 seconds.
     check(seconds >= limit && seconds < limit + 30, "a limit of \(limit) s ended after \(seconds) s")
     return result

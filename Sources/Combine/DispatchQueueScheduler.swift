@@ -179,9 +179,6 @@ extension DispatchQueue: Scheduler {
     }
 
     public var now: DispatchQueue.SchedulerTimeType {
-        if let clock = SessionClock.shared {
-            return SchedulerTimeType(DispatchTime(uptimeNanoseconds: clock.dispatchUptimeNanoseconds))
-        }
         return SchedulerTimeType(.now())
     }
 

@@ -18,13 +18,25 @@ since a sound device plays in the machine's time. On the simulator a probe runs 
 - `CACurrentMediaTime()`, on the scale of the uptime.
 - `RunLoop` and `Timer`, `TimelineView`, Combine's `Timer.publish`, run-loop, operation-queue and dispatch-queue
   schedulers, and the trigger dates and deliveries of local notifications.
+- `DispatchTime.now()`, `DispatchWallTime.now()`, `ContinuousClock.now` and `SuspendingClock.now`. The two clocks of
+  Swift concurrency read one uptime with `DispatchTime`.
 - `DispatchQueue.asyncAfter` (deadline and wall deadline), a dispatch timer source that fires once, and `Task.sleep`
-  and `Clock.sleep` with and without a tolerance; a tolerance does not move the time of the wake. A deadline given to any
-  of them has to be made from a `now` at the call (`.now() + d`, `for: d`): how long is left is
-  measured from the machine's clock at the call and rounded up to 10 ms, so that a delay of 16.7 ms is 20 ms.
+  and `Clock.sleep` with and without a tolerance; a tolerance does not move the time of the wake.
 
-The limits of a load that reaches a server do not read it: they keep the machine's time, in which the server answers
-([URLSessionLive](../Foundation/URLSessionLive.md), "Time and connectivity").
+A delay is exact: `.now() + d` ends `d` after the session's time at the `now`, and the machine's time between the `now`
+and the call does not enter it.
+
+A repeating timer source, `wait` with a timeout or wall timeout on a dispatch semaphore, group or work item, and the
+limits of a load that reaches a server keep the machine's time: a deadline made from the session's `now` is taken as
+far from the machine's now as it is from the session's at the call
+([URLSessionLive](../Foundation/URLSessionLive.md), "Time and connectivity"). A loop that waits for `now` to pass a
+deadline, with nothing that moves the clock, does not end.
+
+The pinned toolchain (Swift 6.4.3) takes `now` for `DispatchTime` and `DispatchWallTime` by `dispatch_time` and
+`dispatch_walltime`, which NashiRuntime replaces. Its two concurrency clocks take it by `swift_get_time`, which
+libswift_Concurrency calls inside itself (swiftlang/swift, `stdlib/public/Concurrency/Clock.cpp`); NashiRuntime
+replaces that library's import of `clock_gettime`, before the program starts. A program that reads `clock_gettime` or
+another C clock itself reads the machine's time.
 
 The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
 

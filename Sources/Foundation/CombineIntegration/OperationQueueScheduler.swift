@@ -201,8 +201,7 @@ extension OperationQueue: Scheduler {
 
 private func integrationDeadline(for date: Date) -> DispatchTime {
     let delay = date.timeIntervalSince(integrationDateNow())
-    let now = SessionClock.shared.map { DispatchTime(uptimeNanoseconds: $0.dispatchUptimeNanoseconds) } ?? .now()
-    return now + .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(delay).magnitude))
+    return .now() + .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(delay).magnitude))
 }
 
 private func queueRepeatInterval(_ seconds: TimeInterval) -> DispatchTimeInterval {
