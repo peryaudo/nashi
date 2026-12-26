@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/SymbolImages/drawn_box_large_title",
+  "records": [
+    {
+      "key": "heart.fillColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heart.fillBox",
+      "kind": "geometry",
+      "value": [48.666667, 34.666667, 33.0, 30.666667]
+    },
+    {
+      "key": "speaker.wave.2Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speaker.wave.2Box",
+      "kind": "geometry",
+      "value": [46.333333, 35.333333, 37.333333, 29.333333]
+    },
+    {
+      "key": "speaker.wave.3Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speaker.wave.3Box",
+      "kind": "geometry",
+      "value": [42.666667, 34.0, 44.666667, 32.333333]
+    },
+    {
+      "key": "speaker.wave.2.fillColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speaker.wave.2.fillBox",
+      "kind": "geometry",
+      "value": [46.333333, 35.333333, 37.333333, 29.333333]
+    },
+    {
+      "key": "speaker.wave.3.fillColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speaker.wave.3.fillBox",
+      "kind": "geometry",
+      "value": [42.666667, 34.0, 44.666667, 32.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["picture"],
+  "source_sha256": "f2a313c805d69bee5a474a8c4152e49f4e9c7900b8d72046dfb7c235143ac893"
+}

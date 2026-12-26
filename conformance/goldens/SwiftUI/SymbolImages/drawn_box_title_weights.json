@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/SymbolImages/drawn_box_title_weights",
+  "records": [
+    {
+      "key": "ultraLightColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ultraLightBox",
+      "kind": "geometry",
+      "value": [52.0, 38.333333, 26.0, 23.333333]
+    },
+    {
+      "key": "thinColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thinBox",
+      "kind": "geometry",
+      "value": [51.666667, 38.333333, 26.333333, 23.666667]
+    },
+    {
+      "key": "lightColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightBox",
+      "kind": "geometry",
+      "value": [51.333333, 37.666667, 27.0, 24.666667]
+    },
+    {
+      "key": "regularColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regularBox",
+      "kind": "geometry",
+      "value": [51.0, 37.333333, 27.666667, 25.333333]
+    },
+    {
+      "key": "mediumColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mediumBox",
+      "kind": "geometry",
+      "value": [51.0, 37.333333, 28.0, 25.666667]
+    },
+    {
+      "key": "semiboldColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "semiboldBox",
+      "kind": "geometry",
+      "value": [50.666667, 37.0, 28.333333, 26.0]
+    },
+    {
+      "key": "boldColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldBox",
+      "kind": "geometry",
+      "value": [50.333333, 36.666667, 29.0, 26.666667]
+    },
+    {
+      "key": "heavyColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavyBox",
+      "kind": "geometry",
+      "value": [50.333333, 36.333333, 29.333333, 27.333333]
+    },
+    {
+      "key": "blackColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blackBox",
+      "kind": "geometry",
+      "value": [50.0, 36.0, 30.0, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["picture"],
+  "source_sha256": "e30858056665ee771ea78dac61280577b04d7a0085c24c1b6770aa1f95ca1bf5"
+}

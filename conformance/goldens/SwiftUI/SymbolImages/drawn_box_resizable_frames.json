@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/SymbolImages/drawn_box_resizable_frames",
+  "records": [
+    {
+      "key": "heart.fill_80x80Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heart.fill_80x80Box",
+      "kind": "geometry",
+      "value": [25.0, 10.0, 79.333333, 79.666667]
+    },
+    {
+      "key": "heart.fill_120x60Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heart.fill_120x60Box",
+      "kind": "geometry",
+      "value": [5.0, 20.0, 119.0, 60.0]
+    },
+    {
+      "key": "bell.badge_80x80Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bell.badge_80x80Box",
+      "kind": "geometry",
+      "value": [25.0, 15.0, 78.333333, 74.0]
+    },
+    {
+      "key": "bell.badge_120x60Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bell.badge_120x60Box",
+      "kind": "geometry",
+      "value": [5.0, 23.666667, 117.666667, 55.666667]
+    },
+    {
+      "key": "square_80x80Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "square_80x80Box",
+      "kind": "geometry",
+      "value": [25.0, 10.0, 80.0, 80.0]
+    },
+    {
+      "key": "square_120x60Colored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "square_120x60Box",
+      "kind": "geometry",
+      "value": [5.0, 20.0, 119.666667, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["picture"],
+  "source_sha256": "e60f84ab532f3c7a808505eda72ecde2573209a5d2d6dbfb8bc361859df8963a"
+}

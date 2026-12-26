@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SymbolImages/drawn_box_tab_items",
+  "records": [
+    {
+      "key": "selectedColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selectedBox",
+      "kind": "geometry",
+      "value": [146.666667, 77.666667, 22.666667, 21.0]
+    },
+    {
+      "key": "otherColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherBox",
+      "kind": "geometry",
+      "value": [233.0, 76.333333, 21.666667, 23.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["picture"],
+  "source_sha256": "0ee823dd90e4340fc26faa8f33c8c295d3dcbc36253a2bdb2de1df35a7ae9a27"
+}
