@@ -501,7 +501,9 @@ launch arguments, and two arrays:
   Tap, press and type specify an `element`, `coordinate`, or direct `point`, and type
   specifies nonempty `text`. `press` also has `duration`, a number of seconds from 0.5 to 3: the
   runner holds its finger at the place for that long (`press(forDuration:)`), and the replay runs
-  `nashi tap <point> --long <duration>`. Launch may specify
+  `nashi tap <point> --long <duration>`. `Tests/PressMenuApp/recorded-trees.json` shows a context menu
+  opened by such a step: its items are in the tree of the `menu` step, and the step after it taps one.
+  Launch may specify
   Boolean `reactivate` to press Home after launch, wait for the app to enter
   the background, then activate the same app before waiting for its content.
   The Countries scenario launches directly. The oracle landing run reported
