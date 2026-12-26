@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/ParagraphStyles/raw_values_of_enumerations",
+  "records": [
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "lineBreakMode",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "writingDirection",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    },
+    {
+      "key": "specifier",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c54196dc0bcf556dc9880542dfe3c44edc6836eda59ff6c015ff6cfd51219b8"
+}

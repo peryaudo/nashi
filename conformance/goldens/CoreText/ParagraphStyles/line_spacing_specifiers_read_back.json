@@ -1,0 +1,168 @@
+{
+  "probe": "CoreText/ParagraphStyles/line_spacing_specifiers_read_back",
+  "records": [
+    {
+      "key": "unnamed.unnamed.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unnamed.unnamed.value",
+      "kind": "value",
+      "value": "5.0"
+    },
+    {
+      "key": "unnamed.maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unnamed.maximumLineSpacing.value",
+      "kind": "value",
+      "value": "10000000.0"
+    },
+    {
+      "key": "unnamed.minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unnamed.minimumLineSpacing.value",
+      "kind": "value",
+      "value": "5.0"
+    },
+    {
+      "key": "unnamed.lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unnamed.lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "maximumLineSpacing.unnamed.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumLineSpacing.unnamed.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "maximumLineSpacing.maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumLineSpacing.maximumLineSpacing.value",
+      "kind": "value",
+      "value": "5.0"
+    },
+    {
+      "key": "maximumLineSpacing.minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumLineSpacing.minimumLineSpacing.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "maximumLineSpacing.lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumLineSpacing.lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "minimumLineSpacing.unnamed.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimumLineSpacing.unnamed.value",
+      "kind": "value",
+      "value": "5.0"
+    },
+    {
+      "key": "minimumLineSpacing.maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimumLineSpacing.maximumLineSpacing.value",
+      "kind": "value",
+      "value": "10000000.0"
+    },
+    {
+      "key": "minimumLineSpacing.minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimumLineSpacing.minimumLineSpacing.value",
+      "kind": "value",
+      "value": "5.0"
+    },
+    {
+      "key": "minimumLineSpacing.lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimumLineSpacing.lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "lineSpacingAdjustment.unnamed.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineSpacingAdjustment.unnamed.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "lineSpacingAdjustment.maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineSpacingAdjustment.maximumLineSpacing.value",
+      "kind": "value",
+      "value": "10000000.0"
+    },
+    {
+      "key": "lineSpacingAdjustment.minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineSpacingAdjustment.minimumLineSpacing.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "lineSpacingAdjustment.lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineSpacingAdjustment.lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "5.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f037ae6b7434a6d2ccf787c08f918d3cf0267180c12d9d4b101a7fc45d17d2e"
+}

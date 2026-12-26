@@ -1,0 +1,328 @@
+{
+  "probe": "CoreText/ParagraphStyles/deprecated_line_spacing_layout",
+  "records": [
+    {
+      "key": "alone.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "alone.visibleRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "alone.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "alone.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 554.0],
+        [0.0, 526.0],
+        [0.0, 498.0]
+      ]
+    },
+    {
+      "key": "alone.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "alone.widths",
+      "kind": "geometry",
+      "value": [40.0, 40.0, 30.0, 30.0]
+    },
+    {
+      "key": "alone.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0, 0.0]
+    },
+    {
+      "key": "alone.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "alone.glyphs",
+      "kind": "value",
+      "value": [4, 4, 4, 3]
+    },
+    {
+      "key": "alone.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "alone.suggested.size",
+      "kind": "geometry",
+      "value": [30.0, 105.0]
+    },
+    {
+      "key": "alone.suggested.fit",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "withAdjustment.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "withAdjustment.visibleRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "withAdjustment.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "withAdjustment.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 554.0],
+        [0.0, 526.0],
+        [0.0, 498.0]
+      ]
+    },
+    {
+      "key": "withAdjustment.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "withAdjustment.widths",
+      "kind": "geometry",
+      "value": [40.0, 40.0, 30.0, 30.0]
+    },
+    {
+      "key": "withAdjustment.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0, 0.0]
+    },
+    {
+      "key": "withAdjustment.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "withAdjustment.glyphs",
+      "kind": "value",
+      "value": [4, 4, 4, 3]
+    },
+    {
+      "key": "withAdjustment.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "withAdjustment.suggested.size",
+      "kind": "geometry",
+      "value": [30.0, 105.0]
+    },
+    {
+      "key": "withAdjustment.suggested.fit",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "withMinimum.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "withMinimum.visibleRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "withMinimum.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "withMinimum.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 558.0],
+        [0.0, 534.0],
+        [0.0, 510.0]
+      ]
+    },
+    {
+      "key": "withMinimum.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "withMinimum.widths",
+      "kind": "geometry",
+      "value": [40.0, 40.0, 30.0, 30.0]
+    },
+    {
+      "key": "withMinimum.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0, 0.0]
+    },
+    {
+      "key": "withMinimum.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "withMinimum.glyphs",
+      "kind": "value",
+      "value": [4, 4, 4, 3]
+    },
+    {
+      "key": "withMinimum.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "withMinimum.suggested.size",
+      "kind": "geometry",
+      "value": [30.0, 93.0]
+    },
+    {
+      "key": "withMinimum.suggested.fit",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "negative.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "negative.visibleRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "negative.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "negative.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0],
+        [0.0, 522.0]
+      ]
+    },
+    {
+      "key": "negative.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "negative.widths",
+      "kind": "geometry",
+      "value": [40.0, 40.0, 30.0, 30.0]
+    },
+    {
+      "key": "negative.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0, 0.0]
+    },
+    {
+      "key": "negative.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "negative.glyphs",
+      "kind": "value",
+      "value": [4, 4, 4, 3]
+    },
+    {
+      "key": "negative.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "negative.suggested.size",
+      "kind": "geometry",
+      "value": [30.0, 81.0]
+    },
+    {
+      "key": "negative.suggested.fit",
+      "kind": "value",
+      "value": [0, 15]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1d0ceb1cc4659f3e3311698380fad1fd40e5bf9aac618a0e49b2cbb6cf6668"
+}

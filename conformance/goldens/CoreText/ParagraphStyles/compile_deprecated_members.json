@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/ParagraphStyles/compile_deprecated_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b939db8d1e4e54d25716026e171615197ca9d55f3277ccabf142cbcf8f9253a"
+}

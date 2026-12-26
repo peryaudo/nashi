@@ -1,0 +1,138 @@
+{
+  "probe": "CoreText/ParagraphStyles/default_values_of_numbers",
+  "records": [
+    {
+      "key": "firstLineHeadIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstLineHeadIndent.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "headIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "tailIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tailIndent.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "defaultTabInterval.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultTabInterval.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "lineHeightMultiple.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineHeightMultiple.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "maximumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumLineHeight.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "minimumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimumLineHeight.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "unnamed.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unnamed.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "paragraphSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paragraphSpacing.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "paragraphSpacingBefore.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paragraphSpacingBefore.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximumLineSpacing.value",
+      "kind": "value",
+      "value": "10000000.0"
+    },
+    {
+      "key": "minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimumLineSpacing.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4444f27e6fe815ce83848f20d22f3d64e45fbf5d183d17b1d6f6d095bf6826ea"
+}
