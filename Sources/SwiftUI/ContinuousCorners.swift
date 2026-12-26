@@ -4,10 +4,11 @@
 // docs/spec/SwiftUI/ShapeKinds.md, "The drawn edge of continuous corners".
 import Foundation
 
-/// The rectangle and the radii, each at most half the smaller side, of a continuous rounded rectangle.
-@usableFromInline internal nonisolated struct ContinuousCorners: Equatable, Sendable {
+/// The rectangle, the radii, each at most half the smaller side, and the style of a rounded rectangle.
+@usableFromInline internal nonisolated struct RoundedCorners: Equatable, Sendable {
     let rect: CGRect
     let radii: CGSize
+    let style: RoundedCornerStyle
 }
 
 /// Half a corner, from its side to the diagonal, as two cubics: distances from the side and along it,
@@ -56,12 +57,12 @@ private nonisolated func split(_ cubic: [CGPoint], at t: CGFloat) -> [CGPoint] {
 
 extension Path {
     /// Whether what is drawn of the path is not its elements but the corners of `drawnOutline`.
-    var hasContinuousCorners: Bool { representation == .rounded && continuousCorners != nil }
+    var hasContinuousCorners: Bool { representation == .rounded && roundedCorners?.style == .continuous }
 
     /// The outline that is filled, stroked and clipped to. Each half of a corner turns into a circle by
     /// the room its own side leaves.
     var drawnOutline: Path {
-        guard hasContinuousCorners, let corners = continuousCorners else { return self }
+        guard hasContinuousCorners, let corners = roundedCorners else { return self }
         let rect = corners.rect
         // A half along a vertical side, then one along a horizontal side, as distances from the corner.
         let vertical = cornerHalf(radius: corners.radii.height, across: corners.radii.width, halfSide: rect.height / 2)

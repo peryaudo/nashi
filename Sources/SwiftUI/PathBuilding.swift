@@ -86,13 +86,14 @@ public extension Path {
         guard transform != .identity else { return self }
         let axisAligned = transform.b == 0 && transform.c == 0
         let upright = axisAligned && transform.a > 0 && transform.d > 0
-        // A continuous rounded rectangle that is moved or scaled upright is built anew, its corners
-        // limited by the new sides (offset_elements).
-        if upright && representation == .rounded, let corners = continuousCorners {
+        // A rounded rectangle that is moved or scaled upright is built anew, its corners limited by
+        // the new sides (offset_elements, derived_bounds).
+        if upright && representation == .rounded, let corners = roundedCorners {
             return Path {
                 $0.addRoundedRect(in: corners.rect.applying(transform),
                                   cornerSize: CGSize(width: corners.radii.width * transform.a,
-                                                     height: corners.radii.height * transform.d))
+                                                     height: corners.radii.height * transform.d),
+                                  style: corners.style)
             }
         }
         var result = self
@@ -108,7 +109,7 @@ public extension Path {
         }
         // A shape's box is transformed, not the box of its curves (derived_bounds, ellipse_transformed).
         let box = (rectangleBounds ?? roundedBounds)?.applying(transform)
-        result.continuousCorners = nil
+        result.roundedCorners = nil
         result.rectangleBounds = representation == .rectangle && upright ? box : nil
         result.roundedBounds = result.rectangleBounds == nil ? box : nil
         if !(representation == .rectangle ? upright : axisAligned) && !elements.isEmpty {

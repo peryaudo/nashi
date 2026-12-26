@@ -118,8 +118,8 @@ Appending
   curves (`path_append_*`, U13).
 - `applying` and `offsetBy` transform the points; a shape's box is transformed, not recomputed, and an offset rectangle equals the rectangle built at the new place
   (`applying_elements`, `derived_bounds`, `offset_elements`, U14).
-- A continuous rounded rectangle under a translation or a positive axis-aligned scale is the rectangle built at the new place with the scaled corner size, which its sides
-  limit again; a moved one equals it (`offset_elements`). The target also keeps its drawn edge ([ShapeKinds](ShapeKinds.md)); no probe draws such a path.
+- A rounded rectangle of either style under a translation or a positive axis-aligned scale is the rectangle built at the new place with the scaled corner size, which its sides
+  limit again; a moved one equals it (`offset_elements`, `derived_bounds`). The target also keeps its drawn edge ([ShapeKinds](ShapeKinds.md)); no probe draws such a path.
 
 Stroking
 - `strokedPath` equals `stroke(style:)`'s `path(in:)`. For a polyline the box is that of the outline, a round cap or join counting as its whole disc; a curve's box grown
@@ -146,11 +146,10 @@ Shape and drawing
 
 ## Unspecified
 
-- Where the offset of a curve is cut and where its control points lie (`stroked_curves`; [gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
-- The arithmetic that puts the box of a small relative arc one unit of single precision from its height (`arc_radius`).
-- Whether a `.circular` rounded rectangle under a non-uniform scale limits its corners anew, as the continuous one does; the target scales its points.
-- Records added after the answers above: the outlines `CGPath` gives of the single curves of `stroked_curves` (whether it cuts and fits as `strokedPath` does), the box of a
-  shallow written cubic at three sizes and two places (`curve_bounds`), and the elements of a scaled `.circular` rounded rectangle (`derived_bounds`).
+- Which quadratics and cubics the offset is cut for, and where the control points of an asymmetric piece lie (`stroked_curves`;
+  [gaps](../../known-gaps/SwiftUI/PathBuilding.md)). The recordings show that `CGPath`'s copy gives the elements of `strokedPath`, that the cuts are at dyadic parameters and
+  that a gentle quadratic is one piece.
+- The single-precision arithmetic of a curve's box (`arc_radius`, `curve_bounds`). iOS also holds the elements in single precision (`curve_bounds`); the target in double.
 
 ## Not probed
 
