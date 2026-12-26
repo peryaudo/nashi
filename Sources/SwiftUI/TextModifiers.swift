@@ -145,13 +145,19 @@ public extension TextSelectability where Self == DisabledTextSelectability {
     static var disabled: DisabledTextSelectability { DisabledTextSelectability() }
 }
 
-internal struct TextLineDecoration: Equatable, Sendable {
+internal struct TextLineDecoration: Hashable, Sendable {
     var isActive: Bool
     var pattern: Text.LineStyle.Pattern
     var color: Color?
 
     static func == (left: Self, right: Self) -> Bool {
         left.isActive == right.isActive && left.pattern.dashes == right.pattern.dashes && left.color == right.color
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(isActive)
+        hasher.combine(pattern.dashes)
+        hasher.combine(color)
     }
 }
 

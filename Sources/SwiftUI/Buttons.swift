@@ -463,7 +463,8 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
             engine.withOpacity(opacity) {
                 let path = environment.buttonBorderShape.path(in: rect.size, controlSize: environment.controlSize)
                 if let platter, !rect.isEmpty, !HiddenLayout.active {
-                    engine.drawShape(path, paint: ShapePaint(operation: .fill(FillStyle()), color: platter), at: rect.origin)
+                    engine.drawShape(path, paint: ShapePaint(operation: .fill(FillStyle()), color: platter), at: rect.origin,
+                                     keepingIn: node)
                 }
                 return engine.withOpacity(look.labelOpacity(isEnabled: environment.isEnabled)) {
                     label.render(in: inset(rect), proposal: offered(proposal))

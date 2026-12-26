@@ -4,7 +4,8 @@
 Nashi's own behavior; no Apple API behavior is defined here. The bound: from the start of the process to
 the first `nashi tree`, and from a tap to its answer, at most 10 s of processor time each in a `full`
 build, on the two screens of `Tests/NashiBuildTests/SwiftUIStillScreens.swift`
-(`Tests/NashiBuildTests/test_still_screen_cost.py`).
+(`Tests/NashiBuildTests/test_still_screen_cost.py`). The tests also hold the first `tree` of a third
+screen, of texts of several styles, to the same bound.
 
 ## What is kept, and what waits
 
@@ -14,8 +15,12 @@ build, on the two screens of `Tests/NashiBuildTests/SwiftUIStillScreens.swift`
 - A face is asked once whether it serves a character its own glyphs do not spell.
 - The pictures of texts, shapes, gradients and resampled images are painted when a layer's `contents`
   are first read, so a `tree` paints none of them. Shadows, clips and compositing were already work of
-  the reader of a picture. The picture of a plain text without underline or strikethrough is kept by its
-  inputs; a resampled image is kept by its view, as before, and a shape view's picture by its node.
+  the reader of a picture.
+- A text of several styles keeps its layout by its runs and the offer, and its picture by that layout and
+  the colors its runs have where it is painted (`Sources/SwiftUI/TextContents.swift`).
+- A text's picture is kept by its inputs, lines under and through it included, and so is its picture
+  painted over with a gradient; a resampled image is kept by its view, as before; the picture of a shape,
+  a gradient view or a button's platter is kept by its node.
 - A trap met only while painting now ends the app at the first reading of a picture, not at the layout.
 - Each pass still walks the views of the whole screen. A change of one letter measures the new beginnings
   of the text and paints nothing until a picture is read.

@@ -44,7 +44,7 @@ extension Text {
 
     public struct LineStyle: Hashable, Sendable {
         public struct Pattern: Sendable {
-            fileprivate let bits: Int
+            internal let bits: Int
             /// The lengths of the strokes and gaps in line thicknesses, empty for an unbroken line
             /// (SwiftUI/TextModifiers/underline_drawn_place, SwiftUI/TextContents/attributed_line_patterns).
             internal var dashes: [CGFloat] {
@@ -810,6 +810,81 @@ private struct StyledLine {
 private struct StyledLayout {
     var size: CGSize
     var lines: [StyledLine]
+    /// Where the links lie, from the text's origin.
+    var links: [CGRect] = []
+}
+
+/// What a run gives its layout.
+private struct StyledRunKey: Hashable {
+    let text: [UInt8]
+    let set: TextFaceKey
+    let numbers: [UInt64]
+    let color: UIColor
+    let background: UIColor?
+    let underline: TextLineDecoration?
+    let strikethrough: TextLineDecoration?
+    let link: Bool
+
+    @MainActor init(_ run: StyledRun) {
+        text = Array(run.string.utf8)
+        set = TextFaceKey(font: run.font, face: run.face)
+        numbers = [run.spacing, run.baselineOffset, run.ascender, run.lineHeight, run.step].map { Double($0).bitPattern }
+        (color, background, link) = (run.color, run.background, run.link)
+        (underline, strikethrough) = (run.underline, run.strikethrough)
+    }
+}
+
+/// Every input of `styledLayout`; the last run is the style of an empty text.
+private struct StyledLayoutKey: Hashable {
+    let text: TextLayoutKey
+    let runs: [StyledRunKey]
+}
+
+/// Every input of `styledImage`: its layout's, where its rect lies against the part shown, and each
+/// run's colors as they look where it is painted.
+private struct StyledPictureKey: Hashable {
+    let layout: StyledLayoutKey
+    let numbers: [UInt64]
+    let colors: [CGColor?]
+}
+
+@MainActor private enum StyledCache {
+    static var layouts = TextStore<StyledLayoutKey, StyledLayout>(capacity: 1 << 20)
+    static var pictures = TextStore<StyledPictureKey, UIImage?>(capacity: 1 << 26)
+}
+
+/// The layout of runs for one offer, worked out once for the same inputs.
+@MainActor private func keptStyledLayout(_ runs: [StyledRun], empty: StyledRun, proposal: CGSize,
+                                         alignment: TextAlignment, direction: LayoutDirection,
+                                         modifiers: TextLayoutModifiers) -> (key: StyledLayoutKey, layout: StyledLayout) {
+    let key = StyledLayoutKey(text: TextLayoutKey("", font: empty.font, face: empty.face, proposal: proposal,
+                                                  alignment: alignment, direction: direction, modifiers: modifiers,
+                                                  scale: UIScreen.main.scale),
+                              runs: (runs + [empty]).map { StyledRunKey($0) })
+    if let kept = StyledCache.layouts[key] { return (key, kept) }
+    let made = styledLayout(runs, empty: empty, proposal: proposal, alignment: alignment, direction: direction,
+                            modifiers: modifiers)
+    StyledCache.layouts.keep(made, for: key, holding: runs.reduce(0) { $0 + $1.string.utf8.count + 1 })
+    return (key, made)
+}
+
+/// `styledImage`, painted once for the same inputs.
+@MainActor private func keptStyledImage(_ kept: (key: StyledLayoutKey, layout: StyledLayout), rect: CGRect,
+                                        visible: CGRect, environment: EnvironmentValues) -> UIImage? {
+    func painted() -> UIImage? { styledImage(kept.layout, rect: rect, visible: visible, environment: environment) }
+    let scale = UIScreen.main.scale
+    let pixels = visible.width * scale * visible.height * scale
+    guard pixels.isFinite, pixels <= CGFloat(1 << 24) else { return painted() }
+    let colors = kept.key.runs.flatMap { run in
+        [run.color, run.background,
+         run.underline?.color.map { environment.resolved($0.uiColor) },
+         run.strikethrough?.color.map { environment.resolved($0.uiColor) }].map { $0?.cgColor }
+    }
+    let key = StyledPictureKey(layout: kept.key, numbers: TextPictureKey.placing(rect, visible: visible), colors: colors)
+    if let image = StyledCache.pictures[key] { return image }
+    let image = painted()
+    StyledCache.pictures.keep(image, for: key, holding: Int(pixels.rounded(.up)) * 4)
+    return image
 }
 
 @MainActor private func styledLayout(_ runs: [StyledRun], empty: StyledRun, proposal: CGSize,
@@ -879,7 +954,9 @@ private struct StyledLayout {
     }
     let width = Text.boundedWidth(result.map(\.frame), limit: limit)
     let height = placed.last.map { $0.top + $0.height } ?? 0
-    return StyledLayout(size: CGSize(width: limit == 0 ? 0 : rounded(width), height: rounded(height)), lines: result)
+    var layout = StyledLayout(size: CGSize(width: limit == 0 ? 0 : rounded(width), height: rounded(height)), lines: result)
+    layout.links = linkAreas(layout)
+    return layout
 }
 
 /// `truncatedLine` over runs: the ellipsis takes the style of what it follows, or at the head
@@ -1099,16 +1176,16 @@ extension ViewEngine {
             for index in runs.indices { runs[index].string = modifiers.cased(runs[index].string) }
         }
         // Sizing, baselines, links and drawing ask for the same sizes.
-        var made: [[CGFloat]: StyledLayout] = [:]
+        var made: [[CGFloat]: (key: StyledLayoutKey, layout: StyledLayout)] = [:]
         let styled = { (size: CGSize) in
-            if let layout = made[layoutKey(size)] { return layout }
-            let layout = styledLayout(runs, empty: fallback, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
-            made[layoutKey(size)] = layout
-            return layout
+            if let kept = made[layoutKey(size)] { return kept }
+            let kept = keptStyledLayout(runs, empty: fallback, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
+            made[layoutKey(size)] = kept
+            return kept
         }
         let sizing: (CGSize) -> CGSize = uniform
             ? { Text.measure(content, font: first.font, face: first.face, proposal: $0, alignment: alignment, direction: direction, modifiers: modifiers) }
-            : { styled($0).size }
+            : { styled($0).layout.size }
         var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: sizing,
                                 rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil,
                                 textSpacing: TextSpacing(font: first.font, scale: UIScreen.main.scale), draw: { rect, proposal in
@@ -1117,7 +1194,7 @@ extension ViewEngine {
             self.accessibility.text(content, enabled: environment.isEnabled, changing: interval != nil, in: rect)
             // Opening a link needs `openURL`, which is not declared. A button takes the taps of its label.
             if environment.isEnabled && environment.buttonContent == nil && runs.contains(where: \.link) {
-                for area in linkAreas(styled(rect.size)) {
+                for area in styled(rect.size).layout.links {
                     self.tapRegions.append(.init(node: ObjectIdentifier(node), rect: area.offsetBy(dx: rect.minX, dy: rect.minY), count: 1,
                                                  action: .gesture({ nashiUnimplemented("OpenURLAction.callAsFunction(_:)") }), masks: []))
                 }
@@ -1152,8 +1229,11 @@ extension ViewEngine {
                     painted(Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible,
                                        color: first.color, environment: environment, proposal: proposal, modifiers: modifiers))
                 }
-            } else if let image = painted(styledImage(styled(rect.size), rect: rect, visible: visible, environment: environment)) {
-                self.drawImage(image, in: visible)
+            } else {
+                let kept = styled(rect.size)
+                self.drawPicture(in: visible) {
+                    painted(keptStyledImage(kept, rect: rect, visible: visible, environment: environment))
+                }
             }
             return [:]
         })
@@ -1161,7 +1241,7 @@ extension ViewEngine {
             guard !uniform else {
                 return Text.baselines(content, font: first.font, face: first.face, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
             }
-            let lines = styled(size).lines
+            let lines = styled(size).layout.lines
             let scale = UIScreen.main.scale
             guard let top = lines.first, let bottom = lines.last else { return nil }
             return TextBaselines(first: (top.ascent * scale).rounded() / scale,

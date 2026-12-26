@@ -112,6 +112,13 @@ class StillScreenCostTests(unittest.TestCase):
         self.assertIn("BODY still", self.log().splitlines())
         self.assertLessEqual(used, PROCESSOR_SECONDS)
 
+    def test_the_first_tree_of_texts_of_several_styles_comes_soon(self):
+        self.launch("--arg", "styled")
+        self.command("tree")
+        used = self.processor_seconds()
+        self.assertIn("BODY styled", self.log().splitlines())
+        self.assertLessEqual(used, PROCESSOR_SECONDS)
+
     def test_a_text_out_of_sight_is_not_asked_for_its_paint(self):
         self.launch("--arg", "below")
         self.command("tree")

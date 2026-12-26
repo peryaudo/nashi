@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Two screens that keep still but for what one asks of them (test_still_screen_cost.py): a full screen of
+// Screens that keep still but for what one asks of them (test_still_screen_cost.py): a full screen of
 // pictures, texts and buttons, and, with the argument `page`, a list whose row opens a turned cover that
 // types a text beside a mark that changes without end. With `below`, a screen whose one text is scrolled
-// out of sight. Each body that runs prints a line.
+// out of sight, and with `styled`, one of texts of several styles, decorated texts and gradients. Each body that
+// runs prints a line.
 import SwiftUI
 import UIKit
 
@@ -128,6 +129,30 @@ private struct BelowTheFold: View {
     }
 }
 
+// Texts of several styles, lines under and through texts, and gradients, over the whole of one.
+private struct Styled: View {
+    var body: some View {
+        let _ = evaluated("styled")
+        VStack(spacing: 8) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(0..<10, id: \.self) { index in
+                        Text(passage(index).prefix(100)).bold()
+                            + Text(passage(index).suffix(100)).italic().foregroundColor(.indigo).underline()
+                    }
+                }
+                .padding(8)
+            }
+            .background(Color.white.opacity(0.85))
+            Text("下線のある文").underline(color: .red).strikethrough()
+            Text("色の移る文").font(.largeTitle)
+                .foregroundStyle(LinearGradient(colors: [.blue, .purple], startPoint: .leading, endPoint: .trailing))
+        }
+        .padding()
+        .background { LinearGradient(colors: [.yellow, .orange], startPoint: .top, endPoint: .bottom).ignoresSafeArea() }
+    }
+}
+
 private final class Delegate: NSObject, UIApplicationDelegate {
     static var orientations = UIInterfaceOrientationMask.portrait
 
@@ -152,6 +177,8 @@ private struct StillScreens: App {
         WindowGroup {
             if CommandLine.arguments.contains("below") {
                 BelowTheFold()
+            } else if CommandLine.arguments.contains("styled") {
+                Styled()
             } else if CommandLine.arguments.contains("page") {
                 Rows()
             } else {

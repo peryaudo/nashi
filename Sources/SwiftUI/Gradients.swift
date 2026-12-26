@@ -50,7 +50,7 @@ extension LinearGradient: View {}
 
 extension LinearGradient: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        gradientLayout(gradientPaint, engine: engine, environment: environment)
+        gradientLayout(gradientPaint, engine: engine, environment: environment, node: node)
     }
 }
 
@@ -70,7 +70,7 @@ extension RadialGradient: View {}
 
 extension RadialGradient: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        gradientLayout(gradientPaint, engine: engine, environment: environment)
+        gradientLayout(gradientPaint, engine: engine, environment: environment, node: node)
     }
 }
 
@@ -124,9 +124,13 @@ extension EnvironmentValues {
     }
 
     /// Rendered text in its gradient, if it has one.
-    internal func paintedText(_ image: UIImage, own: ForegroundPaint?, visible: CGRect, mapping: CGRect) -> UIImage? {
+    @MainActor internal func paintedText(_ image: UIImage, own: ForegroundPaint?, visible: CGRect, mapping: CGRect) -> UIImage? {
         guard let gradient = foregroundGradient(own: own) else { return image }
-        return gradient.image(over: image, visible: visible, mapping: mapping)
+        let key = TextGradientKey(image, paint: gradient.paint, visible: visible, mapping: mapping)
+        let pixels = image.cgImage.map { $0.width * $0.height } ?? 0
+        func painted() -> UIImage? { gradient.image(over: image, visible: visible, mapping: mapping) }
+        guard pixels <= 1 << 24 else { return painted() }
+        return TextCache.value(key, in: \.gradients, holding: pixels * 4, make: painted)
     }
 }
 
@@ -158,7 +162,7 @@ extension EnvironmentValues {
 }
 
 /// Fills the rectangle a view is given. `mapping`, in window coordinates, is the rectangle of the unit points.
-@MainActor private func gradientLayout(_ paint: GradientPaint, engine: ViewEngine, environment: EnvironmentValues, mapping: CGRect? = nil) -> ViewLayout {
+@MainActor private func gradientLayout(_ paint: GradientPaint, engine: ViewEngine, environment: EnvironmentValues, node: ViewNode, mapping: CGRect? = nil) -> ViewLayout {
     ViewLayout(count: 1, draw: { rect, _ in
         guard !HiddenLayout.active else { return [:] }
         let scale = UIScreen.main.scale
@@ -166,7 +170,7 @@ extension EnvironmentValues {
                           height: (rect.height * scale).rounded(.toNearestOrEven) / scale)
         var shape = ShapePaint(operation: .fill(FillStyle()), color: nil, gradient: ResolvedGradient(paint, environment: environment))
         shape.mapping = mapping.map { $0.offsetBy(dx: -rect.minX, dy: -rect.minY) } ?? CGRect(origin: .zero, size: size)
-        engine.drawShape(Path(CGRect(origin: .zero, size: size)), paint: shape, at: rect.origin)
+        engine.drawShape(Path(CGRect(origin: .zero, size: size)), paint: shape, at: rect.origin, keepingIn: node)
         return [:]
     })
 }
@@ -176,7 +180,7 @@ private nonisolated struct MappedGradient: View, LayoutView {
     let mapping: CGRect
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        gradientLayout(paint, engine: engine, environment: environment, mapping: mapping)
+        gradientLayout(paint, engine: engine, environment: environment, node: node, mapping: mapping)
     }
 }
 

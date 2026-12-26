@@ -221,7 +221,10 @@ extension Text {
         let key = TextPictureKey(TextLayoutKey(modifiers.cased(text), font: font, face: face, proposal: offer,
                                                alignment: environment.multilineTextAlignment,
                                                direction: environment.layoutDirection, modifiers: modifiers, scale: scale),
-                                 rect: rect, visible: visible, color: color.cgColor)
+                                 rect: rect, visible: visible, color: color.cgColor,
+                                 lines: [modifiers.underline, modifiers.strikethrough].map {
+                                     TextDecorationKey($0, environment: environment)
+                                 })
         let font = layout.font
         let fill = color.cgColor
         let top = CGPoint(x: rect.minX - visible.minX, y: visible.height + (visible.minY - rect.minY))
@@ -246,20 +249,21 @@ extension Text {
             guard let image = context.makeImage() else { nashiUnimplemented("Text") }
             return image
         }
-        if modifiers.decorates {
-            let image = whole()
-            return LazyPicture(scale: scale) { image }
-        }
-        if let context = bitmap(1, 1) { paint(context, false) }
+        if !modifiers.decorates, let context = bitmap(1, 1) { paint(context, false) }
         let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
-        guard !overflow, pixels <= 1 << 24 else { return LazyPicture(scale: scale, whole) }
-        return LazyPicture(scale: scale) {
+        let keptOrPainted: @MainActor () -> CGImage = {
+            guard !overflow, pixels <= 1 << 24 else { return whole() }
             let kept = TextCache.value(key, in: \.pictures, holding: pixels * 4) {
                 UIImage(cgImage: whole(), scale: scale, orientation: .up)
             }
             guard let image = kept?.cgImage else { nashiUnimplemented("Text") }
             return image
         }
+        if modifiers.decorates {
+            let image = keptOrPainted()
+            return LazyPicture(scale: scale) { image }
+        }
+        return LazyPicture(scale: scale, keptOrPainted)
     }
 
     /// Fills the glyphs of a layout's lines. `origin` is the text's top-left corner in the context,

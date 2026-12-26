@@ -72,18 +72,53 @@ internal struct TextWidthKey: Hashable {
     let set: TextFaceKey
 }
 
-/// Every input of the picture of a text without a line under or through it: its layout's, where its rect
-/// lies against the part shown, that part's size and the color.
+/// A line under or through a text as it is painted: its `NSUnderlineStyle` bits and its own color,
+/// nil where it takes the text's.
+internal struct TextDecorationKey: Hashable {
+    let bits: Int
+    let color: CGColor?
+
+    @MainActor init?(_ decoration: TextLineDecoration?, environment: EnvironmentValues) {
+        guard let decoration, decoration.isActive else { return nil }
+        bits = decoration.pattern.bits
+        color = decoration.color.map { environment.resolved($0.uiColor).cgColor }
+    }
+}
+
+/// Every input of the picture of a text of one style: its layout's, where its rect lies against the part
+/// shown, that part's size, the color and the lines under and through it.
 internal struct TextPictureKey: Hashable {
     let layout: TextLayoutKey
     let numbers: [UInt64]
     let color: CGColor
+    let lines: [TextDecorationKey?]
 
-    init(_ layout: TextLayoutKey, rect: CGRect, visible: CGRect, color: CGColor) {
+    init(_ layout: TextLayoutKey, rect: CGRect, visible: CGRect, color: CGColor, lines: [TextDecorationKey?]) {
         self.layout = layout
-        numbers = [rect.minX - visible.minX, visible.minY - rect.minY, visible.width, visible.height]
-            .map { Double($0).bitPattern }
+        numbers = Self.placing(rect, visible: visible)
         self.color = color
+        self.lines = lines
+    }
+
+    /// What a picture of the part `visible` of a text in `rect` takes from the two rects.
+    static func placing(_ rect: CGRect, visible: CGRect) -> [UInt64] {
+        [rect.minX - visible.minX, visible.minY - rect.minY, visible.width, visible.height]
+            .map { Double($0).bitPattern }
+    }
+}
+
+/// Every input of a text's picture painted over with a gradient: the picture, the gradient and where
+/// its unit points lie against the part shown.
+internal struct TextGradientKey: Hashable {
+    let mask: UIImage
+    let paint: GradientPaint
+    let numbers: [UInt64]
+
+    init(_ mask: UIImage, paint: GradientPaint, visible: CGRect, mapping: CGRect) {
+        self.mask = mask
+        self.paint = paint
+        numbers = [mapping.minX - visible.minX, mapping.minY - visible.minY, mapping.width, mapping.height]
+            .map { Double($0).bitPattern }
     }
 }
 
@@ -91,6 +126,7 @@ internal struct TextPictureKey: Hashable {
     var layouts = TextStore<TextLayoutKey, TextLayoutResult>(capacity: 1 << 20)
     var widths = TextStore<TextWidthKey, CGFloat>(capacity: 1 << 20)
     var pictures = TextStore<TextPictureKey, UIImage?>(capacity: 1 << 26)
+    var gradients = TextStore<TextGradientKey, UIImage?>(capacity: 1 << 26)
 }
 
 @MainActor internal enum TextCache {
