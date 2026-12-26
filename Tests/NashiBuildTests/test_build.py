@@ -3795,6 +3795,34 @@ precondition(germanSize.width > englishSize.width)
             self.assertGreater(min(columns(found(markdown, link))), max(columns(found(markdown, black))))
             self.assertLess(max(columns(found(markdown, link))), 250 * 3)
 
+    def test_swiftui_divider_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-divider-picture-") as scratch:
+            executable = Path(scratch) / "divider-picture"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIDividerPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            watched = WatchedSession(self, scratch)
+            watched.command("install", "divider-picture", executable)
+            session = watched.command("run", "divider-picture", "--appearance", "light").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                watched.command("clock")
+                image = Path(scratch) / "divider.png"
+                watched.command("screenshot", "-o", str(image))
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            pixel = png_pixels(image.read_bytes())
+            white = (255, 255, 255)
+            # One pixel across each line has the recorded color (SwiftUI/Appearance/light_divider_white_ground).
+            across = [pixel(201 * 3, row) for row in range(100 * 3, 200 * 3)]
+            self.assertEqual([color for color in across if color != white], [(198, 198, 200)])
+            down = [pixel(column, 250 * 3) for column in range(402 * 3)]
+            self.assertEqual([color for color in down if color != white], [(198, 198, 200)])
+
     def test_swiftui_tab_bar_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-tab-bar-picture-") as scratch:
             executable = Path(scratch) / "tab-bar-picture"

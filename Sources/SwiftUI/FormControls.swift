@@ -158,13 +158,15 @@ extension Divider: LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             vertical ? CGSize(width: pixel, height: idealDimension(offer.height)) : CGSize(width: idealDimension(offer.width), height: pixel)
         }, draw: { rect, _ in
-            // The recorded dark line covers one whole pixel, and the light one does the same.
+            // The recorded line covers one whole pixel.
             var line = rect
             let scale = UIScreen.main.scale
             line.origin = CGPoint(x: (rect.minX * scale).rounded() / scale, y: (rect.minY * scale).rounded() / scale)
-            // The dark color is SwiftUI/Appearance/dark_lines_grounds_points over black.
+            // SwiftUI/Appearance/light_divider_white_ground, light_divider_black_ground and
+            // light_divider_colored_ground; the white one records the dark color too.
             engine.drawColor(environment.colorScheme == .dark
-                ? UIColor(red: 84.0 / 255, green: 84.0 / 255, blue: 88.0 / 255, alpha: 0.6) : .gray, in: line)
+                ? UIColor(red: 84.0 / 255, green: 84.0 / 255, blue: 88.0 / 255, alpha: 0.6)
+                : UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 0.29), in: line)
             return [:]
         }).textless()
     }

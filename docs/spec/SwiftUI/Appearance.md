@@ -245,7 +245,7 @@ observed by pixels of `drawHierarchy`. Values are in steps of 255, over the blac
 |---|---|
 | `SystemFont/dark_navigation_bar_points` | a text button's shape is (25, 25, 25) inside, its top rim (50, 50, 50), its text at most (243, 243, 243); the large title is white |
 | `SystemFont/dark_back_button_points` | the back button's circle is (25, 25, 25) and the brightest pixel of its mark (244, 243, 244); the tinted button is not verified |
-| `Appearance/dark_lines_grounds_points` | a list's separator is (56, 56, 59), its row (28, 28, 30), its ground and an empty list's black; a `Divider` is (50, 50, 53) |
+| `Appearance/dark_lines_grounds_points` | a list's separator is (56, 56, 59), its row (28, 28, 30), its ground and an empty list's black; a `Divider` is (50, 50, 53), explained [below](#divider-over-three-grounds) |
 | `Appearance/dark_toggle_slider_points` | a switch's track is (48, 209, 88) on and (70, 70, 73) off, its thumb white; a slider's thumb is white, its filled track (0, 145, 255), the rest (25, 25, 25) |
 | `SystemFont/dark_search_field_points` | none: the oracle's runs did not agree (quarantined) |
 | `SystemFont/dark_picker_progress_points` | a segmented picker's track is (28, 28, 31), its selected segment (90, 90, 95) and its titles white; the brightest spoke of `ProgressView` is (110, 110, 114) |
@@ -254,9 +254,18 @@ The holdout samples the segmented picker and `ProgressView`, and the switches an
 
 ## `Divider` over three grounds
 
-`Appearance/light_divider_white_ground`, `light_divider_black_ground` and `light_divider_colored_ground` ask the color and opacity of a horizontal and a vertical
-`Divider` with the window's [overrideUserInterfaceStyle](https://developer.apple.com/documentation/uikit/uiview/overrideuserinterfacestyle) set to light, each line
-centered between two pixels. The white one also asks the horizontal line in the dark style. No answer is recorded yet, and no value of the light line is taken without one.
+`Appearance/light_divider_white_ground`, `light_divider_black_ground` and `light_divider_colored_ground` draw a horizontal and a vertical `Divider` with the
+window's [overrideUserInterfaceStyle](https://developer.apple.com/documentation/uikit/uiview/overrideuserinterfacestyle) set to light, each line centered between
+two pixels; the white one also draws the horizontal line in the dark style. Each line covers one pixel across, the same color in both directions.
+
+| Ground | Light line | Dark line |
+|---|---|---|
+| white (255, 255, 255) | (198, 198, 200) | (152, 152, 155) |
+| black | (17, 17, 19) | (50, 50, 53), from `dark_lines_grounds_points` |
+| (255, 102, 0) | (198, 90, 19) | not asked |
+
+A line is therefore (60, 60, 67) at opacity 0.29 in the light style and (84, 84, 88) at 0.6 in the dark style, composited over the ground. `UIColor.separator`
+records other opacities ([ElevatedLevel](../UIKit/ElevatedLevel.md)).
 
 ## Oracle answers used in the implementation
 
