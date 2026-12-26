@@ -18,21 +18,36 @@ import Glibc
         return processorTime() - start
     }
 
-    /// The cost of painting the view in a new host, and of being asked for the same view again.
-    static func costs(_ view: AnyView) -> (first: Double, again: Double) {
-        let host = UIHostingController(rootView: view)
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 874))
-        window.rootViewController = host
-        let first = spent {
-            window.makeKeyAndVisible()
-            window.layoutIfNeeded()
+    /// Reads every layer's contents, so that a picture that waits for a reader is painted within the cost.
+    static func read(_ layer: CALayer) {
+        _ = layer.contents
+        layer.sublayers?.forEach(read)
+    }
+
+    /// The smallest cost of each view over runs that take the views in turn: of painting it in a new
+    /// host, and of being asked for it again in a host that has drawn it. A busy machine only adds to a run.
+    static func costs(_ views: [AnyView]) -> [(first: Double, again: Double)] {
+        var least = views.map { _ in (first: Double.infinity, again: Double.infinity) }
+        for _ in 0..<15 {
+            for (index, view) in views.enumerated() {
+                let host = UIHostingController(rootView: view)
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 874))
+                window.rootViewController = host
+                let first = spent {
+                    window.makeKeyAndVisible()
+                    window.layoutIfNeeded()
+                    read(window.layer)
+                }
+                let again = spent {
+                    host.rootView = view
+                    window.layoutIfNeeded()
+                    read(window.layer)
+                }
+                window.isHidden = true
+                least[index] = (min(least[index].first, first), min(least[index].again, again))
+            }
         }
-        let again = spent {
-            host.rootView = view
-            window.layoutIfNeeded()
-        }
-        window.isHidden = true
-        return (first, again)
+        return least
     }
 
     /// The red byte of the view's center.
@@ -55,7 +70,7 @@ import Glibc
     }
 
     static func main() {
-        _ = costs(AnyView(Color.red))
+        _ = costs([AnyView(Color.red)])
         var failures: [String] = []
         for (width, height) in [(80.0, 80.0), (360.0, 200.0)] {
             for line in [1.0, 4.0, 24.0] {
@@ -67,13 +82,15 @@ import Glibc
                     AnyView(shape.stroke(style: style).frame(width: width, height: height))
                 }
                 func compare<S: Shape>(_ name: String, circular: S, continuous: S) {
-                    let limit = 3 * costs(outlined(circular)).first
-                    for (form, view) in [("stroke(_:style:)", painted(continuous)), ("stroke(style:)", outlined(continuous))] {
-                        let cost = costs(view).first
+                    let measured = costs([outlined(circular), painted(continuous), outlined(continuous)]).map(\.first)
+                    let limit = 3 * measured[0]
+                    for (form, cost) in zip(["stroke(_:style:)", "stroke(style:)"], measured.dropFirst()) {
                         if !(cost <= limit) {
                             failures.append("\(name) \(form) \(width)x\(height) line \(line): \(cost) ms, limit \(limit) ms")
                         }
                     }
+                    // Outlines over the limit are slow enough that measuring the rest would outlast the test.
+                    precondition(failures.isEmpty, failures.joined(separator: "\n"))
                 }
                 compare("RoundedRectangle", circular: RoundedRectangle(cornerRadius: 24, style: .circular),
                         continuous: RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -88,7 +105,7 @@ import Glibc
             ("gradient", AnyView(Capsule(style: .continuous).stroke(gradient, lineWidth: 4).frame(width: 150, height: 250))),
         ]
         for (name, picture) in pictures {
-            let cost = costs(picture)
+            let cost = costs([picture])[0]
             if !(cost.again < cost.first / 4) { failures.append("the same \(name) picture again: \(cost.again) ms after \(cost.first) ms") }
         }
         // A kept picture is not shown for another gradient.

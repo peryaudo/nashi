@@ -5014,7 +5014,8 @@ precondition(germanSize.width > englishSize.width)
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            # Every picture is painted 15 times, so a full machine takes minutes without hanging.
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=4 * HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_image_follows_the_content_scheme(self):
