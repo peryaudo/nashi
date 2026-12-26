@@ -2816,8 +2816,9 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))  # runpy does not add it.
     import nashi_notifications
     notification_commands = nashi_notifications.add_commands(commands)
-    import nashi_viewer
-    nashi_viewer.add_command(commands, session_id)
+    view = commands.add_parser("view", help="open a GTK window on a running session")
+    view.add_argument("session", nargs="?", type=session_id)
+    view.add_argument("--report-ready", action="store_true", help=argparse.SUPPRESS)
     clock = commands.add_parser("clock", help="show or move the session's clock")
     clock.add_argument("operation", nargs="?", choices=("advance", "set", "mode"))
     clock.add_argument("value", nargs="?")
@@ -2831,7 +2832,7 @@ def main():
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
     for command in (build, install, run, path, tree, audio, screenshot, tap, type_text, lifecycle, network, appearance,
-                    orientation, clock, *notification_commands):
+                    orientation, clock, view, *notification_commands):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 

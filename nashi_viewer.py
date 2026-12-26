@@ -3,7 +3,6 @@
 
 docs/spec/NashiHost/SessionRequests.md, "Viewer".
 """
-import argparse
 import contextlib
 import fcntl
 import hashlib
@@ -34,14 +33,6 @@ class Unavailable(Exception):
 
 class CompileFailed(Exception):
     pass
-
-
-def add_command(commands, session_id):
-    view = commands.add_parser("view", help="open a GTK window on a running session")
-    view.add_argument("session", nargs="?", type=session_id)
-    view.add_argument("--json", action="store_true")
-    view.add_argument("--report-ready", action="store_true", help=argparse.SUPPRESS)
-    return view
 
 
 def pkg_config(*arguments):
