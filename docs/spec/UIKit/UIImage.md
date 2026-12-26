@@ -96,6 +96,10 @@ member inventory and the enumerations `UIImage.Orientation`, `UIImage.RenderingM
 **Compile probes.** Each entry names its probe in `compileProbe`; the conformances of one type share
 `compile_conformances_<Type>`. The overloads of `draw`, `withTintColor` and `resizableImage` are
 referenced with the function type written out.
+The entries of the members and conformances of `UIImageAsset`, of `accessibilityIdentifier`
+(that of `UIView`, area `UIKit/UIView`, among them) and of
+`preferredPresentationSizeForItemProvider` name the compile probe of `imageAsset` or of the
+protocol's conformance, which references them.
 
 ## Documented behavior
 

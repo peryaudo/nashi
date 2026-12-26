@@ -3218,7 +3218,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityidentification/accessibilityidentifier",
       "area": "UIKit/UIView",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_UIAccessibilityIdentification"
     },
     {
       "name": "UIView:UIActivityItemsConfigurationProviding",
@@ -12846,7 +12846,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityidentification/accessibilityidentifier",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_UIAccessibilityIdentification"
     },
     {
       "name": "UIImage.preferredPresentationSizeForItemProvider",
@@ -12862,7 +12862,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiitemproviderpresentationsizeproviding/preferredpresentationsizeforitemprovider",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_UIItemProviderPresentationSizeProviding"
     },
     {
       "name": "UIImageAsset",
@@ -12893,7 +12893,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:CustomDebugStringConvertible",
@@ -12908,7 +12908,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:CustomStringConvertible",
@@ -12923,7 +12923,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:Equatable",
@@ -12938,7 +12938,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:Hashable",
@@ -12953,7 +12953,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:NSCoding",
@@ -12968,7 +12968,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:NSObjectProtocol",
@@ -12983,7 +12983,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:NSSecureCoding",
@@ -12998,7 +12998,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:Sendable",
@@ -13013,7 +13013,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset:SendableMetatype",
@@ -13028,7 +13028,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.init()",
@@ -13043,7 +13043,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/init()",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.init(coder:)",
@@ -13058,7 +13058,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/init(coder:)",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.supportsSecureCoding",
@@ -13074,7 +13074,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.encode(with:)",
@@ -13090,7 +13090,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.register(_:with:)",
@@ -13105,7 +13105,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/register(_:with:)-2plm5",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.register(_:with:)",
@@ -13120,7 +13120,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/register(_:with:)-89c5b",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.unregister(imageWith:)",
@@ -13135,7 +13135,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/unregister(imagewith:)",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.unregisterImage(with:)",
@@ -13150,7 +13150,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/unregisterimage(with:)",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.image(with:)",
@@ -13165,7 +13165,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/image(with:)-3dsgf",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIImageAsset.image(with:)",
@@ -13180,7 +13180,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/image(with:)-8jdwv",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
       "name": "UIAccessibilityIdentification",
@@ -13211,7 +13211,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityidentification/accessibilityidentifier",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_UIAccessibilityIdentification"
     },
     {
       "name": "UIItemProviderPresentationSizeProviding",
@@ -13242,7 +13242,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiitemproviderpresentationsizeproviding/preferredpresentationsizeforitemprovider",
       "area": "UIKit/UIImage",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_UIItemProviderPresentationSizeProviding"
     },
     {
       "name": "UIImage.configuration",
