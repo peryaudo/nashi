@@ -64,9 +64,12 @@ Not implemented (those declared trap with their name):
 
 ## A turn after a relaunch
 
-Two recordings of `Tests/RelaunchApp` were tried on 2026-12-26 whose turn to landscape came after a `relaunch` step.
-In both, the simulator's report of the failed step still showed the portrait frames (the button at x 101, y 475.7,
-200 by 60): first while the app had neither `UISupportedInterfaceOrientations` nor
-`application(_:supportedInterfaceOrientationsFor:)`, then while the delegate answered all orientations. The target
-turns such an app. These are reports of failed runs and no committed recording. The turn step's wait now accepts a
-screen that did not change, so the next recording holds what the simulator shows.
+`Tests/RelaunchApp/recorded-trees.json` records an app whose delegate answers all orientations, ended and launched
+again by a `relaunch` step and then turned to landscape. The simulator's window stays 402 by 874 at the turn, at the
+tap after it and after a second relaunch with the device on its side. The target turns such an app (874 by 402 after
+`nashi set orientation landscape`), so `tools/app-scenario` turns its session after a relaunch only as the recording
+shows. Two earlier runs that failed, with no committed recording, showed the same, one of them without the delegate's
+method. The recording does not tell whether this comes from the simulator, from XCTest's relaunch or from a SwiftUI
+app: a turn without a relaunch before it is recorded only for a UIKit app (`Tests/XcodeGenRecordingApp`), and no
+recording shows a relaunch after the interface itself turned. A scenario that turns first and then relaunches would
+settle that.

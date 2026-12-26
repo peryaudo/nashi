@@ -67,6 +67,19 @@ class RelaunchOnTargetTests(unittest.TestCase):
         sideways = [tree["rootFrame"][2] > tree["rootFrame"][3] for tree in seen]
         self.assertEqual(sideways, [False, False, False, True, True, True])
 
+    def test_the_replay_matches_the_simulators_recording_at_every_step(self):
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory() as temporary:
+            app = Path(temporary)
+            shutil.copytree(APP / "src", app / "src", ignore=shutil.ignore_patterns(".build", "Generated"))
+            shutil.copytree(APP / "fixtures", app / "fixtures")
+            for name in ("scenario.json", "recorded-trees.json"):
+                shutil.copyfile(APP / name, app / name)
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                status = runner["replay"](app, None, nashi=REPOSITORY / "nashi")
+        ids = [step["id"] for step in json.loads((APP / "scenario.json").read_bytes())["steps"]]
+        self.assertEqual((status, output.getvalue()), (0, "".join(f"{name}: PASS\n" for name in ids)))
+
 
 if __name__ == "__main__":
     unittest.main()

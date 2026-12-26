@@ -209,6 +209,22 @@ fi
         self.assertEqual((status, error), (None, "again1: the app ended while it started again"))
         self.assertEqual(commands.count("run"), 2)
 
+    def test_a_turn_after_a_relaunch_is_made_as_the_recording_shows_it(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        upright = runner["compare"].loads(json.dumps(window()))
+        sideways = dict(upright, rootFrame=[0, 0, 874, 402])
+        turn = {"id": "turn", "action": "rotate", "orientation": "landscape", "wait": WAIT}
+        steps = [LAUNCH, turn, again(), {**turn, "id": "turn2"}, {**turn, "id": "turn3"}]
+        # The first turn goes as the step says, whatever was recorded; the later ones as recorded.
+        records = [{"tree": tree, "waitHeldAtFirstReading": False}
+                   for tree in (upright, upright, upright, upright, sideways)]
+        commands = []
+        with patch.dict(runner["replay_steps"].__globals__, {"capture": lambda *args: (upright, True)}), \
+                patch.object(runner["compare"], "compare_snapshot"), contextlib.redirect_stdout(io.StringIO()):
+            runner["replay_steps"](lambda *args: commands.append(args), steps, records, relaunch=lambda: None)
+        self.assertEqual(commands, [("set", "orientation", "landscape"), ("set", "orientation", "portrait"),
+                                    ("set", "orientation", "landscape")])
+
     def test_a_private_app_hears_what_became_of_its_process_and_no_text_of_its_own(self):
         private = runpy.run_path(str(ROOT / "tools/app-scenario"))
         said = []

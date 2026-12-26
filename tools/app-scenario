@@ -346,6 +346,7 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None, relau
     pixel = compare.absolute(compare.CONTEXT.divide(compare.Decimal(1), compare.DEFAULT_SCALE))
     tree, previous, passed = None, None, True
     client = Client(recordings[0]["waitHeldAtFirstReading"])
+    relaunched = False
     # The isolated working directory selects only this session for input commands.
     for number, (step, recorded) in enumerate(zip(steps, recordings)):
         # The id is part of the scenario, which for a private app is not to be shown.
@@ -360,7 +361,12 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None, relau
         if step.get("reactivate"):
             raise Plain(f"{label}: launch reactivation is unavailable through nashi")
         if step["action"] in app_scenario.DEVICE_ACTIONS:
-            arguments = (("set", "orientation", step["orientation"]) if step["action"] == "rotate"
+            if step["action"] == "rotate":
+                turned = step["orientation"]
+                # What a relaunched app does with a turn is what the recording shows (oracle/README.md).
+                if relaunched:
+                    turned = "landscape" if landscape(recorded["tree"]) else "portrait"
+            arguments = (("set", "orientation", turned) if step["action"] == "rotate"
                          else ("permission", step["service"], step["answer"]))
             try:
                 command(*arguments)
@@ -368,6 +374,7 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None, relau
                 raise failed(f"the {step['action']} step failed", error) from error
         elif step["action"] == "relaunch":
             try:
+                relaunched = True
                 app = relaunch()
                 client = Client(recorded["waitHeldAtFirstReading"])
                 # A new session is upright; the device of a recording may still be on its side.

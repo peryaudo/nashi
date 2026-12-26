@@ -628,7 +628,12 @@ launch arguments, and two arrays:
   the new process. It fails a step whose app had ended before, does not end, or ends while it starts again.
   With `logPrefix`, a step's lines are those since the first launch, over all processes. The device keeps
   its orientation and the app its answers to permission alerts: where the recording of the step shows a
-  window wider than high, the replay turns the new session, which starts upright, after its launch.
+  window wider than high, the replay turns the new session, which starts upright, after its launch. A
+  `rotate` step after a relaunch turns the replay's session to what the step's recorded window shows, not
+  to its `orientation`: in `Tests/RelaunchApp/recorded-trees.json` the turn to landscape after a relaunch
+  leaves the window 402 by 874. That recording also holds no line of a callback of leaving or of the end
+  (the scene's deactivation, background and disconnection; the application's resignation, background and
+  termination) before a relaunched process starts.
   `Tests/RelaunchApp` is an example.
 - A snapshot wait is `{"snapshot": {"fixtures": [0], "changed": false}}`.
   `fixtures` contains unique zero-based indices of responses that must have
