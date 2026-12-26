@@ -1992,12 +1992,17 @@ def holds_project(app, clone, source_root):
     return directory.is_relative_to(clone.resolve()) and source_root.resolve() == directory
 
 
+def app_sources(repository, name):
+    """The app's clone, and each copy of it that tools/app-scenario laid a scenario's assets into."""
+    return [repository / "apps" / name / "src", *sorted((repository / ".build/app-assets" / name).glob("*/src"))]
+
+
 def pinned_package(source_root, dependency, inputs):
     repository = Path(__file__).resolve().parent
     inputs.add("path", repository / "apps/PINS.json")
     pins = resource_json(repository / "apps/PINS.json")
     matches = [app for app in pins["apps"]
-               if holds_project(app, repository / "apps" / app["name"] / "src", source_root)]
+               if any(holds_project(app, clone, source_root) for clone in app_sources(repository, app["name"]))]
     if len(matches) != 1:
         raise ValueError("remote package dependencies require a pinned app checkout")
     app = matches[0]

@@ -101,6 +101,7 @@ BUSY_STATUS = 75
 # The scripts run inside ORACLE_REPO_DIR; every path in them is relative to it.
 REMOTE_BUSY = ("pid=$(cat run.pid 2>/dev/null); case \"$pid\" in ''|*[!0-9]*) pid=;; esac; "
                "if [ -n \"$pid\" ] && ps -p \"$pid\" -o command= 2>/dev/null | grep -Eq 'OracleHost/(run|app_tree)\\.py'; then exit %d; fi" % BUSY_STATUS)
+REMOTE_REMOVE = "rm -rf ./tree ./work/app-scenario"
 REMOTE_SEND = "rm -rf ./tree ./out ./work/shots && mkdir -p tree out work/shots && tar -xf - -C tree"
 REMOTE_RUN = "echo $$ > run.pid && exec tree/oracle/run.sh --root tree --out out --work work --ids-file tree/" + IDS_FILE
 REMOTE_RUN_FUZZ = REMOTE_RUN + " --input tree/%s --timeout %d" % (FUZZ_INPUT, FUZZ_TIMEOUT)
@@ -1268,6 +1269,8 @@ def job_app_scenario(job):
                       "oracle_env_sha256": report["oracle_env_sha256"], "scenario_sha256": report["scenario_sha256"],
                       "private_recording": where + PRIVATE_RECORDING, "steps": len(report["steps"]),
                       "unmatched_requests": len(report["unmatched_requests"])}
+            if "assets_sha256" in report:
+                answer["assets_sha256"] = report["assets_sha256"]
             if "missing_files" in report:
                 answer.update(missing_files=len(report["missing_files"]), missing_list=private_where + PRIVATE_MISSING)
             return answer
@@ -1369,6 +1372,8 @@ def keep_scenario(directory, data):
 
 def run_app_scenario(job, private=False):
     run = run_module()
+    # Only this job reads it: the others need no more than the files they did.
+    import scenario_assets
     try:
         worktree = asking_worktree(job)
         name = job.get("app")
@@ -1394,6 +1399,12 @@ def run_app_scenario(job, private=False):
         data_directory = relative + "/private" if private else relative
         if scenario is not None:
             data_directory += "/scenarios/" + scenario
+        assets = None
+        records = os.path.join(worktree, data_directory)
+        if scenario is not None:
+            assets = scenario_assets.load(records, os.path.join(worktree, relative, "src"), worktree)
+        elif scenario_assets.declared(records):
+            raise Refused(EXIT_UNUSABLE, "only a named scenario of a private app takes %s" % scenario_assets.FILE)
         # An app of apps/ may keep its project below the top of its clone (tools/clone-apps).
         project_directory = ""
         if "source_directory" not in job and not fixture:
@@ -1409,6 +1420,8 @@ def run_app_scenario(job, private=False):
         with tempfile.TemporaryDirectory(prefix="app-scenario-") as scratch:
             archive_path = os.path.join(scratch, "scenario.tar")
             digests = snapshot(run, worktree, archive_path, synced)
+            if assets is not None:
+                add_assets(run, archive_path, relative + "/src", assets, digests)
             planned_scenario = None
             if not launch_only:
                 with tarfile.open(archive_path) as archive:
@@ -1421,7 +1434,15 @@ def run_app_scenario(job, private=False):
                 generated = os.path.join(scratch, "generated")
                 os.mkdir(generated)
                 keep = os.path.join(worktree, relative, "private") if private else None
-                read = read_project(run, os.path.join(worktree, relative, "src"), generated,
+                source = os.path.join(worktree, relative, "src")
+                if assets is not None:
+                    # The description is read from the tree the Mac gets.
+                    overlay = os.path.join(scratch, "overlay")
+                    with tarfile.open(archive_path) as archive:
+                        archive.extractall(overlay, filter="data", members=[
+                            m for m in archive.getmembers() if (m.name + "/").startswith(relative + "/src/")])
+                    source = os.path.join(overlay, relative, "src")
+                read = read_project(run, source, generated,
                                     None if launch_only else planned_scenario.get("target"), keep, project_directory)
                 if read["project"] == "project.yml":
                     missing = read["missing"]
@@ -1465,6 +1486,8 @@ def run_app_scenario(job, private=False):
             with open(archive_path, "rb") as archive:
                 status, _, err = remote_raw(REMOTE_SEND, timeout=900, stdin=archive)
             if status != 0:
+                if assets is not None:
+                    remove_job_tree()
                 raise Refused(EXIT_FAILED, "sending the scenario inputs failed: %s" % err)
             status, out, err = remote_raw(
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
@@ -1473,6 +1496,8 @@ def run_app_scenario(job, private=False):
                 + (" --scenario " + scenario if scenario is not None else "")
                 + (" --project-directory " + shlex.quote(project_directory) if project_directory else ""),
                 timeout=1800, timeout_fails=True)
+            if assets is not None:
+                remove_job_tree()
             report = run.strict_json(out, "the app-scenario report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
                     or type(report.get("exit")) is not int or report["exit"] != status or status not in (0, 2, 3, 4)
@@ -1497,6 +1522,8 @@ def run_app_scenario(job, private=False):
                         or not all(isinstance(value, str) for value in request.values()) for request in unmatched)):
                     raise ValueError("scenario report has invalid unmatched requests")
                 store_scenario_screenshots(run, report, relative, digests, screenshots, scratch)
+                if assets is not None:
+                    report["assets_sha256"] = assets.digest
                 if missing is not None:
                     report["missing_files"] = missing
                 if launch_only:
@@ -1506,10 +1533,43 @@ def run_app_scenario(job, private=False):
             return report
     except Refused as error:
         return {"result": 1, "ok": False, "exit": error.status, "error": str(error)}
+    except scenario_assets.Refused as error:
+        return {"result": 1, "ok": False, "exit": EXIT_UNUSABLE,
+                "error": str(error) + ("\n" + error.detail if error.detail else "")}
     except Unreachable:
         raise
     except (ValueError, OSError, UnicodeError, KeyError, TypeError) as error:
         return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
+
+
+def add_assets(run, archive_path, source, assets, digests):
+    """Lays the assets into the archive below `source`, with the directories on the way to them."""
+    with tarfile.open(archive_path, "a") as archive:
+        def add_directory(name):
+            entry = tarfile.TarInfo(name)
+            entry.type, entry.mode = tarfile.DIRTYPE, 0o755
+            archive.addfile(entry)
+
+        held = set(archive.getnames())
+        path = source
+        for part in assets.place:
+            path += "/" + part
+            if path not in held:
+                add_directory(path)
+        for name, found in assets.entries:
+            if found is None:
+                add_directory(path + "/" + name)
+                continue
+            data = assets.data(name)
+            add(archive, path + "/" + name, data)
+            digests[path + "/" + name] = run.sha256(data)
+
+
+def remove_job_tree():
+    """Takes the assets off the Mac with the tree of the job and the copy it built."""
+    status, _, err = remote_raw(REMOTE_REMOVE, timeout=900)
+    if status != 0:
+        raise Refused(EXIT_FAILED, "removing the job's tree on the Mac failed: %s" % err)
 
 
 def job_app_launch(job):

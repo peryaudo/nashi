@@ -471,6 +471,63 @@ daemon passes `--scenario` to the Mac runner. A job with `scenario` records no
 launch for a missing `scenario.json`. `private/xcodegen/`,
 `private/missing-files.txt` and `private/xcodegen.log` stay where they are.
 
+### Assets (version 1)
+
+A named scenario of a private app can take files that the app's own repository
+leaves out. `private/scenarios/<name>/assets.json` says which:
+
+```json
+{"version": 1, "directory": "/absolute/directory/of/this/machine", "at": "App/Assets/Extra"}
+```
+
+The content of `directory` is laid into the app's source below `at`, a path from
+the top of the clone. `harness/scenario_assets.py` reads the file for every
+tool, and each of these refuses the scenario:
+
+- `directory` is not a directory (a link to one is not), or lies in the
+  repository or holds it (the root checkout and its worktrees);
+- `at` is not a relative path without `.`, `..`, `.git` or `.build`; a
+  `.gitignore` of the clone does not ignore it (a global or `info/exclude` rule
+  does not count, and the clone must be a git clone); it is in the clone, even
+  empty; an entry on the way is not a directory; or one differs from it only in
+  case;
+- the directory holds an entry that is neither a file nor a directory (hidden
+  ones too), names that differ only in case, a name that is not printable text,
+  no file, a file over 128 MiB, over 512 MiB together or over 20000 entries;
+- `assets.json` is beside anything but a named scenario of a private app.
+
+Hidden files and directories are not laid in, as the daemon leaves them out of
+every tree it sends. A message of a refusal gives counts and directories, never
+a name of the files or of the app.
+
+The daemon lays the files into the tree it sends and reads an XcodeGen
+description from that tree. When the run on the Mac has ended, whatever it
+said, the daemon removes `tree/` and `work/app-scenario/` there, and a removal
+that fails fails the job. A run that did not end within its time leaves them to
+the next job, which removes `tree/` before it sends one.
+
+The recording keeps `assets_sha256`, the SHA-256 of the compact JSON
+`[<at>, [[<relative path>, <SHA-256 of the file, or null for a directory>], ...]]`
+in the order of the paths. A scenario without `assets.json` has no such key, and
+its recordings are as before. A replay whose files, or whose lack of them, give
+another value than the recording is refused before it builds.
+
+`tools/app-scenario` copies the clone, without `.git` and `.build`, to
+`.build/app-assets/<app>/<scenario>/src` of its checkout, lays the files in, and
+builds and runs the copy; the clone is not changed. What the last build left in
+the project's `.build` of the copy stays. Nashi has no AAC decoder
+(`docs/known-gaps/AVFAudio/AVAudioPlayer.md`), so there each AAC sound, found by
+its content and `ffprobe`, is rewritten by the system's `ffmpeg` as 16-bit WAV
+under the same name. This is an aid of the tests alone (PROMPT.md §2.2 item 9);
+where a file may hold AAC and `ffmpeg` or `ffprobe` is not on `PATH`, the step
+fails and says so. A film with an AAC track is left as it is. To run such a copy
+by hand:
+
+```
+tools/app-scenario <app> --scenario <name> --lay-out
+./nashi run <the source it prints> --fixtures <the fixtures it prints>
+```
+
 For the private app:
 
 ```

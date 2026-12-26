@@ -20,6 +20,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 import recording_pixels
+import scenario_assets
 from flow_common import compact, parse_json
 
 VERSION = 1
@@ -388,7 +389,7 @@ def digest_of(path, where):
     raise Invalid(f"{where} holds an entry that is neither a file nor a directory")
 
 
-def ask_private(app, name, directory, checkout):
+def ask_private(app, name, directory, checkout, assets=None):
     """The public answer for a private scenario; None if the oracle did not answer. Nothing but
     numbers and the path of the private diagnostic goes further."""
     done = subprocess.run(["harness/oracle-request", "--kind", "app-scenario", "--app", app,
@@ -404,7 +405,9 @@ def ask_private(app, name, directory, checkout):
             numbers = {key: result.get(key) for key in ("steps", "unmatched_requests", "missing_files")
                        if key in result}
             # A daemon from before --scenario would have recorded private/ itself.
+            # So is one from before assets.json, which would have recorded without the files.
             if (result.get("private_recording") != f"{directory}/recorded-trees.json"
+                    or result.get("assets_sha256") != assets
                     or not all(type(value) is int for value in numbers.values())):
                 raise Failed(f"the oracle daemon did not record {directory}")
             return numbers
@@ -422,11 +425,17 @@ def record_private(item, checkout):
     for app, name, directory in private_scenarios(named_scenarios(item)):
         output, kept = directory / "recorded-trees.json", directory / "recorded-input"
         key = digest_of(directory / "scenario.json", directory) + digest_of(directory / "fixtures", directory)
+        try:
+            assets = scenario_assets.load(directory, Path("apps", app, "src"), Path.cwd())
+        except scenario_assets.Refused as error:
+            raise Invalid(str(error)) from error
+        if assets:
+            key += assets.digest
         for path in (output, kept):
             if mode(path) is not None and not stat.S_ISREG(mode(path)):
                 raise Invalid(f"{path} must be a regular file or absent")
         if mode(output) is None or mode(kept) is None or kept.read_bytes() != recorded_input(key, output):
-            numbers = ask_private(app, name, directory, checkout)
+            numbers = ask_private(app, name, directory, checkout, assets and assets.digest)
             if numbers is None:
                 return paths, answers, True
             if mode(output) is None:

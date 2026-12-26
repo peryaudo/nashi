@@ -1056,7 +1056,7 @@ CHECK_OWNERS = {
      r"|next_work|run_priority|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
      r"|thirdparty_similarity|dispatch|land_builds|land_groups|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records|land_listed|land_trial)\.py"): "implementer",
     r"python3 harness/tests/test_dispatch\.py ConsoleNameTests": "implementer",
-    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|build_units|build_kinds|first_build|private_text|hang_limits|check|tests_wait_for_check|dev|fuzz_flow|in_parts|one_test|app_recording|private_scenarios|hook_state|landing_clashes|overfit_check)\.py": "implementer",
+    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|build_units|build_kinds|first_build|private_text|hang_limits|check|tests_wait_for_check|dev|fuzz_flow|in_parts|one_test|app_recording|private_scenarios|scenario_assets|hook_state|landing_clashes|overfit_check)\.py": "implementer",
     # The files of harness/tests that tools/check finds by itself (found_tests).
     r"python3 -B harness/tests/test_[a-z0-9_]+\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,

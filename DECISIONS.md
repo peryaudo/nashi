@@ -2354,3 +2354,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (1): the earlier tip is replayed onto the main under the landing's own tip, not onto main's latest, so every stop of the second replay comes from the earlier landing and not from a third one that has landed meanwhile. Each earlier landing is tried by itself. An earlier tip that does not replay onto that main counts as a trial that cannot be made: that landing meets a conflict of its own.
 - Decision (2): a landing of the first rank waits for no item outside it, for a shared declaration either. The backlog line states the rule for a landing, not for one kind of wait.
 - Decision (3): the record's `version` stays 1 and only gains `tip`, since a landing that is running while this one lands reads the records with the code it started with and would end with `error` at another number.
+
+## ADR-0396 — A private app's scenario lays in files its repository leaves out
+
+- Date: 2026-12-26.
+- Purpose: the recordings of the first app hold pictures and sounds that its repository does not (item `harness/private-assets`).
+- Decision (1): `private/scenarios/<name>/assets.json` names one directory outside the repository and one place in the source that the app's `.gitignore` ignores (oracle/README.md, "Assets"). Both sides lay the files into a copy; the clone stays unchanged.
+- Decision (2): the recording keeps one digest of the place, the names and the contents. Hidden entries are not laid in and not in the digest, as no hidden file of any tree reaches the Mac.
+- Decision (3): the target lays an AAC sound in as WAV under its name, made by the system's `ffmpeg` and `ffprobe` as a test aid (PROMPT.md §2.2 item 9). Nothing is linked and the product does not run them; a machine without them fails the step only where a file may hold AAC.
+- Rejected: converting by the file's suffix (a sound keeps any suffix); links from the copy to the files (the conversion would write through them, and the build refuses links); a list of names to leave out of git by hand (`harness/private_text.py` reads them from the directory).
+- Reversal: remove `harness/scenario_assets.py` and its callers, and the `assets_sha256` key with the recordings that hold it.

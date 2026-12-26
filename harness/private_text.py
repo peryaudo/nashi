@@ -14,6 +14,11 @@ The lines the commit adds, and its message, are refused for
 Lines are compared without their outer white space. A line or text that a file on main holds does
 not count, and neither does an empty line. The output names files and line numbers, never a text.
 
+What the assets.json files of a private app's scenarios name (oracle/README.md, "Assets") is its text
+too (harness/app-recordings.md, "Files the repository leaves out"): the names of those files and
+directories, the lines of the text files among them, and the files themselves. A refusal that rests
+on a name prints the directory of the committed file and not the name.
+
 The documented name of a member of an Apple type is free (ADR-0371): a quoted text that is, whole,
 the `name` of an entry of the index's api-docs/<Module>.json, a type and a member joined by dots,
 when the entry and an entry of the type have their own pages under
@@ -24,6 +29,7 @@ free as the value of `name` in that file and in the module's .md files under doc
 docs/known-gaps/. What cannot be read or parsed frees nothing.
 Exit 0: passes. 1: refused. 2: the check itself failed."""
 import bisect
+import hashlib
 import json
 import os
 import re
@@ -32,6 +38,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 PRIVATE_APPS = ("fizzlemo-ios",)
 MIN_LINES, MIN_QUOTED, MIN_JAPANESE = 3, 20, 6
@@ -134,6 +141,114 @@ def clone_files(root):
                 if text is not None:
                     texts.append(text)
     return texts
+
+
+# A shorter name, or a shorter name without its suffix, is taken for an ordinary word.
+MIN_NAME, MIN_STEM = 5, 8
+# Files of the assets whose lines are compared like a clone's.
+TEXT_ASSETS = (".csv", ".html", ".js", ".json", ".lrc", ".md", ".plist", ".srt", ".strings", ".svg", ".txt", ".vtt",
+               ".xml", ".yaml", ".yml")
+
+
+def assets_directories(records):
+    """The directories that the assets.json files of these scenario directories name, as
+    harness/scenario_assets.py reads them. It runs apart: -I, as the hook runs this file, leaves the
+    script's directory off the module path."""
+    if not records:
+        return set()
+    reader = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenario_assets.py")
+    done = subprocess.run([sys.executable, "-I", reader, *records], capture_output=True, timeout=COMPILE_SECONDS)
+    if done.returncode:
+        raise Failed("assets.json of a private app cannot be read (exit %d)" % done.returncode)
+    return set(filter(None, os.fsdecode(done.stdout).split("\0")))
+
+
+def scenario_assets_of(root, tops):
+    """(names, texts, {size: digests}) of what the assets.json files of the private apps' scenarios
+    name, as the checkouts `tops` hold them."""
+    names, texts, contents, records = set(), [], {}, []
+    for top in tops:
+        for app in private_apps(root):
+            scenarios = os.path.join(top, "apps", app, "private", "scenarios")
+            if not os.path.isdir(scenarios):
+                continue
+            try:
+                for scenario in sorted(os.listdir(scenarios)):
+                    directory = os.path.join(scenarios, scenario)
+                    if os.path.lexists(os.path.join(directory, "assets.json")):
+                        records.append(directory)
+            except OSError as error:
+                raise Failed("the scenarios of a private app cannot be read (%s)" % type(error).__name__)
+    for directory in sorted(assets_directories(records)):
+        if not os.path.isdir(directory):
+            raise Failed("the directory %s of an assets.json cannot be read" % directory)
+        for path, subdirectories, files in os.walk(directory, onerror=raise_error):
+            # Hidden entries are not laid in.
+            subdirectories[:] = [d for d in subdirectories if not d.startswith(".")]
+            files[:] = [f for f in files if not f.startswith(".")]
+            for entry in subdirectories + files:
+                for name in (unicodedata.normalize(form, entry) for form in ("NFC", "NFD")):
+                    if len(name) >= MIN_NAME:
+                        names.add(name)
+                    stem = os.path.splitext(name)[0]
+                    if entry in files and len(stem) >= MIN_STEM:
+                        names.add(stem)
+            for file in files:
+                whole = os.path.join(path, file)
+                try:
+                    if not stat.S_ISREG(os.lstat(whole).st_mode):
+                        continue
+                    with open(whole, "rb") as f:
+                        data = f.read()
+                except OSError as error:
+                    raise Failed("a file of an assets directory cannot be read (%s)" % type(error).__name__)
+                if data:
+                    contents.setdefault(len(data), set()).add(hashlib.sha256(data).hexdigest())
+                if os.path.splitext(file)[1].lower() in TEXT_ASSETS:
+                    text = decode(data)
+                    if text is not None:
+                        texts.append(text)
+    return names, texts, contents
+
+
+def names_in(names):
+    """The pattern that finds one of the names as a word of its own."""
+    if not names:
+        return None
+    ascii_word = "A-Za-z0-9_"
+    whole = "|".join(
+        ("(?<![%s])" % ascii_word if re.match("[%s]" % ascii_word, name[0]) else "") + re.escape(name)
+        + ("(?![%s])" % ascii_word if re.match("[%s]" % ascii_word, name[-1]) else "")
+        for name in sorted(names, key=len, reverse=True))
+    return re.compile("(?=(%s))" % whole)
+
+
+def file_refusals(names, contents):
+    """[(directory, reason)] of staged files that are named like an asset or are one, and that main
+    does not hold under that name or with that content."""
+    found = []
+    if not names and not contents:
+        return found
+    blobs, bases = set(), set()
+    for entry in filter(None, git("ls-tree", "-r", "--full-tree", "-z", "refs/heads/main").split(b"\0")):
+        meta, path = entry.split(b"\t", 1)
+        blobs.add(meta.split()[2])
+        bases.add(os.path.basename(os.fsdecode(path)))
+    staged = git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=d", "-z")
+    for name in filter(None, staged.split(b"\0")):
+        path = os.fsdecode(name)
+        where = os.path.dirname(path) or "."
+        base = os.path.basename(path)
+        if base in names and base not in bases:
+            found.append((where, "a file named like a file of a private app's assets"))
+        entry = git("ls-files", "--stage", "-z", "--", ":(top,literal)" + path).split(b" ")
+        if len(entry) < 2 or entry[0] == b"160000" or entry[1] in blobs:
+            continue
+        blob = entry[1].decode()
+        size = int(git("cat-file", "-s", blob))
+        if size in contents and hashlib.sha256(git("cat-file", "blob", blob)).hexdigest() in contents[size]:
+            found.append((where, "a file of a private app's assets"))
+    return found
 
 
 def asset_names(stem):
@@ -380,7 +495,7 @@ def line_runs(lines, clone, positions, counting):
     return refused
 
 
-def refusals(blocks, clone, positions, counting, texts, free):
+def refusals(blocks, clone, positions, counting, texts, free, names, pattern):
     found = {}
     for place, first, lines in blocks:
         stripped = [line.strip() for line in lines]
@@ -388,6 +503,8 @@ def refusals(blocks, clone, positions, counting, texts, free):
             found.setdefault((place, "three or more lines in the app's order"), set()).add(first + i)
         for i, line in enumerate(lines):
             quoted = quoted_texts(line)
+            if pattern and any(match[1] in names for match in pattern.finditer(line)):
+                found.setdefault((place, "the name of a file of the app's assets"), set()).add(first + i)
             for reason, held in (("a quoted text of the app", quoted - freed(place, line, quoted, free)),
                                  ("Japanese text of the app", japanese_texts(line))):
                 if held & texts:
@@ -407,8 +524,10 @@ def ranges(numbers):
 
 def check(message_file):
     root = os.path.dirname(os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir").rstrip(b"\n")))
-    files = clone_files(root)
-    if not files:
+    here = os.fsdecode(git("rev-parse", "--path-format=absolute", "--show-toplevel").rstrip(b"\n"))
+    names, asset_texts, contents = scenario_assets_of(root, sorted({root, here}))
+    files = clone_files(root) + asset_texts
+    if not files and not names and not contents:
         return {}
     blocks = added_blocks(message_file)
     added = {line.strip() for _, _, lines in blocks for line in lines} - {""}
@@ -423,11 +542,14 @@ def check(message_file):
     texts = {t for _, _, lines in blocks for line in lines for t in quoted_texts(line) | japanese_texts(line)
              if t in whole}
     free = free_names(root, blocks, texts)
+    pattern = names_in(names)
+    named = {m[1] for _, _, lines in blocks for line in lines for m in pattern.finditer(line)} if pattern else set()
     for paths in STAGES:
         held_lines, held_texts = held_on_main(counting, texts, paths)
         counting -= held_lines
         texts -= held_texts
-        found = refusals(blocks, clone, positions, counting, texts, free)
+        named -= held_on_main(set(), named, paths)[1] if named else set()
+        found = refusals(blocks, clone, positions, counting, texts, free, named, pattern)
         if not found:
             break
         # Only what a refusal would rest on is looked up further.
@@ -437,6 +559,11 @@ def check(message_file):
         texts &= {t for line in rest for t in quoted_texts(line) | japanese_texts(line)}
         blocks = [(place, first, lines) for place, first, lines in blocks
                   if any((place, first + i) in refused for i in range(len(lines)))]
+    # A refused file is named by its directory alone, so that no name of the assets is printed.
+    found = {(os.path.dirname(place) if os.path.basename(place) in names else place, reason): numbers
+             for (place, reason), numbers in found.items()}
+    for where, reason in file_refusals(names, contents):
+        found.setdefault((where, reason), set())
     return found
 
 
@@ -457,7 +584,8 @@ def main(argv):
     sys.stderr.write("private-text: the commit is refused: it carries text of a private app (PROMPT.md §2.4, §9.2).\n")
     for (place, reason), numbers in sorted(found.items()):
         printable = place.encode("unicode_escape").decode() if not place.isprintable() else place
-        sys.stderr.write("private-text: %s: lines %s: %s\n" % (printable, ranges(numbers), reason))
+        lines = "lines %s: " % ranges(numbers) if numbers else ""
+        sys.stderr.write("private-text: %s: %s%s\n" % (printable, lines, reason))
     sys.stderr.write("private-text: write your own text in their place; invent fixtures from public documentation.\n")
     return 1
 

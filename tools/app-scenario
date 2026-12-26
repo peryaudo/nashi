@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Replay a recorded app scenario (oracle/README.md, PROMPT.md §7.3)."""
 import argparse
+import contextlib
+import fcntl
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -12,6 +14,7 @@ import os
 from pathlib import Path
 import re
 import select
+import shutil
 import signal
 import stat
 import subprocess
@@ -23,9 +26,11 @@ ROOT = Path(__file__).resolve().parents[1]
 APPS_ROOT = ROOT  # where apps/ is; the tests put apps of their own there
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
+sys.path.insert(0, str(ROOT / "harness"))
 import app_scenario
 import run
 from comparator import compare
+import scenario_assets
 
 
 def directory(path):
@@ -58,8 +63,12 @@ def app_project_directory(root, name):
     return path[len(top) + 1:]
 
 
-def recording(path, manifest, data, pin_data, count):
+def recording(path, manifest, data, pin_data, count, assets=None):
     report = compare.loads(run.read_regular(str(path), "scenario recording").decode())
+    if isinstance(report, dict) and report.get("assets_sha256") != (assets and assets.digest):
+        held = (f"the {len(assets.files)} files of {assets.directory}" if assets
+                else f"a scenario without {scenario_assets.FILE}")
+        raise scenario_assets.Refused(f"the scenario's recording was not made with {held}; record it again")
     if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
             or report.get("ok") is not True or type(report.get("exit")) is not int or report["exit"] != 0
             or type(report.get("schema")) is not int or report["schema"] != compare.SCHEMA
@@ -406,6 +415,45 @@ def records_directory(app, scenario=None):
     return records
 
 
+def assets_of(app, private, scenario):
+    """The assets of a private app's named scenario; no other place takes assets.json."""
+    records = records_directory(app, scenario) if private else directory(app)
+    if private and scenario:
+        return scenario_assets.load(records, app / "src", APPS_ROOT)
+    if scenario_assets.declared(records):
+        raise scenario_assets.Refused(f"only a named scenario of a private app takes {scenario_assets.FILE}")
+    return None
+
+
+@contextlib.contextmanager
+def laid_out(app, scenario, project_directory, assets):
+    """A copy of the app's source with the assets laid in, below the ignored .build/ of this
+    checkout, held by one process at a time; its AAC sounds are WAV. What SwiftPM and nashi built
+    in the copy last time is kept."""
+    top = directory(APPS_ROOT)
+    for part in (".build", "app-assets", app.name, scenario):
+        top = top / part
+        try:
+            top.mkdir()
+        except FileExistsError:
+            directory(top)
+    handle = os.open(top / "lock", os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+    with os.fdopen(handle, "wb") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        copy, kept = top / "src", top / "kept-build"
+        built = copy.joinpath(*Path(project_directory).parts, ".build")
+        if os.path.lexists(copy):
+            directory(copy)
+            if built.is_dir() and not built.is_symlink() and not os.path.lexists(kept):
+                built.rename(kept)
+            shutil.rmtree(copy)
+        shutil.copytree(app / "src", copy, symlinks=True, ignore=shutil.ignore_patterns(*scenario_assets.RESERVED))
+        if os.path.lexists(kept):
+            directory(kept).rename(built)
+        scenario_assets.convert_sounds(assets.lay(copy))
+        yield copy
+
+
 def replay(app, limit, *, nashi=ROOT / "nashi", private=None, project_directory="", scenario=None):
     """Replays the app at `app`, whose project is in `project_directory` of its src/; a private one
     keeps its scenario, fixtures and recording in private/, or in private/scenarios/<scenario>/."""
@@ -415,8 +463,15 @@ def replay(app, limit, *, nashi=ROOT / "nashi", private=None, project_directory=
     if not 1 <= count <= len(manifest["steps"]):
         raise ValueError("--steps must be between 0 and the number of steps after launch")
     pin_data = (ROOT / "oracle/ORACLE_ENV.json").read_bytes()
-    steps = recording(records / "recorded-trees.json", manifest, data, pin_data, count)
-    source = directory(app / "src")
+    assets = assets_of(app, private, scenario)
+    steps = recording(records / "recorded-trees.json", manifest, data, pin_data, count, assets)
+    held = laid_out(app, scenario, project_directory, assets) if assets else contextlib.nullcontext(app / "src")
+    with held as top:
+        return replay_source(top, project_directory, records, manifest, count, steps, pin_data, nashi, private)
+
+
+def replay_source(top, project_directory, records, manifest, count, steps, pin_data, nashi, private):
+    source = directory(top)
     for part in Path(project_directory).parts:
         source = directory(source / part)
     pin = compare.loads(pin_data.decode())
@@ -480,6 +535,8 @@ def main():
     parser.add_argument("--fixture", action="store_true", help="use an app under .build/app-scenarios")
     parser.add_argument("--steps", type=int)
     parser.add_argument("--scenario", help="a private app's scenario of private/scenarios/")
+    parser.add_argument("--lay-out", action="store_true",
+                        help="only lay the source with the scenario's assets.json files out, for a run by hand")
     args = parser.parse_args()
     private = None
     try:
@@ -503,11 +560,24 @@ def main():
             below = app_project_directory(APPS_ROOT, args.name)
             if below:
                 options["project_directory"] = below
+        if args.lay_out:
+            assets = assets_of(app, private, args.scenario)
+            if assets is None:
+                raise scenario_assets.Refused(f"--lay-out takes a scenario that has {scenario_assets.FILE}")
+            project = options.get("project_directory", "")
+            with laid_out(app, args.scenario, project, assets) as top:
+                print(f"source: {top / project}")
+                print(f"fixtures: {records_directory(app, args.scenario) / 'fixtures'}")
+            return 0
         return replay(app, args.steps, **options)
     except Exception as error:
         expected = (OSError, ValueError, KeyError, TypeError, compare.Malformed, compare.decimal.DecimalException,
                     subprocess.TimeoutExpired)
-        if private and not isinstance(error, Plain):
+        if isinstance(error, scenario_assets.Refused):
+            if private and error.detail:
+                private.keep(error.detail)
+            print(f"app-scenario: {error}", file=sys.stderr)
+        elif private and not isinstance(error, Plain):
             private.keep(f"{type(error).__name__}: {error}")
             print(f"app-scenario: failed ({type(error).__name__}); see {private.where}", file=sys.stderr)
         elif isinstance(error, expected):

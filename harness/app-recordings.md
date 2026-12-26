@@ -180,6 +180,18 @@ The state is `harness/state/private-scenarios/<slug>.json`:
 `{"version": 1, "item": ..., "scenarios": [...], "directories": [...],
 "baseline": {"<app>": {"<path below private/>": "<digest>"}}}`.
 
+### Files the repository leaves out
+
+A scenario may hold `assets.json` beside `scenario.json` (oracle/README.md,
+"Assets"). `harness/item` copies it with the scenario; the directory it names is
+outside the repository and the same for every worktree.
+`harness/private_text.py` reads those of the root checkout and of the
+committing worktree: a worker's commit is refused that carries the name of a
+file or directory of the assets (5 characters or more, and a file's name without
+its suffix of 8 or more) that main does not hold, a staged file so named or with
+an asset's content, or lines of a text asset as of the clone. A directory that
+cannot be read stops every worker's commit.
+
 ### Recording
 
 For an `app` item whose goal names scenarios, the flow runs
@@ -188,7 +200,9 @@ has a `scenario.json` is asked for, with
 `harness/oracle-request --kind app-scenario --app <app> --scenario <name>`,
 when its `scenario.json`, its `fixtures/` or its `recorded-trees.json` differs
 from what was last recorded. `recorded-input` beside them holds that: two
-lines, the digest of the two inputs and the digest of the recording. Nothing is
+lines, the digest of the two inputs and the digest of the recording. With an
+`assets.json` the first line ends with the assets' `assets_sha256`, and an
+answer of the daemon without that value is a harness failure. Nothing is
 committed. A refusal counts with those of a test app. The implementer is given
 the recordings' paths, the numbers of steps, unmatched requests and missing
 files, or the path of the scenario's `oracle-error.txt`.

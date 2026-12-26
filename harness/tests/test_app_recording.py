@@ -136,7 +136,7 @@ class Script(unittest.TestCase):
         self.temporary = base / "tmp"
         self.temporary.mkdir()
         self.env["TMPDIR"] = str(self.temporary)
-        for name in ("app-recording", "flow_common.py", "oracle-request", "recording_pixels.py"):
+        for name in ("app-recording", "flow_common.py", "oracle-request", "recording_pixels.py", "scenario_assets.py"):
             shutil.copy2(ROOT / "harness" / name, self.root / "harness" / name)
         (self.root / "harness/env.sh").write_text("")
         (self.root / "harness/oracle-daemon").write_text(DAEMON)
