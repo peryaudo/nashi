@@ -5,7 +5,8 @@ Spec memo for the glyph runs of a `CTLine`: `CTLineGetGlyphRuns` and what a `CTR
 strings of one and several fonts and attributes, with the test fonts. Documentation statements are own-words
 summaries of the cited pages.
 
-State of this memo (2026-12-26): the oracle has not run for this area. Every point under "Unspecified" is open.
+State of this memo (2026-12-26): the goldens of the public probes are recorded; "Unspecified" gives each
+answer and the probe (under `conformance/probes/CoreText/Runs/`) that shows it.
 
 ## Sources
 
@@ -97,98 +98,95 @@ appear in runs, what the raw values of the status are, or what a run's ascent, d
   copy. It never reads through a pointer after the line is released.
 - Ranges stay inside the run; no negative or non-finite inputs.
 
-## Unspecified: confirm with a probe
+## Unspecified: the oracle's answers
 
 Splitting a line into runs
-- U1. "ab cd" in one font, also with leading and trailing spaces, and "Hello, World" and "Population: 123":
-  one run, or more at spaces, punctuation or digits.
-- U2. The same font set on two adjacent ranges of one string, as one instance and as two equal instances, and
-  two dictionaries that are equal: one run or two.
-- U3. Two adjacent ranges that differ only in one of: foreground color, "from context", underline style,
-  underline color, stroke width, stroke color, kern (0 against absent, too), tracking, ligature, baseline
-  offset, superscript, or an unknown key: whether each splits the run. An attribute given twice with equal
-  values in different number types: one run or two.
-- U4. Two fonts (another face, another size of one face, Liberation regular and bold): run count, each run's
-  range, width, metrics and font.
-- U5. A character the font lacks (kana in Liberation Sans, U+202F in BIZ UDGothic) between covered ones: the
-  number of runs, each run's font (PostScript name, size), the other keys of its dictionary, its glyphs, and
-  whether neighboring lacking characters share one run.
-- U6. The empty line, "   ", and "a": how many runs (0 or 1 for the empty one), and the values of the blank run.
-- U7. A final line feed, "\r\n" at the end, a line feed in the middle of a line, U+2028, and a tab: whether
-  each has a glyph, its glyph ID (the space's, 0, 65535 or another), advance, position and string index, and
-  whether it splits a run.
-- U8. Characters that shaping removes (ZWJ, U+2060, soft hyphen, a variation selector), first, inside and last:
-  the glyph counts and indices, and the run's string range; whether the sum of the runs' counts equals
-  `CTLineGetGlyphCount` in each.
-- U9. Right to left: Hebrew letters alone and between Latin ones, with a space and digits next to them: the
-  order of the runs (visual or logical), the order of glyphs, indices and positions within a run, and the
-  status. The test fonts' coverage of Hebrew is Liberation Sans.
+- U1. Spaces, punctuation and digits of one font do not split a line (`split_words_single_font`).
+- U2. Equal fonts and equal dictionaries make one run, whether or not they are one instance
+  (`split_equal_fonts_ranges`).
+- U3. Any difference in the dictionaries splits: color, "from context", underline and its color, stroke width and
+  color, kern and tracking (0 against absent too), ligature, baseline offset (0 too), superscript and an unknown
+  key (`split_color_and_underline`, `split_stroke_kern_tracking`, `split_ligature_offset_unknown`). Numbers of
+  equal value and different types do not (`split_equal_numbers`).
+- U4. Another face or size is another run (`fonts_two_faces`, `fonts_two_sizes`).
+- U5. A character the font lacks takes a run of its own in a system face: HiraginoSans-W3 (W6 beside a bold font)
+  for kana in Liberation, Menlo for U+202F in BIZ UDGothic; neighbors share the run and the keys stay
+  (`fallback_run_fonts`, `fallback_run_structure`).
+- U6. The empty line has no run; a blank one has one (`empty_blank_single`).
+- U7. A line feed, each half of "\r\n", and U+2028 have the space's glyph with no advance, in the run around
+  them; a tab has the space's glyph, its advance to the next stop (`line_feed_at_ends`, `separators_and_tabs`).
+- U8. A zero width joiner keeps the space's glyph with no advance. A word joiner, soft hyphen or variation
+  selector has no glyph; at the start of a line, with no glyph before, one glyph 65535 without advance stands for
+  it. The run's range covers the removed characters, and the counts add up to the line's
+  (`removed_joiners`, `removed_hyphen_selector`). "ab" U+FE0F makes "b" a second run in Helvetica; U+FE00 inside
+  a line does not.
+- U9. Runs and glyphs are in visual order, after the Unicode bidirectional algorithm with the direction of the
+  first strong character; indices descend in a right-to-left run, status 1. White space at the end of a
+  right-to-left line is a run of its own at negative positions; digits inside right-to-left text are a run of
+  their own (`hebrew_letters_alone`, `hebrew_between_latin`).
 
 Glyph data
-- U10. Glyph IDs of plain text against `CTFontGetGlyphsForCharacters`; a surrogate pair (one glyph with the
-  first index, or two); a precomposed and a decomposed "é" (one glyph or two, and their indices); a joined
-  glyph of BIZ UDGothic (U+304B U+309A, one glyph, its index and the run's range).
-- U11. Positions: x of the second run equals the first run's width; y is 0 in a plain run, and under a baseline
-  offset or superscript it is the offset or 0; a mark's position holds its offset from the base; positions are
-  exact or rounded to pixels or whole points.
-- U12. Advances: whether a glyph's advance includes pair kerning with the next one ("AV" in Liberation Sans),
-  also across a split (two colors, two sizes); kern and tracking attributes, on the last glyph too; the
-  height (0 or not); a mark's advance.
-- U13. Base advances and origins against advances and positions for a plain run, a kerned pair and a combining
-  mark: the base advance without the kerning or with it, and the origin (0, 0) or the offset. Also under a
-  baseline offset. One buffer nil and the other not.
-- U14. A copy of a sub-range (1, 2) of each array writes the second and third values at the buffer's start and
-  nothing further; (1, 0) copies all but the first; positions of a sub-range stay relative to the line.
-- U15. Whether each of the four `...Ptr` functions answers nil for a short run, a long run and an empty one.
+- U10. Glyphs are the shaped ones. A surrogate pair is one glyph; a composed pair is one glyph at the first
+  index; where a cluster keeps several glyphs, the first has the cluster's first index and the others the indices
+  of its last characters ("a" acute dot-below: 0 and 2) (`glyph_ids_surrogate_composition`,
+  `joined_kana_glyph`, `status_reordering_inputs`).
+- U11. A position is the pen plus the shaping offset, y also plus the baseline offset; superscript has y 0.
+  Nothing is rounded to pixels (`positions_across_split`, `positions_fractional_sizes`).
+- U12. An advance leads from the glyph's position to the next one's, baseline offsets left out, so pair kerning
+  (also across a split by color), kern, tracking and mark offsets are in it; the last glyph of a line leads to
+  the line's end (`advances_pair_kerning`, `advances_kern_tracking`, `combining_mark_places`).
+- U13. The base advance is the advance without the mark offsets, kerning included; the origin is the shaping
+  offset without the baseline offset (`base_advances_plain_kerned`, `base_advances_marks_offset`).
+- U14. A copy writes the range's elements from the buffer's start and nothing more (`subrange_copies`).
+- U15. `CTRunGetAdvancesPtr` answers nil; the other three answer the array (`pointer_functions`).
 
 Ranges and status
-- U16. String indices and ranges count from the whole string for a line of a typesetter with a start above 0
-  and for the second line of a frame; positions start again at x 0 there.
-- U17. Status raw values of the three constants and of `[]`; `init(rawValue:)` keeps 8 and `UInt32.max`.
-- U18. The status of a plain run; of one after kern, tracking, baseline offset, a font with a matrix
-  (2, 1.5), a rotating matrix, a matrix that only translates; of right-to-left and mark-reordering text (which
-  input, if any, gives `nonMonotonic`, among Latin with combining marks and Hebrew with points).
+- U16. Indices and ranges count from the whole string; positions start at 0 in each line
+  (`ranges_typesetter_start`, `ranges_frame_lines`).
+- U17. `rightToLeft` 1, `nonMonotonic` 2, `hasNonIdentityMatrix` 4; raw values are kept (`status_constants`).
+- U18. A run with a glyph that shaping moves (a mark) also has the unnamed bit 16. A font matrix that scales,
+  shears or rotates gives 4, a translation nothing. No probed input gives `nonMonotonic`
+  (`status_attributes_matrices`, `status_reordering_inputs`).
 
 Bounds
-- U19. A run's width is the sum of its advances, and the runs' widths add up to the line's, trailing spaces,
-  kern and tracking included; a sub-range's width. Nil pointers are accepted.
-- U20. A run's ascent, descent and leading: the run's font's (the fallback face's for a fallback run), or the
-  line's; under a baseline offset raised and lowered as the line's are (StringAttributes O12), clamped at 0 or
-  not, or unchanged; for a sub-range the same.
-- U21. Image bounds with a fresh bitmap context for "H", "Ag", a space, and a sub-range: the box of the glyph
-  outlines or a rounded one; a space's (null, or zero size, and where); relative to the line origin or also
-  moved by the context's text position; affected or not by the context's CTM, text matrix, drawing mode and
-  line width, and by stroke width and underline attributes. With a nil context: the null rectangle, or the
-  same box.
+- U19. A width is the sum of the advances (`typographic_widths`).
+- U20. Ascent, descent and leading are those of the run's face, unmoved by baseline offsets
+  (`typographic_heights`, `fallback_run_fonts`).
+- U21. Image bounds are the union of the outlines' boxes at the glyphs' positions, moved by the context's text
+  position and by nothing else of it; a space alone is the zero rectangle; a nil context gives the same as a
+  fresh one (`image_bounds_glyphs`, `image_bounds_context_settings`, `image_bounds_run_attributes`).
 
 Text matrix and attributes
-- U22. The text matrix of a plain run (identity, tx and ty 0?), of a font with a matrix (2, 1.5), with a
-  translation, and of a run under superscript or baseline offset; unaffected by any context.
-- U23. The dictionary's keys and values: the attributed string's own, unknown keys included, or some added or
-  removed; what a run of a string with no font has (a manufactured Helvetica 12, or no font key); what a
-  UIKit `.font` holding a `UIFont` comes back as (the key, and whether the value casts to `CTFont`); a
-  fallback run's font and its other keys.
+- U22. The text matrix is the font's matrix without its translation. Under it positions are those of the upright
+  font and advances are scaled by `a`; a quarter turn has zero positions, advances and bounds
+  (`text_matrix_values`).
+- U23. The dictionary is the string's own, with a Helvetica 12 font added where there is none. A UIKit font comes
+  back as a value that is both a `UIFont` and a `CTFont`, and so does a Core Text one
+  (`attributes_own_and_missing`, `attributes_uikit_font`).
 
 Drawing
-- U24. `CTRunDraw` of each run of a line in turn, from one text position, against `CTLineDraw`: glyphs at the
-  position plus their own positions (so no advancing of the position is needed), or the position moved by each
-  draw; the text position read afterwards.
-- U25. A sub-range draws its glyphs where they stand in the line, or moved to the text position.
-- U26. Colors: the run's color attribute, black without one, the context's with "from context"; the stroke
-  width attribute; whether the underline is drawn; the context's text matrix and drawing mode obeyed (a text
-  matrix of scale 2; `invisible`, `stroke`).
+- U24. Runs drawn in turn give the line's picture and leave the text position (`draw_runs_against_line`).
+- U25. A sub-range draws its glyphs where they stand in the line (`draw_glyph_subrange`).
+- U26. Colors and stroke width are the line's; no underline is drawn; positions pass through the context's text
+  matrix, and its drawing mode is obeyed (`draw_colors_and_strokes`, `draw_under_context_state`).
 
 Objects and other lines
-- U27. `CTRunGetTypeID` answers the same number twice and another than `CFDataGetTypeID()`.
-- U28. Runs of one line asked for twice are equal (`==`, `hashValue`) or not; runs of two lines made from equal
-  strings; two runs of one line are unequal.
-- U29. A truncated line: the runs, their ranges and string indices, the token's run among them (its indices and
-  font). A justified line: the advances and positions with the added room.
+- U27. The type identifier is stable and not `CFData`'s (`object_identity_values`).
+- U28. Runs of equal content are equal and hash alike, also from two equal lines (`object_identity_values`).
+- U29. A truncated line's token is a run whose range covers the removed characters; a justified line's advances
+  hold the added room, and its trailing spaces have none (`truncated_line_runs`, `justified_line_places`).
 
 ## Not probed
 
+These trap in `CTRunLayout.swift` or `CTRun.swift`; each is named with the inputs that would settle it.
 - Ranges outside a run, buffers shorter than the range, and reading past the end through a `...Ptr` answer:
   no page allows them, and each may end the process. Settled by a range (count, 1) and (-1, 1) of a two-glyph
   run.
+- U+200C, explicit direction controls, and U+FE0F anywhere (only one input shows its substitution): settled by
+  runs of "a" U+FE0F "b", "ab" U+FE00, "a" U+200C "b", "a" U+202E "bc".
+- Line separators or default ignorable characters beside right-to-left text; separators or ignorables beside a
+  tab; a line that cuts a surrogate pair.
+- A font matrix with both `a` and `b` nonzero; mark offsets under any matrix; image bounds and drawing of a run
+  whose font has a matrix.
 - Vertical text, run delegates and the attributes that have no implementation
   ([StringAttributes gaps](../../known-gaps/CoreText/StringAttributes.md)).

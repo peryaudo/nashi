@@ -19,11 +19,15 @@ private func nashiDrawGlyphRuns(_ context: CGContext,
 /// What the attributes ask of a UTF-16 unit of a line.
 internal struct TextPaint: Equatable {
     let attributes: LineAttributes
+    /// What the string holds for the unit, which its glyph run answers.
+    let source: RunAttributes
+
+    static func == (lhs: TextPaint, rhs: TextPaint) -> Bool { lhs.attributes == rhs.attributes }
 }
 
 /// What the color and stroke attributes ask of a glyph. Glyphs that differ are drawn as separate
 /// runs, even in the same color (U37).
-private struct RunPaint: Equatable {
+internal struct RunPaint: Equatable {
     let color: CGColor?
     let fromContext: Bool?
     let strokeWidth: CGFloat
@@ -56,12 +60,33 @@ internal func drawnColor(_ value: TextColor?, member: String) -> CGColor? {
     }
 }
 
+extension RunPaint {
+    init(_ asked: LineAttributes, member: String) {
+        let width = asked.strokeWidth * asked.font.size / 100
+        let color = drawnColor(asked.foreground, member: member)
+        self.init(color: color, fromContext: asked.fromContext, strokeWidth: width,
+                  strokeColor: width == 0 ? nil
+                      : drawnColor(asked.strokeColor, member: member) ?? color ?? CGColor(gray: 0, alpha: 1))
+    }
+}
+
+internal func drawGlyphs(_ runs: [(paint: RunPaint, glyphs: [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])],
+                         in context: CGContext) {
+    guard !runs.isEmpty else { return }
+    nashiDrawGlyphRuns(context, runs.map { run in
+        let color = run.paint.fromContext == true ? nil : run.paint.color ?? CGColor(gray: 0, alpha: 1)
+        return (color, run.paint.strokeWidth, run.paint.strokeColor, run.glyphs)
+    })
+}
+
 public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     let member = "CTLineDraw(_:_:)"
     guard !line.text.isEmpty, let first = line.attributes.first else { return }
     let matrix = context.textMatrix
     // No answer says what is drawn for half a surrogate pair.
     guard matrix.isFinite, !line.cuts else { nashiUnimplemented(member) }
+    // What a font without a width or a height draws is not recorded.
+    guard line.attributes.allSatisfy({ $0.font.hasMeasurableMatrix }) else { nashiUnimplemented(member) }
     // Nor is it recorded what a truncated or justified line, or one with a tab, draws.
     guard line.composition == nil, !line.text.contains("\t") else { nashiUnimplemented(member) }
     // Core Graphics is sent to a foreground color that is none, and the process ends.
@@ -81,12 +106,7 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
         guard let face = glyph.face else { continue }
         let asked = line.attributes[glyph.cluster]
         let font = asked.font
-        let width = asked.strokeWidth * font.size / 100
-        let color = drawnColor(asked.foreground, member: member)
-        let paint = RunPaint(
-            color: color, fromContext: asked.fromContext, strokeWidth: width,
-            strokeColor: width == 0 ? nil
-                : drawnColor(asked.strokeColor, member: member) ?? color ?? CGColor(gray: 0, alpha: 1))
+        let paint = RunPaint(asked, member: member)
         if runs.last?.paint != paint { runs.append((paint, [])) }
         // A font matrix moves a shaper offset by its b and twice its c (U41).
         let x = (item.start + glyph.offset.x * glyph.scale) * font.matrix.a
@@ -97,12 +117,7 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
         let move = matrix.withoutTranslation.concatenating(CGAffineTransform(translationX: origin.x, y: origin.y))
         runs[runs.count - 1].glyphs.append((origin, font.outline(glyph.glyph, of: face, applying: move)))
     }
-    if !runs.isEmpty {
-        nashiDrawGlyphRuns(context, runs.map { run in
-            let color = run.paint.fromContext == true ? nil : run.paint.color ?? CGColor(gray: 0, alpha: 1)
-            return (color, run.paint.strokeWidth, run.paint.strokeColor, run.glyphs)
-        })
-    }
+    drawGlyphs(runs, in: context)
     // A line of a font with a matrix leaves the position (U26).
     if first.font.hasIdentityMatrix { context.textPosition.x += line.width }
 }

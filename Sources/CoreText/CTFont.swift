@@ -33,7 +33,7 @@ public class CTFont: Hashable {
     internal var isUpright: Bool { matrix.b == 0 && matrix.c == 0 }
     internal var hasMeasurableMatrix: Bool { matrix.a > 0 && matrix.d > 0 }
     // A quarter turn leaves neither a width nor a height (FontDescriptors U16).
-    private var isFlat: Bool { matrix.a == 0 && matrix.d == 0 }
+    internal var isFlat: Bool { matrix.a == 0 && matrix.d == 0 }
     internal var horizontalScale: CGFloat { scale * matrix.a }
     internal var verticalScale: CGFloat { scale * matrix.d }
 

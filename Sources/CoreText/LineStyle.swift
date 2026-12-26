@@ -47,7 +47,8 @@ private let unimplementedKeys: Set<String> = [
 ]
 
 /// The attributes of every UTF-16 unit of `text`.
-internal func lineAttributes(_ text: NSAttributedString, member: String) -> [LineAttributes] {
+internal func lineAttributes(_ text: NSAttributedString, allowsFlat: Bool = false,
+                             member: String) -> [LineAttributes] {
     var units: [LineAttributes] = []
     var location = 0
     while location < text.length {
@@ -57,14 +58,15 @@ internal func lineAttributes(_ text: NSAttributedString, member: String) -> [Lin
               !attributes.keys.contains(where: { unimplementedKeys.contains($0.rawValue) }) else {
             nashiUnimplemented(member)
         }
-        let read = readAttributes(attributes, member: member)
+        let read = readAttributes(attributes, allowsFlat: allowsFlat, member: member)
         units += repeatElement(read, count: NSMaxRange(range) - location)
         location = NSMaxRange(range)
     }
     return units
 }
 
-private func readAttributes(_ attributes: [NSAttributedString.Key: Any], member: String) -> LineAttributes {
+private func readAttributes(_ attributes: [NSAttributedString.Key: Any], allowsFlat: Bool,
+                            member: String) -> LineAttributes {
     func value(_ name: CFString) -> Any? { attributes[NSAttributedString.Key(name)] }
     // Numbers of any type and text that spells one; a value of another kind is ignored (U2).
     func number(_ given: Any?) -> CGFloat? {
@@ -117,7 +119,7 @@ private func readAttributes(_ attributes: [NSAttributedString.Key: Any], member:
     result.underlineColor = color(value(kCTUnderlineColorAttributeName)) ?? color(value("NSUnderlineColor"))
     // Only a matrix that keeps the advances forward is measured, and none of the attributes
     // beyond the colors is observed with a matrix.
-    guard result.font.hasMeasurableMatrix else { nashiUnimplemented(member) }
+    guard result.font.hasMeasurableMatrix || allowsFlat && result.font.isFlat else { nashiUnimplemented(member) }
     guard result.font.hasIdentityMatrix || !result.asksForMoreThanAFont else { nashiUnimplemented(member) }
     return result
 }
@@ -259,7 +261,8 @@ private func space(_ glyphs: inout [LineGlyph], _ text: String, _ attributes: [L
 /// stays equal. `attributes` has one element for each UTF-16 unit of `text`; `following` is the
 /// character after the line, which the last glyph keeps its kerning with.
 internal func shapeLine(_ text: String, _ attributes: [LineAttributes],
-                        following: (text: String, font: CTFont)? = nil, member: String) -> [LineGlyph] {
+                        following: (text: String, font: CTFont)? = nil, rightToLeft: Bool? = nil,
+                        member: String) -> [LineGlyph] {
     // The text without its line separators. Shaping counts a glyph behind removed characters
     // from the first of them, which takes the index of that glyph's character.
     var visible: [(character: Character, font: CTFont)] = []
@@ -309,7 +312,7 @@ internal func shapeLine(_ text: String, _ attributes: [LineAttributes],
             if segment.font.isHelvetica { (text, places) = ligatured(run.text, asked) }
             let settings = features(text, places.map { asked[$0] })
             for shaped in run.face.shape(text, following: joins ? next?.text ?? "" : "",
-                                         features: settings, member: member) {
+                                         features: settings, rightToLeft: rightToLeft, member: member) {
                 glyphs.append(LineGlyph(
                     cluster: indexes[start + places[shaped.cluster]], glyph: shaped.glyph, face: run.face,
                     units: shaped.advance, scale: scale, spacing: 0, adjustment: shaped.adjustment,

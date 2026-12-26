@@ -4,105 +4,194 @@
 import CoreGraphics
 import Foundation
 internal import NashiRuntime
+internal import NashiFontBackend
 
+/// A run owns its arrays, so that the pointers it answers live as long as it does.
 public class CTRun: Hashable {
+    internal let glyphs: UnsafeMutableBufferPointer<CGGlyph>
+    internal let positions: UnsafeMutableBufferPointer<CGPoint>
+    internal let indices: UnsafeMutableBufferPointer<CFIndex>
+    internal let advances: [CGSize]
+    internal let baseAdvances: [CGSize]
+    internal let origins: [CGPoint]
+    internal let faces: [FontFace]
+    internal let paint: TextPaint
+    internal let attributes: RunAttributes
+    internal let range: CFRange
+    internal let status: CTRunStatus
+
+    internal init(_ glyphs: [RunGlyph], positions: [CGPoint], advances: [CGSize], baseAdvances: [CGSize],
+                  range: CFRange, status: CTRunStatus) {
+        self.glyphs = .allocate(capacity: glyphs.count)
+        _ = self.glyphs.initialize(from: glyphs.map(\.glyph))
+        self.positions = .allocate(capacity: glyphs.count)
+        _ = self.positions.initialize(from: positions)
+        indices = .allocate(capacity: glyphs.count)
+        _ = indices.initialize(from: glyphs.map(\.index))
+        self.advances = advances
+        self.baseAdvances = baseAdvances
+        origins = glyphs.map(\.offset)
+        faces = glyphs.map(\.face)
+        paint = glyphs[0].paint
+        attributes = paint.source.served(by: glyphs[0].face)
+        self.range = range
+        self.status = status
+    }
+
+    deinit {
+        glyphs.deallocate()
+        positions.deallocate()
+        indices.deallocate()
+    }
+
+    internal var font: CTFont { paint.attributes.font }
+    internal var count: Int { glyphs.count }
+
+    /// The glyphs a range names: a length of 0 goes to the end of the run. What a range outside
+    /// the run does is not recorded.
+    internal func glyphRange(_ range: CFRange) -> Range<Int> {
+        precondition(range.location >= 0 && range.location <= count && range.length >= 0
+                     && range.length <= count - range.location, "CTRun: the range is outside the run")
+        return range.location..<(range.length == 0 ? count : range.location + range.length)
+    }
+
     public static func == (lhs: CTRun, rhs: CTRun) -> Bool {
-        nashiUnimplemented("CTRun.==(_:_:)")
+        lhs.glyphs.elementsEqual(rhs.glyphs) && lhs.positions.elementsEqual(rhs.positions)
+            && lhs.indices.elementsEqual(rhs.indices) && lhs.advances == rhs.advances
+            && lhs.range.location == rhs.range.location && lhs.range.length == rhs.range.length
+            && lhs.status == rhs.status && lhs.attributes == rhs.attributes
     }
 
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("CTRun.hash(into:)")
+        for glyph in glyphs { hasher.combine(glyph) }
+        for index in indices { hasher.combine(index) }
+        hasher.combine(range.location)
     }
 }
 
 @frozen public struct CTRunStatus: OptionSet, Sendable, BitwiseCopyable {
     public let rawValue: UInt32
 
-    public init(rawValue: UInt32) { nashiUnimplemented("CTRunStatus.init(rawValue:)") }
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
 
-    public static var rightToLeft: CTRunStatus { nashiUnimplemented("CTRunStatus.rightToLeft") }
-    public static var nonMonotonic: CTRunStatus { nashiUnimplemented("CTRunStatus.nonMonotonic") }
-    public static var hasNonIdentityMatrix: CTRunStatus { nashiUnimplemented("CTRunStatus.hasNonIdentityMatrix") }
+    public static var rightToLeft: CTRunStatus { CTRunStatus(rawValue: 1) }
+    public static var nonMonotonic: CTRunStatus { CTRunStatus(rawValue: 2) }
+    public static var hasNonIdentityMatrix: CTRunStatus { CTRunStatus(rawValue: 4) }
 }
 
 public func CTLineGetGlyphRuns(_ line: CTLine) -> CFArray {
-    nashiUnimplemented("CTLineGetGlyphRuns(_:)")
+    line.glyphRuns(member: "CTLineGetGlyphRuns(_:)") as NSArray
 }
 
 public func CTRunGetTypeID() -> CFTypeID {
-    nashiUnimplemented("CTRunGetTypeID()")
+    UInt(bitPattern: ObjectIdentifier(CTRun.self))
 }
 
-public func CTRunGetGlyphCount(_ run: CTRun) -> CFIndex {
-    nashiUnimplemented("CTRunGetGlyphCount(_:)")
-}
+public func CTRunGetGlyphCount(_ run: CTRun) -> CFIndex { run.count }
 
-public func CTRunGetAttributes(_ run: CTRun) -> CFDictionary {
-    nashiUnimplemented("CTRunGetAttributes(_:)")
-}
+public func CTRunGetAttributes(_ run: CTRun) -> CFDictionary { run.attributes.values as NSDictionary }
 
-public func CTRunGetStatus(_ run: CTRun) -> CTRunStatus {
-    nashiUnimplemented("CTRunGetStatus(_:)")
-}
+public func CTRunGetStatus(_ run: CTRun) -> CTRunStatus { run.status }
 
 public func CTRunGetGlyphsPtr(_ run: CTRun) -> UnsafePointer<CGGlyph>? {
-    nashiUnimplemented("CTRunGetGlyphsPtr(_:)")
+    run.glyphs.baseAddress.map { UnsafePointer($0) }
 }
 
 public func CTRunGetGlyphs(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGGlyph>) {
-    nashiUnimplemented("CTRunGetGlyphs(_:_:_:)")
+    for (place, index) in run.glyphRange(range).enumerated() { buffer[place] = run.glyphs[index] }
 }
 
 public func CTRunGetPositionsPtr(_ run: CTRun) -> UnsafePointer<CGPoint>? {
-    nashiUnimplemented("CTRunGetPositionsPtr(_:)")
+    run.positions.baseAddress.map { UnsafePointer($0) }
 }
 
 public func CTRunGetPositions(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGPoint>) {
-    nashiUnimplemented("CTRunGetPositions(_:_:_:)")
+    for (place, index) in run.glyphRange(range).enumerated() { buffer[place] = run.positions[index] }
 }
 
-public func CTRunGetAdvancesPtr(_ run: CTRun) -> UnsafePointer<CGSize>? {
-    nashiUnimplemented("CTRunGetAdvancesPtr(_:)")
-}
+// The simulator answers no pointer to advances (docs/spec/CoreText/Runs.md U15).
+public func CTRunGetAdvancesPtr(_ run: CTRun) -> UnsafePointer<CGSize>? { nil }
 
 public func CTRunGetAdvances(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGSize>) {
-    nashiUnimplemented("CTRunGetAdvances(_:_:_:)")
+    for (place, index) in run.glyphRange(range).enumerated() { buffer[place] = run.advances[index] }
 }
 
 public func CTRunGetStringIndicesPtr(_ run: CTRun) -> UnsafePointer<CFIndex>? {
-    nashiUnimplemented("CTRunGetStringIndicesPtr(_:)")
+    run.indices.baseAddress.map { UnsafePointer($0) }
 }
 
 public func CTRunGetStringIndices(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CFIndex>) {
-    nashiUnimplemented("CTRunGetStringIndices(_:_:_:)")
+    for (place, index) in run.glyphRange(range).enumerated() { buffer[place] = run.indices[index] }
 }
 
-public func CTRunGetStringRange(_ run: CTRun) -> CFRange {
-    nashiUnimplemented("CTRunGetStringRange(_:)")
-}
+public func CTRunGetStringRange(_ run: CTRun) -> CFRange { run.range }
 
 public func CTRunGetTypographicBounds(
     _ run: CTRun, _ range: CFRange, _ ascent: UnsafeMutablePointer<CGFloat>?,
     _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?
 ) -> Double {
-    nashiUnimplemented("CTRunGetTypographicBounds(_:_:_:_:_:)")
+    let glyphs = run.glyphRange(range)
+    // The metrics are those of the face that serves the run, wherever its baseline offset puts it.
+    let font = run.font.served(by: run.faces[0])
+    ascent?.pointee = CTFontGetAscent(font)
+    descent?.pointee = CTFontGetDescent(font)
+    leading?.pointee = CTFontGetLeading(font)
+    return Double(glyphs.reduce(0) { $0 + run.advances[$1].width })
 }
 
 public func CTRunGetImageBounds(_ run: CTRun, _ context: CGContext?, _ range: CFRange) -> CGRect {
-    nashiUnimplemented("CTRunGetImageBounds(_:_:_:)")
+    let member = "CTRunGetImageBounds(_:_:_:)"
+    let glyphs = run.glyphRange(range)
+    // Where a font matrix puts the ink is not recorded.
+    guard run.font.hasIdentityMatrix else { nashiUnimplemented(member) }
+    var bounds: CGRect?
+    for index in glyphs where run.glyphs[index] != RunGlyph.deleted {
+        let face = run.faces[index]
+        let scale = run.font.size / CGFloat(face.units)
+        let ink = face.inkBox(UInt32(run.glyphs[index]), member: member)
+        guard ink.width != 0, ink.height != 0 else { continue }
+        let box = CGRect(x: run.positions[index].x + ink.x * scale, y: run.positions[index].y + ink.y * scale,
+                         width: ink.width * scale, height: ink.height * scale)
+        bounds = bounds.map { $0.union(box) } ?? box
+    }
+    // The context moves the box to its text position and changes nothing else.
+    let position = context?.textPosition ?? .zero
+    let found = bounds ?? CGRect(origin: glyphs.first.map { run.positions[$0] } ?? .zero, size: .zero)
+    return found.offsetBy(dx: position.x, dy: position.y)
 }
 
 public func CTRunGetBaseAdvancesAndOrigins(
     _ runRef: CTRun, _ range: CFRange, _ advancesBuffer: UnsafeMutablePointer<CGSize>?,
     _ originsBuffer: UnsafeMutablePointer<CGPoint>?
 ) {
-    nashiUnimplemented("CTRunGetBaseAdvancesAndOrigins(_:_:_:_:)")
+    for (place, index) in runRef.glyphRange(range).enumerated() {
+        advancesBuffer?[place] = runRef.baseAdvances[index]
+        originsBuffer?[place] = runRef.origins[index]
+    }
 }
 
 public func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange) {
-    nashiUnimplemented("CTRunDraw(_:_:_:)")
+    let member = "CTRunDraw(_:_:_:)"
+    let matrix = context.textMatrix
+    let glyphs = run.glyphRange(range)
+    // What a font matrix draws here is not recorded.
+    guard run.font.hasIdentityMatrix, [matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty]
+        .allSatisfy({ $0.isFinite }) else { nashiUnimplemented(member) }
+    // Core Graphics is sent to a foreground color that is none, and the process ends.
+    let asked = run.paint.attributes
+    precondition(!(asked.foreground == .other && asked.hasCoreTextForeground),
+                 "CTRunDraw(_:_:_:): the foreground color is not a CGColor")
+    // Unlike a line, a run passes its positions through the text matrix.
+    let placed = glyphs.map { index in
+        let position = run.positions[index]
+        let move = CGAffineTransform(translationX: position.x, y: position.y).concatenating(matrix)
+        return (origin: position.applying(matrix),
+                commands: run.font.outline(UInt32(run.glyphs[index]), of: run.faces[index], applying: move))
+    }
+    drawGlyphs([(RunPaint(asked, member: member), placed)], in: context)
 }
 
 public func CTRunGetTextMatrix(_ run: CTRun) -> CGAffineTransform {
-    nashiUnimplemented("CTRunGetTextMatrix(_:)")
+    let matrix = run.font.matrix
+    return CGAffineTransform(a: matrix.a, b: matrix.b, c: matrix.c, d: matrix.d, tx: 0, ty: 0)
 }

@@ -20,5 +20,5 @@ https://developer.apple.com/documentation/coretext on 2026-12-23.
 - **Unobserved inputs that trap**: a NaN width of a suggested break; a break of a rotated or sheared font; positions
   on and drawing of a line whose range cuts a surrogate pair; a frame path without finite bounds or with more than
   100,000 rows of lines.
-- **Runs of a line**: the public probe `fallback_narrow_no_break_space` stays failing: it waits for `CTRun`, `CTLineGetGlyphRuns` and `CTRunGetAttributes`, which the
-  target does not declare.
+- **Runs of a line**: the public probe `fallback_narrow_no_break_space` stays failing: it waits for font
+  fallback for U+202F, which BIZ UDGothic lacks ([Runs gaps](Runs.md)); creating the line traps.

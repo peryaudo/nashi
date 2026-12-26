@@ -44,6 +44,9 @@ internal struct LineGroup {
     var character: Character
     /// A token none of whose characters has a caret: cutting the line again leaves it out.
     var isDiscarded = false
+    /// The attributes its glyphs have, and whether it is of a truncation token.
+    var paint: TextPaint? = nil
+    var isToken = false
 
     var isHidden: Bool { !pieces.isEmpty && pieces.allSatisfy(\.isHidden) }
     var length: Int { pieces.reduce(0) { $0 + $1.end - $1.start } }
@@ -174,7 +177,7 @@ private extension CTLine {
                 let piece = LinePiece(start: index, end: index + length, natural: 0, advance: 0)
                 if kind == .newline {
                     groups.append(LineGroup(pieces: [piece], glyphs: [], glyphCount: 1, kind: kind,
-                                            character: character))
+                                            character: character, paint: paints[index]))
                 } else if let own = shaped[index] {
                     var x: CGFloat = 0
                     var placed: [(glyph: ShapedGlyph, font: CTFont, x: CGFloat)] = []
@@ -186,7 +189,7 @@ private extension CTLine {
                     first.advance = x
                     first.natural = own.reduce(0) { $0 + $1.advance - $1.adjustment } * font.scale
                     groups.append(LineGroup(pieces: [first], glyphs: placed, glyphCount: own.count, kind: kind,
-                                            character: character))
+                                            character: character, paint: paints[index]))
                 } else if character.isRemovedByShaping {
                     guard !groups.isEmpty else { nashiUnimplemented(member) }
                     groups[groups.count - 1].pieces[groups[groups.count - 1].pieces.count - 1].end += length
@@ -239,7 +242,7 @@ private func onePair(_ groups: [LineGroup], from start: Int, to end: Int) -> Lin
     }
     return LineGroup(pieces: [LinePiece(start: start, end: end, natural: x, advance: x)], glyphs: glyphs,
                      glyphCount: groups.reduce(0) { $0 + $1.glyphCount }, kind: groups[0].kind,
-                     character: groups[0].character)
+                     character: groups[0].character, paint: groups[0].paint, isToken: groups[0].isToken)
 }
 
 public func CTLineCreateTruncatedLine(
@@ -421,6 +424,7 @@ public func CTLineCreateTruncatedLine(
         let taken = tail.flatMap(\.pieces).first { !$0.isHidden }?.start ?? newLength
         var inserted = token.map { group in
             var group = group
+            group.isToken = true
             for place in group.pieces.indices {
                 group.pieces[place].start += removedStart
                 group.pieces[place].end += removedStart

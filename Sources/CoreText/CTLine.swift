@@ -10,6 +10,8 @@ internal extension Character {
     var isTrailingSpace: Bool { isWhitespace && !isNewline }
     /// Whether shaping removes the whole character. It keeps the Hangul fillers, which are
     /// default ignorable too.
+    /// Whether, at the start of a line, it takes the glyph that stands for removed characters.
+    var isStandingRemoved: Bool { isRemovedByShaping && unicodeScalars.first != "\u{200D}" }
     var isRemovedByShaping: Bool {
         unicodeScalars.allSatisfy {
             $0.properties.isDefaultIgnorableCodePoint && !["\u{115F}", "\u{1160}", "\u{3164}", "\u{FFA0}"].contains($0)
@@ -48,15 +50,17 @@ internal extension CTFont {
     }
 }
 
-// The first font of a string and the attributes of each of its UTF-16 units.
-internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CTFont?, paints: [TextPaint]) {
+// The first font of a string and the attributes of each of its UTF-16 units. `allowsFlat` takes a
+// font whose matrix leaves neither a width nor a height.
+internal func lineStyle(_ text: NSAttributedString, allowsFlat: Bool = false,
+                        member: String) -> (font: CTFont?, paints: [TextPaint]) {
     guard text.length > 0 else { return (nil, []) }
     // A tab takes its stop instead of a glyph, so the faces are asked for a space in its place.
     let spaced = NSMutableAttributedString(attributedString: text)
     while case let tab = (spaced.string as NSString).range(of: "\t"), tab.location != NSNotFound {
         spaced.replaceCharacters(in: tab, with: " ")
     }
-    let attributes = lineAttributes(spaced, member: member)
+    let attributes = lineAttributes(spaced, allowsFlat: allowsFlat, member: member)
     // Tabs with the system font are not recorded.
     guard !(text.string.contains("\t") && attributes.contains { $0.font.isSystem }) else {
         nashiUnimplemented(member)
@@ -70,7 +74,9 @@ internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CT
         guard attributes[start].font.runs(stretch) != nil else { nashiUnimplemented(member) }
         start = end
     }
-    return (attributes.first?.font, attributes.map { TextPaint(attributes: $0) })
+    return (attributes.first?.font, zip(attributes, runAttributes(text, attributes)).map {
+        TextPaint(attributes: $0, source: $1)
+    })
 }
 
 public class CTLine: Hashable {
@@ -229,8 +235,9 @@ public class CTLine: Hashable {
         // A line of several fonts has none with a matrix other than the first one's.
         guard attributes.allSatisfy({ $0.font.matrix == matrix }) else { nashiUnimplemented(member) }
         width = penWidth(glyphs) * matrix.a
-        // Removed characters with no glyph before them to join count as one glyph.
-        glyphCount = glyphs.count + (visible.first?.character.isRemovedByShaping == true ? 1 : 0)
+        // A joiner keeps a glyph, and removed characters with no glyph before them count as one.
+        glyphCount = glyphs.count + text.unicodeScalars.filter { $0 == "\u{200D}" }.count
+            + (visible.first?.character.isStandingRemoved == true ? 1 : 0)
         let overhang = kept > 0 ? max(0, attributes[visible[kept - 1].at].tracking ?? 0) : 0
         // A frame lets hang only the tracking that every character before the white space has.
         let shared = max(0, visible[..<kept].map { attributes[$0.at].tracking ?? 0 }.min() ?? 0)
@@ -304,7 +311,7 @@ public class CTLine: Hashable {
 
 public func CTLineCreateWithAttributedString(_ attrString: CFAttributedString) -> CTLine {
     let member = "CTLineCreateWithAttributedString(_:)"
-    let (font, paints) = lineStyle(attrString, member: member)
+    let (font, paints) = lineStyle(attrString, allowsFlat: true, member: member)
     return CTLine(text: attrString.string, font: font, paints: paints, location: 0, member: member)
 }
 

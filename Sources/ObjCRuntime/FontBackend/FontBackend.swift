@@ -270,13 +270,16 @@ public final class FontFace: @unchecked Sendable {
     }
 
     // Every glyph HarfBuzz makes of UTF-16 text, whose code units the clusters count.
-    private func positioned(_ text: [UInt16], features: [ShapingFeature] = [], member: String)
-        -> [(info: hb_glyph_info_t, position: hb_glyph_position_t, advance: CGFloat, nominal: CGFloat)] {
+    private func positioned(_ text: [UInt16], features: [ShapingFeature] = [], rightToLeft: Bool? = nil,
+                            member: String) -> [(info: hb_glyph_info_t, position: hb_glyph_position_t, advance: CGFloat, nominal: CGFloat)] {
         guard let length = Int32(exactly: text.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
         hb_buffer_add_utf16(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
+        if let rightToLeft {
+            hb_buffer_set_direction(buffer, rightToLeft ? HB_DIRECTION_RTL : HB_DIRECTION_LTR)
+        }
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
         let settings = features.map { setting in
             hb_feature_t(tag: setting.tag.utf8.reduce(0) { $0 << 8 | hb_tag_t($1) }, value: setting.value,
@@ -320,10 +323,12 @@ public final class FontFace: @unchecked Sendable {
 
     /// The glyphs of `text`, shaped together with `following` so that the last glyph keeps its
     /// kerning with what comes after it.
+    /// `rightToLeft` is the direction of the text; nil takes it from the text's script.
     public func shape(_ text: String, following: String = "", features: [ShapingFeature] = [],
-                      member: String) -> [ShapedGlyph] {
+                      rightToLeft: Bool? = nil, member: String) -> [ShapedGlyph] {
         let own = text.utf16.count
-        let shaped = positioned(Array((text + following).utf16), features: features, member: member)
+        let shaped = positioned(Array((text + following).utf16), features: features,
+                                rightToLeft: rightToLeft, member: member)
         // A mark with no base before it keeps its own advance.
         let bare: Bool
         switch text.unicodeScalars.first?.properties.generalCategory {

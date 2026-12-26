@@ -261,3 +261,4 @@ SwiftUI/LazyGrids
 SwiftUI/Menus
 SwiftUI/ScrollPosition
 SwiftUI/ViewTask
+CoreText/Runs
