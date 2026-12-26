@@ -231,7 +231,9 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 ## Not probed
 
 - Whether the navigation bar cuts a `Text` that is no button and shares its shape: screens 11 to 13 of `Tests/ToolbarWidthsApp` put a
-  `NavigationLink`, a button and a text beside such a text, both wider than 36 points, and have no recording yet. The target cuts it.
+  `NavigationLink`, a button and a text beside such a text, both wider than 36 points, and have no recording yet. The probes
+  `shared_link_and_text_widths`, `shared_button_and_text_widths` and `shared_two_texts_widths` ask the same of one shared shape and have no golden
+  yet. The target cuts it.
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
 - A lone button in the bottom toolbar whose label is neither a text nor an image (the target gives it the navigation bar's 10), and a lone image
   wider than 32 points that is no system symbol.
@@ -248,7 +250,7 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 
 ## Probe coverage
 
-68 public probes and 15 holdout probes under `conformance/probes/SwiftUI/Toolbars/` and `conformance/holdout/SwiftUI/Toolbars/`.
+71 public probes and 15 holdout probes under `conformance/probes/SwiftUI/Toolbars/` and `conformance/holdout/SwiftUI/Toolbars/`.
 
 | Behavior | Public probes |
 |---|---|
@@ -259,12 +261,12 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 | Bottom, keyboard, secondary (U8 to U10) | bottom_one_item, bottom_two_items, bottom_three_with_spacers, bottom_status_beside_action, bottom_button_shapes, bottom_item_without_stack, keyboard_item_without_focus, keyboard_item_with_focus, secondary_action_beside_primary |
 | Content forms (U11, U13, D3) | plain_single_view, plain_two_views, five_items_across_edges, conditional_item_appears_and_leaves |
 | Visibility (U14 to U18) | hidden_navigation_bar_named, hidden_bar_without_name, hidden_bar_on_pushed_then_popped, hidden_on_stack_or_sibling, inner_and_outer_visibility_disagree, visible_bar_with_nothing_in_it, hidden_tab_bar_at_root, hidden_tab_bar_on_pushed, hidden_bottom_bar_with_items, two_bars_hidden_at_once |
-| [Widths](#widths): label frames and shape ends | cancellation_text_button_widths, confirmation_text_button_widths, trailing_text_button_widths, lone_bottom_symbol_widths, grouped_bottom_symbol_widths, lone_bottom_text_widths, bottom_text_between_buttons_widths, bottom_text_between_spacers_widths |
+| [Widths](#widths): label frames and shape ends | cancellation_text_button_widths, confirmation_text_button_widths, trailing_text_button_widths, lone_bottom_symbol_widths, grouped_bottom_symbol_widths, lone_bottom_text_widths, bottom_text_between_buttons_widths, bottom_text_between_spacers_widths, shared_link_and_text_widths, shared_button_and_text_widths, shared_two_texts_widths |
 | Background (U19 to U21) | background_colour_automatic, background_colour_visible, background_hidden_over_scroll, background_two_styles, background_of_tab_and_bottom_bars |
 | Title mode (U22 to U24) | title_mode_inline_root, title_mode_large_root, title_mode_pushed_under_inline, title_mode_pushed_under_large, title_mode_large_pushed_over_inline, title_mode_on_view_or_stack, title_mode_changed_after_mount |
 | Declarations (C1) | compile_toolbar_members, compile_plain_view_branches |
 
-The rules of [Widths](#widths) come from its app; the eight probes of its row above, recorded afterwards, pass on the target under those
+The rules of [Widths](#widths) come from its app; the first eight probes of its row above, recorded afterwards, pass on the target under those
 rules. The unit test
 `test_swiftui_toolbar_widths_match_recording` runs that app on the target and compares every label frame and shape with the recording.
 
