@@ -157,7 +157,8 @@ class CanvasWhenSeenTests(unittest.TestCase):
 
     def test_what_cannot_be_painted_ends_the_process_without_a_picture(self):
         for what, member in (("fill", "CGContext.addQuadCurve(to:control:)"), ("clip", "CGContext.addQuadCurve(to:control:)"),
-                             ("image", "CGContext.draw(_:in:byTiling:)")):
+                             ("image", "CGContext.draw(_:in:byTiling:)"),
+                             ("wide", "CGContext.draw(_:in:byTiling:)"), ("wide blur", "CGContext.draw(_:in:byTiling:)")):
             with self.subTest(what=what), tempfile.TemporaryDirectory(prefix="nashi-canvas-when-seen-") as directory:
                 session = Session(directory, self.executable, "-trap", what)
                 # No picture is asked for: the renderer's call alone has to end the process.

@@ -78,6 +78,9 @@ private func refused(_ context: inout GraphicsContext, _ what: String) {
         context.fill(curve, with: .color(.red))
     case "clip":
         context.clip(to: curve)
+    case "wide", "wide blur":
+        if what == "wide blur" { context.addFilter(.blur(radius: 3)) }
+        context.fill(Path(CGRect(x: 0, y: 0, width: 6000, height: 100)), with: .color(.red))
     default:
         // An image of four inks.
         let inks = CGImage(width: 4, height: 4, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 16,
@@ -171,7 +174,9 @@ struct CanvasScreenApp: App {
     var body: some Scene {
         WindowGroup {
             if let trap {
+                // Wider than Core Graphics here draws into; or, at 5460 points, only with a blur's reach.
                 Canvas { context, _ in refused(&context, trap) }
+                    .frame(width: trap == "wide" ? 6000 : trap == "wide blur" ? 5460 : nil, height: 100)
             } else if clipped {
                 Canvas { context, size in clips(&context, size) }.ignoresSafeArea()
             } else {

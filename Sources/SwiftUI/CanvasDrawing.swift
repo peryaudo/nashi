@@ -52,6 +52,9 @@ internal struct Pixels {
     }
 }
 
+/// Core Graphics here draws an image into no wider bitmap (CGContext.draw(_:in:byTiling:)).
+private let widestDrawnInto = 16_384
+
 /// A new premultiplied RGBA bitmap; nil when the rectangle is empty.
 private func bitmap(_ width: Int, _ height: Int) -> CGContext? {
     guard width > 0, height > 0 else { return nil }
@@ -637,9 +640,19 @@ extension GraphicsContext {
         }
     }
 
-    /// How something drawn now lies on the layer: through the filters, the last added first
+    /// Traps at the call where painting would: compositing draws into the layer, and merging the
+    /// layers of a filtered drawing into a bitmap of its region.
+    private func requireDrawable(_ area: PixelRect, merges: Bool) {
+        let geometry = surface.geometry
+        if geometry.width > widestDrawnInto && !area.intersection(geometry.pixelBounds).isEmpty
+            || merges && area.width > widestDrawnInto {
+            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+        }
+    }
+
+    /// How something drawn now over `area` lies on the layer: through the filters, the last added first
     /// (SwiftUI/Canvas/filter_later_drawing_order), the clips, the opacity and the blend mode.
-    @MainActor private func composition(paintAlpha: Double) -> Composition {
+    @MainActor private func composition(paintAlpha: Double, over area: PixelRect) -> Composition {
         let mode = state.blendMode.cgBlendMode
         let opacity = CanvasState.unit(state.opacity, "GraphicsContext.opacity")
         var apart = false
@@ -658,6 +671,8 @@ extension GraphicsContext {
                                mode: shadowMode.cgBlendMode, options: options)
             }
         }
+        // Only a single layer composited apart is not merged.
+        requireDrawable(area, merges: !filters.isEmpty && (!apart || filters.count > 1))
         return Composition(filters: filters, apart: apart, mode: mode, opacity: opacity,
                            paintAlpha: paintAlpha)
     }
@@ -681,7 +696,7 @@ extension GraphicsContext {
         }
         note(drawn)
         let paint = paint(shading, bounds: path.boundingRect)
-        let composition = composition(paintAlpha: paint.alpha)
+        let composition = composition(paintAlpha: paint.alpha, over: area)
         surface.record(clip: state.clip) { bitmap, mask in
             let coverage = geometry.coverage(of: path, operation, device: device, region: area)
             composition.composite(colors(paint, device: device, region: area), coverage: coverage, through: mask, onto: bitmap)
@@ -698,7 +713,7 @@ extension GraphicsContext {
         // Without filters the layer lies where its pixels are.
         let grown = state.filters.isEmpty ? area : region(of: surface.geometry.bounds.applying(state.transform.inverted()))
         guard !grown.isEmpty else { return }
-        let composition = composition(paintAlpha: 1)
+        let composition = composition(paintAlpha: 1, over: grown)
         let geometry = layer.geometry, operations = layer.operations
         surface.record(clip: state.clip, holding: layer.held) { bitmap, mask in
             var pixels = CanvasBitmap(geometry, painting: operations).pixels()
@@ -743,7 +758,9 @@ extension GraphicsContext {
             }
         }
         let paint = shading.map { self.paint($0, bounds: rect) }
-        let composition = composition(paintAlpha: paint?.alpha ?? 1)
+        // The image is drawn into a bitmap of the whole region, of which the call tries one pixel.
+        requireDrawable(area, merges: true)
+        let composition = composition(paintAlpha: paint?.alpha ?? 1, over: area)
         surface.record(clip: state.clip, holding: made?.data.count ?? 0) { bitmap, mask in
             var pixels = made ?? object()
             let coverage = alpha(pixels)
@@ -799,7 +816,7 @@ extension GraphicsContext {
         // A character without a glyph, or an outline Core Graphics refuses, traps here.
         if let context = geometry.probe(device, region: area) { fill(context) }
         let paint = paint(shading, bounds: rect)
-        let composition = composition(paintAlpha: paint.alpha)
+        let composition = composition(paintAlpha: paint.alpha, over: area)
         surface.record(clip: state.clip) { bitmap, mask in
             guard let context = geometry.drawingContext(device, region: area) else { return }
             fill(context)
