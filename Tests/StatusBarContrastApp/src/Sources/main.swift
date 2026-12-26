@@ -31,7 +31,7 @@ let states: [(UIUserInterfaceStyle, Content)] =
 
 final class Screen: UIViewController {
     let label = UILabel()
-    let next = UIButton(type: .system)
+    let nextButton = UIButton(type: .system)
     let under = UIView()
     var scroll: UIScrollView?
     var index = 0
@@ -40,12 +40,12 @@ final class Screen: UIViewController {
         super.viewDidLoad()
         under.frame = view.bounds
         view.addSubview(under)
-        next.setTitle("Next", for: .normal)
-        next.setTitleColor(.black, for: .normal)
-        next.backgroundColor = .white
-        next.frame = CGRect(x: view.bounds.midX - 60, y: view.bounds.midY - 22, width: 120, height: 44)
-        next.addAction(UIAction { [weak self] _ in self?.advance() }, for: .touchUpInside)
-        view.addSubview(next)
+        nextButton.setTitle("Next", for: .normal)
+        nextButton.setTitleColor(.black, for: .normal)
+        nextButton.backgroundColor = .white
+        nextButton.frame = CGRect(x: view.bounds.midX - 60, y: view.bounds.midY - 22, width: 120, height: 44)
+        nextButton.addAction(UIAction { [weak self] _ in self?.advance() }, for: .touchUpInside)
+        view.addSubview(nextButton)
         label.textColor = .black
         label.backgroundColor = .white
         label.textAlignment = .center
