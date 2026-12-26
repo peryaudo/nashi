@@ -1,0 +1,218 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_lone_word",
+  "records": [
+    {
+      "key": "oneLeft.below.offered",
+      "kind": "geometry",
+      "value": 130.333333
+    },
+    {
+      "key": "oneLeft.below.size",
+      "kind": "geometry",
+      "value": [115.333333, 40.666667]
+    },
+    {
+      "key": "oneLeft.below.lines",
+      "kind": "value",
+      "value": ["橋を渡ると現れ", "る城"]
+    },
+    {
+      "key": "oneLeft.above.offered",
+      "kind": "geometry",
+      "value": 132.333333
+    },
+    {
+      "key": "oneLeft.above.size",
+      "kind": "geometry",
+      "value": [115.333333, 40.666667]
+    },
+    {
+      "key": "oneLeft.above.lines",
+      "kind": "value",
+      "value": ["橋を渡ると現れ", "る城"]
+    },
+    {
+      "key": "twoLeft.below.offered",
+      "kind": "geometry",
+      "value": 98.0
+    },
+    {
+      "key": "twoLeft.below.size",
+      "kind": "geometry",
+      "value": [83.0, 40.666667]
+    },
+    {
+      "key": "twoLeft.below.lines",
+      "kind": "value",
+      "value": ["駅の前で待", "つひと"]
+    },
+    {
+      "key": "twoLeft.above.offered",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "twoLeft.above.size",
+      "kind": "geometry",
+      "value": [83.0, 40.666667]
+    },
+    {
+      "key": "twoLeft.above.lines",
+      "kind": "value",
+      "value": ["駅の前で待", "つひと"]
+    },
+    {
+      "key": "oneLeftShort.below.offered",
+      "kind": "geometry",
+      "value": 115.0
+    },
+    {
+      "key": "oneLeftShort.below.size",
+      "kind": "geometry",
+      "value": [99.666667, 40.666667]
+    },
+    {
+      "key": "oneLeftShort.below.lines",
+      "kind": "value",
+      "value": ["夜明け前の港", "に船"]
+    },
+    {
+      "key": "oneLeftShort.above.offered",
+      "kind": "geometry",
+      "value": 117.0
+    },
+    {
+      "key": "oneLeftShort.above.size",
+      "kind": "geometry",
+      "value": [99.666667, 40.666667]
+    },
+    {
+      "key": "oneLeftShort.above.lines",
+      "kind": "value",
+      "value": ["夜明け前の港", "に船"]
+    },
+    {
+      "key": "spacedWord.below.offered",
+      "kind": "geometry",
+      "value": 173.333333
+    },
+    {
+      "key": "spacedWord.below.size",
+      "kind": "geometry",
+      "value": [158.333333, 40.666667]
+    },
+    {
+      "key": "spacedWord.below.lines",
+      "kind": "value",
+      "value": ["朝早くに 川辺を 一人", "で 歩く"]
+    },
+    {
+      "key": "spacedWord.above.offered",
+      "kind": "geometry",
+      "value": 175.333333
+    },
+    {
+      "key": "spacedWord.above.size",
+      "kind": "geometry",
+      "value": [158.333333, 40.666667]
+    },
+    {
+      "key": "spacedWord.above.lines",
+      "kind": "value",
+      "value": ["朝早くに 川辺を 一人", "で 歩く"]
+    },
+    {
+      "key": "threeLinesOne.below.offered",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "threeLinesOne.below.size",
+      "kind": "geometry",
+      "value": [117.333333, 61.0]
+    },
+    {
+      "key": "threeLinesOne.below.lines",
+      "kind": "value",
+      "value": ["夏は海辺の町に", "観光客が大勢集", "まるの"]
+    },
+    {
+      "key": "threeLinesOne.above.offered",
+      "kind": "geometry",
+      "value": 133.666667
+    },
+    {
+      "key": "threeLinesOne.above.size",
+      "kind": "geometry",
+      "value": [132.666667, 61.0]
+    },
+    {
+      "key": "threeLinesOne.above.lines",
+      "kind": "value",
+      "value": ["夏は海辺の町に観", "光客が大勢集まる", "の"]
+    },
+    {
+      "key": "threeLinesTwo.below.offered",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "threeLinesTwo.below.size",
+      "kind": "geometry",
+      "value": [130.0, 61.0]
+    },
+    {
+      "key": "threeLinesTwo.below.lines",
+      "kind": "value",
+      "value": ["窓際で先生と静", "かに調べものをし", "た午後"]
+    },
+    {
+      "key": "threeLinesTwo.above.offered",
+      "kind": "geometry",
+      "value": 133.666667
+    },
+    {
+      "key": "threeLinesTwo.above.size",
+      "kind": "geometry",
+      "value": [132.666667, 61.0]
+    },
+    {
+      "key": "threeLinesTwo.above.lines",
+      "kind": "value",
+      "value": ["窓際で先生と静か", "に調べものをした", "午後"]
+    },
+    {
+      "key": "spacedThree.below.offered",
+      "kind": "geometry",
+      "value": 107.666667
+    },
+    {
+      "key": "spacedThree.below.size",
+      "kind": "geometry",
+      "value": [107.666667, 61.0]
+    },
+    {
+      "key": "spacedThree.below.lines",
+      "kind": "value",
+      "value": ["日曜は 裏の", "畑で 豆と 芋を", "掘る"]
+    },
+    {
+      "key": "spacedThree.above.offered",
+      "kind": "geometry",
+      "value": 109.666667
+    },
+    {
+      "key": "spacedThree.above.size",
+      "kind": "geometry",
+      "value": [108.666667, 61.0]
+    },
+    {
+      "key": "spacedThree.above.lines",
+      "kind": "value",
+      "value": ["日曜は 裏の 畑", "で 豆と 芋を", "掘る"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c4a82ef65fbf2ec05046995f4af0c0bd797c75478c838c27bf22442d17ace5b"
+}

@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_two_marks",
+  "records": [
+    {
+      "key": "closePeriod.below.offered",
+      "kind": "geometry",
+      "value": 147.333333
+    },
+    {
+      "key": "closePeriod.below.size",
+      "kind": "geometry",
+      "value": [115.333333, 40.666667]
+    },
+    {
+      "key": "closePeriod.below.lines",
+      "kind": "value",
+      "value": ["祖父は「まあい", "い」。と笑う"]
+    },
+    {
+      "key": "closePeriod.above.offered",
+      "kind": "geometry",
+      "value": 149.333333
+    },
+    {
+      "key": "closePeriod.above.size",
+      "kind": "geometry",
+      "value": [115.333333, 40.666667]
+    },
+    {
+      "key": "closePeriod.above.lines",
+      "kind": "value",
+      "value": ["祖父は「まあい", "い」。と笑う"]
+    },
+    {
+      "key": "periodClose.below.offered",
+      "kind": "geometry",
+      "value": 116.333333
+    },
+    {
+      "key": "periodClose.below.size",
+      "kind": "geometry",
+      "value": [99.666667, 61.0]
+    },
+    {
+      "key": "periodClose.below.lines",
+      "kind": "value",
+      "value": ["看板に「閉", "店。」と貼り", "紙"]
+    },
+    {
+      "key": "periodClose.above.offered",
+      "kind": "geometry",
+      "value": 118.333333
+    },
+    {
+      "key": "periodClose.above.size",
+      "kind": "geometry",
+      "value": [116.666667, 40.666667]
+    },
+    {
+      "key": "periodClose.above.lines",
+      "kind": "value",
+      "value": ["看板に「閉", "店。」と貼り紙"]
+    },
+    {
+      "key": "commaOpen.below.offered",
+      "kind": "geometry",
+      "value": 98.0
+    },
+    {
+      "key": "commaOpen.below.size",
+      "kind": "geometry",
+      "value": [83.0, 61.0]
+    },
+    {
+      "key": "commaOpen.below.lines",
+      "kind": "value",
+      "value": ["棚の奥か", "ら、「古い", "手紙」"]
+    },
+    {
+      "key": "commaOpen.above.offered",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "commaOpen.above.size",
+      "kind": "geometry",
+      "value": [99.0, 61.0]
+    },
+    {
+      "key": "commaOpen.above.lines",
+      "kind": "value",
+      "value": ["棚の奥から、", "「古い手", "紙」"]
+    },
+    {
+      "key": "questions.below.offered",
+      "kind": "geometry",
+      "value": 178.666667
+    },
+    {
+      "key": "questions.below.size",
+      "kind": "geometry",
+      "value": [146.666667, 40.666667]
+    },
+    {
+      "key": "questions.below.lines",
+      "kind": "value",
+      "value": ["そんなに速く走れる", "の？！と"]
+    },
+    {
+      "key": "questions.above.offered",
+      "kind": "geometry",
+      "value": 180.666667
+    },
+    {
+      "key": "questions.above.size",
+      "kind": "geometry",
+      "value": [146.666667, 40.666667]
+    },
+    {
+      "key": "questions.above.lines",
+      "kind": "value",
+      "value": ["そんなに速く走れる", "の？！と"]
+    },
+    {
+      "key": "ellipses.below.offered",
+      "kind": "geometry",
+      "value": 160.333333
+    },
+    {
+      "key": "ellipses.below.size",
+      "kind": "geometry",
+      "value": [132.0, 40.666667]
+    },
+    {
+      "key": "ellipses.below.lines",
+      "kind": "value",
+      "value": ["遠くで汽笛が鳴っ", "て……朝"]
+    },
+    {
+      "key": "ellipses.above.offered",
+      "kind": "geometry",
+      "value": 162.333333
+    },
+    {
+      "key": "ellipses.above.size",
+      "kind": "geometry",
+      "value": [132.0, 40.666667]
+    },
+    {
+      "key": "ellipses.above.lines",
+      "kind": "value",
+      "value": ["遠くで汽笛が鳴っ", "て……朝"]
+    },
+    {
+      "key": "dashes.below.offered",
+      "kind": "geometry",
+      "value": 161.666667
+    },
+    {
+      "key": "dashes.below.size",
+      "kind": "geometry",
+      "value": [148.333333, 40.666667]
+    },
+    {
+      "key": "dashes.below.lines",
+      "kind": "value",
+      "value": ["山道を抜けた先には", "——湖"]
+    },
+    {
+      "key": "dashes.above.offered",
+      "kind": "geometry",
+      "value": 163.666667
+    },
+    {
+      "key": "dashes.above.size",
+      "kind": "geometry",
+      "value": [148.333333, 40.666667]
+    },
+    {
+      "key": "dashes.above.lines",
+      "kind": "value",
+      "value": ["山道を抜けた先には", "——湖"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df17de6c490b46716e45f900907e7d3b59962365277c29bdfbc8ff22d97c7aba"
+}

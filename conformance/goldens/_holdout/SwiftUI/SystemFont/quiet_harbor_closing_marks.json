@@ -1,0 +1,158 @@
+{
+  "probe": "SwiftUI/SystemFont/quiet_harbor_closing_marks",
+  "records": [
+    {
+      "key": "period.below.offered",
+      "kind": "geometry",
+      "value": 164.0
+    },
+    {
+      "key": "period.below.size",
+      "kind": "geometry",
+      "value": [149.0, 40.666667]
+    },
+    {
+      "key": "period.below.lines",
+      "kind": "value",
+      "value": ["灯台の光が沖を照ら", "す。船は"]
+    },
+    {
+      "key": "period.above.offered",
+      "kind": "geometry",
+      "value": 166.0
+    },
+    {
+      "key": "period.above.size",
+      "kind": "geometry",
+      "value": [149.0, 40.666667]
+    },
+    {
+      "key": "period.above.lines",
+      "kind": "value",
+      "value": ["灯台の光が沖を照ら", "す。船は"]
+    },
+    {
+      "key": "comma.below.offered",
+      "kind": "geometry",
+      "value": 113.666667
+    },
+    {
+      "key": "comma.below.size",
+      "kind": "geometry",
+      "value": [99.0, 40.666667]
+    },
+    {
+      "key": "comma.below.lines",
+      "kind": "value",
+      "value": ["潮が引いたあ", "と、貝を拾う"]
+    },
+    {
+      "key": "comma.above.offered",
+      "kind": "geometry",
+      "value": 115.666667
+    },
+    {
+      "key": "comma.above.size",
+      "kind": "geometry",
+      "value": [99.0, 40.666667]
+    },
+    {
+      "key": "comma.above.lines",
+      "kind": "value",
+      "value": ["潮が引いたあ", "と、貝を拾う"]
+    },
+    {
+      "key": "close.below.offered",
+      "kind": "geometry",
+      "value": 115.0
+    },
+    {
+      "key": "close.below.size",
+      "kind": "geometry",
+      "value": [99.666667, 40.666667]
+    },
+    {
+      "key": "close.below.lines",
+      "kind": "value",
+      "value": ["友は「先に行", "く」と告げた"]
+    },
+    {
+      "key": "close.above.offered",
+      "kind": "geometry",
+      "value": 117.0
+    },
+    {
+      "key": "close.above.size",
+      "kind": "geometry",
+      "value": [99.666667, 40.666667]
+    },
+    {
+      "key": "close.above.lines",
+      "kind": "value",
+      "value": ["友は「先に行", "く」と告げた"]
+    },
+    {
+      "key": "open.below.offered",
+      "kind": "geometry",
+      "value": 148.0
+    },
+    {
+      "key": "open.below.size",
+      "kind": "geometry",
+      "value": [132.0, 40.666667]
+    },
+    {
+      "key": "open.below.lines",
+      "kind": "value",
+      "value": ["地図の端に小さく", "「灯台」"]
+    },
+    {
+      "key": "open.above.offered",
+      "kind": "geometry",
+      "value": 150.0
+    },
+    {
+      "key": "open.above.size",
+      "kind": "geometry",
+      "value": [132.0, 40.666667]
+    },
+    {
+      "key": "open.above.lines",
+      "kind": "value",
+      "value": ["地図の端に小さく", "「灯台」"]
+    },
+    {
+      "key": "small.below.offered",
+      "kind": "geometry",
+      "value": 163.333333
+    },
+    {
+      "key": "small.below.size",
+      "kind": "geometry",
+      "value": [147.333333, 40.666667]
+    },
+    {
+      "key": "small.below.lines",
+      "kind": "value",
+      "value": ["坂の下で休んでから", "戻った"]
+    },
+    {
+      "key": "small.above.offered",
+      "kind": "geometry",
+      "value": 165.333333
+    },
+    {
+      "key": "small.above.size",
+      "kind": "geometry",
+      "value": [147.333333, 40.666667]
+    },
+    {
+      "key": "small.above.lines",
+      "kind": "value",
+      "value": ["坂の下で休んでから", "戻った"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7729ba2c27f58a713bc7728ffbeb52b8a65ce79935446cebae7c162155c22344"
+}

@@ -1,0 +1,398 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_marks_at_end",
+  "records": [
+    {
+      "key": "period.below.offered",
+      "kind": "geometry",
+      "value": 97.333333
+    },
+    {
+      "key": "period.below.size",
+      "kind": "geometry",
+      "value": [82.333333, 40.666667]
+    },
+    {
+      "key": "period.below.lines",
+      "kind": "value",
+      "value": ["森に泉があ", "る。夜"]
+    },
+    {
+      "key": "period.above.offered",
+      "kind": "geometry",
+      "value": 99.333333
+    },
+    {
+      "key": "period.above.size",
+      "kind": "geometry",
+      "value": [82.333333, 40.666667]
+    },
+    {
+      "key": "period.above.lines",
+      "kind": "value",
+      "value": ["森に泉があ", "る。夜"]
+    },
+    {
+      "key": "comma.below.offered",
+      "kind": "geometry",
+      "value": 97.333333
+    },
+    {
+      "key": "comma.below.size",
+      "kind": "geometry",
+      "value": [82.333333, 40.666667]
+    },
+    {
+      "key": "comma.below.lines",
+      "kind": "value",
+      "value": ["風が強いの", "で、窓"]
+    },
+    {
+      "key": "comma.above.offered",
+      "kind": "geometry",
+      "value": 99.333333
+    },
+    {
+      "key": "comma.above.size",
+      "kind": "geometry",
+      "value": [82.333333, 40.666667]
+    },
+    {
+      "key": "comma.above.lines",
+      "kind": "value",
+      "value": ["風が強いの", "で、窓"]
+    },
+    {
+      "key": "closeCorner.below.offered",
+      "kind": "geometry",
+      "value": 82.0
+    },
+    {
+      "key": "closeCorner.below.size",
+      "kind": "geometry",
+      "value": [67.0, 40.666667]
+    },
+    {
+      "key": "closeCorner.below.lines",
+      "kind": "value",
+      "value": ["母が「寝", "る」と"]
+    },
+    {
+      "key": "closeCorner.above.offered",
+      "kind": "geometry",
+      "value": 84.0
+    },
+    {
+      "key": "closeCorner.above.size",
+      "kind": "geometry",
+      "value": [67.0, 40.666667]
+    },
+    {
+      "key": "closeCorner.above.lines",
+      "kind": "value",
+      "value": ["母が「寝", "る」と"]
+    },
+    {
+      "key": "closeParen.below.offered",
+      "kind": "geometry",
+      "value": 83.333333
+    },
+    {
+      "key": "closeParen.below.size",
+      "kind": "geometry",
+      "value": [67.666667, 40.666667]
+    },
+    {
+      "key": "closeParen.below.lines",
+      "kind": "value",
+      "value": ["南側（受", "付）へ"]
+    },
+    {
+      "key": "closeParen.above.offered",
+      "kind": "geometry",
+      "value": 85.333333
+    },
+    {
+      "key": "closeParen.above.size",
+      "kind": "geometry",
+      "value": [67.666667, 40.666667]
+    },
+    {
+      "key": "closeParen.above.lines",
+      "kind": "value",
+      "value": ["南側（受", "付）へ"]
+    },
+    {
+      "key": "openCorner.below.offered",
+      "kind": "geometry",
+      "value": 66.0
+    },
+    {
+      "key": "openCorner.below.size",
+      "kind": "geometry",
+      "value": [50.0, 61.0]
+    },
+    {
+      "key": "openCorner.below.lines",
+      "kind": "value",
+      "value": ["表紙は", "「時", "間」"]
+    },
+    {
+      "key": "openCorner.above.offered",
+      "kind": "geometry",
+      "value": 68.0
+    },
+    {
+      "key": "openCorner.above.size",
+      "kind": "geometry",
+      "value": [67.666667, 40.666667]
+    },
+    {
+      "key": "openCorner.above.lines",
+      "kind": "value",
+      "value": ["表紙は", "「時間」"]
+    },
+    {
+      "key": "openParen.below.offered",
+      "kind": "geometry",
+      "value": 49.666667
+    },
+    {
+      "key": "openParen.below.size",
+      "kind": "geometry",
+      "value": [34.0, 81.333333]
+    },
+    {
+      "key": "openParen.below.lines",
+      "kind": "value",
+      "value": ["倉庫", "（改", "装", "中）"]
+    },
+    {
+      "key": "openParen.above.offered",
+      "kind": "geometry",
+      "value": 51.666667
+    },
+    {
+      "key": "openParen.above.size",
+      "kind": "geometry",
+      "value": [50.666667, 61.0]
+    },
+    {
+      "key": "openParen.above.lines",
+      "kind": "value",
+      "value": ["倉庫", "（改装", "中）"]
+    },
+    {
+      "key": "middleDot.below.offered",
+      "kind": "geometry",
+      "value": 49.0
+    },
+    {
+      "key": "middleDot.below.size",
+      "kind": "geometry",
+      "value": [33.0, 81.333333]
+    },
+    {
+      "key": "middleDot.below.lines",
+      "kind": "value",
+      "value": ["赤い", "実・", "草の", "名"]
+    },
+    {
+      "key": "middleDot.above.offered",
+      "kind": "geometry",
+      "value": 51.0
+    },
+    {
+      "key": "middleDot.above.size",
+      "kind": "geometry",
+      "value": [50.0, 61.0]
+    },
+    {
+      "key": "middleDot.above.lines",
+      "kind": "value",
+      "value": ["赤い", "実・草", "の名"]
+    },
+    {
+      "key": "longVowel.below.offered",
+      "kind": "geometry",
+      "value": 80.666667
+    },
+    {
+      "key": "longVowel.below.size",
+      "kind": "geometry",
+      "value": [49.333333, 40.666667]
+    },
+    {
+      "key": "longVowel.below.lines",
+      "kind": "value",
+      "value": ["冷たい", "バター"]
+    },
+    {
+      "key": "longVowel.above.offered",
+      "kind": "geometry",
+      "value": 82.666667
+    },
+    {
+      "key": "longVowel.above.size",
+      "kind": "geometry",
+      "value": [49.333333, 40.666667]
+    },
+    {
+      "key": "longVowel.above.lines",
+      "kind": "value",
+      "value": ["冷たい", "バター"]
+    },
+    {
+      "key": "smallTsu.below.offered",
+      "kind": "geometry",
+      "value": 66.0
+    },
+    {
+      "key": "smallTsu.below.size",
+      "kind": "geometry",
+      "value": [50.0, 40.666667]
+    },
+    {
+      "key": "smallTsu.below.lines",
+      "kind": "value",
+      "value": ["切手を", "買った"]
+    },
+    {
+      "key": "smallTsu.above.offered",
+      "kind": "geometry",
+      "value": 68.0
+    },
+    {
+      "key": "smallTsu.above.size",
+      "kind": "geometry",
+      "value": [50.0, 40.666667]
+    },
+    {
+      "key": "smallTsu.above.lines",
+      "kind": "value",
+      "value": ["切手を", "買った"]
+    },
+    {
+      "key": "smallYa.below.offered",
+      "kind": "geometry",
+      "value": 64.333333
+    },
+    {
+      "key": "smallYa.below.size",
+      "kind": "geometry",
+      "value": [49.333333, 61.0]
+    },
+    {
+      "key": "smallYa.below.lines",
+      "kind": "value",
+      "value": ["遠くの", "じゃり", "道"]
+    },
+    {
+      "key": "smallYa.above.offered",
+      "kind": "geometry",
+      "value": 66.333333
+    },
+    {
+      "key": "smallYa.above.size",
+      "kind": "geometry",
+      "value": [65.333333, 40.666667]
+    },
+    {
+      "key": "smallYa.above.lines",
+      "kind": "value",
+      "value": ["遠くの", "じゃり道"]
+    },
+    {
+      "key": "smallI.below.offered",
+      "kind": "geometry",
+      "value": 64.333333
+    },
+    {
+      "key": "smallI.below.size",
+      "kind": "geometry",
+      "value": [49.333333, 61.0]
+    },
+    {
+      "key": "smallI.below.lines",
+      "kind": "value",
+      "value": ["古いソ", "ファの", "上"]
+    },
+    {
+      "key": "smallI.above.offered",
+      "kind": "geometry",
+      "value": 66.333333
+    },
+    {
+      "key": "smallI.above.size",
+      "kind": "geometry",
+      "value": [65.333333, 40.666667]
+    },
+    {
+      "key": "smallI.above.lines",
+      "kind": "value",
+      "value": ["古いソ", "ファの上"]
+    },
+    {
+      "key": "iteration.below.offered",
+      "kind": "geometry",
+      "value": 49.0
+    },
+    {
+      "key": "iteration.below.size",
+      "kind": "geometry",
+      "value": [33.0, 81.333333]
+    },
+    {
+      "key": "iteration.below.lines",
+      "kind": "value",
+      "value": ["島の", "方々", "の知", "恵"]
+    },
+    {
+      "key": "iteration.above.offered",
+      "kind": "geometry",
+      "value": 51.0
+    },
+    {
+      "key": "iteration.above.size",
+      "kind": "geometry",
+      "value": [49.333333, 61.0]
+    },
+    {
+      "key": "iteration.above.lines",
+      "kind": "value",
+      "value": ["島の", "方々の", "知恵"]
+    },
+    {
+      "key": "kanaIteration.below.offered",
+      "kind": "geometry",
+      "value": 64.333333
+    },
+    {
+      "key": "kanaIteration.below.size",
+      "kind": "geometry",
+      "value": [49.333333, 40.666667]
+    },
+    {
+      "key": "kanaIteration.below.lines",
+      "kind": "value",
+      "value": ["詩のい", "すゞ川"]
+    },
+    {
+      "key": "kanaIteration.above.offered",
+      "kind": "geometry",
+      "value": 66.333333
+    },
+    {
+      "key": "kanaIteration.above.size",
+      "kind": "geometry",
+      "value": [49.333333, 40.666667]
+    },
+    {
+      "key": "kanaIteration.above.lines",
+      "kind": "value",
+      "value": ["詩のい", "すゞ川"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f32777ede6ff15e13b9cad647cb97a12460ed56d6cd2a7d9a4d1c5b711a3918"
+}

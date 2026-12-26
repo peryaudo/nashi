@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_long_latin",
+  "records": [
+    {
+      "key": "word.below.offered",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "word.below.size",
+      "kind": "geometry",
+      "value": [94.666667, 61.0]
+    },
+    {
+      "key": "word.below.lines",
+      "kind": "value",
+      "value": ["答えは", "characteristi", "callyです"]
+    },
+    {
+      "key": "word.above.offered",
+      "kind": "geometry",
+      "value": 102.0
+    },
+    {
+      "key": "word.above.size",
+      "kind": "geometry",
+      "value": [94.666667, 61.0]
+    },
+    {
+      "key": "word.above.lines",
+      "kind": "value",
+      "value": ["答えは", "characteristi", "callyです"]
+    },
+    {
+      "key": "wordWhole.below.offered",
+      "kind": "geometry",
+      "value": 177.333333
+    },
+    {
+      "key": "wordWhole.below.size",
+      "kind": "geometry",
+      "value": [161.333333, 40.666667]
+    },
+    {
+      "key": "wordWhole.below.lines",
+      "kind": "value",
+      "value": ["答えは", "characteristicallyです"]
+    },
+    {
+      "key": "wordWhole.above.offered",
+      "kind": "geometry",
+      "value": 179.333333
+    },
+    {
+      "key": "wordWhole.above.size",
+      "kind": "geometry",
+      "value": [178.333333, 40.666667]
+    },
+    {
+      "key": "wordWhole.above.lines",
+      "kind": "value",
+      "value": ["答えはcharacteristically", "です"]
+    },
+    {
+      "key": "url.below.offered",
+      "kind": "geometry",
+      "value": 147.333333
+    },
+    {
+      "key": "url.below.size",
+      "kind": "geometry",
+      "value": [135.333333, 61.0]
+    },
+    {
+      "key": "url.below.lines",
+      "kind": "value",
+      "value": ["地図は", "example.org/x-y/z", "を見る"]
+    },
+    {
+      "key": "url.above.offered",
+      "kind": "geometry",
+      "value": 149.333333
+    },
+    {
+      "key": "url.above.size",
+      "kind": "geometry",
+      "value": [148.333333, 40.666667]
+    },
+    {
+      "key": "url.above.lines",
+      "kind": "value",
+      "value": ["地図はexample.org/", "x-y/zを見る"]
+    },
+    {
+      "key": "urlHyphen.below.offered",
+      "kind": "geometry",
+      "value": 163.0
+    },
+    {
+      "key": "urlHyphen.below.size",
+      "kind": "geometry",
+      "value": [148.333333, 40.666667]
+    },
+    {
+      "key": "urlHyphen.below.lines",
+      "kind": "value",
+      "value": ["地図はexample.org/", "x-y/zを見る"]
+    },
+    {
+      "key": "urlHyphen.above.offered",
+      "kind": "geometry",
+      "value": 165.0
+    },
+    {
+      "key": "urlHyphen.above.size",
+      "kind": "geometry",
+      "value": [163.666667, 40.666667]
+    },
+    {
+      "key": "urlHyphen.above.lines",
+      "kind": "value",
+      "value": ["地図はexample.org/x-", "y/zを見る"]
+    },
+    {
+      "key": "minus.below.offered",
+      "kind": "geometry",
+      "value": 123.333333
+    },
+    {
+      "key": "minus.below.size",
+      "kind": "geometry",
+      "value": [106.333333, 40.666667]
+    },
+    {
+      "key": "minus.below.lines",
+      "kind": "value",
+      "value": ["冬の最低気温", "は-12度だった"]
+    },
+    {
+      "key": "minus.above.offered",
+      "kind": "geometry",
+      "value": 125.333333
+    },
+    {
+      "key": "minus.above.size",
+      "kind": "geometry",
+      "value": [106.333333, 40.666667]
+    },
+    {
+      "key": "minus.above.lines",
+      "kind": "value",
+      "value": ["冬の最低気温", "は-12度だった"]
+    },
+    {
+      "key": "range.below.offered",
+      "kind": "geometry",
+      "value": 100.333333
+    },
+    {
+      "key": "range.below.size",
+      "kind": "geometry",
+      "value": [93.333333, 61.0]
+    },
+    {
+      "key": "range.below.lines",
+      "kind": "value",
+      "value": ["所要時間は", "5-6分くらい", "です"]
+    },
+    {
+      "key": "range.above.offered",
+      "kind": "geometry",
+      "value": 102.333333
+    },
+    {
+      "key": "range.above.size",
+      "kind": "geometry",
+      "value": [93.333333, 61.0]
+    },
+    {
+      "key": "range.above.lines",
+      "kind": "value",
+      "value": ["所要時間は", "5-6分くらい", "です"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce2dcacd508668a807cf62ae9d6c30641f344659cda7044ed5da936cb33aa2cf"
+}

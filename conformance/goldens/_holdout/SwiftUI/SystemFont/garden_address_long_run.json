@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/SystemFont/garden_address_long_run",
+  "records": [
+    {
+      "key": "word.below.offered",
+      "kind": "geometry",
+      "value": 94.666667
+    },
+    {
+      "key": "word.below.size",
+      "kind": "geometry",
+      "value": [94.0, 61.0]
+    },
+    {
+      "key": "word.below.lines",
+      "kind": "value",
+      "value": ["理由は", "misundersta", "ndingsです"]
+    },
+    {
+      "key": "word.above.offered",
+      "kind": "geometry",
+      "value": 96.666667
+    },
+    {
+      "key": "word.above.size",
+      "kind": "geometry",
+      "value": [94.0, 61.0]
+    },
+    {
+      "key": "word.above.lines",
+      "kind": "value",
+      "value": ["理由は", "misundersta", "ndingsです"]
+    },
+    {
+      "key": "url.below.offered",
+      "kind": "geometry",
+      "value": 190.666667
+    },
+    {
+      "key": "url.below.size",
+      "kind": "geometry",
+      "value": [187.0, 61.0]
+    },
+    {
+      "key": "url.below.lines",
+      "kind": "value",
+      "value": ["予約はexample.net/", "room/south-wing/formか", "ら"]
+    },
+    {
+      "key": "url.above.offered",
+      "kind": "geometry",
+      "value": 192.666667
+    },
+    {
+      "key": "url.above.size",
+      "kind": "geometry",
+      "value": [191.666667, 40.666667]
+    },
+    {
+      "key": "url.above.lines",
+      "kind": "value",
+      "value": ["予約はexample.net/room/", "south-wing/formから"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "336d78138c7f68be929b649f698e1f432d19f6571cbdd69e437f5b50d200e0f7"
+}

@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_mixed_runs",
+  "records": [
+    {
+      "key": "kana.below.offered",
+      "kind": "geometry",
+      "value": 129.666667
+    },
+    {
+      "key": "kana.below.size",
+      "kind": "geometry",
+      "value": [114.666667, 61.0]
+    },
+    {
+      "key": "kana.below.lines",
+      "kind": "value",
+      "value": ["明日もXcodeで", "ゆっくり作業す", "る"]
+    },
+    {
+      "key": "kana.above.offered",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "kana.above.size",
+      "kind": "geometry",
+      "value": [130.666667, 40.666667]
+    },
+    {
+      "key": "kana.above.lines",
+      "kind": "value",
+      "value": ["明日もXcodeで", "ゆっくり作業する"]
+    },
+    {
+      "key": "km.below.offered",
+      "kind": "geometry",
+      "value": 114.666667
+    },
+    {
+      "key": "km.below.size",
+      "kind": "geometry",
+      "value": [98.333333, 40.666667]
+    },
+    {
+      "key": "km.below.lines",
+      "kind": "value",
+      "value": ["港から島まで", "12kmの船旅"]
+    },
+    {
+      "key": "km.above.offered",
+      "kind": "geometry",
+      "value": 116.666667
+    },
+    {
+      "key": "km.above.size",
+      "kind": "geometry",
+      "value": [98.333333, 40.666667]
+    },
+    {
+      "key": "km.above.lines",
+      "kind": "value",
+      "value": ["港から島まで", "12kmの船旅"]
+    },
+    {
+      "key": "degrees.below.offered",
+      "kind": "geometry",
+      "value": 119.0
+    },
+    {
+      "key": "degrees.below.size",
+      "kind": "geometry",
+      "value": [99.0, 40.666667]
+    },
+    {
+      "key": "degrees.below.lines",
+      "kind": "value",
+      "value": ["お湯の温度は", "40℃が目安"]
+    },
+    {
+      "key": "degrees.above.offered",
+      "kind": "geometry",
+      "value": 121.0
+    },
+    {
+      "key": "degrees.above.size",
+      "kind": "geometry",
+      "value": [99.0, 40.666667]
+    },
+    {
+      "key": "degrees.above.lines",
+      "kind": "value",
+      "value": ["お湯の温度は", "40℃が目安"]
+    },
+    {
+      "key": "yen.below.offered",
+      "kind": "geometry",
+      "value": 90.333333
+    },
+    {
+      "key": "yen.below.size",
+      "kind": "geometry",
+      "value": [87.666667, 61.0]
+    },
+    {
+      "key": "yen.below.lines",
+      "kind": "value",
+      "value": ["参加費は", "¥3,500の予", "定"]
+    },
+    {
+      "key": "yen.above.offered",
+      "kind": "geometry",
+      "value": 92.333333
+    },
+    {
+      "key": "yen.above.size",
+      "kind": "geometry",
+      "value": [87.666667, 61.0]
+    },
+    {
+      "key": "yen.above.lines",
+      "kind": "value",
+      "value": ["参加費は", "¥3,500の予", "定"]
+    },
+    {
+      "key": "percent.below.offered",
+      "kind": "geometry",
+      "value": 99.666667
+    },
+    {
+      "key": "percent.below.size",
+      "kind": "geometry",
+      "value": [97.666667, 40.666667]
+    },
+    {
+      "key": "percent.below.lines",
+      "kind": "value",
+      "value": ["充電が残り", "15%になった"]
+    },
+    {
+      "key": "percent.above.offered",
+      "kind": "geometry",
+      "value": 101.666667
+    },
+    {
+      "key": "percent.above.size",
+      "kind": "geometry",
+      "value": [97.666667, 40.666667]
+    },
+    {
+      "key": "percent.above.lines",
+      "kind": "value",
+      "value": ["充電が残り", "15%になった"]
+    },
+    {
+      "key": "brackets.below.offered",
+      "kind": "geometry",
+      "value": 39.0
+    },
+    {
+      "key": "brackets.below.size",
+      "kind": "geometry",
+      "value": [34.0, 142.333333]
+    },
+    {
+      "key": "brackets.below.lines",
+      "kind": "value",
+      "value": ["展示", "(第", "二", "期)", "は来", "週か"]
+    },
+    {
+      "key": "brackets.above.offered",
+      "kind": "geometry",
+      "value": 41.0
+    },
+    {
+      "key": "brackets.above.size",
+      "kind": "geometry",
+      "value": [40.0, 101.666667]
+    },
+    {
+      "key": "brackets.above.lines",
+      "kind": "value",
+      "value": ["展示", "(第二", "期)は", "来週", "から"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0227f5f7e057cac7d5fbcd89f268b2e6e116ccc4a6ac87e5b1eed2fb9e98182"
+}

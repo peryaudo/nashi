@@ -1,0 +1,248 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_locales",
+  "records": [
+    {
+      "key": "ja_JP.body.particles.below.offered",
+      "kind": "geometry",
+      "value": 82.0
+    },
+    {
+      "key": "ja_JP.body.particles.below.size",
+      "kind": "geometry",
+      "value": [67.0, 64.333333]
+    },
+    {
+      "key": "ja_JP.body.particles.below.lines",
+      "kind": "value",
+      "value": ["弟は本を", "電車の中", "で読んだ"]
+    },
+    {
+      "key": "ja_JP.body.particles.above.offered",
+      "kind": "geometry",
+      "value": 84.0
+    },
+    {
+      "key": "ja_JP.body.particles.above.size",
+      "kind": "geometry",
+      "value": [83.0, 64.333333]
+    },
+    {
+      "key": "ja_JP.body.particles.above.lines",
+      "kind": "value",
+      "value": ["弟は本を電", "車の中で読", "んだ"]
+    },
+    {
+      "key": "ja_JP.body.plan.below.offered",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "ja_JP.body.plan.below.size",
+      "kind": "geometry",
+      "value": [99.666667, 42.333333]
+    },
+    {
+      "key": "ja_JP.body.plan.below.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    },
+    {
+      "key": "ja_JP.body.plan.above.offered",
+      "kind": "geometry",
+      "value": 133.666667
+    },
+    {
+      "key": "ja_JP.body.plan.above.size",
+      "kind": "geometry",
+      "value": [116.0, 42.333333]
+    },
+    {
+      "key": "ja_JP.body.plan.above.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    },
+    {
+      "key": "ja_JP.title.particles.below.offered",
+      "kind": "geometry",
+      "value": 132.0
+    },
+    {
+      "key": "ja_JP.title.particles.below.size",
+      "kind": "geometry",
+      "value": [106.666667, 101.666667]
+    },
+    {
+      "key": "ja_JP.title.particles.below.lines",
+      "kind": "value",
+      "value": ["弟は本を", "電車の中", "で読んだ"]
+    },
+    {
+      "key": "ja_JP.title.particles.above.offered",
+      "kind": "geometry",
+      "value": 134.0
+    },
+    {
+      "key": "ja_JP.title.particles.above.size",
+      "kind": "geometry",
+      "value": [133.0, 101.666667]
+    },
+    {
+      "key": "ja_JP.title.particles.above.lines",
+      "kind": "value",
+      "value": ["弟は本を電", "車の中で読", "んだ"]
+    },
+    {
+      "key": "ja_JP.title.plan.below.offered",
+      "kind": "geometry",
+      "value": 212.0
+    },
+    {
+      "key": "ja_JP.title.plan.below.size",
+      "kind": "geometry",
+      "value": [159.666667, 67.666667]
+    },
+    {
+      "key": "ja_JP.title.plan.below.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    },
+    {
+      "key": "ja_JP.title.plan.above.offered",
+      "kind": "geometry",
+      "value": 214.0
+    },
+    {
+      "key": "ja_JP.title.plan.above.size",
+      "kind": "geometry",
+      "value": [186.333333, 67.666667]
+    },
+    {
+      "key": "ja_JP.title.plan.above.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    },
+    {
+      "key": "en_US.body.particles.below.offered",
+      "kind": "geometry",
+      "value": 82.0
+    },
+    {
+      "key": "en_US.body.particles.below.size",
+      "kind": "geometry",
+      "value": [67.0, 64.333333]
+    },
+    {
+      "key": "en_US.body.particles.below.lines",
+      "kind": "value",
+      "value": ["弟は本を", "電車の中", "で読んだ"]
+    },
+    {
+      "key": "en_US.body.particles.above.offered",
+      "kind": "geometry",
+      "value": 84.0
+    },
+    {
+      "key": "en_US.body.particles.above.size",
+      "kind": "geometry",
+      "value": [83.0, 64.333333]
+    },
+    {
+      "key": "en_US.body.particles.above.lines",
+      "kind": "value",
+      "value": ["弟は本を電", "車の中で読", "んだ"]
+    },
+    {
+      "key": "en_US.body.plan.below.offered",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "en_US.body.plan.below.size",
+      "kind": "geometry",
+      "value": [99.666667, 42.333333]
+    },
+    {
+      "key": "en_US.body.plan.below.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    },
+    {
+      "key": "en_US.body.plan.above.offered",
+      "kind": "geometry",
+      "value": 133.666667
+    },
+    {
+      "key": "en_US.body.plan.above.size",
+      "kind": "geometry",
+      "value": [116.0, 42.333333]
+    },
+    {
+      "key": "en_US.body.plan.above.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    },
+    {
+      "key": "en_US.title.particles.below.offered",
+      "kind": "geometry",
+      "value": 132.0
+    },
+    {
+      "key": "en_US.title.particles.below.size",
+      "kind": "geometry",
+      "value": [106.666667, 101.666667]
+    },
+    {
+      "key": "en_US.title.particles.below.lines",
+      "kind": "value",
+      "value": ["弟は本を", "電車の中", "で読んだ"]
+    },
+    {
+      "key": "en_US.title.particles.above.offered",
+      "kind": "geometry",
+      "value": 134.0
+    },
+    {
+      "key": "en_US.title.particles.above.size",
+      "kind": "geometry",
+      "value": [133.0, 101.666667]
+    },
+    {
+      "key": "en_US.title.particles.above.lines",
+      "kind": "value",
+      "value": ["弟は本を電", "車の中で読", "んだ"]
+    },
+    {
+      "key": "en_US.title.plan.below.offered",
+      "kind": "geometry",
+      "value": 212.0
+    },
+    {
+      "key": "en_US.title.plan.below.size",
+      "kind": "geometry",
+      "value": [159.666667, 67.666667]
+    },
+    {
+      "key": "en_US.title.plan.below.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    },
+    {
+      "key": "en_US.title.plan.above.offered",
+      "kind": "geometry",
+      "value": 214.0
+    },
+    {
+      "key": "en_US.title.plan.above.size",
+      "kind": "geometry",
+      "value": [186.333333, 67.666667]
+    },
+    {
+      "key": "en_US.title.plan.above.lines",
+      "kind": "value",
+      "value": ["連休には温泉", "へ出かける"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bea6a605f7f90deca13aba71b668a94c0a92c732ed78d5721e54585bbdbbbd34"
+}

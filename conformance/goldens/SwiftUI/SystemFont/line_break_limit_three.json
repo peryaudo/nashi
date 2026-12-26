@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_limit_three",
+  "records": [
+    {
+      "key": "tail8.below.offered",
+      "kind": "geometry",
+      "value": 131.0
+    },
+    {
+      "key": "tail8.below.size",
+      "kind": "geometry",
+      "value": [129.333333, 61.0]
+    },
+    {
+      "key": "tail8.below.lines",
+      "kind": "value",
+      "value": ["山の宿では朝に", "鳥が鳴き、夕方", "は雲が赤く、星…"]
+    },
+    {
+      "key": "tail8.above.offered",
+      "kind": "geometry",
+      "value": 133.0
+    },
+    {
+      "key": "tail8.above.size",
+      "kind": "geometry",
+      "value": [132.666667, 61.0]
+    },
+    {
+      "key": "tail8.above.lines",
+      "kind": "value",
+      "value": ["山の宿では朝に鳥", "が鳴き、夕方は雲", "~が赤く、星が…"]
+    },
+    {
+      "key": "middle8.below.offered",
+      "kind": "geometry",
+      "value": 131.0
+    },
+    {
+      "key": "middle8.below.size",
+      "kind": "geometry",
+      "value": [116.666667, 61.0]
+    },
+    {
+      "key": "middle8.below.lines",
+      "kind": "value",
+      "value": ["山の宿では朝に", "鳥が鳴き、夕方", "?"]
+    },
+    {
+      "key": "middle8.above.offered",
+      "kind": "geometry",
+      "value": 133.0
+    },
+    {
+      "key": "middle8.above.size",
+      "kind": "geometry",
+      "value": [132.666667, 61.0]
+    },
+    {
+      "key": "middle8.above.lines",
+      "kind": "value",
+      "value": ["山の宿では朝に鳥", "が鳴き、夕方は雲", "?"]
+    },
+    {
+      "key": "head8.below.offered",
+      "kind": "geometry",
+      "value": 131.0
+    },
+    {
+      "key": "head8.below.size",
+      "kind": "geometry",
+      "value": [127.666667, 61.0]
+    },
+    {
+      "key": "head8.below.lines",
+      "kind": "value",
+      "value": ["山の宿では朝に", "鳥が鳴き、夕方", "…がよく見える。"]
+    },
+    {
+      "key": "head8.above.offered",
+      "kind": "geometry",
+      "value": 133.0
+    },
+    {
+      "key": "head8.above.size",
+      "kind": "geometry",
+      "value": [132.666667, 61.0]
+    },
+    {
+      "key": "head8.above.lines",
+      "kind": "value",
+      "value": ["山の宿では朝に鳥", "が鳴き、夕方は雲", "…がよく見える。"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81ba01278fb2f4a1bfef75d184be0d6208fd2db24ec2e36c7e5340436ff70774"
+}
