@@ -883,7 +883,7 @@ class WorkCpu(unittest.TestCase):
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as run:
                 self.assertEqual(run.stdout.readline(), "sampled\n")
                 record = work_cpu.read(path)
-                recorded = work_cpu.seconds_between(record, 0, time.time() + 1)
+                recorded = work_cpu.seconds_between(record, 0, float("inf"))
                 live = work_cpu.live_seconds(record)
                 # Two spinners of 0.3 s each and the interpreters; not the loop beside the run.
                 self.assertGreater(recorded, 0.55)
