@@ -1,0 +1,159 @@
+{
+  "probe": "UIKit/TextInput/look_secure_dots_17",
+  "records": [
+    {
+      "key": "layer.1.columnRuns",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "layer.1.rowRuns",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "layer.1.columns",
+      "kind": "geometry",
+      "value": [
+        [1.666667, 9.0]
+      ]
+    },
+    {
+      "key": "layer.1.rows",
+      "kind": "geometry",
+      "value": [
+        [16.666667, 24.0]
+      ]
+    },
+    {
+      "key": "layer.1.color",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "hierarchy.1.columnRuns",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hierarchy.1.rowRuns",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hierarchy.1.color",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "layer.3.columnRuns",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "layer.3.rowRuns",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "layer.3.columns",
+      "kind": "geometry",
+      "value": [
+        [1.666667, 9.0],
+        [11.666667, 19.0],
+        [22.0, 29.333333]
+      ]
+    },
+    {
+      "key": "layer.3.rows",
+      "kind": "geometry",
+      "value": [
+        [16.666667, 24.0]
+      ]
+    },
+    {
+      "key": "layer.3.color",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "hierarchy.3.columnRuns",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hierarchy.3.rowRuns",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hierarchy.3.color",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "layer.6.columnRuns",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "layer.6.rowRuns",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "layer.6.columns",
+      "kind": "geometry",
+      "value": [
+        [1.666667, 9.0],
+        [11.666667, 19.0],
+        [22.0, 29.333333],
+        [32.333333, 39.666667],
+        [42.666667, 50.0],
+        [53.0, 60.333333]
+      ]
+    },
+    {
+      "key": "layer.6.rows",
+      "kind": "geometry",
+      "value": [
+        [16.666667, 24.0]
+      ]
+    },
+    {
+      "key": "layer.6.color",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "hierarchy.6.columnRuns",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hierarchy.6.rowRuns",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hierarchy.6.color",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0baac02ffa6a0a4e0b4808154ec98415af31e2b22e75973ec92db8191e43180"
+}
