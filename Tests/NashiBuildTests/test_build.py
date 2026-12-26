@@ -4830,6 +4830,20 @@ precondition(germanSize.width > englishSize.width)
                     self.assertLess(trapped.returncode, 0)
                     self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr)
 
+    def test_swiftui_continuous_stroke_cost(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-stroke-cost-") as scratch:
+            executable = Path(scratch) / "stroke-cost"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIStrokeCost.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_swiftui_image_follows_the_content_scheme(self):
         with tempfile.TemporaryDirectory(prefix="nashi-image-scheme-") as scratch:
             executable = Path(scratch) / "image-scheme"

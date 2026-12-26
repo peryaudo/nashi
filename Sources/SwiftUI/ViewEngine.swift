@@ -648,7 +648,8 @@ internal struct SafeArea {
     }
 
     /// Paints a path whose coordinates start at `origin`, a point of the window.
-    func drawShape(_ path: Path, paint: ShapePaint, at origin: CGPoint) {
+    /// `node` keeps the picture for the next time, where the path is its own.
+    func drawShape(_ path: Path, paint: ShapePaint, at origin: CGPoint, keepingIn node: ViewNode? = nil) {
         guard let host else { return }
         // Layout D2: a view's corner is rounded to the nearest pixel.
         let scale = UIScreen.main.scale
@@ -673,7 +674,10 @@ internal struct SafeArea {
         maxY = (maxY * scale).rounded(.up) / scale
         guard minX < maxX, minY < maxY else { return }
         let region = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-        guard let image = paint.image(of: path, region: region.offsetBy(dx: -x, dy: -y), scale: scale) else { return }
+        var kept = node?.shapeRaster
+        let drawn = paint.image(of: path, region: region.offsetBy(dx: -x, dy: -y), scale: scale, kept: &kept)
+        node?.shapeRaster = kept
+        guard let image = drawn else { return }
         let layer = CALayer()
         layer.contents = image
         layer.contentsScale = scale

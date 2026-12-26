@@ -5,7 +5,7 @@ import Foundation
 import CoreGraphics
 internal import NashiRuntime
 
-internal enum ShapeOperation {
+internal enum ShapeOperation: Equatable {
     case fill(FillStyle)
     case stroke(StrokeStyle)
 

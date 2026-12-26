@@ -58,6 +58,7 @@ internal import NashiRuntime
     var isImage = false
     var effectTraits = EffectTraits()
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
+    var shapeRaster: ShapeRaster?
     var imageRaster: ImageRaster?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?

@@ -55,10 +55,13 @@ private nonisolated func split(_ cubic: [CGPoint], at t: CGFloat) -> [CGPoint] {
 }
 
 extension Path {
+    /// Whether what is drawn of the path is not its elements but the corners of `drawnOutline`.
+    var hasContinuousCorners: Bool { representation == .rounded && continuousCorners != nil }
+
     /// The outline that is filled, stroked and clipped to. Each half of a corner turns into a circle by
     /// the room its own side leaves.
     var drawnOutline: Path {
-        guard representation == .rounded, let corners = continuousCorners else { return self }
+        guard hasContinuousCorners, let corners = continuousCorners else { return self }
         let rect = corners.rect
         // A half along a vertical side, then one along a horizontal side, as distances from the corner.
         let vertical = cornerHalf(radius: corners.radii.height, across: corners.radii.width, halfSide: rect.height / 2)

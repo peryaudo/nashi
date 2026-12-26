@@ -368,6 +368,23 @@ extension CGContext {
 }
 
 extension CGPath {
+    fileprivate var pathElements: [Path.Element] {
+        var elements: [Path.Element] = []
+        applyWithBlock { pointer in
+            let element = pointer.pointee
+            let points = element.points
+            switch element.type {
+            case .moveToPoint: elements.append(.move(to: points[0]))
+            case .addLineToPoint: elements.append(.line(to: points[0]))
+            case .addQuadCurveToPoint: elements.append(.quadCurve(to: points[1], control: points[0]))
+            case .addCurveToPoint: elements.append(.curve(to: points[2], control1: points[0], control2: points[1]))
+            case .closeSubpath: elements.append(.closeSubpath)
+            @unknown default: nashiUnimplemented("Shape.stroke(style:)")
+            }
+        }
+        return elements
+    }
+
     fileprivate var hasFinitePoints: Bool {
         var finite = true
         applyWithBlock { pointer in
@@ -420,8 +437,11 @@ internal func strokeDrawing(of shape: any Shape, in rect: CGRect, paint: ShapePa
     let path = traced.drawnOutline
     guard path.hasFiniteElements else { return nil }
     let half = stroked.style.lineWidth / 2
-    // The outline of `path(in:)` is not the one of what is drawn of a continuous corner.
-    guard path != traced || path.turns(within: half) else { return nil }
+    // The outline of `path(in:)` is not the one of what is drawn of a continuous corner, which is
+    // offset in its place where the pen is narrower than every turn.
+    if !path.turns(within: half) {
+        return path == traced ? nil : (path.strokeChords(stroked.style), paint)
+    }
     // A solid pen as wide as a convex shape leaves no hole, so the outer contour alone is filled,
     // which costs far less to rasterize than the chords below.
     let bounds = path.boundingRect
@@ -432,10 +452,53 @@ internal func strokeDrawing(of shape: any Shape, in rect: CGRect, paint: ShapePa
     // The painted image is as large as the miter limit lets a join reach. No join is longer
     // than the longest one there is, so that limit paints the same.
     style.miterLimit = min(style.miterLimit, path.longestMiter(dashedBy: style))
-    return (path, ShapePaint(operation: .stroke(style), color: paint.color, gradient: paint.gradient, mapping: paint.mapping))
+    return (path, paint.with(.stroke(style)))
+}
+
+/// The path and paint of a `.stroke`, at less cost. The offset of the drawn outline of a continuous
+/// corner is filled where the pen is narrower than every turn, which costs far less to rasterize than
+/// the chords of a stroke, and any other stroke takes a picture no larger than its joins need.
+internal func cheaperStroke(of path: Path, continuous: Bool, paint: ShapePaint) -> (Path, ShapePaint) {
+    guard case .stroke(var style) = paint.operation, style.lineWidth > 0, style.lineWidth.isFinite,
+          style.miterLimit.isFinite, style.hasFiniteDashes, path.hasFiniteElements else { return (path, paint) }
+    if continuous && style.dash.isEmpty && !path.turns(within: style.lineWidth / 2) {
+        return (path.strokeChords(style), paint.with(.fill(FillStyle())))
+    }
+    style.miterLimit = min(style.miterLimit, path.longestMiter(dashedBy: style))
+    return (path, paint.with(.stroke(style)))
+}
+
+extension ShapePaint {
+    fileprivate func with(_ operation: ShapeOperation) -> ShapePaint {
+        ShapePaint(operation: operation, color: color, gradient: gradient, mapping: mapping)
+    }
 }
 
 extension Path {
+    /// `strokeOutline` with its curves as chords, as close as those of `takeShapeStroke`: a fill of
+    /// curves is rasterized on a grid sixteen times as fine as one of lines.
+    fileprivate func strokeChords(_ style: StrokeStyle) -> Path {
+        var result = Path()
+        result.elements = strokeOutline(style).cgPathElements.flattened(threshold: 0.01).pathElements
+        if !result.elements.isEmpty { result.representation = .elements }
+        return result
+    }
+
+    /// The outline of a stroke of the path with the style's pen and dashes. Its representation is
+    /// that of elements.
+    fileprivate func strokeOutline(_ style: StrokeStyle) -> Path {
+        var result = Path()
+        result.elements = (style.hasNumberDashes ? dashed(style) : self).penOutline(style).pathElements
+        if !result.elements.isEmpty { result.representation = .elements }
+        return result
+    }
+
+    /// The outline of a solid stroke of the path with the style's pen.
+    fileprivate func penOutline(_ style: StrokeStyle) -> CGPath {
+        cgPathElements.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
+                            lineJoin: style.lineJoin, miterLimit: style.miterLimit)
+    }
+
     /// Whether a curve turns with a radius below `radius`, sampled along each curve.
     fileprivate func turns(within radius: CGFloat) -> Bool {
         var current = CGPoint.zero, sharper = false
@@ -537,29 +600,13 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape, StrokeDrawnSha
         guard path.hasFiniteElements && style.lineWidth.isFinite else { return Path() }
         let refused = style.hasNumberDashes && !style.dash.isEmpty && !(style.hasFiniteDashes && style.hasDashPattern)
         guard path.isEmpty || style.lineWidth >= 0 && !refused else { nashiUnimplemented("Shape.stroke(style:)") }
-        func outline(of path: Path) -> CGPath {
-            path.cgPathElements.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
-                                     lineJoin: style.lineJoin, miterLimit: style.miterLimit)
-        }
-        var result = Path()
-        outline(of: style.hasNumberDashes ? path.dashed(style) : path).applyWithBlock { pointer in
-            let element = pointer.pointee
-            let points = element.points
-            switch element.type {
-            case .moveToPoint: result.elements.append(.move(to: points[0]))
-            case .addLineToPoint: result.elements.append(.line(to: points[0]))
-            case .addQuadCurveToPoint: result.elements.append(.quadCurve(to: points[1], control: points[0]))
-            case .addCurveToPoint: result.elements.append(.curve(to: points[2], control1: points[0], control2: points[1]))
-            case .closeSubpath: result.elements.append(.closeSubpath)
-            @unknown default: nashiUnimplemented("Shape.stroke(style:)")
-            }
-        }
+        var result = path.strokeOutline(style)
         if !result.elements.isEmpty {
             result.representation = .stroked
             // The bounds hold the path's grown by half the width and the outline without dashes, miters
             // included (stroked_style_dashed_path, stroked_style_rectangle_path).
             result.roundedBounds = path.boundingRect.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
-                .union(outline(of: path).boundingBoxOfPath)
+                .union(path.penOutline(style).boundingBoxOfPath)
         }
         return result
     }

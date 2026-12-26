@@ -107,10 +107,12 @@ extension ShapePaint {
     /// Whether there is a color or a gradient to draw.
     var isResolved: Bool { color != nil || gradient != nil }
 
-    /// The pixels of `path`, which `region` covers, in the color or the gradient.
-    func image(of path: Path, region: CGRect, scale: CGFloat) -> CGImage? {
+    /// The pixels of `path`, which `region` covers, in the color or the gradient. `kept` holds the
+    /// coverage drawn last, which is not worked out anew.
+    func image(of path: Path, region: CGRect, scale: CGFloat, kept: inout ShapeRaster?) -> CGImage? {
         // A gradient takes the coverage of a mask of any opaque color.
-        guard let mask = path.image(operation, color: (color ?? .white).cgColor, region: region, scale: scale) else { return nil }
+        guard let mask = ShapeRaster.image(of: path, operation: operation, color: (color ?? .white).cgColor,
+                                           region: region, scale: scale, kept: &kept) else { return nil }
         guard let gradient else { return mask }
         return gradient.image(mask: mask, region: region, mapping: mapping, scale: scale)
     }
