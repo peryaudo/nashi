@@ -81,9 +81,8 @@ and three sections of equal rows.
 ## Choices no recording holds
 
 - A drag, its distance, deceleration and rubber band are those of the `UIScrollView` model. The indicator is drawn
-  visible after a finger has scrolled and until the program scrolls; iOS fades it away after a moment. The settled tree
-  of `Tests/SwipeApp` has alpha 0 on the indicator after a drag, so a scenario's comparison of such a step differs there
-  on the target. When it fades is not recorded.
+  while a finger scrolls and is gone when it lifts, as the settled tree of `Tests/SwipeApp` has alpha 0 after a drag.
+  iOS fades it after a moment, which no recording times.
 - A tap reaches only what the scroll view shows, and a pinned view before what it covers.
 - A lazy stack looks through modifiers, the app's own among them, to the collection under them and applies each to
   every element, `tag(_:)`, `badge(_:)`, `onPreferenceChange(_:perform:)`, `transition(_:)`, `refreshable(action:)` and

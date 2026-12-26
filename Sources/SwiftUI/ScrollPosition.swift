@@ -986,8 +986,13 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
         case .down, .scrolling:
             break
         case .moved:
+            scroll.draggedByFinger = true
             report(scroll)
         case .lifted:
+            if scroll.draggedByFinger {
+                scroll.draggedByFinger = false
+                scroll.engine?.invalidate()
+            }
             if phases.phase == .interacting, let behavior = settings.behavior, let pass {
                 var current = pass
                 current.content = scroll.contentSize

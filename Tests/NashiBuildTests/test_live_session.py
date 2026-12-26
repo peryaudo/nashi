@@ -933,6 +933,32 @@ SCROLL_ACROSS_APP = """import SwiftUI
 """
 
 
+SCROLL_CROSS_APP = """import SwiftUI
+import UIKit
+
+@MainActor func scrollViews(_ view: UIView) -> [UIScrollView] {
+    (view as? UIScrollView).map { [$0] } ?? view.subviews.flatMap(scrollViews)
+}
+
+@main struct CrossApp: App {
+    var body: some Scene {
+        WindowGroup {
+            VStack(spacing: 40) {
+                ScrollView(.horizontal) { Color.red.frame(width: 800, height: 44) }
+                    .frame(width: 300, height: 44)
+                Color.blue.frame(width: 300, height: 100).onTapGesture {
+                    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                    for scroll in scenes.flatMap(\\.windows).flatMap(scrollViews) {
+                        scroll.setContentOffset(CGPoint(x: 0, y: 10), animated: false)
+                    }
+                }
+            }
+        }
+    }
+}
+"""
+
+
 class LiveSessionTests(unittest.TestCase):
     def launch(self, scratch, source, name="main.swift"):
         package = Path(scratch) / "Minimal App"
@@ -1255,6 +1281,16 @@ class LiveSessionTests(unittest.TestCase):
 
                 return walk(command("tree"), False)
 
+            def alphas():
+                """The alpha of each indicator, the private view that holds a mark."""
+                def walk(node):
+                    found = [node["alpha"]] if node["frame"][3] == 3 and node["class"] == "<private>" else []
+                    for child in node["children"]:
+                        found += walk(child)
+                    return found
+
+                return walk(command("tree"))
+
             # Until a row has moved, its indicator is 7 points long at the trailing end, as Tests/SwipeApp shows
             # on the simulator; the content view is not a public one.
             top, lower = marks()
@@ -1263,14 +1299,52 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.BEGAN, 0, 300, top[1] - 20)
             for x in range(270, 90, -30):
                 client.touch(Client.MOVED, 0, x, top[1] - 20)
+            client.wait_until_read()
+            client.settle()
+            self.assertEqual(alphas(), [1, 0])
             client.touch(Client.ENDED, 0, 100, top[1] - 20)
             client.wait_until_read()
             client.settle()
+            self.assertEqual(alphas(), [0, 0])
             moved, still = marks()
             # 300 of 1048 points show, on a track of 294.
             self.assertEqual(moved[2:], [84, 3])
             self.assertGreater(moved[0], 51 + 3)
             self.assertEqual(still, lower)
+
+    def test_a_finger_moves_a_scroll_view_only_along_its_axis(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-cross-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_CROSS_APP, name="CrossApp.swift")
+            client = self.client(session)
+            client.settle()
+
+            def row(node):
+                if node["frame"][2:] == [300, 44] and node["bounds"][2:] == [300, 44]:
+                    yield node
+                for child in node["children"]:
+                    yield from row(child)
+
+            def scrolled():
+                """The row's frame in the window and its offset."""
+                found = list(row(command("tree")))[-1]
+                return found["rootFrame"], found["bounds"][:2]
+
+            frame, offset = scrolled()
+            self.assertEqual(offset, [0, 0])
+            y = frame[1] + 22
+            # The square below the row sets its offset across.
+            client.touch(Client.BEGAN, 0, 200, frame[1] + 134)
+            client.touch(Client.ENDED, 0, 200, frame[1] + 134)
+            client.wait_until_read()
+            client.settle()
+            self.assertEqual(scrolled()[1], [0, 10])
+            client.touch(Client.BEGAN, 0, 300, y)
+            for step in range(1, 7):
+                client.touch(Client.MOVED, 0, 300 - 25 * step, y + 5 * step)
+            client.touch(Client.ENDED, 0, 150, y + 30)
+            client.wait_until_read()
+            client.settle()
+            self.assertEqual(scrolled()[1], [150, 10])
 
     def test_the_picture_of_a_scroll_view_holds_each_of_its_parts(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-scroll-") as scratch:
@@ -1297,7 +1371,6 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.BEGAN, 0, 200, 600)
             for y in range(560, 310, -30):
                 client.touch(Client.MOVED, 0, 200, y)
-            client.touch(Client.ENDED, 0, 200, 320)
             client.until(lambda: indicator(300))
             client.settle()
             # The rows moved by 280 points; the header and the footer kept their places over them.
@@ -1306,6 +1379,10 @@ class LiveSessionTests(unittest.TestCase):
             self.assertTrue(inked(0, 790, 110, 44, green), "the pinned footer's text")
             # The indicator stands as far down its track as the content has moved, and is as long as what shows of it.
             self.assertEqual([indicator(y) for y in (90, 300, 750)], [False, True, False])
+            # It is gone once the finger lifts, and the content stays.
+            client.touch(Client.ENDED, 0, 200, 320)
+            client.until(lambda: not any(indicator(y) for y in range(70, 770, 4)))
+            self.assertEqual((client.pixel(300, 92), client.pixel(300, 810)), (blue, green))
             # On its side, the screen's ground reaches the screen's edges beside the content.
             command("set", "orientation", "landscape")
             client.until(lambda: client.picture[0] > client.picture[1])
@@ -1339,10 +1416,10 @@ class LiveSessionTests(unittest.TestCase):
                            for x in range(left, left + width) for y in range(top, top + height))
 
             def drag(start, end):
+                """Moves a finger from `start` to `end` and leaves it there."""
                 client.touch(Client.BEGAN, 0, *start)
                 for step in range(1, 7):
                     client.touch(Client.MOVED, 0, *(a + (b - a) * step / 6 for a, b in zip(start, end)))
-                client.touch(Client.ENDED, 0, *end)
 
             def darker(x, y, beside_x, beside_y):
                 """Whether an indicator darkens the pixel against its ground a few points away."""
@@ -1380,6 +1457,8 @@ class LiveSessionTests(unittest.TestCase):
             client.settle()
             self.assertEqual((client.pixel(8, 178), client.pixel(394, 178)), (blue, green))
             self.assertFalse(along_bottom(350))
+            client.touch(Client.ENDED, 0, 100, 218)
+            client.until(lambda: not along_bottom(80))
             # A drag up collapses the title into the bar and shows the vertical indicator near the top.
             drag((300, 700), (300, 500))
             client.until(lambda: along_side(300))
@@ -1387,6 +1466,8 @@ class LiveSessionTests(unittest.TestCase):
             self.assertTrue(inked(171, 70, 60, 30, client.pixel(100, 84)), "the title in the bar")
             self.assertTrue(along_side(300))
             self.assertFalse(along_side(800))
+            client.touch(Client.ENDED, 0, 300, 500)
+            client.until(lambda: not along_side(300))
 
     def test_a_scroll_to_a_row_of_a_lazy_section_from_on_appear_is_drawn(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-sections-") as scratch:
@@ -1796,7 +1877,8 @@ class LiveSessionTests(unittest.TestCase):
             client.until(lambda: lines("y ")[-1:] == ["y 2382"])
             client.settle()
             tap(300)
-            client.until(lambda: lines("y ")[-1:] != ["y 2382"])
+            # The content stays where it was on the screen, so no new picture need follow.
+            client.wait_until_read()
             client.settle()
             self.assertEqual(lines("y ")[-1], "y 2282")
 

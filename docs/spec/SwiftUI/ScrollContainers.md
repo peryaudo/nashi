@@ -102,7 +102,8 @@ Option sets
 A probe cannot touch (PROMPT.md §2.3a). A finger in a session scrolls by the model of
 [UIScrollView](../UIKit/UIScrollView.md), "Dragging": the 10 point distance, the stop at the ends and the absence of
 deceleration and rubber band are Nashi's choices and no recording holds them. A `ScrollView` must move by the same model,
-along its own axes only; a drag across its axis leaves it where it is and may move an enclosing scroll view. A drag that
+along its own axes only; a drag across its axis leaves it where it is and may move an enclosing scroll view. An offset
+the program set across stays during such a drag. An indicator shows only while a finger scrolls (S21). A drag that
 starts on a button in the content scrolls and does not run the button's action.
 
 ## Drawn parts and landscape
@@ -217,7 +218,7 @@ Indicators and updates
   of `Tests/SwipeApp` in `harness/scenario-swipe`). The content view has the content's size, at the place the content has
   at offset zero. Every shown axis has an indicator, content that fits included; `hidden`, `never` and the initializer's
   flag leave it out (`across_tree_long_and_short`, `indicator_settings_tree_across`, `indicator_settings_tree_down`).
-  Its alpha is 0 in every settled tree.
+  Its alpha is 0 in every settled tree, so the target shows it only while a finger scrolls.
 - S21, the indicators' frames. Before the offset has changed, the mark is 7 by 3 points at the end of its track
   (`down_tree_in_fixed_frames`, `sheet_tree_across`). A change of the offset gives the `UIScrollView` length; a change
   of the content alone keeps the frame (`across_tree_long_and_short`, `down_tree_filling_screen`). Content that fits

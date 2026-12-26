@@ -120,7 +120,10 @@ open class UIScrollView: UIView {
     package var scrollPhases: AnyObject?
     /// How far a finger comes, in points, before it scrolls. Nashi's own: no page or recording gives it.
     internal static let draggingDistance: CGFloat = 10
+    /// The axes along which a finger moves the content; a program's offset is not held to them.
+    package var fingerAxes = (horizontal: true, vertical: true)
     internal func canScroll(vertically: Bool) -> Bool {
+        guard vertically ? fingerAxes.vertical : fingerAxes.horizontal else { return false }
         let inset = adjustedContentInset
         return vertically ? contentSize.height + inset.top + inset.bottom > bounds.height
             : contentSize.width + inset.left + inset.right > bounds.width
@@ -132,8 +135,10 @@ open class UIScrollView: UIView {
         // The first move carries the whole way from where the finger came down.
         let before = window.convert(touch.followed ?? touch.start, to: superview)
         touch.followed = touch.position
-        let requested = constrainedOffset(CGPoint(x: touch.scrollOffset.x - (now.x - before.x),
+        var requested = constrainedOffset(CGPoint(x: touch.scrollOffset.x - (now.x - before.x),
                                                   y: touch.scrollOffset.y - (now.y - before.y)))
+        if !fingerAxes.horizontal { requested.x = contentOffset.x }
+        if !fingerAxes.vertical { requested.y = contentOffset.y }
         guard requested.x.isFinite && requested.y.isFinite else { return }
         contentOffset = requested
         // A collapsing title moves the offset by more than the pixel it is rounded to.

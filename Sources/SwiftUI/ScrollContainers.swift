@@ -281,11 +281,14 @@ private final class ScrollIndicatorFrame: UIView {}
     var insets = UIEdgeInsets.zero
     /// The insets before a collapsed large title took its 52 points off the top one.
     var expanded = UIEdgeInsets.zero
-    var axes = Axis.Set.vertical
+    var axes = Axis.Set.vertical {
+        didSet { fingerAxes = (axes.contains(.horizontal), axes.contains(.vertical)) }
+    }
     var shows = (vertical: true, horizontal: false)
     weak var engine: ViewEngine?
     /// Set while the framework itself moves the content.
     var updating = false
+    /// The indicators show while a finger moves the content, and are gone once it lifts.
     var draggedByFinger = false
     /// Whether the offset has ever changed: until then an indicator keeps its first, shortest frame.
     private var hasMoved = false
@@ -321,16 +324,12 @@ private final class ScrollIndicatorFrame: UIView {}
             }
             bounds.origin = offset
             hasMoved = true
-            if !updating {
-                draggedByFinger = true
-                engine?.invalidate()
-            }
+            if !updating { engine?.invalidate() }
         }
     }
 
     override func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
         animatingScroll(self, animated: animated) { self.contentOffset = contentOffset }
-        draggedByFinger = false
     }
 
     func settleTitle() {
@@ -625,7 +624,6 @@ extension ScrollView: LayoutView {
                     if next == offset { break }
                     offset = next
                 }
-                if !pending.keepsPlace { scroll.draggedByFinger = false }
                 scroll.contentSize = content
                 scroll.contentOffset = offset
                 scroll.settleTitle()
