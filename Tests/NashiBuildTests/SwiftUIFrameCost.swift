@@ -8,12 +8,15 @@ struct SampleApp: App {
     var body: some Scene {
         WindowGroup {
             // `still <seconds>` shows the screen at one time, `kinds` the filters, modes and gradients, `plain`
-            // those of the normal mode, which the canvas may draw with the faster arithmetic.
+            // those of the normal mode, which the canvas may draw with the faster arithmetic, `stops` hard
+            // color stops.
             let arguments = CommandLine.arguments
             if arguments.contains("kinds") {
                 Kinds()
             } else if arguments.contains("plain") {
                 Plain()
+            } else if arguments.contains("stops") {
+                Stops()
             } else if let still = arguments.firstIndex(of: "still"), let time = Double(arguments[still + 1]) {
                 Screen(time: time)
             } else {
@@ -258,6 +261,26 @@ struct Plain: View {
             }
             context.draw(Image(uiImage: artwork), in: CGRect(x: 290.4, y: 750.2, width: 90, height: 45))
             context.draw(Text("Canvas").font(.title).foregroundStyle(.brown), at: CGPoint(x: 160, y: 820), anchor: .topLeading)
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// Linear gradients that turn from red to blue at their middle, which for these odd widths at three
+/// pixels to a point is the center of a pixel. Positions stepped from pixel to pixel fall short of it.
+struct Stops: View {
+    var body: some View {
+        Canvas { context, _ in
+            let red = Color(red: 1, green: 0, blue: 0), blue = Color(red: 0, green: 0, blue: 1)
+            let hard = Gradient(stops: [.init(color: red, location: 0), .init(color: red, location: 0.5),
+                                        .init(color: blue, location: 0.5), .init(color: blue, location: 1)])
+            let spans: [(left: Double, width: Double)] = [(0, 15), (0, 201), (1, 13), (2, 101), (1, 301)]
+            for (index, span) in spans.enumerated() {
+                let y = 100 + Double(index) * 30
+                context.fill(Path(CGRect(x: span.left, y: y, width: span.width, height: 20)),
+                             with: .linearGradient(hard, startPoint: CGPoint(x: span.left, y: y),
+                                                   endPoint: CGPoint(x: span.left + span.width, y: y)))
+            }
         }
         .ignoresSafeArea()
     }

@@ -83,6 +83,17 @@ class FrameCostTests(unittest.TestCase):
                 before = as_it_was(pixels(data, taken["size"]), taken)
                 self.assertEqual(hashlib.sha256(before).hexdigest(), taken["sha256_of_rgb_before"])
 
+    def test_a_pixel_whose_center_lies_on_a_hard_stop_takes_the_color_after_it(self):
+        self.run_app("stops")
+        path = self.package.parent / "stops.png"
+        self.command("screenshot", "-o", path)
+        pixel = png_pixels(path.read_bytes())
+        for index, (left, width) in enumerate(((0, 15), (0, 201), (1, 13), (2, 101), (1, 301))):
+            middle, row = 3 * left + (3 * width - 1) // 2, 3 * (110 + 30 * index)
+            with self.subTest(left=left, width=width):
+                self.assertEqual([tuple(pixel(x, row)[:3]) for x in (middle - 1, middle, middle + 1)],
+                                 [(255, 0, 0), (0, 0, 255), (0, 0, 255)])
+
     def test_one_frame_of_a_live_client_takes_little_processor_time(self):
         kind = REPOSITORY / ".build/nashi-target/kind"
         if kind.exists() and kind.read_text().strip() == "work":

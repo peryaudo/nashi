@@ -266,10 +266,14 @@ picture drawn before (the test compares every pixel).
   order. Text, images and the layers of `drawLayer` are made ready one at a time on the main thread.
 - A layer in which anything widens a difference (a blend other than the normal one, an opaque blur, a shadow in another mode, a clip to a layer's mask) is made
   with `CGContext`'s own coverage and arithmetic throughout. Else a curve's coverage may be a level off: one convex contour takes the area of each pixel from
-  sums over its chords (ADR-0381), other curves a grid an eighth as fine; a blur of one color's cover blurs the alpha alone; a gradient along a line steps from
-  pixel to pixel. A view's effect applied to the canvas' picture later sees those levels.
+  sums over its chords (ADR-0381), other curves a grid an eighth as fine; a blur of one color's cover blurs the alpha alone; a gradient along a line mixes its
+  stops premultiplied, from the position of each pixel's center, so a center on a hard stop takes the color after it. A view's effect applied to the canvas'
+  picture later sees those levels.
 - A blurred or shadowed shape is kept while its covered pixels, its color and its filters stay, so it is filtered once however long it rests.
-- A canvas lays the normal mode and its filtered parts on in rows of words, and its blurs run eight lines at once in a vector.
+- A canvas lays the normal mode and its filtered parts on in rows of words, and its blurs run eight lines at once in a vector. The layer's rows are shared
+  among the processors in bands of 128, each of which takes the drawings of the normal mode in order; a drawing of another mode is composited by `CGContext`
+  between them, one at a time. Laying the shapes of one frame took 10 to 13 ms of wall time (the median of 62 frames, twice) against 35 to 40 ms on one
+  processor, at a load of 70.
 - `CGContext` draws an upright RGBA image, at its size or enlarged, and ends a normal transparency layer a row at a time, and walks no more of a row in a fill
   than the coverage reaches.
 - The shadow of a layer is kept while the alpha that casts it, its radius and its offset stay; a system icon's outline is read once.
@@ -281,8 +285,7 @@ picture drawn before (the test compares every pixel).
 **Where it stops.** A tenth of the frame is 35 ms. Outside the canvas and the layers, the frame has SwiftUI's pass (13 ms), the client's bytes (6 ms), the
 sending (3 ms) and what no timer covers (25 ms): none is a tenth, even gone whole. Of the parts that are, no further step is expected to bring one; these are
 estimates from the profile, not measurements. Coverage (62 ms) is a zeroed buffer and one sum for each pixel of every shape's box, and skipping the pixels inside
-a shape could save some 30. Laying the shapes on in order (49 ms) is one pass over each shape's pixels, and more threads shorten its wall time, not its processor
-time. Blurs (42 ms) and shadows (36 ms) are a few operations for each pixel of each shape's margin, and fewer need other arithmetic than `CGContext`'s, which the
+a shape could save some 30. Laying the shapes on (49 ms of processor time) is one pass over each shape's pixels, already shared among the processors. Blurs (42 ms) and shadows (36 ms) are a few operations for each pixel of each shape's margin, and fewer need other arithmetic than `CGContext`'s, which the
 picture's bound does not allow.
 
 ## Not probed

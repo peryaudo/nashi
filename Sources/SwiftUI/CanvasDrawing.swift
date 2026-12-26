@@ -212,6 +212,17 @@ internal struct CanvasComposite {
     let coverage: [UInt8]?
     let mode: CGBlendMode
     let alpha: Double
+
+    /// Lays a drawing of the normal mode on the rows of a layer that lie within `band`.
+    func lay(into bytes: UnsafeMutableRawPointer, stride: Int, within band: PixelRect) {
+        let area = rect.intersection(band)
+        guard !area.isEmpty else { return }
+        // The bytes as drawing an image with this alpha fades them.
+        let faded: [UInt8]? = alpha == 1 ? nil : (0..<256).map { UInt8((min(1, max(0, Double($0) / 255 * alpha)) * 255).rounded()) }
+        nashiCompositeRows(source, sourceStride: rect.width, sourceStart: (area.y - rect.y) * rect.width + area.x - rect.x,
+                           weights: coverage, faded: faded,
+                           into: bytes + area.y * stride + area.x * 4, stride: stride, width: area.width, height: area.height)
+    }
 }
 
 /// How a recorded drawing is made ready; with `exact`, with the arithmetic of `CGContext`.
@@ -304,6 +315,12 @@ internal final class CanvasBitmap {
         (width, height, pixelBounds) = (geometry.width, geometry.height, geometry.pixelBounds)
         context = bitmap(width, height)
         var masks = ClipMasks(operations)
+        // The drawings of the normal mode that wait to be laid, and the pixels of their rectangles.
+        var waiting: [CanvasComposite] = [], pixels = 0
+        func layWaiting() {
+            lay(waiting)
+            (waiting, pixels) = ([], 0)
+        }
         var start = 0
         while start < operations.count {
             let batch = operations[start..<min(start + 64, operations.count)]
@@ -312,13 +329,27 @@ internal final class CanvasBitmap {
                 switch operation.work {
                 case .apart: break
                 case .inPlace(let prepare): drawings = prepare(exact)
-                case .whole(let pixels): if let context { write(pixels, to: context) }
+                case .whole(let painted):
+                    layWaiting()
+                    if let context { write(painted, to: context) }
                 }
                 let mask = operation.clip.map { masks.take($0) }
-                for drawing in drawings { lay(drawing, through: mask) }
+                for drawing in drawings {
+                    let drawing = clipped(drawing, to: mask)
+                    guard drawing.mode == .normal else {
+                        layWaiting()
+                        composite(drawing)
+                        continue
+                    }
+                    waiting.append(drawing)
+                    pixels += drawing.rect.count
+                    // What waits is bounded by the pixels of two layers.
+                    if pixels >= 2 * pixelBounds.count { layWaiting() }
+                }
             }
             start += batch.count
         }
+        layWaiting()
     }
 
     func image() -> CGImage? { context?.makeImage() }
@@ -328,37 +359,40 @@ internal final class CanvasBitmap {
         return read(context, pixelBounds)
     }
 
-    /// Composites one drawing as far as the mask of the whole layer lets it.
-    private func lay(_ drawing: CanvasComposite, through clip: [UInt8]?) {
+    /// A drawing as far as the mask of the whole layer lets it lie.
+    private func clipped(_ drawing: CanvasComposite, to clip: [UInt8]?) -> CanvasComposite {
+        guard let clip else { return drawing }
         let rect = drawing.rect
         // The clip over the drawing's rectangle, none of it outside the layer.
-        let mask: [UInt8]? = clip.map { mask in
-            var values = [UInt8](repeating: 0, count: rect.count)
-            let area = rect.intersection(pixelBounds)
-            for row in area.y..<area.y + area.height {
-                for column in area.x..<area.x + area.width {
-                    values[(row - rect.y) * rect.width + column - rect.x] = mask[row * pixelBounds.width + column]
-                }
+        var mask = [UInt8](repeating: 0, count: rect.count)
+        let area = rect.intersection(pixelBounds)
+        for row in area.y..<area.y + area.height {
+            for column in area.x..<area.x + area.width {
+                mask[(row - rect.y) * rect.width + column - rect.x] = clip[row * pixelBounds.width + column]
             }
-            return values
         }
-        let weights = mask.map { mask in drawing.coverage.map { zip(mask, $0).map(product) } ?? mask } ?? drawing.coverage
-        composite(drawing.source, of: rect, coverage: weights, mode: drawing.mode, alpha: drawing.alpha)
+        let weights = drawing.coverage.map { zip(mask, $0).map(product) } ?? mask
+        return CanvasComposite(source: drawing.source, rect: rect, coverage: weights, mode: drawing.mode, alpha: drawing.alpha)
     }
 
-    /// Composites the source of `rect` with the mode and alpha, where `coverage`, of that rectangle, says how far.
-    private func composite(_ source: NashiPixelSource, of rect: PixelRect, coverage: [UInt8]?, mode: CGBlendMode, alpha: Double) {
+    /// Lays drawings of the normal mode: the rows are shared in bands, each of which takes them in order.
+    private func lay(_ drawings: [CanvasComposite]) {
+        guard let context, !drawings.isEmpty else { return }
+        nonisolated(unsafe) let bytes = context.data!
+        let stride = context.bytesPerRow, bounds = pixelBounds, rows = 128
+        DispatchQueue.concurrentPerform(iterations: (bounds.height + rows - 1) / rows) { index in
+            let band = PixelRect(x: 0, y: index * rows, width: bounds.width, height: rows).intersection(bounds)
+            for drawing in drawings { drawing.lay(into: bytes, stride: stride, within: band) }
+        }
+    }
+
+    /// Composites a drawing of another mode, where its coverage says how far.
+    private func composite(_ drawing: CanvasComposite) {
+        let (source, rect, coverage, mode, alpha) = (drawing.source, drawing.rect, drawing.coverage, drawing.mode, drawing.alpha)
         let area = rect.intersection(pixelBounds)
         guard let context, !area.isEmpty else { return }
         let bytes = context.data!, stride = context.bytesPerRow
         let first = (area.y - rect.y) * rect.width + area.x - rect.x
-        if mode == .normal {
-            // The bytes as drawing an image with this alpha fades them.
-            let faded: [UInt8]? = alpha == 1 ? nil : (0..<256).map { UInt8((min(1, max(0, Double($0) / 255 * alpha)) * 255).rounded()) }
-            nashiCompositeRows(source, sourceStride: rect.width, sourceStart: first, weights: coverage, faded: faded,
-                            into: bytes + area.y * stride + area.x * 4, stride: stride, width: area.width, height: area.height)
-            return
-        }
         guard let layer = bitmap(area.width, area.height) else { return }
         var clipped = Pixels(area)
         for row in 0..<area.height {
@@ -1016,16 +1050,13 @@ private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: Pix
         return colors(.varying { sample(stops, at: Double((($0.x - start.x) * along.dx + ($0.y - start.y) * along.dy) / length)) },
                       device: device, region: region, coverage: coverage, exact: true)
     case let .linear(stops, start, along):
-        // Along the line, the position grows by the same step from each pixel to the next.
         let inverse = device.inverted()
         let length = Double(along.dx * along.dx + along.dy * along.dy)
-        func position(_ x: CGFloat, _ y: CGFloat) -> Double {
-            let pixel = CGPoint(x: x, y: y).applying(inverse)
+        // From each pixel's own center: stepping from one to the next would miss a hard stop by an ulp.
+        func position(_ column: Int, _ row: Int) -> Double {
+            let pixel = CGPoint(x: CGFloat(region.x + column) + 0.5, y: CGFloat(region.y + row) + 0.5).applying(inverse)
             return Double((pixel.x - start.x) * along.dx + (pixel.y - start.y) * along.dy) / length
         }
-        let origin = position(CGFloat(region.x) + 0.5, CGFloat(region.y) + 0.5)
-        let across = position(CGFloat(region.x) + 1.5, CGFloat(region.y) + 0.5) - origin
-        let down = position(CGFloat(region.x) + 0.5, CGFloat(region.y) + 1.5) - origin
         var result = [UInt32](repeating: 0, count: region.count)
         let mixed = premultiplied(stops)
         // Two stops apart are one segment, which needs no search.
@@ -1033,13 +1064,12 @@ private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: Pix
             let from = stops[0].location, span = stops[1].location - from
             let first = SIMD4<Float>(mixed[0].color * 255), rest = SIMD4<Float>(mixed[1].color * 255) - first
             fillCovered(&result, region, coverage: coverage) { column, row in
-                let t = origin + Double(row) * down + Double(column) * across
-                return nashiPixel(first + rest * Float(min(1, max(0, (t - from) / span))))
+                nashiPixel(first + rest * Float(min(1, max(0, (position(column, row) - from) / span))))
             }
         } else {
             mixed.withUnsafeBufferPointer { stops in
                 fillCovered(&result, region, coverage: coverage) { column, row in
-                    nashiPixel(mix(stops, at: origin + Double(row) * down + Double(column) * across) * 255)
+                    nashiPixel(mix(stops, at: position(column, row)) * 255)
                 }
             }
         }
