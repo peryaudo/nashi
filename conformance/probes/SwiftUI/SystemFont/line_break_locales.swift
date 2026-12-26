@@ -209,6 +209,21 @@ private func observe(_ r: Recorder, _ cases: [Case]) {
     var found = cases.map { _ in [String]() }
     var before = cases.map { _ in [Text]() }
     var starts = cases.map { _ in 0 }
+    // A case drawn pixel for pixel like an earlier one with the same text, font and width, as under
+    // the other locale, has the same lines and needs no candidates of its own.
+    var twins: [Int: Int] = [:]
+    for (index, item) in cases.enumerated() {
+        let twin = (0..<index).first { other in
+            twins[other] == nil && cases[other].characters == item.characters && cases[other].font == item.font
+                && cases[other].width == item.width && sizes[other] == sizes[index]
+                && subjects[other].bytes == subjects[index].bytes
+        }
+        if let twin {
+            twins[index] = twin
+            starts[index] = item.characters.count
+        }
+    }
+    let lineHeights = cases.map { size($0.run(0, 1), $0).height }
     for line in 0..<6 {
         var tops = cases.map { _ in CGFloat(0) }
         var waiting: [Int: [Candidate]] = [:]
@@ -232,31 +247,23 @@ private func observe(_ r: Recorder, _ cases: [Case]) {
                 candidate.height = natural.height
                 list.append(candidate)
             }
-            let truncated = item.limit.map { line == $0 - 1 } ?? false
-            if truncated {
-                waiting[index] = list.filter { $0.width >= item.width - 3 * 12 }
-            } else {
-                // The longest that fits, the shortest that does not, then the shorter ones.
-                let fitting = Array(list.filter { $0.width <= item.width + 1 }.reversed())
-                let over = list.filter { $0.width > item.width + 1 }
-                waiting[index] = Array(fitting.prefix(1)) + Array(over.prefix(1)) + Array(fitting.dropFirst()) + Array(over.dropFirst())
-            }
+            // The candidates whose width is nearest to where the line's ink ends come first.
+            let top = Int(tops[index].rounded(.up))
+            let ink = CGFloat(extent(subjects[index], top: top, bottom: Int(tops[index] + lineHeights[index])))
+            waiting[index] = list.sorted { abs($0.width - ink) < abs($1.width - ink) }
         }
         if waiting.isEmpty { break }
         var taken: [Int: Candidate] = [:]
         var marked: [Int: Candidate] = [:]
         var offset = 0
-        // The longest candidates first; the rest only where none of them matches.
-        for batch in [2, 4, 1000] {
+        // The nearest candidate first; the rest only where it does not match.
+        for batch in [1, 3, 1000] {
             var owners: [(Int, Candidate)] = []
             var views: [AnyView] = []
             for index in waiting.keys.sorted() where taken[index] == nil {
                 let list = waiting[index]!
                 let item = cases[index]
-                let truncated = item.limit.map { line == $0 - 1 } ?? false
-                let from = truncated ? (offset == 0 ? 0 : list.count) : offset
-                let to = truncated ? list.count : min(list.count, offset + batch)
-                for candidate in list.dropFirst(from).prefix(max(0, to - from)) {
+                for candidate in list.dropFirst(offset).prefix(batch) {
                     owners.append((index, candidate))
                     views.append(AnyView(styled(leads[index] + candidate.text, item).fixedSize()))
                 }
@@ -269,8 +276,7 @@ private func observe(_ r: Recorder, _ cases: [Case]) {
             var scores: [Int: Int] = [:]
             var partial: Set<Int> = []
             for (position, (index, candidate)) in owners.enumerated() {
-                let truncated = cases[index].limit.map { line == $0 - 1 } ?? false
-                if taken[index] != nil && !truncated { continue }
+                if taken[index] != nil { continue }
                 let top = Int(tops[index].rounded(.up)) + (line == 0 ? 0 : 1)
                 let bottom = Int((tops[index] + candidate.height).rounded(.down)) - 1
                 if let score = difference(subjects[index], drawn[position], top: top, bottom: bottom, columns: cellWidth),
@@ -305,7 +311,7 @@ private func observe(_ r: Recorder, _ cases: [Case]) {
     for (index, item) in cases.enumerated() {
         r.record(item.key + ".offered", Double(item.width), as: .geometry)
         r.record(item.key + ".size", sizes[index], as: .geometry)
-        r.record(item.key + ".lines", found[index])
+        r.record(item.key + ".lines", found[twins[index] ?? index])
     }
 }
 
