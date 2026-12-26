@@ -1098,8 +1098,13 @@ extension ViewEngine {
         } else {
             for index in runs.indices { runs[index].string = modifiers.cased(runs[index].string) }
         }
+        // Sizing, baselines, links and drawing ask for the same sizes.
+        var made: [[CGFloat]: StyledLayout] = [:]
         let styled = { (size: CGSize) in
-            styledLayout(runs, empty: fallback, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
+            if let layout = made[[size.width, size.height]] { return layout }
+            let layout = styledLayout(runs, empty: fallback, proposal: size, alignment: alignment, direction: direction, modifiers: modifiers)
+            made[[size.width, size.height]] = layout
+            return layout
         }
         let sizing: (CGSize) -> CGSize = uniform
             ? { Text.measure(content, font: first.font, face: first.face, proposal: $0, alignment: alignment, direction: direction, modifiers: modifiers) }
