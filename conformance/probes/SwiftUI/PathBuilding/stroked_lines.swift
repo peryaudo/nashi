@@ -60,4 +60,28 @@ func probe_SwiftUI_PathBuilding_stroked_lines(_ r: Recorder) {
         let style = StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round)
         r.record("zigzag" + String(Int(width)), values(zigzag.strokedPath(style)))
     }
+    // the second segment is shorter than half the width times the tangent of half the turn, the first is not
+    let short: [(String, [CGPoint])] = [
+        ("shortLast", [point(0, 0), point(100, 0), point(90, 5)]),
+        ("shortLastMirrored", [point(0, 0), point(100, 0), point(90, -5)]),
+        ("shortFirst", [point(90, 5), point(100, 0), point(0, 0)])
+    ]
+    for (name, points) in short {
+        let line = CGMutablePath()
+        line.addLines(between: points)
+        var elements: [[Any]] = []
+        line.copy(strokingWithWidth: 20, lineCap: .butt, lineJoin: .miter, miterLimit: 10).applyWithBlock { pointer in
+            let element = pointer.pointee
+            let count: Int
+            switch element.type {
+            case .closeSubpath: count = 0
+            case .addQuadCurveToPoint: count = 2
+            case .addCurveToPoint: count = 3
+            default: count = 1
+            }
+            elements.append([Int(element.type.rawValue), (0..<count).map { coordinates(element.points[$0]) }])
+        }
+        r.record(name, elements)
+        r.record(name + "Path", values(built { $0.addLines(points) }.strokedPath(StrokeStyle(lineWidth: 20))))
+    }
 }

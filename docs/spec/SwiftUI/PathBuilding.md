@@ -145,6 +145,8 @@ Shape and drawing
 
 - Where the offset of a curve is cut and where its control points lie (`stroked_curves`; [gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 - The arithmetic that puts the box of a small relative arc one unit of single precision from its height (`arc_radius`).
+- Whether a miter outline goes through the corner when only one of the two segments is shorter than half the width times the tangent of half the turn
+  (`stroked_lines`, asked of `CGPath` and `strokedPath`; added after the answers above).
 
 ## Not probed
 
