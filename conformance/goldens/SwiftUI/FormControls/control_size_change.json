@@ -1,0 +1,1078 @@
+{
+  "probe": "SwiftUI/FormControls/control_size_change",
+  "records": [
+    {
+      "key": "light_step0Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 384.0, 300.0, 134.0],
+        "picker": [51.0, 487.0, 300.0, 31.0],
+        "slider": [51.0, 448.0, 300.0, 31.0],
+        "spinner": [191.0, 384.0, 20.0, 20.0],
+        "toggle": [51.0, 412.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "light_step0spinnerFrame",
+      "kind": "geometry",
+      "value": [191.0, 384.0, 20.0, 20.0]
+    },
+    {
+      "key": "light_step0spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "light_step0spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step0spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step0switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 412.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step0switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step0switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step0switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step0sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 448.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step0sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step0sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step0sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step0segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 487.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step0segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step0segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step0segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "light_step1Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 387.0, 300.0, 128.0],
+        "picker": [51.0, 484.0, 300.0, 31.0],
+        "slider": [51.0, 445.0, 300.0, 31.0],
+        "spinner": [194.0, 387.0, 14.0, 14.0],
+        "toggle": [51.0, 409.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "light_step1spinnerFrame",
+      "kind": "geometry",
+      "value": [194.0, 387.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_step1spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_step1spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step1spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step1spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step1switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 409.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step1switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step1switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step1switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step1switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step1sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 445.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step1sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step1sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step1sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step1sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step1segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 484.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step1segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step1segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step1segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "light_step1segmentedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step2Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 367.0, 300.0, 168.0],
+        "picker": [51.0, 487.0, 300.0, 48.0],
+        "slider": [51.0, 448.0, 300.0, 31.0],
+        "spinner": [182.5, 367.0, 37.0, 37.0],
+        "toggle": [51.0, 412.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "light_step2spinnerFrame",
+      "kind": "geometry",
+      "value": [182.666667, 367.0, 37.0, 37.0]
+    },
+    {
+      "key": "light_step2spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 37.0]
+    },
+    {
+      "key": "light_step2spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step2spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step2spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step2switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 412.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step2switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step2switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step2switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step2switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step2sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 448.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step2sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step2sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step2sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step2sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step2segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 487.0, 300.0, 49.0]
+    },
+    {
+      "key": "light_step2segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 49.0]
+    },
+    {
+      "key": "light_step2segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step2segmentedLayer",
+      "kind": "value",
+      "value": [24.5, 1.0, 0]
+    },
+    {
+      "key": "light_step2segmentedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step3Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 387.0, 300.0, 128.0],
+        "picker": [51.0, 484.0, 300.0, 31.0],
+        "slider": [51.0, 445.0, 300.0, 31.0],
+        "spinner": [194.0, 387.0, 14.0, 14.0],
+        "toggle": [51.0, 409.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "light_step3spinnerFrame",
+      "kind": "geometry",
+      "value": [194.0, 387.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_step3spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_step3spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step3spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step3spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step3switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 409.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step3switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step3switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step3switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step3switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step3sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 445.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step3sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step3sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step3sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step3sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step3segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 484.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step3segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step3segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step3segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "light_step3segmentedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step4Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 384.0, 300.0, 134.0],
+        "picker": [51.0, 487.0, 300.0, 31.0],
+        "slider": [51.0, 448.0, 300.0, 31.0],
+        "spinner": [191.0, 384.0, 20.0, 20.0],
+        "toggle": [51.0, 412.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "light_step4spinnerFrame",
+      "kind": "geometry",
+      "value": [191.0, 384.0, 20.0, 20.0]
+    },
+    {
+      "key": "light_step4spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "light_step4spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step4spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step4spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step4switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 412.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step4switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_step4switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step4switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step4switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step4sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 448.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step4sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "light_step4sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step4sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_step4sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_step4segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 487.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step4segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "light_step4segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_step4segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "light_step4segmentedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step0Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 384.0, 300.0, 134.0],
+        "picker": [51.0, 487.0, 300.0, 31.0],
+        "slider": [51.0, 448.0, 300.0, 31.0],
+        "spinner": [191.0, 384.0, 20.0, 20.0],
+        "toggle": [51.0, 412.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "dark_step0spinnerFrame",
+      "kind": "geometry",
+      "value": [191.0, 384.0, 20.0, 20.0]
+    },
+    {
+      "key": "dark_step0spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "dark_step0spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step0spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step0switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 412.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step0switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step0switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step0switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step0sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 448.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step0sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step0sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step0sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step0segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 487.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step0segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step0segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step0segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step1Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 387.0, 300.0, 128.0],
+        "picker": [51.0, 484.0, 300.0, 31.0],
+        "slider": [51.0, 445.0, 300.0, 31.0],
+        "spinner": [194.0, 387.0, 14.0, 14.0],
+        "toggle": [51.0, 409.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "dark_step1spinnerFrame",
+      "kind": "geometry",
+      "value": [194.0, 387.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_step1spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_step1spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step1spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step1spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step1switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 409.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step1switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step1switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step1switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step1switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step1sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 445.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step1sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step1sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step1sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step1sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step1segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 484.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step1segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step1segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step1segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step1segmentedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step2Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 367.0, 300.0, 168.0],
+        "picker": [51.0, 487.0, 300.0, 48.0],
+        "slider": [51.0, 448.0, 300.0, 31.0],
+        "spinner": [182.5, 367.0, 37.0, 37.0],
+        "toggle": [51.0, 412.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "dark_step2spinnerFrame",
+      "kind": "geometry",
+      "value": [182.666667, 367.0, 37.0, 37.0]
+    },
+    {
+      "key": "dark_step2spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 37.0]
+    },
+    {
+      "key": "dark_step2spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step2spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step2spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step2switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 412.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step2switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step2switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step2switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step2switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step2sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 448.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step2sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step2sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step2sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step2sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step2segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 487.0, 300.0, 49.0]
+    },
+    {
+      "key": "dark_step2segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 49.0]
+    },
+    {
+      "key": "dark_step2segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step2segmentedLayer",
+      "kind": "value",
+      "value": [24.5, 1.0, 0]
+    },
+    {
+      "key": "dark_step2segmentedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step3Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 387.0, 300.0, 128.0],
+        "picker": [51.0, 484.0, 300.0, 31.0],
+        "slider": [51.0, 445.0, 300.0, 31.0],
+        "spinner": [194.0, 387.0, 14.0, 14.0],
+        "toggle": [51.0, 409.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "dark_step3spinnerFrame",
+      "kind": "geometry",
+      "value": [194.0, 387.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_step3spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_step3spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step3spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step3spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step3switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 409.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step3switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step3switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step3switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step3switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step3sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 445.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step3sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step3sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step3sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step3sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step3segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 484.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step3segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step3segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step3segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step3segmentedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step4Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [51.0, 384.0, 300.0, 134.0],
+        "picker": [51.0, 487.0, 300.0, 31.0],
+        "slider": [51.0, 448.0, 300.0, 31.0],
+        "spinner": [191.0, 384.0, 20.0, 20.0],
+        "toggle": [51.0, 412.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "dark_step4spinnerFrame",
+      "kind": "geometry",
+      "value": [191.0, 384.0, 20.0, 20.0]
+    },
+    {
+      "key": "dark_step4spinnerBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "dark_step4spinnerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step4spinnerLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step4spinnerSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step4switchFrame",
+      "kind": "geometry",
+      "value": [290.0, 412.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step4switchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_step4switchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step4switchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step4switchSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step4sliderFrame",
+      "kind": "geometry",
+      "value": [51.0, 448.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step4sliderBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 31.0]
+    },
+    {
+      "key": "dark_step4sliderTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step4sliderLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step4sliderSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_step4segmentedFrame",
+      "kind": "geometry",
+      "value": [51.0, 487.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step4segmentedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 32.0]
+    },
+    {
+      "key": "dark_step4segmentedTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_step4segmentedLayer",
+      "kind": "value",
+      "value": [16.0, 1.0, 0]
+    },
+    {
+      "key": "dark_step4segmentedSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "def36dedd4923974576c0ac0ffbfdcc16ae3c9b3943317fe11deb27d268463ae"
+}

@@ -1,0 +1,4348 @@
+{
+  "probe": "SwiftUI/FormControls/control_size_toggle",
+  "records": [
+    {
+      "key": "light_wide_miniOffLabel",
+      "kind": "geometry",
+      "value": [305.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_miniOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 302.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 302.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 316.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 316.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 304.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 304.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_miniOnLabel",
+      "kind": "geometry",
+      "value": [335.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_miniOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 332.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 346.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 346.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 334.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 334.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_miniOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_miniOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_smallOffLabel",
+      "kind": "geometry",
+      "value": [365.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_smallOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 362.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 362.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 376.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 376.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 364.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 364.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_smallOnLabel",
+      "kind": "geometry",
+      "value": [395.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_smallOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 392.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 406.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 406.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 394.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 394.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_smallOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_smallOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_regularOffLabel",
+      "kind": "geometry",
+      "value": [425.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_regularOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 422.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 422.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 436.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 436.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 424.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 424.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_regularOnLabel",
+      "kind": "geometry",
+      "value": [455.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_regularOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 452.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 466.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 466.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 454.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 454.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_regularOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_regularOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_largeOffLabel",
+      "kind": "geometry",
+      "value": [485.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_largeOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 482.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 482.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 496.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 496.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 484.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 484.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_largeOnLabel",
+      "kind": "geometry",
+      "value": [515.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_largeOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 512.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 526.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 526.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 514.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 514.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_largeOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_largeOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_extraLargeOffLabel",
+      "kind": "geometry",
+      "value": [545.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_extraLargeOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 542.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 542.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 556.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 556.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 544.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 544.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0]
+      ]
+    },
+    {
+      "key": "light_wide_extraLargeOnLabel",
+      "kind": "geometry",
+      "value": [575.833333, 20.333333]
+    },
+    {
+      "key": "light_wide_extraLargeOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 572.0, 300.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 586.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 586.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 574.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 574.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "light_wide_extraLargeOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "light_fitted_miniOffLabel",
+      "kind": "geometry",
+      "value": [305.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_miniOffWhole",
+      "kind": "geometry",
+      "value": [302.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_miniOnLabel",
+      "kind": "geometry",
+      "value": [335.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_miniOnWhole",
+      "kind": "geometry",
+      "value": [332.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_smallOffLabel",
+      "kind": "geometry",
+      "value": [365.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_smallOffWhole",
+      "kind": "geometry",
+      "value": [362.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_smallOnLabel",
+      "kind": "geometry",
+      "value": [395.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_smallOnWhole",
+      "kind": "geometry",
+      "value": [392.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_regularOffLabel",
+      "kind": "geometry",
+      "value": [425.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_regularOffWhole",
+      "kind": "geometry",
+      "value": [422.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_regularOnLabel",
+      "kind": "geometry",
+      "value": [455.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_regularOnWhole",
+      "kind": "geometry",
+      "value": [452.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_largeOffLabel",
+      "kind": "geometry",
+      "value": [485.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_largeOffWhole",
+      "kind": "geometry",
+      "value": [482.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_largeOnLabel",
+      "kind": "geometry",
+      "value": [515.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_largeOnWhole",
+      "kind": "geometry",
+      "value": [512.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_extraLargeOffLabel",
+      "kind": "geometry",
+      "value": [545.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_extraLargeOffWhole",
+      "kind": "geometry",
+      "value": [542.0, 28.0, 69.0]
+    },
+    {
+      "key": "light_fitted_extraLargeOnLabel",
+      "kind": "geometry",
+      "value": [575.833333, 20.333333]
+    },
+    {
+      "key": "light_fitted_extraLargeOnWhole",
+      "kind": "geometry",
+      "value": [572.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_wide_miniOffLabel",
+      "kind": "geometry",
+      "value": [305.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_miniOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 302.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 302.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 302.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 316.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 316.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 304.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 304.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_miniOnLabel",
+      "kind": "geometry",
+      "value": [335.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_miniOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 332.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 332.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 346.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 346.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 334.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 334.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_miniOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_miniOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_smallOffLabel",
+      "kind": "geometry",
+      "value": [365.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_smallOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 362.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 362.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 362.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 376.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 376.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 364.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 364.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_smallOnLabel",
+      "kind": "geometry",
+      "value": [395.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_smallOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 392.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 392.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 406.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 406.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 394.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 394.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_smallOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_smallOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_regularOffLabel",
+      "kind": "geometry",
+      "value": [425.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_regularOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 422.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 422.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 422.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 436.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 436.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 424.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 424.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_regularOnLabel",
+      "kind": "geometry",
+      "value": [455.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_regularOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 452.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 452.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 466.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 466.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 454.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 454.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_regularOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_regularOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_largeOffLabel",
+      "kind": "geometry",
+      "value": [485.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_largeOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 482.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 482.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 482.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 496.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 496.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 484.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 484.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_largeOnLabel",
+      "kind": "geometry",
+      "value": [515.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_largeOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 512.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 512.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 526.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 526.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 514.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 514.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_largeOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_largeOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_extraLargeOffLabel",
+      "kind": "geometry",
+      "value": [545.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_extraLargeOffWhole",
+      "kind": "geometry",
+      "value": [51.0, 542.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [-277.0, 542.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 542.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 556.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 556.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [292.0, 544.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [292.0, 544.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0]
+      ]
+    },
+    {
+      "key": "dark_wide_extraLargeOnLabel",
+      "kind": "geometry",
+      "value": [575.833333, 20.333333]
+    },
+    {
+      "key": "dark_wide_extraLargeOnWhole",
+      "kind": "geometry",
+      "value": [51.0, 572.0, 300.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchFrame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchLayer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPartCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart0Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart0Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart1Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart1Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart1Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart1Layer",
+      "kind": "value",
+      "value": [14.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart2Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart2Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 630.0, 31.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart2Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart2Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 1]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart3Frame",
+      "kind": "geometry",
+      "value": [290.0, 572.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart3Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.0, 28.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart3Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart3Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart4Frame",
+      "kind": "geometry",
+      "value": [338.0, 586.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart4Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart4Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart4Layer",
+      "kind": "value",
+      "value": [0.0, 0.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart5Frame",
+      "kind": "geometry",
+      "value": [305.0, 586.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart5Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart5Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart5Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart6Frame",
+      "kind": "geometry",
+      "value": [314.0, 574.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart6Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart6Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart6Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart7Frame",
+      "kind": "geometry",
+      "value": [314.0, 574.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart7Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 24.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart7Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSwitchPart7Layer",
+      "kind": "value",
+      "value": ["notFinite", 1.0, 0]
+    },
+    {
+      "key": "dark_wide_extraLargeOnSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "dark_fitted_miniOffLabel",
+      "kind": "geometry",
+      "value": [305.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_miniOffWhole",
+      "kind": "geometry",
+      "value": [302.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_miniOnLabel",
+      "kind": "geometry",
+      "value": [335.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_miniOnWhole",
+      "kind": "geometry",
+      "value": [332.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_smallOffLabel",
+      "kind": "geometry",
+      "value": [365.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_smallOffWhole",
+      "kind": "geometry",
+      "value": [362.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_smallOnLabel",
+      "kind": "geometry",
+      "value": [395.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_smallOnWhole",
+      "kind": "geometry",
+      "value": [392.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_regularOffLabel",
+      "kind": "geometry",
+      "value": [425.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_regularOffWhole",
+      "kind": "geometry",
+      "value": [422.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_regularOnLabel",
+      "kind": "geometry",
+      "value": [455.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_regularOnWhole",
+      "kind": "geometry",
+      "value": [452.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_largeOffLabel",
+      "kind": "geometry",
+      "value": [485.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_largeOffWhole",
+      "kind": "geometry",
+      "value": [482.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_largeOnLabel",
+      "kind": "geometry",
+      "value": [515.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_largeOnWhole",
+      "kind": "geometry",
+      "value": [512.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_extraLargeOffLabel",
+      "kind": "geometry",
+      "value": [545.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_extraLargeOffWhole",
+      "kind": "geometry",
+      "value": [542.0, 28.0, 69.0]
+    },
+    {
+      "key": "dark_fitted_extraLargeOnLabel",
+      "kind": "geometry",
+      "value": [575.833333, 20.333333]
+    },
+    {
+      "key": "dark_fitted_extraLargeOnWhole",
+      "kind": "geometry",
+      "value": [572.0, 28.0, 69.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd02c35979a78edc7d2508740cb6beda4747e343224fd917e52a637f91ead4a0"
+}

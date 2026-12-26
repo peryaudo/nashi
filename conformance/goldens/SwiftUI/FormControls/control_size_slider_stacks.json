@@ -1,0 +1,228 @@
+{
+  "probe": "SwiftUI/FormControls/control_size_slider_stacks",
+  "records": [
+    {
+      "key": "light_miniTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "light_miniColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "light_miniRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "light_smallTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "light_smallColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "light_smallRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "light_regularTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "light_regularColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "light_regularRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "light_largeTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "light_largeColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "light_largeRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "light_extraLargeTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "light_extraLargeColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "light_extraLargeRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "dark_miniTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "dark_miniColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "dark_miniRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "dark_smallTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "dark_smallColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "dark_smallRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "dark_regularTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "dark_regularColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "dark_regularRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "dark_largeTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "dark_largeColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "dark_largeRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    },
+    {
+      "key": "dark_extraLargeTexts",
+      "kind": "geometry",
+      "value": [
+        [380.512126, 20.333333],
+        [495.821208, 20.333333]
+      ]
+    },
+    {
+      "key": "dark_extraLargeColumn",
+      "kind": "geometry",
+      "value": [
+        [0.0, 411.487874, 402.0, 31.0],
+        [0.0, 450.487874, 402.0, 10.0],
+        [51.0, 490.487874, 300.0, 31.0]
+      ]
+    },
+    {
+      "key": "dark_extraLargeRow",
+      "kind": "geometry",
+      "value": [0.0, 8.0, 292.0, 490.487874, 31.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27dd4c990157ffc23369383d94e9d878ff42d10bc672c306c268af5dd88f7366"
+}

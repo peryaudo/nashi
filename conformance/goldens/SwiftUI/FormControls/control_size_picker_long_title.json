@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/FormControls/control_size_picker_long_title",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "extraLarge": [20.0, 513.5, 362.0, 48.0],
+        "large": [20.0, 457.5, 362.0, 48.0],
+        "mini": [20.0, 340.5, 362.0, 31.0],
+        "regular": [20.0, 418.5, 362.0, 31.0],
+        "small": [20.0, 379.5, 362.0, 31.0]
+      }
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "extraLarge": [20.0, 513.5, 362.0, 48.0],
+        "large": [20.0, 457.5, 362.0, 48.0],
+        "mini": [20.0, 340.5, 362.0, 31.0],
+        "regular": [20.0, 418.5, 362.0, 31.0],
+        "small": [20.0, 379.5, 362.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d4608530242973d63df74e1f2b2e2d219fc73ce5819684766ab0c979f0e701f"
+}
