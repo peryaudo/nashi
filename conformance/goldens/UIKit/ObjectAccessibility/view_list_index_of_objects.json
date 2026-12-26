@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/ObjectAccessibility/view_list_index_of_objects",
+  "records": [
+    {
+      "key": "list.first",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "list.twice",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "list.outsider",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "empty.first",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "removed.first",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18545b198523ec361d381e5e127d7a0b70663f0e6e1ac40ded029cf5062e8943"
+}

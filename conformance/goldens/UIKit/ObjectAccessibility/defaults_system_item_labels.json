@@ -1,0 +1,533 @@
+{
+  "probe": "UIKit/ObjectAccessibility/defaults_system_item_labels",
+  "records": [
+    {
+      "key": "labelElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "done.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "done.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cancel.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancel.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cancel.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cancel.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "edit.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "edit.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "edit.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "edit.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "save.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "save.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "save.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "save.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "add.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flexibleSpace.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flexibleSpace.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flexibleSpace.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flexibleSpace.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fixedSpace.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fixedSpace.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fixedSpace.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fixedSpace.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "compose.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "compose.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "compose.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "compose.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "reply.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reply.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "reply.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "reply.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "action.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "action.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "action.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "action.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "organize.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "organize.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "organize.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "organize.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bookmarks.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bookmarks.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bookmarks.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bookmarks.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "search.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "search.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "search.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "search.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "refresh.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refresh.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "refresh.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "refresh.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stop.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stop.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stop.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stop.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "camera.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "camera.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "camera.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "camera.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trash.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "trash.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trash.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "trash.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "play.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "play.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "play.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "play.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pause.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pause.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pause.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pause.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "rewind.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rewind.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "rewind.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "rewind.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fastForward.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fastForward.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fastForward.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fastForward.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "undo.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "undo.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "undo.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "undo.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "redo.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "redo.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "redo.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "redo.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pageCurl.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pageCurl.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pageCurl.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pageCurl.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "close.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "close.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "close.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "close.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "writingTools.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "writingTools.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "writingTools.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "writingTools.traits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b9329eb867678e9716457bbd7df7d9b882b2fb181c50cce7148d8498635a85c"
+}
