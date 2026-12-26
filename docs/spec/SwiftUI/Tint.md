@@ -9,6 +9,9 @@ What `View.tint(_:)` colors on the target, and what is not established.
   than macOS, bordered buttons color their labels with it.
 - [CircularProgressViewStyle.init(tint:)](https://developer.apple.com/documentation/swiftui/circularprogressviewstyle/init(tint:)):
   deprecated in favor of `tint(_:)` ([Controls](Controls.md)).
+- [ShapeStyle.tint](https://developer.apple.com/documentation/swiftui/shapestyle/tint) and
+  [TintShapeStyle](https://developer.apple.com/documentation/swiftui/tintshapestyle): a style that shows the current tint, and the
+  app's accent color where none is set.
 - Oracle: the probes named under "Recorded".
 
 ## Hierarchical levels
@@ -63,6 +66,9 @@ style. The target follows the recorded answers; the spoke's opacity is 0.855 of 
 The tint is also the `tintColor` of a hosted `Slider`, segmented control, progress view and navigation stack, and of the view
 around a `Toggle`'s switch.
 
+`ShapeStyle.tint` paints a shape, a text or a canvas in the tint of the environment that paints it. Without one it takes the
+accent color, which on the target is the system's blue.
+
 A switch that is turned on after it first showed, by a tap or by a write of its binding, is painted as one that is on
 from the start: the track is the tint, and the system's green without one (by analogy with the switch that is on from the
 start). Its views are those [FormControls](FormControls.md) records, so the track is painted in a layer.
@@ -82,6 +88,8 @@ oracle probe.
 
 ## Not probed
 
+- `ShapeStyle.tint` with and without a tint, in a disabled view and in a button's label: the target paints the environment's
+  tint, else the system's blue, also when disabled. Samples of a shape and a text in each would settle it.
 - The width a `Toggle` with an empty label reports in a list row (the target keeps the row's width), one in a list header,
   and one with an empty label beside other views of a row: their frames would settle it.
 - The track of a tinted `Toggle` turned on by a binding write: `Tint/toggle_track_turned_on` is quarantined, its oracle runs

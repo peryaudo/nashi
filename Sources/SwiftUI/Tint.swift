@@ -45,11 +45,6 @@ extension EnvironmentValues {
     }
 }
 
-/// For a view that a tint reaches and the target cannot yet draw in it.
-@MainActor internal func requireNoTint(_ environment: EnvironmentValues) {
-    guard environment.tint == nil else { nashiUnimplemented("View.tint(_:)") }
-}
-
 /// Whether the view is in an item of a navigation bar.
 internal enum BarItemKey: EnvironmentKey {
     static let defaultValue = false
@@ -59,6 +54,14 @@ extension ShapeStyle where Self == HierarchicalShapeStyle {
     public static var tertiary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 2) }
     public static var quaternary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 3) }
     public static var quinary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 4) }
+}
+
+public struct TintShapeStyle: ShapeStyle, Sendable {
+    public nonisolated init() {}
+}
+
+extension ShapeStyle where Self == TintShapeStyle {
+    public static var tint: TintShapeStyle { TintShapeStyle() }
 }
 
 extension ForegroundPaint {

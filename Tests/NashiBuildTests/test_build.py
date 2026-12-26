@@ -3594,6 +3594,67 @@ precondition(germanSize.width > englishSize.width)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
+    def test_swiftui_tab_view_under_a_tint(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-tab-tint-") as scratch:
+            executable = Path(scratch) / "tab-tint"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITabTint.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def count(pixel, left, top, right, bottom, expected):
+                return sum(all(abs(a - b) <= 8 for a, b in zip(pixel(column, row), expected))
+                           for row in range(round(top * 3), round(bottom * 3))
+                           for column in range(round(left * 3), round(right * 3)))
+
+            outer, inner = (204, 51, 128), (26, 153, 51)
+            command("install", "tab-tint", executable)
+            session = command("run", "tab-tint", "--appearance", "light").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                for selected, name in enumerate(("One", "Two", "Three")):
+                    with self.subTest(name):
+                        def titles(tree):
+                            return {node["text"]["string"]: node["rootFrame"] for node in tree_nodes(tree)
+                                    if node.get("text") and node["text"]["string"] in ("One", "Two", "Three")}
+
+                        if selected:
+                            command("tap", f"{(115, 201, 287)[selected]},822")
+                        settled_screen(command, lambda tree: self.assertEqual(len(titles(tree)), 3))
+                        frames = titles(json.loads(command("tree", "--no-client")))
+                        image = Path(scratch) / f"{name}.png"
+                        command("screenshot", "-o", str(image))
+                        pixel = png_pixels(image.read_bytes())
+                        for index, title in enumerate(("One", "Two", "Three")):
+                            x, y, width, height = frames[title]
+                            top = y - 39  # The bar's top.
+                            middle = x + width / 2
+                            for part in ((x, y, x + width, y + height), (middle - 15, top + 10, middle + 15, top + 37)):
+                                found = count(pixel, *part, outer)
+                                if index == selected:
+                                    self.assertGreater(found, 8, (title, part))
+                                else:
+                                    self.assertEqual(found, 0, (title, part))
+                                self.assertEqual(count(pixel, *part, inner), 0, (title, part))
+                        # The content above the bar: the rectangle alone has 45000 pixels.
+                        own, other = (inner, outer) if name == "Two" else (outer, inner)
+                        self.assertGreater(count(pixel, 101, 62, 301, 780, own), 45000)
+                        self.assertEqual(count(pixel, 101, 62, 301, 780, other), 0)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_tab_view_taps_and_accessibility(self):
         with tempfile.TemporaryDirectory(prefix="nashi-tab-view-") as scratch:
             executable = Path(scratch) / "tab-view"

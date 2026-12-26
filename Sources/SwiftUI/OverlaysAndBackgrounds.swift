@@ -55,7 +55,7 @@ private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValu
             let labels: [UIColor] = [.label, .secondaryLabel, .tertiaryLabel]
             return Color(labels[style.level + (header ? 1 : 0)])
         case let .color(color): base = color.uiColor
-        case .gradient, .faded: return nil
+        case .tint, .gradient, .faded: return nil
         }
         guard !header else { return nil }
     }

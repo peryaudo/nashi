@@ -384,6 +384,9 @@ extension GraphicsContext {
             return paint(ShapePaint(operation: .fill(FillStyle()), color: nil,
                                     gradient: ResolvedGradient(gradient, environment: environment)), bounds: bounds)
         }
+        if base is TintShapeStyle {
+            return .solid(components(Color(environment.foregroundColor(own: .tint)), environment))
+        }
         guard let hierarchical = base as? HierarchicalShapeStyle else { nashiUnimplemented(api) }
         // The second level of a color is that color at half its opacity (SwiftUI/Canvas/style_shading_hierarchical).
         if hierarchical.level == 1, case .color(let outer)? = environment.foregroundPaint {

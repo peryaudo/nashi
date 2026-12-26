@@ -49631,6 +49631,115 @@
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(y:)",
       "area": "SwiftUI/ScrollPosition",
       "compileProbe": "SwiftUI/ScrollPosition/compile_position_y_alone"
+    },
+    {
+      "name": "TintShapeStyle",
+      "kind": "struct",
+      "declaration": "struct TintShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tintshapestyle",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "TintShapeStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension TintShapeStyle : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tintshapestyle",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "TintShapeStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension TintShapeStyle : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tintshapestyle",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "TintShapeStyle:ShapeStyle",
+      "kind": "conformance",
+      "declaration": "extension TintShapeStyle : ShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tintshapestyle",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "TintShapeStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tintshapestyle/init()",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "ShapeStyle.tint",
+      "kind": "property",
+      "declaration": "@export(implementation) static var tint: TintShapeStyle { get }",
+      "where": "Self == TintShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/tint",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": null
     }
   ]
 }

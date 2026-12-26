@@ -145,6 +145,9 @@ extension EnvironmentValues {
     if case let .gradient(paint) = ForegroundPaint.gradient(of: base) {
         return ShapePaint(operation: operation, color: nil, gradient: ResolvedGradient(paint, environment: environment))
     }
+    if base is TintShapeStyle {
+        return ShapePaint(operation: operation, color: environment.foregroundColor(own: .tint))
+    }
     // An erased hierarchical style is a level of the foreground style around it.
     guard erased != nil, let hierarchical = base as? HierarchicalShapeStyle else { return nil }
     let level = ForegroundPaint.level(hierarchical.level)

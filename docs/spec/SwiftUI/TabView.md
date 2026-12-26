@@ -177,6 +177,10 @@ Each takes the behavior that assumes the least.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
 - A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.
 - The colors and shapes of the bar (ADR-0301).
+- Under a tint: the target takes the tint of the tab view's own environment (set around it or on it) for the selected item's
+  image and title, else the system's blue; a tint inside a tab's content leaves the bar alone and colors that content. The
+  other items and the badges do not follow the tint. Only the selected image is recorded
+  (`SymbolImages/drawn_box_tab_items`). Samples of each part under two tints would settle it.
 
 ## Probe coverage
 

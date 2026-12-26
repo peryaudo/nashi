@@ -44,6 +44,7 @@ extension EnvironmentValues {
         let outer = foregroundPaint
         switch own?.over(outer) ?? outer ?? .level(0) {
         case let .color(color): return resolved(color.uiColor)
+        case .tint: return tintColor ?? resolved(.systemBlue)
         case .gradient: nashiUnimplemented("View.foregroundStyle(_:)")
         case let .faded(color, level): return faded(foregroundColor(own: color), level: level)
         case let .level(level):

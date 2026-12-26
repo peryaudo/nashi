@@ -880,6 +880,8 @@ extension ShapeStyle where Self == Color {
 @usableFromInline internal enum ForegroundPaint: Hashable, Sendable {
     case color(Color)
     case level(Int)
+    /// The tint of the environment that paints it, or the accent color.
+    case tint
     case gradient(GradientPaint)
     /// A further level of a color.
     indirect case faded(ForegroundPaint, level: Int)
@@ -891,6 +893,8 @@ extension ShapeStyle where Self == Color {
             self = .color(color)
         } else if let style = style as? HierarchicalShapeStyle {
             self = .level(style.level)
+        } else if style is TintShapeStyle {
+            self = .tint
         } else {
             nashiUnimplemented("View.foregroundStyle(_:)")
         }
