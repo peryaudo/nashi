@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import Glibc
 import NashiHost
 import CNashiPNG
 
@@ -57,14 +58,33 @@ if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "verify-windo
     let buffer = CommandLine.arguments.contains("invalid-buffer") ? [] : pixels
     var input = ""
     var focused = false
+    let busy = CommandLine.arguments.contains("busy")
+    let hang = CommandLine.arguments.contains("hang")
+    // Keeps the thread that serves the requests, as a busy or a hung app keeps its main thread.
+    func hold() {
+        if busy { sleep(40) }
+        guard hang else { return }
+        // A process of the app's own, which must not hold the request's connection open.
+        var child = pid_t()
+        let arguments = [strdup("sleep"), strdup("600"), nil]
+        precondition(posix_spawn(&child, "/bin/sleep", nil, nil, arguments, environ) == 0)
+        let line = Array("holding \(child)\n".utf8)
+        precondition(write(STDOUT_FILENO, line, line.count) == line.count)
+        sleep(600)
+    }
     let server = try SessionRequestServer(
         tree: {
+            hold()
             if empty { return nil }
             if focused { return input }
             return #"{"root":{"class":"FixedView","frame":[0,0,1,1]}}"#
         },
-        screenshot: { empty ? nil : SessionImage(width: width, height: height, scale: scale, rgba: buffer) },
+        screenshot: {
+            hold()
+            return empty ? nil : SessionImage(width: width, height: height, scale: scale, rgba: buffer)
+        },
         tap: { x, y in
+            hold()
             guard x >= 0, x < 1, y >= 0, y < 1 else { return false }
             focused = true
             input = "{}"

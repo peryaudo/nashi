@@ -95,6 +95,8 @@ public final class SessionTransport {
         let client = accept(listener, nil, nil)
         guard client >= 0 else { throw SessionRequestError.systemCall(errno) }
         defer { close(client) }
+        // A process that the app starts must not hold the connection open after the app has ended.
+        guard fcntl(client, F_SETFD, FD_CLOEXEC) == 0 else { throw SessionRequestError.systemCall(errno) }
         var timeout = timeval(tv_sec: 2, tv_usec: 0)
         let timeoutSize = socklen_t(MemoryLayout<timeval>.size)
         guard setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, timeoutSize) == 0,
@@ -115,7 +117,7 @@ public final class SessionTransport {
         case 10: decoded = .foreground
         case 11: decoded = .terminate
         case 15, 16: decoded = .appearance(dark: request == 16)
-        case 12, 13: SessionNetwork.shared.answer(dup(client), online: request == 13); return true
+        case 12, 13: SessionNetwork.shared.answer(try duplicate(client), online: request == 13); return true
         case 17: decoded = .orientation(landscape: false)
         case 18: decoded = .orientation(landscape: true)
         case 19:

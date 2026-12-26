@@ -9,6 +9,10 @@ import os
 import socket
 import stat
 
+# As for every request a session has taken (docs/spec/NashiHost/SessionRequests.md).
+ANSWER_LIMIT = 600
+
+
 def add_commands(commands):
     permission = commands.add_parser("permission", help="answer a permission request of the session's app")
     permission.add_argument("service")
@@ -37,15 +41,19 @@ def command(directory, name, identifier=""):
         except FileNotFoundError:
             return False
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-            client.settimeout(60)
+            client.settimeout(ANSWER_LIMIT)
             try:
-                client.connect(address)
-            except ConnectionRefusedError:
-                return False
-            client.sendall(name.encode("ascii") + identifier.encode("utf-8"))
-            client.shutdown(socket.SHUT_WR)
-            with client.makefile("rb") as file:
-                response = file.read()
+                try:
+                    client.connect(address)
+                except ConnectionRefusedError:
+                    return False
+                client.sendall(name.encode("ascii") + identifier.encode("utf-8"))
+                client.shutdown(socket.SHUT_WR)
+                with client.makefile("rb") as file:
+                    response = file.read()
+            except TimeoutError as error:
+                raise TimeoutError("the app did not answer the notification request "
+                                   f"within {ANSWER_LIMIT} seconds") from error
         if response == b"\0":
             return True
         if not response.startswith(b"\1"):

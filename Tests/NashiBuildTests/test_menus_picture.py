@@ -35,15 +35,8 @@ class MenuPictureTests(unittest.TestCase):
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
 
             def command(*args):
-                deadline = time.monotonic() + HANG_LIMIT
-                while True:
-                    result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
-                                            capture_output=True, text=True, timeout=HANG_LIMIT)
-                    # A reading changes nothing, and a loaded machine can outlast its 5 seconds.
-                    if (args[0] in ("tree", "screenshot") and "timed out" in result.stderr
-                            and time.monotonic() < deadline):
-                        continue
-                    break
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 

@@ -32,7 +32,13 @@ The CLI selects the latest session by default or an explicit session ID.
 It prints the tree document directly and writes the PNG to the requested
 path. An unavailable provider or session request server produces a diagnostic
 and a failing exit status. Connection retries allow the app time to start.
-The CLI waits 30 seconds for a screenshot's answer and 5 for any other.
+
+The CLI waits up to 600 seconds for the answer to every request that a session has taken, on this socket and on the
+notification socket ([LocalNotifications](../UserNotifications/LocalNotifications.md)), since a loaded machine or a
+busy main thread can take long over any of them. A dead session is told sooner: a socket that no server accepts on
+within 2 seconds is no request server, and an app that ends while the command waits closes the connection, which ends
+the command at once. An answer that never comes ends the command with status 1 and a message that names the request
+and the time waited.
 
 ## Life cycle requests
 

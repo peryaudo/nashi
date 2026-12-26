@@ -107,6 +107,7 @@ final class LocalNotificationSession: Sendable {
                     precondition(errno == EINTR || errno == ECONNABORTED, "cannot accept a notification command")
                     continue
                 }
+                precondition(fcntl(client, F_SETFD, FD_CLOEXEC) == 0, "cannot keep a notification command private")
                 Self.answer(client, handle)
                 close(client)
             }

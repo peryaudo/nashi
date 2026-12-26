@@ -24,6 +24,8 @@ from xml.parsers.expat import ExpatError
 
 
 LONGEST_ADVANCE = 366 * 86400
+# Seconds for the answer to a request that a session has taken. A dead app closes the connection.
+ANSWER_LIMIT = 600
 REFERENCE_DATE = datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)
 
 
@@ -2440,9 +2442,8 @@ def session_request(directory, request, description, payload=None):
         address = f"/proc/self/fd/{fd}/requests.sock"
         deadline = time.monotonic() + 2
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-            # Drawing a whole screen takes seconds on a loaded machine, and so does a long way
-            # of the clock (19, 20).
-            client.settimeout(600 if request in (19, 20) else 30 if request == 2 else 5)
+            # A loaded machine or a busy main thread can take long over any request.
+            client.settimeout(ANSWER_LIMIT)
             while True:
                 try:
                     if not stat.S_ISSOCK(os.lstat(address).st_mode):
@@ -2453,24 +2454,28 @@ def session_request(directory, request, description, payload=None):
                     if time.monotonic() >= deadline:
                         raise ValueError(f"session provides no {description} (no request server)") from error
                     time.sleep(0.02)
-            message = bytes([request])
-            if payload is not None:
-                if not 0 < len(payload) <= 1_048_576:
-                    raise ValueError("input payload must contain 1 to 1048576 bytes")
-                message += len(payload).to_bytes(4, "big") + payload
-            client.sendall(message)
-            with client.makefile("rb") as response:
-                header = response.read(9)
-                if len(header) != 9 or header[0] not in (0, 1):
-                    raise ValueError("invalid session response header")
-                length = int.from_bytes(header[1:], "big")
-                # Read to EOF rather than allocating an advertised, potentially invalid length.
-                payload = response.read()
-                if len(payload) != length:
-                    raise ValueError("incomplete session response")
-                if header[0]:
-                    raise ValueError(payload.decode("utf-8"))
-                return payload
+            try:
+                message = bytes([request])
+                if payload is not None:
+                    if not 0 < len(payload) <= 1_048_576:
+                        raise ValueError("input payload must contain 1 to 1048576 bytes")
+                    message += len(payload).to_bytes(4, "big") + payload
+                client.sendall(message)
+                with client.makefile("rb") as response:
+                    header = response.read(9)
+                    if len(header) != 9 or header[0] not in (0, 1):
+                        raise ValueError("invalid session response header")
+                    length = int.from_bytes(header[1:], "big")
+                    # Read to EOF rather than allocating an advertised, potentially invalid length.
+                    payload = response.read()
+                    if len(payload) != length:
+                        raise ValueError("incomplete session response")
+                    if header[0]:
+                        raise ValueError(payload.decode("utf-8"))
+                    return payload
+            except TimeoutError as error:
+                raise TimeoutError(f"the app did not answer the {description} request "
+                                   f"within {ANSWER_LIMIT} seconds") from error
     finally:
         os.close(fd)
 
