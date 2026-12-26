@@ -8,7 +8,8 @@ in [LineMeasure.md](LineMeasure.md), the typesetter and other paths in [Typesett
 and justified lines in [Truncation.md](Truncation.md). The gaps are in
 [the gaps file](../../known-gaps/CoreText/ParagraphStyles.md).
 
-State of this memo (2026-12-26): documentation only. No oracle answer is recorded.
+State of this memo (2026-12-26): documentation, and one oracle build diagnostic. Goldens are recorded for part
+of the probes; the behavior below is still as the documentation states it.
 
 ## Sources
 
@@ -36,6 +37,11 @@ attribute on `CTFramesetter`, `CTTypesetter`, `CTFrame` and `CTLine`. The two co
 `CTTextAlignment` and `NSTextAlignment` are declared in `Sources/UIKit/CTTextAlignmentConversions.swift`, since
 Core Text does not know `NSTextAlignment`; both entries are in `api-docs/UIKit.json` under
 [UIKit/ParagraphStyle](../UIKit/ParagraphStyle.md).
+
+## Oracle diagnostic
+
+- O1. Swift on iOS rejects the name `CTParagraphStyleSpecifier.lineSpacing` as unavailable (iOS 26.2 SDK). The
+  probes reach that setting by the one number below `count` that no nameable case takes.
 
 ## Documented behavior
 

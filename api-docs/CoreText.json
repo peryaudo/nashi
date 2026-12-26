@@ -7389,7 +7389,7 @@
         "macCatalyst": "6.0",
         "visionOS": "1.0"
       },
-      "compileProbe": "CoreText/ParagraphStyles/compile_deprecated_members"
+      "note": "Unavailable in iOS in Swift: the compiler rejects this form (oracle diagnostic, iOS 26.2 SDK), so it has no compile probe."
     },
     {
       "name": "CTParagraphStyleSpecifier.paragraphSpacing",

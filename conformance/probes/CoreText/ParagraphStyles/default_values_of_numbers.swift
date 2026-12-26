@@ -54,7 +54,11 @@ func probe_CoreText_ParagraphStyles_default_values_of_numbers(_ r: Recorder) {
         r.record(key + ".locations", list.map { CTTextTabGetLocation($0) })
         r.record(key + ".hasOptions", list.map { CTTextTabGetOptions($0) != nil })
     }
+    let nameable: [CTParagraphStyleSpecifier] = [.alignment, .firstLineHeadIndent, .headIndent, .tailIndent, .tabStops, .defaultTabInterval, .lineBreakMode, .lineHeightMultiple, .maximumLineHeight, .minimumLineHeight, .paragraphSpacing, .paragraphSpacingBefore, .baseWritingDirection, .maximumLineSpacing, .minimumLineSpacing, .lineSpacingAdjustment, .lineBoundsOptions, .count]
+    let taken = Set(nameable.map { $0.rawValue })
+    guard let unnamedNumber = (0..<CTParagraphStyleSpecifier.count.rawValue).first(where: { !taken.contains($0) }),
+          let unnamed = CTParagraphStyleSpecifier(rawValue: unnamedNumber) else { return }
     let empty = CTParagraphStyleCreate(nil, 0)
-    let specifiers: [(String, CTParagraphStyleSpecifier)] = [("firstLineHeadIndent", .firstLineHeadIndent), ("headIndent", .headIndent), ("tailIndent", .tailIndent), ("defaultTabInterval", .defaultTabInterval), ("lineHeightMultiple", .lineHeightMultiple), ("maximumLineHeight", .maximumLineHeight), ("minimumLineHeight", .minimumLineHeight), ("lineSpacing", .lineSpacing), ("paragraphSpacing", .paragraphSpacing), ("paragraphSpacingBefore", .paragraphSpacingBefore), ("maximumLineSpacing", .maximumLineSpacing), ("minimumLineSpacing", .minimumLineSpacing), ("lineSpacingAdjustment", .lineSpacingAdjustment)]
+    let specifiers: [(String, CTParagraphStyleSpecifier)] = [("firstLineHeadIndent", .firstLineHeadIndent), ("headIndent", .headIndent), ("tailIndent", .tailIndent), ("defaultTabInterval", .defaultTabInterval), ("lineHeightMultiple", .lineHeightMultiple), ("maximumLineHeight", .maximumLineHeight), ("minimumLineHeight", .minimumLineHeight), ("unnamed", unnamed), ("paragraphSpacing", .paragraphSpacing), ("paragraphSpacingBefore", .paragraphSpacingBefore), ("maximumLineSpacing", .maximumLineSpacing), ("minimumLineSpacing", .minimumLineSpacing), ("lineSpacingAdjustment", .lineSpacingAdjustment)]
     for (name, spec) in specifiers { readNumber(name, empty, spec) }
 }

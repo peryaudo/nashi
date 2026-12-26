@@ -142,11 +142,15 @@ func probe_CoreText_ParagraphStyles_deprecated_line_spacing_layout(_ r: Recorder
             r.record(key + "." + name, counts)
         }
     }
+    let nameable: [CTParagraphStyleSpecifier] = [.alignment, .firstLineHeadIndent, .headIndent, .tailIndent, .tabStops, .defaultTabInterval, .lineBreakMode, .lineHeightMultiple, .maximumLineHeight, .minimumLineHeight, .paragraphSpacing, .paragraphSpacingBefore, .baseWritingDirection, .maximumLineSpacing, .minimumLineSpacing, .lineSpacingAdjustment, .lineBoundsOptions, .count]
+    let taken = Set(nameable.map { $0.rawValue })
+    guard let unnamedNumber = (0..<CTParagraphStyleSpecifier.count.rawValue).first(where: { !taken.contains($0) }),
+          let unnamed = CTParagraphStyleSpecifier(rawValue: unnamedNumber) else { return }
     let cases: [(String, [CTParagraphStyleSetting])] = [
-        ("alone", [number(.lineSpacing, 8)]),
-        ("withAdjustment", [number(.lineSpacing, 8), number(.lineSpacingAdjustment, 3)]),
-        ("withMinimum", [number(.minimumLineSpacing, 12), number(.lineSpacing, 4)]),
-        ("negative", [number(.lineSpacing, -6)])
+        ("alone", [number(unnamed, 8)]),
+        ("withAdjustment", [number(unnamed, 8), number(.lineSpacingAdjustment, 3)]),
+        ("withMinimum", [number(.minimumLineSpacing, 12), number(unnamed, 4)]),
+        ("negative", [number(unnamed, -6)])
     ]
     for (name, settings) in cases {
         let string = attributed("aaa bbb ccc\nddd", style(settings), biz)

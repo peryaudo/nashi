@@ -54,7 +54,11 @@ func probe_CoreText_ParagraphStyles_line_spacing_specifiers_read_back(_ r: Recor
         r.record(key + ".locations", list.map { CTTextTabGetLocation($0) })
         r.record(key + ".hasOptions", list.map { CTTextTabGetOptions($0) != nil })
     }
-    let specifiers: [(String, CTParagraphStyleSpecifier)] = [("lineSpacing", .lineSpacing), ("maximumLineSpacing", .maximumLineSpacing), ("minimumLineSpacing", .minimumLineSpacing), ("lineSpacingAdjustment", .lineSpacingAdjustment)]
+    let nameable: [CTParagraphStyleSpecifier] = [.alignment, .firstLineHeadIndent, .headIndent, .tailIndent, .tabStops, .defaultTabInterval, .lineBreakMode, .lineHeightMultiple, .maximumLineHeight, .minimumLineHeight, .paragraphSpacing, .paragraphSpacingBefore, .baseWritingDirection, .maximumLineSpacing, .minimumLineSpacing, .lineSpacingAdjustment, .lineBoundsOptions, .count]
+    let taken = Set(nameable.map { $0.rawValue })
+    guard let unnamedNumber = (0..<CTParagraphStyleSpecifier.count.rawValue).first(where: { !taken.contains($0) }),
+          let unnamed = CTParagraphStyleSpecifier(rawValue: unnamedNumber) else { return }
+    let specifiers: [(String, CTParagraphStyleSpecifier)] = [("unnamed", unnamed), ("maximumLineSpacing", .maximumLineSpacing), ("minimumLineSpacing", .minimumLineSpacing), ("lineSpacingAdjustment", .lineSpacingAdjustment)]
     for (given, spec) in specifiers {
         let value = style([number(spec, 5)])
         for (name, other) in specifiers { readNumber(given + "." + name, value, other) }

@@ -57,6 +57,6 @@ func probe_CoreText_ParagraphStyles_raw_values_of_enumerations(_ r: Recorder) {
     r.record("alignment", [CTTextAlignment.left, .right, .center, .justified, .natural].map { Int($0.rawValue) })
     r.record("lineBreakMode", [CTLineBreakMode.byWordWrapping, .byCharWrapping, .byClipping, .byTruncatingHead, .byTruncatingTail, .byTruncatingMiddle].map { Int($0.rawValue) })
     r.record("writingDirection", [CTWritingDirection.natural, .leftToRight, .rightToLeft].map { Int($0.rawValue) })
-    let specifiers: [CTParagraphStyleSpecifier] = [.alignment, .firstLineHeadIndent, .headIndent, .tailIndent, .tabStops, .defaultTabInterval, .lineBreakMode, .lineHeightMultiple, .maximumLineHeight, .minimumLineHeight, .lineSpacing, .paragraphSpacing, .paragraphSpacingBefore, .baseWritingDirection, .maximumLineSpacing, .minimumLineSpacing, .lineSpacingAdjustment, .lineBoundsOptions, .count]
+    let specifiers: [CTParagraphStyleSpecifier] = [.alignment, .firstLineHeadIndent, .headIndent, .tailIndent, .tabStops, .defaultTabInterval, .lineBreakMode, .lineHeightMultiple, .maximumLineHeight, .minimumLineHeight, .paragraphSpacing, .paragraphSpacingBefore, .baseWritingDirection, .maximumLineSpacing, .minimumLineSpacing, .lineSpacingAdjustment, .lineBoundsOptions, .count]
     r.record("specifier", specifiers.map { Int($0.rawValue) })
 }
