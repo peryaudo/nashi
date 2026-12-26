@@ -20,9 +20,8 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 
 ## Other paths and shapes
 
-- `Path.addEllipse(in:transform:)` and the other building members named in [Shapes](Shapes.md), `Path.strokedPath(_:)`.
 - The static members of `Shape`: `circle`, `ellipse`, `capsule`, `capsule(style:)`, the `rect` forms, `buttonBorder`, `containerRelative`, `textInputBorder`.
-- `ConcentricRectangle`, `ContainerRelativeShape`, `ButtonBorderShape`, `AnyShape`; trimming, transforming and set operations.
+- `ConcentricRectangle`, `ContainerRelativeShape`, `ButtonBorderShape`, `AnyShape`; transforming a shape and set operations.
 
 ## Public probes left failing
 

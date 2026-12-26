@@ -9,15 +9,18 @@ https://developer.apple.com/documentation/swiftui/shape.
 
 `SwiftUI/ShapeKinds` has since declared `Circle`, `Ellipse`, `Capsule`, `UnevenRoundedRectangle`, `Path(ellipseIn:)` and further stroke and fill forms; see [its gaps](ShapeKinds.md).
 
+`SwiftUI/PathBuilding` has since declared the building methods, `applying(_:)`, `offsetBy(dx:dy:)`, `strokedPath(_:)`, `trimmedPath(from:to:)` and `Shape.trim(from:to:)`
+([memo](../../spec/SwiftUI/PathBuilding.md)).
+
 - `Path.cgPath`, and `Path.init(_:)` for a `CGPath` (declared).
 - The other shapes: `Circle`, `Ellipse`, `Capsule`, `UnevenRoundedRectangle`, `ConcentricRectangle`, `ContainerRelativeShape`, `ButtonBorderShape`, `AnyShape`, the glass and text input shapes, and the static
   members of `Shape` that make them (`.circle`, `.capsule`, `.rect` and its forms).
-- Trimming: `Path.trimmedPath(from:to:)` and `Shape.trim(from:to:)`.
+- A trim that is animated: the `animatableData` of the shape `trim(from:to:)` gives.
 
 ## Not named by the goal
 
-- `Path`: building by `addLines(_:)`, `addCurve`, `addQuadCurve`, `addArc`, `addRelativeArc`, `addEllipse`, `addRects`, `addPath`; `addRoundedRect` with uneven corners
-  (`RectangleCornerRadii`); the `init(roundedRect:...)` forms other than `init(roundedRect:cornerSize:style:)`; `applying(_:)`, `offsetBy(dx:dy:)`, `strokedPath(_:)`; `normalized(eoFill:)` and the set operations.
+- `Path`: `addRoundedRect` with uneven corners (`RectangleCornerRadii`); the `init(roundedRect:...)` forms other than `init(roundedRect:cornerSize:style:)`;
+  `normalized(eoFill:)` and the set operations.
 - `Shape`: `sizeThatFits(_:)` as a requirement, with `ProposedViewSize`; `role`, `layoutDirectionBehavior`; `fill(_:style:)` of iOS 17.0; `stroke(lineWidth:)` and the stroke forms
   with `antialiased`; `size`, `scale`, `rotation`, `offset`, `transform` and their types; the set operations. A shape of the app that implements one of the requirements compiles on the target, but its implementation is not called.
 - `Animatable.animatableData`, its associated type, `VectorArithmetic`, `AnimatablePair` and the `Animatable()` macro; `RoundedRectangle.animatableData`. Nothing of a shape is animated.
