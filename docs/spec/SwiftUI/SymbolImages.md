@@ -188,6 +188,10 @@ scales, asked through `.font(.system(size:weight:))`, `imageScale` and `resizabl
 | `natural_size_weights_*` | 17 and 100; the nine weights; small, medium, large; without those of the two rows above |
 | `natural_size_thumb_sparkle` | the whole domain, for `sparkle`, `arrow.clockwise.circle.fill`, `text.justify.left`, `hand.thumbsup.fill`, `hand.thumbsdown.fill`; records `point_17`, `point_100`, `style_sizes` (without 17) and `integer_point` for each name, weights outside scales as in `table_thumb_sparkle` |
 
+`UIHostingController.sizeThatFits` of the image with `fixedSize()` answers a length that is not whole
+points one pixel more than it is laid out (`UIKit/CommonSymbols/natural_batch_*`;
+[CommonSymbols](../UIKit/CommonSymbols.md), "Recorded").
+
 Outside this domain the natural size is as open as the size itself (next section).
 
 ## Sizes outside the closed domain

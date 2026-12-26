@@ -56,8 +56,24 @@ Each record is keyed `<part> <name>`, with the parts `point_17`, `point_100`, `s
 entries joined by `,`, each of them whole pixels of the scale-3 image separated by spaces.
 `nil` is an entry without an image and `-` a value that was not reported.
 
-Recorded: all twelve goldens hold every entry for the 311 names, none `nil` or `-`, and the medium
-regular sizes at 17 and 100 points equal those the app logged. They are held in
-`SymbolCommonSizeData.swift` and `SymbolCommonNaturalSizeData.swift` and read like the recordings of
-`UIKit/SymbolLookup`, with its rule outside the domain. So every name of `SystemIconTable` has a
-size, a natural size and a box.
+### Recorded
+
+All twelve goldens hold every entry for the 311 names, none `nil` or `-`, and the medium regular
+sizes at 17 and 100 points equal those the app logged.
+
+The natural-size probes were recorded twice. Until commit `883a952e92` they measured the image as
+laid out in a window (the method of `SwiftUI/SymbolImages/natural_size_thumb_sparkle`; goldens of
+commit `3d2776a843`); now they ask `sizeThatFits`. Over all 141,816 numbers of the two recordings,
+`sizeThatFits` answers one pixel more than the laid-out length exactly where that length is not a
+whole number of points, and the same where it is. `speaker.wave.2.fill` of `Tests/SymbolExtentApp`,
+recorded by `sizeThatFits` too, differs from the laid-out recording of the same name in the same way.
+
+`SymbolCommonSizeData.swift` holds the sizes and `SymbolCommonNaturalSizeData.swift` the laid-out
+natural sizes, those of commit `3d2776a843`; both are read like the recordings of
+`UIKit/SymbolLookup`, with its rule outside the domain. The target holds a natural length that is
+not whole points a hair above its pixel, so that `UIHostingController.sizeThatFits`, which rounds up
+to a pixel, answers as the current goldens do, for every name. So every name of `SystemIconTable`
+has a size, a natural size and a box.
+
+Not probed: `sizeThatFits` of a resizable symbol inside a stack, a padding or a fixed frame of
+another size, where the target's hair also rounds up; a recording of those would settle it.

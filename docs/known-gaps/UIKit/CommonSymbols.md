@@ -16,11 +16,7 @@ for `binoculars` and `guitars` either. Looked at again with the answers, the set
 meaning of these, which give an image and stay out of the table (`-` in the candidate list):
 `balloon`, `balloon.2`, `brain`, `brain.fill`, `fish`, `fish.fill`, `hands.clap`, `magazine`, `magazine.fill`, `xmark.seal`.
 
-## Public probes left failing
+## Not verified
 
-- `natural_batch_0` to `_7`: each shows about 39 names times 228 resizable images in a window, so the
-  target also draws every one, and the probe runs past its 10 seconds (about 1 second of processor
-  time a name, measured on a loaded machine). The values are not in question: asked by
-  `UIHostingController.sizeThatFits`, which draws nothing, the target gave all 1,244 strings of the
-  eight goldens (about 0.15 seconds a name). The probes need that way of measuring, or a faster
-  rasterizer and layout on the target.
+- `sizeThatFits` of a resizable symbol among other views (memo, "Recorded"): open, not verified
+  against the oracle.

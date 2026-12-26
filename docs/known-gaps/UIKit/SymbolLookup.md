@@ -34,6 +34,12 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 - A well-formed name that no recording knows traps, where Apple may give nil. The golden of
   `lookup_made_up` records nil for such a name, and no rule gives it.
 
+## Natural size of `speaker.wave.3.fill`
+
+Its natural sizes in `SymbolAppSizeData.swift` were asked by `sizeThatFits`, which answers a pixel
+more than the laid-out size where that is not whole points (`docs/spec/UIKit/CommonSymbols.md`). Laid
+out on the target it can be a pixel larger than on iOS. A recording of the laid-out sizes settles it.
+
 ## Public probes left failing
 
 - `lookup_made_up`: the made-up name of "Names" above.
