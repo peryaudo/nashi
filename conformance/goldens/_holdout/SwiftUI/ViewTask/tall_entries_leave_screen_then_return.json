@@ -7,17 +7,37 @@
       "value": ["entry 0 appear", "entry 0 start", "entry 1 appear", "entry 1 start", "entry 2 appear", "entry 2 start", "entry 3 appear", "entry 3 start", "entry 4 appear", "entry 4 start"]
     },
     {
-      "key": "down",
+      "key": "step1_at600",
       "kind": "value",
-      "value": ["entry 0 cancelled true", "entry 0 disappear", "entry 1 cancelled true", "entry 1 disappear", "entry 2 cancelled true", "entry 2 disappear", "entry 20 appear", "entry 20 start", "entry 21 appear", "entry 21 start", "entry 22 appear", "entry 22 start", "entry 23 appear", "entry 23 start", "entry 24 appear", "entry 24 start", "entry 3 cancelled true", "entry 3 disappear", "entry 4 cancelled true", "entry 4 disappear"]
+      "value": ["entry 0 cancelled true", "entry 0 disappear", "entry 1 cancelled true", "entry 1 disappear", "entry 5 appear", "entry 5 start", "entry 6 appear", "entry 6 start", "entry 7 appear", "entry 7 start"]
     },
     {
-      "key": "up",
+      "key": "step2_at1200",
       "kind": "value",
-      "value": ["entry 0 appear", "entry 0 start", "entry 1 appear", "entry 1 start", "entry 2 appear", "entry 2 start", "entry 20 cancelled true", "entry 20 disappear", "entry 21 cancelled true", "entry 21 disappear", "entry 22 cancelled true", "entry 22 disappear", "entry 23 cancelled true", "entry 23 disappear", "entry 24 cancelled true", "entry 24 disappear", "entry 3 appear", "entry 3 start", "entry 4 appear", "entry 4 start"]
+      "value": ["entry 10 appear", "entry 10 start", "entry 2 cancelled true", "entry 2 disappear", "entry 3 cancelled true", "entry 3 disappear", "entry 4 cancelled true", "entry 4 disappear", "entry 5 cancelled true", "entry 5 disappear", "entry 8 appear", "entry 8 start", "entry 9 appear", "entry 9 start"]
+    },
+    {
+      "key": "step3_at1800",
+      "kind": "value",
+      "value": ["entry 11 appear", "entry 11 start", "entry 12 appear", "entry 12 start", "entry 13 appear", "entry 13 start", "entry 14 appear", "entry 14 start", "entry 6 cancelled true", "entry 6 disappear", "entry 7 cancelled true", "entry 7 disappear", "entry 8 cancelled true", "entry 8 disappear"]
+    },
+    {
+      "key": "step4_at1200",
+      "kind": "value",
+      "value": ["entry 11 cancelled true", "entry 11 disappear", "entry 12 cancelled true", "entry 12 disappear", "entry 13 cancelled true", "entry 13 disappear", "entry 14 cancelled true", "entry 14 disappear", "entry 6 appear", "entry 6 start", "entry 7 appear", "entry 7 start", "entry 8 appear", "entry 8 start"]
+    },
+    {
+      "key": "step5_at600",
+      "kind": "value",
+      "value": ["entry 10 cancelled true", "entry 10 disappear", "entry 2 appear", "entry 2 start", "entry 3 appear", "entry 3 start", "entry 4 appear", "entry 4 start", "entry 5 appear", "entry 5 start", "entry 8 cancelled true", "entry 8 disappear", "entry 9 cancelled true", "entry 9 disappear"]
+    },
+    {
+      "key": "step6_at0",
+      "kind": "value",
+      "value": ["entry 0 appear", "entry 0 start", "entry 1 appear", "entry 1 start", "entry 5 cancelled true", "entry 5 disappear", "entry 6 cancelled true", "entry 6 disappear", "entry 7 cancelled true", "entry 7 disappear"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a2e4d495007474cb1831b467314fb8b5b38a21a7a9cb9cf36f1c43a6b9df44bf"
+  "source_sha256": "df0b979bc18e052965e70e5ff410cc2860d296ed648492bea90ceedcd1fa973d"
 }

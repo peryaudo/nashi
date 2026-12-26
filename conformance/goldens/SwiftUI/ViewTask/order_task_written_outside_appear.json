@@ -4,10 +4,10 @@
     {
       "key": "mounting",
       "kind": "value",
-      "value": ["mark made", "mark visible", "body", "preference 1", "onAppear", "onChange", "mark layout", "task first", "mark turn", "task resumed", "viewDidAppear", "mark run"]
+      "value": ["mark made", "mark visible", "body", "preference 1", "onAppear", "onChange", "mark layout", "task first", "task resumed", "mark run"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "494793f7c09f3b2caaa0e323eafc622a90f04e9066f24d88c5ac566647599db2"
+  "source_sha256": "2c2ae3b4d6ef856fea4fbafd092737defc787b0532df2dd0ac0f96687c4c2ca8"
 }

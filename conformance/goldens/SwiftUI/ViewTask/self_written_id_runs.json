@@ -2,32 +2,67 @@
   "probe": "SwiftUI/ViewTask/self_written_id_runs",
   "records": [
     {
-      "key": "value 0",
+      "key": "atOnce2 starts",
       "kind": "value",
-      "value": ["after write 0 cancelled true", "after write 0 start", "run 0"]
+      "value": ["0", "1", "2"]
     },
     {
-      "key": "value 1",
+      "key": "atOnce2 lastBody",
       "kind": "value",
-      "value": ["after write 1 cancelled true", "after write 1 start", "run 1"]
+      "value": "2"
     },
     {
-      "key": "value 2",
+      "key": "afterSleep2 starts",
       "kind": "value",
-      "value": ["after write 2 start", "run 2"]
+      "value": ["0", "1", "2"]
     },
     {
-      "key": "value 3",
+      "key": "afterSleep2 lastBody",
       "kind": "value",
-      "value": []
+      "value": "2"
     },
     {
-      "key": "entries",
+      "key": "atOnce4 starts",
       "kind": "value",
-      "value": 8
+      "value": ["0", "1", "2"]
+    },
+    {
+      "key": "atOnce4 lastBody",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "afterSleep4 starts",
+      "kind": "value",
+      "value": ["0", "1", "2", "3", "4"]
+    },
+    {
+      "key": "afterSleep4 lastBody",
+      "kind": "value",
+      "value": "4"
+    },
+    {
+      "key": "atOnce6 starts",
+      "kind": "value",
+      "value": ["0", "1", "2"]
+    },
+    {
+      "key": "atOnce6 lastBody",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "afterSleep6 starts",
+      "kind": "value",
+      "value": ["0", "1", "2", "3", "4", "5", "6"]
+    },
+    {
+      "key": "afterSleep6 lastBody",
+      "kind": "value",
+      "value": "6"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "cb65e06294398e000c04b41167ce87a1ee2e76f1559db58f0b52b0eeab315950"
+  "source_sha256": "fc0e05f8036c19871482a4eacddcde8ba111c5a58904bdcea9f1b86b2ba976d4"
 }

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ViewTask/stacked_tasks_start_and_cancel",
+  "records": [
+    {
+      "key": "mounting written first",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "written first start", "mark run"]
+    },
+    {
+      "key": "mounting written second",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "written second start", "mark run"]
+    },
+    {
+      "key": "mounting written third",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "written third start", "mark run"]
+    },
+    {
+      "key": "removed written first",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "written first cancelled true"]
+    },
+    {
+      "key": "removed written second",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "written second cancelled true"]
+    },
+    {
+      "key": "removed written third",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "written third cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c281c23b95ceed758876e0207cd5071b57503c6d3aae807bae2554f890955b39"
+}

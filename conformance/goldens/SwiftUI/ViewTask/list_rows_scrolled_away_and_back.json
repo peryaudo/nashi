@@ -12,22 +12,47 @@
       "value": true
     },
     {
-      "key": "far",
+      "key": "step1_at500",
       "kind": "value",
-      "value": ["row 0 cancelled true", "row 0 disappear", "row 1 cancelled true", "row 1 disappear", "row 2 cancelled true", "row 2 disappear", "row 27 appear", "row 27 start", "row 28 appear", "row 28 start", "row 29 appear", "row 29 start", "row 3 cancelled true", "row 3 disappear", "row 30 appear", "row 30 start", "row 31 appear", "row 31 start", "row 32 appear", "row 32 start", "row 33 appear", "row 33 start", "row 4 cancelled true", "row 4 disappear", "row 5 cancelled true", "row 5 disappear"]
+      "value": ["row 0 cancelled true", "row 0 disappear", "row 1 cancelled true", "row 1 disappear", "row 2 cancelled true", "row 2 disappear", "row 6 appear", "row 6 start", "row 7 appear", "row 7 start", "row 8 appear", "row 8 start", "row 9 appear", "row 9 start"]
     },
     {
-      "key": "back",
+      "key": "step2_at1000",
       "kind": "value",
-      "value": ["row 0 appear", "row 0 start", "row 1 appear", "row 1 start", "row 2 appear", "row 2 start", "row 27 cancelled true", "row 27 disappear", "row 28 cancelled true", "row 28 disappear", "row 29 cancelled true", "row 29 disappear", "row 3 appear", "row 3 start", "row 30 cancelled true", "row 30 disappear", "row 31 cancelled true", "row 31 disappear", "row 32 cancelled true", "row 32 disappear", "row 33 cancelled true", "row 33 disappear", "row 4 appear", "row 4 start", "row 5 appear", "row 5 start"]
+      "value": ["row 10 appear", "row 10 start", "row 11 appear", "row 11 start", "row 12 appear", "row 12 start", "row 13 appear", "row 13 start", "row 3 cancelled true", "row 3 disappear", "row 4 cancelled true", "row 4 disappear", "row 5 cancelled true", "row 5 disappear"]
     },
     {
-      "key": "farAgain",
+      "key": "step3_at1500",
       "kind": "value",
-      "value": ["row 0 cancelled true", "row 0 disappear", "row 1 cancelled true", "row 1 disappear", "row 2 cancelled true", "row 2 disappear", "row 27 appear", "row 27 start", "row 28 appear", "row 28 start", "row 29 appear", "row 29 start", "row 3 cancelled true", "row 3 disappear", "row 30 appear", "row 30 start", "row 31 appear", "row 31 start", "row 32 appear", "row 32 start", "row 33 appear", "row 33 start", "row 4 cancelled true", "row 4 disappear", "row 5 cancelled true", "row 5 disappear"]
+      "value": ["row 14 appear", "row 14 start", "row 15 appear", "row 15 start", "row 16 appear", "row 16 start", "row 17 appear", "row 17 start", "row 6 cancelled true", "row 6 disappear", "row 7 cancelled true", "row 7 disappear", "row 8 cancelled true", "row 8 disappear", "row 9 cancelled true", "row 9 disappear"]
+    },
+    {
+      "key": "step4_at2000",
+      "kind": "value",
+      "value": ["row 10 cancelled true", "row 10 disappear", "row 11 cancelled true", "row 11 disappear", "row 12 cancelled true", "row 12 disappear", "row 13 cancelled true", "row 13 disappear", "row 18 appear", "row 18 start", "row 19 appear", "row 19 start", "row 20 appear", "row 20 start", "row 21 appear", "row 21 start"]
+    },
+    {
+      "key": "step5_at1500",
+      "kind": "value",
+      "value": ["row 10 appear", "row 10 start", "row 11 appear", "row 11 start", "row 12 appear", "row 12 start", "row 13 appear", "row 13 start", "row 18 cancelled true", "row 18 disappear", "row 19 cancelled true", "row 19 disappear", "row 20 cancelled true", "row 20 disappear", "row 21 cancelled true", "row 21 disappear"]
+    },
+    {
+      "key": "step6_at1000",
+      "kind": "value",
+      "value": ["row 14 cancelled true", "row 14 disappear", "row 15 cancelled true", "row 15 disappear", "row 16 cancelled true", "row 16 disappear", "row 17 cancelled true", "row 17 disappear", "row 6 appear", "row 6 start", "row 7 appear", "row 7 start", "row 8 appear", "row 8 start", "row 9 appear", "row 9 start"]
+    },
+    {
+      "key": "step7_at500",
+      "kind": "value",
+      "value": ["row 10 cancelled true", "row 10 disappear", "row 11 cancelled true", "row 11 disappear", "row 12 cancelled true", "row 12 disappear", "row 13 cancelled true", "row 13 disappear", "row 3 appear", "row 3 start", "row 4 appear", "row 4 start", "row 5 appear", "row 5 start"]
+    },
+    {
+      "key": "step8_at0",
+      "kind": "value",
+      "value": ["row 0 appear", "row 0 start", "row 1 appear", "row 1 start", "row 2 appear", "row 2 start", "row 6 cancelled true", "row 6 disappear", "row 7 cancelled true", "row 7 disappear", "row 8 cancelled true", "row 8 disappear", "row 9 cancelled true", "row 9 disappear"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b3de3e7ec7280d092df447b5c67c470b341b0ac929a19d40d60111a6380ac82a"
+  "source_sha256": "e84a458268a9393ae3eb7d275ce090ff51aa44b8bbc4d3f950699a5123476138"
 }
