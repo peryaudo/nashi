@@ -90,7 +90,8 @@ Oracle material cited:
 - [isElement] [label] [value] [traits] [frame]: main-actor, read-write instance properties of `NSObject`: `Bool`,
   `String?`, `String?`, `UIAccessibilityTraits`, `CGRect`. The pages name the platforms without versions, so the entries'
   availability carries no versions.
-- **D1.** Nashi declares the five as `open` properties of `UIView`, not of `NSObject`. On Linux `NSObject` comes from
+- **D1** (replaced 2026-12-25 by [ObjectAccessibility](ObjectAccessibility.md): the members are declared on `NSObject`
+  and `UIView` overrides them). Nashi declared the five as `open` properties of `UIView`, not of `NSObject`. On Linux `NSObject` comes from
   swift-corelibs-foundation, and a member that Swift adds in an extension cannot be overridden without the Objective-C
   runtime; `UILabel`, the controls and app subclasses (which commonly write `override var accessibilityLabel`) must
   override them. The `api-docs` entries are therefore named `UIView.<property>` and link the `NSObject` page. Reading them

@@ -1264,23 +1264,23 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         return convert(rect, to: window)
             .offsetBy(dx: window.frame.minX - window.bounds.minX, dy: window.frame.minY - window.bounds.minY)
     }
-    open var isAccessibilityElement: Bool {
+    open override var isAccessibilityElement: Bool {
         get { writtenIsAccessibilityElement ?? activeAccessibilityDefaults.isElement }
         set { writtenIsAccessibilityElement = newValue }
     }
-    open var accessibilityLabel: String? {
+    open override var accessibilityLabel: String? {
         get { if let written = writtenAccessibilityLabel { written } else { activeAccessibilityDefaults.label } }
         set { writtenAccessibilityLabel = .some(newValue) }
     }
-    open var accessibilityValue: String? {
+    open override var accessibilityValue: String? {
         get { if let written = writtenAccessibilityValue { written } else { activeAccessibilityDefaults.value } }
         set { writtenAccessibilityValue = .some(newValue) }
     }
-    open var accessibilityTraits: UIAccessibilityTraits {
+    open override var accessibilityTraits: UIAccessibilityTraits {
         get { writtenAccessibilityTraits ?? activeAccessibilityDefaults.traits }
         set { writtenAccessibilityTraits = newValue }
     }
-    open var accessibilityFrame: CGRect {
+    open override var accessibilityFrame: CGRect {
         get { writtenAccessibilityFrame ?? (UIView.servesAccessibility ? screenRect(bounds) : .zero) }
         set { writtenAccessibilityFrame = newValue }
     }
@@ -1289,7 +1289,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private func requireNoElements(_ member: String) {
         if listedAccessibilityElements != nil { nashiUnimplemented(member) }
     }
-    open var accessibilityElements: [Any]? {
+    open override var accessibilityElements: [Any]? {
         get {
             requireNoElements("UIView.accessibilityElements")
             return nil
@@ -1304,8 +1304,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         requireNoElements("UIView.accessibilityElement(at:)")
         return nil
     }
-    // NSObject's member (D1): a view activates nothing of its own.
-    open func accessibilityActivate() -> Bool { false }
+    // NSObject's member (docs/spec/UIKit/ObjectAccessibility.md): a view activates nothing of its own.
+    open override func accessibilityActivate() -> Bool { false }
     open var largeContentTitle: String? {
         get { nashiUnimplemented("UIView.largeContentTitle") }
         set { nashiUnimplemented("UIView.largeContentTitle") }

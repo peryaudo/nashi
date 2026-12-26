@@ -37742,7 +37742,7 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelements",
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "SwiftUI/Sheet/accessibility_read_then_sheet",
-      "note": "Documented on NSObject; declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+      "note": "Documented on NSObject; UIView overrides NSObject's declaration, docs/spec/UIKit/ObjectAccessibility.md."
     },
     {
       "name": "UIView.accessibilityElementCount()",
@@ -37793,7 +37793,7 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement",
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "UIKit/AccessibilityBasics/compile_UIView_isAccessibilityElement",
-      "note": "Documented on NSObject (the UIAccessibility informal protocol); declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+      "note": "Documented on NSObject; UIView overrides NSObject's declaration, docs/spec/UIKit/ObjectAccessibility.md."
     },
     {
       "name": "UIView.accessibilityLabel",
@@ -37810,7 +37810,7 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel",
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "UIKit/AccessibilityBasics/compile_UIView_accessibilityLabel",
-      "note": "Documented on NSObject (the UIAccessibility informal protocol); declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+      "note": "Documented on NSObject; UIView overrides NSObject's declaration, docs/spec/UIKit/ObjectAccessibility.md."
     },
     {
       "name": "UIView.accessibilityValue",
@@ -37827,7 +37827,7 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue",
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "UIKit/AccessibilityBasics/compile_UIView_accessibilityValue",
-      "note": "Documented on NSObject (the UIAccessibility informal protocol); declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+      "note": "Documented on NSObject; UIView overrides NSObject's declaration, docs/spec/UIKit/ObjectAccessibility.md."
     },
     {
       "name": "UIView.accessibilityTraits",
@@ -37844,7 +37844,7 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitytraits",
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "UIKit/AccessibilityBasics/compile_UIView_accessibilityTraits",
-      "note": "Documented on NSObject (the UIAccessibility informal protocol); declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+      "note": "Documented on NSObject; UIView overrides NSObject's declaration, docs/spec/UIKit/ObjectAccessibility.md."
     },
     {
       "name": "UIView.accessibilityFrame",
@@ -37861,7 +37861,7 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityframe",
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "UIKit/AccessibilityBasics/compile_UIView_accessibilityFrame",
-      "note": "Documented on NSObject (the UIAccessibility informal protocol); declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+      "note": "Documented on NSObject; UIView overrides NSObject's declaration, docs/spec/UIKit/ObjectAccessibility.md."
     },
     {
       "name": "UIGraphicsRendererFormat.copy(with:)",
@@ -65717,7 +65717,7 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()",
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "SwiftUI/TabView/activate_second_item",
-      "note": "Documented on NSObject; declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1. The page does not say what a view that activates nothing returns; the target returns false."
+      "note": "Documented on NSObject; UIView overrides NSObject's declaration, docs/spec/UIKit/ObjectAccessibility.md. The page does not say what a view that activates nothing returns; the target returns false."
     },
     {
       "name": "UIInterfaceOrientationMask",
@@ -67553,6 +67553,987 @@
       "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(_:)",
       "area": "UIKit/ParagraphStyle",
       "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment_init_CTTextAlignment"
+    },
+    {
+      "name": "NSObject.isAccessibilityElement",
+      "kind": "property",
+      "declaration": "@MainActor var isAccessibilityElement: Bool { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_isAccessibilityElement"
+    },
+    {
+      "name": "NSObject.accessibilityLabel",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityLabel: String? { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_accessibilityLabel"
+    },
+    {
+      "name": "NSObject.accessibilityValue",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityValue: String? { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_accessibilityValue"
+    },
+    {
+      "name": "NSObject.accessibilityHint",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityHint: String? { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_accessibilityHint"
+    },
+    {
+      "name": "NSObject.accessibilityTraits",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityTraits: UIAccessibilityTraits { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitytraits",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_accessibilityTraits"
+    },
+    {
+      "name": "NSObject.accessibilityFrame",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityFrame: CGRect { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityframe",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_accessibilityFrame"
+    },
+    {
+      "name": "NSObject.accessibilityElements",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityElements: [Any]? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelements",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_accessibilityElements"
+    },
+    {
+      "name": "NSObject.accessibilityActivate()",
+      "kind": "method",
+      "declaration": "@MainActor func accessibilityActivate() -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_NSObject_accessibilityActivate"
+    },
+    {
+      "name": "UIAccessibility",
+      "kind": "struct",
+      "declaration": "struct UIAccessibility",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_type_UIAccessibility",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIAccessibility:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility : BitwiseCopyable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility"
+    },
+    {
+      "name": "UIAccessibility.Notification",
+      "kind": "struct",
+      "declaration": "struct Notification",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_type_UIAccessibility_Notification",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIAccessibility.Notification:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.Notification : BitwiseCopyable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_Notification"
+    },
+    {
+      "name": "UIAccessibility.Notification:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.Notification : Equatable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_Notification"
+    },
+    {
+      "name": "UIAccessibility.Notification:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.Notification : Hashable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_Notification"
+    },
+    {
+      "name": "UIAccessibility.Notification:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.Notification : RawRepresentable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_Notification"
+    },
+    {
+      "name": "UIAccessibility.Notification:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.Notification : Sendable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_Notification"
+    },
+    {
+      "name": "UIAccessibility.Notification:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.Notification : SendableMetatype",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_Notification"
+    },
+    {
+      "name": "UIAccessibility.Notification.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification/init(rawvalue:)",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_init"
+    },
+    {
+      "name": "UIAccessibility.Notification.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_rawValue"
+    },
+    {
+      "name": "UIAccessibility.Notification.announcement",
+      "kind": "property",
+      "declaration": "nonisolated static let announcement: UIAccessibility.Notification",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification/announcement",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_announcement"
+    },
+    {
+      "name": "UIAccessibility.Notification.layoutChanged",
+      "kind": "property",
+      "declaration": "nonisolated static let layoutChanged: UIAccessibility.Notification",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification/layoutchanged",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_layoutChanged"
+    },
+    {
+      "name": "UIAccessibility.Notification.screenChanged",
+      "kind": "property",
+      "declaration": "nonisolated static let screenChanged: UIAccessibility.Notification",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification/screenchanged",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_screenChanged"
+    },
+    {
+      "name": "UIAccessibility.Notification.pageScrolled",
+      "kind": "property",
+      "declaration": "nonisolated static let pageScrolled: UIAccessibility.Notification",
+      "availability": {
+        "iOS": "4.2",
+        "iPadOS": "4.2",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification/pagescrolled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_pageScrolled"
+    },
+    {
+      "name": "UIAccessibility.Notification.pauseAssistiveTechnology",
+      "kind": "property",
+      "declaration": "nonisolated static let pauseAssistiveTechnology: UIAccessibility.Notification",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification/pauseassistivetechnology",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_pauseAssistiveTechnology"
+    },
+    {
+      "name": "UIAccessibility.Notification.resumeAssistiveTechnology",
+      "kind": "property",
+      "declaration": "nonisolated static let resumeAssistiveTechnology: UIAccessibility.Notification",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/notification/resumeassistivetechnology",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_resumeAssistiveTechnology"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar",
+      "kind": "struct",
+      "declaration": "struct HearingDeviceEar",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_type_UIAccessibility_HearingDeviceEar",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : OptionSet",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension UIAccessibility.HearingDeviceEar : SetAlgebra",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear/init(rawvalue:)",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_HearingDeviceEar_init"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_HearingDeviceEar_rawValue"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar.left",
+      "kind": "property",
+      "declaration": "static var left: UIAccessibility.HearingDeviceEar { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear/left",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_HearingDeviceEar_left"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar.right",
+      "kind": "property",
+      "declaration": "static var right: UIAccessibility.HearingDeviceEar { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear/right",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_HearingDeviceEar_right"
+    },
+    {
+      "name": "UIAccessibility.HearingDeviceEar.both",
+      "kind": "property",
+      "declaration": "static var both: UIAccessibility.HearingDeviceEar { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdeviceear/both",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_HearingDeviceEar_both"
+    },
+    {
+      "name": "UIAccessibility.post(notification:argument:)",
+      "kind": "method",
+      "declaration": "@MainActor static func post(notification: UIAccessibility.Notification, argument: Any?)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_post"
+    },
+    {
+      "name": "UIAccessibility.hearingDevicePairedEar",
+      "kind": "property",
+      "declaration": "@MainActor static var hearingDevicePairedEar: UIAccessibility.HearingDeviceEar { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/hearingdevicepairedear",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_hearingDevicePairedEar"
+    },
+    {
+      "name": "UIAccessibility.buttonShapesEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var buttonShapesEnabled: Bool { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/buttonshapesenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_buttonShapesEnabled"
+    },
+    {
+      "name": "UIAccessibility.isVoiceOverRunning",
+      "kind": "property",
+      "declaration": "@MainActor static var isVoiceOverRunning: Bool { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isvoiceoverrunning",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isVoiceOverRunning"
+    },
+    {
+      "name": "UIAccessibility.isSwitchControlRunning",
+      "kind": "property",
+      "declaration": "@MainActor static var isSwitchControlRunning: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isswitchcontrolrunning",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isSwitchControlRunning"
+    },
+    {
+      "name": "UIAccessibility.isAssistiveTouchRunning",
+      "kind": "property",
+      "declaration": "@MainActor static var isAssistiveTouchRunning: Bool { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isassistivetouchrunning",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isAssistiveTouchRunning"
+    },
+    {
+      "name": "UIAccessibility.isVideoAutoplayEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isVideoAutoplayEnabled: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isvideoautoplayenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isVideoAutoplayEnabled"
+    },
+    {
+      "name": "UIAccessibility.isBoldTextEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isBoldTextEnabled: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isboldtextenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isBoldTextEnabled"
+    },
+    {
+      "name": "UIAccessibility.isClosedCaptioningEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isClosedCaptioningEnabled: Bool { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isclosedcaptioningenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isClosedCaptioningEnabled"
+    },
+    {
+      "name": "UIAccessibility.prefersCrossFadeTransitions",
+      "kind": "property",
+      "declaration": "@MainActor static var prefersCrossFadeTransitions: Bool { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/preferscrossfadetransitions",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_prefersCrossFadeTransitions"
+    },
+    {
+      "name": "UIAccessibility.shouldDifferentiateWithoutColor",
+      "kind": "property",
+      "declaration": "@MainActor static var shouldDifferentiateWithoutColor: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/shoulddifferentiatewithoutcolor",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_shouldDifferentiateWithoutColor"
+    },
+    {
+      "name": "UIAccessibility.isGrayscaleEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isGrayscaleEnabled: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isgrayscaleenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isGrayscaleEnabled"
+    },
+    {
+      "name": "UIAccessibility.isGuidedAccessEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isGuidedAccessEnabled: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isguidedaccessenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isGuidedAccessEnabled"
+    },
+    {
+      "name": "UIAccessibility.isDarkerSystemColorsEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isDarkerSystemColorsEnabled: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isdarkersystemcolorsenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isDarkerSystemColorsEnabled"
+    },
+    {
+      "name": "UIAccessibility.isInvertColorsEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isInvertColorsEnabled: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isinvertcolorsenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isInvertColorsEnabled"
+    },
+    {
+      "name": "UIAccessibility.isMonoAudioEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isMonoAudioEnabled: Bool { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/ismonoaudioenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isMonoAudioEnabled"
+    },
+    {
+      "name": "UIAccessibility.isOnOffSwitchLabelsEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isOnOffSwitchLabelsEnabled: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isonoffswitchlabelsenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isOnOffSwitchLabelsEnabled"
+    },
+    {
+      "name": "UIAccessibility.isReduceMotionEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isReduceMotionEnabled: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isreducemotionenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isReduceMotionEnabled"
+    },
+    {
+      "name": "UIAccessibility.isReduceTransparencyEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isReduceTransparencyEnabled: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isreducetransparencyenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isReduceTransparencyEnabled"
+    },
+    {
+      "name": "UIAccessibility.isShakeToUndoEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isShakeToUndoEnabled: Bool { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isshaketoundoenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isShakeToUndoEnabled"
+    },
+    {
+      "name": "UIAccessibility.isSpeakScreenEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isSpeakScreenEnabled: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isspeakscreenenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isSpeakScreenEnabled"
+    },
+    {
+      "name": "UIAccessibility.isSpeakSelectionEnabled",
+      "kind": "property",
+      "declaration": "@MainActor static var isSpeakSelectionEnabled: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isspeakselectionenabled",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isSpeakSelectionEnabled"
     }
   ]
 }
