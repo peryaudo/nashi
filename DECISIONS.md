@@ -2268,3 +2268,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - `speaker.wave.3.fill` has sizes from the same app, which no probe records. Its UIKit values and box equal those of `speaker.wave.3`; its natural size is that name's recorded one, since the app's way of asking a natural size answers a pixel more, for `speaker.wave.2.fill` too.
 - Rejected: the natural size alone as the box (a quarter of the cases differ); a weight chosen per icon (the goal rules it out).
 - Not verified: the box of a resizable symbol whose natural size is not its box; boxes at weights and scales for other names than the 34; the weights' shares at other point sizes.
+
+## ADR-0377 — The round gothic stays in the Regular weight
+
+- Date: 2026-12-25.
+- Purpose: choose between the Regular and the Medium of M PLUS Rounded 1c for Hiragino Maru Gothic ProN W4 (item `SwiftUI/RoundGothicWeight`).
+- Measured: the Medium has 1.31 to 1.33 times the Regular's ink. Its mean distance from iOS's ink over kana at 60, 40 and 20 pt and Latin and digits at 34 pt is 0.148, the Regular's 0.140; its mean error of the Latin and digit widths is 4.32%, the Regular's 5.86% (`docs/spec/SwiftUI/NamedSystemFonts.md`, "The weight of the round gothic").
+- Decision: the Regular stays. "Nearer on the mean of the four" is read as the mean of the four distances, so that a kind drawn too heavy does not make up for one drawn too light. By the mean of the four ratios the two differ by 0.001, less than the numbers can tell, which is no ground to replace the face.
+- Consequence: nothing under `Sources/` or `ThirdParty/` changes; the widths in the gaps file stand.

@@ -42,6 +42,40 @@ out is in [the gaps file](../../known-gaps/SwiftUI/NamedSystemFonts.md).
 - R8. A `UILabel` asked with `sizeThatFits(_:)` for one line that fits is as wide as its text and as high as the
   font's line, each rounded up to a pixel (`named_round_gothic_label_sizes`, `named_app_font_metrics`).
 
+## The weight of the round gothic
+
+The face that stands for `HiraMaruProN-W4` is the Regular of M PLUS Rounded 1c, not its Medium (ADR-0377). Both are
+version 1.060 from the google/fonts commit of ADR-0329; the Medium was measured and is not vendored.
+
+Ink is the sum of the darkness of the pixels of black `Text` on white, drawn by the target at a scale of 3:
+"あいうえお" at 60 pt, "かきくけこさし" at 40, "たちつてとなにぬねのはひ" at 20 and "Hamburgefons 123" at 34. The
+Medium's ink over the Regular's is 1.326, 1.333, 1.328 and 1.310 (the ratios of the fonts' outline areas agree within
+0.001). The Regular's ink over iOS's, from the comparison that asked for this measurement, multiplied by these, gives
+the Medium's:
+
+| Ink over iOS's | kana 60 | kana 40 | kana 20 | Latin, digits 34 | mean distance from 1 |
+|---|---|---|---|---|---|
+| Regular | 0.91 | 0.88 | 0.90 | 0.75 | 0.140 |
+| Medium | 1.21 | 1.17 | 1.20 | 0.98 | 0.148 |
+
+The Medium is nearer for Latin and digits only and too heavy for kana, so on the mean of the four it is not nearer.
+The mean of the four ratios is 0.86 and 1.14, equally far from 1 within the two digits of the Regular's numbers.
+
+Widths in points, iOS's from the goldens of `named_round_gothic_label_sizes`, `named_round_gothic_text_sizes`,
+`named_round_gothic_text_scaled` and `named_round_gothic_text_styles`:
+
+| Text | iOS | Regular | Medium |
+|---|---|---|---|
+| Latin label at 17, 28 | 123, 202.33 | 114.67, 188.33 | 116.33, 191.67 |
+| Digit label at 17, 28 | 111, 182.67 | 105.67, 173.67 | 107.33, 176.67 |
+| Mean error of these four | | 5.86% | 4.32% |
+| Japanese label at 17, 28 | the same as both | | |
+| Mixed line at 17, 28 | 197.67, 325.67 | 190.33, 313.33 | 191.67, 315.33 |
+| Mixed line at accessibility3 | 430.33 | 414.33 | 416.67 |
+| Styled line | 286.67 | 274.33 | 277 |
+
+A Latin line at 34 pt, 0.949 as wide as iOS's in the Regular, is 1.019 times that in the Medium, so 0.967.
+
 ## Names the apps pass
 
 A survey of the sources under `apps/` for names passed to `UIFont(name:size:)`, `Font.custom` and
