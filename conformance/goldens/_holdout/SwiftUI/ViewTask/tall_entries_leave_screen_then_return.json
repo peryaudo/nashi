@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/tall_entries_leave_screen_then_return",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["entry 0 appear", "entry 0 start", "entry 1 appear", "entry 1 start", "entry 2 appear", "entry 2 start", "entry 3 appear", "entry 3 start", "entry 4 appear", "entry 4 start"]
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["entry 0 cancelled true", "entry 0 disappear", "entry 1 cancelled true", "entry 1 disappear", "entry 2 cancelled true", "entry 2 disappear", "entry 20 appear", "entry 20 start", "entry 21 appear", "entry 21 start", "entry 22 appear", "entry 22 start", "entry 23 appear", "entry 23 start", "entry 24 appear", "entry 24 start", "entry 3 cancelled true", "entry 3 disappear", "entry 4 cancelled true", "entry 4 disappear"]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["entry 0 appear", "entry 0 start", "entry 1 appear", "entry 1 start", "entry 2 appear", "entry 2 start", "entry 20 cancelled true", "entry 20 disappear", "entry 21 cancelled true", "entry 21 disappear", "entry 22 cancelled true", "entry 22 disappear", "entry 23 cancelled true", "entry 23 disappear", "entry 24 cancelled true", "entry 24 disappear", "entry 3 appear", "entry 3 start", "entry 4 appear", "entry 4 start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2e4d495007474cb1831b467314fb8b5b38a21a7a9cb9cf36f1c43a6b9df44bf"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/tabs_with_string_selection",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["home appear", "home start"]
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": ["home cancelled true", "home disappear", "more appear", "more start"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["find appear", "find start", "more cancelled true", "more disappear"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["find cancelled true", "find disappear", "home appear", "home start"]
+    },
+    {
+      "key": "thirdAgain",
+      "kind": "value",
+      "value": ["home cancelled true", "home disappear", "more appear", "more start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf78129c1e7d04afb0aa68310c62da6cb50f29a39f13e20fd09b74cbb5b1e9da"
+}

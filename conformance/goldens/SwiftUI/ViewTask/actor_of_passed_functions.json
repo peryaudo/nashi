@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/actor_of_passed_functions",
+  "records": [
+    {
+      "key": "nonisolated",
+      "kind": "value",
+      "value": ["begins on main false", "after sleep on main false"]
+    },
+    {
+      "key": "otherActor",
+      "kind": "value",
+      "value": ["begins on main false", "after sleep on main false"]
+    },
+    {
+      "key": "mainActorMethod",
+      "kind": "value",
+      "value": ["begins on main true", "after sleep on main true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dad281d6465d462533514392bbe92d404af1c585b1d8483f96c093724ef71384"
+}

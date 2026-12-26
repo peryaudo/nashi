@@ -1,2 +1,3 @@
 Foundation/UserDefaults/persistent_replacement_variant oracle: 3 runs did not agree
 SwiftUI/SystemFont/distant_orchard_harvest oracle: 3 runs did not agree
+SwiftUI/ViewTask/word_identifier_replaces_running_work oracle: 3 runs did not agree

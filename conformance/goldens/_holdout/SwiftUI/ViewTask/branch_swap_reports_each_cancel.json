@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/branch_swap_reports_each_cancel",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["left appear", "right start", "left start"]
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": ["left cancelled true", "left disappear", "right cancelled true", "right handler", "substitute start"]
+    },
+    {
+      "key": "swappedBack",
+      "kind": "value",
+      "value": ["left appear", "left start", "right start", "substitute cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2eea98c0134b44d6daea4f043d58e743e71236852d6eed715ed8ad37f0b4291"
+}

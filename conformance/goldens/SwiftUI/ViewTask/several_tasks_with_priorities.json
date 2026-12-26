@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewTask/several_tasks_with_priorities",
+  "records": [
+    {
+      "key": "mounting",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "low start", "default start", "high start", "mark turn", "viewDidAppear", "default finished false", "mark run"]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "mark turn", "low cancelled true", "high cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e4d5f194f29e1125db90465a147d8d8c09ca0104615c14e8ace7dd16b89397f"
+}

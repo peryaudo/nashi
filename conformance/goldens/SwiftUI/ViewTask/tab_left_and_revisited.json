@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/tab_left_and_revisited",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["one appear", "one key 0 start", "one plain start"]
+    },
+    {
+      "key": "secondTab",
+      "kind": "value",
+      "value": ["one disappear", "one key 0 cancelled true", "one plain cancelled true", "two appear", "two start"]
+    },
+    {
+      "key": "keyWhileAway",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstTab",
+      "kind": "value",
+      "value": ["one appear", "one key 1 start", "one plain start", "two cancelled true", "two disappear"]
+    },
+    {
+      "key": "secondAgain",
+      "kind": "value",
+      "value": ["one disappear", "one key 1 cancelled true", "one plain cancelled true", "two appear", "two start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2db7f3545059ace9661d3f1c96ce8072d8107423667bee75e7f503eeaf53d99e"
+}

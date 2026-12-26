@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/removal_held_in_transition",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["onAppear", "piece start"]
+    },
+    {
+      "key": "removing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "halfway",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": ["onDisappear", "piece cancelled true"]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1569048a9d8d44b26e13c40d4dcbb428ab42d784059995b501dd35768997d91d"
+}

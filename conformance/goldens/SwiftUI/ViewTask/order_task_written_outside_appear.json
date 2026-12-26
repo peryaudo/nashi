@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewTask/order_task_written_outside_appear",
+  "records": [
+    {
+      "key": "mounting",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "body", "preference 1", "onAppear", "onChange", "mark layout", "task first", "mark turn", "task resumed", "viewDidAppear", "mark run"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "494793f7c09f3b2caaa0e323eafc622a90f04e9066f24d88c5ac566647599db2"
+}

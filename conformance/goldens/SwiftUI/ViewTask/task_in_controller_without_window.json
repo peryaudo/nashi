@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewTask/task_in_controller_without_window",
+  "records": [
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "629b8ab11fce70b32892f6c457a09af6504849db1dc4d3efc1ce34182b6fbdae"
+}

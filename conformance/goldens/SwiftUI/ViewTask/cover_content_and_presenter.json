@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/cover_content_and_presenter",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["presenter appear", "presenter start"]
+    },
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": ["content appear", "content start"]
+    },
+    {
+      "key": "dismissed",
+      "kind": "value",
+      "value": ["onDismiss", "content disappear", "content cancelled true"]
+    },
+    {
+      "key": "presentedAgain",
+      "kind": "value",
+      "value": ["content appear", "content start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0052611ce6815b5b2704a0239500e5a975aeb93228f8414b94daed179c8881d"
+}

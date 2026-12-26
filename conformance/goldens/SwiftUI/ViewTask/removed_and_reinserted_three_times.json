@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/ViewTask/removed_and_reinserted_three_times",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "write1",
+      "kind": "value",
+      "value": ["view start"]
+    },
+    {
+      "key": "write2",
+      "kind": "value",
+      "value": ["view cancelled true"]
+    },
+    {
+      "key": "write3",
+      "kind": "value",
+      "value": ["view start"]
+    },
+    {
+      "key": "write4",
+      "kind": "value",
+      "value": ["view cancelled true"]
+    },
+    {
+      "key": "write5",
+      "kind": "value",
+      "value": ["view start"]
+    },
+    {
+      "key": "write6",
+      "kind": "value",
+      "value": ["view cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0b09a97ccc37c55f7be3df602f2d55cd32144bd1f5cf972a0b0e37456e90495"
+}

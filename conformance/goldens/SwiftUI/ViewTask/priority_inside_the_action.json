@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/priority_inside_the_action",
+  "records": [
+    {
+      "key": "unstated",
+      "kind": "value",
+      "value": ["current 25", "base 25"]
+    },
+    {
+      "key": "low",
+      "kind": "value",
+      "value": ["current 17", "base 17"]
+    },
+    {
+      "key": "background",
+      "kind": "value",
+      "value": ["current 9", "base 9"]
+    },
+    {
+      "key": "utilityWithID",
+      "kind": "value",
+      "value": ["current 17", "base 17"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c2a6568935e7de1ea908b67d36811ee6fe990fb6eb2cc3d18c009829701cf95"
+}

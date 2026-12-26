@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/cancel_handler_on_id_change",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["start 0"]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": ["handler 0", "error 0 true", "start 1"]
+    },
+    {
+      "key": "changedAgain",
+      "kind": "value",
+      "value": ["handler 1", "error 1 true", "start 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed956e0648e8db87d7fdf1fbc5187cacd090f00f55b8303b6781f9feb624d36b"
+}

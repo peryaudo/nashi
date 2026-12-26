@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/middle_tab_skipped_visit_sequence",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["page 2 start"]
+    },
+    {
+      "key": "leftmost",
+      "kind": "value",
+      "value": ["page 0 start", "page 2 cancelled true"]
+    },
+    {
+      "key": "rightmost",
+      "kind": "value",
+      "value": ["page 0 cancelled true", "page 2 start"]
+    },
+    {
+      "key": "leftmostAgain",
+      "kind": "value",
+      "value": ["page 0 start", "page 2 cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4aad6068124df2c991a0f038c587af72cbb48ebfc6638b76cec4cc1c5bac006"
+}

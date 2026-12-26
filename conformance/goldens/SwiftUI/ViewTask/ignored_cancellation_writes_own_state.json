@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/ignored_cancellation_writes_own_state",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["child body 1", "starts with 1"]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "finishedWhileGone",
+      "kind": "value",
+      "value": ["wrote 6"]
+    },
+    {
+      "key": "putBack",
+      "kind": "value",
+      "value": ["child body 1", "starts with 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b0b42b929df3400b59029824d230a5fb55238aef922d5ce90759f0ebc1f3b58"
+}

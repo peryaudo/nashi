@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/renamed_container_restarts_both_kinds",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["keyed start", "plain start"]
+    },
+    {
+      "key": "sameName",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "newName",
+      "kind": "value",
+      "value": ["keyed cancelled true", "keyed start", "plain cancelled true", "plain start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f0ba658c9b8e8bedf0f9967f4717bc459a95e1d1eaf53e4289e42707959abd4"
+}

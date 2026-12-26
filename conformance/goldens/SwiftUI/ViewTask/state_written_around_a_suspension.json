@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewTask/state_written_around_a_suspension",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": ["body 0", "width 40", "start reads 0", "wrote reads 1", "body 1", "width 60"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["end reads 2 cancelled false", "body 2", "width 80"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb18af25db9aadb3aaa192c3abfe7d7fc19b7fdc07f4b45d9189e1158eb5a9c0"
+}

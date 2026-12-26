@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewTask/task_on_groups_and_empty_content",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["foreach of three", "group of two"]
+    },
+    {
+      "key": "conditionTrue",
+      "kind": "value",
+      "value": ["group of false if"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b64deb0f54a83c3ad2039ee243daa615322de7e68791b9f46b88af54f6b048ee"
+}

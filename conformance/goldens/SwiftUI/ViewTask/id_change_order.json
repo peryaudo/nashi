@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/id_change_order",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["body 0", "id 0 start"]
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": ["mark written", "body 1", "onChange 1", "mark layout", "mark turn", "id 0 cancelled true", "id 1 start"]
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": ["mark written", "body 2", "onChange 2", "mark layout", "mark turn", "id 1 cancelled true", "id 2 start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5309e397e39d6125bf3f175fad93fef9dd7430e865b660bff07d530cc589fe4"
+}

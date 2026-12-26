@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/foreach_rows_inserted_removed_moved",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["row 1 appear", "row 1 start", "row 2 appear", "row 2 start", "row 3 appear", "row 3 start"]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["row 2 cancelled true", "row 2 disappear"]
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": ["row 4 appear", "row 4 start"]
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec6cc3794ae02ab357d5ef890f3c3b5fc6d02ad5a017038efcced1bbd808964e"
+}

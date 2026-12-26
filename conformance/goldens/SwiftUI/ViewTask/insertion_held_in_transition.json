@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/insertion_held_in_transition",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inserting",
+      "kind": "value",
+      "value": ["onAppear", "piece start"]
+    },
+    {
+      "key": "halfway",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "581946d291cdd4f617b1a18ce306af72b277398a49c70777e92ae8d241e1bff1"
+}

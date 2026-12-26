@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/id_change_with_ignored_cancellation",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["body 0", "start 0"]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": ["body 1", "start 1", "end 1 cancelled false", "body 11"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["end 0 cancelled true", "body 21"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a577af0aa0d1b719f26a875f622b95a0c8913a2e2c9aaad255bcd2866e03dc07"
+}

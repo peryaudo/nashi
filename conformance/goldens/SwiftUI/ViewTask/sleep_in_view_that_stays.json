@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/sleep_in_view_that_stays",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": ["before false"]
+    },
+    {
+      "key": "unrelatedWrite",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["after false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe4649a70ef7d1ebd01068c6df37168721233f52f6466313318de8165685e8e5"
+}

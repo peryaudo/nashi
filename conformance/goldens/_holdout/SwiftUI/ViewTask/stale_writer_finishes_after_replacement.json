@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/stale_writer_finishes_after_replacement",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["began 1"]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": ["began 2", "finished 2 cancelled false reads 2"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["finished 1 cancelled true reads 22"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73cdc2656e8350aedd2d1da848b4069e6b3a4ca99ca76feaf62fc89231589ae9"
+}

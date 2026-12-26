@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/ignored_cancellation_writes_parent_state",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["body 1"]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["body 0"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["writes, cancelled true", "body 10"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d531286b9d36f943e82459de6c96131f620e7e1b4bfb014a1d0aaac768859412"
+}

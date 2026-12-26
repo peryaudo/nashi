@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ViewTask/list_short_rows_scrolled_in_parts",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["item 0 appear", "item 0 start", "item 1 appear", "item 1 start", "item 2 appear", "item 2 start", "item 3 appear", "item 3 start", "item 4 appear", "item 4 start", "item 5 appear", "item 5 start", "item 6 appear", "item 6 start", "item 7 appear", "item 7 start", "item 8 appear", "item 8 start"]
+    },
+    {
+      "key": "scrollViewFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aLittle",
+      "kind": "value",
+      "value": ["item 0 cancelled true", "item 0 disappear", "item 10 appear", "item 10 start", "item 11 appear", "item 11 start", "item 9 appear", "item 9 start"]
+    },
+    {
+      "key": "farther",
+      "kind": "value",
+      "value": ["item 1 cancelled true", "item 1 disappear", "item 10 cancelled true", "item 10 disappear", "item 11 cancelled true", "item 11 disappear", "item 18 appear", "item 18 start", "item 19 appear", "item 19 start", "item 2 cancelled true", "item 2 disappear", "item 20 appear", "item 20 start", "item 21 appear", "item 21 start", "item 22 appear", "item 22 start", "item 23 appear", "item 23 start", "item 24 appear", "item 24 start", "item 25 appear", "item 25 start", "item 26 appear", "item 26 start", "item 27 appear", "item 27 start", "item 3 cancelled true", "item 3 disappear", "item 4 cancelled true", "item 4 disappear", "item 5 cancelled true", "item 5 disappear", "item 6 cancelled true", "item 6 disappear", "item 7 cancelled true", "item 7 disappear", "item 8 cancelled true", "item 8 disappear", "item 9 cancelled true", "item 9 disappear"]
+    },
+    {
+      "key": "partWayBack",
+      "kind": "value",
+      "value": ["item 10 appear", "item 10 start", "item 11 appear", "item 11 start", "item 12 appear", "item 12 start", "item 13 appear", "item 13 start", "item 14 appear", "item 14 start", "item 15 appear", "item 15 start", "item 16 appear", "item 16 start", "item 18 cancelled true", "item 18 disappear", "item 19 cancelled true", "item 19 disappear", "item 20 cancelled true", "item 20 disappear", "item 21 cancelled true", "item 21 disappear", "item 22 cancelled true", "item 22 disappear", "item 23 cancelled true", "item 23 disappear", "item 24 cancelled true", "item 24 disappear", "item 25 cancelled true", "item 25 disappear", "item 26 cancelled true", "item 26 disappear", "item 27 cancelled true", "item 27 disappear", "item 6 appear", "item 6 start", "item 7 appear", "item 7 start", "item 8 appear", "item 8 start", "item 9 appear", "item 9 start"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": ["item 0 appear", "item 0 start", "item 1 appear", "item 1 start", "item 10 cancelled true", "item 10 disappear", "item 11 cancelled true", "item 11 disappear", "item 12 cancelled true", "item 12 disappear", "item 13 cancelled true", "item 13 disappear", "item 14 cancelled true", "item 14 disappear", "item 15 cancelled true", "item 15 disappear", "item 16 cancelled true", "item 16 disappear", "item 2 appear", "item 2 start", "item 3 appear", "item 3 start", "item 4 appear", "item 4 start", "item 5 appear", "item 5 start", "item 9 cancelled true", "item 9 disappear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57ce71b51932d6d055140c18aa4b4c0c40edce01d779a342aec3d67b8f079ffa"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewTask/order_write_before_first_suspension",
+  "records": [
+    {
+      "key": "mounting",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "body 0", "width 50", "mark layout", "mark turn", "task writes", "body 1", "width 80", "viewDidAppear", "mark run"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc955690e05eaceb0965e727a3d73768f06608e3c1349018d8b1182ea0f87d8b"
+}

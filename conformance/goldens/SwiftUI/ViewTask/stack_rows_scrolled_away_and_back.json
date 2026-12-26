@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/stack_rows_scrolled_away_and_back",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["row 0 appear", "row 0 start", "row 1 appear", "row 1 start", "row 10 appear", "row 10 start", "row 11 appear", "row 11 start", "row 12 appear", "row 12 start", "row 13 appear", "row 13 start", "row 2 appear", "row 2 start", "row 3 appear", "row 3 start", "row 4 appear", "row 4 start", "row 5 appear", "row 5 start", "row 6 appear", "row 6 start", "row 7 appear", "row 7 start", "row 8 appear", "row 8 start", "row 9 appear", "row 9 start"]
+    },
+    {
+      "key": "scrollViewFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "far",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23517ae51c7f132d4d50f4a3d282a3bd92335b1c77eea02e12ea223a4cf44973"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/roster_edit_touches_changed_members_only",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["bay appear", "bay start", "ivy appear", "ivy start", "yew appear", "yew start"]
+    },
+    {
+      "key": "shrunk",
+      "kind": "value",
+      "value": ["bay cancelled true", "bay disappear", "ivy cancelled true", "ivy disappear"]
+    },
+    {
+      "key": "grown",
+      "kind": "value",
+      "value": ["box appear", "box start", "fig appear", "fig start"]
+    },
+    {
+      "key": "rotated",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841a718fd705ef9c254fc4d92b995c20cab6b0fc12f1bb0e5a34b85687ed4ffa"
+}

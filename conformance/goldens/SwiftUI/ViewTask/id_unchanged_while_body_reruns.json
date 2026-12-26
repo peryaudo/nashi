@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/id_unchanged_while_body_reruns",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["start key 0 other 0"]
+    },
+    {
+      "key": "otherChanged",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": ["end captured 0 reads 3 cancelled false"]
+    },
+    {
+      "key": "otherAfterEnd",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "keyAfterEnd",
+      "kind": "value",
+      "value": ["start key 1 other 5", "end captured 5 reads 15 cancelled false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bdfd2761557128f61d65e6bf14bc52d81028dae7dc2e6affa97aa44d0f02521"
+}

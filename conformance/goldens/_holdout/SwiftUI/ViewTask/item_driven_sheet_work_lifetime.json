@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/item_driven_sheet_work_lifetime",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["underneath start"]
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": ["card 4 start"]
+    },
+    {
+      "key": "closed",
+      "kind": "value",
+      "value": ["card 4 cancelled true"]
+    },
+    {
+      "key": "shownOther",
+      "kind": "value",
+      "value": ["card 9 start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c6e2f516b26cd85c1389f1c6766dabe248b7397253ca2c4bcc26cccb918a87"
+}

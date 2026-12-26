@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/cancel_on_root_replacement_and_release",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["first start"]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["first cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "251e5772eee5526b47ada8cd2da58e3be65572bbe47d46ac19e84464c273fc9f"
+}

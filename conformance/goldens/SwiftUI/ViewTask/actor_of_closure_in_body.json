@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewTask/actor_of_closure_in_body",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["begins on main true", "after sleep on main true", "after other actor on main true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f08fee7bd58a898c081e5c448794f5b173d9c9e53addbc19a6ccef2e717b94f"
+}

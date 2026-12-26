@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/identity_change_and_branches",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["true branch start", "identified 0 start"]
+    },
+    {
+      "key": "newIdentity",
+      "kind": "value",
+      "value": ["identified gone", "identified 1 start", "identified 0 cancelled true"]
+    },
+    {
+      "key": "otherBranch",
+      "kind": "value",
+      "value": ["false branch start", "true branch cancelled true"]
+    },
+    {
+      "key": "backAgain",
+      "kind": "value",
+      "value": ["true branch start", "false branch cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcf16758cb2d336715f08e2c7b724977dad9740684e6f43a227d52415458e160"
+}

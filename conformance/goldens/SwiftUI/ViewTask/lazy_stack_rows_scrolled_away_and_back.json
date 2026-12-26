@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/lazy_stack_rows_scrolled_away_and_back",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["row 0 appear", "row 0 start", "row 1 appear", "row 1 start", "row 2 appear", "row 2 start", "row 3 appear", "row 3 start", "row 4 appear", "row 4 start", "row 5 appear", "row 5 start", "row 6 appear", "row 6 start", "row 7 appear", "row 7 start", "row 8 appear", "row 8 start"]
+    },
+    {
+      "key": "scrollViewFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "far",
+      "kind": "value",
+      "value": ["row 0 cancelled true", "row 0 disappear", "row 1 cancelled true", "row 1 disappear", "row 19 appear", "row 19 start", "row 2 cancelled true", "row 2 disappear", "row 20 appear", "row 20 start", "row 21 appear", "row 21 start", "row 22 appear", "row 22 start", "row 23 appear", "row 23 start", "row 24 appear", "row 24 start", "row 25 appear", "row 25 start", "row 26 appear", "row 26 start", "row 27 appear", "row 27 start", "row 28 appear", "row 28 start", "row 3 cancelled true", "row 3 disappear", "row 4 cancelled true", "row 4 disappear", "row 5 cancelled true", "row 5 disappear", "row 6 cancelled true", "row 6 disappear", "row 7 cancelled true", "row 7 disappear", "row 8 cancelled true", "row 8 disappear"]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": ["row 0 appear", "row 0 start", "row 1 appear", "row 1 start", "row 19 cancelled true", "row 19 disappear", "row 2 appear", "row 2 start", "row 20 cancelled true", "row 20 disappear", "row 21 cancelled true", "row 21 disappear", "row 22 cancelled true", "row 22 disappear", "row 23 cancelled true", "row 23 disappear", "row 24 cancelled true", "row 24 disappear", "row 25 cancelled true", "row 25 disappear", "row 26 cancelled true", "row 26 disappear", "row 27 cancelled true", "row 27 disappear", "row 28 cancelled true", "row 28 disappear", "row 3 appear", "row 3 start", "row 4 appear", "row 4 start", "row 5 appear", "row 5 start", "row 6 appear", "row 6 start", "row 7 appear", "row 7 start", "row 8 appear", "row 8 start"]
+    },
+    {
+      "key": "farAgain",
+      "kind": "value",
+      "value": ["row 0 cancelled true", "row 0 disappear", "row 1 cancelled true", "row 1 disappear", "row 19 appear", "row 19 start", "row 2 cancelled true", "row 2 disappear", "row 20 appear", "row 20 start", "row 21 appear", "row 21 start", "row 22 appear", "row 22 start", "row 23 appear", "row 23 start", "row 24 appear", "row 24 start", "row 25 appear", "row 25 start", "row 26 appear", "row 26 start", "row 27 appear", "row 27 start", "row 28 appear", "row 28 start", "row 3 cancelled true", "row 3 disappear", "row 4 cancelled true", "row 4 disappear", "row 5 cancelled true", "row 5 disappear", "row 6 cancelled true", "row 6 disappear", "row 7 cancelled true", "row 7 disappear", "row 8 cancelled true", "row 8 disappear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b1989b68b54eeeace47b2a2b37ddc3ccc8b583a288bb1cb3d14e539ae375de"
+}

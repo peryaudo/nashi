@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/sheet_content_and_presenter",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["presenter appear", "presenter start"]
+    },
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": ["content appear", "content start"]
+    },
+    {
+      "key": "dismissed",
+      "kind": "value",
+      "value": ["onDismiss", "content disappear", "content cancelled true"]
+    },
+    {
+      "key": "presentedAgain",
+      "kind": "value",
+      "value": ["content appear", "content start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a8ab5eedb59e517a1deb58f4fdc2191fe842b79ec4162ccad6010d0b2b0e3e3"
+}

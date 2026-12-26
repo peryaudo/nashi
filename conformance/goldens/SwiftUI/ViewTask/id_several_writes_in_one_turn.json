@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/id_several_writes_in_one_turn",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["id 1 start"]
+    },
+    {
+      "key": "twoThenThree",
+      "kind": "value",
+      "value": ["id 1 cancelled true", "id 3 start"]
+    },
+    {
+      "key": "awayAndBack",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equalWrite",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5744dff875991235522ae0da5b14d8917bc548c41647f2e6693eb2d87f7b9040"
+}

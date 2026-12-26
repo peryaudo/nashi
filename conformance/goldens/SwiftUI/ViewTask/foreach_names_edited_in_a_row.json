@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/foreach_names_edited_in_a_row",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["ash appear", "ash start", "elm appear", "elm start"]
+    },
+    {
+      "key": "twoInserted",
+      "kind": "value",
+      "value": ["fir appear", "fir start", "oak appear", "oak start"]
+    },
+    {
+      "key": "twoRemoved",
+      "kind": "value",
+      "value": ["elm cancelled true", "elm disappear", "fir cancelled true", "fir disappear"]
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a92065d7eae603aada94807123bf6983064fd0bdc3b864a0c8bcdc2ef8fb975"
+}

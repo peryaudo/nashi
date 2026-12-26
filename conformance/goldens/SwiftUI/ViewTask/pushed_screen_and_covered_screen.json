@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/pushed_screen_and_covered_screen",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["root appear", "root keyed start", "root plain start"]
+    },
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": ["pushed 1 start", "pushed appear", "root disappear", "root keyed cancelled true", "root plain cancelled true"]
+    },
+    {
+      "key": "popped",
+      "kind": "value",
+      "value": ["pushed 1 cancelled true", "pushed disappear", "root appear", "root keyed start", "root plain start"]
+    },
+    {
+      "key": "pushedAgain",
+      "kind": "value",
+      "value": ["pushed 2 start", "pushed appear", "root disappear", "root keyed cancelled true", "root plain cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "894eccb42e6e1ae458a8e3a3f6a65e697a9c4dc4d3f73f7d962749c736b5ee47"
+}

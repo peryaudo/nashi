@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewTask/sleep_again_after_cancellation",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["first sleep start"]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["first sleep cancelled true", "second sleep start", "second sleep cancelled true", "still running true", "check threw"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15388b01d0dd0e70550168e8e49b512349c99dbaf9bdfb0a8e647f9afaea4f00"
+}

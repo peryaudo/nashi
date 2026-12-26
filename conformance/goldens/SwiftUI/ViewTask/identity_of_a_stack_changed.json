@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/identity_of_a_stack_changed",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["left start", "right start"]
+    },
+    {
+      "key": "odd",
+      "kind": "value",
+      "value": ["left cancelled true", "left start", "right cancelled true", "right start"]
+    },
+    {
+      "key": "stillOdd",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "even",
+      "kind": "value",
+      "value": ["left cancelled true", "left start", "right cancelled true", "right start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f8307172dea3f0c6bf6c5afbd43046c46b98ab6e467621d35892e1361b0f473"
+}

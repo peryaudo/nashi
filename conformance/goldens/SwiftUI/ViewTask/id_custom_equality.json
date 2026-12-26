@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/id_custom_equality",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["key 0 tag 0 start"]
+    },
+    {
+      "key": "tagOnly",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upOne",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "upAnother",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "farAway",
+      "kind": "value",
+      "value": ["key 0 tag 0 cancelled true", "key 9 tag 8 start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d93ead8eff5dd2ec3d7ca6c8cc08275901db953b77e04bbd48e38f04edb308"
+}

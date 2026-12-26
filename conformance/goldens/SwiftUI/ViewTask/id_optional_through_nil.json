@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/id_optional_through_nil",
+  "records": [
+    {
+      "key": "mountedNil",
+      "kind": "value",
+      "value": ["key nil start"]
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": ["key nil cancelled true", "key 1 start"]
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": ["key 1 cancelled true", "key nil start"]
+    },
+    {
+      "key": "nilAgain",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneAgain",
+      "kind": "value",
+      "value": ["key nil cancelled true", "key 1 start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72341ebfd70c8418aae3902d4c6a0d6db0f61d64db12d34ece68394ad921da4d"
+}
