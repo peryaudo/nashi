@@ -114,6 +114,7 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2104: Default VStack spacing next to a ZStack (or an overlaid implicit group) of exactly one view that is a Text or a row containing text: the target uses the inner view's text distances, which no oracle answer confirms.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3308: Segmented Picker titles and ideal width under environment(\.sizeCategory, _) other than large: the target keeps the large footnote.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/FormControls.swift`:258: The height of a List or Form row holding a Slider with other content above or below it (a VStack of a Text and a Slider), or in a row taller than one line of text, and the slider's place in it: the target counts the slider as 22 points high and draws its 31 about their middle.
 
 ## Control sizes
 
