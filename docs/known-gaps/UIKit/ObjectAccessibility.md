@@ -49,5 +49,3 @@ Waiting on types the target does not declare (`UIButton`, `UIAction`, `UIControl
 `activate_bare_control`, `activate_by_element_flag`, `activate_disabled_button`, `activate_enabled_button`,
 `activate_override_in_button_subclass`, `activate_switch`, `hint_defaults_attached_views`,
 `hint_defaults_detached_views`.
-
-`activate_views_and_label` waits on `UISegmentedControl.init(items:)`, which the target does not declare.
