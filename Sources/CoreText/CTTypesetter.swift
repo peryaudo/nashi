@@ -106,8 +106,7 @@ public class CTTypesetter: Hashable {
         precondition(range.length <= units.count - range.location)
         let end = range.length == 0 ? units.count : range.location + range.length
         let line = line(range.location..<end, following: following(end), member: member)
-        // A right-to-left base direction is recorded in frames alone.
-        guard line.paragraph?.baseWritingDirection != 1 else { nashiUnimplemented(member) }
+        line.placeRightToLeftCarets(member: member)
         return line
     }
 

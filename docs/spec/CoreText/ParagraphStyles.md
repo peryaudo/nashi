@@ -273,10 +273,17 @@ Right-to-left base direction, on Latin text
   bidirectional algorithm, a right-to-left character's offset being its right edge and the line's end the left
   edge. Tab locations count from the right, where left and right tabs change places.
   (writing_direction_with_natural_alignment, right_to_left_with_given_alignment, tab_locations_with_alignment)
-- A justified line does not hang its white space: the first of its trailing spaces answers offset 0 and every
-  later index half a space's width, while a hard break behind them and the end behind that answer 0. Where a hard
-  break follows the text with no white space and the first character stands leftmost, the offset behind that
-  character is half a space's width less than its edge. (U29: justified_right_to_left_line_ends)
+- A line of `CTLineCreateWithAttributedString` or the typesetter takes its offsets the same way. Where the direction
+  changes, the secondary offset differs from the primary one: it is the trailing edge of the character before,
+  its left edge if that runs right to left, and the primary offset is the leading edge of the index's own.
+  (U34: right_to_left_with_given_alignment)
+- A justified line does not hang its trailing white space: it stands at the left end without advance, and a
+  caret between two neighbours there is halfway between their natural edges. So the first trailing space answers
+  offset 0, a later one half the width of the space before it, the end half the natural width of the leftmost
+  character, and the index behind the first character half the sum of the last trailing space's width and that
+  character's advance. A hard break after trailing spaces puts 0 at its own index and at the end. After a
+  hard break with no space before it, in any alignment, the offset behind the first, leftmost character is half
+  that character's advance. (U29, U32: justified_right_to_left_line_ends)
 
 Tabs
 - The pen starts at m in a frame and at 0 in a line of its own; alignment moves the laid-out line afterwards. A
@@ -311,7 +318,8 @@ The rest
 - With `useGlyphPathBounds` in the style's `lineBoundsOptions`, offsets move back by the first glyph's left side
   bearing; `excludeTypographicLeading` and `useOpticalBounds` change nothing. (line_bounds_options_setting)
 - An `NSParagraphStyle` under UIKit's key is obeyed as a Core Text one is, its `lineSpacing` as
-  `lineSpacingAdjustment`. (U28, U30: uikit_paragraph_style_in_core_text)
+  `lineSpacingAdjustment`. `lineBreakStrategy` and `allowsDefaultTighteningForTruncation` change nothing.
+  (U28, U30, U33: uikit_paragraph_style_in_core_text)
 
 ## Not probed
 
@@ -319,8 +327,8 @@ The rest
   may end the process. Inputs that would settle them: counts -1 and 1 with a nil array; a `tabStops` value that
   is nil or an array holding something other than a tab.
 - Right-to-left scripts, mixed direction, vertical text and hyphenation.
-- Right-to-left line ends in a font whose space differs in width from its letters: the recordings are BIZ
-  UDGothic's, where both halves are 5. The same lines in Liberation Sans would settle which width is halved.
+- Secondary offsets behind the trailing spaces of a justified right-to-left line that ends in a hard break, and
+  offsets of a justified or truncated copy of a right-to-left line made outside a frame.
 
 ## Declarations
 

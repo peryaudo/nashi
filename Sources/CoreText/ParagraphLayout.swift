@@ -110,9 +110,13 @@ extension CTLine {
     /// order of the bidirectional algorithm, from where the line without its trailing white space
     /// starts; that white space hangs to the left. A justified line does not hang it: the first of
     /// its spaces answers 0 and what follows half a space, up to a hard break.
-    internal func offsetsRightToLeft(member: String) -> [CGFloat] {
-        guard let font, let space = font.face.shape(" ", member: member).first else { nashiUnimplemented(member) }
-        let half = space.advance * font.scale / 2
+    /// Gives a line of a right-to-left paragraph its caret offsets.
+    internal func placeRightToLeftCarets(member: String) {
+        guard paragraph?.baseWritingDirection == 1 else { return }
+        rightToLeftOffsets = offsetsRightToLeft(member: member)
+    }
+
+    private func offsetsRightToLeft(member: String) -> [CaretOffset] {
         let units = leftToRightCaretUnits(member: member).sorted { $0.start < $1.start }
         let levels = bidiLevels(text, member: member)
         var order = Array(units.indices)
@@ -135,35 +139,60 @@ extension CTLine {
         while broken > 0 && characters[broken - 1]?.isLineSeparator == true { broken -= 1 }
         var trailing = broken
         while trailing > 0 && characters[trailing - 1]?.isTrailingSpace == true { trailing -= 1 }
-        // Justification leaves a composed line.
+        // Justification leaves a composed line. Its trailing white space has no advance and stands
+        // at the left end, where each caret is halfway between the natural edges beside it.
         let justified = composition != nil
+        let glyphs = justified || broken < characters.count ? styledGlyphs(member: member) : []
+        func natural(_ unit: CaretUnit) -> CGFloat {
+            glyphs.filter { $0.cluster == unit.start }.reduce(0) { $0 + $1.units * $1.scale }
+        }
         func width(_ unit: CaretUnit) -> CGFloat {
             justified && unit.start >= trailing ? 0 : unit.trailing - unit.leading
         }
         var x = -units.filter { $0.start >= trailing }.reduce(0) { $0 + width($1) }
         let left = x
-        var table = [CGFloat](repeating: 0, count: text.utf16.count + 1)
+        let empty = CaretOffset(primary: 0, secondary: 0)
+        var table = [CaretOffset](repeating: empty, count: text.utf16.count + 1)
         var origins = [CGFloat](repeating: 0, count: units.count)
+        var ends = [CGFloat](repeating: 0, count: units.count)
         for place in order {
             let unit = units[place]
             let forward = level[place] % 2 == 0
             origins[place] = x
+            ends[place] = forward ? x + width(unit) : x
             for index in unit.start..<min(unit.end, table.count) {
-                table[index] = (index == unit.start) == forward ? x : x + width(unit)
+                let offset = (index == unit.start) == forward ? x : x + width(unit)
+                table[index] = CaretOffset(primary: offset, secondary: offset)
             }
             x += width(unit)
         }
-        table[table.count - 1] = left
-        if justified && trailing < broken {
-            table[trailing] = 0
-            for index in (trailing + 1)..<table.count { table[index] = index < broken ? half : 0 }
-            if broken == characters.count { table[table.count - 1] = half }
+        for place in units.indices.dropFirst() {
+            table[units[place].start].secondary = ends[place - 1]
         }
-        // Where a hard break follows the text itself and the first character stands leftmost, the
-        // caret behind that character is recorded half a space back.
-        if broken < characters.count && trailing == broken && units.count > 1 && units[1].start < broken
+        table[table.count - 1] = CaretOffset(primary: left, secondary: ends.last ?? left)
+        let hanging = units.filter { $0.start >= trailing && $0.start < broken }
+        if justified && !hanging.isEmpty {
+            var edge: CGFloat = 0
+            for unit in hanging {
+                table[unit.start].primary = edge
+                if unit.start > trailing { table[unit.start].secondary = edge }
+                edge = natural(unit) / 2
+            }
+            for index in broken..<table.count { table[index] = empty }
+            if broken == characters.count {
+                let first = order.first { units[$0].start < trailing }
+                let end = first.map { natural(units[$0]) / 2 } ?? 0
+                table[table.count - 1] = CaretOffset(primary: end, secondary: end)
+            }
+        }
+        // The same halfway edge stands behind a first character that is leftmost, before what hangs
+        // at the left end of a justified line, or before the hard break of one without white space.
+        let breaksBare = broken < characters.count && trailing == broken
+        if (justified && !hanging.isEmpty || breaksBare) && units.count > 1 && units[1].start < trailing
             && level[0] % 2 == 0 && origins[0] == 0 {
-            table[units[1].start] -= half
+            let before = hanging.last.map(natural) ?? 0
+            let edge = justified ? units[0].trailing + (before - natural(units[0])) / 2 : units[0].trailing / 2
+            table[units[1].start] = CaretOffset(primary: edge, secondary: edge)
         }
         return table
     }
@@ -287,7 +316,7 @@ extension CTTypesetter {
         case 2: x = low + (high - low - visible) / 2
         default: x = low
         }
-        if rightToLeft { line.rightToLeftOffsets = line.offsetsRightToLeft(member: member) }
+        line.placeRightToLeftCarets(member: member)
 
         // The multiple raises the line above its baseline; the limits then take from or give to
         // both sides of it.

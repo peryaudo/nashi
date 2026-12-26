@@ -286,6 +286,10 @@ public func CTLineCreateTruncatedLine(
     // A NaN width fails too.
     guard width >= 0, !(tokenWidth > width) else { return nil }
     if line.width <= width { return line }
+    // Nor are the carets of a right-to-left line that is cut or justified recorded.
+    guard line.rightToLeftOffsets == nil, truncationToken?.rightToLeftOffsets == nil else {
+        nashiUnimplemented(member)
+    }
     guard [.start, .end, .middle].contains(truncationType), line.composition?.isCutUnrecorded != true else {
         nashiUnimplemented(member)
     }
@@ -596,8 +600,10 @@ public func CTLineCreateJustifiedLine(
     let target = CGFloat(justificationWidth)
     guard target >= 0 else { return nil }
     if justificationFactor <= 0 { return CTLine(copying: line) }
-    // Nor what justifying makes of a cut line that is kerned.
+    // Justification of a kerned cut line is unrecorded.
     guard line.composition?.isKerned != true else { nashiUnimplemented(member) }
+    // Carets of a justified right-to-left line are recorded in frames alone.
+    guard line.rightToLeftOffsets == nil else { nashiUnimplemented(member) }
     var groups = line.groups(member: member)
     // Only white space, or no character at all: there is nothing to move.
     guard let last = groups.lastIndex(where: { !$0.kind.isBlank }) else { return CTLine(copying: line) }

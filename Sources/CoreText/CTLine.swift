@@ -91,8 +91,8 @@ public class CTLine: Hashable {
     internal let tabOrigin: CGFloat
     /// The ascent and descent a frame's line height limits gave the line.
     internal var limitedMetrics: (ascent: CGFloat, descent: CGFloat)?
-    /// The offsets of a right-to-left line of a frame, one for each index from its start to its end.
-    internal var rightToLeftOffsets: [CGFloat]?
+    /// The offsets of a right-to-left line, one pair for each index from its start to its end.
+    internal var rightToLeftOffsets: [CaretOffset]?
     internal var paragraph: HostParagraphStyle? { attributes.first?.paragraph }
     internal let width: CGFloat
     /// The width without trailing white space and without what tracking adds behind the last
@@ -336,9 +336,9 @@ public class CTLine: Hashable {
 public func CTLineCreateWithAttributedString(_ attrString: CFAttributedString) -> CTLine {
     let member = "CTLineCreateWithAttributedString(_:)"
     let (font, paints) = lineStyle(attrString, allowsFlat: true, member: member)
-    // A right-to-left base direction is recorded in frames alone.
-    guard paints.first?.attributes.paragraph?.baseWritingDirection != 1 else { nashiUnimplemented(member) }
-    return CTLine(text: attrString.string, font: font, paints: paints, location: 0, member: member)
+    let line = CTLine(text: attrString.string, font: font, paints: paints, location: 0, member: member)
+    line.placeRightToLeftCarets(member: member)
+    return line
 }
 
 public func CTLineGetTypographicBounds(

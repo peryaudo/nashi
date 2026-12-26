@@ -13,8 +13,8 @@ https://developer.apple.com/documentation/coretext on 2026-12-26.
   not described.
 
 Ends in `nashiUnimplemented` with the member's name:
-- A positive tail indent in a right-to-left paragraph, a paragraph style on a right-to-left script whose direction or alignment follows the script, and a line of
-  `CTLineCreateWithAttributedString` or the typesetter with a right-to-left base direction.
+- A positive tail indent in a right-to-left paragraph, a paragraph style on a right-to-left script whose direction
+  or alignment follows the script, and truncating or justifying a right-to-left line outside a frame.
 - A paragraph style in a path that is no rectangle.
 - Line bounds options other than `excludeTypographicLeading`, `useGlyphPathBounds` and `useOpticalBounds`, a NaN or
   infinite indent, height or spacing, and a negative `maximumLineSpacing`, when a frame lays the line out.

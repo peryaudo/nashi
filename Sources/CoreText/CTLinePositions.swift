@@ -22,6 +22,13 @@ public typealias CFOptionFlags = UInt
     public static var includeLanguageExtents: CTLineBoundsOptions { .init(rawValue: 32) }
 }
 
+/// The caret offsets at a string index: before its character, and behind the one before it. They
+/// differ where the text changes direction.
+internal struct CaretOffset {
+    var primary: CGFloat
+    var secondary: CGFloat
+}
+
 /// A character of a line that a caret can stand before and behind: its string indexes, counted
 /// from the line's start, and its two edges. CR and LF are two of them; a character that shaping
 /// removes belongs to the one before it, and those at the line's start are one of their own.
@@ -250,10 +257,12 @@ public func CTLineGetOffsetForStringIndex(
     guard !line.cuts else { nashiUnimplemented(member) }
     // Glyph path bounds in the paragraph style move every offset by the first glyph's side bearing.
     let shift = line.glyphPathShift(member: member)
-    if let table = line.rightToLeftOffsets ?? line.backwardTabOffsets(member: member) {
+    let table = line.rightToLeftOffsets
+        ?? line.backwardTabOffsets(member: member)?.map { CaretOffset(primary: $0, secondary: $0) }
+    if let table {
         let index = max(0, min(charIndex - line.range.location, table.count - 1))
-        secondaryOffset?.pointee = table[index] - shift
-        return table[index] - shift
+        secondaryOffset?.pointee = table[index].secondary - shift
+        return table[index].primary - shift
     }
     var offset: CGFloat = 0
     if let split = line.composition?.splitOffset, charIndex - line.range.location == split.index {
