@@ -35,6 +35,18 @@ MARKER = ".nashi-"
 PROBE_RUN = ("stage", "probes", "ProbeKit")
 
 
+# The check of a landing takes the kept full build when NASHI_KEPT_BUILD names its worktree and
+# nothing the target's build reads is other (harness/first-build.md, "A check that takes the kept
+# build"). MADE_FROM says in a target what a build from nothing was made from, TAKEN that the
+# target's build was taken; MADE lies in the store beside the manifest.
+TAKE = "NASHI_KEPT_BUILD"
+MADE_FROM = "made-from.json"
+TAKEN = "taken.json"
+MADE = "made.json"
+MADE_VERSION = 1
+TAKEN_SECONDS = 86400
+
+
 class Unusable(Exception):
     """Why no build is kept, or none is copied."""
 
@@ -132,6 +144,11 @@ def keep(top, store, names, toolchain, commit, since=None, compilers=None):
     for name in names if since is not None else ():
         if os.lstat(os.path.join(out, "records", name + ".json")).st_mtime < since:
             raise Unusable("the unit %s was made before this landing" % name)
+    if compilers is None and os.path.lexists(os.path.join(out, TAKEN)):
+        raise Unusable("the build was taken from the kept one, which only a build made from nothing replaces")
+    made = None
+    if compilers is None and os.path.lexists(os.path.join(out, MADE_FROM)):
+        made = read_made(os.path.join(out, MADE_FROM), {"version", "from", "at"})
     if os.path.lexists(store) and not stat.S_ISDIR(os.lstat(store).st_mode):
         raise Unusable("%s is not a directory" % store)
     parent, base = os.path.split(store)
@@ -164,14 +181,45 @@ def keep(top, store, names, toolchain, commit, since=None, compilers=None):
             manifest = {"version": VERSION, "origin": top, "commit": commit, "toolchain": toolchain, "files": entries}
             if compilers is not None:
                 manifest.update(version=WORK_VERSION, kind=build_kind.WORK, compilers=compilers)
-            with open(os.path.join(new, MANIFEST), "x") as f:
-                json.dump(manifest, f, sort_keys=True)
+            data = json.dumps(manifest, sort_keys=True).encode()
+            write_new(os.path.join(new, MANIFEST), data, 0o644)
+            if made is not None:
+                write_record(os.path.join(new, MADE), dict(made, manifest=hashlib.sha256(data).hexdigest()))
             if os.path.lexists(store):
                 os.rename(store, old)
             os.rename(new, store)
         finally:
             for path in (new, old):
                 shutil.rmtree(path, ignore_errors=True)
+
+
+def read_made(path, keys):
+    """A record of version MADE_VERSION with the keys `keys`: what a build was made from."""
+    try:
+        record = json.loads(read_bytes(path)[0])
+    except ValueError as error:
+        raise Unusable("%s cannot be read: %s" % (path, error))
+    if (not isinstance(record, dict) or set(record) != keys or record["version"] != MADE_VERSION
+            or not isinstance(record["from"], dict) or type(record["at"]) not in (int, float)):
+        raise Unusable("%s is not a record of version %d" % (path, MADE_VERSION))
+    return record
+
+
+def write_record(path, record):
+    with open(path + ".tmp", "w") as f:
+        json.dump(record, f, sort_keys=True)
+    os.rename(path + ".tmp", path)
+
+
+def still_taken(record, inputs, now):
+    """Raises unless a build made as `record` says is the one `inputs` would make and at most a day
+    old at `now`."""
+    other = sorted(name for name in set(inputs) | set(record["from"]) if inputs.get(name) != record["from"].get(name))
+    if other:
+        raise Unusable("it was made from other %s" % ", ".join(other))
+    # A time that is not a number or lies ahead is no age.
+    if not 0 <= now - record["at"] <= TAKEN_SECONDS:
+        raise Unusable("it is not at most a day old")
 
 
 def read_manifest(store, work=False):
@@ -255,6 +303,34 @@ def put_in_place(staging, out):
     for name in sorted(os.listdir(staging), key=lambda name: (name == "records", name)):
         os.rename(os.path.join(staging, name), os.path.join(out, name))
     os.rmdir(staging)
+
+
+def take(top, store, toolchain, inputs, now):
+    """Replaces the units of the worktree's target by the kept full build in `store`, which must be
+    made from `inputs` and be at most a day old; returns (its commit, its record). Nothing of the
+    target is touched unless the whole copy was made."""
+    out = os.path.join(top, OUT)
+    made = read_made(os.path.join(store, MADE), {"version", "from", "at", "manifest"})
+    still_taken(made, inputs, now)
+    staging = out + ".first"
+    try:
+        if os.path.lexists(staging):
+            shutil.rmtree(staging)
+        os.makedirs(staging)
+        manifest = copy(top, store, toolchain, staging)
+        if hashlib.sha256(read_bytes(os.path.join(store, MANIFEST))[0]).hexdigest() != made.pop("manifest"):
+            raise Unusable("the record of what it was made from is that of another build")
+        if os.path.lexists(out):
+            for name in os.listdir(out):
+                if name not in (*PROBE_RUN, build_kind.MARKER):
+                    build_units.remove(os.path.join(out, name))
+            build_units.remove(os.path.join(out, "ProbeKit", "flags.json"))
+        put_in_place(staging, out)
+    except (KeyError, TypeError, ValueError) as error:
+        raise Unusable("it cannot be copied: %r" % error)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+    return str(manifest["commit"]), made
 
 
 def restore(top, store, toolchain, compilers=None):

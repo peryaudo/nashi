@@ -112,7 +112,9 @@ compiler's temporary objects in its symbol table and in `.swift_modhash`.
 `NASHI_EVERY_UNIT` is `1` in `make check` (`tools/check`), in the landing's build of the tip and
 in the nightly. Then no unit is kept: a build either makes nothing, when every unit there was made
 after the last change of a source, or makes every unit. `force` makes every unit; the full nightly
-runs one such build over what `tools/conform` built.
+runs one such build over what `tools/conform` built. The check of a landing may instead take main's
+kept full build whole, when everything the build reads is what it was made from
+([first-build.md](first-build.md), "A check that takes the kept build").
 
 A unit made from the inputs and read modules of its record whose interface differs is a defect of
 this rule. `tools/build` names it (`interface_differences`; `tools/build: interface differs:`),

@@ -73,6 +73,11 @@ new worktrees ([first-build.md](first-build.md)). `first_build` is the last line
 of that step: `tools/build: kept`, or why nothing is kept. It does not change the
 status.
 
+`kept_build` is the commit of main whose kept build the landing's check, or its later build of a
+rebased tip, took in place of making every unit of the Nashi target
+([first-build.md](first-build.md), "A check that takes the kept build"). It is absent where every
+unit was made. A target that was taken is not kept, which `first_build` then says.
+
 Before `make check`, a landing that brings a public declaration which an
 earlier live landing brings waits for that one and rebases again, as
 [landing-clashes.md](landing-clashes.md) states. Its report has

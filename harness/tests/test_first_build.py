@@ -6,6 +6,7 @@ build would make (harness/first-build.md).
 The cases of harness/first_build.py use made-up targets. Those of tools/build use the scratch tree
 of test_build_units.py, committed, with a second worktree of it at another path.
 """
+import ast
 import concurrent.futures
 import importlib.machinery
 import importlib.util
@@ -687,6 +688,295 @@ class RealStepsAtTwoPaths(unittest.TestCase):
             self.assertTrue(self.stripped(first[name][1]) == self.stripped(second[name][1]), name)
         # The search path of a library built apart is written from where it ends up.
         self.assertIn(b"$ORIGIN/swift/nashi", first["lib/libValue.so"][1])
+
+
+class TakenByACheck(unittest.TestCase):
+    """The check of a landing takes the kept full build in place of making every unit, when nothing
+    the target's build reads is other than what it was made from (harness/first-build.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-taken-build-")
+        cls.addClassCleanup(scratch.cleanup)
+        cls.scratch = Path(scratch.name).resolve()
+        cls.landing = cls.scratch / "landing"
+        test_build_units.ReuseTests.make_tree(cls.landing)
+        (cls.landing / ".gitignore").write_text(".build/\nharness/state/\n__pycache__/\n")
+        for args in (["config", "user.name", "Test"], ["config", "user.email", "test@example.invalid"],
+                     ["add", "."], ["commit", "-qm", "fixture"]):
+            cls.git(*args)
+        cls.commit = cls.git("rev-parse", "HEAD").strip()
+        cls.began = time.time()
+        cls.made, _ = cls.check(cls.landing, take=False)
+        cls.keep(cls.landing)
+        cls.store = cls.landing / first_build.STORE
+        cls.saved = cls.scratch / "saved"
+        shutil.copytree(cls.store, cls.saved, symlinks=True)
+
+    @classmethod
+    def git(cls, *args):
+        return subprocess.run(["git", *args], cwd=cls.landing, check=True, capture_output=True, text=True,
+                              timeout=HANG_LIMIT).stdout
+
+    @classmethod
+    def keep(cls, tree):
+        done = subprocess.run([sys.executable, "-B", "tools/build", "--keep-first-build", str(cls.began - 1)], cwd=tree,
+                              env=dict(os.environ, NASHI_EVERY_UNIT=""), capture_output=True, text=True, timeout=HANG_LIMIT)
+        if done.returncode != 0:
+            raise AssertionError(done.stdout + done.stderr)
+
+    @classmethod
+    def check(cls, tree, take=True, every="1", step=("--build-tests",), **environment):
+        """A build as a check runs it, of a landing when `take`: (the units made, what it said).
+        `step` is empty for the builds that follow the check's build step."""
+        env = dict(os.environ, NASHI_EVERY_UNIT=every, NASHI_KEPT_BUILD=str(tree) if take else "", **environment)
+        done = subprocess.run([sys.executable, "-B", "tools/build", *step, "--json"], cwd=tree, env=env, capture_output=True,
+                              text=True, timeout=HANG_LIMIT)
+        if done.returncode != 0:
+            raise AssertionError(done.stdout + done.stderr)
+        report = json.loads(done.stdout)
+        lines = Path(report["log"]).read_text().splitlines()
+        made = [line.split()[2].rstrip(":") for line in lines if line.startswith("tools/build: unit ") and " made in " in line]
+        return made, done.stderr + "\n".join(lines)
+
+    def item(self, name):
+        tree = self.scratch / name
+        self.git("worktree", "add", "-q", "--detach", str(tree))
+        self.addCleanup(self.git, "worktree", "remove", "--force", str(tree))
+        return tree
+
+    def setUp(self):
+        shutil.rmtree(self.store)
+        shutil.copytree(self.saved, self.store, symlinks=True)
+
+    def program(self, tree):
+        return subprocess.run([str(tree / OUT / "bin/nashi")], capture_output=True, text=True, check=True,
+                              timeout=HANG_LIMIT).stdout
+
+    def assert_made(self, tree, why, **how):
+        made, said = self.check(tree, **how)
+        self.assertEqual(made, self.made)
+        self.assertNotIn("took the kept build", said)
+        if why:
+            self.assertIn("the kept build is not taken: " + why, said)
+        self.assertEqual(self.program(tree), "1230 5 6\n")
+
+    def test_a_harness_item_takes_the_build_and_its_program_answers_as_that_of_a_made_one(self):
+        tree = self.item("harness-item")
+        (tree / "harness/private_text.py").write_text("# SPDX-License-Identifier: Apache-2.0\n")
+        made, said = self.check(tree)
+        self.assertEqual(made, [])
+        self.assertIn("tools/build: took the kept build of %s;" % self.commit, said)
+        self.assertEqual(self.program(tree), self.program(self.landing))
+        self.assertEqual(self.program(tree), "1230 5 6\n")
+        # The builds of the check that follow, of the probes among them, make nothing and judge
+        # nothing anew: what would refuse the build now comes after the check's build step.
+        self.assertEqual(self.check(tree, step=(), SOURCE_DATE_EPOCH="1")[0], [])
+        # A build that was taken is never kept as a new one.
+        done = subprocess.run([sys.executable, "-B", "tools/build", "--keep-first-build", "0"], cwd=tree,
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(done.returncode, 3, done.stdout + done.stderr)
+        self.assertIn("the build was taken", done.stdout)
+        self.assertEqual((self.store / "made.json").read_bytes(), (self.saved / "made.json").read_bytes())
+        # The build step of a later check judges again.
+        self.assertEqual(self.check(tree)[0], [])
+        self.assertEqual(self.check(tree, SOURCE_DATE_EPOCH="1")[0], self.made)
+        # Without its flags.json the target is not whole, so that the kept build is taken once more.
+        (tree / OUT / "flags.json").unlink()
+        self.assertIn("took the kept build", self.check(tree)[1])
+        # A check that may take nothing, as the nightly's, makes everything anew.
+        self.assertEqual(self.check(tree, take=False)[0], self.made)
+
+    def test_a_tree_with_a_build_of_its_own_takes_the_kept_one_whole(self):
+        tree = self.item("worked")
+        self.check(tree, take=False, every="")
+        with open(tree / "Sources/SwiftUI/Extra.swift", "a") as f:
+            f.write("func later() {}\n")
+        self.assertEqual(self.check(tree, take=False, every="")[0], ["SwiftUI", "nashi"])
+        shutil.copy2(self.landing / "Sources/SwiftUI/Extra.swift", tree / "Sources/SwiftUI/Extra.swift")
+        made, said = self.check(tree)
+        self.assertEqual(made, [])
+        self.assertIn("took the kept build", said)
+        self.assertEqual(self.program(tree), "1230 5 6\n")
+        # A check's later builds take nothing themselves.
+        self.assertNotIn("took the kept build", self.check(self.item("no-step"), step=())[1])
+
+    def test_a_file_no_rule_knows_and_another_environment_make_every_unit(self):
+        tree = self.item("unknown-file")
+        (tree / "ThirdParty/unknown").mkdir()
+        (tree / "ThirdParty/unknown/new").write_text("x")
+        self.assert_made(tree, "it was made from other files")
+        self.assert_made(self.item("environment"), "it was made from other environment", SOURCE_DATE_EPOCH="1")
+
+    def test_a_damaged_kept_build_makes_every_unit(self):
+        kept = self.store / "files/frameworks/lib/libBase.so"
+        data = kept.read_bytes()
+        kept.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+        self.assert_made(self.item("damaged-file"), "frameworks/lib/libBase.so is not the file")
+
+    def test_the_kept_work_build_is_never_read(self):
+        work = self.landing / first_build.WORK_STORE
+        shutil.copytree(self.store, work, symlinks=True)
+        self.addCleanup(shutil.rmtree, work)
+        shutil.rmtree(self.store)
+        self.assert_made(self.item("work-only"), "[Errno 2]")
+        shutil.copytree(self.saved, self.store, symlinks=True)
+
+    def test_every_unit_forced_and_a_worktree_the_landing_does_not_name_take_nothing(self):
+        self.assert_made(self.item("forced"), None, every="force")
+        self.assert_made(self.item("unnamed"), None, take=False)
+
+
+class TakenCopy(unittest.TestCase):
+    """first_build.take on the made-up target of Kept."""
+
+    INPUTS = {"files": "a"}
+
+    def setUp(self):
+        self.made = Kept("test_no_kept_build_is_a_full_build")
+        self.made.setUp()
+        self.addCleanup(self.made.doCleanups)
+        self.made.put(self.made.top, "made-from.json", json.dumps({"version": 1, "from": self.INPUTS, "at": 100}))
+        self.made.keep()
+        self.store = Path(self.made.store)
+        self.made.put(self.made.other, "mine", "mine")
+
+    def take(self, now=200):
+        return first_build.take(str(self.made.other), str(self.store), "tools", self.INPUTS, now)
+
+    def assert_refused(self, why, **how):
+        with self.assertRaisesRegex((first_build.Unusable, OSError), why):
+            self.take(**how)
+        self.assertEqual(self.made.files(self.made.other), ["mine"])
+        self.assertFalse(os.path.lexists(str(self.made.other / OUT) + ".first"))
+
+    def test_the_copy_replaces_what_the_target_held(self):
+        commit, record = self.take()
+        self.assertEqual((commit, record), ("c" * 40, {"version": 1, "from": self.INPUTS, "at": 100}))
+        self.assertNotIn("mine", self.made.files(self.made.other))
+        self.assertIn("frameworks/lib/libBase.so", self.made.files(self.made.other))
+
+    def test_a_damaged_kept_build_is_refused_and_the_target_left(self):
+        saved = self.scratch_copy()
+        for damage, why in ((lambda: (self.store / "made.json").write_text("{"), "cannot be read"),
+                            (lambda: (self.store / "made.json").write_text('{"version": 1}'), "not a record of version 1"),
+                            (lambda: (self.store / "made.json").unlink(), "made.json"),
+                            (lambda: (self.store / "manifest.json").write_bytes((self.store / "manifest.json").read_bytes() + b" "), "that of another build"),
+                            (lambda: (self.store / "files/frameworks/lib/libBase.so").write_text("cut"), "not the file"),
+                            (lambda: (self.store / "files/Unit/include/Unit.swiftmodule").unlink(), "Unit.swiftmodule")):
+            with self.subTest(why):
+                shutil.rmtree(self.store)
+                shutil.copytree(saved, self.store, symlinks=True)
+                damage()
+                self.assert_refused(why)
+
+    def scratch_copy(self):
+        saved = self.made.scratch / "saved"
+        shutil.copytree(self.store, saved, symlinks=True)
+        return saved
+
+    def test_a_kept_build_older_than_a_day_is_refused(self):
+        self.assert_refused("a day old", now=100 + first_build.TAKEN_SECONDS + 1)
+
+    def test_a_build_not_told_what_it_was_made_from_is_kept_but_never_taken(self):
+        (self.made.top / OUT / "made-from.json").unlink()
+        self.made.keep()
+        self.assertFalse((self.store / "made.json").exists())
+        self.assert_refused("made.json")
+
+
+class WholeInputs(unittest.TestCase):
+    """What tools/build compares a kept build's making with, one kind of input at a time."""
+
+    @classmethod
+    def setUpClass(cls):
+        scratch = tempfile.TemporaryDirectory(prefix="nashi-whole-inputs-")
+        cls.addClassCleanup(scratch.cleanup)
+        cls.tree = Path(scratch.name).resolve() / "tree"
+        test_build_units.ReuseTests.make_tree(cls.tree)
+        loader = importlib.machinery.SourceFileLoader("tools_build_whole_inputs", str(ROOT / "tools/build"))
+        cls.tool = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+        loader.exec_module(cls.tool)
+
+    def inputs(self):
+        with mock.patch.object(self.tool, "WT", str(self.tree)):
+            return self.tool.whole_inputs("/nowhere/swiftc")
+
+    def test_one_byte_in_any_file_the_build_reads_and_a_file_no_rule_knows_are_another_input(self):
+        before = self.inputs()
+        for path in ("Sources/SwiftUI/A.swift", "Sources/UIKit/build-module", "Sources/ObjCRuntime/build-frameworks",
+                     "ThirdParty/some-font/font.ttf", "ThirdParty/unknown", "toolchain/SWIFT_VERSION", *self.tool.BUILD_SCRIPTS):
+            with self.subTest(path):
+                file = self.tree / path
+                held = file.read_bytes() if file.exists() else None
+                file.parent.mkdir(parents=True, exist_ok=True)
+                with open(file, "ab") as f:
+                    f.write(b" ")
+                now = self.inputs()
+                self.assertEqual([name for name in now if now[name] != before[name]], ["files"])
+                file.unlink() if held is None else file.write_bytes(held)
+                self.assertEqual(self.inputs(), before)
+
+    def test_the_system_s_packages_the_compilers_the_commands_and_the_environment_are_each_compared(self):
+        status = self.tree.parent / "status"
+        status.write_text("Package: a\n")
+        with mock.patch.object(build_units, "SYSTEM_PACKAGES", str(status)):
+            before = self.inputs()
+            self.assertEqual(self.inputs(), before)
+
+            def other():
+                now = self.inputs()
+                return sorted(name for name in now if now[name] != before[name])
+
+            status.write_text("Package: b\n")
+            os.utime(status, ns=(1, 1))
+            self.assertEqual(other(), ["system packages"])
+        with mock.patch.object(build_units, "SYSTEM_PACKAGES", str(status)):
+            before = self.inputs()
+            with mock.patch.object(build_units, "toolchain_identity", return_value="newer"):
+                self.assertEqual(other(), ["compilers"])
+            with mock.patch.object(self.tool.shutil, "which", return_value="/elsewhere/clang"):
+                self.assertIn("commands", other())
+            for name in ("PATH", "CPATH", "LD_LIBRARY_PATH", "CCACHE_DIR", "SWIFT_EXEC", "LC_ALL"):
+                with mock.patch.dict(self.tool.ENV, {name: "/other"}):
+                    self.assertEqual(other(), ["environment"] if name != "PATH" else other(), name)
+                    self.assertIn("environment", other(), name)
+            with mock.patch.dict(self.tool.ENV, {"NASHI_ITEM": "another/item", "NASHI_COMPILER_THREADS": "3"}):
+                self.assertEqual(other(), [])
+
+    def test_a_link_out_of_what_is_compared_and_an_untold_compiler_cannot_be_compared(self):
+        link = self.tree / "ThirdParty/out"
+        link.symlink_to("/usr/lib")
+        self.addCleanup(link.unlink)
+        with self.assertRaisesRegex(first_build.Unusable, "links out of what is compared"):
+            self.inputs()
+        with self.assertRaisesRegex(first_build.Unusable, "compiler cannot be told"):
+            self.tool.whole_inputs(None)
+
+    def test_an_age_that_is_not_one_of_at_most_a_day_is_refused(self):
+        inputs = {"files": "a"}
+        first_build.still_taken({"from": inputs, "at": 100}, inputs, 100 + 86400)
+        for at, now in ((100, 100 + 86401), (101, 100), (float("nan"), 100), (float("-inf"), 100)):
+            with self.assertRaisesRegex(first_build.Unusable, "a day old"):
+                first_build.still_taken({"from": inputs, "at": at}, inputs, now)
+
+    def test_the_compared_scripts_hold_every_module_of_the_repository_the_build_scripts_load(self):
+        modules = {path.stem: "harness/" + path.name for path in (ROOT / "harness").glob("*.py")}
+        queue = ["tools/build", "tools/build-harfbuzz", "harness/limited", "toolchain/build",
+                 "Sources/ObjCRuntime/build-frameworks", "Sources/UIKit/build-module"]
+        loaded = set(queue)
+        while queue:
+            for node in ast.walk(ast.parse((ROOT / queue.pop()).read_bytes())):
+                names = ([alias.name for alias in node.names] if isinstance(node, ast.Import)
+                         else [node.module] if isinstance(node, ast.ImportFrom) else [])
+                for name in names:
+                    if name in modules and modules[name] not in loaded:
+                        loaded.add(modules[name])
+                        queue.append(modules[name])
+        self.assertIn("harness/first_build.py", loaded)
+        trees = tuple(tree + "/" for tree in self.tool.SOURCE_TREES)
+        self.assertEqual([path for path in sorted(loaded)
+                          if path not in self.tool.BUILD_SCRIPTS and not path.startswith(trees)], [])
 
 
 class WorkBuildOfTheTool(unittest.TestCase):

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # The first build of a fresh worktree
 
-PROMPT.md §4.8, ADR-0357, ADR-0358, ADR-0363. The code is `harness/first_build.py`
+PROMPT.md §4.8, ADR-0357, ADR-0358, ADR-0363, ADR-0364. The code is `harness/first_build.py`
 and `harness/work_build.py`; `harness/tests/test_first_build.py` compares what a
 copied build does with what a full build does, and what the real steps of the
 frameworks' units make at two paths.
@@ -24,6 +24,13 @@ the other. Each holds:
   without assertions.
 - `files/<path>`, each regular file.
 
+The store of the full build may hold `made.json` beside the manifest, version 1:
+`{"version": 1, "manifest": <sha256 of manifest.json>, "from": {<kind of input>: <digest>},
+"at": <time the build began>}`. It is what `made-from.json` of the landing's target said, without
+`manifest`: `{"version": 1, "from": ..., "at": ...}`, which `tools/build` writes after a build of
+kind `full` under `NASHI_EVERY_UNIT` that made every unit and kept none. Without it the kept
+build serves fresh worktrees and no check.
+
 It holds the outputs of the units and their records, what a link of an output
 points at beside them (the objc4 runtime), and the `.nashi-*` file by which a
 build script knows its own directory. It holds no `.swiftsourceinfo`, no final
@@ -42,6 +49,47 @@ keeps units, is never kept. A file other than `flags.json` and the symbol graphs
 that holds the worktree's path keeps nothing. The new build is written beside the
 old one and renamed into place. Nothing of this fails a landing; its report says
 what happened (`first_build`, [land-result.md](land-result.md)).
+
+A target that holds `taken.json` keeps nothing: its build was taken from the kept one.
+
+## A check that takes the kept build
+
+`harness/land` runs `make check`, and its later build of a rebased tip, with `NASHI_KEPT_BUILD`
+set to the item's worktree. `tools/build` of that worktree, under `NASHI_EVERY_UNIT=1` and in kind
+`full`, then takes the kept full build in its build step, `--build-tests`, when all of the
+following holds, and otherwise makes every unit as before. A variable that names another directory asks for nothing, so that the scratch
+trees of the self-tests, the nightly and the replays of `harness/failure-origin` take nothing.
+
+- `made.json` is that of the manifest beside it, and `at` is at most 86400 s ago.
+- Its `from` equals that of the worktree, computed then. Each of these is compared as a whole:
+
+  | kind of input | what its digest covers |
+  |---|---|
+  | `files` | every file and link below `Sources/`, `ThirdParty/` and `toolchain/`, tracked or not, and `tools/build`, `tools/build-harfbuzz`, `harness/limited`, `harness/env.sh`, `harness/build_kind.py`, `build_units.py`, `checkout_env.py`, `first_build.py`, `relocation.py` and `target_modules.py`; their commands and flags are written there |
+  | `compilers` | Nashi's and the official toolchain, by name, size and time of each file |
+  | `system packages` | the same of `/var/lib/dpkg/status` |
+  | `commands` | where `swiftc`, `clang`, `c++`, `ar`, `pkg-config`, `ccache` and `python3` are found on `PATH` |
+  | `environment` | `PATH`, the variables of [target-reuse.md](target-reuse.md) and the others of `BUILD_VARIABLES` in `tools/build`, with the worktree's path written the same for every worktree |
+
+  A tree that is a link, a link out of the three trees, an entry that is no file, link or
+  directory, or a compiler that cannot be told compares with nothing.
+- The toolchain of the manifest is the worktree's, and every file has its digest.
+
+The copy replaces all the units of the target; the stage of probes and the tree's kind stay, and
+ProbeKit and the probes are built anew. The ordinary steps then run over it without
+`NASHI_EVERY_UNIT`, as a second guard: if a unit is made, the taken build is given up and every
+unit is made. The units of two builds are never mixed. A taken target has `all-made`, so that the
+later builds of the same check, of the probes among them, make nothing and judge nothing anew,
+and `taken.json` (`{"version": 1, "commit", "from", "at"}`); the build step of a later check that
+asks when `from` or the age no longer holds, and any check that does not ask, makes every unit
+again.
+
+`tools/build` says on standard error `tools/build: took the kept build of <commit>; no unit of the
+Nashi target was made`, `tools/check` prints the line, and the landing's report has `kept_build`
+([land-result.md](land-result.md)). Why a build is not taken stands in the build's log.
+
+The nightly reads no kept build. A landing that changes a script of the build, or anything else
+in the table, makes every unit.
 
 ## The work build
 
@@ -109,7 +157,7 @@ once a minute.
 ## Copying
 
 `tools/build`, before step 2, in a worktree whose `.build/nashi-target` of the kind
-asked for holds neither units nor records, unless `NASHI_EVERY_UNIT` is set, which the checks of a landing and the nightly
+asked for holds neither units nor records, unless `NASHI_EVERY_UNIT` is set, which the checks and the nightly
 set. Every file is read, compared with its digest and written anew: no link to the
 kept build, hard or symbolic, is made. `flags.json` and the symbol graphs get the
 worktree's path, and their records the digests of that. The copy is made in
@@ -127,5 +175,5 @@ anything else fails. A kept build that is older than main's tip is copied, and t
 digests make the rest. A new kept build that replaces one during a copy removes or
 changes a file the copy has yet to read, so the digests catch it. No item waits for a
 kept build. `make check`, landings, the nightly, the replays of `harness/failure-origin`
-and every run that writes a record build `full` with no kept build of kind `work`,
-and the checks set `NASHI_EVERY_UNIT`, so that they read none.
+and every run that writes a record build `full` with no kept build of kind `work`.
+The checks set `NASHI_EVERY_UNIT`, and of them only that of a landing reads a kept build, as above.

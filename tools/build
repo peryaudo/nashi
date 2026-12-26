@@ -29,6 +29,9 @@ A build of the worktree is four steps, good only when all that are run are (1 ru
 A worktree whose .build/nashi-target holds nothing but what a probe run puts there first gets the units of the build a landing kept
 (harness/first-build.md), unless NASHI_EVERY_UNIT is set; which of them stand, their records decide.
 A build of kind work gets those of the kept build of that kind, which --make-work-build makes.
+With NASHI_EVERY_UNIT=1 and NASHI_KEPT_BUILD naming this worktree, which harness/land sets for its
+check, the kept full build is taken whole in place of step 2's making when everything step 2 reads is
+what that build was made from and it is at most a day old; standard error then names its commit.
 --keep-first-build <since> is harness/land's: it keeps the units made at <since> or later.
 --make-work-build is harness/work_build.py's, in a checkout of its own: step 2 alone, in kind work,
 and the units become the kept build of that kind. It makes every unit once a day and whenever the
@@ -361,6 +364,47 @@ def toolchain():
     return build_units.digest({name: value for name, value in tools.items() if name != "repository"})
 
 
+# The scripts and modules that step 2 runs or loads besides those below Sources/ and toolchain/.
+BUILD_SCRIPTS = ("tools/build", "tools/build-harfbuzz", "harness/limited", "harness/env.sh", "harness/build_kind.py",
+                 "harness/build_units.py", "harness/checkout_env.py", "harness/first_build.py", "harness/relocation.py",
+                 "harness/target_modules.py")
+SOURCE_TREES = ("Sources", "ThirdParty", "toolchain")
+# The variables that the build scripts, the compilers and the system's tools read.
+BUILD_VARIABLES = re.compile(r"PATH|CC|CXX|CPP|AR|CFLAGS|CPPFLAGS|CXXFLAGS|LDFLAGS|SDKROOT|SOURCE_DATE_EPOCH|CCC_OVERRIDE_OPTIONS"
+                             r"|LANG|LC_\w+|LD_\w+|SWIFT\w*|CLANG\w*|CCACHE_\w+|NASHI_(BUILD_KIND|TOOLCHAIN_DIR|SWIFT_VERSION)|"
+                             + "|".join(build_units.ENVIRONMENT))
+# The commands the build scripts find on PATH.
+PATH_COMMANDS = ("swiftc", "clang", "c++", "ar", "pkg-config", "ccache", "python3")
+
+
+def whole_inputs(swiftc):
+    """{kind of input: digest} of everything step 2 reads, each compared as a whole. Unlike a unit's
+    record it names no unit, so that a file no rule knows counts too."""
+    if not swiftc:
+        raise first_build.Unusable("Nashi's compiler cannot be told")
+    files = {}
+    trees = tuple(os.path.realpath(os.path.join(WT, tree)) for tree in SOURCE_TREES)
+    for tree in SOURCE_TREES:
+        if os.path.islink(os.path.join(WT, tree)) or not os.path.isdir(os.path.join(WT, tree)):
+            raise first_build.Unusable("%s is not a directory" % tree)
+        files.update(build_units.listing(os.path.join(WT, tree), WT))
+    for path, value in files.items():
+        if value.startswith("link:") and not build_units.is_below(os.path.realpath(os.path.join(WT, path)), trees):
+            raise first_build.Unusable("%s links out of what is compared" % path)
+    for script in BUILD_SCRIPTS:
+        files.update(build_units.listing(os.path.join(WT, script), WT))
+    environment = {name: value for name, value in ENV.items() if BUILD_VARIABLES.fullmatch(name)}
+    # A shell that reads harness/env.sh again only repeats an entry.
+    environment["PATH"] = os.pathsep.join(dict.fromkeys(ENV.get("PATH", "").split(os.pathsep)))
+    tools = build_tools(swiftc)
+    return {"files": build_units.digest(files),
+            "compilers": build_units.digest([tools["swiftc"], tools["official"]]),
+            "system packages": tools["system"],
+            "commands": build_units.digest(build_units.placeless(
+                [shutil.which(name, path=ENV.get("PATH")) for name in PATH_COMMANDS], WT)),
+            "environment": build_units.digest(build_units.placeless(environment, WT))}
+
+
 def root_checkout():
     common = ask(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"]).strip()
     return os.path.dirname(common)
@@ -486,36 +530,100 @@ def read_report(path):
         raise Failed("%s is not a report of the units of the frameworks: %s" % (path, error))
 
 
-def target_modules(log_path, threads, restore=True):
+def target_is_whole(every, names):
+    """Whether step 2 has nothing to do. Like a rule of make, nothing is made while flags.json is
+    newer than every source and what the records name is whole; for the checks, only if no unit of
+    it was kept."""
+    final = os.path.join(TARGET_OUT, "flags.json")
+    return bool(every != "force" and (not every or os.path.isfile(os.path.join(TARGET_OUT, "all-made")))
+                and up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
+                               os.path.join("harness", "target_modules.py"), os.path.join("harness", "build_units.py"),
+                               os.path.join("harness", "build_kind.py"),
+                               os.path.join("tools", "build-harfbuzz"), os.path.join("harness", "relocation.py"))
+                and os.path.isfile(read_flags(final)["swiftc"])
+                and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)
+                and build_units.complete(WT, TARGET_OUT, names))
+
+
+def take_kept_build(log_path, threads, check_build):
+    """For the check of a landing: puts the kept full build in place of step 2's making, when nothing
+    that step reads is other than what that build was made from. False when step 2 is to run as
+    ever; the units of the two are never mixed. Only the check's build step, `check_build`, takes and
+    judges; the builds that follow it in the same check, of the probes among them, use what it
+    left, so that no phase of one check runs on another build than the one before."""
+    def note(text):
+        with open(log_path, "a") as log:
+            log.write("tools/build: %s\n" % text)
+
+    swiftc, framework_units = frameworks_told(os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks"))
+    taken = os.path.join(TARGET_OUT, first_build.TAKEN)
+    try:
+        if target_is_whole("1", unit_names(framework_units)):
+            if check_build and os.path.lexists(taken):
+                # What an earlier check of this landing took is judged again.
+                first_build.still_taken(first_build.read_made(taken, {"version", "commit", "from", "at"}),
+                                        whole_inputs(swiftc), time.time())
+            return True
+        if not check_build:
+            return False
+        commit, made = first_build.take(WT, first_build_store(), toolchain(), whole_inputs(swiftc), time.time())
+        _, units = build_target(log_path, threads, "")
+        if units.made:
+            raise first_build.Unusable("the unit %s of it does not stand" % units.made[0])
+    except (first_build.Unusable, Failed, OSError, build_units.Unreadable) as error:
+        note("the kept build is not taken: %s" % error)
+        for name in ("all-made", first_build.TAKEN):
+            build_units.remove(os.path.join(TARGET_OUT, name))
+        return False
+    first_build.write_record(taken, dict(made, commit=commit))
+    open(os.path.join(TARGET_OUT, "all-made"), "w").close()
+    said = "took the kept build of %s; no unit of the Nashi target was made" % commit
+    note(said)
+    print("tools/build: %s" % said, file=sys.stderr, flush=True)
+    return True
+
+
+def target_modules(log_path, threads, restore=True, check_build=False):
     """Step 2: every module of Sources/ for the Nashi target; a unit whose record says it would come
     out the same is kept (harness/target-reuse.md). Returns the units whose interface differs from
     the recorded one, which is a defect of that rule."""
-    sources = os.path.join(WT, "Sources")
-    final = os.path.join(TARGET_OUT, "flags.json")
-    all_made = os.path.join(TARGET_OUT, "all-made")
     every = every_unit()
-    # The checks of a landing and the nightly, which set the variable, do not read a kept build.
+    if (restore and every == "1" and KIND == build_kind.FULL
+            and os.path.realpath(os.environ.get(first_build.TAKE) or os.devnull) == os.path.realpath(WT)):
+        if take_kept_build(log_path, threads, check_build):
+            return []
+    # The checks and the nightly, which set the variable, do not copy a kept build this way.
     # Each kind reads the kept build of its own kind alone.
     if restore and not every and not first_build.has_target(WT):
         said = first_build.restore(WT, first_build_store(KIND), toolchain(),
                                    compilers() if KIND == build_kind.WORK else None)
         with open(log_path, "a") as log:
             log.write("tools/build: %s\n" % said)
+    return build_target(log_path, threads, every)[0]
+
+
+def build_target(log_path, threads, every):
+    """Makes or keeps each unit of step 2 as `every` says; returns (the units whose interface differs,
+    the Units of the build, or None where there was nothing to do)."""
+    sources = os.path.join(WT, "Sources")
+    final = os.path.join(TARGET_OUT, "flags.json")
+    all_made = os.path.join(TARGET_OUT, "all-made")
+    made_from, taken = (os.path.join(TARGET_OUT, name) for name in (first_build.MADE_FROM, first_build.TAKEN))
     later = tuple(module for module in TARGET_SWIFT_MODULES if module not in TARGET_UIKIT_IMPORTS)
     build_frameworks = os.path.join(sources, "ObjCRuntime", "build-frameworks")
     swiftc, framework_units = frameworks_told(build_frameworks)
     names = unit_names(framework_units)
-    # Like a rule of make, nothing is made while flags.json is newer than every source and what
-    # the records name is whole; for the checks, only if no unit of it was kept.
-    if (every != "force" and (not every or os.path.isfile(all_made))
-            and up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
-                           os.path.join("harness", "target_modules.py"), os.path.join("harness", "build_units.py"),
-                           os.path.join("harness", "build_kind.py"),
-                           os.path.join("tools", "build-harfbuzz"), os.path.join("harness", "relocation.py"))
-            and os.path.isfile(read_flags(final)["swiftc"])
-            and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)
-            and build_units.complete(WT, TARGET_OUT, names)):
-        return []
+    # A check makes a target that was taken anew, unless take_kept_build has judged it.
+    if not (every and os.path.lexists(taken)) and target_is_whole(every, names):
+        return [], None
+    # What a build from nothing is made from, told before it: harness/land keeps it with the build.
+    began, inputs = time.time(), None
+    if every and KIND == build_kind.FULL:
+        try:
+            inputs = whole_inputs(swiftc)
+        except (first_build.Unusable, build_units.Unreadable) as error:
+            with open(log_path, "a") as log:
+                log.write("tools/build: this build cannot be taken by a later check: %s\n" % error)
     unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES) - set(TARGET_EXECUTABLES))
     if unbuilt:
         raise Failed("nothing builds Sources/%s for the Nashi target; name it in tools/build" % ", Sources/".join(unbuilt))
@@ -531,10 +639,12 @@ def target_modules(log_path, threads, restore=True):
 
     units = build_units.Units(WT, TARGET_OUT, names, every != "", unclaimed_files(), note)
 
+    earlier = (final, all_made, made_from, taken, os.path.join(TARGET_OUT, "ProbeKit", "flags.json"))
+
     def invalidate():
-        for earlier in (final, all_made, os.path.join(TARGET_OUT, "ProbeKit", "flags.json")):
-            if os.path.lexists(earlier):
-                os.remove(earlier)
+        for path in earlier:
+            if os.path.lexists(path):
+                os.remove(path)
 
     def script(*command):
         command = list(command)
@@ -571,7 +681,6 @@ def target_modules(log_path, threads, restore=True):
                    outputs=outputs, out=out, build=made, extra_interface=plugin)
 
     # build-frameworks keeps and makes its own units (harness/build_units.py).
-    earlier = (final, all_made, os.path.join(TARGET_OUT, "ProbeKit", "flags.json"))
     request, report = (os.path.join(TARGET_OUT, "frameworks-%s.json" % name) for name in ("request", "report"))
     with open(request, "w") as f:
         json.dump({"top": WT, "records": TARGET_OUT, "every": every != "", "tools": tools_for_later,
@@ -675,7 +784,9 @@ def target_modules(log_path, threads, restore=True):
         open(all_made, "w").close()
     elif units.made and os.path.lexists(all_made):
         os.remove(all_made)
-    return units.differences
+    if inputs is not None and units.made and not units.kept:
+        first_build.write_record(made_from, {"version": first_build.MADE_VERSION, "from": inputs, "at": began})
+    return units.differences, units
 
 
 def probekit_target(log_path):
@@ -1047,7 +1158,8 @@ def main():
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
                 building = pool.submit(swift_build, ["--jobs", "%d" % threads] + (["--build-tests"] if args.test or args.build_tests else []), package_log)
                 try:
-                    for key, step in (("target_ok", lambda: result.update(interface_differences=target_modules(log_path, threads))),
+                    for key, step in (("target_ok", lambda: result.update(
+                                          interface_differences=target_modules(log_path, threads, check_build=args.build_tests))),
                                       ("probekit_ok", lambda: probekit_target(log_path))):
                         result[key] = False
                         step()

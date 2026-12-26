@@ -56,6 +56,8 @@ JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integ
 # The line tools/build and tools/check print for a unit of the Nashi target whose interface differs
 # from its record (harness/target-reuse.md).
 DIFFERS = re.compile(r"^tools/build: interface differs: ([\w.-]+) ", re.M)
+# The line tools/build and tools/check print when the check took main's kept build (harness/first-build.md).
+TAKEN = re.compile(r"^tools/build: took the kept build of ([0-9a-f]+);", re.M)
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:quarantine|VARYING)\.txt|api-docs/)")
 
 
@@ -606,6 +608,8 @@ def main():
 
     def note_differences(said):
         """Keeps the units `said` names, so that the answer reports them whatever its status."""
+        if taken := TAKEN.findall(said):
+            answer["kept_build"] = taken[-1]
         if found := DIFFERS.findall(said):
             answer["interface_differences"] = sorted({*answer.get("interface_differences", []), *found})
 
@@ -638,7 +642,8 @@ def main():
         with tempfile.TemporaryFile() as log:
             try:
                 exited = landing_line.run_at_normal_priority(["bash", "-c", command], where,
-                                                             dict(checkout_env(where), NASHI_EVERY_UNIT="1"), log)
+                                                             dict(checkout_env(where), NASHI_EVERY_UNIT="1",
+                                                                  NASHI_KEPT_BUILD=where), log)
             except (landing_line.LineError, OSError) as error:
                 log.seek(0)
                 return "error", dict(reason=f"{BUILD}: {error}\n{diagnostic(log.read())}")
@@ -930,7 +935,7 @@ def main():
             listed_check.drop_run(wt)
         with open(output, "w") as out:
             options = dict(cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
-                           env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1"))
+                           env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1", NASHI_KEPT_BUILD=wt))
             if target == "check":
                 status, early, failed = land_trial.watched(["make", target], root, wt, built, **options)
                 if failed:

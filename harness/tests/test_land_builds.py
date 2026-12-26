@@ -265,6 +265,14 @@ class LandBuildsTests(LineCase):
         self.assertGreaterEqual(float(since), began)
         self.assertLessEqual(float(since), time.time())
 
+    def test_the_check_is_asked_to_take_the_kept_build_and_the_answer_says_from_which_commit(self):
+        self.item("First", "harness/notes.txt", "notes\n")
+        self.during("check", "First", 'test "$NASHI_KEPT_BUILD" = "$PWD/.worktrees/Demo_First"\n'
+                                      "echo 'tools/build: took the kept build of 0123abc; no unit of the Nashi target was made'\n")
+        report = self.land("First")
+        self.assertEqual(report["status"], "merged", report)
+        self.assertEqual(report["kept_build"], "0123abc")
+
     def test_a_landing_whose_build_is_not_of_main_keeps_nothing(self):
         self.item("First", "harness/notes.txt", "notes\n")
         # Code comes to main during the check of an item that has none: the landing does not build it.
