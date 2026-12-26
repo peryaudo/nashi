@@ -126,3 +126,8 @@ Types these declarations name that have no entry in any area yet:
   give after `overrideUserInterfaceStyle` changes. No probe host has an asset catalog, so this needs a recording of a
   test app.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImageView.swift`:85: SwiftUI Image(uiImage:) of an image with its own dynamic tint (withTintColor(_:)) under .environment(\.colorScheme, .dark) on a light device: the tint resolves for the device's style, not the content's.
+- `UISymbolEffectCompletionContext`, its three properties and two conformances have no compile probe on
+  the oracle: the probe `api-docs/UIKit.json` names for them does not exist, so their isolation,
+  conformances and property types are not verified. The symbol effect compile probes verify only the
+  name `UISymbolEffectCompletion` as the parameter type. A compile probe that reads the three properties
+  would settle it.

@@ -67461,7 +67461,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletion-7qt7g",
       "area": "UIKit/UIImageView",
-      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletion"
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_setSymbolImage"
     },
     {
       "name": "UISymbolEffectCompletionContext",

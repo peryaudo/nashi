@@ -96,13 +96,14 @@ Answers of the oracle to what the documentation leaves open; each names its prob
 the only public way to tell values apart.
 
 - U1. A default is its own value, different from every explicit choice: `.bounce != .bounce.up`, `.down`,
-  `.byLayer`, `.wholeSymbol`, and likewise for the other types (`bounce_default_against_choices`,
+  `.byLayer`, `.wholeSymbol`, and likewise for the choices of other types that these probes name (`bounce_default_against_choices`,
   `other_types_default_against_choices`, `replace_directions`, `variable_color_combinations`).
-- U2. A later modifier of the same kind replaces the earlier: direction with direction, layer choice with
-  layer choice (`later_modifier_of_same_kind`, `replace_directions`). On `.drawOn` and `.drawOff`,
-  `individually` replaces `byLayer`, and `reversed` is kept beside `individually` in either order
-  (`later_modifier_of_same_kind`).
-- U3. Modifiers of different kinds are both kept, in either order (`independent_modifiers_order`).
+- U2. A later modifier of the same kind replaces the earlier: direction with direction on bounce, scale and
+  replace, layer choice with layer choice on bounce and scale (`later_modifier_of_same_kind`,
+  `replace_directions`). On `.drawOn` and `.drawOff`, `individually` replaces `byLayer`, and `reversed` is
+  kept beside `individually` in either order (`later_modifier_of_same_kind`).
+- U3. Modifiers of different kinds are both kept, in either order, as recorded for bounce, scale and
+  replace (`independent_modifiers_order`, `replace_directions`).
 - U4. Variable color has three kinds (`cumulative`/`iterative`, `reversing`/`nonReversing`,
   `hideInactiveLayers`/`dimInactiveLayers`): each is replaced within itself and the others survive
   (`variable_color_combinations`).
@@ -125,8 +126,8 @@ the only public way to tell values apart.
   (`options_repeat_behaviors`, `options_repeat_counts`).
 - U12. In `custom(angle:)`, `right` is 0, `down` 90, `left` 180 and `up` -90. Angles are not reduced by
   turns: 360 differs from 0, 390 from 30, 315 from -45, 450 from `down` and 630 from `up`. NaN does not
-  equal itself. `forward`, `backward`, `clockwise` and `counterClockwise` are none of these
-  (`wiggle_custom_angles`).
+  equal itself. `forward` differs from `right`, `backward` from `left` and `clockwise` from
+  `counterClockwise` (`wiggle_custom_angles`).
 - U13. `import UIKit` alone makes the `Symbols` names visible (`names_visible_through_uikit`).
 
 Nashi holds an effect as the choice made of each kind, and compares counts, speeds, delays and angles as
@@ -134,12 +135,18 @@ the numbers given.
 
 ## Not probed
 
-Nashi takes what each line says.
+The goal's forty public probes are used up and the set is closed. The public probes leave these out;
+Nashi takes the rule of the recorded types for them, which is not verified against the oracle.
 
-- `DrawOn` and `DrawOff`: `wholeSymbol` is of one kind with `individually` and `byLayer`, and
-  `reversed` and `nonReversed` replace each other. Would be settled by `.drawOn.individually.wholeSymbol`
-  against `.wholeSymbol`, the same for `.drawOff`, and `.drawOff.reversed.nonReversed` against
-  `.nonReversed`.
+- A later modifier replacing one of the same kind: the layer choice of pulse, breathe, rotate, appear,
+  disappear, wiggle and replace; the direction of rotate, appear and disappear; `plain` and `pulse` of
+  breathe; one named direction of wiggle after another. On `DrawOn` and `DrawOff`, `wholeSymbol` against
+  `individually`, and `reversed` against `nonReversed`.
+- Modifiers of different kinds both kept: rotate, appear, disappear and breathe; a named direction of
+  wiggle with a layer choice; `reversed` of `DrawOff` with `byLayer` or `wholeSymbol`.
+- Two explicit choices differing: `clockwise` and `counterClockwise` of rotate; `up` and `down` of scale,
+  appear and disappear; `cumulative` and `iterative`, `reversing` and `nonReversing`, hidden and dimmed
+  inactive layers of variable color; `forward` against `backward` or `clockwise` of wiggle.
 
 ## Not specified
 
