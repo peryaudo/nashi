@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/UIImage/image_asset_sources",
+  "records": [
+    {
+      "key": "emptyMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyRenderingModeCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyTintCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cgImageMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cgImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cgImageRenderingModeCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cgImageTintCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dataMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dataRenderingModeCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dataTintCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contentsOfFileMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentsOfFile",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contentsOfFileRenderingModeCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contentsOfFileTintCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "namedLooseMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namedLoose",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "namedLooseRenderingModeCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "namedLooseTintCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "systemMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "systemRenderingModeCopy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "systemTintCopy",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb277c9fa85813d0af1f00fa5cbfd9605b0561f300c78b6f9894eda295062a36"
+}

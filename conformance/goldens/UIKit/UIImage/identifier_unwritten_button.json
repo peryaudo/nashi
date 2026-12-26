@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImage/identifier_unwritten_button",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5402c7826b12699adc5658a41c199a33f71e2c127957b96147bda5148a387f1c"
+}

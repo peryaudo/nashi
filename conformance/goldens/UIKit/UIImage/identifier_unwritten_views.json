@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImage/identifier_unwritten_views",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "imageView",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "imageViewWithImage",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa56548cbc255e715db3ccb32e9b0b474129383b6431ebcf56d5142af4abf7bd"
+}

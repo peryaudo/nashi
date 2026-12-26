@@ -1,0 +1,106 @@
+{
+  "probe": "UIKit/UIImage/asset_unregister",
+  "records": [
+    {
+      "key": "darkRemoved_light",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "darkRemoved_dark",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "darkRemoved_unspecified",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "darkRemoved_scaleOnly",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "darkRemoved_darkScale",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "darkRemoved_registeredAssets",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, true]
+      ]
+    },
+    {
+      "key": "bothRemoved_light",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "bothRemoved_dark",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "bothRemoved_unspecified",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "bothRemoved_scaleOnly",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "bothRemoved_darkScale",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "bothRemoved_registeredAssets",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a19eb08eb3a5106f75590831b70289f4c8bd78aeb2e3329d6774073ea3e3a89f"
+}

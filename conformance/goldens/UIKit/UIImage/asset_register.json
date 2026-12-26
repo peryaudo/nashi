@@ -1,0 +1,169 @@
+{
+  "probe": "UIKit/UIImage/asset_register",
+  "records": [
+    {
+      "key": "empty_light",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "empty_dark",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "empty_unspecified",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "empty_scaleOnly",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "empty_darkScale",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "empty_registeredAssets",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [false, false]
+      ]
+    },
+    {
+      "key": "lightOnly_light",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "lightOnly_dark",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "lightOnly_unspecified",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "lightOnly_scaleOnly",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "lightOnly_darkScale",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "lightOnly_registeredAssets",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "both_light",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "both_dark",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 12.0
+      }
+    },
+    {
+      "key": "both_unspecified",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "both_scaleOnly",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 8.0
+      }
+    },
+    {
+      "key": "both_darkScale",
+      "kind": "value",
+      "value": {
+        "asset": true,
+        "dark": false,
+        "light": false,
+        "nil": false,
+        "width": 12.0
+      }
+    },
+    {
+      "key": "both_registeredAssets",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf73c5956a9c592dce196b3038d1a6993e948845057a5a94cb4db1beebdd3ea8"
+}

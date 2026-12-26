@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIImage/identifier_image_view",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "highlighted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": ["view", "assigned"]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": "view"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7458ba53cf2b7a27cce494585a2e86385303d01838ad64cc72ec41cc1df0bb"
+}

@@ -1,0 +1,378 @@
+{
+  "probe": "UIKit/UIImage/identifier_copies",
+  "records": [
+    {
+      "key": "bitmapSource",
+      "kind": "value",
+      "value": "bitmap-id"
+    },
+    {
+      "key": "bitmap_renderingModeMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_renderingMode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bitmap_renderingModeRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bitmap_sameRenderingModeMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_sameRenderingMode",
+      "kind": "value",
+      "value": "bitmap-id"
+    },
+    {
+      "key": "bitmap_sameRenderingModeRelation",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bitmap_tintMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_tint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bitmap_tintRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bitmap_traitConfigurationMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_traitConfiguration",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bitmap_traitConfigurationRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bitmap_symbolConfigurationMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_symbolConfiguration",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bitmap_symbolConfigurationRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bitmap_resizableMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_resizable",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bitmap_resizableRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bitmap_flippedMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_flipped",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bitmap_flippedRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "bitmap_thumbnailMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap_thumbnail",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bitmap_thumbnailRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "namedSource",
+      "kind": "value",
+      "value": "named-id"
+    },
+    {
+      "key": "named_renderingModeMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_renderingMode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named_renderingModeRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "named_sameRenderingModeMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_sameRenderingMode",
+      "kind": "value",
+      "value": "named-id"
+    },
+    {
+      "key": "named_sameRenderingModeRelation",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "named_tintMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_tint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named_tintRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "named_traitConfigurationMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_traitConfiguration",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named_traitConfigurationRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "named_symbolConfigurationMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_symbolConfiguration",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named_symbolConfigurationRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "named_resizableMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_resizable",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named_resizableRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "named_flippedMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_flipped",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named_flippedRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "named_thumbnailMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "named_thumbnail",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "named_thumbnailRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "systemSource",
+      "kind": "value",
+      "value": "system-id"
+    },
+    {
+      "key": "system_renderingModeMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_renderingMode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "system_renderingModeRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "system_sameRenderingModeMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_sameRenderingMode",
+      "kind": "value",
+      "value": "system-id"
+    },
+    {
+      "key": "system_sameRenderingModeRelation",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "system_tintMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_tint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "system_tintRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "system_traitConfigurationMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_traitConfiguration",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "system_traitConfigurationRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "system_symbolConfigurationMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_symbolConfiguration",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "system_symbolConfigurationRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "system_resizableMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_resizable",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "system_resizableRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "system_flippedMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_flipped",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "system_flippedRelation",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "system_thumbnailMade",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalWithOtherIdentifiers",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "984c0e13e898937faa736651d0ccb41219f607b49213010d784d1bf2fe63c9f8"
+}

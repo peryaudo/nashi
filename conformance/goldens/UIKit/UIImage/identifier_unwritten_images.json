@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIImage/identifier_unwritten_images",
+  "records": [
+    {
+      "key": "emptyMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cgImageMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cgImage",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dataMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "rendererMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "renderer",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "contentsOfFileMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentsOfFile",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "namedLooseMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namedLoose",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "systemMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6e92f18d7d8fe4e7d87d6a19c55da323dfccd6b37fe4d45ed5772d76a535d43"
+}
