@@ -688,8 +688,10 @@ internal struct SafeArea {
             node?.shapeRaster = kept
             return drawn
         }
-        // A fill in one color cannot fail or call the app, so its pixels wait for a picture.
-        if case .fill = paint.operation, paint.color != nil, paint.gradient == nil {
+        // A fill in one color cannot fail or call the app, so its pixels wait for a picture. Coordinates
+        // that could overflow in device pixels, which Core Graphics refuses, are painted at once.
+        if case .fill = paint.operation, paint.color != nil, paint.gradient == nil,
+           [edges.minX, edges.minY, edges.maxX, edges.maxY, x, y].allSatisfy({ abs($0) < 1e100 }) {
             drawPicture(LazyPicture(scale: scale) {
                 guard let image = rasterize() else { nashiUnimplemented(paint.operation.api) }
                 return image

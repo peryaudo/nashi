@@ -3,7 +3,8 @@
 // The screen of test_canvas_when_seen.py: motion that never ends over a full-screen canvas. Without
 // arguments it runs. `-date <seconds>` draws that moment without motion. With `-slow <milliseconds>`
 // the renderer takes that long from the first tap on; it prints the date it is given, and each tap is
-// printed too. `-clips` draws one canvas of many clips and of images made at their call.
+// printed too. `-clips` draws one canvas of many clips and of images made at their call. `-trap <what>`
+// draws one canvas with something that cannot be painted.
 
 import SwiftUI
 import UIKit
@@ -66,6 +67,25 @@ private func clips(_ context: inout GraphicsContext, _ size: CGSize) {
     masked.clip(to: box(201, 0, 74, size.height))
     masked.clipToLayer { layer in layer.draw(squares[0], in: CGRect(x: 250, y: 500, width: 50, height: 50)) }
     for _ in 0..<3 { masked.fill(box(220, 480, 150, 150), with: .color(red: 1, green: 1, blue: 0)) }
+}
+
+/// A drawing that Core Graphics here refuses.
+private func refused(_ context: inout GraphicsContext, _ what: String) {
+    // Finite in points, past the range of numbers in pixels: the control point of a quadratic curve.
+    let curve = Path("0 0 m 7e307 0 10 10 q")!
+    switch what {
+    case "fill":
+        context.fill(curve, with: .color(.red))
+    case "clip":
+        context.clip(to: curve)
+    default:
+        // An image of four inks.
+        let inks = CGImage(width: 4, height: 4, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 16,
+                           space: CGColorSpaceCreateDeviceCMYK(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue),
+                           provider: CGDataProvider(data: Data(count: 64) as CFData)!, decode: nil,
+                           shouldInterpolate: false, intent: .defaultIntent)!
+        context.draw(Image(uiImage: UIImage(cgImage: inks)), in: CGRect(x: 0, y: 0, width: 40, height: 40))
+    }
 }
 
 private struct Backdrop: View {
@@ -136,6 +156,7 @@ private struct Screen: View {
 @main
 struct CanvasScreenApp: App {
     private let clipped = CommandLine.arguments.contains("-clips")
+    private let trap: String?
     private let fixed: Double?
     private let delay: Int
     init() {
@@ -145,10 +166,13 @@ struct CanvasScreenApp: App {
         }
         fixed = value("-date").map { Double($0)! }
         delay = value("-slow").map { Int($0)! } ?? 0
+        trap = value("-trap")
     }
     var body: some Scene {
         WindowGroup {
-            if clipped {
+            if let trap {
+                Canvas { context, _ in refused(&context, trap) }
+            } else if clipped {
                 Canvas { context, size in clips(&context, size) }.ignoresSafeArea()
             } else {
                 Screen(fixed: fixed, delay: delay)

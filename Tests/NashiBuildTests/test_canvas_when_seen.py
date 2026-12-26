@@ -155,6 +155,21 @@ class CanvasWhenSeenTests(unittest.TestCase):
                     found = tuple(pixel(3 * x + 1, 3 * y + 1)[:3])
                     self.assertTrue(all(abs(a - b) <= 2 for a, b in zip(found, expected)), (found, expected))
 
+    def test_what_cannot_be_painted_ends_the_process_without_a_picture(self):
+        for what, member in (("fill", "CGContext.addQuadCurve(to:control:)"), ("clip", "CGContext.addQuadCurve(to:control:)"),
+                             ("image", "CGContext.draw(_:in:byTiling:)")):
+            with self.subTest(what=what), tempfile.TemporaryDirectory(prefix="nashi-canvas-when-seen-") as directory:
+                session = Session(directory, self.executable, "-trap", what)
+                # No picture is asked for: the renderer's call alone has to end the process.
+                launched = subprocess.run([REPOSITORY / "nashi", "run", "canvas-screen", *session.arguments],
+                                          cwd=directory, env=session.environment, capture_output=True, text=True,
+                                          timeout=HANG_LIMIT)
+                expected = "unimplemented API reached: " + member
+                deadline = time.monotonic() + HANG_LIMIT
+                while expected not in launched.stderr + session.log():
+                    self.assertLess(time.monotonic(), deadline, launched.stderr + session.log()[-2000:])
+                    time.sleep(0.1)
+
     def test_a_slow_renderer_skips_entries_and_lets_input_in_between_passes(self):
         with tempfile.TemporaryDirectory(prefix="nashi-canvas-when-seen-") as directory:
             with Session(directory, self.executable, "-slow", "200") as session:

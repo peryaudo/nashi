@@ -110,12 +110,7 @@ internal struct CanvasGeometry: Sendable {
         return context
     }
 
-    /// How much of each pixel of `region` the filled or stroked path covers.
-    func coverage(of path: Path, _ operation: ShapeOperation, device: CGAffineTransform, region: PixelRect) -> [UInt8] {
-        let none = [UInt8](repeating: 0, count: region.count)
-        // A transform without an inverse leaves no area.
-        guard path.paintedEdges(operation) != nil, device.isInvertible,
-              let context = drawingContext(device, region: region) else { return none }
+    private func add(_ path: Path, to context: CGContext) {
         for element in path.elements {
             switch element {
             case .move(let p): context.move(to: p)
@@ -125,6 +120,29 @@ internal struct CanvasGeometry: Sendable {
             case .closeSubpath: context.closePath()
             }
         }
+    }
+
+    /// One pixel of `region` that draws in user space: what a drawing that is painted later would trap
+    /// on is tried in it at the call.
+    func probe(_ device: CGAffineTransform, region: PixelRect) -> CGContext? {
+        guard !region.isEmpty else { return nil }
+        return drawingContext(device, region: PixelRect(x: region.x, y: region.y, width: 1, height: 1))
+    }
+
+    /// Traps, as painting the fill of the path would, on coordinates Core Graphics refuses.
+    func checkFill(of path: Path, _ style: FillStyle, device: CGAffineTransform, region: PixelRect) {
+        guard path.paintedEdges(.fill(style)) != nil, device.isInvertible,
+              let context = probe(device, region: region) else { return }
+        add(path, to: context)
+    }
+
+    /// How much of each pixel of `region` the filled or stroked path covers.
+    func coverage(of path: Path, _ operation: ShapeOperation, device: CGAffineTransform, region: PixelRect) -> [UInt8] {
+        let none = [UInt8](repeating: 0, count: region.count)
+        // A transform without an inverse leaves no area.
+        guard path.paintedEdges(operation) != nil, device.isInvertible,
+              let context = drawingContext(device, region: region) else { return none }
+        add(path, to: context)
         let white = CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [1, 1, 1, 1])!
         switch operation {
         case .fill(let style):
@@ -653,7 +671,10 @@ extension GraphicsContext {
         let area = region(of: bounds)
         guard !area.isEmpty else { return }
         var drawn = path.boundingRect
-        if case .stroke(let style) = operation {
+        switch operation {
+        case .fill(let style):
+            geometry.checkFill(of: path, style, device: device, region: area)
+        case .stroke(let style):
             drawn = drawn.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
             // What Core Graphics refuses of a stroke, it refuses here: one pixel of it is made at once.
             _ = geometry.coverage(of: path, operation, device: device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1))
@@ -695,7 +716,8 @@ extension GraphicsContext {
     }
 
     /// Draws `draw`'s user-space drawing of `rect` as it is, or as the mask of a shading. `deferred`,
-    /// `draw` runs when the layer is painted: it must then neither trap nor call the app.
+    /// `draw` runs when the layer is painted, and at the call only for the pixel at the middle, so that
+    /// it traps there; it must call no code of the app.
     @MainActor private func drawObject(in rect: CGRect, shading: Shading?, deferred: Bool,
                                        _ draw: @escaping @MainActor (CGContext) -> Void) {
         let geometry = surface.geometry
@@ -713,6 +735,13 @@ extension GraphicsContext {
             return read(context, area)
         }
         let made = deferred ? nil : object()
+        if deferred {
+            let middle = geometry.pixelRect(of: CGRect(x: rect.midX, y: rect.midY, width: 0, height: 0), device: device)
+            // `pixelRect` leaves a pixel around: the middle itself is the next one in.
+            if let context = geometry.probe(device, region: PixelRect(x: middle.x + 1, y: middle.y + 1, width: 1, height: 1)) {
+                draw(context)
+            }
+        }
         let paint = shading.map { self.paint($0, bounds: rect) }
         let composition = composition(paintAlpha: paint?.alpha ?? 1)
         surface.record(clip: state.clip, holding: made?.data.count ?? 0) { bitmap, mask in
@@ -763,19 +792,17 @@ extension GraphicsContext {
         let area = region(of: bounds)
         guard !area.isEmpty else { return }
         let (font, face) = (text.font, text.face)
-        let fill: @MainActor (CGContext, Bool) -> Void = { context, filled in
+        let fill: @MainActor (CGContext) -> Void = { context in
             context.setFillColor(CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [1, 1, 1, 1])!)
-            Text.fillGlyphs(lines, font: font, face: face, origin: rect.origin, downward: true, in: context, filled: filled)
+            Text.fillGlyphs(lines, font: font, face: face, origin: rect.origin, downward: true, in: context)
         }
-        // A character without a glyph traps here, where its outline is first asked for.
-        if let context = geometry.drawingContext(device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1)) {
-            fill(context, false)
-        }
+        // A character without a glyph, or an outline Core Graphics refuses, traps here.
+        if let context = geometry.probe(device, region: area) { fill(context) }
         let paint = paint(shading, bounds: rect)
         let composition = composition(paintAlpha: paint.alpha)
         surface.record(clip: state.clip) { bitmap, mask in
             guard let context = geometry.drawingContext(device, region: area) else { return }
-            fill(context, true)
+            fill(context)
             composition.composite(colors(paint, device: device, region: area), coverage: alpha(read(context, area)), through: mask, onto: bitmap)
         }
     }

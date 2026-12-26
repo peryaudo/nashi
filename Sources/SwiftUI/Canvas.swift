@@ -105,7 +105,7 @@ extension Canvas: LayoutView {
         let geometry = surface.geometry
         let device = geometry.device(state.transform)
         // What the path's coverage would trap on traps here.
-        _ = path.paintedEdges(.fill(style))
+        geometry.checkFill(of: path, style, device: device, region: geometry.pixelBounds)
         if !inverse { state.clipBounds = state.clipBounds.intersection(path.boundingRect.applying(state.transform)) }
         state.clip {
             let mask = geometry.coverage(of: path, .fill(style), device: device, region: geometry.pixelBounds)
