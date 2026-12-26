@@ -180,4 +180,31 @@ func probe_CoreText_Runs_draw_under_context_state(_ r: Recorder) {
     draw("invisible", 128) { $0.setTextDrawingMode(.invisible) }
     draw("strokeMode", 128) { $0.setTextDrawingMode(.stroke); $0.setLineWidth(3) }
     draw("contextFontSize", 128) { $0.setFontSize(10) }
+    // Fonts with a matrix, under the identity text matrix and under the run's own.
+    let cases: [(String, CGFloat, CGAffineTransform, [(Double, Double)])] = [
+        ("fontScale", 64, CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0),
+         [(29, 50), (38, 50), (46, 50), (73, 50), (38, 85), (73, 85), (55, 110)]),
+        ("fontShear", 128, CGAffineTransform(a: 1, b: 0, c: 0.5, d: 1, tx: 0, ty: 0),
+         [(42, 40), (38, 100), (72, 100), (78, 40), (108, 100), (60, 40)]),
+    ]
+    for (name, size, matrix, spots) in cases {
+        var copy = matrix
+        let slanted = CTFontCreateWithName(regular as CFString, size, &copy)
+        for setRunMatrix in [false, true] {
+            guard let context = canvas() else { return }
+            context.textMatrix = .identity
+            context.textPosition = CGPoint(x: 20, y: 30)
+            let made = line(text("II", slanted))
+            for run in runs(made) {
+                if setRunMatrix {
+                    var own = CTRunGetTextMatrix(run)
+                    own.tx = context.textPosition.x
+                    own.ty = context.textPosition.y
+                    context.textMatrix = own
+                }
+                CTRunDraw(run, context, CFRangeMake(0, 0))
+            }
+            sample(name + (setRunMatrix ? ".runMatrix" : ".identity"), context, spots)
+        }
+    }
 }

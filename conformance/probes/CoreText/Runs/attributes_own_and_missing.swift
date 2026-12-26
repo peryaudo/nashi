@@ -3,6 +3,7 @@
 import CoreText
 import CoreGraphics
 import Foundation
+import UIKit
 import ProbeKit
 
 func probe_CoreText_Runs_attributes_own_and_missing(_ r: Recorder) {
@@ -155,4 +156,11 @@ func probe_CoreText_Runs_attributes_own_and_missing(_ r: Recorder) {
     let part = text("abcdef", font(bold, 25))
     part.removeAttribute(fontKey, range: NSRange(location: 3, length: 3))
     record("partFont", line(part))
+    // A UIKit font and color in the string: keys, name and size, whatever class the value is.
+    if let first = UIFont(name: bold, size: 23), let second = UIFont(name: gothicBold, size: 19) {
+        record("uiFont", line(NSAttributedString(string: "key", attributes: [.font: first])))
+        record("uiColor", line(NSAttributedString(string: "key", attributes: [.font: second, .foregroundColor: UIColor.blue])))
+    } else {
+        r.record("uiFont", false)
+    }
 }

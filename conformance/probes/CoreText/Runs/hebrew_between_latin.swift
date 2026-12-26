@@ -145,4 +145,14 @@ func probe_CoreText_Runs_hebrew_between_latin(_ r: Recorder) {
     let colored = text("a\u{05D0}\u{05D1}\u{05D2}b", plain)
     colored.addAttribute(key(kCTKernAttributeName), value: 2.0, range: NSRange(location: 2, length: 1))
     dump("split", line(colored))
+    // Also the line's own width and trailing whitespace.
+    func whole(_ name: String, _ string: String) {
+        let made = line(text(string, plain))
+        dump(name, made)
+        r.record(name + ".lineWidth", CTLineGetTypographicBounds(made, nil, nil, nil), as: .geometry)
+        r.record(name + ".lineTrailing", CTLineGetTrailingWhitespaceWidth(made), as: .geometry)
+    }
+    whole("latinThenLineFeed", "ab \u{05D0}\u{05D1}\n")
+    whole("latinThenSpace", "ab \u{05D2}\u{05D3} ")
+    whole("rightToLeftSpace", "\u{05D3}\u{05D4} ")
 }

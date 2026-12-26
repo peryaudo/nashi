@@ -143,4 +143,8 @@ func probe_CoreText_Runs_combining_mark_places(_ r: Recorder) {
     dump("circumflex", line(text("x\u{302}", plain)))
     dump("below", line(text("m\u{323}\u{301}n", plain)))
     dump("gothic", line(text("a\u{301}b", font(gothic, 100))))
+    var scale = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)
+    let stretched = CTFontCreateWithName(regular as CFString, 100, &scale)
+    dump("scaledAcute", line(text("q\u{301}a", stretched)))
+    dump("scaledBelow", line(text("m\u{323}\u{301}n", stretched)))
 }

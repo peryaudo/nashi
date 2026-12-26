@@ -10,7 +10,8 @@
 Public probes left failing:
 - `attributes_uikit_font`: the oracle records that the font of a run is a `UIFont` (and casts to `CTFont`), for a
   `UIFont` and for a `CTFont` in the string; the target answers a `CTFont`, which is no `UIFont`. It waits for the
-  two to be one class, as they are bridged on iOS. Keys, names and sizes agree.
+  two to be one class, as they are bridged on iOS. Keys, names and sizes agree; `attributes_own_and_missing`
+  judges those.
 - `fallback_run_fonts`, `fallback_run_structure`: font fallback for characters a registered font lacks
   ([LineMeasure gaps](LineMeasure.md)). The oracle's faces are HiraginoSans-W3 and -W6 and Menlo-Regular, which
   the target does not have; creating the line traps.

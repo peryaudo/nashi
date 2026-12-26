@@ -144,4 +144,8 @@ func probe_CoreText_Runs_removed_joiners(_ r: Recorder) {
                            ("joinerAlone", "\u{2060}")] {
         dump(name, line(text(string, plain)))
     }
+    for (name, string) in [("nonJoinerInside", "a\u{200C}b"), ("nonJoinerFirst", "\u{200C}ab"),
+                           ("nonJoinerLast", "ab\u{200C}"), ("override", "a\u{202E}bc")] {
+        dump(name, line(text(string, plain)))
+    }
 }

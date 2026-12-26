@@ -165,4 +165,33 @@ func probe_CoreText_Runs_image_bounds_glyphs(_ r: Recorder) {
             rect(prefix + ".noContext", CTRunGetImageBounds(run, nil, CFRangeMake(0, 0)))
         }
     }
+    // Fonts with a matrix, under the identity text matrix and under the run's own.
+    let matrices: [(String, CGAffineTransform)] = [
+        ("scale", CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)),
+        ("shear", CGAffineTransform(a: 1, b: 0, c: 0.5, d: 1, tx: 0, ty: 0)),
+    ]
+    for (name, matrix) in matrices {
+        var copy = matrix
+        let made = line(text("Hg", CTFontCreateWithName(regular as CFString, 100, &copy)))
+        for (i, run) in runs(made).enumerated() {
+            let prefix = name + ".run" + String(i)
+            context.textMatrix = .identity
+            rect(prefix + ".identity", CTRunGetImageBounds(run, context, CFRangeMake(0, 0)))
+            context.textMatrix = CTRunGetTextMatrix(run)
+            rect(prefix + ".runMatrix", CTRunGetImageBounds(run, context, CFRangeMake(0, 0)))
+            context.textMatrix = .identity
+        }
+    }
+    // A blank run away from the line's origin.
+    let blank = text("H ", plain)
+    blank.addAttribute(key(kCTForegroundColorAttributeName), value: CGColor(red: 1, green: 0, blue: 0, alpha: 1),
+                       range: NSRange(location: 1, length: 1))
+    let parted = line(blank)
+    let pieces = runs(parted)
+    r.record("blankAway.runCount", pieces.count)
+    if pieces.count == 2, let fresh = bitmap(), let moved = bitmap() {
+        rect("blankAway.fresh", CTRunGetImageBounds(pieces[1], fresh, CFRangeMake(0, 0)))
+        moved.textPosition = CGPoint(x: 30, y: 40)
+        rect("blankAway.moved", CTRunGetImageBounds(pieces[1], moved, CFRangeMake(0, 0)))
+    }
 }

@@ -143,4 +143,14 @@ func probe_CoreText_Runs_hebrew_letters_alone(_ r: Recorder) {
     dump("two", line(text("\u{05D0}\u{05D1} \u{05D2}\u{05D3}", plain)))
     dump("trailingSpace", line(text("\u{05D0}\u{05D1} ", plain)))
     dump("digits", line(text("\u{05D0} 12", plain)))
+    // Also the line's own width and trailing whitespace.
+    func whole(_ name: String, _ string: String) {
+        let made = line(text(string, plain))
+        dump(name, made)
+        r.record(name + ".lineWidth", CTLineGetTypographicBounds(made, nil, nil, nil), as: .geometry)
+        r.record(name + ".lineTrailing", CTLineGetTrailingWhitespaceWidth(made), as: .geometry)
+    }
+    whole("lineFeed", "\u{05D0}\u{05D1}\u{05D2}\n")
+    whole("joiner", "\u{05D0}\u{200D}\u{05D1}")
+    whole("twoSpaces", "\u{05D2}\u{05D3}  ")
 }

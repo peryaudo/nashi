@@ -143,4 +143,8 @@ func probe_CoreText_Runs_removed_hyphen_selector(_ r: Recorder) {
                            ("selectorInside", "a\u{FE00}b"), ("selectorLast", "ab\u{FE0F}")] {
         dump(name, line(text(string, plain)))
     }
+    for (name, string) in [("selectorBetween", "a\u{FE0F}b"), ("selectorSymbol", "\u{263A}\u{FE0F}"),
+                           ("firstSelectorLast", "ab\u{FE00}")] {
+        dump(name, line(text(string, plain)))
+    }
 }

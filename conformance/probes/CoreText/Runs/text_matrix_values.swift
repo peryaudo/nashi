@@ -153,6 +153,8 @@ func probe_CoreText_Runs_text_matrix_values(_ r: Recorder) {
         ("shear", CGAffineTransform(a: 1, b: 0, c: 0.2, d: 1, tx: 0, ty: 0)),
         ("rotation", CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: 0, ty: 0)),
         ("translation", CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: 5, ty: 3)),
+        ("skewUp", CGAffineTransform(a: 1, b: 0.3, c: 0, d: 1, tx: 0, ty: 0)),
+        ("skewBoth", CGAffineTransform(a: 1, b: 0.3, c: 0.2, d: 1, tx: 0, ty: 0)),
     ]
     for (name, matrix) in matrices {
         var copy = matrix

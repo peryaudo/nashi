@@ -184,4 +184,30 @@ func probe_CoreText_Runs_draw_runs_against_line(_ r: Recorder) {
         position("after" + String(i), each)
     }
     sample("runs", each, points)
+    // Both directions in one line, on a wider bitmap: vav and final nun are plain stems, and only the
+    // final nun reaches below the baseline.
+    func wide() -> CGContext? {
+        guard let context = CGContext(data: nil, width: 320, height: 256, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
+            r.record("wideContext", false)
+            return nil
+        }
+        context.saveGState()
+        context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 320, height: 256))
+        context.restoreGState()
+        return context
+    }
+    let mixed = line(text("ab \u{05D5}\u{05DF}", font(regular, 128)))
+    let spots: [(Double, Double)] = [(71, 100), (101, 100), (210, 100), (222, 100), (244, 100),
+                                     (210, 48), (244, 48)]
+    guard let wholeMixed = wide(), let eachMixed = wide() else { return }
+    wholeMixed.textPosition = CGPoint(x: 16, y: 60)
+    CTLineDraw(mixed, wholeMixed)
+    sample("mixedLine", wholeMixed, spots)
+    position("mixedLineAfter", wholeMixed)
+    eachMixed.textPosition = CGPoint(x: 16, y: 60)
+    for run in runs(mixed) { CTRunDraw(run, eachMixed, CFRangeMake(0, 0)) }
+    sample("mixedRuns", eachMixed, spots)
 }
