@@ -106,8 +106,8 @@ Not transcribed:
 
 Waiting on members the target does not declare; they stay unedited until the member is there.
 
-- `accessibility_symbol_images`: the accessibility members of `NSObject`, through which elements
-  that are not views are read.
+- `accessibility_symbol_images`: `accessibilityElementCount()` and `accessibilityElement(at:)` of `NSObject`, through
+  which it walks elements that are not views ([ObjectAccessibility](../UIKit/ObjectAccessibility.md)).
 
 Waiting on recordings:
 

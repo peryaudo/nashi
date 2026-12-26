@@ -74,49 +74,55 @@ availability and the declaration the type's page lists.
   status values are recorded there unchanged; the domain (all twenty Boolean values, the ear, and the raw values of
   the nine constants) is small and must be recorded whole.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Defaults, on an instance of `NSObject` and of an app subclass that overrides nothing:
+Each names the public probes that show it.
 
-- U1. Each of the seven properties: for `isAccessibilityElement` true or false; for the three strings nil or `""`;
-  traits raw value; frame zero or other; `accessibilityElements` nil or an empty array.
-- U2. `accessibilityHint` of a new `UIView`, `UILabel`, `UIButton` and `UISwitch`, detached and in a window.
+- U1: on an `NSObject`, an app subclass, a `UIResponder`, a view controller and a gesture recognizer the element flag is
+  false, the three strings and `accessibilityElements` nil, the traits 0 and the frame zero (`defaults_plain_object`,
+  `defaults_app_subclass`, `defaults_nonview_uikit_objects`).
+- U2: the hint of a new view, label, button, switch and text field is nil, detached and in a window, and so is
+  `accessibilityElements` (`hint_defaults_detached_views`, `hint_defaults_attached_views`).
+- U3–U5: every written value reads back, nil and `""` included; objects keep their values apart; a string written from a
+  mutable string keeps the old text; a written hint and frame read back with no window (`writes_on_plain_object`,
+  `writes_stay_with_their_object`, `strings_written_from_mutable_string`, `hint_and_value_written_on_views`,
+  `frame_written_without_window`).
+- U4: a written list reads back with its count, `[]` stays a list and nil removes it; the write changes no element flag
+  (`elements_written_on_plain_object`, `elements_emptied_and_removed`, `elements_keep_owner_flag`,
+  `elements_written_on_view`). Their `positions` records are -1 whatever the list holds, so order and identity are not
+  recorded; the target keeps the written array.
+- U6: a read and a write through `NSObject` or `AnyObject` reach the override (`override_read_through_base_types`,
+  `override_written_through_base_type`, `override_in_view_subclass`).
+- U7–U10: the inherited `accessibilityActivate()` returns false for every object, view and control asked, and runs no
+  action, changes no switch and focuses no field (the `activate_*` probes).
+- U11, U12: all status values are false but `isVideoAutoplayEnabled` and `isShakeToUndoEnabled`, the paired ear is 0
+  (`status_values_unchanged_simulator`); `left` 2, `right` 4, `both` 6 (`hearing_ear_constants`); `announcement` 1008,
+  `layoutChanged` 1001, `screenChanged` 1000, `pageScrolled` 1009, `pauseAssistiveTechnology` 1033,
+  `resumeAssistiveTechnology` 1034 (`notification_raw_values`).
+- U13: the four other notifications return, post nothing to `NotificationCenter.default` and change nothing on the
+  argument (the `post_*` probes).
 
-Writes and reads:
+## Bar button items
 
-- U3. Whether each written value reads back on a plain object, nil and `""` included, and whether two objects keep
-  their values apart. A string written from a mutable `NSMutableString` and then changed: the old or the new text.
-- U4. `accessibilityElements` on a plain object and on a view: after writing a list, the same count, order and instances
-  (`===`)? After writing `[]`, `[]` or nil? After writing nil? Is an element's own `isAccessibilityElement` or the
-  owner's changed by the write?
-- U5. `accessibilityHint` written on a view and on a label reads back; a written frame with no window reads back.
+`defaults_nonview_uikit_objects`: an item made with the title "Done" is an element, with the title as label, no value
+and no hint, the trait `button` and a zero frame. The target answers so for an item with a title or with no content, and
+keeps written values. It ends the process on the unwritten label of a system item, an image item without a title or a
+custom view, the unwritten traits of a disabled item or a custom view, and the unwritten element flag of a custom view.
 
-Overrides:
+## Defaults of labels and switches that differ between recordings
 
-- U6. A subclass of `NSObject` that overrides each member: what a read through a variable typed `NSObject` or
-  `AnyObject` answers, and whether a write through it reaches the override's setter. The same for a `UIView`,
-  `UILabel` and `UISwitch` subclass, and what `super` reads inside the override.
-
-Activation, the return value and what else happens:
-
-- U7. A plain `NSObject`, and a subclass whose override returns true.
-- U8. A new and an attached `UIView`, a `UILabel`, a `UIView` with a tap gesture recognizer (does its action run?).
-- U9. `UIButton` with a `touchUpInside` and a primary action (do they run?), enabled and disabled; a `UIControl`;
-  `UISwitch` (does `isOn` change, is `valueChanged` sent?); `UITextField` (does it become first responder?).
-- U10. An object with `isAccessibilityElement` false and one with true: does the answer depend on it?
-
-UIAccessibility:
-
-- U11. Each status value and `hearingDevicePairedEar.rawValue` on the unchanged simulator.
-- U12. Raw values of the six notification constants and the three ear constants; whether `both` equals
-  `[left, right]`.
-- U13. `post` with nil, a string and a view argument for each constant: it returns, and whether an observer on
-  `NotificationCenter.default` sees anything, or a property of the argument changes.
+`override_in_label_subclass`, `override_in_switch_subclass`, `elements_written_on_view` and
+`hint_and_value_written_on_views` record, with no session, that a `UILabel` with text is an element labelled by the text
+with trait `staticText`, and that a `UISwitch` is an element with value "1" or "0": the values of "Under an
+accessibility client" in AccessibilityBasics, whose own probes record false, nil and no trait for the same reads. The
+probes of an area run in one launch in id order, so something an earlier probe did may have switched the process over;
+the recordings do not say what. The target keeps AccessibilityBasics.
 
 ## Under an accessibility client
 
 The defaults a view reads under a session are those of AccessibilityBasics. No recording holds `accessibilityHint`,
-an object that is no view, or a list an app writes; the oracle's host app does not show them.
+an object that is no view, or a list an app writes; the oracle's host app does not show them. The target ends the
+process when a session's tree is asked for and a view holds a written list.
 
 ## Ended the process
 

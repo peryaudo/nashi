@@ -159,6 +159,40 @@ open class UIBarButtonItem: UIBarItem {
     internal override var ignoresContent: Bool { systemItem != nil }
     internal override func enabledChanged() { (customView as? UIControl)?.isEnabled = isEnabled }
 
+    // docs/spec/UIKit/ObjectAccessibility.md, "Bar button items": an element that is a button and is named
+    // by its title. What a disabled item, a custom view and an item without a title read is not recorded.
+    private var writtenIsAccessibilityElement: Bool?
+    private var writtenAccessibilityLabel: String??
+    private var writtenAccessibilityTraits: UIAccessibilityTraits?
+    open override var isAccessibilityElement: Bool {
+        get {
+            if let writtenIsAccessibilityElement { return writtenIsAccessibilityElement }
+            if customView != nil { nashiUnimplemented("UIBarButtonItem.isAccessibilityElement with a custom view") }
+            return true
+        }
+        set { writtenIsAccessibilityElement = newValue }
+    }
+    open override var accessibilityLabel: String? {
+        get {
+            if let writtenAccessibilityLabel { return writtenAccessibilityLabel }
+            if customView != nil || systemItem != nil || (title == nil && image != nil) {
+                nashiUnimplemented("UIBarButtonItem.accessibilityLabel of an item without a title")
+            }
+            return title
+        }
+        set { writtenAccessibilityLabel = .some(newValue) }
+    }
+    open override var accessibilityTraits: UIAccessibilityTraits {
+        get {
+            if let writtenAccessibilityTraits { return writtenAccessibilityTraits }
+            if customView != nil || !isEnabled {
+                nashiUnimplemented("UIBarButtonItem.accessibilityTraits of a disabled or custom view item")
+            }
+            return .button
+        }
+        set { writtenAccessibilityTraits = newValue }
+    }
+
     // The selectors of the inherited accessors, which a button item answers and UIBarItem does not.
     @objc private var selectorTitle: String? {
         @objc(title) get { title }

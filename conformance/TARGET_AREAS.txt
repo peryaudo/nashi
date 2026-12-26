@@ -270,3 +270,4 @@ UIKit/CommonSymbols
 Symbols/SymbolEffects
 CoreText/ParagraphStyles
 SwiftUI/PathBuilding
+UIKit/ObjectAccessibility

@@ -97,26 +97,21 @@ rows stay open: they have no public view type to derive their properties from, a
 | flag | `1/1/1/0/0/5/0` | `UISwitch` | `null` | `"1"` | 9007199254740993 | `[345.666667,873.333333,63,28]` |
 | back | `0/0/0/0/0/2/0/0/0/0/0/0/0/0/0/0` | `<private>` | `"Clear text"` | `null` | 1 | `[290.666667,493.666667,19.666667,19]` |
 
-## Declared on `UIView` only
-
-- The five properties are `NSObject` members on iOS. Nashi declares them on `UIView` (memo D1), so reading them on an
-  object that is not a view (an `NSObject`, a `UIBarButtonItem`, a `UIAccessibilityElement`) does not compile on the target.
-
 ## Element lists
 
-- `accessibilityElements`, `accessibilityElementCount()` and `accessibilityElement(at:)` answer as recorded for a new view. Writing a list, and reading these of a view that lists its own elements, end the process.
-  What a hosting view answers is not established; the target answers as for a new view.
+- `accessibilityElementCount()` and `accessibilityElement(at:)` answer as recorded for a new view, and are declared on
+  `UIView` alone. They end the process on a view that was given a list or that lists its own elements, and so does
+  writing a list to the latter. What a hosting view answers is not established; the target answers as for a new view.
 
 ## Not declared, outside the area
 
-- The `UIAccessibility` namespace: notifications and their posting (`post(notification:argument:)`, the
-  `…DidChangeNotification` names), and the status queries (`isVoiceOverRunning` and the other settings).
+- The rest of the `UIAccessibility` namespace ([ObjectAccessibility](ObjectAccessibility.md) names it).
 - Custom actions and rotors (`accessibilityCustomActions`, `UIAccessibilityCustomAction`, the action methods of
   `UIAccessibilityAction` such as increment, decrement, activate, escape, scroll, zoom).
-- Containers: what `accessibilityElements`, `accessibilityElementCount()` and `accessibilityElement(at:)` answer for anything but a new view, their relatives, `accessibilityContainer`,
+- Containers: what `accessibilityElementCount()` and `accessibilityElement(at:)` answer for anything but a new view, their relatives, `accessibilityContainer`,
   `accessibilityContainerType`, `UIAccessibilityElement`, `accessibilityFrameInContainerSpace`, and the
   `accessibilityElements` member of a tree node, which only the segmented control of a SwiftUI `Picker` has on the target.
-- The other properties of the informal protocol: `accessibilityHint`, `accessibilityPath`,
+- The other properties of the informal protocol: `accessibilityPath`,
   `accessibilityActivationPoint`, `accessibilityLanguage`, `accessibilityElementsHidden`, `accessibilityViewIsModal`,
   `shouldGroupAccessibilityChildren`, `accessibilityNavigationStyle`, the attributed variants of label, value and hint,
   `accessibilityRespondsToUserInteraction`, `accessibilityUserInputLabels`, `accessibilityTextualContext`, the block-based

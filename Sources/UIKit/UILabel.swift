@@ -54,10 +54,13 @@ open class UILabel: UIView {
         backgroundColor = .clear
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
-    internal init(navigationFrame: CGRect, drawingColor: UIColor? = nil) {
+    // Convenience, so that an app's subclass inherits `init()`: an internal designated initializer
+    // is one a subclass in another module cannot inherit.
+    internal convenience init(navigationFrame: CGRect, drawingColor: UIColor? = nil) {
+        self.init(frame: navigationFrame)
+        backgroundColor = nil
         self.drawingColor = drawingColor
         storedTextColor = drawingColor ?? .label
-        super.init(frame: navigationFrame)
     }
     open var text: String? { didSet { if drawingColor != nil { setNeedsLayout() } } }
     fileprivate var storedTextColor: UIColor

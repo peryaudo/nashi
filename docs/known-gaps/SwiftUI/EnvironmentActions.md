@@ -29,16 +29,6 @@ every other name has no declaration on the target. Pages are under https://devel
 - Reduce Motion switched on: no way to set it on the oracle from a probe, and the target has no setting for it.
 - The other accessibility values of the environment (`accessibilityReduceTransparency`, `accessibilityDifferentiateWithoutColor`, and the rest).
 
-## Probes that wait for declarations of other areas
-
-The names below are not declared on the target, so these public probes do not build there.
-
-- `motion_matches_accessibility`: the type `UIAccessibility` with `isReduceMotionEnabled`
-  ([AccessibilityBasics](../UIKit/AccessibilityBasics.md)).
-- `dismiss_pushed_destination_link`: `isAccessibilityElement`, `accessibilityTraits` and `accessibilityActivate()` on
-  `NSObject`, which the target declares on `UIView` alone; the probe reads them to follow a destination link. Its golden
-  records that the oracle's probe could not follow the link either (`activated` false).
-
 ## Probes that fail on `body` counts
 
 No rule was found for how often a view that reads `dismiss` is evaluated (memo, Q11), so the target keeps its general behavior, which evaluates such a

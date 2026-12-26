@@ -30,3 +30,32 @@ The area covers eight accessibility members of `NSObject`, and of `UIAccessibili
 
 - Settings cannot be switched on: no probe can change them on the oracle, and the target has no setting for them.
 - What these members read for an object that is no view under an accessibility client is not recorded.
+- Of bar button items, the unwritten label of a system item, an image item or a custom view, the traits of a disabled
+  item and of a custom view, and the element flag of a custom view end the process. `UITabBarItem` and other objects
+  that are no view read the defaults of `NSObject`.
+- The count and index of a view that was given a list, and the session's tree of one, end the process.
+- `post(notification:argument:)` ends the process for `pauseAssistiveTechnology` and `resumeAssistiveTechnology`: their
+  argument is an identifier of `AssistiveTechnologyIdentifier`, which is not declared.
+
+## Public probes left failing
+
+Waiting on types the target does not declare (`UIButton`, `UIAction`, `UIControl.Event`):
+`activate_bare_control`, `activate_by_element_flag`, `activate_disabled_button`, `activate_enabled_button`,
+`activate_override_in_button_subclass`, `activate_switch`, `hint_defaults_attached_views`,
+`hint_defaults_detached_views`.
+
+Their `positions` records are -1 on the oracle and the positions on the target: the probe's `(read ?? []).map` takes
+`Optional.map` on Apple's compiler and `Array.map` on Nashi's. A probe with the list's type written out settles them:
+`elements_emptied_and_removed`, `elements_keep_owner_flag`, `elements_written_on_plain_object`,
+`elements_written_on_view`.
+
+Their recorded defaults of a label or a switch are those of an accessibility client, against the goldens of
+AccessibilityBasics (memo, "Defaults of labels and switches that differ between recordings"). A recording in a fresh
+launch that reads them before and after each call would settle it:
+
+| Probe | Records | Oracle | Target |
+|---|---|---|---|
+| `elements_written_on_view` | `initial` and `written.itemsAreElements`, the label | true | false |
+| `hint_and_value_written_on_views` | `labelText` | "Changed" | nil |
+| `override_in_label_subclass` | `initial.element`, `.label`, `.traits` | false, "my Total", 65600 | true, "my nil", 65536 |
+| `override_in_switch_subclass` | `initial.element`, `.value`, `.traits`, `written.value` | false, "my 1", 9007199254806529, "my 1" | true, "my nil", 65536, "my seven" |

@@ -29,8 +29,7 @@ https://developer.apple.com/documentation/swiftui.
 ## Probes that wait on the target
 
 - `SwiftUI/ListStyling/delete_accessibility_action` and `SwiftUI/ListStyling/delete_static_and_nil` wait for `UIAccessibilityCustomAction`
-  (with its `actionHandler`, `target` and `selector`) and for `accessibilityCustomActions`, and for the accessibility members they read on
-  any `NSObject`, which the target declares on `UIView` alone. They record what the host offers in place of the swipe, and the calls.
+  (with its `actionHandler`, `target` and `selector`) and for `accessibilityCustomActions`. They record what the host offers in place of the swipe, and the calls.
 
 ## Probes that differ in single pixels (PROMPT.md §7.6)
 

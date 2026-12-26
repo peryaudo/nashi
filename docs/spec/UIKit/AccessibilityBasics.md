@@ -99,7 +99,9 @@ Oracle material cited:
 - `accessibilityElements` (`[Any]?`, read-write; iOS 8.0), `accessibilityElementCount()` (returns `Int`) and `accessibilityElement(at:)` (returns `Any?`) are documented on `NSObject` too
   (N/accessibilityelements, N/accessibilityelementcount(), N/accessibilityelement(at:), read 2026-12-22). `api-docs` names them on `UIView` in the D1 form. What a new view answers is recorded by the
   accessibility probes of `SwiftUI/Sheet`; other container behavior stays out of scope. Their goldens record no list, a count of 0 and no element at index 0 for a new view. The target answers so for every view that
-  has no elements of its own, and ends the process on a written list and on reading a view that lists its own elements (the segmented control under a session).
+  has no elements of its own. It keeps a written list ([ObjectAccessibility](ObjectAccessibility.md)), ends the process on
+  the count and index of a view that was given one, and on the container members of a view that lists its own elements
+  (the segmented control under a session).
 - The implementation keeps explicit writes, and reads the values of "Under an accessibility client" or the
   host-window defaults for a property the app has not written.
 

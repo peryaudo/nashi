@@ -58,10 +58,9 @@ Animated changes of these values other than a scale and its anchor ([Animations]
 
 ## Public probes waiting for names of other areas
 
-These do not build on the target until the named type or member is declared (ScrollContainers, the accessibility modifiers, and no area yet for the last).
+These do not build on the target until the named type or member is declared (ScrollContainers, and no area yet for the last).
 
 - `ScrollView` (ScrollContainers): `position_scroll_proposal`.
-- The accessibility members of `NSObject`: `zindex_accessibility_order`.
 - `UIViewRepresentable`, which the probes use to put a named `UIView` under a touch: `hit_clip_shape_corner`, `hit_clipped_overflow`,
   `hit_content_shape_accessibility_kind`, `hit_content_shape_even_odd`, `hit_content_shape_interaction_kind`, `hit_content_shape_preview_kinds`,
   `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`, `hit_disabled_container`, `hit_disabled_front_sibling`,

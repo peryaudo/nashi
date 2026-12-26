@@ -315,6 +315,9 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
             return "{\"label\":\(label),\"value\":\(value),\"traits\":\(element.traits.rawValue),\"frame\":\(rect(element.frame))}"
         }
         accessibilityFields += ",\"accessibilityElements\":[\(entries.joined(separator: ","))]"
+    } else if view.accessibilityElements != nil {
+        // No recording holds the tree of a view whose list the app gave.
+        nashiUnimplemented("UIView.accessibilityElements in the session's tree")
     }
     let node = """
         {"class":\(classJSON)\(inputFields)\(accessibilityFields),"frame":\(frame),"bounds":\(bounds),

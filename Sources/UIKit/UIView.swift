@@ -1284,24 +1284,29 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { writtenAccessibilityFrame ?? (UIView.servesAccessibility ? screenRect(bounds) : .zero) }
         set { writtenAccessibilityFrame = newValue }
     }
-    // docs/spec/UIKit/AccessibilityBasics.md: what a new view answers. A written list and the list of a view
-    // that has elements of its own are not specified.
+    // docs/spec/UIKit/AccessibilityBasics.md: what a new view answers. What a view that lists elements of
+    // its own, or one that was given a list, answers as a container is not specified.
     private func requireNoElements(_ member: String) {
         if listedAccessibilityElements != nil { nashiUnimplemented(member) }
     }
     open override var accessibilityElements: [Any]? {
         get {
             requireNoElements("UIView.accessibilityElements")
-            return nil
+            return super.accessibilityElements
         }
-        set { if newValue != nil { nashiUnimplemented("UIView.accessibilityElements") } }
+        set {
+            if newValue != nil { requireNoElements("UIView.accessibilityElements") }
+            super.accessibilityElements = newValue
+        }
     }
     open func accessibilityElementCount() -> Int {
         requireNoElements("UIView.accessibilityElementCount()")
+        if accessibilityElements != nil { nashiUnimplemented("UIView.accessibilityElementCount()") }
         return 0
     }
     open func accessibilityElement(at index: Int) -> Any? {
         requireNoElements("UIView.accessibilityElement(at:)")
+        if accessibilityElements != nil { nashiUnimplemented("UIView.accessibilityElement(at:)") }
         return nil
     }
     // NSObject's member (docs/spec/UIKit/ObjectAccessibility.md): a view activates nothing of its own.
