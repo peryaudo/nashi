@@ -1090,7 +1090,12 @@ public struct ToolbarItemPlacement {
     }
     @MainActor @preconcurrency public required dynamic init?(coder aDecoder: NSCoder) { nashiUnimplemented("UIHostingController.init(coder:)") }
     // The views go with their controller, also where the graph still holds itself.
-    isolated deinit { engine.root.endTasks() }
+    isolated deinit {
+        if engine.appearedOutsideWindow && !engine.hasBeenInWindow {
+            for disappear in engine.root.transferNavigationAppearance() { disappear() }
+        }
+        engine.root.endTasks()
+    }
     @MainActor @preconcurrency public var rootView: Content { didSet {
         if let host = viewIfLoaded as? HostingView { host.root = rootView; host.setNeedsLayout() }
         else { engine.rootRevision = engine.nextRevision() }
@@ -1099,7 +1104,11 @@ public struct ToolbarItemPlacement {
     // ViewCore H1 and H2: size proposals do not load the hosting view.
     @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize {
         engine.refreshRoot?()
-        engine.askedForSize = true
+        engine.loadSizedHost = { [weak self] in
+            self?.loadViewIfNeeded()
+            return self?.viewIfLoaded as? HostingView
+        }
+        engine.renderOutsideWindow()
         return engine.sizeThatFits(rootView, proposal: size)
     }
     @MainActor @preconcurrency open override var prefersStatusBarHidden: Bool { engine.systemParts.statusBarHidden || super.prefersStatusBarHidden }

@@ -92,9 +92,10 @@ What the goldens record. A question not named here has its answer in its probes'
   (`tasks_of_unlike_priority_each`). A `Group` of two and a `ForEach` of three start one action each, an `EmptyView`
   and an empty `Group` none (`task_on_groups_and_empty_content`), and so a controller without a window
   (`task_in_controller_without_window`).
-- U5 (oracle). On a controller without a window, `sizeThatFits(in:)` alone and a layout alone start nothing. A layout
-  after `sizeThatFits(in:)` runs `onAppear` and starts the actions, not inside the call; releasing the controller
-  cancels them (`tasks_in_sized_controller_without_window`).
+- U5 (oracle). On a controller never put in a window, a layout alone starts nothing, also after a state write and another
+  layout (`task_in_controller_without_window`). After `sizeThatFits(in:)`, with or without a layout, `onAppear` runs
+  and the actions start, not inside the call; a later write of the `id` restarts without a layout; releasing the
+  controller runs `onDisappear` and cancels (`tasks_in_sized_controller_without_window`).
 - U6 to U8 (oracle). An action written in `body` is on the main thread, also after suspensions; a passed `nonisolated`
   function and another actor's method are not, a `@MainActor` method is (`actor_of_closure_in_body`,
   `actor_of_passed_functions`). The priority is the one given, `userInitiated` without one
@@ -268,13 +269,9 @@ How the timed records are made:
 - `model_written_id_runs` asks a chain of 4 writes into an `@Observable` model in place of `@State`, at once and
   after a 100 ms sleep. The oracle's three runs did not agree, so it is quarantined without a golden: whether the limit
   holds for such a model is not known, and the target keeps it to `@State`.
-- `tasks_in_sized_controller_without_window` records, for a controller never put in a window, `onAppear` and the actions
-  after `sizeThatFits` alone, after a bounds change with layout alone, after both, and after the controller's release
-  (U5).
-- `task_in_controller_without_window` and `tasks_in_sized_controller_without_window` then write a `task(id:)` value,
-  wait without a layout, lay out again and release the controller, and record the ids that start, the cancellations and
-  `onDisappear`. Until they are recorded, the target's rendering on a new layout only, and no `onDisappear` at release,
-  are not known to hold.
+- `tasks_in_sized_controller_without_window` records, for controllers never put in a window, the callbacks and actions
+  after `sizeThatFits` alone, after layout alone and after both, after a later write of the `id` without and with a
+  layout, and after release (U5).
 
 ## Not probed
 
@@ -283,3 +280,6 @@ How the timed records are made:
 - The session's clock (R3): no probe drives a session.
 - U17: writes a few milliseconds apart, by the action or from outside. Chains with sleeps of 1, 8 and 20 ms would
   settle it.
+- U5: `sizeThatFits` on a controller outside a window whose content holds no state, and a controller taken into a window
+  after it was sized. The target treats content without state as it treats the probe's, and renders nothing outside a
+  window once the controller has been in one. Recording `onAppear` and an action in both would settle it.

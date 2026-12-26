@@ -24,4 +24,3 @@ The two declared modifiers have their entries under `SwiftUI/View`, because `Vie
 - `task` on the content of a `Menu` or on the content of a dialog.
 - Under `clock mode manual` no frame passes until the clock is advanced, so a third change of `id` that an action
   writes since the last advance starts no action.
-- A hosting controller outside a window draws nothing again after a later change of state, unless it is laid out again.
