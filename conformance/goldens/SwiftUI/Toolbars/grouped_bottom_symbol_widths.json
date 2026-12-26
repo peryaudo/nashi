@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/Toolbars/grouped_bottom_symbol_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupedLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "chevron": [127.333333, 810.666667, 16.0, 22.666667],
+        "people": [231.333333, 809.333333, 46.666667, 25.333333],
+        "share": [176.5, 807.0, 24.666667, 30.0]
+      }
+    },
+    {
+      "key": "groupedShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [111.0, 290.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8a813657bc4ce221c77df4a0403b214bd3cf86a14949261b694a436ec7245d3"
+}

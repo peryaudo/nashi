@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/Toolbars/trailing_text_button_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shortLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "title": [345.333333, 74.5, 24.666667, 19.0]
+      }
+    },
+    {
+      "key": "shortShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [329.0, 385.0]
+      ]
+    },
+    {
+      "key": "longLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "title": [221.333333, 74.5, 148.666667, 19.0]
+      }
+    },
+    {
+      "key": "longShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [205.0, 385.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21262dda03825bee87cbd8638c94aa949b10e7011932c7751d819d49c11026f0"
+}

@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/Toolbars/bottom_text_between_spacers_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shortLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "title": [185.833333, 803.0, 30.333333, 38.0]
+      }
+    },
+    {
+      "key": "shortShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [177.0, 224.0]
+      ]
+    },
+    {
+      "key": "longLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "title": [183.833333, 803.0, 34.333333, 38.0]
+      }
+    },
+    {
+      "key": "longShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [177.0, 224.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95e93e3cfac018767b4c7f7dde8ba2a34ef8ce9bbddcd80eb1bc26ef91cb26d3"
+}

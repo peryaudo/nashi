@@ -1,0 +1,45 @@
+{
+  "probe": "SwiftUI/Toolbars/bottom_text_between_buttons_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shortLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "after": [229.666667, 809.333333, 46.666667, 25.333333],
+        "before": [128.666667, 810.666667, 16.0, 22.666667],
+        "title": [173.5, 803.0, 30.333333, 38.0]
+      }
+    },
+    {
+      "key": "shortShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [113.0, 288.0]
+      ]
+    },
+    {
+      "key": "longLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "after": [229.666667, 809.333333, 46.666667, 25.333333],
+        "before": [128.666667, 810.666667, 16.0, 22.666667],
+        "title": [171.5, 803.0, 34.333333, 38.0]
+      }
+    },
+    {
+      "key": "longShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [113.0, 288.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29721f3fd6b497a640a41f7173b2c1d1d2729ed6b56ea77fe9971b1e6ba354ac"
+}

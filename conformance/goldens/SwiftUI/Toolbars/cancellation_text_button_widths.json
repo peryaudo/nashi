@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/Toolbars/cancellation_text_button_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shortLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "title": [32.0, 74.5, 24.666667, 19.0]
+      }
+    },
+    {
+      "key": "shortShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 72.0]
+      ]
+    },
+    {
+      "key": "longLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "title": [32.0, 74.5, 148.666667, 19.0]
+      }
+    },
+    {
+      "key": "longShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 196.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2e252c4aee343438361200ed3e25c8703a777400903d1a2eee5bc355d6d3e50"
+}
