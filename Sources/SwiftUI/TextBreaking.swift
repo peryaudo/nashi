@@ -79,11 +79,7 @@ extension Text {
         var start = 0, place = 0
         while start < characters.count - 1 {
             while places[place] <= start { place += 1 }
-            func fits(_ end: Int) -> Bool {
-                var part = line[characters[start]..<characters[end]]
-                while part.last?.isWhitespace == true { part.removeLast() }
-                return width(part) <= limit
-            }
+            func fits(_ end: Int) -> Bool { width(trimmed(line[characters[start]..<characters[end]])) <= limit }
             let count = longest(places.count - place) { fits(places[place + $0 - 1]) }
             var end = count > 0 ? places[place + count - 1]
                 : start + max(1, longest(places[place] - start) { fits(start + $0) })
@@ -94,6 +90,13 @@ extension Text {
         }
         guard wrapped.count == 2 else { return wrapped }
         return movingShortEnd(wrapped, of: line, places: places.map { characters[$0] }, width: width)
+    }
+
+    // Without the white space it ends in, and still a part of its paragraph, as `width` needs.
+    private static func trimmed(_ line: Substring) -> Substring {
+        var kept = line
+        while kept.last?.isWhitespace == true { kept.removeLast() }
+        return kept
     }
 
     // The only word of a line: its one part between spaces, or the one of several that has a letter or a digit.
@@ -131,9 +134,7 @@ extension Text {
         }
         guard let place else { return lines }
         let moved = [line[..<place], line[place..<lines[1].endIndex]]
-        func widest(_ parts: [Substring]) -> CGFloat {
-            parts.map { width(Substring($0.reversed().drop(while: \.isWhitespace).reversed())) }.max() ?? 0
-        }
+        func widest(_ parts: [Substring]) -> CGFloat { parts.map { width(trimmed($0)) }.max() ?? 0 }
         return widest(moved) < widest(lines) ? moved : lines
     }
 

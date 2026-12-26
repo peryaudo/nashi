@@ -3807,6 +3807,30 @@ precondition(germanSize.width > englishSize.width)
                     self.assertLess(trapped.returncode, 0, trapped.stderr)
                     self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr)
 
+    def test_swiftui_short_last_word_in_a_text_of_two_sizes(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-short-end-parts-") as scratch:
+            executable = Path(scratch) / "short-end-parts"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIShortEndParts.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            small, large, both = (tuple(map(float, line.split())) for line in run.stdout.splitlines())
+            # The large part alone takes two lines.
+            self.assertGreater(large[1], 60)
+            self.assertLess(large[1], 90)
+            # "iiiiiiiiiiiiiiii WW " and its space; the moved second line would be some 235 wide.
+            self.assertLess(large[0], 200)
+            self.assertEqual(both[0], max(small[0], large[0]))
+            self.assertAlmostEqual(both[1], small[1] + large[1], delta=1)
+
     def test_swiftui_long_japanese_text_layout_is_fast(self):
         with tempfile.TemporaryDirectory(prefix="nashi-long-text-") as scratch:
             executable = Path(scratch) / "long-text"
