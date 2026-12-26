@@ -480,8 +480,15 @@ def adr_sections(decisions, goal):
 
 def probe_sentences(section):
     """The sentences of an ADR's section that speak of probes."""
-    lines = section.split("\n")[1:]
-    return [sentence for line in lines for sentence in re.split(r"(?<=[.!?])\s+", line.strip().lstrip("- "))
+    # A bullet or paragraph may be wrapped over several lines.
+    blocks = [""]
+    for line in map(str.strip, section.split("\n")[1:]):
+        item = re.match(r"(?:[-*+]|[0-9]+\.)\s+", line)
+        if item or not line or line.startswith(("#", "|")):
+            blocks.append(line[item.end():] if item else line)
+        else:
+            blocks[-1] = f"{blocks[-1]} {line}".lstrip()
+    return [sentence for block in blocks for sentence in re.split(r"(?<=[.!?])\s+", block)
             if re.search(r"\bprobes?\b", sentence, re.I)]
 
 
@@ -851,10 +858,14 @@ class ItemStart:
         self.sent_exchanges.update(exchanges)
         reopened = self.collect_implementer_disputes(done, before)
 
-        def with_reopened(answer, reopened):
+        def with_reopened(answer):
+            # An answer asked for again does not take back what an earlier one raised.
             return dict(answer, probeFindings=[*answer.get("probeFindings", []), *reopened]) if reopened else answer
 
-        done = with_reopened(done, reopened)
+        def still_answered():
+            return frozenset(number for number in given - self.disputed() if number in self.probe_answers)
+
+        done = with_reopened(done)
 
         def left_unmet():
             # After a refused command, findings do not carry the unmet on (ADR-0219).
@@ -868,7 +879,7 @@ class ItemStart:
         def ask_again(question, history):
             nonlocal done, given, refusal
             self.open_points.extend(open_points("implementer", done))
-            given = given - self.disputed()
+            given = still_answered()
             retry_numbers = finding_number_task(RAISED_AGAIN, given)
             retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{retry_numbers}"
             retry_task = f"{task.removesuffix(numbers)}{retry_numbers}\n{history}{question}"
@@ -878,7 +889,8 @@ class ItemStart:
                                     fresh_task=self.worker_handoff(retry_task,
                                         [exchanges[number] for number in exchanges if number in given], IMPLEMENTER_GOAL))
             refusal = self.steps.refusal
-            done = with_reopened(done, self.collect_implementer_disputes(done, before))
+            reopened.extend(self.collect_implementer_disputes(done, before))
+            done = with_reopened(done)
 
         if left_unmet() and not refusal:
             ask_again("Could a probe settle what you reported in unmet? "
@@ -901,6 +913,7 @@ class ItemStart:
             response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
             self.record_review_answer("Implementer", response)
             self.review_pending = False
+        given = frozenset(number for number in given if number in self.probe_answers)
         return done.get("probeFindings", []), given, done["summary"]
 
     def record_codex_check_failure(self, name, check, detail):

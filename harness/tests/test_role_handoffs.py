@@ -1080,6 +1080,20 @@ class DeclinedSteps(HandoffSteps):
     def main_file(self, directory, path):
         return self.main[path]
 
+    behind = False
+
+    def behind_main(self, directory):
+        return self.behind
+
+    def record_start_rebase(self, before, after):
+        pass
+
+    def command(self, directory, command):
+        if command.startswith("harness/preland-lints --rebase-only "):
+            reply = json.dumps(dict(status="clean", item="Foundation/Demo"))
+            return dict(exit=0, json=reply, output=reply, tail=reply)
+        return super().command(directory, command)
+
     def main_goal(self, directory, item):
         return dict(line.removeprefix("- [ ] fix ").split(" -- ", 1)
                     for line in self.main["BACKLOG.md"].splitlines()).get(item)
@@ -1225,6 +1239,58 @@ class DeclinedForCount(unittest.TestCase):
             self.run_flow([work(probeFindings=[FINDING]), work()], [declined()],
                           [{"findings": [dict(REVIEW, declined=1)]}])
         self.assertNotIn("declined only for want", self.steps.events[-1]["prompt"])
+
+    def test_a_declined_review_finding_the_implementer_raises_again_is_new(self):
+        self.run_flow([work(), (wider_goal, work(probeFindings=["Again?"])), work()],
+                      [declined(), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2]), work(SECOND)],
+                      [{"findings": [PROBE_REVIEW]}])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        _, _, third = self.tasks("probe-author")
+        finding, = json.loads(third.splitlines()[1])
+        for text in ("Again?", f"on main now: {WIDER}"):
+            self.assertIn(text, finding)
+
+    def test_a_refusal_goes_on_to_the_number_that_brought_it_back(self):
+        self.run_flow([work(), work(probeFindings=["Again?"]), raised(2, wider_goal), work()],
+                      [declined(), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2]), work(SECOND)],
+                      [{"findings": [PROBE_REVIEW]}])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        _, _, third = self.tasks("probe-author")
+        finding, = json.loads(third.splitlines()[1])
+        for text in ("Again?", "to give 0 new probes", f"on main now: {WIDER}"):
+            self.assertIn(text, finding)
+
+    def test_a_withheld_finding_matched_with_a_declined_one_is_a_dispute(self):
+        withheld = flow_common.WithheldFinding.from_text("A withheld finding.", "what it said")
+        self.run_flow([work(probeFindings=[FINDING]), (wider_goal, work(probeFindings=[withheld]))],
+                      [declined(), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])], kind="area")
+        self.assertEqual(self.result["status"], "stuck", self.result)
+        self.assertIn("answered probe finding raised again: A withheld finding.", self.result["reason"])
+        self.assertEqual(len(self.tasks("probe-author")), 2)
+
+    def test_the_question_on_main_offers_no_reopened_number_and_keeps_its_finding(self):
+        def refused(steps):
+            wider_goal(steps)
+            steps.refusal, steps.behind = "a refused command", True
+
+        def allowed(steps):
+            steps.refusal = None
+
+        blocked = work(raisedAgain=[1], raisedAgainReasons=[DISPUTE], unmet="Blocked.")
+        self.run_flow([work(probeFindings=[FINDING]), (refused, blocked), (allowed, work()), work()],
+                      [declined(), work(SECOND)])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        question = self.tasks("implementer")[2]
+        self.assertIn("This branch lacked commits of main", question)
+        self.assertIn("Available finding numbers for raisedAgain: [].", question)
+        finding, = json.loads(self.tasks("probe-author")[1].splitlines()[1])
+        self.assertIn(DISPUTE, finding)
+
+    def test_a_wrapped_sentence_of_an_adr_is_given_whole(self):
+        section = ("## ADR-0001 \u2014 Count\n\n- Decision: repairs are small. At most\n  two new public\n"
+                   "probes are added.\n- Other: nothing.\n\nA probe is\nwrapped here too.\n")
+        self.assertEqual(flow_common.probe_sentences(section),
+                         ["At most two new public probes are added.", "A probe is wrapped here too."])
 
     def test_the_field_names_current_numbers_and_counts(self):
         for entry in (dict(number=9, probes=0), dict(number=1, probes=-1), dict(number=1, probes=True),

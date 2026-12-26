@@ -221,15 +221,16 @@ on main, or a cited ADR, differs from what was given (an ADR no longer there dif
 
 - the implementer's `raisedAgain` records no dispute; the finding and its reason go to the probe
   author as a new finding;
-- when the probe author's `alreadyAnswered` names it where that would make a dispute, the flow asks
-  the probe author again, with that finding as a new one;
+- when the probe author's `alreadyAnswered` names it, whether or not that would make a dispute, the
+  flow asks the probe author again, with that finding as a new one;
 - the reviewer's task lists such findings, and a must-fix finding without `gaps` that raises one
   holds its number in `declined`. It goes to the probe author and is not classed as come back. A
   number the task does not list makes the review invalid.
 
 The new finding gets its own number, carries the text that changed, and comes with the counts of
 probes. The probe author answers with the probe, or that the count is used up. The old number is
-dropped. If no text has changed, or the new finding comes back on the same texts, the rules of
+dropped. A match that makes no dispute while no text has changed hands the refusal on to the new
+number. If no text has changed, or the new finding comes back on the same texts, the rules of
 "Findings that come back" hold.
 
 ## The overfit check before each Review (ADR-0355)

@@ -224,7 +224,7 @@ class Item(ItemStart):
         self.open_points.extend(open_points("probe-author", answer))
         return answer
 
-    def ask_reopened(self, authored, current, disputable, author_args):
+    def ask_reopened(self, authored, current, author_args):
         """Hand the author again, as new, each finding it matched with a declined one whose texts changed.
 
         Returns the two answers as one, and the texts of the second for the numbers it was about."""
@@ -232,8 +232,10 @@ class Item(ItemStart):
             return authored, {}
         pairs = list(zip(authored.get(ALREADY_ANSWERED, []), authored.get(ALREADY_ANSWERED_CURRENT, [])))
         matches = {}
+        # A finding that names a holdout probe is handled as any other finding.
+        withheld = {number for number, match in pairs if isinstance(current.get(match), WithheldFinding)}
         for number, match in pairs:
-            if number in self.declined and disputable(number, match):
+            if number in self.declined and number not in withheld and match in current:
                 matches.setdefault(number, []).append(match)
         again = {}
         for number, numbers in matches.items():
@@ -657,7 +659,7 @@ class Item(ItemStart):
                         self.wt, current[match] + "\n" + self.probe_answers[number].summary))
 
         authored, renewed = self.ask_reopened(
-            authored, current, disputable,
+            authored, current,
             dict(shared_answer=given is not None, sealed=bool(holdouts), review_holdouts=bool(review_holdouts)))
         texts.update(renewed)
         if self.review_pending and given is None and not landing:
@@ -669,6 +671,11 @@ class Item(ItemStart):
         for number, match in zip(authored.pop(ALREADY_ANSWERED, []),
                                  authored.pop(ALREADY_ANSWERED_CURRENT, [])):
             if not disputable(number, match):
+                # Its texts are unchanged; the refusal goes on to the number that brought it back.
+                if (number in self.declined and match in current
+                        and not isinstance(current[match], WithheldFinding)
+                        and not self.steps.names_holdout(self.wt, current[match])):
+                    self.declined[match] = self.declined[number]
                 continue
             if given and number in given:
                 self.record_dispute(number, current.pop(match))
