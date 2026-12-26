@@ -138,9 +138,11 @@ When you feel like asking the human, decide by this table, write an ADR in `DECI
 
 ## 4. The development process
 
-### 4.1 First principle: saturate the machine
+### 4.1 First principle: maximize throughput
 
-**Maximize iteration speed by keeping the machine's cores and memory as close to 100% busy as possible, all the time.** Idle cores and idle memory are waste. The only limits are: do not get OOM-killed, and do not exceed the Claude usage limits. Every rule below serves this, and so must every decision this file does not settle: many items at once, concurrent `make check` runs, a fast `make check`, compiler caching, no global build or check lock, no queue, no static CPU partition, no fixed small concurrency. A resource value is derived at run time from the machine (`nproc`, `/proc/meminfo`) or from measured peaks, never written as a number sized for one machine.
+**Maximize throughput: the finished items that reach `main` per hour, those of the highest priority first, without weakening a judge.** This is the objective of the harness, and every choice of how much runs at once is measured by it (ADR-0382).
+
+**The usual means is to keep the machine's cores and memory as close to 100% busy as possible, all the time.** Idle cores and idle memory are waste. So is work that has to be done again: where load makes checks run out of time, landings repeat or runs get killed, fewer items at once finish more, and what blocks the most others goes first, alone if need be. Such a reduction ends with its cause. The only limits are: do not get OOM-killed, and do not exceed the Claude usage limits. Every rule below serves this, and so must every decision this file does not settle: many items at once, concurrent `make check` runs, a fast `make check`, compiler caching, no global build or check lock, no queue, no static CPU partition, no fixed small concurrency. A resource value is derived at run time from the machine (`nproc`, `/proc/meminfo`) or from measured peaks, never written as a number sized for one machine.
 
 Choose the smallest, most boring thing that works. Do not add process machinery, state files, daemons, counters, outer loops, watchers, marker files, or terminal multiplexers; nothing may screen-scrape a terminal.
 
@@ -259,6 +261,7 @@ Shared rules:
 - It reports from `tools/dispatch status` and `tools/dispatch events`, and reads whatever else it needs.
 - A request for new work or a change of priority goes to the planner with `tools/dispatch plan "<request>"`.
 - `tools/dispatch pause` and `resume` stop and restart the starting of items; `tools/dispatch cancel <id>` stops one run, parks its branch and holds the item until `tools/dispatch release <id>`.
+- It adjusts at its own discretion how many items run at once, and which, to maximize throughput (§4.1, ADR-0382), with the commands above. It says so in its report when it holds items back, and lets them go on when the cause is gone.
 - It edits `PROMPT.md` and `CLAUDE.md` on the human's instruction (§2.4 item 5).
 
 ### 4.7 No agent waits on a long command
