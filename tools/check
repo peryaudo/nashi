@@ -131,6 +131,34 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
               BUILD_TOOLS_SILENT_TEST, IN_PARTS_TEST, ONE_TEST_TEST,
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
+
+
+def found_tests(root, named):
+    """The self-tests of the test_*.py files of harness/tests that no command of `named` runs, so that a
+    new file needs no entry. A scratch copy of this tool may come without the directory; in the
+    repository the commands of TOOL_TESTS then fail on their missing files."""
+    directory = os.path.join(root, "harness", "tests")
+    if not os.path.lexists(directory):
+        return []
+    if os.path.islink(directory) or not os.path.isdir(directory):
+        raise ValueError("harness/tests must be a real directory")
+    run = {word for command in named for word in command.split()}
+    found = []
+    with os.scandir(directory) as entries:
+        for entry in sorted(entries, key=lambda entry: entry.name):
+            low = entry.name.lower()
+            if not (low.startswith("test_") and low.endswith(".py")):
+                continue
+            # A name in other letters would be a test that never runs, or a command no owner reads.
+            if not re.fullmatch(r"test_[a-z0-9_]+\.py", entry.name) or not entry.is_file(follow_symlinks=False):
+                raise ValueError(f"harness/tests/{entry.name} must be a regular file named test_<subject>.py "
+                                 "in lower-case letters, digits and _")
+            if f"harness/tests/{entry.name}" not in run:
+                found.append(f"python3 -B harness/tests/{entry.name}")
+    return found
+
+
+TOOL_TESTS += found_tests(WT, TOOL_TESTS)
 # The self-tests that read a record file of the repository (harness/record_files.py).
 RECORD_TESTS = ["python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_quarantined_probe_repair.py",
                 "python3 harness/tests/test_dispatch.py ConsoleNameTests"]

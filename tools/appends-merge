@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Git merge driver of the text files that items append entries to: DECISIONS.md,
 THIRD_PARTY_NOTICES.md, NOTICE and ThirdParty/swift-foundation/README.md, and of the test file that
-items append test methods to: Tests/NashiBuildTests/test_build.py.
+items append test methods to: Tests/NashiBuildTests/test_build.py,
+Tests/NashiBuildTests/test_live_session.py and harness/tests/test_dispatch.py.
 
 Usage:
   tools/appends-merge <base> <ours> <theirs> [<path>]   what git hands a merge driver (%O %A %B %P)
@@ -33,7 +34,11 @@ a removal against a change is a conflict. So is a longer text that keeps a line 
 which the shorter one does not: one side removed or rewrote it.
 The second case is not for a file of SOURCES: in code the longer of two changes need not mean both,
 so two changes of the same lines are a conflict there. The result of such a file must also be valid
-Python; a conflict otherwise.
+Python, and the statements of its module and of its classes, a method among them, must be those of
+the three files merged by the same rules, a statement taken as a whole: each side's tests stand whole,
+ours before theirs where both were added at one place, and two changes of one test are a conflict
+even where their lines do not meet. A conflict otherwise. Python's own parser reads them; no file of
+another language is of SOURCES, for the driver cannot read where its tests begin and end.
 Two entries may share lines of their bodies (two README changes that end with the same file, two
 NOTICE entries under one license), so a shared line is no conflict. The same entry made twice is:
 in a file of KEYS, no name of KEYS may be held more than once in the result that ours held at most
@@ -79,10 +84,13 @@ KEYS = {
     "THIRD_PARTY_NOTICES.md": re.compile(r"\| [^|\n]*\||- `[^`\n]+`: [^:\n]*"),
     "ThirdParty/swift-foundation/README.md": re.compile(r"### `[^`\n]+`"),
     "Tests/NashiBuildTests/test_build.py": re.compile(r"    def test_\w+|class \w+"),
+    "Tests/NashiBuildTests/test_live_session.py": re.compile(r"    def test_\w+|class \w+"),
+    "harness/tests/test_dispatch.py": re.compile(r"    def test_\w+|class \w+"),
 }
 
 # The paths of KEYS that hold Python code.
-SOURCES = {"Tests/NashiBuildTests/test_build.py"}
+SOURCES = {"Tests/NashiBuildTests/test_build.py", "Tests/NashiBuildTests/test_live_session.py",
+           "harness/tests/test_dispatch.py"}
 
 
 class Malformed(Exception):
@@ -195,6 +203,39 @@ def head(lines):
     return next((line for line in lines if line.strip()), None)
 
 
+def statements(lines):
+    """The statements of the module and of its classes, in order, each under the classes that hold it,
+    a class without its body first."""
+    def walk(body, under):
+        for node in body:
+            if isinstance(node, ast.ClassDef):
+                header = ast.ClassDef(name=node.name, bases=node.bases, keywords=node.keywords, body=[],
+                                      decorator_list=node.decorator_list)
+                yield under + ast.dump(header)
+                yield from walk(node.body, under + node.name + ".")
+            else:
+                yield under + ast.dump(node)
+    return list(walk(ast.parse(b"".join(lines)).body, ""))
+
+
+def joined(base, ours, theirs):
+    """The three lists of statements merged, or None where both sides changed one."""
+    result, at = [], 0
+    for start, end, of_ours, of_theirs in regions(base, ours, theirs):
+        mine, yours, was = applied(base, start, end, of_ours), applied(base, start, end, of_theirs), base[start:end]
+        result += base[at:start]
+        at = end
+        if mine == was or mine == yours:
+            result += yours
+        elif yours == was:
+            result += mine
+        elif start == end:
+            result += mine + yours
+        else:
+            return None
+    return result + base[at:]
+
+
 def merge(base, ours, theirs, keys, source=False):
     """Returns (the merged lines, the conflicts). The lines are None when there is a conflict."""
     if ours == theirs or theirs == base:
@@ -227,9 +268,17 @@ def merge(base, ours, theirs, keys, source=False):
                 conflicts.append("the entry %s would be held %d times" % (json.dumps(key, ensure_ascii=False), count))
     if source and not conflicts:
         try:
-            ast.parse(b"".join(result))
+            merged = statements(result)
         except (SyntaxError, ValueError) as error:
             conflicts.append("the merged file is not valid Python: %s" % error)
+        else:
+            try:
+                wanted = joined(statements(base), statements(ours), statements(theirs))
+            except (SyntaxError, ValueError) as error:
+                conflicts.append("a file of the three is not valid Python: %s" % error)
+            else:
+                if merged != wanted:
+                    conflicts.append("the merged lines do not hold each side's statements whole and in order")
     return (None, conflicts) if conflicts else (result, [])
 
 

@@ -42,6 +42,7 @@ Rules:
 - Reject silent or made-up-value stubs; only `nashiUnimplemented("<Type.member>")` (R8, R9).
 - Reject code that needs a paragraph of justification (R12).
 - Reject a deleted, inverted, or loosened test or check, and tests that cannot fail (R48, R52).
+- A new test at the end of a shared test file is a finding, to be moved into a file of its own by subject (`Tests/NashiBuildTests/test_<subject>.py`, a new file in the module's test directory, `harness/tests/test_<subject>.py`). A change or extension of a test that is there stays where the test is.
 - Mark must-fix against the probes of the area, not the code, when a domain is not recorded whole or a behavior has only a holdout probe; such findings go to the probe author (R68, R60).
 - Check that memo statements called oracle answers are backed by the cited golden, and that "Unspecified" items used by the code are settled by a public probe (R63, R70).
 - Check reentrancy at every call into code the unit does not own (R69).
