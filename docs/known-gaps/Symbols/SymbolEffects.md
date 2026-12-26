@@ -3,7 +3,10 @@
 
 - `WiggleSymbolEffect.custom(angle:)` with a SwiftUI `Angle`
   (https://developer.apple.com/documentation/symbols/wigglesymboleffect/custom(angle:)-1f09q) is declared
-  in `SwiftUI` and traps: no golden records what value it gives.
+  in `SwiftUI` and traps: no golden records what value it gives. Not verified against the oracle, and not
+  probed since the goal's forty public probes are used up. Comparing `custom(angle: Angle.degrees(30))` with
+  `custom(angle: 30.0)`, `custom(angle: Angle.degrees(90))` with `down`, and
+  `custom(angle: Angle.radians(.pi / 2))` with `custom(angle: 90.0)` would settle it.
 - Effects are not drawn or played: every `UIImageView` symbol effect method traps
   (`docs/spec/Symbols/SymbolEffects.md`). `UISymbolEffectCompletionContext` is declared and never made.
 - The `UIBarButtonItem` symbol effect methods are in `api-docs/UIKit.json` and belong to that area.
