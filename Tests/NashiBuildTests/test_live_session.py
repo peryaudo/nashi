@@ -809,6 +809,105 @@ struct ContentView: View {
 """
 
 
+# The same fields with a search field, in a list or a form of each screen a navigation stack can be in.
+PLACES_APP = FIELDS_APP[:FIELDS_APP.index("struct Plain")] + """struct Screen: View {
+    let name: String
+    @State private var query = ""
+
+    var body: some View {
+        Group {
+            if inForm { Form { Fields(name: name) } } else { List { Fields(name: name) } }
+        }
+        .searchable(text: $query)
+        .onChange(of: query) { log("\\(name) search \\(query)") }
+    }
+}
+
+struct ContentView: View {
+    @State private var shown = 0
+    @State private var sheet = false
+    @State private var cover = false
+
+    var next: some View {
+        Button("next") { sheet = false; cover = false; shown += 1; log("case \\(shown)") }
+    }
+
+    var body: some View {
+        Group {
+            switch shown {
+            case 0: NavigationStack { Screen(name: "root") }
+            case 1: NavigationStack {
+                VStack { NavigationLink("open") { Screen(name: "pushed") }; Spacer() }
+            }
+            case 2: TabView {
+                Tab("first", systemImage: "star") { NavigationStack { Text("first") } }
+                Tab("second", systemImage: "circle") { NavigationStack { Screen(name: "tab") } }
+            }
+            case 3: NavigationStack { VStack { Button("open") { sheet = true }; Spacer() } }
+            default: NavigationStack { VStack { Button("open") { cover = true }; Spacer() } }
+            }
+        }
+        .overlay(alignment: .trailing) { next }
+        .sheet(isPresented: $sheet) {
+            NavigationStack { Screen(name: "sheet") }.overlay(alignment: .trailing) { next }
+        }
+        .fullScreenCover(isPresented: $cover) {
+            NavigationStack { Screen(name: "cover") }.overlay(alignment: .trailing) { next }
+        }
+    }
+}
+
+@main struct MinimalApp: App {
+    var body: some Scene { WindowGroup { ContentView() } }
+}
+"""
+
+# More fields than a screen holds, so that some lie under the tab bar or the bottom toolbar.
+BARS_APP = """import SwiftUI
+
+func log(_ line: String) { print(line); fflush(nil) }
+
+struct Many: View {
+    let name: String
+    @State private var texts = [String](repeating: "", count: 20)
+
+    var body: some View {
+        Form {
+            ForEach(0..<20, id: \\.self) { index in
+                TextField("row", text: $texts[index]).onChange(of: texts[index]) { log("\\(name) \\(index) \\(texts[index])") }
+            }
+        }
+    }
+}
+
+struct ContentView: View {
+    @State private var tab = 0
+    @State private var alone = false
+
+    var body: some View {
+        if alone {
+            NavigationStack {
+                Many(name: "under")
+                    .toolbar {
+                        ToolbarItem(placement: .bottomBar) { Button("bar") { log("bar") } }
+                    }
+            }
+        } else {
+            TabView(selection: $tab) {
+                Tab("first", systemImage: "star", value: 0) { NavigationStack { Many(name: "first") } }
+                Tab("second", systemImage: "circle", value: 1) { Button("leave") { alone = true } }
+            }
+            .onChange(of: tab) { log("tab \\(tab)") }
+        }
+    }
+}
+
+@main struct MinimalApp: App {
+    var body: some Scene { WindowGroup { ContentView() } }
+}
+"""
+
+
 class LiveSessionTests(unittest.TestCase):
     def launch(self, scratch, source, name="main.swift"):
         package = Path(scratch) / "Minimal App"
@@ -1272,9 +1371,9 @@ class LiveSessionTests(unittest.TestCase):
             pinned = [client.pixel(x, y) for x in range(20, 60) for y in range(70, 96)]
             self.assertGreater(sum(sum(pixel[:3]) < 100 for pixel in pinned), 40)
 
-    def fields_app(self, scratch):
-        """The app of FIELDS_APP with what its two tests do to it."""
-        command, session, _ = self.launch(scratch, FIELDS_APP, name="FieldsApp.swift")
+    def fields_app(self, scratch, source=None):
+        """The app of FIELDS_APP, or one made of its fields, with what its tests do to it."""
+        command, session, _ = self.launch(scratch, source or FIELDS_APP, name="FieldsApp.swift")
         command("tree")
         seen = 0
 
@@ -1404,6 +1503,65 @@ class LiveSessionTests(unittest.TestCase):
             tap(200, 822)
             command("type", "a")
             expect("search a")
+
+    def fields_and_search_of_every_place(self, container):
+        """The fields and the search field of a `container` in each screen a navigation stack can be in."""
+        with tempfile.TemporaryDirectory(prefix="nashi-live-places-") as scratch:
+            source = PLACES_APP.replace("inForm", "true" if container == "Form" else "false")
+            command, expect, tap, _, _, fields = self.fields_app(scratch, source)
+            rows, lower = (177, 228, 281), (193, 244, 297)
+
+            def place(number, name, at, search=822):
+                fields(name, at)
+                tap(200, search)
+                command("type", "q")
+                expect(f"{name} search q")
+                if number < 5:
+                    # The next case's button stands higher while the keyboard is up.
+                    tap(385, 301)
+                    expect(f"case {number}")
+
+            place(1, "root", rows)
+            tap(201, 73)
+            place(2, "pushed", rows)
+            tap(244, 838)
+            place(3, "tab", rows, search=773)
+            tap(201, 73)
+            # A sheet's content moves up after its first picture: the first tap settles it.
+            tap(100, lower[0] + 62)
+            command("type", "\n")
+            expect("sheet focus 1", "sheet submit ", "sheet focus 0")
+            place(4, "sheet", lower)
+            tap(201, 73)
+            place(5, "cover", rows)
+
+    def test_text_and_search_fields_of_a_list_in_every_screen(self):
+        self.fields_and_search_of_every_place("List")
+
+    def test_text_and_search_fields_of_a_form_in_every_screen(self):
+        self.fields_and_search_of_every_place("Form")
+
+    def test_the_tab_bar_and_the_bottom_bar_take_the_touches_over_fields(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-bars-") as scratch:
+            command, expect, tap, takes_nothing, _, _ = self.fields_app(scratch, BARS_APP)
+            # A field above the bar takes the tap; one that lies under the second tab's item does not.
+            tap(201, 747)
+            command("type", "a")
+            expect("first 12 a")
+            command("type", "\n")
+            tap(244, 845)
+            expect("tab 1")
+            takes_nothing()
+            tap(201, 427)
+            # The field under the bottom bar takes nothing, and its button runs.
+            tap(201, 808)
+            takes_nothing()
+            tap(201, 747)
+            command("type", "b")
+            expect("under 12 b")
+            command("type", "\n")
+            tap(201, 822)
+            expect("bar")
 
     def test_a_search_field_over_a_scroll_view_takes_the_touch(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-search-") as scratch:

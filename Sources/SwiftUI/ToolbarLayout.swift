@@ -422,6 +422,7 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
                 if views.bottom.superview !== host { host.addSubview(views.bottom) }
                 views.bottom.isUserInteractionEnabled = false
                 views.bottom.frame = host.convert(barFrame, from: host.window)
+                engine.coveringBars.append(views.bottom)
             } else {
                 views.remove()
             }

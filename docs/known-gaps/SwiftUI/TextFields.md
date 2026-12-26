@@ -9,6 +9,8 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
   focus and typing, and its insertion point stands at the end of the text. The border of its `roundedBorder`
   style is drawn as the one-line field's, with no recording of it, and a tap in the margin around its text does not
   focus it. `SecureField` does not clear on editing again.
+- A field under a bottom toolbar takes no tap anywhere in the toolbar's frame, beside its items too. What iOS does
+  there is not recorded; an app recording that taps such a field could settle it.
 - A button laid over a field gets no tap: the field takes it, in a navigation stack as outside one.
 - A navigation stack in a sheet, or in a stack view below the top of the screen, draws its content once a safe area
   lower than it does after any later pass, so a field there moves up when it takes the focus. Which of the two iOS

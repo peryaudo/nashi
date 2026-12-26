@@ -198,7 +198,8 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - A field is a `UITextField`, or for a vertical axis a text view, at the origin of a view of its own, kept from pass to
   pass; focus, typing and the keyboard are UIKit's. A field that a pass does not draw leaves the screen and the focus.
 - A touch reaches a field in a navigation stack as it reaches one outside, though the stack's views take no touches
-  themselves: not one of a covered screen or of a tab that is not shown, nor one under the stack's bar. Session tests of
+  themselves: not one of a covered screen or of a tab that is not shown, nor one under a navigation bar, tab bar or
+  bottom toolbar. Session tests of
   `Tests/NashiBuildTests/test_live_session.py` hold this for the containers of a stack.
 - Rounded height is the plain height and 8 points more, at least 34.
 - A newline that a session types into a one-line field is the keyboard's return key: it runs the `onSubmit` actions of

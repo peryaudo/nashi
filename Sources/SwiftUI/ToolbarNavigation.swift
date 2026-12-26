@@ -105,6 +105,7 @@ extension NavigationMount {
             toolbarViews.bottom.frame = controller.view.convert(
                 CGRect(x: frame.minX, y: contentBottom - ToolbarMetrics.bottomRise, width: frame.width,
                        height: ToolbarMetrics.bottomHeight), from: host.window)
+            engine.coveringBars.append(toolbarViews.bottom)
         }
         for (index, key) in keys.enumerated() {
             if let value = preferences[key] { merge(&result, value) }

@@ -43,9 +43,9 @@ All of O2–O6 are from [app], on the same screen; the pages say nothing of them
 
 From [stack], with inline titles:
 
-- O7. While a field of a navigation stack has the keyboard, the bar keeps its frame (62 to 116). Geometry readers over the stack, over its `Form` and over a
-  pushed `ScrollView` end at 539 with a bottom inset of 335, and a `safeAreaInset` field 40 high goes from 800 to 499. The `Form`'s own views keep the screen's
-  height, and its scroll indicator ends 3 above the keyboard.
+- O7. While a field of a navigation stack has the keyboard, the bar keeps its frame (62 to 116). Geometry readers over the stack and over its `Form` end at 539
+  with a bottom inset of 335. On a pushed page a `safeAreaInset` field 40 high goes from 800 to 499, and a reader over the `ScrollView` above it ends at 491, above
+  the field and its spacing, with a bottom inset of 383. The `Form`'s own views keep the screen's height, and its scroll indicator ends 3 above the keyboard.
 
 ## Target rules
 

@@ -103,6 +103,8 @@ internal struct SafeArea {
     }
     var tapRegions: [TapRegion] = []
     var searchInputRegions: [NavigationSearchRegion] = []
+    /// The bars of this picture, which take the touches over what lies under them.
+    var coveringBars: [UIView] = []
     var rootRevision = 0
     var refreshRoot: (() -> Void)?
     func nextRevision() -> Int { revision += 1; return revision }
@@ -349,6 +351,7 @@ internal struct SafeArea {
             for view in formViews { view.removeFromSuperview() }
             formViews.removeAll()
             tapRegions.removeAll()
+            coveringBars.removeAll()
             searchInputRegions.removeAll()
             dragRegions.removeAll()
             departures.removeAll()
@@ -875,14 +878,39 @@ private final class UnresolvedBlurLayer: CALayer {
         let hit = super.hitTest(point, with: event)
         // Hosted navigation handles SwiftUI gestures in this view and takes no touches itself,
         // while its UIKit inputs need direct input and responder focus.
-        guard hit === self else { return hit }
+        guard hit === self else { return uncovered(hit, at: point) }
         for region in engine.searchInputRegions.reversed() {
             if let input = region.hitTest(region.convert(point, from: self), with: event),
                input is NavigationSearchFieldContent || input is NavigationSearchCloseButton {
                 return input
             }
         }
-        return textInputHit(point, with: event) ?? engine.scrollViewHit(point, from: self, with: event) ?? hit
+        return textInputHit(point, with: event)
+            ?? uncovered(engine.scrollViewHit(point, from: self, with: event), at: point) ?? hit
+    }
+    /// `hit`, or this view where `hit` is part of a text input under a bar.
+    private func uncovered(_ hit: UIView?, at point: CGPoint) -> UIView? {
+        guard let hit, engine.textEntry.drawn.contains(where: { hit.isDescendant(of: $0) && isCovered($0, at: point) })
+        else { return hit }
+        return self
+    }
+    private func isCovered(_ view: UIView, at point: CGPoint) -> Bool {
+        engine.coveringBars.contains { bar in
+            bar.window != nil && !bar.isHidden && !view.isDescendant(of: bar) && liesAbove(bar, view)
+                && bar.point(inside: bar.convert(point, from: self), with: nil)
+        }
+    }
+    private func liesAbove(_ view: UIView, _ other: UIView) -> Bool {
+        var chain = [other]
+        while let parent = chain.last?.superview { chain.append(parent) }
+        var branch = view
+        while let parent = branch.superview {
+            if let index = chain.firstIndex(of: parent), index > 0 {
+                return parent.subviews.firstIndex(of: branch)! > parent.subviews.firstIndex(of: chain[index - 1])!
+            }
+            branch = parent
+        }
+        return false
     }
     /// The part of a text input of this picture under `point`, the last drawn first.
     private func textInputHit(_ point: CGPoint, with event: UIEvent?) -> UIView? {
@@ -892,19 +920,17 @@ private final class UnresolvedBlurLayer: CALayer {
         return nil
     }
     /// Whether everything that holds `view` shows it at `point` and lets a touch through to it,
-    /// the view of a hosted navigation excepted, whose bar covers what is under it.
+    /// the view of a hosted navigation excepted, and no bar lies over it.
     private func isExposed(_ view: UIView, at point: CGPoint, with event: UIEvent?) -> Bool {
         var current = view
         while current !== self {
-            let navigation = current.next as? UINavigationController
-            guard !current.isHidden, current.alpha > 0.01, current.isUserInteractionEnabled || navigation != nil,
+            guard !current.isHidden, current.alpha > 0.01,
+                  current.isUserInteractionEnabled || current.next is UINavigationController,
                   current.point(inside: current.convert(point, from: self), with: event),
                   let parent = current.superview else { return false }
-            if let bar = navigation?.navigationBar, bar.superview === current, !view.isDescendant(of: bar),
-               bar.point(inside: bar.convert(point, from: self), with: event) { return false }
             current = parent
         }
-        return true
+        return !isCovered(view, at: point)
     }
     private var pressed: ViewEngine.TapRegion?
     private var dragging: FormDragRegion?

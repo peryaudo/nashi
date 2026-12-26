@@ -642,6 +642,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 if barHeight > 0 {
                     if bar.superview == nil { navigation.view.addSubview(bar) }
                     bar.frame = navigation.view.convert(barFrame, from: host.window)
+                    engine.coveringBars.append(bar)
                 } else { bar.removeFromSuperview() }
                 engine.drawingView = navigation.topViewController?.view
                 let coveredSearches = screens.dropLast().compactMap { $0.search?.session }

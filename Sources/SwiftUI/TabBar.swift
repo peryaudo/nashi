@@ -159,6 +159,7 @@ private struct SymbolBox {
         if attaching { controller.didMove(toParent: engine.controller) }
         view.frame = destination.convert(bar, from: host.window)
         view.isUserInteractionEnabled = false
+        engine.coveringBars.append(view)
         for subview in view.subviews { subview.removeFromSuperview() }
         guard count > 0 else { return [] }
 
