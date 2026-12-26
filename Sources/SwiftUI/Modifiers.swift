@@ -505,8 +505,8 @@ internal nonisolated struct BlurLayoutView<Content: View>: View, LayoutView {
         func mark(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
             result.draw = { rect, proposal in
-                // A negative or non-finite radius blurs nothing.
-                let model = radius.isFinite ? max(0, radius) : 0
+                // A negative radius or NaN blurs nothing.
+                let model = radius > 0 ? radius : 0
                 let shown = engine.animation.shown([Double(model)], of: node, engine: engine)[0]
                 guard shown > 0 else { return layout.draw(rect, proposal) }
                 return engine.withBlur(shown, opaque: opaque) { layout.draw(rect, proposal) }

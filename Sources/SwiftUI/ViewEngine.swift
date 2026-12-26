@@ -55,6 +55,7 @@ internal struct SafeArea {
     var placedViews: Int { formViews.count + indicatorViews.count + listContainers.count + keptViews.count }
     /// The views this pass put or found in the hosting view, where they stay between passes.
     var keptViews: [UIView] = []
+    private var blurredLayers: [CALayer] = []
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
     var scrollScope: ScrollScope?
@@ -367,7 +368,9 @@ internal struct SafeArea {
             textEntry.beginPass()
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
-            for view in keptViews { nashiRemoveLayerBlurs(view.layer) }
+            // A layer that stays between passes would otherwise gather blurs.
+            for layer in blurredLayers { nashiRemoveLayerBlurs(layer) }
+            blurredLayers.removeAll()
             keptViews.removeAll()
             for view in indicatorViews { view.stop(); view.removeFromSuperview() }
             indicatorViews.removeAll()
@@ -649,15 +652,22 @@ internal struct SafeArea {
         destination.layer.addSublayer(layer)
         colorLayers.append(layer)
     }
-    /// Draws into a group that is blurred as one. What stays in the hosting view, as a navigation
-    /// view does, is blurred by itself.
+    /// Draws into a group that is blurred as one, or for an opaque blur part by part. What stays in
+    /// the hosting view, as a navigation view does, is blurred by itself.
     func withBlur(_ radius: CGFloat, opaque: Bool, _ draw: () -> Preferences) -> Preferences {
         let start = keptViews.count
         return drawGroup("View.blur(radius:opaque:)", holding: draw) { group, _, stayed in
-            group.composes = true
-            var views = [group as UIView] + stayed
+            var views = stayed
             for view in self.keptViews.dropFirst(start) where !views.contains(view) { views.append(view) }
-            for view in views { nashiAddLayerBlur(view.layer, radius, opaque) }
+            var layers = views.map(\.layer)
+            if opaque {
+                for layer in group.layer.sublayers ?? [] { self.eachPart(layer) { layers.append($0) } }
+            } else {
+                group.composes = true
+                layers.append(group.layer)
+            }
+            for layer in layers { nashiAddLayerBlur(layer, radius, opaque) }
+            self.blurredLayers += layers
         }
     }
 

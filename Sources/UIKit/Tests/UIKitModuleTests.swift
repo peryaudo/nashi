@@ -3353,6 +3353,56 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    // SwiftUI/ViewBlur O3, O4, O6: the alpha of one row through the middle of a translucent square.
+    func testBlurOpaqueAndInfiniteRadiusFollowTheRecordings() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            @MainActor func verify() {
+                let square = Color(UIColor.blue.withAlphaComponent(0.5)).frame(width: 40, height: 40)
+                let radius = CGFloat(Double(CommandLine.arguments[1])!)
+                let host = UIHostingController(rootView: square.blur(radius: radius, opaque: CommandLine.arguments[2] == "opaque")
+                    .frame(width: 100, height: 100).ignoresSafeArea())
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                host.view.backgroundColor = .clear
+                window.layoutIfNeeded()
+                let context = CGContext(data: nil, width: 100, height: 100, bitsPerComponent: 8,
+                                        bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                host.view.layer.render(in: context)
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                // The square covers the columns from 30 to 70.
+                print([20, 28, 29, 30, 50, 69, 70, 71, 80].map { bytes[50 * context.bytesPerRow + $0 * 4 + 3] }.map(String.init).joined(separator: " "))
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-blur-recorded", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        func alphas(_ radius: String, _ mode: String) throws -> [Int] {
+            let ran = try execute([program.path, radius, mode])
+            XCTAssertEqual(ran.status, 0, ran.everything)
+            XCTAssertEqual(ran.errors, "")
+            return ran.output.split(whereSeparator: \.isWhitespace).compactMap { Int($0) }
+        }
+        let opaque = try alphas("10", "opaque")
+        XCTAssertEqual(opaque.count, 9)
+        guard opaque.count == 9 else { return }
+        XCTAssertEqual(Array(opaque[3...5]), [255, 255, 255], "\(opaque)")
+        XCTAssertEqual([opaque[0], opaque[1], opaque[7], opaque[8]], [0, 0, 0, 0], "\(opaque)")
+        for edge in [opaque[2], opaque[6]] { XCTAssertTrue(edge > 0 && edge < 128, "\(opaque)") }
+        let clear = try alphas("10", "clear")
+        XCTAssertTrue(clear.count == 9 && clear[0] > 0 && clear[4] > clear[0] && clear[4] < 128, "\(clear)")
+        XCTAssertEqual(try alphas("inf", "clear"), Array(repeating: 0, count: 9))
+        let unblurred = [0, 0, 0, 128, 128, 128, 0, 0, 0]
+        for radius in ["-10", "nan", "0"] { XCTAssertEqual(try alphas(radius, "clear"), unblurred, radius) }
+    }
+
     func testDefaultRendererFormatPaintsWhatIsDrawn() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

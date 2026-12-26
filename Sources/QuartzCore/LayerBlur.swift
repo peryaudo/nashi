@@ -55,28 +55,59 @@ private struct Cells {
     }
 }
 
+/// What makes a blur opaque: within the layer's bounds the color is taken at full alpha, one pixel
+/// past them the blur is left as it is, and beyond that nothing is.
+private struct OpaqueCut {
+    /// From device pixels to the layer's coordinates.
+    let inverse: CGAffineTransform
+    let inner: CGRect, outer: CGRect
+    /// The layer's own opacity, which fades what has been made opaque.
+    let opacity: Float
+
+    func apply(_ pixel: inout SIMD4<Float>, at point: CGPoint) {
+        let local = point.applying(inverse)
+        if inner.contains(local) {
+            // Less is what the arithmetic of the filter leaves where nothing is.
+            if pixel.w > 0.001 { pixel *= 255 / pixel.w }
+        } else if !outer.contains(local) {
+            pixel = .zero
+        }
+        pixel *= opacity
+    }
+}
+
 extension CALayer {
     /// Draws what `render` draws, blurred by a Gaussian whose standard deviation is `radius`
-    /// points, half of it for an opaque blur (EnvironmentTraits B7).
+    /// points. An infinite radius leaves nothing to see.
     func renderBlurred(radius: CGFloat, opaque: Bool, in ctx: CGContext, _ render: (CGContext) -> Void) {
         let transform = ctx.nashiDeviceTransform
         let visible = ctx.boundingBoxOfClipPath.applying(transform)
-        guard !visible.isEmpty else { return }
-        let points = opaque ? radius / 2 : radius
+        guard radius.isFinite, !visible.isEmpty else { return }
         // Past a million pixels nothing of a picture's content is left to see.
-        func deviation(_ x: CGFloat, _ y: CGFloat) -> Double { min(1e6, Double(points * hypot(x, y))) }
+        func deviation(_ x: CGFloat, _ y: CGFloat) -> Double { min(1e6, Double(radius * hypot(x, y))) }
         let sigmaX = deviation(transform.a, transform.c), sigmaY = deviation(transform.b, transform.d)
         let clip = pixels(visible.integral)
         // Content beyond the picture that can reach into it, as far as the picture's own size.
         let margin = min(max(clip.width, clip.height),
                          max(nashiGaussianReach(sigma: sigmaX), nashiGaussianReach(sigma: sigmaY)))
-        let area = Pixels(x: clip.x - margin, y: clip.y - margin,
-                          width: clip.width + 2 * margin, height: clip.height + 2 * margin)
+        var reachable = CGRect(x: clip.x - margin, y: clip.y - margin,
+                               width: clip.width + 2 * margin, height: clip.height + 2 * margin)
+        // An opaque blur takes nothing from beyond the bounds and shows a pixel past them.
+        let surround = opaque ? bounds.applying(transform).integral.insetBy(dx: -1, dy: -1) : .null
+        if opaque { reachable = reachable.intersection(surround) }
+        guard !reachable.isEmpty else { return }
+        let area = pixels(reachable)
         let source = bitmap(area)
         source.nashiPicturesScreen = ctx.nashiPicturesScreen
         source.translateBy(x: CGFloat(-area.x), y: CGFloat(-area.y))
         source.concatenate(transform)
+        let unfaded = nashiUnfaded
+        if opaque {
+            source.clip(to: bounds)
+            nashiUnfaded = true
+        }
         render(source)
+        nashiUnfaded = unfaded
         let bytes = source.data!.assumingMemoryBound(to: UInt8.self)
         let rowBytes = source.bytesPerRow
 
@@ -127,15 +158,28 @@ extension CALayer {
 
         // The part of the picture the blur reaches, in the source's columns and rows.
         let reach = (x: across.padding * across.size, y: down.padding * down.size)
-        let from = (x: max(clip.x - area.x, left - reach.x), y: max(area.y + area.height - clip.y - clip.height, top - reach.y))
-        let to = (x: min(clip.x - area.x + clip.width, right + reach.x), y: min(area.y + area.height - clip.y, bottom + reach.y))
+        var from = (x: max(clip.x - area.x, left - reach.x), y: max(area.y + area.height - clip.y - clip.height, top - reach.y))
+        var to = (x: min(clip.x - area.x + clip.width, right + reach.x), y: min(area.y + area.height - clip.y, bottom + reach.y))
+        if opaque {
+            // All of the bounds, which an opaque color fills however faint the blur is there.
+            from = (max(0, clip.x - area.x), max(0, area.y + area.height - clip.y - clip.height))
+            to = (min(area.width, clip.x - area.x + clip.width), min(area.height, area.y + area.height - clip.y))
+        }
         guard from.x < to.x, from.y < to.y else { return }
         let output = Pixels(x: area.x + from.x, y: area.y + area.height - to.y,
                             width: to.x - from.x, height: to.y - from.y)
+        let cut = !opaque ? nil : OpaqueCut(
+            inverse: transform.inverted(), inner: bounds,
+            outer: bounds.insetBy(dx: -1 / max(hypot(transform.a, transform.b), 1e-6),
+                                  dy: -1 / max(hypot(transform.c, transform.d), 1e-6)),
+            opacity: nashiUnfaded ? 1 : min(1, max(0, self.opacity)))
         let result = bitmap(output)
         let target = result.data!.assumingMemoryBound(to: UInt8.self)
         interpolate(samples, across, down, columns: from.x..<to.x, rows: from.y..<to.y,
-                    into: target, rowBytes: result.bytesPerRow)
+                    into: target, rowBytes: result.bytesPerRow) { pixel, column, row in
+            cut?.apply(&pixel, at: CGPoint(x: CGFloat(area.x + column) + 0.5,
+                                           y: CGFloat(area.y + area.height - row) - 0.5))
+        }
         if ctx.nashiComposite(target, rowBytes: result.bytesPerRow, x: output.x, y: output.y,
                               width: output.width, height: output.height) { return }
         guard let image = result.makeImage() else { nashiUnimplemented("View.blur(radius:opaque:)") }
@@ -148,7 +192,8 @@ extension CALayer {
 
     /// Writes the pixels of these columns and rows of the source, interpolated between the cells.
     private func interpolate(_ samples: [Float], _ across: Cells, _ down: Cells, columns: Range<Int>,
-                             rows: Range<Int>, into target: UnsafeMutablePointer<UInt8>, rowBytes: Int) {
+                             rows: Range<Int>, into target: UnsafeMutablePointer<UInt8>, rowBytes: Int,
+                             finish: (inout SIMD4<Float>, Int, Int) -> Void) {
         let places = columns.map { across.around($0) }
         var line = [Float](repeating: 0, count: across.count * 4)
         samples.withUnsafeBufferPointer { samples in
@@ -169,9 +214,16 @@ extension CALayer {
                         while column < places.count {
                             let (near, far, part) = places[column]
                             let first = between + near * 4, second = between + far * 4
+                            var pixel = SIMD4<Float>.zero
                             var channel = 0
                             while channel < 4 {
-                                let value = first[channel] + (second[channel] - first[channel]) * part + 0.5
+                                pixel[channel] = first[channel] + (second[channel] - first[channel]) * part
+                                channel += 1
+                            }
+                            finish(&pixel, columns.lowerBound + column, row)
+                            channel = 0
+                            while channel < 4 {
+                                let value = pixel[channel] + 0.5
                                 out[channel] = value < 255 ? UInt8(value > 0 ? value : 0) : 255
                                 channel += 1
                             }

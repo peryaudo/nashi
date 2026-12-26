@@ -112,7 +112,7 @@ extension ViewEngine {
     /// from inside keeps all of that; `transform` is the map `configure` applies, if it applies one.
     func drawGroup(_ api: String, transform: CGAffineTransform = .identity, _ draw: () -> Preferences,
                    configure: @escaping @MainActor (EffectGroupView, UIView) -> Void) -> Preferences {
-        guard !HiddenLayout.active, let host else { return draw() }
+        guard !HiddenLayout.active, host != nil else { return draw() }
         let kept = keptViews.count
         return drawGroup(api, transform: transform, holding: draw) { group, destination, stayed in
             // A part that puts itself in the hosting view, or stays there as a navigation view does, would
@@ -146,6 +146,16 @@ extension ViewEngine {
         let stayed = host.subviews.filter { $0 !== group && !before.contains(ObjectIdentifier($0)) }
         configure(group, destination, stayed)
         return preferences
+    }
+}
+
+extension ViewEngine {
+    /// Calls `apply` with each drawn part of a layer. A group within stands for its parts unless it
+    /// composes them.
+    func eachPart(_ layer: CALayer, _ apply: (CALayer) -> Void) {
+        let group = formViews.lazy.compactMap { $0 as? EffectGroupView }.first { $0.layer === layer }
+        guard let group, !group.composes else { return apply(layer) }
+        for child in layer.sublayers ?? [] { eachPart(child, apply) }
     }
 }
 
@@ -406,15 +416,8 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
     @MainActor private func filtered(_ layout: ViewLayout, in rect: CGRect, proposal: CGSize, engine: ViewEngine,
                                      api: String, _ apply: @escaping (CALayer) -> Void) -> Preferences {
         engine.drawGroup(api, { layout.draw(rect, proposal) }) { group, _ in
-            for layer in group.layer.sublayers ?? [] { eachPart(layer, engine: engine, apply) }
+            for layer in group.layer.sublayers ?? [] { engine.eachPart(layer, apply) }
         }
-    }
-
-    // A group within stands for its parts unless it composes them.
-    @MainActor private func eachPart(_ layer: CALayer, engine: ViewEngine, _ apply: (CALayer) -> Void) {
-        let group = engine.formViews.lazy.compactMap { $0 as? EffectGroupView }.first { $0.layer === layer }
-        guard let group, !group.composes else { return apply(layer) }
-        for child in layer.sublayers ?? [] { eachPart(child, engine: engine, apply) }
     }
 
     @MainActor private func positioned(_ layout: ViewLayout, at point: CGPoint, rightToLeft: Bool) -> ViewLayout {

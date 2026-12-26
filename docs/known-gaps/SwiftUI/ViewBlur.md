@@ -8,10 +8,22 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewBlur.md).
 PROMPT.md §7.6, "Single pixels in a line of an app". The nine pixel profiles of `SwiftUI/EnvironmentTraits` stay failing; the values are in
 [that area's gaps file](EnvironmentTraits.md#oracle-comparison).
 
+Of the rows of `Tests/BlurApp` (`recorded-launch.json`), in levels of 255: shapes, images, clips, rotations, opacity and nested blurs differ by at most 4. The
+text rows differ because the substitute for the system font places its glyphs elsewhere (by up to 127 transparent; an opaque one is solid at a column where the
+oracle's is clear). A faint opaque text of radius 60 is up to 20 levels darker than the oracle's color.
+
+## A tap beside a blurred button
+
+The oracle's button takes a tap 6 points left of its frame (`button-halo`: the count goes to 2). The target's does not. A tap at the same place on the same button
+without the blur would tell a blur's reach from the tolerance of a touch.
+
 ## Not covered
 
-- An effect other than a blur, or a `blur` under one, around a navigation or tab view that stays in the hosting view: the effect traps with its name.
+- An effect other than a blur around a navigation or tab view that stays in the hosting view, or a blur with such an effect inside or around it: the effect traps
+  with its name.
 - A view that stays in the hosting view is blurred apart from what is drawn beside it under the same blur.
+- An opaque blur cuts each part to its layer's bounds, so a control that reaches past its slot is cut there.
 - Under a rotation or a scale with unequal factors, the deviation is taken along the picture's axes.
 - A material under a blur sees only what is inside the blur.
-- What the oracle was not yet asked is under "Not probed" in the memo.
+- Replaying `recorded-trees.json` on the target times out: the app draws every row of the launch log before it answers, which takes minutes here.
+- What the oracle was not asked is under "Not probed" in the memo.
