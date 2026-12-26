@@ -119,14 +119,14 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
 
 `controlSize(_:)` reaches the four controls ([memo](../../spec/SwiftUI/FormControls.md#control-sizes)). Public probes left failing, or not listed:
 
-- `control_size_spinner`: the spoke samples turn with the time at which the oracle drew, and no rule gives that time: its light values lie half a step from
-  its dark ones. The oracle records, sorted, 164, 181, 198, 214, 223 (light) and 38, 59, 79, 99, 120 (dark) of 255; the target gives 155, 172, 189, 206, 223
-  and 35, 54, 73, 91, 110 at its first frame. The dark untinted color is the one `SystemFont/dark_picker_progress_points` records at another instant. A
-  recording that reads the indicator at a known moment of its turn could settle it.
+- `control_size_spinner`: its dark spoke samples. The samples turn with the time at which the oracle drew: the dark ones stand at a whole step of the fade,
+  while the light ones and `SystemFont/dark_picker_progress_points` stand half a step into it, where the target's untinted spinner starts. The oracle
+  records, sorted, 38, 59, 79, 99, 120 of 255 in the dark; the target gives 39, 49, 70, 90, 111. A recording that reads the indicator at a known moment of
+  its turn could settle it.
 - `control_size_spinner_indicator` names `UIActivityIndicatorView`, which the target does not declare. It does not build there and waits for that type from
   UIKit.
-- `control_size_spinner_red` has no golden yet. It records no color of a single point of the tinted indicator: the values turn with the indicator, so
-  the shade of each spoke under a tint is not verified against the oracle.
+- No probe records a color of a single point of the tinted indicator (`control_size_spinner_red` asks only whether the drawing is red): the values turn
+  with the indicator, so the shade of each spoke under a tint is not verified against the oracle.
 - `control_size_picker_long_title`: the ideal width follows the advances of the system face, which the target does not have: 362 points on the oracle, 338 on
   the target at every size, as for the `picker_ideal_*` probes above. Which font a `large` picker's titles take is recorded by no probe; the target keeps
   the footnote.

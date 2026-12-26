@@ -12,10 +12,12 @@ internal import NashiRuntime
     private var timer: Timer?
     private var spokes: [CALayer] = []
     private var phase = 0
-    /// The strongest spoke goes round clockwise; those behind it fade to a floor
-    /// (SwiftUI/FormControls/control_size_spinner).
-    func animate(_ spokes: [CALayer]) {
+    private var lead: Float = 0
+    /// The strongest spoke goes round clockwise; those behind it fade to a floor. At the first frame the turn
+    /// is `lead` of a step past that spoke (SwiftUI/FormControls/control_size_spinner).
+    func animate(_ spokes: [CALayer], lead: Float) {
         self.spokes = spokes
+        self.lead = lead
         fade()
         timer = Timer.scheduledTimer(withTimeInterval: 1 / Double(spokes.count), repeats: true) { [weak self] timer in
             guard let self else { timer.invalidate(); return }
@@ -28,7 +30,7 @@ internal import NashiRuntime
     private func fade() {
         for (index, spoke) in spokes.enumerated() {
             let age = (phase - index + spokes.count) % spokes.count
-            spoke.opacity = max(0.32, 1 - 0.17 * Float(age))
+            spoke.opacity = max(0.32, 1 - 0.17 * (Float(age) + lead))
         }
     }
     func stop() {
@@ -48,13 +50,13 @@ internal nonisolated struct CircularIndicator: View, LayoutView {
         }
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: side, height: side) }, draw: { rect, _ in
             engine.accessibility.progress(enabled: environment.isEnabled, in: rect)
-            // Untinted, the strongest spoke is the secondary label's color at the share a tint keeps in the light
-            // style (control_size_spinner); the dark color is SwiftUI/SystemFont/dark_picker_progress_points.
             let image = node.hostedIndicator ?? UIImageView(frame: .zero)
             node.hostedIndicator = image
-            engine.drawIndicator(image, in: rect, tint: environment.tintColor, color: environment.spinnerColor(untinted: environment.colorScheme == .dark
-                ? UIColor(red: 110.0 / 255, green: 110.0 / 255, blue: 114.0 / 255, alpha: 1)
-                : UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 0.6 * 0.855)))
+            // Untinted, the strongest spoke is the secondary label's color at the share a tint keeps in the light
+            // style (control_size_spinner).
+            let label = environment.resolved(.secondaryLabel)
+            engine.drawIndicator(image, in: rect, tint: environment.tintColor,
+                                 color: environment.spinnerColor(untinted: label.withAlphaComponent(label.cgColor.alpha * 0.855)))
             return [:]
         })
     }

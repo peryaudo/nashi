@@ -755,7 +755,9 @@ internal struct SafeArea {
         container.addSubview(content)
         container.isUserInteractionEnabled = false
         destination.addSubview(container)
-        container.animate(spokes)
+        // The untinted recordings stand half a step into the turn (control_size_spinner,
+        // SystemFont/dark_picker_progress_points); the tint's shares are those of the strongest spoke as recorded.
+        container.animate(spokes, lead: tint == nil ? 0.5 : 0)
         indicatorViews.append(container)
     }
 

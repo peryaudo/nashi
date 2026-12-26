@@ -433,7 +433,8 @@ circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any s
 
 - Spinner (`control_size_spinner`, `_spinner_neighbors`): 14 points square at `mini` and `small`, 20 at `regular`, 37 at `large` and `extraLarge`. It has
   eight directions of spoke at every size, in proportion to the side, and none at the center. The strongest spoke is the secondary label's color at about
-  0.855 of its opacity, the spokes behind it fade to about a third of that. The values turn with the time of the recording, so those of the two styles differ.
+  0.855 of its opacity, the spokes behind it fade by steps of 0.17 to about a third of that. The values turn with the time of the recording: the light ones
+  stand half a step into the turn, as the one of `SystemFont/dark_picker_progress_points` does, the dark ones at a whole step.
 - Toggle and slider (`control_size_toggle`, `_toggle_stacks`, `_slider`, `_slider_stacks`): the same frames, public views and samples at all five sizes.
 - Segmented picker (`control_size_picker`, `_picker_stacks`): 31 points high up to `regular`, 48 at `large` and `extraLarge`; the control is a point higher, with
   corners of half its height, and the selected capsule 2 points inside its segment. Short titles keep the 32-point minimum width at every size. No probe
@@ -441,8 +442,9 @@ circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any s
 - `control_size_group`, `_nested`: one size reaches every control below it and the innermost wins. `control_size_change`: each public view stays the same
   one when the size changes.
 
-The target draws the spinner's spokes as rounded bars from about 0.2 to 0.47 of the side, a turn a second, with its own direction of turning: the recordings
-show neither the outline of a spoke nor the motion.
+The target draws the spinner's spokes as rounded bars from about 0.2 to 0.47 of the side, a turn a second, with its own direction of turning: the
+recordings show neither the outline of a spoke nor the motion. An untinted spinner's first frame stands half a step into the turn; a tinted one's at a
+whole step, at which the shares of [Tint](Tint.md) are its strongest spoke's.
 
 | Probe | What it records |
 |---|---|
