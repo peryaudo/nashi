@@ -31,6 +31,8 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 
 ## ADR-0381 — A convex curve's coverage in a canvas is summed from its chords, not rendered by FreeType
 
+- Purpose: make the coverage of a canvas' many convex curves cheap enough for a frame, within one level of `CGContext`'s (item `SwiftUI/FrameCost`).
+
 A screen full of moving circles spends most of a canvas' coverage in FreeType's supersampled rendering, which gives `CGContext` its bytes (about 4 ms a circle of
 120 pixels radius). Where nothing later widens a difference, the canvas needs those bytes only within one level. For one contour that turns one way and goes
 round once, the area of each pixel under its chords is the signed sum of what each chord bounds, summed along the row; that is some hundred lines in
