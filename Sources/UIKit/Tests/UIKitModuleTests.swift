@@ -1181,6 +1181,42 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // A count of the rasterized tiles, not a time: the same outline drawn again takes its kept
+    // coverage, and the pixels of a kept tile are those of a rasterized one.
+    func testRepeatedOutlineIsRasterizedOnce() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import Foundation
+            import CoreGraphics
+            func picture(at origin: CGPoint, diameter: CGFloat) -> [UInt8] {
+                let context = CGContext(data: nil, width: 96, height: 96, bitsPerComponent: 8, bytesPerRow: 96 * 4,
+                                        space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+                context.fillEllipse(in: CGRect(origin: origin, size: CGSize(width: diameter, height: diameter)))
+                return Array(UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self), count: 96 * 96 * 4))
+            }
+            let first = picture(at: CGPoint(x: 8, y: 8), diameter: 40)
+            let tiles = nashiRasterizedTiles
+            precondition(tiles > 0 && first.contains { $0 > 0 && $0 < 255 })
+            precondition(picture(at: CGPoint(x: 8, y: 8), diameter: 40) == first && nashiRasterizedTiles == tiles, "again")
+            // Eight pixels to the side is the same outline in the same place of its tiles.
+            let moved = picture(at: CGPoint(x: 16, y: 8), diameter: 40)
+            precondition(nashiRasterizedTiles == tiles, "moved")
+            for row in 0..<96 {
+                precondition(moved[(row * 96 + 8) * 4..<(row * 96 + 96) * 4] == first[row * 96 * 4..<(row * 96 + 88) * 4])
+            }
+            _ = picture(at: CGPoint(x: 8, y: 8), diameter: 41)
+            precondition(nashiRasterizedTiles > tiles, "another outline")
+            """
+        let compiled = try build.compile(source, name: "kept-tiles", with: flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testImageBlendModeFollowsDestinationByteOrder() throws {
         let build = try ModuleBuild.made()
         let source = """

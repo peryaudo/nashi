@@ -599,6 +599,9 @@ public final class CGContext: Hashable {
         let destination = monochrome ? nil
             : pixman_image_create_bits(format, w, h, drawingStorage.assumingMemoryBound(to: UInt32.self), stride)
         let source = monochrome ? nil : pixman_image_create_solid_fill(&color)
+        // The solid images of partly covered runs, made once for each coverage that occurs.
+        var solids: [Int: OpaquePointer] = [:]
+        defer { for solid in solids.values { pixman_image_unref(solid) } }
         defer {
             if let destination { pixman_image_unref(destination) }
             if let source { pixman_image_unref(source) }
@@ -638,14 +641,19 @@ public final class CGContext: Hashable {
                             scaled = pixman_color_t(red: scale(color.red), green: scale(color.green),
                                                    blue: scale(color.blue), alpha: scale(color.alpha))
                         }
-                        let scaledSource = truncate ? pixman_image_create_solid_fill(&scaled) : nil
-                        defer { if let scaledSource { pixman_image_unref(scaledSource) } }
-                        guard !truncate || scaledSource != nil else { nashiUnimplemented("CGContext path compositing") }
-                        let mask = runCoverage == 255 || truncate ? nil : pixman_image_create_solid_fill(&maskColor)
-                        guard runCoverage == 255 || truncate || mask != nil else {
-                            nashiUnimplemented("CGContext path compositing")
+                        // A coverage gives a scaled source or a mask, never both, so one key holds either.
+                        let solid: OpaquePointer?
+                        if runCoverage == 255 {
+                            solid = nil
+                        } else if let kept = solids[Int(runCoverage)] {
+                            solid = kept
+                        } else {
+                            solid = truncate ? pixman_image_create_solid_fill(&scaled) : pixman_image_create_solid_fill(&maskColor)
+                            guard solid != nil else { nashiUnimplemented("CGContext path compositing") }
+                            solids[Int(runCoverage)] = solid
                         }
-                        defer { if let mask { pixman_image_unref(mask) } }
+                        let scaledSource = truncate ? solid : nil
+                        let mask = truncate ? nil : solid
                         // Pixman's source extents, including padding, must fit in signed 16 bits.
                         let maximumRun = 16_384
                         var column = first

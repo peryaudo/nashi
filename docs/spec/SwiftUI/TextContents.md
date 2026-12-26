@@ -159,6 +159,14 @@ The target numbers a format's specifiers in the order of the source before it re
 its argument. `markdown_links` holds one: its size matches both "open item 2" and "open item 1", which are as wide as each other in both faces, so the golden does
 not show which value stands there (U25a).
 
+## Painted texts
+
+The target's own, with nothing an app can observe: a `Text` in one view keeps the picture of its glyphs while its
+lines, their frames, its fonts, colors, lines under or through them and pixel size stay as they are, and paints it
+again when one of them changes (`UIKitTests.SwiftUIAppSceneTests/testUnchangedTextIsPaintedOnce` counts the
+paintings). CoreGraphics likewise keeps the coverage of the tiles of a filled path, by what the rasterizer is given
+(`UIKitTests.UIKitImportTests/testRepeatedOutlineIsRasterizedOnce`).
+
 ## Unspecified: confirm with a probe
 
 Where a set of outputs follows no rule (the words of a date style per locale), the values probed are only samples of a domain that the probes do not record whole; the target

@@ -267,6 +267,20 @@ struct ImagePixels {
         let alpha = hasAlpha ? Self.unit(component(x, y, first ? 0 : components - 1)) : 1
         let start = first ? 1 : 0
         var reads = hasAlpha ? 1 : 0
+        // Premultiplied red, green, blue and alpha that are all zero bytes are transparent black.
+        if premultiplied && decode == nil && table == nil && colorants == 3 && image.bitsPerComponent == 8 &&
+            image.bitsPerPixel == 32 && image.pixelFormatInfo == .packed {
+            let start = y * stride + (bitOffset + x * 32) / 8
+            let blank = start >= 0 && start <= bytes.count - 4
+                && bytes.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: start, as: UInt32.self) == 0 }
+            if blank { return (.zero, reads + 3) }
+            // Red, green, blue, alpha bytes of the target's own space are the sample as they stand.
+            if kind == 1 && !little && !converts && start >= 0 && start <= bytes.count - 4 {
+                let word = bytes.withUnsafeBytes { UInt32(littleEndian: $0.loadUnaligned(fromByteOffset: start, as: UInt32.self)) }
+                return (SIMD4(Double(word & 255), Double(word >> 8 & 255), Double(word >> 16 & 255), Double(word >> 24)) / 255,
+                        reads + 3)
+            }
+        }
         var color: SIMD3<Double>
         if image.pixelFormatInfo != .packed {
             color = packedColor(x, y)
@@ -484,8 +498,11 @@ extension CGContext {
             let columns = horizontal.reach, rows = vertical.reach
             let left = horizontal.offset + columns.lowerBound, right = horizontal.offset + columns.upperBound + 1
             let top = vertical.offset + rows.lowerBound, bottom = vertical.offset + rows.upperBound + 1
-            return shown[bottom * across + right] - shown[top * across + right]
-                - shown[bottom * across + left] + shown[top * across + left] == 0
+            return isTransparent(left..<right, top..<bottom)
+        }
+        func isTransparent(_ columns: Range<Int>, _ rows: Range<Int>) -> Bool {
+            shown[rows.upperBound * across + columns.upperBound] - shown[rows.lowerBound * across + columns.upperBound]
+                - shown[rows.upperBound * across + columns.lowerBound] + shown[rows.lowerBound * across + columns.lowerBound] == 0
         }
         func sample(_ x: Int, _ y: Int) -> SIMD4<Double> {
             if decoded.isEmpty { return decodePixel(x, y) }
@@ -586,13 +603,20 @@ extension CGContext {
         func weightedSample(_ horizontal: ImageAxisFilter, _ vertical: ImageAxisFilter,
                             aligned: Bool) -> SIMD4<Double> {
             var result = SIMD4<Double>.zero
-            for row in 0..<vertical.count {
-                let (iy, wy) = vertical.tap(row, aligned: aligned)
-                for column in 0..<horizontal.count {
-                    let (ix, wx) = horizontal.tap(column, aligned: aligned)
-                    let rgba = sample(horizontal.offset + ix, vertical.offset + iy)
-                    let weight = Double(wx * wy)
-                    result += rgba * weight
+            let columns = horizontal.reach
+            let left = horizontal.offset + columns.lowerBound, right = horizontal.offset + columns.upperBound + 1
+            // A reduction and a source map have decoded every sample.
+            let width = image.width
+            decoded.withUnsafeBufferPointer { samples in
+                for row in 0..<vertical.count {
+                    let (iy, wy) = vertical.tap(row, aligned: aligned)
+                    // A row of transparent samples adds nothing.
+                    if !shown.isEmpty && isTransparent(left..<right, vertical.offset + iy..<vertical.offset + iy + 1) { continue }
+                    let start = (vertical.offset + iy) * width + horizontal.offset
+                    for column in 0..<horizontal.count {
+                        let (ix, wx) = horizontal.tap(column, aligned: aligned)
+                        result += samples[start + ix] * Double(wx * wy)
+                    }
                 }
             }
             let alpha = Self.clamp(CGFloat(result[3]))

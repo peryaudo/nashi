@@ -2,6 +2,34 @@
 
 internal import CNashiFreeType
 internal import NashiRuntime
+internal import Synchronization
+
+/// Supersampled tiles by all that was given to FreeType for them, so that the same outline at the same
+/// place in a tile, as the glyphs of a line drawn again are, is not rasterized again.
+private struct KeptTiles {
+    private var tiles: [[Int]: [UInt8]] = [:]
+    private var bytes = 0
+    private(set) var made = 0
+    private static let limit = 32 << 20
+    // A tile of a longer outline is not kept: few would fill the store.
+    private static let largest = 64 << 10
+
+    subscript(key: [Int]) -> [UInt8]? { tiles[key] }
+
+    mutating func keep(_ tile: [UInt8], for key: [Int]) {
+        made += 1
+        let size = key.count * MemoryLayout<Int>.stride + tile.count
+        guard size <= Self.largest, tiles[key] == nil else { return }
+        if bytes + size > Self.limit { (tiles, bytes) = ([:], 0) }
+        tiles[key] = tile
+        bytes += size
+    }
+}
+
+private let keptTiles = Mutex(KeptTiles())
+
+/// How many supersampled tiles have been rasterized, for the tests of what is kept.
+package var nashiRasterizedTiles: Int { keptTiles.withLock { $0.made } }
 
 // The FreeType outline rasterizer chosen in ADR-0253. Coordinates are in
 // device space, with the bottom row corresponding to y = 0.
@@ -389,6 +417,9 @@ extension PathCore {
             let row = height - 1 - y / scale
             let offset = row * width
             let differenceOffset = row * (width + 1)
+            let scale = scale, floorsArea = floorsArea
+            partial.withUnsafeMutableBufferPointer { partial in
+            difference.withUnsafeMutableBufferPointer { difference in
             for span in spans {
                 let start = Int(span.x), end = start + Int(span.len)
                 guard start < end else { continue }
@@ -405,6 +436,8 @@ extension PathCore {
                     difference[differenceOffset + first + 1] += coverage * scale
                     difference[differenceOffset + last] -= coverage * scale
                 }
+            }
+            }
             }
         }
 
@@ -567,9 +600,16 @@ extension PathCore {
                                     points: vertices.baseAddress, tags: curveTags.baseAddress,
                                     contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
                                 if scale > 1 {
-                                    return Self.supersampledCoverage(library: library, outline: &outline,
-                                                                     width: w, height: h, scale: scale,
-                                                                     floorsArea: curved)
+                                    var key = [w, h, scale, Int(outline.flags), curved ? 1 : 0, clipped.contours.count]
+                                    key += clipped.contours
+                                    key += clipped.tags.map { Int($0) }
+                                    for vertex in vertices { key += [Int(vertex.x), Int(vertex.y)] }
+                                    if let kept = keptTiles.withLock({ $0[key] }) { return kept }
+                                    let made = Self.supersampledCoverage(library: library, outline: &outline,
+                                                                         width: w, height: h, scale: scale,
+                                                                         floorsArea: curved)
+                                    keptTiles.withLock { $0.keep(made, for: key) }
+                                    return made
                                 }
                                 var raster = [UInt8](repeating: 0, count: w * h)
                                 let error = raster.withUnsafeMutableBufferPointer { bytes in
