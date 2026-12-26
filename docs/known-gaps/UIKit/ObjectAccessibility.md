@@ -34,6 +34,10 @@ The area covers eight accessibility members of `NSObject`, and of `UIAccessibili
   recorded and ends the process. `UITabBarItem` and other objects that are no view read the defaults of `NSObject`.
 - With no session, a view given a list answers count 0 and no element, as the golden records. An earlier oracle run
   of the same probe answered from the list (memo, "A view given a list").
+- Under a session `index(ofAccessibilityElement:)` of a view with a list that is not empty ends the process: no
+  recording holds the index there.
+- An array given no list reads its own objects, as the golden records. An earlier oracle run of the same probe read
+  no list (memo, U20).
 - The session's tree of a view that was given a list ends the process. So do the count, element and index of a view
   that lists elements of its own.
 - `post(notification:argument:)` ends the process for `pauseAssistiveTechnology` and `resumeAssistiveTechnology`: their
@@ -45,3 +49,5 @@ Waiting on types the target does not declare (`UIButton`, `UIAction`, `UIControl
 `activate_bare_control`, `activate_by_element_flag`, `activate_disabled_button`, `activate_enabled_button`,
 `activate_override_in_button_subclass`, `activate_switch`, `hint_defaults_attached_views`,
 `hint_defaults_detached_views`.
+
+`activate_views_and_label` waits on `UISegmentedControl.init(items:)`, which the target does not declare.

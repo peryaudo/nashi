@@ -105,12 +105,11 @@ Each names the public probes that show it.
 - U19: the inherited `accessibilityActivate()` also returns false for a search bar, a scroll view and its refresh
   control, which starts no refresh and moves no content, and to an override that calls it (`activate_container_views`,
   `activate_override_calling_inherited`).
-- U20: a `UIColor`, a `UIImage`, a `UINavigationItem`, a mutable and an immutable `NSArray` of two objects and an empty
-  one read the defaults of U1, `accessibilityElements` nil included, and so does the mutable array after a write of a
-  list and then of nil (`defaults_value_and_collection_objects`). The golden of commit 9a112b2727, from an earlier
-  oracle run of the same probe, holds the other state for the mutable array: a list of two, everything else as U1. It
-  records the count alone. The target follows the rule of the views: under a session an array given no list reads its
-  own objects, which for an immutable or empty one and after a write of nil is assumed, and otherwise nil.
+- U20: a `UIColor`, a `UIImage`, a `UINavigationItem` and a `CALayer` read the defaults of U1. So do a mutable and an
+  immutable `NSArray` of two objects and an empty one, but for `accessibilityElements`: each lists its own objects in
+  order, the empty one an empty list, and the mutable one does again after a write of a list and then of nil
+  (`defaults_value_and_collection_objects`). The golden of commit 03f1a2986f, from an earlier oracle run of the probe,
+  reads nil in all of these, so this too differs between two states of a process; the target follows the golden.
 - U21: writes read back on framework objects, on containers in a window, hidden and removed, and after a view moves;
   trait bits without a name are kept up to all 64; a list keeps strings, numbers and nested arrays; and overrides in
   subclasses of a controller, a recognizer, an image view and a scroll view are read through base types (the `writes_*`,
@@ -121,10 +120,10 @@ Each names the public probes that show it.
   recognizer's label with nil, its value with `""`, its traits and its frame, and leaves what was not written again
   (`writes_replaced_on_gesture_recognizer`).
 
-Unspecified until recorded: the defaults and written members of a `CALayer`, the inherited activation of a slider, a
-segmented control and a `CALayer`, and whether a slider's value or a selected segment changes
-(`defaults_value_and_collection_objects`, `writes_on_framework_objects`, `activate_views_and_label`,
-`activate_override_calling_inherited`).
+- U23: a `CALayer` reads its written members back, but its `accessibilityFrame` stays zero
+  (`writes_on_framework_objects`). The inherited activation returns false for a slider, a segmented control and a
+  layer, and changes neither the slider's value nor the selected segment (`activate_views_and_label`,
+  `activate_override_calling_inherited`).
 
 Not probed: the list of an `NSSet` or `NSDictionary` (the target gives none).
 
@@ -147,8 +146,9 @@ rule of the views and bar items: it answers as the earlier run while a session s
 
 - U17: `index(ofAccessibilityElement:)` of such a view returns `NSNotFound` for every object asked: one listed once,
   one listed twice and one not listed, and so it does after `[]` and after nil (`view_list_index_of_objects`;
-  declaration from N/index(ofaccessibilityelement:), read 2026-12-26). The target returns it for every view that
-  lists no elements of its own.
+  declaration from N/index(ofaccessibilityelement:), read 2026-12-26). No recording holds the index in the state where
+  the count follows the list: under a session the target ends the process for a view with a list that is not empty, and
+  otherwise returns `NSNotFound` for every view that lists no elements of its own.
 
 The index on a view never given a list is `NSNotFound` too (last record of `view_list_index_of_objects`).
 
@@ -160,7 +160,7 @@ The index on a view never given a list is `NSNotFound` too (last record of `view
   one with a nil title, one with an image and no title, the system items `done` and `flexibleSpace`, and one with a
   custom label that has text. The labels are "Done" and "Save" for the titled items and "Done" for the system item
   `done`, and nil for the rest, the custom view's text included. Both probes now write an item's members and read them
-  back (unspecified until recorded).
+  back: what was written is read.
 - U18 (`defaults_system_item_labels`): each of the 26 system items, `done` included, is no element and reads a nil
   label and value and no trait. A `UILabel` with text read as no element just before (`labelElement`).
 

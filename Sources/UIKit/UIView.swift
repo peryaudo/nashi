@@ -1318,6 +1318,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func index(ofAccessibilityElement element: Any) -> Int {
         requireNoElements("UIView.index(ofAccessibilityElement:)")
+        if UIView.servesAccessibility, accessibilityElements?.isEmpty == false {
+            nashiUnimplemented("UIView.index(ofAccessibilityElement:) in a written list under a session")
+        }
         return NSNotFound
     }
     // NSObject's member (docs/spec/UIKit/ObjectAccessibility.md): a view activates nothing of its own.

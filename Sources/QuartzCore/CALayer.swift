@@ -612,10 +612,8 @@ open class CALayer: NSObject, NSSecureCoding {
     open var visibleRect: CGRect { nashiUnimplemented("CALayer.visibleRect") }
     open func scroll(_ p: CGPoint) { nashiUnimplemented("CALayer.scroll(_:)") }
     open func scrollRectToVisible(_ r: CGRect) { nashiUnimplemented("CALayer.scrollRectToVisible(_:)") }
-    open var name: String? {
-        get { nashiUnimplemented("CALayer.name") }
-        set { nashiUnimplemented("CALayer.name") }
-    }
+    // https://developer.apple.com/documentation/quartzcore/calayer/name: nil until written.
+    open var name: String?
     open func shouldArchiveValue(forKey key: String) -> Bool { nashiUnimplemented("CALayer.shouldArchiveValue(forKey:)") }
     open class func defaultValue(forKey key: String) -> Any? { nashiUnimplemented("CALayer.defaultValue(forKey:)") }
     open var preferredDynamicRange: CALayer.DynamicRange {
