@@ -87,6 +87,15 @@ style and, for the last two, in a `Form` their names state. The wait is longer t
 readings close together can fall into the switch's change. Their goldens hold the answers; a track turned on by a tap has no
 oracle probe.
 
+## Asked of a row's icon
+
+The documentation does not say whether a tint colors the icon of a row's `Label` or of `Toggle(_:systemImage:isOn:)`. Eight
+probes record the color at the center of a `circle.fill` icon under `.tint(.pink)`, in the light style; their goldens hold the
+answers. In a `Form` the tint is on the row's view, beside an untinted sibling row (`Tint/toggle_icon_row_tint`,
+`label_icon_row_tint`), on a `Section` around the row (`toggle_icon_section_tint`, `label_icon_section_tint`) or on the `Form`
+(`toggle_icon_form_tint`, `label_icon_form_tint`). Outside a list it is on the view in a `VStack` (`toggle_icon_outside_list`,
+`label_icon_outside_list`).
+
 ## Not probed
 
 - `ShapeStyle.tint` in a disabled view and in a button's label: the target paints the environment's tint, else the system's
