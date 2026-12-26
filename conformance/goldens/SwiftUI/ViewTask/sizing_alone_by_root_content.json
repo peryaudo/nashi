@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/ViewTask/sizing_alone_by_root_content",
+  "records": [
+    {
+      "key": "text returned callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text returned actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shapes returned callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shapes returned actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "leaving returned callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "leaving returned actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding returned callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding returned actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text later callbacks",
+      "kind": "value",
+      "value": ["text"]
+    },
+    {
+      "key": "text later actions",
+      "kind": "value",
+      "value": ["text start"]
+    },
+    {
+      "key": "shapes later callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shapes later actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "leaving later callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "leaving later actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding later callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding later actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text released callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text released actions",
+      "kind": "value",
+      "value": ["text cancelled true"]
+    },
+    {
+      "key": "shapes released callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shapes released actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "leaving released callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "leaving released actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding released callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding released actions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d967402f325525f51fd181f45163558dbaa5828a5362b8c5dc862c6e33bb1110"
+}
