@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Toolbars/shared_link_and_text_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedLabelFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [257.666667, 74.5, 53.0, 19.0],
+        "second": [333.666667, 74.5, 48.333333, 19.0]
+      }
+    },
+    {
+      "key": "sharedShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [247.0, 385.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f256d6a64bbbcf191c539b8cee85eef8c6009d2f23204d09824687c3d67fe754"
+}
