@@ -35,6 +35,10 @@ A finding may hold `repeated`, a boolean: the reviewer's mark of a finding raise
 with no new golden, test result or changed line that bears on it. The fix flow has it classed as
 [item result](item-result.md) states.
 
+A finding may hold `declined`, an integer: the number of a probe finding, listed in the reviewer's
+task as declined for want of an allowance, that the finding raises again
+([item result](item-result.md)). It is must-fix and holds no `gaps`.
+
 ## The gaps record
 
 When the set is closed and a finding holds `gaps`, the flow runs

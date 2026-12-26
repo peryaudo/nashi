@@ -352,6 +352,7 @@ RAISED_AGAIN = "raisedAgain"
 ALREADY_ANSWERED = "alreadyAnswered"
 RAISED_AGAIN_REASONS = "raisedAgainReasons"
 ALREADY_ANSWERED_CURRENT = "alreadyAnsweredCurrent"
+DECLINED_FOR_COUNT = "declinedForCount"
 HANDOFF_WORK = {
     **WORK,
     'properties': {
@@ -360,6 +361,15 @@ HANDOFF_WORK = {
         RAISED_AGAIN_REASONS: { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'implementer only: one sentence per raisedAgain number, in order, on what the earlier answer and subsequent goldens leave unsettled' },
         ALREADY_ANSWERED_CURRENT: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'probe author only: the current finding number for each alreadyAnswered number, in order' },
         ALREADY_ANSWERED: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'probe author only: prior finding numbers that the present findings raise again' },
+    },
+}
+AUTHOR_WORK = {
+    **HANDOFF_WORK,
+    'properties': {
+        **HANDOFF_WORK['properties'],
+        DECLINED_FOR_COUNT: { 'type': 'array', 'items': { 'type': 'object', 'properties': {
+            'number': { 'type': 'integer' }, 'probes': { 'type': 'integer' } }, 'required': ['number', 'probes'] },
+            'description': 'the current findings declined only for want of an allowance of new probes, each with the number of new probes the goal was understood to give' },
     },
 }
 
@@ -444,6 +454,37 @@ MOVED_BASE = ("This branch lacked commits of main, so the flow rebased it. It no
               "Do what you can on this revision, commit, and return in unmet only what remains.")
 
 
+# harness/item-result.md, a finding declined for want of an allowance.
+ADR_NUMBER = re.compile(r"\bADR-[0-9]{4}\b")
+
+
+class Refusal:
+    """A finding the probe author declined only for want of new probes, and the texts it was given."""
+
+    def __init__(self, probes, goal, adrs):
+        self.probes, self.goal, self.adrs = probes, goal, adrs
+
+
+class ReopenedFinding(str):
+    """A declined finding raised again after the goal or a cited ADR changed; a new finding."""
+
+
+def adr_sections(decisions, goal):
+    """number to section of DECISIONS.md, or None where it has none, for each ADR the goal cites."""
+    sections = {}
+    for number in sorted(set(ADR_NUMBER.findall(goal))):
+        found = re.findall(rf"^## {number}\b.*?(?=^## |\Z)", decisions, re.M | re.S)
+        sections[number] = "".join(found).rstrip() or None
+    return sections
+
+
+def probe_sentences(section):
+    """The sentences of an ADR's section that speak of probes."""
+    lines = section.split("\n")[1:]
+    return [sentence for line in lines for sentence in re.split(r"(?<=[.!?])\s+", line.strip().lstrip("- "))
+            if re.search(r"\bprobes?\b", sentence, re.I)]
+
+
 class ProbeExchange:
     def __init__(self, finding, answer, summary):
         self.finding = finding
@@ -462,6 +503,18 @@ def work_answer_text(answer):
         else:
             fields.append(f"{key}:\n{value if isinstance(value, str) else compact(value)}")
     return "\n".join(fields).encode("utf-8", "backslashreplace").decode("utf-8")
+
+
+def declined_error(answer, current):
+    """current: the finding numbers of the task, those the answer may decline."""
+    declined = answer.get(DECLINED_FOR_COUNT, [])
+    if not isinstance(declined, list) or any(
+            not isinstance(d, dict) or d.keys() != {"number", "probes"} or type(d["number"]) is not int
+            or d["number"] not in current or type(d["probes"]) is not int or d["probes"] < 0 for d in declined):
+        return (f"expected objects with a current finding number and a count of probes of 0 or more in "
+                f"{DECLINED_FOR_COUNT}; the current numbers are {compact(sorted(current))}")
+    if len({d["number"] for d in declined}) != len(declined):
+        return f"duplicate finding number in {DECLINED_FOR_COUNT}"
 
 
 def with_history(task, heading, entries):
@@ -504,6 +557,10 @@ class ItemStart:
         self.phase = "Oracle" if args.get("started") else None
         self.planner = {}
         self.probe_answers = {}
+        # Refusals for want of an allowance by finding number, and the texts the probe author was last given.
+        self.declined = {}
+        self.handed_goal = self.goal
+        self.handed_adrs = {}
         self.disputes = steps.disputes
         # Disputes whose gaps entry Land has seen; they end no run.
         self.settled = {}
@@ -633,6 +690,60 @@ class ItemStart:
                 f"{added}. Where the goal counts probes that may be added, one within that count is open also in "
                 "this closed set.")
 
+    def main_text(self, path):
+        return self.steps.main_file(self.wt, path)
+
+    def main_goal(self):
+        goal = self.steps.main_goal(self.wt, self.item)
+        if goal is None:
+            self.defect(f"BACKLOG.md on main does not hold exactly one line of {self.item}")
+        return goal
+
+    def allowance_words(self):
+        """What the ADRs the goal cites say of probes, read from main for the probe author's task."""
+        if not ADR_NUMBER.search(self.handed_goal):
+            self.handed_adrs = {}
+            return ""
+        self.handed_adrs = adr_sections(self.main_text("DECISIONS.md"), self.handed_goal)
+        said = []
+        for number, section in self.handed_adrs.items():
+            if section is None:
+                said.append(f"{number}: not in DECISIONS.md on main")
+            else:
+                said.extend(f"{number}: {sentence}" for sentence in probe_sentences(section))
+        return with_history("", "What the ADRs the goal cites say of probes, on main:", said)
+
+    def changed_texts(self, number):
+        """The goal and cited ADRs on main that differ from those the refusal of `number` was given on."""
+        refusal = self.declined.get(number)
+        if not refusal or number in self.disputed():
+            return ""
+        goal = self.main_goal()
+        adrs = adr_sections(self.main_text("DECISIONS.md"), goal) if ADR_NUMBER.search(goal) else {}
+        changed = [] if goal == refusal.goal else [f"The goal of the item's line, on main now: {goal}"]
+        changed.extend(f"{name}, on main now:\n{section}" if section is not None else
+                       f"{name} is no longer in DECISIONS.md on main."
+                       for name, section in adrs.items() if name in refusal.adrs and section != refusal.adrs[name])
+        return "\n".join(changed)
+
+    def reopen(self, number, *raised):
+        """The findings of `raised`, which bring back the finding of `number`, as new findings, or [] when
+        they are not new.
+
+        They take the place of the old answer, so that a second return is classed by the rules for findings
+        that come back."""
+        changed = self.changed_texts(number)
+        if not changed or self.steps.names_holdout(self.wt, "\n".join([*raised, self.probe_answers[number].finding])):
+            return []
+        refusal = self.declined.pop(number)
+        del self.probe_answers[number]
+        self.work_probe_numbers.discard(number)
+        self.handed_goal = self.main_goal()
+        return [ReopenedFinding(
+            f"{finding}\nThis raises a finding declined only for want of an allowance, when the goal was understood "
+            f"to give {refusal.probes} new probes. These texts changed since, so it is new: answer it with the "
+            f"probe, or that the count is used up.\n{changed}") for finding in raised]
+
     def probes_closed(self):
         """PROMPT.md §7.6, "Bound of the review"."""
         return self.restored_closed or self.kind in ("fix", "app") or self.review_round >= 2
@@ -667,16 +778,24 @@ class ItemStart:
         self.keep_disputes()
 
     def collect_implementer_disputes(self, answer, before):
+        """Record the disputes of the answer and give the findings it raised that are new again."""
         if any(isinstance(reason, WithheldFinding) for reason in answer.get(RAISED_AGAIN_REASONS, [])):
             self.author("Read the withheld reasons for raising answered probe findings again. "
                         "Acknowledge them by area in summary. The flow records the disputes separately.",
                         sealed=True)
+        reopened = []
         for number, explanation in zip(answer.get(RAISED_AGAIN, []),
                                        answer.get(RAISED_AGAIN_REASONS, [])):
-            self.record_dispute(number, self.probe_answers[number].finding, explanation)
-        if (answer.get(RAISED_AGAIN) and not answer.get("probeFindings") and not answer.get("open")
+            finding = self.probe_answers[number].finding
+            if not isinstance(finding, WithheldFinding) and not isinstance(explanation, WithheldFinding) and (
+                    new := self.reopen(number, f"{finding}\n{explanation.strip()}")):
+                reopened.extend(new)
+            else:
+                self.record_dispute(number, finding, explanation)
+        if (answer.get(RAISED_AGAIN) and not reopened and not answer.get("probeFindings") and not answer.get("open")
                 and before == self.steps.branch_tip(self.wt) and not self.probes_closed()):
             self.stuck("")
+        return reopened
 
     def records_apps(self):
         return self.kind in ("fix", "area") and not self.args.get("baseline")
@@ -730,7 +849,12 @@ class ItemStart:
                                 fresh_task=self.worker_handoff(task, exchanges.values(), IMPLEMENTER_GOAL))
         refusal = self.steps.refusal
         self.sent_exchanges.update(exchanges)
-        self.collect_implementer_disputes(done, before)
+        reopened = self.collect_implementer_disputes(done, before)
+
+        def with_reopened(answer, reopened):
+            return dict(answer, probeFindings=[*answer.get("probeFindings", []), *reopened]) if reopened else answer
+
+        done = with_reopened(done, reopened)
 
         def left_unmet():
             # After a refused command, findings do not carry the unmet on (ADR-0219).
@@ -754,7 +878,7 @@ class ItemStart:
                                     fresh_task=self.worker_handoff(retry_task,
                                         [exchanges[number] for number in exchanges if number in given], IMPLEMENTER_GOAL))
             refusal = self.steps.refusal
-            self.collect_implementer_disputes(done, before)
+            done = with_reopened(done, self.collect_implementer_disputes(done, before))
 
         if left_unmet() and not refusal:
             ask_again("Could a probe settle what you reported in unmet? "

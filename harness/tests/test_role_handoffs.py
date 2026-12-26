@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import importlib.util
 import json
+import shutil
 import subprocess
 import runpy
 import sys
@@ -1052,6 +1053,232 @@ class RoleHandoffs(unittest.TestCase):
                            "expected an array of available finding numbers in raisedAgain")
                 with self.assertRaisesRegex(AssertionError, message):
                     self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=numbers)], [work(REFUSAL)])
+
+
+GOAL = "Demo. Probes follow ADR-0001."
+WIDER = "Demo, with three new probes. Probes follow ADR-0001."
+ADR = "## ADR-0001 — Count\n\n- Decision: repairs are small. At most no new probe is added.\n\n"
+NEW_ADR = "## ADR-0001 — Count\n\n- Decision: repairs are small. At most two new probes are added.\n\n"
+OTHER_ADR = "## ADR-0002 — Other\n\nNothing of probes.\n"
+
+
+class DeclinedSteps(HandoffSteps):
+    """An answer given as (change, answer) applies the change to main before it is returned."""
+
+    def __init__(self, implementers, authors, reviews=(), *, names=()):
+        super().__init__(implementers, authors, list(reviews), [])
+        self.main, self.names = {}, names
+        self.set_goal(GOAL)
+        self.set_decisions(ADR + OTHER_ADR)
+
+    def set_goal(self, goal):
+        self.main["BACKLOG.md"] = f"- [ ] fix Foundation/Other -- Other.\n- [ ] fix Foundation/Demo -- {goal}\n"
+
+    def set_decisions(self, text):
+        self.main["DECISIONS.md"] = text
+
+    def main_file(self, directory, path):
+        return self.main[path]
+
+    def main_goal(self, directory, item):
+        return dict(line.removeprefix("- [ ] fix ").split(" -- ", 1)
+                    for line in self.main["BACKLOG.md"].splitlines()).get(item)
+
+    def probe_counts(self, directory, item):
+        return 4, 1
+
+    def names_holdout(self, directory, text):
+        return any(name in text for name in self.names)
+
+    def answer(self, role, prompt):
+        answer = super().answer(role, prompt)
+        if isinstance(answer, tuple):
+            change, answer = answer
+            change(self)
+        return answer
+
+
+def declined(summary=REFUSAL, number=1, probes=0, **fields):
+    return work(summary, declinedForCount=[dict(number=number, probes=probes)], **fields)
+
+
+def wider_goal(steps):
+    steps.set_goal(WIDER)
+
+
+def raised(number=1, change=None):
+    answer = work(raisedAgain=[number], raisedAgainReasons=[DISPUTE])
+    return (change, answer) if change else answer
+
+
+class DeclinedForCount(unittest.TestCase):
+    """harness/item-result.md, a finding declined for want of an allowance."""
+
+    def run_flow(self, implementers, authors, reviews=(), *, kind="fix", **fields):
+        self.steps = DeclinedSteps(implementers, authors, reviews, **fields)
+        run = self.steps.run(dict(id="Foundation/Demo", kind=kind, milestone=4, goal=GOAL))
+        self.result, self.events = run["result"], run["events"]
+
+    def tasks(self, role):
+        return [event["prompt"] for event in self.events if event["type"] == "nashi-" + role]
+
+    def assert_asked_again(self, *changed):
+        self.assertEqual(self.result["status"], "landed", self.result)
+        first, second = self.tasks("probe-author")
+        finding, = json.loads(second.splitlines()[1])
+        for text in (FINDING, DISPUTE, "to give 0 new probes", *changed):
+            self.assertIn(text, finding)
+        self.assertIn("beyond main: 4; added since the item started with this goal: 1", second)
+
+    def assert_stopped(self, authors=1):
+        self.assertEqual(self.result["status"], "stuck", self.result)
+        self.assertIn(f"answered probe finding raised again: {FINDING}", self.result["reason"])
+        self.assertEqual(len(self.tasks("probe-author")), authors)
+
+    def test_the_first_request_gives_the_adr_sentence_on_probes_from_main(self):
+        self.run_flow([work(probeFindings=[FINDING]), work()], [work(REFUSAL)])
+        task, = self.tasks("probe-author")
+        self.assertIn("ADR-0001: At most no new probe is added.", task)
+        self.assertNotIn("repairs are small", task)
+        self.assertNotIn("Nothing of probes", task)
+
+    def test_the_area_flow_gives_the_sentence_to_the_first_probe_author_too(self):
+        steps = DeclinedSteps([work()], [work()])
+        steps.path = steps.path.with_name("area.py")
+        steps.answers["nashi-spec-author"] = iter([work()])
+        steps.run(dict(id="Foundation/Demo", kind="area", milestone=4, goal=GOAL))
+        task = next(event["prompt"] for event in steps.events if event["type"] == "nashi-probe-author")
+        self.assertIn("ADR-0001: At most no new probe is added.", task)
+
+    def test_a_changed_goal_text_makes_the_finding_new(self):
+        self.run_flow([work(probeFindings=[FINDING]), raised(change=wider_goal), work()], [declined(), work(SECOND)])
+        self.assert_asked_again(f"on main now: {WIDER}")
+
+    def test_a_changed_adr_makes_the_finding_new(self):
+        self.run_flow([work(probeFindings=[FINDING]),
+                       raised(change=lambda steps: steps.set_decisions(NEW_ADR + OTHER_ADR)), work()],
+                      [declined(), work(SECOND)])
+        self.assert_asked_again("ADR-0001, on main now:", "At most two new probes are added.")
+        self.assertNotIn("The goal of the item's line, on main now", self.tasks("probe-author")[1])
+
+    def test_an_adr_that_is_gone_makes_the_finding_new(self):
+        self.run_flow([work(probeFindings=[FINDING]), raised(change=lambda steps: steps.set_decisions(OTHER_ADR)), work()],
+                      [declined(), work(SECOND)])
+        self.assert_asked_again("ADR-0001 is no longer in DECISIONS.md on main.")
+
+    def test_unchanged_texts_keep_the_rule_for_findings_that_come_back(self):
+        self.run_flow([work(probeFindings=[FINDING]),
+                       raised(change=lambda steps: steps.set_decisions(ADR + OTHER_ADR + "More.\n"))], [declined()], kind="area")
+        self.assert_stopped()
+
+    def test_a_second_return_on_the_same_texts_stops(self):
+        self.run_flow([work(probeFindings=[FINDING]), raised(change=wider_goal), raised(2)],
+                      [declined(), declined("The count is used up.", number=2, probes=3)], kind="area")
+        self.assertEqual(self.result["status"], "stuck", self.result)
+        self.assertIn("Probe author's answer:\nThe count is used up.", self.result["reason"])
+        self.assertEqual(len(self.tasks("probe-author")), 2)
+
+    def test_an_answer_without_the_field_is_treated_as_before(self):
+        self.run_flow([work(probeFindings=[FINDING]), raised(change=wider_goal)], [work(REFUSAL)], kind="area")
+        self.assert_stopped()
+
+    def test_a_finding_that_names_a_holdout_probe_is_treated_as_before(self):
+        self.run_flow([work(probeFindings=[FINDING]), raised(change=wider_goal)], [declined()], names=("naïve",), kind="area")
+        self.assertEqual((self.result["status"], self.result["reason"]),
+                         ("stuck", "a repeated probe finding names a holdout probe"))
+        self.assertEqual(len(self.tasks("probe-author")), 1)
+
+    def test_a_repeat_the_author_matches_is_handed_to_it_again(self):
+        reworded = "Could the oracle record this input?"
+        self.run_flow([work(probeFindings=[FINDING]), (wider_goal, work(probeFindings=[reworded])), work()],
+                      [declined(), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2]), work(SECOND)])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        _, _, third = self.tasks("probe-author")
+        finding, = json.loads(third.splitlines()[1])
+        for text in (reworded, f"on main now: {WIDER}"):
+            self.assertIn(text, finding)
+        self.assertIn("beyond main: 4", third)
+        self.assertIn("Available finding numbers for alreadyAnswered: [].", third)
+
+    def test_a_repeat_the_author_matches_on_unchanged_texts_is_a_dispute(self):
+        self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=["Again?"])],
+                      [declined(), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])], kind="area")
+        self.assertEqual(self.result["status"], "stuck", self.result)
+        self.assertIn("answered probe finding raised again: Again?", self.result["reason"])
+        self.assertEqual(len(self.tasks("probe-author")), 2)
+
+    def test_the_reviewer_raises_a_declined_finding_after_a_change(self):
+        again = dict(REVIEW, where="other", declined=1)
+        self.run_flow([work(probeFindings=[FINDING]), (wider_goal, work()), work()], [declined(), work(SECOND)],
+                      [{"findings": [again]}])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        self.assertIn(f"Probe finding 1: {FINDING}", self.tasks("reviewer")[0])
+        second = self.tasks("probe-author")[1]
+        finding, = json.loads(second.splitlines()[1])
+        for text in (REVIEW["problem"], f"on main now: {WIDER}"):
+            self.assertIn(text, finding)
+        self.assertIn("beyond main: 4", second)
+        self.assertNotIn(REVIEW["problem"], self.tasks("implementer")[-1].split("Last review:")[0])
+
+    def test_the_reviewer_cannot_raise_one_whose_texts_are_unchanged(self):
+        with self.assertRaisesRegex(AssertionError, r"findings\[0\].declined must be one of \[\]"):
+            self.run_flow([work(probeFindings=[FINDING]), work()], [declined()],
+                          [{"findings": [dict(REVIEW, declined=1)]}])
+        self.assertNotIn("declined only for want", self.steps.events[-1]["prompt"])
+
+    def test_the_field_names_current_numbers_and_counts(self):
+        for entry in (dict(number=9, probes=0), dict(number=1, probes=-1), dict(number=1, probes=True),
+                      dict(number=1)):
+            with self.subTest(entry=entry), self.assertRaisesRegex(AssertionError, "declinedForCount"):
+                self.run_flow([work(probeFindings=[FINDING])], [work(REFUSAL, declinedForCount=[entry])])
+
+
+class AuthorSchema(unittest.TestCase):
+    def test_the_field_is_in_the_probe_authors_schema_alone(self):
+        self.assertIn("declinedForCount", flow_common.AUTHOR_WORK["properties"])
+        self.assertNotIn("declinedForCount", flow_common.HANDOFF_WORK["properties"])
+
+
+class MainTexts(unittest.TestCase):
+    """What run-flow reads for the two texts, in a repository whose branch differs from main."""
+
+    def test_main_is_read_and_not_the_item_branch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=root,
+                               check=True, capture_output=True, timeout=HANG_LIMIT)
+
+            git("init", "-q", "-b", "main")
+            (root / "DECISIONS.md").write_text(ADR)
+            (root / "BACKLOG.md").write_text("## M1\n\n- [ ] fix Foundation/Demo after=a/b -- Main -- goal.\n"
+                                             "- [ ] fix a/b -- Other.\n")
+            (root / "tools").mkdir()
+            shutil.copy2(Path(__file__).resolve().parents[2] / "tools/next-work", root / "tools")
+            git("add", "DECISIONS.md", "BACKLOG.md")
+            git("commit", "-qm", "main")
+            git("switch", "-qc", "item/branch")
+            (root / "DECISIONS.md").write_text(NEW_ADR)
+            (root / "BACKLOG.md").write_text("- [ ] fix Foundation/Demo -- Branch goal.\n")
+            git("commit", "-qam", "branch")
+            loader = SourceFileLoader("run_flow_main_texts", str(Path(__file__).resolve().parents[1] / "run-flow"))
+            module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+            with patch.object(sys, "dont_write_bytecode", True):
+                loader.exec_module(module)
+            module.ROOT = root
+            driver = module.Driver("fix", "Foundation/Demo")
+            driver.common = flow_common
+            self.assertEqual(driver.main_file(".", "DECISIONS.md"), ADR)
+            self.assertEqual(driver.main_goal(".", "Foundation/Demo"), "Main -- goal.")
+            self.assertIsNone(driver.main_goal(".", "Foundation/Absent"))
+            with self.assertRaises(module.HarnessDefect):
+                driver.main_file(".", "NOTES.md")
+            git("switch", "-q", "main")
+            (root / "BACKLOG.md").write_text("- [ ] fix a/b -- One.\n- [ ] fix a/b -- Twice.\n")
+            git("commit", "-qam", "duplicated")
+            with self.assertRaisesRegex(module.HarnessDefect, "duplicate item a/b"):
+                driver.main_goal(".", "a/b")
 
 
 if __name__ == "__main__":

@@ -201,6 +201,37 @@ the owners' answers, the goal problem text, or the finding with the earlier exch
 names a holdout probe is not classed: on the unchanged tree it ends the run as before, and no gaps
 line tells that a finding named one.
 
+## A finding declined for want of an allowance (ADR-0398)
+
+The probe author's answer may hold `declinedForCount`, an array of objects with `number`, a
+current finding number of its task, and `probes`, an integer of 0 or more: it refused that finding
+only for want of an allowance of new probes, and understood the goal to give `probes` new ones. A
+refusal for the matter itself is not listed. Any other shape or number makes the answer invalid. An
+answer without the field marks nothing.
+
+The flow reads two texts from the `main` branch, never from the item branch or a worktree: the goal
+of the item's one line in `BACKLOG.md`, as `tools/next-work` reads it, and each ADR the goal cites
+by number, its section of `DECISIONS.md` from `## ADR-<number>` to the next `## `. Every task of the
+probe author for findings, and the area flow's first, gives the sentences of those ADRs that speak
+of probes. A `main` that cannot be read, or that has no one line of the item, ends the run.
+
+For a listed finding the flow keeps in memory the goal and the ADR texts the probe author was
+given. A finding that names a holdout probe is not kept. When such a finding comes back and the goal
+on main, or a cited ADR, differs from what was given (an ADR no longer there differs), it is new:
+
+- the implementer's `raisedAgain` records no dispute; the finding and its reason go to the probe
+  author as a new finding;
+- when the probe author's `alreadyAnswered` names it where that would make a dispute, the flow asks
+  the probe author again, with that finding as a new one;
+- the reviewer's task lists such findings, and a must-fix finding without `gaps` that raises one
+  holds its number in `declined`. It goes to the probe author and is not classed as come back. A
+  number the task does not list makes the review invalid.
+
+The new finding gets its own number, carries the text that changed, and comes with the counts of
+probes. The probe author answers with the probe, or that the count is used up. The old number is
+dropped. If no text has changed, or the new finding comes back on the same texts, the rules of
+"Findings that come back" hold.
+
 ## The overfit check before each Review (ADR-0355)
 
 Before each entry into Review for a review of the diff (not for the classification of disputes), the

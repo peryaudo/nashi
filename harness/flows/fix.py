@@ -2,7 +2,8 @@
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
 
-from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
+from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, AUTHOR_WORK, DECLINED_FOR_COUNT, HANDOFF_WORK,
+                         HoldoutAnswer, Refusal, ReopenedFinding, declined_error,
                          QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, FINDINGS_REFUSED, Finished, ItemStart, ProbeExchange, WithheldFinding,
                          WORK_BUILD, area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
@@ -21,9 +22,9 @@ META = {
 HOLDOUT_NAMES_LINT = "harness/holdout-names-check"
 
 HOLDOUT_AUTHOR_WORK = {
-    **HANDOFF_WORK,
+    **AUTHOR_WORK,
     "properties": {
-        **HANDOFF_WORK["properties"],
+        **AUTHOR_WORK["properties"],
         "coveringProbes": {
             "type": "array", "items": {"type": "string"},
             "description": "Existing public probe IDs covering omitted landing repair areas",
@@ -39,6 +40,7 @@ REVIEW = {
         'gaps': { 'type': 'string', 'description': 'the gaps file of a finding the closed probe set bars' },
         'gap': { 'type': 'string', 'description': 'with gaps: the unverified behavior, public, without holdout names, source or values' },
         'repeated': { 'type': 'boolean', 'description': 'raised and answered before, with no new golden, test result or changed line that bears on it' },
+        'declined': { 'type': 'integer', 'description': 'the number of the probe finding, declined for want of an allowance and listed in the task, that this finding raises again' },
     }, 'required': ['file', 'problem', 'mustFix', 'where'] } } },
     'required': ['findings'],
 }
@@ -62,6 +64,9 @@ AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
 GAPS_FILE = re.compile(r"docs/known-gaps/" + AREA + r"\.md")
+DECLINED_WORDS = ("\nWhen you refuse a finding only for want of an allowance of new probes, not for the matter itself, "
+                  "list it in declinedForCount with its current finding number and the number of new probes you "
+                  "understood the goal to give (0 when none). Leave out one you decline for its matter.")
 CLOSED_SET = ("\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of the review): add no probe and ask for "
               "none unless the item goal names or counts it. Repair the probes the branch holds. Write what would need "
               "a probe beyond the goal or an oracle request into docs/known-gaps/<Module>/<Area>.md as open, not "
@@ -133,6 +138,8 @@ def review_error(answer):
             return f"findings[{index}].line must be an integer"
         if type(finding.get("repeated", False)) is not bool:
             return f"findings[{index}].repeated must be a boolean"
+        if "declined" in finding and type(finding["declined"]) is not int:
+            return f"findings[{index}].declined must be an integer"
         if "gaps" in finding and not (isinstance(finding["gaps"], str) and GAPS_FILE.fullmatch(finding["gaps"])):
             return f"findings[{index}].gaps must be docs/known-gaps/<Module>/<Area>.md"
         if "gaps" in finding and not (isinstance(finding.get("gap"), str) and finding["gap"].strip()):
@@ -186,6 +193,8 @@ class Item(ItemStart):
         if oracle_repair:
             task += "\n" + QUARANTINED
 
+        if allowance := self.allowance_words():
+            task += "\n" + allowance
         available = frozenset(self.probe_answers.keys() - self.disputed()) if current else frozenset()
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
 
@@ -197,6 +206,7 @@ class Item(ItemStart):
             if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
                 return HoldoutAnswer("the probe author's answer names a holdout probe")
             return (repeat_error(answer, ALREADY_ANSWERED, available, current or ())
+                    or declined_error(answer, current or ())
                     or (coverage_error(answer) if coverage_error and not answer.get("unmet") else None)
                     or open_point_error(self.steps, self.wt, answer))
 
@@ -204,7 +214,7 @@ class Item(ItemStart):
                      if number not in self.disputed())
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
-                                  HOLDOUT_AUTHOR_WORK if sealed else HANDOFF_WORK, validate=validate,
+                                  HOLDOUT_AUTHOR_WORK if sealed else AUTHOR_WORK, validate=validate,
                                   fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
                                   sealed="review" if review_holdouts else sealed)
         if unmet := answer.get("unmet"):
@@ -213,6 +223,43 @@ class Item(ItemStart):
             self.stuck(unmet)
         self.open_points.extend(open_points("probe-author", answer))
         return answer
+
+    def ask_reopened(self, authored, current, disputable, author_args):
+        """Hand the author again, as new, each finding it matched with a declined one whose texts changed.
+
+        Returns the two answers as one, and the texts of the second for the numbers it was about."""
+        if authored.get("unmet"):
+            return authored, {}
+        pairs = list(zip(authored.get(ALREADY_ANSWERED, []), authored.get(ALREADY_ANSWERED_CURRENT, [])))
+        matches = {}
+        for number, match in pairs:
+            if number in self.declined and disputable(number, match):
+                matches.setdefault(number, []).append(match)
+        again = {}
+        for number, numbers in matches.items():
+            again.update(zip(numbers, self.reopen(number, *(current[match] for match in numbers))))
+        if not again:
+            return authored, {}
+        current.update(again)
+        second = self.author(
+            "These current findings raise findings you declined only for want of an allowance, and the texts they "
+            "were declined on changed. They are new: answer each in the probes or the spec memo with the probe, or "
+            "by saying that the count is used up, and commit. Return every Module/Area needing an oracle request "
+            "in areas.\n" + compact(list(again.values())) + f"\nCurrent finding numbers in order: {compact(list(again))}."
+            + self.probe_count_words() + DECLINED_WORDS, current=again, **author_args)
+        kept = [(number, match) for number, match in pairs if match not in again]
+        kept += zip(second.get(ALREADY_ANSWERED, []), second.get(ALREADY_ANSWERED_CURRENT, []))
+        merged = dict(authored, **{key: second[key] for key in ("unmet",) if key in second})
+        merged.update({
+            "summary": f"{authored['summary']}\n{second['summary']}",
+            "areas": list(dict.fromkeys([*authored.get("areas", []), *second.get("areas", [])])),
+            "open": [*authored.get("open", []), *second.get("open", [])],
+            ALREADY_ANSWERED: [number for number, _ in kept],
+            ALREADY_ANSWERED_CURRENT: [match for _, match in kept],
+            DECLINED_FOR_COUNT: [d for d in authored.get(DECLINED_FOR_COUNT, []) if d["number"] not in again]
+                                + second.get(DECLINED_FOR_COUNT, []),
+        })
+        return merged, dict.fromkeys(again, (self.handed_goal, self.handed_adrs))
 
     def check_goldens(self):
         return self.run(self.wt, "tools/conform --goldens", True)
@@ -565,6 +612,9 @@ class Item(ItemStart):
                 prompt += (f"\nThe bound below holds for the findings numbered {compact(bound)}. "
                            "The other entries are check failures, which it does not cover.")
             prompt += CLOSED_SET + self.probe_count_words()
+        elif any(isinstance(finding, ReopenedFinding) for finding in current.values()):
+            prompt += self.probe_count_words()
+        prompt += DECLINED_WORDS
         withheld = {number: finding.identity for number, finding in current.items()
                     if isinstance(finding, WithheldFinding)}
         if withheld:
@@ -592,6 +642,24 @@ class Item(ItemStart):
         authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
                                shared_answer=given is not None, sealed=bool(holdouts),
                                coverage_error=coverage_error, current=current, review_holdouts=bool(review_holdouts))
+        texts = dict.fromkeys(current, (self.handed_goal, self.handed_adrs))
+
+        def disputable(number, match):
+            """Whether the author's match of `current[match]` with `number` would make a dispute."""
+            if match not in current:
+                return False
+            if given and number in given:
+                return True
+            # A review finding the author answered before comes back too; one that names a holdout probe
+            # is handled as any other finding.
+            return (given is None and not landing and self.probes_closed() and number in self.probe_answers
+                    and not self.steps.names_holdout(
+                        self.wt, current[match] + "\n" + self.probe_answers[number].summary))
+
+        authored, renewed = self.ask_reopened(
+            authored, current, disputable,
+            dict(shared_answer=given is not None, sealed=bool(holdouts), review_holdouts=bool(review_holdouts)))
+        texts.update(renewed)
         if self.review_pending and given is None and not landing:
             self.record_review_answer("Probe author", authored)
             if review_holdouts and before_review[1:] == self.steps.review_state(self.wt)[1:]:
@@ -600,20 +668,18 @@ class Item(ItemStart):
         disputed = False
         for number, match in zip(authored.pop(ALREADY_ANSWERED, []),
                                  authored.pop(ALREADY_ANSWERED_CURRENT, [])):
-            # A review finding the author answered before comes back too; one that names a holdout probe
-            # is handled as any other finding.
-            from_review = (given is None and not landing and self.probes_closed() and match in current
-                           and number in self.probe_answers and not self.steps.names_holdout(
-                               self.wt, current[match] + "\n" + self.probe_answers[number].summary))
+            if not disputable(number, match):
+                continue
             if given and number in given:
                 self.record_dispute(number, current.pop(match))
                 disputed = True
-            elif from_review:
+            else:
                 reason = (f"answered probe finding raised again: {current.pop(match)}\n"
                           f"Probe author's answer:\n{self.probe_answers[number].summary}")
                 self.class_as_gaps({number: reason}, {number: ""},
                                    {number: (reason, "answered review finding raised again")})
-                self.gapped.add(findings[match - first]["problem"])
+                finding = findings[match - first]
+                self.gapped.add(finding.problem if isinstance(finding, ReopenedFinding) else finding["problem"])
                 disputed = True
         if unmet := authored.get("unmet"):
             self.stuck(unmet)
@@ -624,6 +690,11 @@ class Item(ItemStart):
         summary = authored["summary"]
         if holdouts:
             task, summary = self.repair_holdout_coverage(holdouts, before, authored, areas, task)
+        for declined in authored.pop(DECLINED_FOR_COUNT, []):
+            number = declined["number"]
+            if (number in current and not isinstance(current[number], WithheldFinding)
+                    and not self.steps.names_holdout(self.wt, current[number] + "\n" + authored["summary"])):
+                self.declined[number] = Refusal(declined["probes"], *texts[number])
         answer = work_answer_text(authored)
         for number, finding in current.items():
             self.probe_answers[number] = ProbeExchange(finding, answer, authored["summary"])
@@ -911,6 +982,13 @@ class Item(ItemStart):
         rules += (f"\nKind of the item: {self.kind}. Review round: {self.review_round}. "
                   f"Its probe set is {'closed' if closed else 'open'} (PROMPT.md §7.6, Bound of the review)."
                   + counts)
+        reopenable = frozenset(number for number in self.declined if self.changed_texts(number))
+        if reopenable:
+            rules += ("\nThese probe findings were declined only for want of an allowance of new probes, and since "
+                      "then the goal or an ADR it cites changed on main. A finding of yours that raises one of them "
+                      "again holds its number in `declined`, is mustFix and holds no `gaps`.\n"
+                      + "\n".join(f"Probe finding {number}: {self.probe_answers[number].finding}"
+                                  for number in sorted(reopenable)))
         rules += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
         # The reviewer reads the whole diff, so the oldest exchanges can go when the task would be too long.
         history = ["\n".join(exchange) for exchange in self.review_history]
@@ -928,6 +1006,11 @@ class Item(ItemStart):
             nonlocal held
             if reason := review_error(answer):
                 return reason
+            for index, finding in enumerate(answer["findings"]):
+                if "declined" in finding and (finding["declined"] not in reopenable or not finding["mustFix"]
+                                              or "gaps" in finding):
+                    return (f"findings[{index}].declined must be one of {compact(sorted(reopenable))}, on a mustFix "
+                            "finding without gaps")
             checked = self.naming_holdout(answer["findings"]) if answer["findings"] else set()
             if isinstance(checked, str):
                 return checked
@@ -951,18 +1034,21 @@ class Item(ItemStart):
             self.reviewed_state = self.steps.review_state(self.wt)
         goal_findings = {f["problem"] for i, f in must if i not in held and f.get("where") == "other"
                          and f["problem"].startswith("Goal unmet: ")}
-        must = self.class_returned(must, held, earlier, unchanged)
-        if not must:
+        raised = [(i, f) for i, f in must if "declined" in f and i not in held]
+        self.gapped -= {f["problem"] for _, f in raised}
+        must = self.class_returned([pair for pair in must if pair not in raised], held, earlier, unchanged)
+        if not must and not raised:
             self.previous_goal_findings = set()
             self.last_review = compact([])
             return None, []
         # Keep indexes in the complete review, including findings that need no repair.
-        probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
+        probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held] + raised
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
         self.last_review = compact(code)
         self.previous_goal_findings = goal_findings - self.gapped
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
             probes = self.carrier_findings(probes, held)
+        probes = self.reopen_reviewed(probes, raised)
         self.review_holdouts = tuple(i for i, _ in probes if i in held)
         task = None
         if code:
@@ -970,6 +1056,19 @@ class Item(ItemStart):
                     + compact(code))
         self.review_pending = bool(task or probes)
         return task, [f for _, f in probes]
+
+    def reopen_reviewed(self, probes, raised):
+        """`probes` with each review finding of `raised` as the new finding it is."""
+        numbers = {}
+        for i, finding in probes:
+            if (i, finding) in raised:
+                numbers.setdefault(finding["declined"], []).append((i, finding))
+        renewed = {}
+        for number, pairs in numbers.items():
+            for (i, finding), new in zip(pairs, self.reopen(number, *(compact(f) for _, f in pairs))):
+                new.problem = finding["problem"]
+                renewed[i] = new
+        return [(i, renewed.get(i, finding)) for i, finding in probes]
 
     def class_returned(self, must, held, earlier, unchanged):
         """Class once each must-fix finding that came back with nothing new (PROMPT.md §7.6).

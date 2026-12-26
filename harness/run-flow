@@ -320,6 +320,28 @@ class Driver:
         """Forgets the wait for a clean root that harness/land recorded (land-result.md)."""
         (self.state_dir / "root-wait" / (item.replace("/", "_") + ".json")).unlink(missing_ok=True)
 
+    def main_file(self, directory, path):
+        """A file as main holds it, whatever the item branch and the worktree hold."""
+        data = self.start_git(directory, "show", f"refs/heads/main:{path}", binary=True).stdout
+        try:
+            return data.decode("utf-8")
+        except UnicodeDecodeError:
+            raise HarnessDefect(f"{path} on main is not UTF-8") from None
+
+    def main_goal(self, directory, item):
+        """The goal of the item's line in main's BACKLOG.md, found by tools/next-work, or None."""
+        backlog = self.main_file(directory, "BACKLOG.md")
+        try:
+            done = subprocess.run([ROOT / "tools/next-work", "--stdin"], input=backlog, capture_output=True,
+                                  text=True, encoding="utf-8", timeout=60)
+            if done.returncode:
+                raise HarnessDefect(f"tools/next-work could not list main's BACKLOG.md (exit {done.returncode}): "
+                                    + self.common.utf16_tail(done.stderr.strip()))
+            index = json.loads(done.stdout)["item_lines"].get(item)
+        except (OSError, subprocess.TimeoutExpired, ValueError, KeyError) as error:
+            raise HarnessDefect(f"tools/next-work could not list main's BACKLOG.md: {error}") from error
+        return None if index is None else backlog.split("\n")[index].partition(" -- ")[2]
+
     def behind_main(self, directory):
         return self.start_git(directory, "merge-base", "--is-ancestor", "main", f"refs/heads/item/{self.slug}",
                               exits=(0, 1)).returncode == 1

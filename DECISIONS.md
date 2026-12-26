@@ -2367,3 +2367,14 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (5): the landing's live request of the launch-only own app carries 320 files of 82 MB, so that the size is held by a real request.
 - Rejected: converting by the file's suffix (a sound keeps any suffix); links from the copy to the files (the conversion would write through them, and the build refuses links); a list of names to leave out of git by hand (`harness/private_text.py` reads them from the directory).
 - Reversal: remove `harness/scenario_assets.py` and its callers, and the `assets_sha256` key with the recordings that hold it.
+
+## ADR-0398 — A finding declined for want of an allowance comes back as new once there is one
+
+- Date: 2026-12-26.
+- Purpose: a run whose work is done does not end because its probe author refused a recording before the goal or an ADR gave the probes (item `harness/declined-for-count`).
+- Situation: on 2026-12-26 two walkthroughs ended so.
+- Decision (1): the probe author marks such a refusal in `declinedForCount`. The flow compares the goal of the item's line and each cited ADR on main with the texts the refusal was given on, and takes the finding as new when one differs ([item result](harness/item-result.md)).
+- Decision (2): the reviewer names a listed finding it raises again in `declined`, since no number or text otherwise ties a review finding to an earlier probe finding.
+- Rationale: the texts of main are what the planner changes while a run goes on; the branch and the run's own copy of the goal do not show it.
+- Rejected: reading a count from the goal in the flow (the flow reads no number from prose); asking the probe author again on every return (a refusal for the matter would be asked for ever).
+- Reversal: drop `declinedForCount`; every return is then classed as before.

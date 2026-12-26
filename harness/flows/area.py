@@ -56,6 +56,8 @@ def run_area(startup):
             return spec["unmet"], []
         task = ("Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
                 + QUARANTINED)
+        if allowance := startup.allowance_words():
+            task += "\n" + allowance
         probes = steps.agent("nashi-probe-author", task, "Spec and probes", f"probes: {item}", WORK,
                              validate=lambda answer: (author_error(answer) or repeat_error(answer, ALREADY_ANSWERED, ())
                                                       or open_point_error(steps, wt, answer)),
