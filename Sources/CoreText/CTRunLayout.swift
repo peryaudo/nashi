@@ -172,6 +172,13 @@ private extension CTLine {
         }), !text.contains(where: {
             $0.unicodeScalars.contains("\u{FE0F}") && $0.unicodeScalars.first?.properties.isEmoji == true
         }) else { nashiUnimplemented(member) }
+        // The oracle gives a joiner that the font lacks, with its character, a font that is not here.
+        var unit = 0
+        for scalar in scalars {
+            guard !isJoiner(scalar) || attributes[unit].font.isSystem
+                    || attributes[unit].font.face.nominalGlyph(scalar.value) != nil else { nashiUnimplemented(member) }
+            unit += scalar.utf16.count
+        }
         var glyphs: [RunGlyph] = []
         var pen = Pen()
         func append(_ shaped: LineGlyph) {
@@ -188,12 +195,13 @@ private extension CTLine {
         }
         if text.contains("\t") {
             guard !scalars.contains(where: { isRightToLeft($0) || Character($0).isLineSeparator
-                || $0.properties.isDefaultIgnorableCodePoint }) else { nashiUnimplemented(member) }
+                || isDirectionMark($0.value) }) else { nashiUnimplemented(member) }
             for shaped in font.lineGlyphs(text, member: member) {
                 append(LineGlyph(cluster: shaped.cluster, glyph: shaped.glyph, face: font.face,
                                  units: shaped.advance, scale: font.scale, spacing: 0,
                                  adjustment: shaped.adjustment, offset: shaped.offset))
             }
+            insertInvisible(into: &glyphs, end: pen.x)
         } else if isBidirectional {
             // What other removed characters do beside right-to-left text is not recorded.
             guard !scalars.contains(where: {
@@ -355,6 +363,8 @@ internal extension CTLine {
                 let pieces = composition.groups.flatMap(\.pieces)
                 upper = own.map { item in pieces.filter { $0.start == item.index }.map(\.end).max() ?? item.index }
                     .max() ?? low
+                // A token that ends the line stands for all that the line lost.
+                if glyph.isToken && last == glyphs.count - 1 { upper = composition.sourceLength ?? upper }
             }
             var status: CTRunStatus = []
             if glyph.rightToLeft { status.insert(.rightToLeft) }

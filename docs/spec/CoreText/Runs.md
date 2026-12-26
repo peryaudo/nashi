@@ -119,7 +119,9 @@ Splitting a line into runs
   variation selector has no glyph; at the start of a line, with no glyph before, one glyph 65535 without advance
   stands for it. The run's range covers the removed characters, and the counts add up to the line's
   (`removed_joiners`, `removed_hyphen_selector`). U+FE0F moves a letter ("a", "b") to Helvetica, and the line is
-  measured with it; a symbol with an emoji form moves to AppleColorEmoji. U+FE00 moves nothing
+  measured with it; a symbol with an emoji form moves to AppleColorEmoji. A joiner the font lacks moves its
+  character to another font too: "m" U+200D in BIZ UDGothic Bold to Menlo-Bold
+  (`removed_and_break_characters_bold`). U+FE00 moves nothing
   (`removed_hyphen_selector`).
 - U9. Runs and glyphs are in visual order, after the Unicode bidirectional algorithm with the direction of the
   first strong character; indices descend in a right-to-left run, status 1. A right-to-left line starts left of
@@ -181,8 +183,10 @@ Drawing
 Objects and other lines
 - U27. The type identifier is stable and not `CFData`'s (`object_identity_values`).
 - U28. Runs of equal content are equal and hash alike, also from two equal lines (`object_identity_values`).
-- U29. A truncated line's token is a run whose range covers the removed characters; a justified line's advances
-  hold the added room, and its trailing spaces have none (`truncated_line_runs`, `justified_line_places`).
+- U29. A truncated line's token is a run whose range covers the removed characters, to the end of the source
+  where it ends the line, past the line's own range; kerning by attribute stays with the kept glyphs; a
+  justified line's advances hold the added room, and its trailing spaces have none (`truncated_line_runs`,
+  `truncated_runs_long_token`, `justified_line_places`).
 
 ## Not probed
 
@@ -192,8 +196,10 @@ These trap in `CTRunLayout.swift` or `CTRun.swift`; each is named with the input
   run.
 - U+FE0F on a character with an emoji form (no emoji font); the direction controls U+202A to U+202D and U+2066 to U+2069:
   settled by runs of "a" U+202B "bc" and "a" U+2067 "bc".
-- Removed characters other than joiners and U+200E, U+200F and U+202E beside right-to-left text; separators or ignorables beside a tab; a line
-  that cuts a surrogate pair.
+- Removed characters other than joiners and U+200E, U+200F and U+202E beside right-to-left text; separators or
+  direction marks beside a tab; a line that cuts a surrogate pair.
+- Carets of a cut line that is kerned by attribute, and justifying it: settled by
+  `CTLineGetOffsetForStringIndex` and `CTLineCreateJustifiedLine` of such a line.
 - Mark offsets under a font matrix with a nonzero `b`.
 - Vertical text, run delegates and the attributes that have no implementation
   ([StringAttributes gaps](../../known-gaps/CoreText/StringAttributes.md)).

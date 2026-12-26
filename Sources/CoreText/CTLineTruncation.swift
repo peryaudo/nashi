@@ -63,6 +63,10 @@ internal final class LineComposition {
     var isStripped = false
     /// The line was justified from a stripped one: what cutting it again gives is not recorded.
     var isCutUnrecorded = false
+    /// Its glyphs are kerned by attribute: where its carets then stand is not recorded.
+    let isKerned: Bool
+    /// The length of the line that was cut at its end, which can be more than its own.
+    var sourceLength: Int?
     /// String indexes, from the line's start, whose offset is not recorded.
     var unknownOffsets: Range<Int>?
     /// String indexes, from the line's start, whose offset is 0.
@@ -70,7 +74,10 @@ internal final class LineComposition {
     /// The index where a token without carets stands between its two offsets.
     var splitOffset: (index: Int, primary: CGFloat, secondary: CGFloat)?
 
-    init(_ groups: [LineGroup]) { self.groups = groups }
+    init(_ groups: [LineGroup]) {
+        self.groups = groups
+        isKerned = groups.contains { $0.paint?.attributes.kern != nil }
+    }
 
     var glyphCount: Int { groups.reduce(0) { $0 + $1.glyphCount } }
     var fonts: [CTFont] { groups.flatMap { $0.glyphs.map(\.font) } }
@@ -103,6 +110,7 @@ internal final class LineComposition {
     /// The carets stand in visual order. Between two neighbours the edge is halfway from where the
     /// first glyph's own width ends to where the second begins.
     func caretUnits(member: String) -> [CaretUnit] {
+        guard !isKerned else { nashiUnimplemented(member) }
         var origin: CGFloat = 0
         var placed: [(piece: LinePiece, origin: CGFloat)] = []
         for piece in sharesFirstWidth ? sharedPieces(member: member) : groups.flatMap(\.pieces) {
@@ -163,10 +171,32 @@ private func kind(of character: Character) -> LineGroup.Kind {
 }
 
 private extension CTLine {
-    func groups(member: String) -> [LineGroup] {
+    /// Whether nothing but kerning by attribute sets the line apart from a plain one.
+    var isOnlyKerned: Bool {
+        !isPlain && !cuts && !text.contains("\t") && attributes.allSatisfy {
+            $0.font == font && $0.tracking == nil && $0.ligatures == nil && $0.baselineOffset == 0
+                && [nil, 0].contains($0.superscript)
+        }
+    }
+
+    /// The glyphs of a line that is only kerned, each advance with what its attribute adds.
+    func kernedGlyphs(_ font: CTFont, member: String) -> [ShapedGlyph] {
+        guard font.hasIdentityMatrix, !isBidirectional else { nashiUnimplemented(member) }
+        return shapeLine(text, attributes, member: member).compactMap { glyph in
+            guard let face = glyph.face else { return nil }
+            guard face === font.face else { nashiUnimplemented(member) }
+            return ShapedGlyph(glyph: glyph.glyph, cluster: glyph.cluster,
+                               advance: glyph.units + glyph.spacing / glyph.scale,
+                               adjustment: glyph.adjustment, offset: glyph.offset)
+        }
+    }
+
+    /// `kerned` also takes a line with kerning by attribute, which only truncation is recorded for.
+    func groups(kerned: Bool = false, member: String) -> [LineGroup] {
         if let composition { return composition.groups }
         guard let font else { return [] }
-        let shaped = Dictionary(grouping: glyphs(member: member), by: \.cluster)
+        let own = kerned && isOnlyKerned ? kernedGlyphs(font, member: member) : glyphs(member: member)
+        let shaped = Dictionary(grouping: own, by: \.cluster)
         var groups: [LineGroup] = []
         var index = 0
         for character in text {
@@ -257,7 +287,7 @@ public func CTLineCreateTruncatedLine(
     guard [.start, .end, .middle].contains(truncationType), line.composition?.isCutUnrecorded != true else {
         nashiUnimplemented(member)
     }
-    let groups = line.groups(member: member).filter { !$0.isDiscarded }
+    let groups = line.groups(kerned: true, member: member).filter { !$0.isDiscarded }
     let length = line.range.length
     // Only the trailing white space overflows: the line loses it and gets no token.
     if line.visibleWidth <= width {
@@ -271,7 +301,7 @@ public func CTLineCreateTruncatedLine(
     // The white space the line ends in does not count against the room.
     let trailing = line.width - line.visibleWidth
     let room = width - tokenWidth + trailing
-    let token = truncationToken?.groups(member: member) ?? []
+    let token = truncationToken?.groups(kerned: true, member: member) ?? []
     let hasToken = token.contains { $0.glyphCount > 0 }
     let isStripped = line.composition?.isStripped == true
     // A line that shares its first width lost its beginning: the indexes before its first glyph
@@ -448,6 +478,7 @@ public func CTLineCreateTruncatedLine(
         }
         composition = LineComposition(head + inserted + (leftover.map { [$0] } ?? []) + tail)
         composition.zeroOffsets = zero
+        if truncationType == .end { composition.sourceLength = length }
         if discarded && removedStart == removedEnd {
             let before = head.reduce(0) { $0 + $1.advance }
             composition.splitOffset = (removedStart, before, before + tokenWidth)
@@ -562,6 +593,8 @@ public func CTLineCreateJustifiedLine(
     let target = CGFloat(justificationWidth)
     guard target >= 0 else { return nil }
     if justificationFactor <= 0 { return CTLine(copying: line) }
+    // Nor what justifying makes of a cut line that is kerned.
+    guard line.composition?.isKerned != true else { nashiUnimplemented(member) }
     var groups = line.groups(member: member)
     // Only white space, or no character at all: there is nothing to move.
     guard let last = groups.lastIndex(where: { !$0.kind.isBlank }) else { return CTLine(copying: line) }

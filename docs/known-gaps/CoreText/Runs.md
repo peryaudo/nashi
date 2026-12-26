@@ -18,3 +18,6 @@ Public probes left failing:
 - `removed_hyphen_selector`: only `selectorSymbol`, U+263A U+FE0F. The oracle records glyph 190 of
   AppleColorEmoji, advance 32 at 32 points; the target has no such font and traps in `CTLineGetGlyphRuns`. The
   other cases agree when the trap is lifted.
+- `removed_and_break_characters_bold`: only `joinerTab`, "m" U+200D tab "n" in BIZ UDGothic Bold. The oracle
+  records a first run of glyph 80 in Menlo-Bold, advance 21.673828 at 36 points; the target has no Menlo and
+  traps in `CTLineGetGlyphRuns` for a joiner the font lacks. The other cases agree when the trap is lifted.
