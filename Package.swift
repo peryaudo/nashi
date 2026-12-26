@@ -60,8 +60,14 @@ let package = Package(
         .target(name: "CNashiCrypto", dependencies: ["CLibcrypto"], path: "Sources/CryptoKit/Crypto",
                 exclude: ["System"], sources: ["shim.c"], publicHeadersPath: "."),
         .testTarget(name: "CryptoTests", dependencies: ["CNashiCrypto"]),
+        // The system's SQLite as the module SQLite3 and the store layer on it (ADR-0350), which
+        // Sources/ObjCRuntime/build-frameworks and tools/build build for the Nashi target too.
+        .systemLibrary(name: "SQLite3", path: "Sources/NashiStore/SQLite3", pkgConfig: "sqlite3",
+                       providers: [.apt(["libsqlite3-dev"])]),
+        .target(name: "NashiStore", dependencies: ["SQLite3"], exclude: ["SQLite3"]),
+        .testTarget(name: "NashiStoreTests", dependencies: ["NashiStore"]),
         // The framework modules, each named as Apple's is (PROMPT.md §6.1). Besides Combine, those of
-        // harness/target_modules.py are built for the Nashi target alone and have no target here:
+        // harness/target_modules.py, all but NashiStore above, are built for the Nashi target alone and have no target here:
         // the official toolchain cannot compile what imports Nashi's Foundation (ADR-0315).
         .target(name: "Combine", dependencies: ["NashiRuntime"]),
         // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,

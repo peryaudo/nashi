@@ -20,7 +20,9 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/Foundation/      the headers of every <foundation>/<part>/include/Foundation, and
                              Foundation.h, written here: it includes each of them
     include/CoreGraphics/    the headers of <modules>/CoreGraphics/include/CoreGraphics
-    include/module.modulemap the module maps beside the staged headers
+    include/module.modulemap the module maps beside the staged headers, with that of SQLite3
+                             over the system's library (Sources/NashiStore/SQLite3), whose
+                             header lies beside it
     include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Combine, CoreGraphics, Foundation, ImageIO,
                              CoreFoundation, and the modules of the value types: _FoundationCollections, FoundationEssentials,
                              FoundationInternationalization
@@ -408,7 +410,7 @@ def empty(out):
 
 
 def stage_headers(include, foundation_sources, modules):
-    """Put the headers and module maps of the three frameworks together."""
+    """Put the headers and module maps of the three frameworks and of SQLite3 together."""
     maps = []
     objc = os.path.join(include, "objc")
     os.makedirs(objc)
@@ -428,6 +430,11 @@ def stage_headers(include, foundation_sources, modules):
     for header in regular_files(os.path.join(image_include, "ImageIO"), ".h"):
         shutil.copyfile(header, os.path.join(image, os.path.basename(header)))
     maps += regular_files(image_include, ".modulemap")
+    # The module SQLite3 and the header that stands before the system's <sqlite3.h> (ADR-0350).
+    sqlite = os.path.join(SOURCES, "NashiStore", "SQLite3")
+    for header in regular_files(sqlite, ".h"):
+        shutil.copyfile(header, os.path.join(include, os.path.basename(header)))
+    maps += regular_files(sqlite, ".modulemap")
     foundation = os.path.join(include, "Foundation")
     os.makedirs(foundation)
     names = {}
@@ -1018,6 +1025,10 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     ffi_libraries = pkg_config_flags("--libs", "libffi", timeout)
     curl_flags = [*pkg_config_flags("--cflags", "libcurl", timeout), *pkg_config_flags("--libs", "libcurl", timeout)]
     crypto_flags = [*pkg_config_flags("--cflags", "libcrypto", timeout), *pkg_config_flags("--libs", "libcrypto", timeout)]
+    # The system's headers, so that they stay behind the staged sqlite3.h in a client's search.
+    sqlite_cflags = [word for flag in pkg_config_flags("--cflags", "sqlite3", timeout)
+                     for word in (("-isystem", flag[2:]) if flag.startswith("-I") else (flag,))]
+    sqlite_directories = pkg_config_flags("--libs-only-L", "sqlite3", timeout)
     png_cflags = pkg_config_flags("--cflags", "libpng", timeout)
     png_libraries = pkg_config_flags("--libs", "libpng", timeout)
     png_flags = ["-I", os.path.join(SOURCES, "NashiHost", "PNG"), *png_libraries]
@@ -1157,8 +1168,9 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
 
     units = [Unit("headers", build=headers, swift=False,
                   claims=[os.path.join(HERE, "include"), os.path.join(modules, "CoreGraphics", "include"), os.path.join(modules, "ImageIO", "include"),
+                          os.path.join(SOURCES, "NashiStore", "SQLite3"),
                           *(os.path.join(part, "include") for part in parts(foundation_sources))],
-                  outputs=[os.path.join("include", name) for name in ("objc", "Foundation", "CoreGraphics", "ImageIO", "module.modulemap")])]
+                  outputs=[os.path.join("include", name) for name in ("objc", "Foundation", "CoreGraphics", "ImageIO", "sqlite3.h", "module.modulemap")])]
     macros = os.path.join(PINNED, "ThirdParty", "swift-foundation", "Sources", "FoundationMacros")
     units.append(Unit("host-plugins", build=lambda trace: stage_host_plugins(out, official, timeout), swift=False,
                       claims=[os.path.join(HERE, "HostPlugins"), macros], outputs=["host-plugins", "swift-plugin-server"]))
@@ -1293,8 +1305,9 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
             os.remove(toolchain)
         os.symlink(usr, toolchain)
     flags = {"version": 1, "triple": triple, "swiftc": swiftc, "clang": clang,
-             "swiftc_flags": ["-I", include, *resources], "clang_flags": ["-isystem", include],
-             "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
+             "swiftc_flags": ["-I", include, *resources, *(word for flag in sqlite_cflags for word in ("-Xcc", flag))],
+             "clang_flags": ["-isystem", include, *sqlite_cflags],
+             "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib, *sqlite_directories]}
     with open(os.path.join(out, "flags.json"), "w") as f:
         json.dump(flags, f, indent=1)
         f.write("\n")

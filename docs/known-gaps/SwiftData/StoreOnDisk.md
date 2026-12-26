@@ -4,6 +4,12 @@
 The area covers a container whose configuration is not in memory only and that has no migration plan
 ([memo](../../spec/SwiftData/StoreOnDisk.md)). What it leaves out:
 
+## Not on SQLite
+
+PROMPT.md §8 L6 asks for `SwiftData` on top of SQLite. A store is one JSON file of Nashi's own format instead,
+read whole before a fetch and written whole at each save. Once the store is a database, a file written so will be
+refused, not converted (ADR-0350).
+
 ## Declared, and trapping
 
 - **Migration:** a container given a migration plan. A file written for another schema is to end in a thrown

@@ -283,7 +283,8 @@ def coretext_flags(log_path):
 # also reads is claimed by both; a file of Sources/, ThirdParty/ or toolchain/ that no unit claims
 # makes every unit again (harness/target-reuse.md).
 FRAMEWORK_SOURCES = ("tools/build-harfbuzz",) + tuple("Sources/" + name for name in ("ObjCRuntime", "NashiRuntime", "Combine", "CoreGraphics", "CoreFoundation",
-                                                          "ImageIO", "Foundation", "CryptoKit/Crypto", "NashiHost/PNG")) \
+                                                          "ImageIO", "Foundation", "CryptoKit/Crypto", "NashiHost/PNG",
+                                                          "NashiStore/SQLite3")) \
     + tuple("ThirdParty/" + name for name in ("swift-foundation", "swift-collections", "swift-corelibs-foundation", "swift-overlay",
                                               "icu", "llvm-project", "ucd", "objc4", "clipper2", "libpsl", "miniaudio", "harfbuzz")) \
     + ("toolchain",)
@@ -680,8 +681,9 @@ def build_target(log_path, threads, every):
         raise Failed("nothing builds Sources/%s for the Nashi target; name it in tools/build" % ", Sources/".join(unbuilt))
     files = {module: swift_sources(os.path.join(sources, module, "Swift") if module == "NashiHost"
                                    else os.path.join(sources, module),
-                                   # The C interface to libcrypto, which build-frameworks builds.
-                                   (os.path.join(sources, "CryptoKit", "Crypto"),)) for module in TARGET_SWIFT_MODULES}
+                                   # The C interface to libcrypto and the module SQLite3, which build-frameworks builds.
+                                   (os.path.join(sources, "CryptoKit", "Crypto"),
+                                    os.path.join(sources, "NashiStore", "SQLite3"))) for module in TARGET_SWIFT_MODULES}
     frameworks, underlays, quartz, uikit = (os.path.join(TARGET_OUT, name) for name in ("frameworks", "underlays", "QuartzCore", "UIKit"))
 
     def note(text):

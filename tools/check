@@ -223,6 +223,8 @@ def affected_modules(changed, with_probes):
         modules.add("CoreText")
     if "Foundation" in modules:
         modules.update(("SwiftData", "UserNotifications", "AVFAudio", "Network", "Security", "CryptoKit", "DeviceCheck", "CoreImage"))
+    if "NashiStore" in modules:
+        modules.add("SwiftData")
     if "AVFAudio" in modules:
         modules.add("AVFoundation")
     if modules & {"Combine", "UIKit"}:

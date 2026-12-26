@@ -357,6 +357,10 @@ libcrypto of OpenSSL 3 (system library, linked by the Linux target CryptoKit):
   Copyright the OpenSSL Project Authors, Apache License, version 2.0,
   https://www.openssl.org/source/license.html.
 
+SQLite (system library, linked by the Linux target NashiStore and by what
+imports SQLite3):
+  Public domain, https://sqlite.org/copyright.html
+
 libffi (system library, linked by the Linux target Foundation):
   Copyright (c) 1996-2024 Red Hat, Inc., Anthony Green, and contributors.
   MIT (Expat), https://github.com/libffi/libffi/blob/master/LICENSE
