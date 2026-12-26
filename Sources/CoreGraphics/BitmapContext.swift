@@ -878,15 +878,20 @@ public final class CGContext: Hashable {
         // Under normal, a row the layer left transparent leaves an RGB bitmap with alpha as it is. A group
         // is often a few pixels of a large bitmap, so such rows are not walked.
         let empty = mode == .normal && !skips ? [UInt8](repeating: 0, count: pixelWidth * 4) : nil
-        // A normal layer on RGBA bytes that no coverage gates is a source laid over its rows.
-        if mode == .normal && !skips && channels == [0, 1, 2, 3] && state.clip == nil && layer.mask == nil {
+        // A normal layer on RGBA bytes is a source laid over the pixels of its rows that the clip and the
+        // layer's rectangle leave: under this mode their coverage, applied inside the layer, only gates.
+        if mode == .normal && !skips && channels == [0, 1, 2, 3] {
             let alpha = state.alpha
             let faded: [UInt8]? = alpha == 1 ? nil : (0..<256).map { UInt8((CGFloat($0) * alpha).rounded()) }
-            for row in 0..<pixelHeight {
-                if let empty, memcmp(layer.storage + row * pixelWidth * 4, empty, pixelWidth * 4) == 0 { continue }
-                nashiOverRow(source.withMemoryRebound(to: UInt32.self, capacity: pixelWidth * pixelHeight) { $0 + row * pixelWidth },
-                             faded: faded, on: (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self),
-                             count: pixelWidth)
+            source.withMemoryRebound(to: UInt32.self, capacity: pixelWidth * pixelHeight) { source in
+                for row in 0..<pixelHeight {
+                    if let empty, memcmp(layer.storage + row * pixelWidth * 4, empty, pixelWidth * 4) == 0 { continue }
+                    let from = source + row * pixelWidth
+                    let onto = (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self)
+                    forEachSpan(of: row, clip: state.clip, mask: layer.mask) { span in
+                        nashiOverRow(from + span.lowerBound, faded: faded, on: onto + span.lowerBound, count: span.count)
+                    }
+                }
             }
             return
         }
@@ -931,6 +936,28 @@ public final class CGContext: Hashable {
                     if channel == 3 && skips && !gray && mode == .normal { destination[target + index] = 255 }
                 }
             }
+        }
+    }
+    /// Calls `body` with each run of the columns of a row that both coverages leave some of.
+    private func forEachSpan(of row: Int, clip: [UInt8]?, mask: [UInt8]?, _ body: (Range<Int>) -> Void) {
+        guard clip != nil || mask != nil else { return body(0..<pixelWidth) }
+        let base = row * pixelWidth
+        func scan(_ first: UnsafeBufferPointer<UInt8>, _ second: UnsafeBufferPointer<UInt8>?) {
+            func open(_ x: Int) -> Bool {
+                guard let second else { return first[base + x] != 0 }
+                return Self.coverageProduct(first[base + x], second[base + x]) != 0
+            }
+            var x = 0
+            while x < pixelWidth {
+                while x < pixelWidth && !open(x) { x += 1 }
+                let start = x
+                while x < pixelWidth && open(x) { x += 1 }
+                if start < x { body(start..<x) }
+            }
+        }
+        (clip ?? mask!).withUnsafeBufferPointer { first in
+            if clip != nil, let mask { return mask.withUnsafeBufferPointer { scan(first, $0) } }
+            scan(first, nil)
         }
     }
     public func clip(using rule: CGPathFillRule = .winding) {

@@ -882,6 +882,7 @@ private struct StyledPictureKey: Hashable {
     }
     let key = StyledPictureKey(layout: kept.key, numbers: TextPictureKey.placing(rect, visible: visible), colors: colors)
     if let image = StyledCache.pictures[key] { return image }
+    nashiPaintCounts.add(.texts)
     let image = painted()
     StyledCache.pictures.keep(image, for: key, holding: Int(pixels.rounded(.up)) * 4)
     return image

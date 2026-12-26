@@ -246,6 +246,7 @@ extension Text {
                       space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
         }
         let whole: @MainActor () -> CGImage = {
+            nashiPaintCounts.add(.texts)
             guard let context = bitmap(width, height) else { nashiUnimplemented("Text") }
             nashiTextPaintings += 1
             paint(context, true)

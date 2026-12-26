@@ -125,7 +125,10 @@ private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int,
         nashiUnimplemented("View.shadow(color:radius:x:y:)")
     }
     var minX = width, minY = height, maxX = -1, maxY = -1
+    // Most rows of the layer are clear: each is told from one comparison.
+    let clear = [UInt8](repeating: 0, count: width * 4)
     for y in 0..<height {
+        if memcmp(pixels + y * width * 4, clear, width * 4) == 0 { continue }
         let row = UnsafeRawPointer(pixels + y * width * 4)
         var x = 0
         while x < width {
@@ -151,8 +154,8 @@ private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int,
     for y in minY...maxY {
         for x in minX...maxX { alphas.append(pixels[(y * width + x) * 4 + 3]) }
     }
-    let key = NashiShadowKey(alphas: alphas, width: maxX - minX + 1, sigma: sigma, dx: dx, dy: dy,
-                             left: left - minX, right: right - minX, top: top - minY, bottom: bottom - minY)
+    let key = NashiShadowKey(width: maxX - minX + 1, sigma: sigma, dx: dx, dy: dy, left: left - minX,
+                             right: right - minX, top: top - minY, bottom: bottom - minY, alphas: alphas)
     let columns = right - left + 1
     let shadow = NashiShadowKey.kept(key) {
         nashiShadowPlane(key)
@@ -173,31 +176,39 @@ private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int,
 /// All that the blurred alpha of a shadow follows from: the alpha that casts it, the blur, the
 /// offset, and where the shadow's rectangle lies from the box of that alpha.
 private struct NashiShadowKey: Equatable {
-    var alphas: [UInt8]
     var width: Int
     var sigma: CGFloat
     var dx, dy, left, right, top, bottom: Int
+    // Last, so that keys that differ elsewhere are told apart without comparing it.
+    var alphas: [UInt8]
 
-    /// The planes of the last few shadows, so that one that stays the same from picture to picture
-    /// is blurred once.
+    /// The planes of the shadows last drawn, so that those of a screen that is pictured again are
+    /// blurred once (docs/spec/SwiftUI/PictureCost.md, "What is kept").
     nonisolated(unsafe) private static var planes: [(key: NashiShadowKey, plane: [Float])] = []
+    nonisolated(unsafe) private static var held = 0
     private static let lock = NSLock()
-    private static let entries = 8
-    // A bound on the memory kept, not an observed limit.
-    private static let largest = 1 << 21
+    // Bounds on the memory kept, not observed limits.
+    private static let capacity = 1 << 26
+    private static let entries = 256
+
+    private var cost: Int {
+        alphas.count + (right - left + 1) * (bottom - top + 1) * MemoryLayout<Float>.stride
+    }
 
     static func kept(_ key: NashiShadowKey, _ make: () -> [Float]) -> [Float] {
         lock.lock()
         defer { lock.unlock() }
-        if let index = planes.firstIndex(where: { $0.key == key }) {
+        if let index = planes.lastIndex(where: { $0.key == key }) {
             let found = planes.remove(at: index)
             planes.append(found)
             return found.plane
         }
+        nashiPaintCounts.add(.shadows)
         let plane = make()
-        if plane.count <= largest {
+        if key.cost <= capacity {
             planes.append((key, plane))
-            if planes.count > entries { planes.removeFirst() }
+            held += key.cost
+            while held > capacity || planes.count > entries { held -= planes.removeFirst().key.cost }
         }
         return plane
     }
