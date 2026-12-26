@@ -14,3 +14,8 @@
   nothing is stored.
 - `compile_WiggleSymbolEffect_custom_angle_Angle` stays failing until the `Angle` overload is
   declared (first entry above).
+- Open, not verified against the oracle: `.drawOn.individually.wholeSymbol == .drawOn.wholeSymbol`,
+  `.drawOff.individually.wholeSymbol == .drawOff.wholeSymbol` and
+  `.drawOff.reversed.nonReversed == .drawOff.nonReversed`. The goldens cover `byLayer` followed by
+  `individually` and the two orders of `reversed` with `individually`, not these pairs. The goal's
+  forty public probes are used up; a recording of the three comparisons would settle them.
