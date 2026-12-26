@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/ViewBlur/blurred_control_frame_and_hit",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "blurredButton": [110.0, 72.0, 100.0, 40.0],
+        "blurredSwitch": [80.0, 220.0, 160.0, 28.0],
+        "plainSwitch": [80.0, 152.0, 160.0, 28.0]
+      }
+    },
+    {
+      "key": "switchCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "centerReaches",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "besideReaches",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5139a737d8ab15354071fbe90d130a24f00a8fda17b6c4774f9e4d25ca35309d"
+}
