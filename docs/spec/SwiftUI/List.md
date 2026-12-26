@@ -443,3 +443,28 @@ in a tab (`cells_pushed_page`, `cells_tab_page`), and across insertions and remo
   (`down-1`). `SwipeApp`'s form of 591.67 points agrees (`up`). After a jump by `setContentOffset` there are none
   (`scroll_rows`, `step0Tree`).
 - From `up-1` on the recording has 35 cells: the rows farthest behind are no longer cells of their own.
+
+## The vertical indicator in bars and after turns (M14)
+
+Twelve public probes ask where the indicator of rows that overflow stands. Each uses 30 and 100 rows of fixed height
+50 and records, for the scroll view that overflows, the indicator frames (its subviews 3 points wide, in its own
+coordinates), content offset, adjusted and safe-area insets, window frame, bounds and content size: at rest, at a
+middle offset and at the end, unless the table says otherwise. No golden records them yet.
+
+| Probe | Screen |
+|---|---|
+| `indicator_bare` | a list as the window's root |
+| `indicator_navigation` | in a `NavigationStack` with a large and with an inline title |
+| `indicator_tab` | in a `TabView` without a navigation bar |
+| `indicator_navigation_tab` | in a `NavigationStack` with a title inside a `TabView` |
+| `indicator_tab_margin` | in a `TabView` with a top margin of the scroll content of 24 and 60 |
+| `indicator_tab_inset` | in a `TabView` with a top `safeAreaInset` of height 40 and 100 |
+| `indicator_tab_margin_inset` | both, at each pair of those values |
+| `indicator_landscape` | turned to landscape right: alone, and under a navigation bar and a tab bar |
+| `indicator_turn_back` | at rest upright, turned and upright again: with margin 24 and inset 40 in a `TabView`, and in a `NavigationStack` |
+| `indicator_turning_cover` | behind and in a `fullScreenCover` that turns the screen; the list behind before, while covered (at rest) and after |
+| `indicator_form` | a `Form` under no bar, a navigation bar, a tab bar and both |
+| `indicator_scroll_view` | a `ScrollView` under the same, and turned and back for no bar and both bars |
+
+Each probe that turns the screen leaves it upright. The indicator's opacity, which fades by time, is not recorded.
+Not probed: a landscape left, a bottom inset together with these, and a turn made while a list is scrolled.
