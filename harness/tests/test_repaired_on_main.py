@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 sys.dont_write_bytecode = True
 import test_dispatch as dispatch
+import dispatch_watch
 from hang_limit import HANG_LIMIT
 
 ITEM, ARGS, write, git = dispatch.ITEM, dispatch.ARGS, dispatch.write, dispatch.git
@@ -243,6 +244,22 @@ echo '{"version":4,"item":[],"main":[],"varying":[]}'
         self.assertEqual(result["status"], "stuck", result)
         self.assertEqual(sum(line.endswith(" harness/failure-origin answer refused: unknown answer version")
                              for line in (self.run_dir / "log").read_text().splitlines()), 1)
+
+    def test_the_watch_times_the_replay_that_the_flow_logs(self):
+        self.commit_main("fails", "shared")
+        result = self.run_reports([self.checks(["shared"], "")])
+        self.assertEqual(result["status"], "landed", result)
+        log = self.run_dir / "log"
+        called = [line for line in log.read_text().splitlines()
+                  if " shell start " in line and "harness/failure-origin " in line]
+        self.assertEqual(len(called), 1, called)
+        _, last, intervals, *_ = dispatch_watch.read_timing(log, 0, False)
+        replays = [row for row in intervals if row[0] == "failure-origin"]
+        self.assertEqual([row[3] for row in replays], ["0"])
+        self.assertTrue(0 < replays[0][1] < replays[0][2] <= last, replays)
+        # The question which units are listed replays nothing.
+        for asked in ("--listed " + ITEM, "--version 3 --listed " + ITEM):
+            self.assertIsNone(dispatch_watch.ORIGIN.search("shell start [.] harness/failure-origin " + asked))
 
     def test_only_repaired_failures_land_again_without_a_worker(self):
         self.commit_main("fails", "shared")

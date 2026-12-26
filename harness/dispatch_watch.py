@@ -22,7 +22,8 @@ SHARED_RATIO = 1.5
 BACKLOG_LINE = re.compile(r"^- \[([ !x])\] (?:area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)")
 BACKLOG_SUBJECT = re.compile(r"^\[M\d+\]\[backlog\] (.*)$")
 NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4}-\d{2}-\d{2})$")
-ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
+# The replay of a failed landing, not the quick `--listed` question (failure-origin.md).
+ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin(?: --version [0-9]+)? (?!-)\S+$")
 # Landing log records are documented in harness/item-result.md, version 1.
 LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+(?: --command .+)?$")
 PATCH = r"([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))"
