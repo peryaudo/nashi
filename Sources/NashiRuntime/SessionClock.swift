@@ -53,6 +53,8 @@ public final class SessionClock: @unchecked Sendable {
     private struct Item {
         var deadline: Int64
         var id: UInt64
+        /// Whether all the action does is to queue on the main queue.
+        var queuesOnMain: Bool
         var action: @Sendable () -> Void
     }
 
@@ -210,12 +212,18 @@ public final class SessionClock: @unchecked Sendable {
     /// Runs `action`, on the driver's thread, when the clock has moved `nanoseconds` on.
     @discardableResult
     public func schedule(after nanoseconds: Int64, _ action: @escaping @Sendable () -> Void) -> UInt64 {
+        schedule(after: nanoseconds, queuesOnMain: false, action)
+    }
+
+    @discardableResult
+    fileprivate func schedule(after nanoseconds: Int64, queuesOnMain: Bool,
+                              _ action: @escaping @Sendable () -> Void) -> UInt64 {
         let id = locked {
             lastItem += 1
             let (sum, overflow) = uptime.addingReportingOverflow(max(0, nanoseconds))
             let deadline = overflow ? Int64.max : sum
             let index = items.firstIndex { $0.deadline > deadline } ?? items.count
-            items.insert(Item(deadline: deadline, id: lastItem, action: action), at: index)
+            items.insert(Item(deadline: deadline, id: lastItem, queuesOnMain: queuesOnMain, action: action), at: index)
             return lastItem
         }
         kick()
@@ -539,6 +547,8 @@ public final class SessionClock: @unchecked Sendable {
             due = takeDue()
             if !due.isEmpty {
                 quietDone = false
+                // The next turn, queued behind them, runs when they have run.
+                goingOn = due.allSatisfy(\.queuesOnMain)
                 return false
             }
             if running { return true }
@@ -673,6 +683,7 @@ private struct Libdispatch: @unchecked Sendable {
     let copyBlock: @convention(c) (UnsafeMutableRawPointer) -> UnsafeMutableRawPointer
     let releaseBlock: @convention(c) (UnsafeMutableRawPointer) -> Void
     let globalQueue: @convention(c) (Int, UInt) -> UnsafeMutableRawPointer
+    let mainQueue: UnsafeMutableRawPointer
 
     static let shared: Libdispatch = {
         func symbol<T>(_ name: String, in library: String, as type: T.Type) -> T {
@@ -696,7 +707,8 @@ private struct Libdispatch: @unchecked Sendable {
             release: symbol("dispatch_release", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
             copyBlock: symbol("_Block_copy", in: blocks, as: (@convention(c) (UnsafeMutableRawPointer) -> UnsafeMutableRawPointer).self),
             releaseBlock: symbol("_Block_release", in: blocks, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
-            globalQueue: symbol("dispatch_get_global_queue", in: dispatch, as: (@convention(c) (Int, UInt) -> UnsafeMutableRawPointer).self))
+            globalQueue: symbol("dispatch_get_global_queue", in: dispatch, as: (@convention(c) (Int, UInt) -> UnsafeMutableRawPointer).self),
+            mainQueue: symbol("_dispatch_main_q", in: dispatch, as: UnsafeMutableRawPointer.self))
     }()
 }
 
@@ -817,7 +829,7 @@ public func nashiDispatchAfter(_ when: UInt64, _ queue: UnsafeMutableRawPointer,
     guard let nanoseconds = delay(until: when, on: clock) else { return }
     dispatch.retain(queue)
     let held = Pointers(queue: queue, context: dispatch.copyBlock(block))
-    clock.schedule(after: nanoseconds) {
+    clock.schedule(after: nanoseconds, queuesOnMain: queue == dispatch.mainQueue) {
         let dispatch = Libdispatch.shared
         dispatch.async(held.queue, held.context!)
         dispatch.releaseBlock(held.context!)
@@ -833,7 +845,7 @@ public func nashiDispatchAfterFunction(_ when: UInt64, _ queue: UnsafeMutableRaw
     guard let nanoseconds = delay(until: when, on: clock) else { return }
     dispatch.retain(queue)
     let held = Pointers(queue: queue, context: context)
-    clock.schedule(after: nanoseconds) {
+    clock.schedule(after: nanoseconds, queuesOnMain: queue == dispatch.mainQueue) {
         let dispatch = Libdispatch.shared
         dispatch.asyncFunction(held.queue, held.context, work)
         dispatch.release(held.queue)
