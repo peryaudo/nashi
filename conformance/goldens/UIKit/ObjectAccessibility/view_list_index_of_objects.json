@@ -25,9 +25,14 @@
       "key": "removed.first",
       "kind": "value",
       "value": 9223372036854775807
+    },
+    {
+      "key": "new.object",
+      "kind": "value",
+      "value": 9223372036854775807
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "18545b198523ec361d381e5e127d7a0b70663f0e6e1ac40ded029cf5062e8943"
+  "source_sha256": "9e7c233034ce0bf8d58048189550e153d49f4c2c9c3a7d862bdaf3e2d94c6e0c"
 }

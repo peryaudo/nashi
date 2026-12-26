@@ -4,27 +4,27 @@
     {
       "key": "list.count",
       "kind": "value",
-      "value": 2
+      "value": 0
     },
     {
       "key": "list.first.isNil",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "list.first.position",
       "kind": "value",
-      "value": 1
+      "value": -1
     },
     {
       "key": "list.second.isNil",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "list.second.position",
       "kind": "value",
-      "value": 0
+      "value": -1
     },
     {
       "key": "empty.count",
@@ -44,7 +44,7 @@
     {
       "key": "removed.count",
       "kind": "value",
-      "value": 9223372036854775807
+      "value": 0
     },
     {
       "key": "removed.first.isNil",
@@ -55,9 +55,14 @@
       "key": "removed.first.position",
       "kind": "value",
       "value": -1
+    },
+    {
+      "key": "onlyNil.count",
+      "kind": "value",
+      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "72c0323506dbb17d0c991ffe915f26f33bb81675af894cd5ba6fd320269e3d20"
+  "source_sha256": "faf6c191477314e2e64f79295545d6da7edef3a2cc2467897c06cb69bb5bbc65"
 }
