@@ -33,8 +33,9 @@ cells of a whole number of pixels, at least four to the deviation, and interpola
 
 ## Cost
 
-A blur of a whole screen adds under half a second to a screenshot, about one tenth of what the screenshot takes without it: on a shared machine with a load of 25 to
-45 on 32 cores, a screen of twelve rows took 10 to 18 seconds without the blur and 15 to 21 with `blur(radius: 60)`. No idle machine was at hand to measure on.
+A screenshot of a whole screen of twelve rows under `blur(radius: 60)` takes at most twice the processor time of the screen without the blur. Measured on the full
+build (`NASHI_BUILD_KIND=full`), in the app's process, the two screens in turn, the smallest of six runs each: 0.95 s without and 1.69 s with the blur, 1.8 times,
+at a load of 55 to 65 on 32 cores. The work build is compiled without optimization and says nothing about time.
 
 ## Not probed
 
