@@ -62,11 +62,11 @@ Not implemented (those declared trap with their name):
   warning and no trap.
 - Review finding open, not verified against the oracle: `Sources/UIKit/InterfaceOrientation.swift`:85: The size `viewWillTransition(to:with:)` passes on a turn to a controller presented `.overFullScreen`, `.overCurrentContext` or `.custom`: the target passes the size it passes a sheet.
 
-## An app that lists no orientations
+## A turn after a relaunch
 
-A recording of `Tests/RelaunchApp` was tried on 2026-12-26 while the app had neither
-`UISupportedInterfaceOrientations` nor `application(_:supportedInterfaceOrientationsFor:)`. After a relaunch and a
-turn to landscape, the simulator's report of the failed step still showed the portrait frames (the button at
-x 101, y 475.7, 200 by 60); the target turns such an app. This is the report of a failed run and no committed
-recording, and it does not tell the missing list from the relaunch before the turn. A recording of a SwiftUI app
-without both, turned with and without a relaunch before it, would settle it.
+Two recordings of `Tests/RelaunchApp` were tried on 2026-12-26 whose turn to landscape came after a `relaunch` step.
+In both, the simulator's report of the failed step still showed the portrait frames (the button at x 101, y 475.7,
+200 by 60): first while the app had neither `UISupportedInterfaceOrientations` nor
+`application(_:supportedInterfaceOrientationsFor:)`, then while the delegate answered all orientations. The target
+turns such an app. These are reports of failed runs and no committed recording. The turn step's wait now accepts a
+screen that did not change, so the next recording holds what the simulator shows.
