@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+import CoreGraphics
+import ProbeKit
+
+// The window drawn at the scale of 3: its picture and its sRGB bytes.
+@MainActor
+private func drawn<V: View>(_ root: V) -> (picture: UIImage, bytes: [UInt8], width: Int, height: Int)? {
+    let originals = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
+    let original = originals.count == 1 ? originals.first : nil
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    let animations = UIView.areAnimationsEnabled
+    UIView.setAnimationsEnabled(false)
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+        original?.makeKey()
+        UIView.setAnimationsEnabled(animations)
+    }
+    window.overrideUserInterfaceStyle = .light
+    window.rootViewController = UIHostingController(rootView: root.environment(\.locale, Locale(identifier: "en_US")))
+    window.makeKeyAndVisible()
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.15)
+    window.layoutIfNeeded()
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 3
+    format.opaque = true
+    format.preferredRange = .standard
+    let picture = UIGraphicsImageRenderer(size: window.bounds.size, format: format).image { _ in
+        window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+    }
+    let width = Int(window.bounds.width) * 3
+    let height = Int(window.bounds.height) * 3
+    var bytes = [UInt8](repeating: 0, count: width * height * 4)
+    guard let image = picture.cgImage, let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+    let done = bytes.withUnsafeMutableBytes { buffer -> Bool in
+        guard let context = CGContext(data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: width * 4, space: space,
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        return true
+    }
+    return done ? (picture, bytes, width, height) : nil
+}
+
+// The box, in points from the area's origin, of the pixels of an area that the rule takes; empty for none.
+private func inked(_ bytes: [UInt8], _ width: Int, _ height: Int, _ area: CGRect,
+                   _ takes: (Int, Int, Int) -> Bool) -> [Double] {
+    let left = max(Int(area.minX * 3), 0), top = max(Int(area.minY * 3), 0)
+    let right = min(Int(area.maxX * 3), width), bottom = min(Int(area.maxY * 3), height)
+    var minX = Int.max, minY = Int.max, maxX = -1, maxY = -1
+    var y = top
+    while y < bottom {
+        var x = left
+        while x < right {
+            let offset = (y * width + x) * 4
+            if takes(Int(bytes[offset]), Int(bytes[offset + 1]), Int(bytes[offset + 2])) {
+                minX = min(minX, x)
+                maxX = max(maxX, x)
+                minY = min(minY, y)
+                maxY = max(maxY, y)
+            }
+            x += 1
+        }
+        y += 1
+    }
+    guard maxX >= 0 else { return [] }
+    return [Double(minX - left) / 3, Double(minY - top) / 3,
+            Double(maxX - minX + 1) / 3, Double(maxY - minY + 1) / 3]
+}
+
+@MainActor
+private func keep(_ r: Recorder, _ picture: UIImage) {
+    #if !NASHI_TARGET_PROBE_HOST
+    let view = UIImageView(image: picture)
+    view.frame = CGRect(origin: .zero, size: picture.size)
+    r.screenshot("picture", view)
+    #endif
+}
+
+@MainActor
+func probe_SwiftUI_SymbolImages_drawn_box_tab_items(_ r: Recorder) {
+    let tabs = TabView {
+        Color.white.tabItem { Image(systemName: "heart.fill") }
+        Color.white.tabItem { Image(systemName: "bell.badge") }
+    }
+    .tint(Color(red: 1, green: 0, blue: 0))
+    guard let found = drawn(tabs) else {
+        r.record("drawn", false)
+        return
+    }
+    keep(r, found.picture)
+    let width = CGFloat(found.width) / 3, height = CGFloat(found.height) / 3
+    let bar = CGRect(x: 0, y: height - 140, width: width, height: 140)
+    // The selected item is drawn in the red tint, the other one dark.
+    let selected = inked(found.bytes, found.width, found.height, bar) { $0 > 150 && $1 < 110 && $2 < 110 }
+    let other = inked(found.bytes, found.width, found.height, bar) { $0 < 110 && $1 < 110 && $2 < 110 }
+    r.record("selectedColored", !selected.isEmpty)
+    if !selected.isEmpty { r.record("selectedBox", selected, as: .geometry) }
+    r.record("otherColored", !other.isEmpty)
+    if !other.isEmpty { r.record("otherBox", other, as: .geometry) }
+}

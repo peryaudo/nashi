@@ -147,6 +147,11 @@ kept 30 days; the simulator is on the left:
   resizable symbols over their frames. No simulator picture of these exists. A stretched symbol's edges
   are soft, since its bitmap is enlarged.
 
+Four public probes of `SwiftUI/SymbolImages` ask the simulator for those drawn cases, each with its
+picture and the boxes of colored pixels alone: `drawn_box_large_title`, `drawn_box_title_weights`,
+`drawn_box_resizable_frames` and `drawn_box_tab_items`. Until their goldens are recorded, nothing
+above about these cases is compared with the simulator.
+
 ## Sizes on the target (U6)
 
 The values of one image are its width, height, the four `alignmentRectInsets` (which may be
