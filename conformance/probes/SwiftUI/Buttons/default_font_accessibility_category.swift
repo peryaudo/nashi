@@ -53,8 +53,45 @@ private final class Box {
     var frames: [String: [Double]] = [:]
 }
 
+// The target's font has other widths, so a title is told by the first reference Text of the same size,
+// and only heights and the platter less the title are recorded as numbers.
+private func report(_ r: Recorder, _ label: String, _ frames: [String: [Double]], _ references: [String]) {
+    func isReference(_ key: String) -> Bool {
+        references.contains { key == "text_" + $0 || key == "label_" + $0 || key.hasPrefix("label_" + $0 + "_") }
+    }
+    func first(_ frame: [Double], _ key: (String) -> String) -> String {
+        references.first { name in
+            guard let other = frames[key(name)] else { return false }
+            return abs(other[2] - frame[2]) < 0.1 && abs(other[3] - frame[3]) < 0.1
+        } ?? "none"
+    }
+    var styles: [String: String] = [:]
+    var heights: [String: Double] = [:]
+    var paddings: [String: [Double]] = [:]
+    for (key, frame) in frames where !isReference(key) {
+        heights[key] = frame[3]
+        if key.hasSuffix("_button") {
+            if let title = frames[key.dropLast(7) + "_title"] {
+                paddings[String(key.dropLast(7))] = [frame[2] - title[2], frame[3] - title[3]]
+            }
+        } else if key.hasSuffix("_icon") {
+            styles[key] = first(frame) { "label_" + $0 + "_icon" }
+        } else if key.hasSuffix("_convenience") {
+            let other = frames[key.dropLast(12) + "_button"] ?? [0, 0, 0, 0]
+            let same = abs(other[2] - frame[2]) < 0.1 && abs(other[3] - frame[3]) < 0.1
+            styles[key] = same ? "as the Label button" : "other"
+        } else {
+            styles[key] = first(frame) { "text_" + $0 }
+        }
+    }
+    if styles.isEmpty { r.record(label + "Missing", true); return }
+    r.record(label + "Styles", styles)
+    r.record(label + "Heights", heights, as: .geometry)
+    if !paddings.isEmpty { r.record(label + "Paddings", paddings, as: .geometry) }
+}
+
 @MainActor
-private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Box = Box()) {
+private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Box = Box(), references: [String]? = nil) {
     let seen = Box()
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
@@ -72,8 +109,7 @@ private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Bo
     window.layoutIfNeeded()
     var frames = seen.frames
     frames.merge(box.frames, uniquingKeysWith: { _, new in new })
-    if frames.isEmpty { r.record(label, frames) }
-    else { r.record(label, frames, as: .geometry) }
+    report(r, label, frames, references ?? candidates().map { $0.0 })
 }
 
 @MainActor

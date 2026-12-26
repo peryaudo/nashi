@@ -38,12 +38,9 @@ private let title = "Handgloves Waffle 0123"
 
 @MainActor
 private func candidates() -> [(String, Font)] {
-    [("body", .body), ("callout", .callout), ("subheadline", .subheadline), ("footnote", .footnote),
-     ("caption", .caption), ("caption2", .caption2), ("headline", .headline), ("title3", .title3),
+    [("body", .body), ("subheadline", .subheadline), ("callout", .callout), ("footnote", .footnote),
      ("bodyMedium", Font.body.weight(.medium)), ("bodySemibold", Font.body.weight(.semibold)),
-     ("calloutMedium", Font.callout.weight(.medium)), ("calloutSemibold", Font.callout.weight(.semibold)),
-     ("subheadlineMedium", Font.subheadline.weight(.medium)), ("subheadlineSemibold", Font.subheadline.weight(.semibold)),
-     ("footnoteMedium", Font.footnote.weight(.medium)), ("footnoteSemibold", Font.footnote.weight(.semibold))]
+     ("subheadlineMedium", Font.subheadline.weight(.medium)), ("subheadlineSemibold", Font.subheadline.weight(.semibold))]
 }
 
 @MainActor
@@ -51,8 +48,46 @@ private final class Box {
     var frames: [String: [Double]] = [:]
 }
 
+// The target's font has other widths, so a title is told by the first reference Text of the same size,
+// and only heights and the platter less the title are recorded as numbers.
+private func report(_ r: Recorder, _ label: String, _ frames: [String: [Double]], _ references: [String]) {
+    func isReference(_ key: String) -> Bool {
+        references.contains { key == "text_" + $0 || key == "label_" + $0 || key.hasPrefix("label_" + $0 + "_") }
+    }
+    func first(_ frame: [Double], _ key: (String) -> String) -> String {
+        references.first { name in
+            guard let other = frames[key(name)] else { return false }
+            return abs(other[2] - frame[2]) < 0.1 && abs(other[3] - frame[3]) < 0.1
+        } ?? "none"
+    }
+    var styles: [String: String] = [:]
+    var heights: [String: Double] = [:]
+    var paddings: [String: [Double]] = [:]
+    for (key, frame) in frames where !isReference(key) {
+        heights[key] = frame[3]
+        if key.hasSuffix("_button") {
+            if let title = frames[key.dropLast(7) + "_title"] {
+                paddings[String(key.dropLast(7))] = [frame[2] - title[2], frame[3] - title[3]]
+            }
+        } else if key.hasSuffix("_icon") {
+            styles[key] = first(frame) { "label_" + $0 + "_icon" }
+        } else if key.hasSuffix("_convenience") {
+            let other = frames[key.dropLast(12) + "_button"] ?? [0, 0, 0, 0]
+            let same = abs(other[2] - frame[2]) < 0.1 && abs(other[3] - frame[3]) < 0.1
+            styles[key] = same ? "as the Label button" : "other"
+        } else {
+            styles[key] = first(frame) { "text_" + $0 }
+        }
+    }
+    if heights.isEmpty { return }
+    r.record(label + "Styles", styles)
+    r.record(label + "Heights", heights, as: .geometry)
+    if !paddings.isEmpty { r.record(label + "Paddings", paddings, as: .geometry) }
+}
+
 @MainActor
-private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Box = Box()) {
+@discardableResult
+private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Box = Box(), known: [String: [Double]] = [:]) -> [String: [Double]] {
     let seen = Box()
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
@@ -70,8 +105,9 @@ private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Bo
     window.layoutIfNeeded()
     var frames = seen.frames
     frames.merge(box.frames, uniquingKeysWith: { _, new in new })
-    if frames.isEmpty { r.record(label, frames) }
-    else { r.record(label, frames, as: .geometry) }
+    frames.merge(known, uniquingKeysWith: { own, _ in own })
+    report(r, label, frames, candidates().map { $0.0 })
+    return frames.filter { $0.key.hasPrefix("text_") }
 }
 
 @MainActor
@@ -103,50 +139,10 @@ private struct Rebordered: PrimitiveButtonStyle {
     }
 }
 
-// A bar item's preferences do not reach the content, so its frame is stored as it is read.
-private extension View {
-    @MainActor func stored(_ name: String, in box: Box) -> some View {
-        background(alignment: .center) {
-            GeometryReader { proxy in
-                let rect = proxy.frame(in: .global)
-                let _ = box.frames[name] = [
-                    Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)
-                ]
-                Color.clear
-            }
-        }
-    }
-}
-
-@MainActor
-private func bar(_ r: Recorder, _ name: String, _ style: String, _ size: ControlSize) {
-    let box = Box()
-    observe(r, "bar_" + name, NavigationStack {
-        Text(title).toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: {}) { Text(title).stored("title", in: box) }
-                    .styled(style)
-                    .controlSize(size)
-                    .stored("button", in: box)
-            }
-        }
-    }, box: box)
-}
-
 @MainActor
 func probe_SwiftUI_Buttons_default_font_places(_ r: Recorder) {
     let sizes: [(String, ControlSize)] = [("mini", .mini), ("small", .small)]
-    observe(r, "list", List {
-        ForEach(sizes.indices, id: \.self) { row in
-            subject(sizes[row].0 + "_none", "none", sizes[row].1)
-            subject(sizes[row].0 + "_bordered", "bordered", sizes[row].1)
-        }
-    })
-    for (name, size) in sizes {
-        bar(r, name + "_none", "none", size)
-        bar(r, name + "_bordered", "bordered", size)
-    }
-    observe(r, "styles", ScrollView {
+    let known = observe(r, "styles", ScrollView {
         VStack(spacing: 4) {
             ForEach(sizes.indices, id: \.self) { row in
                 Button(action: {}) { Text(title).measured(sizes[row].0 + "_custom_title") }
@@ -160,4 +156,10 @@ func probe_SwiftUI_Buttons_default_font_places(_ r: Recorder) {
             references()
         }
     })
+    observe(r, "list", List {
+        ForEach(sizes.indices, id: \.self) { row in
+            subject(sizes[row].0 + "_none", "none", sizes[row].1)
+            subject(sizes[row].0 + "_bordered", "bordered", sizes[row].1)
+        }
+    }, known: known)
 }

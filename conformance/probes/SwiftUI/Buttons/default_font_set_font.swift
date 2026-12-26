@@ -38,12 +38,9 @@ private let title = "Handgloves Waffle 0123"
 
 @MainActor
 private func candidates() -> [(String, Font)] {
-    [("body", .body), ("callout", .callout), ("subheadline", .subheadline), ("footnote", .footnote),
-     ("caption", .caption), ("caption2", .caption2), ("headline", .headline), ("title3", .title3),
-     ("bodyMedium", Font.body.weight(.medium)), ("bodySemibold", Font.body.weight(.semibold)),
-     ("calloutMedium", Font.callout.weight(.medium)), ("calloutSemibold", Font.callout.weight(.semibold)),
-     ("subheadlineMedium", Font.subheadline.weight(.medium)), ("subheadlineSemibold", Font.subheadline.weight(.semibold)),
-     ("footnoteMedium", Font.footnote.weight(.medium)), ("footnoteSemibold", Font.footnote.weight(.semibold))]
+    [("body", .body), ("subheadline", .subheadline), ("bodySemibold", Font.body.weight(.semibold)),
+     ("subheadlineSemibold", Font.subheadline.weight(.semibold)), ("title3", .title3), ("largeTitle", .largeTitle),
+     ("bodyWeightBold", Font.body.weight(.bold)), ("subheadlineWeightBold", Font.subheadline.weight(.bold))]
 }
 
 @MainActor
@@ -51,8 +48,49 @@ private final class Box {
     var frames: [String: [Double]] = [:]
 }
 
+// The target's font has other widths, so a title is told by the first reference Text of the same size,
+// and only heights and the platter less the title are recorded as numbers.
+private func report(_ r: Recorder, _ label: String, _ frames: [String: [Double]], _ references: [String]) {
+    func isReference(_ key: String) -> Bool {
+        references.contains { key == "text_" + $0 || key == "label_" + $0 || key.hasPrefix("label_" + $0 + "_") }
+    }
+    func first(_ frame: [Double], _ order: [String], _ key: (String) -> String) -> String {
+        order.first { name in
+            guard let other = frames[key(name)] else { return false }
+            return abs(other[2] - frame[2]) < 0.1 && abs(other[3] - frame[3]) < 0.1
+        } ?? "none"
+    }
+    var styles: [String: String] = [:]
+    var heights: [String: Double] = [:]
+    var paddings: [String: [Double]] = [:]
+    for (key, frame) in frames where !isReference(key) {
+        heights[key] = frame[3]
+        if key.hasSuffix("_button") {
+            if let title = frames[key.dropLast(7) + "_title"] {
+                paddings[String(key.dropLast(7))] = [frame[2] - title[2], frame[3] - title[3]]
+            }
+        } else if key.hasSuffix("_icon") {
+            styles[key] = first(frame, references) { "label_" + $0 + "_icon" }
+        } else if key.hasSuffix("_convenience") {
+            let other = frames[key.dropLast(12) + "_button"] ?? [0, 0, 0, 0]
+            let same = abs(other[2] - frame[2]) < 0.1 && abs(other[3] - frame[3]) < 0.1
+            styles[key] = same ? "as the Label button" : "other"
+        } else {
+            // A title under a weight is first held against the Text under the same modifier: two weights may have one width.
+            var order = references
+            if key.hasSuffix("_weight_title") { order = ["subheadlineWeightBold", "bodyWeightBold"] + order }
+            if key.hasSuffix("_bold_title") { order = ["subheadlineBold", "bodyBold"] + order }
+            styles[key] = first(frame, order) { "text_" + $0 }
+        }
+    }
+    if styles.isEmpty { r.record(label + "Missing", true); return }
+    r.record(label + "Styles", styles)
+    r.record(label + "Heights", heights, as: .geometry)
+    if !paddings.isEmpty { r.record(label + "Paddings", paddings, as: .geometry) }
+}
+
 @MainActor
-private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Box = Box()) {
+private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Box = Box(), references: [String]? = nil) {
     let seen = Box()
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
@@ -70,8 +108,7 @@ private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, box: Bo
     window.layoutIfNeeded()
     var frames = seen.frames
     frames.merge(box.frames, uniquingKeysWith: { _, new in new })
-    if frames.isEmpty { r.record(label, frames) }
-    else { r.record(label, frames, as: .geometry) }
+    report(r, label, frames, references ?? candidates().map { $0.0 })
 }
 
 @MainActor
@@ -114,11 +151,8 @@ func probe_SwiftUI_Buttons_default_font_set_font(_ r: Recorder) {
             setFonts("smallBordered", "bordered", .small)
             setFonts("smallBorderless", "borderless", .small)
             references()
-            Text(title).font(.largeTitle).fixedSize().measured("text_largeTitle")
-            Text(title).font(.largeTitle).bold().fixedSize().measured("text_largeTitleBold")
-            ForEach(fonts.indices, id: \.self) { index in
-                Text(title).font(fonts[index].1).bold().fixedSize().measured("bold_" + fonts[index].0)
-            }
+            Text(title).font(.body).bold().fixedSize().measured("text_bodyBold")
+            Text(title).font(.subheadline).bold().fixedSize().measured("text_subheadlineBold")
         }
-    })
+    }, references: fonts.map { $0.0 } + ["bodyBold", "subheadlineBold"])
 }

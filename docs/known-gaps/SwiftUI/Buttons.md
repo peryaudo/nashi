@@ -44,11 +44,11 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
   removed), the target 184 and 219; as `title_markdown_marks`.
 - `resource_interpolated_frames`: does not build. It waits for the interpolation of values in Foundation's `String.LocalizationValue`
   ([LocalizedStrings gaps](../Foundation/LocalizedStrings.md)). iOS records `resourceText` 204 wide, `keyText` 244, `stringText` 234.
-- The seven `default_font_*`: they record the frames of system font text as exact geometry, and the target has another font
-  ([SystemFont gaps](../UIKit/SystemFont.md)). In `default_font_bordered` and `default_font_unbordered` iOS records "Handgloves Waffle 0123"
-  166.67 wide in `subheadline` and 185.33 in `body`, the target 162.67 and 184.33; in `default_font_accessibility_category` "Handgloves 013"
-  is 210 and 230.33 on iOS, 217 and 238.67 on the target. `default_font_places`, `default_font_set_font`, `default_font_system_image` and
-  `default_font_larger_category` ran past the 10 seconds a probe gets on a loaded machine, so their values are not compared on the target.
+- `default_font_bar`: a navigation bar button under no style. iOS recorded its frame 24 wider and 36 high around a title of 185.33 by 20.33
+  (in `default_font_places`, before the bar screens moved), the target's frame is the title's. It is not about the font: a bar button's
+  frame recorded at several label sizes could settle the rule.
+- The `default_font_*` probes now record text styles by name, heights and paddings; their new goldens are open, not verified against the
+  oracle. On a loaded machine a probe of several screens may come near the 10 seconds a probe gets.
 - `bordered_tinted`: a tinted bordered button in a navigation bar. iOS records content (4, 129, 59) over (212, 233, 221), the target draws
   the content in the tint, (26, 140, 77). No rule from one tint; bar buttons with several tints could settle it.
 - Single pixels at a platter's antialiased corners and in its shading (PROMPT.md §7.6, "Single pixels in a line of an app"), largest

@@ -211,7 +211,7 @@ One rule gives the font of a text or symbol in the label of a button that finds 
 - The system image forms give title and icon the same style; a `Text` outside a button keeps `body` (`default_font_system_image`).
 - A font around the button or on its label wins. A bold or a weight around the button styles the default (`default_font_set_font`).
 - In a `List` row and a navigation bar a button under no style keeps `body` and a bordered one takes `subheadline`; a custom style's label
-  keeps `body`; `Button(configuration)` under `bordered` takes `subheadline` (`default_font_places`).
+  keeps `body`; `Button(configuration)` under `bordered` takes `subheadline` (`default_font_places`, `default_font_bar`).
 - `\.font` read in the label stays unset (`control_size_label_fonts`), so the target chooses the style where a text or symbol finds no font.
 - Under `accessibilityLarge` the platter's horizontal padding is 14 at `mini` and `small` and 16 at `regular`, 4 more than at the other
   recorded categories (`default_font_accessibility_category`). The target adds the 4 at all five accessibility categories.
