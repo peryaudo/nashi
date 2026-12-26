@@ -240,7 +240,7 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 | U12 | `cancel_on_root_replacement_and_release` |
 | U13 to U15 | `id_change_order`, `id_several_writes_in_one_turn`, `id_changes_a_pass_apart`, `id_changes_well_apart`, `id_unchanged_while_body_reruns`, `id_custom_equality`, `id_optional_through_nil` |
 | U16 | `identity_change_and_branches`, `identity_of_a_stack_changed`, `removed_and_reinserted_three_times` |
-| U17 | `state_written_around_a_suspension`, `self_written_id_runs` |
+| U17 | `state_written_around_a_suspension`, `self_written_id_runs`, `model_written_id_runs` |
 | U18 | `compile_View_task`, `compile_View_task_id` |
 | U19 | `foreach_rows_inserted_removed_moved`, `foreach_names_edited_in_a_row` |
 | U20 | `list_rows_scrolled_away_and_back`, `list_short_rows_scrolled_in_parts`, `lazy_stack_rows_scrolled_away_and_back`, `stack_rows_scrolled_away_and_back` |
@@ -261,6 +261,8 @@ How the timed records are made:
   do not depend on the estimate for the others.
 - `self_written_id_runs` asks chains of 2, 4 and 6 writes of the action's own `id`, each written at once and after a
   100 ms sleep (U17).
+- `model_written_id_runs` asks a chain of 4 writes into an `@Observable` model in place of `@State`, at once and
+  after a 100 ms sleep. Until it is recorded, the limit is not known to hold for such a model.
 
 ## Not probed
 
@@ -269,5 +271,3 @@ How the timed records are made:
 - The session's clock (R3): no probe drives a session.
 - U17: writes a few milliseconds apart, by the action or from outside. Chains with sleeps of 1, 8 and 20 ms would
   settle it.
-- U17: whether the limit holds for an `id` the action writes to an observable object rather than to `@State`. The
-  target limits writes to `@State` alone. A chain of 4 writes through an `@Observable` model would settle it.
