@@ -63,6 +63,9 @@ extension EnvironmentValues {
 @_silgen_name("_NashiTrackedSize")
 internal func nashiTrackedSize(_ font: UIFont) -> CGFloat?
 
+/// How often the glyphs of a text have been painted, for the tests of what is kept.
+@MainActor package var nashiTextPaintings = 0
+
 /// A text's size, its lines in their frames, the font they are set in, whether any is cut and each
 /// line's width without its trailing spaces.
 internal typealias TextLayoutResult = (size: CGSize, lines: [(String, CGRect)], font: UIFont, truncated: Bool, shownWidths: [CGFloat])
@@ -239,6 +242,7 @@ extension Text {
         }
         let whole: @MainActor () -> CGImage = {
             guard let context = bitmap(width, height) else { nashiUnimplemented("Text") }
+            nashiTextPaintings += 1
             paint(context, true)
             guard let image = context.makeImage() else { nashiUnimplemented("Text") }
             return image

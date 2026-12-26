@@ -64,6 +64,10 @@ internal import NashiRuntime
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var shapeRaster: ShapeRaster?
     var imageRaster: ImageRaster?
+    // The picture of a `Text` in one style, painted once however often the screen is rendered.
+    var textPicture: (key: TextPictureKey, picture: LazyPicture)?
+    // That of a `Text` in several styles, with what its pixels follow from.
+    var styledTextPicture: Any?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
     var modifierContent: (any View)?

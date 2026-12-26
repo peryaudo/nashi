@@ -43,6 +43,12 @@ private struct ImageAxisFilter {
 
     var count: Int { coefficients.isEmpty ? 2 : coefficients.count }
 
+    // The source indices the taps read, which never fall from one tap to the next.
+    var reach: ClosedRange<Int> {
+        guard let first = coefficients.first, let last = coefficients.last else { return left...right }
+        return first.0...last.0
+    }
+
     func tap(_ index: Int, aligned: Bool) -> (Int, CGFloat) {
         if !coefficients.isEmpty { return coefficients[index] }
         let weights = aligned && useNearestWhenAligned ? nearest : phase
@@ -313,6 +319,18 @@ extension CGContext {
         return true
     }
 
+    /// The columns and rows of the bitmap that the box of `rect` reaches, a pixel more on each side.
+    private func pixelsReached(by rect: CGRect) -> (Range<Int>, Range<Int>) {
+        let box = rect.applying(deviceTransform)
+        func span(_ low: CGFloat, _ high: CGFloat, _ count: Int) -> Range<Int> {
+            guard low.isFinite, high.isFinite else { return 0..<count }
+            let first = Int(max(0, min(CGFloat(count), low.rounded(.down) - 1)))
+            return first..<max(first, Int(max(0, min(CGFloat(count), high.rounded(.up) + 1))))
+        }
+        return (span(box.minX, box.maxX, pixelWidth),
+                span(CGFloat(pixelHeight) - box.maxY, CGFloat(pixelHeight) - box.minY, pixelHeight))
+    }
+
     public var interpolationQuality: CGInterpolationQuality {
         get { CGInterpolationQuality(rawValue: Int32(state.interpolationQuality))! }
         set {
@@ -446,6 +464,28 @@ extension CGContext {
             }
         } else {
             decoded = []
+        }
+        // How many samples that show are above and left of each place, so that a reduction over
+        // transparent samples alone, whose sum is transparent, is not taken.
+        var shown: [Int32] = []
+        let across = image.width + 1
+        if !decoded.isEmpty && decoded.count <= Int32.max {
+            shown = [Int32](repeating: 0, count: across * (image.height + 1))
+            for y in 0..<image.height {
+                var row: Int32 = 0
+                for x in 0..<image.width {
+                    if decoded[y * image.width + x] != .zero { row += 1 }
+                    shown[(y + 1) * across + x + 1] = shown[y * across + x + 1] + row
+                }
+            }
+        }
+        func isTransparent(under horizontal: ImageAxisFilter, _ vertical: ImageAxisFilter) -> Bool {
+            guard !shown.isEmpty else { return false }
+            let columns = horizontal.reach, rows = vertical.reach
+            let left = horizontal.offset + columns.lowerBound, right = horizontal.offset + columns.upperBound + 1
+            let top = vertical.offset + rows.lowerBound, bottom = vertical.offset + rows.upperBound + 1
+            return shown[bottom * across + right] - shown[top * across + right]
+                - shown[bottom * across + left] + shown[top * across + left] == 0
         }
         func sample(_ x: Int, _ y: Int) -> SIMD4<Double> {
             if decoded.isEmpty { return decodePixel(x, y) }
@@ -759,8 +799,10 @@ extension CGContext {
         }
         var pixels = [UInt32](repeating: 0, count: pixelWidth)
         var maskPixels = [UInt32](repeating: 0, count: pixelWidth)
-        for row in 0..<pixelHeight {
-            for column in 0..<pixelWidth {
+        // A draw that is not tiled covers nothing outside the box of its rectangle.
+        let (columns, rows) = byTiling ? (0..<pixelWidth, 0..<pixelHeight) : pixelsReached(by: rect)
+        for row in rows {
+            for column in columns {
                 let amount = Self.coverageProduct(coverage?[row*pixelWidth+column] ?? 255,
                                                   state.clip?[row*pixelWidth+column] ?? 255)
                 maskPixels[column] = UInt32(amount) << 24
@@ -790,7 +832,9 @@ extension CGContext {
                         let verticalFilter = prepare(vertical,
                             reducing: filtersReduced && reduces(vertical.deviceScale),
                             index: directAxes ? row : column, cache: &verticalFilters, scratch: &verticalScratch)
-                        if sourceMap != nil || reduceX || reduceY {
+                        if (sourceMap != nil || reduceX || reduceY) && isTransparent(under: horizontalFilter, verticalFilter) {
+                            rgba = .zero
+                        } else if sourceMap != nil || reduceX || reduceY {
                             rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)
                         } else {
                             rgba = filteredSample(horizontalFilter, verticalFilter)
@@ -855,11 +899,15 @@ extension CGContext {
                         nashiUnimplemented(api)
                     }
                     defer { pixman_image_unref(source); pixman_image_unref(mask) }
+                    let first = Int32(columns.lowerBound), count = Int32(columns.count)
                     if state.blend == .copy {
-                        pixman_image_composite32(PIXMAN_OP_OUT_REVERSE, mask, nil, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
-                        pixman_image_composite32(PIXMAN_OP_ADD, source, mask, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
+                        pixman_image_composite32(PIXMAN_OP_OUT_REVERSE, mask, nil, destination,
+                                                 first, 0, 0, 0, first, Int32(row), count, 1)
+                        pixman_image_composite32(PIXMAN_OP_ADD, source, mask, destination,
+                                                 first, 0, first, 0, first, Int32(row), count, 1)
                     } else {
-                        pixman_image_composite32(PIXMAN_OP_OVER, source, mask, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
+                        pixman_image_composite32(PIXMAN_OP_OVER, source, mask, destination,
+                                                 first, 0, first, 0, first, Int32(row), count, 1)
                     }
                 }
             }

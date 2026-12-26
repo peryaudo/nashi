@@ -3117,6 +3117,65 @@ final class UIKitAppLaunchTests: XCTestCase {
 
 // Target-only documented sequence from SceneLifecycle.md D7–D17.
 final class SwiftUIAppSceneTests: XCTestCase {
+    // A count of the paintings, not a time: docs/spec/SwiftUI/TextContents.md, "Painted texts".
+    func testUnchangedTextIsPaintedOnce() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            struct Root: View {
+                var title = "title"
+                var color = Color.black
+                var beside = Color.red
+                var width: CGFloat = 200
+                var body: some View {
+                    VStack {
+                        Text(title).foregroundStyle(color).frame(width: width)
+                        Text("still")
+                        Text("lined").underline()
+                        Text("two ") + Text("styles").bold()
+                        beside.frame(width: 10, height: 10)
+                    }
+                }
+            }
+            @MainActor func verify() {
+                let host = UIHostingController(rootView: Root())
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                func painted() -> Int {
+                    window.layoutIfNeeded()
+                    let context = CGContext(data: nil, width: Int(window.bounds.width), height: Int(window.bounds.height),
+                                            bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    host.view.layer.render(in: context)
+                    return nashiTextPaintings
+                }
+                precondition(painted() == 4, "first \\(nashiTextPaintings)")
+                precondition(painted() == 4, "again \\(nashiTextPaintings)")
+                host.rootView = Root(beside: .blue)
+                precondition(painted() == 4, "beside \\(nashiTextPaintings)")
+                host.rootView = Root(title: "other", beside: .blue)
+                precondition(painted() == 5, "text \\(nashiTextPaintings)")
+                host.rootView = Root(title: "other", color: .red, beside: .blue)
+                precondition(painted() == 6, "color \\(nashiTextPaintings)")
+                host.rootView = Root(title: "other", color: .red, beside: .blue, width: 101)
+                precondition(painted() == 6, "width of the same lines \\(nashiTextPaintings)")
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-text-painted-once", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("conformance/fonts").path
+        let ran = try execute(["/usr/bin/env", "NASHI_SYSTEM_FONT_REGULAR=\(fonts)/LiberationSans-Regular.ttf",
+                               "NASHI_SYSTEM_FONT_BOLD=\(fonts)/LiberationSans-Bold.ttf", program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testBlurRasterizationRendersPositiveRadius() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

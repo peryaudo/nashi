@@ -121,6 +121,41 @@ extension PathCore {
         return (rule == .evenOdd ? winding % 2 != 0 : winding != 0) ? 255 : 0
     }
 
+    // The box of each contour's points, control points among them.
+    private static func contourBounds(_ outline: (points: [CGPoint], tags: [CChar], contours: [Int])) -> [CGRect] {
+        var first = 0
+        return outline.contours.map { last in
+            var low = outline.points[first], high = low
+            for point in outline.points[first...last] {
+                low = CGPoint(x: min(low.x, point.x), y: min(low.y, point.y))
+                high = CGPoint(x: max(high.x, point.x), y: max(high.y, point.y))
+            }
+            first = last + 1
+            return CGRect(x: low.x, y: low.y, width: high.x - low.x, height: high.y - low.y)
+        }
+    }
+
+    // The contours that can cover a pixel of the region. A closed contour that lies wholly beside it
+    // winds round none of its points, so a tile is rendered without the rest of a long line of text.
+    private static func contours(of outline: (points: [CGPoint], tags: [CChar], contours: [Int]), bounds: [CGRect],
+                                 reaching region: CGRect) -> (points: [CGPoint], tags: [CChar], contours: [Int]) {
+        func reaches(_ box: CGRect) -> Bool {
+            box.minX <= region.maxX && box.maxX >= region.minX && box.minY <= region.maxY && box.maxY >= region.minY
+        }
+        if bounds.allSatisfy(reaches) { return outline }
+        var result: (points: [CGPoint], tags: [CChar], contours: [Int]) = ([], [], [])
+        var first = 0
+        for (box, last) in zip(bounds, outline.contours) {
+            if reaches(box) {
+                result.points += outline.points[first...last]
+                result.tags += outline.tags[first...last]
+                result.contours.append(result.points.count - 1)
+            }
+            first = last + 1
+        }
+        return result
+    }
+
     // FreeType's 26.6 outline bounding box is limited to 0x1000000 units.
     // Preserve native curves where they can be passed directly; otherwise
     // flatten around the tile and clip each closed contour to a rectangle.
@@ -491,6 +526,7 @@ extension PathCore {
             bottommost = Int(max(0, min(CGFloat(height), minY.rounded(.down))))
             topmost = Int(max(0, min(CGFloat(height), maxY.rounded(.up))))
         }
+        let contourBounds = Self.contourBounds(original)
         // A curved shape's fine grid is rendered only where its outline runs.
         let outlineSides = curved ? shape.sides : []
         for bottom in stride(from: bottommost, to: topmost, by: tileSize) {
@@ -512,7 +548,8 @@ extension PathCore {
                 }
                 let region = CGRect(x: left - 1, y: bottom - 1, width: w + 2, height: h + 2)
                 let clippedPath = direct ? shape : shape.clippedForRaster(in: region)
-                let clipped = direct ? original : clippedPath.outline()
+                let clipped = direct ? Self.contours(of: original, bounds: contourBounds, reaching: region)
+                    : clippedPath.outline()
                 let points = clipped.points
                 guard !points.isEmpty else { continue }
                 var tile: [UInt8]

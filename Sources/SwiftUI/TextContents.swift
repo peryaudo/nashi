@@ -1094,6 +1094,7 @@ private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
         }
     }
     guard let image = context.makeImage() else { return nil }
+    nashiTextPaintings += 1
     return UIImage(cgImage: image, scale: scale, orientation: .up)
 }
 
