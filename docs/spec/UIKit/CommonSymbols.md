@@ -37,3 +37,19 @@ The image and nil answers are held beside those of `UIKit/SymbolNames`, and the 
 254 of the candidates with an image joined `SystemIconTable`, chosen by how commonly apps use
 them: navigation, editing, media, shopping, communication, people, places, weather, time, files,
 devices and status. The names whose sizes are still to record are listed in `common-symbol-sizes.txt`.
+
+## Size probes
+
+Twelve public probes of this area record the 311 names of `common-symbol-sizes.txt` over the closed
+domain of [SymbolLookup](SymbolLookup.md):
+
+- `sizes_batch_0` to `_3`: width, height, the alignment rect insets top, left, bottom and right, and
+  the baseline from the bottom of `UIImage(systemName:withConfiguration:)`.
+- `natural_batch_0` to `_7`: width and height of the resizable `Image(systemName:)` offered no size,
+  under `.font(.system(size:weight:))` and `imageScale`, one host for each name (the method of
+  `SwiftUI/SymbolImages/natural_size_thumb_sparkle`).
+
+Each record is keyed `<part> <name>`, with the parts `point_17`, `point_100`, `style_sizes` and
+`integer_point` in the entry order of `Sources/UIKit/SymbolSizeData.swift`. A value is one string:
+entries joined by `,`, each of them whole pixels of the scale-3 image separated by spaces.
+`nil` is an entry without an image and `-` a value that was not reported.
