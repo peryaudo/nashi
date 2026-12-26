@@ -262,7 +262,8 @@ How the timed records are made:
 - `self_written_id_runs` asks chains of 2, 4 and 6 writes of the action's own `id`, each written at once and after a
   100 ms sleep (U17).
 - `model_written_id_runs` asks a chain of 4 writes into an `@Observable` model in place of `@State`, at once and
-  after a 100 ms sleep. Until it is recorded, the limit is not known to hold for such a model.
+  after a 100 ms sleep. The oracle's three runs did not agree, so it is quarantined without a golden: whether the limit
+  holds for such a model is not known, and the target keeps it to `@State`.
 
 ## Not probed
 
