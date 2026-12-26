@@ -193,9 +193,13 @@ Lazy stacks
   it (`reader_with_two_scroll_views`, `nested_readers`, `reader_inside_scroll_view`).
 - S20. The offset changes after the call returns. A call from `onAppear` works; a row inserted in the same step is not
   found (`offset_when_scroll_to_returns`, `scroll_to_from_on_appear`, `scroll_to_row_inserted_in_same_step`).
-  Called from `onAppear` as the scroll view first shows, for a view in a section of a `LazyVStack` with pinned headers,
-  anchor `.center` brings the view's middle half the scroll view's whole height below the top inset, not to the middle of
-  the region of S15, 48 points higher here (`scroll_to_section_row_from_on_appear`, `scroll_to_second_section_row`).
+  Called from `onAppear` as the scroll view first shows, anchor `.center` in a `LazyVStack` of sections with pinned
+  headers is recorded two ways. With headers of a fixed height that span the stack, the view's middle comes half the
+  scroll view's whole height below the top inset, 48 points further on than S15
+  (`scroll_to_section_row_from_on_appear`, `scroll_to_second_section_row`). With headers at their own height, only as
+  wide as their text, it comes to the middle of the region of S15 (`scroll_to_section_rows_of_different_widths`,
+  `scroll_to_section_text_rows_of_different_widths`). No rule found says which of the differences decides. The target
+  takes the whole height when the pinned headers are as wide as the stack, and follows S15 otherwise.
   The same stack called again at rest, and a nested `ForEach` without sections, follow S15
   (`scroll_to_again_after_resting_in_sections`, `scroll_to_nested_row_without_sections`); no anchor follows S15
   (`scroll_to_section_row_without_anchor`), and a missing identifier does nothing
@@ -226,19 +230,12 @@ A lazy stack in a scroll view answers its widest view's width when that is more 
 width next. So a `VStack` or `HStack` whose views leave nothing of the offer answers the offer itself: added up again,
 their lengths can exceed it by a rounding, which each pass would then add to without end.
 
-## Asked, not yet recorded
-
-- The screen of S20 with rows of different widths, each a test font's two texts around a `Spacer` inside horizontal
-  padding, with and without a shape before them: the offset, the content size, the target row's frame and the frames of
-  the headers and rows on screen (`scroll_to_section_rows_of_different_widths`,
-  `scroll_to_section_text_rows_of_different_widths`). Until the oracle records them the target's values are not verified.
-
 ## Not probed
 
 - The case of S20 with an anchor other than `.center` and nil (`.top` gives the same offset by either rule, `.bottom`
-  does not), with unpinned or no headers but sections, with pinned footers, in a `LazyHStack`, and with headers at their
-  own height. The target applies S20's whole height only to sections of a `LazyVStack` with pinned headers, for any
-  anchor.
+  does not), with unpinned or no headers but sections, with pinned footers, in a `LazyHStack`, and with headers that
+  span the stack at their own height, or narrower ones of a fixed height. The last two would tell whether the width or
+  the height of a header decides.
 - The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and
   `content_size_with_sections_and_single_views`. The size and built views after each single row is built would settle it.
 - A pinned footer pushed out of the bounds, a pinned header of a vertical view pushed wholly out: positions at offsets

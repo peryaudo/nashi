@@ -41,10 +41,11 @@ The probe set is closed, so none of these has a recording asked of it.
   and mounted views are not recorded for a `LazyHStack`, for each of the anchors nil, `.top`, `.center` and `.bottom`
   with unequal lengths, for a jump back toward the start, or for the identifier of a section header far from the screen.
 - `scrollTo(_:anchor:)` from `onAppear` as the scroll view first shows, for a view in a `Section` of a `LazyVStack`: the
-  recordings show the whole-height offset (the memo, S20) for anchor `.center` with pinned headers only. Not recorded:
-  the anchors `.bottom` and `UnitPoint(x: 0.5, y: 0.25)`, empty `pinnedViews`, `.sectionFooters`, and sections without
-  headers. The target applies the whole height only with pinned headers, for any anchor. The resting offset and the
-  target's frame of `scroll_to_section_row_from_on_appear`'s screen under each of these would settle it.
+  recordings show the whole-height offset (the memo, S20) where pinned headers of a fixed height span the stack, and
+  the ordinary one where they stand at their own height and are narrower; the target goes by the width. Not recorded:
+  headers that span the stack at their own height, narrower ones of a fixed height, the anchors `.bottom` and
+  `UnitPoint(x: 0.5, y: 0.25)`, empty `pinnedViews`, `.sectionFooters`, and sections without headers. The resting
+  offset and the target's frame of `scroll_to_section_row_from_on_appear`'s screen under each of these would settle it.
 - Modifiers between a lazy stack and its `ForEach` or `Group`: row frames and built views are not recorded for
   `transition(_:)`, `id(_:)`, `tag(_:)`, `badge(_:)`, `onPreferenceChange(_:perform:)`, `focused(_:equals:)`,
   `listStyle(_:)` or a custom `ViewModifier`, nor for `if`/`else` and `switch` content between sections.
@@ -72,6 +73,7 @@ headers and footers that are not built by something other than their own length.
 | `scroll_to_inner_element_and_header` | 3241, then 2987 (offsets and frames agree) | 3922 |
 | `scroll_to_unbuilt_lazy_row` | 6946 (offset, frames and mounted rows agree) | 6780 |
 | `content_size_with_sections_and_single_views`: 3 sections (100, 200), plain with a view either side | 2309, 1810 | 2220, 1817.05 |
+| `scroll_to_section_rows_of_different_widths`, `scroll_to_section_text_rows_of_different_widths` | 2486 (offset and frames agree) | 2503 |
 
 Recordings that could settle it: the content size and built views after each row is built one at a time, with one, two
 and three sections of equal rows.

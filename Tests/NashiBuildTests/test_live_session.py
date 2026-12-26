@@ -975,15 +975,16 @@ class LiveSessionTests(unittest.TestCase):
             self.assertLess(started, 60)
             time.sleep(4)
             self.assertLess(processor_seconds() - started, 1)
-            # The target, "Coffees number 4", has its middle at 499, half the screen below the safe area's top
-            # (the memo, S20): its brown circle and those of the three rows before it, 56 points apart.
-            circles = [client.pixel(37, y) for y in (499, 443, 387, 331)]
+            # As recorded (scroll_to_section_rows_of_different_widths), the target, "Coffees number 4", stands at
+            # 423 to 479, in the middle of what no inset covers: its brown circle and those of the three rows
+            # before it, 56 points apart.
+            circles = [client.pixel(37, y) for y in (451, 395, 339, 283)]
             for red, green, blue, _ in circles:
                 self.assertTrue(red > green + 25 and green > blue + 15, circles)
             # Above them the section's header, its title from x 20, and above that the last row of "Teas".
-            title = [client.pixel(x, y) for x in range(20, 90) for y in range(270, 297)]
+            title = [client.pixel(x, y) for x in range(20, 90) for y in range(222, 249)]
             self.assertGreater(sum(sum(pixel[:3]) < 100 for pixel in title), 40)
-            red, green, blue, _ = client.pixel(37, 235)
+            red, green, blue, _ = client.pixel(37, 188)
             self.assertTrue(green > red + 60 and green > blue + 60, (red, green, blue))
             # The header of "Teas", whose first rows are above the screen, is pinned at the safe area's top.
             pinned = [client.pixel(x, y) for x in range(20, 60) for y in range(70, 96)]

@@ -165,8 +165,8 @@ extension IdentityView: IdentifyingContainer {}
 internal struct ScrollTag {
     let node: ObjectIdentifier
     let id: AnyHashable
-    /// Whether the view is in a section of a vertical lazy stack that pins its headers.
-    var underPinnedHeaders = false
+    /// Whether the view is in a section of a vertical lazy stack whose pinned headers are as wide as it.
+    var underWidePinnedHeaders = false
 }
 
 /// What a scroll view's content reports while it is laid out, and what its lazy stacks ask of it.
@@ -555,7 +555,7 @@ extension ScrollView: LayoutView {
                     guard let found = targetFrame(of: pending.id, in: targets(at: offset)) else { break }
                     let target = found.rect
                     // ScrollContainers memo, S20: the recorded call from onAppear.
-                    let wholeLength = pending.appearing && found.tag.underPinnedHeaders
+                    let wholeLength = pending.appearing && found.tag.underWidePinnedHeaders
                     let next = CGPoint(
                         x: !horizontal ? start.x : scrolledOffset(start.x, start: target.minX, extent: target.width,
                             anchor: pending.anchor?.x, length: viewport.width, content: content.width,
@@ -1384,11 +1384,14 @@ extension IdentityView: NamedView {
                 ? CGRect(x: origin + placed[index], y: rect.minY + inset, width: lengths[index], height: breadth)
                 : CGRect(x: rect.minX + inset, y: origin + placed[index], width: breadth, height: lengths[index])
         }
+        // ScrollContainers memo, S20.
+        let headerWidths = items.filter { $0.role == .header }.compactMap { state.widths[ObjectIdentifier($0.node)] }
+        let widePinned = !horizontal && pinned.contains(.sectionHeaders)
+            && !headerWidths.isEmpty && headerWidths.allSatisfy { $0 == cross }
         for (index, item) in items.enumerated() {
             for id in item.ids {
-                let pinnedSection = !horizontal && item.section != nil && pinned.contains(.sectionHeaders)
                 scope?.targets.append((ScrollTag(node: ObjectIdentifier(item.node), id: id,
-                                                 underPinnedHeaders: pinnedSection), frame(index)))
+                                                 underWidePinnedHeaders: widePinned && item.section != nil), frame(index)))
             }
         }
         // Pinned views are drawn over the rows.
