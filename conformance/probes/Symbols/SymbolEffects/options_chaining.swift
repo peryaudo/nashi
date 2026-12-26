@@ -15,4 +15,5 @@ func probe_Symbols_SymbolEffects_options_chaining(_ r: Recorder) {
     r.record("countThenNil", Options.repeat(2).repeat(nil) == Options.repeat(nil))
     r.record("speedCountOrders", Options.speed(2).repeat(3) == Options.repeat(3).speed(2))
     r.record("speedKept", Options.speed(2).repeat(3) == Options.repeat(3))
+    r.record("repeatingThenCount", Options.repeating.repeat(2) == Options.repeat(2))
 }

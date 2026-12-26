@@ -14,4 +14,11 @@ func probe_Symbols_SymbolEffects_later_modifier_of_same_kind(_ r: Recorder) {
     r.record("scaleUpDown", scale.up.down == scale.down)
     r.record("scaleDownDown", scale.down.down == scale.down)
     r.record("scaleLayerWhole", scale.byLayer.wholeSymbol == scale.wholeSymbol)
+    let drawOn = DrawOnSymbolEffect.drawOn
+    let drawOff = DrawOffSymbolEffect.drawOff
+    r.record("drawOnLayerThenIndividually", drawOn.byLayer.individually == drawOn.individually)
+    r.record("drawOnLayerAndIndividuallyAgainstLayer", drawOn.byLayer.individually == drawOn.byLayer)
+    r.record("drawOffLayerThenIndividually", drawOff.byLayer.individually == drawOff.individually)
+    r.record("drawOffLayerAndIndividuallyAgainstLayer", drawOff.byLayer.individually == drawOff.byLayer)
+    r.record("drawOffReversedOrders", drawOff.reversed.individually == drawOff.individually.reversed)
 }

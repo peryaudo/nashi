@@ -17,4 +17,10 @@ func probe_Symbols_SymbolEffects_wiggle_custom_angles(_ r: Recorder) {
     r.record("clockwiseCounter", base.clockwise == base.counterClockwise)
     r.record("laterWins", base.up.custom(angle: 30) == base.custom(angle: 30))
     r.record("layerOrders", base.byLayer.custom(angle: 30) == base.custom(angle: 30).byLayer)
+    r.record("thirtyFullTurn", base.custom(angle: 30) == base.custom(angle: 390))
+    r.record("minusFortyFive", base.custom(angle: -45) == base.custom(angle: 315))
+    r.record("pastTurnDown", base.custom(angle: 450) == base.down)
+    r.record("pastTurnUp", base.custom(angle: 630) == base.up)
+    r.record("leftThenCustom", base.left.custom(angle: 60) == base.custom(angle: 60))
+    r.record("nanItself", base.custom(angle: .nan) == base.custom(angle: .nan))
 }

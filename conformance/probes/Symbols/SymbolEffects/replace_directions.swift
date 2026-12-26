@@ -17,4 +17,6 @@ func probe_Symbols_SymbolEffects_replace_directions(_ r: Recorder) {
     r.record("laterWins", base.upUp.offUp == base.offUp)
     r.record("layerThenDirection", base.byLayer.upUp == base.upUp.byLayer)
     r.record("layerAndDirectionAgainstDirection", base.upUp.byLayer == base.upUp)
+    r.record("downUpThenUpUp", base.downUp.upUp == base.upUp)
+    r.record("wholeAndDirectionOrders", base.offUp.wholeSymbol == base.wholeSymbol.offUp)
 }
