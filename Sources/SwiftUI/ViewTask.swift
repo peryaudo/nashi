@@ -25,6 +25,10 @@ internal nonisolated struct TaskAction: @unchecked Sendable {
     private var latest: (action: TaskAction, priority: TaskPriority)
     private var task: Task<Void, Never>?
     private var restarting = false
+    private var restarts = 0
+    private var fallback: Timer?
+    private var burst = 0
+    private var frame: Timer?
     private var ended = false
     init(id: ID, action: TaskAction, priority: TaskPriority) {
         self.id = id
@@ -35,18 +39,41 @@ internal nonisolated struct TaskAction: @unchecked Sendable {
         nonisolated(unsafe) let operation = latest.action.run
         task = Task(priority: latest.priority, operation: operation)
     }
-    // The new task begins on the next pass of the run loop, after the cancelled one has resumed.
-    func restart(_ action: TaskAction, priority: TaskPriority) {
+    // Of changes of `id` that follow one another within a frame, two start an action.
+    func changed(_ action: TaskAction, priority: TaskPriority) {
+        burst += 1
+        frame?.invalidate()
+        frame = afterFrame { $0.burst = 0 }
+        if burst <= 2 { restart(action, priority: priority) }
+    }
+    // The new task starts once the cancelled one has ended, or a frame later if that one goes on.
+    private func restart(_ action: TaskAction, priority: TaskPriority) {
         latest = (action, priority)
-        task?.cancel()
-        guard !restarting else { return }
+        guard !restarting, let old = task else { return }
+        old.cancel()
         restarting = true
-        RunLoop.main.perform(inModes: [.common]) { [weak self] in
+        restarts += 1
+        let restart = restarts
+        fallback = afterFrame { $0.resume(restart) }
+        Task(priority: priority) { [weak self] in
+            await old.value
+            self?.resume(restart)
+        }
+    }
+    private func resume(_ restart: Int) {
+        guard restarting, restart == restarts else { return }
+        restarting = false
+        fallback?.invalidate()
+        start()
+    }
+    private func afterFrame(_ action: @escaping @MainActor (TaskRun) -> Void) -> Timer {
+        let timer = Timer(timeInterval: 1.0 / 60, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated {
-                self?.restarting = false
-                self?.start()
+                if let self { action(self) }
             }
         }
+        RunLoop.main.add(timer, forMode: .common)
+        return timer
     }
     func end() {
         ended = true
@@ -74,7 +101,7 @@ internal nonisolated struct TaskView<Content: View, ID: Equatable>: View, Layout
         } else if let run = node.updateValue as? TaskRun<ID> {
             let changed = run.id != id
             run.id = id
-            if changed { engine.enqueueUpdate { MainActor.assumeIsolated { run.restart(action, priority: priority) } } }
+            if changed { engine.enqueueUpdate { MainActor.assumeIsolated { run.changed(action, priority: priority) } } }
         } else {
             let run = TaskRun(id: id, action: action, priority: priority)
             node.updateValue = run

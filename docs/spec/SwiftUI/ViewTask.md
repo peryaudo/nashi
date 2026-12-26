@@ -85,7 +85,7 @@ about order or timing, the answer decides.
 What the goldens record. A question not named here has its answer in its probes' goldens alone.
 
 - U1, U2 (oracle). The action does not run inside the call that lays the view out: its first statement comes after
-  `onAppear` and `onChange(of:initial:)`, written inside or outside, and before `viewDidAppear`
+  `onAppear` and `onChange(of:initial:)`, written inside or outside
   (`appear_callbacks_around_inner_task`, `order_task_written_outside_appear`). So D8 does not hold for the pinned iOS.
   A write before the first suspension gives one further evaluation (`order_write_before_first_suspension`).
 - U4, U5 (oracle). Tasks on one view start in the order written inside out, whatever their priorities
@@ -106,8 +106,9 @@ What the goldens record. A question not named here has its answer in its probes'
   (`id_several_writes_in_one_turn`). Each value is compared with the one before it (`id_custom_equality`).
 - U16 (oracle). A view whose identity changes, and the branches of an `if`, start the new action before the old one's
   cancellation is seen (`identity_change_and_branches`).
-- U17 (oracle). An action of `task(id:)` that writes its own `id` on each run is not started a third time again: the
-  third write starts nothing within the probe's wait (`self_written_id_runs`). The target starts it (gaps file).
+- U17 (oracle). Of changes of `id` that an action writes before it suspends, one after another, two start an action:
+  chains of 4 and 6 writes start the ids 0, 1 and 2, and `body` shows 3; a chain of 2 starts all three. With 100 ms
+  between the writes every id starts, up to 4 and to 6 (`self_written_id_runs`).
 - U19, U20 (oracle). Actions follow `onAppear` and `onDisappear` for rows added, removed and moved and for rows of a
   `List` or a lazy stack that scroll away and back; a `VStack` in a scroll view starts all and cancels none.
 - U21 to U23 (oracle). A sheet or cover leaves the presenter's action running. A pushed screen and a changed tab cancel
@@ -120,8 +121,10 @@ What the goldens record. A question not named here has its answer in its probes'
 ## The target
 
 The action starts as a task of its isolation after the update actions of the pass that shows the view. A changed `id`
-cancels the old task at once and starts the new one on the next pass of the run loop, so that the old one has resumed
-first. The tests of R3 are `Tests/NashiBuildTests/test_task_picture.py`.
+cancels the old task at once and starts the new one when the old one has ended, or a sixtieth of a second later if it
+goes on. Changes that follow one another within a sixtieth of a second count as one frame's, and only the first two
+start an action; the frame is timed by the run loop, so under `clock mode manual` it does not pass by itself. The tests
+of R3 are `Tests/NashiBuildTests/test_task_picture.py`.
 
 ## How to observe
 
@@ -261,5 +264,5 @@ How the timed records are made:
 - U18: a method called without `self.` in a class that applies the modifier, and a function reference after a label
   `action:`.
 - The session's clock (R3): no probe drives a session.
-- U17: how many runs a chain of self-written `id` values makes when the writes are a frame or more apart, or when the
-  chain is longer. Chains of 2, 4 and 6 writes, each at once and each after a sleep of 100 ms, would settle it.
+- U17: the limit for changes that come from outside the action faster than a frame, and for writes a few
+  milliseconds apart. Three writes by a probe, and chains with sleeps of 1, 8 and 20 ms, would settle it.
