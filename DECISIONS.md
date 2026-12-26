@@ -2265,3 +2265,15 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Purpose: a command that reads no picture pays for none (item `SwiftUI/StillScreenCost`, `docs/spec/nashi/StillScreenCost.md`).
 - Decision: `CALayer.contents` holds either a value or a closure that makes it on the first reading (`nashiSetContents(madeBy:)`, package). SwiftUI sets the closure for texts, shapes, gradients and resampled images, under the trait collection current at layout, so the pixels are those of a painting at layout.
 - Rejected: a flag that asks for pictures before a `screenshot` or a live client's frame (every reader of a layer would have to set it, and one that forgot would see nothing); painting at layout and keeping every picture (the first `tree` would still paint the whole screen).
+
+## ADR-0387 — The stepping clock waits no real time for a run loop's timer
+
+- Date: 2026-12-26.
+- Purpose: `test_commands_return_while_something_is_always_due` failed on a full machine and passed on an idle one (item `harness/flaky-RealtimeClockTests`).
+- Measured before, `full` build, 32 processors, the app with a 1 ms timer and a chain of 1 ms blocks. At the load there was (68 to 187 at the start of a run): 8 of 10 passed. Beside 40 more busy processes (41 to 228): 3 of 10. Every failure was the limit of 60 s of the wall clock (line 235; 60.6 to 88.0 s). `run`, `tap`, `tree` and the two `clock --json` took 0.1 to 2.7 s each, a `screenshot` 0.7 to 10.3 s, `clock advance 5` 16 to 30 s, and `clock mode realtime`, outside the limit, 16 to 30 s.
+- Cause: the stepping clock slept about 1 ms and 0.2 ms of real time for each due timer, so an advance, and a settled launch, did a wait per millisecond that a busy machine stretches. The advance used about 2 s of processor time in 13 to 19 s.
+- Decision (1): a run loop says when it has fired what was due, and the clock's next turn follows on the main queue; a 4 ms watch asks for the turn where the owner does not. Blocks of a queue keep their 1 ms turn, which covers the hand-over to another thread.
+- Measured after: 10 of 10 both without and with the 40 processes; `clock advance 5` 1.5 to 13.6 s and 2.6 to 3.9 s, `clock mode realtime` 1.4 to 9.4 s and 2.5 to 3.6 s.
+- Decision (2): the test drops the 60 s limit. A command that waits for rest never answers in that app and is ended by the limit of a hang. It asserts instead fewer than 5000 voluntary context switches of the app's main thread during the advance of 5000 ms, a count that a wait for a processor does not add to: 800 to 2900 after, 7854 before.
+- Unchanged: `assert_follows`. Both its clocks are the machine's monotonic clock, so a slow machine only widens its bounds.
+- Reversal: arm the 1 ms turn after every deadline again, and drop `SessionClock.taken`.
