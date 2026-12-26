@@ -164,15 +164,19 @@ Each control of a row of a `Form` or a plain `List` stands in the row's cell: `U
   of its cell, against 15 in a form (`controls_list_window`, `controls_form_window`). The target's slider takes 22
   points of a plain list's row and its control reaches 4.5 points beyond them. What `GeometryReader` reports for such a
   slider is not probed.
-- The scroll indicator at rest is 37 points above the bottom of a screen, over the bottom safe area of 34, in a list
+- A spinner's image view stands in its cell on the target as in the recorded trees, and leaves and returns with it; the
+  target declares no `UIActivityIndicatorView` around it.
+- The scroll indicator at rest, before any scroll, is 37 points above the bottom of a screen, over the bottom safe area of 34, in a list
   lower in a stack and in a sheet, and 65 points above it where the list reaches the top of the screen, in the window
   and in a pushed page (`indicator_rest_lower_in_stack`, `indicator_rest_sheet`, `indicator_rest_window`,
   `indicator_rest_pushed`). The `Tests/SwipeApp` recording has 59, at window (396, 808), in a form lower in a stack of
-  a sheet; no rule found explains it, and the target gives 830 there.
+  a sheet; no rule found explains it, and the target gives 830 there. A scrolled indicator's track ends 65 points above
+  the bottom of the screen also in a list below the top of the screen (`Tests/ControlsInRowsApp`, scrolled to the
+  bottom: y 518, 291 long).
 
 The session recording of `Tests/ControlsInRowsApp` shows the same in forms and plain lists in the window, lower in a
-stack, in a pushed page and in a sheet, at rest, scrolled off and scrolled back: the target's controls have the recorded
-classes, frames and hidden flags, but for up to 1 point across beside a text. It also shows, and the target does not
+stack, in a pushed page and in a sheet, at rest, scrolled off and scrolled back: the target's controls, and the image views of
+its spinners, have the recorded classes, frames and hidden flags, but for up to 1 point across beside a text. It also shows, and the target does not
 follow ([known gaps](../../known-gaps/SwiftUI/FormParts.md#controls-in-rows)):
 
 - a focused `UITextField` holds further `UIView`s for its cursor;

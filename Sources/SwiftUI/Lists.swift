@@ -434,9 +434,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 engine.requestLayout(of: "List", because: "its rows wait for the search field")
                 return [:]
             }
-            // A list that starts below the screen's top keeps the safe area alone (SwiftUI/FormParts/indicator_rest_*).
-            scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && viewport.minY <= 0
-                && engine.navigationScreen?.search == nil
+            scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
             scroll.carriesTitle = engine.navigationRegion?.title != nil
             let overscroll = scroll.keptOverscroll
             if scroll.hasLaidOut {
@@ -696,8 +694,12 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             // The resting indicator has the track's length less its two 3-point margins.
             let titleTrack: CGFloat = engine.navigationScreen?.search != nil && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0
             let initialLength = max(7, titleTrack - 6)
+            // Before any scroll, a list that starts below the screen's top stands clear of the safe area alone
+            // (SwiftUI/FormParts/indicator_rest_*). A scrolled track keeps the screen's clearance there too.
+            let exclusion = viewport.minY <= 0 ? scroll.indicatorBottomExclusion
+                : scroll.insets.bottom + scroll.indicatorMargins.bottom
             let initialIndicator = CGRect(x: viewport.width - 6,
-                y: viewport.height - scroll.indicatorBottomExclusion - 3 - initialLength, width: 3, height: initialLength)
+                y: viewport.height - exclusion - 3 - initialLength, width: 3, height: initialLength)
             let indicatorFrame = (scroll.indicatorFrame ?? initialIndicator).offsetBy(dx: 0, dy: scroll.contentOffset.y)
             let indicator = decoration(indicatorFrame, on: scroll)
             indicator.alpha = 0

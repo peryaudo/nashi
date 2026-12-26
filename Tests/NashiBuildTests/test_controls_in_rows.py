@@ -11,7 +11,9 @@ from pathlib import Path
 from test_accessibility_modifiers import Session
 
 APP = Path(__file__).resolve().parents[1] / "ControlsInRowsApp"
-CONTROLS = {"UITextField": 4, "UISwitch": 2, "UISlider": 2, "UISegmentedControl": 2}
+# The image views are the two ProgressViews' spinners, told from a switch's by their size.
+CONTROLS = {"UITextField": 4, "UISwitch": 2, "UISlider": 2, "UISegmentedControl": 2, "UIImageView": 2}
+SPINNER = [20, 20]
 # A row of the form in this window, and no view around it.
 ROW_WIDTH, ROW_LIMIT = 370, 70
 
@@ -19,7 +21,7 @@ ROW_WIDTH, ROW_LIMIT = 370, 70
 def placed(node, origin=(0, 0), ancestors=()):
     """Every control with its frame in the window and, for each view around it, its size and whether it is hidden."""
     x, y = origin[0] + node["frame"][0], origin[1] + node["frame"][1]
-    if node["class"] in CONTROLS:
+    if node["class"] in CONTROLS and (node["class"] != "UIImageView" or node["frame"][2:] == SPINNER):
         yield node, (x, y), ancestors
         return
     inside = ancestors + ((node["frame"][2], node["frame"][3], node["isHidden"]),)

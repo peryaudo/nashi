@@ -32,11 +32,13 @@ members is declared by this item. Pages read 2026-12-24, under https://developer
 See [the memo](../../spec/SwiftUI/FormParts.md#controls-in-rows). Eight public probes stay failing:
 
 - `controls_menu_picker_rows`: a `Picker` in the menu style is not in the target; it traps at `Picker.body`.
-  `Tests/ControlsInRowsApp` leaves the menu picker out.
+  `Tests/ControlsInRowsApp` leaves the menu picker out, so a screen with such a row does not run. The oracle records
+  the picker as a `UIButton` in the row's cell, a `UIKit` class the target does not declare.
 - `controls_form_window`, `controls_form_sheet`, `controls_form_pushed`, `controls_list_window`,
   `controls_list_sheet`, `controls_list_pushed` and `controls_focus_and_state_across_scroll`: the target declares no
   `UIActivityIndicatorView` (UIKit), so the probes, which look it up by name, record two controls fewer. The two
-  pushed-page probes also miss the bar's `UIButton`, a class the target does not declare.
+  pushed-page probes also miss the bar's `UIButton`, a class the target does not declare. The spinner itself is in the
+  row's cell on the target: its `UIImageView` matches the recorded trees of `Tests/ControlsInRowsApp`.
 - Besides that, in the six `controls_form_` and `controls_list_` probes the three controls beside a text of another
   width (`Slide`, `Field`, `Hidden`) start or end up to 1 point off, by the substitute font's advances
   ([SystemFont](SystemFont.md)). All other records of the controls the target has match.
@@ -51,10 +53,14 @@ Tests/ControlsInRowsApp` fails at every step):
   around that image is green, where the target shows the image and leaves that view unpainted. Turning a switch by a tap is not this item's subject (see [FormControls](FormControls.md)).
 - From the step that reaches the form below the buttons: the target keeps cells for rows out of sight in another number
   and order than iOS (`SwiftUI/ListCells`).
-- The indicator after a scroll has another length (for example 142.7 on iOS and 152.7 on the target in the form), and at
-  rest it is at y 808 against a long one in the plain list lower in a stack, and at y 918 against 830 in the pushed page.
-  Both screens are reached from another one. No rule found explains 808 and 918 beside the 830 and 802 of the probes;
-  `Tests/SwipeApp` records 808 too.
+- The indicator after a scroll ends where iOS's does at the bottom and has another length (for example 142.7 on iOS and
+  152.7 on the target in the form, 291 and 303 in the plain list); scrolled back to the top it also begins higher.
+- At rest the indicator is at y 808 on iOS against a long one on the target in the plain list lower in a stack, and at
+  y 918 against 830 in the pushed page. Both screens are reached from another one. `Tests/SwipeApp` records 808 too, in
+  a form in a sheet presented at launch, where the target gives 830. No rule found explains 808 and 918: screens built
+  alike record 830 and 802 in the probes and in this app's other steps. A recording that could settle it reads the
+  indicator's frame of one list lower in a stack several times from its first appearance, after a launch, after a change
+  from another scrolled list and in a sheet presented at launch.
 
 Also open:
 
