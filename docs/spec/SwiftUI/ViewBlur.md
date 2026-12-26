@@ -25,7 +25,10 @@ Probe names are under `SwiftUI/`; `app` is `Tests/BlurApp`, whose `recorded-laun
   transparent blur over the same pair are the same whether the parts are blurred alone or as one (app: `pair-10`).
 - O5. A clip around the blur cuts its result and one inside is blurred with the content; an opacity, a rotation and a second blur compose in the order written
   (app: the `blur-*` cases).
-- O6. A radius of 0, a negative one and NaN leave the view as it is; an infinite one draws nothing (app: `radius-*`, the last recorded without `opaque`).
+- O6. A radius of 0, a negative one and NaN leave the view as it is (app: `radius-*`), and so does a negative infinite one, with and without `opaque`
+  (`ViewBlur/negative_infinite_radius`, `ViewBlur/opaque_negative_infinite_radius`: the fill inside, and at the edge what `drawHierarchy`'s resampling to one pixel per
+  point gives, past its color, which a Gaussian cannot). A positive infinite one draws nothing (app: `radius-*` without `opaque`; with it
+  `ViewBlur/opaque_infinite_radius`).
 - O7. A blurred button and switch take a tap on them. A tap 6 points beside the button's frame reaches it too; no unblurred button was tapped there
   (app: `button-center`, `button-halo`, `switch-center`).
 
@@ -47,11 +50,6 @@ those of a view's shadow are not explained by one filter.
 A screenshot of a whole screen of twelve rows under `blur(radius: 60)` takes at most twice the processor time of the screen without the blur. Measured on the full
 build (`NASHI_BUILD_KIND=full`), in the app's process, the two screens in turn, the smallest of six runs each: 1.38 s without and 2.37 s with the blur, 1.7 times,
 at a load of 45 to 155 on 32 cores. The work build is compiled without optimization and says nothing about time.
-
-## Asked, not yet answered
-
-`ViewBlur/opaque_infinite_radius`, `ViewBlur/negative_infinite_radius` and `ViewBlur/opaque_negative_infinite_radius` record the pixels of a filled 100 by 60
-rectangle under an infinite radius with `opaque`, and under a negative infinite one without and with it. They have no golden yet.
 
 ## Not probed
 

@@ -3400,7 +3400,9 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(clear.count == 9 && clear[0] > 0 && clear[4] > clear[0] && clear[4] < 128, "\(clear)")
         XCTAssertEqual(try alphas("inf", "clear"), Array(repeating: 0, count: 9))
         let unblurred = [0, 0, 0, 128, 128, 128, 0, 0, 0]
-        for radius in ["-10", "nan", "0"] { XCTAssertEqual(try alphas(radius, "clear"), unblurred, radius) }
+        for radius in ["-10", "-inf", "nan", "0"] { XCTAssertEqual(try alphas(radius, "clear"), unblurred, radius) }
+        XCTAssertEqual(try alphas("-inf", "opaque"), unblurred)
+        XCTAssertEqual(try alphas("inf", "opaque"), Array(repeating: 0, count: 9))
     }
 
     func testDefaultRendererFormatPaintsWhatIsDrawn() throws {
