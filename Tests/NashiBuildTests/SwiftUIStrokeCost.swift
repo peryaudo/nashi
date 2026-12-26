@@ -4,7 +4,7 @@ import UIKit
 import Glibc
 
 // A stroked continuous corner costs at most three times what the circular outline of the same size and line
-// does, and a picture asked for again is not rasterized anew. Costs are processor time of this process.
+// does, and a picture asked for again is not worked out anew. Costs are processor time of this process.
 @main @MainActor struct StrokeCost {
     static func processorTime() -> Double {
         var time = timespec()
@@ -35,6 +35,25 @@ import Glibc
         return (first, again)
     }
 
+    /// The red byte of the view's center.
+    static func center(_ view: UIView) -> Int {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(size: view.bounds.size, format: format).image { _ in
+            _ = view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+        }
+        let width = Int(view.bounds.width), height = Int(view.bounds.height)
+        guard let cg = image.cgImage,
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
+            preconditionFailure("no pixels")
+        }
+        context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+        return Int(bytes[height / 2 * context.bytesPerRow + width / 2 * 4])
+    }
+
     static func main() {
         _ = costs(AnyView(Color.red))
         var failures: [String] = []
@@ -61,9 +80,32 @@ import Glibc
                 compare("Capsule", circular: Capsule(style: .circular), continuous: Capsule(style: .continuous))
             }
         }
-        // A wide circular stroke is slow to rasterize, so that rasterizing it anew shows.
-        let wide = costs(AnyView(Capsule(style: .circular).stroke(Color.black, lineWidth: 24).frame(width: 80, height: 80)))
-        if !(wide.again < wide.first / 4) { failures.append("the same picture again: \(wide.again) ms after \(wide.first) ms") }
+        // A wide circular stroke is slow to rasterize and a large gradient slow to color, so that
+        // working either out anew shows.
+        let gradient = LinearGradient(colors: [.red, .blue], startPoint: .top, endPoint: .bottom)
+        let pictures = [
+            ("color", AnyView(Capsule(style: .circular).stroke(Color.black, lineWidth: 24).frame(width: 80, height: 80))),
+            ("gradient", AnyView(Capsule(style: .continuous).stroke(gradient, lineWidth: 4).frame(width: 150, height: 250))),
+        ]
+        for (name, picture) in pictures {
+            let cost = costs(picture)
+            if !(cost.again < cost.first / 4) { failures.append("the same \(name) picture again: \(cost.again) ms after \(cost.first) ms") }
+        }
+        // A kept picture is not shown for another gradient.
+        func solid(_ color: Color) -> AnyView {
+            AnyView(Rectangle().stroke(LinearGradient(colors: [color, color], startPoint: .top, endPoint: .bottom),
+                                       lineWidth: 40).frame(width: 40, height: 40).ignoresSafeArea())
+        }
+        let host = UIHostingController(rootView: solid(.black))
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        for (color, gray) in [(Color.black, 0), (Color.white, 255), (Color.black, 0)] {
+            host.rootView = solid(color)
+            window.layoutIfNeeded()
+            let shown = center(host.view)
+            if shown != gray { failures.append("a gradient of \(gray) shows \(shown)") }
+        }
         precondition(failures.isEmpty, failures.joined(separator: "\n"))
     }
 }

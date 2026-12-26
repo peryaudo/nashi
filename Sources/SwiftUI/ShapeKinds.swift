@@ -475,11 +475,13 @@ extension ShapePaint {
 }
 
 extension Path {
-    /// `strokeOutline` with its curves as chords, as close as those of `takeShapeStroke`: a fill of
-    /// curves is rasterized on a grid sixteen times as fine as one of lines.
+    /// The offset of the chords that `takeShapeStroke` would stroke, so that the fill keeps the
+    /// stroke's edges. A fill of curves is rasterized on a grid sixteen times as fine as one of lines.
     fileprivate func strokeChords(_ style: StrokeStyle) -> Path {
         var result = Path()
-        result.elements = strokeOutline(style).cgPathElements.flattened(threshold: 0.01).pathElements
+        let chords = dashed(style).cgPathElements.flattened(threshold: 0.01)
+        result.elements = chords.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
+                                      lineJoin: style.lineJoin, miterLimit: style.miterLimit).pathElements
         if !result.elements.isEmpty { result.representation = .elements }
         return result
     }

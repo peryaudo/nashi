@@ -7,7 +7,7 @@ import CoreGraphics
 internal import NashiRuntime
 
 /// A gradient with its colors as they look in one environment.
-internal nonisolated struct ResolvedGradient {
+internal nonisolated struct ResolvedGradient: Equatable {
     /// Colors and locations as given, for another layer to draw.
     let paint: GradientPaint
     private let stops: [(color: [CGFloat], location: CGFloat)]
@@ -29,6 +29,9 @@ internal nonisolated struct ResolvedGradient {
         }
         self.paint = resolved
     }
+
+    /// The stops' colors and locations follow from the resolved paint.
+    static func == (lhs: ResolvedGradient, rhs: ResolvedGradient) -> Bool { lhs.paint == rhs.paint }
 
     /// The ramp as the stops of a Core Graphics gradient within 0...1, fine enough that
     /// its straight segments follow the perceptual mix.
@@ -108,13 +111,16 @@ extension ShapePaint {
     var isResolved: Bool { color != nil || gradient != nil }
 
     /// The pixels of `path`, which `region` covers, in the color or the gradient. `kept` holds the
-    /// coverage drawn last, which is not worked out anew.
+    /// picture drawn last, which is not worked out anew.
     func image(of path: Path, region: CGRect, scale: CGFloat, kept: inout ShapeRaster?) -> CGImage? {
+        let key = ShapeRaster.Key(elements: path.elements, operation: operation, color: color?.cgColor,
+                                  gradient: gradient, mapping: mapping, region: region, scale: scale)
+        if let kept, kept.key == key { return kept.image }
         // A gradient takes the coverage of a mask of any opaque color.
-        guard let mask = ShapeRaster.image(of: path, operation: operation, color: (color ?? .white).cgColor,
-                                           region: region, scale: scale, kept: &kept) else { return nil }
-        guard let gradient else { return mask }
-        return gradient.image(mask: mask, region: region, mapping: mapping, scale: scale)
+        guard let mask = path.image(operation, color: (color ?? .white).cgColor, region: region, scale: scale) else { return nil }
+        let image = if let gradient { gradient.image(mask: mask, region: region, mapping: mapping, scale: scale) } else { mask }
+        kept = image.map { ShapeRaster(key: key, image: $0) }
+        return image
     }
 }
 
