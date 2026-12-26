@@ -247,13 +247,41 @@ fi
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
         upright = runner["compare"].loads(json.dumps(window()))
         turn = {"id": "turn", "action": "rotate", "orientation": "landscape", "wait": WAIT}
-        steps = [LAUNCH, turn, again(), {**turn, "id": "turn2"}]
+        steps = [LAUNCH, turn, again(), {**turn, "id": "turn2", "orientation": "portrait"}]
         records = [{"tree": upright, "waitHeldAtFirstReading": False}] * 4
         commands = []
         with patch.dict(runner["replay_steps"].__globals__, {"capture": lambda *args: (upright, True)}), \
                 patch.object(runner["compare"], "compare_snapshot"), contextlib.redirect_stdout(io.StringIO()):
             runner["replay_steps"](lambda *args: commands.append(args), steps, records, relaunch=lambda: None)
-        self.assertEqual(commands, [("set", "orientation", "landscape")] * 2)
+        self.assertEqual(commands, [("set", "orientation", "landscape"), ("tree", "--no-client"),
+                                    ("set", "orientation", "landscape"), ("set", "orientation", "portrait")])
+
+    def relaunch_commands(self, recorded, *steps):
+        """What the replay asks of nashi for `steps` after the launch, where every window is `recorded`."""
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        tree = runner["compare"].loads(json.dumps(recorded))
+        steps = [LAUNCH, *steps]
+        records = [{"tree": tree, "waitHeldAtFirstReading": False}] * len(steps)
+        commands = []
+        with patch.dict(runner["replay_steps"].__globals__, {"capture": lambda *args: (tree, True)}), \
+                patch.object(runner["compare"], "compare_snapshot"), contextlib.redirect_stdout(io.StringIO()):
+            runner["replay_steps"](lambda *args: commands.append(args), steps, records,
+                                   relaunch=lambda: commands.append(("relaunch",)))
+        return commands
+
+    def test_a_new_session_is_turned_to_where_the_last_rotate_step_left_the_device(self):
+        turn = {"id": "turn", "action": "rotate", "orientation": "landscape", "wait": WAIT}
+        back = {"id": "back", "action": "rotate", "orientation": "portrait", "wait": WAIT}
+        sideways = [("tree", "--no-client"), ("set", "orientation", "landscape")]
+        # The recorded window stays upright, as of an app that does not follow the device.
+        self.assertEqual(self.relaunch_commands(window(), turn, again(1), again(2)),
+                         [("set", "orientation", "landscape")] + [("relaunch",), *sideways] * 2)
+        self.assertEqual(self.relaunch_commands(window(), turn, back, again()),
+                         [("set", "orientation", "landscape"), ("set", "orientation", "portrait"), ("relaunch",)])
+
+    def test_a_wide_window_without_a_rotate_step_turns_no_session(self):
+        wide = dict(window(), rootFrame=[0, 0, 874, 402])
+        self.assertEqual(self.relaunch_commands(wide, again()), [("relaunch",)])
 
     def test_a_private_app_hears_what_became_of_its_process_and_no_text_of_its_own(self):
         private = runpy.run_path(str(ROOT / "tools/app-scenario"))

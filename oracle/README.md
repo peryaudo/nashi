@@ -627,9 +627,10 @@ launch arguments, and two arrays:
   arguments, which keeps the app's data container. Commands, log lines and the end of the replay then go by
   the new process. It fails a step whose app had ended before, does not end, or ends while it starts again.
   With `logPrefix`, a step's lines are those since the first launch, over all processes. The device keeps
-  its orientation and the app its answers to permission alerts: where the recording of the step shows a
-  window wider than high, the replay turns the new session, which starts upright, after its launch.
-  A `rotate` step turns the session as it says, before and after a relaunch.
+  its orientation and the app its answers to permission alerts. A new session's device starts upright, so
+  where the last `rotate` step before the relaunch left the device in landscape, the replay turns the new
+  session after its launch, whatever shape the recorded window has. A `rotate` step turns the session as it
+  says, before and after a relaunch.
   A wait's `fixtures` after a relaunch count what the new process was served; the run as a whole still
   requires each fixture to have been served to one of them.
   `Tests/RelaunchApp` is an example.
