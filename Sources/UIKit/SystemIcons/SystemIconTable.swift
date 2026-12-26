@@ -487,7 +487,7 @@ package enum SystemIconTable {
         "grid": "grid_on",
         "sleep": "bedtime",
         "space": "space_bar",
-        "sparkle": "star_shine",
+        "sparkle": "magic_button",
         "sum": "functions",
         "table": "table",
         "target": "target",
