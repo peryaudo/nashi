@@ -201,8 +201,6 @@ the earlier count. A literal that is also the name of an image or symbol set of 
 counted like any other. Names built at run time are not counted.
 
 The names that the simulator gave nil for give nil on the target (ADR-0332), `nsfw` among them.
-The table also holds `wallet.fill` and `code.on.square`, for which the simulator gave nil; the
-recorded answer wins, so their icons are not shown.
 
 | Name | As `systemName:` or `systemImage:` | All literals |
 |---|---:|---:|
