@@ -90,7 +90,7 @@ private func partialPixels(_ data: Data, type: CFString) -> (width: Int, height:
         var decoded = NashiSourcePixels()
         defer { nashi_source_free(decoded.icc) }
         let success = data.withUnsafeBytes {
-            nashi_source_png($0.bindMemory(to: UInt8.self).baseAddress, $0.count, &decoded, 0, 1)
+            nashi_source_png($0.bindMemory(to: UInt8.self).baseAddress, $0.count, &decoded, 0, 1, 1)
         }
         guard success != 0, let pixels = decoded.pixels else { return nil }
         defer { nashi_source_free(pixels) }

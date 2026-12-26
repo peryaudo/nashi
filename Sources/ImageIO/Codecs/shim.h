@@ -144,71 +144,6 @@ static inline int nashi_png_is_display_p3(const unsigned char *bytes, size_t siz
     return 0;
 }
 
-// With `partial`, for an 8-bit RGB image without transparency only: it is returned as
-// soon as its data begins, with straight alpha and transparent pixels where no row has arrived.
-static inline int nashi_source_png(const unsigned char *bytes, size_t size, NashiSourcePixels *out, int straight_alpha,
-                                   int partial) {
-    out->unsupported_profile = nashi_png_has_icc(bytes, size);
-    out->display_p3 = nashi_png_is_display_p3(bytes, size);
-    png_structp png = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
-    if (!png) return 0;
-    png_infop info = png_create_info_struct(png);
-    NashiPNGInput *input = calloc(1, sizeof(*input));
-    if (!info || !input) {
-        png_destroy_read_struct(&png, &info, NULL);
-        free(input);
-        return 0;
-    }
-    if (setjmp(png_jmpbuf(png))) {
-        free(out->pixels);
-        out->pixels = NULL;
-        free(input);
-        png_destroy_read_struct(&png, &info, NULL);
-        return 0;
-    }
-    input->out = out;
-    input->info = info;
-    input->partial = partial;
-    png_set_crc_action(png, PNG_CRC_ERROR_QUIT, PNG_CRC_QUIET_USE);
-    png_set_progressive_read_fn(png, input, nashi_png_info, nashi_png_row, NULL);
-    png_process_data(png, info, (png_bytep)bytes, size);
-    size_t rows = input->received_rows;
-    free(input);
-    png_destroy_read_struct(&png, &info, NULL);
-    if (partial && out->pixels) {
-        out->bitmap = 3;
-        return 1;
-    }
-    if (!rows) {
-        free(out->pixels);
-        out->pixels = NULL;
-        return 0;
-    }
-    // A 16-bit Display P3 image keeps straight alpha (UIGraphicsImageRenderer memo U33).
-    if (out->display_p3 && out->depth == 16) straight_alpha = 1;
-    // RGB with alpha is premultiplied; gray with alpha retains straight samples (U15, U25).
-    if (straight_alpha && (out->bitmap & 31) == 1) {
-        out->bitmap = (out->bitmap & ~31u) | 3u;
-    } else if ((out->bitmap & 31) == 1) {
-        if (out->depth == 8) {
-            for (size_t y = 0; y < out->height; ++y) {
-                for (size_t x = 0; x < out->width; ++x) {
-                    unsigned char *p = out->pixels + y*out->stride + 4*x;
-                    for (int c = 0; c < 3; ++c) p[c] = (p[c]*p[3]+127)/255;
-                }
-            }
-        } else {
-            for (size_t y = 0; y < out->height; ++y) {
-                for (size_t x = 0; x < out->width; ++x) {
-                    uint16_t *p = (uint16_t *)(out->pixels + y*out->stride) + 4*x;
-                    for (int c = 0; c < 3; ++c) p[c] = ((uint32_t)p[c]*p[3]+32767)/65535;
-                }
-            }
-        }
-    }
-    return 1;
-}
-
 // U29: PNG reduction is a five-lobe Lanczos filter with integer weights of about 13 bits and a
 // rounded byte after each pass. Rows below the last whole multiple of the factor take no part.
 static inline double nashi_png_lanczos(double x) {
@@ -307,6 +242,79 @@ static inline int nashi_png_subsample(NashiSourcePixels *out, size_t factor) {
     out->width = width;
     out->height = height;
     out->stride = stride;
+    return 1;
+}
+
+// With `partial`, for an 8-bit RGB image without transparency only: it is returned as
+// soon as its data begins, with straight alpha and transparent pixels where no row has arrived.
+// 1 for an image, 0 for none, -1 for a factor the reduction does not reach.
+static inline int nashi_source_png(const unsigned char *bytes, size_t size, NashiSourcePixels *out, int straight_alpha,
+                                   int partial, size_t factor) {
+    out->unsupported_profile = nashi_png_has_icc(bytes, size);
+    out->display_p3 = nashi_png_is_display_p3(bytes, size);
+    png_structp png = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
+    if (!png) return 0;
+    png_infop info = png_create_info_struct(png);
+    NashiPNGInput *input = calloc(1, sizeof(*input));
+    if (!info || !input) {
+        png_destroy_read_struct(&png, &info, NULL);
+        free(input);
+        return 0;
+    }
+    if (setjmp(png_jmpbuf(png))) {
+        free(out->pixels);
+        out->pixels = NULL;
+        free(input);
+        png_destroy_read_struct(&png, &info, NULL);
+        return 0;
+    }
+    input->out = out;
+    input->info = info;
+    input->partial = partial;
+    png_set_crc_action(png, PNG_CRC_ERROR_QUIT, PNG_CRC_QUIET_USE);
+    png_set_progressive_read_fn(png, input, nashi_png_info, nashi_png_row, NULL);
+    png_process_data(png, info, (png_bytep)bytes, size);
+    size_t rows = input->received_rows;
+    free(input);
+    png_destroy_read_struct(&png, &info, NULL);
+    if (partial && out->pixels) {
+        out->bitmap = 3;
+        return 1;
+    }
+    if (!rows) {
+        free(out->pixels);
+        out->pixels = NULL;
+        return 0;
+    }
+    // U29: the reduction filters straight samples, so it comes before premultiplication.
+    int reduced = nashi_png_subsample(out, factor);
+    if (reduced != 1) {
+        free(out->pixels);
+        out->pixels = NULL;
+        return reduced;
+    }
+    // A 16-bit Display P3 image keeps straight alpha (UIGraphicsImageRenderer memo U33).
+    if (out->display_p3 && out->depth == 16) straight_alpha = 1;
+    // RGB with alpha is premultiplied; gray with alpha retains straight samples (U15, U25).
+    if (straight_alpha && (out->bitmap & 31) == 1) {
+        out->bitmap = (out->bitmap & ~31u) | 3u;
+    } else if ((out->bitmap & 31) == 1) {
+        if (out->depth == 8) {
+            for (size_t y = 0; y < out->height; ++y) {
+                for (size_t x = 0; x < out->width; ++x) {
+                    unsigned char *p = out->pixels + y*out->stride + 4*x;
+                    for (int c = 0; c < 3; ++c) p[c] = (p[c]*p[3]+127)/255;
+                }
+            }
+        } else {
+            for (size_t y = 0; y < out->height; ++y) {
+                for (size_t x = 0; x < out->width; ++x) {
+                    uint16_t *p = (uint16_t *)(out->pixels + y*out->stride) + 4*x;
+                    for (int c = 0; c < 3; ++c) p[c] = ((uint32_t)p[c]*p[3]+32767)/65535;
+                }
+            }
+        }
+    }
     return 1;
 }
 

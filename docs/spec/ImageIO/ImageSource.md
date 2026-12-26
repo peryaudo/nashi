@@ -649,14 +649,13 @@ dictionaries, layouts and sample values.
   frames through the mapped index as with an included default image.
 - Use from several threads.
 - The PNG reduction of an interlaced PNG and at a factor above 16.
-- Probes without a golden yet: the PNG reduction of an image whose width the factor divides
-  and whose height it does not, or the reverse (`subsample_png_divisible_width_rows`,
-  `subsample_png_divisible_height_rows`), and of a translucent and a gray PNG
-  (`subsample_png_translucent_mixed_rows`, `subsample_png_gray_mixed_rows`).
 - APNG composition after earlier requests. In `frame_order_png_over`, frame 2 requested after
   frames 0 and 1 has one more red level than frame 2 requested first, at a sample its rectangle
-  leaves untouched. `apng_partial_over_request_order` and
-  `apng_partial_disposal_request_order` record further request orders and have no golden yet.
+  leaves untouched. The request orders of `apng_partial_over_request_order` and
+  `apng_partial_disposal_request_order` record the same bytes in every order.
+- One-level differences of the PNG reduction in `subsample_png_divisible_width_rows`,
+  `subsample_png_divisible_height_rows`, `subsample_png_translucent_mixed_rows` and
+  `subsample_png_gray_mixed_rows`: the exact weights of the filter in U29.
 - The GenericCMYK to sRGB transform and the quantization of CMYK drawing. The table gives
   each probe that shows one of these or the point above, and the list
   under it the observation that would settle the rule. The rounding of the simulator's JPEG
@@ -726,7 +725,9 @@ dictionaries, layouts and sample values.
   with clamped edges, with a rounded byte after each pass. Vertically the step is the factor,
   and rows below the last whole multiple of it take no part. Horizontally the step is the
   source width over the output width. A width the factor divides is reduced vertically
-  first, any other horizontally first. The weights of an output sample are integers: each
+  first, any other horizontally first, as `subsample_png_divisible_width_rows` and
+  `subsample_png_divisible_height_rows` show. A PNG with alpha is filtered on its straight
+  samples and premultiplied afterwards (`subsample_png_translucent_mixed_rows`). The weights of an output sample are integers: each
   kernel value times 8192 over the sum of the values, that multiplier rounded first, and the
   result is divided by the sum of the integers. This gives every byte of the six PNG row
   probes and every sample of `subsample_png_{2,3,4,8,16}` and `subsample_png_odd_{2,4,8}`.

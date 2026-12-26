@@ -152,7 +152,7 @@ and samplings it cannot divide), the library's scaled decoding and color convers
 
 ## Decode remainder verdicts (2026-12-22)
 
-The four public probes below remain failing with their goldens.
+The public probes named below remain failing with their goldens.
 Rows and bytes are zero-based and omit stride padding. The letters refer to
 the list under the table. The memo's Not probed section says what the records
 show so far.
@@ -179,11 +179,22 @@ show so far.
   order; the oracle records 134 for frame 1 and for frame 2 asked first, and 135
   for frame 2 asked after frames 0 and 1, where frame 2's rectangle leaves the
   sample untouched. No rule found gives both. `apng_partial_over_request_order` and
-  `apng_partial_disposal_request_order` record more request orders; open, not verified
-  against the oracle until they have goldens.
-- PNG reduction, open, not verified against the oracle until they have goldens:
-  `subsample_png_divisible_width_rows`, `subsample_png_divisible_height_rows`,
-  `subsample_png_translucent_mixed_rows` and `subsample_png_gray_mixed_rows`.
+  `apng_partial_disposal_request_order` pass: their request orders record no
+  difference. An access order of partial over frames that changes a sample on
+  several color and alpha pairs could settle the rule.
+- Four PNG reduction probes differ from the filter of memo U29 by one level at
+  most, in the samples counted here. The six older row probes and the quadrant
+  probes hold the same filter to the byte, and no weight quantization tried gives
+  all of both. Single impulses of several amplitudes at factor 2, at the columns
+  and rows of these samples, could settle the weights.
+
+| Probe | Samples off by one at factor 2, 4, 8 | First sample | Oracle records | Target gives |
+| --- | --- | --- | --- | --- |
+| `subsample_png_divisible_width_rows` | 11, 2, 1 | `factor_2_rows`, row 3, byte 41 | 135 | 134 |
+| `subsample_png_divisible_height_rows` | 4, 3, 0 | `factor_2_rows`, row 5, byte 38 | 148 | 149 |
+| `subsample_png_translucent_mixed_rows` | 19, 2, 0 | `factor_2_rows`, row 1, byte 16 | 148 | 149 |
+| `subsample_png_gray_mixed_rows` | 2, 0, 0 | `factor_2_rows`, row 8, byte 15 | 173 | 174 |
+
 - PNG reduction inputs without a probe: interlaced PNG and factors above 16. The
   target uses the filter of memo U29 for them.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/GIFAnimation.swift`:150: Open, not verified against the oracle: CGImageSourceCreateImageAtIndex on a GIF whose first or a later frame rectangle extends beyond the logical screen (image size and samples). The target keeps the screen size and clips the frame.

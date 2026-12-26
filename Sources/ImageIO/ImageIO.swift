@@ -332,7 +332,7 @@ func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightA
     defer { nashi_source_free(decoded.icc) }
     let success = data.withUnsafeBytes { bytes in
         switch type {
-        case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0, 0)
+        case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0, 0, factor)
         case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, UInt32(factor), allowTruncatedJPEG ? 1 : 0)
         default: return Int32(0)
         }
@@ -340,13 +340,9 @@ func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightA
     if decoded.unsupported_profile != 0 {
         nashiUnimplemented("CGImageSourceCreateImageAtIndex: unsupported ICC profile")
     }
+    if success < 0 { nashiUnimplemented("CGImageSourceCreateImageAtIndex") }
     guard success != 0 else { return nil }
     defer { nashi_source_free(decoded.pixels) }
-    if type == "public.png" {
-        let reduced = nashi_png_subsample(&decoded, factor)
-        if reduced < 0 { nashiUnimplemented("CGImageSourceCreateImageAtIndex") }
-        if reduced == 0 { return nil }
-    }
     guard let pixels = decoded.pixels else { return nil }
     let width = Int(decoded.width), height = Int(decoded.height)
     let stride = Int(decoded.stride), depth = Int(decoded.depth)
