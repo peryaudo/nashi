@@ -167,8 +167,8 @@ internal struct CanvasGeometry: Sendable {
         guard path.paintedEdges(operation) != nil, device.isInvertible,
               let context = drawingContext(device, region: region) else { return none }
         add(path, to: context)
-        if case .fill(let style) = operation, style.isAntialiased, !exact {
-            return context.nashiFillCoverage(using: style.isEOFilled ? .evenOdd : .winding)
+        if case .fill(let style) = operation, style.isAntialiased {
+            return context.nashiFillCoverage(using: style.isEOFilled ? .evenOdd : .winding, exact: exact)
         }
         let white = CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [1, 1, 1, 1])!
         switch operation {
@@ -205,11 +205,30 @@ internal struct CanvasGeometry: Sendable {
     }
 }
 
-/// One drawing into a layer's pixels, with all it was drawn with.
-internal struct CanvasOperation {
+/// What one drawing puts on the layer, made ready apart from the layer.
+internal struct CanvasComposite {
+    let source: NashiPixelSource
+    let rect: PixelRect
+    let coverage: [UInt8]?
+    let mode: CGBlendMode
+    let alpha: Double
+}
+
+/// How a recorded drawing is made ready; with `exact`, with the arithmetic of `CGContext`.
+internal enum CanvasWork {
+    /// Needs nothing of the main actor, so that it is made ready beside others.
+    case apart(@Sendable (_ exact: Bool) -> [CanvasComposite])
+    case inPlace(@MainActor (_ exact: Bool) -> [CanvasComposite])
+    /// The pixels of the whole layer, as painted before.
+    case whole(Pixels)
+}
+
+/// One drawing into a layer's pixels, with all it was drawn with. What it holds was taken from the
+/// renderer and is only read.
+internal struct CanvasOperation: @unchecked Sendable {
     /// The clip it draws through, whose mask is made while the layer is painted.
     let clip: CanvasClip?
-    let paint: @MainActor (CanvasBitmap, _ mask: [UInt8]?) -> Void
+    let work: CanvasWork
 }
 
 /// The layer that contexts draw into; copies of a context share it. It keeps what was drawn, in
@@ -217,6 +236,8 @@ internal struct CanvasOperation {
 @usableFromInline internal final class CanvasSurface {
     let geometry: CanvasGeometry
     private(set) var operations: [CanvasOperation] = []
+    /// Whether one of the drawings widens a small difference, so that all of them are made exactly.
+    private(set) var widens = false
     /// The bytes of pixels, made at their call, that the operations and their clips hold.
     private(set) var held = 0
     /// The bounds, in the canvas' coordinates, of the geometry drawn into the layer.
@@ -227,24 +248,28 @@ internal struct CanvasOperation {
 
     func hold(_ bytes: Int) { held += bytes }
 
-    /// Keeps an operation. Where more pixels are held than two layers have, what is kept is painted
-    /// into one, so that a list takes no more memory than a few of them.
-    @MainActor func record(clip: CanvasClip?, holding bytes: Int = 0,
-                           _ paint: @escaping @MainActor (CanvasBitmap, [UInt8]?) -> Void) {
-        operations.append(CanvasOperation(clip: clip, paint: paint))
+    /// Keeps a drawing until the pixels are read. One that `widens` is a blend or filter that can turn a
+    /// difference of a level into many. Where more pixels are held than two layers have, what is kept is
+    /// painted into one, so that a list takes no more memory than a few of them.
+    @MainActor func record(clip: CanvasClip?, widens: Bool, holding bytes: Int = 0, _ work: CanvasWork) {
+        self.widens = self.widens || widens
+        operations.append(CanvasOperation(clip: clip, work: work))
         hold(bytes)
         guard held > geometry.width * geometry.height * 8 else { return }
-        let pixels = CanvasBitmap(geometry, painting: operations).pixels()
-        operations = [CanvasOperation(clip: nil) { bitmap, _ in bitmap.fill(with: pixels) }]
+        let pixels = CanvasBitmap(geometry, painting: operations, exact: self.widens).pixels()
+        operations = [CanvasOperation(clip: nil, work: .whole(pixels))]
         held = pixels.data.count * 4
     }
 
+    /// Drops what was recorded, for a layer that is not read.
+    func discard() { (operations, held) = ([], 0) }
+
     /// The image of what has been drawn so far; nil for a layer without pixels.
     @MainActor func picture() -> LazyPicture? {
-        let geometry = geometry, operations = operations
+        let geometry = geometry, operations = operations, exact = widens
         guard geometry.width > 0, geometry.height > 0 else { return nil }
         return LazyPicture(scale: geometry.scale) {
-            guard let image = CanvasBitmap(geometry, painting: operations).image() else { nashiUnimplemented("Canvas") }
+            guard let image = CanvasBitmap(geometry, painting: operations, exact: exact).image() else { nashiUnimplemented("Canvas") }
             return image
         }
     }
@@ -255,22 +280,44 @@ internal struct CanvasOperation {
     }
 }
 
+/// What the drawings that need nothing of the main actor put on the layer, made side by side.
+private func prepared(_ batch: ArraySlice<CanvasOperation>, exact: Bool) -> [[CanvasComposite]] {
+    var made = [[CanvasComposite]](repeating: [], count: batch.count)
+    made.withUnsafeMutableBufferPointer { made in
+        nonisolated(unsafe) let results = made
+        DispatchQueue.concurrentPerform(iterations: batch.count) { index in
+            if case .apart(let prepare) = batch[batch.startIndex + index].work { results[index] = prepare(exact) }
+        }
+    }
+    return made
+}
+
 /// The pixels of a layer.
 internal final class CanvasBitmap {
     private let width, height: Int
     let pixelBounds: PixelRect
     private let context: CGContext?
 
-    @MainActor init(_ geometry: CanvasGeometry, painting operations: [CanvasOperation]) {
+    /// The drawings are made ready a few at a time, and laid on the layer in order.
+    @MainActor init(_ geometry: CanvasGeometry, painting operations: [CanvasOperation], exact: Bool) {
         (width, height, pixelBounds) = (geometry.width, geometry.height, geometry.pixelBounds)
         context = bitmap(width, height)
         var masks = ClipMasks(operations)
-        for operation in operations { operation.paint(self, operation.clip.map { masks.take($0) }) }
-    }
-
-    /// Takes the pixels of a whole layer.
-    func fill(with pixels: Pixels) {
-        if let context { write(pixels, to: context) }
+        var start = 0
+        while start < operations.count {
+            let batch = operations[start..<min(start + 64, operations.count)]
+            for (operation, ready) in zip(batch, prepared(batch, exact: exact)) {
+                var drawings = ready
+                switch operation.work {
+                case .apart: break
+                case .inPlace(let prepare): drawings = prepare(exact)
+                case .whole(let pixels): if let context { write(pixels, to: context) }
+                }
+                let mask = operation.clip.map { masks.take($0) }
+                for drawing in drawings { lay(drawing, through: mask) }
+            }
+            start += batch.count
+        }
     }
 
     func image() -> CGImage? { context?.makeImage() }
@@ -280,8 +327,26 @@ internal final class CanvasBitmap {
         return read(context, pixelBounds)
     }
 
+    /// Composites one drawing as far as the mask of the whole layer lets it.
+    private func lay(_ drawing: CanvasComposite, through clip: [UInt8]?) {
+        let rect = drawing.rect
+        // The clip over the drawing's rectangle, none of it outside the layer.
+        let mask: [UInt8]? = clip.map { mask in
+            var values = [UInt8](repeating: 0, count: rect.count)
+            let area = rect.intersection(pixelBounds)
+            for row in area.y..<area.y + area.height {
+                for column in area.x..<area.x + area.width {
+                    values[(row - rect.y) * rect.width + column - rect.x] = mask[row * pixelBounds.width + column]
+                }
+            }
+            return values
+        }
+        let weights = mask.map { mask in drawing.coverage.map { zip(mask, $0).map(product) } ?? mask } ?? drawing.coverage
+        composite(drawing.source, of: rect, coverage: weights, mode: drawing.mode, alpha: drawing.alpha)
+    }
+
     /// Composites the source of `rect` with the mode and alpha, where `coverage`, of that rectangle, says how far.
-    func composite(_ source: NashiPixelSource, of rect: PixelRect, coverage: [UInt8]?, mode: CGBlendMode, alpha: Double) {
+    private func composite(_ source: NashiPixelSource, of rect: PixelRect, coverage: [UInt8]?, mode: CGBlendMode, alpha: Double) {
         let area = rect.intersection(pixelBounds)
         guard let context, !area.isEmpty else { return }
         let bytes = context.data!, stride = context.bytesPerRow
@@ -414,7 +479,7 @@ extension GraphicsContext.ClipOptions {
 
     /// The whole mask, for one who needs it at once.
     @MainActor var values: [UInt8] {
-        var masks = ClipMasks([CanvasOperation(clip: self) { _, _ in }])
+        var masks = ClipMasks([CanvasOperation(clip: self, work: .apart { _ in [] })])
         return masks.take(self)
     }
 }
@@ -468,12 +533,12 @@ private struct ClipMasks {
 /// A color in unit sRGB components, not premultiplied.
 private typealias RGBA = SIMD4<Double>
 
-private enum CanvasPaint {
+private enum CanvasPaint: Sendable {
     case solid(RGBA)
-    /// Stops, premultiplied and in order, along the line from `start` to `start + along`, ends held.
+    /// Stops in order, along the line from `start` to `start + along`, ends held.
     case linear(stops: [(location: Double, color: RGBA)], start: CGPoint, along: CGVector)
     /// The color at a point of user space.
-    case varying((CGPoint) -> RGBA)
+    case varying(@Sendable (CGPoint) -> RGBA)
 }
 
 private func components(_ color: Color, _ environment: EnvironmentValues) -> RGBA {
@@ -554,13 +619,12 @@ private func shadingStops(_ gradient: Gradient, _ environment: EnvironmentValues
 
 /// A shading gradient: interpolated between its stops in sRGB, or in linear light.
 private func gradientColors(_ gradient: Gradient, _ options: GraphicsContext.GradientOptions,
-                            _ environment: EnvironmentValues) -> (Double) -> RGBA {
+                            _ environment: EnvironmentValues) -> @Sendable (Double) -> RGBA {
     guard options.rawValue & ~7 == 0 else { nashiUnimplemented("GraphicsContext.GradientOptions") }
     let linear = options.contains(.linearColor)
-    var stops = shadingStops(gradient, environment)
-    if linear {
-        stops = stops.map { ($0.location, RGBA(decoded($0.color.x), decoded($0.color.y), decoded($0.color.z), $0.color.w)) }
-    }
+    let given = shadingStops(gradient, environment)
+    let stops = !linear ? given
+        : given.map { ($0.location, RGBA(decoded($0.color.x), decoded($0.color.y), decoded($0.color.z), $0.color.w)) }
     return { t in
         var t = t
         if options.contains(.mirror) {
@@ -589,7 +653,7 @@ extension GraphicsContext {
             if options.rawValue == 0 && length > 0 {
                 let stops = shadingStops(gradient, environment)
                 if !stops.isEmpty {
-                    return .linear(stops: premultiplied(stops), start: start, along: CGVector(dx: dx, dy: dy))
+                    return .linear(stops: stops, start: start, along: CGVector(dx: dx, dy: dy))
                 }
             }
             let colors = gradientColors(gradient, options, environment)
@@ -734,6 +798,16 @@ extension GraphicsContext {
         }
     }
 
+    /// Whether what is drawn now can turn a difference of a level in what lies below, or in itself, into many.
+    private var widens: Bool {
+        state.blendMode != .normal || state.filters.contains {
+            switch $0.filter.kind {
+            case let .blur(_, opaque): return opaque
+            case let .shadow(_, _, _, mode, _): return mode != .normal
+            }
+        }
+    }
+
     /// How something drawn now over `area` lies on the layer: through the filters, the last added first
     /// (SwiftUI/Canvas/filter_later_drawing_order), the clips, the opacity and the blend mode.
     @MainActor private func composition(paintAlpha: Double, over area: PixelRect) -> Composition {
@@ -780,20 +854,13 @@ extension GraphicsContext {
                                   exact: true)
         }
         note(drawn)
-        // A blend other than the normal one, or an opaque blur, can widen a small difference.
-        let exact = state.blendMode != .normal || state.filters.contains {
-            switch $0.filter.kind {
-            case let .blur(_, opaque): return opaque
-            case let .shadow(_, _, _, mode, _): return mode != .normal
-            }
-        }
         let paint = paint(shading, bounds: path.boundingRect)
         let composition = composition(paintAlpha: paint.alpha, over: area)
-        surface.record(clip: state.clip) { bitmap, mask in
+        surface.record(clip: state.clip, widens: widens, .apart { exact in
             let coverage = geometry.coverage(of: path, operation, device: device, region: area, exact: exact)
-            composition.composite(colors(paint, device: device, region: area, coverage: coverage), of: area,
-                                  coverage: coverage, through: mask, onto: bitmap)
-        }
+            return composition.composites(colors(paint, device: device, region: area, coverage: coverage, exact: exact),
+                                          of: area, coverage: coverage, exact: exact)
+        })
     }
 
     /// A layer drawn as one object.
@@ -807,9 +874,9 @@ extension GraphicsContext {
         let grown = state.filters.isEmpty ? area : region(of: surface.geometry.bounds.applying(state.transform.inverted()))
         guard !grown.isEmpty else { return }
         let composition = composition(paintAlpha: 1, over: grown)
-        let geometry = layer.geometry, operations = layer.operations
-        surface.record(clip: state.clip, holding: layer.held) { bitmap, mask in
-            var pixels = CanvasBitmap(geometry, painting: operations).pixels()
+        let geometry = layer.geometry, operations = layer.operations, layerWidens = layer.widens
+        surface.record(clip: state.clip, widens: widens, holding: layer.held, .inPlace { exact in
+            var pixels = CanvasBitmap(geometry, painting: operations, exact: exact || layerWidens).pixels()
             if !composition.filters.isEmpty {
                 var padded = Pixels(grown)
                 let shared = area.intersection(grown)
@@ -819,9 +886,9 @@ extension GraphicsContext {
                 }
                 pixels = padded
             }
-            composition.composite(.each(pixels.data), of: pixels.rect,
-                                  coverage: [UInt8](repeating: 255, count: pixels.rect.count), through: mask, onto: bitmap)
-        }
+            return composition.composites(.each(pixels.data), of: pixels.rect,
+                                          coverage: [UInt8](repeating: 255, count: pixels.rect.count), exact: exact)
+        })
     }
 
     /// Draws `draw`'s user-space drawing of `rect` as it is, or as the mask of a shading. `deferred`,
@@ -855,13 +922,12 @@ extension GraphicsContext {
         // The image is drawn into a bitmap of the whole region, of which the call tries one pixel.
         requireDrawable(area, merges: true)
         let composition = composition(paintAlpha: paint?.alpha ?? 1, over: area)
-        surface.record(clip: state.clip, holding: (made?.data.count ?? 0) * 4) { bitmap, mask in
+        surface.record(clip: state.clip, widens: widens, holding: (made?.data.count ?? 0) * 4, .inPlace { exact in
             var pixels = (made ?? object()).data
             let coverage = pixels.map { UInt8(truncatingIfNeeded: $0 >> 24) }
             if let paint {
-                composition.composite(colors(paint, device: device, region: area, coverage: coverage), of: area,
-                                      coverage: coverage, through: mask, onto: bitmap)
-                return
+                return composition.composites(colors(paint, device: device, region: area, coverage: coverage, exact: exact),
+                                              of: area, coverage: coverage, exact: exact)
             }
             // The colors apart from the coverage.
             for index in 0..<area.count where coverage[index] > 0 {
@@ -870,8 +936,8 @@ extension GraphicsContext {
                 for shift: UInt32 in [0, 8, 16, 24] { found |= min(255, ((value >> shift & 255) * 255 + a / 2) / a) << shift }
                 pixels[index] = found
             }
-            composition.composite(.each(pixels), of: area, coverage: coverage, through: mask, onto: bitmap)
-        }
+            return composition.composites(.each(pixels), of: area, coverage: coverage, exact: exact)
+        })
     }
 
     @MainActor internal func drawImage(_ image: ResolvedImage, in rect: CGRect, style: FillStyle) {
@@ -914,13 +980,13 @@ extension GraphicsContext {
         if let context = geometry.probe(device, region: area) { fill(context) }
         let paint = paint(shading, bounds: rect)
         let composition = composition(paintAlpha: paint.alpha, over: area)
-        surface.record(clip: state.clip) { bitmap, mask in
-            guard let context = geometry.drawingContext(device, region: area) else { return }
+        surface.record(clip: state.clip, widens: widens, .inPlace { exact in
+            guard let context = geometry.drawingContext(device, region: area) else { return [] }
             fill(context)
             let coverage = alphas(context, area)
-            composition.composite(colors(paint, device: device, region: area, coverage: coverage), of: area,
-                                  coverage: coverage, through: mask, onto: bitmap)
-        }
+            return composition.composites(colors(paint, device: device, region: area, coverage: coverage, exact: exact),
+                                          of: area, coverage: coverage, exact: exact)
+        })
     }
 }
 
@@ -934,7 +1000,7 @@ extension CanvasPaint {
 
 /// The paint's premultiplied colors over a region, at least where `coverage` is not zero.
 private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: PixelRect,
-                    coverage: [UInt8]) -> NashiPixelSource {
+                    coverage: [UInt8], exact: Bool) -> NashiPixelSource {
     func word(_ color: RGBA) -> UInt32 {
         let c = color.clamped(lowerBound: .zero, upperBound: .one)
         var scaled = c * c.w
@@ -944,6 +1010,10 @@ private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: Pix
     switch paint {
     case .solid(let color):
         return .solid(word(color))
+    case let .linear(stops, start, along) where exact:
+        let length = along.dx * along.dx + along.dy * along.dy
+        return colors(.varying { sample(stops, at: Double((($0.x - start.x) * along.dx + ($0.y - start.y) * along.dy) / length)) },
+                      device: device, region: region, coverage: coverage, exact: true)
     case let .linear(stops, start, along):
         // Along the line, the position grows by the same step from each pixel to the next.
         let inverse = device.inverted()
@@ -956,16 +1026,17 @@ private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: Pix
         let across = position(CGFloat(region.x) + 1.5, CGFloat(region.y) + 0.5) - origin
         let down = position(CGFloat(region.x) + 0.5, CGFloat(region.y) + 1.5) - origin
         var result = [UInt32](repeating: 0, count: region.count)
+        let mixed = premultiplied(stops)
         // Two stops apart are one segment, which needs no search.
         if stops.count == 2 && stops[1].location > stops[0].location {
             let from = stops[0].location, span = stops[1].location - from
-            let first = SIMD4<Float>(stops[0].color * 255), rest = SIMD4<Float>(stops[1].color * 255) - first
+            let first = SIMD4<Float>(mixed[0].color * 255), rest = SIMD4<Float>(mixed[1].color * 255) - first
             fillCovered(&result, region, coverage: coverage) { column, row in
                 let t = origin + Double(row) * down + Double(column) * across
                 return nashiPixel(first + rest * Float(min(1, max(0, (t - from) / span))))
             }
         } else {
-            stops.withUnsafeBufferPointer { stops in
+            mixed.withUnsafeBufferPointer { stops in
                 fillCovered(&result, region, coverage: coverage) { column, row in
                     nashiPixel(mix(stops, at: origin + Double(row) * down + Double(column) * across) * 255)
                 }
@@ -990,54 +1061,55 @@ private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: Pix
 private enum PreparedFilter {
     case blur((x: Double, y: Double), opaque: Bool)
     case shadow(RGBA, (x: Double, y: Double), moved: (x: Int, y: Int), mode: CGBlendMode, options: GraphicsContext.ShadowOptions)
+
+    /// All of a filter that its result over a drawing follows from.
+    var parameters: [Double] {
+        switch self {
+        case let .blur(sigma, opaque):
+            return [0, sigma.x, sigma.y, opaque ? 1 : 0]
+        case let .shadow(tint, sigma, moved, mode, options):
+            return [1, sigma.x, sigma.y, Double(moved.x), Double(moved.y), tint.x, tint.y, tint.z, tint.w,
+                    Double(mode.rawValue), Double(options.rawValue)]
+        }
+    }
 }
 
 /// How one drawing is put on its layer, as the context was when it drew.
-private struct Composition {
+private struct Composition: @unchecked Sendable {
     let filters: [PreparedFilter]
     let apart: Bool
     let mode: CGBlendMode
     let opacity: Double
     let paintAlpha: Double
 
-    /// Draws what covers `coverage` of a region in the paint's colors there, as far as the mask of the
-    /// whole layer lets it.
-    func composite(_ paint: NashiPixelSource, of rect: PixelRect, coverage: [UInt8], through clip: [UInt8]?,
-                   onto bitmap: CanvasBitmap) {
-        guard !rect.isEmpty else { return }
-        let bounds = bitmap.pixelBounds
-        // The clip over the paint's rectangle, none of it outside the layer.
-        let mask: [UInt8]? = clip.map { mask in
-            var values = [UInt8](repeating: 0, count: rect.count)
-            let area = rect.intersection(bounds)
-            for row in area.y..<area.y + area.height {
-                for column in area.x..<area.x + area.width {
-                    values[(row - rect.y) * rect.width + column - rect.x] = mask[row * bounds.width + column]
-                }
-            }
-            return values
-        }
+    /// What covers `coverage` of a region in the paint's colors there, through filters, opacity and the
+    /// blend mode.
+    func composites(_ paint: NashiPixelSource, of rect: PixelRect, coverage: [UInt8], exact: Bool) -> [CanvasComposite] {
+        guard !rect.isEmpty else { return [] }
         if filters.isEmpty {
-            let weights = mask.map { zip($0, coverage).map(product) } ?? coverage
-            bitmap.composite(paint, of: rect, coverage: weights, mode: mode, alpha: opacity)
-            return
+            return [CanvasComposite(source: paint, rect: rect, coverage: coverage, mode: mode, alpha: opacity)]
         }
         var color: UInt32?
         if case .solid(let value) = paint { color = value }
-        var layers = [FilteredLayer(pixels: Pixels(rect, nashiCovered(paint, by: coverage)), mode: .normal, color: color)]
-        for filter in filters { layers = apply(filter, to: layers) }
-        for layer in apart ? layers.map(\.pixels) : [merged(layers)] {
-            bitmap.composite(.each(layer.data), of: rect, coverage: mask, mode: mode, alpha: opacity)
+        let drawn = nashiCovered(paint, by: coverage)
+        // A shape that was filtered before, and is the same shape filtered the same way, is taken again.
+        let key = CanvasKept.Key(pixels: drawn, width: rect.width, color: color, paintAlpha: paintAlpha, exact: exact,
+                                 filters: filters.map(\.parameters))
+        let layers = CanvasKept.shared.layers(for: key) {
+            var layers = [FilteredLayer(pixels: Pixels(rect, drawn), mode: .normal, color: color)]
+            for filter in filters { layers = apply(filter, to: layers, exact: exact) }
+            return apart ? layers.map(\.pixels.data) : [merged(layers).data]
         }
+        return layers.map { CanvasComposite(source: .each($0), rect: rect, coverage: nil, mode: mode, alpha: opacity) }
     }
 
     /// The layers that filtered layers of one object become, bottom first. A blur takes each by itself,
     /// a shadow takes them as one object.
-    private func apply(_ filter: PreparedFilter, to layers: [FilteredLayer]) -> [FilteredLayer] {
+    private func apply(_ filter: PreparedFilter, to layers: [FilteredLayer], exact: Bool) -> [FilteredLayer] {
         switch filter {
         case let .blur(sigma, opaque):
             return layers.map { layer in
-                if let color = layer.color, !opaque, color >> 24 > 0 {
+                if let color = layer.color, !exact, !opaque, color >> 24 > 0 {
                     return FilteredLayer(pixels: blur(layer.pixels, of: color, sigma), mode: layer.mode, color: color)
                 }
                 return FilteredLayer(pixels: blur(layer.pixels, sigma, opaque), mode: layer.mode)

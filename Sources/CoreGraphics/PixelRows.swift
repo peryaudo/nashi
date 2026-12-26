@@ -123,13 +123,20 @@ package func nashiMaskedRow(_ source: UnsafePointer<UInt32>, amounts: UnsafePoin
 
 /// The pixel of four values of 0 to 255, each to the nearest byte.
 package func nashiPixel(_ value: SIMD4<Float>) -> UInt32 {
-    // Converting a whole vector to integers is far slower than one value at a time.
-    @inline(__always) func byte(_ v: Float) -> UInt32 { UInt32(min(255, max(0, v + 0.5))) }
+    // Converting a whole vector to integers is far slower than one value at a time, and adding a half
+    // before cutting off would round up what lies just below one.
+    @inline(__always) func byte(_ v: Float) -> UInt32 {
+        let v = min(255, max(0, v)), whole = UInt32(v)
+        return v - Float(whole) >= 0.5 ? whole + 1 : whole
+    }
     return byte(value.x) | byte(value.y) << 8 | byte(value.z) << 16 | byte(value.w) << 24
 }
 
 package func nashiPixel(_ value: SIMD4<Double>) -> UInt32 {
-    @inline(__always) func byte(_ v: Double) -> UInt32 { UInt32(min(255, max(0, v + 0.5))) }
+    @inline(__always) func byte(_ v: Double) -> UInt32 {
+        let v = min(255, max(0, v)), whole = UInt32(v)
+        return v - Double(whole) >= 0.5 ? whole + 1 : whole
+    }
     return byte(value.x) | byte(value.y) << 8 | byte(value.z) << 16 | byte(value.w) << 24
 }
 

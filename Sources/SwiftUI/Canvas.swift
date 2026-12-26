@@ -115,7 +115,10 @@ extension Canvas: LayoutView {
     public mutating func clipToLayer(opacity: Double = 1, options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions(), content: (inout GraphicsContext) throws -> Void) rethrows {
         let inverse = options.isInverse("GraphicsContext.clipToLayer(opacity:options:content:)")
         var layer = layerContext()
-        try content(&layer)
+        do { try content(&layer) } catch {
+            layer.surface.discard()
+            throw error
+        }
         let factor = CanvasState.unit(opacity, "GraphicsContext.clipToLayer(opacity:options:content:)")
         // The bounds narrow to the geometry drawn into the layer; an inverted mask leaves them.
         if !inverse {
@@ -125,7 +128,8 @@ extension Canvas: LayoutView {
         let geometry = layer.surface.geometry
         nonisolated(unsafe) let operations = layer.surface.operations
         let narrowing: @MainActor () -> [UInt8] = {
-            let pixels = CanvasBitmap(geometry, painting: operations).pixels()
+            // A mask is widened by whatever is later drawn through it.
+            let pixels = CanvasBitmap(geometry, painting: operations, exact: true).pixels()
             var mask = [UInt8](repeating: 0, count: geometry.width * geometry.height)
             for index in mask.indices {
                 let value = UInt8((Double(pixels.data[index] >> 24) * factor).rounded())
@@ -156,7 +160,10 @@ extension Canvas: LayoutView {
     }
     public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows {
         var layer = layerContext()
-        try content(&layer)
+        do { try content(&layer) } catch {
+            layer.surface.discard()
+            throw error
+        }
         nonisolated(unsafe) let me = self, drawn = layer.surface
         onMain { me.draw(drawn) }
     }

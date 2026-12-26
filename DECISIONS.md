@@ -29,6 +29,15 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 - Decision (4), a holder with an item command or a repair record takes none along: the command runs on the tip the landing lands, and the record names that tip and main under it.
 - Not verified: what the first build of `.worktrees/_land-group` costs, whose package is built from nothing once.
 
+## ADR-0381 — A convex curve's coverage in a canvas is summed from its chords, not rendered by FreeType
+
+A screen full of moving circles spends most of a canvas' coverage in FreeType's supersampled rendering, which gives `CGContext` its bytes (about 4 ms a circle of
+120 pixels radius). Where nothing later widens a difference, the canvas needs those bytes only within one level. For one contour that turns one way and goes
+round once, the area of each pixel under its chords is the signed sum of what each chord bounds, summed along the row; that is some hundred lines in
+`Sources/CoreGraphics/PathCoverage.swift`, at a small part of the cost, and no allowlisted library offers it apart from a renderer of its own. FreeType stays for
+`CGContext`'s own drawing, for every other shape (on a grid an eighth as fine) and for a layer that must be exact (docs/spec/SwiftUI/Canvas.md, "Speed").
+Rejected: a coarser FreeType grid alone, which left coverage the largest part of the frame.
+
 ## ADR-0382 — The harness maximizes throughput; a busy machine is the means
 
 - Purpose: write down the objective by which the harness, and the console at its own discretion, decide how much runs at once (source: the human's instruction in the console, 2026-12-26: "adjust parallelism at your own discretion to maximize throughput. Maximizing throughput might need to be high level harness objective written down somewhere").

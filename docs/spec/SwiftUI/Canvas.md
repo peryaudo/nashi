@@ -215,32 +215,52 @@ A target's rule, with no oracle behind it: a screen full of drawing is to be dra
 linear gradient, a sixth blurred and a sixth with a shadow, under a bobbing image of the screen's width and a capsule button with a shadow, at 402 by 874 points
 and three pixels to a point. The test starts the motion by a tap on the button, so that the session is at rest until then.
 
-The profile before was taken on `nashi screenshot` of the screen at one time, the figures after it on the frames of a live client, with timers in the code that were
-taken out again. The aim was 33 ms of the machine's time for one frame of a live client, and it is not reached. A frame without the PNG took about 21 s of processor time before and
-takes 330 to 390 ms now (build `full`, a machine of 32 processors with a load of 40 to 60). The test holds one and a half times that, 580 ms, where 250 ms was asked for:
-the coverage of the paths, the blurs and shadows of the canvas and the laying of its shapes over one another cannot get there as they are.
+**Reached.** A frame of a live client, without a PNG, took 11.5 s of processor time before and takes 370 to 420 ms now. The aim of 33 ms of the machine's time is
+not reached. The test holds 580 ms, one and a half times what was reached, where 250 ms was asked for.
 
-| Part of one frame, processor time | Before | After |
-|---|---|---|
-| Canvas: laying each shape over the others (`CGContext.draw` of one image per shape before) | 15 s | 60 ms |
-| Canvas: blurs and shadows of 50 shapes | 0.4 s | 100 ms |
-| Canvas: coverage of 150 paths | 1.0 s | 80 ms |
-| Canvas: colors of the gradients | 0.15 s | 60 ms or less |
-| Screen: the canvas' image, the scaled image, layers and their shadows, status bar | 3.8 s | 90 ms |
-| The PNG, which a live client's frame has not | 0.75 s | unchanged |
+**Profile.** Processor time in milliseconds of each part, the same timers (taken out again) in the code before and after, both built `full` on a machine of 32
+processors with a load of 10 to 25. "Screenshot" is the first `nashi screenshot` of the screen at one time, with the paint at launch; "frame" is one frame of a live
+client, the mean of ten.
 
-What is made of it, none of which moves a sample of the screen or of one of each filter, blend mode and gradient kind by more than a level of 255 (the test):
+| Part | Screenshot before | after | Frame before | after |
+|---|---|---|---|---|
+| Canvas: coverage of the paths | 539 | 108 | 528 | 90 |
+| Canvas: colors of the fills and gradients | 72 | 19 | 69 | 18 |
+| Canvas: blurs of 25 shapes | 152 | 53 | 146 | 51 |
+| Canvas: shadows of 25 shapes | 49 | 48 | 48 | 44 |
+| Canvas: laying the shapes over one another | 82 | 49 | 75 | 38 |
+| Canvas: the rest of a paint | 27 | 27 | 30 | 24 |
+| The canvas' picture onto the screen | 2519 | 12 | 2483 | 10 |
+| The screen-wide image and the button's pictures, drawn | 7611 | 10 | 7586 | 9 |
+| Scaling the image (the result is kept) | 121 | 3 | — | — |
+| Shadows of layers | 45 | 27 | 39 | 4 |
+| Clips of layers | none | none | none | none |
+| Putting layers together, and the rest of the layers | 404 | 16 | 373 | 13 |
+| Status bar and home indicator | 164 | 140 | 39 | 12 |
+| PNG | 494 | 494 | — | — |
+| Outside the parts: layout, sending the picture | — | — | 70 | 83 |
+| Whole process | 12400 | 1080 | 11500 | 395 |
 
-- A canvas composites the normal mode and layers its filtered parts in rows of words itself; `CGContext` draws the other modes. A filled path takes its coverage
-  without a bitmap drawn and read back, a curved one on a grid an eighth as fine as `CGContext`'s; a blend other than the normal one and an opaque blur keep
-  `CGContext`'s grid, since they widen a difference.
-- A blur of one color's cover blurs the alpha alone. A gradient along a line steps from pixel to pixel.
-- `CGContext` draws an upright RGBA image, at its size or enlarged, and ends a normal transparency layer a row at a time, and walks no more of a row in a fill than
-  the coverage reaches.
+**What is made of it.** No sample of the screen, or of the two pictures of each filter, blend mode and gradient kind, differs by more than one level of 255 from the
+picture drawn before (the test compares every pixel).
+
+- A canvas records its drawings and paints them when its picture is read. Each is made ready apart, side by side on the processors, 64 at a time, and laid on the
+  layer in order.
+- A layer in which anything widens a difference (a blend other than the normal one, an opaque blur, a shadow in another mode, a clip to a layer's mask) is made
+  with `CGContext`'s own coverage and arithmetic throughout. Else a curve's coverage may be a level off: one convex contour takes the area of each pixel from
+  sums over its chords (ADR-0381), other curves a grid an eighth as fine; a blur of one color's cover blurs the alpha alone; a gradient along a line steps from
+  pixel to pixel. A view's effect applied to the canvas' picture later sees those levels.
+- A blurred or shadowed shape is kept while its covered pixels, its color and its filters stay, so it is filtered once however long it rests.
+- A canvas lays the normal mode and its filtered parts on in rows of words, and its blurs run eight lines at once in a vector.
+- `CGContext` draws an upright RGBA image, at its size or enlarged, and ends a normal transparency layer a row at a time, and walks no more of a row in a fill
+  than the coverage reaches.
 - The shadow of a layer is kept while the alpha that casts it, its radius and its offset stay; a system icon's outline is read once.
 
-Not done: the shadows and blurs of a canvas are not kept, since every shape of this screen moves from frame to frame, and no rows are shared between processors, since
-the parts left are one small shape after another, each over the ones before.
+**Where it stops.** No part that is left is expected to bring a tenth of the frame (40 ms) by a further step; these are estimates from the profile, not
+measurements. Coverage, the largest, is a zeroed buffer and one sum for each pixel of every shape's box; skipping the pixels inside a shape could save some
+30 ms. Blurs and shadows are a few operations for each pixel of each shape's margin, and fewer need other arithmetic than `CGContext`'s, which the picture's bound
+does not allow. The laying on in order, the screen's layers and image (48 ms together) and the gradients are each under a tenth as they stand, so their rows are
+not shared between processors.
 
 ## Not probed
 

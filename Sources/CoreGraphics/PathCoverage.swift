@@ -589,4 +589,117 @@ extension PathCore {
         }
         return result
     }
+
+    /// The area of each pixel inside one curved contour that turns one way and winds once, such as an
+    /// ellipse or a rounded rectangle, by adding up what each chord bounds: ADR-0381. Within a level
+    /// of `coverage`, at a small part of its cost. Nil for any other shape.
+    func convexCoverage(width: Int, height: Int) -> [UInt8]? {
+        let original = outline()
+        guard original.contours.count == 1, original.tags.contains(where: { $0 != 1 }) else { return nil }
+        let chords = chorded(near: CGRect(x: -1, y: -1, width: width + 2, height: height + 2)).outline()
+        var points: [CGPoint] = []
+        for point in chords.points where points.last != point { points.append(point) }
+        if points.count > 1 && points.first == points.last { points.removeLast() }
+        let limit = CGFloat(1 << 20)
+        guard chords.contours.count == 1, points.count > 2,
+              points.allSatisfy({ abs($0.x) <= limit && abs($0.y) <= limit }) else { return nil }
+        // One way round, and once: the turns have one sign, and the chords go across and back once.
+        var turn: CGFloat = 0, changes = 0
+        var heading = points.indices.reversed().lazy.map { index in
+            points[(index + 1) % points.count].x - points[index].x
+        }.first { $0 != 0 } ?? 0
+        for index in points.indices {
+            let a = points[index], b = points[(index + 1) % points.count], c = points[(index + 2) % points.count]
+            let cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)
+            // A turn too small to tell from a straight line has no sign.
+            if abs(cross) > 1e-9 {
+                guard turn * cross >= 0 else { return nil }
+                turn = cross
+            }
+            if (b.x - a.x) * heading < 0 {
+                changes += 1
+                heading = b.x - a.x
+            }
+        }
+        guard changes <= 2 else { return nil }
+        let left = Int(max(0, min(CGFloat(width), points.map(\.x).min()!.rounded(.down))))
+        let right = Int(max(0, min(CGFloat(width), points.map(\.x).max()!.rounded(.up))))
+        let bottom = Int(max(0, min(CGFloat(height), points.map(\.y).min()!.rounded(.down))))
+        let top = Int(max(0, min(CGFloat(height), points.map(\.y).max()!.rounded(.up))))
+        var result = [UInt8](repeating: 0, count: width * height)
+        guard right > left, top > bottom else { return result }
+        var area = AreaSums(columns: right - left, rows: top - bottom)
+        for index in points.indices {
+            let a = points[index], b = points[(index + 1) % points.count]
+            area.add(from: (Double(a.x) - Double(left), Double(a.y) - Double(bottom)),
+                     to: (Double(b.x) - Double(left), Double(b.y) - Double(bottom)))
+        }
+        area.cells.withUnsafeBufferPointer { cells in
+            result.withUnsafeMutableBufferPointer { result in
+                for row in 0..<area.rows {
+                    var sum = 0.0
+                    let offset = (height - 1 - bottom - row) * width + left, start = row * (area.columns + 2)
+                    for column in 0..<area.columns {
+                        sum += cells[start + column]
+                        // The area in 256ths, rounded down, as `coverage` has it for a curve.
+                        result[offset + column] = UInt8(truncatingIfNeeded: Int(min(255, abs(sum) * 256)))
+                    }
+                }
+            }
+        }
+        return result
+    }
+}
+
+/// For each cell the change, from the cell at its left, of the signed area that lies right of the chords.
+private struct AreaSums {
+    let columns, rows: Int
+    var cells: [Double]
+
+    init(columns: Int, rows: Int) {
+        (self.columns, self.rows) = (columns, rows)
+        cells = [Double](repeating: 0, count: (columns + 2) * rows)
+    }
+
+    /// A chord, cut where it leaves the columns: what is left of them bounds from their left edge.
+    mutating func add(from a: (x: Double, y: Double), to b: (x: Double, y: Double)) {
+        var cuts = [0.0, 1.0]
+        for edge in [0, Double(columns)] where (a.x - edge) * (b.x - edge) < 0 {
+            cuts.append((edge - a.x) / (b.x - a.x))
+        }
+        cuts.sort()
+        func point(_ t: Double) -> (x: Double, y: Double) {
+            (min(Double(columns), max(0, a.x + (b.x - a.x) * t)), a.y + (b.y - a.y) * t)
+        }
+        for (first, second) in zip(cuts, cuts.dropFirst()) { addInside(point(first), point(second)) }
+    }
+
+    private mutating func addInside(_ a: (x: Double, y: Double), _ b: (x: Double, y: Double)) {
+        guard a.y != b.y else { return }
+        let upward = a.y < b.y
+        let low = upward ? a : b, high = upward ? b : a, sign = upward ? 1.0 : -1.0
+        let slope = (high.x - low.x) / (high.y - low.y)
+        var row = max(0, Int(low.y.rounded(.down)))
+        while row < rows && Double(row) < high.y {
+            let from = max(low.y, Double(row)), to = min(high.y, Double(row + 1))
+            defer { row += 1 }
+            guard to > from else { continue }
+            let start = low.x + (from - low.y) * slope, end = low.x + (to - low.y) * slope
+            // Within the row, from the left end to the right one, a column at a time.
+            let near = max(0, min(start, end)), far = min(Double(columns), max(start, end))
+            let height = (to - from) * sign
+            var column = Int(near.rounded(.down))
+            var x = near
+            repeat {
+                let next = min(far, Double(column + 1))
+                let part = far > near ? height * (next - x) / (far - near) : height
+                let middle = (x + next) / 2 - Double(column)
+                let index = row * (columns + 2) + column
+                cells[index] += part * (1 - middle)
+                cells[index + 1] += part * middle
+                x = next
+                column += 1
+            } while x < far
+        }
+    }
 }

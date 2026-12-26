@@ -7,10 +7,13 @@ import UIKit
 struct SampleApp: App {
     var body: some Scene {
         WindowGroup {
-            // `still <seconds>` shows the screen at one time, `kinds` the filters, modes and gradients.
+            // `still <seconds>` shows the screen at one time, `kinds` the filters, modes and gradients, `plain`
+            // those of the normal mode, which the canvas may draw with the faster arithmetic.
             let arguments = CommandLine.arguments
             if arguments.contains("kinds") {
                 Kinds()
+            } else if arguments.contains("plain") {
+                Plain()
             } else if let still = arguments.firstIndex(of: "still"), let time = Double(arguments[still + 1]) {
                 Screen(time: time)
             } else {
@@ -187,6 +190,74 @@ struct Kinds: View {
             context.fill(disc(-30, 640, 70), with: .color(.cyan.opacity(0.5)))
             context.fill(disc(370, 660, 70), with: .color(.cyan))
             context.fill(disc(180, 850, 70), with: .color(.cyan.opacity(0.5)))
+            // A mode that widens what lies below, over the edge of a curve.
+            for (index, mode) in [GraphicsContext.BlendMode.colorDodge, .colorBurn].enumerated() {
+                let x = Double(index) * 80 + 20, level = index == 0 ? 0.97 : 0.03
+                context.fill(disc(x, 700, 60), with: .color(red: 0.51, green: 0.42, blue: 0.33, opacity: 0.77))
+                var widening = context
+                widening.blendMode = mode
+                widening.fill(square(x - 4, 696, 68), with: .color(red: level, green: level, blue: level))
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// Nothing here widens a difference, so every shape takes the faster coverage, gradients and blurs.
+struct Plain: View {
+    var body: some View {
+        Canvas { context, size in
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(white: 0.95))
+            let two = Gradient(colors: [.red, .blue.opacity(0.4)]), three = Gradient(colors: [.green, .clear, .purple])
+            func disc(_ x: Double, _ y: Double, _ side: Double) -> Path { Path(ellipseIn: CGRect(x: x, y: y, width: side, height: side)) }
+            // Curves of several shapes, cut by the edges too.
+            for index in 0..<40 {
+                let n = Double(index), x = n.truncatingRemainder(dividingBy: 8) * 52 - 12.3, y = (n / 8).rounded(.down) * 37 + 50.7
+                let box = CGRect(x: x, y: y, width: 8 + n * 1.3, height: 40 - n * 0.9)
+                let path = index % 3 == 0 ? RoundedRectangle(cornerRadius: 3 + n / 4).path(in: box)
+                    : index % 3 == 1 ? Path(ellipseIn: box) : Capsule().path(in: box)
+                context.fill(path, with: .color(Color(hue: n / 40, saturation: 0.9, brightness: 0.8, opacity: 0.3 + n / 60)))
+            }
+            // Every gradient kind and option, of two and of three colors.
+            let options: [GraphicsContext.GradientOptions] = [[], .repeat, .mirror, .linearColor]
+            for (index, option) in options.enumerated() {
+                let x = Double(index) * 100 + 2
+                for (row, colors) in [two, three].enumerated() {
+                    let y = 260 + Double(row) * 150
+                    context.fill(disc(x, y, 45), with: .linearGradient(colors, startPoint: CGPoint(x: x + 10, y: y), endPoint: CGPoint(x: x + 30, y: y + 30), options: option))
+                    context.fill(disc(x + 48, y, 45), with: .radialGradient(colors, center: CGPoint(x: x + 70, y: y + 22), startRadius: 4, endRadius: 16, options: option))
+                    context.fill(disc(x + 24, y + 50, 45), with: .conicGradient(colors, center: CGPoint(x: x + 46, y: y + 72), angle: .degrees(30), options: option))
+                }
+            }
+            // Blurs and shadows of the normal mode, over one color and over many.
+            var blurred = context
+            blurred.addFilter(.blur(radius: 5))
+            blurred.fill(disc(20, 560, 50), with: .color(.red.opacity(0.8)))
+            blurred.fill(disc(80, 560, 50), with: .linearGradient(two, startPoint: CGPoint(x: 80, y: 560), endPoint: CGPoint(x: 130, y: 610)))
+            blurred.fill(disc(-20, 600, 40), with: .color(.blue))
+            let choices: [GraphicsContext.ShadowOptions] = [[], .shadowAbove, .shadowOnly, .invertsAlpha, .disablesGroup]
+            for (index, option) in choices.enumerated() {
+                var shadowed = context
+                shadowed.addFilter(.shadow(color: .black.opacity(0.7), radius: 4, x: 8, y: 6, options: option))
+                shadowed.fill(disc(Double(index) * 75 + 12, 640, 40), with: .color(.orange.opacity(0.9)))
+                shadowed.fill(disc(Double(index) * 75 + 12, 690, 40), with: .radialGradient(three, center: CGPoint(x: Double(index) * 75 + 32, y: 710), startRadius: 0, endRadius: 20))
+            }
+            var both = context
+            both.addFilter(.shadow(color: .blue, radius: 3, x: 5, y: 5))
+            both.addFilter(.blur(radius: 2))
+            both.opacity = 0.8
+            both.stroke(disc(20, 750, 50), with: .color(.black), lineWidth: 3)
+            var clipped = context
+            clipped.clip(to: disc(100, 750, 70))
+            clipped.fill(disc(130, 750, 70), with: .color(.pink))
+            var layered = context
+            layered.opacity = 0.5
+            layered.drawLayer { layer in
+                layer.fill(disc(200, 750, 50), with: .color(.red))
+                layer.fill(disc(230, 760, 50), with: .color(.green.opacity(0.7)))
+            }
+            context.draw(Image(uiImage: artwork), in: CGRect(x: 290.4, y: 750.2, width: 90, height: 45))
+            context.draw(Text("Canvas").font(.title).foregroundStyle(.brown), at: CGPoint(x: 160, y: 820), anchor: .topLeading)
         }
         .ignoresSafeArea()
     }

@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """A screen full of drawing: its picture as it was, and the processor time of one frame of it
 (docs/spec/SwiftUI/Canvas.md, "Speed")."""
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import signal
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -18,15 +20,26 @@ from test_live_session import Client
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parent.parent
 # Seconds of processor time for one frame of a live client, without a PNG.
-# One and a half times the 384 ms reached: docs/spec/SwiftUI/Canvas.md, "Speed".
+# One and a half times the 370 to 420 ms reached: docs/spec/SwiftUI/Canvas.md, "Speed".
 FRAME_BOUND = 0.58
 FRAMES = 10
 
 
-def samples(picture, taken):
-    """The recorded points of a picture, row by row, as the fixture states them."""
-    (left, top), bottom, (across, down) = taken["from"], taken["to"], taken["step"]
-    return [[picture(x, y) for x in range(left, taken["size"][0], across)] for y in range(top, bottom, down)]
+def pixels(data, size):
+    """The red, green and blue of every pixel of a screenshot, row by row."""
+    picture = png_pixels(data)
+    return b"".join(bytes(picture(x, y)) for y in range(size[1]) for x in range(size[0]))
+
+
+def as_it_was(found, recorded):
+    """The picture of before, if `found` differs from it only as recorded: by one level, at these bytes."""
+    before = bytearray(found)
+    for gaps, difference in ((recorded["one_above"], 1), (recorded["one_below"], -1)):
+        offset = 0
+        for gap in gaps:
+            offset += gap
+            before[offset] -= difference
+    return bytes(before)
 
 
 class FrameCostTests(unittest.TestCase):
@@ -56,22 +69,19 @@ class FrameCostTests(unittest.TestCase):
         return session, pid
 
     def test_no_sample_of_the_screen_or_of_any_kind_of_drawing_has_changed(self):
-        recorded = json.loads((HERE / "fixtures/frame_cost_samples.json").read_text())
-        for name, arguments in (("screen", ("still", "1.7")), ("kinds", ("kinds",))):
+        # The fixture holds no picture: a digest of the one drawn before the canvas was made faster, and
+        # every byte that has differed from it since, each by one level. A digest that does not come out
+        # means that some sample is now elsewhere.
+        recorded = json.loads((HERE / "fixtures/frame_cost_pictures.json").read_text())
+        for name, taken in recorded.items():
             with self.subTest(picture=name):
-                taken = recorded[name]
-                self.run_app(*arguments)
+                self.run_app(*taken["arguments"])
                 path = self.package.parent / f"{name}.png"
                 self.command("screenshot", "-o", path)
-                found = samples(png_pixels(path.read_bytes()), taken)
-                wanted = [[tuple(bytes.fromhex(row[i:i + 6])) for i in range(0, len(row), 6)] for row in taken["rows"]]
-                self.assertEqual([len(row) for row in found], [len(row) for row in wanted])
-                self.assertEqual(len(found), len(wanted))
-                changed = [(column, row, a, b)
-                           for row, (first, second) in enumerate(zip(found, wanted))
-                           for column, (a, b) in enumerate(zip(first, second))
-                           if max(abs(x - y) for x, y in zip(a, b)) > 1]
-                self.assertEqual(changed[:5], [], f"{len(changed)} samples differ by more than one level")
+                data = path.read_bytes()
+                self.assertEqual(list(struct.unpack(">II", data[16:24])), taken["size"])
+                before = as_it_was(pixels(data, taken["size"]), taken)
+                self.assertEqual(hashlib.sha256(before).hexdigest(), taken["sha256_of_rgb_before"])
 
     def test_one_frame_of_a_live_client_takes_little_processor_time(self):
         kind = REPOSITORY / ".build/nashi-target/kind"
