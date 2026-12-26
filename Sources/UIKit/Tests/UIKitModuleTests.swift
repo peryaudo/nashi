@@ -3206,7 +3206,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let (compiled, program) = try build.compile(source, name: "swiftui-text-painted-once", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
-        let fonts = repository.appendingPathComponent("conformance/fonts").path
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts").path
         let ran = try execute(["/usr/bin/env", "NASHI_SYSTEM_FONT_REGULAR=\(fonts)/LiberationSans-Regular.ttf",
                                "NASHI_SYSTEM_FONT_BOLD=\(fonts)/LiberationSans-Bold.ttf", program.path])
         XCTAssertTrue(ran.silentSuccess, ran.everything)
