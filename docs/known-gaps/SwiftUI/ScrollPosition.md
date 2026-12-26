@@ -98,3 +98,5 @@ The end of an animated scroll is reported by a timer of the animation's length (
 `setContentOffset(_:animated:)`), counted from the layout that moved the content. The content is at its end from the
 start. On a loaded machine an animated scroll's `idle` can come after a probe has stopped waiting for it, as
 `phase_of_animated_binding_write` and `phase_of_animated_position_write` have shown.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollPosition.swift`:937: `ScrollPosition.scrollTo(y:)` on content shorter than the scroll view, and on a scroll view that scrolls horizontally only: the offset and the reported position are not recorded.
