@@ -229,7 +229,7 @@ on main, or a cited ADR, differs from what was given (an ADR no longer there dif
 
 The new finding gets its own number, carries the text that changed, and comes with the counts of
 probes. The probe author answers with the probe, or that the count is used up. The old number is
-dropped. A match that makes no dispute while no text has changed hands the refusal on to the new
+dropped, with every other number the same refusal was handed on to. A match that makes no dispute while no text has changed hands the refusal on to the new
 number. If no text has changed, or the new finding comes back on the same texts, the rules of
 "Findings that come back" hold.
 

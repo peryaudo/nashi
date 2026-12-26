@@ -733,23 +733,33 @@ class ItemStart:
                        for name, section in adrs.items() if name in refusal.adrs and section != refusal.adrs[name])
         return "\n".join(changed)
 
-    def reopen(self, number, *raised):
-        """The findings of `raised`, which bring back the finding of `number`, as new findings, or [] when
-        they are not new.
+    def reopen(self, raised):
+        """`raised` is (number, finding) pairs that bring back answered findings. Gives {index: new finding}
+        for those that are new, since the texts their refusal was given on changed.
 
-        They take the place of the old answer, so that a second return is classed by the rules for findings
-        that come back."""
-        changed = self.changed_texts(number)
-        if not changed or self.steps.names_holdout(self.wt, "\n".join([*raised, self.probe_answers[number].finding])):
-            return []
-        refusal = self.declined.pop(number)
-        del self.probe_answers[number]
-        self.work_probe_numbers.discard(number)
-        self.handed_goal = self.main_goal()
-        return [ReopenedFinding(
-            f"{finding}\nThis raises a finding declined only for want of an allowance, when the goal was understood "
-            f"to give {refusal.probes} new probes. These texts changed since, so it is new: answer it with the "
-            f"probe, or that the count is used up.\n{changed}") for finding in raised]
+        One refusal can stand under several numbers. A new finding takes the place of all of them, so that
+        a second return is classed by the rules for findings that come back."""
+        groups = {}
+        for index, (number, _) in enumerate(raised):
+            if refusal := self.declined.get(number):
+                groups.setdefault(refusal, []).append(index)
+        renewed = {}
+        for refusal, indexes in groups.items():
+            numbers = [number for number, other in self.declined.items() if other is refusal]
+            changed = self.changed_texts(raised[indexes[0]][0])
+            said = [raised[index][1] for index in indexes] + [self.probe_answers[number].finding for number in numbers]
+            if not changed or self.steps.names_holdout(self.wt, "\n".join(said)):
+                continue
+            for number in numbers:
+                del self.declined[number], self.probe_answers[number]
+                self.work_probe_numbers.discard(number)
+            self.handed_goal = self.main_goal()
+            for index in indexes:
+                renewed[index] = ReopenedFinding(
+                    f"{raised[index][1]}\nThis raises a finding declined only for want of an allowance, when the goal "
+                    f"was understood to give {refusal.probes} new probes. These texts changed since, so it is new: "
+                    f"answer it with the probe, or that the count is used up.\n{changed}")
+        return renewed
 
     def probes_closed(self):
         """PROMPT.md §7.6, "Bound of the review"."""
@@ -790,15 +800,21 @@ class ItemStart:
             self.author("Read the withheld reasons for raising answered probe findings again. "
                         "Acknowledge them by area in summary. The flow records the disputes separately.",
                         sealed=True)
-        reopened = []
+        raised, withheld = [], []
         for number, explanation in zip(answer.get(RAISED_AGAIN, []),
                                        answer.get(RAISED_AGAIN_REASONS, [])):
             finding = self.probe_answers[number].finding
-            if not isinstance(finding, WithheldFinding) and not isinstance(explanation, WithheldFinding) and (
-                    new := self.reopen(number, f"{finding}\n{explanation.strip()}")):
-                reopened.extend(new)
-            else:
-                self.record_dispute(number, finding, explanation)
+            hidden = isinstance(finding, WithheldFinding) or isinstance(explanation, WithheldFinding)
+            (withheld if hidden else raised).append((number, finding, explanation))
+        # Before reopening, which drops the old answers.
+        for dispute in withheld:
+            self.record_dispute(*dispute)
+        renewed = self.reopen([(number, f"{finding}\n{explanation.strip()}")
+                               for number, finding, explanation in raised])
+        for index, dispute in enumerate(raised):
+            if index not in renewed:
+                self.record_dispute(*dispute)
+        reopened = list(renewed.values())
         if (answer.get(RAISED_AGAIN) and not reopened and not answer.get("probeFindings") and not answer.get("open")
                 and before == self.steps.branch_tip(self.wt) and not self.probes_closed()):
             self.stuck("")

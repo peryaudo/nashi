@@ -231,15 +231,13 @@ class Item(ItemStart):
         if authored.get("unmet"):
             return authored, {}
         pairs = list(zip(authored.get(ALREADY_ANSWERED, []), authored.get(ALREADY_ANSWERED_CURRENT, [])))
-        matches = {}
         # A finding that names a holdout probe is handled as any other finding.
-        withheld = {number for number, match in pairs if isinstance(current.get(match), WithheldFinding)}
-        for number, match in pairs:
-            if number in self.declined and number not in withheld and match in current:
-                matches.setdefault(number, []).append(match)
-        again = {}
-        for number, numbers in matches.items():
-            again.update(zip(numbers, self.reopen(number, *(current[match] for match in numbers))))
+        withheld = {self.declined.get(number) for number, match in pairs
+                    if isinstance(current.get(match), WithheldFinding)}
+        raised = [(number, match) for number, match in pairs
+                  if match in current and self.declined.get(number) not in withheld]
+        renewed = self.reopen([(number, current[match]) for number, match in raised])
+        again = {raised[index][1]: finding for index, finding in renewed.items()}
         if not again:
             return authored, {}
         current.update(again)
@@ -701,7 +699,11 @@ class Item(ItemStart):
             number = declined["number"]
             if (number in current and not isinstance(current[number], WithheldFinding)
                     and not self.steps.names_holdout(self.wt, current[number] + "\n" + authored["summary"])):
-                self.declined[number] = Refusal(declined["probes"], *texts[number])
+                if refusal := self.declined.get(number):
+                    # Handed on by this answer: the numbers of one refusal stay one.
+                    refusal.probes, (refusal.goal, refusal.adrs) = declined["probes"], texts[number]
+                else:
+                    self.declined[number] = Refusal(declined["probes"], *texts[number])
         answer = work_answer_text(authored)
         for number, finding in current.items():
             self.probe_answers[number] = ProbeExchange(finding, answer, authored["summary"])
@@ -1066,15 +1068,12 @@ class Item(ItemStart):
 
     def reopen_reviewed(self, probes, raised):
         """`probes` with each review finding of `raised` as the new finding it is."""
-        numbers = {}
-        for i, finding in probes:
-            if (i, finding) in raised:
-                numbers.setdefault(finding["declined"], []).append((i, finding))
+        chosen = [(i, finding) for i, finding in probes if (i, finding) in raised]
         renewed = {}
-        for number, pairs in numbers.items():
-            for (i, finding), new in zip(pairs, self.reopen(number, *(compact(f) for _, f in pairs))):
-                new.problem = finding["problem"]
-                renewed[i] = new
+        for index, new in self.reopen([(finding["declined"], compact(finding)) for _, finding in chosen]).items():
+            i, finding = chosen[index]
+            new.problem = finding["problem"]
+            renewed[i] = new
         return [(i, renewed.get(i, finding)) for i, finding in probes]
 
     def class_returned(self, must, held, earlier, unchanged):

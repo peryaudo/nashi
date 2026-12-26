@@ -1260,6 +1260,29 @@ class DeclinedForCount(unittest.TestCase):
         for text in ("Again?", "to give 0 new probes", f"on main now: {WIDER}"):
             self.assertIn(text, finding)
 
+    def test_reopening_drops_every_number_of_the_refusal(self):
+        self.run_flow([work(), work(probeFindings=["Again?"]), raised(2, wider_goal),
+                       work(probeFindings=["Once more?"]), work()],
+                      [declined(), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2]),
+                       declined("The count is used up.", number=3, probes=3), work("Looked at.")],
+                      [{"findings": [PROBE_REVIEW]}])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        self.assertNotIn("declined only for want", self.tasks("reviewer")[-1])
+        self.assertIn("Available finding numbers for alreadyAnswered: [3].", self.tasks("probe-author")[-1])
+
+    def test_two_numbers_of_one_refusal_matched_together_reopen_once(self):
+        self.run_flow([work(), work(probeFindings=["Again?"]),
+                       (wider_goal, work(probeFindings=["First?", "Second?"])), work()],
+                      [declined(), work("Same", alreadyAnswered=[1], alreadyAnsweredCurrent=[2]),
+                       work("Same", alreadyAnswered=[1, 2], alreadyAnsweredCurrent=[3, 4]), work(SECOND)],
+                      [{"findings": [PROBE_REVIEW]}])
+        self.assertEqual(self.result["status"], "landed", self.result)
+        last = self.tasks("probe-author")[-1]
+        first, second = json.loads(last.splitlines()[1])
+        self.assertIn("First?", first)
+        self.assertIn("Second?", second)
+        self.assertIn("Available finding numbers for alreadyAnswered: [].", last)
+
     def test_a_withheld_finding_matched_with_a_declined_one_is_a_dispute(self):
         withheld = flow_common.WithheldFinding.from_text("A withheld finding.", "what it said")
         self.run_flow([work(probeFindings=[FINDING]), (wider_goal, work(probeFindings=[withheld]))],
