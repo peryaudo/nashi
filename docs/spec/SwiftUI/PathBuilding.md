@@ -101,8 +101,10 @@ Building
 Arcs
 - The cubics and handles are those of `CGMutablePath`, `clockwise: false` grows the angle (`arc_sweeps`, U6).
 - An arc starts with a line on an open subpath, also of length zero, and with a move on an empty or closed path (`arc_start`, `arc_start_coincident`, `add_after_shape`, U7).
-- A sweep against the asked direction wraps into it, and whole turns give one turn; a sweep in the asked direction keeps every turn. `addArc` from 0 to exactly 360 degrees
-  also closes the subpath, in both directions (`arc_full_turns`, `arc_unasked_direction`, `relative_turns`, U8).
+- The angles of both forms are single-precision radians. A sweep against the asked direction wraps into it by whole turns: whole turns leave one turn, or nothing where
+  the rounded angles fall short of them (90 to 450 degrees clockwise); a sweep in the asked direction keeps every turn. A sweep within 1e-6 of whole quarter turns has no
+  further curve. `addArc` from 0 to 360 degrees on an empty path also closes the subpath, in both directions, and on an open subpath does not (`arc_full_turns`,
+  `arc_unasked_direction`, `arc_sweeps`, `relative_turns`, U8).
 - Radius 0 and a negative radius build the curves as computed; a transform applies to the points (`arc_radius`, `arc_transformed`, U9).
 - The tangent form reads the current point through the inverse of the transform; on an empty path and after a close that point is the origin, and on an empty path or after a
   close the arc starts with a move. Three points on a line give a line to the corner (`tangent_*`, U10).
@@ -118,16 +120,18 @@ Appending
   (`applying_elements`, `derived_bounds`, `offset_elements`, U14).
 
 Stroking
-- `strokedPath` equals `stroke(style:)`'s `path(in:)`. For an open polyline the box is that of the outline, a round cap counting as its whole disc; a curve's box grown by
-  half the width counts too; without width a box without area is null (`stroked_lines`, `stroked_curves`, U15). The offset of a curve is not reproduced
+- `strokedPath` equals `stroke(style:)`'s `path(in:)`. For a polyline the box is that of the outline, a round cap or join counting as its whole disc; a curve's box grown
+  by half the width counts too; without width a box without area is null (`stroked_lines`, `stroked_curves`, U15). The inner side of a join goes through the corner only
+  where both segments are too short for the offset sides to meet (`stroked_lines`). The offset of a curve is not reproduced
   ([gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 
 Trimming
 - Fractions are of the length of all subpaths, moves not counting. The arithmetic is single precision. A curve is measured by chords at equal parameter steps,
   `ceil(sqrt(1.5 M))` of them for a cubic and `ceil(sqrt(0.5 M))` for a quadratic, where `M` is the length of the vector of the largest absolute second differences of the
   control points in x and in y; the parameter is linear within a chord (`trim_measure`, `trim_curve_pieces`, `shape_trim_path`, U16).
-- A cut curve is a cubic, a quadratic included (`trim_curve_pieces`, U17).
-- `from <= 0` with `to >= 1` gives the path itself. A partial trim draws the closing edge of a closed subpath as a line (`trim_closed_whole`, U18).
+- A cut curve is a cubic. In a partial trim a quadratic comes out as a cubic also where it is whole (`trim_curve_pieces`, U17).
+- `from <= 0` with `to >= 1` gives the path itself. A partial trim draws the closing edge of a closed subpath as a line, and adds a close
+  after it where it keeps the subpath whole (`trim_closed_whole`, U18).
 - Each subpath's kept part starts with a move. A segment is kept when it starts before the end and ends after the start, so that an end that single precision puts past a
   joint adds a piece of no length (`trim_subpaths`, U19).
 - `from >= to` or a NaN gives an empty path. `from < to` with nothing between 0 and 1 gives no element, yet `isEmpty` is false. Values beyond 0 and 1 are clamped
@@ -139,14 +143,8 @@ Shape and drawing
 
 ## Unspecified
 
-The records below were added to the probes after the answers above, and the oracle has not answered them yet.
-
-- The outlines of single cubics and quadratics of four shapes at widths 1, 10 and 40 (`stroked_curves`), and with round caps and joins of a sharp polyline and a cubic
-  (`stroked_lines`, `stroked_curves`).
-- Whether the start (0, 1.875) of a curve's box on an empty path holds for points at negative coordinates (`curve_empty_path`, `quad_empty_path`).
-- The box of relative arcs of radius 0.25 to 3 at two centers (`arc_radius`).
-- Sweeps of 720 degrees with and against the asked direction, whole turns from 90 degrees, and a whole 0 to 360 `addArc` after an open line (`arc_full_turns`).
-- A partial trim that keeps a closed subpath whole, or a whole quadratic segment (`trim_closed_whole`, `trim_curve_pieces`).
+- Where the offset of a curve is cut and where its control points lie (`stroked_curves`; [gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
+- The arithmetic that puts the box of a small relative arc one unit of single precision from its height (`arc_radius`).
 
 ## Not probed
 

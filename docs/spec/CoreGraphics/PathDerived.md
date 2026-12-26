@@ -652,8 +652,8 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
 - Stroke outline (U3–U9, U15): per subpath, the left offset of the segments forward, the end cap, the
   left offset of the reversed segments, the start cap, close. A closed subpath gives two contours;
   the second begins before the closing join. An inner join is a line to the next offset's start,
-  through the vertex when a segment is shorter than half the width times the tangent of half the
-  turn (`outline_wide_rect`). At a reversal only the backward side takes the join.
+  through the vertex when both segments are shorter than half the width times the tangent of half the
+  turn (`outline_wide_rect`; SwiftUI/PathBuilding `stroked_lines` has one short segment and no vertex). At a reversal only the backward side takes the join.
 - A segment of no length gives the dot of U12; zero-length cap lines stay (`outline_width_zero`).
 - A stroked or dashed copy is not `isEmpty` without elements (`outline_degenerate_empty_butt`,
   `pattern_degenerate_empty`), and unequal to a built path with the same elements

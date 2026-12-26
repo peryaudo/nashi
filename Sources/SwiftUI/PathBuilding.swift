@@ -7,6 +7,9 @@ internal import NashiRuntime
 
 private func isFinite(_ points: CGPoint...) -> Bool { points.allSatisfy { $0.x.isFinite && $0.y.isFinite } }
 
+/// The oracle's arcs take their angles in single precision (arc_start, arc_full_turns).
+private func singlePrecision(_ angle: Angle) -> CGFloat { CGFloat(Float(angle.radians)) }
+
 public extension Path {
     mutating func addLines(_ lines: [CGPoint]) {
         guard let first = lines.first else { return }
@@ -24,24 +27,25 @@ public extension Path {
     }
     mutating func addArc(center: CGPoint, radius: CGFloat, startAngle: Angle, endAngle: Angle, clockwise: Bool,
                          transform: CGAffineTransform = .identity) {
-        let start = CGFloat(startAngle.radians), end = CGFloat(endAngle.radians)
+        let api = "Path.addArc(center:radius:startAngle:endAngle:clockwise:transform:)"
+        let start = singlePrecision(startAngle), end = singlePrecision(endAngle)
         var delta = end - start
-        guard delta.isFinite else { nashiUnimplemented("Path.addArc(center:radius:startAngle:endAngle:clockwise:transform:)") }
-        // A sweep against the asked direction wraps into it, whole turns to one turn (arc_full_turns).
-        if clockwise && delta > 0 {
-            delta = delta.truncatingRemainder(dividingBy: 2 * .pi) - 2 * .pi
-        } else if !clockwise && delta < 0 {
+        guard delta.isFinite else { nashiUnimplemented(api) }
+        // A sweep against the asked direction wraps into it. Whole turns leave one turn or, where the
+        // angles' rounding falls short of them, nothing (arc_full_turns).
+        if clockwise ? delta > 0 : delta < 0 {
             delta = delta.truncatingRemainder(dividingBy: 2 * .pi)
-            if delta <= 0 { delta += 2 * .pi }
+            if clockwise && delta > 0 { delta -= 2 * .pi }
+            if !clockwise && delta <= 0 { delta += 2 * .pi }
         }
-        appendArc(center: center, radius: radius, start: start, delta: delta, transform: transform,
-                  api: "Path.addArc(center:radius:startAngle:endAngle:clockwise:transform:)")
-        // Asked from 0 to 2 pi the circle is closed (arc_full_turns).
-        if start == 0 && end == 2 * .pi { append(.closeSubpath) }
+        // Asked from 0 to 2 pi on an empty path the circle is closed (arc_full_turns).
+        let closes = elements.isEmpty && start == 0 && end == CGFloat(Float(2 * CGFloat.pi))
+        appendArc(center: center, radius: radius, start: start, delta: delta, transform: transform, api: api)
+        if closes { append(.closeSubpath) }
     }
     mutating func addRelativeArc(center: CGPoint, radius: CGFloat, startAngle: Angle, delta: Angle,
                                  transform: CGAffineTransform = .identity) {
-        appendArc(center: center, radius: radius, start: CGFloat(startAngle.radians), delta: CGFloat(delta.radians),
+        appendArc(center: center, radius: radius, start: singlePrecision(startAngle), delta: singlePrecision(delta),
                   transform: transform, api: "Path.addRelativeArc(center:radius:startAngle:delta:transform:)")
     }
     mutating func addArc(tangent1End: CGPoint, tangent2End: CGPoint, radius: CGFloat,
@@ -148,8 +152,11 @@ private extension Path {
         guard isFinite(center) && radius.isFinite && start.isFinite && delta.isFinite && transform.hasNumbers else {
             nashiUnimplemented(api)
         }
+        // A sweep that single precision puts beside whole quarter turns has no further curve (arc_sweeps).
+        let quarters = (delta / (.pi / 2)).rounded() * (.pi / 2)
         let arc = CGMutablePath()
-        arc.addRelativeArc(center: center, radius: radius, startAngle: start, delta: delta, transform: transform)
+        arc.addRelativeArc(center: center, radius: radius, startAngle: start,
+                           delta: abs(delta - quarters) < 1e-6 ? quarters : delta, transform: transform)
         appendJoined(Path.elements(of: arc))
     }
 
@@ -249,7 +256,8 @@ private struct PathTrim {
                 func along(_ t: Float) -> Point { points[0] * (1 - t) + points[1] * t }
                 return (along(a), a == 0 && b == 1 ? element ?? .line(to: point(points[1])) : .line(to: point(along(b))))
             }
-            if a == 0 && b == 1, let element { return (points[0], element) }
+            // A quadratic comes out as a cubic even where it is whole (trim_curve_pieces).
+            if a == 0 && b == 1 && points.count == 4, let element { return (points[0], element) }
             let p = Segment.cubic(points)
             return (Segment.blossom(p, a, a, a),
                     .curve(to: point(Segment.blossom(p, b, b, b)), control1: point(Segment.blossom(p, a, a, b)),
@@ -295,7 +303,7 @@ private struct PathTrim {
         for subpath in subpaths {
             let begins = position
             let ends = subpath.segments.reduce(begins) { $0 + $1.length }
-            // A closed subpath that is kept whole keeps its close (trim_closed_whole).
+            // A closed subpath that is kept whole gets a close after its closing line (trim_closed_whole).
             let whole = subpath.closed && low <= begins && high >= ends
             var penDown = false
             for segment in subpath.segments {
@@ -305,7 +313,6 @@ private struct PathTrim {
                     penDown = false
                     continue
                 }
-                if whole && segment.element == nil { continue }
                 // Where a fraction falls in a segment is taken between the segment's own fractions
                 // (trim_closed_whole).
                 let first = start / total, last = end / total

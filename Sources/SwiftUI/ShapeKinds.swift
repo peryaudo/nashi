@@ -418,22 +418,29 @@ extension Path {
 }
 
 extension Path {
-    /// The first and last points of the subpaths that are not closed.
-    fileprivate var openEnds: [CGPoint] {
-        var ends: [CGPoint] = []
-        var first: CGPoint?, last = CGPoint.zero
+    /// The points at which the pen leaves a whole disc: the ends of open subpaths under a round cap,
+    /// and the corners under a round join.
+    fileprivate func discCenters(cap: CGLineCap, join: CGLineJoin) -> [CGPoint] {
+        var centers: [CGPoint] = []
+        var points: [CGPoint] = []
+        func end(closed: Bool) {
+            if closed {
+                if join == .round { centers += points }
+            } else if let first = points.first, let last = points.last {
+                if cap == .round { centers += [first, last] }
+                if join == .round { centers += points.dropFirst().dropLast() }
+            }
+            points = []
+        }
         for element in elements {
             switch element {
-            case .move(let p):
-                if let first { ends += [first, last] }
-                first = p
-                last = p
-            case .line(let p), .quadCurve(let p, _), .curve(let p, _, _): last = p
-            case .closeSubpath: first = nil
+            case .move(let p): end(closed: false); points = [p]
+            case .line(let p), .quadCurve(let p, _), .curve(let p, _, _): points.append(p)
+            case .closeSubpath: end(closed: true)
             }
         }
-        if let first { ends += [first, last] }
-        return ends
+        end(closed: false)
+        return centers
     }
 
     /// The bounds of each curve of the path alone.
@@ -648,14 +655,16 @@ nonisolated struct StrokedShape<Base: Shape>: SizedShape, StrokeDrawnShape {
         if !result.elements.isEmpty {
             result.representation = .stroked
             // The bounds hold the outline without dashes, miters included, and the box of each curve grown
-            // by half the width (stroked_style_dashed_path, stroked_style_rectangle_path). A round cap counts
-            // as its whole disc, and a pen without width has no bounds where it spans no area (SwiftUI/PathBuilding stroked_lines,
+            // by half the width (stroked_style_dashed_path, stroked_style_rectangle_path). A round cap or join
+            // counts as its whole disc, and a pen without width has no bounds where it spans no area (SwiftUI/PathBuilding stroked_lines,
             // stroked_curves).
             let half = style.lineWidth / 2
-            let round = style.lineCap == .round
-            let discs = round ? path.openEnds.map { CGRect(origin: $0, size: .zero) } : []
+            let discs = path.discCenters(cap: style.lineCap, join: style.lineJoin)
+                .map { CGRect(origin: $0, size: .zero) }
+            // The discs stand for the round caps and joins.
             var unbrokenStyle = style
-            if round { unbrokenStyle.lineCap = .butt }
+            if style.lineCap == .round { unbrokenStyle.lineCap = .butt }
+            if style.lineJoin == .round { unbrokenStyle.lineJoin = .bevel }
             let unbroken = path.penOutline(unbrokenStyle).boundingBoxOfPath
             let box = (path.curveBoxes + discs).reduce(unbroken) { $0.union($1.insetBy(dx: -half, dy: -half)) }
             result.roundedBounds = half == 0 && (box.width == 0 || box.height == 0) ? .null : box

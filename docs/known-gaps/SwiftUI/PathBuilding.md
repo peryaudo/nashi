@@ -5,12 +5,15 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/PathBuilding.m
 
 ## Public probes left failing
 
-- `stroked_curves`: the record `curve`, the outline `strokedPath(_:)` gives of a cubic with a square cap. The oracle records 20 elements and cuts each side at the parameters
-  0, 1/8, 1/4, 1/2, 5/8, 3/4 and 1 (mirrored on the other side), with control points that fit neither a handle offset of the control polygon nor a scaled one; the target gives
-  12 elements from the offset of `CGPath` and bounds that differ by at most 0.48 points. Recordings of the outlines of single quadratics and cubics of many shapes and widths could
-  settle it. The same question for dashed outlines is in [ShapeKinds](ShapeKinds.md).
-- `arc_radius`: `boundingRect[3]` of the record `relative1`, a relative arc of radius 0.5. The oracle records a height of 0.499996 and the target 0.5, one unit in the last place
-  of single precision at 40. Which of the single-precision operations on the curve rounds down is not found.
+- `stroked_curves`: the outlines `strokedPath(_:)` gives of curves (the records `curve`, `roundCapCubic` and those of the sharp and S-shaped cubics and the sharp
+  quadratic, among others). The oracle cuts each side of a curve into more pieces the sharper it turns and the wider the pen (at parameters 0, 1/8, 1/4, 1/2, 5/8, 3/4 and
+  1 in `curve`), with control points that fit neither a handle offset of the control polygon nor a scaled one. The target gives the offset of `CGPath`, for example 12
+  elements for 20 in `curve` and 8 for 12 in `cubic_sharp_1`, with boxes at most 0.48 points off in `curve`. No rule was found from the recordings of 4 cubics and 4
+  quadratics at 3 widths. Recordings of `CGPath.copy(strokingWithWidth:...)` of the same curves would tell whether it is the same stroker. The question for dashed
+  outlines is in [ShapeKinds](ShapeKinds.md).
+- `arc_radius`: `boundingRect[3]` of relative arcs (records `relative1`, `near2`, `near12`, `far12`). The oracle records a height one unit in the last place of single
+  precision from the exact one (0.499996 for 0.5, 2.999996 and 3.000031 for 3); the target gives 0.5, 0.5, 3 and 3. No single-precision evaluation of the curve that was
+  tried gives all twelve recorded heights.
 
 ## Time on a loaded machine
 
@@ -19,6 +22,4 @@ did pixel probes of `SwiftUI/ShapeKinds` that `main` lists as passing.
 
 ## Not verified against the oracle
 
-See "Unspecified" and "Not probed" in the memo. The target chooses: a fraction of whole turns against the asked direction of 720 degrees or more gives one turn; a closed
-subpath that a trim keeps whole keeps its close when the trim drops other parts; a whole quadratic segment within a partial trim stays quadratic; non-finite points,
-radii and angles trap.
+Non-finite points, radii and angles trap. See also "Not probed" in the memo.

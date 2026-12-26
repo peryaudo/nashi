@@ -152,7 +152,7 @@ extension PathCore {
             // Segments too short for their inner sides to meet go through the vertex.
             if turn > 0 {
                 let reach = radius * turn / (1 + dot)
-                if incoming.length < reach || outgoing.length < reach { elements.append(.line(p)) }
+                if incoming.length < reach && outgoing.length < reach { elements.append(.line(p)) }
             }
         } else if join == .round {
             let angle = CGFloat(atan2(Double(abs(turn)), Double(dot)))
