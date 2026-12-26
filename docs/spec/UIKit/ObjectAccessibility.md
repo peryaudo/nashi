@@ -122,8 +122,9 @@ Each names the public probes that show it.
 
 - U23: a `CALayer` reads its written members back, but its `accessibilityFrame` stays zero
   (`writes_on_framework_objects`). The inherited activation returns false for a slider, a segmented control and a
-  layer, and changes neither the slider's value nor the selected segment (`activate_views_and_label`,
-  `activate_override_calling_inherited`).
+  layer, and does not change the slider's value (`activate_views_and_label`, `activate_override_calling_inherited`).
+  The segmented control has no segments since the target lacks `init(items:)` (unspecified until recorded); an earlier
+  version of the probe (commit f7cc9ea069) recorded false for one with three segments, its selection unchanged.
 
 Not probed: the list of an `NSSet` or `NSDictionary` (the target gives none).
 
