@@ -1,0 +1,512 @@
+{
+  "probe": "SwiftUI/FormControls/control_size_spinner_red",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "circularSmall": [194.0, 535.0, 14.0, 14.0],
+        "extraLarge": [182.5, 486.0, 37.0, 37.0],
+        "large": [182.5, 437.0, 37.0, 37.0],
+        "mini": [194.0, 353.0, 14.0, 14.0],
+        "regular": [191.0, 405.0, 20.0, 20.0],
+        "small": [194.0, 379.0, 14.0, 14.0]
+      }
+    },
+    {
+      "key": "light_miniImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "light_miniImage0Frame",
+      "kind": "geometry",
+      "value": [194.0, 353.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_miniImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_miniImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_miniImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_miniImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "light_miniColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_miniOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_smallImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "light_smallImage0Frame",
+      "kind": "geometry",
+      "value": [194.0, 379.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_smallImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_smallImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_smallImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_smallImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "light_smallColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_smallOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_regularImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "light_regularImage0Frame",
+      "kind": "geometry",
+      "value": [191.0, 405.0, 20.0, 20.0]
+    },
+    {
+      "key": "light_regularImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "light_regularImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_regularImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_regularImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "light_regularColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_regularOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_largeImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "light_largeImage0Frame",
+      "kind": "geometry",
+      "value": [182.666667, 437.0, 37.0, 37.0]
+    },
+    {
+      "key": "light_largeImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 37.0]
+    },
+    {
+      "key": "light_largeImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_largeImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_largeImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "light_largeColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_largeOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_extraLargeImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "light_extraLargeImage0Frame",
+      "kind": "geometry",
+      "value": [182.666667, 486.0, 37.0, 37.0]
+    },
+    {
+      "key": "light_extraLargeImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 37.0]
+    },
+    {
+      "key": "light_extraLargeImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_extraLargeImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_extraLargeImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "light_extraLargeColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_extraLargeOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_circularSmallImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "light_circularSmallImage0Frame",
+      "kind": "geometry",
+      "value": [194.0, 535.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_circularSmallImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "light_circularSmallImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "light_circularSmallImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "light_circularSmallImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "light_circularSmallColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light_circularSmallOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "circularSmall": [194.0, 535.0, 14.0, 14.0],
+        "extraLarge": [182.5, 486.0, 37.0, 37.0],
+        "large": [182.5, 437.0, 37.0, 37.0],
+        "mini": [194.0, 353.0, 14.0, 14.0],
+        "regular": [191.0, 405.0, 20.0, 20.0],
+        "small": [194.0, 379.0, 14.0, 14.0]
+      }
+    },
+    {
+      "key": "dark_miniImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dark_miniImage0Frame",
+      "kind": "geometry",
+      "value": [194.0, 353.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_miniImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_miniImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_miniImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_miniImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "dark_miniColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_miniOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_smallImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dark_smallImage0Frame",
+      "kind": "geometry",
+      "value": [194.0, 379.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_smallImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_smallImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_smallImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_smallImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "dark_smallColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_smallOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_regularImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dark_regularImage0Frame",
+      "kind": "geometry",
+      "value": [191.0, 405.0, 20.0, 20.0]
+    },
+    {
+      "key": "dark_regularImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "dark_regularImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_regularImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_regularImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "dark_regularColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_regularOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_largeImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dark_largeImage0Frame",
+      "kind": "geometry",
+      "value": [182.666667, 437.0, 37.0, 37.0]
+    },
+    {
+      "key": "dark_largeImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 37.0]
+    },
+    {
+      "key": "dark_largeImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_largeImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_largeImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "dark_largeColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_largeOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_extraLargeImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dark_extraLargeImage0Frame",
+      "kind": "geometry",
+      "value": [182.666667, 486.0, 37.0, 37.0]
+    },
+    {
+      "key": "dark_extraLargeImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.0, 37.0]
+    },
+    {
+      "key": "dark_extraLargeImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_extraLargeImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_extraLargeImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "dark_extraLargeColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_extraLargeOnlyRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_circularSmallImageCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dark_circularSmallImage0Frame",
+      "kind": "geometry",
+      "value": [194.0, 535.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_circularSmallImage0Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 14.0, 14.0]
+    },
+    {
+      "key": "dark_circularSmallImage0Transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dark_circularSmallImage0Layer",
+      "kind": "value",
+      "value": [0.0, 1.0, 0]
+    },
+    {
+      "key": "dark_circularSmallImage0Tint",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "dark_circularSmallColored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dark_circularSmallOnlyRed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3101f7fb0c213aa6735ed5a3864fc62699baa40a7455001c7f1187758303946"
+}
