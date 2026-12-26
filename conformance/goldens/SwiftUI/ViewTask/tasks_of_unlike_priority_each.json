@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ViewTask/tasks_of_unlike_priority_each",
+  "records": [
+    {
+      "key": "mounting low",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "low start", "mark run"]
+    },
+    {
+      "key": "mounting default",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "default start", "default finished false", "mark run"]
+    },
+    {
+      "key": "mounting high",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "high start", "mark run"]
+    },
+    {
+      "key": "removed low",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "low cancelled true"]
+    },
+    {
+      "key": "removed default",
+      "kind": "value",
+      "value": ["mark written", "mark layout"]
+    },
+    {
+      "key": "removed high",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "high cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5071c600cbb9aab1f062b854059492938fa492117770f2c784a075c2e78c288d"
+}

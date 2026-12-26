@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewTask/id_changes_well_apart",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["start 0"]
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": ["start 1", "start 2", "start 3", "start 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b13359a5a9de2dba1e83d8d08b9c729be306da93e470cfcef747117f2818117"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewTask/id_changes_a_pass_apart",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["start 0"]
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": ["start 1", "start 2", "start 3", "start 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d72b407ecc9c3be009b07b73262837f69ab2b581e5ad48b8817be28183ddae8"
+}
