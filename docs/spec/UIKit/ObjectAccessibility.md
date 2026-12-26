@@ -118,6 +118,15 @@ UIAccessibility:
 The defaults a view reads under a session are those of AccessibilityBasics. No recording holds `accessibilityHint`,
 an object that is no view, or a list an app writes; the oracle's host app does not show them.
 
+## Ended the process
+
+- `UIAccessibility.post(notification: .pauseAssistiveTechnology, argument:)`, a type method, on the main actor with no
+  assistive technology running, the argument a `String` that names no assistive technology: the oracle's simulator
+  raised `NSInvalidArgumentException`, asking for the identifier of the technology to pause (oracle observation,
+  probe `post_scroll_pause_and_resume`, since discarded). Precondition: the argument is such an identifier.
+  `resumeAssistiveTechnology` was not reached. No probe posts either constant: the identifiers are those of
+  `AssistiveTechnologyIdentifier`, which the area does not declare. So U13 is asked for the other four constants.
+
 ## Probe coverage
 
 Public probes: `compile_*` for the declarations in `api-docs/UIKit.json`; `defaults_*` and `hint_defaults_*` (U1, U2);
