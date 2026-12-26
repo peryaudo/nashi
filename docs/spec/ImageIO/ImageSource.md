@@ -648,11 +648,14 @@ dictionaries, layouts and sample values.
   frame using each disposal operation. The target composites encoded
   frames through the mapped index as with an included default image.
 - Use from several threads.
+- The PNG reduction of an image whose width the factor divides and whose height it does not,
+  or the reverse (which of width and height decides the pass order); of a translucent, gray
+  or interlaced PNG; and at a factor above 16.
 - APNG composition after earlier requests. In `frame_order_png_over`, frame 2 requested after
   frames 0 and 1 has one more red level than frame 2 requested first, at a sample its rectangle
   leaves untouched.
-- The GenericCMYK to sRGB transform, the quantization of CMYK drawing and the PNG reduction
-  filter. The table gives each probe that shows one of these or the point above, and the list
+- The GenericCMYK to sRGB transform and the quantization of CMYK drawing. The table gives
+  each probe that shows one of these or the point above, and the list
   under it the observation that would settle the rule. The rounding of the simulator's JPEG
   decoder is not a goal (PROMPT.md §1, ADR-0303) and nothing is asked for it.
 
@@ -662,11 +665,6 @@ dictionaries, layouts and sample values.
 | `decode_jpeg_cmyk` | `image_drawn`, first sample | (0.733333, 0.27451, 0.282353, 1) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
 | `jpeg_cmyk_conversion_ramps` | `rgb_0` | (1, 0.998662, 0.996269, 1) | trap in `CGColor.converted(to:intent:options:)` | B |
 | `jpeg_cmyk_drawn_ramps` | `drawn`, first pixel | (255, 255, 254, 255) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
-| `subsample_png_alternating_even_rows` | factor 16, row 0, byte 0 | 130 | 128 | F |
-| `subsample_png_alternating_odd_rows` | factor 2, row 9, byte 1 | 127 | 128 | F |
-| `subsample_png_gradient_even_rows` | factor 2, row 2, byte 42 | 118 | 117 | F |
-| `subsample_png_gradient_odd_rows` | factor 2, row 7, byte 18 | 105 | 106 | F |
-| `subsample_png_16` | `image_provider`, samples 0 and 1, blue | 80 and 86 | 79 and 87 | F |
 
 - A, APNG composition after earlier requests: partial over frames of several
   colors and alphas, each index requested from a fresh source and after each
@@ -678,9 +676,6 @@ dictionaries, layouts and sample values.
   Apple asset (PROMPT.md §2.1.8), so no recording of that kind is asked for.
 - C, the quantization of CMYK drawing: constant CMYK blocks whose converted
   components lie on either side of byte boundaries, converted and drawn.
-- F, the PNG reduction filter: single impulses of several amplitudes at every
-  position modulo the factor, edges included, in rows and in columns, at factors
-  2 to 16, with widths and heights of mixed parity to separate the pass order.
 
 ## Follow-up oracle observations
 
@@ -724,15 +719,14 @@ dictionaries, layouts and sample values.
   observed shape. The older odd-dimension JPEG fixture with half-resolution
   chroma also responds to sampling the retained coefficients at the scaled
   component grid. Exact inverse-transform rounding is not a goal (ADR-0303).
-  The PNG impulse rows show positive lobes beyond four scaled pixels.
-  Odd-gradient horizontal rows span the full width, while their vertical
-  rows advance by the integer factor. A separable five-lobe windowed-sinc
-  candidate with clamped edges and rounded intermediate
-  bytes is consistent with the support and most samples. The even and
-  odd impulse rows agree with vertical-first and horizontal-first
-  passes, respectively, for integral and fractional horizontal scaling;
-  mixed even/odd dimensions would distinguish the two causes. The full
-  rows do not establish its exact coefficients or quantization.
+  The PNG rows are a separable five-lobe Lanczos filter, taken at the output sample centres
+  with clamped edges, with a rounded byte after each pass. Vertically the step is the factor,
+  and rows below the last whole multiple of it take no part. Horizontally the step is the
+  source width over the output width. A width the factor divides is reduced vertically
+  first, any other horizontally first. The weights of an output sample are integers: each
+  kernel value times 8192 over the sum of the values, that multiplier rounded first, and the
+  result is divided by the sum of the integers. This gives every byte of the six PNG row
+  probes and every sample of `subsample_png_{2,3,4,8,16}` and `subsample_png_odd_{2,4,8}`.
 - Each ordinary PNG and JPEG decode fixture also has a separate
   `decode_*_provider` probe for layout, color space and the original
   provider sample coordinates, using Foundation Data. The original decode

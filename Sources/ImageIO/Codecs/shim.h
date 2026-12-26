@@ -209,80 +209,97 @@ static inline int nashi_source_png(const unsigned char *bytes, size_t size, Nash
     return 1;
 }
 
-// U29: the PNG row measurements exhibit five-lobe windowed-sinc
-// support. Horizontal scaling spans the full source row, while vertical
-// scaling advances by the subsample factor.
-static inline double nashi_png_sinc(double x) {
+// U29: PNG reduction is a five-lobe Lanczos filter with integer weights of about 13 bits and a
+// rounded byte after each pass. Rows below the last whole multiple of the factor take no part.
+static inline double nashi_png_lanczos(double x) {
     if (x == 0) return 1;
     double angle = x * 3.14159265358979323846;
-    return sin(angle) / angle;
+    return fabs(x) < 5 ? 5 * sin(angle) * sin(angle / 5) / (angle * angle) : 0;
 }
-static inline void nashi_png_scale_axis(const unsigned char *source, unsigned char *dest,
+// 0 when every weight of an output rounds away.
+static inline int nashi_png_scale_axis(const unsigned char *source, unsigned char *dest,
                                         size_t length, size_t output, size_t lines,
                                         size_t sourceStep, size_t sourceLine,
                                         size_t destStep, size_t destLine,
-                                        unsigned channels, double scale, double *weights) {
+                                        unsigned channels, double scale,
+                                        double *values, int32_t *weights) {
     for (size_t x = 0; x < output; ++x) {
         double center = (x + 0.5) * scale - 0.5;
         long first = (long)ceil(center - 5*scale);
-        long last = (long)floor(center + 5*scale);
+        long count = (long)floor(center + 5*scale) - first + 1;
         double total = 0;
-        for (long i = first; i <= last; ++i) {
-            double t = (i-center)/scale;
-            double value = nashi_png_sinc(t) * nashi_png_sinc(t/5);
-            weights[i-first] = value;
-            total += value;
+        for (long i = 0; i < count; ++i) {
+            values[i] = nashi_png_lanczos((first + i - center) / scale);
+            total += values[i];
         }
+        long unit = lround((1 << 13) / total);
+        int64_t divisor = 0;
+        for (long i = 0; i < count; ++i) {
+            weights[i] = (int32_t)lround(values[i] * unit);
+            divisor += weights[i];
+        }
+        if (divisor <= 0) return 0;
         for (size_t y = 0; y < lines; ++y) {
             for (unsigned c = 0; c < channels; ++c) {
-                double value = 0;
-                for (long i = first; i <= last; ++i) {
-                    size_t sourceIndex = i < 0 ? 0 : (size_t)i >= length ? length-1 : (size_t)i;
-                    value += source[y*sourceLine+sourceIndex*sourceStep+c] * weights[i-first];
+                int64_t sum = 0;
+                for (long i = 0; i < count; ++i) {
+                    long at = first + i;
+                    size_t index = at < 0 ? 0 : (size_t)at >= length ? length-1 : (size_t)at;
+                    sum += (int64_t)source[y*sourceLine+index*sourceStep+c] * weights[i];
                 }
-                int sample = (int)floor(value/total + 0.5);
-                dest[y*destLine+x*destStep+c] = sample < 0 ? 0 : sample > 255 ? 255 : sample;
+                int64_t sample = sum < 0 ? 0 : (2*sum + divisor) / (2*divisor);
+                dest[y*destLine+x*destStep+c] = sample > 255 ? 255 : sample;
             }
         }
     }
+    return 1;
 }
+// 1 when done, 0 without memory, -1 for a factor too large for the weights.
 static inline int nashi_png_subsample(NashiSourcePixels *out, size_t factor) {
     if (factor <= 1 || out->depth != 8 || out->palette_count) return 1;
     size_t width = out->width / factor, height = out->height / factor;
     if (!width || !height) return 1;
-    size_t stride = width * out->channels;
+    size_t stride = width * out->channels, rows = height * factor;
     int integralHorizontal = out->width % factor == 0;
     size_t intermediateStride = integralHorizontal ? out->stride : stride;
-    size_t intermediateHeight = integralHorizontal ? height : out->height;
+    size_t intermediateHeight = integralHorizontal ? height : rows;
     if (intermediateHeight > SIZE_MAX / intermediateStride) return 0;
     double horizontalScale = (double)out->width / width;
-    size_t capacity = (size_t)ceil(10 * horizontalScale) + 2;
-    double *weights = malloc(capacity * sizeof(*weights));
+    double largest = horizontalScale > factor ? horizontalScale : factor;
+    size_t capacity = (size_t)ceil(10 * largest) + 2;
+    double *values = malloc(capacity * sizeof(*values));
+    int32_t *weights = malloc(capacity * sizeof(*weights));
     unsigned char *intermediate = malloc(intermediateHeight * intermediateStride);
     unsigned char *pixels = malloc(height * stride);
-    if (!weights || !intermediate || !pixels) {
+    if (!values || !weights || !intermediate || !pixels) {
+        free(values);
         free(weights);
         free(intermediate);
         free(pixels);
         return 0;
     }
-    // The U29 impulse rows agree with vertical-first integral reduction
-    // and horizontal-first fractional row scaling.
-    if (integralHorizontal) {
-        nashi_png_scale_axis(out->pixels, intermediate, out->height, height, out->width,
-                            out->stride, out->channels, intermediateStride, out->channels,
-                            out->channels, factor, weights);
-        nashi_png_scale_axis(intermediate, pixels, out->width, width, height,
-                            out->channels, intermediateStride, out->channels, stride,
-                            out->channels, horizontalScale, weights);
-    } else {
-        nashi_png_scale_axis(out->pixels, intermediate, out->width, width, out->height,
-                            out->channels, out->stride, out->channels, intermediateStride,
-                            out->channels, horizontalScale, weights);
-        nashi_png_scale_axis(intermediate, pixels, out->height, height, width,
-                            intermediateStride, out->channels, stride, out->channels,
-                            out->channels, factor, weights);
+    // U29: a width the factor divides is reduced vertically first, any other horizontally.
+    int done = integralHorizontal
+        ? nashi_png_scale_axis(out->pixels, intermediate, rows, height, out->width,
+                               out->stride, out->channels, intermediateStride, out->channels,
+                               out->channels, factor, values, weights) &&
+          nashi_png_scale_axis(intermediate, pixels, out->width, width, height,
+                               out->channels, intermediateStride, out->channels, stride,
+                               out->channels, horizontalScale, values, weights)
+        : nashi_png_scale_axis(out->pixels, intermediate, out->width, width, rows,
+                               out->channels, out->stride, out->channels, intermediateStride,
+                               out->channels, horizontalScale, values, weights) &&
+          nashi_png_scale_axis(intermediate, pixels, rows, height, width,
+                               intermediateStride, out->channels, stride, out->channels,
+                               out->channels, factor, values, weights);
+    if (!done) {
+        free(values);
+        free(weights);
+        free(intermediate);
+        free(pixels);
+        return -1;
     }
+    free(values);
     free(weights);
     free(intermediate);
     free(out->pixels);

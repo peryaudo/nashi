@@ -152,8 +152,7 @@ and samplings it cannot divide), the library's scaled decoding and color convers
 
 ## Decode remainder verdicts (2026-12-22)
 
-The target build passed with zero errors and warnings. The nine public
-probes below remain failing with their goldens.
+The four public probes below remain failing with their goldens.
 Rows and bytes are zero-based and omit stride padding. The letters refer to
 the list under the table. The memo's Not probed section says what the records
 show so far.
@@ -164,11 +163,6 @@ show so far.
 | `decode_jpeg_cmyk` | `image_drawn`, first sample | (0.733333, 0.27451, 0.282353, 1) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
 | `jpeg_cmyk_conversion_ramps` | `rgb_0` | (1, 0.998662, 0.996269, 1) | trap in `CGColor.converted(to:intent:options:)` | B |
 | `jpeg_cmyk_drawn_ramps` | `drawn`, first pixel | (255, 255, 254, 255) | trap in `CGContext.draw(_:in:byTiling:)` | B and C |
-| `subsample_png_alternating_even_rows` | factor 16, row 0, byte 0 | 130 | 128 | F |
-| `subsample_png_alternating_odd_rows` | factor 2, row 9, byte 1 | 127 | 128 | F |
-| `subsample_png_gradient_even_rows` | factor 2, row 2, byte 42 | 118 | 117 | F |
-| `subsample_png_gradient_odd_rows` | factor 2, row 7, byte 18 | 105 | 106 | F |
-| `subsample_png_16` | `image_provider`, samples 0 and 1, blue | 80 and 86 | 79 and 87 | F |
 
 - A, APNG composition after earlier requests: partial over frames of several
   colors and alphas, each index requested from a fresh source and after each
@@ -180,9 +174,14 @@ show so far.
   Apple asset (PROMPT.md §2.1.8), so no recording of that kind is asked for.
 - C, the quantization of CMYK drawing: constant CMYK blocks whose converted
   components lie on either side of byte boundaries, converted and drawn.
-- F, the PNG reduction filter: single impulses of several amplitudes at every
-  position modulo the factor, edges included, in rows and in columns, at factors
-  2 to 16, with widths and heights of mixed parity to separate the pass order.
+- `frame_order_png_over` is one sample: over blend of (40,220,100,128) on
+  (230,170,35,255) gives red 134.6. The target truncates it to 134 in any request
+  order; the oracle records 134 for frame 1 and for frame 2 asked first, and 135
+  for frame 2 asked after frames 0 and 1, where frame 2's rectangle leaves the
+  sample untouched. No rule found gives both.
+- PNG reduction inputs without a probe: a width the factor divides with a height
+  it does not and the reverse, translucent, gray and interlaced PNG, factors above
+  16. The target uses the filter of memo U29 for all of them.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/GIFAnimation.swift`:150: Open, not verified against the oracle: CGImageSourceCreateImageAtIndex on a GIF whose first or a later frame rectangle extends beyond the logical screen (image size and samples). The target keeps the screen size and clips the frame.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/Properties.swift`:420: UIImage.imageOrientation and CGImageSourceCopyPropertiesAtIndex Orientation for a PNG whose eXIf chunk has a wrong CRC, or that holds two eXIf chunks with different orientations.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/Properties.swift`:189: CGImageSourceCopyPropertiesAtIndex on a PNG with many large compressed text chunks, or with one that inflates to more than 8,000,000 bytes.

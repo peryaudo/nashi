@@ -342,7 +342,11 @@ func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightA
     }
     guard success != 0 else { return nil }
     defer { nashi_source_free(decoded.pixels) }
-    if type == "public.png" && nashi_png_subsample(&decoded, factor) == 0 { return nil }
+    if type == "public.png" {
+        let reduced = nashi_png_subsample(&decoded, factor)
+        if reduced < 0 { nashiUnimplemented("CGImageSourceCreateImageAtIndex") }
+        if reduced == 0 { return nil }
+    }
     guard let pixels = decoded.pixels else { return nil }
     let width = Int(decoded.width), height = Int(decoded.height)
     let stride = Int(decoded.stride), depth = Int(decoded.depth)
