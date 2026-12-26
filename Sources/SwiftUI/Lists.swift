@@ -546,11 +546,17 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 // A row moves after it is drawn, so that what is drawn goes with it.
                 defer { if !header { carried = scroll.carry(cell.layout, container, parts: [backingView, body]) ?? carried } }
                 guard cell.layout.count > 0, cell.frame.intersects(visible), cell.layout.deferredRow == nil else {
-                    // A cell that leaves keeps its controls, hidden (SwiftUI/FormParts memo, "Controls in rows").
-                    if !header, !cell.retired, let id = cell.layout.rowIdentity, let kept = scroll.rowViews[id],
-                       !kept.views.isEmpty {
-                        // The cell of the field with the focus stays shown (controls_focus_and_state_across_scroll).
-                        container.isHidden = !kept.text.fields.contains(where: \.isFirstResponder)
+                    guard !header, !cell.retired else { return }
+                    let kept = cell.layout.rowIdentity.flatMap { scroll.rowViews[$0] }
+                    let holdsControls = kept?.views.isEmpty == false
+                    // A cell that leaves keeps its controls, hidden (SwiftUI/FormParts memo, "Controls in rows"),
+                    // and one that a finger's drag has taken out of sight is hidden whatever it holds (List memo,
+                    // "Cells"). The cell of the field with the focus stays shown
+                    // (controls_focus_and_state_across_scroll).
+                    if holdsControls || scroll.followedFinger && !cell.frame.intersects(visible) {
+                        container.isHidden = kept?.text.fields.contains(where: \.isFirstResponder) != true
+                    }
+                    if let kept, holdsControls {
                         for view in kept.views { drawing.addSubview(view) }
                         engine.textEntry.keep(kept.text)
                     }

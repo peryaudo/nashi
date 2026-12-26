@@ -807,7 +807,12 @@ extension ListEditingScrollContainer {
                 if let id = entry.rowIdentity { editable.append(ListRowEditor.Row(id: id, frame: frame, traits: traits)) }
                 if row.deferredRow == nil {
                     entry.deferredRow?.node.listMeasuredFrame = frame
-                    placed.rows.append(ListCell(layout: row, frame: frame, content: box.content(size, in: frame, rightToLeft: rtl), corners: corners))
+                    // A row built with the list has no cell until it has been in sight, and keeps it then
+                    // (List memo, "Cells").
+                    if entry.deferredRow != nil || y < viewportEnd && y + height > offset
+                        || entry.rowIdentity.map({ scroll.backingFrames[$0] != nil }) == true {
+                        placed.rows.append(ListCell(layout: row, frame: frame, content: box.content(size, in: frame, rightToLeft: rtl), corners: corners))
+                    }
                 } else if let cached = row.deferredRow?.node.listMeasuredFrame {
                     placed.rows.append(ListCell(layout: row, frame: cached, content: .zero, corners: corners))
                 }

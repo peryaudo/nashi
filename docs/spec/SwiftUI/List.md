@@ -402,3 +402,19 @@ list as a layer, so no view's frame changes. `backgroundReach` in `Sources/Swift
 
 Not probed: a landscape picture of any of these. Pictures of a grouped and a plain list in both landscape orientations and both styles, alone,
 pushed, in a tab and in a sheet, over a presenter of another color, would settle the reach and the sheet's edges.
+
+## Cells
+
+Which rows of a list or a form have public backing views. `Tests/SwipeApp/recorded-trees.json` is the drag recording of
+`harness/scenario-swipe`: a form of a slider and 18 rows in a sheet. `ScrollingList` below means the goldens
+`scroll_static_rows`, `scroll_rows`, `scroll_header` and `insertion_front`.
+
+- At rest only rows that reach into the list's bounds have cells: at launch the form has the slider's cell and those of
+  rows 0 to 9, the last one at y 846.33, and none for rows 10 to 17. The `initialTree` of `ScrollingList` agrees. The
+  target therefore gives no cell to a row that has not been in sight, also when its view was built with the list (a row
+  under an `if`, or a view of the app's own that the list cannot defer).
+- A cell that has been made stays while its row does, also out of sight (steps `up` and `end`; `ScrollingList` after a
+  scroll).
+- After a finger's drag the cells outside the list's bounds are hidden (steps `up`, `end`, `back`). After
+  `setContentOffset` they are not (`scroll_static_rows`, `step0Tree`), unless they hold controls
+  ([Controls in rows](FormParts.md)).

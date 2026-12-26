@@ -95,6 +95,23 @@ The negative non-View Section builder diagnostic and translation of a Section ti
 
 The accompanying `SwiftUI/SystemFont/list_section_titles` probe also remains failing. The explicit Text header width is 94 points on the oracle and 91.333333 on the target. The difference is recorded in [the SystemFont gaps](SystemFont.md).
 
+## Cells beyond the screen (M14)
+
+The rules that are followed are in [the memo](../../spec/SwiftUI/List.md#cells). This supersedes "The cells an app's form
+keeps" as far as it speaks of the launch. From `Tests/SwipeApp/recorded-trees.json`, what differs or is not decided:
+
+- At launch the cells agree. The form's hidden scroll indicator, 3 by 7 points at x 396, is at y 808 on the simulator and
+  at y 830 on the target: a form in a sheet under other views, which `indicator_sheet` does not have.
+- Cells made ahead of a drag: at step `up` the simulator has hidden cells for rows 16 and 17, below the bounds, that the
+  target makes only when they come into sight. How far ahead it goes does not follow from one drag of a form that ends two
+  rows later.
+- The order of the hidden cells among the list's views: at `end` the simulator lists rows 6 down to 0 and the slider after
+  row 17, and after `back` rows 13 to 17 after the slider. No rule for it follows.
+- Whether a cell is ever dropped or used again for another row: the 19 rows of this form all keep theirs.
+  `Tests/ListCellsApp` asks this of 48 rows.
+- Whether it is the drag that hides a cell, or something else that the drag and `setContentOffset` differ in: each has one
+  recording.
+
 ## Collection links in an app root (M14)
 
 The launch comparison after `tools/clone-apps clean-architecture-swiftui` and
