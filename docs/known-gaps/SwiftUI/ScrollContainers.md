@@ -104,3 +104,12 @@ and three sections of equal rows.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:232: `scrollTo(_:anchor:)` called during the first showing of a scroll view but after `onAppear` (from an `onChange` of state that `onAppear` set), for a row in a section of a `LazyVStack` with full-width pinned headers: the resting offset is not verified against the oracle.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:1388: `scrollTo(_:anchor:)` with anchor `.center` from `onAppear`, for a row in a section of a `LazyVStack` whose pinned headers differ in width (some span the stack, others are narrower): the resting offset is not verified against the oracle.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:750: `ScrollViewProxy.scrollTo(_:anchor:)` for a view inside a horizontal `ScrollView` in a `List` row that is outside the list's visible area: whether the `List` also scrolls to show that row.
+
+## A scroll view across in an app's tree
+
+`SwiftUI/ScrollAcrossTree`. In `Tests/SwipeApp/recorded-trees.json` a horizontal `ScrollView` shows one public indicator view on
+the simulator, 7 by 3 points at its trailing end while hidden. The target shows its content view (1048 by 44 and 1200 by 100
+points) and two indicator views, 84 (or 73.67) by 3.
+
+The centered texts of the rows' tiles and pages stand up to 2 points apart from the simulator's, since their widths follow the
+system font, which the target does not have; the pages themselves rest where the simulator's do.

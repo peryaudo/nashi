@@ -85,4 +85,4 @@ No probe can deliver a touch: the pressed state, `isPressed` during a touch, the
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Buttons.swift`:312: The label font of a `borderedProminent` button, and of a button naming `.borderless`, with no font set at `controlSize` `mini` or `small` in a `List` row or a navigation bar: the target gives `subheadline` to the first and `body` to the second.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Buttons.swift`:455: The drawn edge of the platter of a bordered or prominent button with the automatic or capsule border shape, whose continuous corner radius is half the button's height, is not compared with that of a `Capsule` of the same size.
 - Not verified against the oracle: a `Button` that is a row of a `List` or `Form` takes a tap only over its label on the target (seen in
-  `Tests/SwipeApp` with a label of the text's size, where a tap in the middle of the row did nothing). A recording of such a tap would settle it.
+  `Tests/SwipeApp` with a label of the text's size, where a tap in the middle of the row did nothing). `UIKit/DragDistances` records such a tap.

@@ -94,9 +94,8 @@ call it on a detached scroll view with a plain `UIView`, a `UILabel`, a `UIContr
 ## How far a drag carries the content
 
 Seen in `Tests/SwipeApp/recorded-trees.json` (D-drag3 of the [memo](../../spec/UIKit/UIScrollView.md#dragging)): the
-simulator's content lags the finger. In the `up` step a form dragged by 300 points moved by 286.33 (target: 300), and in
-`across` a horizontal scroll view dragged by 200 moved by 185.33 (target: 200), so its tiles lie 14.67 points further on
-the target in that step and the later ones. Where a drag ends at an end of the content or on a page, both agree. The two
-distances lost differ, so no rule is taken from them; recordings of drags of several lengths and speeds would settle it.
-A second recording of the app gave the same trees, so the scenario has no form that repeats a drag until a named element
-is in the window: both recordings end at the same places.
+simulator's content lags the finger (`UIKit/DragDistances`). In the `up` step a form dragged by 300 points moved by 286.33
+(target: 300), and in `across` a horizontal scroll view dragged by 200 moved by 185.33 (target: 200), so its tiles lie 14.67
+points further on the target in that step and the later ones. Where a drag ends at an end of the content or on a page, both
+agree. The two distances lost differ, so no rule is taken from them. A second recording of the app gave the same trees, so
+the scenario has no form that repeats a drag until a named element is in the window.

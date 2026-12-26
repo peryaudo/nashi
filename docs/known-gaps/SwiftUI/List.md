@@ -309,3 +309,9 @@ there until a touch.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:4533: The width of a `NavigationLink` in a `List` row beside a `Spacer` or another width-flexible view in an `HStack`, with a label of fixed width.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2975: The ground and row background colors of a `List` with `listStyle(.grouped)` in the dark style.
 - Review finding open, not verified against the oracle: `docs/spec/SwiftUI/List.md`:398: The background of a List in landscape left and right, in the light and dark styles, alone, in a NavigationStack, on a pushed screen, in a tab and in a sheet: its reach past the side safe-area insets, and where it ends at a sheet's edges, is not compared with a recording.
+
+## The cells an app's form keeps
+
+`SwiftUI/ListCells`. In `Tests/SwipeApp/recorded-trees.json` the simulator and the target keep different row cells off the screen.
+At launch the target has eight cells, at y 898.33 to 1262.33, that the simulator has not; after the drags back, each has cells
+the other lacks, and the accessibility elements of the rows off the screen differ with them.
