@@ -36,7 +36,8 @@ The image and nil answers are held beside those of `UIKit/SymbolNames`, and the 
 
 254 of the candidates with an image joined `SystemIconTable`, chosen by how commonly apps use
 them: navigation, editing, media, shopping, communication, people, places, weather, time, files,
-devices and status. The names whose sizes are still to record are listed in `common-symbol-sizes.txt`.
+devices and status. `common-symbol-sizes.txt` lists the names of the table that had no recorded size before the size probes: the
+new ones and those added earlier without one.
 
 ## Size probes
 
@@ -53,3 +54,9 @@ Each record is keyed `<part> <name>`, with the parts `point_17`, `point_100`, `s
 `integer_point` in the entry order of `Sources/UIKit/SymbolSizeData.swift`. A value is one string:
 entries joined by `,`, each of them whole pixels of the scale-3 image separated by spaces.
 `nil` is an entry without an image and `-` a value that was not reported.
+
+Recorded: all twelve goldens hold every entry for the 311 names, none `nil` or `-`, and the medium
+regular sizes at 17 and 100 points equal those the app logged. They are held in
+`SymbolCommonSizeData.swift` and `SymbolCommonNaturalSizeData.swift` and read like the recordings of
+`UIKit/SymbolLookup`, with its rule outside the domain. So every name of `SystemIconTable` has a
+size, a natural size and a box.

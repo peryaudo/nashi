@@ -29,9 +29,8 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 ## Names
 
 - A name the simulator gives an image for, with no icon (`docs/known-gaps/UIKit/UIImage.md` lists
-  those of the apps) or no recorded size, gives an image; its size and drawing trap with the name.
-  The icons `UIKit/SymbolNames` added have no recorded size: a recording of the closed domain of
-  their names would give it.
+  those of the apps) or outside the table, gives an image; its size and drawing trap with the name.
+  Every name of the table has a recorded size (`docs/spec/UIKit/CommonSymbols.md`).
 - A well-formed name that no recording knows traps, where Apple may give nil. The golden of
   `lookup_made_up` records nil for such a name, and no rule gives it.
 

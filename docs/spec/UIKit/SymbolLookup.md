@@ -114,7 +114,8 @@ are of iOS 26.0, and their pages give declarations only.
 
 The box of colored pixels inside a symbol's image, as the simulator drew it, is recorded by the app
 `Tests/SymbolExtentApp` (`recorded-launch.json`) for every name of `SystemIconTable` at 17, 34 and 100
-points, regular and medium. It is often the natural size of the resizable symbol (`SwiftUI/SymbolImages`,
+points, regular and medium, and the app `Tests/CommonSymbolsApp` for the names added since
+([CommonSymbols](CommonSymbols.md)). It is often the natural size of the resizable symbol (`SwiftUI/SymbolImages`,
 U8), centered, and often not: badges and slashes, among others, differ.
 
 - The icon is scaled by one factor for both directions to the largest extent that lies in the box, and
@@ -190,7 +191,8 @@ however given (point size, text style, system font, merged configurations), fall
 answers the recorded values. Unspecified weight is regular; unspecified and default scale are medium;
 no point size is 17 (U3, U7).
 
-The data under `Sources/` comes from this area's public goldens of these rows and from nothing else.
+The data under `Sources/` comes from public goldens of these rows: this area's, and those of
+[CommonSymbols](CommonSymbols.md) for the names added since.
 
 ### Outside the domain: an approximation, not an observation
 

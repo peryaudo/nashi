@@ -108,7 +108,7 @@ final class SymbolRecordings: @unchecked Sendable {
     /// Whether the recordings answer the name with an image; nil where they do not know it.
     static func recorded(_ name: String) -> Bool? { text(name).map { !$0.isEmpty } }
 
-    private static func text(_ name: String) -> String? { nashiSymbolSizes[name] ?? nashiSymbolSizesFromApps[name] }
+    private static func text(_ name: String) -> String? { nashiSymbolSizes[name] ?? nashiSymbolSizesFromApps[name] ?? nashiSymbolSizesCommon[name] }
 
     /// Nil for a name without a recorded size.
     func of(_ name: String) -> SymbolRecording? {
