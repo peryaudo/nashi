@@ -27,11 +27,35 @@ command included; the lock of `harness/commit-main` is held only for the
 last rebase and the fast-forward. If that rebase brings another such file,
 the landing releases the main lock and builds again, still in line. The
 kernel frees the line lock of a killed landing. A landing that stood in
-line reports `waited_s`, the seconds it waited for the line, and `built_s`,
-the seconds of all its builds; other landings have neither field. A failed
+line reports `waited_s`, the seconds it waited for the line,
+`others_waiting`, how many other landings waited in it when this one got it,
+and `built_s`, the seconds of all its builds; other landings have none of
+these fields. A failed
 build is `check-failed`, with an `output` file of the form of `make check`
 for the one command `tools/build --build-tests`. An exit status of the
-build other than 0 and 3 is `error`.
+build other than 0 and 3 is `error`. The build runs at normal priority also
+in a run of lower priority ([run-priority.md](run-priority.md),
+"The build of a landing in line").
+
+## The line
+
+When the line gets free, its next holder is a waiting landing whose item is
+of the first rank ([run-priority.md](run-priority.md), "The first rank"), and
+within a rank the one that has waited longest. The rank is the `first_rank` of
+`tools/next-work --stdin` for main's `BACKLOG.md` at that moment. A rank that
+cannot be read counts as not the first, and `rank_unread` says why. The holder
+is never interrupted.
+
+`.git/nashi-land.lock` alone makes the holder, so no two landings hold the
+line. Each waiting landing also keeps a ticket, `.git/nashi-line/<20 digits of
+CLOCK_MONOTONIC in nanoseconds>-<pid>`, which holds its item ID and on which it
+keeps an exclusive `flock`. Whoever gets the lock reads the tickets and lets
+it go again unless its own is first. A ticket without its lock is that of an
+ended landing and is removed; the ticket of a stopped process is passed over.
+An entry that is no such file is `error`. A landing of the version before has
+no ticket and waits at the lock alone: the lock keeps it and the others apart,
+but it has no place in the order and `others_waiting` does not count it.
+`harness/landing_line.py` is the one implementation.
 
 `interface_differences` is there, whatever the status, when a build of the
 landing (`make check` or the build of the tip) named a unit of the Nashi target

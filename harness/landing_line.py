@@ -1,0 +1,233 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The line of landings (harness/land-result.md, "The line") and its build at normal priority
+(harness/run-priority.md, "The build of a landing in line").
+
+harness/land calls `enter` and `run_at_normal_priority`. `landing_line.py --build <status file>`
+keeps such a build, in a service of the user's systemd manager.
+"""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import select
+import signal
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True
+from long_run_worker import child_pids, enable_subreaper, reap_children
+
+TICKETS = "nashi-line"
+# The time a waiting landing entered the line, on the system's monotonic clock, and its process.
+TICKET = re.compile(r"(?P<since>\d{20})-(?P<pid>[1-9]\d*)\Z")
+RETRY_S = 0.2
+# How long what a finished build left behind may take to end by itself (harness/limited's watcher).
+GRACE_S = 5
+CGROUPS = Path("/sys/fs/cgroup")
+
+
+class LineError(Exception):
+    """The line or the build's service is not what it has to be."""
+
+
+def stopped(pid):
+    """Whether the process is stopped, so that it cannot take the line now."""
+    try:
+        stat = Path(f"/proc/{pid}/stat").read_bytes()
+    except (FileNotFoundError, ProcessLookupError):
+        return True
+    return stat.rpartition(b")")[2].split()[0] in (b"T", b"t")
+
+
+def waiting(directory):
+    """(ticket name, item) of the landings that wait now; removes what ended ones left."""
+    found = []
+    for path in directory.iterdir():
+        if path.name.startswith("."):
+            continue
+        match = TICKET.match(path.name)
+        if not match or path.is_symlink() or (path.exists() and not path.is_file()):
+            raise LineError(f"{path}: not a ticket of the line")
+        try:
+            with path.open(encoding="utf-8") as stream:
+                try:
+                    fcntl.flock(stream, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    if not stopped(int(match["pid"])):
+                        found.append((path.name, stream.read()))
+                    continue
+                path.unlink(missing_ok=True)
+        except FileNotFoundError:
+            continue
+    return found
+
+
+def first_rank(root):
+    """(the IDs of the first rank of main's backlog, None), or (no IDs, why they cannot be read)."""
+    try:
+        backlog = subprocess.run(["git", "-C", root, "cat-file", "blob", "refs/heads/main:BACKLOG.md"],
+                                 capture_output=True, check=True, timeout=60).stdout
+        listed = subprocess.run([sys.executable, os.path.join(root, "tools", "next-work"), "--stdin"],
+                                input=backlog, capture_output=True, check=True, timeout=60).stdout
+        rank = json.loads(listed).get("first_rank", [])
+        if not isinstance(rank, list) or not all(isinstance(item, str) for item in rank):
+            raise ValueError("first_rank is no list of IDs")
+    except (OSError, subprocess.SubprocessError, ValueError, AttributeError) as error:
+        said = getattr(error, "stderr", None)
+        return set(), f"{error}: {os.fsdecode(said).strip()[-300:]}" if said else str(error)
+    return set(rank), None
+
+
+def enter(root, item):
+    """Waits for the line and takes it. Returns (the open lock, to be kept until the process ends;
+    how many other landings waited then; why a rank could not be read, or None).
+
+    The kernel lock alone gives no order, so whoever gets it looks at the tickets and lets it go
+    again unless it is first: first rank first, then the longest wait."""
+    directory = Path(root, ".git", TICKETS)
+    directory.mkdir(exist_ok=True)
+    mine = f"{time.monotonic_ns():020d}-{os.getpid()}"
+    temporary = directory / ("." + mine)
+    with temporary.open("w", encoding="utf-8") as ticket:
+        fcntl.flock(ticket, fcntl.LOCK_EX)
+        ticket.write(item)
+        ticket.flush()
+        os.replace(temporary, directory / mine)
+        line = open(os.path.join(root, ".git", "nashi-land.lock"), "w")
+        while True:
+            # A landing of the version before waits here too, without a ticket.
+            fcntl.flock(line, fcntl.LOCK_EX)
+            queue = waiting(directory)
+            rank, unread = first_rank(root)
+            first = min(queue, key=lambda entry: (entry[1] not in rank, entry[0]), default=None)
+            if first is None or first[0] == mine:
+                break
+            fcntl.flock(line, fcntl.LOCK_UN)
+            time.sleep(RETRY_S)
+        (directory / mine).unlink(missing_ok=True)
+    return line, sum(name != mine for name, _ in queue), unread
+
+
+def memory_limits():
+    """(the slice of this process below the user's manager, or None; the properties that give a
+    service the memory limit this process has)."""
+    with open("/proc/self/cgroup", encoding="utf-8") as stream:
+        paths = [line.rstrip("\n").split("::", 1)[1] for line in stream if line.startswith("0::")]
+    if len(paths) != 1:
+        raise LineError("/proc/self/cgroup does not name one cgroup")
+    where, slice_name, managed, least = CGROUPS, None, False, {}
+    for part in filter(None, paths[0].split("/")):
+        where /= part
+        if managed and part.endswith(".slice"):
+            slice_name = part
+        managed = managed or re.fullmatch(r"user@\d+\.service", part) is not None
+        for name, key in (("memory.max", "MemoryMax"), ("memory.swap.max", "MemorySwapMax")):
+            try:
+                value = (where / name).read_text().strip()
+            except FileNotFoundError:
+                continue  # the memory controller is not on at this level
+            if value != "max":
+                least[key] = min(int(value), least.get(key, int(value)))
+    return slice_name, [f"--property={key}={value}" for key, value in sorted(least.items())]
+
+
+def service():
+    """The systemd-run command that starts a service with this process's memory limit, or None
+    where no service can be made."""
+    try:
+        slice_name, limits = memory_limits()
+        command = ["systemd-run", "--user", "--quiet", "--collect", "--wait", "--property=OOMPolicy=continue",
+                   *(["--slice=" + slice_name] if slice_name else []), *limits]
+        done = subprocess.run([*command, "true"], stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired, ValueError, LineError):
+        return None
+    return command if done.returncode == 0 else None
+
+
+def run_at_normal_priority(command, cwd, env, log):
+    """Runs the command with its output in `log` and returns its status as subprocess does.
+
+    From a lowered run it runs in a service of the user's systemd manager, at the manager's
+    priority, and ends with this process: the keeper there reads a pipe that only we hold."""
+    lowered = os.getpriority(os.PRIO_PROCESS, 0) > 0
+    prefix = service() if lowered else None
+    if prefix is None:
+        if lowered:
+            print("land: no systemd service can be made; building at the lower priority of the run",
+                  file=sys.stderr, flush=True)
+        return subprocess.run(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=log,
+                              stderr=subprocess.STDOUT).returncode
+    status = Path(f"{cwd}/.build/landing-build-status")
+    status.parent.mkdir(parents=True, exist_ok=True)
+    status.unlink(missing_ok=True)
+    log.flush()
+    client = subprocess.Popen([*prefix, "--pipe", f"--working-directory={cwd}", "--", sys.executable, "-B",
+                               os.path.abspath(__file__), "--build", str(status)],
+                              stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT)
+    try:
+        try:
+            client.stdin.write(json.dumps(dict(command=command, env=env)).encode() + b"\n")
+            client.stdin.flush()
+        except BrokenPipeError:
+            pass  # the missing status says so
+        ended = client.wait()
+    finally:
+        try:
+            client.stdin.close()
+        except BrokenPipeError:
+            pass
+    try:
+        result = int(status.read_text())
+        status.unlink()
+    except (OSError, ValueError) as error:
+        raise LineError(f"the service of the build gave no status (systemd-run exited {ended}): {error}") from error
+    return result
+
+
+def keep(status):
+    """The service's side: one line of the standard input is the job, and its end means that the
+    landing is gone. Everything the command started ends before this does, the processes in the
+    scopes of harness/limited too, which are no part of the service."""
+    said = bytearray()
+    while not said.endswith(b"\n"):
+        chunk = os.read(0, 1 << 16)
+        if not chunk:
+            return 1
+        said += chunk
+    job = json.loads(said)
+    ended = False
+
+    def end(*_):
+        nonlocal ended
+        ended = True
+
+    signal.signal(signal.SIGTERM, end)
+    enable_subreaper()
+
+    def gone(wait):
+        return ended or bool(select.select([0], [], [], wait)[0]) and not os.read(0, 1 << 16)
+
+    child = subprocess.Popen(job["command"], env=job["env"], stdin=subprocess.DEVNULL)
+    lost = False
+    while child.poll() is None and not (lost := gone(0.1)):
+        pass
+    if not lost:
+        deadline = time.monotonic() + GRACE_S
+        while child_pids() and time.monotonic() < deadline and not gone(0.05):
+            try:
+                os.waitpid(-1, os.WNOHANG)
+            except ChildProcessError:
+                break
+    reap_children(child)
+    if lost:
+        return 1
+    Path(status).write_text(str(child.returncode))
+    return 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] != "--build":
+        sys.exit("usage: harness/landing_line.py --build <status file>")
+    sys.exit(keep(sys.argv[2]))

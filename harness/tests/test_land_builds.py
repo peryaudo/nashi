@@ -25,7 +25,7 @@ from hang_limit import HANG_LIMIT
 BUILD = "tools/build --build-tests"
 COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/commit-main", "harness/env.sh",
           "harness/checkout_env.py", "harness/check-signature", "harness/check_details.py", "harness/holdout_names.py",
-          "harness/landing_clashes.py",
+          "harness/landing_clashes.py", "harness/landing_line.py", "tools/next-work",
           "harness/failure-origin", "harness/replay_cases.py", "harness/check_worker.py", "harness/flaky_tests.py",
           "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py",
           "harness/record_files.py", "harness/land_trial.py", "harness/run_reaper.py", "harness/long_run_worker.py",
@@ -59,7 +59,7 @@ exit 3
     "harness/limited": '#!/bin/sh\nexec "$@"\n',
     "harness/push-main": "#!/bin/sh\nexit 0\n",
     "tools/claudemd-check": "#!/bin/sh\necho 'missing notice'; exit 1\n",
-    ".gitignore": ".build/\n.worktrees/\nharness/state/\n__pycache__/\n",
+    ".gitignore": ".build/\n.worktrees/\n.git-bin/\nharness/state/\n__pycache__/\n",
     "BACKLOG.md": "- [ ] fix Demo/First -- one\n- [ ] fix Demo/Second -- two\n",
     "Sources/base.swift": "func base() {}\n",
     # failure-origin reads main's list, and fails without one.
@@ -83,6 +83,11 @@ class LandBuilds(unittest.TestCase):
                 (self.root / path).chmod(0o755)
         self.env = {key: value for key, value in os.environ.items()
                     if not key.startswith(("NASHI_RUN", "NASHI_ITEM", "NASHI_STATE_DIR"))}
+        # A machine without a user's systemd manager, so that the builds here run as they are started
+        # whatever the priority of the run these tests are in (LineBuildPriorityTests takes it away).
+        self.write(".git-bin/systemd-run", "#!/bin/sh\nexit 1\n")
+        (self.root / ".git-bin/systemd-run").chmod(0o755)
+        self.env["PATH"] = str(self.root / ".git-bin") + os.pathsep + self.env["PATH"]
         self.git("init", "-qb", "main")
         self.git("config", "user.name", "Test")
         self.git("config", "user.email", "test@example.invalid")
@@ -146,7 +151,50 @@ class LandBuilds(unittest.TestCase):
         return json.loads(done.stdout)
 
 
-class LandBuildsTests(LandBuilds):
+class LineCase(LandBuilds):
+    def start(self, name, prefix=()):
+        process = subprocess.Popen([*prefix, "harness/land", "Demo/" + name], cwd=self.root, env=self.env,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+
+        def stop():
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.communicate(timeout=HANG_LIMIT)
+
+        self.addCleanup(stop)
+        return process
+
+    def wait_for(self, condition, process):
+        deadline = time.monotonic() + HANG_LIMIT
+        while not condition():
+            self.assertIsNone(process.poll(), "the landing ended first")
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.05)
+
+    def blocked(self, process):
+        # /proc/locks marks a blocked request with "->".
+        self.wait_for(lambda: any(fields[1] == "->" and fields[5] == str(process.pid)
+                                  for fields in map(str.split, Path("/proc/locks").read_text().splitlines())),
+                      process)
+
+    def join_line(self, name):
+        """An item whose landing has main's code to build, started and left waiting for the line."""
+        self.item(name, f"Sources/{name.lower()}.swift", f"func {name.lower()}() {{}}\n")
+        self.during("check", name, self.writes(f"Sources/for{name.lower()}.swift"))
+        process = self.start(name)
+        self.blocked(process)
+        return process
+
+    def answer(self, process):
+        said, errors = process.communicate(timeout=HANG_LIMIT)
+        report = json.loads(said)
+        self.assertEqual(report["status"], "merged", (report, errors))
+        return report
+
+
+class LandBuildsTests(LineCase):
     def test_second_of_two_items_with_the_same_declaration_fails_as_its_own_build_failure(self):
         report = self.lands_first_during_the_check_of_second("func greet() {}\n", "func greet() {}\n")
         self.assertEqual(report["status"], "check-failed", report)
@@ -273,27 +321,6 @@ class LandBuildsTests(LandBuilds):
         self.assertIn(f"{BUILD} exited 2", report["reason"])
         self.assertNotIn("Sources/first.swift", self.on_main())
 
-    def start(self, name):
-        process = subprocess.Popen(["harness/land", "Demo/" + name], cwd=self.root, env=self.env,
-                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
-
-        def stop():
-            try:
-                os.killpg(process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            process.communicate(timeout=HANG_LIMIT)
-
-        self.addCleanup(stop)
-        return process
-
-    def wait_for(self, condition, process):
-        deadline = time.monotonic() + HANG_LIMIT
-        while not condition():
-            self.assertIsNone(process.poll(), "the landing ended first")
-            self.assertLess(time.monotonic(), deadline)
-            time.sleep(0.05)
-
     def test_a_landing_that_builds_waits_in_line_without_the_main_lock(self):
         self.item("First", "Sources/first.swift", "func first() {}\n")
         self.during("check", "First", self.writes("Sources/other.swift"))
@@ -333,6 +360,169 @@ class LandBuildsTests(LandBuilds):
         # The build of the killed landing still runs: the lock did not pass to it.
         os.kill(int(paused.read_text()), 0)
         self.assertNotIn("Sources/first.swift", self.on_main())
+
+
+RANKED = ("## M1 First app first\n"
+          "- [ ] app Demo/Ranked after=Demo/Killed -- the app\n"
+          "- [ ] fix Demo/Killed -- what the app waits for\n"
+          "## M1 Others\n"
+          "- [ ] fix Demo/Plain -- one\n"
+          "- [ ] fix Demo/Late -- two\n")
+
+
+class LineOrderTests(LineCase):
+    """land-result.md, "The line"."""
+
+    def test_the_first_rank_goes_first_then_who_waited_longest_and_a_killed_one_holds_up_nobody(self):
+        with open(self.root / ".git/nashi-land.lock", "w") as line:
+            fcntl.flock(line, fcntl.LOCK_EX)
+            killed = self.join_line("Killed")
+            plain = self.join_line("Plain")
+            ranked = self.join_line("Ranked")
+            late = self.join_line("Late")
+            killed.kill()
+            killed.wait(timeout=HANG_LIMIT)
+            # The rank is that of main's backlog when the line gets free, not when they came.
+            self.write("BACKLOG.md", RANKED)
+            self.git("add", "--", "BACKLOG.md")
+            self.git("commit", "-qm", "ranks")
+            self.assertEqual(self.builds(), [])
+        answers = [self.answer(process) for process in (ranked, plain, late)]
+        self.assertEqual(self.builds(), ["Demo_Ranked", "Demo_Plain", "Demo_Late"])
+        self.assertEqual([answer["others_waiting"] for answer in answers], [2, 1, 0])
+        self.assertNotIn("rank_unread", answers[0])
+        self.assertNotIn("Sources/killed.swift", self.on_main())
+        self.assertEqual(list((self.root / ".git/nashi-line").iterdir()), [])
+
+    def test_a_stopped_landing_holds_up_nobody(self):
+        with open(self.root / ".git/nashi-land.lock", "w") as line:
+            fcntl.flock(line, fcntl.LOCK_EX)
+            older = self.join_line("Older")
+            newer = self.join_line("Newer")
+            os.kill(older.pid, signal.SIGSTOP)
+            # Released before it has stopped, the lock could still become its own.
+            self.wait_for(lambda: Path(f"/proc/{older.pid}/stat").read_text().rpartition(")")[2].split()[0] == "T",
+                          older)
+        report = self.answer(newer)
+        self.assertEqual((report["others_waiting"], self.builds()), (0, ["Demo_Newer"]))
+        os.kill(older.pid, signal.SIGCONT)
+        self.answer(older)
+        self.assertEqual(self.builds(), ["Demo_Newer", "Demo_Older"])
+
+    def test_a_rank_that_cannot_be_read_is_not_the_first(self):
+        self.write("tools/next-work", "raise SystemExit('no queue')\n")
+        self.git("add", "--", "tools/next-work")
+        self.git("commit", "-qm", "a queue that cannot be read")
+        self.write("BACKLOG.md", RANKED)
+        self.git("add", "--", "BACKLOG.md")
+        self.git("commit", "-qm", "ranks")
+        with open(self.root / ".git/nashi-land.lock", "w") as line:
+            fcntl.flock(line, fcntl.LOCK_EX)
+            plain = self.join_line("Plain")
+            ranked = self.join_line("Ranked")
+        answers = [self.answer(process) for process in (plain, ranked)]
+        self.assertEqual(self.builds(), ["Demo_Plain", "Demo_Ranked"])
+        for answer in answers:
+            self.assertIn("no queue", answer["rank_unread"])
+
+
+# What a build leaves running outlasts every wait below, so that only its being ended passes them.
+LASTS = f"sleep {10 * HANG_LIMIT}"
+
+
+class LineBuildPriorityTests(LineCase):
+    """run-priority.md, "The build of a landing in line": a landing of a run at nice -n 5."""
+
+    LOWER = ("nice", "-n", "5")
+    MEMORY = 3 * 1024 ** 3
+
+    def setUp(self):
+        super().setUp()
+        (self.root / ".git-bin/systemd-run").unlink()
+        self.pids = self.root / ".git/pids"
+        self.addCleanup(self.kill_left)
+        self.item("First", "Sources/first.swift", "func first() {}\n")
+        self.during("check", "First", self.writes("Sources/other.swift"))
+
+    def kill_left(self):
+        for pid in self.left():
+            os.kill(pid, signal.SIGKILL)
+
+    def left(self):
+        """The processes the build named that still run."""
+        found = []
+        for pid in map(int, self.pids.read_text().split() if self.pids.exists() else []):
+            try:
+                state = Path(f"/proc/{pid}/stat").read_bytes().rpartition(b")")[2].split()[0]
+            except (FileNotFoundError, ProcessLookupError):
+                continue
+            if state != b"Z":
+                found.append(pid)
+        return found
+
+    def assert_all_end(self):
+        deadline = time.monotonic() + HANG_LIMIT
+        while self.left():
+            self.assertLess(time.monotonic(), deadline, self.left())
+            time.sleep(0.05)
+
+    def test_the_build_has_normal_priority_and_what_it_had_and_leaves_nothing(self):
+        normal = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--wait", "--pipe", "nice"],
+                                capture_output=True, text=True, check=True, timeout=HANG_LIMIT).stdout.strip()
+        self.env["NASHI_TEST_MARK"] = "two words\nand a line"
+        self.during("build", "First",
+                    'nice > .git/nice\nprintf %s "$NASHI_TEST_MARK" > .git/mark\necho from-the-build\n'
+                    'cat "/sys/fs/cgroup$(sed -n s/^0:://p /proc/self/cgroup)/memory.max" > .git/memory\n'
+                    "sed -n s/^0:://p /proc/self/cgroup > .git/cgroup\n"
+                    f"{LASTS} > /dev/null 2>&1 & echo $! > .git/pids\n")
+        scope = ("systemd-run", "--user", "--scope", "-q", "--slice=nashi.slice", f"-pMemoryMax={self.MEMORY}")
+        report = self.answer(self.start("First", (*scope, *self.LOWER)))
+        self.assertGreater(report["built_s"], 0)
+        self.assertEqual((self.root / ".git/nice").read_text().strip(), normal)
+        self.assertEqual((self.root / ".git/mark").read_text(), self.env["NASHI_TEST_MARK"])
+        self.assertEqual((self.root / ".git/memory").read_text().strip(), str(self.MEMORY))
+        self.assertIn("/nashi.slice/", (self.root / ".git/cgroup").read_text())
+        self.assertIn(".service", (self.root / ".git/cgroup").read_text().rsplit("/", 1)[1])
+        self.assertEqual(len(self.pids.read_text().split()), 1)
+        self.assertEqual(self.left(), [])
+
+    def test_the_status_and_output_of_the_build_are_the_landings(self):
+        self.write(".git/status-Demo_First", "2")
+        self.during("build", "First", "echo from-the-build\n")
+        process = self.start("First", self.LOWER)
+        said, errors = process.communicate(timeout=HANG_LIMIT)
+        report = json.loads(said)
+        self.assertEqual(report["status"], "error", (report, errors))
+        self.assertEqual(report["reason"], f"{BUILD} exited 2\nfrom-the-build")
+
+    def ends_with_its_landing(self, number):
+        # One process of the build's own, one in a scope as harness/limited makes, and the build.
+        self.during("build", "First",
+                    f"{LASTS} & echo $! >> .git/pids\n"
+                    f"setsid systemd-run --user --scope -q --slice=nashi.slice {LASTS} & echo $! >> .git/pids\n"
+                    f"echo $$ >> .git/pids\n: > .git/ready\n{LASTS}\n")
+        process = self.start("First", self.LOWER)
+        self.wait_for((self.root / ".git/ready").exists, process)
+        scoped = self.pids.read_text().split()[1]
+        self.wait_for(lambda: Path(f"/proc/{scoped}/comm").read_text() == "sleep\n", process)
+        self.assertIn(".scope", Path(f"/proc/{scoped}/cgroup").read_text())
+        self.assertEqual(len(self.left()), 3)
+        process.send_signal(number)
+        process.wait(timeout=HANG_LIMIT)
+        self.assert_all_end()
+
+    def test_the_build_ends_with_all_it_started_when_its_landing_is_killed(self):
+        self.ends_with_its_landing(signal.SIGKILL)
+
+    def test_the_build_ends_with_all_it_started_when_its_landing_is_stopped(self):
+        self.ends_with_its_landing(signal.SIGTERM)
+
+    def test_without_a_service_the_build_runs_as_started(self):
+        self.write(".git-bin/systemd-run", "#!/bin/sh\nexit 1\n")
+        (self.root / ".git-bin/systemd-run").chmod(0o755)
+        self.during("build", "First", "nice > .git/nice\n")
+        self.answer(self.start("First", self.LOWER))
+        self.assertEqual(int((self.root / ".git/nice").read_text()), min(19, os.nice(0) + 5))
 
 
 ERROR = "Sources/second.swift:1:6: error: invalid redeclaration of 'greet()'"

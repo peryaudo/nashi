@@ -3,7 +3,8 @@
 What the first app's build waits for is not to be slowed by the other items (ADR-0279,
 ADR-0352). `tools/dispatch`, `tools/next-work`, `tools/load` and `harness/oracle-daemon`
 follow this document; `harness/tests/test_run_priority.py`, `test_next_work.py` and
-`test_dispatch.py` (`LoadTest`, `FirstAppDispatchTest`, `FirstRankDispatchTest`) test it.
+`test_dispatch.py` (`LoadTest`, `FirstAppDispatchTest`, `FirstRankDispatchTest`) test it, and
+`test_land_builds.py` (`LineBuildPriorityTests`) the build of a landing.
 
 ## Whose item it is
 
@@ -46,6 +47,23 @@ started at a lower priority starts itself again as a transient service of the us
 systemd manager, with the same environment and streams, and waits for it. The service
 runs at the manager's priority and goes on when the run ends. Where no service can be
 made, it says so and runs as started. A new service of this kind does the same.
+
+## The build of a landing in line
+
+Every other landing waits for the build of the one that holds the line
+([land-result.md](land-result.md), "The line"), those of the first rank too. So
+`tools/build --build-tests` of the line runs at normal priority whoever holds
+it (ADR-0373): from a run of lower priority, in a transient service of the
+user's systemd manager, in the slice of the landing and with its memory limit,
+environment, working directory and output, and the landing has its exit status.
+Unlike the oracle daemon the service is bound to its landing. A keeper in
+it (`harness/landing_line.py --build`) reads a pipe that only the landing
+holds. When the landing ends, is stopped or is killed, the keeper kills
+everything the build started, also what `harness/limited` moved into scopes of
+its own. What a finished build left behind has five seconds to end by itself.
+Where no service can be made, the landing says so and builds as started.
+Nothing else of the landing changes its priority, so the time limits below
+stand.
 
 ## Places
 

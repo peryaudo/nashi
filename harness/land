@@ -41,6 +41,7 @@ import land_trial
 from built_main import BUILD, BUILD_READS
 from checkout_env import checkout_env
 import landing_clashes
+import landing_line
 from record_files import is_record
 
 ROOT_WAIT_S = 300
@@ -569,21 +570,25 @@ def main():
             shutil.rmtree(stage)
         began = time.monotonic()
         with tempfile.TemporaryFile() as log:
-            done = subprocess.run(["bash", "-c", ". harness/env.sh && exec " + BUILD], cwd=wt, env=dict(checkout_env(wt), NASHI_EVERY_UNIT="1"),
-                                  stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                exited = landing_line.run_at_normal_priority(["bash", "-c", ". harness/env.sh && exec " + BUILD], wt,
+                                                             dict(checkout_env(wt), NASHI_EVERY_UNIT="1"), log)
+            except (landing_line.LineError, OSError) as error:
+                log.seek(0)
+                return end("error", reason=f"{BUILD}: {error}\n{diagnostic(log.read())}")
             log.seek(0)
             said = log.read().decode("utf-8", errors="replace")
         answer["built_s"] = round(answer["built_s"] + time.monotonic() - began, 1)
         note_differences(said)
         # tools/build answers 3 for a build that failed; anything else is the machinery's failure.
-        if done.returncode not in (0, 3):
-            return end("error", reason=f"{BUILD} exited {done.returncode}\n{diagnostic(said.encode())}")
-        if done.returncode:
+        if exited not in (0, 3):
+            return end("error", reason=f"{BUILD} exited {exited}\n{diagnostic(said.encode())}")
+        if exited:
             from check_details import failed_output
             from holdout_names import HoldoutNames
             body = failed_output(BUILD, said, HoldoutNames(wt))
             with open(output, "w", encoding="utf-8") as out:
-                out.write(f"$ {BUILD}\n{body}\nmake check: FAILED (status {done.returncode}): {BUILD}\n"
+                out.write(f"$ {BUILD}\n{body}\nmake check: FAILED (status {exited}): {BUILD}\n"
                           f"make check: FAILED: {BUILD}\n")
             return end("check-failed", output=output)
         failed = left_behind(tip, "the build")
@@ -777,10 +782,14 @@ def main():
         if item_builds and build_reads(built, "refs/heads/main"):
             if line is None:
                 # Held until this process ends; the kernel frees the lock of a killed holder.
-                line = open(os.path.join(root, ".git", "nashi-land.lock"), "w")
                 began = time.monotonic()
-                fcntl.flock(line, fcntl.LOCK_EX)
-                answer.update(waited_s=round(time.monotonic() - began, 1), built_s=0.0)
+                try:
+                    line, others, unread = landing_line.enter(root, item)
+                except (landing_line.LineError, OSError) as error:
+                    return end("error", reason=f"could not wait in the line of landings: {error}")
+                answer.update(waited_s=round(time.monotonic() - began, 1), others_waiting=others, built_s=0.0)
+                if unread:
+                    answer["rank_unread"] = unread
             if stopped := rebase(root, wt, item):
                 status, fields = stopped
                 return end(status, **fields)
