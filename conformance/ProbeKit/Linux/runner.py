@@ -375,9 +375,12 @@ class Probe:
         self.detail = ""
         self.trap = None
         self.document = None
+        # The counted time of the run in milliseconds, where the host told one.
+        self.counted = None
 
-    def settle(self, status, detail="", trap=None, document=None):
+    def settle(self, status, detail="", trap=None, document=None, counted=None):
         self.status, self.detail, self.trap, self.document = status, shorten(detail), trap, document
+        self.counted = counted
 
     def tree_parts(self):
         return ("conformance", "holdout" if self.holdout else "probes") + tuple(self.id.split("/")[:2]) + (self.id.split("/")[2] + ".swift",)
@@ -736,8 +739,11 @@ class Session:
     """A finished run. The lock is held until `close`, so that the results are judged as this
     run left them."""
 
-    def __init__(self, results, lock, left_out=frozenset(), repetitions=()):
+    def __init__(self, results, lock, left_out=frozenset(), repetitions=(), times=None):
         self.results = results
+        # The counted milliseconds, or None, of each probe this session ran, by (holdout, id).
+        # They may name holdout probes: nothing prints them.
+        self.times = dict(times or {})
         self.repetitions = repetitions
         # The ids of the probes of the build that do not compile, of both sets when both were
         # built. They may name holdout probes: nothing prints them.
@@ -817,6 +823,7 @@ class Runner:
         self.merger = None
         self.quiet_list = False
         self.timing = {"base": 0.0, "builds": 0.0, "runs": 0.0}
+        self.times = {}
         # The clock when the first build of the part being built was asked for, the builds asked
         # for of that part, and, from the first failed build of the run on, what the seconds
         # of the budget are counted from: the first build of the part that build was of.
@@ -2256,10 +2263,10 @@ class Runner:
             raise Stop(FAILED, "the host cannot run in the time zone %s that oracle/ORACLE_ENV.json pins; its time zone is %s"
                        % (timezone, one_line(self.environment[1])))
         events = [tuple(line.split(" ")) for line in lines[2:]]
-        settled, current, ended = 0, None, False
+        settled, current, counted, ended = 0, None, None, False
         for event in events:
             expected = batch[settled] if settled < len(batch) else None
-            words = 4 if event[0] == "timeout" else 2
+            words = 4 if event[0] in ("timeout", "time") else 2
             if ended or (event != ("end",) and (len(event) != words or expected is None or event[1] != expected.id
                                                 or not all(TIME.match(word) for word in event[2:]))):
                 raise misfit
@@ -2268,17 +2275,19 @@ class Runner:
                     raise misfit
                 ended = True
             elif event[0] == "start" and current is None:
-                current = expected
+                current, counted = expected, None
+            elif event[0] == "time" and current is not None and counted is None:
+                counted = int(event[2])
             elif event[0] == "done" and current is not None:
                 try:
                     document = read_regular(os.path.join(directory, "out", "%d.json" % settled), "the document")
                     check_document(document, current)
                 except ValueError as error:
                     raise Stop(FAILED, "the host wrote for %s something that is not its result document: %s" % (current.shown(), error))
-                current.settle("ok", document=document)
+                current.settle("ok", document=document, counted=counted)
                 current, settled = None, settled + 1
             elif event[0] == "timeout" and current is not None and status == HOST_TIMEOUT:
-                current.settle("timeout", self.timeout_detail(timeout, int(event[2]), int(event[3])))
+                current.settle("timeout", self.timeout_detail(timeout, int(event[2]), int(event[3])), counted=int(event[2]))
                 current, settled = None, settled + 1
                 ended = True
             elif event[0] == "missing" and current is None:
@@ -2388,7 +2397,7 @@ class Runner:
             try:
                 self.forget_cpus()
                 results, left_out = self.settle(prefix, kinds, timeout, modules)
-                return Session(results, lock, left_out, self.repeated_results())
+                return Session(results, lock, left_out, self.repeated_results(), self.times)
             finally:
                 self.unstage()
                 if self.cpus is not None:
@@ -2663,6 +2672,8 @@ class Runner:
         self.own(self.sealed_parts + ("results",))
         self.own(self.work_parts + ("results",))
         self.forget_other_kind()
+        # Shared with the copies that run parts.
+        self.times = {}
         session = os.environ.get(SESSION) or None
         if session is not None and not SESSION_NAME.match(session):
             raise Stop(UNUSABLE, "%s names no session: it is 16 to 64 lowercase hexadecimal digits" % SESSION)
@@ -2736,6 +2747,8 @@ class Runner:
                 runner.launch([probe for probe in attempt if probe.status is None], token, timeout, timezone, classes)
                 if base is not None:
                     repeated.append((base, attempt))
+                else:
+                    self.times.update({(probe.holdout, probe.id): probe.counted for probe in attempt})
             with self.budget.lock:
                 self.timing["runs"] += time.monotonic() - ran
             return left, more, repeated

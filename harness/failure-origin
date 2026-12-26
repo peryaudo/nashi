@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Replay failed landing commands. See failure-origin.md and check-signature.md, version 1."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ sys.dont_write_bytecode = True
 import built_main
 from built_main import BUILD
 from check_details import AREA, CHECK_SUITES, CUT, ESCAPES, HOLDOUT_RATCHET, REDACTED_PROBE, details
-from check_worker import CHANGED_PROBES, Unavailable, unique_fields, worker
+from check_worker import CHANGED_PROBES, PROBE_ID, Unavailable, unique_fields, worker
 from flaky_observations import (append as record, eligible, landing_rows, ledger, observations,
                                 regular as regular_stream)
 from flaky_tests import ITEM_ID, listed_on_main
@@ -26,11 +27,19 @@ ROOT = Path(__file__).resolve().parent.parent
 # The replays rest on the full build (harness/build-kinds.md).
 if __name__ == "__main__":
     os.environ["NASHI_BUILD_KIND"] = "full"
+    # A replay runs what it asks for; it never judges an earlier run again.
+    os.environ.pop("NASHI_CONFORM_SESSION", None)
+    os.environ["NASHI_PROBE_TIMES"] = "1"
 MEMORY = Path("harness/state/failure-origin")
 # How long a row of a case in the ledger speaks against a verdict from one run of it alone, and how
 # often such a case then runs alone once more on each tree.
 SEEN_FAILING_NS = 7 * 24 * 3600 * 10**9
 MORE_RUNS = 2
+# Where tools/conform records the runs of the probes (failure-origin.md, "Probe run times").
+TIMES = Path(".build/conform/conformance/holdout/probe-times.jsonl")
+# A probe that ran out of its time is the item's only if main stayed below this part of its limit.
+MAIN_PART = (4, 5)
+TIMED_OUT = 'the probe did not finish on Linux: status "timeout" '
 PUBLIC_RATCHET = re.compile(rf"RATCHET (({AREA})/[A-Za-z0-9_]+) is listed in PASSING\.txt and is now ")
 # Lines of `tools/conform --changed` whose failure belongs to no single area.
 NO_AREA = (CUT, "FAIL regression ", "Traceback ", "conform: no probes match the filter ")
@@ -149,6 +158,99 @@ def names_compiler_error(report, wt):
     return not any(MACHINE_FAILURE.search(line) for line in said if not EXCERPT.match(line))
 
 
+def read_times(tree):
+    """The rows that the probe runs left in the tree, whose record it removes, and what is wrong
+    with the record or None. A time that cannot be read is None."""
+    path = tree / TIMES
+    try:
+        with regular_stream(path, os.O_RDONLY, "rb") as stream:
+            lines = stream.read().decode("utf-8").split("\n")
+        path.unlink()
+        rows = []
+        for line in filter(None, lines):
+            row = json.loads(line, object_pairs_hook=unique_fields)
+            if (not isinstance(row, dict) or row.get("version") != 1 or row.get("set") not in ("public", "holdout")
+                    or not all(isinstance(row.get(key), str) for key in ("id", "result"))
+                    or not all(type(row.get(key)) is bool for key in ("ratchet", "timed_out"))):
+                raise ValueError("invalid row")
+            for key, least in (("counted_ms", 0), ("limit_ms", 1)):
+                if type(row.get(key)) is not int or not least <= row[key] < 10**12:
+                    row[key] = None
+            rows.append(row)
+        return rows, None
+    except FileNotFoundError:
+        return [], None
+    except (OSError, ValueError, RecursionError):
+        if path.is_symlink() or path.is_file():
+            path.unlink()
+        return [], "unreadable record of the probe run times"
+
+
+def near_limit(row):
+    """Whether the run ran out of its time or came close to it. An unreadable time is the limit."""
+    part, whole = MAIN_PART
+    return (row["timed_out"] or row["counted_ms"] is None or row["limit_ms"] is None
+            or row["counted_ms"] * whole >= row["limit_ms"] * part)
+
+
+def failed_by_value(row):
+    return row["result"] not in ("PASS", "QUARANTINED") and not row["timed_out"]
+
+
+def reported_timeouts(lines):
+    """The public probes whose listed line in the report says that they ran out of their time."""
+    found, probe = set(), None
+    for line in lines:
+        if match := PUBLIC_RATCHET.match(line):
+            probe = line.split(" ")[1]
+        elif not line.startswith("    "):
+            probe = None
+        elif probe and line.strip().startswith(TIMED_OUT.strip()):
+            found.add(probe)
+    return found
+
+
+def timed_probes(unit, command, first, landed, reported, said, main):
+    """The probes by which a unit is judged by its times, as (set, id), or nothing where none of
+    its probes ran out of its time (failure-origin.md, "A probe at its limit")."""
+    if not CHANGED_PROBES.fullmatch(command) or len(unit) != 2:
+        return []
+    name = unit[1]
+    ran = [row for rows in first.values() for row in rows]
+    if PROBE_ID.fullmatch(name):
+        probes = {("public", name)}
+    elif re.fullmatch(AREA, name) and not any((match := OVERFIT.match(line)) and match[1] == name for line in said):
+        probes = {(row["set"], row["id"]) for row in [*ran, *(row for row in landed if row["timed_out"])]
+                  if row["set"] == "holdout" and row["ratchet"] and row["id"].rsplit("/", 1)[0] == name}
+    else:
+        return []
+    # Only a probe that this tree's runs record and that main has can be judged by its times.
+    item = {(row["set"], row["id"]) for row in first["item"]}
+    probes = sorted(probe for probe in probes & item
+                    if (main / "conformance" / ("probes" if probe[0] == "public" else "holdout")
+                        / (probe[1] + ".swift")).is_file())
+    timed = any(row["timed_out"] for row in [*ran, *landed] if (row["set"], row["id"]) in probes)
+    return probes if probes and (timed or name in reported) else []
+
+
+def judged_by_times(probes, runs):
+    """The verdict of a unit's probes, or None where one failed by a value, and the runs of each
+    probe on each tree. `runs` are the rows of every run, by tree."""
+    missing = dict(result="PASS", timed_out=False, counted_ms=None, limit_ms=None)
+    verdicts, times = [], {}
+    for probe in probes:
+        rows = {side: [row for run in runs[side]
+                       for row in [r for r in run if (r["set"], r["id"]) == probe] or [missing]] for side in runs}
+        if any(failed_by_value(row) for side in rows for row in rows[side]):
+            return None, {}
+        times[probe] = {side: [row["counted_ms"] for row in rows[side]] for side in rows}
+        if any(map(near_limit, rows["main"])):
+            verdicts.append("main")
+        else:
+            verdicts.append("item" if all(row["timed_out"] for row in rows["item"]) else "varying")
+    return next(verdict for verdict in ("item", "main", "varying") if verdict in verdicts), times
+
+
 def read_record(slug):
     """The record of the item's last landing, or None before there is one."""
     path = ROOT / MEMORY / (slug + ".json")
@@ -160,7 +262,11 @@ def read_record(slug):
     except FileNotFoundError:
         return None
     lists = ("varying", "previous", "main")
-    if (not isinstance(saved, dict) or set(saved) != {"version", "landing", *lists}
+    timed = saved.get("timed", {}) if isinstance(saved, dict) else None
+    if (not isinstance(saved, dict) or set(saved) - {"timed"} != {"version", "landing", *lists}
+            or not isinstance(timed, dict)
+            or any(not isinstance(digests, list) or not all(isinstance(d, str) for d in digests)
+                   for digests in timed.values())
             or saved["version"] != 1 or type(saved["landing"]) is not int
             or any(not isinstance(saved[key], list) or not all(isinstance(name, str) for name in saved[key])
                    for key in lists)):
@@ -223,10 +329,11 @@ def recheck(revision, units, item=None):
     if len(wanted) != len(units):
         raise ValueError("duplicate main recheck unit")
     # Without the holding item's record, a failure may need the whole command.
-    reproduced = []
+    reproduced, timed = [], {}
     if item is not None:
         try:
-            reproduced = (read_record(item.replace("/", "_")) or {}).get("main", [])
+            saved = read_record(item.replace("/", "_")) or {}
+            reproduced, timed = saved.get("main", []), saved.get("timed", {})
         except (OSError, ValueError, RecursionError):
             sys.stderr.write("failure-origin: unreadable replay record; replaying whole commands\n")
     signature = load_signature()
@@ -234,12 +341,21 @@ def recheck(revision, units, item=None):
         requests = {command: recheck_request(tree, command, lines, [u for u in units if u[0] == command], reproduced)
                     for command, lines in commands.items()}
         status, results = worker(tree, "main", requests)
+        rows, problem = read_times(tree)
+        if problem:
+            raise Unavailable(problem)
         if status != "results":
             raise Unavailable(replay_reason(status, results, "main"))
         failures = {command: output.split("\n") for command, code, output in results if code}
         held = HoldoutNames(tree)
         observed = signature["failure_units"](failures, False, held)
         unnamed = {held.safe(command) for command, lines in failures.items() if not details(command, lines, False)}
+    # A unit that was judged by its times is resolved only well below the limit.
+    for unit in wanted:
+        for digest in timed.get(unit[1], []) if len(unit) == 2 else []:
+            runs = [row for row in rows if hashlib.sha256(row["id"].encode()).hexdigest() == digest]
+            if not runs or any(map(near_limit, runs)):
+                return False
     # A failed command with no details cannot establish that any of its units passed.
     return all(unit not in observed and unit[0] not in unnamed
                and (len(unit) > 1 or unit[0] not in failures) for unit in wanted)
@@ -385,7 +501,47 @@ def classify(item):
             raise Unavailable(replay_reason(status, results, "main"))
         return results
 
-    ledger_error, repeats = None, []
+    ledger_error, repeats, times_error = None, [], None
+    verdicts, timed_answer, timed_record = {}, [], {}
+
+    def recorded(tree):
+        nonlocal times_error
+        rows, problem = read_times(tree)
+        times_error = problem or times_error
+        return rows
+
+    def judge_times(main, item_results, main_results, landed, first):
+        """Runs the probes that ran out of their time twice more on each tree and judges their units
+        by every run's counted time."""
+        by_safe = {held.safe(command): command for command in commands}
+        reported = reported_timeouts([line for lines in commands.values() for line in lines])
+        said = [line for lines in commands.values() for line in lines]
+        said += [line for _, _, output in [*item_results, *main_results] for line in output.split("\n")]
+        units = {unit: probes for unit in original if unit[0] in by_safe
+                 if (probes := timed_probes(unit, by_safe[unit[0]], first, landed, reported, said, main))}
+        if not units:
+            return
+        request = {}
+        for unit, probes in units.items():
+            wanted = request.setdefault(by_safe[unit[0]], {"probes": set()})
+            wanted["probes"].update(probe for _, probe in probes)
+        request = {command: {"probes": sorted(wanted["probes"])} for command, wanted in request.items()}
+        runs = {side: [rows] for side, rows in first.items()}
+        for _ in range(MORE_RUNS):
+            run_item(request)
+            runs["item"].append(recorded(wt))
+            run_main(main, request)
+            runs["main"].append(recorded(main))
+        for unit, probes in sorted(units.items()):
+            verdict, times = judged_by_times(probes, runs)
+            if verdict is None:
+                continue
+            verdicts[unit] = verdict
+            # A holdout probe's times are withheld with its name.
+            withheld = any(kind == "holdout" for kind, _ in probes)
+            timed_answer.append(dict(unit=unit, **({"withheld": True} if withheld else times[probes[0]])))
+            if verdict == "main":
+                timed_record[unit[1]] = sorted(hashlib.sha256(probe.encode()).hexdigest() for _, probe in probes)
 
     def run_again(main, command, name):
         """Run a case that failed alone on the item and passed alone on main twice more on each tree.
@@ -456,7 +612,10 @@ def classify(item):
     try:
         branch, baseline, main_tip = set(), set(), None
         if requests:
+            # What the failed landing's own run left, which no replay may be read with.
+            landed = recorded(wt)
             item_results = run_item(requests)
+            first = {"item": recorded(wt), "main": []}
             # A rate of an area that main has no probe of cannot be main's: where that is all
             # there is to run on main, no tree of main is checked out and built.
             if (any("overfit" in request for request in requests.values() if isinstance(request, dict))
@@ -468,12 +627,14 @@ def classify(item):
                 with main_tree("refs/heads/main") as main:
                     main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
                     main_results = run_main(main, requests)
+                    first["main"] = recorded(main)
                     again = undecided(item_results, main_results, main)
                     if again:
                         whole = {command: commands[command] for command in again}
                         narrowed.difference_update(map(held.safe, again))
                         item_results = [row for row in item_results if row[0] not in whole] + run_item(whole)
                         main_results = [row for row in main_results if row[0] not in whole] + run_main(main, whole)
+                    judge_times(main, item_results, main_results, landed, first)
             branch, baseline = units(item_results), units(main_results)
             # A case is the item's only if it failed every run there and passed every run on main.
             branch -= {row["unit"] for row in repeats
@@ -487,6 +648,11 @@ def classify(item):
     repeated = original & branch
     varying = sorted(original - branch)
     answer = dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
+    for unit, verdict in verdicts.items():
+        if unit in original:
+            for key in ("item", "main", "varying"):
+                answer[key] = sorted(set(answer[key]) - {unit} | ({unit} if key == verdict else set()))
+    varying = answer["varying"]
     if requests:
         answer["replayed"] = dict(narrow=sorted(unit for unit in original if unit[0] in narrowed),
                                   whole=sorted(unit for unit in original if unit[0] not in narrowed))
@@ -494,8 +660,13 @@ def classify(item):
             answer["seen_alone"] = alone
         if rows := [row for row in repeats if row["unit"] in original]:
             answer["repeated"] = rows
+        if rows := [row for row in timed_answer if row["unit"] in original]:
+            answer["timed"] = rows
+    if times_error:
+        answer["record_error"] = "probe times: " + times_error
     if ledger_error:
-        answer["record_error"] = "flaky observations: ledger diagnostic redacted" if held.named(ledger_error) else ledger_error
+        diagnostic = "flaky observations: ledger diagnostic redacted" if held.named(ledger_error) else ledger_error
+        answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"), diagnostic)))
     try:
         rows, unobserved = landing_rows(ROOT, item, branch_tip, main_tip, landing_time, varying, commands)
         if unobserved:
@@ -516,7 +687,8 @@ def classify(item):
         return sorted(unit[1] for unit in found if len(unit) == 2 and unit[0] in narrowed)
 
     try:
-        remember(slug, landing=landing_time, varying=shown(varying), previous=previous or [], main=shown(answer["main"]))
+        remember(slug, landing=landing_time, varying=shown(varying), previous=previous or [], main=shown(answer["main"]),
+                 **({"timed": timed_record} if timed_record else {}))
     except (OSError, ValueError) as error:
         memory_error = str(error)
     if memory_error:

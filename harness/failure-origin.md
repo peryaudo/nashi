@@ -150,7 +150,8 @@ Other failed commands run as reported.
 The last rule and `--recheck` read `harness/state/failure-origin/<slug>.json` in the root
 checkout, format version 1: an object with integer `version` 1, integer
 `landing` (the report's modification time in Unix nanoseconds) and string
-arrays `varying`, `previous` and `main`. `varying` and `main` name the units,
+arrays `varying`, `previous` and `main`, and optionally the object `timed` of
+[a probe at its limit](#a-probe-at-its-limit). `varying` and `main` name the units,
 by their second signature field, that narrow replays of that landing called
 varying and `main`.
 `previous` is the list read for it, which a second reading of the same
@@ -226,6 +227,64 @@ On 2026-12-25 the replay of one XCTest case
 (`UnimplementedTests.testMessageNamesTheAPIAndWhereItIsDeclared`) took 9 s on an item tree that is
 built and 60 s on a fresh tree, about 70 s for both. The whole command on both trees took over 70
 minutes for `SwiftUI/Toolbars` on 2026-12-24 (the item's figure).
+
+## A probe at its limit
+
+A probe whose time is close to its limit passes and fails by chance on either tree, so one repeat
+does not lay it to anyone (ADR-0362, decision (5)). This applies to a unit of a `tools/conform
+--changed` that is a public probe, or the area of a holdout ratchet line, when a probe of it ended
+with the status `timeout`: in a replay on either tree, in the failed landing's own run, or, for a
+public probe, as the report says. The probes of an area unit are the holdout probes of it that a run
+called a ratchet violation. An area that an `OVERFIT` line names is judged as before, and so is a
+probe that main does not have or that the item's replay did not record.
+
+Each such probe runs alone twice more on each tree, on the builds the replays made
+(`tools/conform --alone`). Every replay run of it counts, the passed ones too: the first and the two
+alone, on each tree. The landing's own run does not. In order:
+
+- a probe that failed by a value in any of these runs (not `PASS` and not by its time) is judged by
+  the [classification](#classification) below;
+- it is `main`'s if a run on main ran out of its time or came to 4/5 of its limit or more
+  (8 of 10 seconds; `MAIN_PART` of `harness/failure-origin`, the one place that states it);
+- else it is the item's if it ran out of its time in every run on the item;
+- else it is `varying`.
+
+A time that cannot be read, or a run that left no record on main, counts as at the limit. A unit of
+several probes is the item's if one of them is, else `main`'s if one is. A record that cannot be read
+is reported in `record_error` with the prefix `probe times: `; a replay on main with such a record
+counts its probes as at the limit.
+
+The answer has `timed`, absent when empty, one row for each unit so judged, with the counted
+milliseconds of every run by tree, `null` for one that could not be read. A holdout unit's row is
+`withheld` and has no times:
+
+```json
+{"timed":[{"unit":["<command>","Demo/One/p"],"item":[10002,10004,9100],"main":[10001,9000,8800]},{"unit":["<command>","Demo/Two"],"withheld":true}]}
+```
+
+The [replay record](#narrow-replay-of-a-probe-run) holds in `timed`, for each unit these rules called
+`main`'s, the SHA-256 of its probes' ids. [`--recheck`](#rechecking-a-main-hold) calls such a unit
+resolved only if every run of those probes on the new main ended below 4/5 of the limit.
+
+### Probe run times, version 1
+
+A run of `tools/conform --changed` or `--smoke` in a replay (`NASHI_PROBE_TIMES=1`, which
+`harness/failure-origin` sets), a run of them in a landing (`NASHI_LANDING_HOLDOUT_REPORT=1`) in which
+a listed probe ran out of its time, and every run of `--alone` appends to
+`.build/conform/conformance/holdout/probe-times.jsonl` of its checkout one JSON object on a line for
+each probe it judged, with these fields. The file names holdout probes, so it lies where the hook
+keeps implementers out. `harness/failure-origin` reads and removes it after each replay.
+
+| Field | Value |
+|---|---|
+| `version` | the integer 1 |
+| `set` | `public` or `holdout` |
+| `id` | the probe's id |
+| `result` | the judge's verdict (`PASS`, `FAIL`, ...) |
+| `ratchet` | whether the run called it a ratchet violation |
+| `timed_out` | whether it ran out of its time |
+| `counted_ms` | its [counted time](../conformance/ProbeKit/Linux/README.md#the-time-of-a-probe) in whole milliseconds, or `null` where the host told none |
+| `limit_ms` | the time it had |
 
 ## Classification
 

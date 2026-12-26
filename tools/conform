@@ -53,6 +53,11 @@ Usage:
       when a probe under them that is listed as passing no longer passes, when the public and
       holdout pass rates of --area differ by more than 10 points, or when a regression case of
       the modules fails. A holdout failure prints its area and, at landing, its sealed report path.
+  tools/conform --alone <file> [--timeout <seconds>]
+      Each probe the file lists, public and holdout, built and run by itself, for
+      harness/failure-origin, which reads the record every probe run of --changed, --smoke and
+      --alone appends (harness/failure-origin.md, "Probe run times"). Prints a count, judges
+      nothing and exits 0 when the probes were run.
   tools/conform --regressions [--modules <Module>[,<Module>...]] [--json]
       The regression cases alone (below), of every module or of the modules named: no probe
       of the tree is built or run. Exits 0 when every case passes or there is none, 1 when one
@@ -973,6 +978,7 @@ class Sessions:
         self.repetitions = getattr(sessions[0], "repetitions", ())
         self.target_areas = frozenset(target_areas)
         self.left_out = frozenset().union(*(session.left_out for session in sessions))
+        self.times = {probe: time for session in sessions for probe, time in getattr(session, "times", {}).items()}
         self._sessions = sessions
         self._lock = lock
 
@@ -1414,6 +1420,60 @@ def same_as_serial(args, root):
 OVERFIT_RECORD_PREFIX = ".holdout-names-overfit-"
 
 
+# The record of each probe's run of harness/failure-origin.md, "Probe run times, version 1". It
+# names holdout probes, so it lies where the hook keeps implementers out.
+PROBE_TIMES = (".build", "conform", "conformance", "holdout", "probe-times.jsonl")
+
+
+def record_times(root, report, session, timeout):
+    """Appends a line for each probe judged: its verdict and the counted time the run told."""
+    path = Path(root)
+    for part in PROBE_TIMES[:-1]:
+        path /= part
+        path.mkdir(exist_ok=True)
+        if path.is_symlink():
+            raise judge.ConformError("the directory of the probe run times is a symbolic link")
+    times = getattr(session, "times", {})
+    violations = {(violation["set"], violation["id"]) for violation in report.ratchet}
+    lines = []
+    for entry in report.entries:
+        holdout = entry["set"] == judge.HOLDOUT
+        lines.append(json.dumps({
+            "version": 1, "set": entry["set"], "id": entry["id"], "result": entry["result"],
+            "ratchet": (entry["set"], entry["id"]) in violations,
+            "timed_out": any(detail.startswith(judge.TIMED_OUT) for detail in entry.get("details", ())),
+            "counted_ms": times.get((holdout, entry["id"])), "limit_ms": round(timeout * 1000)}) + "\n")
+    descriptor = os.open(path / PROBE_TIMES[-1], os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+    with os.fdopen(descriptor, "a", encoding="utf-8") as stream:
+        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+            raise judge.ConformError("the record of the probe run times is not a regular file")
+        stream.write("".join(lines))
+
+
+def alone(args, root):
+    """--alone: each probe the file lists, public and holdout, built and run by itself. It judges
+    nothing but the record of its run."""
+    with open(args.alone, encoding="utf-8") as f:
+        probes = f.read().split()
+    if not probes or not all(judge.FILTER.match(probe) and probe.count("/") == 2 for probe in probes):
+        raise judge.ConformError("the list of probes to run alone lists none, or a line that is not <Module>/<Area>/<name>")
+    listed = read_target_areas(root)
+    check_listed(root, listed)
+    for probe in probes:
+        args.filter, args.holdout = probe, True
+        session, refused = run_probes(root, args, "plain", None, listed)
+        if refused is not None:
+            raise refused
+        try:
+            report = judge.run(root, prefix=probe, holdout=True, results_dir=session.results, mode="plain", write=False,
+                               target_areas=getattr(session, "target_areas", frozenset()))
+            record_times(root, report, session, args.timeout)
+        finally:
+            session.close()
+    print("conform: ran %d probe%s alone" % (len(probes), "" if len(probes) == 1 else "s"))
+    return 0
+
+
 def landing_holdout_report(root, report):
     """Write the private list described in harness/check-signature.md, version 1."""
     ids = sorted({v["id"] for v in report.ratchet if v["set"] == judge.HOLDOUT})
@@ -1471,6 +1531,11 @@ def changed(args, root):
         try:
             report = judge.run(root, prefix=prefix, holdout=True, results_dir=session.results, mode="plain", write=False,
                                target_areas=getattr(session, "target_areas", frozenset()))
+            replayed = os.environ.get("NASHI_PROBE_TIMES") == "1"
+            # A landing records only what says that a listed probe ran out of its time there.
+            if replayed or os.environ.get("NASHI_LANDING_HOLDOUT_REPORT") == "1" and any(
+                    detail.startswith(judge.TIMED_OUT) for violation in report.ratchet for detail in violation["details"]):
+                record_times(root, report, session, getattr(args, "timeout", runner.DEFAULT_TIMEOUT))
         finally:
             session.close()
         report.overfit = [area for area in report.overfit if area == args.area]
@@ -1648,6 +1713,7 @@ def main(argv=None):
     parser.add_argument("--retract-chance-passes", action="store_true", help="take chance passes off the lists of passing probes (ADR-0056); harness/merge-request only")
     parser.add_argument("--adr", type=int, help="with --retract-chance-passes: the number of the decision that allows it")
     parser.add_argument("--changed", metavar="MODULE[,MODULE...]", help="the probes' part of `make check`: run the probes of these modules alone and hold them to the lists of passing probes")
+    parser.add_argument("--alone", metavar="FILE", help="run each probe this file lists by itself and record its time (harness/failure-origin.md)")
     parser.add_argument("--smoke", metavar="FILE", help="with or without --changed: also run the areas this file lists (conformance/SMOKE.txt)")
     parser.add_argument("--area", metavar="MODULE/AREA", help="with --changed: the item's area, held to the overfit rule")
     parser.add_argument("--same-as-serial", action="store_true", help="run every probe serially and at once and compare what each settles")
@@ -1700,13 +1766,17 @@ def main(argv=None):
         if refused_command(os.path.dirname(HERE)):
             return 2
         return retract_chance_passes(args, os.path.dirname(HERE))
-    if args.changed is not None or args.smoke is not None:
+    if args.alone is not None:
+        others = [name for name, value in vars(args).items() if name not in ("alone", "timeout") and value != parser.get_default(name)]
+        if others:
+            parser.error("--alone takes --timeout alone, not --%s" % others[0].replace("_", "-"))
+    if args.changed is not None or args.smoke is not None or args.alone is not None:
         if args.timeout is None:
             args.timeout = runner.DEFAULT_TIMEOUT
         if refused_command(os.path.dirname(HERE)):
             return 2
         try:
-            return changed(args, os.path.dirname(HERE))
+            return (alone if args.alone is not None else changed)(args, os.path.dirname(HERE))
         except judge.ConformError as error:
             print("conform: %s" % one_line(error), file=sys.stderr)
             return 2

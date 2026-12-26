@@ -1970,6 +1970,84 @@ class Ratchet(Case):
         self.assertEqual(self.tree.read(second), "M/A/h\n")
         self.assertEqual(self.tree.read(first), f"{hidden}\n")
 
+    def test_changed_records_the_run_of_each_probe_in_the_format_of_failure_origin(self):
+        self.tree.probe("M/A/q", actual=2)
+        self.tree.probe("M/A/h", HOLDOUT)
+        record = os.path.join(self.tree.root, ".build/conform/conformance/holdout/probe-times.jsonl")
+        namespace = runpy.run_path(CONFORM)
+        session = SimpleNamespace(results=self.tree.results, close=lambda: None,
+                                  times={(False, "M/A/q"): 9001})
+        args = SimpleNamespace(changed="M", smoke=None, area=None, timeout=10)  # limit: input, recorded back in milliseconds
+        changed = namespace["changed"]
+        for asked in ("0", "1"):
+            with unittest.mock.patch.dict(os.environ, {"NASHI_PROBE_TIMES": asked, "NASHI_LANDING_HOLDOUT_REPORT": "0"}), \
+                    unittest.mock.patch.dict(changed.__globals__, {"run_probes": lambda *args: (session, None)}), \
+                    redirect_stdout(io.StringIO()):
+                changed(args, self.tree.root)
+            self.assertEqual(os.path.exists(record), asked == "1")
+        with open(record, encoding="utf-8") as f:
+            rows = sorted((json.loads(line) for line in f), key=lambda row: row["id"])
+        shared = dict(version=1, limit_ms=10000, timed_out=False)
+        self.assertEqual([row for row in rows if row["id"] != "M/A/p"], [dict(shared, set="holdout", id="M/A/h", result="PASS", ratchet=False, counted_ms=None),
+                                dict(shared, set="public", id="M/A/q", result="FAIL", ratchet=True, counted_ms=9001)])
+
+    def test_a_landing_records_its_runs_only_when_a_listed_probe_ran_out_of_its_time(self):
+        self.tree.probe("M/A/q", actual=2)
+        record = os.path.join(self.tree.root, ".build/conform/conformance/holdout/probe-times.jsonl")
+        changed = runpy.run_path(CONFORM)["changed"]
+        session = SimpleNamespace(results=self.tree.results, close=lambda: None)
+        args = SimpleNamespace(changed="M", smoke=None, area=None)
+
+        def run():
+            with unittest.mock.patch.dict(os.environ, {"NASHI_PROBE_TIMES": "0", "NASHI_LANDING_HOLDOUT_REPORT": "1"}), \
+                    unittest.mock.patch.dict(changed.__globals__, {"run_probes": lambda *args: (session, None)}), \
+                    redirect_stdout(io.StringIO()):
+                changed(args, self.tree.root)
+
+        run()
+        self.assertFalse(os.path.exists(record))
+        judge_run = changed.__globals__["judge"].run
+
+        def timed_out(*given, **options):
+            report = judge_run(*given, **options)
+            violated = {violation["id"] for violation in report.ratchet}
+            for violation in [*report.ratchet, *(entry for entry in report.entries if entry["id"] in violated)]:
+                violation["details"] = [changed.__globals__["judge"].TIMED_OUT + "of its limit"]
+            return report
+
+        with unittest.mock.patch.object(changed.__globals__["judge"], "run", timed_out):
+            run()
+        with open(record, encoding="utf-8") as f:
+            self.assertIn(("M/A/q", True), [(row["id"], row["timed_out"]) for row in map(json.loads, f)])
+
+    def test_alone_runs_and_records_each_listed_probe_by_itself(self):
+        self.tree.probe("M/A/q", actual=2)
+        self.tree.probe("M/A/h", HOLDOUT)
+        record = os.path.join(self.tree.root, ".build/conform/conformance/holdout/probe-times.jsonl")
+        alone = runpy.run_path(CONFORM)["alone"]
+        listed = os.path.join(self.tree.root, "alone.txt")
+        session = SimpleNamespace(results=self.tree.results, close=lambda: None)
+        asked = []
+
+        def run_probes(root, args, *rest):
+            asked.append((args.filter, args.holdout))
+            return session, None
+
+        def run(text):
+            with open(listed, "w", encoding="utf-8") as f:
+                f.write(text)
+            with unittest.mock.patch.dict(alone.__globals__, {"run_probes": run_probes}), redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(alone(SimpleNamespace(alone=listed, timeout=10), self.tree.root), 0)  # limit: input, only recorded
+            return out.getvalue()
+
+        self.assertEqual(run("M/A/q\nM/A/h\n"), "conform: ran 2 probes alone\n")
+        self.assertEqual(asked, [("M/A/q", True), ("M/A/h", True)])
+        with open(record, encoding="utf-8") as f:
+            self.assertEqual([(row["id"], row["result"]) for row in map(json.loads, f)], [("M/A/q", "FAIL"), ("M/A/h", "PASS")])
+        for text in ("", "M/A\n"):
+            with self.subTest(text=text), self.assertRaises(alone.__globals__["judge"].ConformError):
+                run(text)
+
     def test_a_plain_run_reports_violations_in_its_scope(self):
         self.tree.probe("M/B/p")
         self.tree.probe("M/A/q", actual=2)

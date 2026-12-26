@@ -122,7 +122,10 @@ it reads a JSON object mapping each command in report order to its diagnostic li
 array of distinct areas. The object may also have `"overfit"`, one of those
 areas, which the run holds to the overfit rule. The worker then runs the probes of those areas alone
 ([narrow replay](failure-origin.md#narrow-replay-of-a-probe-run)) and returns the row under the
-requested command. For the `conformance/ProbeKit/check-suites` command of `tools/check` the value may
+requested command. It may also be `{"probes": ["<Module>/<Area>/<name>", ...]}`, a nonempty array of
+distinct probe ids, which the worker runs each by itself for [the record of their
+times](failure-origin.md#a-probe-at-its-limit); a `main` request of such values and of `cases` alone
+runs no build of its own before. For the `conformance/ProbeKit/check-suites` command of `tools/check` the value may
 instead be `{"cases": ["<name>", ...]}`, a nonempty array of distinct Swift cases and Python test IDs.
 The worker then runs those alone ([narrow replay](failure-origin.md#narrow-replay-of-test-cases)). A
 row of such a run has status 0 or 1 as the whole command would, or 2 where the run gave no verdict. A

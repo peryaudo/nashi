@@ -21,6 +21,7 @@ PROBES = rf"tools/conform(?:{SMOKE}| --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})
 FUZZ = rf"tools/conform --fuzz {MODULE} --check"
 CHANGED_PROBES = re.compile(rf"tools/conform --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?")
 AREA = re.compile(rf"{MODULE}/{MODULE}")
+PROBE_ID = re.compile(rf"{MODULE}/{MODULE}/[A-Za-z0-9_]+")
 TEST_ID = re.compile(r"test_\w+\.\w+\.\w+")
 
 
@@ -147,6 +148,23 @@ def replay_areas(command, areas, tree, env, check, overfit=None):
     return command, code, output
 
 
+def replay_alone(command, probes, tree, env, check):
+    """Runs each of these probes by itself, for the record of its counted times
+    (failure-origin.md, "A probe at its limit")."""
+    build = tree
+    for part in (".build", "conform", "conformance", "holdout"):
+        build /= part
+        build.mkdir(exist_ok=True)
+        if build.is_symlink():
+            raise Unavailable("invalid build directory")
+    # The list names holdout probes, so it lies beside the run's other sealed files.
+    with tempfile.NamedTemporaryFile("w", dir=build, prefix="alone-", suffix=".txt") as listed:
+        listed.write("".join(probe + "\n" for probe in probes))
+        listed.flush()
+        _, code, output = check["step"](f"tools/conform --alone {shlex.quote(str(Path(listed.name).relative_to(tree)))}", tree, env)
+    return command, code, output
+
+
 def replay_tests(command, request, tree, env, check):
     """Run the named Python tests by themselves and, when asked, the whole command for its other units
     (check-signature.md, "Python tests of testSwiftPMBuildCommand")."""
@@ -181,6 +199,10 @@ def of_cases(request):
     return isinstance(request, dict) and "cases" in request
 
 
+def of_probes(request):
+    return isinstance(request, dict) and "probes" in request
+
+
 def replay(commands, check, main=False):
     from checkout_env import checkout_env
 
@@ -195,8 +217,9 @@ def replay(commands, check, main=False):
     eligible = check.get("QUARANTINABLE", set())
     entries = check["flaky_tests"].read(tree, eligible) if eligible.intersection(commands) else set()
     build = check["BUILD"]
-    # Named cases build what holds them; every other command needs main's whole build.
-    if main and not all(map(of_cases, commands.values())):
+    # Named cases build what holds them, and probes run alone use the build that ran them before;
+    # every other command needs main's whole build.
+    if main and not all(of_cases(lines) or of_probes(lines) for lines in commands.values()):
         built = check["step"](build, tree, env)
         if built[1]:
             raise Unavailable("main build failed")
@@ -218,6 +241,8 @@ def replay(commands, check, main=False):
         elif of_cases(lines):
             import replay_cases
             result = replay_cases.replay(command, lines["cases"], tree, env, check["step"])
+        elif of_probes(lines):
+            result = replay_alone(command, lines["probes"], tree, env, check)
         elif isinstance(lines, dict):
             result = replay_areas(command, lines["areas"], tree, env, check, lines.get("overfit"))
         else:
@@ -249,6 +274,11 @@ def replay_request(value):
         return (isinstance(cases, list) and bool(cases)
                 and all(isinstance(case, str) and is_case(case) for case in cases)
                 and len(set(cases)) == len(cases))
+    if isinstance(value, dict) and set(value) == {"probes"}:
+        probes = value["probes"]
+        return (isinstance(probes, list) and bool(probes)
+                and all(isinstance(probe, str) and PROBE_ID.fullmatch(probe) for probe in probes)
+                and len(set(probes)) == len(probes))
     return (isinstance(value, dict) and set(value) - {"overfit"} == {"areas"} and isinstance(value["areas"], list)
             and bool(value["areas"]) and all(isinstance(area, str) and AREA.fullmatch(area) for area in value["areas"])
             and len(set(value["areas"])) == len(value["areas"])

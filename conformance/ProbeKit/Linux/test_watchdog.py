@@ -153,6 +153,14 @@ class Watchdog(unittest.TestCase):
     def run_host(self, probe, milliseconds, rivals=0, host=None):
         """Runs one probe, on one processor with `rivals` busy processes when there are any.
         Returns the host's status, the words of its last journal line, and the seconds it took."""
+        status, lines, seconds = self.run_timed(probe, milliseconds, rivals, host)
+        return status, lines[-1].split(" "), seconds
+
+    def run_lines(self, probe, milliseconds):
+        status, lines, _ = self.run_timed(probe, milliseconds)
+        return status, lines
+
+    def run_timed(self, probe, milliseconds, rivals=0, host=None):
         directory = tempfile.mkdtemp(dir=self.home)
         plan = os.path.join(directory, "plan.txt")
         with open(plan, "w") as f:
@@ -176,7 +184,7 @@ class Watchdog(unittest.TestCase):
             lines = f.read().splitlines()
         if lines[-1] == "end":
             lines.pop()
-        return done.returncode, lines[-1].split(" "), seconds
+        return done.returncode, lines, seconds
 
     def timed_out(self, probe, milliseconds, **options):
         status, words, _ = self.run_host(probe, milliseconds, **options)
@@ -188,6 +196,15 @@ class Watchdog(unittest.TestCase):
         status, words, seconds = self.run_host("busy", 2000, rivals=5)  # limit: the wait it must not count is longer
         self.assertEqual((status, words), (0, ["done", "Watch/Dog/busy"]))
         self.assertGreater(seconds, 3.0, "the probe was not kept off the processor")
+
+    def test_a_probe_that_finishes_states_its_counted_time_before_done(self):
+        status, lines = self.run_lines("busy", 60000)  # limit: not reached
+        self.assertEqual(status, 0)
+        self.assertEqual(lines[-1], "done Watch/Dog/busy")
+        words = lines[-2].split(" ")
+        self.assertEqual(words[:2], ["time", "Watch/Dog/busy"])
+        self.assertGreater(int(words[2]), 0)
+        self.assertGreaterEqual(int(words[3]), 0)
 
     def test_a_wait_the_kernel_has_not_yet_added_to_its_figure_is_not_counted(self):
         status, words, seconds = self.run_host("short_of_cpu", 500, rivals=1)  # limit: the wait it must not count is longer

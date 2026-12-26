@@ -798,6 +798,7 @@ printed on standard error after `ProbeHost: `.
 | `env <locale> <timezone>` | second: the identifiers of the current locale and time zone |
 | `stop environment` | after `env` when the time zone is not the plan's; the host then exits with status 65. Only this line says so: status 65 without it is not the host's |
 | `start <id>` | before a probe runs |
+| `time <id> <counted> <waiting>` | before the `done` of a probe that ran, with its [times](#the-time-of-a-probe) in whole milliseconds; a probe without it has no time |
 | `done <id>` | after the probe's document is written |
 | `timeout <id> <counted> <waiting>` | when the probe passed `timeout_ms` or the wall-clock bound ("The time of a probe"), with both times in whole milliseconds; the host then exits with status 70. The counted time is at least `timeout_ms` exactly when that limit was passed |
 | `missing <id>` | in place of `start` and `done`, when the table has no such probe |

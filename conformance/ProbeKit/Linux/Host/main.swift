@@ -275,10 +275,29 @@ final class HostWatchdog: @unchecked Sendable {
         lock.unlock()
     }
 
-    func disarm() {
+    /// Ends the watch and returns the probe's counted and waiting time in whole milliseconds,
+    /// which add up to its wall-clock time.
+    func disarm() -> (counted: UInt64, waiting: UInt64)? {
+        let figures = MainThread.figures()
         lock.lock()
+        defer {
+            lock.unlock()
+        }
+        guard let watch = current else {
+            return nil
+        }
         current = nil
-        lock.unlock()
+        let wall = monotonicNanoseconds() - watch.began
+        let counted = (wall - HostWatchdog.waiting(figures, since: watch, wall: wall)) / 1_000_000
+        return (counted, wall / 1_000_000 - counted)
+    }
+
+    /// What of `wall` the main thread stood runnable without a processor.
+    private static func waiting(_ figures: MainThread?, since watch: Watch, wall: UInt64) -> UInt64 {
+        guard let figures, let before = watch.waitedBefore, figures.waited > before else {
+            return 0
+        }
+        return min(figures.waited - before, wall)
     }
 
     private func watch() -> Never {
@@ -300,10 +319,7 @@ final class HostWatchdog: @unchecked Sendable {
             return
         }
         let figures = MainThread.figures()
-        var waiting: UInt64 = 0
-        if let figures, let before = watch.waitedBefore, figures.waited > before {
-            waiting = min(figures.waited - before, wall)
-        }
+        let waiting = HostWatchdog.waiting(figures, since: watch, wall: wall)
         // The kernel adds a wait to its figure when the wait ends: a thread that may be in one,
         // runnable and not seen to run since the look before, is judged at a later look.
         let ranBefore = watch.ranAtLastLook
@@ -388,11 +404,14 @@ final class HostRun {
         let recorder = Recorder(probeID: entry.id, publicClassNames: plan.classes)
         probe.run(recorder)
         let document = recorder.resultJSON(sourceSHA256: entry.sourceSHA256)
-        watchdog.disarm()
+        let time = watchdog.disarm()
         do {
             try Data(document.utf8).write(to: output.appendingPathComponent("\(index).json"), options: .atomic)
         } catch {
             fatalError("ProbeHost: a result document cannot be written: \(error)")
+        }
+        if let time {
+            journal.write("time \(entry.id) \(time.counted) \(time.waiting)")
         }
         journal.write("done \(entry.id)")
         return true

@@ -4828,7 +4828,7 @@ echo '{"item":[],"main":[],"varying":[]}'
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
 
 
-    def narrow_fixture(self):
+    def narrow_fixture(self, stand_in=None):
         """A probe run that prints what `tools/conform --changed` prints and logs the probes it ran."""
         holdout = "/".join(["conformance", "holdout", "Foundation"])
         probes = ["conformance/probes/Foundation/Demo/q.swift", "conformance/probes/Foundation/Other/o.swift",
@@ -4871,7 +4871,7 @@ for prefix in prefixes:
     bad = any(p.startswith(prefix + "/") for p in failed) or diverged and prefix == held
     print(f"conform: {prefix}: 1 public and 1 holdout probes run; {'FAILED' if bad else 'no listed probe regressed'}")
 sys.exit(1 if failed or diverged else 0)
-""", 0o755)
+""" if stand_in is None else stand_in, 0o755)
         git(self.root, "add", "--", program, *probes)
         git(self.root, "commit", "-qm", "replay probe runs by area")
         subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
@@ -5128,6 +5128,161 @@ sys.exit(1 if failed or diverged else 0)
             self.assertEqual(answer[expected], [[self.command, probe]])
         self.assertEqual(self.recheck_hold(probe, failing=probe, needs=needs),
                          (False, [["main", "--changed", self.whole]], ""))
+
+
+# A judge whose runs take set times. TIMES gives, by tree and probe, what each run of it shows:
+# counted milliseconds, "timeout", "value" (a wrong value) or "unreadable"; the last one repeats.
+TIMED_JUDGE = r"""#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import json, os, subprocess, sys
+from pathlib import Path
+args = sys.argv[1:]
+if args in (["--goldens"], ["--target-areas"]):
+    sys.exit(0)
+branch = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
+side = "main" if branch == "HEAD" else "item"
+prefixes = (Path(args[1]).read_text().split() if args[0] in ("--smoke", "--alone") else args[1].split(","))
+ran = []
+for kind, held in (("probes", "public"), ("holdout", "holdout")):
+    top = Path("conformance", kind)
+    for path in top.rglob("*.swift"):
+        probe = path.relative_to(top).with_suffix("").as_posix()
+        if any(probe == prefix or probe.startswith(prefix + "/") for prefix in prefixes):
+            ran.append((held, probe))
+times = json.loads(os.environ["TIMES"])
+with open(os.environ["RAN"], "a") as log:
+    log.write(json.dumps([side, args[0], sorted(probe for _, probe in ran)]) + "\n")
+record = Path(".build/conform/conformance/holdout/probe-times.jsonl")
+record.parent.mkdir(parents=True, exist_ok=True)
+failed = []
+for held, probe in sorted(ran, key=lambda pair: pair[1]):
+    shows = times.get(side, {}).get(probe, [100])
+    counter = Path(os.environ["COUNTS"], side + "-" + probe.replace("/", "_"))
+    number = int(counter.read_text()) if counter.exists() else 0
+    counter.write_text(str(number + 1))
+    show = shows[min(number, len(shows) - 1)]
+    result = "FAIL" if show in ("timeout", "value") else "PASS"
+    counted = {"timeout": 10005, "value": 50, "unreadable": "soon"}.get(show, show)
+    with record.open("a") as f:
+        f.write(json.dumps({"version": 1, "set": held, "id": probe, "result": result, "ratchet": result != "PASS",
+                            "timed_out": show == "timeout", "counted_ms": counted, "limit_ms": 10000}) + "\n")
+    if result != "PASS":
+        failed.append((held, probe))
+for held, probe in failed if args[0] != "--alone" else []:
+    if held == "public":
+        print(f"RATCHET {probe} is listed in PASSING.txt and is now FAIL")
+    else:
+        print(f"RATCHET a holdout probe of {probe.rsplit('/', 1)[0]} that passed no longer passes")
+sys.exit(1 if failed and args[0] != "--alone" else 0)
+"""
+
+
+class TimedProbeTest(FailureOriginTest.__base__):
+    """failure-origin.md, "A probe at its limit"."""
+    narrow_report = FailureOriginTest.narrow_report
+    ratchet = staticmethod(FailureOriginTest.ratchet)
+    held_ratchet = staticmethod(FailureOriginTest.held_ratchet)
+    probe, sealed = "Foundation/Demo/p", "Foundation/Sealed/zz_sealed"
+
+    def setUp(self):
+        super().setUp()
+        FailureOriginTest.narrow_fixture(self, TIMED_JUDGE)
+        self.counts = self.path / ".git/counts"
+
+    def environment(self, item, main):
+        shutil.rmtree(self.counts, ignore_errors=True)
+        self.counts.mkdir()
+        self.ran.write_text("")
+        return dict(scratch_env(), REPLAYS=str(self.log), RAN=str(self.ran), BUILD_STATUS="0", COUNTS=str(self.counts),
+                    TIMES=json.dumps({"item": item, "main": main}))
+
+    def origin(self, item, main, probe=None, lines=None):
+        probe = probe or self.probe
+        (self.path / "harness/state/failure-origin" / (self.wt.name + ".json")).unlink(missing_ok=True)
+        self.narrow_report(lines or [self.ratchet(probe)])
+        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True, text=True,
+                             env=self.environment({probe: item}, {probe: main}), timeout=HANG_LIMIT)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        self.assertNotIn("zz_", ran.stdout)
+        answer = json.loads(ran.stdout)
+        self.assertNotIn("unavailable", answer)
+        return answer
+
+    def verdict(self, answer, side, unit=None):
+        unit = [self.command, unit or self.probe]
+        self.assertEqual({key: answer[key] for key in ("item", "main", "varying")},
+                         {key: [unit] if key == side else [] for key in ("item", "main", "varying")})
+
+    def alone(self):
+        return [run[0] for run in map(json.loads, self.ran.read_text().splitlines()) if run[1] == "--alone"]
+
+    def test_a_probe_at_the_limit_on_both_trees_is_mains(self):
+        answer = self.origin(["timeout", 9990, "timeout"], [9995, "timeout", 9000])
+        self.verdict(answer, "main")
+        self.assertEqual(self.alone(), ["item", "main", "item", "main"])
+        self.assertEqual(answer["timed"], [{"unit": [self.command, self.probe], "item": [10005, 9990, 10005],
+                                            "main": [9995, 10005, 9000]}])
+
+    def test_a_probe_slow_on_the_item_alone_is_the_items(self):
+        self.verdict(self.origin(["timeout"], [3000, 7999, 3000]), "item")
+
+    def test_a_run_on_main_at_the_bound_makes_it_mains(self):
+        self.verdict(self.origin(["timeout"], [3000, 3000, 8000]), "main")
+
+    def test_a_probe_that_ran_out_in_company_only_is_varying(self):
+        answer = self.origin(["timeout", 3000], [3000])
+        self.verdict(answer, "varying")
+        self.assertEqual(answer["seen_alone"], [[self.command, self.probe]])
+
+    def test_an_unreadable_time_counts_as_at_the_limit(self):
+        answer = self.origin(["timeout"], [3000, "unreadable", 3000])
+        self.verdict(answer, "main")
+        self.assertEqual(answer["timed"][0]["main"], [3000, None, 3000])
+
+    def test_a_time_out_on_main_alone_runs_the_probe_again(self):
+        self.verdict(self.origin([3000], ["timeout", 3000]), "main")
+        self.assertEqual(len(self.alone()), 4)
+
+    def test_the_reports_time_out_runs_the_probe_again(self):
+        line = '    the probe did not finish on Linux: status "timeout" \u2014 the probe ran longer than 10 seconds'
+        self.verdict(self.origin([3000], [8500], lines=[self.ratchet(self.probe), line]), "main")
+
+    def test_a_probe_that_fails_by_a_value_is_judged_as_before(self):
+        for item, main, side in ((["timeout", "value", "timeout"], [3000], "item"),
+                                 (["timeout"], [3000, "value"], "item"),
+                                 (["value"], [9000], "item")):
+            with self.subTest(item=item, main=main):
+                answer = self.origin(item, main)
+                self.verdict(answer, side)
+                self.assertNotIn("timed", answer)
+
+    def test_a_holdout_probe_is_judged_by_its_times_and_withheld(self):
+        answer = self.origin(["timeout"], [3000, 9000], probe=self.sealed,
+                             lines=[self.held_ratchet("Foundation/Sealed")])
+        self.verdict(answer, "main", "Foundation/Sealed")
+        self.assertEqual(answer["timed"], [{"unit": [self.command, "Foundation/Sealed"], "withheld": True}])
+
+    def test_a_probe_new_on_the_item_is_judged_as_before(self):
+        write(self.wt / "conformance/probes/Foundation/Demo/n.swift", "// probe\n")
+        git(self.wt, "add", "--", "conformance/probes/Foundation/Demo/n.swift")
+        git(self.wt, "commit", "-qm", "add a probe")
+        answer = self.origin(["timeout"], [100], probe="Foundation/Demo/n")
+        self.verdict(answer, "item", "Foundation/Demo/n")
+        self.assertEqual(self.alone(), [])
+
+    def test_recheck_resolves_a_timed_unit_only_below_the_bound(self):
+        self.verdict(self.origin(["timeout"], ["timeout"]), "main")
+        run_dir = self.path / ".git/recheck"
+        run_dir.mkdir()
+        for shows, resolved in ((7999, True), (8000, False), ("timeout", False), ("unreadable", False)):
+            with self.subTest(shows=shows):
+                ran = subprocess.run(
+                    ["harness/failure-origin", "--recheck", git(self.root, "rev-parse", "main").strip(), ITEM],
+                    cwd=self.root, input=json.dumps([[self.command, self.probe]]), capture_output=True, text=True,
+                    env=dict(self.environment({}, {self.probe: [shows]}), NASHI_RUN_DIR=str(run_dir)),
+                    timeout=HANG_LIMIT)
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "", ""))
+                self.assertEqual(json.loads((run_dir / "result.json").read_text()), {"resolved": resolved})
 
 
 class NarrowCasesTest(FailureOriginTest.__base__):

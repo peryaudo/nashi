@@ -286,6 +286,9 @@ if mode == "integer-sum":
     RECORDS["self-ok"][1]["value"] = 0
 for index, (identifier, digest) in enumerate(probes):
     behavior = BEHAVIORS.get(identifier)
+    behave = behavior
+    if behave in ("timed", "timed-twice"):
+        behavior = "ok"
     if behavior is None:
         note("missing " + identifier)
         continue
@@ -341,6 +344,11 @@ for index, (identifier, digest) in enumerate(probes):
         text = "{}\n" if behavior == "bad-document" else json.dumps(document, indent=2, sort_keys=True) + "\n"
         with open(os.path.join(out, "%d.json" % index), "w") as f:
             f.write(text)
+    if behave == "timed":
+        note("time %s 9876 5" % identifier)
+    if behave == "timed-twice":
+        note("time %s 1 2" % identifier)
+        note("time %s 1 2" % identifier)
     note("done " + identifier)
     if behavior == "die-after":
         die(signal.SIGKILL)
@@ -611,6 +619,18 @@ class Documents(RunnerCase):
         bound = self.tree.document("Mod/Area/b_bound")
         self.assertEqual((bound["status"], bound["detail"]), ("timeout", "the probe passed the wall-clock bound of 600 seconds: "
                          "1.500 seconds counted, 598.600 seconds more waiting for a processor"))
+
+    def test_a_session_holds_the_counted_time_of_each_probe(self):
+        self.tree.probe("Mod/Area/a_timed", "timed")
+        self.tree.probe("Mod/Area/b_untimed")
+        self.tree.probe("Mod/Area/c_late", "timeout")
+        session = self.tree.run(timeout=5)  # limit: input; the stand-in states its own times
+        self.assertEqual({identifier: time for (held, identifier), time in session.times.items() if identifier.startswith("Mod/")},
+                         {"Mod/Area/a_timed": 9876, "Mod/Area/b_untimed": None, "Mod/Area/c_late": 30010})
+
+    def test_a_second_time_line_of_one_probe_does_not_fit_the_journal(self):
+        self.tree.probe("Mod/Area/a_timed", "timed-twice")
+        self.assertIn("does not fit the plan", self.tree.stop(self, runner.FAILED))
 
     def test_a_timeout_line_without_its_times_does_not_fit_the_journal(self):
         self.tree.probe("Mod/Area/a_late", "no-times")
