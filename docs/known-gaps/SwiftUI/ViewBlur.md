@@ -30,6 +30,12 @@ The oracle's button takes a tap 6 points left of its frame (`button-halo`: the c
 without the blur would tell a blur's reach from the tolerance of a touch. That is open, not verified against the oracle: a probe cannot send a touch, and the
 recorded scenario taps no unblurred button.
 
+## An opaque blur around a scale
+
+Open, not verified against the oracle. The target cuts an opaque blur at the bounds before a `scaleEffect` inside it, as before a rotation; no recording has a scale
+there, and the goal's twelve probes are used up. One row through a filled 100 by 60 rectangle under `scaleEffect(1.5)` and under `scaleEffect(0.5)`, then
+`blur(radius: 10, opaque: true)`, would show whether the cut takes the bounds before or after the scale.
+
 ## Not covered
 
 - An effect other than a blur around a navigation or tab view that stays in the hosting view, or a blur with such an effect inside or around it: the effect traps
