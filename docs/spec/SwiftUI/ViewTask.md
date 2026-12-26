@@ -125,7 +125,8 @@ What the goldens record. A question not named here has its answer in its probes'
 The action starts as a task of its isolation after the update actions of the pass that shows the view. A changed `id`
 cancels the old task at once and starts the new one when the old one has ended, or a sixtieth of a second later if it
 goes on. Changes that the action's own tasks write within a sixtieth of a second of one another count as one frame's,
-and only the first two start an action; changes from outside are not limited (U13, U17). The frame is timed by the run
+and only the first two start an action; changes from outside are not limited (U13, U17). A write is taken for the
+action's only if a view reads the state it changes, and only for the update that the write brings about. The frame is timed by the run
 loop, so under `clock mode manual` it does not pass by itself. The tests of R3 are
 `Tests/NashiBuildTests/test_task_picture.py`.
 

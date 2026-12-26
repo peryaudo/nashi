@@ -28,6 +28,8 @@ private struct Loads: ViewModifier {
     @Binding var keyed: String
     @Binding var late: String
     @Binding var key: Int
+    // Written by an action and read by no view.
+    @State private var seen = 0
 
     func body(content: Content) -> some View {
         if tasks {
@@ -38,6 +40,7 @@ private struct Loads: ViewModifier {
                 }
                 .task(id: key) {
                     let asked = key
+                    seen = asked
                     do { try await Task.sleep(for: .seconds(2)) } catch { return }
                     keyed = "Item \(asked) loaded"
                 }
@@ -61,7 +64,7 @@ private struct Loads: ViewModifier {
             let loaded = arguments.contains("loaded")
             Root(tasks: !loaded && !arguments.contains("unloaded"),
                  page: loaded ? "Page loaded" : "Page",
-                 keyed: loaded ? "Item \(arguments.contains("second") ? 2 : 1) loaded" : "Item",
+                 keyed: loaded ? "Item \(arguments.contains("sixth") ? 6 : arguments.contains("second") ? 2 : 1) loaded" : "Item",
                  late: arguments.contains("late") ? "Late" : "Waiting")
         }
     }

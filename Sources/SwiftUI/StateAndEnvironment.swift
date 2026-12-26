@@ -200,11 +200,14 @@ internal protocol MountProperty {
             if changed { AnimationDriver.willReplace(self, storedValue, in: node) }
             storedValue = value
             guard changed else { return [ViewNode]() }
-            TaskWriter.current?.noteWrite()
             readers = readers.filter { $0.value.value != nil }
             return readers.values.compactMap { $0.value }
         }
+        // A write that no view reads brings no pass, and so says nothing of a later change of an `id`.
+        let writer = targets.isEmpty ? nil : TaskWriter.current
+        let write = writer?.noteWrite()
         for reader in targets { reader.inputChanged() }
+        if let writer, let write { writer.expire(write) }
     }
 
     @MainActor func attach(to node: ViewNode) {

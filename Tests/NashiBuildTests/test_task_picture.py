@@ -56,8 +56,8 @@ class TaskPictureTests(unittest.TestCase):
                 return picture(launch("loaded", *arguments))
 
             loaded, second, late = static(), static("second"), static("second", "late")
-            unloaded = picture(launch("unloaded"))
-            self.assertEqual(len({tuple(shown) for shown in (unloaded, loaded, second, late)}), 4)
+            unloaded, sixth = picture(launch("unloaded")), static("sixth", "late")
+            self.assertEqual(len({tuple(shown) for shown in (unloaded, loaded, second, late, sixth)}), 5)
 
             session = launch()
             self.assertEqual(picture(session), loaded)
@@ -69,6 +69,13 @@ class TaskPictureTests(unittest.TestCase):
             # The load that outlasts the window of an input stays pending until the clock reaches it.
             command("clock", "advance", "60", "--session", session)
             self.assertEqual(picture(session), late)
+
+            # With no frame passing, each further change of `id` from outside still starts its load.
+            command("clock", "mode", "manual", "--session", session)
+            for _ in range(4):
+                command("tap", "200,437", "--session", session)
+            command("clock", "advance", "2", "--session", session)
+            self.assertEqual(picture(session), sixth)
 
 if __name__ == "__main__":
     unittest.main()

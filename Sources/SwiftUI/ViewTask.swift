@@ -23,12 +23,25 @@ internal nonisolated struct TaskAction: @unchecked Sendable {
 // Carried by the tasks of one appearance, so that a change of state made by them is told from any other.
 internal final class TaskWriter: Sendable {
     @TaskLocal static var current: TaskWriter?
-    private let wrote = Mutex(false)
-    func noteWrite() { wrote.withLock { $0 = true } }
+    private let mark = Mutex((wrote: false, count: 0))
+    func noteWrite() -> Int {
+        mark.withLock {
+            $0 = (true, $0.count &+ 1)
+            return $0.count
+        }
+    }
+    // Called once the write has invalidated its readers: the mark lasts no longer than their pass.
+    func expire(_ write: Int) {
+        RunLoop.main.perform(inModes: [.common]) {
+            RunLoop.main.perform(inModes: [.common]) {
+                self.mark.withLock { if $0.count == write { $0.wrote = false } }
+            }
+        }
+    }
     func takeWrite() -> Bool {
-        wrote.withLock {
-            defer { $0 = false }
-            return $0
+        mark.withLock {
+            defer { $0.wrote = false }
+            return $0.wrote
         }
     }
 }
