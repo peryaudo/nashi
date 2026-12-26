@@ -4,9 +4,8 @@
 Spec memo for the values of the `Symbols` module that `UIImageView` takes: the effect types, the
 protocols that class them, and the options. No effect is drawn here.
 
-State of this memo (2026-12-26): documentation only. The oracle has not been asked about any value or
-equality; the only oracle facts are that the eight `UIImageView` compile probes succeed
-(`UIKit/UIImageView`).
+State of this memo (2026-12-26): from the documentation, except where an item cites the oracle. The
+values and equality it records are in the goldens of `Symbols/SymbolEffects`.
 
 ## Sources
 
@@ -29,6 +28,8 @@ for `https://developer.apple.com/documentation/symbols`.
 - D2. `DiscreteSymbolEffect` (a transient animation), `IndefiniteSymbolEffect` (lasts until disabled or
   removed), `ContentTransitionSymbolEffect` (between symbols) and `TransitionSymbolEffect` (in or out)
   list no requirement and do not refine `SymbolEffect`.
+  The simulator's compiler calls the four marker protocols and rejects a conditional cast to them
+  (oracle build diagnostic of `effect_classes_by_cast`), so no run-time test tells them apart.
 - D3. The leading-dot names (`.bounce`, ...) are static properties on `SymbolEffect`, each available
   when `Self` is the type it returns.
 
@@ -127,11 +128,11 @@ separate the answers.
 ## Probes
 
 `conformance/probes/Symbols/SymbolEffects/` holds one compile probe per type or protocol that
-`api-docs/Symbols.json` names and seventeen probes of values and equality (U1 to U13 and the casts
+`api-docs/Symbols.json` names and seventeen probes of values and equality (U1 to U13 and the classes
 of D2). The holdout set repeats a part of them with other inputs: modifier override and order,
 variable color combinations, configurations, repeat counts, speeds, repeat behaviors, replace and
-magic replace, and custom angles. It does not repeat the compile probes, the casts, the hashes, the
+magic replace, and custom angles. It does not repeat the compile probes, the classes, the hashes, the
 static and instance options or U13.
 
-`names_visible_through_uikit` imports `UIKit` without `Symbols` (U13): a build failure on the oracle
-would itself be the answer.
+`names_visible_through_uikit` imports `UIKit` without `Symbols` (U13). It builds on the simulator
+(its golden), so `import UIKit` makes the names visible there; the target has to do the same.
