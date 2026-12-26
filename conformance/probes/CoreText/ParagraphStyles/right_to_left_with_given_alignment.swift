@@ -145,4 +145,31 @@ func probe_CoreText_ParagraphStyles_right_to_left_with_given_alignment(_ r: Reco
     for (name, value) in [("left", CTTextAlignment.left), ("right", .right), ("center", .center), ("justified", .justified)] {
         inspect(name, attributed("abc def ghi jkl mn.", style([direction(.rightToLeft), align(value), number(.headIndent, 25), number(.firstLineHeadIndent, 25), number(.tailIndent, -5)]), biz), 125)
     }
+    func offsetPairs(_ key: String, _ line: CTLine) {
+        let range = CTLineGetStringRange(line)
+        var pairs: [[Double]] = []
+        for index in range.location...(range.location + range.length) {
+            var secondary: CGFloat = -12345
+            let primary = CTLineGetOffsetForStringIndex(line, index, &secondary)
+            pairs.append([Double(primary), Double(secondary)])
+        }
+        r.record(key + ".primaryAndSecondary", pairs, as: .geometry)
+    }
+    let directions: [(String, CTWritingDirection)] = [("rightToLeft", .rightToLeft), ("leftToRight", .leftToRight)]
+    for (name, value) in directions {
+        for (fontName, font) in [("biz", biz), ("sans", sans)] {
+            for (index, text) in ["abc def ghi jkl mn.", "abc ", " abc", "abc (de)!", "ab 12. "].enumerated() {
+                let string = attributed(text, style([direction(value)]), font)
+                offsetPairs("\(name).\(fontName).line\(index)", CTLineCreateWithAttributedString(string))
+            }
+            let wrapped = attributed("abc def ghi jkl mn.", style([direction(value), align(.justified)]), font)
+            let setter = CTFramesetterCreateWithAttributedString(wrapped)
+            let path = CGPath(rect: CGRect(x: 0, y: 0, width: 95, height: 600), transform: nil)
+            let frame = CTFramesetterCreateFrame(setter, CFRangeMake(0, 0), path, nil)
+            guard let lines = CTFrameGetLines(frame) as? [CTLine] else { r.record("cast", false); return }
+            for (index, line) in lines.enumerated() {
+                offsetPairs("\(name).\(fontName).frame\(index)", line)
+            }
+        }
+    }
 }

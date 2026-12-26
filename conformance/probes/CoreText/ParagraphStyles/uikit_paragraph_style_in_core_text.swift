@@ -167,4 +167,65 @@ func probe_CoreText_ParagraphStyles_uikit_paragraph_style_in_core_text(_ r: Reco
             suggest(name + "\(spacing).suggested", own, 90)
         }
     }
+    func nativeCase(_ key: String, _ text: String, _ width: CGFloat, _ font: CTFont, _ configure: (NSMutableParagraphStyle) -> Void) {
+        let value = NSMutableParagraphStyle()
+        configure(value)
+        let styled = attributed(text, nil, font)
+        styled.addAttribute(.paragraphStyle, value: value, range: NSRange(location: 0, length: styled.length))
+        inspect(key, styled, width)
+        suggest(key + ".suggested", styled, width)
+    }
+    let words = "aaa bbb ccc dd eee\nff gg"
+    let alignments: [(String, NSTextAlignment)] = [("left", .left), ("center", .center), ("right", .right), ("justified", .justified), ("natural", .natural)]
+    for (name, value) in alignments {
+        nativeCase("alignment." + name, words, 105, biz) { $0.alignment = value }
+    }
+    for indent: CGFloat in [75, -35] {
+        nativeCase("tail\(Int(indent))", words, 135, biz) { $0.tailIndent = indent }
+    }
+    let modes: [(String, NSLineBreakMode)] = [("word", .byWordWrapping), ("char", .byCharWrapping), ("clip", .byClipping), ("head", .byTruncatingHead), ("tail", .byTruncatingTail), ("middle", .byTruncatingMiddle)]
+    for (name, value) in modes {
+        nativeCase("mode." + name, "abc def ghijklmnop\nqr", 65, biz) { $0.lineBreakMode = value }
+    }
+    for multiple: CGFloat in [1.5, 0.5] {
+        nativeCase("multiple\(multiple)", words, 105, sans) { $0.lineHeightMultiple = multiple }
+    }
+    nativeCase("minimumHeight", words, 105, sans) { $0.minimumLineHeight = 31 }
+    nativeCase("maximumHeight", words, 105, sans) { $0.maximumLineHeight = 13 }
+    nativeCase("spacingBefore", words, 105, biz) { $0.paragraphSpacingBefore = 7 }
+    let tabbed = "ab\tcde.f\tg\th"
+    for (name, value) in alignments {
+        nativeCase("tabs." + name, tabbed, 400, biz) {
+            $0.tabStops = [NSTextTab(textAlignment: value, location: 120), NSTextTab(textAlignment: value, location: 230)]
+        }
+    }
+    nativeCase("tabs.terminators", "x\t12.50\ny\t1234", 300, biz) {
+        $0.tabStops = [NSTextTab(textAlignment: .right, location: 150, options: [.columnTerminators: CharacterSet(charactersIn: ".")])]
+    }
+    nativeCase("tabs.untouched", tabbed, 400, biz) { _ in }
+    nativeCase("tabs.empty", tabbed, 400, biz) { $0.tabStops = [] }
+    nativeCase("tabs.interval", tabbed, 400, biz) {
+        $0.tabStops = []
+        $0.defaultTabInterval = 45
+    }
+    let directions: [(String, NSWritingDirection)] = [("natural", .natural), ("leftToRight", .leftToRight), ("rightToLeft", .rightToLeft)]
+    for (name, value) in directions {
+        nativeCase("direction." + name, "abc def ghi.\njk!", 105, biz) {
+            $0.baseWritingDirection = value
+            $0.firstLineHeadIndent = 20
+        }
+    }
+    let strategies: [(String, NSParagraphStyle.LineBreakStrategy)] = [("none", []), ("standard", .standard), ("pushOut", .pushOut), ("hangul", .hangulWordPriority)]
+    for (name, value) in strategies {
+        nativeCase("strategy." + name + ".latin", "The quick brown fox jumps over it", 140, sans) { $0.lineBreakStrategy = value }
+        nativeCase("strategy." + name + ".kana", "これは日本語の文章です。", 110, biz) { $0.lineBreakStrategy = value }
+    }
+    for tightening in [false, true] {
+        for (name, value) in [("tail", NSLineBreakMode.byTruncatingTail), ("word", .byWordWrapping)] {
+            nativeCase("tightening\(tightening)." + name, "abcdefghijk", 105, biz) {
+                $0.allowsDefaultTighteningForTruncation = tightening
+                $0.lineBreakMode = value
+            }
+        }
+    }
 }

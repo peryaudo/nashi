@@ -154,4 +154,19 @@ func probe_CoreText_ParagraphStyles_justified_right_to_left_line_ends(_ r: Recor
         }
         inspect("width\(Int(width)).insideWord", attributed("a b cdefghijklmnopqrstuvwxyzabcdefgh", value, biz), width)
     }
+    let alignments: [(String, CTTextAlignment)] = [("justified", .justified), ("natural", .natural), ("left", .left)]
+    for (name, alignment) in alignments {
+        let other = style([direction(.rightToLeft), align(alignment)])
+        for width: CGFloat in [90, 130] {
+            for count in [0, 1, 2] {
+                let gap = String(repeating: " ", count: max(1, count))
+                let end = String(repeating: " ", count: count)
+                let key = "sans.\(name).width\(Int(width)).spaces\(count)"
+                let words = ["ab", "cde", "f", "ghi", "jk", "lmno", "pq", "rst", "uv", "wxy", "z"].joined(separator: gap)
+                inspect(key + ".words", attributed(words + end, other, sans), width)
+                inspect(key + ".hardBreak", attributed("ab cd" + end + "\nef gh" + end + "\u{2028}ij" + end, other, sans), width)
+            }
+            inspect("sans.\(name).width\(Int(width)).insideWord", attributed("a b cdefghijklmnopqrstuvwxyzabcdefgh", other, sans), width)
+        }
+    }
 }

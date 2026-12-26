@@ -220,6 +220,10 @@ Layout: break modes and the rest
 - U30. Whether `NSParagraphStyle.lineSpacing` under UIKit's key acts in Core Text as `lineSpacingAdjustment` or as
   `minimumLineSpacing`, with a font that has leading.
 - U31. Line spacing and paragraph spacing set together: whether they add between two paragraphs.
+- U32. U29 with a font whose space is not half a letter (Liberation Sans), and under natural and left alignment.
+- U33. Which `NSParagraphStyle` properties Core Text obeys under UIKit's key, each alone. Hyphenation is left out.
+- U34. The primary and secondary offsets of `CTLineGetOffsetForStringIndex` at every index of a line with a
+  right-to-left base direction, against a left-to-right one.
 
 ## Recorded
 
