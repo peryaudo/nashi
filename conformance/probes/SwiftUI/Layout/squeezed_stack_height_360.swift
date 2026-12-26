@@ -124,21 +124,24 @@ private var card: some View {
         .measured("padded")
 }
 
-// A resizable picture, two flexible spacers and a padded card in a column 360 points high.
+// A resizable picture, two flexible spacers and a padded card in a column 360 points high, and in one of 220, which is
+// less than the padded card and the three gaps take.
 @MainActor
 func probe_SwiftUI_Layout_squeezed_stack_height_360(_ r: Recorder) {
     withFace(r) {
-        observe(r, VStack(spacing: 20) {
-            Image(uiImage: picture())
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(maxWidth: 240)
-                .measured("picture")
-            Spacer(minLength: 0)
-            card
-            Spacer(minLength: 0)
+        for (height, label) in [(CGFloat(360), "frames"), (CGFloat(220), "belowMinimums")] {
+            observe(r, VStack(spacing: 20) {
+                Image(uiImage: picture())
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(maxWidth: 240)
+                    .measured("picture")
+                Spacer(minLength: 0)
+                card
+                Spacer(minLength: 0)
+            }
+            .measured("stack")
+            .frame(height: height), label: label)
         }
-        .measured("stack")
-        .frame(height: 360), label: "frames")
     }
 }
