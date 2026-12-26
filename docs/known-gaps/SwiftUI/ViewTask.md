@@ -19,19 +19,9 @@ and have no declaration on the target. Pages under https://developer.apple.com/d
 
 The two declared modifiers have their entries under `SwiftUI/View`, because `View` is not transcribed whole.
 
-## Public probes left failing
-
-- `removal_held_in_move`: the oracle records both cancellations with `onDisappear` in the step that lets the removal
-  end. The target ends a held removal two frames later, and with frames as slow as this view's the probe's 0.1 s can be
-  over when it does: `onDisappear` is recorded and the errors of the cancelled sleeps are not. It passed one run in three.
-  A longer settle after the last step would record the same three entries on both.
-- `tasks_in_sized_controller_without_window`: the oracle records both actions of a controller without a window after
-  `sizeThatFits(in:)`, a change of `bounds`, `setNeedsLayout` and a layout; a hosting view of the target renders
-  nothing without a window. `task_in_controller_without_window` records that a layout alone starts none. Which of the
-  calls makes the difference, and whether `onAppear` then runs, would settle it.
-
 ## Not covered on the target
 
 - `task` on the content of a `Menu` or on the content of a dialog.
 - Under `clock mode manual` no frame passes until the clock is advanced, so a third change of `id` that an action
   writes since the last advance starts no action.
+- A hosting controller outside a window draws nothing again after a later change of state, unless it is laid out again.

@@ -92,6 +92,9 @@ What the goldens record. A question not named here has its answer in its probes'
   (`tasks_of_unlike_priority_each`). A `Group` of two and a `ForEach` of three start one action each, an `EmptyView`
   and an empty `Group` none (`task_on_groups_and_empty_content`), and so a controller without a window
   (`task_in_controller_without_window`).
+- U5 (oracle). On a controller without a window, `sizeThatFits(in:)` alone and a layout alone start nothing. A layout
+  after `sizeThatFits(in:)` runs `onAppear` and starts the actions, not inside the call; releasing the controller
+  cancels them (`tasks_in_sized_controller_without_window`).
 - U6 to U8 (oracle). An action written in `body` is on the main thread, also after suspensions; a passed `nonisolated`
   function and another actor's method are not, a `@MainActor` method is (`actor_of_closure_in_body`,
   `actor_of_passed_functions`). The priority is the one given, `userInitiated` without one

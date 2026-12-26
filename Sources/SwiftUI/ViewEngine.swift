@@ -262,6 +262,9 @@ internal struct SafeArea {
     }
 
     var inheritedEnvironment: EnvironmentValues?
+    // Set by `UIHostingController.sizeThatFits(in:)`: content asked for its size also appears on a
+    // layout outside a window (docs/spec/SwiftUI/ViewTask.md, "Oracle answers").
+    var askedForSize = false
     let environmentActions = EnvironmentActionState()
     var detachedSheetInsets: UIEdgeInsets?
     var presentation: PresentationState?
@@ -1033,8 +1036,21 @@ private final class UnresolvedBlurLayer: CALayer {
         setNeedsLayout()
         engine.environmentActions.moved(engine)
     }
+    private var rendersOutsideWindow = false
+    // On the next pass of the run loop, not inside the layout call.
+    private func renderOutsideWindow() {
+        guard engine.askedForSize, !rendersOutsideWindow else { return }
+        rendersOutsideWindow = true
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.rendersOutsideWindow = false
+                if self.window == nil { self.engine.render(self.root, in: self.bounds) }
+            }
+        }
+    }
     override func layoutSubviews() {
-        guard let window else { return }
+        guard let window else { return renderOutsideWindow() }
         let safe = safeAreaInsets
         let bottom = max(safe.bottom, engine.keyboardOverlap(convert(bounds, to: window)))
         let rect = CGRect(x: safe.left, y: safe.top,

@@ -46,8 +46,19 @@ internal final class TaskWriter: Sendable {
     }
 }
 
+@MainActor private protocol AppearanceTask { func end() }
+
+extension ViewNode {
+    // Cancels the tasks of this view, of what is in it and of what it presents.
+    func endTasks() {
+        (updateValue as? any AppearanceTask)?.end()
+        for child in children.values { child.endTasks() }
+        sheet?.engine.root.endTasks()
+    }
+}
+
 // The tasks of one appearance. Releasing the view's node without a removal cancels them too.
-@MainActor private final class TaskRun<ID> {
+@MainActor private final class TaskRun<ID>: AppearanceTask {
     var id: ID
     private var latest: (action: TaskAction, priority: TaskPriority)
     private var task: Task<Void, Never>?
