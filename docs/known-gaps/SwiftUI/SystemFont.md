@@ -399,8 +399,6 @@ so a width that decides a line falls elsewhere.
   cut Japanese line, as if it tightened the line (`は雲が赤く、星…` in 131 points, where the
   target has `は雲が赤く、…`), and draws a middle ellipsis that matches no explicit one. No rule for
   the tightening follows from the recordings; the target cuts without it.
-- `line_break_locales`: the lines match. The probe lays out and draws several hundred texts and can
-  pass the runner's limit of 10 s on the target.
 
 A recording of the advances of these characters in the system font, and of cut Japanese lines at
 steps of a third of a point, could settle them.

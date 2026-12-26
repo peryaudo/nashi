@@ -33,12 +33,15 @@ In a text of two lines whose second is one word, what stands before it moves dow
 
 - After spaces that is the word before it, if the widest line gets narrower
   ([Text](Text.md), "Short final words").
-- Where the lone word is Japanese (it holds kana or ideographs), only Japanese moves, a place
-  for a break at a time, while the second line is still one word and each step narrows the widest
-  line. A word is one of ICU's words (by its dictionary) or marks, the punctuation that ends the
-  line aside: `見える|海` becomes `見え|る海`, `温泉へ出|かける` becomes `温泉|へ出かける`, and a
-  second line that begins with a dash is not one word
-  (`lone_last_word`, `line_break_lone_word`, `line_break_locales`, `two_marks_in_a_row`).
+- Where the lone word is Japanese (it holds kana or ideographs), the Japanese up to the last
+  place for a break before it moves down, if the widest line gets narrower. A word is one of
+  ICU's words (by its dictionary) or marks, the punctuation that ends the line aside:
+  `見える|海` becomes `見え|る海`, and a second line that begins with a dash is not one word
+  (`lone_last_word`, `line_break_lone_word`, `two_marks_in_a_row`).
+- One layout moves once. A text is drawn by laying it out again at the width it reported, where
+  the second line may be one word again and move once more: `line_break_locales` records the
+  width of `温泉へ|出かける` for a text whose drawn lines are `温泉|へ出かける`. A cut or scaled
+  text is drawn under the proposal it was sized with.
 - Three lines and more keep their breaks.
 
 ## Probes

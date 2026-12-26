@@ -253,12 +253,16 @@ extension Text {
         return best ?? laid(least)
     }
 
-    /// The proposal to lay a drawn text out under: the one its rect answers, else the rect's size.
+    /// The proposal to lay a drawn text out under: its rect's width, at which a short final word
+    /// takes more down than it did where the rect was asked for (SystemFont/line_break_locales).
+    /// A cut or scaled text keeps the proposal its rect answers.
     @MainActor static func drawingProposal(_ text: String, font: UIFont, face: FontFace, proposal: CGSize, size: CGSize,
                                            alignment: TextAlignment, direction: LayoutDirection,
                                            modifiers: TextLayoutModifiers) -> CGSize {
-        measure(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction,
-                modifiers: modifiers) == size ? proposal : size
+        let offered = layout(text, font: font, face: face, proposal: proposal, alignment: alignment,
+                             direction: direction, modifiers: modifiers)
+        guard offered.size == size else { return size }
+        return offered.truncated || modifiers.scaleFactor < 1 ? proposal : CGSize(width: size.width, height: proposal.height)
     }
 }
 

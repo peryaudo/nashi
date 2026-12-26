@@ -105,44 +105,42 @@ extension Text {
         }
     }
 
-    // Two lines with one word on the second take down what stands before it, a place at a time,
-    // while that narrows the widest line (docs/spec/SwiftUI/TextLineBreaks.md, "Short final
-    // words"). A word is what spaces part; in Japanese it is ICU's word. Longer texts keep their
-    // breaks (SwiftUI/TextContents/sum_wrapping).
+    // Two lines with one word on the second take down what stands before it, once, if that narrows
+    // the widest line: before a Japanese word the Japanese up to the last place for a break, before
+    // another the word after a space. A word is what spaces part; in Japanese it is ICU's word,
+    // the punctuation that ends the line aside (docs/spec/SwiftUI/TextLineBreaks.md, "Short final
+    // words"). Longer texts keep their breaks (SwiftUI/TextContents/sum_wrapping).
     private static func movingShortEnd(_ lines: [Substring], of line: Substring, places: [String.Index],
                                        width: (Substring) -> CGFloat) -> [Substring] {
-        guard var last = loneWord(lines[1]) else { return lines }
+        guard let last = loneWord(lines[1]) else { return lines }
+        let end = lines[1].startIndex
+        let before = places.filter { $0 > line.startIndex && $0 < end }
+        let place: String.Index?
+        if last.contains(where: isJapanese) {
+            var word = lines[1]
+            while let mark = word.last, !mark.isLetter && !mark.isNumber { word.removeLast() }
+            let previous = before.last
+            place = isOneWord(word, of: line) && previous.map { isJapanese(line[$0]) } == true ? previous : nil
+        } else {
+            place = before.last { line[line.index(before: $0)].isWhitespace }
+        }
+        guard let place else { return lines }
+        let moved = [line[..<place], line[place..<lines[1].endIndex]]
         func widest(_ parts: [Substring]) -> CGFloat {
             parts.map { width(Substring($0.reversed().drop(while: \.isWhitespace).reversed())) }.max() ?? 0
         }
+        return widest(moved) < widest(lines) ? moved : lines
+    }
+
+    // Whether `part` of `line` holds just one of ICU's words and marks, spaces aside.
+    private static func isOneWord(_ part: Substring, of line: Substring) -> Bool {
         let text = String(line)
         guard let offsets = wordBreakOffsets(text) else { nashiUnimplemented("Text line breaking") }
-        // ICU's words and marks, the spaces between them aside, in UTF-16 offsets.
         let units = Array(text.utf16)
-        let words = zip(offsets, offsets.dropFirst()).filter { start, end in
-            !String(decoding: units[start..<end], as: UTF16.self).allSatisfy(\.isWhitespace)
-        }
-        // Whether these characters of `line` are one word, the punctuation that ends them aside.
-        func isOneWord(_ part: Substring) -> Bool {
-            var kept = part
-            while let end = kept.last, !end.isLetter && !end.isNumber { kept.removeLast() }
-            let start = line[..<part.startIndex].utf16.count
-            let end = start + kept.utf16.count
-            return words.count(where: { $0.0 < end && $0.1 > start }) == 1
-        }
-        var result = lines
-        for place in places.reversed() where place < result[1].startIndex && place > line.startIndex {
-            let japanese = last.contains(where: isJapanese)
-            if japanese && !isOneWord(result[1]) { break }
-            // Only Japanese comes down to a Japanese word; before another word, a word after a space.
-            if japanese && !isJapanese(line[place]) { break }
-            if !japanese && !line[line.index(before: place)].isWhitespace { continue }
-            let moved = [line[..<place], line[place..<lines[1].endIndex]]
-            guard widest(moved) < widest(result) else { break }
-            result = moved
-            guard let word = loneWord(moved[1]) else { break }
-            last = word
-        }
-        return result
+        let start = line[..<part.startIndex].utf16.count
+        let end = start + part.utf16.count
+        return zip(offsets, offsets.dropFirst()).count { from, to in
+            from < end && to > start && !String(decoding: units[from..<to], as: UTF16.self).allSatisfy(\.isWhitespace)
+        } == 1
     }
 }
