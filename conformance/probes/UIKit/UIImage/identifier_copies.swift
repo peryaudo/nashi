@@ -50,6 +50,17 @@ func probe_UIKit_UIImage_identifier_copies(_ r: Recorder) {
     copies("bitmap", UIImage(cgImage: bitmap(10, 8)))
     if let named = UIImage(named: "identifier_copies", in: bundle, compatibleWith: nil) { copies("named", named) }
     if let symbol = UIImage(systemName: "paperclip") { copies("system", symbol) }
+    // Both directions of equality with a resizable copy, without any identifier and with one.
+    let insets = [("inset", UIEdgeInsets(top: 1, left: 1, bottom: 1, right: 1)), ("zeroInset", UIEdgeInsets.zero)]
+    for (name, inset) in insets {
+        let plain = UIImage(cgImage: bitmap(10, 8))
+        let early = plain.resizableImage(withCapInsets: inset)
+        r.record("plain_" + name, [plain.isEqual(early), early.isEqual(plain)])
+        plain.accessibilityIdentifier = "plain-id"
+        r.record("identifiedLater_" + name, [plain.isEqual(early), early.isEqual(plain)])
+        let late = plain.resizableImage(withCapInsets: inset)
+        r.record("identifiedFirst_" + name, [plain.isEqual(late), late.isEqual(plain)])
+    }
     let cg = bitmap(10, 8)
     let first = UIImage(cgImage: cg), second = UIImage(cgImage: cg)
     first.accessibilityIdentifier = "one"

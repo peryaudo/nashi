@@ -690,8 +690,9 @@ Own-words summaries of the pages, read 2026-12-26, with what the public probes r
 - The target traps for registration or removal under other traits or a configuration, for a
   retrieval by configuration, for light traits where only dark is registered, for coding, and
   for every use of the asset an image has unasked. An image view and drawing follow the
-  appearance of an image whose asset holds both (the class page says an image view does;
-  not probed).
+  appearance of an image whose asset holds both (the class page says an image view does).
+  `image_view_asset_appearance` records what the layer of an image view shows as the view's
+  style changes, for registered and retrieved images; not yet answered by the oracle.
 - https://developer.apple.com/documentation/uikit/uiaccessibilityidentification: a settable
   string that identifies an element. Unwritten it is `nil` on images of every source
   (`identifier_unwritten_images`) and on views, image views and labels
@@ -705,8 +706,9 @@ Own-words summaries of the pages, read 2026-12-26, with what the public probes r
 - A symbol has no thumbnail: `preparingThumbnail(of:)` answers `nil` (`identifier_copies`).
 - A copy made resizable is unequal to its source when asked from the copy (`identifier_copies`),
   while the source is equal to it (U51). The target takes the rule to be that a resizable
-  image equals only resizable ones; the probes cannot tell it from an effect of the source's
-  identifier.
+  image equals only resizable ones. `identifier_copies` also asks both directions without an
+  identifier and with one, to tell this from an effect of the identifier; the oracle has not
+  answered that yet.
 
 ## Not probed
 
@@ -717,8 +719,8 @@ Own-words summaries of the pages, read 2026-12-26, with what the public probes r
 - `UIImageAsset`: registering, retrieving and removing by `UIImage.Configuration` or by traits
   other than the appearance; light traits where only dark is registered; unspecified traits in
   dark appearance; whether two retrievals give one object; the asset an image has unasked
-  (retrieval, registration into it, whether its copies share it); an image view showing an
-  image of an asset that holds both appearances.
+  (retrieval, registration into it, whether its copies share it); drawing an image of an asset
+  that holds both appearances.
 - Images of the app's bundle, beyond the recording's inputs: whether `Full` and `Full.png` give one
   object; a set asked with `.jpg`; `name@1x.png`; `init(imageLiteralResourceName:)`
   with a missing name (one launch ending there); `init(named:)` in an app launched in dark
