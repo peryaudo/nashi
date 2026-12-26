@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_bare_control",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detachedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedEvents",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25bc1815948e726165b2a7feb1f94294189959fa4ee243453f7b2b571385ced4"
+}

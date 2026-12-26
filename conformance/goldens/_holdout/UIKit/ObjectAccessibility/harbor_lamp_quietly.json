@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/ObjectAccessibility/harbor_lamp_quietly",
+  "records": [
+    {
+      "key": "layer.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layer.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layer.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layer.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layer.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "layer.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "queue.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "queue.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "queue.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "queue.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "queue.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "queue.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "queue.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "queue.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nav.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nav.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nav.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nav.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nav.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nav.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "nav.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nav.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a1a974db4d018aaa09530ddba99e0a9a1ae75400932a71e5b9f4e62721b2698"
+}

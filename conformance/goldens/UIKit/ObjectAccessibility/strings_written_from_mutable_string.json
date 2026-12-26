@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/ObjectAccessibility/strings_written_from_mutable_string",
+  "records": [
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "before"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "one"
+    },
+    {
+      "key": "hint",
+      "kind": "value",
+      "value": "tap"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef0e83f25bef36942d2791dcb48d22a3301798399e53666dd54a8ca2387c8fd"
+}

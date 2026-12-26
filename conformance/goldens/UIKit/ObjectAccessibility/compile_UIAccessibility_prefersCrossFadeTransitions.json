@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_UIAccessibility_prefersCrossFadeTransitions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "241e419c4ac018baa12afc8112e9749273f42f2f052f8774e9518cbb045b8cc7"
+}

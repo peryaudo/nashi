@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isMonoAudioEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0092fcdd5dafad66a9e27b89883f865af64822a380a7b3364d983aba28f10fd7"
+}

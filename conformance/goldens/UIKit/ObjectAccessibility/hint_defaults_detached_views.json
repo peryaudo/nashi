@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/ObjectAccessibility/hint_defaults_detached_views",
+  "records": [
+    {
+      "key": "view.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "view.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "view.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "label.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "label.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "button.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "button.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "button.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "toggle.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toggle.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "toggle.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bc586fd27bd8fbc67a1db7c95a92bd0bae0757fe0b263e052eb9faf460f64a5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isShakeToUndoEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d31dedfa2a7480c4b175d2074c7ab2da31c8a684829a8f876b8c8a81ced94df"
+}

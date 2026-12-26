@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/ObjectAccessibility/post_layout_and_screen_with_view",
+  "records": [
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "target"
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frameWidth",
+      "kind": "value",
+      "value": 30.0
+    },
+    {
+      "key": "notices",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae6a2f20e67b92732ef82edea26ccf0d5c893073f3f1867fa7c9e1be2834d463"
+}

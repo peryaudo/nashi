@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ObjectAccessibility/post_announcement_arguments",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notices",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9346730d0b333a2cb87e01713ab1bbb1e1f9b18058d54ab2b4001717ad83b26"
+}

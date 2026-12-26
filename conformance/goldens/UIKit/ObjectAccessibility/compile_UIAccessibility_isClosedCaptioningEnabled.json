@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isClosedCaptioningEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61a7a30023406d48d04d423b0f90733a53e51dbeef1debf15e951e0149f9460f"
+}

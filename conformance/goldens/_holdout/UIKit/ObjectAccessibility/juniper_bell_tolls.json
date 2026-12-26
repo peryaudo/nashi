@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/ObjectAccessibility/juniper_bell_tolls",
+  "records": [
+    {
+      "key": "slider.before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "slider.after",
+      "kind": "value",
+      "value": "about slider"
+    },
+    {
+      "key": "slider.removed",
+      "kind": "value",
+      "value": "about slider"
+    },
+    {
+      "key": "field.before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "field.after",
+      "kind": "value",
+      "value": "about field"
+    },
+    {
+      "key": "field.removed",
+      "kind": "value",
+      "value": "about field"
+    },
+    {
+      "key": "image.before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image.after",
+      "kind": "value",
+      "value": "about image"
+    },
+    {
+      "key": "image.removed",
+      "kind": "value",
+      "value": "about image"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294b82d14146052e3aa9641c1392efa1a00cbd96dd6ca58d96f3d0c0ae27a8d1"
+}

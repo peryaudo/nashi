@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_views_and_label",
+  "records": [
+    {
+      "key": "detachedView",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detachedLabel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedView",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedLabel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "buttonTraitView",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00f4c7148ef1e29ba5f96846c910fc7e7839d1a3924ca4b70ff82a642782e124"
+}

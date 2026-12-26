@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/ObjectAccessibility/defaults_nonview_uikit_objects",
+  "records": [
+    {
+      "key": "controller.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controller.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "controller.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "controller.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "controller.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "controller.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "controller.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controller.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "gesture.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gesture.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "gesture.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "gesture.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "gesture.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gesture.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "gesture.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gesture.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "barItem.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "barItem.label",
+      "kind": "value",
+      "value": "Done"
+    },
+    {
+      "key": "barItem.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "barItem.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "barItem.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "barItem.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "barItem.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "barItem.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a017f963a1d0f07acdcd109cfa24446e15da155e62cfde4c2e70a852e4e19bcc"
+}

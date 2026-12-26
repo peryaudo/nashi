@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/ObjectAccessibility/elements_written_on_view",
+  "records": [
+    {
+      "key": "initial.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial.count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "initial.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "initial.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.itemsAreElements",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "written.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "written.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "written.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written.itemsAreElements",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "strangerKeepsNoSuperview",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subviewCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8c541a0a3e9731c766d43506089e915672de6da4a62ed4b40b7edd98d0ab9aa"
+}

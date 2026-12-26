@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/ObjectAccessibility/writes_on_plain_object",
+  "records": [
+    {
+      "key": "written.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written.label",
+      "kind": "value",
+      "value": "Delete"
+    },
+    {
+      "key": "written.value",
+      "kind": "value",
+      "value": "3 items"
+    },
+    {
+      "key": "written.hint",
+      "kind": "value",
+      "value": "Removes the row"
+    },
+    {
+      "key": "written.traits",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "written.frame",
+      "kind": "geometry",
+      "value": [4.5, -8.0, 120.0, 33.0]
+    },
+    {
+      "key": "written.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "emptied.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptied.label",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "emptied.value",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "emptied.hint",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "emptied.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptied.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "emptied.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptied.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "cleared.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cleared.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cleared.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "cleared.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c2ae4bb0083bc69252958ad7394d29e85afbeee8bb620ea76f1c05d6ab8469d"
+}

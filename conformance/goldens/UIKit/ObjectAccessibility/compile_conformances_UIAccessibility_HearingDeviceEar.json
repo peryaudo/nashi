@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_conformances_UIAccessibility_HearingDeviceEar",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "442830a7bc917db5288bc12dbbbaa254d627344e8f9a7e2a24bc7e1aeffba1c5"
+}

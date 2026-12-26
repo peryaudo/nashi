@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/ObjectAccessibility/writes_stay_with_their_object",
+  "records": [
+    {
+      "key": "first.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first.label",
+      "kind": "value",
+      "value": "First"
+    },
+    {
+      "key": "first.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first.traits",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "first.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "first.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "second.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second.hint",
+      "kind": "value",
+      "value": "Second hint"
+    },
+    {
+      "key": "second.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "second.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "second.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03cf85c29920760ddad68bba42a45da7fec33034ad894d32d703a57e33b45c7f"
+}

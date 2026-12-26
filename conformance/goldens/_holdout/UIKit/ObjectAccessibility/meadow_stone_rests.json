@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/ObjectAccessibility/meadow_stone_rests",
+  "records": [
+    {
+      "key": "written.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "written.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "written.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written.itemsAreElements",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "emptied.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptied.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptied.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "emptied.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptied.itemsAreElements",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "doubled.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "doubled.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "doubled.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "doubled.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "doubled.itemsAreElements",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37396ba55bdea9993050cc79c0f3c10192b354648f488d51055fa46caa517bce"
+}

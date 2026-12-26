@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/ObjectAccessibility/orchard_gate_swings",
+  "records": [
+    {
+      "key": "written.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written.label",
+      "kind": "value",
+      "value": "Volume"
+    },
+    {
+      "key": "written.value",
+      "kind": "value",
+      "value": "40 percent"
+    },
+    {
+      "key": "written.hint",
+      "kind": "value",
+      "value": "Swipe to adjust"
+    },
+    {
+      "key": "written.traits",
+      "kind": "value",
+      "value": 4608
+    },
+    {
+      "key": "written.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "written.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "again.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "again.label",
+      "kind": "value",
+      "value": "Volume"
+    },
+    {
+      "key": "again.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "again.hint",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "again.traits",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "again.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "again.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "again.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af7bca402d2a184156b8715ef73b0d3c25eab81988495f48f6d43a0e678f80d"
+}

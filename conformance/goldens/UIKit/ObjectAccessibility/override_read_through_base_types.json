@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/ObjectAccessibility/override_read_through_base_types",
+  "records": [
+    {
+      "key": "asObject.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asObject.label",
+      "kind": "value",
+      "value": "label own"
+    },
+    {
+      "key": "asObject.value",
+      "kind": "value",
+      "value": "value own"
+    },
+    {
+      "key": "asObject.hint",
+      "kind": "value",
+      "value": "hint own"
+    },
+    {
+      "key": "asObject.traits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "asObject.frame",
+      "kind": "geometry",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "asObject.elementsIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "asObject.elementsCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "anyLabel",
+      "kind": "value",
+      "value": "label changed"
+    },
+    {
+      "key": "anyValue",
+      "kind": "value",
+      "value": "value changed"
+    },
+    {
+      "key": "anyHint",
+      "kind": "value",
+      "value": "hint changed"
+    },
+    {
+      "key": "writesSeen",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40ef41b2ba0b0755fcb2e5b17b62ee91e494f911564fababb5eb5feded980725"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/ObjectAccessibility/override_in_label_subclass",
+  "records": [
+    {
+      "key": "initial.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.label",
+      "kind": "value",
+      "value": "my Total"
+    },
+    {
+      "key": "initial.value",
+      "kind": "value",
+      "value": "my nil"
+    },
+    {
+      "key": "initial.hint",
+      "kind": "value",
+      "value": "my nil"
+    },
+    {
+      "key": "initial.traits",
+      "kind": "value",
+      "value": 65600
+    },
+    {
+      "key": "written.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written.label",
+      "kind": "value",
+      "value": "my given"
+    },
+    {
+      "key": "written.value",
+      "kind": "value",
+      "value": "my seven"
+    },
+    {
+      "key": "written.hint",
+      "kind": "value",
+      "value": "my press"
+    },
+    {
+      "key": "written.traits",
+      "kind": "value",
+      "value": 65537
+    },
+    {
+      "key": "viewLabel",
+      "kind": "value",
+      "value": "my given"
+    },
+    {
+      "key": "setterLog",
+      "kind": "value",
+      "value": ["element=true", "label=given"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b69afd5a4038ee1bef5226f17653c6ff8ca183826adb76acbe8ddcdde98f632a"
+}

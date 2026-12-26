@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/ObjectAccessibility/defaults_app_subclass",
+  "records": [
+    {
+      "key": "model.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "model.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "model.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "model.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "model.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "responder.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "responder.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responder.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responder.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responder.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "responder.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "responder.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "responder.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6100d8d887b9a8bcedd0406b374e99971bb307826a644e9a2f3860a42478e35c"
+}

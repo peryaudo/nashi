@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_switch",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detachedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "isOn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isOnAgain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againEvents",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d771d36bbb10337a8d80f47e418b701ea6ac48fb8d78f2a5251bb635e58251c"
+}

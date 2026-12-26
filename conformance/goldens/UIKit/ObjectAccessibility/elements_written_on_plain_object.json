@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/ObjectAccessibility/elements_written_on_plain_object",
+  "records": [
+    {
+      "key": "written.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "written.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "written.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written.itemsAreElements",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "replaced.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replaced.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "replaced.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "replaced.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replaced.itemsAreElements",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "repeated.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "repeated.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "repeated.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated.itemsAreElements",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2791c1da890335a0aaab8dc3e20ae997d2265ca788f93b9c4ac43c43c771550b"
+}

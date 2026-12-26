@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_enabled_button",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detachedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedEvents",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea4da592bdf6a84101904a899d3767cd1133e2a24746a874ac916bc8173d1525"
+}

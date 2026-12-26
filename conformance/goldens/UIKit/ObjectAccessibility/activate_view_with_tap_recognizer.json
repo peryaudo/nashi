@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_view_with_tap_recognizer",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detachedTaps",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "taps",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce769d0f5f0fe89ff02ea26017c0e23631c328c330c7e8b62f78f710a5b8dfbd"
+}

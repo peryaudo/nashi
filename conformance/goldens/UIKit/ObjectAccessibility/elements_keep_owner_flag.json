@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/ObjectAccessibility/elements_keep_owner_flag",
+  "records": [
+    {
+      "key": "trueOwner.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "trueOwner.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "trueOwner.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "trueOwner.ownerIsElement",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trueOwner.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "labelOwner.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labelOwner.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "labelOwner.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "labelOwner.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labelOwner.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a040bf55ff5cd2c7d234c41b0bcfd7998b3766d164f8af257ac77112c70c081"
+}

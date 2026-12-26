@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_UIAccessibility_Notification_resumeAssistiveTechnology",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcce9ec11c70ac70bae79fef38a4f791120c59e96d16c232aaa116637d2914f8"
+}

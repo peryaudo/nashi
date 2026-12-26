@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/ObjectAccessibility/notification_raw_values",
+  "records": [
+    {
+      "key": "announcement",
+      "kind": "value",
+      "value": 1008
+    },
+    {
+      "key": "layoutChanged",
+      "kind": "value",
+      "value": 1001
+    },
+    {
+      "key": "screenChanged",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "pageScrolled",
+      "kind": "value",
+      "value": 1009
+    },
+    {
+      "key": "pauseAssistiveTechnology",
+      "kind": "value",
+      "value": 1033
+    },
+    {
+      "key": "resumeAssistiveTechnology",
+      "kind": "value",
+      "value": 1034
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "rebuiltEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownRaw",
+      "kind": "value",
+      "value": 4242
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c80fbb6deb7c3ce180835a6af0272a640877f5ba4d2547ce4c84f483ddea374"
+}

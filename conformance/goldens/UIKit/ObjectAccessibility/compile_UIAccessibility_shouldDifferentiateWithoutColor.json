@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_UIAccessibility_shouldDifferentiateWithoutColor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c2f4d7190d0088794178bc6cef5681d487d0a8c98b140ac5cd0a265eef84eb2"
+}

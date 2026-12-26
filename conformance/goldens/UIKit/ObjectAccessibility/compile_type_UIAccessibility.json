@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/ObjectAccessibility/compile_type_UIAccessibility",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c69baaa52c5bc003bc9eb23f64070a28c996c96a6a2d00db9dfcf61548a7ca1"
+}

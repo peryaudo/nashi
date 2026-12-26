@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/ObjectAccessibility/cedar_smoke_drifts",
+  "records": [
+    {
+      "key": "initial.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial.label",
+      "kind": "value",
+      "value": "my nil"
+    },
+    {
+      "key": "initial.value",
+      "kind": "value",
+      "value": "my 25%"
+    },
+    {
+      "key": "initial.hint",
+      "kind": "value",
+      "value": "my nil"
+    },
+    {
+      "key": "initial.traits",
+      "kind": "value",
+      "value": 69632
+    },
+    {
+      "key": "written.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written.label",
+      "kind": "value",
+      "value": "my gain"
+    },
+    {
+      "key": "written.value",
+      "kind": "value",
+      "value": "my 25%"
+    },
+    {
+      "key": "written.hint",
+      "kind": "value",
+      "value": "my drag"
+    },
+    {
+      "key": "written.traits",
+      "kind": "value",
+      "value": 69632
+    },
+    {
+      "key": "setterLog",
+      "kind": "value",
+      "value": ["label=gain", "element=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78b69e0430dbf56ac6870a7cd5140904a949ec219f74190fabff91f8b7e16f77"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ObjectAccessibility/defaults_plain_object",
+  "records": [
+    {
+      "key": "object.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "object.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "object.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "object.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "object.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "object.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object.elementsCount",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "791865bad50b1a3f37ce6db1257d3168a2078df36639de5d175b6e03980af507"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_objects_and_overrides",
+  "records": [
+    {
+      "key": "plainFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "yes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "no",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "yesCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "noCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gesture",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "responder",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d10423275747e9d7ad6d374fddee6ff99ef25fa79a6a4ca7921e34934fba5882"
+}

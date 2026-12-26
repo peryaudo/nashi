@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/frame_written_without_window",
+  "records": [
+    {
+      "key": "object",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "detached",
+      "kind": "geometry",
+      "value": [100.0, 200.0, 11.0, 12.0]
+    },
+    {
+      "key": "attached",
+      "kind": "geometry",
+      "value": [100.0, 200.0, 11.0, 12.0]
+    },
+    {
+      "key": "moved",
+      "kind": "geometry",
+      "value": [100.0, 200.0, 11.0, 12.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96d57157b96fb1306bba62eae67d835634afc937b026375aaf34fc557abd466e"
+}

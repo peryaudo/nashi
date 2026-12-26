@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ObjectAccessibility/pine_needle_falls",
+  "records": [
+    {
+      "key": "slider.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "slider.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "segments.result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "segments.events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sliderValue",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "selected",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb3224d1c66e7e567a371b3d32a0ac6c89490b91bc39a419cfd955bf43cb94af"
+}

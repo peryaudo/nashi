@@ -1,0 +1,113 @@
+{
+  "probe": "UIKit/ObjectAccessibility/status_values_unchanged_simulator",
+  "records": [
+    {
+      "key": "buttonShapesEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isVoiceOverRunning",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSwitchControlRunning",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isAssistiveTouchRunning",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isVideoAutoplayEnabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isBoldTextEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isClosedCaptioningEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prefersCrossFadeTransitions",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shouldDifferentiateWithoutColor",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isGrayscaleEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isGuidedAccessEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isDarkerSystemColorsEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isInvertColorsEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isMonoAudioEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isOnOffSwitchLabelsEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isReduceMotionEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isReduceTransparencyEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isShakeToUndoEnabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSpeakScreenEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSpeakSelectionEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hearingDevicePairedEar",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8490fff09a0b0259533267a25199c997c2af392398d15fb2cb11978241fc5bf3"
+}

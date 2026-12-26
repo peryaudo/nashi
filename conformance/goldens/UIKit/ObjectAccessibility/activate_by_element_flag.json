@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_by_element_flag",
+  "records": [
+    {
+      "key": "object.notElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view.notElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "button.notElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "button.element",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e92cd5e22e65a6b368bc045027f70484b256cd80fbf4598c0cf1513f9e6c61b5"
+}

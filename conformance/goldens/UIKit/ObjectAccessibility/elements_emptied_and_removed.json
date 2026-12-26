@@ -1,0 +1,158 @@
+{
+  "probe": "UIKit/ObjectAccessibility/elements_emptied_and_removed",
+  "records": [
+    {
+      "key": "object.emptied.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object.emptied.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "object.emptied.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "object.emptied.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object.emptied.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "object.removed.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object.removed.count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "object.removed.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "object.removed.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object.removed.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "view.emptied.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view.emptied.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "view.emptied.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "view.emptied.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view.emptied.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "view.removed.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "view.removed.count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "view.removed.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "view.removed.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view.removed.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "label.emptied.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label.emptied.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "label.emptied.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "label.emptied.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label.emptied.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "label.removed.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label.removed.count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "label.removed.positions",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "label.removed.ownerIsElement",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label.removed.itemsAreElements",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd18fbbf503530f0a6742652c3176c659a6cb645813efb537a5f1179baf9e4b8"
+}

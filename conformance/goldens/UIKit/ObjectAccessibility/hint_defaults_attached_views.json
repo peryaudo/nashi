@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/ObjectAccessibility/hint_defaults_attached_views",
+  "records": [
+    {
+      "key": "view.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "view.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "label.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "button.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "button.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "toggle.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toggle.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "field.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "field.elementsIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e65acf7885cf5e36fc8621892f80f8ba08431240c67c45c5111ec1c29ef8fe2"
+}

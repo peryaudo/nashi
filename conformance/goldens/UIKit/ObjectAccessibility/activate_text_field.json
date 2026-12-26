@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_text_field",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detachedFirstResponder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstResponder",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "825cd7c568569149657d80942de68367d213c17ae462f2c91cbd41fe4632996f"
+}

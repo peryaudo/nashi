@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/ObjectAccessibility/override_written_through_base_type",
+  "records": [
+    {
+      "key": "setterLog",
+      "kind": "value",
+      "value": ["element=false", "label=L", "value=nil", "hint=H", "traits=4", "frame=9", "elements=1"]
+    },
+    {
+      "key": "labelAfter",
+      "kind": "value",
+      "value": "label own"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a730ddcedb9af72c13b2d0fe8fc63d46a3d5d306ce3caea349f85c2a4e28d0be"
+}

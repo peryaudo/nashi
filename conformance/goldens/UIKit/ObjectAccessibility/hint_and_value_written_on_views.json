@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/ObjectAccessibility/hint_and_value_written_on_views",
+  "records": [
+    {
+      "key": "detachedViewHint",
+      "kind": "value",
+      "value": "Opens details"
+    },
+    {
+      "key": "detachedLabelHint",
+      "kind": "value",
+      "value": "Reads the title"
+    },
+    {
+      "key": "attachedViewHint",
+      "kind": "value",
+      "value": "Opens details"
+    },
+    {
+      "key": "attachedLabelHint",
+      "kind": "value",
+      "value": "Reads the title"
+    },
+    {
+      "key": "labelHintAfterTextChange",
+      "kind": "value",
+      "value": "Reads the title"
+    },
+    {
+      "key": "labelText",
+      "kind": "value",
+      "value": "Changed"
+    },
+    {
+      "key": "removedViewHint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emptyLabelHint",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "viewHintAfterRemoval",
+      "kind": "value",
+      "value": "kept view"
+    },
+    {
+      "key": "labelHintAfterRemoval",
+      "kind": "value",
+      "value": "kept label"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83271d1486278d0e899f1e80d79987b70f82b9c240c13ef06cff65bffd9808ca"
+}

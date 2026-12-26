@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/willow_creek_bends",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "untouchedLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "untouchedController",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97ab50d4112cc1e69d3811e65d1ee6af7a8ade22792c97dc131cfe8cfa887096"
+}

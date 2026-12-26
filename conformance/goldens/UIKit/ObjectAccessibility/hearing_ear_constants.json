@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ObjectAccessibility/hearing_ear_constants",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "bothIsUnion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bothContainsLeft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leftContainsRight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unnamed",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7401ee9458265a21c8acfa3f62e6678383c28f24192f3afd6d6d8ce220e5e6b8"
+}
