@@ -40,15 +40,12 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
   (ADR-0301).
 - `look_border_corner_light` and `_dark`: the antialiased pixels of the rounded corner differ by up to 9/255. No
   further recording would settle how the curve is antialiased.
-- `look_secure_dots_17`, `_34` and `_51`: one proportion does not give all three recorded pitches (10.27, 20.93 and
-  31.13 points). The target's columns differ by up to 2 pixels: at 17 points the fourth to sixth dot (recorded 32.33,
-  42.67 and 53.0 points, target 33.0, 43.33 and 53.67), at 34 the fifth and sixth (87 and 108, target 86.33 and
-  107.33), and at 51 the fourth and fifth by one pixel (98.33 and 129.33, target 98.67 and 129.67). Sizes, rows,
-  color and the absence from `drawHierarchy` match. Six dots at further sizes could show the rule.
+- `look_secure_dots_17` and `_34`: one proportion does not give all three recorded pitches (p/size from 0.604 to
+  0.616). At 17 points the fourth dot begins a pixel late (recorded 32.33 points, target 32.67). At 34 the fourth to
+  sixth dot begin up to 3 pixels early (recorded 66, 87 and 108 points, target 65.33, 86.33 and 107). Sizes, rows,
+  color and the absence from `drawHierarchy` match, and `_51` passes. Six dots at further sizes could show the rule.
 - Not asked, the goal's 16 probes being used up: a disabled field with a `backgroundColor` of its own (the target
   leaves that color unshaded). Open, not verified against the oracle.
-- The dots and the border on the simulator's picture of the screen, as against these drawings, are not measured
-  yet (`Tests/TextFieldLookApp`).
 - The field of SwiftUI's search bar draws nothing itself; SwiftUI shows its text.
 
 ## `UITextView`

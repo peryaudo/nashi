@@ -9,8 +9,8 @@ internal import NashiFontBackend
 internal let insertionPointWidth: CGFloat = 2
 private let roundedCornerRadius: CGFloat = 5
 // The dots of a secure field, in parts of the font size: one dot a character, in the middle of its
-// pitch, its center above the baseline.
-private let secureDotDiameter: CGFloat = 0.413
+// pitch, its center above the baseline. Each dot begins on a whole pixel.
+private let secureDotDiameter: CGFloat = 0.412
 private let secureDotPitch: CGFloat = 0.611
 private let secureDotRise: CGFloat = 0.345
 
@@ -64,8 +64,10 @@ extension UITextField {
             func draw(_ line: String, dotCount: Int?, in rect: CGRect, font: UIFont, color: UIColor, selected: Range<Int>?) {
                 let area = flipped(rect)
                 let pitch = secureDotPitch * font.pointSize
+                // Where the pitch of a dot begins: whole pixels on from the first, rounded down.
+                func dotPlace(_ index: Int) -> CGFloat { (CGFloat(index) * pitch * scale).rounded(.down) / scale }
                 func advance(to offset: Int) -> CGFloat {
-                    if let dotCount { return CGFloat(min(offset, dotCount)) * pitch }
+                    if let dotCount { return dotPlace(min(offset, dotCount)) }
                     return drawnWidth(String(line.prefix(offset)), font: font)
                 }
                 let width = dotCount.map { CGFloat($0) * pitch } ?? drawnWidth(line, font: font)
@@ -95,7 +97,7 @@ extension UITextField {
                     let first = Int(min(CGFloat(dotCount), max(0, ((area.minX - x) / pitch).rounded(.down))))
                     let end = Int(min(CGFloat(dotCount), max(0, ((area.maxX - x) / pitch).rounded(.up))))
                     for index in first..<max(first, end) {
-                        layer.fillEllipse(in: CGRect(x: x + CGFloat(index) * pitch + (pitch - diameter) / 2,
+                        layer.fillEllipse(in: CGRect(x: x + dotPlace(index) + (pitch - diameter) / 2,
                                                      y: baseline + secureDotRise * font.pointSize - diameter / 2, width: diameter, height: diameter))
                     }
                     dots = layer

@@ -132,14 +132,21 @@ and every field one kind of dot.
 - `look_secure_dots_{17,34,51}`: `layer.render(in:)` has one filled circle a character in the text color, and
   `drawHierarchy` has nothing of them. In pixels, for 17, 34 and 51 points: a dot is 22, 42 and 63 wide and high; six
   begin at 5, 35, 66, 97, 128, 159; 10, 72, 135, 198, 261, 324; and 15, 108, 201, 295, 388, 482; the rows are 50-72,
-  69-111 and 90-153. The target takes the diameter as 0.413 of the font size and the pitch as 0.611, with the dot in
+  69-111 and 90-153. The target takes the diameter as 0.412 of the font size and the pitch as 0.611, with the dot in
   the middle of its pitch and its center 0.345 of the size above the baseline; these are one proportion each, fitted
-  over the three sizes. The sixth dot of 17 and 34 points stands 2 pixels off.
+  over the three sizes. Dot k begins floor(k × pitch) whole pixels after the first.
 
-Measured on the simulator's picture: `Tests/TextFieldLookApp`, with the lines and rectangles of
-`Tests/app-recordings/UIKit_TextFieldLook.json` (the numbers go to `Tests/TextFieldLookApp/recorded-pixels.json`):
-the rounded border in the light and dark styles, enabled and disabled, over two backgrounds, and six dots of secure
-fields at 17, 34 and 51 points. Not recorded yet.
+Measured on the simulator's picture, at three pixels to a point: `Tests/TextFieldLookApp`, with the lines and
+rectangles of `Tests/app-recordings/UIKit_TextFieldLook.json`, numbers in `Tests/TextFieldLookApp/recorded-pixels.json`.
+
+- Border: one pixel wide, on the top, left and bottom edges and in the corner rows as in the `look_border_*` probes.
+  Grays 204 (light), 207 (light, disabled), 51 (dark), 48 (dark, disabled), the same over blue; inside 255, 250, 0
+  and 5.
+- Dots: the screen shows them in the text color, black and red. Every dot of a line is antialiased alike, so each
+  begins on a whole pixel: after the first, at 30, 61, 92, 123, 154 pixels for 17 points; 62, 125, 188, 251, 314 for
+  34; 93, 186, 280, 373, 467 for 51. These are floor(k × p) with p in [30.8, 31), [62.8, 62.83) and [93.4, 93.5).
+  The painted area of six dots gives diameters of 21.55, 41.9 and 62.85 pixels. A rounded field's dots begin 7 points
+  further in, as its `textRect` does.
 
 ## Documented behavior
 
