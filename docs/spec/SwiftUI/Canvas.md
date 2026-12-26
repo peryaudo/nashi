@@ -217,7 +217,8 @@ and three pixels to a point. The test starts the motion by a tap on the button, 
 
 **Reached.** A frame of a live client, without a PNG, took 11.5 s of processor time before and takes about 350 to 375 ms now. The aim of 33 ms of the machine's
 time is not reached: with the clock running as the machine's, a picture reaches a client every 160 to 175 ms at best and every 240 to 300 ms on average. The test
-holds 550 ms of processor time, one and a half times what was reached, where 250 ms was asked for.
+holds 550 ms of processor time, one and a half times what was reached, where 250 ms was asked for. The test printed 379 ms at a load of 170, on the code merged
+with "When pixels are made" above; the tables below were measured before that merge, when a pass still painted the canvas.
 
 **Wall time.** A live client in `clock mode realtime` that takes 60 pictures one after another, on 32 processors. The machine was never idle, so the two versions
 of the code were run alternately, the one before the last two bullets below and the one with them:
@@ -261,8 +262,8 @@ the paint at launch; "frame" is one frame of a live client under the manual cloc
 **What is made of it.** No sample of the screen, or of the two pictures of each filter, blend mode and gradient kind, differs by more than one level of 255 from the
 picture drawn before (the test compares every pixel).
 
-- A canvas records its drawings and paints them when its picture is read. Each is made ready apart, side by side on the processors, 64 at a time, and laid on the
-  layer in order.
+- When a canvas is painted, its fills and strokes are made ready apart, side by side on the processors, 64 at a time, and every drawing is laid on the layer in
+  order. Text, images and the layers of `drawLayer` are made ready one at a time on the main thread.
 - A layer in which anything widens a difference (a blend other than the normal one, an opaque blur, a shadow in another mode, a clip to a layer's mask) is made
   with `CGContext`'s own coverage and arithmetic throughout. Else a curve's coverage may be a level off: one convex contour takes the area of each pixel from
   sums over its chords (ADR-0381), other curves a grid an eighth as fine; a blur of one color's cover blurs the alpha alone; a gradient along a line steps from
