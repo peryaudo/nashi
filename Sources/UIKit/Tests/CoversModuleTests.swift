@@ -388,4 +388,93 @@ final class CoversModuleTests: XCTestCase {
             MainActor.assumeIsolated { verify() }
             """, name: "covers-drags")
     }
+
+    func testAScrollViewsTintIsTheEnvironmentsAndLeavesWithIt() throws {
+        try run("""
+            import UIKit
+            import SwiftUI
+            import Foundation
+
+            @Observable final class Model { var tint: SwiftUI.Color? = SwiftUI.Color(red: 1, green: 0, blue: 0) }
+            struct Root: View {
+                let model: Model
+                var body: some View {
+                    VStack {
+                        ScrollView { SwiftUI.Color.blue.frame(height: 2000) }
+                    }
+                    .tint(model.tint)
+                }
+            }
+
+            @MainActor func verify() {
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.tintColor = UIColor(red: 0, green: 1, blue: 0, alpha: 1)
+                let model = Model()
+                window.rootViewController = UIHostingController(rootView: Root(model: model))
+                window.makeKeyAndVisible()
+                func settle() {
+                    for _ in 0..<20 {
+                        RunLoop.main.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+                        window.layoutIfNeeded()
+                    }
+                }
+                func scroll(_ view: UIView) -> UIScrollView? {
+                    view as? UIScrollView ?? view.subviews.lazy.compactMap { scroll($0) }.first
+                }
+                func rgb(_ color: UIColor) -> [CGFloat] {
+                    var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+                    _ = color.getRed(&r, green: &g, blue: &b, alpha: &a)
+                    return [r, g, b]
+                }
+                settle()
+                let red: [CGFloat] = [1, 0, 0]
+                precondition(rgb(scroll(window)!.tintColor) == red, "tinted \\(rgb(scroll(window)!.tintColor))")
+                model.tint = nil
+                settle()
+                precondition(rgb(scroll(window)!.tintColor) == [0, 1, 0], "untinted \\(rgb(scroll(window)!.tintColor))")
+            }
+            MainActor.assumeIsolated { verify() }
+            """, name: "scroll-view-tint")
+    }
+
+    func testAListAtItsTopStaysThereWhenItsTopInsetChanges() throws {
+        try run("""
+            import UIKit
+            import SwiftUI
+            import Foundation
+
+            @Observable final class Model { var header: CGFloat = 20 }
+            struct Root: View {
+                let model: Model
+                var body: some View {
+                    List(0..<40, id: \\.self) { Text("\\($0)") }
+                        .safeAreaInset(edge: .top) { SwiftUI.Color.red.frame(height: model.header) }
+                }
+            }
+
+            @MainActor func verify() {
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                let model = Model()
+                window.rootViewController = UIHostingController(rootView: Root(model: model))
+                window.makeKeyAndVisible()
+                func settle() {
+                    for _ in 0..<20 {
+                        RunLoop.main.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+                        window.layoutIfNeeded()
+                    }
+                }
+                func scroll(_ view: UIView) -> UIScrollView? {
+                    view as? UIScrollView ?? view.subviews.lazy.compactMap { scroll($0) }.first
+                }
+                for header: CGFloat in [20, 80, 20] {
+                    model.header = header
+                    settle()
+                    let list = scroll(window)!
+                    precondition(list.contentOffset.y == -list.adjustedContentInset.top,
+                                 "header \\(header): \\(list.contentOffset.y) \\(list.adjustedContentInset.top)")
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """, name: "list-top-inset")
+    }
 }

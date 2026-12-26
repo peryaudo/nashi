@@ -541,6 +541,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             // A list at its top stays there when the top inset moves, as on presenting search or turning the screen.
             let followsTop = scroll.hasLaidOut && scroll.insets.top != top && scroll.contentOffset.y == -scroll.insets.top
             scroll.presentsSearch = presentsSearch
+            let previousTop = scroll.insets.top
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
             scroll.sideInsets = sides
             scroll.screenTopClearance = scrollIndicatorTopClearance(for: viewport, in: host.window)
@@ -557,7 +558,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let overscroll = scroll.keptOverscroll
             if scroll.hasLaidOut {
                 let maximum = max(-top, scroll.contentSize.height - viewport.height + bottom)
-                scroll.contentOffset = CGPoint(x: 0, y: min(maximum, max(-top, scroll.contentOffset.y)))
+                // Setting the content size moves the offset by the change of the inset, so an offset
+                // within the old one stays.
+                let minimum = -max(top, previousTop)
+                scroll.contentOffset = CGPoint(x: 0, y: min(maximum, max(minimum, scroll.contentOffset.y)))
             }
 
             let scale = UIScreen.main.scale

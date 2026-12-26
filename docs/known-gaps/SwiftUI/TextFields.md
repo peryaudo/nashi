@@ -109,3 +109,6 @@ that reads the element's traits, label and value could settle them.
 No compile probe references `TextField.body` or `SecureField.body`. A probe shaped like
 `SwiftUI/WitnessInventory/compile_Slider_body`, reading `body` on `TextField<Text>` and `SecureField<Text>`, would
 settle it. The probe set of this area is closed and at its bound of 70, so none was added.
+- A `TextField` that has been typed into and submitted holds six public views on iOS (an insertion point of 2 points
+  in the tint, selection marks and two empty views), and none in the target. An app scenario's recording (2026-12-26)
+  shows one state; tree snapshots of a `UITextField` before and after focus, typing and resigning would settle it.

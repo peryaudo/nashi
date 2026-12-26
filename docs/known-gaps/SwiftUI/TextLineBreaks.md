@@ -31,3 +31,9 @@ the measured frame and retains its own glyph rasterization.
   319.666667 and 306.333333 points. In the 310-point column, where the ranges agree,
   the second-line advances are 305.666667 and 306.333333 points. The content heights agree.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TextContents.swift`:1234: `Text` of several styles (such as Japanese with a bold run) under `multilineTextAlignment(.center)` or `.trailing` whose short final word moves again when drawn at its reported width: the target aligns the drawn lines within their own width, not within the text's frame.
+
+A Japanese paragraph text mixed with Latin words and bold runs, in a column about 310 points wide with the system font,
+takes one line more on iOS than in the target, which makes a `ScrollView` of it 3 points narrower and 20 points longer
+(an app scenario's recording, 2026-12-26). Which line breaks differ is not recorded. The column probes above
+cover Latin units and brackets. Line ranges for mixed Japanese and Latin paragraphs with `、` and `。` at a
+line's end, digits and bold runs could identify the difference in the app.

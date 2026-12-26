@@ -392,3 +392,7 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:545: The vertical indicator of a List with rows taller than 52 points after its width changes without a turn of the screen (for example when a sibling view or a horizontal padding changes); the target takes it as a turn and, when narrowing, computes it from 52-point rows.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:708: The top of the vertical indicator of a ScrollView in landscape that ends short of the screen's trailing edge (for example the leading pane of an HStack): the target keeps 62 points clear there, while a List in the same place keeps none.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:571: The offset and title of a List under a large title in landscape when rows are removed while its title is collapsed, so that the remaining rows fit: the target returns to the expanded title's resting offset.
+- Open, not verified against the oracle: the scroll indicator of a `List` with `contentMargins` and a top
+  `safeAreaInset` in a `TabView` is about a point longer on iOS, and under a landscape `fullScreenCover` it stands at
+  another height and without the side inset (an app scenario's recording, 2026-12-26). Probes that record the
+  indicator's frame in each setting would settle it.

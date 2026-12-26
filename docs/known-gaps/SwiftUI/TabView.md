@@ -103,3 +103,11 @@ The badge labels matched the recorded 12-point font size and 14.33-point height 
   and the scroll indicator's is (65, 113.67) versus (328, 7). List indicator geometry belongs to SwiftUI/ListIndicator.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:158: The compact-height bar of a `TabView` whose items with long titles are together wider than the window, such as five tabs with titles of about 20 characters: the item widths, title truncation and bar frame. The target does not compress the items.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:37: The image size of a symbol item in the compact-height bar of a `TabView` for symbols other than `star`, such as `house`, `gearshape` or `list.bullet`. The target scales the upright symbol box by 22/30.
+
+## Start screen tree
+
+The app scenario's recording (2026-12-26) shows two `UIView` instances and a `UIImageView` over the bottom of
+the screen, two sets of item image views, different selection view widths, and no public label view. The target
+has one plate with its image views and labels. The window-tree probes above cover frame differences in other
+configurations. Recordings of the complete public hierarchy for two to five items, with and without badges, in
+portrait and landscape could establish when the start screen's extra views appear.

@@ -693,6 +693,8 @@ extension ScrollView: LayoutView {
             scroll.insets.top = adjusted.top + extensionHeight
             scroll.adoptAdjustedContentInset()
             scroll.contentOffset = placedOffset
+            // The indicators take the tint; nil gives the inherited one back.
+            scroll.tintColor = environment.tintColor
             if !state.installed { state.firstRender = engine.renderCount }
             state.installed = true
             for view in scroll.subviews { view.removeFromSuperview() }
