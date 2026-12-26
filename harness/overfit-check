@@ -5,8 +5,8 @@
 `../../harness/overfit-check`.
 
 An area that conformance/TARGET_AREAS.txt of the worktree lists and that has public and holdout
-probes is run alone with both sets, on the build of the kind that is there (harness/build-kinds.md),
-and judged as `make check` judges it: it fails only when the pass rates differ by more than 10
+probes is run alone with both sets, on the build of kind work where the worktree has a tree of it and
+else on the kind that is there (harness/build-kinds.md), and judged as `make check` judges it: it fails only when the pass rates differ by more than 10
 points both with every public probe and without the named gaps. Nothing is recorded.
 
 Prints one JSON line and exits 0: {"judged": false} for an area that the rule does not reach
@@ -17,6 +17,7 @@ quote the holdout, is read here and goes nowhere.
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 
@@ -48,18 +49,45 @@ def applies(top, area):
     return area in ran.stdout.decode("utf-8", "replace").split("\n")
 
 
-def build_kind(top):
-    """The kind of the tree at .build/nashi-target (harness/build-kinds.md, "Trees")."""
-    marker = os.path.join(top, ".build", "nashi-target", "kind")
-    if not os.path.lexists(marker):
-        return "full"
-    if os.path.islink(marker) or not os.path.isfile(marker):
+def lstat(path):
+    """What lies at `path`, or None for nothing; an error of any other kind is not taken as nothing."""
+    try:
+        return os.lstat(path)
+    except FileNotFoundError:
+        return None
+
+
+def marked_kind(tree):
+    """The kind the marker of `tree` names, or None for no marker."""
+    marker = os.path.join(tree, "kind")
+    found = lstat(marker)
+    if found is None:
+        return None
+    if not stat.S_ISREG(found.st_mode):
         raise CannotJudge("the marker of the build's kind is not a regular file")
     with open(marker, errors="replace") as stream:
         kind = stream.read(16)
     if kind not in ("full", "work"):
         raise CannotJudge("the marker of the build's kind names no kind")
     return kind
+
+
+def build_kind(top):
+    """`work` where the worktree has a tree of that kind, in use or beside it, else the kind of the
+    tree in use (harness/build-kinds.md, "Trees"). A tree without a marker is `full`."""
+    in_use = os.path.join(top, ".build", "nashi-target")
+    held = marked_kind(in_use) or "full"
+    if held == "work":
+        return held
+    beside = in_use + "-work"
+    found = lstat(beside)
+    if found is None:
+        return held
+    if not stat.S_ISDIR(found.st_mode):
+        raise CannotJudge("the tree of the work build is not a directory")
+    if marked_kind(beside) != "work":
+        raise CannotJudge("the tree of the work build is not marked as one")
+    return "work"
 
 
 def overfit(top, area):

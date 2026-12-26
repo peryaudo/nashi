@@ -206,8 +206,12 @@ line tells that a finding named one.
 Before each entry into Review for a review of the diff (not for the classification of disputes), the
 fix flow, which the area flow hands over to, runs `../../harness/overfit-check <item>` in the item
 worktree. The script states its own answers: it judges the item's area only where
-`conformance/TARGET_AREAS.txt` lists it and both sets have probes, as `make check` judges it, on the
-build that is there, and records nothing. An answer it cannot give, or one that does not parse, is
+`conformance/TARGET_AREAS.txt` lists it and both sets have probes, as `make check` judges it, and
+records nothing. It takes the build of kind `work` whenever the worktree has a tree of that kind, in
+use as `.build/nashi-target` or beside it as `.build/nashi-target-work`
+([build-kinds.md](build-kinds.md), "Trees"), and else the kind that is there: a landing that ended
+early leaves in use a tree of kind `full` that its check had only begun. A marker or a tree that
+cannot be read gives no answer, also the one beside. The check of the landing judges with `full`. An answer it cannot give, or one that does not parse, is
 logged with its exit status and the run goes on.
 
 When the area fails, the probe author gets the task of an overfit failure of a landing, under the

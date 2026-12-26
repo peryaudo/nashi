@@ -256,6 +256,67 @@ class Script(unittest.TestCase):
         self.answer()
         self.assertEqual(self.asked()[0].split()[0], "work")
 
+    def test_a_work_tree_beside_is_taken_before_an_unfinished_full_one_in_use(self):
+        self.probes(holdout_failing=0)
+        for marker in ("full", None):
+            with self.subTest(marker=marker):
+                shutil.rmtree(self.root / ".build/nashi-target", ignore_errors=True)
+                os.makedirs(self.root / ".build/nashi-target")
+                if marker:
+                    self.write(".build/nashi-target/kind", marker)
+                self.write(".build/nashi-target-work/kind", "work")
+                (self.root / ".build/asked").unlink(missing_ok=True)
+                self.assertEqual(self.answer(), PASSES)
+                self.assertEqual([line.split()[0] for line in self.asked()], ["work"])
+
+    def test_a_full_tree_alone_is_used(self):
+        self.probes(holdout_failing=0)
+        self.write(".build/nashi-target/kind", "full")
+        self.answer()
+        self.assertEqual([line.split()[0] for line in self.asked()], ["full"])
+
+    def test_a_tree_beside_that_cannot_be_read_gives_no_verdict(self):
+        self.probes(holdout_failing=0)
+        self.write(".build/nashi-target/kind", "full")
+        beside = self.root / ".build/nashi-target-work"
+
+        def marked(text):
+            return lambda: self.write(".build/nashi-target-work/kind", text)
+
+        def fifo():
+            beside.mkdir()
+            os.mkfifo(beside / "kind")
+
+        def link():
+            self.write(".build/elsewhere/kind", "work")
+            beside.symlink_to("elsewhere")
+
+        def unreadable():
+            marked("work")()
+            (beside / "kind").chmod(0)
+
+        def closed():
+            marked("work")()
+            beside.chmod(0)
+
+        cases = dict(no_kind=marked("neither"), other_kind=marked("full"), no_marker=beside.mkdir, fifo=fifo,
+                     link=link, file=lambda: self.write(".build/nashi-target-work", "work"))
+        if os.geteuid():  # the superuser reads what has no permission
+            cases.update(unreadable=unreadable, closed=closed)
+        for name, make in cases.items():
+            with self.subTest(name):
+                make()
+                try:
+                    ran = self.check()
+                    self.assertEqual((ran.returncode, ran.stdout), (2, ""), ran.stderr)
+                    self.assertEqual(self.asked(), [])
+                finally:
+                    if beside.is_symlink() or beside.is_file():
+                        beside.unlink()
+                    else:
+                        beside.chmod(0o755)
+                        shutil.rmtree(beside)
+
     def test_an_area_the_rule_does_not_reach_is_not_run(self):
         self.probes(holdout_failing=0)
         self.probes(holdout_failing=5, area=OTHER)

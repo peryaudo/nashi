@@ -10,6 +10,8 @@
 ends `tools/build` with status 2. `harness/agent-run` sets `work` for the implementer and `full`
 for every other session. `tools/check`, `harness/land`, `tools/nightly`, `harness/failure-origin`
 and the writing modes of `tools/conform` set `full`.
+`harness/overfit-check`, which the flow runs before a Review, sets `work` where the worktree has a
+tree of it ([item-result.md](item-result.md)).
 
 `work` is made only when `toolchain/build --work-usable` ends with status 0: both compilers are good (`toolchain/build`, "The last good build") and
 were built from the same sources; else the build is `full` and says why. The second compiler is
