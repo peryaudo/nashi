@@ -2335,3 +2335,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): `tools/appends-merge` also joins `Tests/NashiBuildTests/test_live_session.py` and `harness/tests/test_dispatch.py`. For Python code it compares the test functions of the merged file, as Python's parser reads them, with those of the three files merged test by test: two changes of one test are a conflict even where their lines do not meet, and so is a result that would not hold both sides' tests whole with ours first. Every other statement, such as a constant that two items edit, is merged by its lines alone.
 - Rejected: the driver for `Sources/UIKit/Tests/UIKitModuleTests.swift`. It joins two tests appended to the last class, and it joins two lines added inside one test the same way. It has no Swift parser to tell them apart, so the file keeps git's merge.
 - Reversal: give the Swift file the driver once it can ask swift-syntax where each test begins and ends.
+
+## ADR-0386 — A view's Gaussian and a Canvas's stay two
+
+- Date: 2026-12-26.
+- Purpose: item `SwiftUI/ViewBlur` asks that the blur use the filter of a `Canvas` and of views' shadows, so that one Gaussian stands. They were not one: a `Canvas` filters with three box blurs, a view's shadow with the sampled kernel, `View.blur` with a kernel of its own.
+- Measured: with the three boxes for both, `SwiftUI/Canvas/glow_view_filled_rectangle`, which passes with the sampled kernel, fails. With the sampled kernel for both, `SwiftUI/Canvas/glow_three_strokes_in_layer`, which passes with the boxes, fails. An extended box filter of exact variance fails more of both.
+- Decision: `View.blur` and `View.shadow` share the sampled Gaussian (`Sources/CoreGraphics/GaussianBlur.swift`); the `Canvas` keeps its boxes. A probe that passes on main outweighs one filter (PROMPT.md §7.6).
+- Reversal: one rule that explains the recordings of both replaces the boxes of `Sources/SwiftUI/CanvasDrawing.swift`.

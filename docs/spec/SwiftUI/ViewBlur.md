@@ -27,8 +27,9 @@ as three box passes carry it, at most the picture's own size. The radius is in p
 non-finite one draw the view unblurred. An opaque blur takes half the radius and spreads past the edge as a transparent one does. A change of the radius under an
 animation is shown part of the way, as an opacity's is.
 
-The filter is the one of a `Canvas` and of `View.shadow`: three passes of an extended box filter whose variance is the Gaussian's (Gwosdek, Grewenig, Bruhn and
-Weickert, 2011). A deviation of 16 pixels or more is filtered on cells of a whole number of pixels, at least eight to the deviation, and interpolated back.
+The filter is the one of `View.shadow`: the sampled Gaussian, cut off at three standard deviations, the edges held. A deviation of 8 pixels or more is filtered on
+cells of a whole number of pixels, at least four to the deviation, and interpolated back. A `Canvas` filters with three box blurs
+([Canvas](Canvas.md#drawing)): its recordings and those of a view's shadow are not explained by one filter.
 
 ## Cost
 

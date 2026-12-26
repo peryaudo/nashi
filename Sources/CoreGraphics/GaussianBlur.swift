@@ -1,91 +1,92 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// The Gaussian filter of SwiftUI's blurs and shadows: three passes of the extended box filter of
-// Gwosdek, Grewenig, Bruhn and Weickert, "Theoretical Foundations of Gaussian Convolution by
-// Extended Box Filtering" (2011), whose variance is that of the Gaussian at every deviation.
+// The Gaussian filter of `View.blur` and `View.shadow`: the sampled kernel, cut off at three standard
+// deviations, along x and then along y.
 internal import NashiRuntime
+import Glibc
 
-/// A box of `2 * radius + 1` samples with `edge` of one more at each end.
-private struct ExtendedBox {
-    let radius: Int
-    let edge: Float
+/// How far the filter carries a sample.
+package func nashiGaussianReach(sigma: Double) -> Int { Int((3 * sigma).rounded(.up)) }
 
-    init?(sigma: Double) {
-        let variance = sigma * sigma / 3
-        guard variance > 0 else { return nil }
-        let r = (0.5 * (12 * variance + 1).squareRoot() - 0.5).rounded(.down)
-        radius = Int(r)
-        edge = Float((2 * r + 1) * (r * (r + 1) - 3 * variance) / (6 * (variance - (r + 1) * (r + 1))))
+private func kernel(_ sigma: Double) -> [Float] {
+    let reach = nashiGaussianReach(sigma: sigma)
+    guard reach > 0 else { return [] }
+    let weights = (-reach...reach).map { offset -> Float in
+        let x = Double(offset) / sigma
+        return Float(exp(-0.5 * x * x))
     }
-}
-
-/// How far three passes carry a sample.
-package func nashiGaussianReach(sigma: Double) -> Int {
-    ExtendedBox(sigma: sigma).map { 3 * ($0.radius + 1) } ?? 0
+    let total = weights.reduce(0, +)
+    return weights.map { $0 / total }
 }
 
 /// Filters `channels` interleaved planes of `width` by `height` samples, row by row, by these
 /// deviations in samples across and down. Beyond the edges the samples at the edge go on.
 package func nashiGaussianBlur(_ samples: inout [Float], width: Int, height: Int, channels: Int,
                                sigmaX: Double, sigmaY: Double) {
-    guard width > 0, height > 0, sigmaX.isFinite, sigmaY.isFinite, sigmaX <= 65536.0, sigmaY <= 65536.0,
+    guard width > 0, height > 0, sigmaX.isFinite, sigmaY.isFinite, sigmaX <= 1024.0, sigmaY <= 1024.0,
           samples.count == width * height * channels else {
         nashiUnimplemented("View.blur(radius:opaque:)")
     }
-    let across = ExtendedBox(sigma: sigmaX), down = ExtendedBox(sigma: sigmaY)
-    guard across != nil || down != nil else { return }
-    var other = [Float](repeating: 0, count: samples.count)
+    let across = kernel(sigmaX), down = kernel(sigmaY)
+    guard !across.isEmpty || !down.isEmpty else { return }
     let stride = width * channels
+    var line = [Float](repeating: 0, count: max(stride, height * channels))
     samples.withUnsafeMutableBufferPointer { samples in
-        other.withUnsafeMutableBufferPointer { other in
-            var sums = [Float](repeating: 0, count: stride)
-            sums.withUnsafeMutableBufferPointer { sums in
-                let data = samples.baseAddress!, scratch = other.baseAddress!, sum = sums.baseAddress!
-                if let across {
-                    for row in 0..<height {
-                        var from = data + row * stride, to = scratch + row * stride
-                        for _ in 0..<3 {
-                            pass(across, from, to, count: width, step: channels, lanes: channels, sum: sum)
-                            swap(&from, &to)
-                        }
-                        // An odd number of passes leaves the row in the scratch.
-                        (data + row * stride).update(from: from, count: stride)
-                    }
+        line.withUnsafeMutableBufferPointer { line in
+            let data = samples.baseAddress!, scratch = line.baseAddress!
+            if !across.isEmpty {
+                for row in 0..<height where !isZero(data + row * stride, stride) {
+                    scratch.update(from: data + row * stride, count: stride)
+                    pass(across, scratch, data + row * stride, count: width, step: channels, lanes: channels)
                 }
-                if let down {
-                    var from = data, to = scratch
-                    for _ in 0..<3 {
-                        pass(down, from, to, count: height, step: stride, lanes: stride, sum: sum)
-                        swap(&from, &to)
+            }
+            if !down.isEmpty {
+                for column in 0..<width {
+                    let start = data + column * channels
+                    for index in 0..<height {
+                        (scratch + index * channels).update(from: start + index * stride, count: channels)
                     }
-                    data.update(from: from, count: samples.count)
+                    if !isZero(scratch, height * channels) {
+                        pass(down, scratch, start, count: height, step: stride, lanes: channels)
+                    }
                 }
             }
         }
     }
 }
 
-/// One box over `count` positions `step` apart, of `lanes` adjacent samples each.
-private func pass(_ box: ExtendedBox, _ source: UnsafeMutablePointer<Float>, _ target: UnsafeMutablePointer<Float>,
-                  count: Int, step: Int, lanes: Int, sum: UnsafeMutablePointer<Float>) {
-    let radius = box.radius, edge = box.edge
-    let scale = 1 / (Float(2 * radius + 1) + 2 * edge)
-    let last = count - 1
-    sum.update(repeating: 0, count: lanes)
-    // The window of the first position: the first sample stands for all before it.
-    for lane in 0..<lanes { sum[lane] = Float(radius) * source[lane] }
-    for index in 0...radius {
-        let line = source + min(index, last) * step
-        for lane in 0..<lanes { sum[lane] += line[lane] }
+/// Whether nothing is there to spread; most of a layer's samples are not drawn on.
+private func isZero(_ samples: UnsafeMutablePointer<Float>, _ count: Int) -> Bool {
+    var index = 0
+    while index < count {
+        if samples[index] != 0 { return false }
+        index += 1
     }
-    for index in 0..<count {
-        let before = source + max(0, index - radius - 1) * step
-        let after = source + min(last, index + radius + 1) * step
-        let leaving = source + max(0, index - radius) * step
-        let out = target + index * step
-        for lane in 0..<lanes {
-            out[lane] = (sum[lane] + edge * (before[lane] + after[lane])) * scale
-            sum[lane] += after[lane] - leaving[lane]
+    return true
+}
+
+private func pass(_ kernel: [Float], _ source: UnsafeMutablePointer<Float>, _ target: UnsafeMutablePointer<Float>,
+                  count: Int, step: Int, lanes: Int) {
+    let reach = kernel.count / 2
+    kernel.withUnsafeBufferPointer { weights in
+        let weights = weights.baseAddress!
+        for index in 0..<count {
+            let out = target + index * step
+            for lane in 0..<lanes {
+                var sum: Float = 0
+                var offset = max(-reach, -index)
+                let end = min(reach, count - 1 - index)
+                while offset <= end {
+                    sum += weights[offset + reach] * source[(index + offset) * lanes + lane]
+                    offset += 1
+                }
+                // The samples at the edges stand for those beyond.
+                var beyond = -reach
+                while beyond < -index { sum += weights[beyond + reach] * source[lane]; beyond += 1 }
+                beyond = count - index
+                while beyond <= reach { sum += weights[beyond + reach] * source[(count - 1) * lanes + lane]; beyond += 1 }
+                out[lane] = sum
+            }
         }
     }
 }

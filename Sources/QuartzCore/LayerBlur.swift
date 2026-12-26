@@ -32,12 +32,12 @@ private struct Pixels {
 private struct Cells {
     let start: Int, length: Int, size: Int, padding: Int, sigma: Double
 
-    /// Wide blurs run on cells, at least eight of them to the deviation; the averaging and the
+    /// Wide blurs run on cells, at least four of them to the deviation; the averaging and the
     /// interpolation back are taken out of the deviation the filter adds.
     init(start: Int, length: Int, sigma: Double) {
         self.start = start
         self.length = length
-        size = max(1, Int(sigma / 8))
+        size = max(1, Int(sigma / 4))
         let own = size == 1 ? 0 : (Double(size * size - 1) / 12 + Double(size * size) / 6)
         self.sigma = (sigma * sigma - own).squareRoot() / Double(size)
         padding = nashiGaussianReach(sigma: self.sigma) + 1

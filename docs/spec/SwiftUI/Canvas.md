@@ -183,8 +183,8 @@ Probe names are those of `SwiftUI/Canvas`.
 ## Drawing
 
 The canvas is one bitmap of the frame's pixels, made as "When pixels are made" says. Each operation makes its coverage and its colors over the pixels it can reach, passes them through the filters, the last added
-first, and composites them with the clip's mask, the opacity and the blend mode; without filters the mode acts only where the object covers. A blur is the filter of
-[ViewBlur](ViewBlur.md#drawing), which approximates the Gaussian.
+first, and composites them with the clip's mask, the opacity and the blend mode; without filters the mode acts only where the object covers. A blur is three box
+blurs, which approximate the Gaussian.
 
 ## When pixels are made
 
