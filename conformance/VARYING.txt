@@ -1,5 +1,0 @@
-SwiftUI/SymbolImages/natural_size_integer_012 2026-12-26 4 1
-SwiftUI/SymbolImages/natural_size_integer_055 2026-12-26 4 1
-SwiftUI/SymbolImages/natural_size_integer_067 2026-12-26 4 1
-SwiftUI/SymbolImages/natural_size_styles_075 2026-12-26 4 1
-SwiftUI/SymbolImages/natural_size_weights_042 2026-12-26 4 1

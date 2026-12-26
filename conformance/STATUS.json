@@ -3740,11 +3740,11 @@
       "trap": 0
      },
      "public": {
-      "fail": 10,
+      "fail": 9,
       "no_golden": 0,
-      "pass": 510,
+      "pass": 512,
       "quarantined": 0,
-      "total": 520,
+      "total": 521,
       "trap": 0
      }
     },
@@ -3988,7 +3988,7 @@
      }
     }
    },
-   "fail": 439,
+   "fail": 438,
    "holdout": {
     "fail": 92,
     "no_golden": 0,
@@ -3998,9 +3998,9 @@
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 3447,
+   "pass": 3449,
    "quarantined": 3,
-   "total": 3891,
+   "total": 3892,
    "trap": 2
   },
   "UIKit": {
@@ -4770,11 +4770,11 @@
   }
  },
  "total": {
-  "fail": 1296,
+  "fail": 1295,
   "no_golden": 0,
-  "pass": 55941,
+  "pass": 55943,
   "quarantined": 4,
-  "total": 57273,
+  "total": 57274,
   "trap": 32
  }
 }
