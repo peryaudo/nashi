@@ -41,11 +41,25 @@ See [the memo](../../spec/SwiftUI/FormParts.md#controls-in-rows). Eight public p
   width (`Slide`, `Field`, `Hidden`) start or end up to 1 point off, by the substitute font's advances
   ([SystemFont](SystemFont.md)). All other records of the controls the target has match.
 
+Where the trees of `Tests/ControlsInRowsApp` differ from the recording (`tools/app-scenario --source-directory
+Tests/ControlsInRowsApp` fails at every step):
+
+- At every step: the widths beside a text, as above; in the pushed page the `SecureField` alone is 20.67 high against
+  20.33.
+- From the step that types: the cursor views of a focused `UITextField` (`UIKit`'s text input) are not on the target.
+- From the step that taps the switch: iOS's thumb holds two more `UIView`s, its wide track image is hidden and the view
+  around that image is green, where the target shows the image and leaves that view unpainted. Turning a switch by a tap is not this item's subject (see [FormControls](FormControls.md)).
+- From the step that reaches the form below the buttons: the target keeps cells for rows out of sight in another number
+  and order than iOS (`SwiftUI/ListCells`).
+- The indicator after a scroll has another length (for example 142.7 on iOS and 152.7 on the target in the form), and at
+  rest it is at y 808 against a long one in the plain list lower in a stack, and at y 918 against 830 in the pushed page.
+  Both screens are reached from another one. No rule found explains 808 and 918 beside the 830 and 802 of the probes;
+  `Tests/SwipeApp` records 808 too.
+
 Also open:
 
 - The probe count of the item is used up, so these are not verified against the oracle: a menu `Picker` in a sheet or a
-  pushed page, a slider in a list of another style, and the indicator of a form lower in a stack of a sheet other than
-  in the `Tests/SwipeApp` recording (396, 808 there; 830 on the target).
+  pushed page, and a slider in a list of another style.
 - A sheet whose presenter leaves the view hierarchy stays on the screen in the target. Seen while writing the test app,
   which keeps its sheet last; not verified against the oracle.
 - A row never in sight holds no controls, and the target does not use cells again for other rows (`SwiftUI/ListCells`).

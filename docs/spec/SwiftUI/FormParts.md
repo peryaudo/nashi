@@ -170,8 +170,18 @@ Each control of a row of a `Form` or a plain `List` stands in the row's cell: `U
   `indicator_rest_pushed`). The `Tests/SwipeApp` recording has 59, at window (396, 808), in a form lower in a stack of
   a sheet; no rule found explains it, and the target gives 830 there.
 
-A row that was never in sight holds no controls on the target. `Tests/ControlsInRowsApp` records the same screens
-through a session; its recording is not yet made. Which cells iOS uses again for other rows belongs to
+The session recording of `Tests/ControlsInRowsApp` shows the same in forms and plain lists in the window, lower in a
+stack, in a pushed page and in a sheet, at rest, scrolled off and scrolled back: the target's controls have the recorded
+classes, frames and hidden flags, but for up to 1 point across beside a text. It also shows, and the target does not
+follow ([known gaps](../../known-gaps/SwiftUI/FormParts.md#controls-in-rows)):
+
+- a focused `UITextField` holds further `UIView`s for its cursor;
+- a `UISwitch` turned by a tap holds two more `UIView`s in its thumb, its wide track image is hidden and the view
+  around that image is green;
+- the indicator at rest is at y 808 in a plain list lower in a stack and at y 918 in a pushed page, both reached from
+  another screen of the app, where the probes record 830 and 802.
+
+A row that was never in sight holds no controls on the target. Which cells iOS uses again for other rows belongs to
 `SwiftUI/ListCells`.
 
 ## Not probed

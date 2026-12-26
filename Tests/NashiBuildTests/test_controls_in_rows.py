@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """The controls of a form's rows stand in their cells, leave with them and come back (Tests/ControlsInRowsApp)."""
+import json
 import shutil
 import tempfile
 import unittest
@@ -27,6 +28,22 @@ def placed(node, origin=(0, 0), ancestors=()):
 
 
 class ControlsInRowsTests(unittest.TestCase):
+    def compare(self, tree, step):
+        """Each control's frame and hidden flags against the oracle's recording of the step.
+
+        A width beside a text follows the substitute font's advances, by up to a point.
+        """
+        recorded = {s["id"]: s["tree"] for s in json.loads((APP / "recorded-trees.json").read_text())["steps"]}
+        mine, theirs = list(placed(tree)), list(placed(recorded[step]))
+        self.assertEqual([node["class"] for node, _, _ in mine], [node["class"] for node, _, _ in theirs], step)
+        for (node, (x, y), ancestors), (wanted, (left, top), around) in zip(mine, theirs):
+            about = (step, node["class"], x, y)
+            self.assertAlmostEqual(x, left, delta=1.0, msg=about)
+            self.assertAlmostEqual(node["frame"][2], wanted["frame"][2], delta=1.0, msg=about)
+            self.assertAlmostEqual(y, top, delta=0.5, msg=about)
+            self.assertAlmostEqual(node["frame"][3], wanted["frame"][3], delta=0.5, msg=about)
+            self.assertEqual(any(a[2] for a in ancestors), any(a[2] for a in around), about)
+
     def test_controls_stay_in_their_cells_across_a_scroll_with_focus_and_value(self):
         with tempfile.TemporaryDirectory(prefix="nashi-controls-in-rows-") as scratch:
             source = Path(scratch) / "src"
@@ -42,8 +59,10 @@ class ControlsInRowsTests(unittest.TestCase):
                 rows = [next(a for a in reversed(ancestors) if a[0] == 402 and a[1] < ROW_LIMIT)
                         for node, _, ancestors in placed(plain) if node["class"] == "UISlider"]
                 self.assertEqual([row[1] for row in rows], [52, 52])
+                self.compare(plain, "list")
                 session.command("tap", "24,88")
                 previous = session.settled(unlike=plain)
+                self.compare(previous, "lower-form")
                 # The first field, then the first switch.
                 session.command("tap", "201,167")
                 session.settled()
@@ -55,6 +74,7 @@ class ControlsInRowsTests(unittest.TestCase):
                 session.command("tap", "101,84")  # down
                 gone = session.settled(unlike=shown)
                 self.check(gone, hidden=True, name="Ada", switches=["1", "1"])
+                self.compare(gone, "form-down")
                 # The field out of sight still has the focus.
                 session.command("type", "m")
                 typed = session.settled(unlike=gone)
@@ -62,6 +82,7 @@ class ControlsInRowsTests(unittest.TestCase):
                 session.command("tap", "201,84")  # up
                 back = session.settled(unlike=typed)
                 self.check(back, hidden=False, name="Adam", switches=["1", "1"])
+                self.compare(back, "form-up")
 
     def check(self, tree, hidden, name, switches):
         found = list(placed(tree))
