@@ -4,6 +4,7 @@ a virtual display where GTK 4 and Xvfb are there.
 
 docs/spec/NashiHost/SessionRequests.md, "Live stream" and "Viewer".
 """
+import contextlib
 import ctypes
 import ctypes.util
 import importlib.machinery
@@ -328,6 +329,12 @@ class Display:
         self.done()
 
 
+def kill_app(pid):
+    """Kills a session's app, which may have ended and been reaped: its launcher has exited."""
+    with contextlib.suppress(ProcessLookupError):
+        os.kill(pid, signal.SIGKILL)
+
+
 class ViewerSessionTests(unittest.TestCase):
     """One running app, and a session of it for each test."""
 
@@ -354,7 +361,7 @@ class ViewerSessionTests(unittest.TestCase):
     def setUp(self):
         session = self.command("run")["session"]
         self.directory = self.package / ".nashi/sessions" / session
-        self.addCleanup(os.kill, int((self.directory / "pid").read_text()), signal.SIGKILL)
+        self.addCleanup(kill_app, int((self.directory / "pid").read_text()))
         self.command("tree")
 
     def mode(self):
@@ -470,7 +477,7 @@ class ViewerSessionTests(unittest.TestCase):
         session = self.command("run", "--window", environment=environment)["session"]
         directory = self.package / ".nashi/sessions" / session
         pid = int((directory / "pid").read_text())
-        self.addCleanup(os.kill, pid, signal.SIGKILL)
+        self.addCleanup(kill_app, pid)
         self.assertEqual(self.command("clock", "--session", session)["mode"], "realtime")
         self.command("lifecycle", "terminate", "--session", session)
         deadline = time.monotonic() + HANG_LIMIT
