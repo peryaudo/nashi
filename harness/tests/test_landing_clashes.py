@@ -197,6 +197,8 @@ public extension View {
 class LandingCase(unittest.TestCase):
     def setUp(self):
         test_land_builds.LandBuildsTests.setUp(self)
+        # The landing that checks this file sets it, which changes what a conflict answers.
+        self.env.pop("NASHI_REBASE_OWNERS", None)
         write(self.root / "api-docs/Demo.json", json.dumps(API))
         write(self.root / "Sources/types.swift", "public struct Thing {}\n")
         self.git("add", "--", "api-docs/Demo.json", "Sources/types.swift")
