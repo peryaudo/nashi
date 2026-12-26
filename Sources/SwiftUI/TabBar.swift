@@ -172,11 +172,13 @@ private struct SymbolBox {
         view.addSubview(ground)
         let frames = zip(centers, widths).map { CGRect(x: rect.midX + $0 - $1 / 2, y: top, width: $1, height: Self.height) }
         let scale = UIScreen.main.scale
+        // The other items take neither the tint nor the label color (memo, "Under a tint").
+        let plain = UIColor(white: (dark ? 243 : 25) / 255, alpha: 1)
         // The unselected layer, then the tinted copy seen through the selected item's plate.
         for (index, item) in items.enumerated() {
             let itemView = TabBarItemView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
             view.addSubview(itemView)
-            fill(itemView, with: item, center: widths[index] / 2, origin: frames[index].minX, color: .label,
+            fill(itemView, with: item, center: widths[index] / 2, origin: frames[index].minX, color: plain,
                  environment: environment, scale: scale)
             if environment.servesAccessibilityClient {
                 // The item is the element; what it shows is not listed again.
@@ -199,7 +201,7 @@ private struct SymbolBox {
                 let copy = UIView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
                 lens.addSubview(copy)
                 fill(copy, with: item, center: widths[index] / 2, origin: frames[index].minX,
-                     color: environment.tintColor ?? .systemBlue,
+                     color: selectedColor(environment),
                      environment: environment, scale: scale)
                 for label in copy.subviews { label.isAccessibilityElement = false }
             }
@@ -220,6 +222,19 @@ private struct SymbolBox {
             view.addSubview(pill)
         }
         return frames
+    }
+
+    /// The tint, or the accent color, as the bar shows it: darker in the light style and lighter in
+    /// the dark one (memo, "Under a tint").
+    private func selectedColor(_ environment: EnvironmentValues) -> UIColor {
+        let tint = environment.tintColor ?? environment.resolved(.systemBlue)
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        guard tint.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else {
+            nashiUnimplemented("View.tint(_:) of a color without components in a tab bar")
+        }
+        let shift: CGFloat = (environment.colorScheme == .dark ? 26.7 : -10) / 255
+        func shown(_ part: CGFloat) -> CGFloat { min(max(part + shift, 0), 1) }
+        return UIColor(red: shown(red), green: shown(green), blue: shown(blue), alpha: alpha)
     }
 
     private func plate(_ frame: CGRect, color: UIColor) -> UIView {

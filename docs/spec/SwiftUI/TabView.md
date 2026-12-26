@@ -117,20 +117,24 @@ in the dark one; no glass material. Titles and the badge's text are drawn in the
 
 [View.tint(_:)](https://developer.apple.com/documentation/swiftui/view/tint(_:)) says the color replaces the accent color for the view and its
 contents, and [ShapeStyle.tint](https://developer.apple.com/documentation/swiftui/shapestyle/tint) that the style shows the current tint. Neither says
-what a tab bar colors. Unspecified, each asked by the named `tint_*` probe; none has a golden yet:
+what a tab bar colors. The answers, each from the named `tint_*` probe:
 
-- U1. The selected and the unselected items' images and titles and the plates and texts of a number and a text badge, at mount, after the binding selects
-  another tab and after the tint changes, in the light and the dark style, each with two tints of its own (`tint_bar_around_light`, `tint_bar_around_dark`).
-- U2. Whether a tint on the tab view colors the bar as one around it does, and which of the two wins (`tint_bar_on_tab_view`).
-- U3. Whether a tint on the selected tab's content, or on a view inside it, reaches the bar, with and without a tint around the tab view
+- U1. The selected item's image and title take the tint of the tab view's environment as the bar shows it: in the light style 10 levels
+  (of 255) below the tint in each channel, in the dark one about 27 above it, clamped to the range (`tint_bar_around_light`,
+  `tint_bar_around_dark`). The unselected items are (25, 25, 25) and (243, 243, 243), neither the tint nor the label color. A badge stays
+  the system's red with white text. Another selection and another tint move the colors at once.
+- U2. A tint on the tab view colors the bar as one around it does, and wins over one around it (`tint_bar_on_tab_view`).
+- U3. A tint on a tab's content, or on a view inside it, leaves the bar alone, with and without a tint around the tab view
   (`tint_in_tab_content_alone`, `tint_in_tab_content_under_outer`).
-- U4. What a plain button's title, a switch that is on, a shape filled with `.tint` and a text in that style take in the selected tab and in tabs shown
-  later, under the tint around the tab view and under one of a tab's own, and after the outer one changes (`tint_content_inherits_light`,
-  `tint_content_inherits_dark`).
-- U5. The bar and a shape filled with `.tint` with no tint set (`tint_absent_tab_view`).
+- U4. A plain button's title, a switch that is on, a shape filled with `.tint` and a text in that style take the tint as written, not as the
+  bar shows it, in the selected tab and in tabs shown later; a tab's own tint wins inside it, also after the outer one changes
+  (`tint_content_inherits_light`, `tint_content_inherits_dark`).
+- U5. With no tint the bar treats the accent color as a tint: (0, 126, 245) for the selected item in the light style, where a shape filled
+  with `.tint` is (0, 136, 255) (`tint_absent_tab_view`).
 
 Each sample of an image or title is the pixel of its frame farthest from the frame's corner; of a badge, the most saturated pixel and the one farthest
-from it in the middle of the text's frame. These probes draw the screen several times and take longer than a second on the target.
+from it in the middle of the text's frame. These probes draw the screen several times and take longer than a second on the target, and
+more than the harness's limit in a build without optimization.
 
 ## Oracle answers
 
@@ -178,7 +182,7 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
   A `tabItem` there gives the tab its label in the same way (`old_form_tags`). A title can be recorded at two places less than a point apart; the probes that met it record one title midway between them, and the target's two layers stand at one place.
 - A system symbol given to `tabItem` as `Image(systemName:)` is drawn in the bar as a `Tab`'s `systemImage:` is, and a `tint`
   on the tab view colors the selected item (`SymbolImages/drawn_box_tab_items`; its box differs as the gaps file of that
-  area says).
+  area says, and [Under a tint](#under-a-tint) has the colors).
 
 ### Accessibility and tap
 
@@ -197,10 +201,10 @@ Each takes the behavior that assumes the least.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
 - A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.
 - The colors and shapes of the bar (ADR-0301).
-- Under a tint: the target takes the tint of the tab view's own environment (set around it or on it) for the selected item's
-  image and title, else the system's blue; a tint inside a tab's content leaves the bar alone and colors that content. The
-  other items and the badges do not follow the tint. Only the selected image is recorded
-  (`SymbolImages/drawn_box_tab_items`). The goldens of the `tint_*` probes are to settle it.
+- The selected item of a bar with no tint in the dark style: the target shifts the system's blue there as it shifts a tint. A dark
+  sample of it would settle it.
+- A tint of a color outside sRGB, or with an opacity below 1, in the bar: the target shifts and clamps the components and keeps the
+  opacity. Samples of each would settle it.
 
 ## Probe coverage
 

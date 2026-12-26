@@ -3619,7 +3619,8 @@ precondition(germanSize.width > englishSize.width)
                            for row in range(round(top * 3), round(bottom * 3))
                            for column in range(round(left * 3), round(right * 3)))
 
-            outer, inner = (204, 51, 128), (26, 153, 51)
+            # The bar shows the tint 10 levels darker than the content does.
+            outer, inner, in_bar = (204, 51, 128), (26, 153, 51), (194, 41, 118)
             command("install", "tab-tint", executable)
             session = command("run", "tab-tint", "--appearance", "light").strip()
             pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
@@ -3642,7 +3643,7 @@ precondition(germanSize.width > englishSize.width)
                             top = y - 39  # The bar's top.
                             middle = x + width / 2
                             for part in ((x, y, x + width, y + height), (middle - 15, top + 10, middle + 15, top + 37)):
-                                found = count(pixel, *part, outer)
+                                found = count(pixel, *part, in_bar)
                                 if index == selected:
                                     self.assertGreater(found, 8, (title, part))
                                 else:
@@ -3919,8 +3920,8 @@ precondition(germanSize.width > englishSize.width)
                 return all(abs(a - b) <= 24 for a, b in zip(color, expected))
 
             command("install", "tab-bar-picture", executable)
-            for style, title, tinted, plate in (("light", (0, 0, 0), (0, 136, 255), (251, 251, 255)),
-                                                ("dark", (255, 255, 255), (0, 145, 255), (25, 25, 25))):
+            for style, title, tinted, plate in (("light", (25, 25, 25), (0, 126, 245), (251, 251, 255)),
+                                                ("dark", (243, 243, 243), (27, 172, 255), (25, 25, 25))):
                 with self.subTest(style):
                     session = command("run", "tab-bar-picture", "--appearance", style).strip()
                     pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())

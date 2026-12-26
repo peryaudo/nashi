@@ -14,7 +14,6 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
     With a wide item it gives that item its image's or title's width and 32, and the others share the rest of the screen's width less 58; title widths are the substitute font's, not the system's.
   - A recording could settle it that gives every title and image center, and every title label's width, for four items whose symbols all draw, and for titles of several lengths and images of several widths at two and five items.
 - A label of a tab may hold `Text`, `Image` and containers of them; any other view traps as `View.tabItem(_:)`.
-- A `tint` on the tab view colors the selected item; the others stay dark.
 - The bar has no glass material: its plate is one color with the shadow and rim of a navigation bar's shapes (ADR-0301), and no recording places
   that shadow for this bar. It has no animation, and content does not scroll under it.
 
@@ -41,5 +40,4 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabViewLayout.swift`:59: In the older form, a tag or badge on a view deeper inside a tab's content (for example on a text inside a stack, or on a plain list row) traps in the target; whether iOS ignores it is not recorded.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:164: The order of the tab bar's items and the side of its badges under a right-to-left layout direction: the target always lays them out left to right.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabViewLayout.swift`:230: In the older form, a modifier around a tab's custom view (such as environmentObject or onAppear) together with a tag or badge ending that view's body traps in the target.
-- Review finding open, not verified against the oracle: `docs/spec/SwiftUI/TabView.md`:160: The color of the selected item's title in a `TabView` under `tint(_:)`, for items with both a `Text` and an `Image(systemName:)`: the target colors it with the tint.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:184: The accessibility label of a `TabView` item made with `tabItem` from an `Image(systemName:)` and no `Text`: the target gives an empty label.

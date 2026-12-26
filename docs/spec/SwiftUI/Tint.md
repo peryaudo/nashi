@@ -43,8 +43,9 @@ The documentation leaves these unspecified; each line is what the named probe re
   modifier or inside it, does not. The magnifier stays black (`SystemFont/search_field_tint_outside`,
   `search_field_tint_around_searchable`, `search_field_tint_on_content`).
 - A slider's filled part is the tint under a white thumb (`Tint/slider_parts_tinted`).
-- A tint on a `TabView` colors the selected tab item's icon (`SymbolImages/drawn_box_tab_items`); the other item stays
-  dark.
+- A tint on a `TabView` colors the selected tab item, shifted in lightness; the other items stay dark
+  ([TabView, "Under a tint"](TabView.md#under-a-tint)). `ShapeStyle.tint` paints the tint as written, and the system's blue
+  (0, 136, 255) without one (`TabView/tint_content_inherits_light`, `tint_absent_tab_view`).
 - A circular progress view reports the tint. Its strongest spoke is (211, 81, 146) over white and (159, 40, 99) over black for a
   tint of (204, 51, 128) (`Tint/progress_spokes_tinted`).
 - A tint changes no pixel of a segmented picker: white selected segment, (238, 238, 239) track and black titles over white
@@ -88,8 +89,8 @@ oracle probe.
 
 ## Not probed
 
-- `ShapeStyle.tint` with and without a tint, in a disabled view and in a button's label: the target paints the environment's
-  tint, else the system's blue, also when disabled. Samples of a shape and a text in each would settle it.
+- `ShapeStyle.tint` in a disabled view and in a button's label: the target paints the environment's tint, else the system's
+  blue. Samples of a shape and a text in each would settle it.
 - The width a `Toggle` with an empty label reports in a list row (the target keeps the row's width), one in a list header,
   and one with an empty label beside other views of a row: their frames would settle it.
 - The track of a tinted `Toggle` turned on by a binding write: `Tint/toggle_track_turned_on` is quarantined, its oracle runs
