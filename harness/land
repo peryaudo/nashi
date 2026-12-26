@@ -930,7 +930,7 @@ def main():
     item_builds = any(BUILD_READS.match(path) for path in changed)
     line = None
     command_tip = None
-    # Set while a group was tried and nothing has built this tip itself.
+    # Set from a rebase in line until the tip it gave is built.
     unbuilt = False
     while True:
         if item_builds and (unbuilt or build_reads(built, "refs/heads/main")):
@@ -951,9 +951,10 @@ def main():
                 status, fields = stopped
                 return end(status, **fields)
             built = main_of_tip()
+            # Until this tip or a group's top is built, a main that stands still is no reason to skip it.
+            unbuilt = True
             try:
                 if members := taken_along(ticket):
-                    unbuilt = True
                     outcome = land_group(ticket, members, output)
                     if outcome == "merged":
                         break

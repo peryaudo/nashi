@@ -76,6 +76,19 @@ class LandGroupTests(test_land_builds.LineCase):
         self.assertEqual(record["commits"][-1], self.head("main"))
         self.assertEqual(self.left(), [])
 
+    def test_a_group_that_cannot_be_formed_leaves_the_holder_to_build_before_it_merges(self):
+        # A file where the worktree of the group goes.
+        self.write(f".worktrees/{GROUP}", "")
+        with self.locked("nashi-land.lock"):
+            processes = [self.join_line(name) for name in ("A", "B")]
+            self.write(".git/during-build-Demo_A", "git ls-tree --name-only main Sources/ > .git/main-at-build\n")
+        first, second = (self.answer(process) for process in processes)
+        self.assertIn("not a directory", first["group_failed"])
+        self.assertEqual(self.builds(), ["Demo_A", "Demo_B"])
+        self.assertNotIn("Sources/a.swift", (self.root / ".git/main-at-build").read_text().split())
+        self.assertFalse(any("group" in answer for answer in (first, second)))
+        self.assertLessEqual({"a.swift", "b.swift"}, self.sources())
+
     def test_a_group_is_formed_in_the_order_of_the_line(self):
         with self.locked("nashi-land.lock"):
             plain, ranked, late = [self.join_line(name) for name in ("Plain", "Ranked", "Late")]
