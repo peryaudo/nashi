@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/evening_market_price_tags",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "yen.below.offered",
+      "kind": "geometry",
+      "value": 79.0
+    },
+    {
+      "key": "yen.below.size",
+      "kind": "geometry",
+      "value": [60.0, 80.0]
+    },
+    {
+      "key": "yen.below.lines",
+      "kind": "value",
+      "value": ["切符は", "¥840で", "買えま", "す"]
+    },
+    {
+      "key": "yen.above.offered",
+      "kind": "geometry",
+      "value": 81.0
+    },
+    {
+      "key": "yen.above.size",
+      "kind": "geometry",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "yen.above.lines",
+      "kind": "value",
+      "value": ["切符は", "¥840で買", "えます"]
+    },
+    {
+      "key": "km.below.offered",
+      "kind": "geometry",
+      "value": 129.0
+    },
+    {
+      "key": "km.below.size",
+      "kind": "geometry",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "km.below.lines",
+      "kind": "value",
+      "value": ["家から海まで", "7kmほどある"]
+    },
+    {
+      "key": "km.above.offered",
+      "kind": "geometry",
+      "value": 131.0
+    },
+    {
+      "key": "km.above.size",
+      "kind": "geometry",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "km.above.lines",
+      "kind": "value",
+      "value": ["家から海まで", "7kmほどある"]
+    },
+    {
+      "key": "brackets.below.offered",
+      "kind": "geometry",
+      "value": 69.0
+    },
+    {
+      "key": "brackets.below.size",
+      "kind": "geometry",
+      "value": [60.0, 80.0]
+    },
+    {
+      "key": "brackets.below.lines",
+      "kind": "value",
+      "value": ["案内板", "(北口)", "を確認", "する"]
+    },
+    {
+      "key": "brackets.above.offered",
+      "kind": "geometry",
+      "value": 71.0
+    },
+    {
+      "key": "brackets.above.size",
+      "kind": "geometry",
+      "value": [60.0, 80.0]
+    },
+    {
+      "key": "brackets.above.lines",
+      "kind": "value",
+      "value": ["案内板", "(北口)", "を確認", "する"]
+    },
+    {
+      "key": "percent.below.offered",
+      "kind": "geometry",
+      "value": 99.0
+    },
+    {
+      "key": "percent.below.size",
+      "kind": "geometry",
+      "value": [90.0, 60.0]
+    },
+    {
+      "key": "percent.below.lines",
+      "kind": "value",
+      "value": ["湿度が約", "80%まで上", "がる"]
+    },
+    {
+      "key": "percent.above.offered",
+      "kind": "geometry",
+      "value": 101.0
+    },
+    {
+      "key": "percent.above.size",
+      "kind": "geometry",
+      "value": [90.0, 60.0]
+    },
+    {
+      "key": "percent.above.lines",
+      "kind": "value",
+      "value": ["湿度が約", "80%まで上", "がる"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e6239a63a2bd47f8836d98dcf79cc5635e714fc5c9aac38c4b383630972981d"
+}

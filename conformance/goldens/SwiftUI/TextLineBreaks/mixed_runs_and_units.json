@@ -1,0 +1,193 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/mixed_runs_and_units",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kana.below.offered",
+      "kind": "geometry",
+      "value": 149.0
+    },
+    {
+      "key": "kana.below.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "kana.below.lines",
+      "kind": "value",
+      "value": ["今日はSwiftで", "かんたんな地図"]
+    },
+    {
+      "key": "kana.above.offered",
+      "kind": "geometry",
+      "value": 151.0
+    },
+    {
+      "key": "kana.above.size",
+      "kind": "geometry",
+      "value": [150.0, 40.0]
+    },
+    {
+      "key": "kana.above.lines",
+      "kind": "value",
+      "value": ["今日はSwiftでか", "んたんな地図"]
+    },
+    {
+      "key": "km.below.offered",
+      "kind": "geometry",
+      "value": 89.0
+    },
+    {
+      "key": "km.below.size",
+      "kind": "geometry",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "km.below.lines",
+      "kind": "value",
+      "value": ["駅まで約", "3kmの道", "を歩く"]
+    },
+    {
+      "key": "km.above.offered",
+      "kind": "geometry",
+      "value": 91.0
+    },
+    {
+      "key": "km.above.size",
+      "kind": "geometry",
+      "value": [90.0, 60.0]
+    },
+    {
+      "key": "km.above.lines",
+      "kind": "value",
+      "value": ["駅まで約", "3kmの道を", "歩く"]
+    },
+    {
+      "key": "degrees.below.offered",
+      "kind": "geometry",
+      "value": 79.0
+    },
+    {
+      "key": "degrees.below.size",
+      "kind": "geometry",
+      "value": [60.0, 80.0]
+    },
+    {
+      "key": "degrees.below.lines",
+      "kind": "value",
+      "value": ["気温は", "25℃く", "らいで", "す"]
+    },
+    {
+      "key": "degrees.above.offered",
+      "kind": "geometry",
+      "value": 81.0
+    },
+    {
+      "key": "degrees.above.size",
+      "kind": "geometry",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "degrees.above.lines",
+      "kind": "value",
+      "value": ["気温は", "25℃くら", "いです"]
+    },
+    {
+      "key": "yen.below.offered",
+      "kind": "geometry",
+      "value": 89.0
+    },
+    {
+      "key": "yen.below.size",
+      "kind": "geometry",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "yen.below.lines",
+      "kind": "value",
+      "value": ["会費は", "¥1,200に", "なります"]
+    },
+    {
+      "key": "yen.above.offered",
+      "kind": "geometry",
+      "value": 91.0
+    },
+    {
+      "key": "yen.above.size",
+      "kind": "geometry",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "yen.above.lines",
+      "kind": "value",
+      "value": ["会費は", "¥1,200に", "なります"]
+    },
+    {
+      "key": "percent.below.offered",
+      "kind": "geometry",
+      "value": 99.0
+    },
+    {
+      "key": "percent.below.size",
+      "kind": "geometry",
+      "value": [90.0, 60.0]
+    },
+    {
+      "key": "percent.below.lines",
+      "kind": "value",
+      "value": ["残りは約", "50%となっ", "た"]
+    },
+    {
+      "key": "percent.above.offered",
+      "kind": "geometry",
+      "value": 101.0
+    },
+    {
+      "key": "percent.above.size",
+      "kind": "geometry",
+      "value": [90.0, 60.0]
+    },
+    {
+      "key": "percent.above.lines",
+      "kind": "value",
+      "value": ["残りは約", "50%となっ", "た"]
+    },
+    {
+      "key": "brackets.below.offered",
+      "kind": "geometry",
+      "value": 49.0
+    },
+    {
+      "key": "brackets.below.size",
+      "kind": "geometry",
+      "value": [40.0, 140.0]
+    },
+    {
+      "key": "brackets.below.lines",
+      "kind": "value",
+      "value": ["新作", "(夏", "の", "空)", "を公", "開し"]
+    },
+    {
+      "key": "brackets.above.offered",
+      "kind": "geometry",
+      "value": 51.0
+    },
+    {
+      "key": "brackets.above.size",
+      "kind": "geometry",
+      "value": [50.0, 100.0]
+    },
+    {
+      "key": "brackets.above.lines",
+      "kind": "value",
+      "value": ["新作", "(夏の", "空)を", "公開", "した"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "850b2f974bf87c755bab35efad8647a884bc0a9ee409bc0ec21eb8c676f8fbca"
+}

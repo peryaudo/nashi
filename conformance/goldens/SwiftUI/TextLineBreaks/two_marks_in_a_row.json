@@ -1,0 +1,193 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/two_marks_in_a_row",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closePeriod.below.offered",
+      "kind": "geometry",
+      "value": 159.0
+    },
+    {
+      "key": "closePeriod.below.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "closePeriod.below.lines",
+      "kind": "value",
+      "value": ["彼女は「行こ", "う」。と書いた"]
+    },
+    {
+      "key": "closePeriod.above.offered",
+      "kind": "geometry",
+      "value": 161.0
+    },
+    {
+      "key": "closePeriod.above.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "closePeriod.above.lines",
+      "kind": "value",
+      "value": ["彼女は「行こ", "う」。と書いた"]
+    },
+    {
+      "key": "periodClose.below.offered",
+      "kind": "geometry",
+      "value": 139.0
+    },
+    {
+      "key": "periodClose.below.size",
+      "kind": "geometry",
+      "value": [100.0, 60.0]
+    },
+    {
+      "key": "periodClose.below.lines",
+      "kind": "value",
+      "value": ["返事は「は", "い。」だけ", "だった"]
+    },
+    {
+      "key": "periodClose.above.offered",
+      "kind": "geometry",
+      "value": 141.0
+    },
+    {
+      "key": "periodClose.above.size",
+      "kind": "geometry",
+      "value": [140.0, 60.0]
+    },
+    {
+      "key": "periodClose.above.lines",
+      "kind": "value",
+      "value": ["返事は「は", "い。」だけだっ", "た"]
+    },
+    {
+      "key": "commaOpen.below.offered",
+      "kind": "geometry",
+      "value": 119.0
+    },
+    {
+      "key": "commaOpen.below.size",
+      "kind": "geometry",
+      "value": [100.0, 60.0]
+    },
+    {
+      "key": "commaOpen.below.lines",
+      "kind": "value",
+      "value": ["机の上に", "は、「青い", "鍵」"]
+    },
+    {
+      "key": "commaOpen.above.offered",
+      "kind": "geometry",
+      "value": 121.0
+    },
+    {
+      "key": "commaOpen.above.size",
+      "kind": "geometry",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "commaOpen.above.lines",
+      "kind": "value",
+      "value": ["机の上には、", "「青い鍵」"]
+    },
+    {
+      "key": "questions.below.offered",
+      "kind": "geometry",
+      "value": 179.0
+    },
+    {
+      "key": "questions.below.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "questions.below.lines",
+      "kind": "value",
+      "value": ["本当にもう帰る", "の？！と驚く"]
+    },
+    {
+      "key": "questions.above.offered",
+      "kind": "geometry",
+      "value": 181.0
+    },
+    {
+      "key": "questions.above.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "questions.above.lines",
+      "kind": "value",
+      "value": ["本当にもう帰る", "の？！と驚く"]
+    },
+    {
+      "key": "ellipses.below.offered",
+      "kind": "geometry",
+      "value": 179.0
+    },
+    {
+      "key": "ellipses.below.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "ellipses.below.lines",
+      "kind": "value",
+      "value": ["橋の下をのぞく", "と……鴨"]
+    },
+    {
+      "key": "ellipses.above.offered",
+      "kind": "geometry",
+      "value": 181.0
+    },
+    {
+      "key": "ellipses.above.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "ellipses.above.lines",
+      "kind": "value",
+      "value": ["橋の下をのぞく", "と……鴨"]
+    },
+    {
+      "key": "dashes.below.offered",
+      "kind": "geometry",
+      "value": 169.0
+    },
+    {
+      "key": "dashes.below.size",
+      "kind": "geometry",
+      "value": [160.0, 40.0]
+    },
+    {
+      "key": "dashes.below.lines",
+      "kind": "value",
+      "value": ["長い旅の終わりに", "——朝日"]
+    },
+    {
+      "key": "dashes.above.offered",
+      "kind": "geometry",
+      "value": 171.0
+    },
+    {
+      "key": "dashes.above.size",
+      "kind": "geometry",
+      "value": [160.0, 40.0]
+    },
+    {
+      "key": "dashes.above.lines",
+      "kind": "value",
+      "value": ["長い旅の終わりに", "——朝日"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8ffc5dcef94fdb84dea5ba195e8b35b594d99021d240c43249cdf682f0c8a33"
+}

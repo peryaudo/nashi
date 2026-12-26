@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/locale_phrase_breaks",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ja_JP.small.particles.below.offered",
+      "kind": "geometry",
+      "value": 101.0
+    },
+    {
+      "key": "ja_JP.small.particles.below.size",
+      "kind": "geometry",
+      "value": [85.0, 51.0]
+    },
+    {
+      "key": "ja_JP.small.particles.below.lines",
+      "kind": "value",
+      "value": ["私は友達と", "喫茶店で話", "した"]
+    },
+    {
+      "key": "ja_JP.small.particles.above.offered",
+      "kind": "geometry",
+      "value": 103.0
+    },
+    {
+      "key": "ja_JP.small.particles.above.size",
+      "kind": "geometry",
+      "value": [102.0, 34.0]
+    },
+    {
+      "key": "ja_JP.small.particles.above.lines",
+      "kind": "value",
+      "value": ["私は友達と喫", "茶店で話した"]
+    },
+    {
+      "key": "ja_JP.small.plan.below.offered",
+      "kind": "geometry",
+      "value": 118.0
+    },
+    {
+      "key": "ja_JP.small.plan.below.size",
+      "kind": "geometry",
+      "value": [102.0, 34.0]
+    },
+    {
+      "key": "ja_JP.small.plan.below.lines",
+      "kind": "value",
+      "value": ["夏休みは北へ", "旅行する"]
+    },
+    {
+      "key": "ja_JP.small.plan.above.offered",
+      "kind": "geometry",
+      "value": 120.0
+    },
+    {
+      "key": "ja_JP.small.plan.above.size",
+      "kind": "geometry",
+      "value": [119.0, 34.0]
+    },
+    {
+      "key": "ja_JP.small.plan.above.lines",
+      "kind": "value",
+      "value": ["夏休みは北へ旅", "行する"]
+    },
+    {
+      "key": "en_US.small.particles.below.offered",
+      "kind": "geometry",
+      "value": 101.0
+    },
+    {
+      "key": "en_US.small.particles.below.size",
+      "kind": "geometry",
+      "value": [85.0, 51.0]
+    },
+    {
+      "key": "en_US.small.particles.below.lines",
+      "kind": "value",
+      "value": ["私は友達と", "喫茶店で話", "した"]
+    },
+    {
+      "key": "en_US.small.particles.above.offered",
+      "kind": "geometry",
+      "value": 103.0
+    },
+    {
+      "key": "en_US.small.particles.above.size",
+      "kind": "geometry",
+      "value": [102.0, 34.0]
+    },
+    {
+      "key": "en_US.small.particles.above.lines",
+      "kind": "value",
+      "value": ["私は友達と喫", "茶店で話した"]
+    },
+    {
+      "key": "en_US.small.plan.below.offered",
+      "kind": "geometry",
+      "value": 118.0
+    },
+    {
+      "key": "en_US.small.plan.below.size",
+      "kind": "geometry",
+      "value": [102.0, 34.0]
+    },
+    {
+      "key": "en_US.small.plan.below.lines",
+      "kind": "value",
+      "value": ["夏休みは北へ", "旅行する"]
+    },
+    {
+      "key": "en_US.small.plan.above.offered",
+      "kind": "geometry",
+      "value": 120.0
+    },
+    {
+      "key": "en_US.small.plan.above.size",
+      "kind": "geometry",
+      "value": [119.0, 34.0]
+    },
+    {
+      "key": "en_US.small.plan.above.lines",
+      "kind": "value",
+      "value": ["夏休みは北へ旅", "行する"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "472465f3fd0e518a5861b14450d5f37bd708c74df4e1ce12dfc5371a7081587b"
+}

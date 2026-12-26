@@ -1,0 +1,163 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/lone_last_word",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneLeft.below.offered",
+      "kind": "geometry",
+      "value": 159.0
+    },
+    {
+      "key": "oneLeft.below.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "oneLeft.below.lines",
+      "kind": "value",
+      "value": ["坂を登ると見え", "る海"]
+    },
+    {
+      "key": "oneLeft.above.offered",
+      "kind": "geometry",
+      "value": 161.0
+    },
+    {
+      "key": "oneLeft.above.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "oneLeft.above.lines",
+      "kind": "value",
+      "value": ["坂を登ると見え", "る海"]
+    },
+    {
+      "key": "twoLeft.below.offered",
+      "kind": "geometry",
+      "value": 119.0
+    },
+    {
+      "key": "twoLeft.below.size",
+      "kind": "geometry",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "twoLeft.below.lines",
+      "kind": "value",
+      "value": ["木の下で休", "むねこ"]
+    },
+    {
+      "key": "twoLeft.above.offered",
+      "kind": "geometry",
+      "value": 121.0
+    },
+    {
+      "key": "twoLeft.above.size",
+      "kind": "geometry",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "twoLeft.above.lines",
+      "kind": "value",
+      "value": ["木の下で休", "むねこ"]
+    },
+    {
+      "key": "spacedWord.below.offered",
+      "kind": "geometry",
+      "value": 169.0
+    },
+    {
+      "key": "spacedWord.below.size",
+      "kind": "geometry",
+      "value": [150.0, 40.0]
+    },
+    {
+      "key": "spacedWord.below.lines",
+      "kind": "value",
+      "value": ["夕方の公園で 犬", "と 遊ぶ"]
+    },
+    {
+      "key": "spacedWord.above.offered",
+      "kind": "geometry",
+      "value": 171.0
+    },
+    {
+      "key": "spacedWord.above.size",
+      "kind": "geometry",
+      "value": [150.0, 40.0]
+    },
+    {
+      "key": "spacedWord.above.lines",
+      "kind": "value",
+      "value": ["夕方の公園で 犬", "と 遊ぶ"]
+    },
+    {
+      "key": "threeLinesOne.below.offered",
+      "kind": "geometry",
+      "value": 139.0
+    },
+    {
+      "key": "threeLinesOne.below.size",
+      "kind": "geometry",
+      "value": [120.0, 60.0]
+    },
+    {
+      "key": "threeLinesOne.below.lines",
+      "kind": "value",
+      "value": ["春は川沿いの", "桜並木が咲き", "出すよ"]
+    },
+    {
+      "key": "threeLinesOne.above.offered",
+      "kind": "geometry",
+      "value": 141.0
+    },
+    {
+      "key": "threeLinesOne.above.size",
+      "kind": "geometry",
+      "value": [140.0, 60.0]
+    },
+    {
+      "key": "threeLinesOne.above.lines",
+      "kind": "value",
+      "value": ["春は川沿いの桜", "並木が咲き出す", "よ"]
+    },
+    {
+      "key": "spacedThree.below.offered",
+      "kind": "geometry",
+      "value": 139.0
+    },
+    {
+      "key": "spacedThree.below.size",
+      "kind": "geometry",
+      "value": [139.0, 60.0]
+    },
+    {
+      "key": "spacedThree.below.lines",
+      "kind": "value",
+      "value": ["週末は 市場で", "野菜と 魚を", "買う"]
+    },
+    {
+      "key": "spacedThree.above.offered",
+      "kind": "geometry",
+      "value": 141.0
+    },
+    {
+      "key": "spacedThree.above.size",
+      "kind": "geometry",
+      "value": [140.0, 60.0]
+    },
+    {
+      "key": "spacedThree.above.lines",
+      "kind": "value",
+      "value": ["週末は 市場で", "野菜と 魚を 買", "う"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78c54143f05f6d7eca646c3319d9374ffd6424ee745acb45e99471b9338d3b70"
+}

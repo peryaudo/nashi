@@ -1,0 +1,193 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/long_latin_run_inside",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "word.below.offered",
+      "kind": "geometry",
+      "value": 89.0
+    },
+    {
+      "key": "word.below.size",
+      "kind": "geometry",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "word.below.lines",
+      "kind": "value",
+      "value": ["字は", "unbeliev", "ablyです"]
+    },
+    {
+      "key": "word.above.offered",
+      "kind": "geometry",
+      "value": 91.0
+    },
+    {
+      "key": "word.above.size",
+      "kind": "geometry",
+      "value": [90.0, 60.0]
+    },
+    {
+      "key": "word.above.lines",
+      "kind": "value",
+      "value": ["字は", "unbelieva", "blyです"]
+    },
+    {
+      "key": "wordWhole.below.offered",
+      "kind": "geometry",
+      "value": 159.0
+    },
+    {
+      "key": "wordWhole.below.size",
+      "kind": "geometry",
+      "value": [140.0, 60.0]
+    },
+    {
+      "key": "wordWhole.below.lines",
+      "kind": "value",
+      "value": ["字は", "unbelievablyで", "す"]
+    },
+    {
+      "key": "wordWhole.above.offered",
+      "kind": "geometry",
+      "value": 161.0
+    },
+    {
+      "key": "wordWhole.above.size",
+      "kind": "geometry",
+      "value": [160.0, 40.0]
+    },
+    {
+      "key": "wordWhole.above.lines",
+      "kind": "value",
+      "value": ["字はunbelievably", "です"]
+    },
+    {
+      "key": "url.below.offered",
+      "kind": "geometry",
+      "value": 139.0
+    },
+    {
+      "key": "url.below.size",
+      "kind": "geometry",
+      "value": [130.0, 40.0]
+    },
+    {
+      "key": "url.below.lines",
+      "kind": "value",
+      "value": ["詳しくは", "ex.jp/a-b/cへ"]
+    },
+    {
+      "key": "url.above.offered",
+      "kind": "geometry",
+      "value": 141.0
+    },
+    {
+      "key": "url.above.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "url.above.lines",
+      "kind": "value",
+      "value": ["詳しくはex.jp/", "a-b/cへ"]
+    },
+    {
+      "key": "urlHyphen.below.offered",
+      "kind": "geometry",
+      "value": 159.0
+    },
+    {
+      "key": "urlHyphen.below.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "urlHyphen.below.lines",
+      "kind": "value",
+      "value": ["詳しくはex.jp/", "a-b/cへ"]
+    },
+    {
+      "key": "urlHyphen.above.offered",
+      "kind": "geometry",
+      "value": 161.0
+    },
+    {
+      "key": "urlHyphen.above.size",
+      "kind": "geometry",
+      "value": [160.0, 40.0]
+    },
+    {
+      "key": "urlHyphen.above.lines",
+      "kind": "value",
+      "value": ["詳しくはex.jp/a-", "b/cへ"]
+    },
+    {
+      "key": "minus.below.offered",
+      "kind": "geometry",
+      "value": 69.0
+    },
+    {
+      "key": "minus.below.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "minus.below.lines",
+      "kind": "value",
+      "value": ["気温", "は-5度", "です"]
+    },
+    {
+      "key": "minus.above.offered",
+      "kind": "geometry",
+      "value": 71.0
+    },
+    {
+      "key": "minus.above.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "minus.above.lines",
+      "kind": "value",
+      "value": ["気温", "は-5度", "です"]
+    },
+    {
+      "key": "range.below.offered",
+      "kind": "geometry",
+      "value": 79.0
+    },
+    {
+      "key": "range.below.size",
+      "kind": "geometry",
+      "value": [70.0, 60.0]
+    },
+    {
+      "key": "range.below.lines",
+      "kind": "value",
+      "value": ["会期は", "3-4日で", "す"]
+    },
+    {
+      "key": "range.above.offered",
+      "kind": "geometry",
+      "value": 81.0
+    },
+    {
+      "key": "range.above.size",
+      "kind": "geometry",
+      "value": [70.0, 60.0]
+    },
+    {
+      "key": "range.above.lines",
+      "kind": "value",
+      "value": ["会期は", "3-4日で", "す"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c39eabde84e3d292cc195e5be1340ac2a0206502ee82223185335d471d4bf418"
+}

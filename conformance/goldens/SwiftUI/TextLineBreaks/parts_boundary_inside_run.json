@@ -1,0 +1,313 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/parts_boundary_inside_run",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "insideKana.one.below.offered",
+      "kind": "geometry",
+      "value": 99.0
+    },
+    {
+      "key": "insideKana.one.below.size",
+      "kind": "geometry",
+      "value": [80.0, 40.0]
+    },
+    {
+      "key": "insideKana.one.below.lines",
+      "kind": "value",
+      "value": ["今はさん", "ぽをする"]
+    },
+    {
+      "key": "insideKana.one.above.offered",
+      "kind": "geometry",
+      "value": 101.0
+    },
+    {
+      "key": "insideKana.one.above.size",
+      "kind": "geometry",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "insideKana.one.above.lines",
+      "kind": "value",
+      "value": ["今はさんぽ", "をする"]
+    },
+    {
+      "key": "insideKana.sumColor.below.offered",
+      "kind": "geometry",
+      "value": 99.0
+    },
+    {
+      "key": "insideKana.sumColor.below.size",
+      "kind": "geometry",
+      "value": [80.0, 40.0]
+    },
+    {
+      "key": "insideKana.sumColor.below.lines",
+      "kind": "value",
+      "value": ["今はさん", "ぽをする"]
+    },
+    {
+      "key": "insideKana.sumColor.above.offered",
+      "kind": "geometry",
+      "value": 101.0
+    },
+    {
+      "key": "insideKana.sumColor.above.size",
+      "kind": "geometry",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "insideKana.sumColor.above.lines",
+      "kind": "value",
+      "value": ["今はさんぽ", "をする"]
+    },
+    {
+      "key": "insideKana.sumSize.below.offered",
+      "kind": "geometry",
+      "value": 103.0
+    },
+    {
+      "key": "insideKana.sumSize.below.size",
+      "kind": "geometry",
+      "value": [96.0, 44.0]
+    },
+    {
+      "key": "insideKana.sumSize.below.lines",
+      "kind": "value",
+      "value": ["今はさん", "ぽをする"]
+    },
+    {
+      "key": "insideKana.sumSize.above.offered",
+      "kind": "geometry",
+      "value": 105.0
+    },
+    {
+      "key": "insideKana.sumSize.above.size",
+      "kind": "geometry",
+      "value": [104.0, 48.0]
+    },
+    {
+      "key": "insideKana.sumSize.above.lines",
+      "kind": "value",
+      "value": ["今はさんぽ", "をする"]
+    },
+    {
+      "key": "insideKana.attributedColor.below.offered",
+      "kind": "geometry",
+      "value": 99.0
+    },
+    {
+      "key": "insideKana.attributedColor.below.size",
+      "kind": "geometry",
+      "value": [80.0, 40.0]
+    },
+    {
+      "key": "insideKana.attributedColor.below.lines",
+      "kind": "value",
+      "value": ["今はさん", "ぽをする"]
+    },
+    {
+      "key": "insideKana.attributedColor.above.offered",
+      "kind": "geometry",
+      "value": 101.0
+    },
+    {
+      "key": "insideKana.attributedColor.above.size",
+      "kind": "geometry",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "insideKana.attributedColor.above.lines",
+      "kind": "value",
+      "value": ["今はさんぽ", "をする"]
+    },
+    {
+      "key": "insideKana.attributedSize.below.offered",
+      "kind": "geometry",
+      "value": 103.0
+    },
+    {
+      "key": "insideKana.attributedSize.below.size",
+      "kind": "geometry",
+      "value": [96.0, 44.0]
+    },
+    {
+      "key": "insideKana.attributedSize.below.lines",
+      "kind": "value",
+      "value": ["今はさん", "ぽをする"]
+    },
+    {
+      "key": "insideKana.attributedSize.above.offered",
+      "kind": "geometry",
+      "value": 105.0
+    },
+    {
+      "key": "insideKana.attributedSize.above.size",
+      "kind": "geometry",
+      "value": [104.0, 48.0]
+    },
+    {
+      "key": "insideKana.attributedSize.above.lines",
+      "kind": "value",
+      "value": ["今はさんぽ", "をする"]
+    },
+    {
+      "key": "insideWord.one.below.offered",
+      "kind": "geometry",
+      "value": 69.0
+    },
+    {
+      "key": "insideWord.one.below.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "insideWord.one.below.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.one.above.offered",
+      "kind": "geometry",
+      "value": 71.0
+    },
+    {
+      "key": "insideWord.one.above.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "insideWord.one.above.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.sumColor.below.offered",
+      "kind": "geometry",
+      "value": 69.0
+    },
+    {
+      "key": "insideWord.sumColor.below.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "insideWord.sumColor.below.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.sumColor.above.offered",
+      "kind": "geometry",
+      "value": 71.0
+    },
+    {
+      "key": "insideWord.sumColor.above.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "insideWord.sumColor.above.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.sumSize.below.offered",
+      "kind": "geometry",
+      "value": 69.0
+    },
+    {
+      "key": "insideWord.sumSize.below.size",
+      "kind": "geometry",
+      "value": [66.0, 68.0]
+    },
+    {
+      "key": "insideWord.sumSize.below.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.sumSize.above.offered",
+      "kind": "geometry",
+      "value": 71.0
+    },
+    {
+      "key": "insideWord.sumSize.above.size",
+      "kind": "geometry",
+      "value": [66.0, 68.0]
+    },
+    {
+      "key": "insideWord.sumSize.above.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.attributedColor.below.offered",
+      "kind": "geometry",
+      "value": 69.0
+    },
+    {
+      "key": "insideWord.attributedColor.below.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "insideWord.attributedColor.below.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.attributedColor.above.offered",
+      "kind": "geometry",
+      "value": 71.0
+    },
+    {
+      "key": "insideWord.attributedColor.above.size",
+      "kind": "geometry",
+      "value": [60.0, 60.0]
+    },
+    {
+      "key": "insideWord.attributedColor.above.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.attributedSize.below.offered",
+      "kind": "geometry",
+      "value": 69.0
+    },
+    {
+      "key": "insideWord.attributedSize.below.size",
+      "kind": "geometry",
+      "value": [66.0, 68.0]
+    },
+    {
+      "key": "insideWord.attributedSize.below.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    },
+    {
+      "key": "insideWord.attributedSize.above.offered",
+      "kind": "geometry",
+      "value": 71.0
+    },
+    {
+      "key": "insideWord.attributedSize.above.size",
+      "kind": "geometry",
+      "value": [66.0, 68.0]
+    },
+    {
+      "key": "insideWord.attributedSize.above.lines",
+      "kind": "value",
+      "value": ["答は", "abcdef", "です"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2425089e65e974b9c9aaeef2cd7aef369f73b97eb47359fe3ea63aade9ddda3"
+}
