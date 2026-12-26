@@ -33,10 +33,11 @@ far from the machine's now as it is from the session's at the call
 deadline, with nothing that moves the clock, does not end.
 
 The pinned toolchain (Swift 6.4.3) takes `now` for `DispatchTime` and `DispatchWallTime` by `dispatch_time` and
-`dispatch_walltime`, which NashiRuntime replaces. Its two concurrency clocks take it by `swift_get_time`, which
-libswift_Concurrency calls inside itself (swiftlang/swift, `stdlib/public/Concurrency/Clock.cpp`); NashiRuntime
-replaces that library's import of `clock_gettime`, before the program starts. A program that reads `clock_gettime` or
-another C clock itself reads the machine's time.
+`dispatch_walltime`, which NashiRuntime replaces. C's `dispatch_time` with the base `DISPATCH_WALLTIME_NOW`
+(dispatch/time.h) takes the wall clock's `now` too, and reads the session's. The two clocks of Swift concurrency take
+it by `swift_get_time`, which libswift_Concurrency calls inside itself (swiftlang/swift,
+`stdlib/public/Concurrency/Clock.cpp`); NashiRuntime replaces that library's import of `clock_gettime`, before the
+program starts. A program that reads `clock_gettime` or another C clock itself reads the machine's time.
 
 The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
 

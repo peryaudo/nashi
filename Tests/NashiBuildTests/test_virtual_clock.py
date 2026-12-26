@@ -98,6 +98,14 @@ final class Flag: @unchecked Sendable {
         try await Task.sleep(until: end, tolerance: .seconds(1), clock: .suspending)
         note("suspending-tolerant \\(elapsed())")
     }
+    // The C functions as a C caller binds them: `dispatch_time` takes the wall clock's now from DISPATCH_WALLTIME_NOW.
+    func c<T>(_ name: String, as type: T.Type) -> T { unsafeBitCast(dlsym(dlopen(nil, RTLD_NOW), name)!, to: type) }
+    let time = c("dispatch_time", as: (@convention(c) (UInt64, Int64) -> UInt64).self)
+    let after = c("dispatch_after_f", as: (@convention(c) (UInt64, UnsafeMutableRawPointer, UnsafeMutableRawPointer?,
+                                                         @convention(c) (UnsafeMutableRawPointer?) -> Void) -> Void).self)
+    let walltimeNow = time(~1, 510_000_000)
+    pause()
+    after(walltimeNow, c("_dispatch_main_q", as: UnsafeMutableRawPointer.self), nil) { _ in note("walltime-now \\(elapsed())") }
     // These take their `now` themselves.
     _ = Task { @MainActor in
         try await Task.sleep(nanoseconds: 509_000_000)
@@ -121,6 +129,11 @@ final class Flag: @unchecked Sendable {
         note("\\(name) \\(timedOut) \\(machine() - start >= 0.09)")
     }
     waits("semaphore") { DispatchSemaphore(value: 0).wait(timeout: .now() + 0.1) == .timedOut }
+    waits("walltime-now-semaphore") {
+        let create = c("dispatch_semaphore_create", as: (@convention(c) (Int) -> UnsafeMutableRawPointer).self)
+        let wait = c("dispatch_semaphore_wait", as: (@convention(c) (UnsafeMutableRawPointer, UInt64) -> Int).self)
+        return wait(create(0), time(~1, 100_000_000)) != 0
+    }
     waits("wall-semaphore") { DispatchSemaphore(value: 0).wait(wallTimeout: .now() + 0.1) == .timedOut }
     waits("group") {
         let group = DispatchGroup()
@@ -344,11 +357,12 @@ class VirtualClockTests(unittest.TestCase):
             launch("--arg", "paused")
             command("tree")
             self.assertEqual(lines(), [
-                "launched 0", "stands true true true", "semaphore true true", "wall-semaphore true true",
+                "launched 0", "stands true true true", "semaphore true true", "walltime-now-semaphore true true",
+                "wall-semaphore true true",
                 "group true true", "item true true", "wall-item true true",
                 "idle-item true true", "idle-wall-item true true", "repeating true true", "launch-after 500", "deadline 501", "wall-deadline 502",
                 "source 503", "wall-source 504", "clock 505", "clock-tolerant 506", "suspending 507",
-                "suspending-tolerant 508", "sleep 509", "sleep-for 511"])
+                "suspending-tolerant 508", "sleep 509", "walltime-now 510", "sleep-for 511"])
 
     def test_manual_mode_moves_only_by_command(self):
         with self.app() as (command, lines, launch):

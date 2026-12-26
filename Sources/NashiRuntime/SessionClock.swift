@@ -733,6 +733,8 @@ public func nashiAfterMachineTime(_ deadline: DispatchTime, _ action: @escaping 
 /// negated. A session has one uptime for both of the first two.
 private let monotonicTime: UInt64 = 1 << 63
 private let wallTimeBits: UInt64 = 3 << 62
+/// `DISPATCH_WALLTIME_NOW` (dispatch/time.h), the base that has `dispatch_time` read the wall clock.
+private let wallTimeNow: UInt64 = ~1
 
 /// The nanoseconds from the session's now to `when`; nil for `DISPATCH_TIME_FOREVER`.
 private func delay(until when: UInt64, on clock: SessionClock) -> Int64? {
@@ -759,6 +761,7 @@ private func machineDeadline(_ when: UInt64) -> UInt64 {
 
 @_cdecl("dispatch_time")
 public func nashiDispatchTime(_ base: UInt64, _ delta: Int64) -> UInt64 {
+    if base == wallTimeNow { return nashiDispatchWallTime(nil, delta) }
     let dispatch = Libdispatch.shared
     guard base & ~monotonicTime == 0, let clock = SessionClock.shared else { return dispatch.time(base, delta) }
     return dispatch.time(base | clock.dispatchUptimeNanoseconds, delta)
