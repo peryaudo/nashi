@@ -163,6 +163,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var preferenceOrder: [ObjectIdentifier] = []
     var mountedRowOrder: [ObjectIdentifier] = []
     var backingFrames: [ObjectIdentifier: CGRect] = [:]
+    /// What the rows drawn so far hold as views, which their cells keep while they are out of sight.
+    var rowViews: [ObjectIdentifier: (views: [UIView], text: TextEntry.Part)] = [:]
     var dataRowOrder: [ObjectIdentifier] = []
     var dataRowFrames: [ObjectIdentifier: CGRect] = [:]
     var visibleRowIDs: Set<ObjectIdentifier> = []
@@ -541,7 +543,16 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let drawing = decoration(body.bounds, on: body)
                 // A row moves after it is drawn, so that what is drawn goes with it.
                 defer { if !header { carried = scroll.carry(cell.layout, container, parts: [backingView, body]) ?? carried } }
-                guard cell.layout.count > 0, cell.frame.intersects(visible), cell.layout.deferredRow == nil else { return }
+                guard cell.layout.count > 0, cell.frame.intersects(visible), cell.layout.deferredRow == nil else {
+                    // A cell that leaves keeps its controls, hidden (SwiftUI/FormParts memo, "Controls in rows").
+                    if !header, !cell.retired, let id = cell.layout.rowIdentity, let kept = scroll.rowViews[id],
+                       !kept.views.isEmpty {
+                        container.isHidden = true
+                        for view in kept.views { drawing.addSubview(view) }
+                        engine.textEntry.keep(kept.text)
+                    }
+                    return
+                }
                 merge(&preferences, scroll.drawBackground(traits, engine: engine, in: backingView,
                     frame: cell.frame.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)))
                 let previousDrawingView = engine.drawingView
@@ -564,7 +575,11 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     ? cell.frame.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
                     : nil
                 defer { engine.rowCard = outerCard }
+                let fieldStart = engine.textEntry.drawnCount, focusStart = engine.textEntry.registrations.count
                 let values = engine.accessibility.row(drawing, isHeader: header) { cell.layout.render(in: global) }
+                if !header, let id = cell.layout.rowIdentity {
+                    scroll.rowViews[id] = (drawing.subviews, engine.textEntry.part(from: fieldStart, registrations: focusStart))
+                }
                 if let firstText {
                     let edge = style.rightToLeft ? firstText.maxX : firstText.minX
                     textLeadingForSeparator[alignPixel(cell.frame.maxY) - 1] = edge - viewport.minX + scroll.contentOffset.x
@@ -607,6 +622,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let right = rhs.layout.rowIdentity.flatMap { order[$0] } ?? Int.max
                 return left < right
             }
+            scroll.rowViews = scroll.rowViews.filter { idSet.contains($0.key) }
             for row in orderedRows { render(row, header: false) }
             for line in style.lines(placed.lines, in: visible, textEdges: textLeadingForSeparator, environment: environment) {
                 _ = decoration(line.rect, on: scroll, color: line.color)

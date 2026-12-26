@@ -615,12 +615,12 @@ internal struct SafeArea {
         return preferences
     }
 
-    /// Places a UIKit control in a private container that covers its layout slot, `rect`.
-    /// A control may reach beyond its slot's trailing and bottom edges by `overhang`.
+    /// Places a UIKit control in a private container that covers its layout slot, `rect`, in the view being
+    /// drawn, as a list row's. A control may reach beyond its slot's trailing and bottom edges by `overhang`.
     func drawControl(_ control: UIView, in rect: CGRect, overhang: CGSize = .zero) {
         guard !HiddenLayout.active, let host else { return }
         let snapped = pixelAligned(rect)
-        let destination = viewUnderEffect ?? host
+        let destination = drawingView ?? host
         let container = FormControlContainer(frame: destination.convert(snapped, from: host.window))
         control.frame = CGRect(x: 0, y: 0, width: snapped.width + overhang.width, height: snapped.height + overhang.height)
         control.isUserInteractionEnabled = false

@@ -150,6 +150,23 @@ ContentUnavailableView
   before it (`unavailable_search_spaces_and_quotes`, [Text](Text.md)).
 - U24. A missing image name shows no icon and keeps the space under it (`unavailable_missing_image_name`). An existing image set is open.
 
+## Controls in rows
+
+In the recording of `Tests/SwipeApp` (of the item `harness/scenario-swipe`), a form in a sheet with a `Slider` in its
+first row, the `UISlider` and its parts stand inside the row's cell, and after the row is scrolled off they are still
+there, in a cell that is hidden. The target places the views of a row's controls in the row's view, and a row that
+goes out of sight keeps them in its hidden cell, with the text field's focus and the values. A row that was never in
+sight has none. `Tests/ControlsInRowsApp` puts each control into forms and plain lists in the window, lower in a stack,
+in a pushed page and in a sheet; its recording is not yet made, so nothing here is verified for those yet.
+
+Not verified against the oracle, and settled by that recording:
+
+- the same for the switch, the fields, the segmented control and the progress indicator, and for a plain `List`;
+- the frame of the scroll indicator at rest. The `Tests/SwipeApp` recording has a form in a sheet with it at window
+  (396, 808), 3 by 7; the target has it at y 802, as the lists of `SwiftUI/List`'s recordings have it.
+
+Which cells iOS uses again for other rows belongs to `SwiftUI/ListCells`.
+
 ## Not probed
 
 Nashi does the following, which no recording shows.

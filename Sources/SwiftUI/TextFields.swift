@@ -340,6 +340,27 @@ extension FocusBox: FocusFollowing {
         followers[ObjectIdentifier(box)] = Follower(box)
     }
 
+    /// The fields and focus modifiers drawn since the counts were taken, as a list row's.
+    struct Part {
+        fileprivate(set) var fields: [UIView] = []
+        fileprivate(set) var registrations: [Registration] = []
+    }
+
+    func part(from drawnStart: Int, registrations start: Int) -> Part {
+        Part(fields: Array(drawn[drawnStart...]), registrations: Array(registrations[start...]))
+    }
+
+    /// Takes a part of an earlier pass into this one, so that its fields stay and keep their focus.
+    func keep(_ part: Part) {
+        drawn += part.fields
+        registrations += part.registrations
+        // A value written to a field's accessibility element follows what is typed out of sight.
+        for case let field as UITextField in part.fields where field.accessibilityValue != nil {
+            field.accessibilityValue = shownValue(field.text ?? "", placeholder: field.placeholder ?? "",
+                                                  secure: field.isSecureTextEntry)
+        }
+    }
+
     func beginPass() {
         inPass = true
         previous = drawn
@@ -496,6 +517,12 @@ private struct FieldContent {
     let secure: Bool
 }
 
+// What a field reads as: its placeholder while it is empty, and a bullet for each hidden character.
+private func shownValue(_ text: String, placeholder: String, secure: Bool) -> String? {
+    if text.isEmpty { return placeholder.isEmpty ? nil : placeholder }
+    return secure ? String(repeating: "\u{2022}", count: text.count) : text
+}
+
 // docs/spec/SwiftUI/TextFields.md, "Target behavior".
 @MainActor private func fieldLayout(_ content: FieldContent, engine: ViewEngine, node: ViewNode,
                                     environment: EnvironmentValues) -> ViewLayout {
@@ -639,13 +666,7 @@ private struct FieldContent {
         destination.addSubview(mount.holder)
         engine.textEntry.draw(mount.view)
         if !HiddenLayout.active {
-            let text = mount.text
-            let shown: String?
-            if text.isEmpty {
-                shown = placeholder.isEmpty ? nil : placeholder
-            } else {
-                shown = content.secure ? String(repeating: "\u{2022}", count: text.count) : text
-            }
+            let shown = shownValue(mount.text, placeholder: placeholder, secure: content.secure)
             engine.accessibility.textField(mount.view, value: shown, secure: content.secure, in: shownFrame)
         }
         return [:]

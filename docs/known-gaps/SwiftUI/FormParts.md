@@ -27,6 +27,16 @@ members is declared by this item. Pages read 2026-12-24, under https://developer
 - A destructive `Button` in a form row: `Button(role:action:label:)` belongs to `SwiftUI/Buttons`.
 - What a tap changes: the switch of a toggle, its row's title, and the buttons of a form row or of `ContentUnavailableView`.
 
+## Controls in rows
+
+See [the memo](../../spec/SwiftUI/FormParts.md#controls-in-rows).
+
+- A `Picker` in the menu style is not in the target, so `Tests/ControlsInRowsApp` leaves it out.
+- The target's indicator at rest in a form in a sheet is 6 points higher than the `Tests/SwipeApp` recording's.
+- A sheet whose presenter leaves the view hierarchy stays on the screen in the target. Seen while writing the test app,
+  which keeps its sheet last; not verified against the oracle.
+- A row never in sight holds no controls, and the target does not use cells again for other rows (`SwiftUI/ListCells`).
+
 ## Open: the locale of a formatted value
 
 Disputed probe finding 6a28ff5652469145

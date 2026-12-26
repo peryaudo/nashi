@@ -1,0 +1,229 @@
+{
+ "version": 1,
+ "project": "project.yml",
+ "target": "ControlsInRows",
+ "fixtures": [],
+ "steps": [
+  {
+   "id": "launch",
+   "action": "launch",
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": false
+    }
+   }
+  },
+  {
+   "id": "list",
+   "action": "tap",
+   "point": [
+    0.0995,
+    0.1407
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "lower-form",
+   "action": "tap",
+   "point": [
+    0.0597,
+    0.1007
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "type",
+   "action": "type",
+   "point": [
+    0.5,
+    0.1911
+   ],
+   "text": "Ada",
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": false
+    }
+   }
+  },
+  {
+   "id": "switch",
+   "action": "tap",
+   "point": [
+    0.8271,
+    0.2506
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "form-down",
+   "action": "tap",
+   "point": [
+    0.2512,
+    0.0961
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "form-up",
+   "action": "tap",
+   "point": [
+    0.5,
+    0.0961
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "lower-list",
+   "action": "tap",
+   "point": [
+    0.7488,
+    0.0961
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "list-down",
+   "action": "tap",
+   "point": [
+    0.2512,
+    0.0961
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "list-up",
+   "action": "tap",
+   "point": [
+    0.5,
+    0.0961
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "pushed",
+   "action": "tap",
+   "point": [
+    0.7488,
+    0.0961
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "pushed-down",
+   "action": "tap",
+   "point": [
+    0.2512,
+    0.1579
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "pushed-up",
+   "action": "tap",
+   "point": [
+    0.5,
+    0.1579
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "sheet",
+   "action": "tap",
+   "point": [
+    0.7488,
+    0.1579
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "sheet-down",
+   "action": "tap",
+   "point": [
+    0.2512,
+    0.1076
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  },
+  {
+   "id": "sheet-up",
+   "action": "tap",
+   "point": [
+    0.5,
+    0.1076
+   ],
+   "wait": {
+    "snapshot": {
+     "fixtures": [],
+     "changed": true
+    }
+   }
+  }
+ ]
+}
