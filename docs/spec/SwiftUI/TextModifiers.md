@@ -171,14 +171,19 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
   (`selection_*`).
 - E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
 
-## Not probed
+## Asked, awaiting the oracle
 
-- A text style's system font with a spacing: one, two and three lines at `largeTitle`, `body`, `footnote`, `caption2` and at a fixed size, with
-  `s` of 0, 0.5, 1, 1.7, 2, 5 and 10, baselines included, tells whether a positive `s` below the leading takes its place (the target) or the larger
-  of the two counts, and what an explicit 0 does; with `lineLimit(_:reservesSpace:)`, whether the reserved lines take the spacing.
-- The blanks beside an ellipsis: one-line texts in a test font of equal widths, cut before, on and after a blank and between two blanks, under
-  each mode, also with a no-break space, which the target leaves out like any white space, and one `middle` line in the default font.
-- Where an underline lies in the system font at 12, 17 and 34 points. The target places it by the metrics of the replacement face.
+- The system font with a spacing (`SystemFont/line_spacing_*`): heights and both baselines of one to three lines at `largeTitle`, `body`,
+  `footnote`, `caption2` and size 30, with no modifier and spacings 0, 0.5, 1, 1.7, 2, 5 and 10; reserved lines; a last baseline in a row. They
+  tell whether a positive spacing below the leading takes its place (the target) or the larger of the two counts, what an explicit 0 gives, and
+  whether reserved lines take the spacing.
+- The blanks beside an ellipsis (`truncation_blank*`, `truncation_no_break_space_at_cut`, `SystemFont/truncation_blanks_middle_default_font`):
+  cuts before, on and after a blank and between two blanks, beside remainders with and without each blank. The target leaves out any white space,
+  a no-break space too.
+- Where an underline lies in the system font (`SystemFont/underline_rows_at_size_12`, `_17`, `_34`): its first and last pixel row from the top and
+  the baseline. The target places it by the metrics of the replacement face.
+
+## Not probed
 
 - `reservesSpace: false` after an outer lower bound: the target leaves the bound. `...b` after one: the target drops it, as `a...` drops an
   outer upper bound.
