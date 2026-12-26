@@ -108,8 +108,11 @@ extension CTLine {
 
     /// The offsets of this line under a right-to-left base direction. Its characters stand in the
     /// order of the bidirectional algorithm, from where the line without its trailing white space
-    /// starts; that white space hangs to the left.
+    /// starts; that white space hangs to the left. A justified line does not hang it: the first of
+    /// its spaces answers 0 and what follows half a space, up to a hard break.
     internal func offsetsRightToLeft(member: String) -> [CGFloat] {
+        guard let font, let space = font.face.shape(" ", member: member).first else { nashiUnimplemented(member) }
+        let half = space.advance * font.scale / 2
         let units = leftToRightCaretUnits(member: member).sorted { $0.start < $1.start }
         let levels = bidiLevels(text, member: member)
         var order = Array(units.indices)
@@ -127,22 +130,41 @@ extension CTLine {
                 start = end
             }
         }
-        var trailing = text.utf16.count - text.reversed().prefix { $0.isWhitespace }
-            .reduce(0) { $0 + $1.utf16.count }
-        trailing = max(0, trailing)
-        var x = -units.filter { $0.start >= trailing }.reduce(0) { $0 + $1.trailing - $1.leading }
+        let characters = Array(text.utf16).map { Unicode.Scalar($0).map(Character.init) }
+        var broken = characters.count
+        while broken > 0 && characters[broken - 1]?.isLineSeparator == true { broken -= 1 }
+        var trailing = broken
+        while trailing > 0 && characters[trailing - 1]?.isTrailingSpace == true { trailing -= 1 }
+        // Justification leaves a composed line.
+        let justified = composition != nil
+        func width(_ unit: CaretUnit) -> CGFloat {
+            justified && unit.start >= trailing ? 0 : unit.trailing - unit.leading
+        }
+        var x = -units.filter { $0.start >= trailing }.reduce(0) { $0 + width($1) }
         let left = x
         var table = [CGFloat](repeating: 0, count: text.utf16.count + 1)
+        var origins = [CGFloat](repeating: 0, count: units.count)
         for place in order {
             let unit = units[place]
-            let width = unit.trailing - unit.leading
             let forward = level[place] % 2 == 0
+            origins[place] = x
             for index in unit.start..<min(unit.end, table.count) {
-                table[index] = (index == unit.start) == forward ? x : x + width
+                table[index] = (index == unit.start) == forward ? x : x + width(unit)
             }
-            x += width
+            x += width(unit)
         }
         table[table.count - 1] = left
+        if justified && trailing < broken {
+            table[trailing] = 0
+            for index in (trailing + 1)..<table.count { table[index] = index < broken ? half : 0 }
+            if broken == characters.count { table[table.count - 1] = half }
+        }
+        // Where a hard break follows the text itself and the first character stands leftmost, the
+        // caret behind that character is recorded half a space back.
+        if broken < characters.count && trailing == broken && units.count > 1 && units[1].start < broken
+            && level[0] % 2 == 0 && origins[0] == 0 {
+            table[units[1].start] -= half
+        }
         return table
     }
 }
@@ -319,12 +341,12 @@ extension CTTypesetter {
 }
 
 extension FrameLine {
-    /// The space below this line's descent before the next one: the leading with the adjustment,
-    /// held between the line spacing limits.
+    /// The space below this line's descent before the next one: the rounded leading with the
+    /// adjustment, held between the line spacing limits.
     var spacing: CGFloat {
-        var spacing = line.leading + style.lineSpacingAdjustment
+        var spacing = line.leading.rounded() + style.lineSpacingAdjustment
         if style.minimumLineSpacing > 0 { spacing = max(spacing, style.minimumLineSpacing) }
-        return min(spacing, style.maximumLineSpacing).rounded()
+        return min(spacing, style.maximumLineSpacing)
     }
 
     /// How far below this line's baseline the baseline of `next` lies.

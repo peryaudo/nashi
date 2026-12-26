@@ -12,12 +12,6 @@ https://developer.apple.com/documentation/coretext on 2026-12-26.
 - **Line bounds options**: the effect of `CTParagraphStyleSpecifier.lineBoundsOptions` is named (typesetter) and
   not described.
 
-Left failing:
-- `right_to_left_with_given_alignment`: in the two justified right-to-left lines ending in a space, the oracle
-  records offset 5 for the line's end index and the target gives -10, the left edge of the hung space, which is
-  what every other line records. Justified right-to-left lines with no, one and two trailing spaces would settle
-  it.
-
 Ends in `nashiUnimplemented` with the member's name:
 - A positive tail indent in a right-to-left paragraph, natural alignment of a right-to-left script, and a line of
   `CTLineCreateWithAttributedString` or the typesetter with a right-to-left base direction.

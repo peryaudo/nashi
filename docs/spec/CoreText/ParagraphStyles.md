@@ -268,6 +268,10 @@ Right-to-left base direction, on Latin text
   bidirectional algorithm, a right-to-left character's offset being its right edge and the line's end the left
   edge. Tab locations count from the right, where left and right tabs change places.
   (writing_direction_with_natural_alignment, right_to_left_with_given_alignment, tab_locations_with_alignment)
+- A justified line does not hang its white space: the first of its trailing spaces answers offset 0 and every
+  later index half a space's width, while a hard break behind them and the end behind that answer 0. Where a hard
+  break follows the text with no white space and the first character stands leftmost, the offset behind that
+  character is half a space's width less than its edge. (U29: justified_right_to_left_line_ends)
 
 Tabs
 - The pen starts at m in a frame and at 0 in a line of its own; alignment moves the laid-out line afterwards. A
@@ -289,17 +293,20 @@ Heights and spacing, for a line of rounded ascent a and descent d
   The difference goes half to the ascent, rounded down, and the rest to the descent, and the line reports the
   result, a negative descent included. (line_height_limits_and_multiple, maximum_line_height,
   minimum_line_height)
-- The space below a line is its leading plus `lineSpacingAdjustment`, raised to a positive
-  `minimumLineSpacing`, held below `maximumLineSpacing`, and rounded. (line_spacing_adjustment,
-  minimum_and_maximum_line_spacing, deprecated_line_spacing_layout)
+- The space below a line is its rounded leading plus `lineSpacingAdjustment`, raised to a positive
+  `minimumLineSpacing` and held below `maximumLineSpacing`; the sum itself is not rounded.
+  (line_spacing_adjustment, minimum_and_maximum_line_spacing, deprecated_line_spacing_layout,
+  uikit_paragraph_style_in_core_text)
 - Between paragraphs, the positive parts of the one's `paragraphSpacing` and the next one's
   `paragraphSpacingBefore` are added. Nothing comes before a frame's first line or after its last.
   (paragraph_spacing_between_paragraphs, paragraph_spacing_of_two_styles, paragraph_spacing_at_frame_start)
+- Line spacing adds between two paragraphs as well as within one. (U31: line_and_paragraph_spacing_together)
 
 The rest
 - With `useGlyphPathBounds` in the style's `lineBoundsOptions`, offsets move back by the first glyph's left side
   bearing; `excludeTypographicLeading` and `useOpticalBounds` change nothing. (line_bounds_options_setting)
-- An `NSParagraphStyle` under UIKit's key is obeyed as a Core Text one is. (uikit_paragraph_style_in_core_text)
+- An `NSParagraphStyle` under UIKit's key is obeyed as a Core Text one is, its `lineSpacing` as
+  `lineSpacingAdjustment`. (U28, U30: uikit_paragraph_style_in_core_text)
 
 ## Not probed
 
@@ -307,10 +314,8 @@ The rest
   may end the process. Inputs that would settle them: counts -1 and 1 with a nil array; a `tabStops` value that
   is nil or an array holding something other than a tab.
 - Right-to-left scripts, mixed direction, vertical text and hyphenation.
-- Line spacing together with paragraph spacing: both are added. A style with `minimumLineSpacing` 8 and
-  `paragraphSpacing` 10 over two paragraphs would settle it.
-- UIKit's `lineSpacing` under Core Text is read as `lineSpacingAdjustment`; the two readings differ only with a
-  font that has leading. Liberation Sans with a UIKit style of `lineSpacing` 8 would settle it.
+- Right-to-left line ends in a font whose space differs in width from its letters: the recordings are BIZ
+  UDGothic's, where both halves are 5. The same lines in Liberation Sans would settle which width is halved.
 
 ## Declarations
 
