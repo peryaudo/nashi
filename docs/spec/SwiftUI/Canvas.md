@@ -163,26 +163,22 @@ Probe names are those of `SwiftUI/Canvas`.
   opaque blurs).
 - O20. A right-to-left layout does not mirror the canvas' coordinates or its drawing (`origin_and_axis`).
 - O21 (strength of a shadow; the probes `glow_*`, and the recording of `Tests/GlowApp`, `recorded-launch.json`, which changes more at a time; eight samples along
-  a row, radius 12 unless said). Of the four things that could carry a weaker shadow, it is the thin or stroked shape, and only where the `Canvas` draws
+  a row, radius 12 unless said). Of the four things that could carry a weaker shadow, it is the thin shape, filled or stroked, and only where the `Canvas` draws
   it itself:
   - Color: a gray, `.cyan` and `.cyan` at half opacity scale the shadow of the black stroke by their components and alpha (`glow_black_shadow_in_layer`,
     `glow_gray_shadow_in_layer`, `glow_half_alpha_in_layer`).
-  - Compositing: over nothing, an opaque color and a gradient the shadow has one alpha, composited source-over (`glow_over_opaque_color`, `glow_over_gradient`;
-    over white in the recording of the app).
+  - Compositing: over nothing, an opaque color and a gradient the shadow has one alpha, composited source-over (`glow_over_opaque_color`, `glow_over_gradient`,
+    `glow_over_color_direct`, `glow_over_gradient_direct`; over white in the recording of the app).
   - Several shapes drawn one after another: their shadows add up, each as weak as alone (`glow_three_strokes_direct`).
-  - Thin shape: a filled rectangle 60 wide casts the Gaussian of deviation `radius`, as O15 says (`glow_filled_rectangle`). Strokes of 1, 4 and 12 drawn directly
-    peak at 5, 23 and 85 of 255 in black where that Gaussian gives 8, 33 and 98, and fall off sooner; a stroke of 4 does so at radius 4 and 24 too (the app;
-    `glow_stroke_direct` in `.cyan`). The same stroke under `blur`, the same strokes inside `drawLayer` (`glow_stroke_in_layer`, `glow_thin_stroke_alone`,
-    `glow_broad_stroke_alone`, `glow_three_strokes_in_layer`) and under `View.shadow` (`glow_view_stroke`, `glow_view_three_strokes`) are the Gaussian's, within
-    7 levels.
+  - Thin shape: a filled rectangle 60 wide casts the Gaussian of deviation `radius`, as O15 says (`glow_filled_rectangle`). A filled rectangle 4 wide casts the
+    same weaker shadow as a stroke of 4 (`glow_thin_fill_direct`, `glow_stroke_direct`). Strokes of 1, 4 and 12 drawn directly peak at 5, 23 and 85 of 255 where
+    that Gaussian gives 8, 33 and 98, and fall off sooner (`glow_thin_stroke_direct`, `glow_broad_stroke_direct`); a stroke of 4 does so at radius 4 and 24 too
+    (the app). The same stroke under `blur`, the same strokes inside `drawLayer` (`glow_stroke_in_layer`, `glow_thin_stroke_alone`, `glow_broad_stroke_alone`,
+    `glow_three_strokes_in_layer`) and under `View.shadow` (`glow_view_stroke`, `glow_view_thin_stroke`, `glow_view_broad_stroke`, `glow_view_three_strokes`,
+    `glow_view_filled_rectangle`, `glow_view_black_shadow`, `glow_view_half_alpha`) are the Gaussian's, within 7 levels.
 
-  Asked and not yet answered by the oracle: a filled rectangle 4 wide drawn directly, which tells a thin shape from a stroked path (`glow_thin_fill_direct`);
-  direct strokes of 1 and 12 (`glow_thin_stroke_direct`, `glow_broad_stroke_direct`); the direct stroke over an opaque color and a gradient
-  (`glow_over_color_direct`, `glow_over_gradient_direct`); under `View.shadow` a wide fill, strokes of 1 and 12, and a black and a half-alpha shadow
-  (`glow_view_filled_rectangle`, `glow_view_thin_stroke`, `glow_view_broad_stroke`, `glow_view_black_shadow`, `glow_view_half_alpha`).
-
-  No rule explains the direct strokes: a filter that keeps the edge of a fill adds up to the same total for a stroke, and iOS's total is 0.4 to 0.7 of it, by the
-  stroke's width against the radius. The target draws the Gaussian there too (PROMPT.md §7.6, "Single pixels in a line of an app").
+  No rule explains the thin shapes drawn directly: a filter that keeps the edge of a wide fill adds up to the same total for a thin one, and iOS's total is 0.4
+  to 0.7 of it, by the shape's width against the radius. The target draws the Gaussian there too (PROMPT.md §7.6, "Single pixels in a line of an app").
 
 ## Drawing
 
@@ -199,8 +195,8 @@ Each of these takes what is named here, or traps with the member's name.
   font, color scheme): a probe of these counts did not give one answer in three oracle runs. The target runs it once for each change.
 - Gradient colors of unequal alpha: mixed premultiplied.
 - A second shadow takes the layers before it as one object.
-- The shadow of a stroke drawn directly in the canvas (O21): the Gaussian, stronger than iOS. `glow_thin_fill_direct` asks whether the width or the stroking
-  weakens the shadow; strokes of 40 and 80 and samples every point across them, not recorded, would bear on the rule.
+- The shadow of a thin shape drawn directly in the canvas (O21): the Gaussian, stronger than iOS. Widths of 24 and 40, and samples at every point across them,
+  would bear on the rule.
 - `clipBoundingRect` after a mask of square caps or sharp miter joins: the half-width outset. After a mask of images or text: their rectangles. After a mask drawn
   through filters: trap.
 - Levels below the secondary of a color, and levels under a gradient: trap.

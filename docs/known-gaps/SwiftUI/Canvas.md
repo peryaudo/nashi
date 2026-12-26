@@ -65,27 +65,23 @@ The largest difference, in levels of 255:
 In `filter_later_drawing_order` the one pixel is where the blur's alpha all but ends and divides a color of nothing (documented as undefined for input that is not
 opaque); the other cells differ by at most 6 levels. In `shadow_offset_under_transform` the soft shadows under a scale differ by at most 18 levels.
 
-## The shadow of a stroke drawn in the canvas
+## The shadow of a thin shape drawn in the canvas
 
-The shadow of a path that the canvas strokes itself is stronger on the target than on iOS, by up to twice the added light (memo O21). The probes `glow_stroke_direct`
-(alpha 18 recorded, 32 on the target, difference 14) and `glow_three_strokes_direct` (21 and 42, difference 21) stay failing. More widths and radii are in
-`Tests/GlowApp/recorded-launch.json`. Its largest differences, of alpha or of a color component in levels of 255:
+The shadow of a thin path that the canvas fills or strokes itself is stronger on the target than on iOS, by up to twice the added light (memo O21). These probes
+stay failing; the largest difference of alpha or of a color component, in levels of 255:
 
-| Case | Recorded | Target | Difference |
+| Probe | Recorded | Target | Difference |
 |---|---|---|---|
-| `canvas-stroke12-black-alone` | 54 | 79 | 25 |
-| `canvas-stroke4-black-alone-radius4` | 35 | 56 | 21 |
-| `canvas-three-cyan-shape` | 21 | 42 | 21 |
-| `canvas-circles-cyan-gradient` (blue) | 51 | 66 | 15 |
-| `canvas-stroke4-black-alone` | 13 | 27 | 14 |
+| `glow_stroke_direct` | 18 | 32 | 14 |
+| `glow_thin_fill_direct` | 18 | 32 | 14 |
+| `glow_three_strokes_direct` | 21 | 42 | 21 |
+| `glow_thin_stroke_direct` | 4 | 8 | 4 |
+| `glow_broad_stroke_direct` | 54 | 79 | 25 |
+| `glow_over_color_direct` | 60 | 71 | 11 |
+| `glow_over_gradient_direct` | 22 | 34 | 12 |
 
-No rule was found (§7.6, "Single pixels in a line of an app", one round of recordings), so the target keeps the Gaussian and no factor. A filled shape, the same
+No rule was found (§7.6, "Single pixels in a line of an app", one round of recordings), so the target keeps the Gaussian and no factor. A wide fill, the same
 strokes inside `drawLayer` and the same shapes under `View.shadow` agree within 7 levels.
-
-Open, not verified against the oracle until the goldens of `glow_thin_fill_direct`, `glow_thin_stroke_direct`, `glow_broad_stroke_direct`,
-`glow_over_color_direct`, `glow_over_gradient_direct`, `glow_view_filled_rectangle`, `glow_view_thin_stroke`, `glow_view_broad_stroke`,
-`glow_view_black_shadow` and `glow_view_half_alpha` are recorded: whether a thin fill drawn directly is weakened as a stroke is, and how the target differs in
-each of these.
 
 A gray shadow color under `View.shadow` has no probe and only the canvas's (`glow_gray_shadow_in_layer`): the item's count of 24 public probes is used up. Not
 verified against the oracle.
