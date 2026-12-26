@@ -41,9 +41,14 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 - `look_border_corner_light` and `_dark`: the antialiased pixels of the rounded corner differ by up to 9/255. No
   further recording would settle how the curve is antialiased.
 - `look_secure_dots_17` and `_34`: one proportion does not give all three recorded pitches (p/size from 0.604 to
-  0.616). At 17 points the fourth dot begins a pixel late (recorded 32.33 points, target 32.67). At 34 the fourth to
-  sixth dot begin up to 3 pixels early (recorded 66, 87 and 108 points, target 65.33, 86.33 and 107). Sizes, rows,
-  color and the absence from `drawHierarchy` match, and `_51` passes. Six dots at further sizes could show the rule.
+  0.616). In pixels, three to a point, the `layer.render(in:)` readings of one, three and six dots are:
+  - 17 points: every dot is 21 wide and high where 22 are recorded (rows 50-71, recorded 50-72), and the second to
+    sixth begin a pixel late (36, 67, 98, 129, 160; recorded 35, 66, 97, 128, 159). The largest difference is 1
+    pixel; the comparator fails the fourth dot's beginning, 0.333334 point off.
+  - 34 points: every dot has the recorded size, a pixel lower (rows 70-112, recorded 69-111). The third to sixth
+    begin early (134, 196, 259, 321; recorded 135, 198, 261, 324). The largest difference is 3 pixels, at the sixth.
+  `_51` passes. The text color and the absence from `drawHierarchy` match at all three sizes. Six dots at further
+  sizes could show the rule.
 - Not asked, the goal's 16 probes being used up: a disabled field with a `backgroundColor` of its own (the target
   leaves that color unshaded). Open, not verified against the oracle.
 - The field of SwiftUI's search bar draws nothing itself; SwiftUI shows its text.

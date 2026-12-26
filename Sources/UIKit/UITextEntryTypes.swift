@@ -479,6 +479,7 @@ open class UITextField: UIControl, UIKeyInput {
         guard let picture else {
             contentLayer?.removeFromSuperlayer()
             contentLayer = nil
+            dotsLayer = nil
             return
         }
         let target = contentLayer ?? CALayer()

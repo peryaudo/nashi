@@ -680,6 +680,12 @@ final class UIKitImportTests: XCTestCase {
                 }
                 precondition(!hierarchyPaints(), "dots in the hierarchy's drawing")
                 precondition(!ink(field, red).xs.isEmpty, "dots gone after the hierarchy's drawing")
+                // An emptied field that draws nothing at all shows its dots again with its next text.
+                field.text = ""
+                precondition(ink(field, painted).xs.isEmpty, "something left in an emptied field")
+                field.text = "xyz"
+                precondition(!ink(field, red).xs.isEmpty, "no dots after an emptied field")
+                field.text = "HH"
                 field.isSecureTextEntry = false
                 field.layoutIfNeeded()
                 precondition(hierarchyPaints(), "text left out")
