@@ -456,6 +456,7 @@ private enum MenuMetrics {
     static let padding: CGFloat = 10
     static let rowHeight: CGFloat = 42
     static let textPadding: CGFloat = 32 / 3
+    static let subtitleGap: CGFloat = 2 / 3
     static let headerHeight: CGFloat = 85 / 3
     static let separatorHeight: CGFloat = 21
     static let separatorInset: CGFloat = 24
@@ -464,7 +465,7 @@ private enum MenuMetrics {
     static let iconCenter: CGFloat = 36
     static let chevronCenter: CGFloat = 31
     static let previewGap: CGFloat = 16
-    static let dimming: CGFloat = 49 / 255
+    static let dimming = UIColor(red: 22 / 255, green: 21 / 255, blue: 42 / 255, alpha: 0.21)
     static let shadowAlpha: CGFloat = 22 / 255
     static let shadowOffset: CGFloat = 8
     static let shadowBlur: CGFloat = 34
@@ -504,7 +505,7 @@ private final class MenuOverlay: UIView {
     func present(_ entries: [MenuEntry], at source: CGRect, preview: UIView?, keepsOrder: Bool) {
         (self.entries, self.source, self.keepsOrder) = (entries, source, keepsOrder)
         if let preview {
-            backgroundColor = UIColor(white: 0, alpha: MenuMetrics.dimming)
+            backgroundColor = MenuMetrics.dimming
             lifted = preview
             addSubview(preview)
         }
@@ -770,13 +771,13 @@ private final class MenuOverlay: UIView {
             label.frame = CGRect(x: leading, y: 0, width: textWidth, height: size.height)
             labels.append(label)
         }
-        let textHeight = labels.reduce(0) { $0 + $1.frame.height }
+        let textHeight = labels.reduce(0) { $0 + $1.frame.height } + CGFloat(max(0, labels.count - 1)) * MenuMetrics.subtitleGap
         let height = max(MenuMetrics.rowHeight, textHeight + 2 * MenuMetrics.textPadding)
         row.frame = CGRect(x: 0, y: 0, width: width, height: height)
         var y = (height - textHeight) / 2
         for label in labels {
             label.frame.origin.y = y
-            y += label.frame.height
+            y += label.frame.height + MenuMetrics.subtitleGap
             row.addSubview(label)
         }
         func mark(_ image: UIImage, centerX: CGFloat) {

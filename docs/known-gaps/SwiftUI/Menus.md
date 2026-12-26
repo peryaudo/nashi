@@ -32,8 +32,11 @@ What still differs from the recorded menus (`Tests/MenuLookApp`; the memo, M1 to
   context menu's plate by what is behind it, 228 to 247 where the target keeps 250 (at most 22).
 - A preview made of the view itself is not scaled by 1.15, so it is smaller by that much and its menu stands up to 6 points higher for a view 80
   high.
-- An open submenu replaces the menu: the menu is not kept behind it, narrowed to 242.5. The submenu's plate stands 3.5 points lower than on iOS.
+- An open submenu replaces the menu: the menu is not kept behind it, narrowed to 242.5. The submenu's plate stands 3.5 points lower than on iOS and is 1 point
+  higher: the separator under its first row takes 21, as every other does, where iOS gives that one 20, so the submenu's items stand 4.6 points lower.
   Where a submenu of a menu that opened upward stands is not recorded; the target puts it by the same rule.
+- Behind a context menu a white app is (206, 205, 210) where iOS has (206, 206, 210): the recorded dimming color, rounded as the target blends
+  (at most 1 of 255).
 - Scroll indicators and the animation are not compared; a context menu in the dark style is not recorded.
 - The preview of a context menu takes a `contentShape(.contextMenuPreview, _:)` only where it is written directly on the view, before
   `contextMenu`, or on the custom preview, which is then a still picture of itself in that shape. Elsewhere the preview has the target's

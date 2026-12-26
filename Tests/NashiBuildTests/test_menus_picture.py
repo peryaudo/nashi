@@ -188,8 +188,11 @@ class MenuPictureTests(unittest.TestCase):
             source = frames["Actions"]
             self.assertAlmostEqual(top, source[1], delta=0.5)
             self.assertEqual(inked(source, (0, 136, 255), 60), 0)
-            # Its corners have a radius of 34, not less: seven points in from both sides is outside.
-            self.assertNotEqual(pixel(left + 7, top + 7), (250, 250, 250))
+            # Its corners have a radius of 34, not less: seven points in from both sides is outside, where
+            # the shadow under the plate shows.
+            for x in (left + 7, left + width - 7):
+                self.assertLess(sum(pixel(x, top + height - 7)), 3 * 247)
+            self.assertEqual(pixel(left + width / 2, top + height - 2), (250, 250, 250))
             self.assertEqual(pixel(left + width / 2, top + 2), (250, 250, 250))
             # Separators stand 24 points in from both sides.
             for x, y, line_width, _ in lines_drawn:
@@ -206,6 +209,9 @@ class MenuPictureTests(unittest.TestCase):
             self.assertAlmostEqual(top + height - rows["More"][1] - rows["More"][3], 10, delta=0.5)
             self.assertAlmostEqual(lines_drawn[0][1] - rows["Share"][1] - rows["Share"][3], 10, delta=0.5)
             self.assertAlmostEqual(rows["More"][1] - lines_drawn[1][1] - 1, 10, delta=0.5)
+            # A row with a subtitle is 58 high, the subtitle 21 below the title.
+            self.assertAlmostEqual(rows["Share"][3], 58, delta=0.2)
+            self.assertAlmostEqual(found["With others"][1] - found["Share"][1], 21, delta=0.2)
             # An icon moves in the items of its group alone.
             for title, column in (("First", 28), ("Delete", 28), ("Share", 28), ("Group", 28), ("Star", 60),
                                   ("Off", 60), ("More", 28)):
@@ -275,7 +281,8 @@ class MenuPictureTests(unittest.TestCase):
             self.assertGreater(inked(lifted, (0, 0, 0), 90), 8, "the lifted view's text")
             # The app behind is dimmed, and the lifted view casts a shadow on it.
             far = pixel(30, 150)
-            self.assertLess(far[0], 230)
+            for channel, recorded in zip(far, (206, 206, 210)):
+                self.assertAlmostEqual(channel, recorded, delta=1, msg=far)
             self.assertLess(sum(pixel(lifted[0] - 6, lifted[1] + lifted[3] / 2)), sum(far) - 3)
             tap(*middle_of(found["Copy"]))
             wait_for(lambda: ran()[-1] == "copy", ran())

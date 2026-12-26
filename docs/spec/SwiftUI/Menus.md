@@ -118,7 +118,7 @@ A test app recorded in the simulator, `Tests/MenuLookApp` (`recorded-trees.json`
   icons are centered at 36; other groups do not move (`one-icon`, `middle`). A submenu's chevron is centered 31 from the trailing edge.
 - M6. The plate is (250, 250, 250), in the dark style (15, 15, 15). Its shadow is faint and wide: beside the plate 244 on white, below 240, gone
   about 40 points out.
-- M7. A context menu darkens the app to 206 of 255 and stands 16 points under the preview. A custom preview is centered on the view at its own
+- M7. A context menu darkens a white app to (206, 206, 210), by a view of (22, 21, 42) at 0.21, and stands 16 points under the preview. A custom preview is centered on the view at its own
   size; a preview made of the view itself is the view scaled by 1.15.
 - M8. An open submenu is a second plate over the menu, 250 wide, its first row the submenu's own entry in a heavier face with a chevron down, a
   separator under it; the menu stays behind, 242.5 wide.
