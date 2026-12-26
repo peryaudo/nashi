@@ -1,0 +1,138 @@
+{
+  "probe": "CoreText/Runs/image_bounds_later_runs_placed",
+  "records": [
+    {
+      "key": "run0.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run0.whole",
+      "kind": "value",
+      "value": [3.823242, 0.0, 44.151367, 31.237305]
+    },
+    {
+      "key": "run0.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run0.moved",
+      "kind": "value",
+      "value": [-5.176758, 21.0, 44.151367, 31.237305]
+    },
+    {
+      "key": "run1.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run1.whole",
+      "kind": "value",
+      "value": [55.394531, 15.433594, 64.768555, 31.803711]
+    },
+    {
+      "key": "run1.second.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run1.second",
+      "kind": "value",
+      "value": [89.265625, 15.433594, 30.897461, 31.775391]
+    },
+    {
+      "key": "run1.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run1.moved",
+      "kind": "value",
+      "value": [46.394531, 36.433594, 64.768555, 31.803711]
+    },
+    {
+      "key": "run2.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run2.whole",
+      "kind": "value",
+      "value": [126.251953, -12.036133, 29.226563, 43.330078]
+    },
+    {
+      "key": "run2.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run2.moved",
+      "kind": "value",
+      "value": [117.251953, 8.963867, 29.226563, 43.330078]
+    },
+    {
+      "key": "run3.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run3.whole",
+      "kind": "value",
+      "value": [160.236328, -12.036133, 62.743164, 43.273438]
+    },
+    {
+      "key": "run3.second.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run3.second",
+      "kind": "value",
+      "value": [205.109375, 0.0, 17.870117, 31.237305]
+    },
+    {
+      "key": "run3.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run3.moved",
+      "kind": "value",
+      "value": [151.236328, 8.963867, 62.743164, 43.273438]
+    },
+    {
+      "key": "run4.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run4.whole",
+      "kind": "value",
+      "value": [232.953125, -4.189453, 86.066406, 41.808594]
+    },
+    {
+      "key": "run4.second.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run4.second",
+      "kind": "value",
+      "value": [276.652344, -4.189453, 42.367188, 41.808594]
+    },
+    {
+      "key": "run4.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run4.moved",
+      "kind": "value",
+      "value": [223.953125, 16.810547, 86.066406, 41.808594]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "158e0973f3fb88a5e17a401e55e85c6e3e106e10a84fe096e2b7768616c5f3fd"
+}
