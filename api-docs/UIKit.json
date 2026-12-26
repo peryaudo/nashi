@@ -3205,6 +3205,22 @@
       "compileProbe": "UIKit/UIView/compile_UIView_conforms_UIAccessibilityIdentification"
     },
     {
+      "name": "UIView.accessibilityIdentifier",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityIdentifier: String? { get set }",
+      "requirementOf": "UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityidentification/accessibilityidentifier",
+      "area": "UIKit/UIView",
+      "compileProbe": null
+    },
+    {
       "name": "UIView:UIActivityItemsConfigurationProviding",
       "kind": "conformance",
       "declaration": "extension UIView : UIActivityItemsConfigurationProviding",
@@ -12817,6 +12833,38 @@
       "compileProbe": "UIKit/UIImage/compile_UIImage_imageAsset"
     },
     {
+      "name": "UIImage.accessibilityIdentifier",
+      "kind": "property",
+      "declaration": "@MainActor var accessibilityIdentifier: String? { get set }",
+      "requirementOf": "UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityidentification/accessibilityidentifier",
+      "area": "UIKit/UIImage",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImage.preferredPresentationSizeForItemProvider",
+      "kind": "property",
+      "declaration": "var preferredPresentationSizeForItemProvider: CGSize { get }",
+      "requirementOf": "UIItemProviderPresentationSizeProviding",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiitemproviderpresentationsizeproviding/preferredpresentationsizeforitemprovider",
+      "area": "UIKit/UIImage",
+      "compileProbe": null
+    },
+    {
       "name": "UIImageAsset",
       "kind": "class",
       "declaration": "class UIImageAsset",
@@ -13009,6 +13057,38 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiimageasset/init(coder:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImageAsset.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "static var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/UIImage",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImageAsset.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
       "area": "UIKit/UIImage",
       "compileProbe": null
     },

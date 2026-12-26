@@ -1252,6 +1252,9 @@ final class UIKitImportTests: XCTestCase {
                 switch CommandLine.arguments.dropFirst().first {
                 case "own": _ = image(1).imageAsset!.image(with: light)
                 case "traits": asset.register(first, with: UITraitCollection(displayScale: 2))
+                case "unspecified":
+                    let found: UIImage? = asset.image(with: UITraitCollection(displayScale: 3))
+                    precondition(found != nil)
                 case "onlyDark":
                     let other = UIImageAsset()
                     other.register(second, with: dark)
@@ -1272,6 +1275,13 @@ final class UIKitImportTests: XCTestCase {
             XCTAssertFalse(trapped.silentSuccess, trapped.everything)
             XCTAssertTrue(trapped.everything.contains("unimplemented API reached: \(member) ("), trapped.everything)
         }
+        let lightUnspecified = try execute([compiled.program.path, "unspecified"])
+        XCTAssertTrue(lightUnspecified.silentSuccess, lightUnspecified.everything)
+        let darkUnspecified = try execute(["/usr/bin/env", "NASHI_APPEARANCE=dark", compiled.program.path, "unspecified"])
+        XCTAssertFalse(darkUnspecified.silentSuccess, darkUnspecified.everything)
+        XCTAssertTrue(darkUnspecified.everything.contains(
+            "unimplemented API reached: UIImageAsset.image(with:) of unspecified traits in dark appearance ("),
+            darkUnspecified.everything)
     }
 
     func testBitmapLayerUsesUprightContentsAndImageInitializerInstallsContents() throws {

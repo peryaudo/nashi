@@ -43,7 +43,10 @@ open class UIImageAsset: NSObject, NSSecureCoding, @unchecked Sendable {
     open func image(with traitCollection: UITraitCollection) -> UIImage! {
         guard !ownedByImage else { nashiUnimplemented("UIImageAsset.image(with:) of an image's own asset") }
         let asked = traitCollection.userInterfaceStyle
-        let style = asked == .unspecified ? DeviceAppearance.style : asked
+        guard asked != .unspecified || DeviceAppearance.style == .light else {
+            nashiUnimplemented("UIImageAsset.image(with:) of unspecified traits in dark appearance")
+        }
+        let style = asked == .unspecified ? .light : asked
         let (found, empty) = lock.withLock { (registered[style], registered.isEmpty) }
         if let found { return found.assetCopy(of: self) }
         guard empty || style == .dark else {

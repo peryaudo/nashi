@@ -688,7 +688,8 @@ Own-words summaries of the pages, read 2026-12-26, with what the public probes r
   `image(with:)` as `UIImage`; since the simulator answers `nil`, the target declares
   `UIImage!`.
 - The target traps for registration or removal under other traits or a configuration, for a
-  retrieval by configuration, for light traits where only dark is registered, for coding, and
+  retrieval by configuration, for light traits where only dark is registered, for a retrieval
+  by unspecified traits in dark appearance, for coding, and
   for every use of the asset an image has unasked. An image view showing an image, registered
   or retrieved, whose asset holds both appearances has the layer contents and the intrinsic
   size of the variant of its own style, while `image` stays the assigned one
