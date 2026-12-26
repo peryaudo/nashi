@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Layout/squeezed_stack_height_520",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [317.333333, 561.166667, 40.666667, 19.0],
+        "card": [28.0, 438.333333, 346.0, 165.333333],
+        "field": [44.0, 553.666667, 265.333333, 34.0],
+        "message": [52.0, 497.333333, 298.0, 40.333333],
+        "padded": [0.0, 410.333333, 402.0, 221.333333],
+        "picture": [81.0, 191.0, 240.0, 120.0],
+        "row": [44.0, 553.666667, 314.0, 34.0],
+        "stack": [0.0, 191.0, 402.0, 520.0],
+        "title": [84.833333, 454.333333, 232.333333, 27.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d3b3f1efb53e5435ffda8642ba2a9aabc7c8aef28fafdbe8e49c4bc97138060"
+}

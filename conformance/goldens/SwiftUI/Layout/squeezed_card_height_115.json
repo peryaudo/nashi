@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Layout/squeezed_card_height_115",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [361.333333, 481.166667, 40.666667, 19.0],
+        "field": [0.0, 473.666667, 353.333333, 34.0],
+        "message": [2.666667, 437.333333, 396.666667, 20.333333],
+        "row": [0.0, 473.666667, 402.0, 34.0],
+        "stack": [0.0, 394.333333, 402.0, 113.333333],
+        "title": [84.833333, 394.333333, 232.333333, 27.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "387a16735758094346eb7a5e46823fd5dc69d7051b5467d3a74db4158a6eb59d"
+}

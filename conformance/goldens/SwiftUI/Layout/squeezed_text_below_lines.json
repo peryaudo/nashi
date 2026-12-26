@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/Layout/squeezed_text_below_lines",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height30",
+      "kind": "geometry",
+      "value": {
+        "stack": [57.0, 436.0, 288.0, 30.0],
+        "text": [57.0, 436.0, 288.0, 20.333333]
+      }
+    },
+    {
+      "key": "height10",
+      "kind": "geometry",
+      "value": {
+        "stack": [57.0, 440.833333, 288.0, 20.333333],
+        "text": [57.0, 440.833333, 288.0, 20.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdbd6e1565e93fa8ef701c12a5604126128ed6506a612366f4ed3b1e666c3b4e"
+}

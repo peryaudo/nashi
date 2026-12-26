@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Layout/squeezed_row_picture_and_text",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "picture": [21.0, 408.0, 172.0, 86.0],
+        "stack": [21.0, 360.5, 360.0, 181.0],
+        "text": [211.666667, 360.5, 169.333333, 181.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0300932e52fdf69d640f781437a22f167926315c430c6e52de6207074786949"
+}
