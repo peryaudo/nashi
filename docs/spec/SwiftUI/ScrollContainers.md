@@ -218,6 +218,13 @@ Indicators and updates
   trailing end of its track; after a drag it has the thumb's length (84 and 73 2/3 points), and the indicator has
   alpha 0. The target keeps the 7 points until the offset first changes. The full-screen goldens above, whose offset has
   moved to the inset, show the whole length at rest.
+- S21, the views elsewhere. Asked of the oracle and not answered yet, each as a snapshot of the window with the views of
+  public classes, the alphas above them and the subviews of every scroll view: content longer and shorter than the view
+  across and down, with a fixed frame and filling the screen, at rest, set to the middle, the end and zero, and after the
+  content's length changes (`across_tree_long_and_short`, `down_tree_in_fixed_frames`, `down_tree_filling_screen`); both
+  axes (`both_axes_tree`); the indicator settings (`indicator_settings_tree_across`, `indicator_settings_tree_down`);
+  paging (`paged_tree_across`); a row of a `List` and of a `Form`, and a sheet (`list_and_form_row_tree`,
+  `sheet_tree_across`); an offset set across the axis (`cross_axis_offset_tree`).
 - S22. The offset stays under outside changes and is clamped when content no longer reaches it. No body of the owner or
   the reader runs for scrolling (`offset_after_outside_state_change`, `offset_after_row_inserted_above`,
   `offset_after_rows_removed`, `bodies_run_while_scrolling`).
