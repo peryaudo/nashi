@@ -64,8 +64,8 @@ and the `Info.plist` keys of the status bar are not read.
 The rule of the look is Nashi's own and not verified against the simulator in any case but two seen by eye (white over
 indigo and black over pale yellow in the light appearance). Unrecorded: where the look turns, in both appearances; whether
 the time and the marks turn apart; whether it turns back at the same brightness; a navigation bar or a scrolled picture
-below the bar; and whether the home indicator follows the content. A recording needs pictures of the whole screen, which
-an item's app recordings (`harness/app-recordings.md`) do not take.
+below the bar; and whether the home indicator follows the content. `Tests/StatusBarContrastApp` asks for these as
+measurements of the simulator's pictures (`Tests/app-recordings/UIKit_StatusBarContrast.json`).
 
 The time of a locale whose digits or other characters the system faces lack (`ar_EG`, `bn_BD`, `fa_IR` and `th_TH` among
 such locales) shows in Latin digits without the locale's other characters.
