@@ -31,6 +31,7 @@ import compiler_threads
 import first_build
 import relocation
 import work_build
+import work_cpu
 import target_modules
 from hang_limit import HANG_LIMIT
 import test_build_units
@@ -698,7 +699,8 @@ class WorkBuildOfTheTool(unittest.TestCase):
         cls.scratch = Path(scratch.name).resolve()
         cls.root = cls.scratch / "root"
         test_build_units.ReuseTests.make_tree(cls.root)
-        for name in ("harness/env.sh", "harness/work_build.py"):
+        for name in ("harness/env.sh", "harness/work_build.py", "harness/work_cpu.py", "harness/run_reaper.py",
+                     "harness/long_run_worker.py"):
             shutil.copy2(ROOT / name, cls.root / name)
         # Says that a Work step can be built; the stand-in's compiler is the one for both kinds.
         (cls.root / "toolchain/build").write_text("import sys\nsys.exit(sys.argv[1:] != ['--work-usable'])\n")
@@ -845,6 +847,59 @@ class JobsOfBuildModule(unittest.TestCase):
 
     def test_one_thread_gives_the_serial_build(self):
         self.assertEqual(self.jobs("8G", NASHI_COMPILER_THREADS="1"), 1)
+
+
+SPIN = "import time\nwhile time.process_time() < 0.3: pass\n"
+# A run as harness/work_build.py is: a subreaper whose processes end, one of them as an orphan.
+RUN = """import subprocess, sys, time
+sys.path.insert(0, sys.argv[1])
+from long_run_worker import enable_subreaper
+from run_reaper import collect_ended
+import work_cpu
+enable_subreaper()
+record = work_cpu.Recorder(sys.argv[2])
+spin = sys.argv[3]
+child = subprocess.Popen([sys.executable, "-c", spin])
+child.wait()
+orphan = "import subprocess, sys; subprocess.Popen([sys.executable, '-c', sys.argv[1]], stdout=subprocess.DEVNULL)"
+subprocess.run([sys.executable, "-c", orphan, spin], check=True)
+while len(open("/proc/thread-self/children").read().split()):
+    collect_ended(child)
+    time.sleep(0.05)
+record.sample()
+print("sampled", flush=True)
+sys.stdin.read()
+"""
+
+
+class WorkCpu(unittest.TestCase):
+    def test_the_time_of_a_run_holds_ended_processes_and_orphans_and_no_other(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            path = os.path.join(scratch, "record")
+            other = subprocess.Popen([sys.executable, "-c", "while True: pass"])
+            self.addCleanup(other.wait)
+            self.addCleanup(other.kill)
+            with subprocess.Popen([sys.executable, "-B", "-c", RUN, str(ROOT / "harness"), path, SPIN],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as run:
+                self.assertEqual(run.stdout.readline(), "sampled\n")
+                record = work_cpu.read(path)
+                recorded = work_cpu.seconds_between(record, 0, time.time() + 1)
+                live = work_cpu.live_seconds(record)
+                # Two spinners of 0.3 s each and the interpreters; not the loop beside the run.
+                self.assertGreater(recorded, 0.55)
+                self.assertGreaterEqual(live, recorded - 0.05)
+                deadline = time.monotonic() + HANG_LIMIT
+                while work_cpu.tree_seconds(other.pid) < live + 1:
+                    self.assertLess(time.monotonic(), deadline)
+                    time.sleep(0.1)
+                self.assertLess(work_cpu.live_seconds(record), live + 0.5)
+                run.stdin.close()
+            self.assertIsNone(work_cpu.live_seconds(record))
+
+    def test_each_interval_is_spread_over_its_time(self):
+        record = {"intervals": [[10, 20, 5], [20, 22, 4]]}
+        self.assertEqual(work_cpu.seconds_between(record, 15, 21), 4.5)
+        self.assertEqual(work_cpu.seconds_between(record, 30, 40), 0)
 
 
 if __name__ == "__main__":

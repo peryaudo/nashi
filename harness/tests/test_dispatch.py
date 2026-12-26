@@ -48,7 +48,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
-          "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", "harness/work_build.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
+          "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", "harness/work_build.py", "harness/work_cpu.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 NAME_LINT = "harness/holdout-names-check"
 REPAIR_LINT = "tools/claudemd-check"
@@ -10610,8 +10610,9 @@ print(json.dumps({"kept": True, "every": False, "interface_differences": ["UIKit
         git(self.root, "add", "toolchain/build", "tools/build", "tools/load", ".gitignore")
         git(self.root, "commit", "-qm", "a build", "--", "toolchain/build", "tools/build", "tools/load", ".gitignore")
 
-    def load(self, cpu_busy):
-        write(Path(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": false, \"cpu_busy\": %d}'\n" % cpu_busy, 0o755)
+    def load(self, cpu_busy, memory_short=False):
+        answer = json.dumps({"room": False, "cpu_busy": cpu_busy, "memory_short": memory_short})
+        write(Path(self.root, "tools/load"), "#!/bin/sh\necho '%s'\n" % answer, 0o755)
 
     def builds(self):
         path = Path(self.root, "builds")
@@ -10662,17 +10663,37 @@ print(json.dumps({"kept": True, "every": False, "interface_differences": ["UIKit
         self.assertFalse(alive(int(self.builds()[1][0])))
         self.assertEqual((self.count("work-build-stopped"), self.count("work-build-ended")), (2, 0))
 
-    def test_an_item_that_finds_the_cpus_full_ends_the_build(self):
+    def test_an_item_that_finds_the_memory_short_ends_the_build(self):
         Path(self.root, "slow").touch()
         self.start()
         self.until(lambda: len(self.builds()) == 1)
-        self.load(cpu_busy=95)
+        self.load(cpu_busy=10, memory_short=True)
         self.wait_for(lambda e: e["event"] == "work-build-stopped")
         self.assertFalse(alive(int(self.builds()[0][0])))
         time.sleep(1)
         self.assertEqual(len(self.builds()), 1)
         self.load(cpu_busy=10)
         self.until(lambda: len(self.builds()) == 2)
+
+    def test_with_the_cpus_full_a_build_starts_and_goes_on_past_a_landing(self):
+        self.load(cpu_busy=95)
+        Path(self.root, "slow").touch()
+        tip = git(self.root, "rev-parse", "main").strip()
+        self.start()
+        self.until(lambda: len(self.builds()) == 1)
+        write(Path(self.root, "conformance/more"), "1")
+        git(self.root, "add", "conformance/more")
+        git(self.root, "commit", "-qm", "landing", "--", "conformance/more")
+        # Two ticks that see the new tip and the full CPUs.
+        time.sleep(2)
+        self.assertTrue(alive(int(self.builds()[0][0])))
+        Path(self.root, "slow").unlink()
+        ended = self.wait_for(lambda e: e["event"] == "work-build-ended")
+        self.assertEqual((ended["kept"], ended["commit"]), (True, tip))
+        self.assertEqual(self.count("work-build-stopped"), 0)
+        # Then the newest tip is due.
+        newest = git(self.root, "rev-parse", "main").strip()
+        self.wait_for(lambda e: e["event"] == "work-build-ended" and e["commit"] == newest)
 
 
 def alive(pid):
@@ -12920,6 +12941,7 @@ class LoadTest(unittest.TestCase):
         (self.root / "tools").mkdir()
         (self.root / "harness").mkdir()
         shutil.copy(os.path.join(ROOT, "tools/load"), self.root / "tools/load")
+        shutil.copy(os.path.join(ROOT, "harness/work_cpu.py"), self.root / "harness/work_cpu.py")
         write(self.root / "harness/oracle-request", "import sys\nprint(1, flush=True)\nsys.stdin.read()\n")
         samples = self.root / "home/.cache/nashi-profiler/utilization.tsv"
         samples.parent.mkdir(parents=True)
@@ -12996,6 +13018,83 @@ class LoadTest(unittest.TestCase):
             self.assertNotEqual(done.returncode, 0)
             self.assertEqual(done.stdout, "")
             self.assertIn("usage: tools/load", done.stderr)
+
+    # tools/load over a made-up /proc: 4 CPUs, and between its two looks every file of `later`.
+    FAKE = """import json, pathlib, runpy, sys, time
+root = pathlib.Path(sys.argv[1])
+sys.path.insert(0, str(root / "harness"))
+import work_cpu
+work_cpu.PROC = str(root / "proc")
+def advance(seconds):
+    for name, text in json.loads((root / "later").read_text()).items():
+        (root / "proc" / name).write_text(text)
+time.sleep = advance
+sys.argv = [str(root / "tools/load")]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+    @staticmethod
+    def machine(total, idle):
+        return "cpu  %d 0 0 %d 0 0 0 0 0 0\n%s" % (total - idle, idle, "".join("cpu%d 0\n" % n for n in range(4)))
+
+    @staticmethod
+    def process(pid, parent, own, ended, start=7):
+        words = ["S", str(parent), *["0"] * 9, str(own), "0", str(ended), "0", *["0"] * 4, str(start)]
+        return "%d (a b) %s\n" % (pid, " ".join(words))
+
+    def fake_load(self, samples, run_ticks, other_ticks, record=None):
+        """(work_build, room) on 4 CPUs that are 99% busy over 1200 ticks. The run's root 100 has
+        a child 101 and processes that ended; 200 is not of the run."""
+        shutil.rmtree(self.root / "proc", ignore_errors=True)
+        before = {"stat": self.machine(10000, 1000), "100/stat": self.process(100, 1, 50, 0),
+                  "101/stat": self.process(101, 100, 10, 0), "200/stat": self.process(200, 1, 10, 0)}
+        for name, text in before.items():
+            write(self.root / "proc" / name, text)
+        # Half of the run's time is its child's, half that of processes that ended.
+        later = {"stat": self.machine(11200, 1012), "101/stat": self.process(101, 100, 10 + run_ticks // 2, 0),
+                 "100/stat": self.process(100, 1, 50, run_ticks - run_ticks // 2),
+                 "200/stat": self.process(200, 1, 10 + other_ticks, 0)}
+        write(self.root / "later", json.dumps(later))
+        now = time.time()
+        path = self.root / "harness/state/work-build-cpu.json"
+        if record is None:
+            seconds = run_ticks / 1200 * 4 * 10
+            record = json.dumps({"version": 1, "pid": 100, "start": 7, "intervals": [[now - 6, now + 4, seconds]]})
+        write(path, record)
+        write(self.root / "home/.cache/nashi-profiler/utilization.tsv",
+              "".join("%f\t99\n" % stamp for stamp in (now - 1, now + 4)) if samples else "")
+        env = dict(os.environ, HOME=str(self.root / "home"))
+        done = subprocess.run([sys.executable, "-c", self.FAKE, self.root], env=env, capture_output=True,
+                              text=True, check=True, timeout=HANG_LIMIT)
+        found = json.loads(done.stdout)
+        if found["memory_short"]:
+            self.skipTest("not enough free memory for any item")
+        self.assertEqual(found["cpu_busy"], 99.0)
+        return found["work_build"], found["room"]
+
+    def test_the_processor_time_of_the_work_build_is_not_busy(self):
+        for samples in (True, False):
+            with self.subTest(samples=samples):
+                self.assertEqual(self.fake_load(samples, 1188, 0), (99.0, True))
+                # Runs at nice -n 5 fill the machine: they are not of the run, and stay busy.
+                self.assertEqual(self.fake_load(samples, 0, 1188), (0.0, False))
+                self.assertEqual(self.fake_load(samples, 60, 1128), (5.0, False))
+
+    def test_a_work_build_whose_time_cannot_be_read_is_busy(self):
+        for samples in (True, False):
+            for record in ("", "[]", '{"version": 1, "pid": 100, "start": 7, "intervals": [[1, 2, NaN]]}'):
+                with self.subTest(samples=samples, record=record):
+                    self.assertEqual(self.fake_load(samples, 1188, 0, record), (0.0, False))
+        # Without samples the run is read as it is now: not when its process is another one.
+        other = '{"version": 1, "pid": 100, "start": 8, "intervals": []}'
+        self.assertEqual(self.fake_load(False, 1188, 0, other), (0.0, False))
+        path = self.root / "harness/state/work-build-cpu.json"
+        path.unlink()
+        os.mkfifo(path)
+        done = subprocess.run([sys.executable, self.root / "tools/load"], env=dict(os.environ, HOME=str(self.root / "home")),
+                              capture_output=True, text=True, check=True, timeout=HANG_LIMIT)
+        self.assertEqual(json.loads(done.stdout)["work_build"], 0.0)
+        self.assertIn("cannot be read and counts as busy", done.stderr)
 
     def test_a_fuzz_request_leaves_its_item_at_work(self):
         self.items("A_a")

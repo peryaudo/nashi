@@ -15,12 +15,16 @@ import subprocess
 import sys
 import time
 
+from long_run_worker import enable_subreaper
+from run_reaper import collect_ended
+import work_cpu
+
 CHECKOUT = os.path.join(".worktrees", "_work-build")
 NICE = 19
 # The build has half the CPUs, so that alone it does not fill the machine.
 SHARE = 2
-# tools/load finds no room for an item from this share of busy CPUs on.
-CPU_FULL = 90.0
+# How often the run records its processor time.
+SAMPLE_S = 2
 A_DAY = 86400
 STOP_SECONDS = 15
 SOURCE = os.path.abspath(__file__)
@@ -148,6 +152,39 @@ def checkout(root, commit):
     return tree
 
 
+def build(tree, cpus, sample):
+    """Runs tools/build in the checkout, calling `sample` while it works and once when it ended."""
+    command = ["bash", "-c", '. harness/env.sh && exec tools/build --make-work-build --cpus "$1"', "work_build", str(cpus)]
+    with subprocess.Popen(command, cwd=tree, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, text=True,
+                          errors="replace") as child:
+        while True:
+            try:
+                output = child.communicate(timeout=SAMPLE_S)[0]
+                break
+            except subprocess.TimeoutExpired:
+                collect_ended(child)
+                sample()
+    sample()
+    return subprocess.CompletedProcess(command, child.returncode, output)
+
+
+def recorder(root):
+    """Records the run's processor time. Where that fails, tools/load counts all of it as busy."""
+    try:
+        record = work_cpu.Recorder(os.path.join(root, work_cpu.RECORD))
+    except (OSError, ValueError, IndexError) as error:
+        print("work_build: the run's processor time is not recorded: %s" % error, file=sys.stderr)
+        return lambda: None
+
+    def sample():
+        try:
+            record.sample()
+        except OSError as error:
+            print("work_build: the run's processor time is not recorded: %s" % error, file=sys.stderr)
+
+    return sample
+
+
 def make(root):
     """One build of main's tip. Returns the answer and the exit status."""
     state = os.path.join(root, "harness", "state")
@@ -157,13 +194,12 @@ def make(root):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return {"kept": False, "busy": True, "reason": "another work build runs"}, 0
+        sample = recorder(root)
         try:
             commit = git(root, "rev-parse", "--verify", "refs/heads/main^{commit}")
             tree = checkout(root, commit)
             cpus = max(1, len(os.sched_getaffinity(0)) // SHARE)
-            done = subprocess.run(["bash", "-c", '. harness/env.sh && exec tools/build --make-work-build --cpus "$1"',
-                                   "work_build", str(cpus)], cwd=tree, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                  text=True, errors="replace")
+            done = build(tree, cpus, sample)
         except (OSError, ValueError) as error:
             return {"kept": False, "reason": str(error)}, 3
         try:
@@ -179,6 +215,8 @@ def main():
     if sys.argv[1:]:
         print("usage: harness/work_build.py", file=sys.stderr)
         return 2
+    # What the run starts stays below it, so that its processor time is counted as the run's.
+    enable_subreaper()
     answer, status = make(os.path.dirname(os.path.dirname(SOURCE)))
     print(json.dumps(answer, sort_keys=True), flush=True)
     return status

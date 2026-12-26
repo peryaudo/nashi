@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Whether the machine has room for one more item: prints {"cpu_busy", "mem_available_gib",
-"items", "waiting", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
-tools/profiler keeps, or over a few seconds sampled here when it is not running. There is room
-while the CPUs are below CPU_BUSY, the memory available holds one more item's measured peak
-(ITEM_PEAK_GIB), fewer than NASHI_MAX_ITEMS (default 16) items are at work, and fewer than
+"""Whether the machine has room for one more item: prints {"cpu_busy", "work_build",
+"mem_available_gib", "memory_short", "items", "waiting", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
+tools/profiler keeps, or over a few seconds sampled here when it is not running. `cpu_busy` is the
+whole; `work_build` is the part of it that the run of the kept work build took, which does not count
+for room (harness/first-build.md, "The run's processor time"), and 0 when that cannot be read. There
+is room while the rest of the CPUs is below CPU_BUSY, the memory available holds one more item's measured peak
+(ITEM_PEAK_GIB; `memory_short` says that it does not), fewer than NASHI_MAX_ITEMS (default 16) items are at work, and fewer than
 NASHI_MAX_WORKTREES (default 24) item worktrees exist. An item is not at work while it waits for
 the oracle's answer about an area: there is one simulator, and the wait uses nothing here.
 
@@ -23,31 +25,47 @@ import subprocess
 import sys
 import time
 
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+sys.dont_write_bytecode = True
+import work_cpu
+
 CPU_BUSY = 90.0
 FIRST_APP_PLACES = 2
 ITEM_PEAK_GIB = 8  # one `make check` of Foundation peaked at 6.4 GiB (2026-12-07), rounded up
-WORKTREES = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), ".worktrees")
+WORKTREES = os.path.join(ROOT, ".worktrees")
 SAMPLES = os.path.expanduser("~/.cache/nashi-profiler/utilization.tsv")
+SAMPLE_S = 5  # tools/profiler's interval: each of its samples is the average over that much before it
 
 
 def stat():
-    with open("/proc/stat") as f:
-        words = [int(word) for word in f.readline().split()[1:]]
-    return sum(words), words[3] + words[4]
+    """(all ticks, idle ticks, number of CPUs) of the machine."""
+    with open(work_cpu.PROC + "/stat") as f:
+        lines = f.readlines()
+    words = [int(word) for word in lines[0].split()[1:]]
+    return sum(words), words[3] + words[4], sum(line[:3] == "cpu" and line[3:4].isdigit() for line in lines)
 
 
-def busy():
+def busy(record):
+    """(CPU busy %, the part of it that the run of `record` took)."""
     try:
         with open(SAMPLES) as f:
             rows = [line.split("\t") for line in f.readlines()[-12:]]
-        recent = [float(row[1]) for row in rows if time.time() - float(row[0]) < 60]
+        recent = [(float(row[0]), float(row[1])) for row in rows if time.time() - float(row[0]) < 60]
         if recent:
-            return sum(recent) / len(recent)
+            since, to = min(recent)[0] - SAMPLE_S, max(recent)[0]
+            run = 100.0 * work_cpu.seconds_between(record, since, to) / ((to - since) * stat()[2]) if record else 0.0
+            return sum(row[1] for row in recent) / len(recent), run
     except (OSError, ValueError, IndexError):
         pass
-    (total, idle), _ = stat(), time.sleep(3)
-    total2, idle2 = stat()
-    return 100.0 * (1 - (idle2 - idle) / max(1, total2 - total))
+    total, idle, _ = stat()
+    before = work_cpu.live_seconds(record) if record else None
+    time.sleep(3)
+    total2, idle2, _ = stat()
+    after = work_cpu.live_seconds(record) if before is not None else None
+    ticks = max(1, total2 - total)
+    run = 0.0 if after is None else 100.0 * (after - before) * os.sysconf("SC_CLK_TCK") / ticks
+    return 100.0 * (1 - (idle2 - idle) / ticks), run
 
 
 def waiting():
@@ -79,10 +97,13 @@ with open("/proc/meminfo") as f:
     available = [int(line.split()[1]) for line in f if line.startswith("MemAvailable:")][0] / 1024 ** 2
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 items = subprocess.run(["git", "-C", root, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout.count("branch refs/heads/item/")
-cpu = busy()
+cpu, run = busy(work_cpu.read(os.path.join(ROOT, work_cpu.RECORD)))
+run = min(max(run, 0.0), max(cpu, 0.0))
 waits = waiting()
 idle = min(items, len(waits))
-room = ((cpu < CPU_BUSY or bool(set(lower) - waits)) and available > ITEM_PEAK_GIB
+memory_short = available <= ITEM_PEAK_GIB
+room = ((cpu - run < CPU_BUSY or bool(set(lower) - waits)) and not memory_short
         and items - idle < int(os.environ.get("NASHI_MAX_ITEMS", "16")) - reserved
         and items < int(os.environ.get("NASHI_MAX_WORKTREES", "24")) - reserved)
-print(json.dumps({"cpu_busy": round(cpu, 1), "mem_available_gib": round(available, 1), "items": items, "waiting": idle, "room": room}))
+print(json.dumps({"cpu_busy": round(cpu, 1), "work_build": round(run, 1), "mem_available_gib": round(available, 1),
+                  "memory_short": memory_short, "items": items, "waiting": idle, "room": room}))

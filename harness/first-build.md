@@ -58,9 +58,13 @@ whenever the tools of a unit change (`harness/state/work-build.json`: `{"version
 in `interface_differences` and goes to the planner. A build of an item's worktree is
 never kept, and no probe runs in this checkout.
 
-A pause of the dispatcher, short disk space, a stop or a restart of it end the build
-and all it started, and so does an item that finds no room because the CPUs are full,
-so it holds up no item's start. It is made again afterwards. A build that was not kept
+A run that has begun finishes for the tip it began with, also when main moves
+meanwhile; then the newest tip is due. Full CPUs neither end it nor keep a due one
+from starting. A pause of the dispatcher, short disk space, a stop or a restart of it
+end the build and all it started, and so does an item that finds no room for want of
+memory (`memory_short` of `tools/load`), and it does not start while that memory is
+short. It is made again afterwards. It holds up no item's start, since its processor
+time does not count as busy (below). A build that was not kept
 is not tried again before main moves; the dispatcher's event `work-build-ended` says
 why, and the planner is told once for each reason. Where only `full` can be built,
 nothing is made.
@@ -68,6 +72,29 @@ nothing is made.
 A kept build holds no worktree's path. Without optimization the compiler adds checks
 that name the header of an imported declaration, so a work build has the assert
 configuration of the full one (`build_kind.compile_options`).
+
+### The run's processor time
+
+`tools/load` takes the processor time of the run off the busy CPUs before it decides
+about room. It prints `cpu_busy` as the whole and the run's part as `work_build`; the
+profiler's page shows the whole. The `nice` column of `/proc/stat` is not used: runs
+of items of lower priority are in it too ([run-priority.md](run-priority.md)).
+
+The time is that of `harness/work_build.py` and all it starts, those that have ended
+among them: the script is a subreaper, and `harness/work_cpu.py` adds up the own time
+and the waited-for children's time of it and each descendant in `/proc/<pid>/stat`.
+Every 2 s and at the end of the build it writes `harness/state/work-build-cpu.json`,
+replaced as a whole:
+
+`{"version": 1, "pid": <the script's>, "start": <its start time in /proc/<pid>/stat>,
+"intervals": [[<from>, <to>, <processor seconds>], ...]}`
+
+`from` and `to` are Unix seconds. Intervals of the last 120 s are held, also those of
+an earlier run. With the profiler's samples, `tools/load` takes the seconds of the
+intervals that lie in the time the samples cover, each spread evenly over its
+interval. Without them it reads the time of the recorded process before and after its
+own look at `/proc/stat`. What it cannot read, a malformed record among it, counts as
+busy, and so does what the run used since its last interval.
 
 ## Copying
 

@@ -66,7 +66,8 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     The planner-started event records the cause, and status shows the planner schedules.
  5. Make the kept work build of main's newest tip (harness/work_build.py, harness/first-build.md),
     one at a time, at the lowest priority. A pause, short disk space and a stop or restart of the
-    loop end it, and so does an item that finds no room because the CPUs are full.
+    loop end it, and so does an item that finds no room for want of memory; it does not start
+    while that memory is short. Full CPUs neither end it nor keep it from starting.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
 events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
@@ -101,7 +102,7 @@ from dispatch_journal import append_event
 from flaky_observations import record_areas
 from flow_common import TASK_LIMIT_BYTES
 from origin_worktrees import cleanup as cleanup_origins
-from work_build import CPU_FULL, WorkBuild
+from work_build import WorkBuild
 
 MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
 STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
@@ -1254,7 +1255,7 @@ class Loop:
         if excepted:
             startable = [item for item in startable if item["id"] in excepted]
         self.watch(found, work, enabled and not limits)
-        cpus_wanted = False  # an item waits for room, which the work build would take
+        memory_wanted = False  # an item waits for memory, which the work build would take
         if enabled or (excepted and not planner_pause_active(pause) and not short):
             # The nightly needs no model and goes on.
             loads = {}
@@ -1273,7 +1274,7 @@ class Loop:
                     loads[first] = read_json_text(tool("tools/load", *options).stdout)
                 load = loads[first]
                 if not load.get("room"):
-                    cpus_wanted = cpus_wanted or load.get("cpu_busy", 0) >= CPU_FULL
+                    memory_wanted = memory_wanted or load.get("memory_short") is True
                     continue
                 args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": item["milestone"]}
                 run_id = uuid.uuid4().hex
@@ -1295,7 +1296,7 @@ class Loop:
                 live.add("nightly-" + date)
         self.plan(live, work, paused=bool(control.get("paused")) and not excepted)
         # A pause, also one that lets some items start, ends the build.
-        self.keep_work_build(tip, not (control.get("paused") or planner_pause_active(pause) or short or cpus_wanted))
+        self.keep_work_build(tip, not (control.get("paused") or planner_pause_active(pause) or short or memory_wanted))
         self.save()
 
     def adopt(self):
