@@ -31,6 +31,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         var routeDisconnect = false
         var echoCancellation = false
         var outputMuted = false
+        var active = false
     }
 
     private static let shared = AVAudioSession(fresh: ())
@@ -141,7 +142,19 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     // MARK: Activation
 
     // Without another app or a sound device every activation and deactivation succeeds (D29).
-    public func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions = []) throws {}
+    // No public property reports the state; `nashi audio` does.
+    public func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions = []) throws {
+        write { $0.active = active }
+    }
+
+    /// Preparing a player activates the session (`AVAudioPlayer.prepareToPlay()`, documented).
+    func activateForPlayback() {
+        write { $0.active = true }
+    }
+
+    var reported: AudioReport.Session {
+        read { AudioReport.Session(category: $0.category.rawValue, mode: $0.mode.rawValue, isActive: $0.active) }
+    }
 
     // The speaker is already the only output, so the route stays.
     public func overrideOutputAudioPort(_ portOverride: AVAudioSession.PortOverride) throws {

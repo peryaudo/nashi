@@ -2545,6 +2545,36 @@ def observe_session(root, args):
         output(args, "path", args.output)
 
 
+def audio_session(root, args):
+    # Wire format: docs/spec/NashiHost/SessionRequests.md, "Audio".
+    directory = session_directory(root, args.session)
+    rest(directory, "audio state")
+    report = json.loads(session_request(directory, 21, "audio state").decode("utf-8"))
+    number = lambda value: type(value) in (int, float) or value in ("NaN", "+Infinity", "-Infinity")
+    session = report.get("session") if isinstance(report, dict) else None
+    players = report.get("players") if isinstance(report, dict) else None
+    if (not isinstance(session, dict) or not isinstance(players, list)
+            or not all(isinstance(session.get(key), str) for key in ("category", "mode"))
+            or type(session.get("isActive")) is not bool
+            or not all(isinstance(player, dict)
+                       and (isinstance(player.get("file"), str) or player.get("data") is True)
+                       and all(type(player.get(key)) is bool for key in ("isPlaying", "reachedEnd"))
+                       and all(number(player.get(key)) for key in ("currentTime", "duration", "volume"))
+                       and type(player.get("numberOfLoops")) is int for player in players)):
+        raise ValueError("invalid audio response")
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps(report))
+        return
+    word = lambda value: str(value).lower() if type(value) is bool else str(value)
+    print(f"session: category={session['category']} mode={session['mode']} isActive={word(session['isActive'])}")
+    print(f"players: {len(players)}")
+    for player in players:
+        source = json.dumps(player["file"], ensure_ascii=False) if "file" in player else "data"
+        values = " ".join(f"{key}={word(player[key])}" for key in
+                          ("isPlaying", "currentTime", "duration", "volume", "numberOfLoops", "reachedEnd"))
+        print(f"  {source} {values}")
+
+
 def input_point(directory, selector, nth):
     key, separator, value = selector.partition("=")
     if not separator:
@@ -2750,6 +2780,7 @@ def main():
                         help="read without counting as the accessibility client")
     client.add_argument("--bring-client", action="store_true",
                         help="bring the accessibility client after this reading")
+    audio = commands.add_parser("audio", help="list the app's audio players and audio session")
     screenshot = commands.add_parser("screenshot", help="write the session image as PNG")
     screenshot.add_argument("-o", "--output", type=Path, default=Path("screenshot.png"))
     tap = commands.add_parser("tap", help="tap a point or element in the session window")
@@ -2778,7 +2809,7 @@ def main():
     clock = commands.add_parser("clock", help="show or move the session's clock")
     clock.add_argument("operation", nargs="?", choices=("advance", "set", "mode"))
     clock.add_argument("value", nargs="?")
-    for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance, orientation,
+    for command in (tree, audio, screenshot, tap, type_text, lifecycle, network, appearance, orientation,
                     clock, *notification_commands):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
@@ -2787,7 +2818,7 @@ def main():
     selection = path.add_mutually_exclusive_group()
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
-    for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle, network, appearance,
+    for command in (build, install, run, path, tree, audio, screenshot, tap, type_text, lifecycle, network, appearance,
                     orientation, clock, *notification_commands):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
@@ -2808,6 +2839,8 @@ def main():
             return build_app(args)
         elif args.command in ("tree", "screenshot"):
             observe_session(root, args)
+        elif args.command == "audio":
+            audio_session(root, args)
         elif args.command in ("tap", "type"):
             input_session(root, args)
         elif args.command == "lifecycle":

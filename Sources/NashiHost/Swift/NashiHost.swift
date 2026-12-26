@@ -55,6 +55,8 @@ public final class SessionRequestServer {
                 return .failure("session provides no appearance")
             case .orientation:
                 return .failure("session provides no orientation")
+            case .audio:
+                return .failure("session provides no audio state")
             @unknown default:
                 return .failure("unknown session request")
             }

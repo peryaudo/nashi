@@ -38,8 +38,10 @@ open class AVAudioPlayer: NSObject {
     private var meters: (average: [Float], peak: [Float]) = ([], [])
     private var timer: Timer?
     private weak var storedDelegate: (any AVAudioPlayerDelegate)?
+    // Guards the two below. `made` holds every living player, for `nashi audio`.
     private static let keys = NSLock()
     nonisolated(unsafe) private static var lastKey: UInt64 = 0
+    nonisolated(unsafe) private static var made: [WeakPlayer] = []
     private let key: UInt64
 
     private init(sound: AudioSound, url: URL?, data: Data?) {
@@ -52,6 +54,10 @@ open class AVAudioPlayer: NSObject {
             return Self.lastKey
         }
         super.init()
+        Self.keys.withLock {
+            Self.made.removeAll { $0.player == nil }
+            Self.made.append(WeakPlayer(self))
+        }
     }
 
     public convenience init(contentsOf url: URL) throws {
@@ -71,6 +77,22 @@ open class AVAudioPlayer: NSObject {
     deinit {
         timer?.invalidate()
         AudioOutput.set(nil, for: key)
+    }
+
+    /// The players the app still holds, in the order of their making.
+    static var living: [AVAudioPlayer] {
+        keys.withLock { made.compactMap(\.player) }.sorted { $0.key < $1.key }
+    }
+
+    /// What the public getters would answer now, worked out on a copy, so that reading changes nothing.
+    var reported: AudioReport.Player {
+        lock.lock()
+        defer { lock.unlock() }
+        var now = playback
+        now.advance(to: Self.clock)
+        return AudioReport.Player(file: sourceURL?.lastPathComponent, data: sourceURL == nil ? true : nil,
+                                  isPlaying: now.isPlaying, currentTime: now.currentTime, duration: sound.duration,
+                                  volume: storedVolume, numberOfLoops: now.numberOfLoops, reachedEnd: now.hasReachedEnd)
     }
 
     /// The session's clock, which `Date` reads.
@@ -158,6 +180,7 @@ open class AVAudioPlayer: NSObject {
     open func prepareToPlay() -> Bool {
         guard playable("prepareToPlay()") != nil else { return false }
         return change { _ in
+            AVAudioSession.sharedInstance().activateForPlayback()
             playback.prepare()
             return true
         }
@@ -165,6 +188,7 @@ open class AVAudioPlayer: NSObject {
     open func play() -> Bool {
         guard playable("play()") != nil else { return false }
         return change { now in
+            AVAudioSession.sharedInstance().activateForPlayback()
             playback.play(at: now)
             return true
         }
@@ -174,6 +198,7 @@ open class AVAudioPlayer: NSObject {
             nashiUnimplemented("AVAudioPlayer.play(atTime:) of a sound without a format")
         }
         return change { now in
+            AVAudioSession.sharedInstance().activateForPlayback()
             playback.play(atClock: time, now: now)
             return true
         }

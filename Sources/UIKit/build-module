@@ -253,6 +253,9 @@ def build(frameworks, out, sources_directory, timeout, module, trace=None, suffi
         # Linked into the library, which exports nothing of it.
         linked = ["-I", os.path.join(suffixes, "include"), "-Xlinker", archive,
                   "-Xlinker", "--exclude-libs", "-Xlinker", os.path.basename(archive)]
+        # AVFAudio, built after UIKit, is loaded by name when `nashi audio` asks for it.
+        audio = os.path.join(os.path.dirname(os.path.abspath(out)), "AVFAudio", "lib")
+        linked += ["-Xlinker", "-rpath", "-Xlinker", audio]
     # Built with library evolution, as the modules below it are (Sources/ObjCRuntime/build-frameworks).
     # UIKit and QuartzCore share package-only implementation details.
     top = repository()

@@ -55,6 +55,24 @@ a superview that does, of
 status bar and keyboard and of SwiftUI's `colorScheme`, the content of an open sheet included. What a view gets on a
 change is in [UIView](../UIKit/UIView.md#appearance-changes). No golden records a dark device: the probes run light.
 
+## Audio
+
+Request byte 21 (`nashi audio`) carries no payload. A UIKit app answers with a JSON object; an explicit host server
+answers with an error. The command waits for the clock to rest, as `tree` does. Answering changes nothing, moves no
+clock, opens no sound device, and works while the app is off the screen.
+
+- `session`: `category` and `mode` (their raw values) and `isActive` of `AVAudioSession.sharedInstance()`. No public
+  property reports the last: it is what the last `setActive` asked for, and `true` once a player was prepared or played
+  since ([prepareToPlay](https://developer.apple.com/documentation/avfaudio/avaudioplayer/preparetoplay()) activates
+  the session).
+- `players`: every `AVAudioPlayer` the app still holds, in the order of their making. A player has `file` (the last
+  component of its URL) or `data: true`, then `isPlaying`, `currentTime`, `duration`, `volume` (during a fade the
+  value faded to, as the property reads), `numberOfLoops`, and `reachedEnd`: playback ran to its end and no `play` or
+  setting of `currentTime` came since.
+
+A number that is not finite is the string `NaN`, `+Infinity` or `-Infinity`. Without `--json` the command prints the
+session on one line, the number of players, and one line for each.
+
 ## Network requests
 
 Request bytes 12 and 13 (`nashi network offline|online`) carry no payload and succeed with an empty one. Every app

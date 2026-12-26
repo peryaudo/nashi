@@ -18,6 +18,8 @@ struct Playback {
     private(set) var isWrapPending = false
     /// Natural ends that no delegate has been told of.
     var unreportedEnds = 0
+    /// Playback ran to its end, and nothing has started or moved it since.
+    private(set) var hasReachedEnd = false
     /// `enableRate` as it was when the player was prepared; nil while it is not prepared.
     private var preparedRate: Bool?
     private(set) var rate: Float = 1
@@ -83,6 +85,7 @@ struct Playback {
         completedPasses = 0
         preparedRate = nil
         unreportedEnds += 1
+        hasReachedEnd = true
     }
 
     mutating func wrap(at now: Double) {
@@ -102,6 +105,7 @@ struct Playback {
         guard !isPlaying else { return }
         anchor = now
         isPlaying = true
+        hasReachedEnd = false
         starts += 1
     }
 
@@ -110,6 +114,7 @@ struct Playback {
         prepare()
         guard !isPlaying, time > now else { return }
         isPlaying = true
+        hasReachedEnd = false
         anchor = time
         starts += 1
     }
@@ -127,6 +132,7 @@ struct Playback {
 
     mutating func seek(to time: Double) {
         position = min(max(time, 0), duration)
+        hasReachedEnd = false
         starts += 1
         isWrapPending = isPlaying && duration > 0 && position >= duration
     }

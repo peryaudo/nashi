@@ -35,6 +35,13 @@
   - `preferred_rate_and_buffer` leaves the granted sample rate and buffer at their lowest for later probes.
   - `farFieldInput` with further option combinations, and undeclared option bits passed to a setter.
 
+## The active state
+
+No public property reports whether the session is active; `nashi audio` shows what `setActive` last asked for, or `true`
+after a player was prepared or played. Not modeled: `setActive(false)` while a player runs stops it and reports `isBusy`
+by the documentation (D12), and the target leaves it playing (D29); whether the system deactivates a session by itself
+when its sounds end is not known.
+
 ## The far-field bit
 
 The probes that record `categoryOptions` after configuring the session leave out the bit of `farFieldInput` (262144),

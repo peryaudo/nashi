@@ -65,6 +65,8 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
             DispatchQueue.main.async { exit(0) }
         }
         return .success([])
+    case .audio:
+        return audioResponse()
     case .tree, .elements, .unobservedTree, .clientTree:
         guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
         window.layoutIfNeeded()
@@ -117,6 +119,17 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
     @unknown default:
         return .failure("unknown session request")
     }
+}
+
+// AVFAudio is asked by name, so that UIKit does not link it. An app that does not link it gets it
+// loaded here, which gives the untouched session and no players.
+private func audioResponse() -> SessionResponse {
+    guard dlopen("libAVFAudio.so", RTLD_NOW) != nil,
+          let session = NSClassFromString("AVAudioSession") as? NSObject.Type,
+          let report = session.perform(NSSelectorFromString("nashiAudioReport"))?.takeUnretainedValue() as? String,
+          !report.isEmpty
+    else { return .failure("session provides no audio state") }
+    return .success(Array(report.utf8))
 }
 
 @MainActor
