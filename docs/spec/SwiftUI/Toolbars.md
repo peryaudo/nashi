@@ -9,7 +9,7 @@ and its shadow are in [NavigationStack](NavigationStack.md), which this memo bui
 ## Scope
 
 What must match: frames of bar, items and content, the order of items, the public structure of the window, the accessibility tree, and what a tap
-reaches (the last shown on the target alone). The bound is 60 public probes. How single pixels are drawn is bounded by PROMPT.md §7.6, "Single
+reaches (the last shown on the target alone). The bound is 60 public probes and at most 12 more for [Widths](#widths). How single pixels are drawn is bounded by PROMPT.md §7.6, "Single
 pixels in a line of an app". A bar or group of buttons that floats over the content has a soft shadow where it has one on iOS, and no glass
 (ADR-0301). A unit test on the picture of a session finds each drawn part, texts among them, at its place.
 
@@ -246,7 +246,7 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 
 ## Probe coverage
 
-60 public probes and 15 holdout probes under `conformance/probes/SwiftUI/Toolbars/` and `conformance/holdout/SwiftUI/Toolbars/`.
+68 public probes and 15 holdout probes under `conformance/probes/SwiftUI/Toolbars/` and `conformance/holdout/SwiftUI/Toolbars/`.
 
 | Behavior | Public probes |
 |---|---|
@@ -262,7 +262,8 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 | Title mode (U22 to U24) | title_mode_inline_root, title_mode_large_root, title_mode_pushed_under_inline, title_mode_pushed_under_large, title_mode_large_pushed_over_inline, title_mode_on_view_or_stack, title_mode_changed_after_mount |
 | Declarations (C1) | compile_toolbar_members, compile_plain_view_branches |
 
-The rules of [Widths](#widths) come from its app; the eight probes of the row above have no golden yet. The unit test
+The rules of [Widths](#widths) come from its app; the eight probes of its row above, recorded afterwards, pass on the target under those
+rules. The unit test
 `test_swiftui_toolbar_widths_match_recording` runs that app on the target and compares every label frame and shape with the recording.
 
 The holdout covers trailing and leading order with shapes, principal beside a title, a pushed screen, a sheet, the bottom bar, plain views, a
