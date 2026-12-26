@@ -141,6 +141,10 @@ No probe or recording drags, so these are Nashi's choices on top of the pages; u
   `Binding(get:set:)` records each write.
 - Use rows of fixed, unequal heights so that neighbouring answers differ by more than a pixel, a screen with safe areas,
   and offsets just either side of a half row.
+- `scrollTo(y:)` (S/scrollposition/scrollto(y:)): `compile_position_y_alone` calls it and `scroll_to_y_alone` records the
+  offset and the position after calls inside and past both ends of the content, and after a point with an x, on content
+  of the view's width and wider. Neither is verified against the oracle yet. Until then the target measures y from below
+  the top inset, clamps it and leaves the offset's x at zero, as `scrollTo(x:)` does on the other axis (D6).
 - The simulator does not repeat a call of `updateTarget` the same number of times in every run (one call in one
   recording and two in another for one height change; oracle observation). Record the distinct calls, not their count.
 
@@ -202,6 +206,3 @@ nothing) and D8 (a program's change of offset writes no binding).
 
 - Everything a finger does: the drag phases, ids reported during a drag, target behaviors at the end of a gesture, the
   keyboard modes and `decelerating`. XCUITest drag recordings that log each callback with offsets would settle them.
-- `scrollTo(y:)` (S/scrollposition/scrollto(y:)). The target measures y from below the top inset, clamps it and leaves
-  the offset's x at zero, as `scrollTo(x:)` does on the other axis (D6). A probe that records the offset and the position
-  after calls inside and past both ends of the content would settle it.
