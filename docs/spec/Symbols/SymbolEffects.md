@@ -123,3 +123,15 @@ separate the answers.
 
 - What any effect draws, how it moves, and when a completion is called.
 - `String(describing:)` and reflection of the values.
+
+## Probes
+
+`conformance/probes/Symbols/SymbolEffects/` holds one compile probe per type or protocol that
+`api-docs/Symbols.json` names and seventeen probes of values and equality (U1 to U13 and the casts
+of D2). The holdout set repeats a part of them with other inputs: modifier override and order,
+variable color combinations, configurations, repeat counts, speeds, repeat behaviors, replace and
+magic replace, and custom angles. It does not repeat the compile probes, the casts, the hashes, the
+static and instance options or U13.
+
+`names_visible_through_uikit` imports `UIKit` without `Symbols` (U13): a build failure on the oracle
+would itself be the answer.

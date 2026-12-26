@@ -12,3 +12,5 @@
 - The availability attributes of the documented versions are not declared.
 - `UISymbolEffectCompletionContext.sender` is documented as weak; the declaration has no `weak`, since
   nothing is stored.
+- `compile_WiggleSymbolEffect_custom_angle_Angle` stays failing until the `Angle` overload is
+  declared (first entry above).
