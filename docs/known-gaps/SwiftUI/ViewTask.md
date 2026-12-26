@@ -33,3 +33,5 @@ The two declared modifiers have their entries under `SwiftUI/View`, because `Vie
 - `task` on the content of a `Menu` or on the content of a dialog.
 - Under `clock mode manual` no frame passes until the clock is advanced, so a third change of `id` that an action
   writes since the last advance starts no action.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:1090: `task` and `task(id:)` in a `UIHostingController` whose `view` stays in a window while the controller itself is released: whether the actions go on and whether a later change of `id` starts one. The target cancels them at the controller's release and starts none afterwards.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEngine.swift`:279: A `UIHostingController` asked for `sizeThatFits(in:)` and put into a window only in a later turn: whether `onAppear` and `task` actions run before it shows, whether they run again when it shows, and whether the sizing call leads to the view being loaded.
