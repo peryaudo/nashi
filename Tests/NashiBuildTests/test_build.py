@@ -4870,6 +4870,26 @@ precondition(germanSize.width > englishSize.width)
                     self.assertNotEqual(run.returncode, 0)
                     self.assertIn(f'unimplemented API reached: {diagnostic} (', run.stderr)
 
+    def test_swiftui_symbol_bitmaps_are_bounded_and_kept_for_a_screen_shown_again(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-symbol-memory-") as scratch:
+            executable = Path(scratch) / "symbol-memory"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUISymbolMemory.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            fonts = dict(os.environ,
+                         NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                         NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+            for section in ("again", "bounded"):
+                with self.subTest(section):
+                    run = subprocess.run([executable, section], env=fonts, capture_output=True, text=True,
+                                         timeout=HANG_LIMIT)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_swiftui_symbol_template_traps_when_resampled(self):
         with tempfile.TemporaryDirectory(prefix="nashi-symbol-template-") as scratch:
             executable = Path(scratch) / "symbol-template"

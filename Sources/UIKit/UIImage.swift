@@ -240,7 +240,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private var alignsAsGiven = false
     private var baselineOverride: CGFloat??
     private let renderLock = NSLock()
-    private var rendering: CGImage?
+    /// The color a symbol was first drawn in, which drawing it again keeps.
+    private var renderedColor: CGColor?
     /// Where a symbol's bitmap differs from the image's own: its size and where the image's points lie in it.
     private var placement: SymbolPlacement?
     private var placedCopy: UIImage?
@@ -413,24 +414,30 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         guard let symbolName, let configuration = symbolConfiguration, let metrics = symbolMetrics else { return nil }
         renderLock.lock()
         defer { renderLock.unlock() }
-        if let rendering { return rendering }
-        guard SystemIconTable.icon(for: symbolName) != nil else {
-            nashiUnimplemented("UIImage.cgImage of \(symbolName), which SystemIconTable lacks")
-        }
         let asked = SymbolMetrics.asked(configuration.symbolValues, traits: configuration.traitCollection)
-        guard let box = SymbolInk.box(of: symbolName, imageSize: metrics.size, pointSize: asked.pointSize,
-                                      weight: asked.weight, scale: asked.scale) else {
-            nashiUnimplemented("UIImage.cgImage of \(symbolName), which has no recorded box")
-        }
-        func drawn(_ placement: SymbolPlacement) -> CGImage? {
-            SystemIcon.image(named: symbolName, weight: UIImage.SymbolWeight.fontWeights[asked.weight - 1],
-                             size: placement.canvas, fitting: box, color: (symbolColor ?? UIColor.black).cgColor,
-                             scale: storedScale, placed: placement.placed)?.cgImage
-        }
+        let color = renderedColor ?? (symbolColor ?? UIColor.black).cgColor
         let own = SymbolPlacement(canvas: metrics.size, placed: .identity)
-        // A bitmap beyond the largest side is left to the image's own, enlarged.
-        rendering = placement.flatMap(drawn) ?? drawn(own)
-        return rendering
+        let key = SymbolBitmaps.Key(name: symbolName, pointSize: asked.pointSize, weight: asked.weight,
+                                    scale: asked.scale, color: color, screenScale: storedScale,
+                                    placement: placement ?? own)
+        let bitmap = SymbolBitmaps.shared.bitmap(key) {
+            guard SystemIconTable.icon(for: symbolName) != nil else {
+                nashiUnimplemented("UIImage.cgImage of \(symbolName), which SystemIconTable lacks")
+            }
+            guard let box = SymbolInk.box(of: symbolName, imageSize: metrics.size, pointSize: asked.pointSize,
+                                          weight: asked.weight, scale: asked.scale) else {
+                nashiUnimplemented("UIImage.cgImage of \(symbolName), which has no recorded box")
+            }
+            func drawn(_ placement: SymbolPlacement) -> CGImage? {
+                SystemIcon.image(named: symbolName, weight: UIImage.SymbolWeight.fontWeights[asked.weight - 1],
+                                 size: placement.canvas, fitting: box, color: color,
+                                 scale: storedScale, placed: placement.placed)?.cgImage
+            }
+            // A bitmap beyond the largest side is left to the image's own, enlarged.
+            return placement.flatMap(drawn) ?? drawn(own)
+        }
+        renderedColor = color
+        return bitmap
     }
 
     public init?(data: Data) {
@@ -676,8 +683,3 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
 }
 
 public struct UIImageReader {}
-
-private struct SymbolPlacement: Equatable {
-    let canvas: CGSize
-    let placed: CGAffineTransform
-}

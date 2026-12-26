@@ -14,6 +14,17 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 - Rejected: a fixed smaller number of items, since how much load does harm depends on what runs, and early phases load the machine little; a longer time limit or a repeat of probes that ran out of time, which would weaken the judge (ADR-0281).
 - Not verified: at what load landings begin to fail for load alone. The first text of this ADR gave a factor of two to four for it; that compared a build of kind `work` (`-Onone`) with a full one (2026-12-26, 02:04: 21.3 s against about 2 s for one program at one load) and says nothing about load.
 
+## ADR-0384 — The bitmaps of symbols share a bounded store
+
+- Date: 2026-12-26.
+- Purpose: a process that shows many symbols keeps the memory of those it has used lately, not of all it has shown (item `SwiftUI/ProbesAtTheLimit`).
+- Measured, resident MB after 100 / 500 / 2000 pictures (100 pt), and after 100 and 200 resizable ones in a 300 pt frame: before, plain 115 / 323 / 1121, resizable 116 / 322 / 1128, frame 518, 965. With 3437af1228 (resizable symbols drawn at their frame's pixels) taken back, alone or with d2d09c155d (boxes of symbols): plain about 110 / 312 / 1113, resizable 61 / 62 / 45, frame 55, 56. After this decision: plain 102 / 127 / 163, resizable 102 / 138 / 151, frame 134, 147.
+- Which change: 3437af1228. Its placed copy, with a bitmap as large as the frame, stayed on the cached image, so every resizable symbol shown stayed. Plain symbols grew the same before both changes. That item's own check could not have shown it: its tests draw a few symbols and neither they nor the probes read memory.
+- Decision: no image keeps a bitmap. One store, keyed by what is drawn, keeps the least recently used 64 MB, several times a screen's worth of pixels at the scale of 3, and always the newest. Images stay cached, so a second lookup answers the same object.
+- Rejected: `NSCache` (swift-corelibs evicts the cheapest entry first, which drops the small bitmaps and keeps the large); emptying on a screen's removal (a screen shown again would draw every symbol anew).
+- Limit: a screen whose different bitmaps exceed 64 MB together draws some of them anew at each pass.
+- Reversal: keep the bitmap on the image again.
+
 ## ADR-0376 — The human's app runs: scenarios for each part kept in private, its network against a local server, its sound read as state
 
 - Purpose: carry out what PROMPT.md §9 calls "fully works" now that `peryaudo/fizzlemo-ios` builds unmodified (source: the console's request of 2026-12-25, 19:36; ADR-0312, ADR-0313).

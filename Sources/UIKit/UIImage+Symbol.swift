@@ -73,3 +73,57 @@ final class SymbolImageCache: @unchecked Sendable {
         return image
     }
 }
+
+/// Where a symbol's bitmap lies: its size and where the image's points lie in it.
+struct SymbolPlacement: Hashable {
+    let canvas: CGSize
+    let placed: CGAffineTransform
+
+    func hash(into hasher: inout Hasher) {
+        for value in [canvas.width, canvas.height, placed.a, placed.b, placed.c, placed.d, placed.tx, placed.ty] {
+            hasher.combine(value)
+        }
+    }
+}
+
+/// The bitmaps of the symbols drawn lately, of all images together. The least recently used are
+/// dropped once they take more than `limit` bytes, and are drawn again when asked for; the
+/// newest stays however large it is.
+final class SymbolBitmaps: @unchecked Sendable {
+    struct Key: Hashable {
+        let name: String
+        let pointSize: Double
+        let weight: Int
+        let scale: Int
+        let color: CGColor
+        let screenScale: CGFloat
+        let placement: SymbolPlacement
+    }
+    static let shared = SymbolBitmaps(limit: 64 << 20)
+    private let limit: Int
+    private let lock = NSLock()
+    private var bitmaps: [Key: (bitmap: CGImage, used: Int)] = [:]
+    private var bytes = 0
+    private var uses = 0
+
+    init(limit: Int) { self.limit = limit }
+
+    func bitmap(_ key: Key, draw: () -> CGImage?) -> CGImage? {
+        lock.lock()
+        defer { lock.unlock() }
+        uses += 1
+        if let kept = bitmaps[key]?.bitmap {
+            bitmaps[key]?.used = uses
+            return kept
+        }
+        guard let bitmap = draw() else { return nil }
+        bitmaps[key] = (bitmap, uses)
+        bytes += bitmap.bytesPerRow * bitmap.height
+        while bytes > limit && bitmaps.count > 1 {
+            let oldest = bitmaps.min { $0.value.used < $1.value.used }!
+            bytes -= oldest.value.bitmap.bytesPerRow * oldest.value.bitmap.height
+            bitmaps[oldest.key] = nil
+        }
+        return bitmap
+    }
+}

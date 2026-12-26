@@ -159,6 +159,13 @@ picture and the boxes of colored pixels alone: `drawn_box_large_title`, `drawn_b
 `drawn_box_resizable_frames` and `drawn_box_tab_items`. Until their goldens are recorded, nothing
 above about these cases is compared with the simulator.
 
+## Memory on the target
+
+The image a lookup answers is kept, so a second lookup answers the same object. Its bitmap is not
+kept with it: the bitmaps drawn lately stay up to 64 MB together and an older one is drawn again,
+in the color it was first drawn in, when asked for (D1 allows the purge; ADR-0384). Not probed:
+whether `cgImage` of a symbol image answers the same object later.
+
 ## Sizes on the target (U6)
 
 The values of one image are its width, height, the four `alignmentRectInsets` (which may be

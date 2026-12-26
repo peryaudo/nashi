@@ -35,3 +35,16 @@ recorded box (ADR-0367), so the direction that does not bound an icon differs. T
 speaker with three waves. The heavy title differs by 0.67 point in the bounding direction, two
 pixels at the scale of 3: its box comes from the rule between recorded sizes and weights
 (`UIKit/SymbolLookup`).
+
+## Frames and accessibility
+
+These failed before the bitmaps of symbols were bounded and are not in the passing list. Values are
+the first that differs, simulator / Nashi.
+
+| Probe | Difference |
+|---|---|
+| `accessibility_symbol_images` | does not build: `NSObject` has no `isAccessibilityElement` and no `accessibilityLabel` |
+| `font_bold_modifiers` | `frames.fontBold[0]` 178.17 / 177.33 |
+| `font_system_weights` | `frames.black[1]` 669.83 / 670.17 |
+| `image_scale_with_font` | `frames.small[3]` 48.33 / 48.67 |
+| `size_category_small_category` | `frames.large[2]` 25.67 / 25.33 |
