@@ -2343,3 +2343,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Measured: with the three boxes for both, `SwiftUI/Canvas/glow_view_filled_rectangle`, which passes with the sampled kernel, fails. With the sampled kernel for both, `SwiftUI/Canvas/glow_three_strokes_in_layer`, which passes with the boxes, fails. An extended box filter of exact variance fails more of both.
 - Decision: `View.blur` and `View.shadow` share the sampled Gaussian (`Sources/CoreGraphics/GaussianBlur.swift`); the `Canvas` keeps its boxes. A probe that passes on main outweighs one filter (PROMPT.md §7.6).
 - Reversal: one rule that explains the recordings of both replaces the boxes of `Sources/SwiftUI/CanvasDrawing.swift`.
+
+## ADR-0393 — How a landing tries its rebase onto an earlier landing
+
+- Purpose: an item does not spend its test hour beside a landing whose changes conflict with its own (item `harness/clash-by-files`; ADR-0343, amended 2026-12-26).
+- Situation: the backlog line leaves open which main the trial uses, what a record of the version before means, and which waits the rule of the first rank covers.
+- Decision (1): the earlier tip is replayed onto the main under the landing's own tip, not onto main's latest, so every stop of the second replay comes from the earlier landing and not from a third one that has landed meanwhile. Each earlier landing is tried by itself. An earlier tip that does not replay onto that main counts as a trial that cannot be made: that landing meets a conflict of its own.
+- Decision (2): a landing of the first rank waits for no item outside it, for a shared declaration either. The backlog line states the rule for a landing, not for one kind of wait.
+- Decision (3): the record's `version` stays 1 and only gains `tip`, since a landing that is running while this one lands reads the records with the code it started with and would end with `error` at another number.

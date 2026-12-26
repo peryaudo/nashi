@@ -11,6 +11,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -213,13 +214,14 @@ def describe_running(found):
 
 def describe(clashes):
     """The notice for the waiting item's worker, from the `clashes` of a landing result."""
-    said = ["The landing waited for another item that brings the same public declarations "
-            "(harness/landing-clashes.md). Take a declaration that is now on main from there and "
-            "remove this item's own."]
+    said = ["The landing waited for another item that brings the same public declarations or whose "
+            "changes conflict with this item's (harness/landing-clashes.md). Take a declaration that is "
+            "now on main from there and remove this item's own."]
     for clash in clashes:
         state = "its landing has ended" if clash["ended"] else "it was still landing when the wait ran out"
         said.append(f"{clash['item']} ({state}):")
         said += lines(clash["item"], clash["declarations"])
+        said += [f"- {clash['item']}: conflicts in {path}" for path in clash.get("files", [])]
     return "\n".join(said)
 
 
@@ -249,10 +251,12 @@ class Landing:
         self.directory = Path(root, ".git", "nashi-landing")
         self.lock = Path(root, ".git", "nashi-landing.lock")
         self.record = None
-        self.unread = None
+        self.unread = self.rank_unread = None
+        self.trials_failed = []
 
-    def register(self, mine):
-        """Writes this landing's record and returns the earlier live ones that share a declaration.
+    def register(self, tip, mine):
+        """Writes this landing's record and returns the earlier live ones, each as (its open record,
+        {item, the declarations it shares with this one}, its tip or None).
 
         Both happen under one lock, so of two landings the later one alone sees the other and no
         two can wait for each other.
@@ -277,42 +281,72 @@ class Landing:
                         raise ValueError("unknown version")
                     shared = [d for d in record["declarations"] if (d["name"], d["kind"]) in ours]
                     lines(record["item"], shared)
+                    # A landing of the version before wrote no tip.
+                    theirs = record.get("tip")
+                    if not isinstance(record["item"], str) or (
+                            theirs is not None and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", theirs)):
+                        raise ValueError("no item or no commit id")
                 except (ValueError, KeyError, TypeError) as error:
                     raise ClashError(f"{other}: not a landing record ({error!r})") from error
-                if shared:
-                    earlier.append((stream, dict(item=record["item"], declarations=shared)))
-                else:
-                    stream.close()
+                earlier.append((stream, dict(item=record["item"], declarations=shared), theirs))
             self.record = path.open("w", encoding="utf-8")
             fcntl.flock(self.record, fcntl.LOCK_EX)
-            json.dump(dict(version=1, item=self.item, declarations=mine), self.record)
+            json.dump(dict(version=1, item=self.item, tip=tip, declarations=mine), self.record)
             self.record.flush()
         return earlier
 
-    def wait(self):
-        """Compares and waits. Returns (clashes, seconds waited); no clashes means no wait."""
+    def wait(self, redact):
+        """Compares and waits. Returns (clashes, seconds waited); no clashes means no wait.
+
+        `redact` makes the conflicting paths of a trial fit to be told."""
+        import land_trial
+        import landing_line
         value = os.environ.get(WAIT_VARIABLE, str(WAIT_S))
         if not (value.isascii() and value.isdigit() and 0 < int(value) <= WAIT_S):
             raise ClashError(f"{WAIT_VARIABLE} must be an integer from 1 to {WAIT_S}")
         try:
             mine = of_branch(self.wt, lambda: reader(self.wt, self.root), "HEAD", Names(self.wt))
         except Unparsed as error:
-            # make check judges such a tip; there is nothing to compare.
-            self.unread = str(error)
+            # make check judges such a tip; there are no declarations to compare.
+            self.unread, mine = str(error), []
             log(f"declarations not compared: {error}")
-            return [], 0.0
-        if not mine:
-            return [], 0.0
-        earlier = self.register(mine)
-        if not earlier:
+        tip = git(self.wt, "rev-parse", "HEAD").decode().strip()
+        base = git(self.wt, "merge-base", "refs/heads/main", tip).decode().strip()
+        earlier = self.register(tip, mine)
+        if earlier:
+            rank, self.rank_unread = landing_line.first_rank(self.root)
+            if self.item in rank:
+                for stream, clash, _ in earlier:
+                    if clash["item"] not in rank:
+                        stream.close()
+                earlier = [entry for entry in earlier if entry[1]["item"] in rank]
+        awaited = []
+        for stream, clash, theirs in earlier:
+            stops = None
+            if theirs is not None:
+                stops, failed = land_trial.tried(self.wt, tip, base, theirs)
+                if failed:
+                    self.trials_failed.append(f"{clash['item']}: {failed}")
+                    log(f"the rebase onto the landing of {clash['item']} was not tried")
+            if stops:
+                clash["files"] = redact(stops)
+            if clash["declarations"] or stops:
+                awaited.append((stream, clash))
+            else:
+                stream.close()
+        if not awaited:
             return [], 0.0
         began = time.monotonic()
         deadline = began + int(value)
         clashes = []
-        for stream, clash in earlier:
-            names = ", ".join(d["name"] for d in clash["declarations"])
-            log(f"waiting for the landing of {clash['item']}, which also brings {names}: "
-                + "; ".join(line[2:] for line in lines(clash["item"], clash["declarations"])))
+        for stream, clash in awaited:
+            why = []
+            if clash["declarations"]:
+                why.append("which also brings " + ", ".join(d["name"] for d in clash["declarations"]) + ": "
+                           + "; ".join(line[2:] for line in lines(clash["item"], clash["declarations"])))
+            if "files" in clash:
+                why.append("whose changes conflict in " + ", ".join(clash["files"]))
+            log(f"waiting for the landing of {clash['item']}, " + ", and ".join(why))
             with stream:
                 while (running_still := held(stream)) and time.monotonic() < deadline:
                     time.sleep(0.2)

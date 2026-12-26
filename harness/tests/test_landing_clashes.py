@@ -194,7 +194,7 @@ public extension View {
         self.assertEqual(actions, {("UIViewController.traitCollection", "var")})
 
 
-class LandingTests(unittest.TestCase):
+class LandingCase(unittest.TestCase):
     def setUp(self):
         test_land_builds.LandBuildsTests.setUp(self)
         write(self.root / "api-docs/Demo.json", json.dumps(API))
@@ -284,6 +284,8 @@ class LandingTests(unittest.TestCase):
         self.assertFalse((self.root / ".git/checking-Second").exists())
         self.assertFalse((self.root / ".git/builds").exists())
 
+
+class LandingTests(LandingCase):
     def test_the_wait_ends_when_the_earlier_landing_succeeds(self):
         first, second = self.first_then_second()
         self.assert_waited(second)
@@ -399,6 +401,152 @@ class LandingTests(unittest.TestCase):
         self.assertIn("- Demo/First: shared() (func; areas Demo/Area) in Sources/first.swift", said.splitlines())
         self.assertIn("source file of its own", said)
         self.assertNotIn("Demo/Second", said)
+
+
+GAPS = "docs/known-gaps/Demo/Area.md"
+APP_FIRST = "## M1 First app first\n\n- [ ] app Demo/%s -- the app\n\n## M1 Other\n\n- [ ] fix Demo/%s -- other\n"
+
+
+class ConflictTests(LandingCase):
+    """Landings whose changes conflict, without a declaration in common."""
+
+    def conflicting(self, path=GAPS):
+        self.item("First", path, "first\n")
+        self.item("Second", path, "second\n")
+
+    def assert_conflict_clash(self, answer, path=GAPS):
+        self.assertEqual(answer["clashes"], [dict(item="Demo/First", ended=True, declarations=[], files=[path])])
+        self.assertNotIn("clash_trial_failed", answer)
+
+    def assert_waits_for_first(self, second):
+        log = self.waiting("Second", second)
+        self.assertIn(f"Demo/First, whose changes conflict in {GAPS}", log.read_text())
+        time.sleep(0.5)
+        self.assertIsNone(second.poll())
+        self.assertFalse((self.root / ".git/checking-Second").exists())
+        self.assertFalse((self.root / ".git/builds").exists())
+        self.assertEqual(list((self.root / ".git/nashi-line").glob("*")), [])
+
+    def test_a_conflict_with_an_earlier_landing_that_lands_stops_before_the_check(self):
+        self.conflicting()
+        first, second = self.first_then_second_of_the_items()
+        self.assert_waits_for_first(second)
+        self.go("First")
+        self.assertEqual(self.finish(first)["status"], "merged")
+        answer = self.finish(second)
+        self.assertEqual(answer["status"], "conflict", answer)
+        self.assertEqual(answer["paths"], [GAPS])
+        self.assert_conflict_clash(answer)
+        self.assertFalse((self.root / ".git/checking-Second").exists())
+        said = landing_clashes.describe(answer["clashes"]).splitlines()
+        self.assertIn(f"- Demo/First: conflicts in {GAPS}", said)
+
+    def test_a_conflict_with_an_earlier_landing_that_fails_lets_the_later_one_land(self):
+        self.conflicting()
+        first, second = self.first_then_second_of_the_items()
+        self.assert_waits_for_first(second)
+        self.go("First", 1)
+        self.assertEqual(self.finish(first)["status"], "check-failed")
+        answer = self.finish(second)
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assert_conflict_clash(answer)
+        self.assertGreater(answer["clash_wait_s"], 0)
+        self.assertEqual(self.git("show", "main:" + GAPS), "second\n")
+
+    def test_a_conflict_in_record_files_alone_makes_no_wait(self):
+        self.conflicting("DECISIONS.md")
+        first, second = self.first_then_second_of_the_items()
+        answer = self.finish(second)
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertNotIn("clashes", answer)
+        self.assertNotIn("clash_trial_failed", answer)
+        self.assertIsNone(first.poll())
+
+    def test_of_two_conflicting_landings_that_start_together_one_waits(self):
+        self.conflicting()
+        self.pausing_check("First")
+        self.pausing_check("Second")
+        landings = dict(First=self.start("First"), Second=self.start("Second"))
+        logs = {name: self.root / f".git/run-{name}/log" for name in landings}
+        deadline = time.monotonic() + HANG_LIMIT
+        while not (waiting := [n for n, log in logs.items() if log.exists() and "waiting for" in log.read_text()]):
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.02)
+        waiter, = waiting
+        winner, = set(landings) - {waiter}
+        self.checking(winner, landings[winner])
+        self.assertFalse((self.root / f".git/checking-{waiter}").exists())
+        self.go(winner)
+        answers = {name: self.finish(landing) for name, landing in landings.items()}
+        self.assertEqual([answers[winner]["status"], answers[waiter]["status"]], ["merged", "conflict"], answers)
+        self.assertNotIn("clashes", answers[winner])
+        self.assertEqual([c["item"] for c in answers[waiter]["clashes"]], ["Demo/" + winner])
+
+    def ranked(self, first_of_app, other):
+        self.write("BACKLOG.md", APP_FIRST % (first_of_app, other))
+        self.git("add", "--", "BACKLOG.md")
+        self.git("commit", "-qm", "ranks")
+
+    def test_the_first_rank_does_not_wait_for_an_item_outside_it(self):
+        self.ranked("Second", "First")
+        self.conflicting()
+        first, second = self.first_then_second_of_the_items()
+        answer = self.finish(second)
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertNotIn("clashes", answer)
+        self.assertNotIn("rank_unread", answer)
+        self.assertIsNone(first.poll())
+
+    def test_the_first_rank_does_not_wait_for_a_shared_declaration_of_an_item_outside_it(self):
+        self.ranked("Second", "First")
+        first, second = self.first_then_second()
+        answer = self.finish(second)
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertNotIn("clashes", answer)
+        self.assertIsNone(first.poll())
+
+    def test_an_item_outside_the_first_rank_waits_for_one_in_it(self):
+        self.ranked("First", "Second")
+        self.conflicting()
+        first, second = self.first_then_second_of_the_items()
+        self.assert_waits_for_first(second)
+
+    def assert_nobody_waits(self, first, second, why):
+        answer = self.finish(second)
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertNotIn("clashes", answer)
+        self.assertIn("Demo/First: ", answer["clash_trial_failed"])
+        self.assertIn(why, answer["clash_trial_failed"])
+        self.assertIsNone(first.poll())
+
+    def test_a_trial_past_its_limit_makes_nobody_wait(self):
+        source = self.root / "harness/land_trial.py"
+        self.assertEqual(source.read_text().count("TRIAL_S = 30\n"), 1)
+        source.write_text(source.read_text().replace("TRIAL_S = 30\n", "TRIAL_S = 0\n"))
+        self.git("add", "--", "harness/land_trial.py")
+        self.git("commit", "-qm", "a trial without time")
+        self.conflicting()
+        first, second = self.first_then_second_of_the_items()
+        self.assert_nobody_waits(first, second, "0 seconds")
+
+    def test_a_trial_that_cannot_be_made_makes_nobody_wait(self):
+        self.item("Second", GAPS, "second\n")
+        record = self.root / ".git/nashi-landing/Demo_First.json"
+        write(record, json.dumps(dict(version=1, item="Demo/First", tip="0" * 40, declarations=[])))
+        with record.open() as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            answer = self.finish(self.start("Second"))
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertNotIn("clashes", answer)
+        self.assertIn("Demo/First: the trial exited", answer["clash_trial_failed"])
+
+    def first_then_second_of_the_items(self):
+        self.pausing_check("First")
+        first = self.start("First")
+        self.checking("First", first)
+        self.pausing_check("Second")
+        self.go("Second")
+        return first, self.start("Second")
 
 
 if __name__ == "__main__":

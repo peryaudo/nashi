@@ -131,6 +131,8 @@ class LandGroupTests(test_land_builds.LineCase):
         self.assertFalse(any("group" in answer for answer in (first, second, third)))
 
     def test_a_conflict_leaves_the_group_and_is_reported_behind_it(self):
+        # B conflicts with A and waits for it before its check; it is in line with it once that wait ran out.
+        self.env["NASHI_LANDING_CLASH_WAIT_S"] = "1"
         with self.locked("nashi-land.lock"):
             processes = []
             for name, path in (("A", "a"), ("B", "a"), ("C", "c")):
@@ -142,6 +144,8 @@ class LandGroupTests(test_land_builds.LineCase):
         self.assertEqual([first["status"], second["status"], third["status"]], ["merged", "conflict", "merged"],
                          (first, second, third))
         self.assertEqual(second["paths"], ["Sources/a.swift"])
+        self.assertEqual(second["clashes"], [dict(item="Demo/A", ended=False, declarations=[],
+                                                  files=["Sources/a.swift"])])
         self.assert_group([first, third], "A", "C")
         self.assertEqual(self.builds(), [GROUP])
         self.assertEqual(self.git("show", "main:Sources/a.swift"), "func ofA() {}\n")

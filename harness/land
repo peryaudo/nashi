@@ -14,7 +14,8 @@ A passed check is kept, and `make check-records` run in its place, when the reba
 stopped in record files alone and the result equals the same rebase of the checked tip outside
 them (ADR-0340); "judged" in the answer says which way was taken and why.
 Before `make check` it waits for an earlier landing that brings a public declaration the branch
-brings too, then rebases again (harness/landing-clashes.md).
+brings too, or with whose tip on main the branch would not replay, then rebases again
+(harness/landing-clashes.md).
 With --listed it goes on with the failed check of the tip instead, where main lists by now every case that
 failed it (land-result.md, "A failed check that is continued"); else the status is "anew".
 A dirty root gets up to five minutes to become clean, with the lock released between attempts.
@@ -383,8 +384,13 @@ def rebase(root, wt, item, *, continuing=False):
 
 def named(root, item, paths):
     """The first paths of a list, redacted as a dirty report's are."""
-    safe, _ = dirty_paths(root, item, b"".join(b"UU " + os.fsencode(path) + b"\0" for path in paths))
+    safe = redacted(root, item, paths)
     return ", ".join(safe[:5]) + (f" and {len(safe) - 5} more" if len(safe) > 5 else "")
+
+
+def redacted(root, item, paths):
+    """The paths as a dirty report names them."""
+    return dirty_paths(root, item, b"".join(b"UU " + os.fsencode(path) + b"\0" for path in paths))[0]
 
 
 def against_same_rebase(root, wt, item, tip, onto):
@@ -912,11 +918,15 @@ def main():
         return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
     # No build or test runs while this waits for another landing.
     try:
-        clashes, waited = landing.wait()
+        clashes, waited = landing.wait(lambda paths: redacted(root, item, paths))
     except (landing_clashes.ClashError, OSError) as error:
         return end("error", reason=f"could not compare the declarations of landing items: {error}")
     if landing.unread:
         answer["clash_unread"] = landing.unread
+    if landing.rank_unread:
+        answer["rank_unread"] = landing.rank_unread
+    if landing.trials_failed:
+        answer["clash_trial_failed"] = diagnostic("\n".join(landing.trials_failed).encode())
     if clashes:
         answer.update(clashes=clashes, clash_wait_s=waited)
         if stopped := rebase(root, wt, item):

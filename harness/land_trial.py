@@ -3,8 +3,10 @@
 """Stops a landing's `make check` when the rebase after it cannot apply (land-result.md,
 "A conflict found while the check runs").
 
-harness/land calls `watched`. `land_trial.py <worktree> <tip> <main> <pid of the landing>` is one
-trial, whose JSON answer is {"stops": [paths]}.
+harness/land calls `watched`, and harness/landing_clashes calls `tried`.
+`land_trial.py <worktree> <tip> <main> <pid of the landing> [<earlier tip>]` is one trial, whose JSON
+answer is {"stops": [paths]}. With an earlier tip, `tip` is replayed onto what that one makes of main
+(landing-clashes.md).
 """
 import ctypes
 import json
@@ -93,6 +95,46 @@ def stop_check(child):
     reap_children(child, preserve=shared_oracle)
 
 
+def start(wt, tip, onto, *earlier):
+    """One trial as a process of its own, which ends when this one does."""
+    return subprocess.Popen(
+        [sys.executable, "-B", os.path.abspath(__file__), wt, tip, onto, str(os.getpid()), *earlier],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+
+
+def answer_of(trial):
+    """(the stops of an ended trial, None), or (None, why it gave no answer)."""
+    output, errors = trial.communicate()
+    try:
+        stops = json.loads(output)["stops"] if trial.returncode == 0 else None
+    except (ValueError, KeyError, TypeError):
+        stops = None
+    if stops is None:
+        return None, f"the trial exited {trial.returncode}: " + errors.decode("utf-8", "replace").strip()
+    return stops, None
+
+
+def abandon(trial):
+    trial.terminate()
+    trial.communicate()
+
+
+def tried(wt, tip, onto, earlier):
+    """(the paths where `tip` stops on `onto` with `earlier` on it, None), or (None, why not known)."""
+    try:
+        trial = start(wt, tip, onto, earlier)
+    except OSError as error:
+        return None, f"the trial could not start: {error}"
+    try:
+        trial.wait(timeout=TRIAL_S + END_S)
+        return answer_of(trial)
+    except subprocess.TimeoutExpired:
+        return None, f"the trial did not end in {TRIAL_S} seconds"
+    finally:
+        if trial.returncode is None:
+            abandon(trial)
+
+
 def watched(argv, root, wt, seen, **options):
     """Runs the check `argv` with Popen's `options` and starts a trial for each new main after `seen`.
 
@@ -112,20 +154,15 @@ def watched(argv, root, wt, seen, **options):
             except subprocess.TimeoutExpired:
                 pass
             if trial is not None and trial.poll() is not None:
-                output, errors = trial.communicate()
-                status, trial = trial.returncode, None
-                try:
-                    stops = json.loads(output)["stops"] if status == 0 else None
-                except (ValueError, KeyError, TypeError):
-                    stops = None
-                if stops is None:
-                    failed = f"the trial exited {status}: " + errors.decode("utf-8", "replace").strip()
+                stops, unanswered = answer_of(trial)
+                trial = None
+                if unanswered:
+                    failed = unanswered
                 elif stops:
                     stop_check(child)
                     return None, dict(main=onto, paths=stops), failed
             elif trial is not None and time.monotonic() - began > TRIAL_S + END_S:
-                trial.terminate()
-                trial.communicate()
+                abandon(trial)
                 trial, failed = None, f"the trial did not end in {TRIAL_S} seconds"
             if trial is None and time.monotonic() >= look:
                 began = time.monotonic()
@@ -136,15 +173,11 @@ def watched(argv, root, wt, seen, **options):
                     failed = f"could not read main: {read.stderr.strip()}"
                 elif read.stdout.strip() != seen:
                     seen = onto = read.stdout.strip()
-                    trial = subprocess.Popen(
-                        [sys.executable, "-B", os.path.abspath(__file__), wt, tip, onto, str(os.getpid())],
-                        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                        start_new_session=True)
+                    trial = start(wt, tip, onto)
             wait_for_orphans({process.pid for process in (child, trial) if process and process.returncode is None})
     finally:
         if trial is not None:
-            trial.terminate()
-            trial.communicate()
+            abandon(trial)
 
 
 class Repository:
@@ -172,7 +205,7 @@ class Repository:
         return process.returncode, output
 
 
-def set_up(repo, wt, temporary, tip, onto):
+def set_up(repo, wt, temporary):
     """A bare repository in `temporary`, with the worktree's merge merge_config and objects."""
     repo.cwd = wt
     common = os.fsdecode(repo.git("rev-parse", "--path-format=absolute", "--git-common-dir")[1]).rstrip("\n")
@@ -195,8 +228,6 @@ def set_up(repo, wt, temporary, tip, onto):
         os.makedirs(os.path.join(bare, "info"), exist_ok=True)
         shutil.copyfile(attributes, os.path.join(bare, "info", "attributes"))
     os.mkdir(os.path.join(bare, "rebase-merge"))
-    for name, commit in (("orig-head", tip), ("onto", onto)):
-        Path(bare, "rebase-merge", name).write_text(commit + "\n", encoding="ascii")
 
 
 def with_entries_of(repo, temporary, tree, other, paths):
@@ -217,7 +248,10 @@ def with_entries_of(repo, temporary, tree, other, paths):
 
 
 def replay(repo, temporary, tip, onto):
-    """The paths of the first stop in rebasing `tip` onto `onto` that a worker must resolve, or []."""
+    """(the paths of the first stop in rebasing `tip` onto `onto` that a worker must resolve, or [];
+    the commit the replay came to)."""
+    for name, commit in (("orig-head", tip), ("onto", onto)):
+        Path(temporary, "repository", "rebase-merge", name).write_text(commit + "\n", encoding="ascii")
     listed = repo.git("rev-list", "--reverse", "--topo-order", "--no-merges", "--cherry-pick", "--right-only",
                       f"{onto}...{tip}")[1].decode().split()
     result = onto
@@ -228,13 +262,13 @@ def replay(repo, temporary, tip, onto):
         conflicted = sorted(set(conflicted) - {"BACKLOG.md"})
         stops = [path for path in conflicted if not is_record(path) and not judged(path)]
         if stops:
-            return stops
+            return stops, result
         tree = with_entries_of(repo, temporary, tree, result, ["BACKLOG.md", *conflicted])
         result = repo.git("commit-tree", tree, "-p", result, "-m", "replayed")[1].decode().strip()
-    return []
+    return [], result
 
 
-def trial(wt, tip, onto):
+def trial(wt, tip, onto, earlier=None):
     env = {key: value for key, value in os.environ.items()
            if key not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY")}
     env.update(LC_ALL="C", NASHI_REBASE_DRIVER_REPAIR="1", GIT_AUTHOR_NAME="trial", GIT_COMMITTER_NAME="trial",
@@ -246,14 +280,18 @@ def trial(wt, tip, onto):
         shutil.rmtree(left)
     temporary = tempfile.mkdtemp(prefix=PREFIX, dir=gitdir)
     try:
-        set_up(repo, wt, temporary, tip, onto)
-        return replay(repo, temporary, tip, onto)
+        set_up(repo, wt, temporary)
+        if earlier:
+            stops, onto = replay(repo, temporary, earlier, onto)
+            if stops:
+                raise RuntimeError("the earlier tip does not replay onto main")
+        return replay(repo, temporary, tip, onto)[0]
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         shutil.rmtree(temporary)
 
 
-def main(wt, tip, onto, parent):
+def main(wt, tip, onto, parent, earlier=None):
     signal.signal(signal.SIGTERM, lambda *_: sys.exit("ended"))
     pr_set_pdeathsig = 1
     if ctypes.CDLL(None, use_errno=True).prctl(pr_set_pdeathsig, signal.SIGTERM, 0, 0, 0) == -1:
@@ -261,7 +299,7 @@ def main(wt, tip, onto, parent):
     if os.getppid() != int(parent):
         sys.exit("the landing has ended")
     try:
-        stops = trial(wt, tip, onto)
+        stops = trial(wt, tip, onto, earlier)
     except subprocess.TimeoutExpired:
         sys.exit(f"git did not end in the trial's {TRIAL_S} seconds")
     except (OSError, RuntimeError) as error:

@@ -78,11 +78,13 @@ rebased tip, took in place of making every unit of the Nashi target
 ([first-build.md](first-build.md), "A check that takes the kept build"). It is absent where every
 unit was made. A target that was taken is not kept, which `first_build` then says.
 
-Before `make check`, a landing that brings a public declaration which an
-earlier live landing brings waits for that one and rebases again, as
-[landing-clashes.md](landing-clashes.md) states. Its report has
-`clash_wait_s` and `clashes`. `clash_unread` says that a source file or an
-`api-docs` document did not parse and nothing was compared. A comparison that cannot be made is `error`.
+Before `make check`, a landing waits for an earlier live landing that brings a
+public declaration it brings too, or with whose tip on main its own would not
+replay, and rebases again, as [landing-clashes.md](landing-clashes.md)
+states. Its report has `clash_wait_s` and `clashes`. `clash_unread` says that
+a source file or an `api-docs` document did not parse and no declarations were
+compared, and `clash_trial_failed` why a rebase onto an earlier landing was
+not tried. A comparison that cannot be made is `error`.
 
 ## Groups
 

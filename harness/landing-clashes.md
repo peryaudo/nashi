@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Landings that bring the same declaration, version 1
+# Landings that wait for each other, version 2
 
 `harness/landing_clashes.py` keeps two item branches from each spending a
-test hour on a declaration both bring (ADR-0343). It reads Swift files
-under `Sources/` and `api-docs/*.json`, both by `git show`, and never a
-probe, a golden or the holdout.
+test hour on a declaration both bring, or on changes that conflict
+(ADR-0343, ADR-0393). For declarations it reads Swift files under
+`Sources/` and `api-docs/*.json`, both by `git show`, and never a probe, a
+golden or the holdout.
 
 ## What a branch brings
 
@@ -22,27 +23,51 @@ changed body bring nothing. Only names that `api-docs` of `main` or of the
 branch holds count. Names that are not public, as of the storage of a type,
 are not found; the build of `harness/land-builds` finds those.
 
-## Records and the wait
+## Records
 
 After its first rebase and before `make check`, `harness/land` computes
-what its branch brings. A landing that brings something writes
-`.git/nashi-landing/<slug>.json` in the root repository,
-`{"version":1,"item":<id>,"declarations":[<declaration>]}`, and holds an
-exclusive `flock` on it until the fast-forward or the end of its process.
-A `<declaration>` is `{"name","kind","modules","areas","files"}`. Records
-are written and read under `.git/nashi-landing.lock`, so of two landings
-only the later one sees the other, and no two wait for each other. An
-unlocked record is left by a dead landing and is removed.
+what its branch brings and writes `.git/nashi-landing/<slug>.json` in the
+root repository, also when it brings nothing:
+`{"version":1,"item":<id>,"tip":<commit>,"declarations":[<declaration>]}`,
+with the tip that the rebase gave. It holds an exclusive `flock` on the file
+until the fast-forward or the end of its process. A `<declaration>` is
+`{"name","kind","modules","areas","files"}`. The record's `version` stays 1:
+it only gained `tip`, which a landing of the version before ignores, and a
+record without it is of such a landing and is not tried. Records are written
+and read under `.git/nashi-landing.lock`, so of two landings only the later
+one sees the other, and no two wait for each other. An unlocked record is
+left by a dead landing and is removed.
 
-A landing that shares a key with an earlier live record waits until that
-lock is free, at most 7200 seconds for all of them together
-(`NASHI_LANDING_CLASH_WAIT_S`, 1 to 7200, shortens it), then rebases again
-and goes on. It runs no build and no test while it waits. It writes what it
-waits for to the run's `log` and to standard error. A record that cannot be
-read, a missing reader or a failed command ends the landing with `error`.
-A source file or an `api-docs` document of the branch or of `main` that does
-not parse leaves the comparison out, since `make check` judges that tip; the
-result says so in `clash_unread`.
+## The trial
+
+For each earlier live record with a `tip`, the landing tries by
+`harness/land_trial.py` whether its own tip still replays once the earlier
+one is on main: the earlier tip is replayed onto the main under the landing's
+own tip, then the landing's tip onto the result, both as
+[land-result.md](land-result.md), "A conflict found while the check runs",
+states, with its limit of 30 seconds. A stop that needs a worker by the rule
+there is a conflict. A stop in record files or judged files alone is none.
+A trial that cannot be made or passes its limit, also because the earlier tip
+does not itself replay onto that main, makes nobody wait; the result says why
+in `clash_trial_failed`.
+
+## The wait
+
+A landing waits for an earlier live record that shares a key with it or with
+whose tip its own conflicts. A landing of an item of the first rank
+([run-priority.md](run-priority.md), "The first rank", read from main's
+`BACKLOG.md` at that moment) waits for no item outside it, for either reason;
+a rank that cannot be read counts as not the first, and `rank_unread` says
+why. The landing waits until that record's lock is free, at most 7200 seconds
+for all of them together (`NASHI_LANDING_CLASH_WAIT_S`, 1 to 7200, shortens
+it), then rebases again and goes on; a conflict of that rebase is reported as
+any other, before the check. It runs no build and no test while it waits and
+is not in the line. It writes what it waits for to the run's `log` and to
+standard error. A record that cannot be read, a missing reader or a failed
+command ends the landing with `error`. A source file or an `api-docs`
+document of the branch or of `main` that does not parse leaves the comparison
+of declarations out, since `make check` judges that tip; the result says so in
+`clash_unread`.
 
 The reader is `.build/debug/swift-decls` of the item's worktree, else of the
 root checkout. It is needed only where a Swift file under `Sources/`
@@ -54,7 +79,9 @@ The landing result of a landing that waited has `clash_wait_s` and
 `clashes`, a list of
 `{"item","ended":<boolean>,"declarations":[<declaration>]}`; `ended` is
 false when the wait ran out. `declarations` are the shared ones as the
-other item brings them. The flow keeps the notice in
+other item brings them, and may be empty. Where the changes conflict, the
+entry also has `files`, the paths of the first stop of the trial, redacted
+as those of a `dirty` report are. The flow keeps the notice in
 `harness/state/clashes/<slug>.txt` until the item's implementer has answered
 a task that holds it, or the item lands.
 
