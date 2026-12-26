@@ -47247,7 +47247,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition:Equatable",
@@ -47265,7 +47265,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition:Sendable",
@@ -47283,7 +47283,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition:SendableMetatype",
@@ -47301,7 +47301,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.init(id:anchor:)",
@@ -47319,7 +47319,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(id:anchor:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.init(idType:)",
@@ -47337,7 +47337,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.init(idType:edge:)",
@@ -47355,7 +47355,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:edge:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.init(idType:point:)",
@@ -47373,7 +47373,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:point:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.init(idType:x:)",
@@ -47391,7 +47391,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:x:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.init(idType:x:y:)",
@@ -47409,7 +47409,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:x:y:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.init(idType:y:)",
@@ -47427,7 +47427,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/init(idtype:y:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.edge",
@@ -47445,7 +47445,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/edge",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.isPositionedByUser",
@@ -47463,7 +47463,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/ispositionedbyuser",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.point",
@@ -47481,7 +47481,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/point",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.viewID",
@@ -47499,7 +47499,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/viewid",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.x",
@@ -47517,7 +47517,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/x",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.y",
@@ -47535,7 +47535,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/y",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.scrollTo(edge:)",
@@ -47553,7 +47553,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(edge:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.scrollTo(id:anchor:)",
@@ -47571,7 +47571,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(id:anchor:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.scrollTo(point:)",
@@ -47589,7 +47589,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(point:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.scrollTo(x:)",
@@ -47607,7 +47607,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(x:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.scrollTo(x:y:)",
@@ -47625,7 +47625,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(x:y:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.viewID(type:)",
@@ -47643,7 +47643,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/viewid(type:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollPosition.==(_:_:)",
@@ -47661,7 +47661,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles",
       "requirementOf": "Equatable"
     },
     {
@@ -47680,7 +47680,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole:Equatable",
@@ -47698,7 +47698,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole:Hashable",
@@ -47716,7 +47716,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole:Sendable",
@@ -47734,7 +47734,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole:SendableMetatype",
@@ -47752,7 +47752,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole.alignment",
@@ -47770,7 +47770,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole/alignment",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole.initialOffset",
@@ -47788,7 +47788,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole/initialoffset",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole.sizeChanges",
@@ -47806,7 +47806,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollanchorrole/sizechanges",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles"
     },
     {
       "name": "ScrollAnchorRole.==(_:_:)",
@@ -47824,7 +47824,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles",
       "requirementOf": "Equatable"
     },
     {
@@ -47843,7 +47843,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_and_roles",
       "requirementOf": "Hashable"
     },
     {
@@ -47862,7 +47862,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry:Copyable",
@@ -47880,7 +47880,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry:CustomDebugStringConvertible",
@@ -47898,7 +47898,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry:Equatable",
@@ -47916,7 +47916,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry:Escapable",
@@ -47934,7 +47934,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry:Sendable",
@@ -47952,7 +47952,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry:SendableMetatype",
@@ -47970,7 +47970,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry.init(contentOffset:contentSize:contentInsets:containerSize:)",
@@ -47988,7 +47988,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/init(contentoffset:contentsize:contentinsets:containersize:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/geometry_built_from_values"
     },
     {
       "name": "ScrollGeometry.contentOffset",
@@ -48006,7 +48006,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/contentoffset",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry.contentSize",
@@ -48024,7 +48024,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/contentsize",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry.contentInsets",
@@ -48042,7 +48042,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/contentinsets",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry.containerSize",
@@ -48060,7 +48060,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/containersize",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry.bounds",
@@ -48078,7 +48078,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/bounds",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry.visibleRect",
@@ -48096,7 +48096,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollgeometry/visiblerect",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollGeometry.debugDescription",
@@ -48114,7 +48114,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/geometry_built_from_values",
       "requirementOf": "CustomDebugStringConvertible"
     },
     {
@@ -48133,7 +48133,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases",
       "requirementOf": "Equatable"
     },
     {
@@ -48152,7 +48152,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:BitwiseCopyable",
@@ -48170,7 +48170,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:Copyable",
@@ -48188,7 +48188,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:CustomDebugStringConvertible",
@@ -48206,7 +48206,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:Equatable",
@@ -48224,7 +48224,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:Escapable",
@@ -48242,7 +48242,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:Hashable",
@@ -48260,7 +48260,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:Sendable",
@@ -48278,7 +48278,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase:SendableMetatype",
@@ -48296,7 +48296,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase.idle",
@@ -48314,7 +48314,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase/idle",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase.tracking",
@@ -48332,7 +48332,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase/tracking",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase.interacting",
@@ -48350,7 +48350,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase/interacting",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase.decelerating",
@@ -48368,7 +48368,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase/decelerating",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase.animating",
@@ -48386,7 +48386,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase/animating",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhase.isScrolling",
@@ -48404,7 +48404,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphase/isscrolling",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollPhase.debugDescription",
@@ -48422,7 +48422,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions",
       "requirementOf": "CustomDebugStringConvertible"
     },
     {
@@ -48441,7 +48441,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases",
       "requirementOf": "Equatable"
     },
     {
@@ -48460,7 +48460,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases",
       "requirementOf": "Hashable"
     },
     {
@@ -48479,7 +48479,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphasechangecontext",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhaseChangeContext.geometry",
@@ -48497,7 +48497,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphasechangecontext/geometry",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollPhaseChangeContext.velocity",
@@ -48515,7 +48515,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollphasechangecontext/velocity",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_geometry_and_phases"
     },
     {
       "name": "ScrollTarget",
@@ -48533,7 +48533,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltarget",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTarget:Equatable",
@@ -48551,7 +48551,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltarget",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTarget:Hashable",
@@ -48569,7 +48569,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltarget",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTarget.rect",
@@ -48587,7 +48587,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltarget/rect",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTarget.anchor",
@@ -48605,7 +48605,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltarget/anchor",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTarget.==(_:_:)",
@@ -48623,7 +48623,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "requirementOf": "Equatable"
     },
     {
@@ -48642,7 +48642,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "requirementOf": "Hashable"
     },
     {
@@ -48661,7 +48661,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehaviorContext.originalTarget",
@@ -48679,7 +48679,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/originaltarget",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehaviorContext.velocity",
@@ -48697,7 +48697,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/velocity",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehaviorContext.contentSize",
@@ -48715,7 +48715,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/contentsize",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehaviorContext.containerSize",
@@ -48733,7 +48733,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/containersize",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehaviorContext.axes",
@@ -48751,7 +48751,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/axes",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehaviorContext.subscript(dynamicMember:)",
@@ -48769,7 +48769,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehaviorcontext/subscript(dynamicmember:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehavior",
@@ -48787,7 +48787,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehavior.updateTarget(_:context:)",
@@ -48805,7 +48805,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/updatetarget(_:context:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehavior.TargetContext",
@@ -48823,7 +48823,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/targetcontext",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollTargetBehavior.paging",
@@ -48841,7 +48841,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/paging",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "where": "Self == PagingScrollTargetBehavior"
     },
     {
@@ -48860,7 +48860,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "where": "Self == ViewAlignedScrollTargetBehavior"
     },
     {
@@ -48879,7 +48879,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned(limitbehavior:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "where": "Self == ViewAlignedScrollTargetBehavior"
     },
     {
@@ -48898,7 +48898,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned(anchor:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "where": "Self == ViewAlignedScrollTargetBehavior"
     },
     {
@@ -48917,7 +48917,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/viewaligned(limitbehavior:anchor:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "where": "Self == ViewAlignedScrollTargetBehavior"
     },
     {
@@ -48936,7 +48936,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "PagingScrollTargetBehavior:Copyable",
@@ -48954,7 +48954,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "PagingScrollTargetBehavior:Escapable",
@@ -48972,7 +48972,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "PagingScrollTargetBehavior:ScrollTargetBehavior",
@@ -48990,7 +48990,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "PagingScrollTargetBehavior.init()",
@@ -49008,7 +49008,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pagingscrolltargetbehavior/init()",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "PagingScrollTargetBehavior.updateTarget(_:context:)",
@@ -49026,7 +49026,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/updatetarget(_:context:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "requirementOf": "ScrollTargetBehavior"
     },
     {
@@ -49045,7 +49045,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior:ScrollTargetBehavior",
@@ -49063,7 +49063,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.init(limitBehavior:)",
@@ -49081,7 +49081,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/init(limitbehavior:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.init(anchor:)",
@@ -49099,7 +49099,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/init(anchor:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.init(limitBehavior:anchor:)",
@@ -49117,7 +49117,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/init(limitbehavior:anchor:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.updateTarget(_:context:)",
@@ -49135,7 +49135,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolltargetbehavior/updatetarget(_:context:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors",
       "requirementOf": "ScrollTargetBehavior"
     },
     {
@@ -49154,7 +49154,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.automatic",
@@ -49172,7 +49172,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/automatic",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.always",
@@ -49190,7 +49190,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/always",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.alwaysByFew",
@@ -49208,7 +49208,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/alwaysbyfew",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.alwaysByOne",
@@ -49226,7 +49226,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/alwaysbyone",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ViewAlignedScrollTargetBehavior.LimitBehavior.never",
@@ -49244,7 +49244,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewalignedscrolltargetbehavior/limitbehavior/never",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_target_behaviors"
     },
     {
       "name": "ScrollDismissesKeyboardMode",
@@ -49261,7 +49261,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode:Equatable",
@@ -49278,7 +49278,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode:Hashable",
@@ -49295,7 +49295,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode:Sendable",
@@ -49312,7 +49312,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode:SendableMetatype",
@@ -49329,7 +49329,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode.automatic",
@@ -49346,7 +49346,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/automatic",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode.immediately",
@@ -49363,7 +49363,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/immediately",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode.interactively",
@@ -49380,7 +49380,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/interactively",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode.never",
@@ -49397,7 +49397,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrolldismisseskeyboardmode/never",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions"
     },
     {
       "name": "ScrollDismissesKeyboardMode.==(_:_:)",
@@ -49414,7 +49414,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions",
       "requirementOf": "Equatable"
     },
     {
@@ -49432,7 +49432,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollPosition/value_equality_and_phase_descriptions",
       "requirementOf": "Hashable"
     },
     {
@@ -49630,7 +49630,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(y:)",
       "area": "SwiftUI/ScrollPosition",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollPosition/compile_position_y_alone"
     }
   ]
 }

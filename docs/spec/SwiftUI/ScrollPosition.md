@@ -141,10 +141,6 @@ No probe or recording drags, so these are Nashi's choices on top of the pages; u
   `Binding(get:set:)` records each write.
 - Use rows of fixed, unequal heights so that neighbouring answers differ by more than a pixel, a screen with safe areas,
   and offsets just either side of a half row.
-- `scrollTo(y:)` (S/scrollposition/scrollto(y:)): `compile_position_y_alone` calls it and `scroll_to_y_alone` records the
-  offset and the position after calls inside and past both ends of the content, and after a point with an x, on content
-  of the view's width and wider. Neither is verified against the oracle yet. Until then the target measures y from below
-  the top inset, clamps it and leaves the offset's x at zero, as `scrollTo(x:)` does on the other axis (D6).
 - The simulator does not repeat a call of `updateTarget` the same number of times in every run (one call in one
   recording and two in another for one height change; oracle observation). Record the distinct calls, not their count.
 
@@ -162,6 +158,9 @@ nothing) and D8 (a program's change of offset writes no binding).
 - `point` is measured from below the top inset and clamped; `scrollTo(x:)` leaves the offset's y at zero, not at the
   inset; an edge puts the other axis at its start (`scroll_to_points_and_coordinates`, `scroll_to_on_two_axis_view`,
   `scroll_to_on_horizontal_view`).
+- `scrollTo(y:)` (S/scrollposition/scrollto(y:)) measures y from below the top inset, clamps the offset and leaves its x
+  at zero, whatever x a point left. The position reports y as given, past either end too, and no edge, point, x or id
+  (`scroll_to_y_alone`).
 - A scroll to an id uses the modifier's anchor. With none it shows the view's start and then its end, so a view longer
   than the scroll view ends at its end (`scroll_to_id_with_anchors`, `scroll_to_id_without_anchor`,
   `scroll_to_id_longer_than_view`, `scroll_to_id_modifier_anchor_against_call`). Of an element's several views the first
