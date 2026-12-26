@@ -281,8 +281,6 @@ func testUnrecordedCut(_ mode: String, _ font: CTFont) {
     }
     func width(_ line: CTLine) -> Double { CTLineGetTypographicBounds(line, nil, nil, nil) }
     let token = line("\u{2026}", font)
-    let context = CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 0,
-        space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     switch mode {
     case "squeezeKana":
         precondition(CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: CommandLine.arguments[2]), .process, nil))
@@ -316,11 +314,42 @@ func testUnrecordedCut(_ mode: String, _ font: CTFont) {
             width(spaced) - CTLineGetTrailingWhitespaceWidth(spaced) + 1, .end, token)!
         let justified = CTLineCreateJustifiedLine(trimmed, 1, width(trimmed) + 30)!
         _ = CTLineCreateTruncatedLine(justified, 20, .end, token)
-    case "drawTruncated":
-        CTLineDraw(CTLineCreateTruncatedLine(line("abcdefghij", font), 60, .end, token)!, context)
     default:
-        CTLineDraw(line("A\tB", font), context)
+        preconditionFailure("unknown test mode")
     }
+}
+// A tabbed or truncated line draws as its runs do and moves the text position by its width
+// (docs/spec/CoreText/Runs.md, U24).
+func testComposedLineDrawing(_ mode: String, _ font: CTFont) {
+    func line(_ text: String) -> CTLine {
+        CTLineCreateWithAttributedString(
+            NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName): font]))
+    }
+    let drawn: CTLine
+    switch mode {
+    case "drawTruncated": drawn = CTLineCreateTruncatedLine(line("abcdefghij"), 60, .end, line("\u{2026}"))!
+    case "drawTab": drawn = line("A\tB")
+    default: preconditionFailure("unknown test mode")
+    }
+    func picture(_ draw: (CGContext) -> Void) -> [UInt8] {
+        let context = CGContext(data: nil, width: 128, height: 64, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.textPosition = CGPoint(x: 0, y: 20)
+        draw(context)
+        return Array(UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self),
+                                         count: context.bytesPerRow * context.height))
+    }
+    let whole = picture { context in
+        CTLineDraw(drawn, context)
+        precondition(context.textPosition == CGPoint(x: CTLineGetTypographicBounds(drawn, nil, nil, nil), y: 20))
+    }
+    let runs = CTLineGetGlyphRuns(drawn) as! [CTRun]
+    let byRuns = picture { context in
+        for run in runs { CTRunDraw(run, context, CFRangeMake(0, 0)) }
+    }
+    precondition(whole.contains { $0 != 0 }, "nothing drawn")
+    // The line paints its glyphs at once and the runs one by one, so an edge may round one step apart.
+    precondition(zip(whole, byRuns).allSatisfy { abs(Int($0) - Int($1)) <= 1 }, "the line and its runs draw differently")
 }
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
@@ -330,8 +359,10 @@ func testUnsupported(_ mode: String) {
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
     switch mode {
     case "squeezeKana", "cutComposed", "cutEmSpace", "cutSpaceRun", "justifiedOffsets", "justifiedStrippedCut",
-         "drawTruncated", "drawTab", "squeezeComposedKana", "cutComposedBehindJoined":
+         "squeezeComposedKana", "cutComposedBehindJoined":
         testUnrecordedCut(mode, font)
+    case "drawTruncated", "drawTab":
+        testComposedLineDrawing(mode, font)
     case "matrixOffset", "matrixIndex", "matrixCarets", "matrixBounds", "matrixLanguageExtents":
         var stretch = CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0)
         let stretched = CTFontCreateWithName("LiberationSans", 16, &stretch)

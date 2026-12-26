@@ -510,14 +510,18 @@ class BuildTests(unittest.TestCase):
                                  ("cutEmSpace", "CTLineCreateTruncatedLine(_:_:_:_:)"),
                                  ("cutSpaceRun", "CTLineCreateTruncatedLine(_:_:_:_:)"),
                                  ("justifiedOffsets", "CTLineGetOffsetForStringIndex(_:_:_:)"),
-                                 ("justifiedStrippedCut", "CTLineCreateTruncatedLine(_:_:_:_:)"),
-                                 ("drawTruncated", "CTLineDraw(_:_:)"),
-                                 ("drawTab", "CTLineDraw(_:_:)")):
+                                 ("justifiedStrippedCut", "CTLineCreateTruncatedLine(_:_:_:_:)")):
                 with self.subTest(mode=mode):
                     rejected = subprocess.run([*command, mode], cwd=scratch, env=environment,
                                               capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertNotEqual(rejected.returncode, 0)
                     self.assertIn(f"nashi: unimplemented API reached: {member} (declared at ", rejected.stderr)
+            for mode in ("drawTruncated", "drawTab"):
+                with self.subTest(mode=mode):
+                    drawn = subprocess.run([*command, mode], cwd=scratch, env=environment,
+                                           capture_output=True, text=True, timeout=HANG_LIMIT)
+                    self.assertEqual(drawn.returncode, 0, drawn.stderr)
+                    self.assertEqual(drawn.stderr, "")
             with self.subTest(mode="unregisterTwice"):
                 answered = subprocess.run([*command, "unregisterTwice"], cwd=scratch, env=environment,
                                           capture_output=True, text=True, timeout=HANG_LIMIT)
