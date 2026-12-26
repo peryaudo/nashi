@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import struct
 import subprocess
 import tempfile
 import time
@@ -98,8 +99,11 @@ class MenuPictureTests(unittest.TestCase):
                         if node.get("accessibility", {}).get("traits", 0) & BUTTON}
 
             def tap(x, y):
-                # On the live stream, with times of its own: no load can make it a long press.
-                client.tap(x, y, time.monotonic())
+                # On the live stream, with times of its own: no load can make it a long press. Both in one
+                # write, so no frame comes between them: in scrolling content one loses the tap (the gaps file).
+                at = time.monotonic()
+                client.socket.sendall(b"".join(struct.pack(">BBBddd", 4, phase, 0, x, y, at + later)
+                                               for phase, later in ((Client.BEGAN, 0), (Client.ENDED, 0.05))))
                 client.wait_until_read()
 
             client = None

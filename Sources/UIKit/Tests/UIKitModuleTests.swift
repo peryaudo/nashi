@@ -4475,7 +4475,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 precondition(!near(background, fill), "background \(background)")
                 let text = (title as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 17)]).width
                 let left = painted.first!, right = painted.last! + step
-                precondition(abs(right - left - max(44, Double(text) + 28)) <= 1, "shape \(left) \(right) for \(text)")
+                // A lone text stands 16 inside (SwiftUI/SystemFont `lone_bar_*`).
+                precondition(abs(right - left - max(44, Double(text) + 32)) <= 1, "shape \(left) \(right) for \(text)")
                 precondition(abs(right - (Double(window.bounds.width) - 16)) <= 0.5, "shape ends \(right)")
                 let middle = (inked.first! + inked.last! + step) / 2
                 precondition(abs(middle - (left + right) / 2) <= 1.5, "text \(middle) in \(left) \(right)")
@@ -7987,22 +7988,22 @@ final class UIKitNavigationTests: XCTestCase {
                 window.makeKeyAndVisible()
                 defer { window.isHidden = true; window.rootViewController = nil }
                 settle(window)
-                // The item's view holds the button's text, 14 points inside each end of the shape.
+                // The item's view holds the button's text, 16 points inside each end of the shape.
                 let items = views(window).filter { String(describing: type(of: $0)).contains("NavigationToolbarHostingView") }
                 precondition(items.count == 1, "\(views(window).map { String(describing: type(of: $0)) })")
                 let text = items[0].convert(items[0].bounds, to: window)
                 // A view 44 points high carries the shape.
                 let shapes = shapeViews(window)
-                precondition(shapes.count == 1 && abs(shapes[0].width - text.width - 28) < 0.001
+                precondition(shapes.count == 1 && abs(shapes[0].width - text.width - 32) < 0.001
                              && abs(shapes[0].midX - text.midX) < 0.001, "shapes \(shapes)")
                 let pixel = canvas(window)
                 let line = Double(text.midY)
                 let background = pixel(2, line)
                 precondition(!near(background, fill), "background \(background)")
-                precondition(near(pixel(Double(text.minX) - 12, line), fill))
-                precondition(near(pixel(Double(text.maxX) + 12, line), fill))
-                precondition(!near(pixel(Double(text.minX) - 16, line), fill))
-                precondition(!near(pixel(Double(text.maxX) + 16, line), fill))
+                precondition(near(pixel(Double(text.minX) - 14, line), fill))
+                precondition(near(pixel(Double(text.maxX) + 14, line), fill))
+                precondition(!near(pixel(Double(text.minX) - 18, line), fill))
+                precondition(!near(pixel(Double(text.maxX) + 18, line), fill))
                 precondition(near(pixel(Double(text.midX), line - 20), fill))
                 precondition(!near(pixel(Double(text.midX), line - 24), fill))
                 precondition(near(pixel(Double(text.midX), line + 20), fill))

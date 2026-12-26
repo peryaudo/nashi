@@ -1654,7 +1654,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             def framed(every, frame):
                 return [(kind, seen, hidden) for kind, other, seen, hidden in every if other == frame]
 
-            bar_frame, item_frame = [0.0, 62.0, 402.0, 54.0], [340.7, 73.8, 31.3, 20.3]
+            bar_frame, item_frame = [0.0, 62.0, 402.0, 54.0], [338.7, 73.8, 31.3, 20.3]
             upper_material = [0.0, 0.0, 402.0, 170.8]
             hidden_bar, hidden_button = [16.0, 874.0, 370.0, 54.0], [341.0, 879.0, 45.0, 45.0]
             hidden_image = [352.3, 890.7, 22.3, 21.0]

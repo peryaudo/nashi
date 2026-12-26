@@ -211,7 +211,7 @@ private extension View {
                 List { Text("Oak") }.navigationTitle("Grove").toolbar { ToolbarItem { item } }
             }
         }
-        @MainActor func inspect<V: View>(_ root: V, inset: CGFloat = 14, shaped: Bool) {
+        @MainActor func inspect<V: View>(_ root: V, inset: CGFloat = 16, shaped: Bool) {
             mounted(root) { host, window in
                 let bar = descendants(host.view, of: UINavigationBar.self).first!
                 // The item's view has the frame of its text.

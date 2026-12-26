@@ -34,6 +34,12 @@ collapsible section are not documented as items and trap too.
 - The open menu does not follow a change of state, and does not close when its source goes away; a tap closes it.
 - `nashi tap --long` is not implemented ([NashiHost/TapAndType](../NashiHost/TapAndType.md)). A long press is a finger of a live session that stays.
 
+## A slow tap in scrolling content
+
+In a live session, a finger on a menu inside a `ScrollView` or a `List` that stays down past a redraw of the screen does nothing when it lifts: the
+menu does not open. A `Button` there behaves the same, so the fault is in how the target delivers touches to scrolling content, not in the menus. A tap
+sent as one input works, and so does a slow tap on a menu outside scrolling content.
+
 ## A probe that fails
 
 - `toolbar_item_text_label`: the frames match. iOS records white in the middle of the `Menu`'s label and 0.992 in that of the `Button` beside
