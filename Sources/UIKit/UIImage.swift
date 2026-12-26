@@ -222,9 +222,28 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private var baselineOverride: CGFloat??
     private let renderLock = NSLock()
     private var rendering: CGImage?
+    /// Where a symbol's bitmap differs from the image's own: its size and where the image's points lie in it.
+    private var placement: SymbolPlacement?
+    private var placedCopy: UIImage?
     /// Set on a catalog image whose other appearance uses another file, with that image.
     internal var followsAppearance = false
     internal var counterpart: (isDark: Bool, make: () -> UIImage?)?
+
+    /// A symbol image whose bitmap is `canvas` points large and shows the image's point (x, y) at
+    /// `placed` of it, for a frame that the image is stretched over: the icon is drawn at the frame's own
+    /// pixels, so that stretching does not soften its edges. Itself for any other image and for a canvas or
+    /// scale that is not finite and positive.
+    package func nashiSymbol(canvas: CGSize, placed: CGAffineTransform) -> UIImage {
+        let lengths = [canvas.width, canvas.height, placed.a, placed.d]
+        guard symbolName != nil, lengths.allSatisfy({ $0 > 0 && $0.isFinite }), placed.tx.isFinite,
+              placed.ty.isFinite else { return self }
+        let wanted = SymbolPlacement(canvas: canvas, placed: placed)
+        if let made = placedCopy, made.placement == wanted { return made }
+        let copy = derived("Image.resizable()")
+        copy.placement = wanted
+        placedCopy = copy
+        return copy
+    }
 
     /// The variant of the image for an appearance; the image itself where it has only one.
     package func nashiVariant(dark: Bool) -> UIImage {
@@ -367,9 +386,14 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
                                       weight: asked.weight, scale: asked.scale) else {
             nashiUnimplemented("UIImage.cgImage of \(symbolName), which has no recorded box")
         }
-        rendering = SystemIcon.image(named: symbolName, weight: UIImage.SymbolWeight.fontWeights[asked.weight - 1],
-                                     size: metrics.size, fitting: box,
-                                     color: (symbolColor ?? UIColor.black).cgColor, scale: storedScale)?.cgImage
+        func drawn(_ placement: SymbolPlacement) -> CGImage? {
+            SystemIcon.image(named: symbolName, weight: UIImage.SymbolWeight.fontWeights[asked.weight - 1],
+                             size: placement.canvas, fitting: box, color: (symbolColor ?? UIColor.black).cgColor,
+                             scale: storedScale, placed: placement.placed)?.cgImage
+        }
+        let own = SymbolPlacement(canvas: metrics.size, placed: .identity)
+        // A bitmap beyond the largest side is left to the image's own, enlarged.
+        rendering = placement.flatMap(drawn) ?? drawn(own)
         return rendering
     }
 
@@ -615,3 +639,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
 }
 
 public struct UIImageReader {}
+
+private struct SymbolPlacement: Equatable {
+    let canvas: CGSize
+    let placed: CGAffineTransform
+}

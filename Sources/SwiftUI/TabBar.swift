@@ -197,7 +197,8 @@ private struct SymbolBox {
             for (index, item) in items.enumerated() {
                 let copy = UIView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
                 lens.addSubview(copy)
-                fill(copy, with: item, center: widths[index] / 2, origin: frames[index].minX, color: .systemBlue,
+                fill(copy, with: item, center: widths[index] / 2, origin: frames[index].minX,
+                     color: environment.tintColor ?? .systemBlue,
                      environment: environment, scale: scale)
                 for label in copy.subviews { label.isAccessibilityElement = false }
             }

@@ -40,6 +40,8 @@ The documentation leaves these unspecified; each line is what the named probe re
   modifier or inside it, does not. The magnifier stays black (`SystemFont/search_field_tint_outside`,
   `search_field_tint_around_searchable`, `search_field_tint_on_content`).
 - A slider's filled part is the tint under a white thumb (`Tint/slider_parts_tinted`).
+- A tint on a `TabView` colors the selected tab item's icon (`SymbolImages/drawn_box_tab_items`); the other item stays
+  dark.
 - A circular progress view reports the tint. Its strongest spoke is (211, 81, 146) over white and (159, 40, 99) over black for a
   tint of (204, 51, 128) (`Tint/progress_spokes_tinted`).
 - A tint changes no pixel of a segmented picker: white selected segment, (238, 238, 239) track and black titles over white

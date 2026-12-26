@@ -70,6 +70,15 @@ extension Image {
 }
 
 extension Image {
+    /// The name of a system symbol a tab item draws; nil for any other image, and for a symbol with a
+    /// mode or a variable value of its own, which `tabPicture` refuses.
+    var tabSymbol: String? {
+        guard let symbol, symbol.variableValue == nil, content.renderingMode == nil, content.interpolation == nil else {
+            return nil
+        }
+        return symbol.name
+    }
+
     /// The bitmap a tab item takes as it is; a name or a mode of the image's own is not drawn there.
     var tabPicture: UIImage {
         guard symbol == nil, case let .uiImage(picture) = content.source, content.renderingMode == nil, content.interpolation == nil else {

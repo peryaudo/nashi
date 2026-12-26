@@ -126,10 +126,14 @@ extension Image {
             if let caps, mode == .stretch, caps == EdgeInsets() {
                 let shown = Self.naturalSize(symbol, true, pointSize, weight, scale)
                 let x = rect.width / shown.width, y = rect.height / shown.height
-                engine.drawImage(image.resizableImage(withCapInsets: .zero, resizingMode: .stretch), in: CGRect(
-                    x: rect.minX - (image.size.width - shown.width) / 2 * x,
-                    y: rect.minY - (image.size.height - shown.height) / 2 * y,
-                    width: image.size.width * x, height: image.size.height * y))
+                // The canvas reaches a whole number of pixels past the frame, so that its edges stay on pixels.
+                let screen = UIScreen.main.scale
+                let left = (image.size.width - shown.width) / 2, top = (image.size.height - shown.height) / 2
+                let past = CGSize(width: (max(left * x, 0) * screen).rounded(.up) / screen,
+                                  height: (max(top * y, 0) * screen).rounded(.up) / screen)
+                let area = rect.insetBy(dx: -past.width, dy: -past.height)
+                let placed = CGAffineTransform(a: x, b: 0, c: 0, d: y, tx: past.width - left * x, ty: past.height - top * y)
+                engine.drawImage(image.nashiSymbol(canvas: area.size, placed: placed), in: area)
                 return [:]
             }
             if let caps {

@@ -325,6 +325,39 @@ private let clear: Pixel = [0, 0, 0, 0]
             }, "a spinner takes the tint")
             expect(pixel("search", 20, 30), [0, 0, 0, 255], "a tint leaves a searchable shape")
         }
+        // The tint colors the selected tab's item, a system image of the older form too, and no other.
+        let tabs = TabView {
+            Color.white.tabItem { Image(systemName: "heart.fill") }
+            Color.white.tabItem { Image(systemName: "star.fill") }
+        }.tint(Color(red))
+        let tabWindow = UIWindow(frame: UIScreen.main.bounds)
+        tabWindow.rootViewController = UIHostingController(rootView: tabs)
+        tabWindow.makeKeyAndVisible()
+        waitForDeferredWork(tabWindow)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.preferredRange = .standard
+        let picture = UIGraphicsImageRenderer(size: tabWindow.bounds.size, format: format).image { _ in
+            _ = tabWindow.drawHierarchy(in: tabWindow.bounds, afterScreenUpdates: true)
+        }
+        let width = Int(tabWindow.bounds.width), height = Int(tabWindow.bounds.height)
+        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.draw(picture.cgImage!, in: CGRect(x: 0, y: 0, width: width, height: height))
+        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+        // Red and dark pixels in the two halves of the bottom 100 rows, one item in each.
+        var reds = [0, 0], darks = [0, 0]
+        for y in (height - 100)..<height {
+            for x in 0..<width {
+                let at = (y * width + x) * 4, half = x < width / 2 ? 0 : 1
+                if bytes[at] > 200 && bytes[at + 1] < 80 && bytes[at + 2] < 80 { reds[half] += 1 }
+                if bytes[at] < 60 && bytes[at + 1] < 60 && bytes[at + 2] < 60 { darks[half] += 1 }
+            }
+        }
+        precondition(reds[0] > 50 && reds[1] == 0 && darks[1] > 50, "a tab view's tint: \(reds) red, \(darks) dark")
+        tabWindow.isHidden = true
+        tabWindow.rootViewController = nil
         for view in [AnyView(NavigationStack { Nested() }.tint(Color(red))),
                      AnyView(NavigationView { Nested() }.tint(Color(red)))] {
             let host = UIHostingController(rootView: view)
@@ -477,7 +510,6 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-limit": stroke(2, limit: .nan)
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
-        case "tinted-tabs": AnyView(TabView { Nested().tabItem { Text("a") } }.tint(Color(red)))
         case "styled-link": AnyView(NavigationStack { List { NavigationLink("a") { Nested() } }.buttonStyle(.bordered) })
         case "sized-progress": AnyView(ProgressView().controlSize(.large).tile("t"))
         case "destructive-bar-title": AnyView(NavigationStack { Nested().toolbar { ToolbarItem { Button("a", role: .destructive) {} } } })

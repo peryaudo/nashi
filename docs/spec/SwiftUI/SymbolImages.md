@@ -125,9 +125,10 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
 - The variable value changes nothing in the drawing.
 - The icon's curves are drawn as chords within a tenth of a pixel.
 - A resizable symbol drawn whole and stretched shows the part of its image that the natural size takes
-  in the middle of it over the frame (ADR-0367). Not probed: where an icon whose recorded box is not its
-  natural size lies in the frame; a recording of the colored box of resizable symbols would settle it.
-  With cap insets or `tile`, the whole image is drawn over the frame.
+  in the middle of it over the frame (ADR-0367), with the icon drawn at the frame's own pixels.
+  `drawn_box_resizable_frames` records a square and `heart.fill` filling their frames to about a point,
+  and `bell.badge` falling short of the width. With cap insets or `tile`, the whole image is drawn over
+  the frame.
 - Outside the closed domain the natural size follows the size rule of `UIKit/SymbolLookup`.
 
 ## A symbol in a navigation bar item

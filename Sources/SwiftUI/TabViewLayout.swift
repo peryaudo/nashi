@@ -131,7 +131,7 @@ extension ModifiedContent: TabModifierView where Content: View, Modifier: ViewMo
     if let text = label as? Text {
         if entry.title == nil { entry.title = text }
     } else if let image = label as? Image {
-        if entry.image == nil { entry.image = .picture(image.tabPicture) }
+        if entry.image == nil { entry.image = image.tabSymbol.map { .symbol($0) } ?? .picture(image.tabPicture) }
     } else if let container = label as? any ContainerView {
         for child in container.children() { readTabLabel(child.view, into: &entry) }
     } else if let modifier = label as? any TabModifierView {
@@ -306,7 +306,6 @@ extension TabView: LayoutView {
     }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireNoTint(environment)
         let mount = (node.updateValue as? TabMount) ?? TabMount()
         node.updateValue = mount
         node.removal = { mount.bar.remove() }

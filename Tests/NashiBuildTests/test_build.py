@@ -4800,7 +4800,6 @@ precondition(germanSize.width > englishSize.width)
                     ("nan-limit", "Shape.stroke(_:style:)"),
                     ("nan-path", "Shape.fill(_:style:)"),
                     ("other-style", "Shape.fill(_:style:)"),
-                    ("tinted-tabs", "View.tint(_:)"),
                     ("styled-link", "View.buttonStyle(_:)"),
                     ("sized-progress", "View.controlSize(_:)"),
                     ("destructive-bar-title", "ButtonRole.destructive")):

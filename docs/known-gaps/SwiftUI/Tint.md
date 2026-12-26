@@ -10,7 +10,6 @@ The colors are in [the memo](../../spec/SwiftUI/Tint.md); what it lists under "N
   are not transcribed, declared or probed; open, not verified against the oracle.
 - A hierarchical style as `fill(_:)` or `stroke(_:)` stops with a diagnostic; `foregroundStyle(_:)` draws it.
 - `CircularProgressViewStyle.init(tint:)` stops with a diagnostic.
-- A tint on a `TabView` stops as `View.tint(_:)` ([TabView](TabView.md)).
 - Not reached by a tint on the target: a `UIViewRepresentable`'s view, `TextField`, and the content of views the target does not
   have. `View.accentColor(_:)` is not declared.
 - `Tint/toggle_track_turned_on` stays quarantined: its oracle runs did not agree on the track of a tinted switch turned on

@@ -156,6 +156,9 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 - Of two `badge` or two `tag` modifiers on one view the innermost counts (`old_form_modifier_order`).
 - A `tag` and a `badge` that end the body of a tab's custom view reach the tab, with `tabItem` outside: its badge shows before the tab does, and selecting the tag shows it (`old_form_modifier_order`).
   A `tabItem` there gives the tab its label in the same way (`old_form_tags`). A title can be recorded at two places less than a point apart; the probes that met it record one title midway between them, and the target's two layers stand at one place.
+- A system symbol given to `tabItem` as `Image(systemName:)` is drawn in the bar as a `Tab`'s `systemImage:` is, and a `tint`
+  on the tab view colors the selected item (`SymbolImages/drawn_box_tab_items`; its box differs as the gaps file of that
+  area says).
 
 ### Accessibility and tap
 

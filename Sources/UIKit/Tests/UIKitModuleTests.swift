@@ -8491,6 +8491,27 @@ final class SystemIconDrawingTests: XCTestCase {
                         precondition(abs(value - recorded * times) <= 1, "mark \\(times): \\(found)")
                     }
                 }
+                // A symbol drawn for a frame it is stretched over has the frame's pixels, and no more of
+                // them are partly covered than along the edges of the icon at that size.
+                let small = UIImage(systemName: "square")!
+                let five = CGAffineTransform(scaleX: 5, y: 5)
+                let canvas = CGSize(width: small.size.width * 5, height: small.size.height * 5)
+                let large = small.nashiSymbol(canvas: canvas, placed: five)
+                precondition(large.size == small.size && large.cgImage!.width == small.cgImage!.width * 5)
+                precondition(small.nashiSymbol(canvas: CGSize(width: CGFloat.nan, height: 5), placed: five) === small)
+                precondition(small.nashiSymbol(canvas: canvas, placed: CGAffineTransform(scaleX: 0, y: 5)) === small)
+                let wide = large.cgImage!
+                let target = CGContext(data: nil, width: wide.width, height: wide.height, bitsPerComponent: 8,
+                                       bytesPerRow: wide.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                target.draw(wide, in: CGRect(x: 0, y: 0, width: wide.width, height: wide.height))
+                let alpha = target.data!.assumingMemoryBound(to: UInt8.self)
+                // Across the middle row the two upright strokes have at most one soft pixel a side.
+                let soft = (0..<wide.width).filter { x in
+                    let value = alpha[(wide.height / 2 * wide.width + x) * 4 + 3]
+                    return value > 0 && value < 255
+                }
+                precondition(soft.count <= 4, "soft pixels: \\(soft)")
                 precondition(SystemIcon.mark(named: "no.such.name", pointSize: 17, weight: .regular, scale: .medium,
                                              size: CGSize(width: 20, height: 20), color: UIColor.red.cgColor,
                                              screenScale: 3) == nil)
