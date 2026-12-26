@@ -2,6 +2,7 @@
 // docs/spec/SwiftUI/ViewTask.md.
 
 import Foundation
+import Synchronization
 internal import NashiRuntime
 
 public extension View {
@@ -19,6 +20,19 @@ internal nonisolated struct TaskAction: @unchecked Sendable {
     let run: @isolated(any) () async -> Void
 }
 
+// Carried by the tasks of one appearance, so that a change of state made by them is told from any other.
+internal final class TaskWriter: Sendable {
+    @TaskLocal static var current: TaskWriter?
+    private let wrote = Mutex(false)
+    func noteWrite() { wrote.withLock { $0 = true } }
+    func takeWrite() -> Bool {
+        wrote.withLock {
+            defer { $0 = false }
+            return $0
+        }
+    }
+}
+
 // The tasks of one appearance. Releasing the view's node without a removal cancels them too.
 @MainActor private final class TaskRun<ID> {
     var id: ID
@@ -29,6 +43,7 @@ internal nonisolated struct TaskAction: @unchecked Sendable {
     private var fallback: Timer?
     private var burst = 0
     private var frame: Timer?
+    let writer = TaskWriter()
     private var ended = false
     init(id: ID, action: TaskAction, priority: TaskPriority) {
         self.id = id
@@ -37,10 +52,11 @@ internal nonisolated struct TaskAction: @unchecked Sendable {
     func start() {
         guard !ended else { return }
         nonisolated(unsafe) let operation = latest.action.run
-        task = Task(priority: latest.priority, operation: operation)
+        task = TaskWriter.$current.withValue(writer) { Task(priority: latest.priority, operation: operation) }
     }
-    // Of changes of `id` that follow one another within a frame, two start an action.
-    func changed(_ action: TaskAction, priority: TaskPriority) {
+    // Of changes of `id` that the action writes within a frame of one another, two start an action.
+    func changed(_ action: TaskAction, priority: TaskPriority, byAction: Bool) {
+        guard byAction else { return restart(action, priority: priority) }
         burst += 1
         frame?.invalidate()
         frame = afterFrame { $0.burst = 0 }
@@ -99,9 +115,10 @@ internal nonisolated struct TaskView<Content: View, ID: Equatable>: View, Layout
             node.updateValue = nil
             node.removal = nil
         } else if let run = node.updateValue as? TaskRun<ID> {
+            let byAction = run.writer.takeWrite()
             let changed = run.id != id
             run.id = id
-            if changed { engine.enqueueUpdate { MainActor.assumeIsolated { run.changed(action, priority: priority) } } }
+            if changed { engine.enqueueUpdate { MainActor.assumeIsolated { run.changed(action, priority: priority, byAction: byAction) } } }
         } else {
             let run = TaskRun(id: id, action: action, priority: priority)
             node.updateValue = run

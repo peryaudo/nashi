@@ -200,6 +200,7 @@ internal protocol MountProperty {
             if changed { AnimationDriver.willReplace(self, storedValue, in: node) }
             storedValue = value
             guard changed else { return [ViewNode]() }
+            TaskWriter.current?.noteWrite()
             readers = readers.filter { $0.value.value != nil }
             return readers.values.compactMap { $0.value }
         }

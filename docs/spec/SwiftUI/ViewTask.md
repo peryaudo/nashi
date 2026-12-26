@@ -89,7 +89,7 @@ What the goldens record. A question not named here has its answer in its probes'
   (`appear_callbacks_around_inner_task`, `order_task_written_outside_appear`). So D8 does not hold for the pinned iOS.
   A write before the first suspension gives one further evaluation (`order_write_before_first_suspension`).
 - U4, U5 (oracle). Tasks on one view start in the order written inside out, whatever their priorities
-  (`several_tasks_with_priorities`). A `Group` of two and a `ForEach` of three start one action each, an `EmptyView`
+  (`tasks_of_unlike_priority_each`). A `Group` of two and a `ForEach` of three start one action each, an `EmptyView`
   and an empty `Group` none (`task_on_groups_and_empty_content`), and so a controller without a window
   (`task_in_controller_without_window`).
 - U6 to U8 (oracle). An action written in `body` is on the main thread, also after suspensions; a passed `nonisolated`
@@ -104,6 +104,8 @@ What the goldens record. A question not named here has its answer in its probes'
 - U13 to U15 (oracle). On a change of `id` the old sleep's error is recorded before the new action starts
   (`cancel_handler_on_id_change`, `id_change_order`). Writes in one turn count by their last value
   (`id_several_writes_in_one_turn`). Each value is compared with the one before it (`id_custom_equality`).
+  Four values written from outside, a pass of the run loop or 100 ms apart, each start an action
+  (`id_changes_a_pass_apart`, `id_changes_well_apart`).
 - U16 (oracle). A view whose identity changes, and the branches of an `if`, start the new action before the old one's
   cancellation is seen (`identity_change_and_branches`).
 - U17 (oracle). Of changes of `id` that an action writes before it suspends, one after another, two start an action:
@@ -122,9 +124,10 @@ What the goldens record. A question not named here has its answer in its probes'
 
 The action starts as a task of its isolation after the update actions of the pass that shows the view. A changed `id`
 cancels the old task at once and starts the new one when the old one has ended, or a sixtieth of a second later if it
-goes on. Changes that follow one another within a sixtieth of a second count as one frame's, and only the first two
-start an action; the frame is timed by the run loop, so under `clock mode manual` it does not pass by itself. The tests
-of R3 are `Tests/NashiBuildTests/test_task_picture.py`.
+goes on. Changes that the action's own tasks write within a sixtieth of a second of one another count as one frame's,
+and only the first two start an action; changes from outside are not limited (U13, U17). The frame is timed by the run
+loop, so under `clock mode manual` it does not pass by itself. The tests of R3 are
+`Tests/NashiBuildTests/test_task_picture.py`.
 
 ## How to observe
 
@@ -265,5 +268,6 @@ How the timed records are made:
   `action:`.
 - The session's clock (R3): no probe drives a session.
 - U17: writes a few milliseconds apart, by the action or from outside. Chains with sleeps of 1, 8 and 20 ms would
-  settle it. Changes from outside faster than a frame are asked by `id_changes_a_pass_apart`, beside
-  `id_changes_well_apart`; the limit under "The target" is not known to hold for them until those are recorded.
+  settle it.
+- U17: whether the limit holds for an `id` the action writes to an observable object rather than to `@State`. The
+  target limits writes to `@State` alone. A chain of 4 writes through an `@Observable` model would settle it.
