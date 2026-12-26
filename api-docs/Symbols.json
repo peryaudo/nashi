@@ -1,0 +1,3917 @@
+{
+  "module": "Symbols",
+  "symbols": [
+    {
+      "name": "SymbolEffect",
+      "kind": "protocol",
+      "declaration": "protocol SymbolEffect : Hashable, Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DiscreteSymbolEffect",
+      "kind": "protocol",
+      "declaration": "protocol DiscreteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/discretesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DiscreteSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "IndefiniteSymbolEffect",
+      "kind": "protocol",
+      "declaration": "protocol IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/indefinitesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_IndefiniteSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ContentTransitionSymbolEffect",
+      "kind": "protocol",
+      "declaration": "protocol ContentTransitionSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/contenttransitionsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ContentTransitionSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "TransitionSymbolEffect",
+      "kind": "protocol",
+      "declaration": "protocol TransitionSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/transitionsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_TransitionSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "SymbolEffectConfiguration",
+      "kind": "struct",
+      "declaration": "struct SymbolEffectConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectconfiguration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectConfiguration",
+      "membersTranscribed": true
+    },
+    {
+      "name": "SymbolEffectConfiguration:Equatable",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectConfiguration : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectconfiguration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectConfiguration"
+    },
+    {
+      "name": "SymbolEffectConfiguration:Hashable",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectConfiguration : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectconfiguration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectConfiguration"
+    },
+    {
+      "name": "SymbolEffectConfiguration:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectConfiguration : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectconfiguration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectConfiguration"
+    },
+    {
+      "name": "SymbolEffectConfiguration:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectConfiguration : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectconfiguration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectConfiguration"
+    },
+    {
+      "name": "SymbolEffectOptions",
+      "kind": "struct",
+      "declaration": "struct SymbolEffectOptions",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions",
+      "membersTranscribed": true
+    },
+    {
+      "name": "SymbolEffectOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectOptions : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions:Hashable",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectOptions : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectOptions : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension SymbolEffectOptions : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.RepeatBehavior",
+      "kind": "struct",
+      "declaration": "struct RepeatBehavior",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeatbehavior",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions_RepeatBehavior",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AutomaticSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct AutomaticSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AutomaticSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension AutomaticSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "AutomaticSymbolEffect:ContentTransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension AutomaticSymbolEffect : ContentTransitionSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "AutomaticSymbolEffect:TransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension AutomaticSymbolEffect : TransitionSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "AutomaticSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AutomaticSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "AutomaticSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AutomaticSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "AutomaticSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AutomaticSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "AutomaticSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AutomaticSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct BounceSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "BounceSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension BounceSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect:DiscreteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension BounceSymbolEffect : DiscreteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension BounceSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension BounceSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension BounceSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension BounceSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension BounceSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct PulseSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "PulseSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension PulseSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect:DiscreteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension PulseSymbolEffect : DiscreteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension PulseSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension PulseSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension PulseSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PulseSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension PulseSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct VariableColorSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "VariableColorSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension VariableColorSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect:DiscreteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension VariableColorSymbolEffect : DiscreteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension VariableColorSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension VariableColorSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension VariableColorSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension VariableColorSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension VariableColorSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct ScaleSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ScaleSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension ScaleSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension ScaleSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScaleSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ScaleSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ScaleSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ScaleSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct AppearSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AppearSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension AppearSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension AppearSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect:TransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension AppearSymbolEffect : TransitionSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AppearSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AppearSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AppearSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AppearSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct DisappearSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DisappearSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DisappearSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DisappearSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect:TransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DisappearSymbolEffect : TransitionSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DisappearSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DisappearSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DisappearSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DisappearSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct ReplaceSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ReplaceSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect:ContentTransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect : ContentTransitionSymbolEffect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace",
+      "kind": "struct",
+      "declaration": "struct MagicReplace",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect.MagicReplace : SymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace"
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace:ContentTransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect.MagicReplace : ContentTransitionSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace"
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect.MagicReplace : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace"
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect.MagicReplace : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace"
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect.MagicReplace : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace"
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ReplaceSymbolEffect.MagicReplace : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace"
+    },
+    {
+      "name": "BreatheSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct BreatheSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "BreatheSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension BreatheSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect:DiscreteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension BreatheSymbolEffect : DiscreteSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension BreatheSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension BreatheSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension BreatheSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension BreatheSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension BreatheSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct RotateSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "RotateSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension RotateSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect:DiscreteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension RotateSymbolEffect : DiscreteSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension RotateSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension RotateSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension RotateSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension RotateSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension RotateSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct WiggleSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "WiggleSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension WiggleSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect:DiscreteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension WiggleSymbolEffect : DiscreteSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension WiggleSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension WiggleSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension WiggleSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension WiggleSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension WiggleSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct DrawOnSymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DrawOnSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DrawOnSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DrawOnSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect:TransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DrawOnSymbolEffect : TransitionSymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DrawOnSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DrawOnSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DrawOnSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DrawOnSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect",
+      "kind": "struct",
+      "declaration": "struct DrawOffSymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DrawOffSymbolEffect:SymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DrawOffSymbolEffect : SymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect:IndefiniteSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DrawOffSymbolEffect : IndefiniteSymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect:TransitionSymbolEffect",
+      "kind": "conformance",
+      "declaration": "extension DrawOffSymbolEffect : TransitionSymbolEffect",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DrawOffSymbolEffect : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DrawOffSymbolEffect : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DrawOffSymbolEffect : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DrawOffSymbolEffect : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: AppearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect.down",
+      "kind": "property",
+      "declaration": "var down: AppearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect/down",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect.up",
+      "kind": "property",
+      "declaration": "var up: AppearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect/up",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AppearSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: AppearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/appearsymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AppearSymbolEffect"
+    },
+    {
+      "name": "AutomaticSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/automaticsymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_AutomaticSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: BounceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect.down",
+      "kind": "property",
+      "declaration": "var down: BounceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect/down",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect.up",
+      "kind": "property",
+      "declaration": "var up: BounceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect/up",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BounceSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: BounceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/bouncesymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BounceSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: BreatheSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect.plain",
+      "kind": "property",
+      "declaration": "var plain: BreatheSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect/plain",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect.pulse",
+      "kind": "property",
+      "declaration": "var pulse: BreatheSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect/pulse",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "BreatheSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: BreatheSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/breathesymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_BreatheSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: DisappearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect.down",
+      "kind": "property",
+      "declaration": "var down: DisappearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect/down",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect.up",
+      "kind": "property",
+      "declaration": "var up: DisappearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect/up",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DisappearSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: DisappearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/disappearsymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DisappearSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: DrawOffSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect.individually",
+      "kind": "property",
+      "declaration": "var individually: DrawOffSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect/individually",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect.nonReversed",
+      "kind": "property",
+      "declaration": "var nonReversed: DrawOffSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect/nonreversed",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect.reversed",
+      "kind": "property",
+      "declaration": "var reversed: DrawOffSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect/reversed",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOffSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: DrawOffSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawoffsymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOffSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: DrawOnSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect.individually",
+      "kind": "property",
+      "declaration": "var individually: DrawOnSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect/individually",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "DrawOnSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: DrawOnSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/drawonsymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_DrawOnSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: PulseSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "PulseSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: PulseSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/pulsesymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_PulseSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.downUp",
+      "kind": "property",
+      "declaration": "var downUp: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/downup-swift.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.downUp",
+      "kind": "property",
+      "declaration": "static var downUp: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/downup-swift.type.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.magic(fallback:)",
+      "kind": "method",
+      "declaration": "func magic(fallback: ReplaceSymbolEffect) -> ReplaceSymbolEffect.MagicReplace",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magic(fallback:)",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.offUp",
+      "kind": "property",
+      "declaration": "var offUp: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/offup-swift.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.offUp",
+      "kind": "property",
+      "declaration": "static var offUp: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/offup-swift.type.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.upUp",
+      "kind": "property",
+      "declaration": "var upUp: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/upup-swift.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.upUp",
+      "kind": "property",
+      "declaration": "static var upUp: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/upup-swift.type.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: RotateSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect.clockwise",
+      "kind": "property",
+      "declaration": "var clockwise: RotateSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect/clockwise",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect.counterClockwise",
+      "kind": "property",
+      "declaration": "var counterClockwise: RotateSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect/counterclockwise",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "RotateSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: RotateSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/rotatesymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_RotateSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: ScaleSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect.down",
+      "kind": "property",
+      "declaration": "var down: ScaleSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect/down",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect.up",
+      "kind": "property",
+      "declaration": "var up: ScaleSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect/up",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "ScaleSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: ScaleSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/scalesymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ScaleSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.appear",
+      "kind": "property",
+      "declaration": "static var appear: AppearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/appear",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == AppearSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: AutomaticSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/automatic",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == AutomaticSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.bounce",
+      "kind": "property",
+      "declaration": "static var bounce: BounceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/bounce",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == BounceSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.breathe",
+      "kind": "property",
+      "declaration": "static var breathe: BreatheSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/breathe",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == BreatheSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "requirementOf": "SymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.disappear",
+      "kind": "property",
+      "declaration": "static var disappear: DisappearSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/disappear",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == DisappearSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.drawOff",
+      "kind": "property",
+      "declaration": "static var drawOff: DrawOffSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/drawoff",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == DrawOffSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.drawOn",
+      "kind": "property",
+      "declaration": "static var drawOn: DrawOnSymbolEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/drawon",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == DrawOnSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.pulse",
+      "kind": "property",
+      "declaration": "static var pulse: PulseSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/pulse",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == PulseSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.replace",
+      "kind": "property",
+      "declaration": "static var replace: ReplaceSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/replace",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == ReplaceSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.rotate",
+      "kind": "property",
+      "declaration": "static var rotate: RotateSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/rotate",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == RotateSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.scale",
+      "kind": "property",
+      "declaration": "static var scale: ScaleSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/scale",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == ScaleSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.variableColor",
+      "kind": "property",
+      "declaration": "static var variableColor: VariableColorSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/variablecolor",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == VariableColorSymbolEffect"
+    },
+    {
+      "name": "SymbolEffect.wiggle",
+      "kind": "property",
+      "declaration": "static var wiggle: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffect/wiggle",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffect",
+      "where": "Self == WiggleSymbolEffect"
+    },
+    {
+      "name": "SymbolEffectOptions.default",
+      "kind": "property",
+      "declaration": "static var `default`: SymbolEffectOptions { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/default",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.nonRepeating",
+      "kind": "property",
+      "declaration": "var nonRepeating: SymbolEffectOptions { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/nonrepeating-swift.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.nonRepeating",
+      "kind": "property",
+      "declaration": "static var nonRepeating: SymbolEffectOptions { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/nonrepeating-swift.type.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.repeat(_:)",
+      "kind": "method",
+      "declaration": "func `repeat`(_ count: Int?) -> SymbolEffectOptions",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeat(_:)-314sv",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.repeat(_:)",
+      "kind": "method",
+      "declaration": "func `repeat`(_ behavior: SymbolEffectOptions.RepeatBehavior) -> SymbolEffectOptions",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeat(_:)-316cr",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.repeat(_:)",
+      "kind": "method",
+      "declaration": "static func `repeat`(_ count: Int?) -> SymbolEffectOptions",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeat(_:)-33816",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.repeat(_:)",
+      "kind": "method",
+      "declaration": "static func `repeat`(_ behavior: SymbolEffectOptions.RepeatBehavior) -> SymbolEffectOptions",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeat(_:)-3klm2",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.RepeatBehavior.continuous",
+      "kind": "property",
+      "declaration": "static var continuous: SymbolEffectOptions.RepeatBehavior { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeatbehavior/continuous",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions_RepeatBehavior"
+    },
+    {
+      "name": "SymbolEffectOptions.RepeatBehavior.periodic",
+      "kind": "property",
+      "declaration": "static var periodic: SymbolEffectOptions.RepeatBehavior { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeatbehavior/periodic",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions_RepeatBehavior"
+    },
+    {
+      "name": "SymbolEffectOptions.RepeatBehavior.periodic(_:delay:)",
+      "kind": "method",
+      "declaration": "static func periodic(_ count: Int? = nil, delay: Double? = nil) -> SymbolEffectOptions.RepeatBehavior",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeatbehavior/periodic(_:delay:)",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions_RepeatBehavior"
+    },
+    {
+      "name": "SymbolEffectOptions.repeating",
+      "kind": "property",
+      "declaration": "var repeating: SymbolEffectOptions { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeating-swift.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.repeating",
+      "kind": "property",
+      "declaration": "static var repeating: SymbolEffectOptions { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/repeating-swift.type.property",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.speed(_:)",
+      "kind": "method",
+      "declaration": "func speed(_ speed: Double) -> SymbolEffectOptions",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/speed(_:)-swift.method",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "SymbolEffectOptions.speed(_:)",
+      "kind": "method",
+      "declaration": "static func speed(_ speed: Double) -> SymbolEffectOptions",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/symboleffectoptions/speed(_:)-swift.type.method",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_SymbolEffectOptions"
+    },
+    {
+      "name": "VariableColorSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect.cumulative",
+      "kind": "property",
+      "declaration": "var cumulative: VariableColorSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect/cumulative",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect.dimInactiveLayers",
+      "kind": "property",
+      "declaration": "var dimInactiveLayers: VariableColorSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect/diminactivelayers",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect.hideInactiveLayers",
+      "kind": "property",
+      "declaration": "var hideInactiveLayers: VariableColorSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect/hideinactivelayers",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect.iterative",
+      "kind": "property",
+      "declaration": "var iterative: VariableColorSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect/iterative",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect.nonReversing",
+      "kind": "property",
+      "declaration": "var nonReversing: VariableColorSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect/nonreversing",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "VariableColorSymbolEffect.reversing",
+      "kind": "property",
+      "declaration": "var reversing: VariableColorSymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/variablecolorsymboleffect/reversing",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_VariableColorSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.backward",
+      "kind": "property",
+      "declaration": "var backward: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/backward",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.byLayer",
+      "kind": "property",
+      "declaration": "var byLayer: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/bylayer",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.clockwise",
+      "kind": "property",
+      "declaration": "var clockwise: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/clockwise",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.counterClockwise",
+      "kind": "property",
+      "declaration": "var counterClockwise: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/counterclockwise",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.custom(angle:)",
+      "kind": "method",
+      "declaration": "func custom(angle: Angle) -> WiggleSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/custom(angle:)-1f09q",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect_custom_angle_Angle"
+    },
+    {
+      "name": "WiggleSymbolEffect.custom(angle:)",
+      "kind": "method",
+      "declaration": "func custom(angle: Double) -> WiggleSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/custom(angle:)-cqpf",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.down",
+      "kind": "property",
+      "declaration": "var down: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/down",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.forward",
+      "kind": "property",
+      "declaration": "var forward: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/forward",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.left",
+      "kind": "property",
+      "declaration": "var left: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/left",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.right",
+      "kind": "property",
+      "declaration": "var right: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/right",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.up",
+      "kind": "property",
+      "declaration": "var up: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/up",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "WiggleSymbolEffect.wholeSymbol",
+      "kind": "property",
+      "declaration": "var wholeSymbol: WiggleSymbolEffect { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/wholesymbol",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect"
+    },
+    {
+      "name": "ReplaceSymbolEffect.MagicReplace.configuration",
+      "kind": "property",
+      "declaration": "var configuration: SymbolEffectConfiguration { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace/configuration",
+      "area": "Symbols/SymbolEffects",
+      "compileProbe": "Symbols/SymbolEffects/compile_ReplaceSymbolEffect_MagicReplace"
+    }
+  ]
+}

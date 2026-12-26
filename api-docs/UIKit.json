@@ -67447,6 +67447,112 @@
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits/userinterfacelevel",
       "area": "UIKit/UITraitCollection",
       "compileProbe": "UIKit/ElevatedLevel/override_elevated_on_window"
+    },
+    {
+      "name": "UISymbolEffectCompletion",
+      "kind": "typealias",
+      "declaration": "typealias UISymbolEffectCompletion = (UISymbolEffectCompletionContext) -> Void",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletion-7qt7g",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletion"
+    },
+    {
+      "name": "UISymbolEffectCompletionContext",
+      "kind": "struct",
+      "declaration": "@MainActor struct UISymbolEffectCompletionContext",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UISymbolEffectCompletionContext:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UISymbolEffectCompletionContext : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext"
+    },
+    {
+      "name": "UISymbolEffectCompletionContext:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UISymbolEffectCompletionContext : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext"
+    },
+    {
+      "name": "UISymbolEffectCompletionContext.effect",
+      "kind": "property",
+      "declaration": "@MainActor var effect: any SymbolEffect { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct/effect",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext"
+    },
+    {
+      "name": "UISymbolEffectCompletionContext.isFinished",
+      "kind": "property",
+      "declaration": "@MainActor var isFinished: Bool { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct/isfinished",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext"
+    },
+    {
+      "name": "UISymbolEffectCompletionContext.sender",
+      "kind": "property",
+      "declaration": "@MainActor weak var sender: AnyObject? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct/sender",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext"
     }
   ]
 }

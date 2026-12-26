@@ -66,6 +66,8 @@ conformance its page lists, so `membersTranscribed` is true.
 differ only in the constraint on the effect. The suffix of the probe name says which: `indefinite`,
 `discrete` or `discrete_indefinite`. Their probes call them with an effect of a type that has exactly
 those conformances, or through a generic function with that constraint, and need `import Symbols`.
+`UISymbolEffectCompletion` and `UISymbolEffectCompletionContext` have entries here; the types of
+`Symbols` are in [SymbolEffects](../Symbols/SymbolEffects.md).
 
 ## Documented behavior
 

@@ -87,8 +87,8 @@ Transcribed for the inventory. Their compile probes observe the declaration only
 - The conformances, beyond being there.
 
 Types these declarations name that have no entry in any area yet:
-`UISymbolEffectCompletion`, `UIAccessibilityContentSizeCategoryImageAdjusting`, and the
-types of the Symbols framework.
+`UIAccessibilityContentSizeCategoryImageAdjusting`. The types of the Symbols module are under
+`Symbols/SymbolEffects`.
 
 ## Entries without a compile probe
 
