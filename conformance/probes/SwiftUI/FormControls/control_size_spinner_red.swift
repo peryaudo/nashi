@@ -120,33 +120,48 @@ private func describeTree(_ r: Recorder, _ key: String, _ control: UIView, _ win
     }
 }
 
-// Pixels of an offscreen hierarchy drawing at three pixels per point; points are in points.
+// Pixels of an offscreen hierarchy drawing at two pixels per point.
 private struct Canvas {
     let width: Int
     let height: Int
     let stride: Int
     let bytes: [UInt8]
 
-    func point(_ x: Double, _ y: Double) -> [Double] {
-        let px = Int((x * 3).rounded(.down)), py = Int((y * 3).rounded(.down))
-        guard px >= 0, px < width, py >= 0, py < height else { return [] }
-        let offset = py * stride + px * 4
-        return (0..<4).map { Double(bytes[offset + $0]) / 255 }
+    // What holds at every instant of the turn: whether the frame has a pixel far from gray, and
+    // whether red is the largest component of every pixel that is not gray.
+    func hue(_ frame: CGRect) -> (colored: Bool, onlyRed: Bool) {
+        let left = max(Int(frame.minX * 2), 0), right = min(Int(frame.maxX * 2), width)
+        let top = max(Int(frame.minY * 2), 0), bottom = min(Int(frame.maxY * 2), height)
+        var colored = false
+        var onlyRed = true
+        guard left < right, top < bottom else { return (colored, onlyRed) }
+        for y in top..<bottom {
+            for x in left..<right {
+                let offset: Int = y * stride + x * 4
+                let red = Int(bytes[offset])
+                let green = Int(bytes[offset + 1])
+                let blue = Int(bytes[offset + 2])
+                let spread: Int = max(red, max(green, blue)) - min(red, min(green, blue))
+                if spread > 50 { colored = true }
+                if spread > 25 && (red < green || red < blue) { onlyRed = false }
+            }
+        }
+        return (colored, onlyRed)
     }
 }
 
 @MainActor
 private func draw(_ view: UIView) -> Canvas? {
     let format = UIGraphicsImageRendererFormat()
-    format.scale = 3
+    format.scale = 2
     format.opaque = false
     format.preferredRange = .standard
     let size = view.bounds.size
     let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
         view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
     }
-    let width = Int(size.width) * 3
-    let height = Int(size.height) * 3
+    let width = Int(size.width) * 2
+    let height = Int(size.height) * 2
     guard let image = output.cgImage,
           let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                   bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
@@ -161,44 +176,7 @@ private func draw(_ view: UIView) -> Canvas? {
     return Canvas(width: width, height: height, stride: stride, bytes: bytes)
 }
 
-@MainActor
-private func recordSamples(_ r: Recorder, _ key: String, _ values: [[Double]]) {
-    if values.contains(where: { $0.isEmpty }) { r.record(key + "Outside", true) }
-    else { r.record(key, values, as: .sample) }
-}
-
-// Orders two samples by the sum of their components, then by red.
-private func isDarker(_ first: [Double], _ second: [Double]) -> Bool {
-    let a: Double = first.reduce(0.0, +)
-    let b: Double = second.reduce(0.0, +)
-    if a != b { return a < b }
-    let red: Double = first.first ?? 0.0
-    let other: Double = second.first ?? 0.0
-    return red < other
-}
-
-// The center, and eight points on each of three circles. The indicator turns, so the points of one
-// circle are sorted by brightness.
-@MainActor
-private func sampleSpinner(_ r: Recorder, _ key: String, _ canvas: Canvas, _ frame: CGRect) {
-    let cx = Double(frame.midX), cy = Double(frame.midY), side = Double(frame.width)
-    recordSamples(r, key + "Center", [canvas.point(cx, cy)])
-    let rings: [(String, Double)] = [("Inner", 0.25), ("Middle", 0.33), ("Outer", 0.41)]
-    for (ring, radius) in rings {
-        var values: [[Double]] = []
-        let distance: Double = side * radius
-        for step in 0..<8 {
-            let angle: Double = Double(step) * Double.pi / 4.0
-            let x: Double = cx + distance * sin(angle)
-            let y: Double = cy - distance * cos(angle)
-            values.append(canvas.point(x, y))
-        }
-        values.sort(by: isDarker)
-        recordSamples(r, key + ring, values)
-    }
-}
-
-// Image views whose center lies in the frame: the public views of an indicator.
+// Image views whose center lies in the frame, with the tint each reports.
 @MainActor
 private func describeImages(_ r: Recorder, _ key: String, _ frame: CGRect, _ window: UIWindow) {
     let found = views(UIImageView.self, window).filter {
@@ -207,13 +185,19 @@ private func describeImages(_ r: Recorder, _ key: String, _ frame: CGRect, _ win
     }
     r.record(key + "ImageCount", found.count)
     for (index, view) in found.enumerated() {
-        describe(r, key + "Image" + String(index), view, window)
+        let own = key + "Image" + String(index)
+        describe(r, own, view, window)
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        view.tintColor.resolvedColor(with: view.traitCollection).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        let tint: [Double] = [Double(red), Double(green), Double(blue), Double(alpha)]
+        r.record(own + "Tint", tint, as: .color)
     }
 }
 
-// A red indicator at each control size, and the circular style set under the small size.
+// A red indicator at each control size, and the circular style set under the small size. The
+// indicator turns, so no single point of it is recorded.
 @MainActor
-func probe_SwiftUI_FormControls_control_size_spinner_tint(_ r: Recorder) {
+func probe_SwiftUI_FormControls_control_size_spinner_red(_ r: Recorder) {
     for (styleName, style) in styles {
         let journal = Journal()
         let root = VStack(spacing: 12) {
@@ -229,9 +213,15 @@ func probe_SwiftUI_FormControls_control_size_spinner_tint(_ r: Recorder) {
                 return
             }
             for name in sizes.map({ $0.0 }) + ["circularSmall"] {
-                guard let frame = journal.frames[name] else { continue }
-                describeImages(r, styleName + "_" + name, frame, window)
-                sampleSpinner(r, styleName + "_" + name, canvas, frame)
+                let key = styleName + "_" + name
+                guard let frame = journal.frames[name] else {
+                    r.record(key + "Missing", true)
+                    continue
+                }
+                describeImages(r, key, frame, window)
+                let found = canvas.hue(frame)
+                r.record(key + "Colored", found.colored)
+                r.record(key + "OnlyRed", found.onlyRed)
             }
         }
     }

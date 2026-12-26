@@ -448,14 +448,15 @@ show neither the outline of a spoke nor the motion.
 |---|---|
 | `control_size_spinner` | the indicator alone: frame, image views, colors at its center and on three circles, sorted by brightness since it turns |
 | `control_size_spinner_neighbors` | beside a text, and between colors and a text with default spacing |
-| `control_size_spinner_tint` | tinted red, and the circular style set under `small` |
+| `control_size_spinner_red` | tinted red, and the circular style set under `small`: frames, image views and their tint, and whether the drawing is red |
 | `control_size_spinner_indicator` | the `UIActivityIndicatorView`s below the host with style and color, and the view tree |
 | `control_size_toggle`, `_slider`, `_picker` | frames, public views and sample points: on and off, values 0.25 and 1, two and three segments; a fixed width and the ideal size |
 | `control_size_toggle_stacks`, `_slider_stacks`, `_picker_stacks` | the places of neighbors with default spacing |
 | `control_size_picker_long_title` | the ideal size with one long title, which shows the title font |
 | `control_size_group`, `_nested`, `_change` | one size around all controls and a bordered button, the inner of two sizes, a size that changes while shown |
 
-`control_size_spinner_tint` is quarantined and records nothing.
+`control_size_spinner_red` takes the place of `control_size_spinner_tint`, whose samples of the turning indicator did not agree in three
+oracle runs.
 
 Widths of texts in the system face are not recorded where the control's own measure can be told without them.
 

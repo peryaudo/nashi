@@ -125,7 +125,8 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
   recording that reads the indicator at a known moment of its turn could settle it.
 - `control_size_spinner_indicator` names `UIActivityIndicatorView`, which the target does not declare. It does not build there and waits for that type from
   UIKit.
-- `control_size_spinner_tint` is quarantined and has no golden.
+- `control_size_spinner_red` has no golden yet. It records no color of a single point of the tinted indicator: the values turn with the indicator, so
+  the shade of each spoke under a tint is not verified against the oracle.
 - `control_size_picker_long_title`: the ideal width follows the advances of the system face, which the target does not have: 362 points on the oracle, 338 on
   the target at every size, as for the `picker_ideal_*` probes above. Which font a `large` picker's titles take is recorded by no probe; the target keeps
   the footnote.
