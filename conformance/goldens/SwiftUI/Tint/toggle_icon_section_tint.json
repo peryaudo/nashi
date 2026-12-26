@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Tint/toggle_icon_section_tint",
+  "records": [
+    {
+      "key": "rowIcon",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "893d8a0db74d915e24098b46e90d8f6f024580c36b0f8fa175c2e37bd476f56e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Tint/label_icon_row_tint",
+  "records": [
+    {
+      "key": "tintedIcon",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "plainIcon",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "483a1a57731597f93fbc0960610d0ed0e0fa61ccc5f48e9fc843c3d2043ebccd"
+}

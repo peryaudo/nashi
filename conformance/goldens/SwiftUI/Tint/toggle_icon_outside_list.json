@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Tint/toggle_icon_outside_list",
+  "records": [
+    {
+      "key": "rowIcon",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b7204d7776d28c2c942b9984012bc009f8db44672a9ccd9b4d6d80f9aa9d126"
+}
