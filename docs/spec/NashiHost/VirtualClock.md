@@ -37,6 +37,14 @@ The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
   input. A session that no live client touches is not affected.
 - `manual`. It moves only by `nashi clock advance` and `set`, and stands still under a finger. What is due at once
   still runs.
+- `realtime`. It moves with the machine's monotonic clock, neither faster nor slower, from the time it shows when
+  the mode is set: timers, animations and audio positions advance without a command. What is due is run within a few
+  milliseconds on an idle app; an app whose main thread is busy, or is taking a screenshot, runs it late, as on a
+  device, while the clock goes on. Leaving the mode, the clock goes on from the time it shows, by the rules of the
+  new mode. Two runs need not give the same values.
+
+While the clock runs with the machine's (in `realtime`, and under a finger), a command returns once what was due when
+it asked has run, whatever has come due since, and it waits for no other thread.
 
 At one deadline a timer of a run loop fires before a block of a queue. An input command returns, and `tree` and
 `screenshot` read, only when nothing more is due within reach. The clock moves, or says so, only while no other thread
@@ -54,10 +62,12 @@ instead.
 - `nashi clock` prints `time: <ISO 8601>` and `mode: <mode>` (`--json`: `{"time", "mode"}`), once the clock is at rest.
 - `nashi clock advance <seconds>`: finite, positive, at most 366 days. It stops at each deadline on the way; after
   20,000 of them the rest is one step, and a repeating timer fires once for it. It ends the 5 seconds of an earlier
-  input, so the clock reads exactly that much later.
+  input, so the clock reads exactly that much later. While the clock runs with the machine's, it reads that much
+  later plus the time that has passed: it stops at each deadline as above and then makes up the machine's time the
+  advance took.
 - `nashi clock set <ISO 8601 with a zone>`, years 1970 to 2199. Forward is an advance. Backward changes what `Date()`
   reads; what is waited for stays as far off as it was.
-- `nashi clock mode settled|manual`. `realtime` is not implemented.
+- `nashi clock mode settled|manual|realtime`.
 
 ## Wire format
 
@@ -65,5 +75,5 @@ Request bytes of `requests.sock` ([SessionRequests](SessionRequests.md)):
 
 - 19, no payload: answered with an empty success once the clock is at rest.
 - 20, a payload of at most 64 bytes: `status`, `advance <nanoseconds>`, `set <seconds since 2001-01-01T00:00:00Z>` or
-  `mode settled|manual`. The success payload is `<mode> <seconds since 2001-01-01>` once at rest. A server that does
+  `mode settled|manual|realtime`. The success payload is `<mode> <seconds since 2001-01-01>` once at rest. A server that does
   not run the clock answers 19 with success and 20 with an error.

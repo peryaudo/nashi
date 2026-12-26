@@ -212,7 +212,8 @@ class VirtualClockTests(unittest.TestCase):
                               ("set", "2026-01-01T12:00:00"), ("set", "1969-01-01T00:00:00Z"), ("set", "soon"),
                               ("mode", "fast")):
                 command("clock", *operation, status=1)
-            self.assertIn("unimplemented", command("clock", "mode", "realtime", status=4))
+            command("clock", "mode", "realtime")
+            self.assertIn("mode: realtime\n", command("clock"))
 
     def test_a_run_loop_run_from_a_main_queue_block_ends(self):
         with self.app() as (command, lines, launch):

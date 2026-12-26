@@ -2505,9 +2505,7 @@ def clock_session(root, args):
             raise ValueError("nashi clock set takes a time from 1970 to 2199")
         payload = f"set {(moment - REFERENCE_DATE).total_seconds()!r}"
     elif args.operation == "mode":
-        if args.value == "realtime":
-            raise UnimplementedInput("unimplemented API reached: nashi clock mode realtime")
-        if args.value not in ("settled", "manual"):
+        if args.value not in ("settled", "manual", "realtime"):
             raise ValueError("nashi clock mode takes settled, manual or realtime")
         payload = f"mode {args.value}"
     else:

@@ -5,13 +5,13 @@
 import Dispatch
 import Glibc
 
-/// One timeline that moves only when the driver moves it, or with the machine's while a live
-/// client's finger is down in the settled mode. `uptime` orders and measures
+/// One timeline that moves only when the driver moves it, or with the machine's in the realtime
+/// mode and, in the settled mode, while a live client's finger is down. `uptime` orders and measures
 /// everything that waits; the wall time that `Date()` reads is a fixed distance from it,
 /// which only `set` changes.
 public final class SessionClock: @unchecked Sendable {
     public enum Mode: String, Sendable {
-        case settled, manual
+        case settled, manual, realtime
     }
 
     /// Nil in a program that `nashi run` did not start: it keeps the machine's time.
@@ -54,6 +54,9 @@ public final class SessionClock: @unchecked Sendable {
     /// Where the machine's clock stood when `uptime` was last brought up to it; nil while the
     /// clock stands until the driver moves it.
     private var runningSince: Int64?
+    /// Whether `uptime` moves with the machine's clock now. An advance under way moves it from
+    /// deadline to deadline, and makes up for the machine's time it took when it has ended.
+    private var running: Bool { runningSince != nil && target == nil }
     private var items: [Item] = []
     private var lastItem: UInt64 = 0
     /// What each timer source was last set to wait for.
@@ -62,7 +65,9 @@ public final class SessionClock: @unchecked Sendable {
     private var windowEnd = SessionClock.startUptime + SessionClock.window
     private var target: Int64?
     private var targetSteps = 0
-    private var waiters: [@Sendable () -> Void] = []
+    /// Who waits for the clock to rest; a running one releases them once what was due by
+    /// `until` has run, since it never rests.
+    private var waiters: [(until: Int64, done: @Sendable () -> Void)] = []
     private var driving = false
     private var quietDone = false
     /// An input or the launch has set work going that the driver has not yet given its time.
@@ -87,7 +92,7 @@ public final class SessionClock: @unchecked Sendable {
     private func locked<T>(_ body: () -> T) -> T {
         pthread_mutex_lock(lock)
         defer { pthread_mutex_unlock(lock) }
-        if let since = runningSince {
+        if let since = runningSince, target == nil {
             let machine = Self.machineTime()
             uptime += machine - since
             runningSince = machine
@@ -103,7 +108,8 @@ public final class SessionClock: @unchecked Sendable {
 
     /// Called with the lock held, after the finger or the mode has changed.
     private func startOrStopRunning() {
-        runningSince = fingerDown && currentMode == .settled ? runningSince ?? Self.machineTime() : nil
+        let follows = currentMode == .realtime || fingerDown && currentMode == .settled
+        runningSince = follows ? runningSince ?? Self.machineTime() : nil
     }
 
     // MARK: Reading
@@ -265,7 +271,7 @@ public final class SessionClock: @unchecked Sendable {
     public func advanceForWait(until deadline: Int64?) -> Bool {
         let taken: (due: [Item], watchers: [Source])? = locked {
             guard let next = [deadline, items.first?.deadline].compactMap({ $0 }).min(),
-                  runningSince == nil || next <= uptime else { return nil }
+                  !running || next <= uptime else { return nil }
             uptime = max(uptime, next)
             return (takeDue(), sources)
         }
@@ -286,7 +292,7 @@ public final class SessionClock: @unchecked Sendable {
     /// Calls `done` on the main queue once nothing more is due within the clock's reach.
     public func rest(_ done: @escaping @Sendable () -> Void) {
         locked {
-            waiters.append(done)
+            waiters.append((target ?? uptime, done))
             quietDone = false
         }
         kick()
@@ -350,7 +356,7 @@ public final class SessionClock: @unchecked Sendable {
 
     private func step() {
         // A clock that runs with the machine's waits for no thread.
-        if locked({ runningSince != nil }) { return move() }
+        if locked({ running }) { return move() }
         // What an input queued has run by now; other threads are given their time to say what
         // they wait for before the clock moves.
         let wait = locked { () -> Bool in
@@ -379,19 +385,31 @@ public final class SessionClock: @unchecked Sendable {
     }
 
     private func move() {
-        if locked({ runningSince == nil }) && waitForThreads() { return }
+        if locked({ !running }) && waitForThreads() { return }
         locked { busyTurns = 0 }
         let watchers = locked { sources }
         let waiting = watchers.compactMap { $0.next() }.min()
         var due: [Item] = []
-        let finished: [@Sendable () -> Void]? = locked {
+        var finished: [@Sendable () -> Void] = []
+        let rested: Bool = locked {
+            let running = self.running
+            if running {
+                // What is due now was taken in an earlier turn and has run by this one.
+                let earliest = [items.first?.deadline, spins < Self.patience ? waiting : nil].compactMap { $0 }.min()
+                let released = { (waiter: (until: Int64, done: @Sendable () -> Void)) in
+                    earliest.map { waiter.until < $0 } ?? true
+                }
+                finished = waiters.filter(released).map(\.done)
+                waiters.removeAll(where: released)
+            }
             // What a source is due for is taken by its owner first, so that at one deadline a
             // timer of a run loop fires before a block of a queue. An owner that cannot take it
-            // (a callout that runs the loop again) is given up on.
-            if let waiting, waiting <= uptime {
+            // (a callout that runs the loop again) is given up on. A running clock does not hold
+            // back a block that came due before it: a fast timer is due at every turn.
+            if let waiting, waiting <= uptime, !running || items.first.map({ waiting <= $0.deadline }) ?? true {
                 if spins < Self.patience {
                     spins += 1
-                    return nil
+                    return false
                 }
             } else {
                 spins = 0
@@ -399,10 +417,10 @@ public final class SessionClock: @unchecked Sendable {
             due = takeDue()
             if !due.isEmpty {
                 quietDone = false
-                return nil
+                return false
             }
-            let running = runningSince != nil
-            let limit = target ?? (currentMode == .settled && !running ? windowEnd : uptime)
+            if running { return true }
+            let limit = target ?? (currentMode == .settled ? windowEnd : uptime)
             let next = [items.first?.deadline, waiting.flatMap { $0 > uptime ? $0 : nil }].compactMap { $0 }.min()
             if let next, next <= limit {
                 if target != nil {
@@ -410,39 +428,36 @@ public final class SessionClock: @unchecked Sendable {
                 }
                 uptime = targetSteps > Self.steps ? limit : next
                 quietDone = false
-                return nil
+                return false
             }
             if !quietDone {
                 quietDone = true
-                return nil
+                return false
             }
             if let end = target {
                 uptime = max(uptime, end)
                 target = nil
                 quietDone = false
-                return nil
+                return false
             }
-            // A clock that runs by itself brings more due, so the driver goes on.
-            if !running {
-                driving = false
-                timer?.cancel()
-                timer = nil
-            }
-            let finished = waiters
+            driving = false
+            timer?.cancel()
+            timer = nil
+            finished = waiters.map(\.done)
             waiters = []
-            return finished
+            return true
         }
-        guard let finished else {
+        if !rested {
             for item in due { item.action() }
             for source in watchers { source.wake() }
-            locked {
-                arm(spins > 0 && spins < Self.patience ? Self.turn / 5
-                    : runningSince != nil ? Self.tick : quietDone ? Self.quiet : Self.turn)
-            }
-            return
         }
+        // A clock that runs by itself brings more due, so the driver goes on.
         locked {
-            if runningSince != nil { arm(Self.tick) }
+            if self.running {
+                arm(spins > 0 && spins < Self.patience ? Self.turn / 5 : Self.tick)
+            } else if !rested {
+                arm(spins > 0 && spins < Self.patience ? Self.turn / 5 : quietDone ? Self.quiet : Self.turn)
+            }
         }
         for done in finished { done() }
     }

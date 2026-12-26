@@ -5,7 +5,8 @@ Behavior: [the virtual clock](../../spec/NashiHost/VirtualClock.md).
 
 - The value of `CACurrentMediaTime()` is not verified against the oracle: no probe records which origin it counts from
   or how it relates to `ProcessInfo.systemUptime`, whose scale Nashi gives it.
-- No animation is drawn over time yet (`SwiftUI/Animations`), so none reads the clock.
+- A session of `nashi run --audio device` has no virtual clock: it keeps the machine's time, and `nashi clock`,
+  `clock mode realtime` among its forms, is refused.
 - A repeating timer of `DispatchSource.makeTimerSource` keeps the machine's time: the clock would have to run its
   handler for every period it passes, which arming the source once for now does not.
 - `DispatchTime.now()`, `DispatchWallTime.now()`, `ContinuousClock.now` and `SuspendingClock.now` read the machine's
