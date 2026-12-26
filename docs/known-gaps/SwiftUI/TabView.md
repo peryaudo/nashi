@@ -43,3 +43,4 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:184: The accessibility label of a `TabView` item made with `tabItem` from an `Image(systemName:)` and no `Text`: the target gives an empty label.
 - Open, not verified against the oracle: the color of the selected item of a `TabView` with no tint in the dark style. The target lightens the
   system's blue there as the recordings show it lightens a tint; a dark sample would settle it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:228: The color of the selected item's image and title of a `TabView` under `tint(_:)` with a gray, black or white color, a color with an opacity below 1, or a color outside sRGB: the target shifts the lightness as it does for the recorded tints.
