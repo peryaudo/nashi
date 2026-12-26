@@ -5,7 +5,9 @@
 Rebase the item's branch onto main, run `make check` in its worktree, then, under the lock of
 harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
 When main gained a change the build reads and the item has one too, the landing first stands in
-line (.git/nashi-land.lock), rebases and builds the new tip with its test programs (ADR-0340).
+line (.git/nashi-land.lock), rebases and builds the new tip with its test programs (ADR-0340). The
+holder of the line takes along those that wait behind it, builds their rebased top once and brings
+main to it (ADR-0373, land-result.md, "Groups").
 While `make check` runs, a conflict that the rebase after it must stop at ends the check at once
 (harness/land_trial.py).
 A passed check is kept, and `make check-records` run in its place, when the rebases since
@@ -41,6 +43,7 @@ import land_trial
 from built_main import BUILD, BUILD_READS
 from checkout_env import checkout_env
 import landing_clashes
+import landing_group
 import landing_line
 from record_files import is_record
 
@@ -399,7 +402,7 @@ def keeps_check(root, wt, item):
                     "equals the same rebase of it outside them")
 
 
-def rebase_once(root, wt, item, *, continuing=False):
+def rebase_once(root, wt, item, *, continuing=False, onto="main", owned=None):
     # An operation already present belongs to its caller.
     if not continuing and rebase_in_progress(wt):
         return existing_rebase()
@@ -407,16 +410,17 @@ def rebase_once(root, wt, item, *, continuing=False):
     if head.returncode not in (0, 1):
         return "error", dict(reason="could not read the original HEAD: " + diagnostic(head.stderr))
     tip = git(wt, "rev-parse", "HEAD", binary=True).stdout.strip()
-    command = "--continue" if continuing else "main"
+    command = "--continue" if continuing else onto
     options = [] if continuing else ["--merge"]
     if not continuing and git(wt, "log", "--full-history", "-1", "--format=%H",
-                              "main..HEAD", "--", "BACKLOG.md").stdout:
+                              f"{onto}..HEAD", "--", "BACKLOG.md").stdout:
         # Even a cleanly applied backlog change must be removed before replaying the next commit.
         helper = shlex.quote(str(Path(root) / "harness/land"))
         options += ["--force-rebase", "--exec", f"{helper} --strip-replayed-backlog"]
     with tempfile.TemporaryDirectory(prefix="nashi-rebase-", ignore_cleanup_errors=True) as temp:
         trace = os.path.join(temp, "trace")
-        owned = os.environ.get("NASHI_REBASE_OWNERS") == "1"
+        if owned is None:
+            owned = os.environ.get("NASHI_REBASE_OWNERS") == "1"
         command, done, stderr, already_running, unmerged, failure = replay(wt, command, options, trace, owned)
         if not done.returncode:
             return None
@@ -551,72 +555,76 @@ def main():
         if found := DIFFERS.findall(said):
             answer["interface_differences"] = sorted({*answer.get("interface_differences", []), *found})
 
-    def left_behind(tip, what):
-        """Ends the landing if a command in the worktree moved HEAD or left it dirty."""
-        if git(wt, "rev-parse", "HEAD").stdout.strip() != tip:
-            return end("error", reason=what + " changed HEAD")
-        dirty = git(wt, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", binary=True).stdout
+    def moved(where, tip, what):
+        """(status, fields) if a command in the worktree moved HEAD or left it dirty, else None."""
+        if git(where, "rev-parse", "HEAD").stdout.strip() != tip:
+            return "error", dict(reason=what + " changed HEAD")
+        dirty = git(where, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all",
+                    binary=True).stdout
         if dirty:
             paths, protected = dirty_paths(root, item, dirty)
-            return end("dirty", paths=paths, protected=protected)
+            return "dirty", dict(paths=paths, protected=protected)
         return None
 
-    def build(output):
-        """Builds the tip with its test programs; ends the landing and returns its status if that fails."""
-        tip = git(wt, "rev-parse", "HEAD").stdout.strip()
+    def left_behind(tip, what):
+        """Ends the landing if a command in the worktree moved HEAD or left it dirty."""
+        if failed := moved(wt, tip, what):
+            return end(failed[0], **failed[1])
+        return None
+
+    def build(where, command, output):
+        """Builds the tip of the worktree with its test programs. Returns (status, fields) if that
+        fails, else None."""
+        tip = git(where, "rev-parse", "HEAD").stdout.strip()
         # Probes the check left staged are not part of the tip.
-        stage = os.path.join(wt, ".build", "nashi-target", "stage")
+        stage = os.path.join(where, ".build", "nashi-target", "stage")
         if os.path.isdir(stage):
             shutil.rmtree(stage)
         began = time.monotonic()
         with tempfile.TemporaryFile() as log:
             try:
-                exited = landing_line.run_at_normal_priority(["bash", "-c", ". harness/env.sh && exec " + BUILD], wt,
-                                                             dict(checkout_env(wt), NASHI_EVERY_UNIT="1"), log)
+                exited = landing_line.run_at_normal_priority(["bash", "-c", command], where,
+                                                             dict(checkout_env(where), NASHI_EVERY_UNIT="1"), log)
             except (landing_line.LineError, OSError) as error:
                 log.seek(0)
-                return end("error", reason=f"{BUILD}: {error}\n{diagnostic(log.read())}")
+                return "error", dict(reason=f"{BUILD}: {error}\n{diagnostic(log.read())}")
             log.seek(0)
             said = log.read().decode("utf-8", errors="replace")
         answer["built_s"] = round(answer["built_s"] + time.monotonic() - began, 1)
         note_differences(said)
         # tools/build answers 3 for a build that failed; anything else is the machinery's failure.
         if exited not in (0, 3):
-            return end("error", reason=f"{BUILD} exited {exited}\n{diagnostic(said.encode())}")
+            return "error", dict(reason=f"{BUILD} exited {exited}\n{diagnostic(said.encode())}")
         if exited:
             from check_details import failed_output
             from holdout_names import HoldoutNames
-            body = failed_output(BUILD, said, HoldoutNames(wt))
+            body = failed_output(BUILD, said, HoldoutNames(where))
             with open(output, "w", encoding="utf-8") as out:
                 out.write(f"$ {BUILD}\n{body}\nmake check: FAILED (status {exited}): {BUILD}\n"
                           f"make check: FAILED: {BUILD}\n")
-            return end("check-failed", output=output)
-        failed = left_behind(tip, "the build")
-        if failed is None:
-            nonlocal built_tip
-            built_tip = tip
-        return failed
+            return "check-failed", dict(output=output)
+        return moved(where, tip, "the build")
 
-    def keep_build():
+    def keep_build(where, since):
         """Keeps what this landing built for the first build of the items to come (first-build.md).
         Nothing it does fails the landing."""
-        script = f". harness/env.sh && exec tools/build --keep-first-build {began_at}"
+        script = f". harness/env.sh && exec tools/build --keep-first-build {since}"
         try:
-            done = subprocess.run(["bash", "-c", script], cwd=wt, env=checkout_env(wt), stdin=subprocess.DEVNULL,
+            done = subprocess.run(["bash", "-c", script], cwd=where, env=checkout_env(where), stdin=subprocess.DEVNULL,
                                   capture_output=True, text=True, errors="replace", timeout=600)
             lines = (done.stdout + done.stderr).strip().splitlines()
             answer["first_build"] = lines[-1][-300:] if lines else f"exit {done.returncode}"
         except (OSError, subprocess.TimeoutExpired) as error:
             answer["first_build"] = str(error)[-300:]
 
-    def record_build(merged):
-        """Records main's new commit if its build is the one seen to succeed, and keeps that build.
-        The merge is final."""
+    def record_build(built_tip, merged, where, since):
+        """Records main's new commit if its build is the one seen to succeed, and keeps that build
+        from the worktree that has it, if any. The merge is final."""
         if build_reads(built_tip, merged):
             return
         # A worktree whose target was never built from scratch has nothing that could be kept.
-        if os.path.isfile(os.path.join(wt, ".build", "nashi-target", "all-made")):
-            keep_build()
+        if where is not None and os.path.isfile(os.path.join(where, ".build", "nashi-target", "all-made")):
+            keep_build(where, since)
         try:
             problem = built_main.add(root, merged)
         except (OSError, ValueError) as error:
@@ -667,6 +675,147 @@ def main():
             return False
         return root_clean()
 
+    def special(name):
+        """Whether the item's landing does something of its own, so that it is not taken along."""
+        return name in listed_repairs(root) or bool(
+            re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*(?:Quarantined|Varying)", name))
+
+    def offered_tree(ticket, name):
+        """The offer of a waiting landing whose worktree still is what it offered, or None."""
+        offer = landing_group.offered(root, ticket)
+        theirs_slug = name.replace("/", "_")
+        theirs = os.path.join(root, ".worktrees", theirs_slug)
+        if offer is None or offer["item"] != name or special(name) or not os.path.isdir(theirs):
+            return None
+        head = git(theirs, "rev-parse", "HEAD", "refs/heads/item/" + theirs_slug, check=False)
+        if (head.returncode or head.stdout.split() != [offer["tip"]] * 2 or rebase_in_progress(theirs)
+                or git(theirs, "status", "--porcelain=v1", "--untracked-files=all").stdout):
+            return None
+        return offer
+
+    def replayed(name, tip, onto):
+        """The commit that rebasing the item's tip onto `onto` gives, or None where that stops."""
+        tree = landing_group.checkout(root, tip)
+        if rebase_once(root, tree, name, onto=onto, owned=False):
+            return None
+        commit = head_of(tree)
+        return None if commit == onto else commit
+
+    def taken_along(ticket):
+        """The waiting landings that go with this one, rebased on one another, in their order."""
+        members, onto = [], head_of(wt)
+        landing_group.prune(root, os.path.join(root, ".git", landing_line.TICKETS), ticket)
+        if landing_group.offered(root, ticket) is None or not landing_group.free(root):
+            return members
+        for other, name in landing_line.queued(root):
+            if len(members) == landing_group.MOST:
+                break
+            if offer := offered_tree(other, name):
+                if commit := replayed(name, offer["tip"], onto):
+                    members.append(dict(ticket=other, item=name, tip=offer["tip"], commit=commit))
+                    onto = commit
+        return members
+
+    def still_waits(member):
+        return (any(ticket == member["ticket"] for ticket, _ in landing_line.queued(root))
+                and offered_tree(member["ticket"], member["item"]) is not None)
+
+    def land_group(ticket, members, output):
+        """Builds the top of the group and brings main to it. Returns "merged"; "alone" when the
+        build failed; "again" when the group is no longer what it was; or the exit status of a
+        landing that ended."""
+        base = judged_main = main_of_tip()
+        top = built_tip = members[-1]["commit"]
+        tree = landing_group.checkout(root, top)
+        if build(tree, landing_group.locked(root, ". harness/env.sh && exec " + BUILD), output):
+            # No item is blamed for it: each is built by itself, in the order of the line.
+            Path(output).unlink(missing_ok=True)
+            for name in [ticket, *(member["ticket"] for member in members)]:
+                landing_group.withdraw(root, name)
+            return "alone"
+        while True:
+            with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
+                if lock_main(lock, retry=waiting["began"] is not None):
+                    now = git(root, "rev-parse", "refs/heads/main").stdout.strip()
+                    if now != judged_main:
+                        if stopped := rebase(root, wt, item):
+                            status, fields = stopped
+                            return end(status, **fields)
+                        if build_reads(base, "refs/heads/main"):
+                            return "again"
+                        onto = head_of(wt)
+                        for member in members:
+                            if not (commit := replayed(member["item"], member["tip"], onto)):
+                                return "again"
+                            member["commit"] = onto = commit
+                        top, judged_main = onto, now
+                        landing_group.checkout(root, top)
+                    if not all(map(still_waits, members)):
+                        return "again"
+                    if root_clean():
+                        own = head_of(wt)
+                        parts = [dict(item=item, tip=own, commit=own), *members]
+                        items = [part["item"] for part in parts]
+                        # Written first: whether main holds the commit says whether the item landed.
+                        for part in parts:
+                            landing_group.note(root, dict(
+                                item=part["item"], tip=part["tip"], commit=part["commit"], top=top, built=built_tip,
+                                items=items, since=began_at, built_s=float(answer["built_s"])))
+                        git(root, "merge", "-q", "--ff-only", top)
+                        for member in members:
+                            landing_group.withdraw(root, member["ticket"])
+                        answer.update(commit=git(root, "rev-parse", "--short", own).stdout.strip(), group=items)
+                        record_build(built_tip, top, tree, began_at)
+                        return "merged"
+            remaining = waiting["began"] + ROOT_WAIT_S - time.monotonic()
+            if remaining <= 0:
+                return end("root-dirty", paths=waiting["paths"])
+            time.sleep(min(1, remaining))
+
+    def settle_after_merge():
+        """What follows the fast-forward that brought this item to main, its own or a group's."""
+        # What this landing brought is on main, so a landing that waits for it goes on.
+        landing.release()
+        # The fast-forward is final. Report cleanup and push failures independently.
+        try:
+            cleanup = subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root,
+                                     capture_output=True, text=True, errors="replace")
+            if cleanup.returncode:
+                detail = (cleanup.stderr or cleanup.stdout).strip()[-300:]
+                answer["warning"] = f"harness/item abandon exited {cleanup.returncode}: {detail}".rstrip(": ")
+        except OSError as error:
+            answer["warning"] = f"harness/item abandon failed: {error}"
+        try:
+            pushed = subprocess.run([os.path.join(root, "harness", "push-main")], cwd=root,
+                                    capture_output=True, text=True, errors="replace")
+            if pushed.returncode:
+                detail = (pushed.stderr or pushed.stdout).strip()[-200:]
+                answer["push"] = "failed: " + (detail or f"exit {pushed.returncode}")
+        except OSError as error:
+            answer["push"] = f"failed: {error}"
+        landing_group.forget(root, item)
+        return end("merged")
+
+    def landed_with_a_group(record, line=None):
+        """The answer of an item that the holder of the line brought to main."""
+        answer.update(commit=git(root, "rev-parse", "--short", record["commit"]).stdout.strip(),
+                      group=record["items"], built_s=record["built_s"])
+        # The holder records the built top and keeps its build; this does what a killed one left.
+        with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                done = record["top"] in (built_main.read(root) or [])
+            except (OSError, ValueError):
+                done = False
+            if not done:
+                tree = os.path.join(root, landing_group.TREE)
+                has_it = (git(root, "rev-parse", "HEAD").stdout.strip() == record["top"] and os.path.isdir(tree)
+                          and git(tree, "rev-parse", "HEAD", check=False).stdout.strip() == record["top"])
+                record_build(record["built"], record["top"], tree if has_it else None, record["since"])
+        if line is not None:
+            line.close()
+        return settle_after_merge()
+
     if os.path.realpath(os.getcwd()).startswith(os.path.realpath(wt)) or not os.path.isdir(wt):
         sys.exit("land: run it from the root checkout, for an item that has a worktree")
     if rebase_in_progress(wt):
@@ -676,6 +825,10 @@ def main():
     if status:
         paths, protected = dirty_paths(root, item, status)
         return end("dirty", paths=paths, protected=protected)
+    landing = landing_clashes.Landing(root, wt, item)
+    # A landing that was killed after its group brought main to its commit has nothing left to judge.
+    if record := landing_group.merged(root, item, head_of(wt)):
+        return landed_with_a_group(record)
     if stopped := rebase(root, wt, item):
         status, fields = stopped
         return end(status, **fields)
@@ -687,7 +840,6 @@ def main():
     if any(JUDGES.match(path) for path in changed) and not (item.startswith("harness/") and [kind for kind, _ in kinds] == ["fix"]):
         return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
     # No build or test runs while this waits for another landing.
-    landing = landing_clashes.Landing(root, wt, item)
     try:
         clashes, waited = landing.wait()
     except (landing_clashes.ClashError, OSError) as error:
@@ -778,25 +930,44 @@ def main():
     item_builds = any(BUILD_READS.match(path) for path in changed)
     line = None
     command_tip = None
+    # Set while a group was tried and nothing has built this tip itself.
+    unbuilt = False
     while True:
-        if item_builds and build_reads(built, "refs/heads/main"):
+        if item_builds and (unbuilt or build_reads(built, "refs/heads/main")):
             if line is None:
                 # Held until this process ends; the kernel frees the lock of a killed holder.
                 began = time.monotonic()
+                offer = None if command is not None or special(item) else head_of(wt)
                 try:
-                    line, others, unread = landing_line.enter(root, item)
-                except (landing_line.LineError, OSError) as error:
+                    line, others, unread, ticket = landing_line.enter(root, item, offer)
+                except (landing_line.LineError, landing_group.GroupError, OSError) as error:
                     return end("error", reason=f"could not wait in the line of landings: {error}")
                 answer.update(waited_s=round(time.monotonic() - began, 1), others_waiting=others, built_s=0.0)
                 if unread:
                     answer["rank_unread"] = unread
+                if record := landing_group.merged(root, item, head_of(wt)):
+                    return landed_with_a_group(record, line)
             if stopped := rebase(root, wt, item):
                 status, fields = stopped
                 return end(status, **fields)
             built = main_of_tip()
-            failed = build(output)
-            if failed is not None:
-                return failed
+            try:
+                if members := taken_along(ticket):
+                    unbuilt = True
+                    outcome = land_group(ticket, members, output)
+                    if outcome == "merged":
+                        break
+                    if outcome in ("again", "alone"):
+                        continue
+                    return outcome
+            except (landing_group.GroupError, landing_line.LineError) as error:
+                print(f"land: could not group the landings: {error}", file=sys.stderr, flush=True)
+                answer["group_failed"] = diagnostic(str(error).encode())
+                landing_group.withdraw(root, ticket)
+                continue
+            if failed := build(wt, ". harness/env.sh && exec " + BUILD, output):
+                return end(failed[0], **failed[1])
+            built_tip, unbuilt = head_of(wt), False
         if command is not None:
             tip = git(wt, "rev-parse", "HEAD").stdout.strip()
             if tip != command_tip:
@@ -850,32 +1021,15 @@ def main():
                                      "-m", f"Probe-Repair-Record: {record}").stdout.strip()
                     git(root, "merge", "-q", "--ff-only", target)
                     answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
-                    record_build(git(root, "rev-parse", "HEAD").stdout.strip())
+                    record_build(built_tip, git(root, "rev-parse", "HEAD").stdout.strip(), wt, began_at)
                     break
         remaining = waiting["began"] + ROOT_WAIT_S - time.monotonic()
         if remaining <= 0:
             return end("root-dirty", paths=waiting["paths"])
         time.sleep(min(1, remaining))
-    # What this landing brought is on main, so a landing that waits for it goes on.
-    landing.release()
-    # The fast-forward is final. Report cleanup and push failures independently.
-    try:
-        cleanup = subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root,
-                                 capture_output=True, text=True, errors="replace")
-        if cleanup.returncode:
-            detail = (cleanup.stderr or cleanup.stdout).strip()[-300:]
-            answer["warning"] = f"harness/item abandon exited {cleanup.returncode}: {detail}".rstrip(": ")
-    except OSError as error:
-        answer["warning"] = f"harness/item abandon failed: {error}"
-    try:
-        pushed = subprocess.run([os.path.join(root, "harness", "push-main")], cwd=root,
-                                capture_output=True, text=True, errors="replace")
-        if pushed.returncode:
-            detail = (pushed.stderr or pushed.stdout).strip()[-200:]
-            answer["push"] = "failed: " + (detail or f"exit {pushed.returncode}")
-    except OSError as error:
-        answer["push"] = f"failed: {error}"
-    return end("merged")
+    if line is not None:
+        landing_group.withdraw(root, ticket)
+    return settle_after_merge()
 
 
 if __name__ == "__main__":

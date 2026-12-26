@@ -1054,7 +1054,7 @@ CHECK_OWNERS = {
     r"python3 toolchain/(?:tests/test_(?:fetch|build)|acceptance/runner-tests/test_run)\.py": "implementer",
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|run_priority|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
-     r"|thirdparty_similarity|dispatch|land_builds|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records|land_trial)\.py"): "implementer",
+     r"|thirdparty_similarity|dispatch|land_builds|land_groups|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records|land_trial)\.py"): "implementer",
     r"python3 harness/tests/test_dispatch\.py ConsoleNameTests": "implementer",
     r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|build_units|build_kinds|first_build|private_text|hang_limits|check|tests_wait_for_check|dev|fuzz_flow|in_parts|one_test|app_recording|private_scenarios|hook_state|landing_clashes|overfit_check)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,

@@ -17,6 +17,7 @@ import sys
 import time
 
 sys.dont_write_bytecode = True
+import landing_group
 from long_run_worker import child_pids, enable_subreaper, reap_children
 
 TICKETS = "nashi-line"
@@ -80,12 +81,26 @@ def first_rank(root):
     return set(rank), None
 
 
-def enter(root, item):
+def ordered(root, queue):
+    """(the tickets in the order of the line, why a rank could not be read, or None): the items that
+    main already holds with their group, then the first rank, then who waited longest."""
+    rank, unread = first_rank(root)
+    return sorted(queue, key=lambda entry: (landing_group.merged(root, entry[1]) is None,
+                                            entry[1] not in rank, entry[0])), unread
+
+
+def queued(root):
+    """The landings that wait now, in the order of the line."""
+    return ordered(root, waiting(Path(root, ".git", TICKETS)))[0]
+
+
+def enter(root, item, tip=None):
     """Waits for the line and takes it. Returns (the open lock, to be kept until the process ends;
-    how many other landings waited then; why a rank could not be read, or None).
+    how many other landings waited then; why a rank could not be read, or None; the ticket). With a
+    `tip`, the holder of the line may take the landing along while it waits (landing_group).
 
     The kernel lock alone gives no order, so whoever gets it looks at the tickets and lets it go
-    again unless it is first: first rank first, then the longest wait."""
+    again unless it is first."""
     directory = Path(root, ".git", TICKETS)
     directory.mkdir(exist_ok=True)
     mine = f"{time.monotonic_ns():020d}-{os.getpid()}"
@@ -94,20 +109,21 @@ def enter(root, item):
         fcntl.flock(ticket, fcntl.LOCK_EX)
         ticket.write(item)
         ticket.flush()
+        if tip is not None:
+            landing_group.offer(root, mine, item, tip)
         os.replace(temporary, directory / mine)
         line = open(os.path.join(root, ".git", "nashi-land.lock"), "w")
         while True:
             # A landing of the version before waits here too, without a ticket.
             fcntl.flock(line, fcntl.LOCK_EX)
             queue = waiting(directory)
-            rank, unread = first_rank(root)
-            first = min(queue, key=lambda entry: (entry[1] not in rank, entry[0]), default=None)
-            if first is None or first[0] == mine:
+            listed, unread = ordered(root, queue)
+            if not listed or listed[0][0] == mine:
                 break
             fcntl.flock(line, fcntl.LOCK_UN)
             time.sleep(RETRY_S)
         (directory / mine).unlink(missing_ok=True)
-    return line, sum(name != mine for name, _ in queue), unread
+    return line, sum(name != mine for name, _ in queue), unread, mine
 
 
 def memory_limits():

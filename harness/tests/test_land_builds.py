@@ -25,11 +25,12 @@ from hang_limit import HANG_LIMIT
 BUILD = "tools/build --build-tests"
 COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/commit-main", "harness/env.sh",
           "harness/checkout_env.py", "harness/check-signature", "harness/check_details.py", "harness/holdout_names.py",
-          "harness/landing_clashes.py", "harness/landing_line.py", "tools/next-work",
+          "harness/landing_clashes.py", "harness/landing_line.py", "harness/landing_group.py",
+          "tools/next-work",
           "harness/failure-origin", "harness/replay_cases.py", "harness/check_worker.py", "harness/flaky_tests.py",
           "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py",
           "harness/record_files.py", "harness/land_trial.py", "harness/run_reaper.py", "harness/long_run_worker.py",
-          "tools/check", "toolchain/SWIFT_VERSION",
+          "tools/check", "toolchain/SWIFT_VERSION", "harness/rebase_forms.py",
           "harness/build_kind.py", "harness/work_differences.py"]
 HOOK = '''root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
 slug=$(basename "$(git rev-parse --show-toplevel)")
@@ -152,8 +153,11 @@ class LandBuilds(unittest.TestCase):
 
 
 class LineCase(LandBuilds):
+    # What the landings that `start` makes get after the item ID.
+    ARGUMENTS = ()
+
     def start(self, name, prefix=()):
-        process = subprocess.Popen([*prefix, "harness/land", "Demo/" + name], cwd=self.root, env=self.env,
+        process = subprocess.Popen([*prefix, "harness/land", "Demo/" + name, *self.ARGUMENTS], cwd=self.root, env=self.env,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
 
         def stop():
@@ -371,7 +375,9 @@ RANKED = ("## M1 First app first\n"
 
 
 class LineOrderTests(LineCase):
-    """land-result.md, "The line"."""
+    """land-result.md, "The line": landings with an item command, which are not taken along."""
+
+    ARGUMENTS = ("--command", "true")
 
     def test_the_first_rank_goes_first_then_who_waited_longest_and_a_killed_one_holds_up_nobody(self):
         with open(self.root / ".git/nashi-land.lock", "w") as line:

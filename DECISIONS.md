@@ -4,6 +4,15 @@ Format: number, date, purpose, situation, decision, rationale, rejected alternat
 
 Numbers are not reused. This file holds the decisions in force that nothing else states. The planner's daily review deletes an ADR that is no longer needed (PROMPT.md §4.6, ADR-0147): one that nothing outside this file cites, one whose rule is a tool with tests, one that records a single incident or a settled rule; an ADR that sources, the harness, `PROMPT.md` or `CLAUDE.md` cite by number goes only after the citation is rewritten, and an ADR that stays is reworded to read without the deleted one. The text of a deleted ADR is in git's history (those deleted on 2026-12-07 with the machinery the overhaul of ADR-0064 removed, cycles, shards, the merge queue, the build daemon and usage records, are on `backup/main-before-rewrite`). The order of the backlog and the reason an item waits are written in its line and its commit message, and an incident in the commit that answers it, not in an ADR. Where a kept ADR names a cycle, a shard or the queue, that is how the decision was reached then; the rules themselves are in `PROMPT.md` and the role prompts now, where an agent definition under `.claude/agents/` states each rule an ADR cites as R<n>.
 
+## ADR-0379 — A group of landings is built beside the items' worktrees and dropped when a member is gone
+
+- Purpose: fix how ADR-0373, decision (4), is carried out, so that a killed or stopped landing leaves nothing half done (source: item `harness/landing-together`).
+- Decision (1), where: the holder rebases the offered tips and builds the top in `.worktrees/_land-group`, never in a member's worktree or on its own branch. A landing killed at any moment leaves every item as it was. Rejected: detaching the holder's worktree at the top, which a kill would leave detached.
+- Decision (2), who knows: what landed is read from main. The holder writes each item's commit before the one fast-forward, and an item landed when main holds it. Rejected: the holder telling each member afterwards, which a killed holder never does.
+- Decision (3), a member that is gone: the group is dropped and built anew without it, although main would take it as well, since a landing that was stopped or cancelled must not land by another's hand. It costs one build.
+- Decision (4), a holder with an item command or a repair record takes none along: the command runs on the tip the landing lands, and the record names that tip and main under it.
+- Not verified: what the first build of `.worktrees/_land-group` costs, whose package is built from nothing once.
+
 ## ADR-0382 — The harness maximizes throughput; a busy machine is the means
 
 - Purpose: write down the objective by which the harness, and the console at its own discretion, decide how much runs at once (source: the human's instruction in the console, 2026-12-26: "adjust parallelism at your own discretion to maximize throughput. Maximizing throughput might need to be high level harness objective written down somewhere").

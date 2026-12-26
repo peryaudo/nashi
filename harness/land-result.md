@@ -79,6 +79,57 @@ earlier live landing brings waits for that one and rebases again, as
 `clash_wait_s` and `clashes`. `clash_unread` says that a source file or an
 `api-docs` document did not parse and nothing was compared. A comparison that cannot be made is `error`.
 
+## Groups
+
+Landings that wait in line are built once and land together (ADR-0373).
+`harness/landing_group.py` keeps what they tell each other, `harness/land`
+does the rest.
+
+A landing that enters the line offers the tip it passed
+(`.git/nashi-group/offer-<ticket>.json`, `{"item","tip"}`), unless it has an
+item command, a flaky repair record or a probe repair record of its own: such
+a landing is neither taken along nor takes others. The holder of the line that
+has an offer rebases itself as before and then goes through the waiting
+landings in the order of the line until it has at most three members. A member
+is taken when its branch and clean worktree still hold the offered tip and
+that tip rebases onto the one before it, with the rules of the landing's own
+rebase. A landing whose rebase meets a conflict stays where it is in line and
+lands behind the group alone, with the rules for a conflict. The rebases are
+made in the worktree `.worktrees/_land-group`; the members' branches and
+worktrees are not touched. The holder builds the top there with
+`tools/build --build-tests`, every unit of the target from nothing, once. A
+build of a killed holder that still runs there keeps the next holder from
+grouping.
+
+When main moved on by changes the build does not read, the chain is rebased
+again and the build stands. Otherwise, and when a member has ended, was
+stopped or changed, the group is dropped and formed anew from those that wait,
+with a new build. Main is fast-forwarded once, to the top, so it holds the
+whole group or nothing of it. A killed holder leaves the line to the others,
+which go on as landings that wait. A dirty root ends the holder as
+[A dirty root](#a-dirty-root) says, and the members go on.
+
+When the build of the group fails, nothing of it reaches main and no item is
+blamed: the offers are withdrawn, and the holder and then each member in the
+order of the line builds its own tip, as a landing alone does.
+
+Before the fast-forward the holder writes for each item
+`.git/nashi-group/merged-<slug>.json`:
+`{"item","tip","commit","top","built","items","since","built_s"}`, the item's
+tip and the commit that stands for it, the top, the top that was built, the
+items and the holder's start and build seconds. The record counts only while
+main holds `commit`. A waiting landing with such a record goes first in the
+line, answers and ends; so does a later landing of the item whose HEAD is
+`tip`, without a check. Each then removes its own worktree and record and
+pushes. The holder records the built top and keeps its build; a member does it
+where a killed holder left it undone. Only the top is a
+[built commit of main](failure-origin.md#built-commits-of-main).
+
+The answer of each item of a group has its own `commit` and `group`, the item
+IDs in their order, the holder first. `built_s` of a member is the holder's.
+`group_failed` says why no group could be made; the landing then goes on
+alone.
+
 ## A conflict found while the check runs
 
 While `make check` runs, the landing reads main's tip every 20 seconds.
