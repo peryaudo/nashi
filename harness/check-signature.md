@@ -51,7 +51,9 @@ After the names of the failed cases, `check-suites` prints what each one said,
 from the whole log, each line after `case said: ` (`harness/case_said.py`):
 
 - for a Python test, its blocks of the runner's report, from the `FAIL:` or
-  `ERROR:` line to the next rule after the traceback;
+  `ERROR:` line to the next rule after the traceback, whatever the message
+  holds; in a report cut off before that rule, to the next `tools/build: `
+  line;
 - for a Swift case, its `error:` lines, each with the lines of its message up
   to the next test or runner line;
 - where the Python tests do not account for `testSwiftPMBuildCommand`, the

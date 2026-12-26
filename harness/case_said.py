@@ -23,11 +23,11 @@ def python_blocks(lines):
         rule = next((at for at in range(start + 2, min(start + 4, len(lines))) if lines[at] == UNITTEST_BAR), None)
         if rule is None:
             continue
-        end = rule + 1
-        while end < len(lines) and not (lines[end] == UNITTEST_CASE_BAR or lines[end].startswith("tools/build: ")
-                                        or lines[end] == UNITTEST_BAR
-                                        and UNITTEST_TOTAL.fullmatch("".join(lines[end + 1:end + 2]))):
-            end += 1
+        end = next((at for at in range(rule + 1, len(lines)) if lines[at] == UNITTEST_CASE_BAR
+                    or lines[at] == UNITTEST_BAR and UNITTEST_TOTAL.fullmatch("".join(lines[at + 1:at + 2]))), None)
+        # A message may quote tools/build, so its line ends only a block of a report that was cut off.
+        if end is None:
+            end = next((at for at in range(rule + 1, len(lines)) if lines[at].startswith("tools/build: ")), len(lines))
         found.setdefault(header[1], []).extend(without_blank_end(lines[start + 1:end]))
     return found
 

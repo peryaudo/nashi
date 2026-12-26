@@ -484,6 +484,22 @@ class SelfTest(unittest.TestCase):
         # What the messages say names no further unit.
         self.assertEqual(self.units(text), {self.CASE, self.OTHER})
 
+    def test_a_line_of_tools_build_in_a_message_does_not_end_the_block(self):
+        trace = ("AssertionError: 3 != 0 : tools/build: work build\n"
+                 "tools/build: error: no such module\nlast line\n")
+        block = ["FAIL: " + self.CASE, "-" * 70, *trace.splitlines()]
+        report = self.python_report(("FAIL", self.CASE, trace))
+        for closed in (report, self.python_report(("FAIL", self.CASE, trace), ("ERROR", self.OTHER, "no\n"))):
+            with self.subTest(closed=closed):
+                text = self.python_log((self.CASE, self.OTHER)).replace(
+                    "nashi-python-tests: failed", closed + "nashi-python-tests: failed", 1)
+                self.assertEqual(self.said(text)[:len(block)], block)
+        # Without a closing rule, the runner's end stops the block.
+        cut = report[:report.index(self.RULE + "Ran ")]
+        text = self.python_log().replace("nashi-python-tests: failed", cut + "nashi-python-tests: failed", 1)
+        self.assertEqual(self.said(text)[:3], ["FAIL: " + self.CASE, "-" * 70, trace.splitlines()[0]])
+        self.assertNotIn("tools/build: error: /w/", "\n".join(self.said(text)))
+
     def test_an_unaccounted_python_run_says_the_blocks_beside_its_swift_case(self):
         text = self.python_log(("setUpClass (test_build.BuildTests)",)).replace(
             "nashi-python-tests: failed",
