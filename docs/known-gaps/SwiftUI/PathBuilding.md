@@ -26,3 +26,7 @@ did pixel probes of `SwiftUI/ShapeKinds` that `main` lists as passing.
 ## Not verified against the oracle
 
 Non-finite points, radii and angles trap. See also "Not probed" in the memo.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:692: `==` of a circular `RoundedCornerStyle` rounded rectangle path that was extended with `addLine` or `addRect`, against a path with the same elements built another way, is not verified; the target may give false.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:278: `strokedPath(_:)`, `trimmedPath(from:to:)`, drawing, and a following `addLine(to:)` on a path whose first element is from `addCurve` or `addQuadCurve` on an empty path are not verified.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:406: The `boundingRect` of `strokedPath(_:)` with a round line cap, for a path with a lone or trailing `move(to:)`, is not verified.
