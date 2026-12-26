@@ -48,6 +48,13 @@ compile on the target.
 - A recording of the label's frame and the shape's ends for a short and a too long `status` text in a font of `conformance/fonts`, alone and
   beside a `bottomBar` text, would settle it.
 
+## A `NavigationLink` or a custom-styled `Button` alone in a bar, not verified against the oracle
+
+- Open: a `NavigationLink`, or a `Button` under a `ButtonStyle` of the app's own, as the only item in `topBarTrailing` or `bottomBar`, with a
+  title wider than 36 points. Neither the recording of `Tests/ToolbarWidthsApp` nor a probe covers either.
+- The target keeps the whole title and gives 4 points a side in the navigation bar and 5 in the bottom toolbar (review finding).
+- A recording of the label's frame and the shape's ends for both, in a font of `conformance/fonts`, would settle it.
+
 ## Drawing
 
 - The glass of bars and groups (ADR-0301): each shape is the plain plate (251, 251, 255) with its shadow and rim.
