@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // An app of the item harness/scenario-swipe: what a drag of one finger reaches.
+// It is recorded twice, to see whether drags that rest end at the same places both times.
 import SwiftUI
 
 struct SwipeForm: View {

@@ -155,7 +155,14 @@ Inherited members
 ## Dragging
 
 A finger moves the content only through a session's live stream ([SessionRequests](../NashiHost/SessionRequests.md)) or
-the injected drag of the unit tests; no probe can touch (PROMPT.md §2.3a), and no recording of the oracle drags yet.
+the injected drag of the unit tests; no probe can touch (PROMPT.md §2.3a). An app scenario's `swipe` step drags on the
+oracle ([oracle/README.md](../../../oracle/README.md)); what `Tests/SwipeApp/recorded-trees.json` records of drags made at
+200 points a second with a rest before the lift:
+
+- D-drag3. The content goes less far than the finger. A SwiftUI `Form` dragged by 300 points moved by 286.33, and a
+  horizontal SwiftUI `ScrollView` dragged by 200 points moved by 185.33. A drag to the end stops at the end, and the drag
+  back at the start. A paged `ScrollView` of 300-point pages dragged by 200 from its first page rests on the second, and
+  dragged by 30 rests where it was.
 
 - D-drag1. A scroll view follows fingers and moves its origin with them [SV]. To tell scrolling from the use of a
   subview it waits briefly; a finger that moves far enough makes it cancel the subview's tracking and scroll [SV]. The

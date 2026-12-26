@@ -133,3 +133,15 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
   the footnote.
 - `control_size_spinner`, `_toggle`, `_slider` and `_picker` draw the whole screen several times and can take more than the 10 seconds a probe gets on a
   loaded machine. With a longer limit the last three pass.
+
+## A dragged slider
+
+Seen in `Tests/SwipeApp/recorded-trees.json`, step `slider`: a 338-point `Slider` in a `Form`, its thumb dragged from the
+middle by 60 points at 200 points a second, reads 64% on the simulator, the filled track 210.56 points wide (the thumb
+moved 41.56), and 70% on the target (the thumb moves the whole 60). One drag gives no rule; recordings of drags of several
+lengths and speeds would settle what the thumb does not follow.
+
+The same app shows, at every step, differences that no drag makes: the simulator has the `UISlider` inside the row's cell,
+the target beside the list; the hidden indicator of a horizontal `ScrollView` is 7 by 3 points at its trailing end, 84 (or
+73.67) by 3 at its leading end on the target; the form's hidden indicator lies 6 points lower; labels differ in width by up
+to 4 points (the fonts); and the target lists fewer of the form's rows off the screen.
