@@ -40,9 +40,34 @@
       "key": "scaleLayerWhole",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "drawOnLayerThenIndividually",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "drawOnLayerAndIndividuallyAgainstLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "drawOffLayerThenIndividually",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "drawOffLayerAndIndividuallyAgainstLayer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "drawOffReversedOrders",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "09537a3726c3c415bf725dbd21d40b946aec2f9284a9f516e3b6d13583e71b32"
+  "source_sha256": "d47ae14057d3e19b5b4ffa637d0be17507cb313a4207edd23e6960c8e4814b5a"
 }

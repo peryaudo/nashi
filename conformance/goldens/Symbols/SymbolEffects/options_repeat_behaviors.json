@@ -65,9 +65,24 @@
       "key": "behaviorThenNot",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "periodicCountEight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delayOnlyRepeating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "delayOnlyPeriodic",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2f0cc80115ea76ba31bea986eeaed02b70e067336589943e6e5085caf96b96db"
+  "source_sha256": "c4744018a41ff347ba79118ce14c084505a882561c20a35c6e70ead4fbbec40f"
 }

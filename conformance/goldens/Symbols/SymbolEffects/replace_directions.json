@@ -60,9 +60,19 @@
       "key": "layerAndDirectionAgainstDirection",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "downUpThenUpUp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wholeAndDirectionOrders",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d296428109946133226546f274d61bf1fc097d3aca2123663c6e8ca04d041567"
+  "source_sha256": "33165ce00623cdc8954f819ad3d5c83aa2d7da5fdbac06d6021e329c8c9d3072"
 }

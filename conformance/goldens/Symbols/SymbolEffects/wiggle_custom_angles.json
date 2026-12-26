@@ -60,9 +60,39 @@
       "key": "layerOrders",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "thirtyFullTurn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minusFortyFive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pastTurnDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pastTurnUp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leftThenCustom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanItself",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "93e70d6d17f7a8f6ae4d100e11fd6cd554e0b8fc7f0eaf16913246c7f575d528"
+  "source_sha256": "5c8ec4e6351537fb43b2f3c7873fb9809c0880d56adabfb9143b90c97ef66013"
 }

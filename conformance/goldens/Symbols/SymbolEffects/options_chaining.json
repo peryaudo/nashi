@@ -50,9 +50,14 @@
       "key": "speedKept",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "repeatingThenCount",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a8772898247c8c75f637e06390391901dffd78aea8038b0efea5442a8ee0e5b0"
+  "source_sha256": "8f4b6c38357b99d9c1bbfde43721af9c67e281247385463b21e686a05d575738"
 }
