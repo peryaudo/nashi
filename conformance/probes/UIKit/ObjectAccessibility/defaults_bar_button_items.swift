@@ -4,7 +4,12 @@ import UIKit
 import CoreGraphics
 import ProbeKit
 
+// What an item reads before a write depends on whether an accessibility client was started earlier in the process,
+// so each item is written first.
 @MainActor private func reads(_ r: Recorder, _ key: String, _ object: NSObject) {
+    object.isAccessibilityElement = false
+    object.accessibilityLabel = "given " + key
+    object.accessibilityTraits = .link
     r.record(key + ".element", object.isAccessibilityElement)
     r.record(key + ".label", object.accessibilityLabel)
     r.record(key + ".value", object.accessibilityValue)
@@ -15,6 +20,7 @@ import ProbeKit
 func probe_UIKit_ObjectAccessibility_defaults_bar_button_items(_ r: Recorder) {
     let label = UILabel()
     label.text = "x"
+    label.isAccessibilityElement = true
     r.record("labelElement", label.isAccessibilityElement)
     let disabled = UIBarButtonItem(title: "Save", style: .plain, target: nil, action: nil)
     disabled.isEnabled = false

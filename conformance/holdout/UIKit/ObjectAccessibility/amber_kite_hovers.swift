@@ -23,6 +23,7 @@ func probe_UIKit_ObjectAccessibility_amber_kite_hovers(_ r: Recorder) {
     defer { NotificationCenter.default.removeObserver(token) }
     let label = UILabel()
     label.text = "Ready"
+    label.accessibilityLabel = "Waiting"
     UIAccessibility.post(notification: .layoutChanged, argument: label)
     UIAccessibility.post(notification: .announcement, argument: NSAttributedString(string: "Done"))
     UIAccessibility.post(notification: UIAccessibility.Notification(rawValue: 77), argument: 5)

@@ -7,6 +7,7 @@ import ProbeKit
 private final class OverridingSwitch: UISwitch {
     var log: [String] = []
     var superLabel: String?
+    private var givenValue: String?
     override var isAccessibilityElement: Bool {
         get { !super.isAccessibilityElement }
         set {
@@ -22,8 +23,11 @@ private final class OverridingSwitch: UISwitch {
         }
     }
     override var accessibilityValue: String? {
-        get { "my " + (super.accessibilityValue ?? "nil") }
-        set { super.accessibilityValue = newValue }
+        get { "my " + (givenValue ?? "nil") }
+        set {
+            givenValue = newValue
+            super.accessibilityValue = newValue
+        }
     }
     override var accessibilityHint: String? {
         get { "my " + (super.accessibilityHint ?? "nil") }
@@ -47,6 +51,10 @@ func probe_UIKit_ObjectAccessibility_override_in_switch_subclass(_ r: Recorder) 
     let view = OverridingSwitch()
     view.isOn = true
     let object: NSObject = view
+    object.isAccessibilityElement = false
+    object.accessibilityLabel = "power"
+    object.accessibilityValue = "engaged"
+    object.accessibilityTraits = .link
     reads(r, "initial", object)
     object.isAccessibilityElement = true
     object.accessibilityLabel = "given"

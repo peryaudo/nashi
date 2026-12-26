@@ -44,4 +44,22 @@ func probe_UIKit_ObjectAccessibility_activate_views_and_label(_ r: Recorder) {
     view.isAccessibilityElement = true
     view.accessibilityTraits = .button
     r.record("buttonTraitView", view.accessibilityActivate())
+    let slider = UISlider(frame: CGRect(x: 20, y: 180, width: 180, height: 34))
+    slider.value = 0.75
+    let segments = UISegmentedControl(items: ["Day", "Week", "Month"])
+    segments.frame = CGRect(x: 20, y: 240, width: 240, height: 32)
+    segments.selectedSegmentIndex = 2
+    r.record("detachedSlider", slider.accessibilityActivate())
+    r.record("detachedSegments", segments.accessibilityActivate())
+    root.addSubview(slider)
+    root.addSubview(segments)
+    defer {
+        slider.removeFromSuperview()
+        segments.removeFromSuperview()
+    }
+    root.layoutIfNeeded()
+    r.record("attachedSlider", slider.accessibilityActivate())
+    r.record("attachedSegments", segments.accessibilityActivate())
+    r.record("sliderValue", Double(slider.value))
+    r.record("selectedSegment", segments.selectedSegmentIndex)
 }

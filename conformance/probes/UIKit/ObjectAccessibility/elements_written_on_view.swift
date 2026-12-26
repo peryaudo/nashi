@@ -22,6 +22,7 @@ func probe_UIKit_ObjectAccessibility_elements_written_on_view(_ r: Recorder) {
     let owner = UIView(frame: CGRect(x: 0, y: 0, width: 200, height: 100))
     let child = UILabel()
     child.text = "child"
+    child.isAccessibilityElement = true
     owner.addSubview(child)
     let stranger = NSObject()
     let other = UIView()

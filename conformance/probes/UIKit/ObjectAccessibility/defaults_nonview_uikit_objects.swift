@@ -23,5 +23,10 @@ func probe_UIKit_ObjectAccessibility_defaults_nonview_uikit_objects(_ r: Recorde
     controller.title = "Screen"
     dump(r, "controller", controller)
     dump(r, "gesture", UITapGestureRecognizer())
-    dump(r, "barItem", UIBarButtonItem(title: "Done", style: .plain, target: nil, action: nil))
+    // What an item reads before a write depends on whether an accessibility client was started earlier in the process.
+    let barItem = UIBarButtonItem(title: "Done", style: .plain, target: nil, action: nil)
+    barItem.isAccessibilityElement = true
+    barItem.accessibilityLabel = "Finish"
+    barItem.accessibilityTraits = .header
+    dump(r, "barItem", barItem)
 }

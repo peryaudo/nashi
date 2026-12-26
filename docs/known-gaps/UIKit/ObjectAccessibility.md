@@ -45,20 +45,3 @@ Waiting on types the target does not declare (`UIButton`, `UIAction`, `UIControl
 `activate_bare_control`, `activate_by_element_flag`, `activate_disabled_button`, `activate_enabled_button`,
 `activate_override_in_button_subclass`, `activate_switch`, `hint_defaults_attached_views`,
 `hint_defaults_detached_views`.
-
-Their recorded defaults of a label or a switch are those of an accessibility client, against the goldens of
-AccessibilityBasics (memo, "Defaults of labels and switches that differ between recordings"). A recording in a fresh
-launch that reads them before and after each call would settle it:
-
-| Probe | Records | Oracle | Target |
-|---|---|---|---|
-| `elements_written_on_view` | `initial` and `written.itemsAreElements`, the label | true | false |
-| `hint_and_value_written_on_views` | `labelText` | "Changed" | nil |
-| `override_in_label_subclass` | `initial.element`, `.label`, `.traits` | false, "my Total", 65600 | true, "my nil", 65536 |
-| `override_in_switch_subclass` | `initial.element`, `.value`, `.traits`, `written.value` | false, "my 1", 9007199254806529, "my 1" | true, "my nil", 65536, "my seven" |
-
-`defaults_bar_button_items` and `defaults_nonview_uikit_objects` (its `barItem.element`, `.label` and `.traits`) record
-a bar button item read under an accessibility client: an element titled by the item, with trait `button`. The target,
-with no session, gives false, nil and no trait, which `defaults_system_item_labels` records for the same system item
-`done`. No probe controls which of the two states it is recorded in or can have a launch of its own, so no recording is
-asked that would settle it.

@@ -47,6 +47,10 @@ func probe_UIKit_ObjectAccessibility_override_in_label_subclass(_ r: Recorder) {
     let view = OverridingLabel()
     view.text = "Total"
     let object: NSObject = view
+    object.isAccessibilityElement = false
+    object.accessibilityLabel = "sum"
+    object.accessibilityValue = "zero"
+    object.accessibilityTraits = .link
     reads(r, "initial", object)
     object.isAccessibilityElement = true
     object.accessibilityLabel = "given"

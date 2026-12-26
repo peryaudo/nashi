@@ -42,6 +42,7 @@ func probe_UIKit_ObjectAccessibility_hint_and_value_written_on_views(_ r: Record
     root.layoutIfNeeded()
     r.record("attachedViewHint", view.accessibilityHint)
     r.record("attachedLabelHint", label.accessibilityHint)
+    label.accessibilityLabel = "Heading"
     label.text = "Changed"
     r.record("labelHintAfterTextChange", label.accessibilityHint)
     r.record("labelText", label.accessibilityLabel)

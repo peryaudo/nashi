@@ -7,6 +7,7 @@ import ProbeKit
 private final class OverridingSlider: UISlider {
     var log: [String] = []
     var superLabel: String?
+    private var givenValue: String?
     override var isAccessibilityElement: Bool {
         get { !super.isAccessibilityElement }
         set {
@@ -22,8 +23,11 @@ private final class OverridingSlider: UISlider {
         }
     }
     override var accessibilityValue: String? {
-        get { "my " + (super.accessibilityValue ?? "nil") }
-        set { super.accessibilityValue = newValue }
+        get { "my " + (givenValue ?? "nil") }
+        set {
+            givenValue = newValue
+            super.accessibilityValue = newValue
+        }
     }
     override var accessibilityHint: String? {
         get { "my " + (super.accessibilityHint ?? "nil") }
@@ -47,6 +51,10 @@ func probe_UIKit_ObjectAccessibility_cedar_smoke_drifts(_ r: Recorder) {
     let view = OverridingSlider()
     view.value = 0.25
     let object: NSObject = view
+    object.isAccessibilityElement = true
+    object.accessibilityLabel = "level"
+    object.accessibilityValue = "quarter"
+    object.accessibilityTraits = .link
     reads(r, "initial", object)
     object.accessibilityLabel = "gain"
     object.accessibilityHint = "drag"

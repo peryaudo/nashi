@@ -31,6 +31,17 @@ func probe_UIKit_ObjectAccessibility_writes_on_framework_objects(_ r: Recorder) 
     controller.accessibilityLabel = "Editor"
     controller.accessibilityHint = "Edits a note"
     controller.isAccessibilityElement = true
+    let layer = CALayer()
+    layer.accessibilityLabel = "Badge"
+    layer.accessibilityValue = "8 new"
+    layer.accessibilityHint = "Shows the list"
+    layer.accessibilityTraits = [.link, .header]
+    layer.accessibilityFrame = CGRect(x: 15, y: -2.5, width: 70, height: 25)
+    layer.isAccessibilityElement = true
+    dump(r, "layer", layer)
+    layer.accessibilityValue = nil
+    layer.accessibilityLabel = ""
+    dump(r, "layerAgain", layer)
     dump(r, "item", item)
     dump(r, "color", color)
     dump(r, "controller", controller)

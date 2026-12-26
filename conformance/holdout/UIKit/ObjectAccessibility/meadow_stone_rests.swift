@@ -21,6 +21,10 @@ import ProbeKit
 func probe_UIKit_ObjectAccessibility_meadow_stone_rests(_ r: Recorder) {
     let owner = UIControl()
     let items: [NSObject] = [UILabel(), NSObject(), UISwitch(), CALayer()]
+    for item in items {
+        item.isAccessibilityElement = false
+    }
+    items[2].isAccessibilityElement = true
     owner.accessibilityElements = [items[3], items[0], items[2]]
     describe(r, "written", owner, items)
     owner.accessibilityElements = []

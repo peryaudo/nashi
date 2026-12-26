@@ -121,6 +121,11 @@ Each names the public probes that show it.
   recognizer's label with nil, its value with `""`, its traits and its frame, and leaves what was not written again
   (`writes_replaced_on_gesture_recognizer`).
 
+Unspecified until recorded: the defaults and written members of a `CALayer`, the inherited activation of a slider, a
+segmented control and a `CALayer`, and whether a slider's value or a selected segment changes
+(`defaults_value_and_collection_objects`, `writes_on_framework_objects`, `activate_views_and_label`,
+`activate_override_calling_inherited`).
+
 Not probed: the list of an `NSSet` or `NSDictionary` (the target gives none).
 
 ## A view given a list
@@ -149,14 +154,13 @@ The index on a view never given a list is `NSNotFound` too (last record of `view
 
 ## Bar button items
 
-- `defaults_nonview_uikit_objects`: an item made with the title "Done" is an element, with the title as label, no value
-  and no hint, the trait `button` and a zero frame.
-- U16 (`defaults_bar_button_items`): every item asked is an element with no value and the trait `button` (raw 1) alone:
-  a disabled one titled "Save" (no `notEnabled`), one with a nil title, one with an image and no title, the system
-  items `done` and `flexibleSpace`, and one with a custom label that has text. The labels are "Save" for the disabled
-  item and "Done" for the system item `done`, and nil for the rest, the custom view's text included. A `UILabel` with
-  text read as an element just before in the same probe (`labelElement`), so these were recorded in the state of the
-  next section.
+- U16 (an earlier version of `defaults_bar_button_items` and of `defaults_nonview_uikit_objects`, commits
+  804a678294 and d39b242bff, under the client state of "Two states of a process"): every item asked is an element with
+  no value and the trait `button` (raw 1) alone: one titled "Done", a disabled one titled "Save" (no `notEnabled`),
+  one with a nil title, one with an image and no title, the system items `done` and `flexibleSpace`, and one with a
+  custom label that has text. The labels are "Done" and "Save" for the titled items and "Done" for the system item
+  `done`, and nil for the rest, the custom view's text included. Both probes now write an item's members and read them
+  back (unspecified until recorded).
 - U18 (`defaults_system_item_labels`): each of the 26 system items, `done` included, is no element and reads a nil
   label and value and no trait. A `UILabel` with text read as no element just before (`labelElement`).
 
@@ -164,16 +168,19 @@ The two recordings of `done` differ with the label's, so an item follows the rul
 values of U16 while a session serves it and those of `NSObject` otherwise, and keeps written ones. Under a session the
 labels of the system items other than `done` and `flexibleSpace` are not recorded and end the process.
 
-## Defaults of labels and switches that differ between recordings
+## Two states of a process
 
-`override_in_label_subclass`, `override_in_switch_subclass`, `elements_written_on_view` and
-`hint_and_value_written_on_views` record, with no session, that a `UILabel` with text is an element labelled by the text
-with trait `staticText`, and that a `UISwitch` is an element with value "1" or "0": the values of "Under an
-accessibility client" in AccessibilityBasics, whose own probes record false, nil and no trait for the same reads. The
-probes of an area run in one launch in id order, so something an earlier probe did may have switched the process over;
-the recordings do not say what. A probe meant to tell, reading both between single calls, was discarded: three oracle
-runs did not agree on it. No probe can have a launch of its own, so the question is given up. The target keeps
-AccessibilityBasics.
+The oracle answers the probes of a request in one process. In some requests views and bar button items read the values
+of "Under an accessibility client" in AccessibilityBasics with no session: a `UILabel` with text is an element
+labelled by its text with trait `staticText`, a `UISwitch` is an element whose value is its state and stays so after a
+value is written, and a bar button item is an element with trait `button` (raw 1), no value, and its title as label
+("Done" also for the system item `done`, nil for an untitled, image or custom-view item and for `flexibleSpace`).
+Earlier versions of the `override_in_*`, `elements_written_on_view`, `hint_and_value_*` and `defaults_bar_*` probes
+recorded these (commits 804a678294 to d39b242bff). Other requests read false, nil and no trait
+(`defaults_system_item_labels`, AccessibilityBasics). Something an earlier probe of the process does switches it over;
+what is not identified. Constraint on probes: none records a default of a view or bar button item that differs between
+the two states; it writes the value before reading it. The target takes the client values only while a session serves
+it.
 
 ## Under an accessibility client
 
@@ -197,7 +204,7 @@ process when a session's tree is asked for and a view holds a written list.
 
 Public probes: `compile_*` for the declarations in `api-docs/UIKit.json`; `defaults_*` and `hint_defaults_*` (U1, U2);
 `writes_*`, `strings_*`, `elements_*`, `hint_and_value_*`, `frame_*` (U3–U5); `override_*` (U6); `activate_*`
-(U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). `defaults_bar_*` reads other bar button items (U16), and `view_list_*` the count and
+(U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). `defaults_bar_*` writes to other bar button items, and `view_list_*` the count and
 elements of a view given a list (U14, U15), `view_list_index_of_*` the index in it (U17), and
 `defaults_system_*` every system item (U18). `UITabBarItem` is not declared
 in `api-docs` and is not asked. Holdout probes repeat part of these

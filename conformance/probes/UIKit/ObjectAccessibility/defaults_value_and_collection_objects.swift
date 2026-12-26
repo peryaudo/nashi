@@ -30,6 +30,10 @@ func probe_UIKit_ObjectAccessibility_defaults_value_and_collection_objects(_ r: 
     dump(r, "color", UIColor(red: 0.2, green: 0.4, blue: 0.6, alpha: 1))
     dump(r, "image", UIImage())
     dump(r, "navigationItem", UINavigationItem(title: "Inbox"))
+    let layer = CALayer()
+    layer.name = "badge"
+    layer.frame = CGRect(x: 5, y: 6, width: 70, height: 25)
+    dump(r, "layer", layer)
     let entries = [NSObject(), NSObject()]
     let mutable = NSMutableArray(array: entries)
     dump(r, "array", mutable)
