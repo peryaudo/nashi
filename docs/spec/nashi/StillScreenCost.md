@@ -15,7 +15,7 @@ build, on the two screens of `Tests/NashiBuildTests/SwiftUIStillScreens.swift`
 - The pictures of texts, shapes, gradients and resampled images are painted when a layer's `contents`
   are first read, so a `tree` paints none of them. Shadows, clips and compositing were already work of
   the reader of a picture. The picture of a plain text without underline or strikethrough is kept by its
-  inputs; a resampled image is kept by its view, as before.
+  inputs; a resampled image is kept by its view, as before, and a shape view's picture by its node.
 - A trap met only while painting now ends the app at the first reading of a picture, not at the layout.
 - Each pass still walks the views of the whole screen. A change of one letter measures the new beginnings
   of the text and paints nothing until a picture is read.
