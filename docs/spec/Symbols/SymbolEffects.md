@@ -99,7 +99,9 @@ the only public way to tell values apart.
   `.byLayer`, `.wholeSymbol`, and likewise for the other types (`bounce_default_against_choices`,
   `other_types_default_against_choices`, `replace_directions`, `variable_color_combinations`).
 - U2. A later modifier of the same kind replaces the earlier: direction with direction, layer choice with
-  layer choice (`later_modifier_of_same_kind`, `replace_directions`).
+  layer choice (`later_modifier_of_same_kind`, `replace_directions`). On `.drawOn` and `.drawOff`,
+  `individually` replaces `byLayer`, and `reversed` is kept beside `individually` in either order
+  (`later_modifier_of_same_kind`).
 - U3. Modifiers of different kinds are both kept, in either order (`independent_modifiers_order`).
 - U4. Variable color has three kinds (`cumulative`/`iterative`, `reversing`/`nonReversing`,
   `hideInactiveLayers`/`dimInactiveLayers`): each is replaced within itself and the others survive
@@ -119,9 +121,12 @@ the only public way to tell values apart.
   both kept (`options_chaining`).
 - U11. `repeating` is `repeat(.periodic)`, `nonRepeating` is `repeat(1)`, and `repeat(n)` is
   `repeat(.periodic(n))`. `continuous` differs from `periodic`. A nil delay differs from 0, and a negative
-  delay from 0 (`options_repeat_behaviors`, `options_repeat_counts`).
-- U12. In `custom(angle:)`, `right` is 0, `down` 90, `left` 180 and `up` -90; 360 does not equal 0.
-  `forward`, `backward`, `clockwise` and `counterClockwise` are none of these (`wiggle_custom_angles`).
+  delay from 0. A delay without a count is kept: it differs from `periodic` and `repeating`
+  (`options_repeat_behaviors`, `options_repeat_counts`).
+- U12. In `custom(angle:)`, `right` is 0, `down` 90, `left` 180 and `up` -90. Angles are not reduced by
+  turns: 360 differs from 0, 390 from 30, 315 from -45, 450 from `down` and 630 from `up`. NaN does not
+  equal itself. `forward`, `backward`, `clockwise` and `counterClockwise` are none of these
+  (`wiggle_custom_angles`).
 - U13. `import UIKit` alone makes the `Symbols` names visible (`names_visible_through_uikit`).
 
 Nashi holds an effect as the choice made of each kind, and compares counts, speeds, delays and angles as
@@ -131,12 +136,10 @@ the numbers given.
 
 Nashi takes what each line says.
 
-- `custom(angle: 270)` against `up`: different, as 360 and 0 are.
-- `custom(angle:)` with NaN: not equal to itself, as `speed`.
-- `DrawOn` and `DrawOff`: `individually`, `byLayer` and `wholeSymbol` are one kind, the later replacing
-  the earlier; `reversed` and `nonReversed` are another. Would be settled by `.drawOn.byLayer.individually`
-  against `.individually` and `.byLayer`, and the same for `.drawOff`.
-- `RepeatBehavior.periodic(nil, delay: 1)` against `periodic`: different, the delay being kept.
+- `DrawOn` and `DrawOff`: `wholeSymbol` is of one kind with `individually` and `byLayer`, and
+  `reversed` and `nonReversed` replace each other. Would be settled by `.drawOn.individually.wholeSymbol`
+  against `.wholeSymbol`, the same for `.drawOff`, and `.drawOff.reversed.nonReversed` against
+  `.nonReversed`.
 
 ## Not specified
 
