@@ -22,6 +22,7 @@ import concurrent.futures
 import json
 import os
 from pathlib import Path
+import select
 import signal
 import subprocess
 import sys
@@ -192,11 +193,24 @@ def started_by(pid, token):
 
 
 def kill_all(pids):
-    for pid in pids:
-        try:
-            os.kill(pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+    """SIGKILL, and returns once each has ended: a killed process may go on exiting for a while."""
+    ends = []
+    try:
+        for pid in pids:
+            try:
+                ends.append(os.pidfd_open(pid))
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        deadline = time.monotonic() + HANG_LIMIT
+        for end in ends:
+            poller = select.poll()
+            poller.register(end, select.POLLIN)
+            if not poller.poll(max(0, deadline - time.monotonic()) * 1000):
+                raise RuntimeError(f"a killed process did not end in {HANG_LIMIT} seconds")
+    finally:
+        for end in ends:
+            os.close(end)
 
 
 def run_unit(ids):
