@@ -41,6 +41,13 @@ The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Anima
 The region in which a tap counts under `contentShape(_:eoFill:)`. No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). The memo's section "Not probed: hit testing" lists the points that
 would tell.
 
+## A probe near its time limit
+
+`SwiftUI/Shapes/pixels_stroke_outlines` stays one probe. A review finding of `SwiftUI/CanvasWhenSeen` asked to split its stroked shapes into two or more probes: it takes about 6.5 s of its 10 s on a quiet
+machine, with that item's drawing code as with main's, and timed out at a landing under load. It has a golden and is listed as passing, and the item's probe set is closed, so it is neither narrowed nor
+replaced (PROMPT.md §7.6, "Bound of the review"). Open: its cost is that of the product's stroking, which the backlog line `SwiftUI/StrokedCornerCost` is to lower. Until then it can time out again on a
+loaded machine. The recorded values are not in question.
+
 ## Beyond the bound of the item
 
 - Feedback that does not come to rest: a path or a corner radius that follows its own measured size.
