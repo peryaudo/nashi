@@ -104,6 +104,9 @@ keeps" as far as it speaks of the launch. From `Tests/SwipeApp/recorded-trees.js
   at y 830 on the target: a form in a sheet under other views. `cells_form_sheet`, `cells_form_stack` and
   `cells_list_sheet` record the frame before any scroll; until their goldens exist the difference is open, not verified
   against the oracle.
+- Open, not verified against the oracle: the cells after rows are inserted or removed in a list or a form that does not fill
+  the window (in a stack, a sheet, a pushed page or a tab). `cells_list_row_changes` and `cells_form_row_changes` change the
+  rows of full-window ones only, and the goal's ten probes are used up.
 - Cells made ahead of a drag: at step `up` the simulator has hidden cells for rows 16 and 17, below the bounds, that the
   target makes only when they come into sight. How far ahead it goes does not follow from one drag of a form that ends two
   rows later.
