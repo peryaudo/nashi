@@ -115,6 +115,11 @@ Each names the public probes that show it.
   trait bits without a name are kept up to all 64; a list keeps strings, numbers and nested arrays; and overrides in
   subclasses of a controller, a recognizer, an image view and a scroll view are read through base types (the `writes_*`,
   `hint_written_*`, `frame_written_stays_*`, `elements_holding_*`, `elements_reversed_*` and `override_in_*` probes).
+- U22: an override that answers true on every third call is what a read through `NSObject` returns, call by call
+  (`activate_override_with_changing_answers`). Writes through `NSObject` reach a control subclass's setters, and its
+  getters add to what `UIControl` reads (`override_in_control_subclass`). A second write replaces a gesture
+  recognizer's label with nil, its value with `""`, its traits and its frame, and leaves what was not written again
+  (`writes_replaced_on_gesture_recognizer`).
 
 Not probed: the list of an `NSSet` or `NSDictionary` (the target gives none).
 
