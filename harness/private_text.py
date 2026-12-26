@@ -18,7 +18,8 @@ The documented name of a member of an Apple type is free (ADR-0371): a quoted te
 the `name` of an entry of the index's api-docs/<Module>.json, a type and a member joined by dots,
 when the entry and an entry of the type have their own pages under
 developer.apple.com/documentation/<module>/ and no private clone declares the type or anything with
-the member's base name. harness/declared_names.swift (swift-syntax) reads the declarations. It is
+the member's base name. harness/declared_names.swift (swift-syntax) reads the declarations of Swift;
+every identifier of another text file but prose counts as declared, and so does an asset set's name. It is
 free as the value of `name` in that file and in the module's .md files under docs/spec/ and
 docs/known-gaps/. What cannot be read or parsed frees nothing.
 Exit 0: passes. 1: refused. 2: the check itself failed."""
@@ -56,8 +57,15 @@ MEMBER_NAME = re.compile(r"(?:[A-Za-z_]\w*\.)+[A-Za-z_]\w*(?:\((?:[A-Za-z_]\w*:)
 API_DOCS = re.compile(r"api-docs/([A-Za-z0-9]+)\.json")
 DOCUMENT = re.compile(r"docs/(?:spec|known-gaps)/([A-Za-z0-9]+)/.+\.md", re.DOTALL)
 NAME_LINE = re.compile(r'\s*"name"\s*:\s*"([^"\\]*)"\s*,?\s*')
-# Sources that may declare a name and that declared_names.swift does not read.
-UNREAD_SOURCES = (".c", ".h", ".m", ".mm", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".metal")
+# Sources whose names cannot be read: the C family, and models that Xcode derives other names from.
+UNREAD_SOURCES = (".c", ".h", ".m", ".mm", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".metal",
+                  ".xcdatamodel", ".xcdatamodeld", ".intentdefinition", ".mlmodel", ".mlpackage")
+# Files that declare nothing: prose and media.
+PROSE_AND_MEDIA = (".md", ".markdown", ".txt", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".heic", ".tiff", ".bmp",
+                   ".icns", ".pdf", ".ttf", ".otf", ".ttc", ".woff", ".woff2", ".mp3", ".m4a", ".wav", ".aac",
+                   ".caf", ".aiff", ".mp4", ".mov", ".ogg")
+# Directories of an asset catalog whose name Xcode makes a member of.
+ASSET_SETS = (".colorset", ".imageset", ".symbolset")
 COMPILE_SECONDS = 180
 
 
@@ -128,12 +136,18 @@ def clone_files(root):
     return texts
 
 
+def asset_names(stem):
+    """The lower-case forms of the member Xcode may make of an asset set's name."""
+    name = re.sub(r"[\W_]", "", stem).lower()
+    return {name, name.removesuffix("color"), name.removesuffix("image")}
+
+
 def clone_sources(root):
-    """The paths of the Swift files of every private clone, or None when a clone may declare names
-    that cannot be read here."""
-    paths = []
-    for name in private_apps(root):
-        clone = os.path.join(root, "apps", name, "src")
+    """(paths of the Swift files, names the other files of every private clone may declare, lower-case
+    names of asset sets), or None when a clone may declare names that cannot be read here."""
+    paths, names, assets = [], set(), set()
+    for app in private_apps(root):
+        clone = os.path.join(root, "apps", app, "src")
         if not os.path.lexists(clone):
             continue
         inside = os.path.realpath(clone) + os.sep
@@ -141,18 +155,34 @@ def clone_sources(root):
             subdirectories[:] = [d for d in subdirectories if d != ".git"]
             for entry in subdirectories + files:
                 path = os.path.join(directory, entry)
-                mode = os.lstat(path).st_mode
-                suffix = os.path.splitext(entry)[1].lower()
-                source = suffix == ".swift" or suffix in UNREAD_SOURCES
-                if stat.S_ISLNK(mode):
-                    # What a link inside the clone leads to is read where it stands.
-                    if (source or os.path.isdir(path)) and not (os.path.realpath(path) + os.sep).startswith(inside):
+                stem, suffix = os.path.splitext(entry)
+                suffix = suffix.lower()
+                if entry == ".git" or entry == ".DS_Store":
+                    continue
+                if suffix in UNREAD_SOURCES:
+                    return None
+                try:
+                    mode = os.lstat(path).st_mode
+                    if stat.S_ISLNK(mode):
+                        # What a link inside the clone leads to is read where it stands.
+                        if not (os.path.realpath(path) + os.sep).startswith(inside):
+                            return None
+                    elif stat.S_ISDIR(mode):
+                        if suffix in ASSET_SETS:
+                            assets |= asset_names(stem)
+                    elif not stat.S_ISREG(mode):
                         return None
-                elif source and not stat.S_ISDIR(mode):
-                    if suffix != ".swift" or not stat.S_ISREG(mode):
-                        return None
-                    paths.append(path)
-    return paths
+                    elif suffix == ".swift":
+                        paths.append(path)
+                    elif suffix not in PROSE_AND_MEDIA:
+                        with open(path, "rb") as f:
+                            text = decode(f.read())
+                        if text is None:
+                            return None
+                        names.update(re.findall(r"\w+", text))
+                except OSError as error:
+                    raise Failed("a file of a private app's clone cannot be read (%s)" % type(error).__name__)
+    return paths, names, assets
 
 
 def declared_names(paths):
@@ -229,14 +259,19 @@ def free_names(root, blocks, texts):
     free = {module: documented_members(module, texts) for module in modules}
     if not any(free.values()):
         return {}
-    paths = clone_sources(root)
-    declared = None if paths is None else declared_names(paths)
+    sources = clone_sources(root)
+    declared = None if sources is None else declared_names(sources[0])
     if declared is None:
         sys.stderr.write("private-text: no Apple name is free: a source of a private app cannot be read for its "
                          "declarations.\n")
         return {}
-    return {module: {name for name in names if not declared.intersection(name.split("(")[0].split("."))}
-            for module, names in free.items()}
+    _, others, assets = sources
+    declared |= others
+
+    def undeclared(name):
+        return not any(part in declared or part.lower() in assets for part in name.split("(")[0].split("."))
+
+    return {module: set(filter(undeclared, names)) for module, names in free.items()}
 
 
 def freed(place, line, quoted, free):

@@ -312,7 +312,7 @@ class PresentCloneTests(unittest.TestCase):
 MEMBER = "PaperMoon.tiltTheOrbit(by:)"
 PROPERTY = "PaperMoon.orbitTiltInDegrees"
 NESTED = "PaperMoon.Phase.waningCrescentShare"
-OWN = "LanternGroveController.kindleEveryLantern()"
+OWN = "LanternGrove.kindleEveryLantern()"
 UNFORMED = ("tiltTheOrbitOfMoon(by:)", "PaperMoon.tiltTheOrbit(by: Int)", "PaperMoon tilt.theOrbit")
 LONGER = "call PaperMoon.tiltTheOrbit(by:) twice"
 PAGES = "https://developer.apple.com/documentation/swiftui/"
@@ -423,10 +423,39 @@ class AppleMemberNameTests(unittest.TestCase):
         self.assertFree({self.API: api_docs(MOON_ENTRY)})
 
     def test_a_name_of_the_apps_own_with_a_made_up_page_is_refused(self):
-        write(self.source, "App/Grove.swift", "final class LanternGroveController {\n"
+        write(self.source, "App/Grove.swift", "final class LanternGrove {\n"
                                               "    func kindleEveryLantern() {}\n}\n")
-        types = [entry("LanternGroveController", "lanterngrovecontroller")]
-        self.assertEntryRefused(api_docs(entry(OWN, "lanterngrovecontroller/kindleeverylantern()"), types=types))
+        types = [entry("LanternGrove", "lanterngrove")]
+        self.assertEntryRefused(api_docs(entry(OWN, "lanterngrove/kindleeverylantern()"), types=types))
+
+    def test_a_name_of_the_apps_own_declared_in_another_language_is_refused(self):
+        types = [entry("LanternGrove", "lanterngrove")]
+        docs = api_docs(entry(OWN, "lanterngrove/kindleeverylantern()"), types=types)
+        script = "class LanternGrove {\n  kindleEveryLantern() {}\n}\n"
+        cases = {"grove.ts": script, "grove.js": script.encode("utf-16"), "grove": "#!/bin/sh\n" + script,
+                 "grove.py": "class LanternGrove:\n    def kindleEveryLantern(self): pass\n",
+                 "grove.sql": "CREATE FUNCTION kindleEveryLantern() RETURNS int;\n",
+                 "grove.json": '{"kindleEveryLantern": {}}\n'}
+        for name, content in cases.items():
+            with self.subTest(name):
+                write(self.source, "server/" + name, content)
+                self.assertEntryRefused(docs)
+                os.remove(os.path.join(self.source, "server", name))
+        self.assertFree({self.API: docs})
+
+    def test_an_asset_set_declares_the_member_named_after_it(self):
+        for number, directory in enumerate(("tilt-the-orbit.colorset", "TiltTheOrbitImage.imageset")):
+            with self.subTest(directory):
+                path = os.path.join(self.source, "Assets%d.xcassets" % number, directory)
+                os.makedirs(path)
+                self.assertEntryRefused(api_docs(MOON_ENTRY))
+                os.rmdir(path)
+
+    def test_prose_and_media_declare_nothing(self):
+        write(self.source, "README.md", "PaperMoon has tiltTheOrbit.\n")
+        write(self.source, "moon.png", b"\0tiltTheOrbit")
+        write(self.source, ".DS_Store", b"\0\1")
+        self.assertFree({self.API: api_docs(MOON_ENTRY)})
 
     def test_a_source_that_cannot_be_read_frees_nothing(self):
         cases = {
@@ -435,6 +464,10 @@ class AppleMemberNameTests(unittest.TestCase):
             "other language": lambda path: write(path, "Bridge.h", "void f(void);\n"),
             "link out": lambda path: os.symlink("/nowhere/x.swift", os.path.join(path, "Out.swift")),
             "fifo": lambda path: os.mkfifo(os.path.join(path, "Pipe.swift")),
+            "binary": lambda path: write(path, "lib.a", b"\0\1\2"),
+            "data model": lambda path: os.mkdir(os.path.join(path, "Store.xcdatamodeld")),
+            "intents": lambda path: write(path, "Ask.intentdefinition", "<plist/>\n"),
+            "script link out": lambda path: os.symlink("/nowhere/x.ts", os.path.join(path, "out.ts")),
         }
         for number, (case, make) in enumerate(cases.items()):
             with self.subTest(case):
