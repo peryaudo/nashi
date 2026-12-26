@@ -18,7 +18,15 @@ Numbers are not reused. This file holds the decisions in force that nothing else
 
 - Date: 2026-12-26.
 - Purpose: a process that shows many symbols keeps the memory of those it has used lately, not of all it has shown (item `SwiftUI/ProbesAtTheLimit`).
-- Measured, resident MB after 100 / 500 / 2000 pictures (100 pt), and after 100 and 200 resizable ones in a 300 pt frame: before, plain 115 / 323 / 1121, resizable 116 / 322 / 1128, frame 518, 965. With 3437af1228 (resizable symbols drawn at their frame's pixels) taken back, alone or with d2d09c155d (boxes of symbols): plain about 110 / 312 / 1113, resizable 61 / 62 / 45, frame 55, 56. After this decision: plain 102 / 127 / 163, resizable 102 / 138 / 151, frame 134, 147.
+- Measured, one process for each row and column, resident MB. A picture has the next of 630 symbol names and a point size of its own, `20 + index * 67 % 181` (20 to 200 pt); the frame pictures are the first 100 of these, resizable, one after another in 300 by 300 points.
+
+| Code | Plain after 100 / 500 / 2000 | `resizable()` after 100 / 500 / 2000 | 100 in the frame |
+|---|---|---|---|
+| Before this decision (main) | 130 / 427 / 1510 | 130 / 429 / 1514 | 518 |
+| 3437af1228 taken back | 130 / 428 / 1509 | 63 / 70 / 74 | 63 |
+| d2d09c155d and 3437af1228 taken back | 129 / 426 / 1506 | 63 / 69 / 62 | 52 |
+| After this decision | 128 / 150 / 161 | 129 / 156 / 169 | 174 |
+
 - Which change: 3437af1228. Its placed copy, with a bitmap as large as the frame, stayed on the cached image, so every resizable symbol shown stayed. Plain symbols grew the same before both changes. That item's own check could not have shown it: its tests draw a few symbols and neither they nor the probes read memory.
 - Decision: no image keeps a bitmap. One store, keyed by what is drawn, keeps the least recently used 64 MB, several times a screen's worth of pixels at the scale of 3, and always the newest. Images stay cached, so a second lookup answers the same object.
 - Rejected: `NSCache` (swift-corelibs evicts the cheapest entry first, which drops the small bitmaps and keeps the large); emptying on a screen's removal (a screen shown again would draw every symbol anew).
