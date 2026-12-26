@@ -46,3 +46,4 @@ there, and the goal's twelve probes are used up. One row through a filled 100 by
 - A material under a blur sees only what is inside the blur.
 - Replaying `recorded-trees.json` on the target times out: the app draws every row of the launch log before it answers, which takes minutes here.
 - What the oracle was not asked is under "Not probed" in the memo.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEngine.swift`:595: Whether a drag that starts on a `Toggle`'s switch inside a `ScrollView`, `List` or `Form` scrolls it, or swipes its row. The hosted switch is now what a hit test finds, and by reading the code the target's scroll view then does not take such a drag.
