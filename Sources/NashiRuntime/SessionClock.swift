@@ -767,6 +767,7 @@ public func nashiDispatchSemaphoreWait(_ semaphore: UnsafeMutableRawPointer, _ t
     Libdispatch.shared.semaphoreWait(semaphore, machineDeadline(timeout))
 }
 
+/// `DispatchGroup.wait` and, by libdispatch's `dispatch_block_wait`, `DispatchWorkItem.wait`.
 @_cdecl("dispatch_group_wait")
 public func nashiDispatchGroupWait(_ group: UnsafeMutableRawPointer, _ timeout: UInt64) -> Int {
     Libdispatch.shared.groupWait(group, machineDeadline(timeout))

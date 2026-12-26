@@ -113,8 +113,9 @@ final class Flag: @unchecked Sendable {
         clock_gettime(CLOCK_MONOTONIC, &time)
         return Double(time.tv_sec) + Double(time.tv_nsec) * 1.0e-9
     }
+    // The session's now lies further behind from here on than any limit below; the launch stays short.
+    usleep(200_000)
     func waits(_ name: String, _ wait: () -> Bool) {
-        usleep(200_000)
         let start = machine()
         let timedOut = wait()
         note("\\(name) \\(timedOut) \\(machine() - start >= 0.09)")
@@ -127,6 +128,16 @@ final class Flag: @unchecked Sendable {
         defer { group.leave() }
         return group.wait(timeout: .now() + 0.1) == .timedOut
     }
+    // Work that another queue finishes well within the limit, and work nothing runs.
+    func item(_ wait: (DispatchWorkItem) -> DispatchTimeoutResult) -> Bool {
+        let work = DispatchWorkItem { @Sendable in usleep(100_000) }
+        DispatchQueue.global().async(execute: work)
+        return wait(work) == .success
+    }
+    waits("item") { item { $0.wait(timeout: .now() + 30) } }
+    waits("wall-item") { item { $0.wait(wallTimeout: .now() + 30) } }
+    waits("idle-item") { DispatchWorkItem {}.wait(timeout: .now() + 0.1) == .timedOut }
+    waits("idle-wall-item") { DispatchWorkItem {}.wait(wallTimeout: .now() + 0.1) == .timedOut }
     waits("repeating") {
         let fired = DispatchSemaphore(value: 0)
         let repeating = DispatchSource.makeTimerSource(queue: .global())
@@ -334,7 +345,8 @@ class VirtualClockTests(unittest.TestCase):
             command("tree")
             self.assertEqual(lines(), [
                 "launched 0", "stands true true true", "semaphore true true", "wall-semaphore true true",
-                "group true true", "repeating true true", "launch-after 500", "deadline 501", "wall-deadline 502",
+                "group true true", "item true true", "wall-item true true",
+                "idle-item true true", "idle-wall-item true true", "repeating true true", "launch-after 500", "deadline 501", "wall-deadline 502",
                 "source 503", "wall-source 504", "clock 505", "clock-tolerant 506", "suspending 507",
                 "suspending-tolerant 508", "sleep 509", "sleep-for 511"])
 
