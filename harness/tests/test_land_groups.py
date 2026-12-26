@@ -27,6 +27,11 @@ HELD = "touch .git/building\nwhile [ ! -f .git/go ]; do sleep 0.05; done\n"
 
 
 class LandGroupTests(test_land_builds.LineCase):
+    def setUp(self):
+        super().setUp()
+        # The landing that checks this file sets it, which changes what a conflict answers.
+        self.env.pop("NASHI_REBASE_OWNERS", None)
+
     @contextlib.contextmanager
     def locked(self, name):
         with open(self.root / ".git" / name, "w") as lock:
