@@ -340,7 +340,7 @@ extension Picker: LayoutView {
         }
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: height) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
-            engine.accessibility.picker(enabled: environment.isEnabled, in: rect)
+            engine.accessibility.picker(in: rect)
             let control = node.hostedSegments ?? UISegmentedControl(frame: .zero)
             node.hostedSegments = control
             for subview in control.subviews { subview.removeFromSuperview() }

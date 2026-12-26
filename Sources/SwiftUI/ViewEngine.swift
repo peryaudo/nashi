@@ -389,7 +389,8 @@ internal struct SafeArea {
             finish(root)
             textEntry.endPass()
             systemParts = SystemPartsPreference { rendered[$0]?.value }
-            if let host { accessibility.publish(to: host, placing: globalRect) }
+            if let host { accessibility.publish(to: host, rightToLeft: host.traitCollection.layoutDirection == .rightToLeft,
+                                                 placing: globalRect) }
             environmentActions.apply(rendered, to: self)
             presentation?.apply(rendered, to: self)
             let actions = preferenceActions

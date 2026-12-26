@@ -178,22 +178,21 @@ class AccessibilityModifierTests(unittest.TestCase):
         self.assertEqual(compiled.returncode, 0, compiled.stderr)
         return executable
 
-    def test_writes_that_miss_a_lists_rows_end_the_process(self):
+    def test_writes_around_a_lists_rows_reach_each_row(self):
         with tempfile.TemporaryDirectory(prefix="nashi-accessibility-rows-") as scratch:
             executable = self.compile("SwiftUIAccessibilityListRows.swift", scratch)
-            for case, member in (("section", "View.accessibilityHidden(_:)"),
-                                 ("each", "View.accessibilityLabel(_:)"),
-                                 ("group", "View.accessibilityValue(_:)")):
+            # The list's own entry comes first; page 13 of Tests/ElementsOfRowsApp records these writes.
+            for case, expected in (("section", [(None, None)]),
+                                   ("each", [(None, None), ("all", None), ("all", None)]),
+                                   ("group", [(None, None), ("first", "both"), ("second", "both")]),
+                                   ("identified", [(None, None), ("first", None), ("second", None),
+                                                   ("inside", None)])):
                 with self.subTest(case=case):
                     session = Session(self, scratch, "accessibility-rows", "--arg=" + case)
                     session.command("install", "accessibility-rows", executable)
                     with session:
-                        self.assertIn(member + " on the rows of a List", session.ended())
-            with self.subTest(case="identified"):
-                session = Session(self, scratch, "accessibility-rows", "--arg=identified")
-                with session:
-                    labels = [element["label"] for element in listed(session.settled())]
-                    self.assertEqual(sorted(labels, key=str), [None, "first", "inside", "second"])
+                        elements = [(element["label"], element["value"]) for element in listed(session.settled())]
+                        self.assertEqual(sorted(elements, key=repr), sorted(expected, key=repr))
 
     def unlock(self, session):
         # The button's label is drawn text without a view, so the tap goes above the switch.

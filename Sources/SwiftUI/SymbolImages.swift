@@ -31,6 +31,11 @@ extension Image {
     }
 }
 
+/// A label reads its title alone, so its symbol is no element.
+private enum DecorativeSymbolKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
 /// The scale a view asks for; nil where none does, which is medium and in a navigation bar large.
 private enum ImageScaleKey: EnvironmentKey {
     static let defaultValue: Image.Scale? = nil
@@ -122,6 +127,7 @@ extension Image {
             return CGSize(width: dimension(offer.width, \.width), height: dimension(offer.height, \.height))
         }, zeroSpacingEdges: [.top, .bottom], draw: { rect, _ in
             guard var image = found, !rect.isEmpty else { return [:] }
+            if !environment[DecorativeSymbolKey.self] { engine.accessibility.symbol(symbol.name, in: rect) }
             // Resized whole, the natural size's part in the middle of the image fills the frame.
             if let caps, mode == .stretch, caps == EdgeInsets() {
                 let shown = Self.naturalSize(symbol, true, pointSize, weight, scale)
@@ -175,6 +181,7 @@ extension Label: LayoutView {
         let inBar = environment[BarItemKey.self]
         let inList = !inBar && engine.isBuildingList && !environment[ListHeaderKey.self]
         var iconEnvironment = environment
+        iconEnvironment[DecorativeSymbolKey.self] = true
         // The icon of a label in a light bar is a little short of black.
         if inBar && environment.foregroundPaint == nil && environment.tint == nil && environment.isEnabled
             && environment.colorScheme == .light && environment.buttonContent?.keepsBarColors != false {

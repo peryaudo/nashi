@@ -43,17 +43,18 @@ public nonisolated struct AccessibilityAttachmentModifier: ViewModifier {
         return layout
     }
 
-    // A stack around a group draws its members one by one, so each takes the writes.
+    // A stack around a group draws its members one by one, and a list takes its rows from the entries and
+    // the deferred rows: each takes the writes.
     @MainActor private func applied(_ layout: ViewLayout, engine: ViewEngine, environment: EnvironmentValues) -> ViewLayout {
-        if layout.deferredRow != nil { return unapplied(layout, engine: engine) }
         var result = layout
-        result.listEntries = layout.listEntries?.map { unapplied($0, engine: engine) }
-        if let members = layout.members {
-            if writes.contains(where: { if case .element = $0 { true } else { false } }) {
-                nashiUnimplemented("View.accessibilityElement(children:) on a group of views")
+        if let deferred = layout.deferredRow {
+            result.deferredRow = ListDeferredRow(node: deferred.node) {
+                applied(deferred.build(), engine: engine, environment: environment)
             }
-            result.members = members.map { applied($0, engine: engine, environment: environment) }
+            return result
         }
+        result.listEntries = layout.listEntries?.map { applied($0, engine: engine, environment: environment) }
+        result.members = layout.members?.map { applied($0, engine: engine, environment: environment) }
         let draw = layout.draw
         result.draw = { rect, proposal in
             engine.accessibility.apply(writes, environment: environment) { draw(rect, proposal) }
@@ -61,29 +62,14 @@ public nonisolated struct AccessibilityAttachmentModifier: ViewModifier {
         return result
     }
 
-    // A list takes its rows from the entries and the deferred rows, past the writes around them.
-    // What the rows take then is not recorded.
-    @MainActor private func unapplied(_ entry: ListEntry, engine: ViewEngine) -> ListEntry {
+    @MainActor private func applied(_ entry: ListEntry, engine: ViewEngine, environment: EnvironmentValues) -> ListEntry {
         switch entry {
-        case .row(let layout): .row(unapplied(layout, engine: engine))
-        case .footer(let layout): .footer(unapplied(layout, engine: engine))
+        case .row(let layout): .row(applied(layout, engine: engine, environment: environment))
+        case .footer(let layout): .footer(applied(layout, engine: engine, environment: environment))
         case .section(let header, let rows):
-            .section(header: unapplied(header, engine: engine), rows: rows.map { unapplied($0, engine: engine) })
+            .section(header: applied(header, engine: engine, environment: environment),
+                     rows: rows.map { applied($0, engine: engine, environment: environment) })
         }
-    }
-
-    @MainActor private func unapplied(_ layout: ViewLayout, engine: ViewEngine) -> ViewLayout {
-        var result = layout
-        if let deferred = layout.deferredRow {
-            result.deferredRow = ListDeferredRow(node: deferred.node) { unapplied(deferred.build(), engine: engine) }
-        } else {
-            let draw = layout.draw
-            result.draw = { rect, proposal in
-                engine.accessibility.listRow(without: writes)
-                return draw(rect, proposal)
-            }
-        }
-        return result
     }
 }
 
