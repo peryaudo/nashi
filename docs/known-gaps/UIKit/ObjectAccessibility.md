@@ -44,11 +44,6 @@ Waiting on types the target does not declare (`UIButton`, `UIAction`, `UIControl
 `activate_override_in_button_subclass`, `activate_switch`, `hint_defaults_attached_views`,
 `hint_defaults_detached_views`.
 
-Their `positions` records are -1 on the oracle and the positions on the target: the probe's `(read ?? []).map` takes
-`Optional.map` on Apple's compiler and `Array.map` on Nashi's. A probe with the list's type written out settles them:
-`elements_emptied_and_removed`, `elements_keep_owner_flag`, `elements_written_on_plain_object`,
-`elements_written_on_view`.
-
 Their recorded defaults of a label or a switch are those of an accessibility client, against the goldens of
 AccessibilityBasics (memo, "Defaults of labels and switches that differ between recordings"). A recording in a fresh
 launch that reads them before and after each call would settle it:

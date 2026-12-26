@@ -87,10 +87,10 @@ Each names the public probes that show it.
   mutable string keeps the old text; a written hint and frame read back with no window (`writes_on_plain_object`,
   `writes_stay_with_their_object`, `strings_written_from_mutable_string`, `hint_and_value_written_on_views`,
   `frame_written_without_window`).
-- U4: a written list reads back with its count, `[]` stays a list and nil removes it; the write changes no element flag
-  (`elements_written_on_plain_object`, `elements_emptied_and_removed`, `elements_keep_owner_flag`,
-  `elements_written_on_view`). Their `positions` records are -1 whatever the list holds, so order and identity are not
-  recorded; the target keeps the written array.
+- U4: a written list reads back with its count; `[]` stays a list and nil removes it. It holds the written objects
+  themselves in the written order, a repeated one as often as it was written, and a second write replaces the whole
+  list, on a plain object, a view and a label. The write changes no element flag (`elements_written_on_plain_object`,
+  `elements_emptied_and_removed`, `elements_keep_owner_flag`, `elements_written_on_view`).
 - U6: a read and a write through `NSObject` or `AnyObject` reach the override (`override_read_through_base_types`,
   `override_written_through_base_type`, `override_in_view_subclass`).
 - U7–U10: the inherited `accessibilityActivate()` returns false for every object, view and control asked, and runs no
@@ -102,12 +102,35 @@ Each names the public probes that show it.
 - U13: the four other notifications return, post nothing to `NotificationCenter.default` and change nothing on the
   argument (the `post_*` probes).
 
+## A view given a list
+
+`accessibilityElementCount()` and `accessibilityElement(at:)` of a `UIView` follow a list written to its
+`accessibilityElements`:
+
+- U14: the count is the list's, and the element at an index is the object the list holds there
+  (`view_list_count_and_elements`). After `[]` the count is 0; after nil it is `NSNotFound`
+  (9223372036854775807). The element at 0 is nil in both.
+- U15: the element is nil, and the call returns, at the index equal to the count and at -1 with a list, and at -1
+  after `[]` and after nil (`view_list_index_out_of_range`).
+
+`index(ofAccessibilityElement:)` of such a view is not recorded. Unspecified: confirm with a probe what it returns for
+an object in the list (its first position, for one written twice) and for one not in it (`NSNotFound` or another
+value).
+
 ## Bar button items
 
-`defaults_nonview_uikit_objects`: an item made with the title "Done" is an element, with the title as label, no value
-and no hint, the trait `button` and a zero frame. The target answers so for an item with a title or with no content, and
-keeps written values. It ends the process on the unwritten label of a system item, an image item without a title or a
-custom view, the unwritten traits of a disabled item or a custom view, and the unwritten element flag of a custom view.
+- `defaults_nonview_uikit_objects`: an item made with the title "Done" is an element, with the title as label, no value
+  and no hint, the trait `button` and a zero frame.
+- U16 (`defaults_bar_button_items`): every item asked is an element with no value and the trait `button` (raw 1) alone:
+  a disabled one titled "Save" (no `notEnabled`), one with a nil title, one with an image and no title, the system
+  items `done` and `flexibleSpace`, and one with a custom label that has text. The labels are "Save" for the disabled
+  item and "Done" for the system item `done`, and nil for the rest, the custom view's text included. A `UILabel` with
+  text read as an element just before in the same probe (`labelElement`), so these were recorded in the state of the
+  next section; no recording holds them outside it.
+
+The target answers these reads with the recorded values and keeps written ones. The labels of other system items are
+not recorded. They are one string per case of `UIBarButtonItem.SystemItem`, a domain no rule generates: it must be
+recorded whole.
 
 ## Defaults of labels and switches that differ between recordings
 
@@ -116,7 +139,9 @@ custom view, the unwritten traits of a disabled item or a custom view, and the u
 with trait `staticText`, and that a `UISwitch` is an element with value "1" or "0": the values of "Under an
 accessibility client" in AccessibilityBasics, whose own probes record false, nil and no trait for the same reads. The
 probes of an area run in one launch in id order, so something an earlier probe did may have switched the process over;
-the recordings do not say what. The target keeps AccessibilityBasics.
+the recordings do not say what. `aa_client_values_after_each_call`, meant to tell, has no golden: it was
+quarantined because three oracle runs did not agree. The target keeps AccessibilityBasics. Unspecified: confirm with
+a probe which call, if any, changes these reads, one call per launch, reading a label before and after it.
 
 ## Under an accessibility client
 
@@ -137,8 +162,7 @@ process when a session's tree is asked for and a view holds a written list.
 
 Public probes: `compile_*` for the declarations in `api-docs/UIKit.json`; `defaults_*` and `hint_defaults_*` (U1, U2);
 `writes_*`, `strings_*`, `elements_*`, `hint_and_value_*`, `frame_*` (U3–U5); `override_*` (U6); `activate_*`
-(U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). `aa_client_values_after_each_call` sorts
-first in the area, to read a label, a switch and a bar button item before and after single calls; `defaults_bar_*` reads
-other bar button items, and `view_list_*` the count and elements of a view given a list. `UITabBarItem` is not declared
+(U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). `defaults_bar_*` reads other bar button items (U16), and `view_list_*` the count and
+elements of a view given a list (U14, U15); `aa_client_values_after_each_call` is quarantined. `UITabBarItem` is not declared
 in `api-docs` and is not asked. Holdout probes repeat part of these
 behaviors with other inputs.
