@@ -13,14 +13,24 @@ The lines the commit adds, and its message, are refused for
     spaces in it included.
 Lines are compared without their outer white space. A line or text that a file on main holds does
 not count, and neither does an empty line. The output names files and line numbers, never a text.
+
+The documented name of a member of an Apple type is free (ADR-0371): a quoted text that is, whole,
+the `name` of an entry of the index's api-docs/<Module>.json, a type and a member joined by dots,
+when the entry and an entry of the type have their own pages under
+developer.apple.com/documentation/<module>/ and no private clone declares the type or anything with
+the member's base name. harness/declared_names.swift (swift-syntax) reads the declarations. It is
+free as the value of `name` in that file and in the module's .md files under docs/spec/ and
+docs/known-gaps/. What cannot be read or parsed frees nothing.
 Exit 0: passes. 1: refused. 2: the check itself failed."""
 import bisect
 import json
 import os
 import re
+import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 
 PRIVATE_APPS = ("fizzlemo-ios",)
 MIN_LINES, MIN_QUOTED, MIN_JAPANESE = 3, 20, 6
@@ -42,6 +52,13 @@ JAPANESE_LETTER = re.compile("[%s]" % LETTERS)
 STAGES = ([":(top)Sources"], [":(top,exclude)Sources", ":(top,exclude)conformance"], [":(top)conformance"])
 PATTERN_BYTES = 20000
 MESSAGE = "commit message"
+MEMBER_NAME = re.compile(r"(?:[A-Za-z_]\w*\.)+[A-Za-z_]\w*(?:\((?:[A-Za-z_]\w*:)*\))?", re.ASCII)
+API_DOCS = re.compile(r"api-docs/([A-Za-z0-9]+)\.json")
+DOCUMENT = re.compile(r"docs/(?:spec|known-gaps)/([A-Za-z0-9]+)/.+\.md", re.DOTALL)
+NAME_LINE = re.compile(r'\s*"name"\s*:\s*"([^"\\]*)"\s*,?\s*')
+# Sources that may declare a name and that declared_names.swift does not read.
+UNREAD_SOURCES = (".c", ".h", ".m", ".mm", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".metal")
+COMPILE_SECONDS = 180
 
 
 class Failed(Exception):
@@ -109,6 +126,126 @@ def clone_files(root):
                 if text is not None:
                     texts.append(text)
     return texts
+
+
+def clone_sources(root):
+    """The paths of the Swift files of every private clone, or None when a clone may declare names
+    that cannot be read here."""
+    paths = []
+    for name in private_apps(root):
+        clone = os.path.join(root, "apps", name, "src")
+        if not os.path.lexists(clone):
+            continue
+        inside = os.path.realpath(clone) + os.sep
+        for directory, subdirectories, files in os.walk(clone, onerror=raise_error):
+            subdirectories[:] = [d for d in subdirectories if d != ".git"]
+            for entry in subdirectories + files:
+                path = os.path.join(directory, entry)
+                mode = os.lstat(path).st_mode
+                suffix = os.path.splitext(entry)[1].lower()
+                source = suffix == ".swift" or suffix in UNREAD_SOURCES
+                if stat.S_ISLNK(mode):
+                    # What a link inside the clone leads to is read where it stands.
+                    if (source or os.path.isdir(path)) and not (os.path.realpath(path) + os.sep).startswith(inside):
+                        return None
+                elif source and not stat.S_ISDIR(mode):
+                    if suffix != ".swift" or not stat.S_ISREG(mode):
+                        return None
+                    paths.append(path)
+    return paths
+
+
+def declared_names(paths):
+    """The names the Swift files declare, or None when one of them cannot be parsed."""
+    toolchain = os.environ.get("NASHI_TOOLCHAIN")
+    swiftc = os.path.join(toolchain, "usr", "bin", "swiftc") if toolchain else shutil.which("swiftc")
+    if not swiftc or not os.path.isfile(swiftc):
+        raise Failed("there is no swiftc to read the declarations of a private app with")
+    libraries = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(swiftc))), "lib", "swift", "host")
+    modules = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "nashi-declared-names")
+    source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "declared_names.swift")
+    with tempfile.TemporaryDirectory() as scratch:
+        reader = os.path.join(scratch, "declared-names")
+        built = subprocess.run([swiftc, "-module-cache-path", modules, "-I", libraries, "-L", libraries,
+                                "-lSwiftSyntax", "-lSwiftParser", "-Xlinker", "-rpath", "-Xlinker", libraries,
+                                "-o", reader, source], capture_output=True, timeout=COMPILE_SECONDS)
+        if built.returncode != 0:
+            raise Failed("swiftc of harness/declared_names.swift exited %d" % built.returncode)
+        done = subprocess.run([reader], input=b"".join(os.fsencode(p) + b"\0" for p in paths), capture_output=True,
+                              timeout=COMPILE_SECONDS)
+    if done.returncode == 1:
+        return None
+    if done.returncode != 0:
+        raise Failed("the reader of declarations exited %d" % done.returncode)
+    return set(done.stdout.decode("utf-8").split("\n"))
+
+
+def unique_keys(pairs):
+    found = dict(pairs)
+    if len(found) != len(pairs):
+        raise ValueError("a key stands twice")
+    return found
+
+
+def own_page(name, url, module):
+    """Whether url is the page under the module's documentation that spells name."""
+    prefix = "https://developer.apple.com/documentation/%s/" % module.lower()
+    path = name.replace(".", "/").lower()
+    return (isinstance(url, str) and url.startswith(prefix)
+            and re.fullmatch(re.escape(path) + r"(?:-[0-9a-z]{3,6})?", url[len(prefix):]) is not None)
+
+
+def documented_members(module, texts):
+    """Those of the texts that the index's api-docs file of the module documents as a member of a
+    type, the type with a page of its own."""
+    done = subprocess.run(["git", "cat-file", "blob", ":api-docs/%s.json" % module], capture_output=True)
+    if done.returncode != 0:
+        return set()
+    try:
+        data = json.loads(done.stdout.decode("utf-8"), object_pairs_hook=unique_keys)
+        if data["module"] != module:
+            return set()
+        pages = {}
+        for entry in data["symbols"]:
+            pages.setdefault(entry["name"], []).append(entry.get("url"))
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
+        return set()
+
+    def documented(name):
+        return any(own_page(name, url, module) for url in pages.get(name, ()))
+
+    return {text for text in texts if MEMBER_NAME.fullmatch(text) and documented(text)
+            and documented(text.split("(")[0].rpartition(".")[0])}
+
+
+def module_of(place):
+    found = None if place == MESSAGE else API_DOCS.fullmatch(place) or DOCUMENT.fullmatch(place)
+    return found and found[1]
+
+
+def free_names(root, blocks, texts):
+    """{module: the texts that are free in that module's places}."""
+    modules = {module_of(place) for place, _, _ in blocks} - {None}
+    free = {module: documented_members(module, texts) for module in modules}
+    if not any(free.values()):
+        return {}
+    paths = clone_sources(root)
+    declared = None if paths is None else declared_names(paths)
+    if declared is None:
+        sys.stderr.write("private-text: no Apple name is free: a source of a private app cannot be read for its "
+                         "declarations.\n")
+        return {}
+    return {module: {name for name in names if not declared.intersection(name.split("(")[0].split("."))}
+            for module, names in free.items()}
+
+
+def freed(place, line, quoted, free):
+    """Those of the line's quoted texts that are free where the line stands."""
+    names = free.get(module_of(place), set())
+    if names and API_DOCS.fullmatch(place):
+        value = NAME_LINE.fullmatch(line)
+        names = names & {value[1]} if value else set()
+    return {name for name in names & quoted if not any(name != text and name in text for text in quoted)}
 
 
 def split_lines(data):
@@ -208,16 +345,17 @@ def line_runs(lines, clone, positions, counting):
     return refused
 
 
-def refusals(blocks, clone, positions, counting, texts):
+def refusals(blocks, clone, positions, counting, texts, free):
     found = {}
     for place, first, lines in blocks:
         stripped = [line.strip() for line in lines]
         for i in line_runs(stripped, clone, positions, counting):
             found.setdefault((place, "three or more lines in the app's order"), set()).add(first + i)
         for i, line in enumerate(lines):
-            for reason, extract in (("a quoted text of the app", quoted_texts),
-                                    ("Japanese text of the app", japanese_texts)):
-                if extract(line) & texts:
+            quoted = quoted_texts(line)
+            for reason, held in (("a quoted text of the app", quoted - freed(place, line, quoted, free)),
+                                 ("Japanese text of the app", japanese_texts(line))):
+                if held & texts:
                     found.setdefault((place, reason), set()).add(first + i)
     return found
 
@@ -249,11 +387,12 @@ def check(message_file):
     whole = "\0".join(files)
     texts = {t for _, _, lines in blocks for line in lines for t in quoted_texts(line) | japanese_texts(line)
              if t in whole}
+    free = free_names(root, blocks, texts)
     for paths in STAGES:
         held_lines, held_texts = held_on_main(counting, texts, paths)
         counting -= held_lines
         texts -= held_texts
-        found = refusals(blocks, clone, positions, counting, texts)
+        found = refusals(blocks, clone, positions, counting, texts, free)
         if not found:
             break
         # Only what a refusal would rest on is looked up further.

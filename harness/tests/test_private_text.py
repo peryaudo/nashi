@@ -4,6 +4,7 @@
 its own with a small app marked private. Every text of that app is invented here."""
 import json
 import os
+import re
 import resource
 import shutil
 import subprocess
@@ -305,6 +306,175 @@ class PresentCloneTests(unittest.TestCase):
             write(scratch, "message", SUBJECT)
             assert_check_is_quick(self, [sys.executable, "-I", os.path.join(REPO, "harness", "private_text.py"),
                                          os.path.join(scratch, "message")], root)
+
+
+# Names of an invented Apple module; the invented app's strings quote every one of them.
+MEMBER = "PaperMoon.tiltTheOrbit(by:)"
+PROPERTY = "PaperMoon.orbitTiltInDegrees"
+NESTED = "PaperMoon.Phase.waningCrescentShare"
+OWN = "LanternGroveController.kindleEveryLantern()"
+UNFORMED = ("tiltTheOrbitOfMoon(by:)", "PaperMoon.tiltTheOrbit(by: Int)", "PaperMoon tilt.theOrbit")
+LONGER = "call PaperMoon.tiltTheOrbit(by:) twice"
+PAGES = "https://developer.apple.com/documentation/swiftui/"
+MOON_APP = "".join('let text%d = "%s"\n' % (n, text) for n, text in enumerate(
+    (MEMBER, PROPERTY, NESTED, OWN, LONGER, *UNFORMED)))
+
+
+def entry(name, page, **fields):
+    return dict({"name": name, "kind": "func", "url": PAGES + page}, **fields)
+
+
+MOON_TYPES = [entry("PaperMoon", "papermoon"), entry("PaperMoon.Phase", "papermoon/phase")]
+MOON_ENTRY = entry(MEMBER, "papermoon/tilttheorbit(by:)-5dwxf")
+
+
+def api_docs(*entries, module="SwiftUI", types=MOON_TYPES):
+    return json.dumps({"module": module, "symbols": [*types, *entries]}, indent=2) + "\n"
+
+
+class AppleMemberNameTests(unittest.TestCase):
+    API = "api-docs/SwiftUI.json"
+    MEMO = "docs/spec/SwiftUI/Moon.md"
+    git = CommitTests.git
+
+    def setUp(self):
+        CommitTests.setUp(self)
+        shutil.copy2(os.path.join(REPO, "harness", "declared_names.swift"), os.path.join(self.work, "harness"))
+        self.source = os.path.join(self.root, "apps", "tiny", "src")
+        write(self.source, "App/Moon.swift", MOON_APP)
+
+    def commit(self, files, message=SUBJECT, role="implementer"):
+        """Commits the files {path: content} together in the item worktree; (exit status, stderr)."""
+        for path, content in files.items():
+            write(self.work, path, content)
+        self.git(self.work, "add", "--", *files)
+        head = self.git(self.work, "rev-parse", "HEAD")
+        done = subprocess.run(["git", "commit", "-q", "-m", message, "--", *files], cwd=self.work,
+                              env=dict(environment(), NASHI_ROLE=role), capture_output=True, text=True,
+                              timeout=HANG_LIMIT)
+        self.assertEqual(self.git(self.work, "rev-parse", "HEAD") != head, done.returncode == 0)
+        return done.returncode, done.stderr
+
+    def assertFree(self, files):
+        self.assertEqual(self.commit(files), (0, ""))
+
+    def assertRefused(self, place, files, **kwargs):
+        status, errors = self.commit(files, **kwargs)
+        self.assertNotEqual(status, 0)
+        self.assertRegex(errors, "private-text: %s: lines [0-9, -]+: a quoted text of the app\n" % re.escape(place))
+        for text in (MEMBER, PROPERTY, NESTED, OWN, LONGER, *UNFORMED, "tiltTheOrbit", "PaperMoon"):
+            self.assertNotIn(text, errors)
+        return errors
+
+    def assertEntryRefused(self, text, **kwargs):
+        self.assertRefused(self.API, {self.API: text}, **kwargs)
+
+    def test_the_name_passes_in_its_entry_and_its_documents(self):
+        docs = api_docs(MOON_ENTRY, entry(PROPERTY, "papermoon/orbittiltindegrees"),
+                        entry(NESTED, "papermoon/phase/waningcrescentshare"))
+        self.assertFree({self.API: docs,
+                         self.MEMO: "`%s` tilts; see “%s” and \"%s\".\n" % (MEMBER, PROPERTY, NESTED),
+                         "docs/known-gaps/SwiftUI/Moon.md": "- `%s` traps.\n" % MEMBER})
+
+    def test_the_name_passes_in_a_document_of_a_later_commit(self):
+        self.assertFree({self.API: api_docs(MOON_ENTRY)})
+        self.assertFree({self.MEMO: "`%s`\n" % MEMBER})
+
+    def test_a_document_without_an_entry_is_refused(self):
+        self.assertRefused(self.MEMO, {self.MEMO: "`%s`\n" % MEMBER})
+
+    def test_text_that_is_not_a_type_and_a_member_is_refused(self):
+        for name in UNFORMED:
+            with self.subTest(name):
+                page = name.replace(".", "/").lower()
+                types = MOON_TYPES + [entry(name.split("(")[0].rpartition(".")[0], "papermoon")]
+                self.assertEntryRefused(api_docs(entry(name, page), types=types))
+
+    def test_an_entry_whose_page_does_not_spell_it_is_refused(self):
+        pages = ("papermoon/tilttheorbit", "papermoon/tiltTheOrbit(by:)", "othermoon/tilttheorbit(by:)",
+                 "papermoon/tilttheorbit(by:)-swift.method", "papermoon/tilttheorbit(by:)/more")
+        urls = [PAGES + page for page in pages]
+        urls += ["https://developer.apple.com/documentation/uikit/papermoon/tilttheorbit(by:)",
+                 "https://example.com/documentation/swiftui/papermoon/tilttheorbit(by:)", None]
+        for url in urls:
+            with self.subTest(url):
+                self.assertEntryRefused(api_docs(dict(MOON_ENTRY, url=url)))
+
+    def test_a_type_without_a_page_of_its_own_is_refused(self):
+        for types in ([], [entry("PaperMoon", "papermoon/phase")], [entry("PaperMoon:Sendable", "papermoon")]):
+            with self.subTest(types=types):
+                self.assertEntryRefused(api_docs(MOON_ENTRY, types=types))
+
+    def test_a_declared_type_or_member_is_refused(self):
+        declarations = (
+            "struct PaperMoon {}", "typealias PaperMoon = Int", "func tiltTheOrbit() {}",
+            "extension Text { private func tiltTheOrbit(by x: Int) {} }", "var tiltTheOrbit = 1",
+            "enum E { case tiltTheOrbit }", "class `tiltTheOrbit` {}",
+            "#if os(iOS)\nfunc tiltTheOrbit() {}\n#endif", "#if false\n#else\nstruct PaperMoon {}\n#endif",
+            "func f(_ x: Int?) { if case let .some(tiltTheOrbit) = x { _ = tiltTheOrbit } }",
+            "func f() { let (a, tiltTheOrbit) = (1, 2) }")
+        for declaration in declarations:
+            with self.subTest(declaration):
+                write(self.source, "App/Declared.swift", declaration + "\n")
+                self.assertEntryRefused(api_docs(MOON_ENTRY))
+
+    def test_a_mention_that_declares_nothing_leaves_the_name_free(self):
+        write(self.source, "App/Uses.swift", "extension PaperMoon { func use() { tiltTheOrbit(by: 1) } }\n")
+        self.assertFree({self.API: api_docs(MOON_ENTRY)})
+
+    def test_a_name_of_the_apps_own_with_a_made_up_page_is_refused(self):
+        write(self.source, "App/Grove.swift", "final class LanternGroveController {\n"
+                                              "    func kindleEveryLantern() {}\n}\n")
+        types = [entry("LanternGroveController", "lanterngrovecontroller")]
+        self.assertEntryRefused(api_docs(entry(OWN, "lanterngrovecontroller/kindleeverylantern()"), types=types))
+
+    def test_a_source_that_cannot_be_read_frees_nothing(self):
+        cases = {
+            "syntax": lambda path: write(path, "Bad.swift", "struct {{{\n"),
+            "encoding": lambda path: write(path, "Bad.swift", b"let a = \"\xff\"\n"),
+            "other language": lambda path: write(path, "Bridge.h", "void f(void);\n"),
+            "link out": lambda path: os.symlink("/nowhere/x.swift", os.path.join(path, "Out.swift")),
+            "fifo": lambda path: os.mkfifo(os.path.join(path, "Pipe.swift")),
+        }
+        for number, (case, make) in enumerate(cases.items()):
+            with self.subTest(case):
+                directory = os.path.join(self.source, "case%d" % number)
+                os.mkdir(directory)
+                make(directory)
+                errors = self.assertRefused(self.API, {self.API: api_docs(MOON_ENTRY)})
+                self.assertIn("private-text: no Apple name is free", errors)
+                shutil.rmtree(directory)
+
+    def test_an_api_docs_file_that_cannot_be_parsed_frees_nothing(self):
+        good = api_docs(MOON_ENTRY)
+        cases = {"no JSON": good + "}", "a key twice": good.replace('"module"', '"module": "SwiftUI",\n  "module"'),
+                 "another module": api_docs(MOON_ENTRY, module="UIKit"),
+                 "no list": json.dumps({"module": "SwiftUI", "name": MEMBER}, indent=2)}
+        for case, text in cases.items():
+            with self.subTest(case):
+                self.assertRefused(self.MEMO, {self.API: text, self.MEMO: "`%s`\n" % MEMBER})
+
+    def test_the_name_is_refused_elsewhere(self):
+        self.assertFree({self.API: api_docs(MOON_ENTRY)})
+        for place in ("Sources/moon.swift", "docs/spec/UIKit/Moon.md", "docs/known-gaps/UIKit/Moon.md",
+                      "docs/spec/SwiftUI/Moon.txt", "docs/SwiftUI/Moon.md", "api-docs/UIKit.json"):
+            with self.subTest(place):
+                self.assertRefused(place, {place: '"name": "%s",\n' % MEMBER})
+        with self.subTest("BACKLOG.md"):
+            self.assertRefused("BACKLOG.md", {"BACKLOG.md": "`%s`\n" % MEMBER}, role="planner")
+        with self.subTest("commit message"):
+            self.assertRefused("commit message", {"Sources/plain.swift": "let a = 1\n"},
+                               message=SUBJECT + "Adds `%s`.\n" % MEMBER)
+
+    def test_another_field_of_the_api_docs_file_is_refused(self):
+        self.assertEntryRefused(api_docs(dict(MOON_ENTRY, note=MEMBER)))
+
+    def test_part_of_a_longer_quoted_text_is_refused(self):
+        self.assertFree({self.API: api_docs(MOON_ENTRY)})
+        for number, line in enumerate(('"%s"' % LONGER, "“use `%s` here”" % MEMBER)):
+            with self.subTest(line):
+                place = "docs/spec/SwiftUI/Longer%d.md" % number
+                self.assertRefused(place, {place: line + "\n"})
 
 
 if __name__ == "__main__":
