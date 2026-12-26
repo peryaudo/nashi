@@ -542,6 +542,7 @@ nashi snapshot [-o <dir>]            Capture ui, screenshot, and the recent logs
 nashi logs [--tail <n>] [--since <cursor>] [--level debug|info|error]
                                      The app's logs. Also returns a cursor for next time
 nashi diff <snapshotA> <snapshotB>   Structural diff of two snapshots
+nashi audio                          The app's audio players and audio session by their public state, without a sound device (ADR-0376)
 ```
 
 #### Waiting and verification
