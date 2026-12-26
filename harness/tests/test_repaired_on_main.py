@@ -234,6 +234,16 @@ class FlowTest(Repaired):
     def implementers(self):
         return [call["task"] for call in self.calls() if call["role"] == "implementer"]
 
+    def test_a_refused_answer_is_explained_in_the_log_of_the_run(self):
+        write(self.path / "harness/failure-origin", """#!/bin/sh
+echo '{"version":4,"item":[],"main":[],"varying":[]}'
+""", 0o755)
+        git(self.root, "commit", "-qm", "answer in an unknown version", "--", "harness/failure-origin")
+        result = self.run_reports([self.checks(["mine"], None)])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual(sum(line.endswith(" harness/failure-origin answer refused: unknown answer version")
+                             for line in (self.run_dir / "log").read_text().splitlines()), 1)
+
     def test_only_repaired_failures_land_again_without_a_worker(self):
         self.commit_main("fails", "shared")
         result = self.run_reports([self.checks(["shared"], "")])
@@ -337,11 +347,11 @@ class ReaderTest(unittest.TestCase):
     def test_the_log_names_the_broken_condition_and_no_unit(self):
         said = []
         stand_in = SimpleNamespace(
-            steps=SimpleNamespace(log=said.append), item="x", broken_origin=self.item.broken_origin,
+            steps=SimpleNamespace(note_refusal=lambda *note: said.append(note)), item="x", broken_origin=self.item.broken_origin,
             land_answer=lambda *_: dict(item=[["c", "sealed-name"]], main=[], varying=[], version=3))
         self.assertIsNone(self.item.failure_origin(stand_in, "report", self.signature))
-        self.assertEqual(said, ["harness/failure-origin answer refused: "
-                                "a unit of item is not of the signature or stands twice"])
+        self.assertEqual(said, [("harness/failure-origin",
+                                 "a unit of item is not of the signature or stands twice")])
 
 
 if __name__ == "__main__":

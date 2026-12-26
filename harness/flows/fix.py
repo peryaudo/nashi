@@ -1060,7 +1060,7 @@ class Item(ItemStart):
         answer = self.land_answer(".", f"NASHI_CHECK_OUTPUT={quote(path)} harness/failure-origin "
                                   f"--version {ORIGIN_VERSION} {self.item}")
         if broken := self.broken_origin(answer, signature):
-            self.steps.log(f"harness/failure-origin answer refused: {broken}")
+            self.steps.note_refusal("harness/failure-origin", broken)
             return None
         unobserved = answer.get("unobserved", [])
         if unobserved:

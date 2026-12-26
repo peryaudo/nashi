@@ -1199,6 +1199,10 @@ class Driver:
         with report.with_suffix(".units.json").open("xb") as kept:
             kept.write(answer.read_bytes())
 
+    def note_refusal(self, script, condition):
+        """The log says which condition of a script's answer the flow refused it for."""
+        self.log(f"{script} answer refused: {condition}")
+
     def keep_origin(self, step, answer):
         target = self.step_output(step).with_suffix(".origin.json")
         pending = target.with_suffix(".tmp")
