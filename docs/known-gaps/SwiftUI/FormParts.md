@@ -108,3 +108,5 @@ Single pixels of text and corner edges (PROMPT.md §7.6):
 - `form_colors_dark`: a card corner's pixel is 0.015686 against 0.031373.
 - `toggle_long_title_wraps`: a row of glyph ink is counted as a sixth separator against five; frames and switches match.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/FormParts.swift`:195: LabeledContent in a list row whose label nests a Label inside another view, such as an HStack of a Text and a Label with a system image: the position of the label and of the nested icon.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TextFields.swift`:353: A focused `TextField` in a `List` or `Form` row scrolled out of sight, whose bound text the app changes before more is typed: what the field shows and what is written to the binding.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/FormControls.swift`:275: The height that a `Slider` stacked vertically with other views, for example two sliders in a `VStack`, takes in a row of a plain `List`, and the row's height.
