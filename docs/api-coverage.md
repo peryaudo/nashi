@@ -25,7 +25,7 @@ Unattributed member references excluded: 716367.
 | QuartzCore | 446 | 425 | 425 | 100.0% | 26/26 | 100.0% |
 | Security | 165 | 165 | 165 | 100.0% | 9/9 | 100.0% |
 | SwiftData | 447 | 425 | 398 | 93.6% | 17/21 | 80.9% |
-| SwiftUI | 80402 | 76422 | 25277 | 33.0% | 56/154 | 36.3% |
+| SwiftUI | 80402 | 76422 | 26576 | 34.7% | 64/154 | 41.5% |
 | UIKit | 32299 | 30685 | 22439 | 73.1% | 122/194 | 62.8% |
 | UserNotifications | 600 | 573 | 531 | 92.6% | 21/26 | 80.7% |
 
@@ -137,7 +137,7 @@ Unimplemented rows in the top 95% (4).
 
 ## SwiftUI
 
-Unimplemented rows in the top 95% (98).
+Unimplemented rows in the top 95% (90).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
@@ -167,7 +167,6 @@ Unimplemented rows in the top 95% (98).
 | Group.init() | members | 421 | SwiftUI/Group: area is not listed in conformance/TARGET_AREAS.txt |
 | ForEach.init(_:) | members | 367 | SwiftUI/ForEach: area is not listed in conformance/TARGET_AREAS.txt |
 | Text.init(verbatim:) | members | 366 | SwiftUI/TextType: area is not listed in conformance/TARGET_AREAS.txt |
-| ScrollView | types | 364 | SwiftUI/ScrollContainers: its compile probe SwiftUI/ScrollContainers/compile_scroll_view is not listed in conformance/PASSING.txt |
 | Font | types | 357 | SwiftUI/Font: area is not listed in conformance/TARGET_AREAS.txt |
 | Toggle | types | 344 | SwiftUI/Toggle: area is not listed in conformance/TARGET_AREAS.txt |
 | ProgressView | types | 340 | SwiftUI/ProgressView: area is not listed in conformance/TARGET_AREAS.txt |
@@ -182,11 +181,9 @@ Unimplemented rows in the top 95% (98).
 | Circle.init() | members | 299 | SwiftUI/Circle: area is not listed in conformance/TARGET_AREAS.txt |
 | GeometryReader | types | 297 | SwiftUI/GeometryReader: area is not listed in conformance/TARGET_AREAS.txt |
 | GeometryReader.init() | members | 292 | SwiftUI/GeometryReader: area is not listed in conformance/TARGET_AREAS.txt |
-| AppStorage | types | 280 | SwiftUI/AppStorage: its compile probe SwiftUI/AppStorage/compile_members is not listed in conformance/PASSING.txt |
 | Section.init() | members | 278 | SwiftUI/Section: area is not listed in conformance/TARGET_AREAS.txt |
 | Transaction | types | 259 | SwiftUI/Animation: area is not listed in conformance/TARGET_AREAS.txt |
 | UIHostingController | types | 230 | SwiftUI/UIHostingController: area is not listed in conformance/TARGET_AREAS.txt |
-| ScrollView.init() | members | 226 | SwiftUI/ScrollContainers: its compile probe SwiftUI/ScrollContainers/compile_scroll_view is not listed in conformance/PASSING.txt |
 | ViewModifier | types | 220 | SwiftUI/ViewModifier: area is not listed in conformance/TARGET_AREAS.txt |
 | EdgeInsets | types | 214 | SwiftUI/EdgeInsets: area is not listed in conformance/TARGET_AREAS.txt |
 | EnvironmentValues | types | 211 | SwiftUI/EnvironmentValues: area is not listed in conformance/TARGET_AREAS.txt |
@@ -208,7 +205,6 @@ Unimplemented rows in the top 95% (98).
 | List.init() | members | 134 | SwiftUI/ListType: area is not listed in conformance/TARGET_AREAS.txt |
 | Form.init() | members | 133 | SwiftUI/Form: area is not listed in conformance/TARGET_AREAS.txt |
 | Image.init(icon:) | members | 130 | No area: no api-docs entry |
-| Menu | types | 124 | SwiftUI/Menus: its compile probe SwiftUI/Menus/compile_menus is not listed in conformance/PASSING.txt |
 | Section.init(_:) | members | 115 | SwiftUI/Section: area is not listed in conformance/TARGET_AREAS.txt |
 | Toggle.init(isOn:) | members | 109 | SwiftUI/Toggle: area is not listed in conformance/TARGET_AREAS.txt |
 | Picker.init(_:selection:) | members | 102 | SwiftUI/Picker: area is not listed in conformance/TARGET_AREAS.txt |
@@ -216,12 +212,9 @@ Unimplemented rows in the top 95% (98).
 | RoundedRectangle.init(cornerRadius:style:) | members | 101 | SwiftUI/RoundedRectangle: area is not listed in conformance/TARGET_AREAS.txt |
 | Gradient.Stop | types | 100 | SwiftUI/Gradients: an unimplemented trap names Gradient.Stop |
 | UnitPoint | types | 97 | SwiftUI/UnitPoint: an unimplemented trap names UnitPoint<br>SwiftUI/UnitPoint: area is not listed in conformance/TARGET_AREAS.txt |
-| Menu.init() | members | 91 | SwiftUI/Menus: its compile probe SwiftUI/Menus/compile_menus is not listed in conformance/PASSING.txt |
-| GridItem | types | 88 | SwiftUI/LazyGrids: its compile probe SwiftUI/LazyGrids/compile_grid_declarations is not listed in conformance/PASSING.txt |
 | Animation | types | 84 | SwiftUI/Animation: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(_:icon:) | members | 84 | No area: no api-docs entry |
 | Angle | types | 76 | SwiftUI/Angle: area is not listed in conformance/TARGET_AREAS.txt |
-| ScrollView.init(_:) | members | 75 | SwiftUI/ScrollContainers: its compile probe SwiftUI/ScrollContainers/compile_scroll_view is not listed in conformance/PASSING.txt |
 | ToolbarContent | types | 75 | SwiftUI/ToolbarContent: area is not listed in conformance/TARGET_AREAS.txt |
 | Label.init(_:icon:) | members | 72 | No area: no api-docs entry |
 | Label.init() | members | 68 | SwiftUI/Label: an unimplemented trap names Label.init(_:image:)<br>SwiftUI/Label: api-docs names no compile probe<br>SwiftUI/Label: area is not listed in conformance/TARGET_AREAS.txt |
@@ -233,7 +226,6 @@ Unimplemented rows in the top 95% (98).
 | Transaction.date | members | 61 | No area: no api-docs entry |
 | GeometryProxy | types | 58 | SwiftUI/GeometryProxy: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(role:) | members | 54 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
-| LazyVGrid | types | 51 | SwiftUI/LazyGrids: its compile probe SwiftUI/LazyGrids/compile_grid_declarations is not listed in conformance/PASSING.txt |
 | ColorScheme | types | 48 | SwiftUI/EnvironmentTypes: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(_:action:) | members | 47 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
 | EdgeInsets.init() | members | 47 | SwiftUI/EdgeInsets: area is not listed in conformance/TARGET_AREAS.txt |

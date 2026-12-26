@@ -17,7 +17,7 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 | Combine | 7341 | 7338 | 100.0% |
 | CoreFoundation | 40 | 40 | 100.0% |
 | CoreGraphics | 5130 | 4952 | 96.5% |
-| CoreText | 756 | 751 | 99.3% |
+| CoreText | 852 | 843 | 98.9% |
 | CryptoKit | 50 | 50 | 100.0% |
 | DeviceCheck | 20 | 20 | 100.0% |
 | Dispatch | 10 | 10 | 100.0% |
@@ -28,8 +28,8 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 | QuartzCore | 923 | 907 | 98.3% |
 | Security | 40 | 40 | 100.0% |
 | SwiftData | 439 | 426 | 97.0% |
-| SwiftUI | 3899 | 3456 | 88.6% |
-| UIKit | 6869 | 6407 | 93.3% |
+| SwiftUI | 4616 | 4069 | 88.1% |
+| UIKit | 6925 | 6461 | 93.3% |
 | UserNotifications | 229 | 229 | 100.0% |
 <!-- status:end -->
 
