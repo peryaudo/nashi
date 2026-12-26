@@ -25,7 +25,9 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 - The oracle's one-pixel-per-point bitmap of `drawHierarchy` holds filtered values near a painted edge, and the target's holds the flat colors. Probes sample at least four points from an edge.
 - A style layer on a view inside a scroll view that touches the safe area (the memo's S4). Seen in sessions of the target alone, on a 402 by 874 screen: in a `ScrollView`, a pinned header,
   an unpinned header, a row of a `LazyVStack` and a view of a `VStack` are cut at the safe area's edge they lie across (y 62 or y 840), and one starting at y 840 or below it is not painted. A row
-  of a plain `List` across y 840 is painted whole. The case `.safe` of `Sources/SwiftUI/Modifiers.swift` takes the scroll view's frame, without insets, for the screen. What iOS paints is not recorded.
+  of a plain `List` across y 840 is painted whole. The case `.safe` of `Sources/SwiftUI/Modifiers.swift` takes the scroll view's frame, without insets, for the screen. What iOS paints is asked by
+  the `scrolled_*` probes (memo, "Scrolled content"), not yet recorded. Beyond them, open and not verified against the oracle: a scroll by a drag or during an animation, a horizontal or nested
+  scroll view, pinned footers, the dark scheme, other list styles, and `overlay`.
 
 ## Public probes left failing
 

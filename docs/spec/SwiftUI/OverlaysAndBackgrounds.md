@@ -10,7 +10,7 @@ Answers cited by name below are public goldens; a bare probe name is one of `Swi
 ## Scope
 
 What must match is the global frame of the modified view, of the views layered on it and of their neighbors, the order of drawing and of preference values, and the color at sample points, for views at rest
-and of ordinary sizes. At most 50 public probes.
+and of ordinary sizes. At most 50 public probes for the forms, and at most 12 more for style layers inside scrolled content (S4).
 
 ## Sources
 
@@ -153,6 +153,19 @@ steps past one of them); the statements below rest on samples away from an edge 
 - H9. `shape_state_updates` records `path(in:)` in the first step and when the background's color changes, not when only the host is evaluated again. The probe uses `ObservedObject`.
 - H10. An inset shape paints inside the inset (`shape_inset_argument`).
 
+## Scrolled content (S4, not yet answered)
+
+What a style layer paints on a view in a `ScrollView` or `List` that lies in, on or near the safe area's edges is asked by the `scrolled_*` probes; no golden of them is recorded yet. Each takes the
+frames of the marked views and samples columns of the window at least four points from every expected and measured edge. The view under test, the views before and after it each have a style
+background of their own color.
+
+- At rest, across y 840 (red ending at 830, at 840, across it and starting beyond it): `scrolled_stack_bottom_at_rest`, `scrolled_lazy_row_bottom_at_rest`,
+  `scrolled_unpinned_header_bottom_at_rest`, `scrolled_pinned_header_bottom_at_rest`, `scrolled_list_row_bottom_at_rest` (rows 44 high, the smallest of a list, so the lengths before red differ).
+- At the top: `scrolled_top_edge_at_rest` (the four containers), `scrolled_top_edge_after_scroll_to` (plain stack and lazy row), `scrolled_pinned_header_stuck_and_pushed`.
+- After `scrollTo` at the bottom: `scrolled_bottom_edge_after_scroll_to`. `List` after `scrollTo`: `scrolled_list_rows_after_scroll_to`.
+- Edge sets, a narrow view and a scroll view ending above y 840: `scrolled_edge_sets_and_limits`.
+- A pinned header of text across y 840: `scrolled_text_header_across_bottom`.
+
 ## Not probed
 
 - Materials and container shapes: not declared. Animated changes of a layer.
@@ -164,4 +177,6 @@ steps past one of them); the statements below rest on samples away from an edge 
 - A hierarchical style layer in the label of a disabled button, of a button under `tint` or under `foregroundStyle`, or in a list's header under `foregroundStyle`: the target traps. A sample of each
   level in each place would settle them.
 - `.tertiary`, `.quaternary` and `.quinary` as the style of a layer, and `.primary` or `.secondary` under a gradient or under a level of a color: the target traps. A sample of each would settle them.
-- The default background in a sheet, where `systemBackground` may be elevated; a style layer on a view inside a scroll view that touches the safe area (S4).
+- The default background in a sheet, where `systemBackground` may be elevated.
+- Style layers in scrolled content (S4) beyond the `scrolled_*` probes: a scroll by a drag or during an animation, a horizontal or nested scroll view, pinned footers, the dark scheme, other list
+  styles, and `overlay`.
