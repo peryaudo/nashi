@@ -4,8 +4,8 @@
   {"id": "add", "action": "tap", "element": {"type": "button", "label": "Add"}, "point": [0.5, 0.578],
    "wait": {"snapshot": {"fixtures": [], "changed": false}}},
   {"id": "again", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "add-again", "action": "tap", "element": {"type": "button", "label": "Add"}, "point": [0.5, 0.578],
-   "wait": {"snapshot": {"fixtures": [], "changed": false}}},
   {"id": "turn", "action": "rotate", "orientation": "landscape",
+   "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "add-turned", "action": "tap", "element": {"type": "button", "label": "Add"}, "point": [0.5, 0.578],
    "wait": {"snapshot": {"fixtures": [], "changed": false}}},
   {"id": "again-turned", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}}]}

@@ -64,18 +64,20 @@ Not implemented (those declared trap with their name):
 
 ## Turns that the simulator's app did not follow
 
-Earlier scenarios of `Tests/RelaunchApp`, whose app answers all orientations to
-`application(_:supportedInterfaceOrientationsFor:)`, turned the device to landscape and the simulator's window stayed
-402 by 874 at that step and every later one. The target turns such an app (874 by 402), and `tools/app-scenario` makes
-each turn as its step says, so those scenarios do not replay. Each is the `recorded-trees.json` of the commit named:
+Five recordings of earlier forms of `Tests/RelaunchApp`, whose delegate then answered all orientations to
+`application(_:supportedInterfaceOrientationsFor:)`, turned the device to landscape, and the simulator's window stayed
+402 by 874 at that step and every later one. The target turns such an app (874 by 402). The recordings were replaced,
+since the app's source changed.
 
-| Commit | App | The turn came |
-|---|---|---|
-| efca68bf46 | SwiftUI `App` | after a tap, a `relaunch` |
-| 5b6a0ffc96 | SwiftUI `App` | right after the launch |
-| 8d5e998350 | view hosted under a UIKit delegate | after a tap, a `relaunch` |
-| 7b9d3d87ab | view hosted under a UIKit delegate | right after the launch |
+| App | What the running process had before the turn |
+|---|---|
+| SwiftUI `App` | nothing; it was launched by a `relaunch` |
+| SwiftUI `App` | nothing; it was the first launch |
+| view hosted under a UIKit delegate | nothing; it was launched by a `relaunch` |
+| view hosted under a UIKit delegate | nothing; it was the first launch |
+| view hosted under a UIKit delegate | a tap; it was launched by a `relaunch` |
 
-`Tests/XcodeGenRecordingApp`, a UIKit app answering the same, turns after a permission alert was answered. In none of
-the four had the running process been touched before the turn. Whether that is the cause is not known; an app recorded
-turned before and after a first tap would tell.
+`Tests/XcodeGenRecordingApp`, a UIKit app answering the same, turned after a permission alert was answered. The cause
+of the difference is not known. `Tests/RelaunchApp` now answers portrait alone, so its recording holds no turned
+interface and no relaunch of an app that had turned. A recording of `Tests/XcodeGenRecordingApp` without its
+permission step, and one of a turned app that is then launched again, would settle it.

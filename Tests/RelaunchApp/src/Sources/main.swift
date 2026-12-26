@@ -64,7 +64,8 @@ func recordEndings() {
     }
 }
 
-// A UIKit app that hosts the view, its delegate answering all orientations as in Tests/XcodeGenRecordingApp.
+// A UIKit app that hosts the view. It stays upright when the device turns: the recordings of it did not follow a
+// turn when it answered all orientations (docs/known-gaps/NashiHost/Orientation.md).
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
@@ -79,7 +80,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication,
                      supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
-        .all
+        .portrait
     }
 }
 
