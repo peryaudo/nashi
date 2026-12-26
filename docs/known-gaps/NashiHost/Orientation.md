@@ -64,12 +64,9 @@ Not implemented (those declared trap with their name):
 
 ## A turn after a relaunch
 
-`Tests/RelaunchApp/recorded-trees.json` records an app whose delegate answers all orientations, ended and launched
-again by a `relaunch` step and then turned to landscape. The simulator's window stays 402 by 874 at the turn, at the
-tap after it and after a second relaunch with the device on its side. The target turns such an app (874 by 402 after
-`nashi set orientation landscape`), so `tools/app-scenario` turns its session after a relaunch only as the recording
-shows. Two earlier runs that failed, with no committed recording, showed the same, one of them without the delegate's
-method. The recording does not tell whether this comes from the simulator, from XCTest's relaunch or from a SwiftUI
-app: a turn without a relaunch before it is recorded only for a UIKit app (`Tests/XcodeGenRecordingApp`), and no
-recording shows a relaunch after the interface itself turned. A scenario that turns first and then relaunches would
-settle that.
+Recordings of an earlier scenario of `Tests/RelaunchApp` (commit efca68bf46, `Tests/RelaunchApp/recorded-trees.json`
+there) turned the device to landscape after a `relaunch` step: the simulator's window stayed 402 by 874 at the turn,
+at the tap after it and after a second relaunch with the device on its side. The target turns such an app (874 by
+402), and `tools/app-scenario` makes the turn the step says, so such a scenario does not replay. It is not known
+whether this comes from the simulator, from XCTest's relaunch or from a SwiftUI app. `Tests/RelaunchApp` now turns
+before its first relaunch.

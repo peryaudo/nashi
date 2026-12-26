@@ -17,6 +17,17 @@ struct SnapshotWait: Decodable {
     let match: [SnapshotSelector]?
 }
 
+// The fixture protocol marks what it served with `served-<index>`. Before a relaunch the marks are set
+// aside, so that a wait counts what the new process was served; app_scenario.py still counts them all.
+func setAsideServedFixtures(in directory: URL) throws {
+    let files = FileManager.default
+    for name in try files.contentsOfDirectory(atPath: directory.path) where name.hasPrefix("served-") {
+        let aside = directory.appendingPathComponent("earlier-" + name)
+        if files.fileExists(atPath: aside.path) { try files.removeItem(at: aside) }
+        try files.moveItem(at: directory.appendingPathComponent(name), to: aside)
+    }
+}
+
 struct SnapshotDocument: Decodable {
     struct Record: Decodable {
         let kind: String

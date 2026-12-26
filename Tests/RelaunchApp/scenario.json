@@ -1,11 +1,11 @@
 {"version": 1, "project": "project.yml", "target": "Relaunch", "logPrefix": "Relaunch: ", "fixtures": [],
  "steps": [
   {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "add", "action": "tap", "element": {"type": "button", "label": "Add"}, "point": [0.5, 0.578],
-   "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "again", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
   {"id": "turn", "action": "rotate", "orientation": "landscape",
    "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "add-turned", "action": "tap", "element": {"type": "button", "label": "Add"}, "point": [0.5, 0.609],
+  {"id": "add-turned", "action": "tap", "element": {"type": "button", "label": "Add"}, "point": [0.5, 0.578],
    "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "again-turned", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}}]}
+  {"id": "again-turned", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "add", "action": "tap", "element": {"type": "button", "label": "Add"}, "point": [0.5, 0.578],
+   "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "again", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}}]}

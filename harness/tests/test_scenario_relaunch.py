@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import runpy
 import signal
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -24,6 +25,8 @@ WAIT = {"snapshot": {"fixtures": [], "changed": False}}
 LAUNCH = {"id": "launch", "action": "launch", "wait": WAIT}
 # Seconds a stand-in app lasts when nothing ends it.
 LASTS = 60
+# Seconds after which a compiler or a compiled program is taken to hang.
+HANG_LIMIT = 180
 
 
 def again(number=1, **fields):
@@ -84,6 +87,37 @@ class CheckTests(unittest.TestCase):
         self.assertNotIn("XCUIApplication(", branch)
         self.assertIn('step.action == "launch" || step.action == "relaunch"', swift)
         self.assertIn("captureRequests(exchange, next: next)", (sources / "Capture.swift").read_text())
+
+
+class ServedFixtureTests(unittest.TestCase):
+    def test_a_relaunch_sets_the_served_marks_aside_and_the_run_still_counts_them(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            exchange = Path(temporary) / "exchange"
+            exchange.mkdir()
+            (Path(temporary) / "main.swift").write_text(
+                "import Foundation\n"
+                "try setAsideServedFixtures(in: URL(fileURLWithPath: CommandLine.arguments[1]))\n")
+            program = Path(temporary) / "aside"
+            subprocess.run(["swiftc", str(ROOT / "oracle/OracleHost/Sources/AppScenario/SnapshotSelection.swift"),
+                            str(Path(temporary) / "main.swift"), "-o", str(program)], check=True, timeout=HANG_LIMIT)
+            for launch in range(2):
+                for name in ("served-0", "served-12"):
+                    (exchange / name).touch()
+                (exchange / "sample-tree-0.json").touch()
+                subprocess.run([str(program), str(exchange)], check=True, timeout=HANG_LIMIT)
+                # What a wait of the new process looks for is gone; other files stay.
+                self.assertEqual(sorted(path.name for path in exchange.iterdir()),
+                                 ["earlier-served-0", "earlier-served-12", "sample-tree-0.json"], launch)
+            for index in (0, 12):
+                self.assertTrue(app_scenario.served_mark(exchange, index).is_file())
+            self.assertFalse(app_scenario.served_mark(exchange, 1).exists())
+            (exchange / "served-1").touch()
+            self.assertEqual(app_scenario.served_mark(exchange, 1).name, "served-1")
+        swift = (ROOT / "oracle/OracleHost/Sources/AppScenario/ScenarioTests.swift").read_text()
+        branch = swift[swift.index('case "relaunch":'):swift.index('case "tap", "press", "swipe", "type":')]
+        order = [branch.index(part) for part in
+                 ("app.wait(for: .notRunning", "setAsideServedFixtures(in: directory)", "app.launch()")]
+        self.assertEqual(order, sorted(order))
 
 
 def window():
@@ -209,21 +243,17 @@ fi
         self.assertEqual((status, error), (None, "again1: the app ended while it started again"))
         self.assertEqual(commands.count("run"), 2)
 
-    def test_a_turn_after_a_relaunch_is_made_as_the_recording_shows_it(self):
+    def test_a_turn_is_made_as_the_step_says_whatever_the_recording_shows(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
         upright = runner["compare"].loads(json.dumps(window()))
-        sideways = dict(upright, rootFrame=[0, 0, 874, 402])
         turn = {"id": "turn", "action": "rotate", "orientation": "landscape", "wait": WAIT}
-        steps = [LAUNCH, turn, again(), {**turn, "id": "turn2"}, {**turn, "id": "turn3"}]
-        # The first turn goes as the step says, whatever was recorded; the later ones as recorded.
-        records = [{"tree": tree, "waitHeldAtFirstReading": False}
-                   for tree in (upright, upright, upright, upright, sideways)]
+        steps = [LAUNCH, turn, again(), {**turn, "id": "turn2"}]
+        records = [{"tree": upright, "waitHeldAtFirstReading": False}] * 4
         commands = []
         with patch.dict(runner["replay_steps"].__globals__, {"capture": lambda *args: (upright, True)}), \
                 patch.object(runner["compare"], "compare_snapshot"), contextlib.redirect_stdout(io.StringIO()):
             runner["replay_steps"](lambda *args: commands.append(args), steps, records, relaunch=lambda: None)
-        self.assertEqual(commands, [("set", "orientation", "landscape"), ("set", "orientation", "portrait"),
-                                    ("set", "orientation", "landscape")])
+        self.assertEqual(commands, [("set", "orientation", "landscape")] * 2)
 
     def test_a_private_app_hears_what_became_of_its_process_and_no_text_of_its_own(self):
         private = runpy.run_path(str(ROOT / "tools/app-scenario"))

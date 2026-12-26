@@ -240,6 +240,7 @@ final class ScenarioTests: XCTestCase {
                         try FileManager.default.removeItem(at: file)
                     }
                 }
+                try setAsideServedFixtures(in: directory)
                 app.launch()
             case "tap", "press", "swipe", "type":
                 let target = step.element.map { element($0, in: app) }

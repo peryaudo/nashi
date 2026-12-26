@@ -176,6 +176,14 @@ def log_lines(path, prefix):
             if line.startswith(prefix.encode("utf-8"))]
 
 
+def served_mark(exchange, index):
+    """The file that says fixture `index` was served: to the running process, or, set aside by the
+    runner before a relaunch, to an earlier one."""
+    mark = exchange / ("served-%d" % index)
+    earlier = exchange / ("earlier-served-%d" % index)
+    return earlier if not os.path.lexists(mark) and os.path.lexists(earlier) else mark
+
+
 def command(argv, timeout=900, env=None):
     status, out, err = run.tool([str(arg) for arg in argv], timeout=timeout, env=env)
     if status != 0:
@@ -529,7 +537,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
                             for index in step["wait"].get("snapshot", {}).get("fixtures", [])}))
         for index in required:
             fixture = doc["fixtures"][index]
-            run.read_regular(str(exchange / ("served-%d" % index)), "served fixture " + fixture["url"])
+            run.read_regular(str(served_mark(exchange, index)), "served fixture " + fixture["url"])
         snapshots = []
         for index, step in enumerate(doc["steps"]):
             tree = run.strict_json(run.read_regular(str(exchange / ("tree-%d.json" % index)), "step snapshot"), "step snapshot")
@@ -551,7 +559,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
         return snapshots, run.sha256(data), unmatched_requests(exchange)
     except (run.Stop, ValueError) as error:
         served = [fixture["url"] for index, fixture in enumerate(doc["fixtures"])
-                  if (exchange / ("served-%d" % index)).is_file()]
+                  if served_mark(exchange, index).is_file()]
         message = error.message if isinstance(error, run.Stop) else str(error)
         diagnostic = failure_diagnostics(exchange, crash_paths(doc["target"]) - existing_crashes,
                                          doc["target"], message + "\nServed fixtures: " + json.dumps(served))
