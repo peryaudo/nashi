@@ -29,16 +29,23 @@ members is declared by this item. Pages read 2026-12-24, under https://developer
 
 ## Controls in rows
 
-See [the memo](../../spec/SwiftUI/FormParts.md#controls-in-rows).
+See [the memo](../../spec/SwiftUI/FormParts.md#controls-in-rows). Eight public probes stay failing:
 
-- A `Picker` in the menu style is not in the target, so `Tests/ControlsInRowsApp` leaves it out, and
-  `controls_menu_picker_rows` stays failing: it traps at `Picker.body`. It waits for the menu picker.
-- The target declares no `UIActivityIndicatorView`. The probes `controls_form_*` and `controls_list_*` look the class up by
-  name, so they build, and where the oracle records a spinner the target records none. They wait for that type
-  ([FormControls](FormControls.md)).
-- The probe count of the item is used up, so these are open, not verified against the oracle: a menu `Picker` in a sheet or a
-  pushed page, and the indicator of a form lower in a stack of a sheet other than in the `Tests/SwipeApp` recording.
-- The target's indicator at rest in a form in a sheet is 6 points higher than the `Tests/SwipeApp` recording's.
+- `controls_menu_picker_rows`: a `Picker` in the menu style is not in the target; it traps at `Picker.body`.
+  `Tests/ControlsInRowsApp` leaves the menu picker out.
+- `controls_form_window`, `controls_form_sheet`, `controls_form_pushed`, `controls_list_window`,
+  `controls_list_sheet`, `controls_list_pushed` and `controls_focus_and_state_across_scroll`: the target declares no
+  `UIActivityIndicatorView` (UIKit), so the probes, which look it up by name, record two controls fewer. The two
+  pushed-page probes also miss the bar's `UIButton`, a class the target does not declare.
+- Besides that, in the six `controls_form_` and `controls_list_` probes the three controls beside a text of another
+  width (`Slide`, `Field`, `Hidden`) start or end up to 1 point off, by the substitute font's advances
+  ([SystemFont](SystemFont.md)). All other records of the controls the target has match.
+
+Also open:
+
+- The probe count of the item is used up, so these are not verified against the oracle: a menu `Picker` in a sheet or a
+  pushed page, a slider in a list of another style, and the indicator of a form lower in a stack of a sheet other than
+  in the `Tests/SwipeApp` recording (396, 808 there; 830 on the target).
 - A sheet whose presenter leaves the view hierarchy stays on the screen in the target. Seen while writing the test app,
   which keeps its sheet last; not verified against the oracle.
 - A row never in sight holds no controls, and the target does not use cells again for other rows (`SwiftUI/ListCells`).

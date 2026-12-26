@@ -269,7 +269,8 @@ extension Slider: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
         // In a list row a slider asks for no more than the row's least height leaves between its insets
-        // (FormControls memo, "A slider in a list row"), and draws about the middle of what it got.
+        // (FormControls memo, "A slider in a list row"; SwiftUI/FormParts/controls_list_window for a plain
+        // list), and draws about the middle of what it got.
         let inRow = engine.isBuildingList && !environment[ListHeaderKey.self]
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: inRow ? 22 : 31) }, draw: { placed, _ in
             guard !HiddenLayout.active else { return [:] }

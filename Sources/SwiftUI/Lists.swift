@@ -434,7 +434,9 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 engine.requestLayout(of: "List", because: "its rows wait for the search field")
                 return [:]
             }
-            scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
+            // A list that starts below the screen's top keeps the safe area alone (SwiftUI/FormParts/indicator_rest_*).
+            scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && viewport.minY <= 0
+                && engine.navigationScreen?.search == nil
             scroll.carriesTitle = engine.navigationRegion?.title != nil
             let overscroll = scroll.keptOverscroll
             if scroll.hasLaidOut {
@@ -547,7 +549,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     // A cell that leaves keeps its controls, hidden (SwiftUI/FormParts memo, "Controls in rows").
                     if !header, !cell.retired, let id = cell.layout.rowIdentity, let kept = scroll.rowViews[id],
                        !kept.views.isEmpty {
-                        container.isHidden = true
+                        // The cell of the field with the focus stays shown (controls_focus_and_state_across_scroll).
+                        container.isHidden = !kept.text.fields.contains(where: \.isFirstResponder)
                         for view in kept.views { drawing.addSubview(view) }
                         engine.textEntry.keep(kept.text)
                     }

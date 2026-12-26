@@ -152,26 +152,27 @@ ContentUnavailableView
 
 ## Controls in rows
 
-In the recording of `Tests/SwipeApp` (of the item `harness/scenario-swipe`), a form in a sheet with a `Slider` in its
-first row, the `UISlider` and its parts stand inside the row's cell, and after the row is scrolled off they are still
-there, in a cell that is hidden. The target places the views of a row's controls in the row's view, and a row that
-goes out of sight keeps them in its hidden cell, with the text field's focus and the values. A row that was never in
-sight has none. `Tests/ControlsInRowsApp` puts each control into forms and plain lists in the window, lower in a stack,
-in a pushed page and in a sheet; its recording is not yet made.
+Each control of a row of a `Form` or a plain `List` stands in the row's cell: `UITextField`, `UISwitch`, `UISlider`,
+`UISegmentedControl` and `UIActivityIndicatorView`, alone and beside a text, in the window, a sheet and a pushed page
+(`controls_form_window`, `controls_form_sheet`, `controls_form_pushed` and the three `controls_list_` probes).
 
-Twelve public probes ask the same of the oracle. None has a golden yet, so nothing below is verified.
+- A row scrolled off keeps its controls in its cell, which is hidden, at the same place in the cell; scrolled back they
+  are shown again (the same probes).
+- The cell of the text field with the focus stays shown out of sight. The field keeps the focus, and state changed
+  while the rows are off shows after they return (`controls_focus_and_state_across_scroll`).
+- In a plain list a row with a slider is no higher than a row of text: the `UISlider` stands 10.67 points below the top
+  of its cell, against 15 in a form (`controls_list_window`, `controls_form_window`). The target's slider takes 22
+  points of a plain list's row and its control reaches 4.5 points beyond them. What `GeometryReader` reports for such a
+  slider is not probed.
+- The scroll indicator at rest is 37 points above the bottom of a screen, over the bottom safe area of 34, in a list
+  lower in a stack and in a sheet, and 65 points above it where the list reaches the top of the screen, in the window
+  and in a pushed page (`indicator_rest_lower_in_stack`, `indicator_rest_sheet`, `indicator_rest_window`,
+  `indicator_rest_pushed`). The `Tests/SwipeApp` recording has 59, at window (396, 808), in a form lower in a stack of
+  a sheet; no rule found explains it, and the target gives 830 there.
 
-- `controls_form_window`, `controls_form_sheet`, `controls_form_pushed` and the three `controls_list_` probes of the same
-  places: each control's class, value, cell, hidden flags and frames, alone and beside a text, at rest, scrolled off by a
-  `ScrollViewReader` and scrolled back. The probes take as a cell the view that stands directly in the list's scroll view.
-- `controls_focus_and_state_across_scroll`: a text field's focus and values changed while the rows are off.
-- `controls_menu_picker_rows`: a `Picker` with no style, the menu on iOS, in a form and a plain list in the window.
-- `indicator_rest_window`, `indicator_rest_lower_in_stack`, `indicator_rest_pushed`, `indicator_rest_sheet`: the frame of
-  the scroll indicator at rest with the scroll view's frame, content size and insets. The `Tests/SwipeApp` recording has a
-  form lower in a stack of a sheet with it at window (396, 808), 3 by 7; the target has it at y 802, as the lists of
-  `SwiftUI/List`'s recordings have it.
-
-Which cells iOS uses again for other rows belongs to `SwiftUI/ListCells`.
+A row that was never in sight holds no controls on the target. `Tests/ControlsInRowsApp` records the same screens
+through a session; its recording is not yet made. Which cells iOS uses again for other rows belongs to
+`SwiftUI/ListCells`.
 
 ## Not probed
 

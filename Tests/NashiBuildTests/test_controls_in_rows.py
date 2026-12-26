@@ -36,9 +36,14 @@ class ControlsInRowsTests(unittest.TestCase):
             with session:
                 previous = session.settled()
                 # "go" of the form, then of the plain list, to the form below the buttons.
-                for point in ("40,123", "24,88"):
-                    session.command("tap", point)
-                    previous = session.settled(unlike=previous)
+                session.command("tap", "40,123")
+                plain = session.settled(unlike=previous)
+                # A plain list's row is no higher for a slider than for a line of text.
+                rows = [next(a for a in reversed(ancestors) if a[0] == 402 and a[1] < ROW_LIMIT)
+                        for node, _, ancestors in placed(plain) if node["class"] == "UISlider"]
+                self.assertEqual([row[1] for row in rows], [52, 52])
+                session.command("tap", "24,88")
+                previous = session.settled(unlike=plain)
                 # The first field, then the first switch.
                 session.command("tap", "201,167")
                 session.settled()
@@ -64,7 +69,9 @@ class ControlsInRowsTests(unittest.TestCase):
         for node, (x, y), ancestors in found:
             cells = [a for a in ancestors if a[0] == ROW_WIDTH and a[1] < ROW_LIMIT]
             self.assertTrue(cells, (node["class"], x, y))
-            self.assertEqual(any(a[2] for a in ancestors), hidden, (node["class"], x, y))
+            # The cell of the field with the focus, the first, stays shown out of sight.
+            focused = node["class"] == "UITextField" and node["accessibility"]["value"] == name
+            self.assertEqual(any(a[2] for a in ancestors), hidden and not focused, (node["class"], x, y))
             self.assertEqual(y < 0, hidden, (node["class"], x, y))
         values = {kind: [node["accessibility"]["value"] for node, _, _ in found if node["class"] == kind]
                   for kind in ("UITextField", "UISwitch")}
