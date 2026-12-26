@@ -107,6 +107,9 @@ class JoinedBranches(unittest.TestCase):
         merged = self.branches(name, one, two)
         self.assertEqual(merged.returncode, 1, merged.stdout + merged.stderr)
         self.assertEqual(self.git(self.items[0], "diff", "--name-only", "--diff-filter=U").stdout, name + "\n")
+        unmerged = self.read(self.items[0], name)
+        for marker in ("<<<<<<< ours\n", "\n=======\n", ">>>>>>> theirs\n"):
+            self.assertIn(marker, unmerged)
 
     def changed_twice(self, name):
         """The file with one test, and two items' changes of it whose lines do not meet."""
@@ -121,6 +124,52 @@ class JoinedBranches(unittest.TestCase):
             self.git(item, "reset", "-q", "--keep", "main")
         return (base.replace("        fixture = 1\n        first = 1\n", "        fixture = 1\n        one()\n        first = 1\n"),
                 base.replace("        second = 2\n", "        second = 2\n        two()\n"))
+
+    def neighbours(self, name):
+        """The file with two tests in a class of its own, one after the other, committed on every
+        branch; returns its text."""
+        lines = current(name).splitlines(True)
+        at = end_of_last_class(lines)
+        base = "".join(lines[:at] + ["\n"] + method("first") + method("second") + lines[at:])
+        self.write(self.root, name, base)
+        self.git(self.root, "commit", "-q", "-m", "two tests", "--", name)
+        for item in self.items:
+            self.git(item, "reset", "-q", "--keep", "main")
+        return base
+
+    def check_both(self, name, one, two, both):
+        merged = self.branches(name, one, two)
+        self.assertEqual(merged.returncode, 0, merged.stdout + merged.stderr)
+        self.assertEqual(self.read(self.items[0], name), both)
+
+    def test_changes_of_two_neighbouring_tests_are_joined(self):
+        base = self.neighbours(LIVE_SESSION)
+        first, second = "".join(method("first")), "".join(method("second"))
+        one = base.replace(first, "".join(method("first", "2")))
+        two = base.replace(second, "".join(method("second", "3")))
+        self.check_both(LIVE_SESSION, one, two, one.replace(second, "".join(method("second", "3"))))
+
+    def extended_and_added(self, name, extension_first):
+        """One item adds a line at the end of the last test of a class, the other a test after it."""
+        base = self.neighbours(name)
+        second, added = "".join(method("second")), "".join(method("added"))
+        longer = second.replace("assertTrue(fixture)\n", "assertTrue(fixture)\n        self.more()\n")
+        extension, addition = base.replace(second, longer), base.replace(second, second + added)
+        sides = (extension, addition) if extension_first else (addition, extension)
+        self.check_both(name, *sides, base.replace(second, longer + added))
+
+    def test_a_test_extended_on_ours_and_one_added_after_it_are_joined(self):
+        self.extended_and_added(LIVE_SESSION, True)
+
+    def test_a_test_extended_on_theirs_and_one_added_after_it_are_joined(self):
+        self.extended_and_added(LIVE_SESSION, False)
+
+    def test_a_test_changed_inside_and_one_added_after_it_are_joined(self):
+        base = self.neighbours(DISPATCH)
+        second, added = "".join(method("second")), "".join(method("added"))
+        changed = "".join(method("second", "2"))
+        self.check_both(DISPATCH, base.replace(second, second + added), base.replace(second, changed),
+                        base.replace(second, changed + added))
 
     def test_two_tests_added_to_the_live_session_tests_are_joined(self):
         self.check_joined(LIVE_SESSION)

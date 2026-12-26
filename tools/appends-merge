@@ -35,10 +35,12 @@ which the shorter one does not: one side removed or rewrote it.
 The second case is not for a file of SOURCES: in code the longer of two changes need not mean both,
 so two changes of the same lines are a conflict there. The result of such a file must also be valid
 Python, and the statements of its module and of its classes, a method among them, must be those of
-the three files merged by the same rules, a statement taken as a whole: each side's tests stand whole,
-ours before theirs where both were added at one place, and two changes of one test are a conflict
-even where their lines do not meet. A conflict otherwise. Python's own parser reads them; no file of
-another language is of SOURCES, for the driver cannot read where its tests begin and end.
+the three files merged one statement at a time: each side's tests stand whole, ours before theirs
+where both were added at one place, and two changes of one test are a conflict even where their lines
+do not meet, while changes of two statements, neighbours or not, are none. A conflict otherwise.
+Python's own parser reads them; no file of another language is of SOURCES, for the driver cannot read
+where its tests begin and end. Of two insertions at one place of such a file the more deeply indented
+one is first, so that lines added at the end of a test stay in it beside a test added after it.
 Two entries may share lines of their bodies (two README changes that end with the same file, two
 NOTICE entries under one license), so a shared line is no conflict. The same entry made twice is:
 in a file of KEYS, no name of KEYS may be held more than once in the result that ours held at most
@@ -204,36 +206,54 @@ def head(lines):
 
 
 def statements(lines):
-    """The statements of the module and of its classes, in order, each under the classes that hold it,
-    a class without its body first."""
+    """The statements of the module and of its classes, in order, a class without its body before
+    those of the body: (what names it under its classes, its whole text as the parser reads it).
+    A function or class is named by its name, any other statement by its text."""
     def walk(body, under):
         for node in body:
+            name = getattr(node, "name", None)
             if isinstance(node, ast.ClassDef):
-                header = ast.ClassDef(name=node.name, bases=node.bases, keywords=node.keywords, body=[],
+                header = ast.ClassDef(name=name, bases=node.bases, keywords=node.keywords, body=[],
                                       decorator_list=node.decorator_list)
-                yield under + ast.dump(header)
-                yield from walk(node.body, under + node.name + ".")
+                yield under + "class " + name, under + ast.dump(header)
+                yield from walk(node.body, under + name + ".")
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                yield under + "def " + name, under + ast.dump(node)
             else:
-                yield under + ast.dump(node)
+                yield under + ast.dump(node), under + ast.dump(node)
     return list(walk(ast.parse(b"".join(lines)).body, ""))
 
 
 def joined(base, ours, theirs):
-    """The three lists of statements merged, or None where both sides changed one."""
-    result, at = [], 0
-    for start, end, of_ours, of_theirs in regions(base, ours, theirs):
-        mine, yours, was = applied(base, start, end, of_ours), applied(base, start, end, of_theirs), base[start:end]
-        result += base[at:start]
-        at = end
-        if mine == was or mine == yours:
-            result += yours
-        elif yours == was:
-            result += mine
-        elif start == end:
-            result += mine + yours
-        else:
+    """The three lists of statements merged one by one, or None where both sides changed one."""
+    def changes(side):
+        """(what the side holds of each statement of the base, what it put before each and after all)"""
+        kept, put = [None] * len(base), [[] for _ in range(len(base) + 1)]
+        matcher = difflib.SequenceMatcher(None, [name for name, _ in base], [name for name, _ in side], autojunk=False)
+        for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+            if tag == "equal":
+                kept[i1:i2] = side[j1:j2]
+            else:
+                put[i1] += side[j1:j2]
+        return kept, put
+
+    (mine, put_mine), (yours, put_yours) = changes(ours), changes(theirs)
+    result = []
+    for at in range(len(base) + 1):
+        result += put_mine[at] if put_mine[at] == put_yours[at] else put_mine[at] + put_yours[at]
+        if at == len(base):
+            return result
+        if mine[at] != base[at] and yours[at] != base[at] and mine[at] != yours[at]:
             return None
-    return result + base[at:]
+        held = yours[at] if mine[at] == base[at] else mine[at]
+        if held is not None:
+            result.append(held)
+
+
+def indent(lines):
+    """The indentation of the first line that is not blank."""
+    line = head(lines) or b""
+    return len(line) - len(line.lstrip())
 
 
 def merge(base, ours, theirs, keys, source=False):
@@ -256,7 +276,9 @@ def merge(base, ours, theirs, keys, source=False):
         elif start == end:
             if keys is None and head(mine) == head(yours):
                 conflicts.append("both sides inserted lines after line %d of the base that begin with the line %s" % (start, shown_line(head(mine))))
-            result += mine + yours
+            # In code the deeper insertion goes on with what stands before the place (lines added at
+            # the end of a test) and the other begins something new, so the deeper one is first.
+            result += yours + mine if source and indent(yours) > indent(mine) else mine + yours
         else:
             conflicts.append("both sides changed lines %d to %d of the base" % (start + 1, end))
     result += base[at:]
@@ -311,11 +333,22 @@ def git(*args):
 
 
 def marked(base_path, ours_path, theirs_path):
-    """What git merge-file makes of the three files, conflict markers and all."""
+    """What git merge-file makes of the three files, conflict markers and all. Where it finds nothing
+    to mark, as for two changes of one test whose lines do not meet, the two sides are marked from
+    the first line they differ in to the last."""
     done = git("merge-file", "-p", "-L", "ours", "-L", "base", "-L", "theirs", ours_path, base_path, theirs_path)
     if done.returncode < 0 or done.returncode > 127:
         raise Failed("git merge-file failed: %s" % done.stderr.decode("utf-8", "replace").strip())
-    return done.stdout
+    if done.returncode != 0:
+        return done.stdout
+    ours, theirs = read("ours", ours_path, None), read("theirs", theirs_path, None)
+    start, end, shorter = 0, 0, min(len(ours), len(theirs))
+    while start < shorter and ours[start] == theirs[start]:
+        start += 1
+    while end < shorter - start and ours[-1 - end] == theirs[-1 - end]:
+        end += 1
+    return b"".join(ours[:start] + [b"<<<<<<< ours\n"] + ours[start:len(ours) - end] + [b"=======\n"]
+                    + theirs[start:len(theirs) - end] + [b">>>>>>> theirs\n"] + ours[len(ours) - end:])
 
 
 def drive(base_path, ours_path, theirs_path, shown):
