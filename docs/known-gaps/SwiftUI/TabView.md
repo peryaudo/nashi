@@ -41,3 +41,5 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:164: The order of the tab bar's items and the side of its badges under a right-to-left layout direction: the target always lays them out left to right.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabViewLayout.swift`:230: In the older form, a modifier around a tab's custom view (such as environmentObject or onAppear) together with a tag or badge ending that view's body traps in the target.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:184: The accessibility label of a `TabView` item made with `tabItem` from an `Image(systemName:)` and no `Text`: the target gives an empty label.
+- Open, not verified against the oracle: the color of the selected item of a `TabView` with no tint in the dark style. The target lightens the
+  system's blue there as the recordings show it lightens a tint; a dark sample would settle it.
