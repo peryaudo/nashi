@@ -155,4 +155,10 @@ func probe_CoreText_Runs_hebrew_between_latin(_ r: Recorder) {
     whole("latinThenLineFeed", "ab \u{05D0}\u{05D1}\n")
     whole("latinThenSpace", "ab \u{05D2}\u{05D3} ")
     whole("rightToLeftSpace", "\u{05D3}\u{05D4} ")
+    // The two directional marks beside right-to-left letters, and first and last in a word.
+    for (name, string) in [("markBefore", "ab \u{200F}\u{05D0}\u{05D1}"), ("markThenDigits", "\u{05D0}\u{05D1}\u{200E} 12"),
+                           ("leftMarkFirst", "\u{200E}\u{05D0}\u{05D1}"), ("leftMarkLast", "\u{05D0}\u{05D1}\u{200E}"),
+                           ("rightMarkFirst", "\u{200F}\u{05D0}\u{05D1}"), ("rightMarkLast", "\u{05D0}\u{05D1}\u{200F}")] {
+        dump(name, line(text(string, plain)))
+    }
 }
