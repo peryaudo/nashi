@@ -28,13 +28,23 @@ The oracle has not run for this area.
 `SwiftUI/Text/wrap_break_opportunities`, `wrap_words`, the `wrap_short_end_*` probes and
 `SwiftUI/SystemFont/japanese_advance_text_wrapped` record cases of it.
 
-## Not probed
+## Probes
 
-- How iOS treats small kana, the long vowel mark and iteration marks at a line's start (ICU's
-  `root` rules start no line with them), closing and opening punctuation, the middle dot and two
-  marks in a row: texts in a test font and the system font at widths a little below and above
-  each place.
-- Whether a mark hangs past the width or is narrowed at a line's end. The target does neither.
-- Breaking by phrases under a Japanese locale: one text under `ja_JP` and `en_US`.
-- Where a Latin word longer than the line starts and is cut inside Japanese.
-- Which text before a lone last word moves with it where there is no white space.
+No golden exists yet. The public probes are seven with the BIZ UDGothic face, under
+`SwiftUI/TextLineBreaks/`, and seven with the system font, under `SwiftUI/SystemFont/line_break_*`.
+Each records, for a text at widths a little below and above the natural width of its first
+characters (up to the deciding place), the width offered, the text's size and the characters on each
+drawn line. The lines are found by comparing the drawing with texts whose breaks are explicit, in
+means of blocks of 4 by 4 pixels and the right end of the ink. A line recorded with `~` matches such
+a text only except near its right end, as a narrowed or hanging mark would draw it; `?` matches none.
+
+| Question | Public probes |
+|---|---|
+| Kana and ideographs between Latin words, units, brackets | `mixed_runs_and_units`, `line_break_mixed_runs` |
+| Marks, the long vowel mark, small kana, iteration marks at a line's end; hanging or narrowing | `marks_at_line_end`, `line_break_marks_at_end` |
+| Two marks in a row | `two_marks_in_a_row`, `line_break_two_marks` |
+| A Latin run longer than the line, a URL, a minus sign, a range | `long_latin_run_inside`, `line_break_long_latin` |
+| A lone last word or character, on two and three lines | `lone_last_word`, `line_break_lone_word` |
+| `ja_JP` against `en_US` (two sizes in the system font) | `locale_phrase_breaks`, `line_break_locales` |
+| `lineLimit(3)` under each truncation mode | `line_break_limit_three` |
+| Two parts whose boundary is inside a run | `parts_boundary_inside_run` |
