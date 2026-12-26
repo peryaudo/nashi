@@ -269,6 +269,11 @@ internal func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat,
     return min(max(result, -lead), max(-lead, content - length + trail))
 }
 
+/// The views a scroll view holds are of private classes, as the simulator's trees show; only the mark
+/// inside an indicator is a `UIView` (Tests/SwipeApp).
+private final class ScrollContentView: UIView {}
+private final class ScrollIndicatorFrame: UIView {}
+
 @MainActor internal final class ScrollViewContainer: UIScrollView {
     var insets = UIEdgeInsets.zero
     /// The insets before a collapsed large title took its 52 points off the top one.
@@ -279,6 +284,8 @@ internal func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat,
     /// Set while the framework itself moves the content.
     var updating = false
     var draggedByFinger = false
+    /// Whether the offset has ever changed: until then an indicator keeps its first, shortest frame.
+    private var hasMoved = false
     var carriesTitle = false
     private(set) var titleCollapsed = false
 
@@ -312,6 +319,7 @@ internal func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat,
                 titleCollapsed = collapses
             }
             bounds.origin = offset
+            hasMoved = true
             if !updating {
                 draggedByFinger = true
                 engine?.invalidate()
@@ -342,6 +350,7 @@ internal func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat,
             let distance = total - viewport
             let track = max(0, viewport - first - last - 6)
             guard distance > 0, track > 0 else { return nil }
+            guard hasMoved else { return (align(first + 3 + track - min(7, track)), min(7, track)) }
             let length = max(36, align(track * viewport / total))
             let progress = min(1, max(0, (position + lead) / distance))
             return (align(first + 3 + (track - length) * progress), length)
@@ -357,7 +366,7 @@ internal func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat,
             frames.append(CGRect(x: offset.x + x.start, y: offset.y + bounds.height - 6, width: x.length, height: 3))
         }
         for rect in frames {
-            let indicator = UIView(frame: rect)
+            let indicator = ScrollIndicatorFrame(frame: rect)
             indicator.alpha = draggedByFinger ? 1 : 0
             indicator.isUserInteractionEnabled = false
             let mark = UIView(frame: indicator.bounds)
@@ -596,7 +605,7 @@ extension ScrollView: LayoutView {
             if !state.installed { state.firstRender = engine.renderCount }
             state.installed = true
             for view in scroll.subviews { view.removeFromSuperview() }
-            let holder = UIView(frame: CGRect(x: 0, y: 0, width: max(content.width, viewport.width),
+            let holder = ScrollContentView(frame: CGRect(x: 0, y: 0, width: max(content.width, viewport.width),
                                               height: max(content.height, viewport.height)))
             scroll.addSubview(holder)
             engine.accessibility.container(in: viewport)

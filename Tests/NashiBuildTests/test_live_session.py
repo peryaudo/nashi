@@ -908,6 +908,31 @@ struct ContentView: View {
 """
 
 
+SCROLL_ACROSS_APP = """import SwiftUI
+
+@main struct AcrossApp: App {
+    var body: some Scene {
+        WindowGroup {
+            VStack(spacing: 16) {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) {
+                        ForEach(0..<12, id: \\.self) { _ in Color.blue.frame(width: 80, height: 44) }
+                    }
+                }
+                .frame(width: 300, height: 44)
+                ScrollView(.horizontal) {
+                    HStack(spacing: 0) {
+                        ForEach(0..<4, id: \\.self) { _ in Color.red.frame(width: 300, height: 100) }
+                    }
+                }
+                .frame(width: 300, height: 100)
+            }
+        }
+    }
+}
+"""
+
+
 class LiveSessionTests(unittest.TestCase):
     def launch(self, scratch, source, name="main.swift"):
         package = Path(scratch) / "Minimal App"
@@ -1212,6 +1237,40 @@ class LiveSessionTests(unittest.TestCase):
             # The timer of that finger is still waited for.
             command("clock", "advance", "0.5")
             self.assertEqual(self.logged(session, 6)[5:], ["fired"])
+
+    def test_a_page_with_two_rows_across_holds_one_mark_in_each(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-across-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_ACROSS_APP, name="AcrossApp.swift")
+            client = self.client(session)
+            client.settle()
+
+            def marks():
+                """The frames in the window of the public views inside the two rows, from the top."""
+                def walk(node, inside):
+                    across = inside or node["frame"][2:] in ([300, 44], [300, 100])
+                    found = [node["rootFrame"]] if across and node["class"] != "<private>" else []
+                    for child in node["children"]:
+                        found += walk(child, across)
+                    return found
+
+                return walk(command("tree"), False)
+
+            # Until a row has moved, its indicator is 7 points long at the trailing end, as Tests/SwipeApp shows
+            # on the simulator; the content view is not a public one.
+            top, lower = marks()
+            self.assertEqual((top[2:], lower[2:]), ([7, 3], [7, 3]))
+            self.assertEqual((top[0], lower[0]), (341, 341))
+            client.touch(Client.BEGAN, 0, 300, top[1] - 20)
+            for x in range(270, 90, -30):
+                client.touch(Client.MOVED, 0, x, top[1] - 20)
+            client.touch(Client.ENDED, 0, 100, top[1] - 20)
+            client.wait_until_read()
+            client.settle()
+            moved, still = marks()
+            # 300 of 1048 points show, on a track of 294.
+            self.assertEqual(moved[2:], [84, 3])
+            self.assertGreater(moved[0], 51 + 3)
+            self.assertEqual(still, lower)
 
     def test_the_picture_of_a_scroll_view_holds_each_of_its_parts(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-scroll-") as scratch:
