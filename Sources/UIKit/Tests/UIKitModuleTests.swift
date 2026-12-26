@@ -8299,6 +8299,7 @@ final class UIKitNavigationTests: XCTestCase {
             import SwiftUI
             import UIKit
             import CoreGraphics
+            import CoreText
             import Foundation
 
             let fill = [251, 251, 255]
@@ -8473,11 +8474,12 @@ final class UIKitNavigationTests: XCTestCase {
             // Items that are no buttons, or not only a button: a view, a link, and an image.
             struct Linked: View {
                 var body: some View {
-                    NavigationStack {
+                    let face = Font.custom("LiberationSans", fixedSize: 17)
+                    return NavigationStack {
                         List { Color.clear.frame(height: 44) }
                             .navigationTitle(" ")
-                            .toolbar { ToolbarItem { NavigationLink(destination: Color.clear) { Text("Shelve") } } }
-                            .toolbar { ToolbarItem { Text("Gather") } }
+                            .toolbar { ToolbarItem { Text("Status").font(face) } }
+                            .toolbar { ToolbarItem { NavigationLink(destination: Color.clear) { Text("Cancel").font(face) } } }
                     }
                 }
             }
@@ -8560,6 +8562,37 @@ final class UIKitNavigationTests: XCTestCase {
                 precondition(!near(pixel(Double(shape.maxX) + 3, middle), fill))
             }
 
+            // A link and a text in one shape, as SwiftUI/Toolbars/shared_link_and_text_widths records
+            // them: the text is whole, 4 points inside its end, and the link stands 11 inside, as a button.
+            @MainActor func verifyLinked() {
+                let file = URL(fileURLWithPath: ProcessInfo.processInfo.environment["NASHI_SYSTEM_FONT_REGULAR"]!)
+                precondition(CTFontManagerRegisterFontsForURL(file as CFURL, .process, nil))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = UIHostingController(rootView: Linked())
+                window.makeKeyAndVisible()
+                defer { window.isHidden = true; window.rootViewController = nil }
+                settle(window)
+                let items = views(window).filter { String(describing: type(of: $0)).contains("NavigationToolbarHostingView") }
+                    .map { $0.convert($0.bounds, to: window) }.sorted { $0.minX < $1.minX }
+                let recorded = [CGRect(x: 257.666667, y: 74.5, width: 53, height: 19),
+                                CGRect(x: 333.666667, y: 74.5, width: 48.333333, height: 19)]
+                precondition(items.count == 2 && zip(items, recorded).allSatisfy {
+                    abs($0.minX - $1.minX) < 0.001 && abs($0.minY - $1.minY) < 0.001
+                        && abs($0.width - $1.width) < 0.001 && abs($0.height - $1.height) < 0.001
+                }, "\(items)")
+                let shapes = shapeViews(window)
+                precondition(shapes.count == 1 && abs(shapes[0].minX - (recorded[0].minX - 11)) < 0.001
+                             && abs(shapes[0].maxX - 386) < 0.001 && shapes[0].height == 44, "shapes \(shapes)")
+                let shape = shapes[0]
+                let pixel = canvas(window)
+                let middle = Double(shape.midY)
+                precondition(near(pixel(Double(shape.minX) + 3, middle), fill))
+                precondition(near(pixel(Double(shape.maxX) - 3, middle), fill))
+                precondition(near(pixel(Double(shape.midX), Double(shape.minY) + 3), fill))
+                precondition(!near(pixel(Double(shape.minX) - 3, middle), fill))
+                precondition(!near(pixel(Double(shape.maxX) + 3, middle), fill))
+            }
+
             @MainActor func verifySheet<V: View>(_ root: V) {
                 let window = UIWindow(frame: UIScreen.main.bounds)
                 window.rootViewController = UIHostingController(rootView: root)
@@ -8599,7 +8632,7 @@ final class UIKitNavigationTests: XCTestCase {
                     // A view's capsule is 4 points past it on each side, a button's 10.
                     verifyItems(Bare(), items: 1, inset: 4)
                     verifyItems(Beside(), items: 1, inset: 4)
-                    verifyItems(Linked(), items: 2, inset: 4)
+                    verifyLinked()
                     // An image 30 wide has a shape 44 wide.
                     verifyItems(Pictured(), items: 1, inset: 7)
                     verifyItems(Drawn(), items: 2, inset: 11)

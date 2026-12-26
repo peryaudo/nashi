@@ -559,8 +559,6 @@ internal nonisolated struct ButtonLayout<Label: View>: View, LayoutView {
     let label: Label
     let role: ButtonRole?
     let action: @MainActor () -> Void
-    // A bar gives a navigation link the shape of a view, not a button's.
-    var isLink = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
@@ -577,7 +575,7 @@ internal nonisolated struct ButtonLayout<Label: View>: View, LayoutView {
         let style = outer.buttonStyles.styles.popLast()
         func builtin(_ look: BuiltinButtonLook) -> ViewLayout {
             TapLayoutView(content: ButtonFace(content: label, look: look, role: role, isPressed: isPressed),
-                          count: 1, action: .button(action), isButton: true, marksBarButton: !isLink, press: press)
+                          count: 1, action: .button(action), isButton: true, marksBarButton: true, press: press)
                 .layout(engine: engine, node: node, environment: environment, revision: revision)
         }
         outer.buttonContent = nil

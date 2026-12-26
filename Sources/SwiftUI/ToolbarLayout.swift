@@ -88,25 +88,28 @@ internal enum ToolbarMetrics {
         let width: CGFloat
     }
 
-    // The points between a view and each end of its shape, alone or `shared` with another shown item
-    // (Toolbars memo, "Widths").
-    private static func inset(_ item: NavigationToolbarLayout, shared: Bool, bottom: Bool) -> CGFloat {
+    // The points between a view and each end of its shape: `shared` with another shown item, or
+    // the `only` one declared for its place (Toolbars memo, "Widths").
+    private static func inset(_ item: NavigationToolbarLayout, shared: Bool, only: Bool, bottom: Bool) -> CGFloat {
         guard let button = item.layout.barButton else { return bottom ? 5 : 4 }
         if shared { return bottom ? 13 : 11 }
         if button.isImage { return 6 }
         // A lone text stands 16 inside, under a modifier too (SwiftUI/Menus `toolbar_lone_*`,
         // SwiftUI/SystemFont `lone_bar_*`).
-        return item.layout.textSpacing?.isOneText == true ? 16 : 10
+        return (only || bottom) && item.layout.textSpacing?.isOneText == true ? 16 : 10
     }
 
     /// The cell of one of the `side`'s items, which `beside` more shown things share a shape with.
     private static func cell(_ items: [NavigationToolbarLayout], _ index: Int, side: [Int], beside: Int = 0,
                              width: CGFloat, bottom: Bool) -> Cell {
         let item = items[index]
-        let inset = inset(item, shared: side.count { items[$0].isShown } + beside > 1, bottom: bottom)
+        let shared = side.count { items[$0].isShown } + beside > 1
+        let inset = inset(item, shared: shared, only: side.count + beside == 1, bottom: bottom)
         let minimum = bottom ? ToolbarMetrics.bottomHeight : 44
-        // A text that is no button is offered what the smallest cell holds, and is cut to it.
+        // A text that is no button is offered what the smallest cell holds, and is cut to it, unless
+        // it shares a shape in the navigation bar.
         let isCut = item.layout.barButton == nil && item.layout.isText && item.placement != .status
+            && (bottom || !shared)
         let offer = isCut ? CGSize(width: minimum - 2 * inset, height: bottom ? minimum : 36)
             : CGSize(width: max(0, width - 2 * edge - 2 * inset), height: 36)
         var size = item.layout.size(offer)

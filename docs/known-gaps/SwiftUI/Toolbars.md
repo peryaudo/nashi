@@ -52,8 +52,16 @@ compile on the target.
 
 - Open: a `NavigationLink`, or a `Button` under a `ButtonStyle` of the app's own, as the only item in `topBarTrailing` or `bottomBar`, with a
   title wider than 36 points. Neither the recording of `Tests/ToolbarWidthsApp` nor a probe covers either.
-- The target keeps the whole title and gives 4 points a side in the navigation bar and 5 in the bottom toolbar (review finding).
+- The target keeps the whole title of both. It gives the link a lone button's points, 16 a side, and the custom-styled button 4 a side in the
+  navigation bar and 5 in the bottom toolbar (review finding).
 - A recording of the label's frame and the shape's ends for both, in a font of `conformance/fonts`, would settle it.
+
+## Two texts in one shape of the navigation bar (PROMPT.md §7.6)
+
+`SwiftUI/Toolbars/shared_two_texts_widths`: of `Text("Cancel")` and `Text("Status")` in one `topBarTrailing` group iOS cuts the first to 48.33
+points, at x 268.17, in a shape from 263 to 385, and keeps the second whole. The target keeps both whole: the first is 53 points at x 264.67 and
+the shape starts at 261. Beside a link or a button the same `Status` is whole on both. Recordings of two texts with other widths and orders, and
+of three, would settle how the room is divided.
 
 ## Drawing
 

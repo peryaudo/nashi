@@ -216,11 +216,17 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 |---|---|---|---|
 | alone | a button with a `Text`, also behind modifiers | 16 | 16 |
 | alone | a button with a system symbol | 6 | 6 |
-| shared | a button | 11 | 13 |
+| shared | a button or a `NavigationLink` | 11 | 13 |
 | either | a view that is no button | 4 | 5 |
 
+- A `NavigationLink` is a button to a bar (`shared_link_and_text_widths`).
+- With hidden items beside it, a button shown alone has 10 in the navigation bar, not 16. No recording: the unit test
+  `testNavigationBackButtonAndSheetTextButtonHaveTheShapeBehindThem` holds it.
 - A lone button with a label that is neither a text nor an image has 10 (`confirmation_beside_primary_shape`, a rectangle in the navigation bar).
-- A `Text` that is no button is offered the smallest shape less its sides: 36 points wide in the navigation bar, with a height that holds one
+- A `Text` that shares a shape in the navigation bar is offered its whole width: `Status`, 48.33 wide, is whole beside a link, a button
+  (`shared_link_and_text_widths`, `shared_button_and_text_widths`) and a text. Of two texts iOS cuts the first, `Cancel`, from 53 to 48.33
+  (`shared_two_texts_widths`); no rule for that is known ([gaps](../../known-gaps/SwiftUI/Toolbars.md)).
+- Any other `Text` that is no button is offered the smallest shape less its sides: 36 points wide in the navigation bar, with a height that holds one
   line (screen 8), and 38 in the bottom toolbar, where 17-point text takes two lines and 24-point text one (screens 9 to 18, 24, 25, 27, 28). It
   is cut there, whatever its length, between `Spacer`s too. A `Text` as short as `A` is whole. A control's title is no such `Text`: the target
   does not cut the title of a `NavigationLink`, of a button under a style of the app's own or of a form control.
@@ -230,22 +236,18 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 
 ## Not probed
 
-- Whether the navigation bar cuts a `Text` that is no button and shares its shape: screens 11 to 13 of `Tests/ToolbarWidthsApp` put a
-  `NavigationLink`, a button and a text beside such a text, both wider than 36 points, and have no recording yet. The probes
-  `shared_link_and_text_widths`, `shared_button_and_text_widths` and `shared_two_texts_widths` ask the same of one shared shape and have no golden
-  yet. The target cuts it.
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
 - A lone button in the bottom toolbar whose label is neither a text nor an image (the target gives it the navigation bar's 10), and a lone image
   wider than 32 points that is no system symbol.
 - A `Text` in the `status` placement, not verified against the oracle ([gaps](../../known-gaps/SwiftUI/Toolbars.md)): the target does not cut it.
   A view in a bar that is no button and no `Text` is offered the bar's width.
-- A `NavigationLink`, a button under a style of the app's own, a form control or a `Text` with a tap gesture in a bar: the target offers each the
-  bar's width, so that it keeps its whole title.
+- A button under a style of the app's own, a form control or a `Text` with a tap gesture in a bar, and a `NavigationLink` alone in one: the
+  target offers each the bar's width, so that it keeps its whole title. A lone link gets a lone button's points.
 - Four or more runs in the bottom toolbar (the free width is shared equally), and three runs too wide to keep the middle one centred.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
 - The overflow button's mark, label and menu.
-- A button shown beside hidden items on its side: the target gives it the points of a lone one. A visible text button with a hidden one beside
-  it would settle it.
+- A button shown beside hidden items on its side: the target gives a text 10 points in the navigation bar. A visible text button with a hidden
+  one beside it would settle it.
 - A screen with a title, or a list, under a hidden navigation bar (no large title is used): the content's frame and safe area there.
 
 ## Probe coverage
@@ -266,8 +268,8 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 | Title mode (U22 to U24) | title_mode_inline_root, title_mode_large_root, title_mode_pushed_under_inline, title_mode_pushed_under_large, title_mode_large_pushed_over_inline, title_mode_on_view_or_stack, title_mode_changed_after_mount |
 | Declarations (C1) | compile_toolbar_members, compile_plain_view_branches |
 
-The rules of [Widths](#widths) come from its app; the first eight probes of its row above, recorded afterwards, pass on the target under those
-rules. The unit test
+The rules of [Widths](#widths) come from its app and the three `shared_*` probes. The other probes of its row above pass on the target under
+those rules, as do the shared link and button; `shared_two_texts_widths` does not. The unit test
 `test_swiftui_toolbar_widths_match_recording` runs that app on the target and compares every label frame and shape with the recording.
 
 The holdout covers trailing and leading order with shapes, principal beside a title, a pushed screen, a sheet, the bottom bar, plain views, a
