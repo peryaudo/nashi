@@ -162,15 +162,19 @@ Probe names are those of `SwiftUI/Canvas`.
 - O19 (E20). The filter added last acts first: a blur added before a shadow takes the object and its shadow each by itself (`filter_later_drawing_order`, its
   opaque blurs).
 - O20. A right-to-left layout does not mirror the canvas' coordinates or its drawing (`origin_and_axis`).
-- O21 (strength of a shadow; the recording of `Tests/GlowApp`, `recorded-launch.json`, eight samples along a row, radius 12 unless said; the probes
-  `glow_*` ask for the same samples of `.cyan` cases and of the black stroke's shadow colors, not yet answered by the oracle). Of the
-  four things that could carry a weaker shadow, it is the thin shape, here always a stroke, and only where the `Canvas` draws it itself:
-  - Color: a gray, `.cyan` and `.cyan` at half opacity scale the shadow of the black stroke by their components and alpha.
-  - Compositing: over nothing, white, an opaque color and a gradient the shadow has one alpha, composited source-over.
-  - Several shapes drawn one after another: their shadows add up, each as weak as alone.
-  - Thin shape: a filled rectangle 60 wide casts the Gaussian of deviation `radius`, as O15 says. Strokes of 1, 4 and 12 peak at 5, 23 and 85 of 255 where that
-    Gaussian gives 8, 33 and 98, and fall off sooner; a stroke of 4 does so at radius 4 and 24 too. The same stroke under `blur`, the same strokes inside
-    `drawLayer`, and the same shapes under `View.shadow` are the Gaussian's, within 4 levels.
+- O21 (strength of a shadow; the probes `glow_*`, and the recording of `Tests/GlowApp`, `recorded-launch.json`, which changes more at a time; eight samples along
+  a row, radius 12 unless said). Of the four things that could carry a weaker shadow, it is the thin shape, here always a stroke, and only where the `Canvas` draws
+  it itself:
+  - Color: a gray, `.cyan` and `.cyan` at half opacity scale the shadow of the black stroke by their components and alpha (`glow_black_shadow_in_layer`,
+    `glow_gray_shadow_in_layer`, `glow_half_alpha_in_layer`).
+  - Compositing: over nothing, an opaque color and a gradient the shadow has one alpha, composited source-over (`glow_over_opaque_color`, `glow_over_gradient`;
+    over white in the recording of the app).
+  - Several shapes drawn one after another: their shadows add up, each as weak as alone (`glow_three_strokes_direct`).
+  - Thin shape: a filled rectangle 60 wide casts the Gaussian of deviation `radius`, as O15 says (`glow_filled_rectangle`). Strokes of 1, 4 and 12 drawn directly
+    peak at 5, 23 and 85 of 255 in black where that Gaussian gives 8, 33 and 98, and fall off sooner; a stroke of 4 does so at radius 4 and 24 too (the app;
+    `glow_stroke_direct` in `.cyan`). The same stroke under `blur`, the same strokes inside `drawLayer` (`glow_stroke_in_layer`, `glow_thin_stroke_alone`,
+    `glow_broad_stroke_alone`, `glow_three_strokes_in_layer`) and under `View.shadow` (`glow_view_stroke`, `glow_view_three_strokes`) are the Gaussian's, within
+    7 levels.
 
   No rule explains the direct strokes: a filter that keeps the edge of a fill adds up to the same total for a stroke, and iOS's total is 0.4 to 0.7 of it, by the
   stroke's width against the radius. The target draws the Gaussian there too (PROMPT.md §7.6, "Single pixels in a line of an app").

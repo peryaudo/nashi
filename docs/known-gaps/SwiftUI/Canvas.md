@@ -44,6 +44,10 @@ The largest difference, in levels of 255:
 | `blur_spread` | blurred edge | 68 | 72 | 4 |
 | `conic_sweep` | seam of the sweep | 204 | 236 | 33 |
 | `context_copy_keeps_original` | corner of two fills | 211 | 192 | 19 |
+| `glow_black_shadow_in_layer` | peak of a blurred stroke | 37 | 33 | 4 |
+| `glow_broad_stroke_alone` | peak of a blurred stroke | 105 | 98 | 7 |
+| `glow_gray_shadow_in_layer` | peak of a blurred stroke | 37 | 33 | 4 |
+| `glow_over_gradient` | shadow over a gradient | 31 | 34 | 3 |
 | `filter_later_drawing_order` | fringe of an opaque blur, black in the recording | 0 | 255 (blue) | 255 |
 | `image_at_anchor_points` | between two colors of an image | 62 | 27 | 35 |
 | `image_shading_assigned` | gradient | 68 | 71 | 3 |
@@ -63,8 +67,9 @@ opaque); the other cells differ by at most 6 levels. In `shadow_offset_under_tra
 
 ## The shadow of a stroke drawn in the canvas
 
-The shadow of a path that the canvas strokes itself is stronger on the target than on iOS, by up to twice the added light (memo O21). The probes `glow_stroke_direct` and
-`glow_three_strokes_direct` observe it and are expected to fail; neither has a golden yet. The recording is `Tests/GlowApp/recorded-launch.json`. Its largest differences, of alpha or of a color component in levels of 255:
+The shadow of a path that the canvas strokes itself is stronger on the target than on iOS, by up to twice the added light (memo O21). The probes `glow_stroke_direct`
+(alpha 18 recorded, 32 on the target, difference 14) and `glow_three_strokes_direct` (21 and 42, difference 21) stay failing. More widths and radii are in
+`Tests/GlowApp/recorded-launch.json`. Its largest differences, of alpha or of a color component in levels of 255:
 
 | Case | Recorded | Target | Difference |
 |---|---|---|---|
@@ -75,7 +80,7 @@ The shadow of a path that the canvas strokes itself is stronger on the target th
 | `canvas-stroke4-black-alone` | 13 | 27 | 14 |
 
 No rule was found (§7.6, "Single pixels in a line of an app", one round of recordings), so the target keeps the Gaussian and no factor. A filled shape, the same
-strokes inside `drawLayer` and the same shapes under `View.shadow` agree within 4 levels.
+strokes inside `drawLayer` and the same shapes under `View.shadow` agree within 7 levels.
 
 ## Members of other areas
 
