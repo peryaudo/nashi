@@ -378,6 +378,46 @@ SECTIONS_APP = """import SwiftUI
 """
 
 
+# Its rows differ in width, and each is as wide as offered only after its parts are added up, to a rounding.
+SHELF_APP = """import SwiftUI
+
+@main struct ShelfApp: App {
+    var body: some Scene { WindowGroup { ShelfView() } }
+}
+
+struct ShelfView: View {
+    private let shelves = ["Sodas", "Teas", "Coffees", "Juices", "Desserts"]
+    private let colors: [Color] = [.pink, .green, .brown, .orange, .purple]
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                    ForEach(0..<5, id: \\.self) { shelf in
+                        Section {
+                            ForEach(1..<9, id: \\.self) { item in
+                                HStack(spacing: 14) {
+                                    Circle().fill(colors[shelf]).frame(width: 34, height: 34)
+                                    Text("\\(shelves[shelf]) number \\(item)")
+                                    Spacer()
+                                    Text("\\(item * 2 + shelf).50").foregroundStyle(.secondary)
+                                }
+                                .padding(.horizontal, 20)
+                                .frame(height: 56)
+                                .id(shelf * 100 + item)
+                            }
+                        } header: {
+                            Text(shelves[shelf]).font(.headline).padding(.horizontal, 20).padding(.vertical, 10)
+                        }
+                    }
+                }
+            }
+            .onAppear { proxy.scrollTo(204, anchor: .center) }
+        }
+    }
+}
+"""
+
+
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
 
@@ -919,6 +959,35 @@ class LiveSessionTests(unittest.TestCase):
             # of its section and then the section's header, 263 to 303.
             self.assertEqual([client.pixel(200, y) for y in (470, 472, 526, 528)], [red, green, green, red])
             self.assertEqual([client.pixel(200, y) for y in (262, 264, 302, 304)], [red, blue, blue, red])
+
+    def test_a_scroll_into_lazy_sections_with_rows_of_different_widths_comes_to_rest(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-shelf-") as scratch:
+            _, session, pid = self.launch(scratch, SHELF_APP, name="ShelfApp.swift")
+            client = self.client(session)
+            client.settle()
+
+            def processor_seconds():
+                fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+                return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
+
+            # Several times what the start takes on a loaded machine.
+            started = processor_seconds()
+            self.assertLess(started, 60)
+            time.sleep(4)
+            self.assertLess(processor_seconds() - started, 1)
+            # The target, "Coffees number 4", has its middle at 499, half the screen below the safe area's top
+            # (the memo, S20): its brown circle and those of the three rows before it, 56 points apart.
+            circles = [client.pixel(37, y) for y in (499, 443, 387, 331)]
+            for red, green, blue, _ in circles:
+                self.assertTrue(red > green + 25 and green > blue + 15, circles)
+            # Above them the section's header, its title from x 20, and above that the last row of "Teas".
+            title = [client.pixel(x, y) for x in range(20, 90) for y in range(270, 297)]
+            self.assertGreater(sum(sum(pixel[:3]) < 100 for pixel in title), 40)
+            red, green, blue, _ = client.pixel(37, 235)
+            self.assertTrue(green > red + 60 and green > blue + 60, (red, green, blue))
+            # The header of "Teas", whose first rows are above the screen, is pinned at the safe area's top.
+            pinned = [client.pixel(x, y) for x in range(20, 60) for y in range(70, 96)]
+            self.assertGreater(sum(sum(pixel[:3]) < 100 for pixel in pinned), 40)
 
     def test_a_search_field_over_a_scroll_view_takes_the_touch(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-search-") as scratch:

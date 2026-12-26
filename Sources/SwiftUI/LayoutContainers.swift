@@ -156,8 +156,10 @@ internal enum dividerAxis {
         }
         let breadth = (axis ? baselineHeight(children, sizes: result, alignment: alignment) : nil) ?? result.map(cross).max() ?? 0
         let fills = isLazy && !other.isNaN && other != .greatestFiniteMagnitude
-        // Its length is in whole points; the margin keeps a sum that is whole but for float error.
-        let length = result.map(main).reduce(gapTotal, +)
+        // Views that left nothing of the offer are as long as it; summed again they can miss it by a rounding,
+        // which a container that takes the answer as its next offer would add to without end.
+        let length = remaining == 0 ? available : result.map(main).reduce(gapTotal, +)
+        // A lazy stack's length is in whole points; the margin keeps a sum that is whole but for float error.
         return (result, offers, make(isLazy ? (length - 0.001).rounded(.up) : length, fills ? max(breadth, other) : breadth))
     }
     // A layered stack of one view asks what that view asks (FormControls memo, "Rows that contain text").

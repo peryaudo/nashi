@@ -24,7 +24,7 @@ internal struct LayoutRounds {
         }
         count += 1
         if count >= Self.bound {
-            preconditionFailure("SwiftUI: the layout does not come to rest: \(ask.view) asked for another pass "
+            fatalError("SwiftUI: the layout does not come to rest: \(ask.view) asked for another pass "
                 + "\(count) times in a row, the last time because \(ask.reason), though no state, input or "
                 + "size of the app changed")
         }

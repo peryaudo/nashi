@@ -222,8 +222,14 @@ row that only such a request asked for, with no change of state, input or enviro
 the program ends with a message naming the view and what kept asking. Any other request starts the count again, so an
 app whose own code changes state in every pass keeps the rule of [ViewCore](ViewCore.md) F2.
 
+A lazy stack in a scroll view answers its widest view's width when that is more than it is offered, and is offered that
+width next. So a `VStack` or `HStack` whose views leave nothing of the offer answers the offer itself: added up again,
+their lengths can exceed it by a rounding, which each pass would then add to without end.
+
 ## Not probed
 
+- The screen of S20 with rows of different widths, each a test font's text beside a `Spacer` inside horizontal
+  padding: the offset, the frames of the rows and headers on screen and the `ScrollView`'s content size would settle it.
 - The case of S20 with an anchor other than `.center` and nil (`.top` gives the same offset by either rule, `.bottom`
   does not), with unpinned or no headers but sections, with pinned footers, in a `LazyHStack`, and with headers at their
   own height. The target applies S20's whole height only to sections of a `LazyVStack` with pinned headers, for any

@@ -4875,7 +4875,7 @@ precondition(germanSize.width > englishSize.width)
             flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
-                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIScrollRounds.swift"),
+                 "-parse-as-library", "-O", *flags["swiftc_flags"], str(HERE / "SwiftUIScrollRounds.swift"),
                  str(REPOSITORY / "Sources/SwiftUI/LayoutRounds.swift"), *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)

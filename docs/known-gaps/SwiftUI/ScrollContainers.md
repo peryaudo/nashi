@@ -76,10 +76,6 @@ headers and footers that are not built by something other than their own length.
 Recordings that could settle it: the content size and built views after each row is built one at a time, with one, two
 and three sections of equal rows.
 
-- A report that the screen of `scrollTo` from `onAppear` into a `LazyVStack` of sections never draws was not
-  reproduced: the target draws it, and rests where the recordings put it (the memo, S20). No cause of the report was
-  removed. A screen whose layout asks for passes without end now traps (the memo, "A layout that does not rest").
-
 ## Choices no recording holds
 
 - A drag, its distance, deceleration and rubber band are those of the `UIScrollView` model. The indicator is drawn
