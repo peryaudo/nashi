@@ -79,10 +79,11 @@ public final class SessionLive {
         let identifier: Int
         let descriptor: Int32
         var reading: DispatchSourceRead?
-        var writing: DispatchSourceWrite?
+        /// Where the rest of a picture that did not go out at once is written, away from the main queue.
+        lazy var writer = DispatchQueue(label: "nashi.live.send")
         var input: [UInt8] = []
+        /// What is on its way; nothing else is sent until it has gone out.
         var output: [[UInt8]] = []
-        var written = 0
         var fingers: [UInt8: (x: Double, y: Double)] = [:]
         /// The client has asked for a picture and none has gone out since.
         var ready = true
@@ -152,8 +153,8 @@ public final class SessionLive {
         clients[client.identifier] = nil
         client.reading?.cancel()
         client.reading = nil
-        client.writing?.cancel()
-        client.writing = nil
+        // A writer waiting for room in the socket ends at this.
+        if !client.output.isEmpty { shutdown(client.descriptor, Int32(SHUT_RDWR)) }
         client.output = []
         client.sent = nil
         cancelFingers(of: client)
@@ -283,8 +284,7 @@ public final class SessionLive {
                     client.sent = picture
                     client.ready = false
                     client.output = [picture.header, picture.rgba]
-                    client.written = 0
-                    flush(client)
+                    write(client)
                 } else {
                     client.seen = -1
                 }
@@ -293,42 +293,53 @@ public final class SessionLive {
         schedule()
     }
 
-    private func flush(_ client: Client) {
-        guard !client.closed else { return }
-        while let chunk = client.output.first {
-            let count = chunk.withUnsafeBytes { bytes in
-                send(client.descriptor, bytes.baseAddress!.advanced(by: client.written), bytes.count - client.written,
-                     Int32(MSG_NOSIGNAL) | Int32(MSG_DONTWAIT))
-            }
-            if count < 0 && errno == EINTR { continue }
-            if count < 0 && errno == EAGAIN {
-                watchForRoom(client)
-                return
-            }
-            guard count > 0 else { return close(client) }
-            client.written += count
-            if client.written == chunk.count {
-                client.output.removeFirst()
-                client.written = 0
+    /// Sends `client.output`. The pieces a socket takes are far smaller than a picture, and a piece sent
+    /// from the main queue would wait behind every frame drawn there, so a thread of the client's own
+    /// writes what does not go at once.
+    private func write(_ client: Client) {
+        // A descriptor of its own, which `close` cannot give to another file under the writer.
+        let descriptor = fcntl(client.descriptor, F_DUPFD_CLOEXEC, 0)
+        guard descriptor >= 0 else { return close(client) }
+        let chunks = client.output, identifier = client.identifier
+        client.writer.async { [weak self] in
+            let sent = Self.writeAll(chunks, to: descriptor)
+            Glibc.close(descriptor)
+            DispatchQueue.main.async { [weak self] in
+                MainActor.assumeIsolated { self?.wrote(identifier, sent) }
             }
         }
-        client.writing?.cancel()
-        client.writing = nil
+    }
+
+    private func wrote(_ identifier: Int, _ sent: Bool) {
+        // A client that was closed meanwhile is no longer listed.
+        guard let client = clients[identifier] else { return }
+        guard sent else { return close(client) }
+        client.output = []
         schedule()
     }
 
-    private func watchForRoom(_ client: Client) {
-        guard client.writing == nil else { return }
-        // A descriptor of its own, so that either source can be cancelled first.
-        let descriptor = fcntl(client.descriptor, F_DUPFD_CLOEXEC, 0)
-        guard descriptor >= 0 else { return close(client) }
-        let source = DispatchSource.makeWriteSource(fileDescriptor: descriptor, queue: .main)
-        source.setEventHandler { [weak self] in
-            MainActor.assumeIsolated { self?.flush(client) }
+    /// All of `chunks`, waiting for room as long as the other end takes to make it.
+    private nonisolated static func writeAll(_ chunks: [[UInt8]], to descriptor: Int32) -> Bool {
+        for chunk in chunks {
+            let complete = chunk.withUnsafeBytes { bytes -> Bool in
+                var written = 0
+                while written < bytes.count {
+                    let count = send(descriptor, bytes.baseAddress!.advanced(by: written), bytes.count - written,
+                                           Int32(MSG_NOSIGNAL) | Int32(MSG_DONTWAIT))
+                    if count > 0 {
+                        written += count
+                    } else if count < 0 && errno == EAGAIN {
+                        var room = pollfd(fd: descriptor, events: Int16(POLLOUT), revents: 0)
+                        if poll(&room, 1, -1) < 0 && errno != EINTR { return false }
+                    } else if !(count < 0 && errno == EINTR) {
+                        return false
+                    }
+                }
+                return true
+            }
+            guard complete else { return false }
         }
-        source.setCancelHandler { Glibc.close(descriptor) }
-        client.writing = source
-        source.resume()
+        return true
     }
 }
 #endif

@@ -438,6 +438,22 @@ extension PathCore {
     }
 
     func coverage(width: Int, height: Int, rule: CGPathFillRule, quantization: ScanQuantization? = nil) -> [UInt8] {
+        // Only a curve's coverage costs enough to keep.
+        let curved = elements.contains { element in
+            switch element {
+            case .quad, .cubic: true
+            case .move, .line, .close: false
+            }
+        }
+        guard curved, quantization == nil else {
+            return renderedCoverage(width: width, height: height, rule: rule, quantization: quantization)
+        }
+        return CoverageKept.coverage(for: .init(elements: elements, width: width, height: height, rule: rule)) {
+            renderedCoverage(width: width, height: height, rule: rule, quantization: nil)
+        }
+    }
+
+    private func renderedCoverage(width: Int, height: Int, rule: CGPathFillRule, quantization: ScanQuantization?) -> [UInt8] {
         var result = [UInt8](repeating: 0, count: width * height)
         guard !elements.isEmpty else { return result }
         var shape = self

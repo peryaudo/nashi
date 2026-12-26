@@ -238,6 +238,36 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 """
 
 
+SLEEPING_APP = """import UIKit
+import Foundation
+
+class BusyView: UIView {
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        print("busy")
+        fflush(nil)
+        Thread.sleep(forTimeInterval: 30)
+        print("free")
+        fflush(nil)
+    }
+}
+
+class BusyDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        controller.view = BusyView(frame: window.bounds)
+        controller.view.backgroundColor = .white
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(BusyDelegate.self))
+"""
+
+
 SCROLL_APP = """import SwiftUI
 
 @main struct ScrollApp: App {
@@ -1181,6 +1211,18 @@ class LiveSessionTests(unittest.TestCase):
             self.assertIn("insert b gives ab", self.logged(session, 2))
             self.assertEqual(command("tree")["class"], "UIWindow")
             self.assertTrue(never_reads.arrives(0))
+
+    def test_a_picture_goes_out_whole_while_the_app_is_busy(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-busy-") as scratch:
+            _, session, _ = self.launch(scratch, SLEEPING_APP)
+            client = self.client(session)
+            # The picture is far larger than the socket holds, so most of it is still to be sent.
+            self.assertTrue(client.arrives(HANG_LIMIT))
+            client.touch(client.BEGAN, 0, 100, 100)
+            self.assertIn("busy", self.logged(session, 1))
+            width, height, *_, data = client.receive()
+            self.assertEqual(len(data), width * height * 4)
+            self.assertNotIn("free", (session / "output.log").read_text())
 
     def test_a_message_out_of_order_ends_the_client_and_its_fingers(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-invalid-") as scratch:

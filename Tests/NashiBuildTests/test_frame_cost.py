@@ -20,8 +20,8 @@ from test_live_session import Client
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parent.parent
 # Seconds of processor time for one frame of a live client, without a PNG.
-# One and a half times the 370 to 420 ms reached: docs/spec/SwiftUI/Canvas.md, "Speed".
-FRAME_BOUND = 0.58
+# One and a half times the 350 to 375 ms reached: docs/spec/SwiftUI/Canvas.md, "Speed".
+FRAME_BOUND = 0.55
 FRAMES = 10
 
 

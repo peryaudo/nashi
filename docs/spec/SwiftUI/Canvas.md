@@ -215,31 +215,48 @@ A target's rule, with no oracle behind it: a screen full of drawing is to be dra
 linear gradient, a sixth blurred and a sixth with a shadow, under a bobbing image of the screen's width and a capsule button with a shadow, at 402 by 874 points
 and three pixels to a point. The test starts the motion by a tap on the button, so that the session is at rest until then.
 
-**Reached.** A frame of a live client, without a PNG, took 11.5 s of processor time before and takes 370 to 420 ms now. The aim of 33 ms of the machine's time is
-not reached. The test holds 580 ms, one and a half times what was reached, where 250 ms was asked for.
+**Reached.** A frame of a live client, without a PNG, took 11.5 s of processor time before and takes about 350 to 375 ms now. The aim of 33 ms of the machine's
+time is not reached: with the clock running as the machine's, a picture reaches a client every 160 to 175 ms at best and every 240 to 300 ms on average. The test
+holds 550 ms of processor time, one and a half times what was reached, where 250 ms was asked for.
 
-**Profile.** Processor time in milliseconds of each part, the same timers (taken out again) in the code before and after, both built `full` on a machine of 32
-processors with a load of 10 to 25. "Screenshot" is the first `nashi screenshot` of the screen at one time, with the paint at launch; "frame" is one frame of a live
-client, the mean of ten.
+**Wall time.** A live client in `clock mode realtime` that takes 60 pictures one after another, on 32 processors. The machine was never idle, so the two versions
+of the code were run alternately, the one before the last two bullets below and the one with them:
+
+| | Load | Wall ms a picture: best | best tenth | median | mean | Processor ms a picture |
+|---|---|---|---|---|---|---|
+| Pictures sent from the main queue, coverage rendered anew | 72 | 93 | 412 | 1560 | 2271 | 2085 |
+| | 39 | 162 | 389 | 1110 | 1301 | 2321 |
+| Now | 105 | 157 | 175 | 215 | 242 | 341 |
+| | 65 | 173 | 200 | 267 | 299 | 334 |
+
+A picture of 12.6 MB left the app in some 26 pieces, each of which waited for a turn of the main queue behind the frames drawn there, so six or seven frames were
+drawn for each picture that arrived.
+
+**Profile.** Processor time in milliseconds of each part, with timers in the code that were taken out again, built `full`. "Before" was measured at a load of 10
+to 25, "after" at a load of 50 to 90, where the same work takes more processor time. "Screenshot" is the first `nashi screenshot` of the screen at one time, with
+the paint at launch; "frame" is one frame of a live client under the manual clock, the mean of 30 (10 before).
 
 | Part | Screenshot before | after | Frame before | after |
 |---|---|---|---|---|
-| Canvas: coverage of the paths | 539 | 108 | 528 | 90 |
-| Canvas: colors of the fills and gradients | 72 | 19 | 69 | 18 |
-| Canvas: blurs of 25 shapes | 152 | 53 | 146 | 51 |
-| Canvas: shadows of 25 shapes | 49 | 48 | 48 | 44 |
-| Canvas: laying the shapes over one another | 82 | 49 | 75 | 38 |
-| Canvas: the rest of a paint | 27 | 27 | 30 | 24 |
-| The canvas' picture onto the screen | 2519 | 12 | 2483 | 10 |
-| The screen-wide image and the button's pictures, drawn | 7611 | 10 | 7586 | 9 |
-| Scaling the image (the result is kept) | 121 | 3 | — | — |
-| Shadows of layers | 45 | 27 | 39 | 4 |
+| Canvas: coverage of the paths | 539 | 74 | 528 | 62 |
+| Canvas: colors of the fills and gradients | 72 | 17 | 69 | 17 |
+| Canvas: blurs of 25 shapes | 152 | 47 | 146 | 42 |
+| Canvas: shadows of 25 shapes | 49 | 43 | 48 | 36 |
+| Canvas: laying the shapes over one another | 82 | 65 | 75 | 49 |
+| Canvas: the rest of a paint | 27 | 35 | 30 | 24 |
+| The canvas' picture onto the screen | 2519 | 21 | 2483 | 11 |
+| The screen-wide image and the button's pictures, drawn | 7611 | 16 | 7586 | 15 |
+| Scaling the image (the result is kept) | 121 | 5 | — | — |
+| Shadows of layers | 45 | 44 | 39 | 6 |
 | Clips of layers | none | none | none | none |
-| Putting layers together, and the rest of the layers | 404 | 16 | 373 | 13 |
-| Status bar and home indicator | 164 | 140 | 39 | 12 |
-| PNG | 494 | 494 | — | — |
-| Outside the parts: layout, sending the picture | — | — | 70 | 83 |
-| Whole process | 12400 | 1080 | 11500 | 395 |
+| Putting layers together, and the rest of the layers | 404 | 30 | 373 | 21 |
+| Status bar and home indicator | 164 | 284 | 39 | 19 |
+| SwiftUI's pass over the views: built, measured, the label and the capsule drawn | not split | 88 | not split | 13 |
+| The screen made into the client's bytes: bitmap, copy, straight alpha | not split | 9 | not split | 6 |
+| Sending the picture | — | — | not split | 3 |
+| PNG | 494 | 754 | — | — |
+| Outside every timer: the run loop, the request, handing work to threads | — | — | 70, with the three above | 25 |
+| Whole process | 12400 | 1570 | 11500 | 349 |
 
 **What is made of it.** No sample of the screen, or of the two pictures of each filter, blend mode and gradient kind, differs by more than one level of 255 from the
 picture drawn before (the test compares every pixel).
@@ -255,12 +272,17 @@ picture drawn before (the test compares every pixel).
 - `CGContext` draws an upright RGBA image, at its size or enlarged, and ends a normal transparency layer a row at a time, and walks no more of a row in a fill
   than the coverage reaches.
 - The shadow of a layer is kept while the alpha that casts it, its radius and its offset stay; a system icon's outline is read once.
+- The coverage of the last curved fills of `CGContext` is kept, so that the button's capsule and label, which SwiftUI draws again in each of its two passes of a
+  frame (one for the timeline, one for the animation), are rendered once. That took the pass from 60 to 13 ms.
+- A live picture that the socket does not take at once is written on a thread of the client's own
+  ([SessionRequests](../NashiHost/SessionRequests.md), "Live stream").
 
-**Where it stops.** No part that is left is expected to bring a tenth of the frame (40 ms) by a further step; these are estimates from the profile, not
-measurements. Coverage, the largest, is a zeroed buffer and one sum for each pixel of every shape's box; skipping the pixels inside a shape could save some
-30 ms. Blurs and shadows are a few operations for each pixel of each shape's margin, and fewer need other arithmetic than `CGContext`'s, which the picture's bound
-does not allow. The laying on in order, the screen's layers and image (48 ms together) and the gradients are each under a tenth as they stand, so their rows are
-not shared between processors.
+**Where it stops.** A tenth of the frame is 35 ms. Outside the canvas and the layers, the frame has SwiftUI's pass (13 ms), the client's bytes (6 ms), the
+sending (3 ms) and what no timer covers (25 ms): none is a tenth, even gone whole. Of the parts that are, no further step is expected to bring one; these are
+estimates from the profile, not measurements. Coverage (62 ms) is a zeroed buffer and one sum for each pixel of every shape's box, and skipping the pixels inside
+a shape could save some 30. Laying the shapes on in order (49 ms) is one pass over each shape's pixels, and more threads shorten its wall time, not its processor
+time. Blurs (42 ms) and shadows (36 ms) are a few operations for each pixel of each shape's margin, and fewer need other arithmetic than `CGContext`'s, which the
+picture's bound does not allow.
 
 ## Not probed
 

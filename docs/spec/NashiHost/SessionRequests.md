@@ -249,7 +249,8 @@ font's bold face, which `nashi build` stages beside an app.
 Request byte 14 keeps its connection open as a live client. A UIKit app answers it; an explicit host server answers
 with an error response (`session provides no live stream`), with the header above. Otherwise nothing precedes the
 messages below. All numbers are big-endian; a `f64` is the eight bytes of an IEEE 754 double. Several clients may be
-connected. The app never waits for a client.
+connected. The app never waits for a client: what of a picture the socket does not take at once is written on a thread of
+that client's own, so that it arrives while the app draws the next frames.
 
 Messages to the client start with a type byte:
 
