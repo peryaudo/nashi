@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parents[1]
 FONTS = REPOSITORY / "conformance/fonts"
 # Every STEPth pixel each way, red, green and blue, deflated: the picture of each date as Nashi drew it
-# when every pass painted the canvas (commit d097b6df47).
+# when every pass painted the canvas (commit e2f882a969).
 REFERENCE = HERE / "fixtures/canvas_when_seen_samples.json"
 STEP = 17
 PROCESSOR_LIMIT = 10.0
