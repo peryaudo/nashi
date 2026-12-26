@@ -72,7 +72,9 @@ recorded by `sizeThatFits` too, differs from the laid-out recording of the same 
 natural sizes, those of commit `3d2776a843`; both are read like the recordings of
 `UIKit/SymbolLookup`, with its rule outside the domain. The target holds a natural length that is
 not whole points a hair above its pixel, so that `UIHostingController.sizeThatFits`, which rounds up
-to a pixel, answers as the current goldens do, for every name. So every name of `SystemIconTable`
+to a pixel, answers as the current goldens do, for every name with a laid-out recording. The sizes of
+`SymbolAppSizeData.swift` (`speaker.wave.3.fill`) were themselves asked by `sizeThatFits` and are
+held as they are. So every name of `SystemIconTable`
 has a size, a natural size and a box.
 
 Not probed: `sizeThatFits` of a resizable symbol inside a stack, a padding or a fixed frame of

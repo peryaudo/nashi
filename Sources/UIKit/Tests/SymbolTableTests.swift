@@ -45,4 +45,26 @@ final class SymbolTableTests: XCTestCase {
         XCTAssertEqual(ran.output, "all drawn\n", ran.everything)
         XCTAssertTrue(ran.status == 0 && !ran.signalled, ran.everything)
     }
+
+    /// Rounded up to a pixel, as `sizeThatFits` does, a laid-out recording that is not whole points
+    /// gives one pixel more, and a recording of `sizeThatFits` itself gives what was recorded.
+    func testOnlyALaidOutNaturalSizeRoundsUpToTheNextPixel() throws {
+        let build = try ModuleBuild.made()
+        // At 17 points, ultraLight, small: `abc` was laid out as 69 by 28 pixels and answered 69 by 29
+        // (UIKit/CommonSymbols); `speaker.wave.3.fill` was answered 49 by 38 (Tests/SymbolExtentApp).
+        let source = """
+            import UIKit
+            for name in ["abc", "speaker.wave.3.fill"] {
+                let size = SymbolNaturalSize.of(name, pointSize: 17, weight: .ultraLight, scale: .small)!
+                print(name, Int((size.width * 3).rounded(.up)), Int((size.height * 3).rounded(.up)))
+            }
+            """
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let compiled = try build.compile(source, name: "symbol-natural", with: flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertEqual(ran.output, "abc 69 29\nspeaker.wave.3.fill 49 38\n", ran.everything)
+        XCTAssertTrue(ran.status == 0 && !ran.signalled, ran.everything)
+    }
 }

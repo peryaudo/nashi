@@ -90,10 +90,7 @@ extension Image {
         guard let size = SymbolNaturalSize.of(symbol.name, pointSize: pointSize, weight: weight, scale: scale) else {
             nashiUnimplemented("Image.resizable() natural size of \(symbol.name)")
         }
-        // A length that is not whole points lies a hair above its pixel: `sizeThatFits` of a hosting
-        // controller rounds it up to the next one, a layout shows it as it is (UIKit/CommonSymbols memo).
-        func held(_ length: CGFloat) -> CGFloat { length == length.rounded() ? length : length + 1e-9 }
-        return CGSize(width: held(size.width), height: held(size.height))
+        return size
     }
 
     @MainActor internal func symbolLayout(_ symbol: SystemSymbol, engine: ViewEngine,

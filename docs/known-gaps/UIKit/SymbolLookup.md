@@ -36,9 +36,10 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 
 ## Natural size of `speaker.wave.3.fill`
 
-Its natural sizes in `SymbolAppSizeData.swift` were asked by `sizeThatFits`, which answers a pixel
-more than the laid-out size where that is not whole points (`docs/spec/UIKit/CommonSymbols.md`). Laid
-out on the target it can be a pixel larger than on iOS. A recording of the laid-out sizes settles it.
+Its natural sizes in `SymbolAppSizeData.swift` were asked by `sizeThatFits`, and `sizeThatFits` on the
+target answers them as recorded. The laid-out size was not recorded: the target lays out the recorded
+value, which is a pixel more than iOS lays out where `sizeThatFits` rounds up
+(`docs/spec/UIKit/CommonSymbols.md`). A recording of the laid-out sizes settles it.
 
 ## Public probes left failing
 
