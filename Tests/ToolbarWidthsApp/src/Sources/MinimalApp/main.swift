@@ -47,6 +47,10 @@ private struct Root: View {
         Button {} label: { label(key, text, size) }
     }
 
+    private func link(_ key: String, _ text: String, _ size: CGFloat) -> some View {
+        NavigationLink(destination: Color.clear) { label(key, text, size) }
+    }
+
     private func symbol(_ key: String, _ name: String) -> some View {
         Button {} label: { Image(systemName: name).background(Marker(frames: frames, key: key)) }
     }
@@ -158,14 +162,17 @@ private struct Root: View {
             }
         case 11:
             screen {
+                ToolbarItemGroup(placement: .topBarTrailing) { link("trail0", "Cancel", 17); label("trail1", "Status", 17) }
                 ToolbarItemGroup(placement: .bottomBar) { Spacer(); label("b0", "Status", 17); Spacer() }
             }
         case 12:
             screen {
+                ToolbarItemGroup(placement: .topBarTrailing) { button("trail0", "Cancel", 17); label("trail1", "Status", 17) }
                 ToolbarItemGroup(placement: .bottomBar) { Spacer(); label("b0", "A line of status text far too long for the bar it stands in", 17); Spacer() }
             }
         case 13:
             screen {
+                ToolbarItemGroup(placement: .topBarTrailing) { label("trail0", "Cancel", 17); label("trail1", "Status", 17) }
                 ToolbarItemGroup(placement: .bottomBar) { symbol("b0", "chevron.left"); Spacer(); label("b1", "A", 17); Spacer(); symbol("b2", "person.3") }
             }
         case 14:

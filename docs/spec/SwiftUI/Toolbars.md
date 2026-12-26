@@ -230,6 +230,8 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 
 ## Not probed
 
+- Whether the navigation bar cuts a `Text` that is no button and shares its shape: screens 11 to 13 of `Tests/ToolbarWidthsApp` put a
+  `NavigationLink`, a button and a text beside such a text, both wider than 36 points, and have no recording yet. The target cuts it.
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
 - A lone button in the bottom toolbar whose label is neither a text nor an image (the target gives it the navigation bar's 10), and a lone image
   wider than 32 points that is no system symbol.
