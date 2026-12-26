@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewTask/appear_callbacks_around_inner_task",
+  "records": [
+    {
+      "key": "mounting",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "body", "preference 1", "onAppear", "onChange", "mark layout", "mark turn", "task first", "viewDidAppear", "mark run"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea880b06008f4824ba933ec9e2381519c640bef23b372130adec063d1174ed99"
+}

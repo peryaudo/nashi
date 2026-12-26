@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/name_inside_the_action",
+  "records": [
+    {
+      "key": "lowPriority",
+      "kind": "value",
+      "value": ["name nil"]
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": ["name nil"]
+    },
+    {
+      "key": "withID",
+      "kind": "value",
+      "value": ["name nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc8bc371ebcfbb6c376d80fd7ea6426cb3ee9031b3922ffdb37ad085865e95d5"
+}

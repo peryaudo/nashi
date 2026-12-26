@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/fruit_labels_swap_restarts_work",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["pear start"]
+    },
+    {
+      "key": "plum",
+      "kind": "value",
+      "value": ["pear cancelled true", "plum start"]
+    },
+    {
+      "key": "pear",
+      "kind": "value",
+      "value": ["pear start", "plum cancelled true"]
+    },
+    {
+      "key": "pearAgain",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "quince",
+      "kind": "value",
+      "value": ["pear cancelled true", "quince start"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b66702034d5582ea46c48be5d884f31d8c8d8e316de8b73962a3332eccba47bc"
+}

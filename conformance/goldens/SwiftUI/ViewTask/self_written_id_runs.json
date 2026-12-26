@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/self_written_id_runs",
+  "records": [
+    {
+      "key": "value 0",
+      "kind": "value",
+      "value": ["after write 0 cancelled true", "after write 0 start", "run 0"]
+    },
+    {
+      "key": "value 1",
+      "kind": "value",
+      "value": ["after write 1 cancelled true", "after write 1 start", "run 1"]
+    },
+    {
+      "key": "value 2",
+      "kind": "value",
+      "value": ["after write 2 start", "run 2"]
+    },
+    {
+      "key": "value 3",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb65e06294398e000c04b41167ce87a1ee2e76f1559db58f0b52b0eeab315950"
+}

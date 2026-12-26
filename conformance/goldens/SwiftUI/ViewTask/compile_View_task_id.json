@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewTask/compile_View_task_id",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e0efc32df763ebf3bcc855f6d8cba28f7727b78e9ec8dbcd6be07d370b9e2b6"
+}

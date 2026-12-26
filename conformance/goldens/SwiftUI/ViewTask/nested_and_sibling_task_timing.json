@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ViewTask/nested_and_sibling_task_timing",
+  "records": [
+    {
+      "key": "mounting child",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "child start", "mark turn", "mark run"]
+    },
+    {
+      "key": "mounting parent",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "parent start", "mark turn", "mark run"]
+    },
+    {
+      "key": "mounting second",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "second start", "mark turn", "mark run"]
+    },
+    {
+      "key": "mounting third",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "third start", "mark turn", "mark run"]
+    },
+    {
+      "key": "mounting outer",
+      "kind": "value",
+      "value": ["mark made", "mark visible", "mark layout", "outer start", "mark turn", "mark run"]
+    },
+    {
+      "key": "removed child",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "mark turn", "child cancelled true"]
+    },
+    {
+      "key": "removed parent",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "mark turn", "parent cancelled true"]
+    },
+    {
+      "key": "removed second",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "mark turn", "second cancelled true"]
+    },
+    {
+      "key": "removed third",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "mark turn", "third cancelled true"]
+    },
+    {
+      "key": "removed outer",
+      "kind": "value",
+      "value": ["mark written", "mark layout", "mark turn", "outer cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa5b37978d4716626160044243dbbe9d28d88c3fe616457f4c9c907ea6b4b90b"
+}
