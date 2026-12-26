@@ -559,6 +559,14 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
         app_tree.uninstall_if_present(udid, BUNDLE_ID)
 
 
+def remove_inputs(args):
+    """The source the run was sent and the work directory, which holds the copy it built."""
+    source = args.root.resolve() / run.scenario_directory(args.app, args.fixture, args.source_directory) / "src"
+    for path in (source, args.work.resolve()):
+        if os.path.lexists(path):
+            shutil.rmtree(path)
+
+
 def main(argv):
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True, type=Path)
@@ -571,6 +579,8 @@ def main(argv):
     parser.add_argument("--private", action="store_true")
     parser.add_argument("--scenario")
     parser.add_argument("--project-directory", default="")
+    parser.add_argument("--assets", action="store_true",
+                        help="the app's source holds a scenario's assets: remove it and the work directory after the run")
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
     try:
@@ -589,5 +599,13 @@ def main(argv):
         result.update(exit=error.status, error=error.message)
     except Exception as error:
         result.update(exit=run.EXIT_FAILED, error="%s: %s" % (type(error).__name__, error))
+    finally:
+        # Here, on the Mac, so that a run whose requester timed out or lost the connection removes them too.
+        if args.assets:
+            try:
+                remove_inputs(args)
+            except (OSError, ValueError) as error:
+                result = {"result": 1, "ok": False, "exit": run.EXIT_FAILED,
+                          "error": "removing the assets failed: %s\n%s" % (error, result.get("error", ""))}
     print(json.dumps(result, allow_nan=False))
     return result["exit"]

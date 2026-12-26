@@ -266,6 +266,16 @@ class ConversionTests(Base):
                          dict({name: b"RIFF" + data for name, data in sounds.items()}, **others))
         self.assertEqual(sorted(p.name for p in self.base.iterdir() if p.is_file()), sorted([*sounds, *others]))
 
+    def test_a_picture_in_an_ftyp_box_is_laid_in_unchanged_and_needs_no_tool(self):
+        brands = (b"heic", b"heix", b"mif1", b"msf1", b"avif", b"avis")
+        pictures = {brand.decode(): b"\0\0\0\x18ftyp" + brand + b"\0\0\0\0mif1 broken" for brand in brands}
+        paths = self.files(**pictures)
+        # Neither without the tools nor with tools that fail on such a file.
+        for path in (str(self.base / "none"), self.path):
+            with patch.dict(os.environ, PATH=path):
+                self.assertEqual(scenario_assets.convert_sounds(paths), 0)
+        self.assertEqual({p.name: p.read_bytes() for p in paths}, pictures)
+
     def test_without_ffmpeg_a_sound_fails_and_other_files_need_none(self):
         with patch.dict(os.environ, PATH=str(self.base / "none")):
             self.assertEqual(scenario_assets.convert_sounds(self.files(plain=b"text")), 0)
@@ -402,7 +412,7 @@ class DaemonTests(Base):
         (self.own.records / "recorded-trees.json").unlink()
         self.daemon = load("assets_daemon", ROOT / "harness/oracle-daemon")
 
-    def job(self, *, remove_status=0):
+    def job(self, *, remove_status=0, mac=None):
         sent, commands = {}, []
 
         def snapshot(run, worktree, archive_path, synced):
@@ -419,6 +429,14 @@ class DaemonTests(Base):
 
         def remote(script, stdin=None, **unused):
             commands.append(script)
+            if mac is not None and script in (self.daemon.REMOTE_SEND, self.daemon.REMOTE_REMOVE):
+                # The daemon's own shell commands, run in a directory that stands for the Mac's.
+                data = None if stdin is None else stdin.read()
+                subprocess.run(["sh", "-c", script], cwd=mac, input=data, check=True, timeout=HANG_LIMIT)
+                if data is not None:
+                    for found in (mac / "tree").rglob("*"):
+                        sent[found.relative_to(mac / "tree").as_posix()] = found.read_bytes() if found.is_file() else None
+                return 0, b"", ""
             if stdin is not None:
                 with tarfile.open(fileobj=io.BytesIO(stdin.read())) as archive:
                     for member in archive.getmembers():
@@ -456,6 +474,46 @@ class DaemonTests(Base):
         self.assertEqual(json.loads((self.own.records / "recorded-trees.json").read_text())["assets_sha256"], digest)
         self.assertFalse((self.own.source / "Art").exists())
         self.assertNotIn("weathervane", json.dumps(result))
+
+    def test_82_MB_in_320_files_are_replayed_and_sent_and_removed_on_the_other_side(self):
+        for path in (self.own.files / NAMES[0], self.own.files / "deep/second_weathervane.dat"):
+            path.unlink()
+        pieces = {}
+        for number in range(320):
+            name = f"piece{number:03}.dat"
+            pieces[name] = os.urandom(82_000_000 // 320)
+            (self.own.files / "deep" / name).write_bytes(pieces[name])
+        mac = self.base / "mac"
+        (mac / "work/scenario").mkdir(parents=True)
+        (mac / "work/scenario/left").write_text("of an earlier run")
+        result, sent, commands = self.job(mac=mac)
+        self.assertTrue(result["ok"], result)
+        self.assertIn(" --assets", next(c for c in commands if "app-scenario --root" in c))
+        self.assertEqual({name: sent[f"apps/own/src/{PLACE}/deep/{name}"] for name in pieces}, pieces)
+        self.assertEqual(sorted(p.relative_to(mac).as_posix() for p in mac.rglob("*")), ["out", "work", "work/shots"])
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        with patch.dict(runner["main"].__globals__, {"APPS_ROOT": self.own.root}), \
+                runner["laid_out"](self.own.app, "night", "", self.own.load()) as copy:
+            self.assertEqual({name: (copy / PLACE / "deep" / name).read_bytes() for name in pieces}, pieces)
+
+    def test_the_mac_removes_the_files_however_its_run_ends(self):
+        mac, work = self.base / "tree", self.base / "work"
+        arguments = ["--root", str(mac), "--work", str(work), "--app", "own", "--private"]
+
+        def fail(*args, **kwargs):
+            (work / "src").mkdir(parents=True, exist_ok=True)
+            (work / "src/asset").write_text("x")
+            raise app_scenario.run.Stop(4, "the build failed")
+
+        for flag, kept in ((["--assets"], False), ([], True)):
+            (mac / "apps/own/src").mkdir(parents=True, exist_ok=True)
+            with self.subTest(flag=flag), patch.object(app_scenario, "execute", side_effect=fail), \
+                    patch.object(app_scenario.run, "load_pin", return_value=({}, "env")), \
+                    patch.object(app_scenario.run, "environment_differences", return_value=[]), \
+                    redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(app_scenario.main(arguments + flag), 4)
+            self.assertEqual(json.loads(out.getvalue())["error"], "the build failed")
+            self.assertEqual(((mac / "apps/own/src").exists(), work.exists()), (kept, kept))
 
     def test_a_scenario_without_assets_is_sent_and_recorded_as_before(self):
         (self.own.records / "assets.json").unlink()

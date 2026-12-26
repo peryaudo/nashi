@@ -25,6 +25,9 @@ MAX_ENTRIES = 20000
 TOOL_SECONDS = 180
 # Directory names that the copy of the source leaves out or keeps to itself.
 RESERVED = (".git", ".build")
+# Major brands of the `ftyp` box of still pictures and picture sequences (HEIF, HEIC, AVIF).
+PICTURE_BRANDS = (b"heic", b"heix", b"heim", b"heis", b"hevc", b"hevx", b"hevm", b"hevs",
+                  b"mif1", b"mif2", b"msf1", b"miaf", b"avif", b"avis")
 
 
 class Refused(ValueError):
@@ -259,13 +262,13 @@ def load(records, clone, top):
 
 def may_be_aac(head):
     """Whether a file that begins with `head` is a container that AAC sound comes in: MPEG-4, ADTS,
-    ADIF or CAF."""
+    ADIF or CAF. A picture in MPEG-4's box form (HEIC, AVIF) is none."""
     if head.startswith(b"ID3") and len(head) >= 10 and all(byte < 128 for byte in head[6:10]):
         size = 0
         for byte in head[6:10]:
             size = size << 7 | byte
         head = head[10 + size:]
-    return (head[4:8] == b"ftyp" or head.startswith((b"ADIF", b"caff"))
+    return (head[4:8] == b"ftyp" and head[8:12] not in PICTURE_BRANDS or head.startswith((b"ADIF", b"caff"))
             or len(head) >= 2 and head[0] == 0xFF and head[1] & 0xF6 == 0xF0)
 
 
@@ -297,7 +300,7 @@ def convert_sounds(paths):
     candidates = []
     for path in paths:
         with open(path, "rb") as stream:
-            head = stream.read(10)
+            head = stream.read(12)
             if head.startswith(b"ID3"):
                 head += stream.read()
         if may_be_aac(head):

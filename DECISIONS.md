@@ -2362,5 +2362,8 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (1): `private/scenarios/<name>/assets.json` names one directory outside the repository and one place in the source that the app's `.gitignore` ignores (oracle/README.md, "Assets"). Both sides lay the files into a copy; the clone stays unchanged.
 - Decision (2): the recording keeps one digest of the place, the names and the contents. Hidden entries are not laid in and not in the digest, as no hidden file of any tree reaches the Mac.
 - Decision (3): the target lays an AAC sound in as WAV under its name, made by the system's `ffmpeg` and `ffprobe` as a test aid (PROMPT.md §2.2 item 9). Nothing is linked and the product does not run them; a machine without them fails the step only where a file may hold AAC.
+- Checked: with Ubuntu's `ffmpeg` 6.1.1, unpacked beside the system and not installed, AAC in MPEG-4 (mono, stereo, six channels, with a cover) and in ADTS (also after an ID3 tag) became WAV that Nashi's `AVAudioPlayer` loads under the old name; ALAC and a film stayed. It writes no AAC in CAF, so none was tried.
+- Decision (4): a file whose `ftyp` box has a picture's major brand is not taken for sound.
+- Decision (5): the landing's live request of the launch-only own app carries 320 files of 82 MB, so that the size is held by a real request.
 - Rejected: converting by the file's suffix (a sound keeps any suffix); links from the copy to the files (the conversion would write through them, and the build refuses links); a list of names to leave out of git by hand (`harness/private_text.py` reads them from the directory).
 - Reversal: remove `harness/scenario_assets.py` and its callers, and the `assets_sha256` key with the recordings that hold it.

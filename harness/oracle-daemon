@@ -101,8 +101,9 @@ BUSY_STATUS = 75
 # The scripts run inside ORACLE_REPO_DIR; every path in them is relative to it.
 REMOTE_BUSY = ("pid=$(cat run.pid 2>/dev/null); case \"$pid\" in ''|*[!0-9]*) pid=;; esac; "
                "if [ -n \"$pid\" ] && ps -p \"$pid\" -o command= 2>/dev/null | grep -Eq 'OracleHost/(run|app_tree)\\.py'; then exit %d; fi" % BUSY_STATUS)
-REMOTE_REMOVE = "rm -rf ./tree ./work/app-scenario"
-REMOTE_SEND = "rm -rf ./tree ./out ./work/shots && mkdir -p tree out work/shots && tar -xf - -C tree"
+REMOTE_REMOVE = "rm -rf ./tree ./work/scenario"
+# work/scenario holds the copy of an app's source, with a scenario's assets, that a scenario run built.
+REMOTE_SEND = "rm -rf ./tree ./out ./work/shots ./work/scenario && mkdir -p tree out work/shots && tar -xf - -C tree"
 REMOTE_RUN = "echo $$ > run.pid && exec tree/oracle/run.sh --root tree --out out --work work --ids-file tree/" + IDS_FILE
 REMOTE_RUN_FUZZ = REMOTE_RUN + " --input tree/%s --timeout %d" % (FUZZ_INPUT, FUZZ_TIMEOUT)
 REMOTE_FETCH = "tar -cf - out work/shots && rm -rf ./out ./work/shots ./run.pid"
@@ -1491,8 +1492,9 @@ def run_app_scenario(job, private=False):
                 raise Refused(EXIT_FAILED, "sending the scenario inputs failed: %s" % err)
             status, out, err = remote_raw(
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
-                "--root tree --work work/app-scenario " + app_option + step_option + fixture_option + screenshot_option
+                "--root tree --work work/scenario " + app_option + step_option + fixture_option + screenshot_option
                 + (" --private" if private else "")
+                + (" --assets" if assets is not None else "")
                 + (" --scenario " + scenario if scenario is not None else "")
                 + (" --project-directory " + shlex.quote(project_directory) if project_directory else ""),
                 timeout=1800, timeout_fails=True)

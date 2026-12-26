@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Own-source fixture for the live app-scenario judge (oracle/README.md)."""
 import json
+import os
 from decimal import Decimal
 from pathlib import Path
 import plistlib
@@ -69,6 +70,25 @@ def input_text(tree):
             raise ValueError(f"invalid input byte bar at index {index}")
         encoded.append(int(frame[2]) - 1)
     return encoded.decode("utf-8")
+
+
+def add_ballast(app, files=320, size=82_000_000):
+    """Gives the app of `create` a resource folder of as many files and bytes as the files that the
+    first private app's scenarios lay in, so that a live request carries that much."""
+    ballast = app / "src/Ballast"
+    ballast.mkdir()
+    for number in range(files):
+        (ballast / f"piece{number}.bin").write_bytes(os.urandom(size // files + (number < size % files)))
+    path = app / "src/MinimalApp.xcodeproj/project.pbxproj"
+    document = plistlib.loads(path.read_bytes())
+    objects = document["objects"]
+    objects["B0" * 12] = {"isa": "PBXFileReference", "path": "Ballast", "sourceTree": "<group>",
+                          "lastKnownFileType": "folder"}
+    objects["B1" * 12] = {"isa": "PBXBuildFile", "fileRef": "B0" * 12}
+    main = objects[document["rootObject"]]["mainGroup"]
+    objects[main]["children"].append("B0" * 12)
+    next(o for o in objects.values() if o["isa"] == "PBXResourcesBuildPhase")["files"].append("B1" * 12)
+    path.write_bytes(plistlib.dumps(document))
 
 
 def create(app, *, launch_only=False, tap_only=False, live_interactions=False):

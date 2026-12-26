@@ -1319,6 +1319,9 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(argv[0], str(root / "tools/app-scenario"))
                 self.assertEqual(argv[2:], ["--steps", "0", "--fixture"])
                 app = root / ".build/app-scenarios" / argv[1]
+                pieces = list((app / "src/Ballast").iterdir())
+                self.assertEqual((len(pieces), sum(p.stat().st_size for p in pieces)), (320, 82_000_000))
+                self.assertIn(b"Ballast", (app / "src/MinimalApp.xcodeproj/project.pbxproj").read_bytes())
                 self.assertEqual(list((root / "apps").iterdir()), [])
                 self.assertEqual((app / "recorded-trees.json").read_text(), recording)
                 return subprocess.CompletedProcess(argv, 1, "launch: FAIL\n", "")
@@ -2180,6 +2183,9 @@ def compare_live_minimal(diagnostic, *, interactions=False):
     with tempfile.TemporaryDirectory(prefix="minimal-scenario-", dir=fixtures) as scratch:
         app = Path(scratch)
         minimal_scenario.create(app, launch_only=not interactions, live_interactions=interactions)
+        if not interactions:
+            # A request as large as a private app's assets make it, within the time limits of one.
+            minimal_scenario.add_ballast(app)
         if interactions:
             relative = str(app.relative_to(ROOT))
             captured = request_live(None, source_directory=relative)

@@ -501,10 +501,13 @@ every tree it sends. A message of a refusal gives counts and directories, never
 a name of the files or of the app.
 
 The daemon lays the files into the tree it sends and reads an XcodeGen
-description from that tree. When the run on the Mac has ended, whatever it
-said, the daemon removes `tree/` and `work/app-scenario/` there, and a removal
-that fails fails the job. A run that did not end within its time leaves them to
-the next job, which removes `tree/` before it sends one.
+description from that tree. It starts the runner with `--assets`, and the runner
+removes the source it was sent and `work/scenario/`, which holds the copy it
+built, before it reports, however the run ended: a requester that timed out or
+lost the connection leaves nothing behind once the run is over. When the daemon
+has the report it removes `tree/` and `work/scenario/`; a removal that fails
+fails the job. Every job's send removes `tree/` and `work/scenario/`
+first, which clears what a run that was killed on the Mac left.
 
 The recording keeps `assets_sha256`, the SHA-256 of the compact JSON
 `[<at>, [[<relative path>, <SHA-256 of the file, or null for a directory>], ...]]`
@@ -518,7 +521,8 @@ builds and runs the copy; the clone is not changed. What the last build left in
 the project's `.build` of the copy stays. Nashi has no AAC decoder
 (`docs/known-gaps/AVFAudio/AVAudioPlayer.md`), so there each AAC sound, found by
 its content and `ffprobe`, is rewritten by the system's `ffmpeg` as 16-bit WAV
-under the same name. This is an aid of the tests alone (PROMPT.md §2.2 item 9);
+under the same name. A file whose `ftyp` box names a picture (HEIC, HEIF, AVIF) is
+no sound: it is laid in unchanged and needs neither program. This is an aid of the tests alone (PROMPT.md §2.2 item 9);
 where a file may hold AAC and `ffmpeg` or `ffprobe` is not on `PATH`, the step
 fails and says so. A film with an AAC track is left as it is. To run such a copy
 by hand:
