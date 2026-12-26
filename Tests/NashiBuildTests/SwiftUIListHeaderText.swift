@@ -93,6 +93,17 @@ private struct Screen {
         precondition(drawsInDarkWindow(bar), "A navigation bar draws in a dark window")
         darkChrome()
         darkColors()
+        wholePixelDivider()
+    }
+
+    /// A light divider laid out between pixels still covers one row of them.
+    private static func wholePixelDivider() {
+        // Centered in the screen's height, the line starts half way down a pixel.
+        let result = screen(VStack { Divider().padding(4).measured("view") }, height: 240)
+        let area = result.frames["view"]!
+        let ground = result.background(beside: "view")
+        let rows = stride(from: area.minY, to: area.maxY, by: 1.0 / 3).filter { result.color(area.midX, $0) != ground }
+        precondition(rows.count == 1, "A light divider covers \(rows.count) rows of pixels")
     }
 
     /// The system's parts have dark colors under a dark window style (ADR-0301).
