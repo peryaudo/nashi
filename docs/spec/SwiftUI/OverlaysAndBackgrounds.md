@@ -153,18 +153,20 @@ steps past one of them); the statements below rest on samples away from an edge 
 - H9. `shape_state_updates` records `path(in:)` in the first step and when the background's color changes, not when only the host is evaluated again. The probe uses `ObservedObject`.
 - H10. An inset shape paints inside the inset (`shape_inset_argument`).
 
-## Scrolled content (S4, not yet answered)
+## Scrolled content (S4)
 
-What a style layer paints on a view in a `ScrollView` or `List` that lies in, on or near the safe area's edges is asked by the `scrolled_*` probes; no golden of them is recorded yet. Each takes the
-frames of the marked views and samples columns of the window at least four points from every expected and measured edge. The view under test, the views before and after it each have a style
-background of their own color.
+What a style layer paints on a view in a `ScrollView` or `List` that lies in, on or near the safe area's edges. The `scrolled_*` probes take the frames of the marked views and sample columns of the
+window at least four points from every expected and measured edge. The view under test and the views before and after it each have a style background of their own color.
 
-- At rest, across y 840 (red ending at 830, at 840, across it and starting beyond it): `scrolled_stack_bottom_at_rest`, `scrolled_lazy_row_bottom_at_rest`,
-  `scrolled_unpinned_header_bottom_at_rest`, `scrolled_pinned_header_bottom_at_rest`, `scrolled_list_row_bottom_at_rest` (rows 44 high, the smallest of a list, so the lengths before red differ).
-- At the top: `scrolled_top_edge_at_rest` (the four containers), `scrolled_top_edge_after_scroll_to` (plain stack and lazy row), `scrolled_pinned_header_stuck_and_pushed`.
-- After `scrollTo` at the bottom: `scrolled_bottom_edge_after_scroll_to`. `List` after `scrollTo`: `scrolled_list_rows_after_scroll_to`.
-- Edge sets, a narrow view and a scroll view ending above y 840: `scrolled_edge_sets_and_limits`.
-- A pinned header of text across y 840: `scrolled_text_header_across_bottom`.
+- K1. A view across y 840, or wholly beyond it, is painted past that edge in its own color, in a plain `VStack`, as a lazy row, as a pinned and an unpinned header
+  (`scrolled_stack_bottom_at_rest`, `scrolled_lazy_row_bottom_at_rest`, `scrolled_unpinned_header_bottom_at_rest`, `scrolled_pinned_header_bottom_at_rest`, `scrolled_text_header_across_bottom`).
+- K2. At the top, a view starting at y 62 leaves the strip above it white, and a view across y 62 or above it is painted there without covering the view before it (`scrolled_top_edge_at_rest`,
+  `scrolled_top_edge_after_scroll_to`, `scrolled_pinned_header_stuck_and_pushed`). So S2 does not hold inside scrolled content.
+- K3. A `List` row's layer ends with its frame, at the top and across y 840 (`scrolled_list_row_bottom_at_rest`).
+- K4. The sets `[]`, `.top` and `.bottom` change nothing, and a view 100 wide across y 840 is not widened (`scrolled_edge_sets_and_limits`).
+
+The target paints a style layer of scrolled content in the frame of its view. Not answered: whether iOS also paints below that frame. Every probe puts an opaque view straight after the one under
+test, so an extension downwards from a view across or at y 840 would be hidden. A line across y 840 with nothing painted after it, in each container, would settle it.
 
 ## Not probed
 
@@ -178,5 +180,5 @@ background of their own color.
   level in each place would settle them.
 - `.tertiary`, `.quaternary` and `.quinary` as the style of a layer, and `.primary` or `.secondary` under a gradient or under a level of a color: the target traps. A sample of each would settle them.
 - The default background in a sheet, where `systemBackground` may be elevated.
-- Style layers in scrolled content (S4) beyond the `scrolled_*` probes: a scroll by a drag or during an animation, a horizontal or nested scroll view, pinned footers, the dark scheme, other list
+- Style layers in scrolled content (S4): the paint below a view across or at y 840 with no opaque view after it. Beyond the `scrolled_*` probes: a scroll by a drag or during an animation, a horizontal or nested scroll view, pinned footers, the dark scheme, other list
   styles, and `overlay`.

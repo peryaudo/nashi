@@ -519,8 +519,9 @@ extension ScrollView: LayoutView {
             let region = NavigationRegion(frame: rect, insets: .zero, hasLargeTitle: false, title: nil,
                                           replacesNonScrollingTitle: false, isPushed: false)
             @MainActor func render(at offset: CGPoint, content: CGSize, into view: UIView, jumping: Bool) -> Preferences {
-                let previous = (engine.scrollScope, engine.drawingView, engine.navigationRegion)
-                defer { (engine.scrollScope, engine.drawingView, engine.navigationRegion) = previous }
+                let previous = (engine.scrollScope, engine.drawingView, engine.navigationRegion, engine.drawsScrolledContent)
+                defer { (engine.scrollScope, engine.drawingView, engine.navigationRegion, engine.drawsScrolledContent) = previous }
+                engine.drawsScrolledContent = true
                 var visible = viewport
                 // A scroll view that nothing of an outer one shows still builds what its own extent holds
                 // (built_at_first_columns).
@@ -575,8 +576,9 @@ extension ScrollView: LayoutView {
                     pass.content = content
                     let found = targets(at: offset)
                     guard var next = pending.offset(from: start, targets: found, pass: pass) else { break }
-                    // ScrollContainers memo, S20: the recorded call from onAppear.
-                    if vertical, let call = appearingCall, let anchor = call.anchor,
+                    // ScrollContainers memo, S20: the recorded call from onAppear with a middle anchor. A bottom one
+                    // follows S15 (SwiftUI/OverlaysAndBackgrounds/scrolled_bottom_edge_after_scroll_to).
+                    if vertical, let call = appearingCall, let anchor = call.anchor, anchor.y == 0.5,
                        found.first(where: { $0.tag.id == call.id })?.tag.underWidePinnedHeaders == true,
                        let target = scrollTargetFrame(of: call.id, in: found) {
                         next.y = scrolledOffset(start.y, start: target.minY, extent: target.height, anchor: anchor.y,

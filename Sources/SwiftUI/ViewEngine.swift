@@ -55,6 +55,8 @@ internal struct SafeArea {
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
     var scrollScope: ScrollScope?
+    // Set while what a scroll view or a list scrolls is drawn.
+    var drawsScrolledContent = false
     let accessibility = AccessibilityElements()
     let textEntry = TextEntry()
     /// Tells the list drawn under `point` of the window of a touch; its rows are drawn outside its scroll view.

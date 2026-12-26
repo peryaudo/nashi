@@ -127,6 +127,13 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
     }
 }
 
+extension View {
+    /// The reach of a style layer into the safe area.
+    nonisolated func reachingSafeArea(_ edges: Edge.Set) -> some View {
+        LayoutModifierView(content: self, operation: .safe(.all, edges, ofStyle: true))
+    }
+}
+
 internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: View, LayoutView {
     let content: Content
     let style: Style
@@ -137,7 +144,7 @@ internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: V
         guard let color = layerColor(style, environment) else {
             return styledLayout(engine: engine, node: node, environment: environment, revision: revision)
         }
-        return LayeredLayoutView(content: content, background: color.ignoresSafeArea(edges: edges), alignment: .center, inFront: inFront)
+        return LayeredLayoutView(content: content, background: color.reachingSafeArea(edges), alignment: .center, inFront: inFront)
             .layout(engine: engine, node: node, environment: environment, revision: revision)
     }
 }

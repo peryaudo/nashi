@@ -23,15 +23,23 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 - A layer under an animation, and a tap on a layer.
 - What `FillStyle(antialiased: false)` changes at an edge: probes sample no anti-aliased edge (R24).
 - The oracle's one-pixel-per-point bitmap of `drawHierarchy` holds filtered values near a painted edge, and the target's holds the flat colors. Probes sample at least four points from an edge.
-- A style layer on a view inside a scroll view that touches the safe area (the memo's S4). Seen in sessions of the target alone, on a 402 by 874 screen: in a `ScrollView`, a pinned header,
-  an unpinned header, a row of a `LazyVStack` and a view of a `VStack` are cut at the safe area's edge they lie across (y 62 or y 840), and one starting at y 840 or below it is not painted. A row
-  of a plain `List` across y 840 is painted whole. The case `.safe` of `Sources/SwiftUI/Modifiers.swift` takes the scroll view's frame, without insets, for the screen. What iOS paints is asked by
-  the `scrolled_*` probes (memo, "Scrolled content"), not yet recorded. Beyond them, open and not verified against the oracle: a scroll by a drag or during an animation, a horizontal or nested
-  scroll view, pinned footers, the dark scheme, other list styles, and `overlay`.
+- Style layers in scrolled content (the memo's S4): whether iOS paints below the frame of a view across or at y 840. Each `scrolled_*` probe has an opaque view straight after the one under test.
+  The target paints the view's own frame, so under rows without a background the strip down to y 874 stays unpainted. A line across y 840 with nothing painted after it would settle it. Beyond that,
+  open and not verified against the oracle: a scroll during an animation, a horizontal or nested scroll view, pinned footers, the dark scheme, other list styles, `overlay`, gradients, and
+  `ignoresSafeArea` on a view (not a style layer) in scrolled content, which the target still cuts at the scroll view's edges.
 
 ## Public probes left failing
 
 - `closure_input_updates`, `shape_state_updates`: wait for `ObservedObject`, which the target does not declare. Their updates (memo C6, H9) are not verified on the target.
+- `scrolled_bottom_edge_after_scroll_to`, `scrolled_list_rows_after_scroll_to`, `scrolled_pinned_header_stuck_and_pushed`: scroll position and built rows, not painting; the colors agree wherever the
+  frames do. No rule found gives these recordings.
+  - `scrollTo` with `.bottom` to an unbuilt row of a lazy stack after a row 900 high (`lazy900`, `pinned900`, `unpinned900`): iOS records the first row at y 16; the target scrolls to the row, which
+    puts the first one at y -80. The offset at several heights of the first row would settle it.
+  - The same probe's `lazy830`, `pinned830`, `unpinned830`: the target keeps the frame of a row built while the jump was laid out unseen, which iOS does not report. The `onAppear` and
+    `onDisappear` calls of each row during a jump would settle it.
+  - A `List` of rows 130 high after `scrollTo` with `.center`: iOS shows `row12` to `row18`, the target `row9` to `row16`. The offset for several targets and row heights would settle it.
+  - `scrollTo("row7", anchor: .top)` under a pinned header 40 high: iOS puts the row at y 80, the target at y 62; with a header 60 high, or to `row3`, both put it at y 62. More targets and header
+    heights would settle it.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/OverlaysAndBackgrounds.swift`:76: View.overlay(alignment:content:) and View.background(alignment:content:): the order of onChange(of:) actions written on the modified view and on the layer when one update changes both values.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/OverlaysAndBackgrounds.swift`:147: View.overlay(_:in:fillStyle:), View.background(_:in:fillStyle:) and View.overlay(_:ignoresSafeAreaEdges:) with LinearGradient, RadialGradient or AnyShapeStyle: the colors drawn and the rectangle the gradient is mapped to.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/OverlaysAndBackgrounds.swift`:42: overlay and background with AnyShapeStyle(.primary) or AnyShapeStyle(.secondary) in a button's label, a list's header or a dark navigation bar: the color drawn.

@@ -199,7 +199,8 @@ Lazy stacks
   (`scroll_to_section_row_from_on_appear`, `scroll_to_second_section_row`). With headers at their own height, only as
   wide as their text, it comes to the middle of the region of S15 (`scroll_to_section_rows_of_different_widths`,
   `scroll_to_section_text_rows_of_different_widths`). No rule found says which of the differences decides. The target
-  takes the whole height when the pinned headers are as wide as the stack, and follows S15 otherwise.
+  takes the whole height when the pinned headers are as wide as the stack and the anchor is `.center`, and follows S15 otherwise: with `.bottom`, headers of a fixed height that span the stack
+  give the offset of S15 (`SwiftUI/OverlaysAndBackgrounds/scrolled_bottom_edge_after_scroll_to`, `pinned830`).
   The same stack called again at rest, and a nested `ForEach` without sections, follow S15
   (`scroll_to_again_after_resting_in_sections`, `scroll_to_nested_row_without_sections`); no anchor follows S15
   (`scroll_to_section_row_without_anchor`), and a missing identifier does nothing
@@ -232,8 +233,8 @@ their lengths can exceed it by a rounding, which each pass would then add to wit
 
 ## Not probed
 
-- The case of S20 with an anchor other than `.center` and nil (`.top` gives the same offset by either rule, `.bottom`
-  does not), with unpinned or no headers but sections, with pinned footers, in a `LazyHStack`, and with headers that
+- The case of S20 with an anchor other than `.center`, `.top`, `.bottom` and nil (`.top` gives the same offset by either
+  rule), with unpinned or no headers but sections, with pinned footers, in a `LazyHStack`, and with headers that
   span the stack at their own height, or narrower ones of a fixed height. The last two would tell whether the width or
   the height of a header decides.
 - The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and

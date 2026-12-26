@@ -43,7 +43,7 @@ The probe set is closed, so none of these has a recording asked of it.
 - `scrollTo(_:anchor:)` from `onAppear` as the scroll view first shows, for a view in a `Section` of a `LazyVStack`: the
   recordings show the whole-height offset (the memo, S20) where pinned headers of a fixed height span the stack, and
   the ordinary one where they stand at their own height and are narrower; the target goes by the width. Not recorded:
-  headers that span the stack at their own height, narrower ones of a fixed height, the anchors `.bottom` and
+  headers that span the stack at their own height, narrower ones of a fixed height, the anchor
   `UnitPoint(x: 0.5, y: 0.25)`, empty `pinnedViews`, `.sectionFooters`, and sections without headers. The resting
   offset and the target's frame of `scroll_to_section_row_from_on_appear`'s screen under each of these would settle it.
 - Modifiers between a lazy stack and its `ForEach` or `Group`: row frames and built views are not recorded for

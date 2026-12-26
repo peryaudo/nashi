@@ -187,7 +187,7 @@ private nonisolated struct GradientBackdrop: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         ViewLayout(count: 1, draw: { rect, proposal in
-            let fill = MappedGradient(paint: paint, mapping: rect).ignoresSafeArea(edges: edges)
+            let fill = MappedGradient(paint: paint, mapping: rect).reachingSafeArea(edges)
             return engine.build(fill, node: node.child(0), environment: environment, revision: revision).render(in: rect, proposal: proposal)
         })
     }
@@ -203,6 +203,6 @@ extension StyleLayoutView {
         guard let paint = shapePaint(style, operation: .fill(FillStyle()), environment: environment) else { nashiUnimplemented(api) }
         if let gradient = paint.gradient { return layered(GradientBackdrop(paint: gradient.paint, edges: edges)) }
         guard let color = paint.color else { nashiUnimplemented(api) }
-        return layered(Color(color).ignoresSafeArea(edges: edges))
+        return layered(Color(color).reachingSafeArea(edges))
     }
 }

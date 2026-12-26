@@ -159,7 +159,8 @@ internal enum LayoutOperation {
     case padding(EdgeInsets)
     case aspect(CGFloat?, ContentMode)
     case hidden
-    case safe(SafeAreaRegions, Edge.Set)
+    // `ofStyle`: the reach of a style layer, which scrolled content does not have.
+    case safe(SafeAreaRegions, Edge.Set, ofStyle: Bool = false)
     case fixedSize(horizontal: Bool, vertical: Bool)
 }
 
@@ -250,9 +251,11 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             return ViewLayout(barButton: child.barButton, isHidden: true, count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }
             }).withBaselines(of: child).keepingListTraits(of: child)
-        case let .safe(regions, edges):
+        case let .safe(regions, edges, ofStyle):
             return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
-                guard let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect, proposal: proposal) }
+                // SwiftUI/OverlaysAndBackgrounds/scrolled_top_edge_at_rest, scrolled_stack_bottom_at_rest.
+                guard !(ofStyle && engine.drawsScrolledContent),
+                      let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect, proposal: proposal) }
                 let area = engine.safeArea(of: host)
                 let container = regions.contains(.container)
                 guard container || regions.contains(.keyboard) && area.keyboard > area.container.bottom else { return child.render(in: rect, proposal: proposal) }

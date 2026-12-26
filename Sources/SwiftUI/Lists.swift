@@ -546,7 +546,9 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     frame: cell.frame.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)))
                 let previousDrawingView = engine.drawingView
                 let previousTextRecorder = engine.recordRowTextFrame
+                let previousScrolled = engine.drawsScrolledContent
                 engine.drawingView = drawing
+                engine.drawsScrolledContent = true
                 var firstText: CGRect?
                 engine.recordRowTextFrame = header ? nil : { frame in
                     if firstText == nil { firstText = frame }
@@ -554,6 +556,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 defer {
                     engine.drawingView = previousDrawingView
                     engine.recordRowTextFrame = previousTextRecorder
+                    engine.drawsScrolledContent = previousScrolled
                 }
                 let global = cell.content.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
                 let values = engine.accessibility.row(drawing, isHeader: header) { cell.layout.render(in: global) }
