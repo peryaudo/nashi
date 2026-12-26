@@ -49742,9 +49742,9 @@
       "compileProbe": null
     },
     {
-      "name": "View.task(name:priority:file:line:_:)",
+      "name": "View.task(priority:_:)",
       "kind": "method",
-      "declaration": "nonisolated func task(name: String? = nil, priority: TaskPriority = .userInitiated, file: String = #fileID, line: Int = #line, _ action: sending @escaping @isolated(any) () async -> Void) -> some View",
+      "declaration": "nonisolated func task(priority: TaskPriority = .userInitiated, _ action: sending @escaping @isolated(any) () async -> Void) -> some View",
       "availability": {
         "iOS": "15.0",
         "iPadOS": "15.0",
@@ -49760,9 +49760,9 @@
       "compileProbe": "SwiftUI/ViewTask/compile_View_task"
     },
     {
-      "name": "View.task(id:name:priority:file:line:_:)",
+      "name": "View.task(id:priority:_:)",
       "kind": "method",
-      "declaration": "nonisolated func task<T>(id: T, name: String? = nil, priority: TaskPriority = .userInitiated, file: String = #fileID, line: Int = #line, _ action: sending @escaping @isolated(any) () async -> Void) -> some View where T : Equatable",
+      "declaration": "nonisolated func task<T>(id: T, priority: TaskPriority = .userInitiated, _ action: sending @escaping @isolated(any) () async -> Void) -> some View where T : Equatable",
       "availability": {
         "iOS": "15.0",
         "iPadOS": "15.0",

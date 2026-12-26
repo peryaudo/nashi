@@ -27,17 +27,6 @@ private final class Journal: @unchecked Sendable {
 }
 
 @MainActor
-private func waiting(_ journal: Journal, _ name: String) async {
-    journal.note(name + " start")
-    do {
-        try await Task.sleep(for: .seconds(30))
-        journal.note(name + " slept")
-    } catch {
-        journal.note(name + (error is CancellationError ? " cancelled " : " failed ") + String(Task.isCancelled))
-    }
-}
-
-@MainActor
 private final class Driver {
     var set: (Int) -> Void = { _ in }
     var end: () -> Void = {}
@@ -63,60 +52,67 @@ private struct Stage<Content: View>: View {
     }
 }
 
-@MainActor
-private func settle(_ window: UIWindow, _ seconds: TimeInterval = 0.1) {
-    window.layoutIfNeeded()
-    ProbeRunLoop.run(for: seconds)
-    window.layoutIfNeeded()
+private final class Host<Content: View>: UIHostingController<Content> {
+    var journal: Journal?
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        journal?.note("viewDidAppear")
+    }
 }
 
 @MainActor
-private func mounted<V: View>(_ driver: Driver, _ root: V, animations: Bool = false,
-                              _ body: (UIWindow) -> Void) {
-    let controller = UIHostingController(rootView: root)
+private func first<V: View>(_ r: Recorder, _ journal: Journal, _ driver: Driver, _ root: V,
+                            _ body: (UIWindow) -> Void = { _ in }) {
+    let controller = Host(rootView: root)
+    controller.journal = journal
     let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
     let original = scene?.keyWindow
     let window = UIWindow(frame: UIScreen.main.bounds)
     window.windowScene = scene
     let enabled = UIView.areAnimationsEnabled
-    UIView.setAnimationsEnabled(animations)
+    UIView.setAnimationsEnabled(false)
     defer {
         driver.end()
-        settle(window, 0.05)
+        window.layoutIfNeeded()
+        ProbeRunLoop.run(for: 0.05)
         window.isHidden = true
         window.rootViewController = nil
         original?.makeKey()
         UIView.setAnimationsEnabled(enabled)
     }
+    journal.note("mark made")
     window.rootViewController = controller
     window.makeKeyAndVisible()
-    settle(window)
+    journal.note("mark visible")
+    window.layoutIfNeeded()
+    journal.note("mark layout")
+    ProbeRunLoop.turn()
+    journal.note("mark turn")
+    ProbeRunLoop.run(for: 0.1)
+    journal.note("mark run")
+    r.record("mounting", journal.drain())
     body(window)
 }
 
-@MainActor
-private func step(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UIWindow,
-                  sorted: Bool = false, _ change: () -> Void = {}) {
-    change()
-    settle(window)
-    let found = journal.drain()
-    r.record(key, sorted ? found.sorted() : found)
+private struct Seen: PreferenceKey {
+    static let defaultValue = 0
+    static func reduce(value: inout Int, nextValue: () -> Int) { value += nextValue() }
 }
 
 @MainActor
-func probe_SwiftUI_ViewTask_action_changes_its_own_id(_ r: Recorder) {
+func probe_SwiftUI_ViewTask_appear_callbacks_around_inner_task(_ r: Recorder) {
     let journal = Journal(), driver = Driver()
     let root = Stage(driver) { value in
-        let current = value.wrappedValue
-        Color.red.frame(width: 40, height: 40)
-            .task(id: current) {
-                journal.note("run \(current)")
-                if current < 3 { value.wrappedValue = current + 1 }
-                await waiting(journal, "after write \(current)")
+        let _ = journal.note("body")
+        Color.red.frame(width: 50, height: 50)
+            .preference(key: Seen.self, value: 1)
+            .task {
+                journal.note("task first")
             }
+            .onAppear { journal.note("onAppear") }
+            .onChange(of: 1, initial: true) { journal.note("onChange") }
+
     }
-    mounted(driver, root) { window in
-        settle(window, 0.2)
-        r.record("rest", journal.drain())
-    }
+    .onPreferenceChange(Seen.self) { journal.note("preference \($0)") }
+    first(r, journal, driver, root)
 }

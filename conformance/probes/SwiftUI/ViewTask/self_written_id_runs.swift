@@ -104,19 +104,24 @@ private func step(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UI
 }
 
 @MainActor
-func probe_SwiftUI_ViewTask_word_identifier_replaces_running_work(_ r: Recorder) {
-    let words = ["pear", "plum", "pear", "quince"]
+func probe_SwiftUI_ViewTask_self_written_id_runs(_ r: Recorder) {
     let journal = Journal(), driver = Driver()
     let root = Stage(driver) { value in
-        let word = words[value.wrappedValue % 4]
-        Text(word)
-            .task(id: word, priority: .high) { await waiting(journal, word) }
+        let current = value.wrappedValue
+        Color.red.frame(width: 40, height: 40)
+            .task(id: current) {
+                journal.note("run \(current)")
+                if current < 3 { value.wrappedValue = current + 1 }
+                await waiting(journal, "after write \(current)")
+            }
     }
     mounted(driver, root) { window in
-        step(r, "mounted", journal, window)
-        step(r, "plum", journal, window) { driver.set(1) }
-        step(r, "pear", journal, window) { driver.set(2) }
-        step(r, "pearAgain", journal, window) { driver.set(4) }
-        step(r, "quince", journal, window) { driver.set(3) }
+        settle(window, 0.2)
+        let found = journal.drain()
+        for value in 0...3 {
+            let names = ["run \(value)", "after write \(value) "]
+            r.record("value \(value)", found.filter { entry in names.contains { entry.hasPrefix($0) } }.sorted())
+        }
+        r.record("entries", found.count)
     }
 }

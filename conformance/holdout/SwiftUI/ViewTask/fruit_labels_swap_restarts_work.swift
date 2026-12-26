@@ -27,6 +27,17 @@ private final class Journal: @unchecked Sendable {
 }
 
 @MainActor
+private func waiting(_ journal: Journal, _ name: String) async {
+    journal.note(name + " start")
+    do {
+        try await Task.sleep(for: .seconds(30))
+        journal.note(name + " slept")
+    } catch {
+        journal.note(name + (error is CancellationError ? " cancelled " : " failed ") + String(Task.isCancelled))
+    }
+}
+
+@MainActor
 private final class Driver {
     var set: (Int) -> Void = { _ in }
     var end: () -> Void = {}
@@ -52,69 +63,60 @@ private struct Stage<Content: View>: View {
     }
 }
 
-private final class Host<Content: View>: UIHostingController<Content> {
-    var journal: Journal?
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        journal?.note("viewDidAppear")
-    }
+@MainActor
+private func settle(_ window: UIWindow, _ seconds: TimeInterval = 0.1) {
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: seconds)
+    window.layoutIfNeeded()
 }
 
 @MainActor
-private func first<V: View>(_ r: Recorder, _ journal: Journal, _ driver: Driver, _ root: V,
-                            _ body: (UIWindow) -> Void = { _ in }) {
-    let controller = Host(rootView: root)
-    controller.journal = journal
+private func mounted<V: View>(_ driver: Driver, _ root: V, animations: Bool = false,
+                              _ body: (UIWindow) -> Void) {
+    let controller = UIHostingController(rootView: root)
     let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
     let original = scene?.keyWindow
     let window = UIWindow(frame: UIScreen.main.bounds)
     window.windowScene = scene
     let enabled = UIView.areAnimationsEnabled
-    UIView.setAnimationsEnabled(false)
+    UIView.setAnimationsEnabled(animations)
     defer {
         driver.end()
-        window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.05)
+        settle(window, 0.05)
         window.isHidden = true
         window.rootViewController = nil
         original?.makeKey()
         UIView.setAnimationsEnabled(enabled)
     }
-    journal.note("mark made")
     window.rootViewController = controller
     window.makeKeyAndVisible()
-    journal.note("mark visible")
-    window.layoutIfNeeded()
-    journal.note("mark layout")
-    ProbeRunLoop.turn()
-    journal.note("mark turn")
-    ProbeRunLoop.run(for: 0.1)
-    journal.note("mark run")
-    r.record("mounting", journal.drain())
+    settle(window)
     body(window)
 }
 
-private struct Seen: PreferenceKey {
-    static let defaultValue = 0
-    static func reduce(value: inout Int, nextValue: () -> Int) { value += nextValue() }
+@MainActor
+private func step(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UIWindow,
+                  sorted: Bool = false, _ change: () -> Void = {}) {
+    change()
+    settle(window)
+    let found = journal.drain()
+    r.record(key, sorted ? found.sorted() : found)
 }
 
 @MainActor
-func probe_SwiftUI_ViewTask_order_task_written_inside_appear(_ r: Recorder) {
+func probe_SwiftUI_ViewTask_fruit_labels_swap_restarts_work(_ r: Recorder) {
+    let words = ["pear", "plum", "pear", "quince"]
     let journal = Journal(), driver = Driver()
     let root = Stage(driver) { value in
-        let _ = journal.note("body")
-        Color.red.frame(width: 50, height: 50)
-            .preference(key: Seen.self, value: 1)
-            .task {
-                journal.note("task first")
-                await Task.yield()
-                journal.note("task resumed")
-            }
-            .onAppear { journal.note("onAppear") }
-            .onChange(of: 1, initial: true) { journal.note("onChange") }
-
+        let word = words[value.wrappedValue % 4]
+        Text(word)
+            .task(id: word, priority: .high) { await waiting(journal, word) }
     }
-    .onPreferenceChange(Seen.self) { journal.note("preference \($0)") }
-    first(r, journal, driver, root)
+    mounted(driver, root) { window in
+        step(r, "mounted", journal, window, sorted: true)
+        step(r, "plum", journal, window, sorted: true) { driver.set(1) }
+        step(r, "pear", journal, window, sorted: true) { driver.set(2) }
+        step(r, "pearAgain", journal, window, sorted: true) { driver.set(4) }
+        step(r, "quince", journal, window, sorted: true) { driver.set(3) }
+    }
 }

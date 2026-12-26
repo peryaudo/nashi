@@ -103,19 +103,19 @@ private func report(_ journal: Journal) async {
 
 @MainActor
 func probe_SwiftUI_ViewTask_name_inside_the_action(_ r: Recorder) {
-    let given = Journal(), absent = Journal(), keyed = Journal()
+    let lowered = Journal(), absent = Journal(), keyed = Journal()
     let driver = Driver()
     let root = Stage(driver) { _ in
         VStack(spacing: 0) {
-            Color.red.frame(width: 40, height: 40).task(name: "loader") { await report(given) }
+            Color.red.frame(width: 40, height: 40).task(priority: .low) { await report(lowered) }
             Color.blue.frame(width: 40, height: 40).task { await report(absent) }
-            Color.green.frame(width: 40, height: 40).task(id: 4, name: "refresher") { await report(keyed) }
+            Color.green.frame(width: 40, height: 40).task(id: 4) { await report(keyed) }
         }
     }
     mounted(driver, root) { window in
         settle(window)
-        r.record("given", given.drain())
+        r.record("lowPriority", lowered.drain())
         r.record("absent", absent.drain())
-        r.record("givenWithID", keyed.drain())
+        r.record("withID", keyed.drain())
     }
 }

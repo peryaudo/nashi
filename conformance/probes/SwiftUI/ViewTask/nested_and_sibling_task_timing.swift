@@ -73,6 +73,7 @@ private final class Host<Content: View>: UIHostingController<Content> {
 
 @MainActor
 private func first<V: View>(_ r: Recorder, _ journal: Journal, _ driver: Driver, _ root: V,
+                            _ names: [String],
                             _ body: (UIWindow) -> Void = { _ in }) {
     let controller = Host(rootView: root)
     controller.journal = journal
@@ -101,7 +102,7 @@ private func first<V: View>(_ r: Recorder, _ journal: Journal, _ driver: Driver,
     journal.note("mark turn")
     ProbeRunLoop.run(for: 0.1)
     journal.note("mark run")
-    r.record("mounting", journal.drain())
+    split(r, "mounting", journal.drain(), names)
     body(window)
 }
 
@@ -139,7 +140,7 @@ private func mounted<V: View>(_ driver: Driver, _ root: V, animations: Bool = fa
 /// Like `step`, with a mark after each thing the probe does.
 @MainActor
 private func timed(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UIWindow,
-                   _ change: () -> Void) {
+                   _ names: [String], _ change: () -> Void) {
     change()
     journal.note("mark written")
     window.layoutIfNeeded()
@@ -147,11 +148,19 @@ private func timed(_ r: Recorder, _ key: String, _ journal: Journal, _ window: U
     ProbeRunLoop.turn()
     journal.note("mark turn")
     settle(window)
-    r.record(key, journal.drain())
+    split(r, key, journal.drain(), names)
+}
+
+/// One record for each task, holding its own entries and the marks, since the tasks may be served in any order.
+@MainActor
+private func split(_ r: Recorder, _ key: String, _ found: [String], _ names: [String]) {
+    for name in names {
+        r.record(key + " " + name, found.filter { $0.hasPrefix(name + " ") || $0.hasPrefix("mark ") })
+    }
 }
 
 @MainActor
-func probe_SwiftUI_ViewTask_order_parent_child_and_siblings(_ r: Recorder) {
+func probe_SwiftUI_ViewTask_nested_and_sibling_task_timing(_ r: Recorder) {
     let journal = Journal(), driver = Driver()
     let root = Stage(driver, start: 1) { value in
         if value.wrappedValue == 1 {
@@ -166,7 +175,8 @@ func probe_SwiftUI_ViewTask_order_parent_child_and_siblings(_ r: Recorder) {
             .task { await waiting(journal, "outer") }
         }
     }
-    first(r, journal, driver, root) { window in
-        timed(r, "removed", journal, window) { driver.set(0) }
+    let names = ["child", "parent", "second", "third", "outer"]
+    first(r, journal, driver, root, names) { window in
+        timed(r, "removed", journal, window, names) { driver.set(0) }
     }
 }

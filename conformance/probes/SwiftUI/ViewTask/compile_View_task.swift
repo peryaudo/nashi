@@ -26,9 +26,7 @@ func probe_SwiftUI_ViewTask_compile_View_task(_ r: Recorder) {
         let journal = Holder()
         let _: any View = view.task { }
         let _: any View = view.task(priority: .low) { }
-        let _: any View = view.task(name: "plain") { }
-        let _: any View = view.task(name: nil, priority: .background) { await Task.yield() }
-        let _: any View = view.task(name: "named", priority: .high, file: "file", line: 3) { }
+        let _: any View = view.task(priority: .background) { await Task.yield() }
         let _: any View = view.task(journal.run)
         let _: any View = view.task(priority: .utility, journal.run)
     }

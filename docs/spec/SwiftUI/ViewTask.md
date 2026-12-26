@@ -5,7 +5,14 @@ Spec memo for the `task` modifiers of `View`: asynchronous work that lives as lo
 `priority` and `name`. `onAppear`, `onDisappear`, `onChange` and a `Task` made by hand are in [Updates](Updates.md);
 transitions are in [Transitions](Transitions.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/ViewTask.md).
 
-The oracle has not run. Nothing below is an oracle answer.
+Unless a line says "oracle", nothing below is an oracle answer; the recorded values are the goldens of the area.
+
+## Oracle: the calls the pinned SDK refuses
+
+- O1. (oracle, compile diagnostics) With the pinned SDK a call of `task` with `name:` matches only the form that also
+  takes `executorPreference:`, with and without `id`. So D6, and the `name:` of the Declarations section, do not hold for
+  the pinned iOS: the forms without an executor take no name, and a name is left out. Whether they take `file:` and
+  `line:` was not asked; the api-docs entries leave the three out. `Sources/SwiftUI/ViewTask.swift` still declares them.
 
 ## Sources
 
@@ -174,9 +181,9 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 
 | Question | Public probes |
 |---|---|
-| U1, U2 | `order_task_written_inside_appear`, `order_task_written_outside_appear`, `order_write_before_first_suspension` |
-| U3 | `order_parent_child_and_siblings` |
-| U4 | `several_tasks_on_one_view`, `several_tasks_with_priorities` |
+| U1, U2 | `appear_callbacks_around_inner_task`, `order_task_written_outside_appear`, `order_write_before_first_suspension` |
+| U3 | `nested_and_sibling_task_timing` |
+| U4 | `stacked_tasks_each_timing`, `several_tasks_with_priorities` |
 | U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window` |
 | U6 | `actor_of_closure_in_body`, `actor_of_passed_functions` |
 | U7, U8 | `priority_inside_the_action`, `name_inside_the_action` |
@@ -185,7 +192,7 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 | U12 | `cancel_on_root_replacement_and_release` |
 | U13 to U15 | `id_change_order`, `id_several_writes_in_one_turn`, `id_unchanged_while_body_reruns`, `id_custom_equality`, `id_optional_through_nil` |
 | U16 | `identity_change_and_branches`, `identity_of_a_stack_changed`, `removed_and_reinserted_three_times` |
-| U17 | `state_written_around_a_suspension`, `action_changes_its_own_id` |
+| U17 | `state_written_around_a_suspension`, `self_written_id_runs` |
 | U18 | `compile_View_task`, `compile_View_task_id` |
 | U19 | `foreach_rows_inserted_removed_moved`, `foreach_names_edited_in_a_row` |
 | U20 | `list_rows_scrolled_away_and_back`, `list_short_rows_scrolled_in_parts`, `lazy_stack_rows_scrolled_away_and_back`, `stack_rows_scrolled_away_and_back` |
