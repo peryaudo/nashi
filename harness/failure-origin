@@ -216,21 +216,24 @@ def timed_probes(unit, command, first, landed, reported, said, main):
     if not CHANGED_PROBES.fullmatch(command) or len(unit) != 2:
         return []
     name = unit[1]
-    ran = [row for rows in first.values() for row in rows]
+    ran = [*(row for rows in first.values() for row in rows), *landed]
     if PROBE_ID.fullmatch(name):
         probes = {("public", name)}
     elif re.fullmatch(AREA, name) and not any((match := OVERFIT.match(line)) and match[1] == name for line in said):
-        probes = {(row["set"], row["id"]) for row in [*ran, *(row for row in landed if row["timed_out"])]
+        probes = {(row["set"], row["id"]) for row in ran
                   if row["set"] == "holdout" and row["ratchet"] and row["id"].rsplit("/", 1)[0] == name}
     else:
         return []
-    # Only a probe that this tree's runs record and that main has can be judged by its times.
+    # The times decide the whole unit, so each probe it fails by must be one they can judge: recorded
+    # by the item's replay, had by main, and failed by a value in no run.
     item = {(row["set"], row["id"]) for row in first["item"]}
-    probes = sorted(probe for probe in probes & item
-                    if (main / "conformance" / ("probes" if probe[0] == "public" else "holdout")
-                        / (probe[1] + ".swift")).is_file())
-    timed = any(row["timed_out"] for row in [*ran, *landed] if (row["set"], row["id"]) in probes)
-    return probes if probes and (timed or name in reported) else []
+    if (not probes <= item
+            or any(failed_by_value(row) for row in ran if (row["set"], row["id"]) in probes)
+            or not all((main / "conformance" / ("probes" if kind == "public" else "holdout")
+                        / (probe + ".swift")).is_file() for kind, probe in probes)):
+        return []
+    timed = any(row["timed_out"] for row in ran if (row["set"], row["id"]) in probes)
+    return sorted(probes) if probes and (timed or name in reported) else []
 
 
 def judged_by_times(probes, runs):
@@ -341,6 +344,9 @@ def recheck(revision, units, item=None):
         requests = {command: recheck_request(tree, command, lines, [u for u in units if u[0] == command], reproduced)
                     for command, lines in commands.items()}
         status, results = worker(tree, "main", requests)
+        present = {hashlib.sha256(path.relative_to(top).with_suffix("").as_posix().encode()).hexdigest()
+                   for top in (tree / "conformance/probes", tree / "conformance/holdout")
+                   for path in top.rglob("*.swift")}
         rows, problem = read_times(tree)
         if problem:
             raise Unavailable(problem)
@@ -350,11 +356,13 @@ def recheck(revision, units, item=None):
         held = HoldoutNames(tree)
         observed = signature["failure_units"](failures, False, held)
         unnamed = {held.safe(command) for command, lines in failures.items() if not details(command, lines, False)}
-    # A unit that was judged by its times is resolved only well below the limit.
+    # A unit that was judged by its times is resolved only well below the limit. A probe that main
+    # has quarantined or no longer has keeps nothing held.
     for unit in wanted:
         for digest in timed.get(unit[1], []) if len(unit) == 2 else []:
             runs = [row for row in rows if hashlib.sha256(row["id"].encode()).hexdigest() == digest]
-            if not runs or any(map(near_limit, runs)):
+            if (not runs and digest in present
+                    or any(near_limit(row) for row in runs if row["result"] not in ("QUARANTINED", "MISSING"))):
                 return False
     # A failed command with no details cannot establish that any of its units passed.
     return all(unit not in observed and unit[0] not in unnamed

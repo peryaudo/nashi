@@ -1436,7 +1436,10 @@ def record_times(root, report, session, timeout):
     times = getattr(session, "times", {})
     violations = {(violation["set"], violation["id"]) for violation in report.ratchet}
     lines = []
-    for entry in report.entries:
+    # A listed probe that is gone, or whose move is not verified, is a violation without an entry.
+    judged = {(entry["set"], entry["id"]) for entry in report.entries}
+    for entry in [*report.entries, *(violation for violation in report.ratchet
+                                     if (violation["set"], violation["id"]) not in judged)]:
         holdout = entry["set"] == judge.HOLDOUT
         lines.append(json.dumps({
             "version": 1, "set": entry["set"], "id": entry["id"], "result": entry["result"],

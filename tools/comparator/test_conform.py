@@ -2020,6 +2020,21 @@ class Ratchet(Case):
         with open(record, encoding="utf-8") as f:
             self.assertIn(("M/A/q", True), [(row["id"], row["timed_out"]) for row in map(json.loads, f)])
 
+    def test_the_record_names_a_violation_that_has_no_entry(self):
+        self.tree.probe("M/A/q")
+        self.tree.listing(PUBLIC, ["M/A/gone", "M/A/q"])
+        changed = runpy.run_path(CONFORM)["changed"]
+        session = SimpleNamespace(results=self.tree.results, close=lambda: None)
+        args = SimpleNamespace(changed="M", smoke=None, area=None)
+        with unittest.mock.patch.dict(os.environ, {"NASHI_PROBE_TIMES": "1", "NASHI_LANDING_HOLDOUT_REPORT": "0"}), \
+                unittest.mock.patch.dict(changed.__globals__, {"run_probes": lambda *args: (session, None)}), \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(changed(args, self.tree.root), 1)
+        with open(os.path.join(self.tree.root, ".build/conform/conformance/holdout/probe-times.jsonl"), encoding="utf-8") as f:
+            self.assertEqual([(row["id"], row["result"], row["ratchet"], row["counted_ms"]) for row in map(json.loads, f)
+                              if row["id"] in ("M/A/gone", "M/A/q")],
+                             [("M/A/q", "PASS", False, None), ("M/A/gone", "MISSING", True, None)])
+
     def test_alone_runs_and_records_each_listed_probe_by_itself(self):
         self.tree.probe("M/A/q", actual=2)
         self.tree.probe("M/A/h", HOLDOUT)

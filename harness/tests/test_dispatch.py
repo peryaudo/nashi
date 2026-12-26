@@ -5161,12 +5161,12 @@ for held, probe in sorted(ran, key=lambda pair: pair[1]):
     number = int(counter.read_text()) if counter.exists() else 0
     counter.write_text(str(number + 1))
     show = shows[min(number, len(shows) - 1)]
-    result = "FAIL" if show in ("timeout", "value") else "PASS"
-    counted = {"timeout": 10005, "value": 50, "unreadable": "soon"}.get(show, show)
+    result = {"timeout": "FAIL", "value": "FAIL", "quarantined": "QUARANTINED"}.get(show, "PASS")
+    counted = {"timeout": 10005, "value": 50, "quarantined": 10005, "unreadable": "soon"}.get(show, show)
     with record.open("a") as f:
-        f.write(json.dumps({"version": 1, "set": held, "id": probe, "result": result, "ratchet": result != "PASS",
+        f.write(json.dumps({"version": 1, "set": held, "id": probe, "result": result, "ratchet": result == "FAIL",
                             "timed_out": show == "timeout", "counted_ms": counted, "limit_ms": 10000}) + "\n")
-    if result != "PASS":
+    if result == "FAIL":
         failed.append((held, probe))
 for held, probe in failed if args[0] != "--alone" else []:
     if held == "public":
@@ -5262,6 +5262,23 @@ class TimedProbeTest(FailureOriginTest.__base__):
         self.verdict(answer, "main", "Foundation/Sealed")
         self.assertEqual(answer["timed"], [{"unit": [self.command, "Foundation/Sealed"], "withheld": True}])
 
+    def test_an_area_with_a_probe_the_times_cannot_judge_is_judged_as_before(self):
+        new = "Foundation/Sealed/zz_new"
+        source = "/".join(["conformance", "holdout", new + ".swift"])
+        write(self.wt / source, "// probe\n")
+        git(self.wt, "add", "--", source)
+        git(self.wt, "commit", "-qm", "add a probe")
+        self.narrow_report([self.held_ratchet("Foundation/Sealed")])
+        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True, text=True,
+                             env=self.environment({self.sealed: ["timeout"], new: ["value"]}, {self.sealed: [9000]}),
+                             timeout=HANG_LIMIT)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        self.assertNotIn("zz_", ran.stdout)
+        answer = json.loads(ran.stdout)
+        self.verdict(answer, "item", "Foundation/Sealed")
+        self.assertNotIn("timed", answer)
+        self.assertEqual(self.alone(), [])
+
     def test_a_probe_new_on_the_item_is_judged_as_before(self):
         write(self.wt / "conformance/probes/Foundation/Demo/n.swift", "// probe\n")
         git(self.wt, "add", "--", "conformance/probes/Foundation/Demo/n.swift")
@@ -5270,19 +5287,30 @@ class TimedProbeTest(FailureOriginTest.__base__):
         self.verdict(answer, "item", "Foundation/Demo/n")
         self.assertEqual(self.alone(), [])
 
+    def resolved(self, shows):
+        run_dir = self.path / ".git/recheck"
+        run_dir.mkdir(exist_ok=True)
+        ran = subprocess.run(
+            ["harness/failure-origin", "--recheck", git(self.root, "rev-parse", "main").strip(), ITEM],
+            cwd=self.root, input=json.dumps([[self.command, self.probe]]), capture_output=True, text=True,
+            env=dict(self.environment({}, {self.probe: [shows]}), NASHI_RUN_DIR=str(run_dir)),
+            timeout=HANG_LIMIT)
+        self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "", ""))
+        return json.loads((run_dir / "result.json").read_text())["resolved"]
+
     def test_recheck_resolves_a_timed_unit_only_below_the_bound(self):
         self.verdict(self.origin(["timeout"], ["timeout"]), "main")
-        run_dir = self.path / ".git/recheck"
-        run_dir.mkdir()
         for shows, resolved in ((7999, True), (8000, False), ("timeout", False), ("unreadable", False)):
             with self.subTest(shows=shows):
-                ran = subprocess.run(
-                    ["harness/failure-origin", "--recheck", git(self.root, "rev-parse", "main").strip(), ITEM],
-                    cwd=self.root, input=json.dumps([[self.command, self.probe]]), capture_output=True, text=True,
-                    env=dict(self.environment({}, {self.probe: [shows]}), NASHI_RUN_DIR=str(run_dir)),
-                    timeout=HANG_LIMIT)
-                self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "", ""))
-                self.assertEqual(json.loads((run_dir / "result.json").read_text()), {"resolved": resolved})
+                self.assertEqual(self.resolved(shows), resolved)
+
+    def test_recheck_does_not_hold_for_a_probe_that_main_quarantined_or_removed(self):
+        self.verdict(self.origin(["timeout"], ["timeout"]), "main")
+        self.assertIs(self.resolved("quarantined"), True)
+        source = "conformance/probes/" + self.probe + ".swift"
+        git(self.root, "rm", "-q", "--", source)
+        git(self.root, "commit", "-qm", "remove the probe", "--", source)
+        self.assertIs(self.resolved("timeout"), True)
 
 
 class NarrowCasesTest(FailureOriginTest.__base__):

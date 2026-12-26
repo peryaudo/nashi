@@ -235,12 +235,14 @@ does not lay it to anyone (ADR-0362, decision (5)). This applies to a unit of a 
 --changed` that is a public probe, or the area of a holdout ratchet line, when a probe of it ended
 with the status `timeout`: in a replay on either tree, in the failed landing's own run, or, for a
 public probe, as the report says. The probes of an area unit are the holdout probes of it that a run
-called a ratchet violation. An area that an `OVERFIT` line names is judged as before, and so is a
-probe that main does not have or that the item's replay did not record.
+called a ratchet violation. The times judge a unit only if each of these probes can be judged by
+them: main has it, the item's replay recorded it, and no run of it failed by a value, the landing's
+own among them. Else the whole unit is judged as before, and so is an area that an `OVERFIT` line
+names.
 
 Each such probe runs alone twice more on each tree, on the builds the replays made
 (`tools/conform --alone`). Every replay run of it counts, the passed ones too: the first and the two
-alone, on each tree. The landing's own run does not. In order:
+alone, on each tree. The landing's own run gives no time that counts. In order:
 
 - a probe that failed by a value in any of these runs (not `PASS` and not by its time) is judged by
   the [classification](#classification) below;
@@ -264,7 +266,9 @@ milliseconds of every run by tree, `null` for one that could not be read. A hold
 
 The [replay record](#narrow-replay-of-a-probe-run) holds in `timed`, for each unit these rules called
 `main`'s, the SHA-256 of its probes' ids. [`--recheck`](#rechecking-a-main-hold) calls such a unit
-resolved only if every run of those probes on the new main ended below 4/5 of the limit.
+resolved only if every run of those probes on the new main ended below 4/5 of the limit. A probe
+that the new main has quarantined (`QUARANTINED`) or no longer has does not keep it unresolved; one
+that it has and that left no run or no readable time does.
 
 ### Probe run times, version 1
 
@@ -272,7 +276,8 @@ A run of `tools/conform --changed` or `--smoke` in a replay (`NASHI_PROBE_TIMES=
 `harness/failure-origin` sets), a run of them in a landing (`NASHI_LANDING_HOLDOUT_REPORT=1`) in which
 a listed probe ran out of its time, and every run of `--alone` appends to
 `.build/conform/conformance/holdout/probe-times.jsonl` of its checkout one JSON object on a line for
-each probe it judged, with these fields. The file names holdout probes, so it lies where the hook
+each probe it judged, and for each ratchet violation of a probe it did not judge (`MISSING`), with
+these fields. The file names holdout probes, so it lies where the hook
 keeps implementers out. `harness/failure-origin` reads and removes it after each replay.
 
 | Field | Value |
