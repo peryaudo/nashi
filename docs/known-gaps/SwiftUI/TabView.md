@@ -54,7 +54,7 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 The Reader app scenario recorded differences in the upright bar's window tree and a compact bar with 36-point items and images beside
 their titles, where the target then kept the upright bar. The probes and replay below cover parts of that comparison. Window trees in
-both size classes with one to five items, badges, and items without an image or title would extend the coverage. They would
+both size classes with one to five items, badges, and items without an image or title would extend the coverage. Varying the selected item and comparing a tab over a List, a ScrollView, and plain content would also extend the comparison. They would
 read the public classes, frames, alpha and background, with short and long titles, asset and symbol images and each selection.
 
 - `tree_five_symbol_tabs` and `tree_selection_change` differ in horizontal symbol placement. The first and third image origins in

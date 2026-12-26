@@ -345,7 +345,7 @@ there until a touch.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:4533: The width of a `NavigationLink` in a `List` row beside a `Spacer` or another width-flexible view in an `HStack`, with a label of fixed width.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2975: The ground and row background colors of a `List` with `listStyle(.grouped)` in the dark style.
 - Review finding open, not verified against the oracle: `docs/spec/SwiftUI/List.md`:398: The background of a List in landscape left and right, in the light and dark styles, alone, in a NavigationStack, on a pushed screen, in a tab and in a sheet: its reach past the side safe-area insets, and where it ends at a sheet's edges, is not compared with a recording.
-- The Reader app scenario recorded scroll edge-effect views at the bottom of a `List` under a tab bar that were missing on the target.
+- The Reader app scenario recorded scroll edge-effect views at the bottom of a `List` under a tab bar that were missing at the time. The shared tab-bar edge effect now supplies that geometry, as described in the [TabView memo](../../spec/SwiftUI/TabView.md#the-bar-in-an-apps-window-tree).
   It also recorded the landscape indicator at the window edge and 10 points below the target's inset indicator, with placement and
   length differences after turning back to portrait. The recorded thumb after the return was 1.33 points longer on iOS.
   See [the indicator findings below](#the-indicator-in-bars-and-after-turns-m14) for the later comparisons. Window-tree comparisons
