@@ -33,6 +33,10 @@ remains outside the M6 construction slice.
   which traps.
 - `accessibilityIdentifier` of a named or symbol image, or of a copy of an identified image,
   traps until written (memo, "Image assets and identification").
+- Open, not verified against the oracle: `accessibilityIdentifier`, `imageAsset` and the copies of
+  an image set of an asset catalog (no probe host holds a catalog), and `UIImageAsset` under
+  `UIImage.Configuration`.
+- `identifier_unwritten_button` waits for `UIButton`, a type the target does not declare.
 - Other conformances: `SendableMetatype`, `Copyable`, `Escapable`.
 
 `AttachableAsImage` is listed by Apple, but its Testing protocol requires Swift 6.3 and Xcode 26.4

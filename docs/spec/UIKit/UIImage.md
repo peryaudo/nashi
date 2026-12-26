@@ -691,18 +691,27 @@ compile probes show only the declarations.
 - https://developer.apple.com/documentation/uikit/uiitemproviderpresentationsizeproviding:
   `preferredPresentationSizeForItemProvider`, a size, without further prose. It traps on an image.
 
+Probes that record what the pages leave open, not yet answered by the oracle:
+
+| Probe | Records |
+|---|---|
+| `identifier_unwritten_images` | the unwritten identifier of `UIImage()`, CGImage, data, renderer, file, loose-file and symbol images |
+| `identifier_unwritten_views`, `identifier_unwritten_button` | that of new views, image views, a label and buttons |
+| `identifier_copies` | what rendering mode, tint, configuration, resizing, flip and thumbnail copies of a bitmap, a loose-file and a symbol image keep, their identity and equality, and equality under different identifiers |
+| `identifier_image_view` | an image view's identifier when its image has one |
+| `image_asset_sources` | whether `imageAsset` is nil by source, also on copies |
+| `presentation_size` | the size for scales 1 to 3, a right-oriented bitmap, a symbol and `UIImage()` |
+| `asset_register`, `asset_unregister` | `image(with:)` for matching and other traits, the images' `imageAsset`, and the answers after removal |
+
 ## Not probed
 
-- `accessibilityIdentifier` of a new image made by `init()`, `init(cgImage:)`, `init(data:)`,
-  `init(contentsOfFile:)`, a renderer, `UIImage(named:)` and `UIImage(systemName:)`, and of a new
-  `UIView`, `UIImageView`, `UILabel` and `UIButton`; what each copy method (rendering mode,
-  tint, configuration, resizing, thumbnail) keeps of a written one; whether it changes equality;
-  whether an image view shows its image's; whether writing a view's changes its accessibility
-  element status or the tree.
-- `imageAsset` of named (catalog and loose file), symbol, data and file images and of their
-  copies; `preferredPresentationSizeForItemProvider` of images of scales 1 to 3, every
-  orientation and of `UIImage()`.
-- `UIImageAsset`: what `register`, `image(with:)` and the unregistering methods do.
+- `accessibilityIdentifier`, `imageAsset` and `UIImage.accessibilityIdentifier` of copies for an
+  image set of an asset catalog: the probes' host holds no catalog, so it would take a recording of
+  a test app. Loose files stand in for named images in the probes.
+- Whether writing a view's `accessibilityIdentifier` changes its accessibility element status or
+  the tree.
+- `preferredPresentationSizeForItemProvider` of the orientations other than up and right.
+- `UIImageAsset`: registering, retrieving and removing by `UIImage.Configuration`.
 - Images of the app's bundle, beyond the recording's inputs: whether `Full` and `Full.png` give one
   object; a set asked with `.jpg`; `name@1x.png`; `init(imageLiteralResourceName:)`
   with a missing name (one launch ending there); `init(named:)` in an app launched in dark
