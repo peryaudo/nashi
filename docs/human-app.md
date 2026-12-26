@@ -191,7 +191,7 @@ types, fetches with sort descriptors and predicates, insert, save and delete of 
 | After the first reply | the notification permission | Needs a way to answer the request in a session; the app does not ask under its UI-test arguments. |
 | Settings | the store, the server's delete request | As above. |
 | Sound that can be heard | a sound device | Not on a headless machine; the human's. |
-| The window of a live run | GTK 4 development files | Installed on 2026-12-24 (`libgtk-4-dev` 4.14.5, ADR-0313). |
+| The window of a live run | GTK 4 development files | Installed on 2026-12-24 (`libgtk-4-dev` 4.14.5, ADR-0313); `nashi view` and `nashi run --window` compile the viewer with them at first use (ADR-0375). |
 
 For the oracle, the app's trees are recorded on the Mac, whose app scenario takes an Xcode project
 and no launch arguments (`oracle/README.md`). XcodeGen cannot be installed there (PROMPT.md §2.4.2),

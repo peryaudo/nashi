@@ -418,3 +418,6 @@ and notices of swift-foundation above.
 
 PyYAML, MIT License, copyright Ingy döt Net and Kirill Simonov, https://pyyaml.org/.
 Used from the system installation by the `nashi` script (ADR-0319); not vendored.
+
+GTK 4, LGPL-2.1-or-later, https://www.gtk.org/. The optional viewer of `nashi view` links the system installation
+dynamically (ADR-0375); not vendored.

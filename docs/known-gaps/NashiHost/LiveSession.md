@@ -17,3 +17,7 @@ probes.
   [UIScrollView](../../spec/UIKit/UIScrollView.md#dragging) and [TouchEvents](../../spec/UIKit/TouchEvents.md).
 - The times a client sends set the touches' timestamps only; `Date()`, timers and `systemUptime` follow the session's
   [virtual clock](../../spec/NashiHost/VirtualClock.md) and do not move by them.
+- The window of `nashi view` has one finger: no pinch or other gesture of two, and the mouse wheel does nothing.
+- What is done in the window is not recorded: `nashi record` does not exist yet.
+- Text from an input method that composes (Japanese among them) goes through GTK's and has no test.
+- The toolbar does not mark the appearance, orientation and clock mode in force.

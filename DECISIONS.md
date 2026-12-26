@@ -2277,3 +2277,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Measured: the Medium has 1.31 to 1.33 times the Regular's ink. Its mean distance from iOS's ink over kana at 60, 40 and 20 pt and Latin and digits at 34 pt is 0.148, the Regular's 0.140; its mean error of the Latin and digit widths is 4.32%, the Regular's 5.86% (`docs/spec/SwiftUI/NamedSystemFonts.md`, "The weight of the round gothic").
 - Decision: the Regular stays. "Nearer on the mean of the four" is read as the mean of the four distances, so that a kind drawn too heavy does not make up for one drawn too light. By the mean of the four ratios the two differ by 0.001, less than the numbers can tell, which is no ground to replace the face.
 - Consequence: nothing under `Sources/` or `ThirdParty/` changes; the widths in the gaps file stand.
+
+## ADR-0375 — The window of a session is a C program built at first use
+
+- Date: 2026-12-25.
+- Purpose: a human uses a running app in a window, while nothing else needs GTK (item `nashi/ViewerGTK`, PROMPT.md §8.1, ADR-0313).
+- Decision (1): `viewer-gtk/` holds `nashi-viewer-gtk`: `core.c` (protocol, coordinates, keys, control requests; no GTK, tested headlessly) and `window.c`. `nashi_viewer.py` builds it with the system's compiler and `pkg-config "gtk4 >= 4.8"` at first use. It stands outside `Sources/`, whose directories are modules of the target's build. 4.8 is the first GTK with `GtkPicture`'s content fit.
+- Decision (2): the change of clock is the launcher's (`nashi view`), so it is put back when the viewer dies. A mode asked for by `nashi clock mode` is followed; a choice in the toolbar lasts while a window is attached.
+- Dependency: GTK 4 (LGPL-2.1-or-later), dynamically linked to the system's libraries, optional (PROMPT.md §2.2.4).
+- Rejected: building the viewer in `tools/build` (the build would depend on GTK); a viewer in Python with PyGObject (another dependency, and PROMPT.md §8.1 names a program of its own).
+- Reversal: drop `viewer-gtk/`, `nashi_viewer.py` and the two commands.

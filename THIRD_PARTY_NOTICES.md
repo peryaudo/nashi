@@ -493,3 +493,8 @@ PyYAML (the system package `python3-yaml`; 6.0.1 on the development host), MIT, 
 2017-2019 Ingy döt Net and 2006-2016 Kirill Simonov; https://pyyaml.org/, license text in
 /usr/share/doc/python3-yaml/copyright. The `nashi` script imports it to read an XcodeGen
 project description (ADR-0319). Nothing of it is vendored.
+
+GTK 4 (the system's development files and libraries; 4.14.5 on the development host), LGPL-2.1-or-later,
+https://www.gtk.org/, license text in /usr/share/doc/libgtk-4-dev/copyright. Only `nashi-viewer-gtk`
+(`viewer-gtk/`, behind `nashi view`) links it, dynamically, when it is compiled at first use; nothing else needs it
+and nothing of it is vendored (ADR-0313, ADR-0375).

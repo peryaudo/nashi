@@ -2422,6 +2422,10 @@ def launch(root, args, name):
         shutil.rmtree(directory)
         raise
     output(args, "session", session)
+    if args.window:
+        sys.stdout.flush()
+        import nashi_viewer
+        nashi_viewer.open_window(root, session)
     if args.wait and child.wait() != 0:
         print(f"nashi: app exited with status {child.returncode}. See {directory / 'output.log'}.", file=sys.stderr)
         return 4
@@ -2515,6 +2519,11 @@ def clock_session(root, args):
     report = session_request(directory, 20, "clock", payload.encode("ascii")).decode("utf-8").split()
     if len(report) != 2:
         raise ValueError("invalid clock response")
+    if args.operation == "mode":
+        # An attached window follows a mode that was asked for (nashi_viewer.py); a new file says so.
+        replacement = directory / f"clock-mode.{os.getpid()}"
+        replacement.write_text(args.value)
+        replacement.replace(directory / "clock-mode")
     if args.operation in ("advance", "set"):
         import nashi_notifications
         nashi_notifications.command(directory, "s")
@@ -2766,6 +2775,7 @@ def main():
     run.add_argument("path", nargs="?")
     run.add_argument("--arg", action="append", default=[])
     run.add_argument("--wait", action="store_true", help="wait for the app to exit")
+    run.add_argument("--window", action="store_true", help="open a GTK window on the session")
     run.add_argument("--audio", choices=("off", "device"), default="off",
                      help="device: open a sound device and play what the app plays")
     run.add_argument("--appearance", choices=("light", "dark"), default="light",
@@ -2806,6 +2816,8 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))  # runpy does not add it.
     import nashi_notifications
     notification_commands = nashi_notifications.add_commands(commands)
+    import nashi_viewer
+    nashi_viewer.add_command(commands, session_id)
     clock = commands.add_parser("clock", help="show or move the session's clock")
     clock.add_argument("operation", nargs="?", choices=("advance", "set", "mode"))
     clock.add_argument("value", nargs="?")
@@ -2825,7 +2837,18 @@ def main():
 
     try:
         root = Path.cwd() / ".nashi"
-        if args.command == "build":
+        if args.command == "view" or args.command == "run" and args.window:
+            import nashi_viewer
+            try:
+                # Before anything is launched: without GTK nothing else is to happen.
+                nashi_viewer.viewer_program()
+            except nashi_viewer.Unavailable as error:
+                return report_error(args, 2, error)
+            except nashi_viewer.CompileFailed as error:
+                return report_error(args, 3, error)
+        if args.command == "view":
+            nashi_viewer.view(sys.modules[__name__], root, args)
+        elif args.command == "build":
             if args.path.suffix in (".xcodeproj", ".yml", ".yaml"):
                 return print_xcode_plan(args)
             if args.plan:

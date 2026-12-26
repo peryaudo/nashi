@@ -588,3 +588,33 @@ also distinguish an inactive element's default property values from an
 active element whose snapshot supplies its fields. No standalone response
 has yet been obtained for these fixtures. The activation rule was recorded with a smaller app instead:
 [AccessibilityBasics](../UIKit/AccessibilityBasics.md#under-an-accessibility-client).
+
+## Viewer (version 1)
+
+Nashi's own behavior (PROMPT.md §8.1, "GTK mode"). `nashi view [<session>]` opens a window on a running session
+and returns when the window is closed or the app ends. `nashi run --window` launches, then starts `nashi view` on
+its own and returns once the window shows the app; what that process says goes to `viewer.log` in the session
+directory.
+
+The window is the program `nashi-viewer-gtk`, built from `viewer-gtk/` at first use with `cc` (or `$CC`) and the
+flags of `pkg-config "gtk4 >= 4.8"` into `.build/nashi-viewer/<digest of compiler, flags, version and sources>/`.
+Without `pkg-config`, GTK's development files or a C compiler both commands exit with status 2 before anything is
+launched, and say what to install. A failed compilation is status 3. Its one argument is the session directory;
+it prints `ready` when the first picture is shown.
+
+It is a client of the [live stream](#live-stream-version-1-additive-extension). It asks for the next picture as soon
+as it has shown one, scaled to fit the window and centered. A drag of the left button is finger 0, sent with the time
+(type 4); a press beside the picture starts none, and a drag that leaves it keeps its coordinates. Text the input
+method commits is a key down and up, in parts of at most 1024 bytes; Backspace is U+0008, Return a newline and Tab a
+tab. Ctrl+W and Ctrl+Q close the window and are not sent. The toolbar sends the appearance, orientation and clock
+requests (Alt with the underlined letter does the same); a refusal is shown below the picture.
+
+### The clock while a window is attached
+
+`nashi clock mode <mode>` writes `clock-mode` (the mode's name) in the session directory, as a new file each time.
+Each window holds a shared lock on `viewer.attached`; `viewer.lock` serializes attaching and detaching. The first
+window records `viewer.clock`, `{"version": 1, "mode": <the mode before>, "specified": <inode and modification time
+of clock-mode, or null>}`, and sets `realtime` unless a mode was asked for before. When the last one leaves, the mode
+of the record is set again, unless `nashi clock mode` was run while a window was attached; a choice in the toolbar
+does not outlast the windows. A session whose clock cannot be set (`--audio device`) is left as it is, with a line on
+standard error.
