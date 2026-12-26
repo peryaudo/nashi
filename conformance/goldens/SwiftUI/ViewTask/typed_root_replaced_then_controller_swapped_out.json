@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/typed_root_replaced_then_controller_swapped_out",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["keyed old start", "plain old start"]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "swappedOut",
+      "kind": "value",
+      "value": ["keyed old cancelled true", "plain old cancelled true"]
+    },
+    {
+      "key": "swappedIn",
+      "kind": "value",
+      "value": ["keyed new start", "plain new start"]
+    },
+    {
+      "key": "emptied",
+      "kind": "value",
+      "value": ["keyed new cancelled true", "plain new cancelled true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be8ab2b5451c77c23f988f3f3b36f5698911226add264a489fdc5cca41e0466a"
+}

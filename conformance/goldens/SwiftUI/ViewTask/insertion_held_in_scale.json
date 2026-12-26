@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/insertion_held_in_scale",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inserting",
+      "kind": "value",
+      "value": ["keyed start", "onAppear", "plain start"]
+    },
+    {
+      "key": "further",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1171ae340012866e8c2697ae874c1134a241046a8705e26d87f58f678da802ef"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewTask/id_changes_twice_with_ignored_cancellation",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["body 0", "start 0"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["body 1", "start 1"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["body 2", "start 2", "end 2 cancelled false reads 2", "body 102"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["end 1 cancelled true reads 102", "body 202", "end 0 cancelled true reads 202", "body 302"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19ff1690aa22f2a9af687084905fc5740e07c504f040187528e968473384c281"
+}

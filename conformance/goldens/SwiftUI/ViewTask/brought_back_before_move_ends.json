@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ViewTask/brought_back_before_move_ends",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["keyed start", "onAppear", "plain start"]
+    },
+    {
+      "key": "removing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "broughtBack",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "askedGoing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedComing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "743fc0445ee986ada66151d79e8f5b7d07879dd5b825eba49795aed8bc8fa062"
+}

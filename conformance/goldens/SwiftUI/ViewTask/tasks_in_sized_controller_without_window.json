@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewTask/tasks_in_sized_controller_without_window",
+  "records": [
+    {
+      "key": "hasSize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sized",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": ["keyed", "plain"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f561c47e47cfaa2e8039b1b608a342612ebd8c906015d6f2816b2b984f552cfa"
+}

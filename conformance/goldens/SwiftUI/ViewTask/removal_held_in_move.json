@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewTask/removal_held_in_move",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": ["keyed start", "onAppear", "plain start"]
+    },
+    {
+      "key": "removing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "further",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": ["keyed cancelled true", "onDisappear", "plain cancelled true"]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d19495c85de7a1d9c689e9ac03caa71e74aac140937f6923e888655fe4c039"
+}
