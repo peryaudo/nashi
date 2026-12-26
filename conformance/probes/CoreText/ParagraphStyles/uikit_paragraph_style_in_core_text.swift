@@ -154,4 +154,17 @@ func probe_CoreText_ParagraphStyles_uikit_paragraph_style_in_core_text(_ r: Reco
     let other = attributed("aaa bbb ccc\nddd", nil, biz)
     other.addAttribute(.paragraphStyle, value: style([align(.center), number(.paragraphSpacing, 6)]), range: NSRange(location: 0, length: other.length))
     inspect("coreTextUnderUIKitKey", other, 85)
+    for spacing: CGFloat in [8, 0.25] {
+        let spaced = NSMutableParagraphStyle()
+        spaced.lineSpacing = spacing
+        let styled = attributed("Alpha beta gamma delta epsilon zeta\neta theta", nil, sans)
+        styled.addAttribute(.paragraphStyle, value: spaced, range: NSRange(location: 0, length: styled.length))
+        inspect("lineSpacing\(spacing)", styled, 90)
+        suggest("lineSpacing\(spacing).suggested", styled, 90)
+        for (name, spec) in [("adjustment", CTParagraphStyleSpecifier.lineSpacingAdjustment), ("minimum", .minimumLineSpacing)] {
+            let own = attributed("Alpha beta gamma delta epsilon zeta\neta theta", style([number(spec, spacing)]), sans)
+            inspect(name + "\(spacing)", own, 90)
+            suggest(name + "\(spacing).suggested", own, 90)
+        }
+    }
 }

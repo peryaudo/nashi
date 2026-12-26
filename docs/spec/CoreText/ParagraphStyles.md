@@ -215,6 +215,11 @@ Layout: break modes and the rest
 - U27. `lineBoundsOptions` in a framesetter and a typesetter: any change of origins, breaks or widths.
 - U28. An `NSParagraphStyle` under UIKit's key in a Core Text framesetter, and a `CTParagraphStyle` under it:
   obeyed or ignored.
+- U29. Justified lines under a right-to-left base direction: the string offsets at the line's end with no, one and
+  two trailing spaces, at more than one width.
+- U30. Whether `NSParagraphStyle.lineSpacing` under UIKit's key acts in Core Text as `lineSpacingAdjustment` or as
+  `minimumLineSpacing`, with a font that has leading.
+- U31. Line spacing and paragraph spacing set together: whether they add between two paragraphs.
 
 ## Recorded
 
