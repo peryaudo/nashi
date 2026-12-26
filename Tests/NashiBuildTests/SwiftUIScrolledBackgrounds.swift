@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // A colored line across an edge of the safe area in scrolled content. Arguments: the container, the height
-// before the line, how the screen is scrolled, and the line's height or 0 for the text's own.
+// before the line, how the screen is scrolled, the line's height or 0 for the text's own, and whether the
+// rows after it are colored or clear.
 // SwiftUI/OverlaysAndBackgrounds memo, S4.
 import SwiftUI
 
@@ -14,6 +15,7 @@ private struct Screen: View {
     let lead: CGFloat
     let scrolls: Bool
     let height: CGFloat
+    let colored: Bool
 
     @ViewBuilder private var line: some View {
         if height > 0 {
@@ -36,7 +38,7 @@ private struct Screen: View {
 
     private var after: some View {
         VStack(spacing: 0) {
-            Color.clear.frame(height: 30).background(next)
+            if colored { Color.clear.frame(height: 30).background(next) } else { filler(30) }
             filler(900)
         }
     }
@@ -74,7 +76,7 @@ private struct Screen: View {
         WindowGroup {
             let arguments = CommandLine.arguments
             Screen(kind: arguments[1], lead: CGFloat(Double(arguments[2])!), scrolls: arguments[3] == "scrollTo",
-                   height: CGFloat(Double(arguments[4])!))
+                   height: CGFloat(Double(arguments[4])!), colored: arguments[5] == "colored")
         }
     }
 }

@@ -165,10 +165,11 @@ window at least four points from every expected and measured edge. The view unde
 - K3. A `List` row's layer ends with its frame, at the top and across y 840 (`scrolled_list_row_bottom_at_rest`).
 - K4. The sets `[]`, `.top` and `.bottom` change nothing, and a view 100 wide across y 840 is not widened (`scrolled_edge_sets_and_limits`).
 
-The target paints a style layer of scrolled content in the frame of its view. Not answered: whether iOS also paints below that frame. The other cases put an opaque view straight after the one
-under test, so an extension downwards is hidden there. The `clear*` cases of `scrolled_stack_bottom_at_rest`, `scrolled_lazy_row_bottom_at_rest`, `scrolled_unpinned_header_bottom_at_rest`,
-`scrolled_pinned_header_bottom_at_rest` and `scrolled_text_header_across_bottom` ask it, with clear views after a view ending at y 830 or 840, across 840 and beyond it, at rest and after
-`scrollTo`; no golden of these cases is recorded yet.
+- K5. Nothing is painted below the frame. With clear views after it, a view ending at 830 or at 840, across 840 or beyond it leaves the window white under its own lower edge down to y 873, at
+  rest and after `scrollTo`, in a plain `VStack`, as a lazy row, and as a pinned and an unpinned header; so does the header of text (the `clear*` cases of the four
+  `scrolled_*_bottom_at_rest` probes of those containers and of `scrolled_text_header_across_bottom`).
+
+So a style layer of scrolled content is painted in the frame of its view and nowhere else, and the target does that.
 
 ## Not probed
 
@@ -182,5 +183,5 @@ under test, so an extension downwards is hidden there. The `clear*` cases of `sc
   level in each place would settle them.
 - `.tertiary`, `.quaternary` and `.quinary` as the style of a layer, and `.primary` or `.secondary` under a gradient or under a level of a color: the target traps. A sample of each would settle them.
 - The default background in a sheet, where `systemBackground` may be elevated.
-- Style layers in scrolled content (S4): the paint below a view across or at y 840 with no opaque view after it. Beyond the `scrolled_*` probes: a scroll by a drag or during an animation, a horizontal or nested scroll view, pinned footers, the dark scheme, other list
+- Style layers in scrolled content (S4): a `List` row with a clear row after it. Beyond the `scrolled_*` probes: a scroll by a drag or during an animation, a horizontal or nested scroll view, pinned footers, the dark scheme, other list
   styles, and `overlay`.

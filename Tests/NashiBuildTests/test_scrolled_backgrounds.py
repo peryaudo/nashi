@@ -19,11 +19,14 @@ HANG_LIMIT = 300
 TONE, NEXT, WHITE = (240, 240, 247), (204, 26, 26), (255, 255, 255)
 CONTAINERS = ("pinned", "unpinned", "row", "plain")
 # Each case is the container, the height before the line, the scroll, the line's height (0 for its text's,
-# about 20 points) and the colors of rows of pixels. The safe area ends at 840 and the screen at 874.
+# about 20 points), the colors of rows of pixels, and the rows after the line, colored unless said.
+# The safe area ends at 840 and the screen at 874.
 CASES = (
     # A line at 832 is painted past 840, and the row after it has its own color.
     *((kind, 770, "rest", 0, {828: WHITE, 836: TONE, 845: TONE, 849: TONE, 860: NEXT}) for kind in CONTAINERS),
     *((kind, 770, "scrollTo", 0, {828: WHITE, 836: TONE, 849: TONE, 860: NEXT}) for kind in CONTAINERS),
+    # Nothing is painted below a line's own frame.
+    *((kind, 770, "rest", 0, {836: TONE, 849: TONE, 856: WHITE, 873: WHITE}, "clear") for kind in CONTAINERS),
     # A line that reaches past the screen is painted to its last row of pixels.
     ("pinned", 758, "rest", 60, {816: WHITE, 836: TONE, 845: TONE, 873: TONE}),
     # A list's line across 840, in the middle of a row of 44 points, ends where its own frame does.
@@ -62,9 +65,10 @@ class ScrolledBackgroundTests(unittest.TestCase):
                 return result.stdout
 
             command("install", "scrolled-backgrounds", executable)
-            for kind, lead, scroll, height, expected in CASES:
-                with self.subTest(kind=kind, lead=lead, scroll=scroll, height=height):
-                    arguments = [option for argument in (kind, lead, scroll, height)
+            for kind, lead, scroll, height, expected, *after in CASES:
+                rows = after[0] if after else "colored"
+                with self.subTest(kind=kind, lead=lead, scroll=scroll, height=height, rows=rows):
+                    arguments = [option for argument in (kind, lead, scroll, height, rows)
                                  for option in ("--arg", str(argument))]
                     identifier = command("run", "scrolled-backgrounds", *arguments).strip()
                     session = Path(scratch) / ".nashi/sessions" / identifier
