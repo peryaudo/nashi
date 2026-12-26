@@ -115,6 +115,7 @@ public struct ScrollPosition: Equatable, Sendable {
     public mutating func scrollTo(point: CGPoint) { move(to: .point(point)) }
     public mutating func scrollTo(x: CGFloat) { move(to: .x(x)) }
     public mutating func scrollTo(x: CGFloat, y: CGFloat) { move(to: .point(CGPoint(x: x, y: y))) }
+    public mutating func scrollTo(y: CGFloat) { move(to: .y(y)) }
 
     public func viewID<T>(type: T.Type) -> T? where T: Hashable, T: Sendable { viewID as? T }
 }

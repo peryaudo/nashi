@@ -49613,6 +49613,24 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/scrolldismisseskeyboard(_:)",
       "area": "SwiftUI/View",
       "compileProbe": null
+    },
+    {
+      "name": "ScrollPosition.scrollTo(y:)",
+      "kind": "method",
+      "declaration": "mutating func scrollTo(y: CGFloat)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scrollposition/scrollto(y:)",
+      "area": "SwiftUI/ScrollPosition",
+      "compileProbe": null
     }
   ]
 }

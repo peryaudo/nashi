@@ -202,3 +202,6 @@ nothing) and D8 (a program's change of offset writes no binding).
 
 - Everything a finger does: the drag phases, ids reported during a drag, target behaviors at the end of a gesture, the
   keyboard modes and `decelerating`. XCUITest drag recordings that log each callback with offsets would settle them.
+- `scrollTo(y:)` (S/scrollposition/scrollto(y:)). The target measures y from below the top inset, clamps it and leaves
+  the offset's x at zero, as `scrollTo(x:)` does on the other axis (D6). A probe that records the offset and the position
+  after calls inside and past both ends of the content would settle it.

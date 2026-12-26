@@ -519,6 +519,35 @@ struct Identified: View {
 }
 """
 
+SCROLL_TO_Y_APP = """import SwiftUI
+
+struct Jumping: View {
+    @State private var position = ScrollPosition()
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(0..<20, id: \\.self) { index in
+                        (index % 2 == 0 ? Color(red: 1, green: 0, blue: 0) : Color(red: 0, green: 1, blue: 0))
+                            .frame(height: 100)
+                    }
+                }
+            }
+            .scrollPosition($position)
+            .onScrollGeometryChange(for: Int.self) { Int(($0.contentOffset.y + $0.contentInsets.top).rounded()) }
+                action: { _, new in print("y \\(new)"); fflush(nil) }
+            Button { position.scrollTo(y: 420) } label: { Color(red: 0, green: 0, blue: 1).frame(height: 60) }
+        }
+    }
+}
+
+@main struct ScrollToYApp: App {
+    var body: some Scene { WindowGroup { Jumping() } }
+}
+"""
+
+
 SCROLL_ROWS_CHANGE_APP = """import SwiftUI
 
 struct Changing: View {
@@ -1145,6 +1174,27 @@ class LiveSessionTests(unittest.TestCase):
             client.key(True, "a")
             client.key(False, "a")
             self.assertEqual(self.logged(session, 1), ["a"])
+
+    def test_a_button_scrolls_a_position_to_a_y_offset(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-to-y-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_TO_Y_APP, name="ScrollToYApp.swift")
+            client = self.client(session)
+            client.settle()
+            red, green = (255, 0, 0, 255), (0, 255, 0, 255)
+
+            def lines():
+                return (session / "output.log").read_text().splitlines()
+
+            # The first layout may report before the insets are in; the view rests at the start.
+            self.assertEqual(lines()[-1:], ["y 0"])
+            before = len(lines())
+            client.touch(Client.BEGAN, 0, 200, 810)
+            client.touch(Client.ENDED, 0, 200, 810)
+            # 420 points down the content, the fourth green row starts 80 under the safe area's top.
+            client.until(lambda: "y 420" in lines() and client.pixel(20, 100) == red)
+            client.settle()
+            self.assertEqual(lines()[before:], ["y 420"])
+            self.assertEqual([client.pixel(20, y) for y in (141, 143)], [red, green])
 
     def test_a_drag_and_the_binding_move_a_scroll_view_and_its_picture(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-position-") as scratch:

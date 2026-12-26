@@ -6,8 +6,6 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ScrollPosition
 
 ## Not declared
 
-- The member `scrollTo(y:)` of `ScrollPosition` (S/scrollposition/scrollto(y:)). It is part of this area and is owed: the
-  commit check for private app text refused its full name. Its documented behavior is in the memo (D6).
 - `ScrollTargetBehavior.properties(context:)`, `Properties`, `PropertiesContext`, `ScrollTargetBehaviorProperties`
   (S/scrolltargetbehavior/properties(context:)).
 - `AnyScrollTargetBehavior` (S/anyscrolltargetbehavior).
@@ -98,9 +96,5 @@ and `scrollTargetBehavior` stop the process.
 
 The end of an animated scroll is reported by a timer of the animation's length (0.25 s for
 `setContentOffset(_:animated:)`), counted from the layout that moved the content. The content is at its end from the
-start. On a loaded machine an animated scroll's `idle` can come after a probe has stopped waiting for it.
-
-## Timing
-
-The end of an animated scroll is reported by a timer of the animation's length, counted from the layout that moved the
-content. On a heavily loaded machine an `idle` can come after a phase probe has stopped waiting for it.
+start. On a loaded machine an animated scroll's `idle` can come after a probe has stopped waiting for it, as
+`phase_of_animated_binding_write` and `phase_of_animated_position_write` have shown.
