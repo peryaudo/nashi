@@ -165,8 +165,10 @@ window at least four points from every expected and measured edge. The view unde
 - K3. A `List` row's layer ends with its frame, at the top and across y 840 (`scrolled_list_row_bottom_at_rest`).
 - K4. The sets `[]`, `.top` and `.bottom` change nothing, and a view 100 wide across y 840 is not widened (`scrolled_edge_sets_and_limits`).
 
-The target paints a style layer of scrolled content in the frame of its view. Not answered: whether iOS also paints below that frame. Every probe puts an opaque view straight after the one under
-test, so an extension downwards from a view across or at y 840 would be hidden. A line across y 840 with nothing painted after it, in each container, would settle it.
+The target paints a style layer of scrolled content in the frame of its view. Not answered: whether iOS also paints below that frame. The other cases put an opaque view straight after the one
+under test, so an extension downwards is hidden there. The `clear*` cases of `scrolled_stack_bottom_at_rest`, `scrolled_lazy_row_bottom_at_rest`, `scrolled_unpinned_header_bottom_at_rest`,
+`scrolled_pinned_header_bottom_at_rest` and `scrolled_text_header_across_bottom` ask it, with clear views after a view ending at y 830 or 840, across 840 and beyond it, at rest and after
+`scrollTo`; no golden of these cases is recorded yet.
 
 ## Not probed
 

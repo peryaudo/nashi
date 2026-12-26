@@ -97,7 +97,7 @@ private func sample(_ r: Recorder, _ label: String, _ view: UIView, xs: [Int], y
 // views that reach into the screen and the colors in columns of the window.
 @MainActor
 private func observe<Root: View>(_ r: Recorder, _ label: String, _ journal: Journal, _ root: Root,
-                                 edges: [Int], xs: [Int] = [201], wait: TimeInterval = 0.01) {
+                                 edges: [Int], xs: [Int] = [201], wait: TimeInterval = 0.01, below: Int? = nil) {
     let host = UIHostingController(rootView: root.environment(\.locale, Locale(identifier: "en_US")))
     let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
     let original = scene?.keyWindow
@@ -123,7 +123,10 @@ private func observe<Root: View>(_ r: Recorder, _ label: String, _ journal: Jour
     }
     r.record(label + "Frames", frames, as: frames.isEmpty ? .value : .geometry)
     let measured = frames.values.flatMap { [Int($0[1].rounded()), Int(($0[1] + $0[3]).rounded())] }
-    sample(r, label, host.view, xs: xs, ys: heights(edges + measured))
+    var ys = heights(edges + measured)
+    // Under a view ending at `below` with nothing painted after it: every fourth point to the end.
+    if let below { ys = Set(ys + Array(stride(from: below + 4, to: 873, by: 4)) + [873]).sorted() }
+    sample(r, label, host.view, xs: xs, ys: ys)
 }
 
 @MainActor
@@ -192,6 +195,42 @@ func probe_SwiftUI_OverlaysAndBackgrounds_scrolled_text_header_across_bottom(_ r
             }
             observe(r, scrolled ? "scrolled" : "rest", journal, screen, edges: [832, 852, 882],
                     xs: [201, 10, 390], wait: 0.025)
+        }
+        // The same header with nothing painted after it, its top at 832 and at 846, beyond 840.
+        for scrolled in [false, true] {
+            for top in [832, 846] {
+                let journal = Journal()
+                let screen = ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                            if scrolled {
+                                Block(journal: journal, name: "above", height: 300, color: teal)
+                                Block(journal: journal, name: "mark", height: 20, color: purple).id("mark")
+                                Block(journal: journal, name: "before", height: CGFloat(top - 82), color: green)
+                            } else {
+                                Block(journal: journal, name: "before", height: CGFloat(top - 62), color: green)
+                            }
+                            Section {
+                                Color.clear.frame(height: 40).measured("row0", journal)
+                                Color.clear.frame(height: 900).measured("rest", journal)
+                            } header: {
+                                Text("Coffees")
+                                    .font(Font.custom("BIZUDGothic-Regular", fixedSize: 20))
+                                    .padding(.leading, 40)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(Color(red: 0.94, green: 0.94, blue: 0.97))
+                                    .measured("header", journal)
+                            }
+                        }
+                    }
+                    .onAppear {
+                        if scrolled { proxy.scrollTo("mark", anchor: .top) }
+                    }
+                }
+                let label = (scrolled ? "clearScrolled" : "clear") + String(top)
+                observe(r, label, journal, screen, edges: [top, top + 20], xs: [201, 10, 390],
+                        wait: 0.025, below: top + 20)
+            }
         }
     }
 }

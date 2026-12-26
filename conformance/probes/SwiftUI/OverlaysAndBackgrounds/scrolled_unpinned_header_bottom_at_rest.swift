@@ -96,7 +96,7 @@ private func sample(_ r: Recorder, _ label: String, _ view: UIView, xs: [Int], y
 // views that reach into the screen and the colors in columns of the window.
 @MainActor
 private func observe<Root: View>(_ r: Recorder, _ label: String, _ journal: Journal, _ root: Root,
-                                 edges: [Int], xs: [Int] = [201], wait: TimeInterval = 0.01) {
+                                 edges: [Int], xs: [Int] = [201], wait: TimeInterval = 0.01, below: Int? = nil) {
     let host = UIHostingController(rootView: root.environment(\.locale, Locale(identifier: "en_US")))
     let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
     let original = scene?.keyWindow
@@ -122,7 +122,10 @@ private func observe<Root: View>(_ r: Recorder, _ label: String, _ journal: Jour
     }
     r.record(label + "Frames", frames, as: frames.isEmpty ? .value : .geometry)
     let measured = frames.values.flatMap { [Int($0[1].rounded()), Int(($0[1] + $0[3]).rounded())] }
-    sample(r, label, host.view, xs: xs, ys: heights(edges + measured))
+    var ys = heights(edges + measured)
+    // Under a view ending at `below` with nothing painted after it: every fourth point to the end.
+    if let below { ys = Set(ys + Array(stride(from: below + 4, to: 873, by: 4)) + [873]).sorted() }
+    sample(r, label, host.view, xs: xs, ys: ys)
 }
 
 private enum Container: String {
@@ -176,5 +179,29 @@ func probe_SwiftUI_OverlaysAndBackgrounds_scrolled_unpinned_header_bottom_at_res
             Block(journal: journal, name: "rest", height: 900, color: gray)
         }
         observe(r, "length" + String(length), journal, screen, edges: [top, top + 40, top + 80])
+    }
+    // Nothing is painted after red here: it ends at 830, at 840, lies across 840, and starts beyond
+    // it, at rest and after scrollTo.
+    for scrolled in [false, true] {
+        for (top, height) in [(790, 40), (800, 40), (820, 40), (844, 16)] {
+            let journal = Journal()
+            let screen = Screen(container: .unpinned, target: scrolled ? "mark" : nil) {
+                if scrolled {
+                    Block(journal: journal, name: "before", height: 300, color: green)
+                    Block(journal: journal, name: "mark", height: 20, color: purple).id("mark")
+                    Block(journal: journal, name: "between", height: CGFloat(top - 82), color: teal)
+                } else {
+                    Block(journal: journal, name: "before", height: CGFloat(top - 62), color: green)
+                }
+            } tested: {
+                Block(journal: journal, name: "tested", height: CGFloat(height), color: red)
+            } after: {
+                Color.clear.frame(height: 40).measured("after", journal)
+                Color.clear.frame(height: 900).measured("rest", journal)
+            }
+            let label = (scrolled ? "clearScrolled" : "clear") + String(top)
+            observe(r, label, journal, screen, edges: [top, top + height], xs: [201, 390],
+                    wait: scrolled ? 0.025 : 0.01, below: top + height)
+        }
     }
 }

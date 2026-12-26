@@ -23,8 +23,9 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 - A layer under an animation, and a tap on a layer.
 - What `FillStyle(antialiased: false)` changes at an edge: probes sample no anti-aliased edge (R24).
 - The oracle's one-pixel-per-point bitmap of `drawHierarchy` holds filtered values near a painted edge, and the target's holds the flat colors. Probes sample at least four points from an edge.
-- Style layers in scrolled content (the memo's S4): whether iOS paints below the frame of a view across or at y 840. Each `scrolled_*` probe has an opaque view straight after the one under test.
-  The target paints the view's own frame, so under rows without a background the strip down to y 874 stays unpainted. A line across y 840 with nothing painted after it would settle it. Beyond that,
+- Style layers in scrolled content (the memo's S4): whether iOS paints below the frame of a view across or at y 840. The `clear*` cases of the `scrolled_*_bottom_at_rest` probes and of
+  `scrolled_text_header_across_bottom` ask it; their goldens are not yet recorded. The target paints the view's own frame, so under rows without a background the strip down to y 874 stays
+  unpainted. A `List` row with a clear row after it is not asked: open, not verified against the oracle. Beyond that,
   open and not verified against the oracle: a scroll during an animation, a horizontal or nested scroll view, pinned footers, the dark scheme, other list styles, `overlay`, gradients, and
   `ignoresSafeArea` on a view (not a style layer) in scrolled content, which the target still cuts at the scroll view's edges.
 
