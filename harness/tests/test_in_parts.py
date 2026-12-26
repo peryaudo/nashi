@@ -7,6 +7,7 @@ import sys
 import tempfile
 import textwrap
 import unittest
+from unittest.mock import patch
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 from hang_limit import HANG_LIMIT
@@ -46,28 +47,8 @@ class InPartsTest(unittest.TestCase):
         done, log = self.run_file("FAILING = ()" + textwrap.dedent(self.TEN))
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(sorted(name for name, _ in log), [str(k) for k in range(10)])
-        self.assertEqual(len({pid for _, pid in log}), 6)
-        self.assertIn("in_parts: 10 tests in 6 parts\n", done.stderr)
-
-    def test_failures_have_the_names_the_judge_reads_from_a_run_in_one_process(self):
-        body = "FAILING = (2, 5, 8)" + textwrap.dedent(self.TEN)
-        parts, _ = self.run_file(body)
-        whole, _ = self.run_file(body, end="unittest.main()")
-        self.assertEqual((parts.returncode, whole.returncode), (1, 1))
-        named = [check_details.details(COMMAND, done.stderr.split("\n"), False) for done in (parts, whole)]
-        self.assertEqual(len(named[0]), 3, parts.stderr)
-        self.assertEqual(*named)
-        listed = {(COMMAND, case, "harness/x") for case in named[0]}
-        self.assertEqual(flaky_tests.quarantined(COMMAND, 1, parts.stderr, listed), named[0])
-
-    def test_a_part_that_dies_is_an_error_and_not_a_named_failure(self):
-        done, _ = self.run_file("""
-            class Dies(unittest.TestCase):
-                def test_dies(self): os._exit(0)
-                def test_fails(self): self.fail()
-            """)
-        self.assertEqual(done.returncode, 2, done.stderr)
-        self.assertIn("in_parts: a part of 1 tests ended with status 0 after none of them\n", done.stderr)
+        self.assertEqual(len({pid for _, pid in log}), 10)
+        self.assertRegex(done.stderr, r"\Ain_parts: 10 tests in 10 processes, [1-9]\d* at a time, 0 skipped\n\Z")
 
     def test_a_module_that_cannot_be_loaded_is_an_error(self):
         done, log = self.run_file("""
@@ -88,13 +69,97 @@ class InPartsTest(unittest.TestCase):
         self.assertEqual(done.returncode, 1, done.stderr)
         self.assertEqual([name for name, _ in log], ["first"])
         self.assertIn("FAIL: test_second (test_second.Second.test_second)\n", done.stderr)
-        self.assertIn("in_parts: 3 tests in 3 parts\n", done.stderr)
+        self.assertIn("in_parts: 3 tests in 3 processes, ", done.stderr)
 
     def test_named_tests_run_alone_in_the_one_process(self):
         done, log = self.run_file("FAILING = ()" + textwrap.dedent(self.TEN), "Ten.test_3", "Ten.test_4")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual([name for name, _ in log], ["3", "4"])
         self.assertEqual(len({pid for _, pid in log}), 1)
+
+    def test_each_test_has_a_process_of_its_own_and_a_fixture_keeps_a_class_in_one(self):
+        done, log = self.run_file("""
+            class Alone(unittest.TestCase):
+                def test_a(self): ran("a")
+                def test_b(self): ran("b")
+                @unittest.skip("not here")
+                def test_skipped(self): pass
+            class Shared(unittest.TestCase):
+                @classmethod
+                def setUpClass(cls): ran("setup")
+                def test_c(self): ran("c")
+                def test_d(self): ran("d")
+            """)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        pids = dict(log)
+        self.assertEqual(sorted(name for name, _ in log), ["a", "b", "c", "d", "setup"])
+        self.assertEqual(len({pids["a"], pids["b"], pids["c"]}), 3)
+        self.assertEqual({pids["setup"], pids["c"]}, {pids["d"]})
+        self.assertRegex(done.stderr, r"\Ain_parts: 5 tests in 4 processes, [1-9]\d* at a time, 1 skipped\n\Z")
+
+    def test_runs_as_many_processes_at_once_as_the_compilers_may_use(self):
+        body = """
+            import time
+            from hang_limit import HANG_LIMIT
+            class Meet(unittest.TestCase):
+                def meet(self, mine, other):
+                    ran(mine)
+                    end = time.monotonic() + HANG_LIMIT
+                    while not os.path.exists(LOG) or other not in open(LOG).read():
+                        self.assertLess(time.monotonic(), end, "the other test did not start")
+                        time.sleep(0.01)
+                def test_a(self): self.meet("first", "second")
+                def test_b(self): self.meet("second", "first")
+            """
+        with patch.dict(os.environ, NASHI_COMPILER_THREADS="2"):
+            done, _ = self.run_file(body)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("in_parts: 2 tests in 2 processes, %s at a time, 0 skipped\n"
+                      % min(2, len(os.sched_getaffinity(0))), done.stderr)
+
+    def test_failures_have_the_names_the_judge_reads_from_a_run_in_one_process(self):
+        body = "FAILING = (2, 5, 8)" + textwrap.dedent(self.TEN)
+        each, log = self.run_file(body)
+        whole, _ = self.run_file(body, end="unittest.main()")
+        self.assertEqual((each.returncode, whole.returncode), (1, 1))
+        self.assertEqual(sorted(name for name, _ in log), [str(k) for k in range(10)])
+        named = [check_details.details(COMMAND, done.stderr.split("\n"), False) for done in (each, whole)]
+        self.assertEqual(len(named[0]), 3, each.stderr)
+        self.assertEqual(*named)
+        listed = {(COMMAND, case, "harness/x") for case in named[0]}
+        self.assertEqual(flaky_tests.quarantined(COMMAND, 1, each.stderr, listed), named[0])
+        self.assertEqual(each.stderr.count("\nRan 1 test in "), 3, each.stderr)
+
+    def test_a_part_that_dies_is_an_error_and_not_a_named_failure(self):
+        done, _ = self.run_file("""
+            class Dies(unittest.TestCase):
+                def test_dies(self): os._exit(0)
+                def test_fails(self): self.fail()
+            """)
+        self.assertEqual(done.returncode, 2, done.stderr)
+        self.assertIn("FAIL: test_fails (__main__.Dies.test_fails)\n", done.stderr)
+        self.assertIn("in_parts: a part of 1 tests ended with status 0 after none of them\n"
+                      "in_parts: that part held __main__.Dies.test_dies\n", done.stderr)
+
+    def test_a_hung_process_is_killed_with_what_it_started(self):
+        done, log = self.run_file("""
+            import signal, subprocess
+            in_parts.HANG_LIMIT = 3  # limit: the hang is what the test provokes
+            class Hangs(unittest.TestCase):
+                def test_hangs(self):
+                    child = subprocess.Popen(["sleep", "600"], start_new_session=True)  # limit: stands for what a hung test started
+                    with open(LOG, "a") as f:
+                        f.write("child %d\\n" % child.pid)
+                    signal.pause()
+            """)
+        self.assertEqual(done.returncode, 2, done.stderr)
+        self.assertIn("in_parts: that part held __main__.Hangs.test_hangs, and was killed as hung\n", done.stderr)
+        (_, child), = log
+        try:
+            with open("/proc/%s/stat" % child) as f:
+                self.assertEqual(f.read().rsplit(")", 1)[1].split()[0], "Z")
+        except FileNotFoundError:
+            pass
 
 
 if __name__ == "__main__":

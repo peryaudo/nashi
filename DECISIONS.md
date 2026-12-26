@@ -2233,3 +2233,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Rejected: a shared library of its own (another file for every program to find and other exports of `libUIKit.so`); any shorter or generated form of the table (PROMPT.md §2.2.4).
 - Consequence: `UIKit` imports the module with `internal import`, which no client of `UIKit` loads.
 - Reversal: give the file to the compile of `UIKit` again and drop the unit.
+
+
+## ADR-0370 — The slow self-tests run their tests in several processes at once
+
+- Date: 2026-12-25.
+- Purpose: shorten the self-tests that a harness item's landing waits for (item `harness/dispatch-tests-at-once`).
+- Decision (1): `harness/tests/in_parts.py` runs a file's tests as `run_tests.py` does (ADR-0366): each in a process of its own, a class or module with a fixture in one, `build-frameworks --threads` at once. The six fixed parts are gone. Only a process that did not pass prints its report, so that the output a failed command is cut to holds the failures. A process that dies or hangs still gives status 2 and no case name.
+- Decision (2): a self-test is changed when it takes over 120 s run by itself, since no landing records the time of one command: `test_dispatch.py`, `oracle/OracleHost/pytests/test_run.py`, `test_build_units.py` (its two classes each share a build, so two processes) and `tools/hook-test` (its cases are independent runs of the hooks). `tools/conform --selftest` already runs its modules at once. Rejected: every command over 120 s when all of `make check`'s start at once, which is contention: run alone, or all at once, each other one a harness landing runs takes under 120 s. The toolchain and fuzzer tests run only for changes of their own and were not timed alone.
+- Decision (3): no test of these files is kept apart to run alone: none shared a port, a state directory or a repository in the runs below.
+- Measured on the 32-thread host beside other items' work (load average 20 to 100), before and after: `test_dispatch.py` 575 s and 155 s (780 tests); `test_run.py` 223 s and 61 s (210); `test_build_units.py` 599 s and 308 s (43); `tools/hook-test` 765 s and 83 s (4274 cases).

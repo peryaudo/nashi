@@ -2,69 +2,115 @@
 """Runs the tests of a file in several processes at once.
 
 A file whose tests mostly wait for the programs they start ends with `in_parts.main()` in place of
-`unittest.main()`. Run without arguments it shares its tests out among PARTS processes and prints
-what each of them printed, so a failure is reported under the name it always had. The file run
-with the names of tests, or with any option, is unittest's as before.
+`unittest.main()`. Run without arguments it runs the tests the way
+Tests/NashiBuildTests/run_tests.py runs the Python build tests: each in a process of its own, a
+class or module with a fixture in one process for all its tests, as many processes at once as the
+compilers may use. A process that did not pass prints its report, so a failure is reported under the
+name it always had. One that has not ended after HANG_LIMIT seconds for each of its tests is killed
+with what it started. The file run with the names of tests, or with any option, is unittest's.
 """
+import concurrent.futures
+import os
+from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
 
-PARTS = 6
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from hang_limit import HANG_LIMIT
+
 PART = "--part"
 RAN = re.compile(r"^Ran (\d+) tests? in ", re.M)
+SKIPPED = re.compile(r"^(?:OK|FAILED) \(.*?\bskipped=(\d+)", re.M)
 
 
-def names_of(suite):
+def tests_of(suite):
     for test in suite:
         if isinstance(test, unittest.TestSuite):
-            yield from names_of(test)
+            yield from tests_of(test)
         else:
-            yield test.id()
+            yield test
 
 
-def main(modules=("__main__",), parts=PARTS):
+def main(modules=("__main__",)):
     if sys.argv[1:2] == [PART]:
         unittest.main(module=None, argv=[sys.argv[0], *sys.argv[2:]])
     if len(sys.argv) > 1:
         unittest.main()
-    names = list(names_of(unittest.defaultTestLoader.loadTestsFromNames(modules)))
+    tests = list(tests_of(unittest.defaultTestLoader.loadTestsFromNames(modules)))
+    names = [test.id() for test in tests]
     # A module that cannot be loaded is a test that fails, and only whole: unittest names it by itself.
     if not names or any(name.startswith("unittest.loader.") for name in names):
         unittest.main(module=None, argv=[sys.argv[0], *modules])
-    sys.exit(run(names, parts))
+    sys.exit(run(tests))
 
 
-def run(names, parts):
-    """0 if every test passed, 1 if tests failed, 2 if a part did not run all of its tests."""
-    shares = [share for share in (names[first::parts] for first in range(parts)) if share]
-    started = []
-    try:
-        for share in shares:
-            output = tempfile.TemporaryFile()
-            started.append((share, output, subprocess.Popen(
-                [sys.executable, *subprocess._args_from_interpreter_flags(), sys.argv[0], PART, *share],
-                stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT)))
-        result = 0
-        for share, output, process in started:
-            status = process.wait()
-            output.seek(0)
-            said = output.read().decode("utf-8", "replace")
-            sys.stderr.write(said if said.endswith("\n") else said + "\n")
-            ran = RAN.findall(said)
-            if status not in (0, 1) or not ran or int(ran[-1]) != len(share):
-                sys.stderr.write("in_parts: a part of %d tests ended with status %d after %s\n"
-                                 % (len(share), status, ran[-1] if ran else "none of them"))
-                result = 2
-            result = max(result, status) if status in (0, 1) else 2
-        sys.stderr.write("in_parts: %d tests in %d parts\n" % (len(names), len(shares)))
-        sys.stderr.flush()
-        return result
-    finally:
-        for _, output, process in started:
-            if process.poll() is None:
-                process.terminate()
+def command_of(share):
+    return [sys.executable, *subprocess._args_from_interpreter_flags(), sys.argv[0], PART, *share]
+
+
+def judge(share, status, said):
+    """0 if every test of a process passed, 1 if tests failed, 2 if it did not run all of them."""
+    ran = RAN.findall(said)
+    if status not in (0, 1) or not ran or int(ran[-1]) != len(share):
+        sys.stderr.write("in_parts: a part of %d tests ended with status %d after %s\n"
+                         % (len(share), status, ran[-1] if ran else "none of them"))
+        return 2
+    return status
+
+
+def write(said):
+    sys.stderr.write(said if said.endswith("\n") else said + "\n")
+
+
+def run(tests):
+    """0 if every test passed, 1 if tests failed, 2 if a process did not run all of its tests."""
+    sys.path.append(str(Path(__file__).resolve().parents[2] / "Tests" / "NashiBuildTests"))
+    import run_tests
+
+    units = {}
+    for test in tests:
+        units.setdefault(run_tests.unit_of(test), []).append(test.id())
+
+    def run_unit(share):
+        token = uuid.uuid4().hex
+        with tempfile.TemporaryFile() as output:
+            process = subprocess.Popen(command_of(share), stdin=subprocess.DEVNULL, stdout=output,
+                                       stderr=subprocess.STDOUT,
+                                       env=dict(os.environ, **{run_tests.UNIT_MARK: token}))
+            hung = False
+            try:
+                process.wait(HANG_LIMIT * len(share))
+            except subprocess.TimeoutExpired:
+                hung = True
+            if process.returncode not in (0, 1):
+                # Found before the parent links are gone.
+                others = run_tests.started_by(process.pid, token)
+                process.kill()
                 process.wait()
-            output.close()
+                run_tests.kill_all(others)
+            output.seek(0)
+            return share, process.returncode, hung, output.read().decode("utf-8", "replace")
+
+    count = run_tests.processes()
+    result = skipped = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=count) as pool:
+        for share, status, hung, said in pool.map(run_unit, units.values()):
+            skipped += sum(map(int, SKIPPED.findall(said)[-1:]))
+            ran = RAN.findall(said)
+            if status == 0 and ran and int(ran[-1]) == len(share):
+                continue
+            write(said)
+            judged = judge(share, status, said)
+            result = max(result, judged)
+            if judged == 2:
+                sys.stderr.write("in_parts: that part held %s%s\n"
+                                 % (", ".join(share), ", and was killed as hung" if hung else ""))
+            sys.stderr.flush()
+    sys.stderr.write("in_parts: %d tests in %d processes, %d at a time, %d skipped\n"
+                     % (len(tests), len(units), count, skipped))
+    sys.stderr.flush()
+    return result

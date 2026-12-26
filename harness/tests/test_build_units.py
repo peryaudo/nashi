@@ -703,4 +703,5 @@ class DeclarationTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    import in_parts
+    in_parts.main()

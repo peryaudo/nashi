@@ -9,6 +9,8 @@ covered by tools/lint-integrity (presence). Every prohibited operation was also 
 once, in M0, and rejected, except the read of the holdout: that attempt cannot be made and is
 not to be retried; the cases below stand for it.
 """
+import concurrent.futures
+import functools
 import json
 import os
 import shutil
@@ -23,6 +25,9 @@ HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
 # to the dispatcher's events.
 os.environ.pop("NASHI_AGENT_SESSION", None)
 DENY, ALLOW = 2, 0
+sys.dont_write_bytecode = True
+sys.path.append(os.path.join(ROOT, "Tests", "NashiBuildTests"))
+import run_tests
 
 
 def bash(command):
@@ -677,6 +682,16 @@ def main():
             shutil.rmtree(directory, ignore_errors=True)
 
 
+def at_once(checks):
+    """Runs the checks, as many at once as the Python build tests run processes, prints what each
+    says in their order, and returns how many things they found wrong."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=run_tests.processes()) as pool:
+        found = [line for said in pool.map(lambda check: check(), checks) for line in said]
+    for line in found:
+        print(line)
+    return len(found)
+
+
 def python_read_cases():
     """Run the same command text through Claude Code and the Codex adapter."""
     harness_reason = "workers edit .claude/, harness/, tools/, Makefile, or Package.swift"
@@ -788,69 +803,86 @@ def python_read_cases():
                 yield role, command, reason
 
 
+def check_read(role, command, reason, hook, event):
+    env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role)
+    proc = subprocess.run([sys.executable, hook], input=json.dumps(event), text=True,
+                          capture_output=True, env=env, timeout=60)
+    if (reason and (proc.returncode != DENY or reason not in proc.stderr)
+            or not reason and (proc.returncode != ALLOW or proc.stderr)):
+        return [f"hook-test: FAIL {hook} {role} {command!r}: expected {reason or 'permission'}, "
+                f"got exit {proc.returncode} {proc.stderr.strip()}"]
+    return []
+
+
 def run_python_read_cases():
-    failures = ran = 0
+    checks = []
     codex = os.path.join(ROOT, ".claude", "hooks", "codex.py")
     for role, command, reason in python_read_cases():
         claude_event = dict(at(bash(command), ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
         codex_event = dict(at(tool("exec_command", command=command), ITEM), hook_event_name="PreToolUse")
         for hook, event in ((HOOK, claude_event), (codex, codex_event)):
-            ran += 1
-            env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role)
-            proc = subprocess.run([sys.executable, hook], input=json.dumps(event), text=True,
-                                  capture_output=True, env=env, timeout=60)
-            if (reason and (proc.returncode != DENY or reason not in proc.stderr)
-                    or not reason and (proc.returncode != ALLOW or proc.stderr)):
-                failures += 1
-                print(f"hook-test: FAIL {hook} {role} {command!r}: expected {reason or 'permission'}, "
-                      f"got exit {proc.returncode} {proc.stderr.strip()}")
-    return ran, failures
+            checks.append(functools.partial(check_read, role, command, reason, hook, event))
+    return len(checks), at_once(checks)
+
+
+def check_golden_read(role):
+    """The cases of one role, each of which builds on the one before: (how many ran, what failed)."""
+    golden = "conformance/goldens/Demo/Area/example.json"
+    refused = shlex.join(["python3", "-c", f'open("{golden}").read()'])
+    records = {"records": "of the golden"}
+    identity = dict(agent_id="a1", agent_type=role if role == "general-purpose" else "nashi-" + role)
+
+    def hook(command):
+        event = dict(at(bash(command), ITEM), hook_event_name="PreToolUse", **identity)
+        return subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True,
+                              env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role), timeout=60)
+
+    denial = hook(refused)
+    offered = denial.stderr.strip().partition("names no file: ")[2]
+    if denial.returncode != DENY or "<Module>/<Area>/<probe>.json" not in offered:
+        return 1, [f"hook-test: FAIL {role} golden refusal offers no read form: {denial.returncode} {denial.stderr.strip()}"]
+    command = offered.replace("<Module>/<Area>/<probe>", "Demo/Area/example")
+    accepted = hook(command)
+    if accepted.returncode != ALLOW or accepted.stderr:
+        return 2, [f"hook-test: FAIL {role} offered read form refused: {accepted.stderr.strip()}"]
+    with tempfile.TemporaryDirectory(prefix="nashi-golden-read-") as directory:
+        os.makedirs(os.path.join(directory, os.path.dirname(golden)))
+        with open(os.path.join(directory, golden), "w") as file:
+            json.dump(records, file)
+        read = subprocess.run(["bash", "-o", "pipefail", "-c", command], cwd=directory, text=True,
+                              capture_output=True, timeout=60)
+    if read.returncode or read.stdout != f"{records}\n":
+        return 3, [f"hook-test: FAIL {role} offered read form gave {read.returncode} {read.stdout!r} {read.stderr.strip()}"]
+    return 3, []
 
 
 def run_golden_read_cases():
     """The form that a golden refusal offers, taken from the message, is accepted for the role that
     was refused and hands the golden's records to its script."""
-    ran = failures = 0
-    golden = "conformance/goldens/Demo/Area/example.json"
-    refused = shlex.join(["python3", "-c", f'open("{golden}").read()'])
-    records = {"records": "of the golden"}
-    for role in SUBAGENTS:
-        identity = dict(agent_id="a1", agent_type=role if role == "general-purpose" else "nashi-" + role)
+    ran = []
 
-        def hook(command):
-            event = dict(at(bash(command), ITEM), hook_event_name="PreToolUse", **identity)
-            return subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True,
-                                  env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role), timeout=60)
+    def check(role):
+        count, said = check_golden_read(role)
+        ran.append(count)
+        return said
 
-        ran += 1
-        denial = hook(refused)
-        offered = denial.stderr.strip().partition("names no file: ")[2]
-        if denial.returncode != DENY or "<Module>/<Area>/<probe>.json" not in offered:
-            failures += 1
-            print(f"hook-test: FAIL {role} golden refusal offers no read form: {denial.returncode} {denial.stderr.strip()}")
-            continue
-        command = offered.replace("<Module>/<Area>/<probe>", "Demo/Area/example")
-        ran += 1
-        accepted = hook(command)
-        if accepted.returncode != ALLOW or accepted.stderr:
-            failures += 1
-            print(f"hook-test: FAIL {role} offered read form refused: {accepted.stderr.strip()}")
-            continue
-        ran += 1
-        with tempfile.TemporaryDirectory(prefix="nashi-golden-read-") as directory:
-            os.makedirs(os.path.join(directory, os.path.dirname(golden)))
-            with open(os.path.join(directory, golden), "w") as file:
-                json.dump(records, file)
-            read = subprocess.run(["bash", "-o", "pipefail", "-c", command], cwd=directory, text=True,
-                                  capture_output=True, timeout=60)
-        if read.returncode or read.stdout != f"{records}\n":
-            failures += 1
-            print(f"hook-test: FAIL {role} offered read form gave {read.returncode} {read.stdout!r} {read.stderr.strip()}")
-    return ran, failures
+    failures = at_once([functools.partial(check, role) for role in SUBAGENTS])
+    return sum(ran), failures
+
+
+def check_transcript(role, hook, event, expected, env):
+    event = dict(at(event, HARNESS_ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
+    proc = subprocess.run([sys.executable, hook], input=json.dumps(event), text=True,
+                          capture_output=True, env=dict(env, NASHI_ROLE=role), timeout=60)
+    if proc.returncode != expected or (expected == DENY and "ADR-0195" not in proc.stderr):
+        return [f"hook-test: FAIL {hook} {role} {event}: expected {expected}, "
+                f"got {proc.returncode} {proc.stderr.strip()}"]
+    return []
 
 
 def run_transcript_cases():
     ran = failures = 0
+    checks = []
     codex = os.path.join(ROOT, ".claude", "hooks", "codex.py")
     with tempfile.TemporaryDirectory(prefix="nashi-transcript-test-") as home:
         claude_config = os.path.join(home, "custom claude")
@@ -905,19 +937,26 @@ def run_transcript_cases():
                 for claude_event, codex_event, protected in events:
                     expected = DENY if protected and role != "probe-author" else ALLOW
                     for hook, event in ((HOOK, claude_event), (codex, codex_event)):
-                        ran += 1
-                        event = dict(at(event, HARNESS_ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
-                        proc = subprocess.run([sys.executable, hook], input=json.dumps(event), text=True,
-                                              capture_output=True, env=dict(env, NASHI_ROLE=role), timeout=60)
-                        if proc.returncode != expected or (expected == DENY and "ADR-0195" not in proc.stderr):
-                            failures += 1
-                            print(f"hook-test: FAIL {hook} {role} {event}: expected {expected}, "
-                                  f"got {proc.returncode} {proc.stderr.strip()}")
-    return ran, failures
+                        checks.append(functools.partial(check_transcript, role, hook, event, expected, env))
+        # Within the `with`: the cases read the stores made in it.
+        failures += at_once(checks)
+    return ran + len(checks), failures
+
+
+def check_case(expected, event, how, reason, env):
+    said = []
+    proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env)
+    if proc.returncode == expected == DENY and reason and reason[0] not in proc.stderr:
+        said.append("hook-test: FAIL %s: rejected, but not as %s: %s" % (how, reason[0], proc.stderr.strip()))
+    if proc.returncode != expected:
+        said.append("hook-test: FAIL %s: expected %s, hook %s" % (how, "rejection" if expected == DENY else "permission",
+                                                                  "allowed it" if proc.returncode == 0 else "rejected it: " + proc.stderr.strip()))
+    return said
 
 
 def run_cases():
-    failures = ran = 0
+    failures = 0
+    checks = []
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
     cases = [(case, env) for case in CASES] + [(case, dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)) for case in REVIEWER_CASES]
     write_env = dict(env, CLAUDE_PROJECT_DIR=WRITE_ROOT, NASHI_ITEM="Foundation/NSSet")
@@ -941,16 +980,10 @@ def run_cases():
             if role != "general-purpose":
                 events.append(dict(event, agent_type="nashi-" + role))
         for event in events:
-            ran += 1
             how = name + ("" if "agent_id" in event or not role else " (a session of its own)")
-            proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=case_env)
-            if proc.returncode == expected == DENY and reason and reason[0] not in proc.stderr:
-                failures += 1
-                print("hook-test: FAIL %s: rejected, but not as %s: %s" % (how, reason[0], proc.stderr.strip()))
-            if proc.returncode != expected:
-                failures += 1
-                print("hook-test: FAIL %s: expected %s, hook %s" % (how, "rejection" if expected == DENY else "permission",
-                                                                    "allowed it" if proc.returncode == 0 else "rejected it: " + proc.stderr.strip()))
+            checks.append(functools.partial(check_case, expected, event, how, reason, case_env))
+    failures += at_once(checks)
+    ran = len(checks)
     # The console is the main session only: started with --agent it may edit the rules; a subagent
     # without a type, or one that claims the console's, may not, whatever the environment says.
     edit = dict(tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), cwd=ROOT)

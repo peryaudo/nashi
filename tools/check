@@ -68,7 +68,7 @@ LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tool
 # The license check takes 75 s of processor time and runs early all the same: a missing notice it
 # found only at landing cost four landings of 35 minutes or more on 2026-12-23.
 LAND_ONLY_LINTS = (
-    "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
+    "tools/hook-test",  # 4274 hook subprocess cases at once: 83 s on a busy machine (ADR-0370).
 )
 IN_PARTS_TEST = "python3 -B harness/tests/test_in_parts.py"
 # The self-tests of TOOL_TESTS and RECORD_TESTS that preland runs beside the lints, each when `make check` would run it
