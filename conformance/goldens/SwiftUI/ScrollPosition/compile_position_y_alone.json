@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ScrollPosition/compile_position_y_alone",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c94727d7a338b8b3d9638f3c477e69d50b0e122de0b0e92a07ddd740d9a0aaa"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/ScrollPosition/scroll_to_y_alone",
+  "records": [
+    {
+      "key": "extent",
+      "kind": "geometry",
+      "value": [402.0, 3168.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "inside",
+      "kind": "geometry",
+      "value": [0.0, 278.0]
+    },
+    {
+      "key": "insidePosition",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=340.0 viewID=nil user=false"
+    },
+    {
+      "key": "point",
+      "kind": "geometry",
+      "value": [0.0, 128.0]
+    },
+    {
+      "key": "pointPosition",
+      "kind": "value",
+      "value": "edge=nil point=(55.0,190.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "afterPoint",
+      "kind": "geometry",
+      "value": [0.0, 408.0]
+    },
+    {
+      "key": "afterPointPosition",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=470.0 viewID=nil user=false"
+    },
+    {
+      "key": "zero",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "zeroPosition",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=0.0 viewID=nil user=false"
+    },
+    {
+      "key": "negative",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "negativePosition",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=-120.0 viewID=nil user=false"
+    },
+    {
+      "key": "pastEnd",
+      "kind": "geometry",
+      "value": [0.0, 2328.0]
+    },
+    {
+      "key": "pastEndPosition",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=100000.0 viewID=nil user=false"
+    },
+    {
+      "key": "wideExtent",
+      "kind": "geometry",
+      "value": [900.0, 3168.0, 402.0, 874.0, 62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "widePoint",
+      "kind": "geometry",
+      "value": [85.0, 168.0]
+    },
+    {
+      "key": "widePointPosition",
+      "kind": "value",
+      "value": "edge=nil point=(85.0,230.0) x=nil y=nil viewID=nil user=false"
+    },
+    {
+      "key": "wideAfterPoint",
+      "kind": "geometry",
+      "value": [0.0, 448.0]
+    },
+    {
+      "key": "wideAfterPointPosition",
+      "kind": "value",
+      "value": "edge=nil point=nil x=nil y=510.0 viewID=nil user=false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbe564cd4f9ff1d7dafd0f629c644a476dd7953de7d00dd6b2bb5751e30b614f"
+}
