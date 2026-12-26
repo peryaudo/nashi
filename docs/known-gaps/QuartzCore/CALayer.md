@@ -80,3 +80,4 @@ Their pages name no iOS, so `availability.iOS` is null and they have no compile 
   up. Inputs: those bounds, then whether `draw(in:)` is called, its clip bounding box and the size of
   `contents`.
 - Review finding open, not verified against the oracle: `Sources/QuartzCore/CALayer.swift`:372: display() and a commit of a marked standalone CALayer whose contents the app assigned: inputs are a plain layer in a shown window with contents set to a CGImage, then setNeedsDisplay() and CATransaction.flush(), recording whether contents is still that image. The target replaces it with a blank image.
+- Review finding open, not verified against the oracle: `Sources/QuartzCore/CALayer.swift`:545: What CALayer.name reads on a new layer and after a write of a string or nil is not verified against the oracle; the target stores it, with nil as the default.

@@ -49,3 +49,5 @@ Waiting on types the target does not declare (`UIButton`, `UIAction`, `UIControl
 `activate_bare_control`, `activate_by_element_flag`, `activate_disabled_button`, `activate_enabled_button`,
 `activate_override_in_button_subclass`, `activate_switch`, `hint_defaults_attached_views`,
 `hint_defaults_detached_views`.
+
+- Review finding open, not verified against the oracle: `docs/spec/UIKit/ObjectAccessibility.md`:152: Under an accessibility client, what a UIBarButtonItem reads by default (element flag, label, value, traits), and what accessibilityElementCount() and accessibilityElement(at:) of a UIView given a list answer, including after the list is set to nil: no current recording holds these, though the target computes them from earlier ones.
