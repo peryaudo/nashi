@@ -96,6 +96,16 @@ interval. Without them it reads the time of the recorded process before and afte
 own look at `/proc/stat`. What it cannot read, a malformed record among it, counts as
 busy, and so does what the run used since its last interval.
 
+### A run on a full machine
+
+On 2026-12-25 the dispatcher's side of `harness/work_build.py` (`WorkBuild`) made one run
+in an item's worktree, on 32 CPUs that other work filled: no loops were added. `/proc/stat`
+showed 99.9 % busy in the 10 s before it, and during it 99.3 % on average (213 samples of
+5 s, 81.0 to 100.0 %). The run made every unit, as its checkout was new. It took 1071 s
+and 545 processor seconds, and its event was `work-build-ended` with `kept` true, for main
+at `803ce83d15`. `tools/load` showed 0.2 to 8.7 % of the CPUs as the run's in its looks
+once a minute.
+
 ## Copying
 
 `tools/build`, before step 2, in a worktree whose `.build/nashi-target` of the kind
