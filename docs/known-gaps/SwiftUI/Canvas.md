@@ -61,6 +61,22 @@ The largest difference, in levels of 255:
 In `filter_later_drawing_order` the one pixel is where the blur's alpha all but ends and divides a color of nothing (documented as undefined for input that is not
 opaque); the other cells differ by at most 6 levels. In `shadow_offset_under_transform` the soft shadows under a scale differ by at most 18 levels.
 
+## The shadow of a stroke drawn in the canvas
+
+The shadow of a path that the canvas strokes itself is stronger on the target than on iOS, by up to twice the added light (memo O21). No public probe strokes under a
+shadow; the recording is `Tests/GlowApp/recorded-launch.json`. Its largest differences, of alpha or of a color component in levels of 255:
+
+| Case | Recorded | Target | Difference |
+|---|---|---|---|
+| `canvas-stroke12-black-alone` | 54 | 79 | 25 |
+| `canvas-stroke4-black-alone-radius4` | 35 | 56 | 21 |
+| `canvas-three-cyan-shape` | 21 | 42 | 21 |
+| `canvas-circles-cyan-gradient` (blue) | 51 | 66 | 15 |
+| `canvas-stroke4-black-alone` | 13 | 27 | 14 |
+
+No rule was found (§7.6, "Single pixels in a line of an app", one round of recordings), so the target keeps the Gaussian and no factor. A filled shape, the same
+strokes inside `drawLayer` and the same shapes under `View.shadow` agree within 4 levels.
+
 ## Members of other areas
 
 `Path(ellipseIn:)`, `ScrollView` and `View.fixedSize()` are not declared.

@@ -162,6 +162,17 @@ Probe names are those of `SwiftUI/Canvas`.
 - O19 (E20). The filter added last acts first: a blur added before a shadow takes the object and its shadow each by itself (`filter_later_drawing_order`, its
   opaque blurs).
 - O20. A right-to-left layout does not mirror the canvas' coordinates or its drawing (`origin_and_axis`).
+- O21 (strength of a shadow; no public probe, the recording of `Tests/GlowApp`, `recorded-launch.json`, eight samples along a row, radius 12 unless said). Of the
+  four things that could carry a weaker shadow, it is the thin shape, here always a stroke, and only where the `Canvas` draws it itself:
+  - Color: a gray, `.cyan` and `.cyan` at half opacity scale the shadow of the black stroke by their components and alpha.
+  - Compositing: over nothing, white, an opaque color and a gradient the shadow has one alpha, composited source-over.
+  - Several shapes drawn one after another: their shadows add up, each as weak as alone.
+  - Thin shape: a filled rectangle 60 wide casts the Gaussian of deviation `radius`, as O15 says. Strokes of 1, 4 and 12 peak at 5, 23 and 85 of 255 where that
+    Gaussian gives 8, 33 and 98, and fall off sooner; a stroke of 4 does so at radius 4 and 24 too. The same stroke under `blur`, the same strokes inside
+    `drawLayer`, and the same shapes under `View.shadow` are the Gaussian's, within 4 levels.
+
+  No rule explains the direct strokes: a filter that keeps the edge of a fill adds up to the same total for a stroke, and iOS's total is 0.4 to 0.7 of it, by the
+  stroke's width against the radius. The target draws the Gaussian there too (PROMPT.md §7.6, "Single pixels in a line of an app").
 
 ## Drawing
 
@@ -178,6 +189,8 @@ Each of these takes what is named here, or traps with the member's name.
   font, color scheme): a probe of these counts did not give one answer in three oracle runs. The target runs it once for each change.
 - Gradient colors of unequal alpha: mixed premultiplied.
 - A second shadow takes the layers before it as one object.
+- The shadow of a stroke drawn directly in the canvas (O21): the Gaussian, stronger than iOS. A filled rectangle 4 wide beside a stroke of 4, strokes of 40 and
+  80, and samples every point across them would tell whether the width or the stroking weakens the shadow, and by which rule.
 - `clipBoundingRect` after a mask of square caps or sharp miter joins: the half-width outset. After a mask of images or text: their rectangles. After a mask drawn
   through filters: trap.
 - Levels below the secondary of a color, and levels under a gradient: trap.
