@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/SystemFont/line_spacing_reserved_lines",
+  "records": [
+    {
+      "key": "body_lines1_none",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "body_lines1_zero",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "body_lines1_one",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "body_lines1_ten",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "body_lines2_none",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "body_lines2_zero",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "body_lines2_one",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "body_lines2_ten",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 46.666667]
+    },
+    {
+      "key": "caption2_lines1_none",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 10.333333]
+    },
+    {
+      "key": "caption2_lines1_zero",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 10.333333]
+    },
+    {
+      "key": "caption2_lines1_one",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 10.333333]
+    },
+    {
+      "key": "caption2_lines1_ten",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 10.333333]
+    },
+    {
+      "key": "caption2_lines2_none",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 23.333333]
+    },
+    {
+      "key": "caption2_lines2_zero",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 23.333333]
+    },
+    {
+      "key": "caption2_lines2_one",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 24.333333]
+    },
+    {
+      "key": "caption2_lines2_ten",
+      "kind": "geometry",
+      "value": [39.333333, 10.333333, 33.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5725114b9206d36a718b7ce899f64a78a9b23161740d26abe8cda0df8037a35f"
+}

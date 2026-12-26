@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/SystemFont/line_spacing_body_style",
+  "records": [
+    {
+      "key": "lineHeightAndLeading",
+      "kind": "geometry",
+      "value": [20.287109, 1.712891]
+    },
+    {
+      "key": "lines1_none",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines1_zero",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines1_half",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines1_one",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines1_onepointseven",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines1_two",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines1_five",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines1_ten",
+      "kind": "geometry",
+      "value": [20.333333, 16.333333, 16.333333]
+    },
+    {
+      "key": "lines2_none",
+      "kind": "geometry",
+      "value": [42.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "lines2_zero",
+      "kind": "geometry",
+      "value": [42.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "lines2_half",
+      "kind": "geometry",
+      "value": [42.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "lines2_one",
+      "kind": "geometry",
+      "value": [42.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "lines2_onepointseven",
+      "kind": "geometry",
+      "value": [42.333333, 16.333333, 38.333333]
+    },
+    {
+      "key": "lines2_two",
+      "kind": "geometry",
+      "value": [42.666667, 16.333333, 38.666667]
+    },
+    {
+      "key": "lines2_five",
+      "kind": "geometry",
+      "value": [45.666667, 16.333333, 41.666667]
+    },
+    {
+      "key": "lines2_ten",
+      "kind": "geometry",
+      "value": [50.666667, 16.333333, 46.666667]
+    },
+    {
+      "key": "lines3_none",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 60.333333]
+    },
+    {
+      "key": "lines3_zero",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 60.333333]
+    },
+    {
+      "key": "lines3_half",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 60.333333]
+    },
+    {
+      "key": "lines3_one",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 60.333333]
+    },
+    {
+      "key": "lines3_onepointseven",
+      "kind": "geometry",
+      "value": [64.333333, 16.333333, 60.333333]
+    },
+    {
+      "key": "lines3_two",
+      "kind": "geometry",
+      "value": [65.0, 16.333333, 61.0]
+    },
+    {
+      "key": "lines3_five",
+      "kind": "geometry",
+      "value": [71.0, 16.333333, 67.0]
+    },
+    {
+      "key": "lines3_ten",
+      "kind": "geometry",
+      "value": [81.0, 16.333333, 77.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da0667187151a0f3f89cd917f070554d0c99a917c0b7868bb039368124268ef9"
+}

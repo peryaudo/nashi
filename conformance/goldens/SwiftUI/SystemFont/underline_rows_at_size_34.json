@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SystemFont/underline_rows_at_size_34",
+  "records": [
+    {
+      "key": "textTopHeightAndBaseline",
+      "kind": "geometry",
+      "value": [0.0, 40.666667, 32.333333]
+    },
+    {
+      "key": "drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsFromTop",
+      "kind": "value",
+      "value": [109, 114]
+    },
+    {
+      "key": "rowsFromBaseline",
+      "kind": "value",
+      "value": [12, 17]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e021d66a6fe9f19099cb483bcb55d811c9cfc10d92f3ac947f7012c40a1f067"
+}

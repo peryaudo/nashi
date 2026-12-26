@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/line_spacing_last_baseline_row",
+  "records": [
+    {
+      "key": "body_zero",
+      "kind": "geometry",
+      "value": [68.666667, 0.0, 64.333333, 28.0, 40.666667]
+    },
+    {
+      "key": "body_one",
+      "kind": "geometry",
+      "value": [68.666667, 0.0, 64.333333, 28.0, 40.666667]
+    },
+    {
+      "key": "body_ten",
+      "kind": "geometry",
+      "value": [85.333333, 0.0, 81.0, 44.666667, 40.666667]
+    },
+    {
+      "key": "footnote_zero",
+      "kind": "geometry",
+      "value": [56.666667, 0.0, 51.666667, 16.0, 40.666667]
+    },
+    {
+      "key": "footnote_one",
+      "kind": "geometry",
+      "value": [56.666667, 0.0, 51.666667, 16.0, 40.666667]
+    },
+    {
+      "key": "footnote_ten",
+      "kind": "geometry",
+      "value": [72.0, 0.0, 66.666667, 31.333333, 40.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dd5ef1cfa310cb70ee9cf062a56979bab1f7b8064f20df2d84ad514e03ba9e0"
+}
