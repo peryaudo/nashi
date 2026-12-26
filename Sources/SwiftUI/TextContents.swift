@@ -1132,11 +1132,6 @@ extension ViewEngine {
                 }
                 return [:]
             }
-            let image = uniform
-                ? Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible, color: first.color,
-                             environment: environment, proposal: proposal, modifiers: modifiers)
-                : styledImage(styled(rect.size), rect: rect, visible: visible, environment: environment)
-            guard let image else { return [:] }
             // A gradient is painted over the whole text: over no part that has another paint or color.
             let whole = environment.foregroundGradient(own: text.foreground)
             if runs.contains(where: { environment.foregroundGradient(own: $0.paint) != nil || whole != nil })
@@ -1147,8 +1142,18 @@ extension ViewEngine {
             if runs.contains(where: \.ownColor) && whole != nil {
                 nashiUnimplemented("View.foregroundStyle(_:) with a gradient over colored text")
             }
-            if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) {
-                self.drawImage(painted, in: visible)
+            let painted = { @MainActor (image: UIImage?) -> UIImage? in
+                image.flatMap { environment.paintedText($0, own: text.foreground, visible: visible, mapping: rect) }
+            }
+            if uniform {
+                if !content.isEmpty && !visible.isEmpty {
+                    self.drawPicture(in: visible) {
+                        painted(Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible,
+                                           color: first.color, environment: environment, proposal: proposal, modifiers: modifiers))
+                    }
+                }
+            } else if let image = painted(styledImage(styled(rect.size), rect: rect, visible: visible, environment: environment)) {
+                self.drawImage(image, in: visible)
             }
             return [:]
         })

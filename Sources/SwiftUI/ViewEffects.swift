@@ -145,7 +145,7 @@ private extension ViewEngine {
     func scaleInPlace(_ group: EffectGroupView, by transform: CGAffineTransform, in destination: UIView) -> Bool {
         let layers = group.layer.sublayers ?? []
         guard transform.b == 0, transform.c == 0, group.subviews.isEmpty, layers.allSatisfy({ layer in
-            colorLayers.contains { $0 === layer } && type(of: layer) == CALayer.self && layer.contents == nil
+            colorLayers.contains { $0 === layer } && type(of: layer) == CALayer.self && !layer.nashiHasContents
                 && layer.sublayers?.isEmpty != false && layer.cornerRadius == 0
                 && layer.borderWidth == 0 && layer.transform.m12 == 0 && layer.transform.m21 == 0
         }) else { return false }

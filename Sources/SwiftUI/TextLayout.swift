@@ -129,6 +129,17 @@ extension Text {
                                           alignment: TextAlignment, direction: LayoutDirection,
                                           modifiers: TextLayoutModifiers = .init()) -> TextLayoutResult {
         let text = modifiers.cased(text)
+        let key = TextLayoutKey(text, font: font, face: face, proposal: proposal, alignment: alignment,
+                                direction: direction, modifiers: modifiers, scale: UIScreen.main.scale)
+        return TextCache.layouts.value(for: key, holding: key.text.count) {
+            madeLayout(text, font: font, face: face, proposal: proposal, alignment: alignment,
+                       direction: direction, modifiers: modifiers)
+        }
+    }
+
+    @MainActor private static func madeLayout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
+                                              alignment: TextAlignment, direction: LayoutDirection,
+                                              modifiers: TextLayoutModifiers) -> TextLayoutResult {
         if modifiers.scaleFactor < 1 { return scaledLayout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers) }
         let scale = UIScreen.main.scale
         let key = TextLayoutKey(text: text, font: font, tracked: nashiTrackedSize(font), face: ObjectIdentifier(face), proposal: layoutKey(proposal),
@@ -138,8 +149,11 @@ extension Text {
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
         guard !text.isEmpty else { return (CGSize(width: 0, height: 14), [], font, false, []) }
         func widthWithFallback(_ text: String) -> CGFloat {
-            guard let runs = runs(text, font: font, face: face) else { nashiUnimplemented("Text glyph fallback") }
-            return runs.reduce(0) { $0 + Text.advance(of: $1, asked: face, font: font) }
+            let key = TextWidthKey(text: Array(text.utf8), set: TextFaceKey(font: font, face: face))
+            return TextCache.widths.value(for: key, holding: key.text.count) {
+                guard let runs = runs(text, font: font, face: face) else { nashiUnimplemented("Text glyph fallback") }
+                return runs.reduce(0) { $0 + Text.advance(of: $1, asked: face, font: font) }
+            }
         }
         func width(_ line: String) -> CGFloat {
             let segments = line.split(separator: "\t", omittingEmptySubsequences: false)
@@ -203,6 +217,11 @@ extension Text {
                                     alignment: environment.multilineTextAlignment, direction: environment.layoutDirection, modifiers: modifiers)
         let layout = layout(text, font: font, face: face, proposal: offer,
                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection, modifiers: modifiers)
+        // By the font asked for, before the one the layout settled on takes its name.
+        let key = TextPictureKey(TextLayoutKey(modifiers.cased(text), font: font, face: face, proposal: offer,
+                                               alignment: environment.multilineTextAlignment,
+                                               direction: environment.layoutDirection, modifiers: modifiers, scale: scale),
+                                 rect: rect, visible: visible, color: color.cgColor)
         let font = layout.font
         let fill = color.cgColor
         let top = CGPoint(x: rect.minX - visible.minX, y: visible.height + (visible.minY - rect.minY))
@@ -232,7 +251,15 @@ extension Text {
             return LazyPicture(scale: scale) { image }
         }
         if let context = bitmap(1, 1) { paint(context, false) }
-        return LazyPicture(scale: scale, whole)
+        let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
+        guard !overflow, pixels <= 1 << 24 else { return LazyPicture(scale: scale, whole) }
+        return LazyPicture(scale: scale) {
+            let kept = TextCache.pictures.value(for: key, holding: pixels * 4) {
+                UIImage(cgImage: whole(), scale: scale, orientation: .up)
+            }
+            guard let image = kept?.cgImage else { nashiUnimplemented("Text") }
+            return image
+        }
     }
 
     /// Fills the glyphs of a layout's lines. `origin` is the text's top-left corner in the context,

@@ -11,6 +11,8 @@ public final class FontFace: @unchecked Sendable {
     let face: OpaquePointer
     let font: OpaquePointer
     public let path: String
+    /// Whether this face serves a character that its own glyphs do not spell, asked once for each.
+    private let composed = Mutex<[Character: Bool]>([:])
     public internal(set) var postScript: String
     public internal(set) var family: String
     public internal(set) var fullName: String
@@ -188,8 +190,10 @@ public final class FontFace: @unchecked Sendable {
         text.allSatisfy { character in
             if character.isNewline || character.unicodeScalars.allSatisfy(supportsScalar) { return true }
             // HarfBuzz can compose or decompose canonically equivalent glyphs.
-            let cluster = String(character)
-            return canonicalForms(cluster).contains { $0.unicodeScalars.allSatisfy(supportsScalar) }
+            if let known = composed.withLock({ $0[character] }) { return known }
+            let served = canonicalForms(String(character)).contains { $0.unicodeScalars.allSatisfy(supportsScalar) }
+            composed.withLock { $0[character] = served }
+            return served
         }
     }
 

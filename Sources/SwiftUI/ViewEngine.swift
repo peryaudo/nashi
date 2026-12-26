@@ -557,8 +557,11 @@ internal struct SafeArea {
                     if let picture = Text.picture(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
                         self.drawPicture(picture, in: visible)
                     }
-                } else if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
-                    if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
+                } else if !content.isEmpty && !visible.isEmpty {
+                    self.drawPicture(in: visible) {
+                        Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers)
+                            .flatMap { environment.paintedText($0, own: text.foreground, visible: visible, mapping: rect) }
+                    }
                 }
                 return [:]
             })
@@ -678,6 +681,19 @@ internal struct SafeArea {
         return preferences
     }
 
+    /// Has `layer` paint its contents when they are first read, under the traits current now, by which a
+    /// dynamic color is resolved. A command that reads no picture paints none.
+    private func paintWhenRead(_ layer: CALayer, _ paint: @escaping @MainActor () -> CGImage?) {
+        let traits = UITraitCollection.current
+        layer.nashiSetContents {
+            MainActor.assumeIsolated {
+                var image: CGImage?
+                traits.performAsCurrent { image = paint() }
+                return image
+            }
+        }
+    }
+
     /// Paints a path whose coordinates start at `origin`, a point of the window.
     /// `node` keeps the picture for the next time, where the path is its own.
     func drawShape(_ path: Path, paint: ShapePaint, at origin: CGPoint, keepingIn node: ViewNode? = nil) {
@@ -712,19 +728,23 @@ internal struct SafeArea {
             node?.shapeRaster = kept
             return drawn
         }
-        // A fill in one color cannot fail or call the app, so its pixels wait for a picture. Coordinates
-        // that could overflow in device pixels, which Core Graphics refuses, are painted at once.
-        if case .fill = paint.operation, paint.color != nil, paint.gradient == nil,
-           [edges.minX, edges.minY, edges.maxX, edges.maxY, x, y].allSatisfy({ abs($0) < 1e100 }) {
+        // Coordinates that could overflow in device pixels, which Core Graphics refuses, are painted at
+        // once. A fill in one color cannot fail or call the app.
+        let bounded = [edges.minX, edges.minY, edges.maxX, edges.maxY, x, y].allSatisfy({ abs($0) < 1e100 })
+        if bounded, case .fill = paint.operation, paint.color != nil, paint.gradient == nil {
             drawPicture(LazyPicture(scale: scale) {
                 guard let image = rasterize() else { nashiUnimplemented(paint.operation.api) }
                 return image
             }, in: region)
             return
         }
-        guard let image = rasterize() else { return }
         let layer = CALayer()
-        layer.contents = image
+        if bounded {
+            paintWhenRead(layer) { rasterize() }
+        } else {
+            guard let image = rasterize() else { return }
+            layer.contents = image
+        }
         layer.contentsScale = scale
         let destination = drawingView ?? host
         layer.frame = destination.convert(region, from: host.window)
@@ -743,6 +763,19 @@ internal struct SafeArea {
             if let scheme { view.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light }
             return view.layer
         }()
+        let destination = drawingView ?? host
+        layer.frame = destination.convert(rect, from: host.window)
+        destination.layer.addSublayer(layer)
+        colorLayers.append(layer)
+    }
+
+    /// As `drawImage`, for a picture at the screen's scale that is painted when its layer is first read.
+    func drawPicture(in rect: CGRect, madeBy paint: @escaping @MainActor () -> UIImage?) {
+        guard !HiddenLayout.active, let host else { return }
+        let layer = { UIImageView(image: nil).layer }()
+        layer.isOpaque = false
+        layer.contentsScale = UIScreen.main.scale
+        paintWhenRead(layer) { paint()?.cgImage }
         let destination = drawingView ?? host
         layer.frame = destination.convert(rect, from: host.window)
         destination.layer.addSublayer(layer)

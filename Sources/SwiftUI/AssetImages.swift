@@ -7,6 +7,21 @@ import UIKit
 import CoreGraphics
 internal import NashiRuntime
 
+/// A picture painted when it is first asked for, and kept.
+@MainActor internal final class PaintedOnce {
+    private var paint: (@MainActor () -> UIImage)?
+    private var painted: UIImage?
+
+    init(_ paint: @escaping @MainActor () -> UIImage) { self.paint = paint }
+
+    func picture() -> UIImage {
+        if let painted { return painted }
+        let picture = paint!()
+        (painted, paint) = (picture, nil)
+        return picture
+    }
+}
+
 /// The last bitmap a view's image was sampled into, and what it was sampled from.
 internal struct ImageRaster {
     let base: UIImage
@@ -15,7 +30,7 @@ internal struct ImageRaster {
     let width: Int
     let height: Int
     let interpolation: Image.Interpolation?
-    let drawn: UIImage
+    let drawn: PaintedOnce
 }
 
 /// What an `Image` shows and the modifiers that stay with it.
@@ -184,15 +199,19 @@ extension Image {
                 nashiUnimplemented("Image drawing raster extent")
             }
             let from = (width: Int(sourceWidth), height: Int(sourceHeight)), to = (width: Int(width), height: Int(height))
-            let drawn = level == .high && (to.width < from.width || to.height < from.height)
-                ? Self.reducedSmoothly(image, scheme: scheme, from: from, to: to)
-                : Self.sampled(image, scheme: scheme, from: from, to: to, nearest: nearest)
+            let drawn = PaintedOnce {
+                let bitmap = level == .high && (to.width < from.width || to.height < from.height)
+                    ? Self.reducedSmoothly(image, scheme: scheme, from: from, to: to)
+                    : Self.sampled(image, scheme: scheme, from: from, to: to, nearest: nearest)
+                return UIImage(cgImage: bitmap, scale: scale, orientation: .up)
+            }
             raster = ImageRaster(base: base, scheme: scheme, color: color, width: to.width, height: to.height,
-                                 interpolation: level, drawn: UIImage(cgImage: drawn, scale: scale, orientation: .up))
+                                 interpolation: level, drawn: drawn)
             node.imageRaster = raster
         }
-        engine.drawImage(raster.drawn, in: CGRect(x: left / scale, y: top / scale, width: width / scale, height: height / scale),
-                         scheme: scheme)
+        engine.drawPicture(in: CGRect(x: left / scale, y: top / scale, width: width / scale, height: height / scale)) {
+            raster.drawn.picture()
+        }
     }
 
     // The image in its own pixels, and an empty bitmap of the size it is sampled into.

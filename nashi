@@ -2442,7 +2442,7 @@ def session_request(directory, request, description, payload=None):
         address = f"/proc/self/fd/{fd}/requests.sock"
         deadline = time.monotonic() + 2
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-            # A loaded machine or a busy main thread can take long over any request.
+            # A loaded machine, a busy main thread or a screenshot's painting can take long over a request.
             client.settimeout(ANSWER_LIMIT)
             while True:
                 try:

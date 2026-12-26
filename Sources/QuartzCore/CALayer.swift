@@ -312,7 +312,29 @@ open class CALayer: NSObject, NSSecureCoding {
     open func presentation() -> Self? { nashiUnimplemented("CALayer.presentation()") }
     open func model() -> Self { nashiUnimplemented("CALayer.model()") }
     // LayerContents U1–U4 and UIImageView Q10–Q18.
-    open var contents: Any? { didSet { modelChanged(unless: contents as AnyObject? === oldValue as AnyObject?) } }
+    open var contents: Any? {
+        get {
+            if let make = contentsMaker {
+                contentsMaker = nil
+                madeContents = make()
+            }
+            return madeContents
+        }
+        set {
+            let unchanged = contentsMaker == nil && newValue as AnyObject? === madeContents as AnyObject?
+            (contentsMaker, madeContents) = (nil, newValue)
+            modelChanged(unless: unchanged)
+        }
+    }
+    private var madeContents: Any?
+    private var contentsMaker: (() -> CGImage?)?
+    /// Whether the layer has contents, which asking does not make.
+    package var nashiHasContents: Bool { contentsMaker != nil || madeContents != nil }
+    /// Sets contents that are made when first read: a picture that no reader asks for costs nothing.
+    package func nashiSetContents(madeBy make: @escaping () -> CGImage?) {
+        (contentsMaker, madeContents) = (make, nil)
+        modelChanged()
+    }
     open var contentsRect = CGRect(x: 0, y: 0, width: 1, height: 1) { didSet { modelChanged(unless: contentsRect == oldValue) } }
     open var contentsCenter = CGRect(x: 0, y: 0, width: 1, height: 1) { didSet { modelChanged(unless: contentsCenter == oldValue) } }
     open var contentsGravity: CALayerContentsGravity = .resize {
