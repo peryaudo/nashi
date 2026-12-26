@@ -271,7 +271,10 @@ internal func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat,
 
 /// The views a scroll view holds are of private classes, as the simulator's trees show; only the mark
 /// inside an indicator is a `UIView` (Tests/SwipeApp).
-private final class ScrollContentView: UIView {}
+private final class ScrollContentView: UIView {
+    // The frame is the content's; what is drawn beyond it takes touches as far as the scroll view shows it.
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool { true }
+}
 private final class ScrollIndicatorFrame: UIView {}
 
 @MainActor internal final class ScrollViewContainer: UIScrollView {
@@ -286,6 +289,9 @@ private final class ScrollIndicatorFrame: UIView {}
     var draggedByFinger = false
     /// Whether the offset has ever changed: until then an indicator keeps its first, shortest frame.
     private var hasMoved = false
+    /// The indicators' frames and what they were taken from. A change of the content alone keeps them.
+    private var measured: (offset: CGPoint, size: CGSize, insets: UIEdgeInsets, card: UIEdgeInsets,
+                           vertical: CGRect?, horizontal: CGRect?)?
     var carriesTitle = false
     private(set) var titleCollapsed = false
 
@@ -306,11 +312,6 @@ private final class ScrollIndicatorFrame: UIView {}
             precondition(newValue.x.isFinite && newValue.y.isFinite)
             let scale = UIScreen.main.scale
             var offset = CGPoint(x: (newValue.x * scale).rounded() / scale, y: (newValue.y * scale).rounded() / scale)
-            // An axis the view does not scroll along stays where it rests.
-            if !updating {
-                if !axes.contains(.horizontal) { offset.x = -insets.left }
-                if !axes.contains(.vertical) { offset.y = -insets.top }
-            }
             guard offset != bounds.origin else { return }
             if !updating && carriesTitle {
                 // The title's 52 points collapse or return, and the offset moves by as much.
@@ -339,8 +340,9 @@ private final class ScrollIndicatorFrame: UIView {}
     // The framework lays out the content and the indicators.
     override func layoutSubviews() {}
 
-    /// The indicators of the UIScrollView memo, S23 and S31, on the screen's edges.
-    func addIndicators(screenBottom: Bool, dark: Bool) {
+    /// The indicators of the ScrollContainers memo, S21. `side` is how far the view ends short of the screen's
+    /// trailing edge, and `card` what a list's rounded card takes from the ends of a track across.
+    func addIndicators(screenBottom: Bool, side: CGFloat, card: UIEdgeInsets, dark: Bool) {
         let offset = contentOffset
         let scale = UIScreen.main.scale
         func align(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
@@ -349,25 +351,51 @@ private final class ScrollIndicatorFrame: UIView {}
             let total = content + lead + trail
             let distance = total - viewport
             let track = max(0, viewport - first - last - 6)
-            guard distance > 0, track > 0 else { return nil }
-            guard hasMoved else { return (align(first + 3 + track - min(7, track)), min(7, track)) }
+            guard track > 0 else { return nil }
+            let end = first + 3 + track
+            guard hasMoved else { return (align(end - min(7, track)), min(7, track)) }
+            guard distance > 0 else {
+                // Content that fits: as long as the content, less what the offset is away from its rest.
+                let length = min(track, max(7, align(total - first - last - 6 - abs(position + lead))))
+                return (align(end - length), length)
+            }
             let length = max(36, align(track * viewport / total))
             let progress = min(1, max(0, (position + lead) / distance))
             return (align(first + 3 + (track - length) * progress), length)
         }
+        let overflowsDown = contentSize.height + insets.top + insets.bottom > bounds.height
+        let overflowsAcross = contentSize.width + insets.left + insets.right > bounds.width
+        let kept = measured.flatMap {
+            $0.offset == offset && $0.size == bounds.size && $0.insets == insets && $0.card == card
+                && ($0.vertical != nil) == shows.vertical && ($0.horizontal != nil) == shows.horizontal ? $0 : nil
+        }
+        var vertical = kept?.vertical, horizontal = kept?.horizontal
         let corner: CGFloat = screenBottom ? 62 : 0
-        var frames: [CGRect] = []
-        if shows.vertical, let y = thumb(bounds.height, contentSize.height, insets.top, insets.bottom, offset.y,
-                                         insets.top, insets.bottom > 0 ? max(insets.bottom, corner) : insets.bottom) {
-            frames.append(CGRect(x: offset.x + bounds.width - 6, y: offset.y + y.start, width: 3, height: y.length))
+        if kept == nil {
+            var first = insets.top
+            var last = insets.bottom > 0 ? max(insets.bottom, corner) : insets.bottom
+            // A view that ends short of the screen's side clears only that much less of its corner.
+            if side > 0 {
+                first = min(first, max(0, 62 - side))
+                last = min(last, max(0, 62 - side))
+            }
+            if shows.vertical, let y = thumb(bounds.height, contentSize.height, insets.top, insets.bottom, offset.y,
+                                             first, last) {
+                vertical = CGRect(x: offset.x + bounds.width - 6, y: offset.y + y.start, width: 3, height: y.length)
+            }
+            // Once moved, where the content runs on downward, the track across leaves the other indicator its 3 points.
+            let other: CGFloat = hasMoved && shows.vertical && overflowsDown ? 3 : 0
+            if shows.horizontal, let x = thumb(bounds.width, contentSize.width, insets.left, insets.right, offset.x,
+                                               max(insets.left, corner, card.left),
+                                               max(insets.right, corner, card.right, other)) {
+                horizontal = CGRect(x: offset.x + x.start, y: offset.y + bounds.height - 6, width: x.length, height: 3)
+            }
+            measured = (offset, bounds.size, insets, card, vertical, horizontal)
         }
-        if shows.horizontal, let x = thumb(bounds.width, contentSize.width, insets.left, insets.right, offset.x,
-                                           max(insets.left, corner), max(insets.right, corner)) {
-            frames.append(CGRect(x: offset.x + x.start, y: offset.y + bounds.height - 6, width: x.length, height: 3))
-        }
-        for rect in frames {
+        for (frame, overflows) in [(vertical, overflowsDown), (horizontal, overflowsAcross)] {
+            guard let rect = frame else { continue }
             let indicator = ScrollIndicatorFrame(frame: rect)
-            indicator.alpha = draggedByFinger ? 1 : 0
+            indicator.alpha = draggedByFinger && overflows ? 1 : 0
             indicator.isUserInteractionEnabled = false
             let mark = UIView(frame: indicator.bounds)
             mark.backgroundColor = dark ? UIColor(white: 1, alpha: 0.5) : UIColor(red: 0, green: 0, blue: 0, alpha: 0.35)
@@ -605,8 +633,7 @@ extension ScrollView: LayoutView {
             if !state.installed { state.firstRender = engine.renderCount }
             state.installed = true
             for view in scroll.subviews { view.removeFromSuperview() }
-            let holder = ScrollContentView(frame: CGRect(x: 0, y: 0, width: max(content.width, viewport.width),
-                                              height: max(content.height, viewport.height)))
+            let holder = ScrollContentView(frame: CGRect(origin: placement(content), size: content))
             scroll.addSubview(holder)
             engine.accessibility.container(in: viewport)
             let regionsBefore = engine.tapRegions.count
@@ -636,7 +663,13 @@ extension ScrollView: LayoutView {
                     engine.navigationMount?.scrolledContent = (scroll.titleCollapsed, environment.resolved(.systemBackground))
                 }
             }
+            var card = UIEdgeInsets.zero
+            if let row = engine.rowCard {
+                card.left = max(0, SectionCardCorner.radius - (viewport.minX - row.minX))
+                card.right = max(0, SectionCardCorner.radius - (row.maxX - viewport.maxX))
+            }
             scroll.addIndicators(screenBottom: viewport.maxY >= area.frame.maxY && safe.bottom > 0,
+                                 side: area.frame.maxX - viewport.maxX, card: card,
                                  dark: environment.colorScheme == .dark)
             return preferences
         })
@@ -718,6 +751,8 @@ extension ScrollViewReader: LayoutView {
             }
             if let row = rowBelow(node) { return row }
         }
+        // What a scroll view inside a row holds is that scroll view's to show.
+        if node.updateValue is ScrollState { return nil }
         return node.orderedChildren.lazy.compactMap(search).first
     }
     return search(node)

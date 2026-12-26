@@ -306,7 +306,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 
 // The corner of a section card as a rule of its row's size: three cubic curves, fitted to the recorded corners
 // (List memo, "The section card's corners").
-private enum SectionCardCorner {
+internal enum SectionCardCorner {
     static let radius: CGFloat = 26
     // From the side edge to the top edge of a row tall enough for the whole curve: (in from the side, down from the top),
     // in radii.
@@ -559,6 +559,11 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     engine.drawsScrolledContent = previousScrolled
                 }
                 let global = cell.content.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
+                let outerCard = engine.rowCard
+                engine.rowCard = style.clipsCards && !header
+                    ? cell.frame.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
+                    : nil
+                defer { engine.rowCard = outerCard }
                 let values = engine.accessibility.row(drawing, isHeader: header) { cell.layout.render(in: global) }
                 if let firstText {
                     let edge = style.rightToLeft ? firstText.maxX : firstText.minX

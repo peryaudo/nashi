@@ -212,19 +212,24 @@ Indicators and updates
   `visible` wins over the initializer. The thumbs are those of the `UIScrollView` memo, with 62 cleared at the screen's
   bottom for both (`indicators_by_default`, `indicators_with_each_visibility`,
   `indicators_initializer_off_modifier_visible`, `indicator_setting_in_nested_views`).
-- S21, the views. In the recording of `Tests/SwipeApp` (`harness/scenario-swipe`), a `ScrollView` across holds, in order,
-  the content view and one indicator, both of private classes; the only public view is a `UIView` in the indicator, of
-  the indicator's size. A row whose content overflows and has not been scrolled shows that mark 7 by 3 points at the
-  trailing end of its track; after a drag it has the thumb's length (84 and 73 2/3 points), and the indicator has
-  alpha 0. The target keeps the 7 points until the offset first changes. The full-screen goldens above, whose offset has
-  moved to the inset, show the whole length at rest.
-- S21, the views elsewhere. Asked of the oracle and not answered yet, each as a snapshot of the window with the views of
-  public classes, the alphas above them and the subviews of every scroll view: content longer and shorter than the view
-  across and down, with a fixed frame and filling the screen, at rest, set to the middle, the end and zero, and after the
-  content's length changes (`across_tree_long_and_short`, `down_tree_in_fixed_frames`, `down_tree_filling_screen`); both
-  axes (`both_axes_tree`); the indicator settings (`indicator_settings_tree_across`, `indicator_settings_tree_down`);
-  paging (`paged_tree_across`); a row of a `List` and of a `Form`, and a sheet (`list_and_form_row_tree`,
-  `sheet_tree_across`); an offset set across the axis (`cross_axis_offset_tree`).
+- S21, the views. A `ScrollView` holds the content view and then its indicators, the vertical before the horizontal, all
+  of private classes; the one public view of an indicator is a `UIView` of its size (`both_axes_tree`, and the recording
+  of `Tests/SwipeApp` in `harness/scenario-swipe`). The content view has the content's size, at the place the content has
+  at offset zero. Every shown axis has an indicator, content that fits included; `hidden`, `never` and the initializer's
+  flag leave it out (`across_tree_long_and_short`, `indicator_settings_tree_across`, `indicator_settings_tree_down`).
+  Its alpha is 0 in every settled tree.
+- S21, the indicators' frames. Before the offset has changed, the mark is 7 by 3 points at the end of its track
+  (`down_tree_in_fixed_frames`, `sheet_tree_across`). A change of the offset gives the `UIScrollView` length; a change
+  of the content alone keeps the frame (`across_tree_long_and_short`, `down_tree_filling_screen`). Content that fits
+  gives the content's length with the insets less 6, less how far the offset is from its rest, ending at the track's end.
+  With both axes, the track across ends 3 points earlier where the content runs on downward, though not at rest
+  (`both_axes_tree`). A view that ends 101 points short of the screen's trailing side takes none of the insets into the
+  track down (`down_tree_filling_screen`). In a row of a `List` or `Form`, 16 points inside the card's sides, the track
+  across ends 10 points short of the view's ends (`list_and_form_row_tree`); the target takes the card's 26-point radius
+  less the distance to the card's side, the screen's 62 in the same way for the track down.
+- S21, offsets. An offset set across the axis by `setContentOffset` stays, and moves the content and the indicator
+  (`cross_axis_offset_tree`). `scrollTo` reaches a `ScrollView` in a row of a `List`, and the list does not take the
+  identifier for one of its rows (`list_and_form_row_tree`).
 - S22. The offset stays under outside changes and is clamped when content no longer reaches it. No body of the owner or
   the reader runs for scrolling (`offset_after_outside_state_change`, `offset_after_row_inserted_above`,
   `offset_after_rows_removed`, `bodies_run_while_scrolling`).

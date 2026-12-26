@@ -96,11 +96,11 @@ and three sections of equal rows.
 - `LazyHStack(alignment:)` with a text baseline traps.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:725: A `ForEach` or `Group` under `sheet(isPresented:onDismiss:content:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:1317: The default spacing in a `VStack` beside a `LazyVStack` whose first or last view is an `Image(systemName:)`: the target's lazy stack does not pass that view's zero-spacing edge on to the outer stack.
-- A review finding that names a holdout probe is open, not verified against the oracle: The indicator subviews of a `ScrollView` whose content is shorter than the view under `scrollIndicators(.visible)`, and of a horizontal `ScrollView` whose content offset is set across its axis: not verified that the target places them as iOS does. The recording of `Tests/SwipeApp` settles rows across whose content overflows (the memo, S21) and neither of these.
-- The views of a scroll view beyond S21 are not verified against the oracle. Ten public probes ask for them and have no
-  golden yet: `across_tree_long_and_short`, `down_tree_in_fixed_frames`, `down_tree_filling_screen`, `both_axes_tree`,
-  `indicator_settings_tree_across`, `indicator_settings_tree_down`, `paged_tree_across`, `list_and_form_row_tree`,
-  `sheet_tree_across` and `cross_axis_offset_tree`. They use up the count of the item that added them.
+- Indicators, not recorded (the memo, S21, has what is): the track down of a view that ends between 0 and 101 points
+  short of the screen's side, or in a navigation stack away from the sides; the track across of a view away from the
+  screen's sides at its bottom; a list row whose card is at another distance than 16 points; content longer than the view
+  with the offset beyond its ends; both axes with a vertical indicator hidden. A public probe that records the window's
+  tree would settle each.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:473: ScrollView content wider than the proposal across the scroll axis: the width proposed to a flexible view beside a fixed child wider than the scroll view, in a vertical ScrollView (and the height in a horizontal one).
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:232: `scrollTo(_:anchor:)` called during the first showing of a scroll view but after `onAppear` (from an `onChange` of state that `onAppear` set), for a row in a section of a `LazyVStack` with full-width pinned headers: the resting offset is not verified against the oracle.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:1388: `scrollTo(_:anchor:)` with anchor `.center` from `onAppear`, for a row in a section of a `LazyVStack` whose pinned headers differ in width (some span the stack, others are narrower): the resting offset is not verified against the oracle.

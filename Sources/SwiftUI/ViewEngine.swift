@@ -66,6 +66,8 @@ internal struct SafeArea {
         }
     }
     var isBuildingList = false
+    /// The rounded card of the list row being drawn, in the window.
+    var rowCard: CGRect?
     var isDiscoveringListRows = false
     var isMeasuringListRow = false
     var recordRowTextFrame: ((CGRect) -> Void)?
