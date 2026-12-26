@@ -3,7 +3,7 @@
 // The screen of test_canvas_when_seen.py: motion that never ends over a full-screen canvas. Without
 // arguments it runs. `-date <seconds>` draws that moment without motion. With `-slow <milliseconds>`
 // the renderer takes that long from the first tap on; it prints the date it is given, and each tap is
-// printed too.
+// printed too. `-clips` draws one canvas of many clips and of images made at their call.
 
 import SwiftUI
 import UIKit
@@ -32,6 +32,40 @@ private func circles(_ context: inout GraphicsContext, _ size: CGSize, _ time: D
             layer.fill(path, with: .color(color))
         }
     }
+}
+
+private func square(_ color: UIColor) -> Image {
+    let side = CGSize(width: 40, height: 40)
+    let image = UIGraphicsImageRenderer(size: side).image { context in
+        color.setFill()
+        context.fill(CGRect(origin: .zero, size: side))
+    }
+    // With cap insets an image is drawn at the call.
+    return Image(uiImage: image.resizableImage(withCapInsets: UIEdgeInsets(top: 1, left: 1, bottom: 1, right: 1),
+                                               resizingMode: .stretch))
+}
+
+/// Left of the middle, 200 bands of 4 points, each through a clip of its own under one they share.
+/// Right of it, images over one another, between two squares, and a mask made of an image.
+private func clips(_ context: inout GraphicsContext, _ size: CGSize) {
+    func box(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> Path {
+        Path(CGRect(x: x, y: y, width: width, height: height))
+    }
+    var shared = context
+    shared.clip(to: box(0, 0, 201, size.height))
+    for index in 0..<200 {
+        var band = shared
+        band.clip(to: box(0, Double(index * 4), size.width, 4))
+        band.fill(box(0, Double(index * 4 - 1), size.width, 6), with: .color(red: Double(index % 2), green: 0, blue: 1))
+    }
+    context.fill(box(220, 700, 20, 20), with: .color(red: 1, green: 0, blue: 0))
+    let squares = [square(.red), square(.green)]
+    for index in 0..<40 { context.draw(squares[index % 2], in: CGRect(x: 201, y: 0, width: 201, height: 400)) }
+    context.fill(box(260, 700, 20, 20), with: .color(red: 0, green: 0, blue: 1))
+    var masked = context
+    masked.clip(to: box(201, 0, 74, size.height))
+    masked.clipToLayer { layer in layer.draw(squares[0], in: CGRect(x: 250, y: 500, width: 50, height: 50)) }
+    for _ in 0..<3 { masked.fill(box(220, 480, 150, 150), with: .color(red: 1, green: 1, blue: 0)) }
 }
 
 private struct Backdrop: View {
@@ -101,6 +135,7 @@ private struct Screen: View {
 
 @main
 struct CanvasScreenApp: App {
+    private let clipped = CommandLine.arguments.contains("-clips")
     private let fixed: Double?
     private let delay: Int
     init() {
@@ -112,6 +147,12 @@ struct CanvasScreenApp: App {
         delay = value("-slow").map { Int($0)! } ?? 0
     }
     var body: some Scene {
-        WindowGroup { Screen(fixed: fixed, delay: delay) }
+        WindowGroup {
+            if clipped {
+                Canvas { context, size in clips(&context, size) }.ignoresSafeArea()
+            } else {
+                Screen(fixed: fixed, delay: delay)
+            }
+        }
     }
 }

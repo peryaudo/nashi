@@ -122,8 +122,9 @@ extension Canvas: LayoutView {
             state.clipBounds = state.clipBounds.intersection(layer.surface.drawn)
             if layer.surface.drawnThroughFilter { state.clipBoundsKnown = false }
         }
-        let geometry = layer.surface.geometry, operations = layer.surface.operations
-        state.clip {
+        let geometry = layer.surface.geometry
+        nonisolated(unsafe) let operations = layer.surface.operations
+        let narrowing: @MainActor () -> [UInt8] = {
             let pixels = CanvasBitmap(geometry, painting: operations).pixels()
             var mask = [UInt8](repeating: 0, count: geometry.width * geometry.height)
             for index in mask.indices {
@@ -132,6 +133,14 @@ extension Canvas: LayoutView {
             }
             return mask
         }
+        guard layer.surface.held > 0 else { return state.clip(with: narrowing) }
+        // Pixels made at their call are not kept in a clip: its mask is made now, with those before.
+        nonisolated(unsafe) let before = state.clip
+        let values = onMain {
+            CanvasClip.narrow(before?.values, by: narrowing())
+        }
+        state.clip = CanvasClip(nil) { values }
+        surface.hold(values.count)
     }
     public mutating func addFilter(_ filter: GraphicsContext.Filter, options: GraphicsContext.FilterOptions = GraphicsContext.FilterOptions()) {
         guard options.rawValue == 0 else { nashiUnimplemented("GraphicsContext.addFilter(_:options:)") }

@@ -194,7 +194,9 @@ measures and lays out text, updates the clip bounds and the drawn bounds, and ch
 its glyphs' outlines). What is left, the pixels, is kept as a list of operations, each with the state it was drawn with: coverage, the colors of gradients, filters,
 clip masks, layers and compositing. The list is painted once, when the canvas' layer is first asked for its contents: by `nashi screenshot`, a frame of a live
 client or a window, `drawHierarchy`, another rendering of the layer into a context, or a recording. A list that a later pass replaces is dropped unpainted. An image
-drawn into a canvas by a subclass of `UIImage`, an animated one or one with cap insets is made at the call, since drawing it may run the app's code or trap.
+drawn into a canvas by a subclass of `UIImage`, an animated one or one with cap insets is made at the call, since drawing it may run the app's code or trap. Such pixels
+are kept only up to those of two layers: then the surface paints what it has into one. A clip's mask is made while the list is painted and kept only as long as a
+later operation or clip draws through it, so a picture's memory does not grow with the number of clips drawn one after another.
 
 The same holds for two other bitmaps a pass made: a shape's fill in one color, and a text in one color without underline or strikethrough (decorated text is painted
 at once, since a face without the line's metrics traps). Shadows and the other layer effects were made only by a picture already. Gradient fills, strokes of shapes,

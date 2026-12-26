@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """A screen whose motion never ends answers a command quickly, since a canvas is painted only when
-a picture is read (docs/spec/SwiftUI/Canvas.md, "When pixels are made"). The limits are those of a
-build of kind `full`."""
+a picture is read (docs/spec/SwiftUI/Canvas.md, "When pixels are made"). The tests need the target
+built as `full`, as `make check` builds it, and are skipped on a tree of kind `work`."""
 import json
 import os
 from pathlib import Path
@@ -24,6 +24,17 @@ FONTS = REPOSITORY / "conformance/fonts"
 REFERENCE = HERE / "fixtures/canvas_when_seen_samples.json"
 STEP = 17
 PROCESSOR_LIMIT = 10.0
+# What a process drawing 200 clips of a screen stays below; a mask kept for each clip takes 630 MB more.
+MEMORY_LIMIT_KIB = 400 * 1024
+
+
+def build_kind():
+    """The kind of the target tree (harness/build-kinds.md); one from before there were kinds is full."""
+    marker = REPOSITORY / ".build/nashi-target/kind"
+    kind = marker.read_text() if marker.exists() else "full"
+    if kind not in ("full", "work"):
+        raise AssertionError(f"{marker} names no kind of build: {kind!r}")
+    return kind
 
 
 def samples(data):
@@ -72,10 +83,15 @@ class Session:
         fields = Path(f"/proc/{self.pid}/stat").read_text().rsplit(")", 1)[1].split()
         return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
 
+    def peak_memory_kib(self):
+        status = Path(f"/proc/{self.pid}/status").read_text()
+        return int(status.split("VmHWM:")[1].split()[0])
+
     def labels(self):
         return elements(json.loads(self.command("tree")))
 
 
+@unittest.skipIf(build_kind() == "work", "limits and pictures of a build of kind full; this target is kind work")
 class CanvasWhenSeenTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -120,6 +136,24 @@ class CanvasWhenSeenTests(unittest.TestCase):
                 self.assertEqual(len(found), len(expected))
                 differences = [abs(a - b) for a, b in zip(found, expected)]
                 self.assertLessEqual(max(differences), 1, sum(difference > 1 for difference in differences))
+
+    def test_a_picture_of_many_clips_holds_no_mask_longer_than_it_is_needed(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-canvas-when-seen-") as directory:
+            with Session(directory, self.executable, "-clips") as session:
+                image = Path(directory) / "screen.png"
+                session.command("screenshot", "-o", str(image))
+                peak = session.peak_memory_kib()
+                data = image.read_bytes()
+            self.assertLess(peak, MEMORY_LIMIT_KIB)
+            pixel = png_pixels(data)
+            blue, magenta, white = (0, 0, 255), (255, 0, 255), (255, 255, 255)
+            for x, y, expected in ((100, 82, blue), (100, 86, magenta), (100, 790, magenta), (100, 794, blue),
+                                   (100, 810, white), (300, 200, (0, 255, 0)), (230, 710, (255, 0, 0)),
+                                   (270, 710, (0, 0, 255)), (260, 520, (255, 255, 0)), (285, 520, white),
+                                   (230, 520, white)):
+                with self.subTest(at=(x, y)):
+                    found = tuple(pixel(3 * x + 1, 3 * y + 1)[:3])
+                    self.assertTrue(all(abs(a - b) <= 2 for a, b in zip(found, expected)), (found, expected))
 
     def test_a_slow_renderer_skips_entries_and_lets_input_in_between_passes(self):
         with tempfile.TemporaryDirectory(prefix="nashi-canvas-when-seen-") as directory:
