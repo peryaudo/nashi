@@ -33,8 +33,11 @@ Under an accessibility client (the memo, "Under an accessibility client" and "No
 
 - The hosting view lists elements only when its content has one of the area's modifiers or is texts and symbols alone.
 - The cases under "Not probed" in the memo take the nearest rule; `combine` of a `TextField` ends the process.
-- A system symbol other than `star` and `chevron.right` has no label: the oracle records each name's own, and a
-  recording of the other names is what would settle them.
+- A system symbol other than `star` and `chevron.right` has no label on the target, open, not verified against the
+  oracle. The recordings show that iOS gives each of those two a label of its own (`Favorite`, `Forward`) and no rule
+  that derives one from the name. A recording under a client of each other name apps use would settle it. A public probe
+  cannot, though the item's count of probes has places left: a host window has no client. The test app holds all 16 steps
+  of the item's goal.
 - A symbol's element has the stand-in icon's size, up to 4 points off.
 - A list row holding a slider is 9 points higher than on the oracle, and the rows below it lie lower.
 - A navigation container's content has no hosting view of its own, so its elements are listed by the outer view, and
