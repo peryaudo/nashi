@@ -117,11 +117,12 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
 
 ## Control sizes
 
-The probes named `control_size_*` have no golden yet; what they ask is not verified against the oracle
-([memo](../../spec/SwiftUI/FormControls.md#control-sizes)).
+The probes named `control_size_*` ask for the sizes of the four controls
+([memo](../../spec/SwiftUI/FormControls.md#control-sizes)). `control_size_spinner` and `control_size_spinner_tint` have no golden yet, so the
+colors of the indicator are not verified against the oracle.
 
 - `control_size_spinner_indicator` names `UIActivityIndicatorView`, which the target does not declare. It does not build there and waits for that
-  type from UIKit. The frames and colors of the indicator are recorded by the other `control_size_spinner*` probes, which do not name it.
+  type from UIKit. The other `control_size_spinner*` probes ask for the indicator without naming it.
 - `control_size_picker_long_title` records an ideal width that follows the advances of the system face, which the target does not have.
 - Whether the same indicator view stays when the size changes is asked only of its image view (`control_size_change`).
 

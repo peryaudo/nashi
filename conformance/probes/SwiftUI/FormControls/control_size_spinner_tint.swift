@@ -167,17 +167,33 @@ private func recordSamples(_ r: Recorder, _ key: String, _ values: [[Double]]) {
     else { r.record(key, values, as: .sample) }
 }
 
+// Orders two samples by the sum of their components, then by red.
+private func isDarker(_ first: [Double], _ second: [Double]) -> Bool {
+    let a: Double = first.reduce(0.0, +)
+    let b: Double = second.reduce(0.0, +)
+    if a != b { return a < b }
+    let red: Double = first.first ?? 0.0
+    let other: Double = second.first ?? 0.0
+    return red < other
+}
+
 // The center, and eight points on each of three circles. The indicator turns, so the points of one
 // circle are sorted by brightness.
 @MainActor
 private func sampleSpinner(_ r: Recorder, _ key: String, _ canvas: Canvas, _ frame: CGRect) {
     let cx = Double(frame.midX), cy = Double(frame.midY), side = Double(frame.width)
     recordSamples(r, key + "Center", [canvas.point(cx, cy)])
-    for (ring, radius) in [("Inner", 0.25), ("Middle", 0.33), ("Outer", 0.41)] {
-        let values = (0..<8).map { step -> [Double] in
-            let angle = Double(step) * Double.pi / 4
-            return canvas.point(cx + side * radius * sin(angle), cy - side * radius * cos(angle))
-        }.sorted { ($0.reduce(0, +), $0.first ?? 0) < ($1.reduce(0, +), $1.first ?? 0) }
+    let rings: [(String, Double)] = [("Inner", 0.25), ("Middle", 0.33), ("Outer", 0.41)]
+    for (ring, radius) in rings {
+        var values: [[Double]] = []
+        let distance: Double = side * radius
+        for step in 0..<8 {
+            let angle: Double = Double(step) * Double.pi / 4.0
+            let x: Double = cx + distance * sin(angle)
+            let y: Double = cy - distance * cos(angle)
+            values.append(canvas.point(x, y))
+        }
+        values.sort(by: isDarker)
         recordSamples(r, key + ring, values)
     }
 }

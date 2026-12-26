@@ -429,7 +429,7 @@ with the written values and the calls of `onEditingChanged` shown on screen.
 
 `controlSize(_:)` replaces the system size of the controls within a view ([Buttons](Buttons.md), D11). The pages cited there give no metric for a
 circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any size. The probes named `control_size_*` ask for them at `mini`, `small`,
-`regular`, `large` and `extraLarge`, in the light and the dark style. Until their goldens exist, nothing is known of the answers.
+`regular`, `large` and `extraLarge`, in the light and the dark style. The answers are in their goldens; `control_size_spinner` and `_tint` still wait for theirs.
 
 | Probe | What it records |
 |---|---|
