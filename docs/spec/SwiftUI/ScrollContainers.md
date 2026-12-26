@@ -226,10 +226,15 @@ A lazy stack in a scroll view answers its widest view's width when that is more 
 width next. So a `VStack` or `HStack` whose views leave nothing of the offer answers the offer itself: added up again,
 their lengths can exceed it by a rounding, which each pass would then add to without end.
 
+## Asked, not yet recorded
+
+- The screen of S20 with rows of different widths, each a test font's two texts around a `Spacer` inside horizontal
+  padding, with and without a shape before them: the offset, the content size, the target row's frame and the frames of
+  the headers and rows on screen (`scroll_to_section_rows_of_different_widths`,
+  `scroll_to_section_text_rows_of_different_widths`). Until the oracle records them the target's values are not verified.
+
 ## Not probed
 
-- The screen of S20 with rows of different widths, each a test font's text beside a `Spacer` inside horizontal
-  padding: the offset, the frames of the rows and headers on screen and the `ScrollView`'s content size would settle it.
 - The case of S20 with an anchor other than `.center` and nil (`.top` gives the same offset by either rule, `.bottom`
   does not), with unpinned or no headers but sections, with pinned footers, in a `LazyHStack`, and with headers at their
   own height. The target applies S20's whole height only to sections of a `LazyVStack` with pinned headers, for any
