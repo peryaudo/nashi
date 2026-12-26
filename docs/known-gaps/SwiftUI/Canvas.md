@@ -82,6 +82,14 @@ The shadow of a path that the canvas strokes itself is stronger on the target th
 No rule was found (§7.6, "Single pixels in a line of an app", one round of recordings), so the target keeps the Gaussian and no factor. A filled shape, the same
 strokes inside `drawLayer` and the same shapes under `View.shadow` agree within 7 levels.
 
+Open, not verified against the oracle until the goldens of `glow_thin_fill_direct`, `glow_thin_stroke_direct`, `glow_broad_stroke_direct`,
+`glow_over_color_direct`, `glow_over_gradient_direct`, `glow_view_filled_rectangle`, `glow_view_thin_stroke`, `glow_view_broad_stroke`,
+`glow_view_black_shadow` and `glow_view_half_alpha` are recorded: whether a thin fill drawn directly is weakened as a stroke is, and how the target differs in
+each of these.
+
+A gray shadow color under `View.shadow` has no probe and only the canvas's (`glow_gray_shadow_in_layer`): the item's count of 24 public probes is used up. Not
+verified against the oracle.
+
 ## Members of other areas
 
 `Path(ellipseIn:)`, `ScrollView` and `View.fixedSize()` are not declared.
