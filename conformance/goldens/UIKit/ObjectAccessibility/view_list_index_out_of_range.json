@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ObjectAccessibility/view_list_index_out_of_range",
+  "records": [
+    {
+      "key": "list.atCount.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.atCount.position",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "list.negative.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list.negative.position",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "empty.negative.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.negative.position",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "removed.negative.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed.negative.position",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e5f0c71d02246ba9e97b30ef9e6a5be3c04fb07b026af32a838eaf85316289"
+}

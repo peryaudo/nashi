@@ -14,7 +14,7 @@
     {
       "key": "object.emptied.positions",
       "kind": "value",
-      "value": -1
+      "value": []
     },
     {
       "key": "object.emptied.ownerIsElement",
@@ -39,7 +39,7 @@
     {
       "key": "object.removed.positions",
       "kind": "value",
-      "value": -1
+      "value": []
     },
     {
       "key": "object.removed.ownerIsElement",
@@ -64,7 +64,7 @@
     {
       "key": "view.emptied.positions",
       "kind": "value",
-      "value": -1
+      "value": []
     },
     {
       "key": "view.emptied.ownerIsElement",
@@ -89,7 +89,7 @@
     {
       "key": "view.removed.positions",
       "kind": "value",
-      "value": -1
+      "value": []
     },
     {
       "key": "view.removed.ownerIsElement",
@@ -114,7 +114,7 @@
     {
       "key": "label.emptied.positions",
       "kind": "value",
-      "value": -1
+      "value": []
     },
     {
       "key": "label.emptied.ownerIsElement",
@@ -139,7 +139,7 @@
     {
       "key": "label.removed.positions",
       "kind": "value",
-      "value": -1
+      "value": []
     },
     {
       "key": "label.removed.ownerIsElement",
@@ -154,5 +154,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fd18fbbf503530f0a6742652c3176c659a6cb645813efb537a5f1179baf9e4b8"
+  "source_sha256": "cfe3e8c3c5cd4a9d60d3333ed974bd1677a8a3ac2d2f0a11dbbac585adb798a0"
 }

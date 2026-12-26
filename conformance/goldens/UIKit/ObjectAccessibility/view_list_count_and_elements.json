@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/ObjectAccessibility/view_list_count_and_elements",
+  "records": [
+    {
+      "key": "list.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "list.first.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.first.position",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "list.second.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "list.second.position",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.first.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.first.position",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "removed.count",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "removed.first.isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed.first.position",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72c0323506dbb17d0c991ffe915f26f33bb81675af894cd5ba6fd320269e3d20"
+}

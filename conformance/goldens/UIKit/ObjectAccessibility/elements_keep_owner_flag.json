@@ -14,7 +14,7 @@
     {
       "key": "trueOwner.positions",
       "kind": "value",
-      "value": -1
+      "value": [0]
     },
     {
       "key": "trueOwner.ownerIsElement",
@@ -39,7 +39,7 @@
     {
       "key": "labelOwner.positions",
       "kind": "value",
-      "value": -1
+      "value": [0]
     },
     {
       "key": "labelOwner.ownerIsElement",
@@ -54,5 +54,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4a040bf55ff5cd2c7d234c41b0bcfd7998b3766d164f8af257ac77112c70c081"
+  "source_sha256": "01db30de3a81e6c24498986973fe361acdf93f9b1cbe06d5d6924df7fb3164d7"
 }

@@ -1,0 +1,133 @@
+{
+  "probe": "UIKit/ObjectAccessibility/defaults_bar_button_items",
+  "records": [
+    {
+      "key": "labelElement",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabled.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabled.label",
+      "kind": "value",
+      "value": "Save"
+    },
+    {
+      "key": "disabled.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "disabled.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "untitled.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untitled.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "untitled.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "untitled.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "done.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "done.label",
+      "kind": "value",
+      "value": "Done"
+    },
+    {
+      "key": "done.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "done.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flexibleSpace.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flexibleSpace.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flexibleSpace.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flexibleSpace.traits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "custom.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "custom.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "custom.traits",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef8ee5192c889f4de8bf146309a9efa6a52b2da3b3d85d99500bb3319b758915"
+}

@@ -14,7 +14,7 @@
     {
       "key": "initial.positions",
       "kind": "value",
-      "value": -1
+      "value": []
     },
     {
       "key": "initial.ownerIsElement",
@@ -39,7 +39,7 @@
     {
       "key": "written.positions",
       "kind": "value",
-      "value": -1
+      "value": [0, 1, 2, 1]
     },
     {
       "key": "written.ownerIsElement",
@@ -64,5 +64,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b8c541a0a3e9731c766d43506089e915672de6da4a62ed4b40b7edd98d0ab9aa"
+  "source_sha256": "8af5ecf8890d2a8a69a3a726d494dfa9789b471adf7537ed9bf85ffd48a8d28c"
 }
