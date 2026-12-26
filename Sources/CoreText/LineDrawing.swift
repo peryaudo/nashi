@@ -94,10 +94,20 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
                  "CTLineDraw(_:_:): the foreground color is not a CGColor")
     var pen = Pen()
     var placed: [PlacedGlyph] = []
-    for glyph in shapeLine(line.text, line.attributes, following: line.followingRun, member: member) {
+    var hanging: CGFloat = 0
+    let visual = line.isBidirectional
+        ? line.visualGlyphs(member: member).map { (glyph: $0.glyph, hangs: $0.hangs) }
+        : shapeLine(line.text, line.attributes, following: line.followingRun, member: member)
+            .map { (glyph: $0, hangs: false) }
+    for (glyph, hangs) in visual {
         let start = pen.x
         pen.advance(glyph)
         placed.append(PlacedGlyph(glyph: glyph, start: start, end: pen.x))
+        if hangs { hanging += pen.x - start }
+    }
+    // What hangs before a right-to-left line stands before its origin.
+    if hanging != 0 {
+        placed = placed.map { PlacedGlyph(glyph: $0.glyph, start: $0.start - hanging, end: $0.end - hanging) }
     }
     drawUnderlines(line, placed, context, member: member)
     var runs: [(paint: RunPaint,glyphs: [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])] = []

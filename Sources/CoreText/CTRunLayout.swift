@@ -28,6 +28,7 @@ internal struct RunGlyph {
     var isToken = false
     /// White space that hangs before a right-to-left line.
     var hangs = false
+    var cutFromShifted = false
 }
 
 private extension CTFont {
@@ -57,67 +58,47 @@ private func embeddingLevels(_ text: String, member: String) -> (units: [UInt8],
     }
 }
 
-private extension CTLine {
-    /// The glyphs of a line shaped from its text, and the pen behind the last.
-    func shapedRunGlyphs(member: String) -> ([RunGlyph], end: CGFloat) {
-        guard let font, !attributes.isEmpty else { return ([], 0) }
-        let scalars = text.unicodeScalars
-        // Half a surrogate pair, a non-joiner, explicit directions and the emoji presentation
-        // selector, which asks for another font, are not recorded in runs.
-        guard !cuts, !scalars.contains(where: { scalar in
-            [0x200C, 0xFE0F].contains(scalar.value) || (0x202A...0x202E).contains(scalar.value)
-                || (0x2066...0x2069).contains(scalar.value)
-        }) else { nashiUnimplemented(member) }
-        var glyphs: [RunGlyph] = []
-        var pen = Pen()
-        func append(_ shaped: LineGlyph, at index: Int) {
-            let asked = attributes[index]
-            let start = pen.x
-            pen.advance(shaped)
-            // A separator has the space's glyph.
-            glyphs.append(RunGlyph(
-                glyph: shaped.face == nil ? asked.font.spaceGlyph : CGGlyph(shaped.glyph),
-                face: shaped.face ?? asked.font.face, paint: paints[index], pen: start, step: pen.x - start,
-                offset: CGPoint(x: shaped.offset.x * shaped.scale, y: shaped.offset.y * shaped.scale),
-                index: index))
-        }
-        if text.contains("\t") {
-            guard !scalars.contains(where: { isRightToLeft($0) || Character($0).isLineSeparator
-                || $0.properties.isDefaultIgnorableCodePoint }) else { nashiUnimplemented(member) }
-            for shaped in font.lineGlyphs(text, member: member) {
-                append(LineGlyph(cluster: shaped.cluster, glyph: shaped.glyph, face: font.face,
-                                 units: shaped.advance, scale: font.scale, spacing: 0,
-                                 adjustment: shaped.adjustment, offset: shaped.offset),
-                       at: shaped.cluster)
-            }
-        } else if scalars.contains(where: isRightToLeft) {
-            appendBidirectional(member: member, to: &glyphs, pen: &pen)
-        } else {
-            for shaped in shapeLine(text, attributes, following: followingRun, member: member) {
-                append(shaped, at: shaped.cluster)
-            }
-            insertInvisible(into: &glyphs, end: pen.x)
-        }
-        reindex(&glyphs)
-        // What hangs before a right-to-left line is not part of where its pen ends.
-        return (glyphs, pen.x - glyphs.filter(\.hangs).reduce(0) { $0 + $1.step })
+/// The controls that shaping removes and that keep a glyph without room.
+private func isJoiner(_ scalar: Unicode.Scalar) -> Bool { scalar == "\u{200C}" || scalar == "\u{200D}" }
+
+private let rightToLeftOverride: Unicode.Scalar = "\u{202E}"
+
+/// A glyph of a line that reads in both directions, in visual order.
+internal struct VisualGlyph {
+    /// Its cluster counts from the start of the line.
+    var glyph: LineGlyph
+    var level: UInt8
+    /// White space that hangs before a right-to-left line, and whether shaping moved a glyph of the
+    /// text it was shaped with.
+    var hangs: Bool
+    var cutFromShifted: Bool
+}
+
+internal extension CTLine {
+    /// Whether the glyphs of the line may stand in another order than its characters.
+    var isBidirectional: Bool {
+        text.unicodeScalars.contains { isRightToLeft($0) || $0 == rightToLeftOverride }
     }
 
     /// Shapes each stretch of one level and one font by itself and puts the stretches in visual order.
-    private func appendBidirectional(member: String, to glyphs: inout [RunGlyph], pen: inout Pen) {
-        // What separators, removed characters and joiners do beside right-to-left text is not recorded.
-        guard !text.unicodeScalars.contains(where: {
-            Character($0).isLineSeparator || $0.properties.isDefaultIgnorableCodePoint
-        }) else { nashiUnimplemented(member) }
+    /// A separator is a stretch of its own, and an override is in none.
+    func visualGlyphs(member: String) -> [VisualGlyph] {
         let levels = embeddingLevels(text, member: member)
         let units = Array(text.utf16)
+        func isSeparator(_ unit: Int) -> Bool {
+            Unicode.Scalar(units[unit]).map { Character($0).isLineSeparator } ?? false
+        }
+        let isOverride = { (unit: Int) in units[unit] == 0x202E }
         let trailing = levels.paragraph % 2 == 1
-            ? units.reversed().prefix { $0 == 0x20 }.count : 0
-        var stretches: [(range: Range<Int>, level: UInt8, hangs: Bool)] = []
+            ? (0..<units.count).reversed().prefix { units[$0] == 0x20 || isSeparator($0) }.count : 0
+        var stretches: [(range: Range<Int>, level: UInt8)] = []
         var start = 0
-        for end in 1...units.count where end == units.count || levels.units[end] != levels.units[start]
-            || attributes[end].font != attributes[start].font || end == units.count - trailing {
-            stretches.append((start..<end, levels.units[start], start >= units.count - trailing))
+        for end in 1...max(1, units.count) where end == units.count || levels.units[end] != levels.units[start]
+            || attributes[end].font != attributes[start].font
+            || isSeparator(start) || isSeparator(end) || isOverride(start) || isOverride(end) {
+            if !isOverride(start) {
+                stretches.append((start..<end, levels.units[start]))
+            }
             start = end
         }
         // Rule L2 of the bidirectional algorithm, over the stretches.
@@ -131,24 +112,91 @@ private extension CTLine {
                 first = last + 1
             }
         }
+        var found: [VisualGlyph] = []
         for stretch in stretches {
-            let part = String(decoding: units[stretch.range], as: UTF16.self)
-            for shaped in shapeLine(part, Array(attributes[stretch.range]), rightToLeft: stretch.level % 2 == 1,
-                                    member: member) {
-                let index = stretch.range.lowerBound + shaped.cluster
-                let before = pen.x
-                pen.advance(shaped)
-                glyphs.append(RunGlyph(
-                    glyph: CGGlyph(shaped.glyph), face: shaped.face ?? attributes[index].font.face,
-                    paint: paints[index], pen: before, step: pen.x - before,
-                    offset: CGPoint(x: shaped.offset.x * shaped.scale, y: shaped.offset.y * shaped.scale),
-                    index: index, level: stretch.level, hangs: stretch.hangs))
+            let lower = stretch.range.lowerBound
+            var glyphs: [LineGlyph]
+            if isSeparator(lower) {
+                glyphs = [LineGlyph(cluster: lower, glyph: 0, face: nil, units: 0, scale: 0,
+                                    spacing: attributes[lower].spacing, adjustment: 0, offset: .zero)]
+            } else {
+                let part = String(decoding: units[stretch.range], as: UTF16.self)
+                let rightToLeft = stretch.level % 2 == 1
+                glyphs = shapeLine(part, Array(attributes[stretch.range]), rightToLeft: rightToLeft, member: member)
+                for place in glyphs.indices { glyphs[place].cluster += lower }
+                for unit in stretch.range where Unicode.Scalar(units[unit]).map(isJoiner) == true {
+                    let font = attributes[unit].font
+                    let place = glyphs.firstIndex { rightToLeft ? $0.cluster < unit : $0.cluster > unit }
+                    glyphs.insert(LineGlyph(cluster: unit, glyph: UInt32(font.spaceGlyph), face: font.face,
+                                            units: 0, scale: font.scale, spacing: 0, adjustment: 0,
+                                            offset: .zero), at: place ?? glyphs.count)
+                }
+            }
+            // The white space that hangs is cut off after shaping.
+            let shifted = glyphs.contains { $0.offset != .zero }
+            found += glyphs.map {
+                let hangs = $0.cluster >= units.count - trailing
+                return VisualGlyph(glyph: $0, level: stretch.level, hangs: hangs, cutFromShifted: hangs && shifted)
             }
         }
-        let hanging = glyphs.filter(\.hangs).reduce(0) { $0 + $1.step }
-        if hanging != 0 {
-            for place in glyphs.indices { glyphs[place].pen -= hanging }
+        return found
+    }
+}
+
+private extension CTLine {
+    /// The glyphs of a line shaped from its text, and the pen behind the last.
+    func shapedRunGlyphs(member: String) -> ([RunGlyph], end: CGFloat) {
+        guard let font, !attributes.isEmpty else { return ([], 0) }
+        let scalars = text.unicodeScalars
+        // Half a surrogate pair, explicit directions but the override, and the emoji font that the
+        // presentation selector asks of an emoji are not recorded or not here.
+        guard !cuts, !scalars.contains(where: { scalar in
+            (0x202A...0x202D).contains(scalar.value) || (0x2066...0x2069).contains(scalar.value)
+        }), !text.contains(where: {
+            $0.unicodeScalars.contains("\u{FE0F}") && $0.unicodeScalars.first?.properties.isEmoji == true
+        }) else { nashiUnimplemented(member) }
+        var glyphs: [RunGlyph] = []
+        var pen = Pen()
+        func append(_ shaped: LineGlyph, level: UInt8 = 0, hangs: Bool = false, cutFromShifted: Bool = false) {
+            let index = shaped.cluster
+            let asked = attributes[index]
+            let start = pen.x
+            pen.advance(shaped)
+            // A separator has the space's glyph.
+            glyphs.append(RunGlyph(
+                glyph: shaped.face == nil ? asked.font.spaceGlyph : CGGlyph(shaped.glyph),
+                face: shaped.face ?? asked.font.face, paint: paints[index], pen: start, step: pen.x - start,
+                offset: CGPoint(x: shaped.offset.x * shaped.scale, y: shaped.offset.y * shaped.scale),
+                index: index, level: level, hangs: hangs, cutFromShifted: cutFromShifted))
         }
+        if text.contains("\t") {
+            guard !scalars.contains(where: { isRightToLeft($0) || Character($0).isLineSeparator
+                || $0.properties.isDefaultIgnorableCodePoint }) else { nashiUnimplemented(member) }
+            for shaped in font.lineGlyphs(text, member: member) {
+                append(LineGlyph(cluster: shaped.cluster, glyph: shaped.glyph, face: font.face,
+                                 units: shaped.advance, scale: font.scale, spacing: 0,
+                                 adjustment: shaped.adjustment, offset: shaped.offset))
+            }
+        } else if isBidirectional {
+            // What other removed characters do beside right-to-left text is not recorded.
+            guard !scalars.contains(where: {
+                $0.properties.isDefaultIgnorableCodePoint && !isJoiner($0) && $0 != rightToLeftOverride
+            }) else { nashiUnimplemented(member) }
+            for item in visualGlyphs(member: member) {
+                append(item.glyph, level: item.level, hangs: item.hangs, cutFromShifted: item.cutFromShifted)
+            }
+            // What hangs stands before the line's origin.
+            let hanging = glyphs.filter(\.hangs).reduce(0) { $0 + $1.step }
+            for place in glyphs.indices { glyphs[place].pen -= hanging }
+        } else {
+            for shaped in shapeLine(text, attributes, following: followingRun, member: member) {
+                append(shaped)
+            }
+            insertInvisible(into: &glyphs, end: pen.x)
+        }
+        reindex(&glyphs)
+        // What hangs before a right-to-left line is not part of where its pen ends.
+        return (glyphs, pen.x - glyphs.filter(\.hangs).reduce(0) { $0 + $1.step })
     }
 
     /// The glyphs that take no room: a joiner's, and the one for removed characters at the start.
@@ -156,7 +204,7 @@ private extension CTLine {
         var inserted: [(index: Int, glyph: CGGlyph)] = []
         var index = 0
         for scalar in text.unicodeScalars {
-            if scalar == "\u{200D}" { inserted.append((index, attributes[index].font.spaceGlyph)) }
+            if isJoiner(scalar) { inserted.append((index, attributes[index].font.spaceGlyph)) }
             index += scalar.utf16.count
         }
         if text.first(where: { !$0.isLineSeparator })?.isStandingRemoved == true {
@@ -236,26 +284,34 @@ internal extension CTLine {
             ?? shapedRunGlyphs(member: member)
         guard let matrix = glyphs.first?.paint.attributes.font.matrix else { return [] }
         let isIdentity = matrix.a == 1 && matrix.b == 0 && matrix.c == 0 && matrix.d == 1
-        // Positions are those of an upright font, or nothing for one without a width; a mark's
-        // offset under a matrix is not recorded.
+        // A position is what the matrix takes to the glyph's place, and nothing for a font without
+        // a width. A mark's offset under a matrix with a b is not recorded.
         let isFlat = matrix.a == 0 && matrix.d == 0
-        guard matrix.b == 0 || isFlat, isIdentity || glyphs.allSatisfy({ $0.offset == .zero }) else {
+        let determinant = matrix.a * matrix.d - matrix.b * matrix.c
+        guard isFlat || matrix.b == 0
+                || determinant != 0 && glyphs.allSatisfy({ $0.offset == .zero }) else {
             nashiUnimplemented(member)
         }
-        let positions = glyphs.map {
-            isFlat ? CGPoint.zero
-                : CGPoint(x: $0.pen + $0.offset.x, y: $0.offset.y + $0.paint.attributes.baselineOffset)
+        let positions = glyphs.map { glyph in
+            if isFlat { return CGPoint.zero }
+            let along = matrix.b == 0 ? CGPoint(x: glyph.pen, y: 0)
+                : CGPoint(x: glyph.pen * matrix.a * matrix.d / determinant,
+                          y: -glyph.pen * matrix.a * matrix.b / determinant)
+            return CGPoint(x: along.x + glyph.offset.x,
+                           y: along.y + glyph.offset.y + glyph.paint.attributes.baselineOffset)
         }
         // An advance leads to the next glyph's place, without the baseline offsets.
         let advances = glyphs.indices.map { place in
             let glyph = glyphs[place]
             let next = place + 1 < glyphs.count ? (glyphs[place + 1].pen, glyphs[place + 1].offset) : (end, .zero)
             return CGSize(width: (next.0 + next.1.x - glyph.pen - glyph.offset.x) * matrix.a,
-                          height: next.1.y - glyph.offset.y)
+                          height: (next.1.y - glyph.offset.y) * matrix.d)
         }
         // Where each index of a shaped line ends: at the next one any glyph has.
         let length = composition == nil ? text.utf16.count : 0
-        let starts = Set(glyphs.map(\.index)).sorted()
+        // An override has no glyph; it begins the range of the run behind it.
+        let overrides = Set(text.utf16.enumerated().filter { $0.element == 0x202E }.map(\.offset))
+        let starts = Set(glyphs.map(\.index)).union(overrides).sorted()
         var runs: [CTRun] = []
         var first = 0
         for last in glyphs.indices {
@@ -267,7 +323,9 @@ internal extension CTLine {
                     && next.paint.source == glyph.paint.source { continue }
             }
             let own = glyphs[first...last]
-            let low = own.map(\.index).min() ?? 0, high = own.map(\.index).max() ?? 0
+            var low = own.map(\.index).min() ?? 0
+            let high = own.map(\.index).max() ?? 0
+            while composition == nil && overrides.contains(low - 1) { low -= 1 }
             var upper = starts.first { $0 > high } ?? length
             if let composition {
                 let pieces = composition.groups.flatMap(\.pieces)
@@ -278,7 +336,7 @@ internal extension CTLine {
             if glyph.rightToLeft { status.insert(.rightToLeft) }
             if !isIdentity { status.insert(.hasNonIdentityMatrix) }
             // A run with a glyph that shaping moves has a bit that has no name.
-            if own.contains(where: { $0.offset != .zero }) { status.insert(CTRunStatus(rawValue: 16)) }
+            if own.contains(where: { $0.offset != .zero || $0.cutFromShifted }) { status.insert(CTRunStatus(rawValue: 16)) }
             runs.append(CTRun(
                 own.map { item in
                     var item = item

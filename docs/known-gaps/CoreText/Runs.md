@@ -15,8 +15,6 @@ Public probes left failing:
 - `fallback_run_fonts`, `fallback_run_structure`: font fallback for characters a registered font lacks
   ([LineMeasure gaps](LineMeasure.md)). The oracle's faces are HiraginoSans-W3 and -W6 and Menlo-Regular, which
   the target does not have; creating the line traps.
-- `removed_hyphen_selector`: only its last case, "ab" U+FE0F. The oracle records a second run for "b" in
-  Helvetica; the target traps in `CTLineGetGlyphRuns`, for one input does not say which characters and selectors
-  substitute a font. The other cases agree when the trap is lifted.
-
-Also open: `CTLineDraw` shapes a line of mixed directions as one and does not reorder it, unlike the runs.
+- `removed_hyphen_selector`: only `selectorSymbol`, U+263A U+FE0F. The oracle records glyph 190 of
+  AppleColorEmoji, advance 32 at 32 points; the target has no such font and traps in `CTLineGetGlyphRuns`. The
+  other cases agree when the trap is lifted.

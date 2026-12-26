@@ -142,21 +142,29 @@ public func CTRunGetTypographicBounds(
 public func CTRunGetImageBounds(_ run: CTRun, _ context: CGContext?, _ range: CFRange) -> CGRect {
     let member = "CTRunGetImageBounds(_:_:_:)"
     let glyphs = run.glyphRange(range)
-    // Where a font matrix puts the ink is not recorded.
-    guard run.font.hasIdentityMatrix else { nashiUnimplemented(member) }
+    let matrix = run.font.matrix
+    // Where the font matrix takes a position; the context's text matrix has no part in it.
+    func placed(_ index: Int) -> CGPoint {
+        let position = run.positions[index]
+        return CGPoint(x: matrix.a * position.x + matrix.c * position.y,
+                       y: matrix.b * position.x + matrix.d * position.y)
+    }
+    let linear = CGAffineTransform(a: matrix.a, b: matrix.b, c: matrix.c, d: matrix.d, tx: 0, ty: 0)
     var bounds: CGRect?
     for index in glyphs where run.glyphs[index] != RunGlyph.deleted {
         let face = run.faces[index]
         let scale = run.font.size / CGFloat(face.units)
         let ink = face.inkBox(UInt32(run.glyphs[index]), member: member)
         guard ink.width != 0, ink.height != 0 else { continue }
-        let box = CGRect(x: run.positions[index].x + ink.x * scale, y: run.positions[index].y + ink.y * scale,
-                         width: ink.width * scale, height: ink.height * scale)
+        // The matrix takes the corners of the glyph's box, not its outline.
+        let origin = placed(index)
+        let box = CGRect(x: ink.x * scale, y: ink.y * scale, width: ink.width * scale, height: ink.height * scale)
+            .applying(linear).offsetBy(dx: origin.x, dy: origin.y)
         bounds = bounds.map { $0.union(box) } ?? box
     }
     // The context moves the box to its text position and changes nothing else.
     let position = context?.textPosition ?? .zero
-    let found = bounds ?? CGRect(origin: glyphs.first.map { run.positions[$0] } ?? .zero, size: .zero)
+    let found = bounds ?? CGRect(origin: glyphs.first.map(placed) ?? .zero, size: .zero)
     return found.offsetBy(dx: position.x, dy: position.y)
 }
 
@@ -174,19 +182,20 @@ public func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange) {
     let member = "CTRunDraw(_:_:_:)"
     let matrix = context.textMatrix
     let glyphs = run.glyphRange(range)
-    // What a font matrix draws here is not recorded.
-    guard run.font.hasIdentityMatrix, [matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty]
+    guard [matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty]
         .allSatisfy({ $0.isFinite }) else { nashiUnimplemented(member) }
     // Core Graphics is sent to a foreground color that is none, and the process ends.
     let asked = run.paint.attributes
     precondition(!(asked.foreground == .other && asked.hasCoreTextForeground),
                  "CTRunDraw(_:_:_:): the foreground color is not a CGColor")
-    // Unlike a line, a run passes its positions through the text matrix.
+    // Unlike a line, a run passes its positions through the text matrix. The font's matrix has no
+    // part: the caller sets the run's as the text matrix.
+    let upright = CTFont(face: run.font.face, size: run.font.size, matrix: .identity)
     let placed = glyphs.map { index in
         let position = run.positions[index]
         let move = CGAffineTransform(translationX: position.x, y: position.y).concatenating(matrix)
         return (origin: position.applying(matrix),
-                commands: run.font.outline(UInt32(run.glyphs[index]), of: run.faces[index], applying: move))
+                commands: upright.outline(UInt32(run.glyphs[index]), of: run.faces[index], applying: move))
     }
     drawGlyphs([(RunPaint(asked, member: member), placed)], in: context)
 }

@@ -29,13 +29,18 @@ internal final class RunAttributes: Equatable {
         }
     }
 
+    /// The dictionary with another font in the place of its own.
+    func taking(_ font: CTFont) -> RunAttributes {
+        var values = values
+        values[kCTFontAttributeName as String] = font
+        return RunAttributes(values)
+    }
+
     /// The dictionary of glyphs that another face serves than the font's own.
     func served(by face: FontFace) -> RunAttributes {
         let key = kCTFontAttributeName as String
         guard let font = values[key] as? CTFont, font.face !== face else { return self }
-        var values = values
-        values[key] = font.served(by: face)
-        return RunAttributes(values)
+        return taking(font.served(by: face))
     }
 }
 

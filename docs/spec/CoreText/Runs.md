@@ -115,15 +115,19 @@ Splitting a line into runs
 - U6. The empty line has no run; a blank one has one (`empty_blank_single`).
 - U7. A line feed, each half of "\r\n", and U+2028 have the space's glyph with no advance, in the run around
   them; a tab has the space's glyph, its advance to the next stop (`line_feed_at_ends`, `separators_and_tabs`).
-- U8. A zero width joiner keeps the space's glyph with no advance. A word joiner, soft hyphen or variation
-  selector has no glyph; at the start of a line, with no glyph before, one glyph 65535 without advance stands for
-  it. The run's range covers the removed characters, and the counts add up to the line's
-  (`removed_joiners`, `removed_hyphen_selector`). "ab" U+FE0F makes "b" a second run in Helvetica; U+FE00 inside
-  a line does not.
+- U8. A zero width joiner or non-joiner keeps the space's glyph with no advance. A word joiner, soft hyphen or
+  variation selector has no glyph; at the start of a line, with no glyph before, one glyph 65535 without advance
+  stands for it. The run's range covers the removed characters, and the counts add up to the line's
+  (`removed_joiners`, `removed_hyphen_selector`). U+FE0F moves a letter ("a", "b") to Helvetica, and the line is
+  measured with it; a symbol with an emoji form moves to AppleColorEmoji. U+FE00 moves nothing
+  (`removed_hyphen_selector`).
 - U9. Runs and glyphs are in visual order, after the Unicode bidirectional algorithm with the direction of the
   first strong character; indices descend in a right-to-left run, status 1. White space at the end of a
-  right-to-left line is a run of its own at negative positions; digits inside right-to-left text are a run of
-  their own (`hebrew_letters_alone`, `hebrew_between_latin`).
+  right-to-left line, a line feed included, stands at negative positions and apart from the text (a line feed
+  has no advance, so position 0); digits inside right-to-left text are a run of their own. U+202E has no glyph,
+  reverses what follows and belongs to the range of the run behind it (`hebrew_letters_alone`,
+  `hebrew_between_latin`, `removed_joiners`). `CTLineDraw` draws in the same order
+  (`draw_runs_against_line`).
 
 Glyph data
 - U10. Glyphs are the shaped ones. A surrogate pair is one glyph; a composed pair is one glyph at the first
@@ -144,22 +148,25 @@ Ranges and status
 - U16. Indices and ranges count from the whole string; positions start at 0 in each line
   (`ranges_typesetter_start`, `ranges_frame_lines`).
 - U17. `rightToLeft` 1, `nonMonotonic` 2, `hasNonIdentityMatrix` 4; raw values are kept (`status_constants`).
-- U18. A run with a glyph that shaping moves (a mark) also has the unnamed bit 16. A font matrix that scales,
-  shears or rotates gives 4, a translation nothing. No probed input gives `nonMonotonic`
-  (`status_attributes_matrices`, `status_reordering_inputs`).
+- U18. A run with a glyph that shaping moves (a mark, or a kerned Hebrew pair) also has the unnamed bit 16; so
+  has the white space that hangs off such text. A font matrix that scales, shears or rotates gives 4, a
+  translation nothing. No probed input gives `nonMonotonic` (`status_attributes_matrices`,
+  `status_reordering_inputs`, `hebrew_between_latin`, `combining_mark_places`).
 
 Bounds
 - U19. A width is the sum of the advances (`typographic_widths`).
 - U20. Ascent, descent and leading are those of the run's face, unmoved by baseline offsets
   (`typographic_heights`, `fallback_run_fonts`).
-- U21. Image bounds are the union of the outlines' boxes at the glyphs' positions, moved by the context's text
-  position and by nothing else of it; a space alone is the zero rectangle; a nil context gives the same as a
-  fresh one (`image_bounds_glyphs`, `image_bounds_context_settings`, `image_bounds_run_attributes`).
+- U21. Image bounds are the union of the glyphs' boxes at their positions, moved by the context's text position
+  and by nothing else of it; a font matrix takes the corners of each glyph's box and its position. A blank run is
+  a rectangle of no size at its position; a nil context gives the same as a fresh one (`image_bounds_glyphs`,
+  `image_bounds_context_settings`, `image_bounds_run_attributes`).
 
 Text matrix and attributes
-- U22. The text matrix is the font's matrix without its translation. Under it positions are those of the upright
-  font and advances are scaled by `a`; a quarter turn has zero positions, advances and bounds
-  (`text_matrix_values`).
+- U22. The text matrix is the font's matrix without its translation. A position is what that matrix takes to the
+  glyph's place (its inverse applied to the pen along x), a mark's offset unchanged; advances are scaled by `a`
+  and `d`; a quarter turn has zero positions, advances and bounds (`text_matrix_values`,
+  `combining_mark_places`).
 - U23. The dictionary is the string's own, with a Helvetica 12 font added where there is none. A UIKit font comes
   back as a value that is both a `UIFont` and a `CTFont`, and so does a Core Text one
   (`attributes_own_and_missing`, `attributes_uikit_font`).
@@ -167,8 +174,9 @@ Text matrix and attributes
 Drawing
 - U24. Runs drawn in turn give the line's picture and leave the text position (`draw_runs_against_line`).
 - U25. A sub-range draws its glyphs where they stand in the line (`draw_glyph_subrange`).
-- U26. Colors and stroke width are the line's; no underline is drawn; positions pass through the context's text
-  matrix, and its drawing mode is obeyed (`draw_colors_and_strokes`, `draw_under_context_state`).
+- U26. Colors and stroke width are the line's; no underline is drawn; positions and outlines pass through the
+  context's text matrix, the font's own matrix is left out, and the drawing mode is obeyed
+  (`draw_colors_and_strokes`, `draw_under_context_state`).
 
 Objects and other lines
 - U27. The type identifier is stable and not `CFData`'s (`object_identity_values`).
@@ -182,11 +190,10 @@ These trap in `CTRunLayout.swift` or `CTRun.swift`; each is named with the input
 - Ranges outside a run, buffers shorter than the range, and reading past the end through a `...Ptr` answer:
   no page allows them, and each may end the process. Settled by a range (count, 1) and (-1, 1) of a two-glyph
   run.
-- U+200C, explicit direction controls, and U+FE0F anywhere (only one input shows its substitution): settled by
-  runs of "a" U+FE0F "b", "ab" U+FE00, "a" U+200C "b", "a" U+202E "bc".
-- Line separators or default ignorable characters beside right-to-left text; separators or ignorables beside a
-  tab; a line that cuts a surrogate pair.
-- A font matrix with both `a` and `b` nonzero; mark offsets under any matrix; image bounds and drawing of a run
-  whose font has a matrix.
+- U+FE0F on a character with an emoji form (no emoji font); explicit direction controls other than U+202E:
+  settled by runs of "a" U+202B "bc" and "a" U+2067 "bc".
+- Removed characters other than joiners beside right-to-left text; separators or ignorables beside a tab; a line
+  that cuts a surrogate pair.
+- Mark offsets under a font matrix with a nonzero `b`.
 - Vertical text, run delegates and the attributes that have no implementation
   ([StringAttributes gaps](../../known-gaps/CoreText/StringAttributes.md)).

@@ -11,7 +11,9 @@ internal extension Character {
     /// Whether shaping removes the whole character. It keeps the Hangul fillers, which are
     /// default ignorable too.
     /// Whether, at the start of a line, it takes the glyph that stands for removed characters.
-    var isStandingRemoved: Bool { isRemovedByShaping && unicodeScalars.first != "\u{200D}" }
+    var isStandingRemoved: Bool {
+        isRemovedByShaping && unicodeScalars.first != "\u{200C}" && unicodeScalars.first != "\u{200D}"
+    }
     var isRemovedByShaping: Bool {
         unicodeScalars.allSatisfy {
             $0.properties.isDefaultIgnorableCodePoint && !["\u{115F}", "\u{1160}", "\u{3164}", "\u{FFA0}"].contains($0)
@@ -60,7 +62,8 @@ internal func lineStyle(_ text: NSAttributedString, allowsFlat: Bool = false,
     while case let tab = (spaced.string as NSString).range(of: "\t"), tab.location != NSNotFound {
         spaced.replaceCharacters(in: tab, with: " ")
     }
-    let attributes = lineAttributes(spaced, allowsFlat: allowsFlat, member: member)
+    var attributes = lineAttributes(spaced, allowsFlat: allowsFlat, member: member)
+    let substituted = substitutePresentation(text.string, &attributes)
     // Tabs with the system font are not recorded.
     guard !(text.string.contains("\t") && attributes.contains { $0.font.isSystem }) else {
         nashiUnimplemented(member)
@@ -74,9 +77,31 @@ internal func lineStyle(_ text: NSAttributedString, allowsFlat: Bool = false,
         guard attributes[start].font.runs(stretch) != nil else { nashiUnimplemented(member) }
         start = end
     }
-    return (attributes.first?.font, zip(attributes, runAttributes(text, attributes)).map {
-        TextPaint(attributes: $0, source: $1)
-    })
+    var sources = runAttributes(text, attributes)
+    for unit in substituted { sources[unit] = sources[unit].taking(attributes[unit].font) }
+    return (attributes.first?.font, zip(attributes, sources).map { TextPaint(attributes: $0, source: $1) })
+}
+
+/// U+FE0F asks another font of a character that is no emoji: Helvetica. Answers the units that
+/// took it. The system font cascades by itself, and an emoji asks for a font that is not here.
+private func substitutePresentation(_ text: String, _ attributes: inout [LineAttributes]) -> [Int] {
+    var units: [Int] = []
+    var index = 0
+    for character in text {
+        let length = character.utf16.count
+        let font = attributes[index].font
+        if character.unicodeScalars.contains("\u{FE0F}"), !font.isSystem, !font.isHelvetica,
+           character.unicodeScalars.first?.properties.isEmoji == false {
+            var matrix = font.matrix
+            let substitute = CTFontCreateWithName("Helvetica", font.size, &matrix)
+            for unit in index..<index + length {
+                attributes[unit].font = substitute
+                units.append(unit)
+            }
+        }
+        index += length
+    }
+    return units
 }
 
 public class CTLine: Hashable {
@@ -236,7 +261,7 @@ public class CTLine: Hashable {
         guard attributes.allSatisfy({ $0.font.matrix == matrix }) else { nashiUnimplemented(member) }
         width = penWidth(glyphs) * matrix.a
         // A joiner keeps a glyph, and removed characters with no glyph before them count as one.
-        glyphCount = glyphs.count + text.unicodeScalars.filter { $0 == "\u{200D}" }.count
+        glyphCount = glyphs.count + text.unicodeScalars.filter { $0 == "\u{200C}" || $0 == "\u{200D}" }.count
             + (visible.first?.character.isStandingRemoved == true ? 1 : 0)
         let overhang = kept > 0 ? max(0, attributes[visible[kept - 1].at].tracking ?? 0) : 0
         // A frame lets hang only the tracking that every character before the white space has.
