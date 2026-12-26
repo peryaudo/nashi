@@ -228,14 +228,14 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 |---|---|
 | U1, U2 | `appear_callbacks_around_inner_task`, `order_task_written_outside_appear`, `order_write_before_first_suspension` |
 | U3 | `nested_and_sibling_task_timing` |
-| U4 | `stacked_tasks_start_and_cancel`, `several_tasks_with_priorities` |
+| U4 | `stacked_tasks_start_and_cancel`, `tasks_of_unlike_priority_each` |
 | U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window` |
 | U6 | `actor_of_closure_in_body`, `actor_of_passed_functions` |
 | U7, U8 | `priority_inside_the_action`, `name_inside_the_action` |
 | U9, U10 | `cancel_when_branch_removed`, `cancel_handler_on_id_change`, `sleep_in_view_that_stays`, `sleep_again_after_cancellation` |
 | U11 | `ignored_cancellation_writes_parent_state`, `ignored_cancellation_writes_own_state`, `id_change_with_ignored_cancellation` |
 | U12 | `cancel_on_root_replacement_and_release` |
-| U13 to U15 | `id_change_order`, `id_several_writes_in_one_turn`, `id_unchanged_while_body_reruns`, `id_custom_equality`, `id_optional_through_nil` |
+| U13 to U15 | `id_change_order`, `id_several_writes_in_one_turn`, `id_changes_a_pass_apart`, `id_changes_well_apart`, `id_unchanged_while_body_reruns`, `id_custom_equality`, `id_optional_through_nil` |
 | U16 | `identity_change_and_branches`, `identity_of_a_stack_changed`, `removed_and_reinserted_three_times` |
 | U17 | `state_written_around_a_suspension`, `self_written_id_runs` |
 | U18 | `compile_View_task`, `compile_View_task_id` |
@@ -264,5 +264,6 @@ How the timed records are made:
 - U18: a method called without `self.` in a class that applies the modifier, and a function reference after a label
   `action:`.
 - The session's clock (R3): no probe drives a session.
-- U17: the limit for changes that come from outside the action faster than a frame, and for writes a few
-  milliseconds apart. Three writes by a probe, and chains with sleeps of 1, 8 and 20 ms, would settle it.
+- U17: writes a few milliseconds apart, by the action or from outside. Chains with sleeps of 1, 8 and 20 ms would
+  settle it. Changes from outside faster than a frame are asked by `id_changes_a_pass_apart`, beside
+  `id_changes_well_apart`; the limit under "The target" is not known to hold for them until those are recorded.

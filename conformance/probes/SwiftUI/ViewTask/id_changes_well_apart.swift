@@ -27,17 +27,6 @@ private final class Journal: @unchecked Sendable {
 }
 
 @MainActor
-private func waiting(_ journal: Journal, _ name: String) async {
-    journal.note(name + " start")
-    do {
-        try await Task.sleep(for: .seconds(30))
-        journal.note(name + " slept")
-    } catch {
-        journal.note(name + (error is CancellationError ? " cancelled " : " failed ") + String(Task.isCancelled))
-    }
-}
-
-@MainActor
 private final class Driver {
     var set: (Int) -> Void = { _ in }
     var end: () -> Void = {}
@@ -61,37 +50,6 @@ private struct Stage<Content: View>: View {
             if alive { content($value) }
         }
     }
-}
-
-@MainActor
-private func first<V: View>(_ r: Recorder, _ journal: Journal, _ driver: Driver, _ root: V,
-                            _ body: (UIWindow) -> Void = { _ in }) {
-    let controller = UIHostingController(rootView: root)
-    let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
-    let original = scene?.keyWindow
-    let window = UIWindow(frame: UIScreen.main.bounds)
-    window.windowScene = scene
-    let enabled = UIView.areAnimationsEnabled
-    UIView.setAnimationsEnabled(false)
-    defer {
-        driver.end()
-        window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.05)
-        window.isHidden = true
-        window.rootViewController = nil
-        original?.makeKey()
-        UIView.setAnimationsEnabled(enabled)
-    }
-    journal.note("mark made")
-    window.rootViewController = controller
-    window.makeKeyAndVisible()
-    journal.note("mark visible")
-    window.layoutIfNeeded()
-    journal.note("mark layout")
-    ProbeRunLoop.run(for: 0.1)
-    journal.note("mark run")
-    r.record("mounting", journal.drain())
-    body(window)
 }
 
 @MainActor
@@ -125,34 +83,23 @@ private func mounted<V: View>(_ driver: Driver, _ root: V, animations: Bool = fa
     body(window)
 }
 
-/// Like `step`, with a mark after each thing the probe does.
+/// Four changes of `id` from outside, 100 ms after each.
 @MainActor
-private func timed(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UIWindow,
-                   _ change: () -> Void) {
-    change()
-    journal.note("mark written")
-    window.layoutIfNeeded()
-    journal.note("mark layout")
-    settle(window)
-    r.record(key, journal.drain())
-}
-
-@MainActor
-func probe_SwiftUI_ViewTask_several_tasks_with_priorities(_ r: Recorder) {
+func probe_SwiftUI_ViewTask_id_changes_well_apart(_ r: Recorder) {
     let journal = Journal(), driver = Driver()
-    let root = Stage(driver, start: 1) { value in
-        if value.wrappedValue == 1 {
-            Color.red.frame(width: 40, height: 40)
-                .task(priority: .low) { await waiting(journal, "low") }
-                .task {
-                    journal.note("default start")
-                    try? await Task.sleep(for: .milliseconds(20))
-                    journal.note("default finished \(Task.isCancelled)")
-                }
-                .task(priority: .high) { await waiting(journal, "high") }
-        }
+    let root = Stage(driver) { value in
+        let current = value.wrappedValue
+        Color.red.frame(width: 40, height: 40)
+            .task(id: current) { journal.note("start \(current)") }
     }
-    first(r, journal, driver, root) { window in
-        timed(r, "removed", journal, window) { driver.set(0) }
+    mounted(driver, root) { window in
+        r.record("mounted", journal.drain())
+        for next in 1...4 {
+            driver.set(next)
+            window.layoutIfNeeded()
+            ProbeRunLoop.run(for: 0.1)
+        }
+        settle(window)
+        r.record("written", journal.drain())
     }
 }
