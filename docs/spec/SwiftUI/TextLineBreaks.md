@@ -50,6 +50,9 @@ place), the width offered, the text's size and the characters on each drawn line
 found by comparing the drawing with texts whose breaks are explicit, in means of blocks of 4 by 4
 pixels and the right end of the ink. A line recorded with `~` matches such a text only except near
 its right end; `?` matches none.
+To draw fewer texts, `line_break_locales` draws first the explicit line nearest in width to the
+drawn ink, and gives a case drawn pixel for pixel like an earlier one (under the other locale) that
+case's lines.
 
 | Question | Public probes |
 |---|---|
