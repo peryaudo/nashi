@@ -6,25 +6,25 @@
       "kind": "value",
       "value": {
         "miniBordered_around_title": "title3",
-        "miniBordered_bold_title": "subheadlineBold",
+        "miniBordered_bold_title": "subheadline, heavier",
         "miniBordered_both_title": "largeTitle",
         "miniBordered_onLabel_title": "largeTitle",
-        "miniBordered_weight_title": "subheadlineWeightBold",
+        "miniBordered_weight_title": "subheadline, heavier",
         "miniBorderless_around_title": "title3",
-        "miniBorderless_bold_title": "subheadlineBold",
+        "miniBorderless_bold_title": "subheadline, heavier",
         "miniBorderless_both_title": "largeTitle",
         "miniBorderless_onLabel_title": "largeTitle",
-        "miniBorderless_weight_title": "subheadlineWeightBold",
+        "miniBorderless_weight_title": "subheadline, heavier",
         "smallBordered_around_title": "title3",
-        "smallBordered_bold_title": "subheadlineBold",
+        "smallBordered_bold_title": "subheadline, heavier",
         "smallBordered_both_title": "largeTitle",
         "smallBordered_onLabel_title": "largeTitle",
-        "smallBordered_weight_title": "subheadlineWeightBold",
+        "smallBordered_weight_title": "subheadline, heavier",
         "smallBorderless_around_title": "title3",
-        "smallBorderless_bold_title": "subheadlineBold",
+        "smallBorderless_bold_title": "subheadline, heavier",
         "smallBorderless_both_title": "largeTitle",
         "smallBorderless_onLabel_title": "largeTitle",
-        "smallBorderless_weight_title": "subheadlineWeightBold"
+        "smallBorderless_weight_title": "subheadline, heavier"
       }
     },
     {
@@ -102,5 +102,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d55e65b07a282b288526162e6e6a1a63788bcd8e1b13ef1a921c0762c5c174f3"
+  "source_sha256": "9125d0fec3a57e1e8c215525cdce2ba801d001db19efbf54f0ca60d6c06e4492"
 }
