@@ -105,11 +105,12 @@ Each names the public probes that show it.
 - U19: the inherited `accessibilityActivate()` also returns false for a search bar, a scroll view and its refresh
   control, which starts no refresh and moves no content, and to an override that calls it (`activate_container_views`,
   `activate_override_calling_inherited`).
-- U20: a `UIColor`, a `UIImage` and a `UINavigationItem` read the defaults of U1. An `NSMutableArray` of two strings
-  reads them too but for `accessibilityElements`, which is a list of two (`defaults_value_and_collection_objects`).
-  Unspecified until recorded: whether each entry is the array's object at that position, the reads of an immutable and
-  of an empty `NSArray`, and what a mutable array reads after a write of a list and then of nil. The target gives the
-  array's objects in each (an empty list for the empty one).
+- U20: a `UIColor`, a `UIImage`, a `UINavigationItem`, a mutable and an immutable `NSArray` of two objects and an empty
+  one read the defaults of U1, `accessibilityElements` nil included, and so does the mutable array after a write of a
+  list and then of nil (`defaults_value_and_collection_objects`). The golden of commit 9a112b2727, from an earlier
+  oracle run of the same probe, holds the other state for the mutable array: a list of two, everything else as U1. It
+  records the count alone. The target follows the rule of the views: under a session an array given no list reads its
+  own objects, which for an immutable or empty one and after a write of nil is assumed, and otherwise nil.
 - U21: writes read back on framework objects, on containers in a window, hidden and removed, and after a view moves;
   trait bits without a name are kept up to all 64; a list keeps strings, numbers and nested arrays; and overrides in
   subclasses of a controller, a recognizer, an image view and a scroll view are read through base types (the `writes_*`,

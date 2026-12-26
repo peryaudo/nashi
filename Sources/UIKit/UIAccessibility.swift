@@ -8,7 +8,7 @@ internal import ObjectiveC
 internal import NashiRuntime
 
 // docs/spec/UIKit/ObjectAccessibility.md: what an object was given reads back, and one that was
-// given nothing reads false, nil, no trait, a zero frame and, unless it is an array, no list.
+// given nothing reads false, nil, no trait, a zero frame and no list.
 private final class AccessibilityWrites {
     var isElement = false
     var label: String?
@@ -55,8 +55,8 @@ extension NSObject {
         set { writeAccessibility { $0.frame = newValue } }
     }
     @objc @MainActor open var accessibilityElements: [Any]? {
-        // An array that was given no list reads its own objects (memo, U20).
-        get { accessibilityWrites?.elements ?? (self as? NSArray).map { $0.map { $0 } } }
+        // Under a session an array that was given no list reads its own objects (memo, U20).
+        get { accessibilityWrites?.elements ?? (UIView.servesAccessibility ? (self as? NSArray).map { $0.map { $0 } } : nil) }
         set { writeAccessibility { $0.elements = newValue } }
     }
     @objc @MainActor open func accessibilityActivate() -> Bool { false }
