@@ -53,7 +53,7 @@ final class Frameworks: @unchecked Sendable {
         }
     }()
 
-    private init(directory: URL, built: URL, flags: Flags) {
+    init(directory: URL, built: URL, flags: Flags) {
         self.directory = directory
         self.built = built
         self.flags = flags
@@ -204,6 +204,28 @@ final class FrameworkBuildTests: FrameworkTestCase {
         try expectChecks(4, of: program)
         for argument in ["heic", "heix", "mif1", "incremental"] {
             try expectUnimplemented(api, of: program, reaching: argument)
+        }
+    }
+
+    /// build-frameworks itself, with libheif hidden from pkg-config: ImageIO compiles and links
+    /// without it, and its trap names it (ADR-0389).
+    func testABuildWithoutLibheifLinksNoneAndItsTrapNamesIt() throws {
+        let present = try frameworks()
+        let work = try present.fresh("without-libheif")
+        let out = work.appendingPathComponent("frameworks")
+        let made = try execute(["/usr/bin/env", "python3", "-B", runtimePrograms.appendingPathComponent("HEICRefusal/without_libheif.py").path,
+                                repository.appendingPathComponent("Sources/ObjCRuntime/build-frameworks").path, present.built.path, out.path])
+        guard made.silentSuccess else {
+            throw TestFailure(description: "the build without libheif ended with status \(made.status): \(made.everything)")
+        }
+        let flags = try JSONDecoder().decode(Frameworks.Flags.self, from: Data(contentsOf: out.appendingPathComponent("flags.json")))
+        let program = try Frameworks(directory: work, built: out, flags: flags).program("HEICRefusal", in: runtimePrograms)
+        let loaded = try execute(["/usr/bin/env", "ldd", program.path])
+        XCTAssertTrue(loaded.status == 0 && loaded.output.contains(out.appendingPathComponent("lib/libImageIO.so").path), loaded.everything)
+        XCTAssertFalse(loaded.output.contains("libheif.so"), loaded.output)
+        try expectChecks(4, of: program)
+        for argument in ["heic", "heix", "mif1", "incremental"] {
+            try expectUnimplemented("CGImageSource: HEIC needs libheif, which this build did not find", of: program, reaching: argument)
         }
     }
 
