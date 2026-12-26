@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# An app of the item SwiftUI/ListIndicator: where the vertical indicator of a list, a form and a
+# scroll view stands after a turn and behind a cover that turns the screen.
+name: ListIndicator
+options:
+  bundleIdPrefix: org.nashi
+targets:
+  ListIndicator:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}
