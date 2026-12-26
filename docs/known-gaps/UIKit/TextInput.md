@@ -35,7 +35,10 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
   text stays in `textRect(forBounds:)` while the field is edited.
 - A long text is clipped without an ellipsis; `natural` alignment does not follow a right-to-left text or layout.
 - A disabled field looks like an enabled one. The insertion point stays steadily visible while editing.
-- The borders and the vertical place of the text line are our own look (ADR-0301).
+- The borders and the vertical place of the text line are our own look (ADR-0301). Beside the
+  simulator the rounded border's gray differs (204 of 255 there, `systemGray4`, 209, here), and the dots of a secure
+  field are the replacement font's bullet, smaller and closer than iOS's (six at three pixels a point: 188 by 22
+  pixels there, 102 by 14 here). `Tests/TextFieldLookApp` is to measure both.
 - The field of SwiftUI's search bar draws nothing itself; SwiftUI shows its text.
 
 ## `UITextView`

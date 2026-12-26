@@ -111,8 +111,14 @@ What the target does beyond the records:
   empty field shows the placeholder, also while it is first responder. Secure text is one bullet for each character.
 - While first responder, the line shifts left when needed to keep its insertion position inside the rectangle (R9).
   The caret and selection views follow [FieldEditingViews](FieldEditingViews.md).
-- The borders are a look of our own (ADR-0301).
+- The borders are a look of our own (ADR-0301). The rounded border's line is one pixel of the screen wide, in the
+  one-line field, the vertical field and SwiftUI's fields alike.
 - Setting `textColor` to `nil` traps, as the documentation says it raises.
+
+Measured on the simulator's picture: `Tests/TextFieldLookApp`, with the lines and rectangles of
+`Tests/app-recordings/UIKit_TextFieldLook.json` (the numbers go to `Tests/TextFieldLookApp/recorded-pixels.json`):
+the rounded border in the light and dark styles, enabled and disabled, over two backgrounds, and six dots of secure
+fields at 17, 34 and 51 points. Not recorded yet.
 
 ## Documented behavior
 

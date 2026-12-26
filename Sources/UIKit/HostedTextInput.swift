@@ -182,7 +182,8 @@ extension UITextField: HostedTextInput {}
         else { nashiUnimplemented("UITextView drawing") }
         context.scaleBy(x: scale, y: scale)
         if rounded {
-            drawRoundedFieldBorder(in: context, size: size, inside: backgroundColor ?? .systemBackground, traits: styleTraits)
+            drawRoundedFieldBorder(in: context, size: size, scale: scale,
+                                   inside: backgroundColor ?? .systemBackground, traits: styleTraits)
         }
         // From here on the origin is the view's lower left corner.
         context.translateBy(x: bounds.minX - around.minX, y: around.maxY - bounds.maxY)

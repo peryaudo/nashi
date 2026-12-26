@@ -673,6 +673,18 @@ final class UIKitImportTests: XCTestCase {
                 precondition(!ink(rounded, { r, g, b, a in a == 255 && r == 255 && g == 255 && b == 255 }).xs.isEmpty)
                 let edge = ink(rounded, { r, g, b, a in a == 255 && r > 190 && r < 230 })
                 precondition(zip(edge.xs, edge.ys).contains { $0 == (50, 0) })
+                // The border's line is one pixel of the screen: at the screen's scale the next row is the inside.
+                let scale = Int(UIScreen.main.scale)
+                let fine = CGContext(data: nil, width: 100 * scale, height: 40 * scale, bitsPerComponent: 8,
+                                     bytesPerRow: 400 * scale, space: CGColorSpaceCreateDeviceRGB(),
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                fine.translateBy(x: 0, y: CGFloat(40 * scale))
+                fine.scaleBy(x: CGFloat(scale), y: -CGFloat(scale))
+                rounded.layer.render(in: fine)
+                let pixels = fine.data!.assumingMemoryBound(to: UInt8.self)
+                func gray(_ row: Int) -> UInt8 { pixels[row * 400 * scale + 50 * scale * 4] }
+                precondition(scale > 1 && gray(0) < 230 && gray(1) == 255 && gray(40 * scale - 2) == 255
+                                 && gray(40 * scale - 1) < 230, "line \\(gray(0)) \\(gray(1))")
                 for style in [UITextField.BorderStyle.line, .bezel] {
                     rounded.borderStyle = style
                     let framed = ink(rounded, painted)
