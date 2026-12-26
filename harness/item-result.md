@@ -224,6 +224,8 @@ area's name.
 
 ## Rebase kept branches before the first build
 
+`harness/item` also carries the ignored private directories of apps
+([app-recordings.md](app-recordings.md), "Private scenarios").
 After `harness/item start` and before the first build, both flows rebase a
 kept branch that lacks main's tip using the [pre-landing rebase command](preland-lints.md).
 A new branch or a kept branch containing main's tip skips this step.

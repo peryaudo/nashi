@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""harness/private-scenarios start|end <item-id>
+
+Carries the ignored apps/<app>/private/ directories between the root checkout, which holds them for
+good, and an item's worktree (harness/app-recordings.md, "Private scenarios", version 1).
+harness/item runs it: `start` after it made the worktree, `end` before it removes one.
+Diagnostics name directories only, never a file of a private app.
+"""
+import fcntl
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+VERSION = 1
+NAME = r"[A-Za-z0-9_-]+"
+
+
+class Failed(Exception):
+    pass
+
+
+def real_directory(base, *parts):
+    """Whether base/parts is a directory and no component below base is a link; Failed for another kind."""
+    path = base
+    for part in parts:
+        path = path / part
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            return False
+        if not stat.S_ISDIR(mode):
+            raise Failed(f"{path.relative_to(base)} is not a directory")
+    return True
+
+
+def private_apps(checkout):
+    if not real_directory(checkout, "apps"):
+        return []
+    return [name for name in sorted(os.listdir(checkout / "apps"))
+            if re.fullmatch(NAME, name) and stat.S_ISDIR((checkout / "apps" / name).lstat().st_mode)
+            and real_directory(checkout, "apps", name, "private")]
+
+
+def files(directory, where):
+    """{relative path: digest} of the regular files below `directory`; Failed for any other entry."""
+    found = {}
+
+    def walk(path, prefix):
+        with os.scandir(path) as entries:
+            for entry in entries:
+                if entry.is_dir(follow_symlinks=False):
+                    walk(entry.path, prefix + entry.name + "/")
+                elif entry.is_file(follow_symlinks=False):
+                    with open(entry.path, "rb") as stream:
+                        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                    executable = bool(entry.stat(follow_symlinks=False).st_mode & stat.S_IXUSR)
+                    found[prefix + entry.name] = digest + ("x" if executable else "")
+                else:
+                    raise Failed(f"{where} holds an entry that is neither a file nor a directory")
+
+    walk(directory, "")
+    return found
+
+
+def named(root, item):
+    """The scenarios and the directories beside scenarios/ that the item's goal in BACKLOG.md names."""
+    backlog = (root / "BACKLOG.md").read_text(encoding="utf-8")
+    line = re.compile(r"^- \[[ x!]\] [a-z]+ " + re.escape(item) + r"(?: after=\S+)? -- (.*)$", re.M)
+    found = line.search(backlog)
+    goal = re.sub(r" -- stuck: .*$| \(stuck: .*\)$", "", found[1]) if found else ""
+    scenarios = set(re.findall(rf"--scenario[ =]({NAME})", goal)) | set(re.findall(rf"\bscenarios/({NAME})", goal))
+    # `for s in a b; do ... --scenario $s` names a and b.
+    for variable, words in re.findall(rf"\bfor (\w+) in ((?:{NAME} *)+);", goal):
+        if re.search(rf"--scenario[ =]\"?\$\{{?{variable}\b", goal):
+            scenarios.update(words.split())
+    directories = set(re.findall(rf"\bprivate/({NAME})/", goal)) - {"scenarios"}
+    return sorted(scenarios), sorted(directories)
+
+
+def scopes(state):
+    return [("scenarios", name) for name in state["scenarios"]] + [(name,) for name in state["directories"]]
+
+
+def snapshot(checkout, state):
+    """{app: {path below private/: digest}} of the named scopes."""
+    result = {}
+    for app in private_apps(checkout):
+        private = checkout / "apps" / app / "private"
+        entries = result[app] = {}
+        for scope in scopes(state):
+            if real_directory(private, *scope):
+                where = f"apps/{app}/private/{'/'.join(scope)}"
+                entries.update({"/".join(scope) + "/" + path: digest
+                                for path, digest in files(private.joinpath(*scope), where).items()})
+    return result
+
+
+def make_directories(base, *parts):
+    path = base
+    for part in parts:
+        path = path / part
+        try:
+            path.mkdir()
+        except FileExistsError:
+            if not stat.S_ISDIR(path.lstat().st_mode):
+                raise Failed(f"{path.relative_to(base)} is not a directory")
+    return path
+
+
+def put(source, target):
+    """Replaces `target` with a copy of `source` at once."""
+    handle, temporary = tempfile.mkstemp(dir=target.parent, prefix=".writing-")
+    os.close(handle)
+    shutil.copy2(source, temporary, follow_symlinks=False)
+    os.replace(temporary, target)
+
+
+def write_state(path, state):
+    pending = path.with_suffix(".tmp")
+    pending.write_text(json.dumps(state) + "\n", encoding="utf-8")
+    pending.replace(path)
+
+
+def start(root, worktree, item, path):
+    for app in private_apps(root):
+        source = root / "apps" / app / "private"
+        target = make_directories(worktree, "apps", app, "private")
+        for relative in files(source, f"apps/{app}/private"):
+            make_directories(target, *Path(relative).parts[:-1])
+            put(source / relative, target / relative)
+    scenarios, directories = named(root, item)
+    state = dict(version=VERSION, item=item, scenarios=scenarios, directories=directories)
+    state["baseline"] = snapshot(worktree, state)
+    write_state(path, state)
+
+
+def end(root, worktree, item, path):
+    try:
+        data = path.read_bytes()
+    except FileNotFoundError:
+        return  # The worktree got no copy.
+    state = json.loads(data)
+    if state.get("version") != VERSION or state.get("item") != item:
+        raise Failed(f"invalid state: {path}")
+    current = snapshot(worktree, state)
+    for app, entries in current.items():
+        source = worktree / "apps" / app / "private"
+        before = state["baseline"].get(app, {})
+        for relative, digest in entries.items():
+            if before.get(relative) != digest:
+                parts = ("apps", app, "private", *Path(relative).parts)
+                put(source / relative, make_directories(root, *parts[:-1]) / parts[-1])
+        for relative in before.keys() - entries.keys():
+            # A scope that is gone as a whole is not taken as the item's deletion of it.
+            scope = Path(relative).parts[:2 if relative.startswith("scenarios/") else 1]
+            parts = ("apps", app, "private", *Path(relative).parts[:-1])
+            if real_directory(source, *scope) and real_directory(root, *parts):
+                root.joinpath(*parts, Path(relative).name).unlink(missing_ok=True)
+    # Asked again, only what changed since is brought back.
+    state["baseline"] = current
+    write_state(path, state)
+
+
+def state_path(root, item):
+    directory = Path(os.environ.get("NASHI_STATE_DIR") or root / "harness/state") / "private-scenarios"
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory / (item.replace("/", "_") + ".json")
+
+
+def main(argv):
+    if len(argv) != 2 or argv[0] not in ("start", "end") or not re.fullmatch(r"[A-Za-z0-9_./+-]+", argv[1]):
+        print("usage: harness/private-scenarios start|end <item id>", file=sys.stderr)
+        return 2
+    verb, item = argv
+    try:
+        common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                capture_output=True, text=True, check=True).stdout.rstrip("\n")
+        root = Path(common).parent
+        worktree = root / ".worktrees" / item.replace("/", "_")
+        path = state_path(root, item)
+        # One at a time, so that a start never copies half of what an end brings back.
+        with open(path.parent / "lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            (start if verb == "start" else end)(root, worktree, item, path)
+    except Failed as error:
+        print(f"private-scenarios: {error}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        # The message of an OSError would name a file of a private app.
+        print(f"private-scenarios: {verb} failed ({type(error).__name__})", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

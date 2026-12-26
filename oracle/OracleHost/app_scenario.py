@@ -446,12 +446,16 @@ def take_screenshots(exchange, udid, done):
 
 
 def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None, screenshots=False,
-            private=False, project_directory=""):
+            private=False, project_directory="", scenario=None):
     app = root / run.scenario_directory(app_name, fixture, source_directory)
     if project_directory and any(not part or part.startswith(".") for part in project_directory.split("/")):
         raise ValueError("invalid project directory")
     # A private app's scenario and fixtures are in its ignored directory, apart from its source.
     directory = app / "private" if private else app
+    if scenario is not None:
+        if not private or not re.fullmatch(r"[A-Za-z0-9_-]+", scenario):
+            raise ValueError("invalid scenario name")
+        directory = directory / "scenarios" / scenario
     doc, data = manifest(directory)
     if limit is not None and (type(limit) is not int or not 1 <= limit <= len(doc["steps"])):
         raise ValueError("invalid scenario step count")
@@ -544,6 +548,7 @@ def main(argv):
     parser.add_argument("--steps", type=int, choices=range(1, 31))
     parser.add_argument("--screenshots", action="store_true")
     parser.add_argument("--private", action="store_true")
+    parser.add_argument("--scenario")
     parser.add_argument("--project-directory", default="")
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
@@ -556,7 +561,7 @@ def main(argv):
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
         steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture, source_directory=args.source_directory,
                                                     screenshots=args.screenshots, private=args.private,
-                                                    project_directory=args.project_directory)
+                                                    project_directory=args.project_directory, scenario=args.scenario)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:

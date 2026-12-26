@@ -6,7 +6,7 @@ the app and a request file. `harness/flows/fix.py` then runs
 `harness/app-recording <milestone> <item-id>` at the root of the item
 worktree, after the implementer's steps and before it records Work as
 complete, when the worktree holds the item's request file. A baseline item
-runs no such step.
+runs no such step. An `app` item has "Private scenarios" below in its place.
 
 ## Request file
 
@@ -90,3 +90,49 @@ error names only `apps/<name>/private/oracle-error.txt`, the ignored file that
 holds the head and the rest. The worker is handed at most two refusals per item; the
 third is `final`. The count is kept across runs in
 `harness/state/app-recording-refusals/<slug>`.
+
+## Private scenarios, version 1
+
+An app that `apps/PINS.json` marks `private` can have several scenarios,
+`apps/<app>/private/scenarios/<name>/`, each with `scenario.json`, `fixtures/`
+and `recorded-trees.json` (oracle/README.md, "App scenario"). `<name>` holds
+ASCII letters, digits, `_` and `-`. Git ignores all of it. The private
+directory of the root checkout holds it for good.
+
+### What an item's worktree gets and gives back
+
+`harness/item` runs `harness/private-scenarios start|end <item-id>`, in a
+repository that has `apps/`.
+
+- `start`, for a new worktree, copies every `apps/<app>/private/` of the root
+  into the worktree, and keeps what the item's goal in `BACKLOG.md` names:
+  - a scenario, as `--scenario <name>`, `scenarios/<name>`, or a word of
+    `for <v> in <words>;` where the goal also says `--scenario $<v>`;
+  - a directory beside `scenarios/`, as `private/<dir>/`.
+- `end`, before `park` and `abandon` remove the worktree, brings back to the
+  root each file of the named directories that the item added, changed or
+  removed, and nothing else. A named directory that is gone from the worktree
+  as a whole stays in the root.
+
+Both stop on an entry that is neither a file nor a directory, and the worktree
+then stays (`end`) or is not made (`start`).
+
+The state is `harness/state/private-scenarios/<slug>.json`:
+`{"version": 1, "item": ..., "scenarios": [...], "directories": [...],
+"baseline": {"<app>": {"<path below private/>": "<digest>"}}}`.
+
+### Recording
+
+For an `app` item whose goal names scenarios, the flow runs
+`harness/app-recording` after the implementer's steps. Each named scenario that
+has a `scenario.json` is asked for, with
+`harness/oracle-request --kind app-scenario --app <app> --scenario <name>`,
+when its `scenario.json`, its `fixtures/` or its `recorded-trees.json` differs
+from what was last recorded. `recorded-input` beside them holds that: two
+lines, the digest of the two inputs and the digest of the recording. Nothing is
+committed. A refusal counts with those of a test app. The implementer is given
+the recordings' paths, the numbers of steps, unmatched requests and missing
+files, or the path of the scenario's `oracle-error.txt`.
+
+After such a step, an `app` item with nothing to commit, whose branch holds
+main's tip and whose command passes, ends as `landed`.

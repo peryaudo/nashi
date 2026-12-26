@@ -1215,6 +1215,17 @@ class Driver:
         # Any entry counts: the step reports one it cannot read.
         return os.path.lexists(ROOT / directory / "Tests/app-recordings" / f"{slug}.json")
 
+    def private_scenarios_named(self, slug):
+        """Whether the item's goal named private scenarios when its worktree was made
+        (harness/app-recordings.md, "Private scenarios")."""
+        path = Path(os.environ.get("NASHI_STATE_DIR") or ROOT / "harness/state") / "private-scenarios" / f"{slug}.json"
+        try:
+            return bool(json.loads(path.read_bytes())["scenarios"])
+        except FileNotFoundError:
+            return False
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise Stuck(f"invalid state of the private scenarios: {path}: {error}") from error
+
     def resolve_rebase(self, item, report):
         return self.rebase_owners.resolve(self, ROOT, item, Stuck, report)
 

@@ -4,7 +4,9 @@
 
 The flow's app-recording step (harness/app-recordings.md, version 1). Run at the root of an item
 worktree: ask the oracle for the recordings the item's request file names, with the worktree's
-harness/oracle-request, and commit each response as the daemon returned it. Prints one JSON line.
+harness/oracle-request, and commit each response as the daemon returned it. Then ask for the private
+scenarios the item's goal names, whose recordings stay in the app's ignored directory. Prints one
+JSON line.
 """
 import hashlib
 import json
@@ -207,11 +209,7 @@ def clipped(text):
 
 def count_refusal(item):
     """The item's refusals including this one, kept across its runs."""
-    state = os.environ.get("NASHI_STATE_DIR")
-    if not state:
-        common = os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir")).rstrip("\n")
-        state = os.path.join(os.path.dirname(common), "harness", "state")
-    path = Path(state, "app-recording-refusals", item.replace("/", "_"))
+    path = Path(state_directory(), "app-recording-refusals", item.replace("/", "_"))
     path.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     found = mode(path)
@@ -224,6 +222,112 @@ def count_refusal(item):
     return count + 1
 
 
+def state_directory():
+    state = os.environ.get("NASHI_STATE_DIR")
+    if state:
+        return state
+    common = os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir")).rstrip("\n")
+    return os.path.join(os.path.dirname(common), "harness", "state")
+
+
+def named_scenarios(item):
+    """The scenarios of the item's goal, as harness/private-scenarios kept them."""
+    path = Path(state_directory(), "private-scenarios", item.replace("/", "_") + ".json")
+    if mode(path) is None:
+        return []
+    try:
+        names = parse_json(path.read_text(encoding="utf-8"))["scenarios"]
+        if not all(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_-]+", name) for name in names):
+            raise ValueError("a name")
+    except (ValueError, KeyError, TypeError) as error:
+        raise Failed(f"invalid state: {path}") from error
+    return names
+
+
+def private_scenarios(names):
+    """(app, name, directory) of each scenario of `names` that a private directory holds."""
+    found = []
+    for directory in sorted(Path("apps").glob("*/private/scenarios/*")):
+        if directory.name not in names or mode(directory / "scenario.json") is None:
+            continue
+        try:
+            real_directories(directory)
+        except Invalid as error:
+            raise Invalid(f"{directory} and its parents must be real directories") from error
+        found.append((directory.parts[1], directory.name, directory))
+    return found
+
+
+def digest_of(path, where):
+    """The digest of a regular file, or of a directory's files and their names."""
+    found = mode(path)
+    if found is None:
+        return "absent"
+    if stat.S_ISREG(found):
+        with open(path, "rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+    if stat.S_ISDIR(found):
+        entries = [[name, digest_of(path / name, where)] for name in sorted(os.listdir(path))]
+        return hashlib.sha256(compact(entries).encode("utf-8", "surrogateescape")).hexdigest()
+    raise Invalid(f"{where} holds an entry that is neither a file nor a directory")
+
+
+def ask_private(app, name, directory, checkout):
+    """The public answer for a private scenario; None if the oracle did not answer. Nothing but
+    numbers and the path of the private diagnostic goes further."""
+    done = subprocess.run(["harness/oracle-request", "--kind", "app-scenario", "--app", app,
+                           "--scenario", name, *checkout], capture_output=True)
+    if done.returncode == 6:
+        return None
+    try:
+        result = parse_json(done.stdout.decode("utf-8"))
+    except (ValueError, RecursionError):
+        result = None
+    if isinstance(result, dict) and result.get("kind") == "app-scenario":
+        if done.returncode == 0 and result.get("ok") is True:
+            numbers = {key: result.get(key) for key in ("steps", "unmatched_requests", "missing_files")
+                       if key in result}
+            # A daemon from before --scenario would have recorded private/ itself.
+            if (result.get("private_recording") != f"{directory}/recorded-trees.json"
+                    or not all(type(value) is int for value in numbers.values())):
+                raise Failed(f"the oracle daemon did not record {directory}")
+            return numbers
+        error = result.get("error")
+        if done.returncode in (2, 4) and result.get("ok") is False:
+            own = f"the scenario of a private app failed; why is in {directory}/oracle-error.txt"
+            raise Invalid(f"the oracle daemon refused the app-scenario request of {directory} "
+                          f"(exit {done.returncode})" + (f": {own}" if error == own else ""))
+    raise Failed(f"harness/oracle-request for {directory} gave no usable answer (exit {done.returncode})")
+
+
+def record_private(item, checkout):
+    """(paths, answers, waiting) of the item's private scenarios; asks for those that changed."""
+    paths, answers = [], []
+    for app, name, directory in private_scenarios(named_scenarios(item)):
+        output, kept = directory / "recorded-trees.json", directory / "recorded-input"
+        key = digest_of(directory / "scenario.json", directory) + digest_of(directory / "fixtures", directory)
+        for path in (output, kept):
+            if mode(path) is not None and not stat.S_ISREG(mode(path)):
+                raise Invalid(f"{path} must be a regular file or absent")
+        if mode(output) is None or mode(kept) is None or kept.read_bytes() != recorded_input(key, output):
+            numbers = ask_private(app, name, directory, checkout)
+            if numbers is None:
+                return paths, answers, True
+            if mode(output) is None:
+                raise Failed(f"the oracle daemon left no {output}")
+            fd = os.open(kept, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(recorded_input(key, output))
+            answers.append(dict(path=str(output), **numbers))
+        paths.append(str(output))
+    return paths, answers, False
+
+
+def recorded_input(key, output):
+    """What a private recording was made from and what it was (harness/app-recordings.md)."""
+    return f"{key}\n{digest_of(output, output.parent)}\n".encode()
+
+
 def record(milestone, item):
     top = os.fsdecode(git("rev-parse", "--show-toplevel")).rstrip("\n")
     os.chdir(top)
@@ -232,6 +336,20 @@ def record(milestone, item):
         raise Failed(f"{top} is on {branch}, not an item branch")
     path = request_file(item.replace("/", "_"))
     request = read_request(path)
+    checkout = ["--checkout-daemon"] if changes_daemon() else []
+    report = record_tests(milestone, path, request, checkout)
+    if report["status"] == "waiting" or not named_scenarios(item):
+        return report
+    paths, answers, waiting = record_private(item, checkout)
+    status = ("waiting" if waiting else "recorded" if answers or report["status"] == "recorded"
+              else "current" if paths or report["status"] == "current" else "none")
+    if status == "none":
+        return report
+    return dict(status=status, paths=report.get("paths", []) + paths, **({"answers": answers} if answers else {}))
+
+
+def record_tests(milestone, path, request, checkout):
+    """The recordings of the item's test app."""
     if request is None:
         return dict(status="none")
     source, wanted = request
@@ -243,7 +361,6 @@ def record(milestone, item):
         raise Invalid("commit these before the flow records the app: " + ", ".join(dirty[:10]))
     if not git("ls-files", "--", path) or not git("ls-files", "--", source):
         raise Invalid(f"{path} and the files of {source} must be committed")
-    checkout = ["--checkout-daemon"] if changes_daemon() else []
     recorded = []
     for entry, arguments, output in wanted:
         key = input_key(source, entry, outputs)

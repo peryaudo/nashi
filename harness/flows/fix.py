@@ -1527,7 +1527,8 @@ class Item(ItemStart):
 
     def record_apps(self):
         """Return the next implementer task after the app-recording step, or None."""
-        if not self.records_apps() or not self.steps.app_recording_requested(self.wt, self.slug):
+        private = self.records_private()
+        if not private and not (self.records_apps() and self.steps.app_recording_requested(self.wt, self.slug)):
             return None
         ran = self.run(self.wt, f"../../harness/app-recording {self.milestone} {self.item}", True)
         report = parsed(ran) or {}
@@ -1535,8 +1536,15 @@ class Item(ItemStart):
         paths = report.get("paths")
         listed = isinstance(paths, list) and all(text(path) for path in paths)
         if code == 0 and (status == "none" or status == "current" and listed):
+            if private and paths:
+                self.finish_passing_app()
             return None
         if code == 0 and status == "recorded" and listed and paths:
+            if private:
+                return ("The flow had the oracle record the item's private scenarios; the recordings are in the "
+                        "app's ignored directory, not in git:\n" + "\n".join(paths) + "\n"
+                        + compact(report.get("answers", [])) + "\nReplay them, finish what of the item's goal "
+                        "they decide, and commit what git takes. Never edit a recording.")
             return ("The flow committed the oracle's recordings of the item's test app at:\n" + "\n".join(paths)
                     + "\nRead them, finish what of the item's goal they decide, and commit. Never edit them.")
         if code == 0 and status == "waiting" and listed:
@@ -1545,10 +1553,25 @@ class Item(ItemStart):
         if code == 1 and status == "refused" and error and type(final) is bool:
             if final:
                 self.stuck("the app recording was refused a third time: " + error)
+            if private:
+                return (f"The flow could not record the item's private scenario:\n{error}\n"
+                        "Repair the scenario or its fixtures in the item worktree.")
             return (f"The flow could not record the item's test app:\n{error}\n"
                     f"Repair the app or Tests/app-recordings/{self.slug}.json in the item worktree and commit.")
         tail = utf16_tail(ran["tail"]) if ran else "no answer"
         self.defect(f"harness/app-recording gave no valid result (exit {code}): {tail}")
+
+    def finish_passing_app(self):
+        """Ends an app item with nothing to commit as landed once its command passes."""
+        if self.steps.branch_changes(self.wt, []) or self.steps.behind_main(self.wt):
+            return
+        match = re.search(r"`([^`]+)`", self.goal)
+        ran = self.run(self.wt, match[1])
+        if not ran:
+            self.defect("the run gave no answer")
+        if ran["exit"] == 0:
+            self.planner.update(exit=0, result=ran.get("json") or utf16_tail(ran["tail"], 1500))
+            self.finish_clean_command("the app command passed")
 
     def cycle(self):
         self.reviews = 0

@@ -12,6 +12,8 @@
 #                               the first build and routes conflicts. See harness/item-result.md.
 #   harness/item park <id>      remove the worktree, keep the branch (a stuck item)
 #   harness/item abandon <id>   remove the worktree and delete the branch
+# A new worktree gets a copy of the private directories of apps/, and before one is removed what the
+# item changed of the scenarios its goal names is brought back (harness/private-scenarios).
 set -euo pipefail
 cmd="${1:-}"; id="${2:-}"
 case "$id" in ''|*[!A-Za-z0-9_./+-]*) echo "usage: harness/item start|park|abandon <id>" >&2; exit 2 ;; esac
@@ -23,6 +25,9 @@ registered() { # whether git lists the directory $wt as a worktree
   list="$(git -C "$root" worktree list --porcelain)" || exit 1
   real="$(cd "$wt" && pwd -P)" || exit 1
   grep -qxF -- "worktree $real" <<<"$list"
+}
+private_scenarios() { # start|end; a repository without apps/ has no private directory
+  [ ! -e "$root/apps" ] || (cd "$root" && "$root/harness/private-scenarios" "$1" "$id")
 }
 case "$cmd" in
   start)
@@ -50,11 +55,17 @@ case "$cmd" in
         rm -f -- "$root$open_points/$slug.json"
         git -C "$root" worktree add -q -b "$branch" "$wt" main
       fi
+      if ! private_scenarios start; then
+        # Without the copy the worktree would pass for a complete one on the next start.
+        git -C "$root" worktree remove --force "$wt"
+        exit 1
+      fi
     fi
     echo "$wt" ;;
   park|abandon)
     # A build that outlives its run can write into the worktree while git removes it. Git then
     # forgets the worktree and leaves the directory, which it refuses to remove afterwards.
+    if [ -d "$wt" ]; then private_scenarios end; fi
     if [ -d "$wt" ] && ! { registered && git -C "$root" worktree remove --force "$wt"; }; then
       if registered; then exit 1; fi
       rm -rf -- "$wt"

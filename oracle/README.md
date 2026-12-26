@@ -459,6 +459,16 @@ and the target its one iOS application target. After a success the daemon
 writes the scenario it used to `scenario.json` (with an empty `fixtures/`) in
 the worktree that asked, where no file of that name was.
 
+A private app can have several scenarios beside each other
+(harness/app-recordings.md, "Private scenarios"). With `--scenario <name>`,
+`harness/oracle-request --app` and `tools/app-scenario <name of the app>` read
+`scenario.json`, `fixtures/` and `recorded-trees.json` from
+`apps/<name>/private/scenarios/<scenario>/`, and `oracle-error.txt` and
+`replay.log` are written there. The job holds the name in `scenario`, and the
+daemon passes `--scenario` to the Mac runner. A job with `scenario` records no
+launch for a missing `scenario.json`. `private/xcodegen/`,
+`private/missing-files.txt` and `private/xcodegen.log` stay where they are.
+
 For the private app:
 
 ```

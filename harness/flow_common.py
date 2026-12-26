@@ -63,6 +63,11 @@ PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the 
                      "Use `unmet` only for work the goal requires that you could not do.")
 
 
+PRIVATE_SCENARIO_GUIDANCE = (
+    "Write each scenario of the goal (`--scenario <name>`) as apps/<app>/private/scenarios/<name>/scenario.json "
+    "with its fixtures/ (oracle/README.md, \"App scenario\"). After your step the flow has the oracle record each "
+    "one that changed, into recorded-trees.json beside it, so put what waits for that in open, not unmet. Nothing "
+    "of a private app goes into git. Make no oracle request and never edit a recording.")
 OBSERVATION_GUIDANCE = ("Return a rule the goldens do not establish, an input no probe covers, or a value a golden leaves out "
                        "in `probeFindings`. Specify the member, the inputs, and what the probe should record. "
                        "Use `unmet` only for work that neither a probe nor a later phase of the run can supply.")
@@ -676,6 +681,10 @@ class ItemStart:
     def records_apps(self):
         return self.kind in ("fix", "area") and not self.args.get("baseline")
 
+    def records_private(self):
+        """An app item whose goal names private scenarios (harness/app-recordings.md)."""
+        return self.kind == "app" and self.steps.private_scenarios_named(self.slug)
+
     def app_recording_guidance(self):
         """harness/app-recordings.md, version 1."""
         return (f"If the goal needs the oracle's recordings of a test app, write Tests/app-recordings/{self.slug}.json "
@@ -704,6 +713,8 @@ class ItemStart:
                 task += "\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of the review)."
         if phase == "Work" and self.records_apps():
             task += "\n" + self.app_recording_guidance()
+        if phase == "Work" and self.records_private():
+            task += "\n" + PRIVATE_SCENARIO_GUIDANCE
         if phase == "Work" and (running := self.steps.running_declarations()):
             task += "\n" + running
         task += "\n" + OBSERVATION_GUIDANCE
@@ -1044,7 +1055,7 @@ CHECK_OWNERS = {
      r"|next_work|run_priority|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
      r"|thirdparty_similarity|dispatch|land_builds|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records|land_trial)\.py"): "implementer",
     r"python3 harness/tests/test_dispatch\.py ConsoleNameTests": "implementer",
-    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|build_units|build_kinds|first_build|private_text|hang_limits|check|tests_wait_for_check|dev|fuzz_flow|in_parts|one_test|app_recording|hook_state|landing_clashes|overfit_check)\.py": "implementer",
+    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|build_units|build_kinds|first_build|private_text|hang_limits|check|tests_wait_for_check|dev|fuzz_flow|in_parts|one_test|app_recording|private_scenarios|hook_state|landing_clashes|overfit_check)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,
 }
 

@@ -1235,21 +1235,31 @@ def job_app_scenario(job):
         if "source_directory" not in job and job.get("fixture", False) is False:
             make_private_directory(worktree, name)
             directory = private_directory(worktree, name)
+        if "scenario" in job:
+            scenario = job["scenario"]
+            if directory is None or not isinstance(scenario, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", scenario):
+                raise Refused(EXIT_UNUSABLE, "a scenario name is for a private app's --app")
+            records = scenario_directory_of(directory, name, scenario)
     except Refused as error:
         return {"result": 1, "ok": False, "exit": error.status, "error": str(error)}
     except (ValueError, OSError, UnicodeError) as error:
         return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
     if directory is None:
         return run_app_scenario(job)
-    where = "apps/%s/private/" % name
+    where = private_where = "apps/%s/private/" % name
+    generator = directory
+    if "scenario" in job:
+        where += "scenarios/%s/" % job["scenario"]
+        directory = records
     try:
         # What an earlier job said does not describe this one. Its recording stays until a new one replaces it.
-        for stale in (PRIVATE_DIAGNOSTIC, PRIVATE_MISSING, PRIVATE_GENERATOR_LOG):
+        for stale in (os.path.join(directory, PRIVATE_DIAGNOSTIC), os.path.join(generator, PRIVATE_MISSING),
+                      os.path.join(generator, PRIVATE_GENERATOR_LOG)):
             try:
-                os.remove(os.path.join(directory, stale))
+                os.remove(stale)
             except FileNotFoundError:
                 pass
-        remove_generated(os.path.join(directory, PRIVATE_GENERATED))
+        remove_generated(os.path.join(generator, PRIVATE_GENERATED))
         report = run_app_scenario(job, private=True)
         if report.get("ok") is True:
             write_private(directory, PRIVATE_RECORDING,
@@ -1259,7 +1269,7 @@ def job_app_scenario(job):
                       "private_recording": where + PRIVATE_RECORDING, "steps": len(report["steps"]),
                       "unmatched_requests": len(report["unmatched_requests"])}
             if "missing_files" in report:
-                answer.update(missing_files=len(report["missing_files"]), missing_list=where + PRIVATE_MISSING)
+                answer.update(missing_files=len(report["missing_files"]), missing_list=private_where + PRIVATE_MISSING)
             return answer
         status, detail = report["exit"], report["error"]
     except Unreachable:
@@ -1272,6 +1282,15 @@ def job_app_scenario(job):
     except (OSError, UnicodeError) as error:
         said = "its diagnostic cannot be written (%s)" % type(error).__name__
     return {"result": 1, "ok": False, "exit": status, "error": "the scenario of a private app failed; " + said}
+
+
+def scenario_directory_of(directory, name, scenario):
+    """private/scenarios/<scenario> below the private directory `directory` of the app `name`."""
+    for part in ("scenarios", scenario):
+        directory = os.path.join(directory, part)
+        if not os.path.isdir(directory) or os.path.islink(directory):
+            raise ValueError("apps/%s/private/scenarios/%s must be a directory" % (name, scenario))
+    return directory
 
 
 def make_private_directory(worktree, name):
@@ -1371,14 +1390,17 @@ def run_app_scenario(job, private=False):
         except ValueError as error:
             raise Refused(EXIT_UNUSABLE, str(error)) from error
         app_option = "--source-directory " + relative if "source_directory" in job else "--app " + name
+        scenario = job.get("scenario")
         data_directory = relative + "/private" if private else relative
+        if scenario is not None:
+            data_directory += "/scenarios/" + scenario
         # An app of apps/ may keep its project below the top of its clone (tools/clone-apps).
         project_directory = ""
         if "source_directory" not in job and not fixture:
             project_directory = app_project_directory(worktree, name)
         scenario_path = data_directory + "/scenario.json"
         # An app of apps/ that has no scenario yet records its launch.
-        launch_only = ("source_directory" not in job and not fixture
+        launch_only = ("source_directory" not in job and not fixture and scenario is None
                        and not os.path.lexists(os.path.join(worktree, scenario_path)))
         synced = APP_TREE_SYNCED + ("oracle/OracleHost/app_scenario.py",
                                      "oracle/OracleHost/Sources/AppScenario", relative + "/src")
@@ -1448,6 +1470,7 @@ def run_app_scenario(job, private=False):
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
                 "--root tree --work work/app-scenario " + app_option + step_option + fixture_option + screenshot_option
                 + (" --private" if private else "")
+                + (" --scenario " + scenario if scenario is not None else "")
                 + (" --project-directory " + shlex.quote(project_directory) if project_directory else ""),
                 timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-scenario report")

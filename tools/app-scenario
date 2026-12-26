@@ -200,8 +200,9 @@ class Private:
     """What a report of a private app may say: the step's number, a node's public class and numbers.
     Everything else goes to replay.log in the app's private directory."""
 
-    def __init__(self, directory, name):
-        self.where = f"apps/{name}/private/replay.log"
+    def __init__(self, directory, name, scenario=None):
+        below = f"scenarios/{scenario}/" if scenario else ""
+        self.where = f"apps/{name}/private/{below}replay.log"
         flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_NONBLOCK
         handle = os.open(directory / "replay.log", flags, 0o600)
         if not stat.S_ISREG(os.fstat(handle).st_mode):
@@ -376,10 +377,18 @@ def app_output(path, limit=4000, private=None):
     print("app-scenario: the app's output ends with:\n" + (text or "(nothing)"), file=sys.stderr)
 
 
-def replay(app, limit, *, nashi=ROOT / "nashi", private=None, project_directory=""):
+def records_directory(app, scenario=None):
+    """The private directory of the app at `app`, or the one of its scenario of that name."""
+    records = directory(app)
+    for part in ("private", *(("scenarios", scenario) if scenario else ())):
+        records = directory(records / part)
+    return records
+
+
+def replay(app, limit, *, nashi=ROOT / "nashi", private=None, project_directory="", scenario=None):
     """Replays the app at `app`, whose project is in `project_directory` of its src/; a private one
-    keeps its scenario, fixtures and recording in private/."""
-    records = directory(app) / "private" if private else app
+    keeps its scenario, fixtures and recording in private/, or in private/scenarios/<scenario>/."""
+    records = records_directory(app, scenario) if private else directory(app)
     manifest, data = app_scenario.manifest(directory(records))
     count = len(manifest["steps"]) if limit is None else limit + 1
     if not 1 <= count <= len(manifest["steps"]):
@@ -449,6 +458,7 @@ def main():
     parser.add_argument("--source-directory")
     parser.add_argument("--fixture", action="store_true", help="use an app under .build/app-scenarios")
     parser.add_argument("--steps", type=int)
+    parser.add_argument("--scenario", help="a private app's scenario of private/scenarios/")
     args = parser.parse_args()
     private = None
     try:
@@ -458,11 +468,16 @@ def main():
             for part in Path(relative).parts:
                 parent = directory(parent / part)
         app = APPS_ROOT / relative
+        if args.scenario is not None and not re.fullmatch(r"[A-Za-z0-9_-]+", args.scenario):
+            raise ValueError("invalid scenario name")
         if args.source_directory is None and not args.fixture and run.private_app(APPS_ROOT, args.name):
-            for part in (APPS_ROOT / "apps", app, app / "private"):
-                directory(part)
-            private = Private(app / "private", args.name)
+            directory(APPS_ROOT / "apps")
+            private = Private(records_directory(app, args.scenario), args.name, args.scenario)
+        elif args.scenario is not None:
+            raise ValueError("--scenario takes a private app of apps/")
         options = {"private": private} if private else {}
+        if args.scenario is not None:
+            options["scenario"] = args.scenario
         if args.source_directory is None and not args.fixture:
             below = app_project_directory(APPS_ROOT, args.name)
             if below:
