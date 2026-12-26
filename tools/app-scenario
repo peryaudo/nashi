@@ -251,6 +251,10 @@ class Private:
         return f"logs: expected {len(expected)} lines, got {len(actual)}; first differing at [{first}]"
 
 
+class Ending(ValueError):
+    """What became of the app's process, said without text of the app."""
+
+
 class Client:
     """The session's accessibility client, brought in the order the recording shows: with the first
     reading at which the wait holds if it held at the runner's first reading, else with the first."""
@@ -303,7 +307,42 @@ def capture(command, wait, previous, client=None):
         time.sleep(0.5)
 
 
-def replay_steps(command, steps, recordings, read_logs=None, private=None):
+# Seconds an app has to end after SIGTERM, and then after SIGKILL.
+END_WAIT, KILL_WAIT = 2, 10
+
+
+class Running:
+    """The process of one session's app."""
+
+    def __init__(self, directory):
+        self.output = directory / "output.log"
+        self.pidfd = os.pidfd_open(int((directory / "pid").read_text()))
+
+    def ended(self, wait=0):
+        poller = select.poll()
+        poller.register(self.pidfd, select.POLLIN)
+        return bool(poller.poll(wait * 1000))
+
+    def end(self):
+        try:
+            signal.pidfd_send_signal(self.pidfd, signal.SIGTERM)
+            if not self.ended(END_WAIT):
+                signal.pidfd_send_signal(self.pidfd, signal.SIGKILL)
+        except ProcessLookupError:
+            return
+        if not self.ended(KILL_WAIT):
+            raise Ending("the app did not end")
+
+    def close(self):
+        os.close(self.pidfd)
+
+
+def landscape(tree):
+    window = rect(tree)
+    return window is not None and window[2] > window[3]
+
+
+def replay_steps(command, steps, recordings, read_logs=None, private=None, relaunch=None):
     pixel = compare.absolute(compare.CONTEXT.divide(compare.Decimal(1), compare.DEFAULT_SCALE))
     tree, previous, passed = None, None, True
     client = Client(recordings[0]["waitHeldAtFirstReading"])
@@ -327,6 +366,18 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None):
                 command(*arguments)
             except (OSError, ValueError, subprocess.TimeoutExpired) as error:
                 raise failed(f"the {step['action']} step failed", error) from error
+        elif step["action"] == "relaunch":
+            try:
+                app = relaunch()
+                client = Client(recorded["waitHeldAtFirstReading"])
+                # A new session is upright; the device of a recording may still be on its side.
+                if landscape(recorded["tree"]):
+                    command("tree", "--no-client")
+                    command("set", "orientation", "landscape")
+            except Ending as error:
+                raise failed(str(error), error) from error
+            except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+                raise failed("the relaunch failed", error) from error
         elif step["action"] != "launch":
             point = element(tree, step["element"]) if "element" in step else None
             if point is None and "point" in step:
@@ -358,6 +409,10 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None):
         try:
             tree, ready = capture(command, step["wait"], previous, client)
         except (OSError, ValueError, compare.Malformed, subprocess.TimeoutExpired) as error:
+            # A process that is going away may have closed its socket just before it is seen to have ended.
+            if step["action"] == "relaunch" and app.ended(wait=1):
+                ended = Ending("the app ended while it started again")
+                raise failed(str(ended), ended) from error
             raise failed("the reading failed", error) from error
         previous = structure(tree)
         differences = []
@@ -494,38 +549,45 @@ def replay_source(top, project_directory, records, manifest, count, steps, pin_d
             return result.stdout
 
         command("build", source)
-        session = json.loads(command("run", source, "--fixtures", records / "fixtures", *launch_args, "--json"))["session"]
-        if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
-            raise ValueError("invalid nashi session ID")
-        running = Path(scratch) / ".nashi/sessions" / session
-        pid = int((running / "pid").read_text())
-        try:
-            pidfd = os.pidfd_open(pid)
-        except ProcessLookupError as error:
-            app_output(running / "output.log", private=private)
-            raise ValueError("scenario app exited before replay") from error
+        sessions = []  # One for each launch; the last is the app that runs.
+
+        def start():
+            session = json.loads(command("run", source, "--fixtures", records / "fixtures",
+                                         *launch_args, "--json"))["session"]
+            if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
+                raise ValueError("invalid nashi session ID")
+            running = Path(scratch) / ".nashi/sessions" / session
+            try:
+                sessions.append(Running(running))
+            except ProcessLookupError as error:
+                app_output(running / "output.log", private=private)
+                raise Ending("the app exited as it started") from error
+            return sessions[-1]
+
+        def relaunch():
+            if sessions[-1].ended():
+                raise Ending("the app had ended before the relaunch")
+            sessions[-1].end()
+            return start()
+
+        def read_logs():
+            return [line for app in sessions for line in app_scenario.log_lines(app.output, manifest["logPrefix"])]
+
+        start()
         status = 1
         try:
-            if "logPrefix" in manifest:
-                status = replay_steps(command, manifest["steps"][:count], steps,
-                                      lambda: app_scenario.log_lines(running / "output.log", manifest["logPrefix"]),
-                                      private=private)
-            else:
-                status = replay_steps(command, manifest["steps"][:count], steps, private=private)
+            status = replay_steps(command, manifest["steps"][:count], steps,
+                                  read_logs if "logPrefix" in manifest else None,
+                                  private=private, relaunch=relaunch)
             return status
         finally:
             if status:
-                app_output(running / "output.log", private=private)
+                app_output(sessions[-1].output, private=private)
             try:
-                signal.pidfd_send_signal(pidfd, signal.SIGTERM)
-                poller = select.poll()
-                poller.register(pidfd, select.POLLIN)
-                if not poller.poll(2000):
-                    signal.pidfd_send_signal(pidfd, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+                sessions[-1].end()
             finally:
-                os.close(pidfd)
+                for app in sessions:
+                    app.close()
 
 
 def main():

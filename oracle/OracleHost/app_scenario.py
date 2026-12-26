@@ -28,6 +28,8 @@ GENERATED_PROJECT = "NashiGenerated.xcodeproj"
 # `nashi set orientation` and `nashi permission` take the same words.
 DEVICE_ACTIONS = {"rotate": {"orientation": ("portrait", "landscape")},
                   "permission": {"service": ("notifications",), "answer": ("grant", "deny")}}
+# The steps that launch the app; a `relaunch` (oracle/README.md) ends it first.
+LAUNCHES, RELAUNCH_LIMIT = ("launch", "relaunch"), 3
 SIDEWAYS_PERMISSION = ("permission step while the device is on its side: a tap on the right button of the "
                        "system's alert reaches the other one, so rotate to portrait first")
 # The portrait window of the pinned device (oracle/ORACLE_ENV.json; docs/spec/UIKit/AppLaunch.md).
@@ -104,14 +106,19 @@ def manifest(directory):
     require(isinstance(doc.get("steps"), list) and 1 <= len(doc["steps"]) <= 30, "steps")
     seen = set()
     sideways = False
+    relaunches = 0
     for index, step in enumerate(doc["steps"]):
         require(isinstance(step, dict) and name(step.get("id")) and step["id"] not in seen, "step id")
         seen.add(step["id"])
         action = step.get("action")
-        require(action == "launch" if index == 0 else action in ("tap", "press", "swipe", "type", *DEVICE_ACTIONS), "action")
+        require(action == "launch" if index == 0
+                else action in ("tap", "press", "swipe", "type", "relaunch", *DEVICE_ACTIONS), "action")
+        relaunches += action == "relaunch"
+        require(relaunches <= RELAUNCH_LIMIT, "relaunch count: more than %d" % RELAUNCH_LIMIT)
         wait = step.get("wait")
         require(element(wait) or (isinstance(wait, dict) and set(wait) == {"snapshot"}
-                and structural_wait(wait["snapshot"]) and (index > 0 or not wait["snapshot"]["changed"])), "wait")
+                and structural_wait(wait["snapshot"])
+                and (action not in LAUNCHES or not wait["snapshot"]["changed"])), "wait")
         fields = {"id", "action", "wait"}
         if action == "launch" and "reactivate" in step:
             fields.add("reactivate")
@@ -531,7 +538,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
             except ValueError as error:
                 raise ValueError("invalid step snapshot for " + step["id"]) from error
             record = {"id": step["id"], "tree": value}
-            if step["action"] == "launch":
+            if step["action"] in LAUNCHES:
                 held = run.read_regular(str(exchange / ("first-reading-%d.txt" % index)), "first reading")
                 if held not in (b"true", b"false"):
                     raise ValueError("invalid first reading for " + step["id"])

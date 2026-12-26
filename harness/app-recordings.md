@@ -39,13 +39,20 @@ launch when the first step is the launch, and without it all steps run.
 `tools/app-scenario --source-directory <source>` reads the recorded trees, and
 `tools/app-launch-log <app directory> <response>` the launch log.
 
-A step of the scenario is a `launch`, `tap`, `press`, `swipe`, `type`, `rotate` or `permission`; `press` is a
+A step of the scenario is a `launch`, `tap`, `press`, `swipe`, `type`, `rotate`, `permission` or `relaunch`; `press` is a
 long press of `duration` 0.5 to 3 seconds, and `swipe` drags one finger from the place of a tap by `by`
 points and rests before it lifts (oracle/README.md):
 
 ```json
 {"id": "up", "action": "swipe", "point": [0.5, 0.86], "by": [0, -300],
  "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+```
+
+A `relaunch` step ends the app and launches it again with the data it has kept. It has a `wait` like that of
+the launch and no other field, is never the first step, and a scenario holds at most three (oracle/README.md):
+
+```json
+{"id": "again", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}}
 ```
 
 ## Measurements

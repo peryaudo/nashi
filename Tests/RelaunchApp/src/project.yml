@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# An app of the item harness/scenario-relaunch. It lists no orientations, so its interface follows
+# the device.
+name: Relaunch
+options:
+  bundleIdPrefix: org.nashi
+targets:
+  Relaunch:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}

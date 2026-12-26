@@ -558,7 +558,7 @@ launch arguments, and two arrays:
   run. For a prefix, all fixtures remain available and only those required
   by the selected snapshot waits must be served.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
-  followed by `tap`, `press`, `swipe`, `type`, `rotate` or `permission`), and a `wait` element query or snapshot wait.
+  followed by `tap`, `press`, `swipe`, `type`, `rotate`, `permission` or `relaunch`), and a `wait` element query or snapshot wait.
   Tap, press, swipe and type specify an `element`, `coordinate`, or direct `point`, and type
   specifies nonempty `text`. `press` also has `duration`, a number of seconds from 0.5 to 3: the
   runner holds its finger at the place for that long (`press(forDuration:)`), and the replay runs
@@ -612,10 +612,28 @@ launch arguments, and two arrays:
   `nashi permission <service> <answer>` (PROMPT.md §8.1); where `nashi` lacks
   the command, the step and the replay fail. Neither action records anything
   beside what every step records, so a private app's goes where the rest goes.
+- `relaunch` ends the app and launches it again with the data it has kept, so that a later step shows what
+  the app remembers:
+
+  ```json
+  {"id": "again", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+  ```
+
+  It takes a `wait` like that of the first launch (`changed` is false) and no other field, may not be the
+  first step, and a scenario holds at most three. The runner ends the app by `XCUIApplication.terminate()`,
+  waits until it is not running, and launches the same application object, so with the same arguments and
+  environment; nothing is installed or erased. The replay ends the app's process (SIGTERM, then SIGKILL
+  after two seconds) and starts it by `nashi run` in the same working directory with the same fixtures and
+  arguments, which keeps the app's data container. Commands, log lines and the end of the replay then go by
+  the new process. It fails a step whose app had ended before, does not end, or ends while it starts again.
+  With `logPrefix`, a step's lines are those since the first launch, over all processes. The device keeps
+  its orientation and the app its answers to permission alerts: where the recording of the step shows a
+  window wider than high, the replay turns the new session, which starts upright, after its launch.
+  `Tests/RelaunchApp` is an example.
 - A snapshot wait is `{"snapshot": {"fixtures": [0], "changed": false}}`.
   `fixtures` contains unique zero-based indices of responses that must have
   been served before sampling. `changed` requires a structure different from
-  the previous step's final capture and must be false for launch. Four
+  the previous step's final capture and must be false for launch and relaunch. Four
   consecutive matching captures, separated by half a second, must have the
   same class, rounded root-frame geometry, visibility, alpha (rounded to
   hundredths) and child order. Optional `match` is an array of geometry
@@ -696,10 +714,10 @@ the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
 `unmatched_requests`, an array of objects with `method` and `url`. For a scenario
 with `logPrefix`, each step also contains a `logs` array of strings.
 
-The launch step, and no other, also holds the boolean `waitHeldAtFirstReading`:
+The launch step and each relaunch step, and no other, also holds the boolean `waitHeldAtFirstReading`:
 whether its wait condition held at the runner's first reading, taken once
 `XCUIApplication.launch()` has returned (after the reactivation, when the step
-asks for one). For a snapshot wait the first reading is the first snapshot, and
+asks for one; after a relaunch, of the new process). For a snapshot wait the first reading is the first snapshot, and
 the condition is that the step's fixtures were served and its `match` found a
 view; the four stable captures are not part of it. For an element wait it is
 whether the element exists then. The daemon and the Linux replay refuse a
@@ -785,8 +803,8 @@ oracle environment, using the same language derivation as the Mac runner.
 The runner of a recording is an accessibility client, and the replay brings the
 session's client in the order the recording shows. Its readings are
 `nashi tree --no-client`, which do not count as the client, and it brings the
-client once, by `nashi tree --bring-client`: if `waitHeldAtFirstReading` of the
-launch step is true, with the first reading at which the step's wait condition
+client once for each process, by `nashi tree --bring-client`: if `waitHeldAtFirstReading` of the
+step that launched it is true, with the first reading at which the step's wait condition
 holds (match, or element exists), and otherwise with the replay's own first
 reading. The reading the client comes with is answered with the screen before
 it, so it is not one of the four stable captures. No delay and no scenario field

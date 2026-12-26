@@ -220,6 +220,27 @@ final class ScenarioTests: XCTestCase {
                         return
                     }
                 }
+            case "relaunch":
+                guard app.state == .runningForeground else {
+                    XCTFail("\(step.id): app is no longer foreground before the relaunch")
+                    return
+                }
+                // The same application object keeps the arguments and the environment, and `launch()`
+                // installs nothing (https://developer.apple.com/documentation/xcuiautomation/xcuiapplication).
+                app.terminate()
+                guard app.wait(for: .notRunning, timeout: 10) else {
+                    try captureState()
+                    XCTFail("\(step.id): app did not end")
+                    return
+                }
+                // A request that no tree answered would be answered by the new process before it is asked.
+                for name in ["sample-request-\(serial)", "sample-scene-\(serial).txt"] {
+                    let file = directory.appendingPathComponent(name)
+                    if FileManager.default.fileExists(atPath: file.path) {
+                        try FileManager.default.removeItem(at: file)
+                    }
+                }
+                app.launch()
             case "tap", "press", "swipe", "type":
                 let target = step.element.map { element($0, in: app) }
                 if let target, target.waitForExistence(timeout: step.coordinate == nil && step.point == nil ? 20 : 2), target.isHittable {
@@ -280,9 +301,9 @@ final class ScenarioTests: XCTestCase {
                 return
             }
             try captureState()
-            // Whether the launch step's wait holds at the first reading after launch() returned.
+            // Whether a launching step's wait holds at the first reading after launch() returned.
             func recordFirstReading(_ held: Bool) throws {
-                guard step.action == "launch" else { return }
+                guard step.action == "launch" || step.action == "relaunch" else { return }
                 try Data(String(held).utf8).write(
                     to: directory.appendingPathComponent("first-reading-\(index).txt"), options: .atomic)
             }

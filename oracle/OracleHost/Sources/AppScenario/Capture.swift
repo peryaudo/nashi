@@ -9,7 +9,13 @@ func nashiStartScenarioCapture() {
         guard let directory = ProcessInfo.processInfo.environment["NASHI_SCENARIO_EXCHANGE"] else {
             fatalError("Missing scenario exchange directory")
         }
-        captureRequests(URL(fileURLWithPath: directory), next: 0)
+        let exchange = URL(fileURLWithPath: directory)
+        // After a relaunch, the requests that an earlier process answered are still there.
+        var next = 0
+        while FileManager.default.fileExists(atPath: exchange.appendingPathComponent("sample-tree-\(next).json").path) {
+            next += 1
+        }
+        captureRequests(exchange, next: next)
     }
 }
 

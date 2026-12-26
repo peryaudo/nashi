@@ -1,0 +1,239 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The `relaunch` step of an app scenario (oracle/README.md): its check, and the replay's handling of
+the app's processes with a stand-in for nashi. Tests/NashiBuildTests/test_scenario_relaunch.py runs it
+on the target."""
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import runpy
+import signal
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
+import app_scenario  # noqa: E402
+import run  # noqa: E402
+
+WAIT = {"snapshot": {"fixtures": [], "changed": False}}
+LAUNCH = {"id": "launch", "action": "launch", "wait": WAIT}
+# Seconds a stand-in app lasts when nothing ends it.
+LASTS = 60
+
+
+def again(number=1, **fields):
+    return {"id": f"again{number}", "action": "relaunch", "wait": WAIT, **fields}
+
+
+def document(*steps):
+    return {"version": 1, "project": "project.yml", "target": "Own", "fixtures": [], "logPrefix": "Own: ",
+            "steps": list(steps)}
+
+
+class CheckTests(unittest.TestCase):
+    def manifest(self, *steps):
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "scenario.json").write_text(json.dumps(document(*steps)))
+            return app_scenario.manifest(Path(directory))[0]
+
+    def test_a_scenario_relaunches_up_to_three_times_with_a_wait_alone(self):
+        steps = self.manifest(LAUNCH, again(1), again(2),
+                              again(3, wait={"type": "button", "label": "Add"}))["steps"]
+        self.assertEqual([step["action"] for step in steps], ["launch"] + ["relaunch"] * 3)
+
+    def test_each_other_form_is_refused(self):
+        changed = {"snapshot": {"fixtures": [], "changed": True}}
+        for name, steps, said in (
+                ("step 0", (again(),), "action"),
+                ("a fourth", (LAUNCH, again(1), again(2), again(3), again(4)), "relaunch count: more than 3"),
+                ("changed", (LAUNCH, again(wait=changed)), "wait"),
+                ("no wait", (LAUNCH, {"id": "again", "action": "relaunch"}), "wait"),
+                ("reactivate", (LAUNCH, again(reactivate=True)), "step fields"),
+                ("element", (LAUNCH, again(element={"type": "any"})), "step fields"),
+                ("point", (LAUNCH, again(point=[0.5, 0.5])), "step fields"),
+                ("orientation", (LAUNCH, again(orientation="portrait")), "step fields"),
+                ("arguments", (LAUNCH, again(arguments=["-x"])), "step fields")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, "^invalid scenario " + said + "$"):
+                self.manifest(*steps)
+
+    def test_the_device_stays_on_its_side_through_a_relaunch(self):
+        turn = {"id": "turn", "action": "rotate", "orientation": "landscape", "wait": WAIT}
+        allow = {"id": "allow", "action": "permission", "service": "notifications", "answer": "grant",
+                 "wait": WAIT}
+        with self.assertRaisesRegex(ValueError, "permission step while the device is on its side"):
+            self.manifest(LAUNCH, turn, again(), allow)
+
+    def test_a_relaunch_records_its_first_reading_as_the_launch_does(self):
+        for action in ("launch", "relaunch"):
+            self.assertTrue(run.scenario_first_reading_valid({"waitHeldAtFirstReading": False}, action))
+            self.assertFalse(run.scenario_first_reading_valid({}, action))
+        self.assertFalse(run.scenario_first_reading_valid({"waitHeldAtFirstReading": False}, "tap"))
+
+    def test_the_runner_ends_the_app_and_launches_it_again(self):
+        sources = ROOT / "oracle/OracleHost/Sources/AppScenario"
+        swift = (sources / "ScenarioTests.swift").read_text()
+        branch = swift[swift.index('case "relaunch":'):swift.index('case "tap", "press", "swipe", "type":')]
+        order = [branch.index(part) for part in
+                 ("app.terminate()", "app.wait(for: .notRunning", "app.launch()")]
+        self.assertEqual(order, sorted(order))
+        self.assertNotIn("XCUIApplication(", branch)
+        self.assertIn('step.action == "launch" || step.action == "relaunch"', swift)
+        self.assertIn("captureRequests(exchange, next: next)", (sources / "Capture.swift").read_text())
+
+
+def window():
+    frame = [0, 0, 402, 874]
+    return {"class": "UIWindow", "frame": frame, "bounds": frame, "rootFrame": frame, "isHidden": False,
+            "alpha": 1, "backgroundColor": None, "tintColor": None, "children": [],
+            "layer": {"position": [201, 437], "bounds": frame, "cornerRadius": 0, "opacity": 1,
+                      "transform": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}}
+
+
+class ReplayTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        self.pids = self.root / "pids"
+        self.addCleanup(self.end_stand_ins)
+
+    def end_stand_ins(self):
+        for pid in self.started():
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(pid, signal.SIGKILL)
+
+    def started(self):
+        return [int(line) for line in self.pids.read_text().split()] if self.pids.exists() else []
+
+    def running(self, pid):
+        try:
+            return (Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[0]) != "Z"
+        except FileNotFoundError:
+            return False
+
+    def replay(self, *, app=f"exec sleep {LASTS}", second=None, tree="cat \"$TREE\"", logs=None):
+        """tools/app-scenario on a scenario of a launch and a relaunch. `app` is the shell command of
+        each session's process, `second` that of the second one; a session says which one it is."""
+        directory = self.root / "app"
+        (directory / "src").mkdir(parents=True, exist_ok=True)
+        data = json.dumps(document(LAUNCH, again())).encode()
+        (directory / "scenario.json").write_bytes(data)
+        logs = logs or [["Own: run 1"], ["Own: run 1", "Own: run 2"]]
+        pin = (ROOT / "oracle/ORACLE_ENV.json").read_bytes()
+        (directory / "recorded-trees.json").write_text(json.dumps({
+            "result": 1, "ok": True, "exit": 0, "schema": self.runner["compare"].SCHEMA,
+            "scenario_sha256": hashlib.sha256(data).hexdigest(),
+            "oracle_env_sha256": hashlib.sha256(pin).hexdigest(), "unmatched_requests": [],
+            "steps": [{"id": step, "tree": window(), "logs": lines, "waitHeldAtFirstReading": False}
+                      for step, lines in zip(("launch", "again1"), logs)]}))
+        (self.root / "tree.json").write_text(json.dumps(window()))
+        calls = self.root / "calls"
+        calls.unlink(missing_ok=True)
+        nashi = self.root / "nashi"
+        nashi.write_text(f"""#!/bin/sh
+TREE='{self.root / "tree.json"}'
+echo "$*" >> '{calls}'
+if [ $1 = tree ]; then
+  {tree}
+fi
+if [ $1 = run ]; then
+  number=$(grep -c '^run ' '{calls}')
+  id=$(printf '%032d' $number)
+  mkdir -p .nashi/sessions/$id
+  printf 'Own: run %d\\nOwn: cut' $number > .nashi/sessions/$id/output.log
+  if [ $number = 2 ]; then
+    ( {second or app} ) >/dev/null 2>&1 &
+  else
+    ( {app} ) >/dev/null 2>&1 &
+  fi
+  echo $! > .nashi/sessions/$id/pid
+  echo $! >> '{self.pids}'
+  echo "{{\\"session\\": \\"$id\\"}}"
+fi
+""")
+        nashi.chmod(0o755)
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            try:
+                status, error = self.runner["replay"](directory, None, nashi=nashi), ""
+            except ValueError as raised:
+                status, error = None, str(raised)
+        commands = [line.split()[0] for line in calls.read_text().splitlines()]
+        return status, out.getvalue(), error, commands
+
+    def test_the_log_goes_over_both_processes_and_neither_is_left(self):
+        status, out, error, commands = self.replay()
+        self.assertEqual((status, out, error), (0, "launch: PASS\nagain1: PASS\n", ""))
+        self.assertEqual((commands.count("build"), commands.count("run")), (1, 2))
+        self.assertEqual(len(self.started()), 2)
+        self.assertEqual([pid for pid in self.started() if self.running(pid)], [])
+
+    def test_lines_of_the_first_process_alone_do_not_pass_the_relaunch(self):
+        status, out, _, _ = self.replay(logs=[["Own: run 1"], ["Own: run 1"]])
+        self.assertEqual(status, 1)
+        self.assertIn("again1: FAIL: logs:", out)
+
+    def test_an_app_that_ignores_the_request_to_end_is_killed_before_the_next(self):
+        # The second process says whether the first is still there when it starts.
+        first = f"trap '' TERM; exec sleep {LASTS}"
+        with patch.dict(self.runner["Running"].end.__globals__, {"END_WAIT": 0.2}):
+            status, out, error, commands = self.replay(app=first, second=f"exec sleep {LASTS}")
+        self.assertEqual((status, error), (0, ""), out)
+        self.assertEqual([pid for pid in self.started() if self.running(pid)], [])
+
+    def test_an_app_that_does_not_end_fails_the_relaunch_and_starts_no_other(self):
+        with patch.dict(self.runner["Running"].end.__globals__, {"END_WAIT": 0, "KILL_WAIT": 0}), \
+                patch.object(signal, "pidfd_send_signal"):
+            status, _, error, commands = self.replay()
+        # The end of the replay reaches the same process and says so too.
+        self.assertEqual((status, error), (None, "the app did not end"))
+        self.assertEqual(commands.count("run"), 1)
+
+    def test_an_app_that_ended_before_the_relaunch_fails_it(self):
+        # It ends once the launch step has been read.
+        status, _, error, commands = self.replay(
+            app=f"exec sleep {LASTS}",
+            tree=f"cat \"$TREE\"; if [ \"$2\" = --no-client ]; then kill $(cat '{self.pids}'); fi")
+        self.assertEqual((status, error), (None, "again1: the app had ended before the relaunch"))
+        self.assertEqual(commands.count("run"), 1)
+
+    def test_an_app_that_ends_by_itself_while_it_starts_again_fails_the_relaunch(self):
+        status, _, error, commands = self.replay(
+            second="exec sleep 0.2",
+            tree="if [ $(grep -c '^run ' \"$(dirname \"$TREE\")/calls\") = 2 ]; then sleep 0.5; exit 1; fi; cat \"$TREE\"")
+        self.assertEqual((status, error), (None, "again1: the app ended while it started again"))
+        self.assertEqual(commands.count("run"), 2)
+
+    def test_a_private_app_hears_what_became_of_its_process_and_no_text_of_its_own(self):
+        private = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        said = []
+
+        class Kept:
+            where = "apps/own/private/replay.log"
+            keep = staticmethod(said.append)
+
+        steps = [{**LAUNCH}, {**again()}]
+        records = [{"tree": private["compare"].loads(json.dumps(window())), "waitHeldAtFirstReading": False}] * 2
+        ended = private["Ending"]("the app did not end")
+        with patch.dict(private["replay_steps"].__globals__,
+                        {"capture": lambda *args: (records[0]["tree"], True)}), \
+                patch.object(private["compare"], "compare_snapshot"), \
+                contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaises(private["Plain"]) as raised:
+            def relaunch():
+                raise ended
+            kept = Kept()
+            kept.mask = lambda value: value
+            private["replay_steps"](None, steps, records, private=kept, relaunch=relaunch)
+        self.assertEqual(str(raised.exception),
+                         "step 1: the app did not end (Ending); see apps/own/private/replay.log")
+        self.assertEqual(said, ["step 1: the app did not end"])
+
+
+if __name__ == "__main__":
+    unittest.main()

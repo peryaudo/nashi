@@ -215,8 +215,8 @@ def scenario_logs_valid(step, prefix):
 
 
 def scenario_first_reading_valid(step, action):
-    """A launch step says whether its wait held at the runner's first reading (oracle/README.md)."""
-    if action == "launch":
+    """A step that launches the app says whether its wait held at the runner's first reading (oracle/README.md)."""
+    if action in ("launch", "relaunch"):
         return type(step.get("waitHeldAtFirstReading")) is bool
     return "waitHeldAtFirstReading" not in step
 

@@ -16,7 +16,8 @@ Job kinds:
   ping  check that the Mac answers
   env   report the Xcode version and the installed simulator runtimes and device types
   app-tree  build an app from Swift source and capture its key window
-  app-scenario  run a target app scenario with fixed HTTP fixtures
+  app-scenario  run a target app scenario with fixed HTTP fixtures, ending and launching the app
+        again at its relaunch steps
   run   run probes of the requesting worktree with oracle/run.sh; or, when the one id of the job
         is a batch file fuzz/<Module>/batches/<name>.json of that worktree, run the batch through
         fuzz/<Module>/Interpreter.swift (PROMPT.md §7.7). A fuzz batch writes nothing into the
