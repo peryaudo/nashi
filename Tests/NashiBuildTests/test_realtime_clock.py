@@ -43,7 +43,22 @@ func silence() -> Data {
     return data
 }
 
-@MainActor enum Held { static var players: [AVAudioPlayer] = [] }
+@MainActor enum Held {
+    static var players: [AVAudioPlayer] = []
+    static var waits = -1
+}
+
+/// Puts the count of the real waits the session's clock has taken between deadlines where the test reads it.
+@MainActor func noteWaits() {
+    let address = dlsym(dlopen(nil, RTLD_NOW), "_NashiSessionSteppingWaits")!
+    let waits = unsafeBitCast(address, to: (@convention(c) () -> Int).self)()
+    guard waits != Held.waits else { return }
+    Held.waits = waits
+    let file = fopen(%(waits)s + ".new", "w")!
+    fputs("\\(waits)", file)
+    fclose(file)
+    precondition(rename(%(waits)s + ".new", %(waits)s) == 0)
+}
 
 @MainActor func start() {
     let player = try! AVAudioPlayer(data: silence())
@@ -66,7 +81,9 @@ func silence() -> Data {
 
 /// A timer and a chain of blocks that are due again whenever the clock is looked at.
 @MainActor func keepBusy() {
-    Timer.scheduledTimer(withTimeInterval: 0.001, repeats: true) { _ in }
+    Timer.scheduledTimer(withTimeInterval: 0.001, repeats: true) { _ in
+        MainActor.assumeIsolated { noteWaits() }
+    }
     again()
 }
 
@@ -105,11 +122,13 @@ class RealtimeClockTests(unittest.TestCase):
     @contextlib.contextmanager
     def app(self):
         """The app built; gives a function that runs `nashi`, one that reads the log and one that launches,
-        which gives the app's process id."""
+        which gives the file of the app's count of the clock's waits, written where something keeps it busy."""
         with tempfile.TemporaryDirectory(prefix="nashi-realtime-") as scratch:
             package = test_build.BuildTests.make_package(self, scratch)
             log = Path(scratch) / "clock.log"
-            (package / "Sources/MinimalApp/main.swift").write_text(APP % {"log": json.dumps(str(log))})
+            waits = Path(scratch) / "waits"
+            (package / "Sources/MinimalApp/main.swift").write_text(APP % {"log": json.dumps(str(log)),
+                                                                   "waits": json.dumps(str(waits))})
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=package,
@@ -125,20 +144,16 @@ class RealtimeClockTests(unittest.TestCase):
 
             def launch(*arguments):
                 log.write_text("")
+                waits.unlink(missing_ok=True)
                 session = command("run", *arguments).strip()
                 pids.append(int((package / ".nashi/sessions" / session / "pid").read_text()))
-                return pids[-1]
+                return waits
 
             try:
                 yield command, lines, launch
             finally:
                 for pid in pids:
                     os.kill(pid, signal.SIGKILL)
-
-    def sleeps(self, pid):
-        """How often the app's main thread has given up its processor to wait, however long it then waited for one."""
-        status = Path(f"/proc/{pid}/task/{pid}/status").read_text()
-        return int(status.split("\nvoluntary_ctxt_switches:")[1].split()[0])
 
     def read_clock(self, command):
         """The session's time in seconds and its mode, with the machine's time before and after the reading."""
@@ -230,19 +245,21 @@ class RealtimeClockTests(unittest.TestCase):
         # A command that waited for the clock to rest would never answer here, and `command` fails one that
         # does not. How long they take is the machine's: nothing here limits it.
         with self.app() as (command, lines, launch), tempfile.TemporaryDirectory(prefix="nashi-shots-") as shots:
-            pid = launch("--arg", "busy")
+            waits = launch("--arg", "busy")
             command("clock", "mode", "realtime")
             first = self.read_clock(command)
             command("tap", "150,125")
             command("tree")
             self.red_edge(command, Path(shots))
-            slept = self.sleeps(pid)
+            waited = int(waits.read_text())
             command("clock", "advance", "5")
-            # The timer is due at each of 5000 milliseconds. A wait of real time for each of them would be
-            # work of the advance that no processor shortens.
-            self.assertLess(self.sleeps(pid) - slept, 5000)
             self.assertEqual(self.red_edge(command, Path(shots))[0], 200)
             later = self.read_clock(command)
+            # The timer is due at each of 5000 milliseconds. A wait of real time for each of them would be
+            # work of the advance that no processor shortens. The blocks, one in 10 ms, still take one each.
+            waited = int(waits.read_text()) - waited
+            self.assertGreater(waited, 0)
+            self.assertLess(waited, 5000)
             self.assert_follows(first, later, moved=5)
             self.assertEqual([line[0] for line in lines()][:1], ["tapped"])
             command("clock", "mode", "settled")

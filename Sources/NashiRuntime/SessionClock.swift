@@ -82,6 +82,9 @@ public final class SessionClock: @unchecked Sendable {
     private var awaitingOwner = false
     /// Asks for that turn when the owner does not, as long as the driver steps.
     private var watch: (any DispatchSourceTimer)?
+    /// How often the stepping driver has asked for its next turn after a real wait, those for
+    /// threads at work left out: as often on a busy machine as on an idle one.
+    private var steppingWaits = 0
 
     /// Where `DispatchTime` stood when the session began.
     private let dispatchStart = DispatchTime.now().uptimeNanoseconds
@@ -130,6 +133,8 @@ public final class SessionClock: @unchecked Sendable {
     }
 
     public var mode: Mode { locked { currentMode } }
+
+    fileprivate var waitsOfStepping: Int { locked { steppingWaits } }
 
     /// The clock on the scale of `DispatchTime.uptimeNanoseconds`.
     public var dispatchUptimeNanoseconds: UInt64 {
@@ -512,6 +517,7 @@ public final class SessionClock: @unchecked Sendable {
             } else if goingOn {
                 goOn()
             } else if !rested && !waitsForOwner {
+                steppingWaits += 1
                 arm(quietDone ? Self.quiet : Self.turn)
             }
         }
@@ -554,6 +560,12 @@ public func nashiSessionWallTime() -> Double {
 public func nashiSessionUptime() -> Double {
     guard let clock = SessionClock.shared else { return .nan }
     return Double(clock.now().uptime) * 1.0e-9
+}
+
+/// The real waits of the stepping driver, for a test of what an advance costs; -1 where the machine's clock holds.
+@_cdecl("_NashiSessionSteppingWaits")
+public func nashiSessionSteppingWaits() -> Int {
+    SessionClock.shared?.waitsOfStepping ?? -1
 }
 
 // MARK: - `asyncAfter`, `Task.sleep` and timer sources that fire once
