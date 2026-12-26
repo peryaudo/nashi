@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
@@ -115,6 +116,16 @@ class Carried(Scratch):
         # A parked item's next worktree starts from what the root holds now.
         self.item("start", ITEM)
         self.assertEqual((reader / "scenarios/reader/scenario.json").read_text(), "R")
+
+    def test_park_and_abandon_take_the_slug_that_the_dispatcher_passes(self):
+        for verb in ("park", "abandon"):
+            with self.subTest(verb):
+                self.item("start", ITEM)
+                worktree = self.root / ".worktrees/Own_Reader"
+                self.put(worktree, self.PRIVATE + "scenarios/reader/scenario.json", verb)
+                self.item(verb, "Own_Reader")
+                self.assertFalse(worktree.exists())
+                self.assertEqual(self.held()["scenarios/reader/scenario.json"], verb)
 
     def test_a_first_scenario_reaches_a_root_without_a_private_directory(self):
         shutil.rmtree(self.root / "apps/own")
@@ -408,9 +419,15 @@ RECORDING = "apps/own/private/scenarios/reader/recorded-trees.json"
 class FlowSteps(Steps):
     """An app item whose command fails at first and passes after the recording."""
 
-    def __init__(self, reports, exits, changes=False):
+    def __init__(self, reports, exits, changes=False, statuses=()):
         super().__init__(ROOT / "harness/flows/fix.py")
         self.reports, self.exits, self.changes = iter(reports), iter(exits), changes
+        self.statuses = iter(statuses)
+
+    def start_git(self, directory, *args):
+        assert args == ("status", "--porcelain", "--untracked-files=all"), args
+        self.events.append(dict(type="status"))
+        return SimpleNamespace(stdout=next(self.statuses, ""))
 
     def private_scenarios_named(self, slug):
         return True
@@ -454,6 +471,26 @@ class Flow(unittest.TestCase):
         self.assertIn('"steps":2', tasks[1])
         self.assertIn(f"harness/item abandon {ITEM}", commands)
         self.assertFalse([c for c in commands if c.startswith("harness/land ")])
+
+    def test_uncommitted_changes_go_back_to_the_implementer_before_the_item_ends(self):
+        current = {"status": "current", "paths": [RECORDING]}
+        steps = FlowSteps([current, current], [1, 0], statuses=[" M Sources/UIKit/A.swift\n"])
+        result, tasks, commands = self.run_flow(steps)
+        self.assertEqual(result["status"], "landed")
+        self.assertEqual(len(tasks), 2)
+        self.assertIn("uncommitted changes", tasks[1])
+        self.assertIn(" M Sources/UIKit/A.swift", tasks[1])
+        # The command and the removal come only once the worktree is clean.
+        self.assertEqual(commands.count("tools/app-scenario own --scenario reader"), 2)
+        self.assertEqual(commands.count(f"harness/item abandon {ITEM}"), 1)
+
+    def test_changes_that_stay_uncommitted_end_the_item_stuck_with_its_worktree(self):
+        current = {"status": "current", "paths": [RECORDING]}
+        steps = FlowSteps([current] * 3, [1], statuses=["?? new.swift\n"] * 3)
+        result, _, commands = self.run_flow(steps)
+        self.assertEqual(result["status"], "stuck")
+        self.assertIn("new.swift", result["reason"])
+        self.assertNotIn(f"harness/item abandon {ITEM}", commands)
 
     def test_an_item_with_a_commit_or_a_failing_command_goes_on_to_review(self):
         current = {"status": "current", "paths": [RECORDING]}

@@ -1537,7 +1537,7 @@ class Item(ItemStart):
         listed = isinstance(paths, list) and all(text(path) for path in paths)
         if code == 0 and (status == "none" or status == "current" and listed):
             if private and paths:
-                self.finish_passing_app()
+                return self.finish_passing_app()
             return None
         if code == 0 and status == "recorded" and listed and paths:
             if private:
@@ -1562,9 +1562,17 @@ class Item(ItemStart):
         self.defect(f"harness/app-recording gave no valid result (exit {code}): {tail}")
 
     def finish_passing_app(self):
-        """Ends an app item with nothing to commit as landed once its command passes."""
+        """Ends an app item with nothing to commit as landed once its command passes.
+
+        Returns the implementer task for a worktree with uncommitted changes, which ending would remove."""
         if self.steps.branch_changes(self.wt, []) or self.steps.behind_main(self.wt):
-            return
+            return None
+        status = self.steps.start_git(self.wt, "status", "--porcelain", "--untracked-files=all").stdout
+        if status:
+            if self.uncommitted_app.record([(status,)]) == "stuck":
+                self.stuck("the implementer left the same uncommitted changes three times:\n" + utf16_tail(status, 1500))
+            return ("The item worktree has uncommitted changes. Commit what belongs to the item and remove the "
+                    "rest:\n" + utf16_tail(status, 1500))
         match = re.search(r"`([^`]+)`", self.goal)
         ran = self.run(self.wt, match[1])
         if not ran:
@@ -1580,6 +1588,7 @@ class Item(ItemStart):
         # Problem texts of returned review findings this run classed as gaps.
         self.gapped = set()
         self.lints = History()
+        self.uncommitted_app = History()
         self.answered_checks = set()
         self.answered_holdouts = set()
         self.overfit_probes = 0

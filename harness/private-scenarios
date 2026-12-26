@@ -148,7 +148,8 @@ def end(root, worktree, item, path):
     except FileNotFoundError:
         return  # The worktree got no copy.
     state = json.loads(data)
-    if state.get("version") != VERSION or state.get("item") != item:
+    # tools/dispatch names a left-over worktree's item by its slug.
+    if state.get("version") != VERSION or state["item"].replace("/", "_") != item.replace("/", "_"):
         raise Failed(f"invalid state: {path}")
     current = snapshot(worktree, state)
     for app, entries in current.items():
