@@ -394,5 +394,7 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:571: The offset and title of a List under a large title in landscape when rows are removed while its title is collapsed, so that the remaining rows fit: the target returns to the expanded title's resting offset.
 - Open, not verified against the oracle: the scroll indicator of a `List` with `contentMargins` and a top
   `safeAreaInset` in a `TabView` is about a point longer on iOS, and under a landscape `fullScreenCover` it stands at
-  another height and without the side inset (an app scenario's recording, 2026-12-26). Probes that record the
-  indicator's frame in each setting would settle it.
+  another height and without the side inset (an app scenario's recording, 2026-12-26). Probes would settle it that
+  record the indicator's frame for `contentMargins(.top, _, for: .scrollContent)` with `safeAreaInset(edge: .top)` in a
+  `TabView` at rest, and the indicator and content offset behind a `fullScreenCover` that turns the device to landscape
+  and after the cover closes. The goal counts no probes that may be added, so its count is used up.
