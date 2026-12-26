@@ -244,9 +244,193 @@
       "key": "narrowSpace.run2.bounds",
       "kind": "geometry",
       "value": [16.0, 28.15625, 3.84375, 0.0]
+    },
+    {
+      "key": "joinerTab.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "joinerTab.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "joinerTab.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "joinerTab.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "joinerTab.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "joinerTab.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "joinerTab.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "joinerTab.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "joinerTab.run1.range",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "joinerTab.run1.indices",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "joinerTab.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "joinerTab.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "joinerTab.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "joinerTab.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [21.673828, 0.0]
+      ]
+    },
+    {
+      "key": "joinerTab.run0.bounds",
+      "kind": "geometry",
+      "value": [21.673828, 33.416016, 8.490234, 0.0]
+    },
+    {
+      "key": "joinerTab.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [21.673828, 0.0],
+        [28.0, 0.0]
+      ]
+    },
+    {
+      "key": "joinerTab.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [6.326172, 0.0],
+        [18.0, 0.0]
+      ]
+    },
+    {
+      "key": "joinerTab.run1.bounds",
+      "kind": "geometry",
+      "value": [24.326172, 31.675781, 4.324219, 0.0]
+    },
+    {
+      "key": "joinerTab.run0.glyphs",
+      "kind": "value",
+      "value": [80]
+    },
+    {
+      "key": "joinerTab.run0.font",
+      "kind": "value",
+      "value": ["Menlo-Bold", "36.0"]
+    },
+    {
+      "key": "joinerTab.run1.glyphs",
+      "kind": "value",
+      "value": [2, 80]
+    },
+    {
+      "key": "joinerTab.run1.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "36.0"]
+    },
+    {
+      "key": "selectorSymbol.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorSymbol.lineGlyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorSymbol.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorSymbol.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "selectorSymbol.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "selectorSymbol.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selectorSymbol.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "selectorSymbol.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "selectorSymbol.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [32.0, 0.0]
+      ]
+    },
+    {
+      "key": "selectorSymbol.run0.bounds",
+      "kind": "geometry",
+      "value": [32.0, 32.0001, 10.000031, 0.0]
+    },
+    {
+      "key": "selectorSymbol.run0.glyphs",
+      "kind": "value",
+      "value": [190]
+    },
+    {
+      "key": "selectorSymbol.run0.font",
+      "kind": "value",
+      "value": ["AppleColorEmoji", "32.0"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c959fe7cbf3c4b5d050750bc7baea22d2549bb594cd72849d7781779ac05d248"
+  "source_sha256": "86e44f60e5d56e701bddd8d0d1c8dda627e00c3b41beb9547ddb810bca4b33cc"
 }

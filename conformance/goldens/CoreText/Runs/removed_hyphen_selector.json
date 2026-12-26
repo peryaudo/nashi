@@ -508,70 +508,6 @@
       "value": ["LiberationSans", "32.0"]
     },
     {
-      "key": "selectorSymbol.runCount",
-      "kind": "value",
-      "value": 1
-    },
-    {
-      "key": "selectorSymbol.lineGlyphs",
-      "kind": "value",
-      "value": 1
-    },
-    {
-      "key": "selectorSymbol.run0.count",
-      "kind": "value",
-      "value": 1
-    },
-    {
-      "key": "selectorSymbol.run0.range",
-      "kind": "value",
-      "value": [0, 2]
-    },
-    {
-      "key": "selectorSymbol.run0.indices",
-      "kind": "value",
-      "value": [0]
-    },
-    {
-      "key": "selectorSymbol.run0.status",
-      "kind": "value",
-      "value": 0
-    },
-    {
-      "key": "selectorSymbol.run0.keys",
-      "kind": "value",
-      "value": ["NSFont"]
-    },
-    {
-      "key": "selectorSymbol.run0.positions",
-      "kind": "geometry",
-      "value": [
-        [0.0, 0.0]
-      ]
-    },
-    {
-      "key": "selectorSymbol.run0.advances",
-      "kind": "geometry",
-      "value": [
-        [32.0, 0.0]
-      ]
-    },
-    {
-      "key": "selectorSymbol.run0.bounds",
-      "kind": "geometry",
-      "value": [32.0, 32.0001, 10.000031, 0.0]
-    },
-    {
-      "key": "selectorSymbol.run0.glyphs",
-      "kind": "value",
-      "value": [190]
-    },
-    {
-      "key": "selectorSymbol.run0.font",
-      "kind": "value",
-      "value": ["AppleColorEmoji", "32.0"]
-    },
-    {
       "key": "firstSelectorLast.runCount",
       "kind": "value",
       "value": 1
@@ -640,5 +576,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a8e0d4b46db11ae0e46c1cf9516e823ac3caf1881a8a293035353d6d614d9df8"
+  "source_sha256": "41e4e261072d148fa016bf722c88da2496d0146ab72f4c5a0ecfaf7c05bc6f71"
 }

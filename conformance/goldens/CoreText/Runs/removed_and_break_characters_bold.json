@@ -74,124 +74,74 @@
       "value": ["LiberationSans-Bold", "36.0"]
     },
     {
-      "key": "joinerTab.runCount",
-      "kind": "value",
-      "value": 2
-    },
-    {
-      "key": "joinerTab.lineGlyphs",
-      "kind": "value",
-      "value": 3
-    },
-    {
-      "key": "joinerTab.run0.count",
+      "key": "coveredJoinerTab.runCount",
       "kind": "value",
       "value": 1
     },
     {
-      "key": "joinerTab.run0.range",
+      "key": "coveredJoinerTab.lineGlyphs",
       "kind": "value",
-      "value": [0, 2]
+      "value": 4
     },
     {
-      "key": "joinerTab.run0.indices",
+      "key": "coveredJoinerTab.run0.count",
       "kind": "value",
-      "value": [0]
+      "value": 4
     },
     {
-      "key": "joinerTab.run0.status",
+      "key": "coveredJoinerTab.run0.range",
       "kind": "value",
-      "value": 0
+      "value": [0, 4]
     },
     {
-      "key": "joinerTab.run0.keys",
+      "key": "coveredJoinerTab.run0.indices",
       "kind": "value",
-      "value": ["NSFont"]
+      "value": [0, 1, 2, 3]
     },
     {
-      "key": "joinerTab.run1.count",
-      "kind": "value",
-      "value": 2
-    },
-    {
-      "key": "joinerTab.run1.range",
-      "kind": "value",
-      "value": [2, 2]
-    },
-    {
-      "key": "joinerTab.run1.indices",
-      "kind": "value",
-      "value": [2, 3]
-    },
-    {
-      "key": "joinerTab.run1.status",
+      "key": "coveredJoinerTab.run0.status",
       "kind": "value",
       "value": 0
     },
     {
-      "key": "joinerTab.run1.keys",
+      "key": "coveredJoinerTab.run0.keys",
       "kind": "value",
       "value": ["NSFont"]
     },
     {
-      "key": "joinerTab.run0.positions",
+      "key": "coveredJoinerTab.run0.positions",
       "kind": "geometry",
       "value": [
-        [0.0, 0.0]
+        [0.0, 0.0],
+        [32.009766, 0.0],
+        [32.009766, 0.0],
+        [56.0, 0.0]
       ]
     },
     {
-      "key": "joinerTab.run0.advances",
+      "key": "coveredJoinerTab.run0.advances",
       "kind": "geometry",
       "value": [
-        [21.673828, 0.0]
+        [32.009766, 0.0],
+        [0.0, 0.0],
+        [23.990234, 0.0],
+        [21.990234, 0.0]
       ]
     },
     {
-      "key": "joinerTab.run0.bounds",
+      "key": "coveredJoinerTab.run0.bounds",
       "kind": "geometry",
-      "value": [21.673828, 33.416016, 8.490234, 0.0]
+      "value": [77.990234, 32.589844, 7.628906, 1.177734]
     },
     {
-      "key": "joinerTab.run1.positions",
-      "kind": "geometry",
-      "value": [
-        [21.673828, 0.0],
-        [28.0, 0.0]
-      ]
-    },
-    {
-      "key": "joinerTab.run1.advances",
-      "kind": "geometry",
-      "value": [
-        [6.326172, 0.0],
-        [18.0, 0.0]
-      ]
-    },
-    {
-      "key": "joinerTab.run1.bounds",
-      "kind": "geometry",
-      "value": [24.326172, 31.675781, 4.324219, 0.0]
-    },
-    {
-      "key": "joinerTab.run0.glyphs",
+      "key": "coveredJoinerTab.run0.glyphs",
       "kind": "value",
-      "value": [80]
+      "value": [80, 3, 3, 81]
     },
     {
-      "key": "joinerTab.run0.font",
+      "key": "coveredJoinerTab.run0.font",
       "kind": "value",
-      "value": ["Menlo-Bold", "36.0"]
-    },
-    {
-      "key": "joinerTab.run1.glyphs",
-      "kind": "value",
-      "value": [2, 80]
-    },
-    {
-      "key": "joinerTab.run1.font",
-      "kind": "value",
-      "value": ["BIZUDGothic-Bold", "36.0"]
+      "value": ["LiberationSans-Bold", "36.0"]
     },
     {
       "key": "joinerSeparator.runCount",
@@ -402,5 +352,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e0d9150009cc0894459c174df4438dc99b649842b6d6b8468c456ffe8abfc57d"
+  "source_sha256": "7bfa6e02846ecb4f3fa56508c9cceab64b9690fbb40ec2897f75c834b2fdb814"
 }
