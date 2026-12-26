@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import ProbeKit
+
+private final class OverridingSlider: UISlider {
+    var log: [String] = []
+    var superLabel: String?
+    override var isAccessibilityElement: Bool {
+        get { !super.isAccessibilityElement }
+        set {
+            log.append("element=\(newValue)")
+            super.isAccessibilityElement = newValue
+        }
+    }
+    override var accessibilityLabel: String? {
+        get { "my " + (super.accessibilityLabel ?? "nil") }
+        set {
+            log.append("label=\(newValue ?? "nil")")
+            super.accessibilityLabel = newValue
+        }
+    }
+    override var accessibilityValue: String? {
+        get { "my " + (super.accessibilityValue ?? "nil") }
+        set { super.accessibilityValue = newValue }
+    }
+    override var accessibilityHint: String? {
+        get { "my " + (super.accessibilityHint ?? "nil") }
+        set { super.accessibilityHint = newValue }
+    }
+    override var accessibilityTraits: UIAccessibilityTraits {
+        get { super.accessibilityTraits.union(.header) }
+        set { super.accessibilityTraits = newValue }
+    }
+}
+@MainActor private func reads(_ r: Recorder, _ key: String, _ base: NSObject) {
+    r.record(key + ".element", base.isAccessibilityElement)
+    r.record(key + ".label", base.accessibilityLabel)
+    r.record(key + ".value", base.accessibilityValue)
+    r.record(key + ".hint", base.accessibilityHint)
+    r.record(key + ".traits", base.accessibilityTraits.rawValue)
+}
+
+@MainActor
+func probe_UIKit_ObjectAccessibility_cedar_smoke_drifts(_ r: Recorder) {
+    let view = OverridingSlider()
+    view.value = 0.25
+    let object: NSObject = view
+    reads(r, "initial", object)
+    object.accessibilityLabel = "gain"
+    object.accessibilityHint = "drag"
+    object.accessibilityTraits = .adjustable
+    object.isAccessibilityElement = false
+    reads(r, "written", object)
+    r.record("setterLog", view.log)
+}

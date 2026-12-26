@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import ProbeKit
+
+@MainActor private func describe(_ r: Recorder, _ key: String, _ owner: NSObject, _ items: [NSObject]) {
+    let read = owner.accessibilityElements
+    r.record(key + ".isNil", read == nil)
+    r.record(key + ".count", read?.count ?? -1)
+    r.record(key + ".positions", (read ?? []).map { element in
+        items.firstIndex { $0 === (element as AnyObject) } ?? -1
+    })
+    r.record(key + ".ownerIsElement", owner.isAccessibilityElement)
+    r.record(key + ".itemsAreElements", items.map { $0.isAccessibilityElement })
+}
+
+@MainActor
+func probe_UIKit_ObjectAccessibility_elements_keep_owner_flag(_ r: Recorder) {
+    let item = NSObject()
+    let owner = UIView()
+    owner.isAccessibilityElement = true
+    owner.accessibilityElements = [item]
+    describe(r, "trueOwner", owner, [item])
+    let label = UILabel()
+    label.accessibilityElements = [item]
+    describe(r, "labelOwner", label, [item])
+}

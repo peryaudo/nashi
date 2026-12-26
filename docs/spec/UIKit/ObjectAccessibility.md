@@ -120,5 +120,7 @@ an object that is no view, or a list an app writes; the oracle's host app does n
 
 ## Probe coverage
 
-No probes yet. The compile probes named in `api-docs/UIKit.json` cover the declarations; behavior probes, at most 40,
-answer U1–U13.
+Public probes: `compile_*` for the declarations in `api-docs/UIKit.json`; `defaults_*` and `hint_defaults_*` (U1, U2);
+`writes_*`, `strings_*`, `elements_*`, `hint_and_value_*`, `frame_*` (U3–U5); `override_*` (U6); `activate_*`
+(U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). Holdout probes repeat part of these
+behaviors with other inputs.
