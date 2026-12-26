@@ -8,8 +8,8 @@ internal import NashiRuntime
 
 @_silgen_name("_NashiAddLayerBlur")
 @usableFromInline
-internal func nashiAddLayerBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool) {
-    layer.nashiEffects.append(.blur(radius: radius, opaque: opaque))
+internal func nashiAddLayerBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool, _ extent: CGRect?) {
+    layer.nashiEffects.append(.blur(radius: radius, opaque: opaque, extent: extent))
 }
 
 @_silgen_name("_NashiRemoveLayerBlurs")
@@ -55,23 +55,19 @@ private struct Cells {
     }
 }
 
-/// What makes a blur opaque: within the layer's bounds the color is taken at full alpha, one pixel
-/// past them the blur is left as it is, and beyond that nothing is.
+/// What makes a blur opaque: within the extent the color is taken at full alpha, and beyond it
+/// nothing is.
 private struct OpaqueCut {
-    /// From device pixels to the layer's coordinates.
+    /// From device pixels to the extent's coordinates.
     let inverse: CGAffineTransform
-    let inner: CGRect, outer: CGRect
+    let extent: CGRect
     /// The layer's own opacity, which fades what has been made opaque.
     let opacity: Float
 
     func apply(_ pixel: inout SIMD4<Float>, at point: CGPoint) {
-        let local = point.applying(inverse)
-        if inner.contains(local) {
-            // Less is what the arithmetic of the filter leaves where nothing is.
-            if pixel.w > 0.001 { pixel *= 255 / pixel.w }
-        } else if !outer.contains(local) {
-            pixel = .zero
-        }
+        // Less is what the arithmetic of the filter leaves where nothing is.
+        if !extent.contains(point.applying(inverse)) { pixel = .zero }
+        else if pixel.w > 0.001 { pixel *= 255 / pixel.w }
         pixel *= opacity
     }
 }
@@ -79,7 +75,8 @@ private struct OpaqueCut {
 extension CALayer {
     /// Draws what `render` draws, blurred by a Gaussian whose standard deviation is `radius`
     /// points. An infinite radius leaves nothing to see.
-    func renderBlurred(radius: CGFloat, opaque: Bool, in ctx: CGContext, _ render: (CGContext) -> Void) {
+    func renderBlurred(radius: CGFloat, opaque: Bool, extent: CGRect, in ctx: CGContext,
+                       _ render: (CGContext) -> Void) {
         let transform = ctx.nashiDeviceTransform
         let visible = ctx.boundingBoxOfClipPath.applying(transform)
         guard radius.isFinite, !visible.isEmpty else { return }
@@ -92,18 +89,27 @@ extension CALayer {
                          max(nashiGaussianReach(sigma: sigmaX), nashiGaussianReach(sigma: sigmaY)))
         var reachable = CGRect(x: clip.x - margin, y: clip.y - margin,
                                width: clip.width + 2 * margin, height: clip.height + 2 * margin)
-        // An opaque blur takes nothing from beyond the bounds and shows a pixel past them.
-        let surround = opaque ? bounds.applying(transform).integral.insetBy(dx: -1, dy: -1) : .null
-        if opaque { reachable = reachable.intersection(surround) }
+        // A turn or a scale of the layer does not take the extent of an opaque blur with it: it
+        // lies where the layer would draw without (ViewBlur `rotation_inside_and_around`).
+        let turn = affineTransform()
+        let flat = turn.isIdentity || turn.a * turn.d - turn.b * turn.c == 0 ? transform
+            : CGAffineTransform(translationX: -anchor.x, y: -anchor.y).concatenating(turn.inverted())
+                .concatenating(CGAffineTransform(translationX: anchor.x, y: anchor.y)).concatenating(transform)
+        // An opaque blur takes nothing from beyond its extent.
+        if opaque { reachable = reachable.intersection(extent.applying(flat).integral) }
         guard !reachable.isEmpty else { return }
         let area = pixels(reachable)
         let source = bitmap(area)
         source.nashiPicturesScreen = ctx.nashiPicturesScreen
         source.translateBy(x: CGFloat(-area.x), y: CGFloat(-area.y))
-        source.concatenate(transform)
         let unfaded = nashiUnfaded
         if opaque {
-            source.clip(to: bounds)
+            source.concatenate(flat)
+            source.clip(to: extent)
+            source.concatenate(flat.inverted())
+        }
+        source.concatenate(transform)
+        if opaque {
             nashiUnfaded = true
         }
         render(source)
@@ -161,7 +167,7 @@ extension CALayer {
         var from = (x: max(clip.x - area.x, left - reach.x), y: max(area.y + area.height - clip.y - clip.height, top - reach.y))
         var to = (x: min(clip.x - area.x + clip.width, right + reach.x), y: min(area.y + area.height - clip.y, bottom + reach.y))
         if opaque {
-            // All of the bounds, which an opaque color fills however faint the blur is there.
+            // All of the extent, which an opaque color fills however faint the blur is there.
             from = (max(0, clip.x - area.x), max(0, area.y + area.height - clip.y - clip.height))
             to = (min(area.width, clip.x - area.x + clip.width), min(area.height, area.y + area.height - clip.y))
         }
@@ -169,9 +175,7 @@ extension CALayer {
         let output = Pixels(x: area.x + from.x, y: area.y + area.height - to.y,
                             width: to.x - from.x, height: to.y - from.y)
         let cut = !opaque ? nil : OpaqueCut(
-            inverse: transform.inverted(), inner: bounds,
-            outer: bounds.insetBy(dx: -1 / max(hypot(transform.a, transform.b), 1e-6),
-                                  dy: -1 / max(hypot(transform.c, transform.d), 1e-6)),
+            inverse: flat.inverted(), extent: extent,
             opacity: nashiUnfaded ? 1 : min(1, max(0, self.opacity)))
         let result = bitmap(output)
         let target = result.data!.assumingMemoryBound(to: UInt8.self)

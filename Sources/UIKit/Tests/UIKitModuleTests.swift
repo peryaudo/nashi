@@ -3219,13 +3219,28 @@ final class SwiftUIAppSceneTests: XCTestCase {
             import SwiftUI
             import UIKit
             import CoreGraphics
+            // An opaque blur of a solid square leaves it as it is (ViewBlur `shape_radii_opaque`), so
+            // the opaque case blurs squares of two colors.
+            @MainActor func square(_ color: UIColor, _ other: UIColor, twoColors: Bool) -> some View {
+                let format = UIGraphicsImageRendererFormat()
+                format.scale = 1
+                let image = UIGraphicsImageRenderer(size: CGSize(width: 20, height: 20), format: format).image { context in
+                    color.setFill()
+                    context.fill(CGRect(x: 0, y: 0, width: 20, height: 20))
+                    other.setFill()
+                    context.fill(CGRect(x: 10, y: 0, width: 10, height: 20))
+                }
+                return Group {
+                    if twoColors { Image(uiImage: image) } else { Color(color).frame(width: 20, height: 20) }
+                }
+            }
             @MainActor func verify() {
                 let radius = CGFloat(Double(CommandLine.arguments[1])!)
                 let opaque = CommandLine.arguments[2] == "opaque"
                 let host = UIHostingController(rootView: HStack {
                     Group {
-                        Color(UIColor.blue).frame(width: 20, height: 20)
-                        Color(UIColor.green).frame(width: 20, height: 20)
+                        square(.blue, .green, twoColors: opaque)
+                        square(.green, .blue, twoColors: opaque)
                     }.blur(radius: radius, opaque: opaque)
                 })
                 let window = UIWindow(frame: UIScreen.main.bounds)
@@ -3240,16 +3255,20 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
                     var hasColor = false
                     var hasIntermediate = false
+                    var mixed = 0
                     for y in 0..<context.height {
                         for x in 0..<context.width {
                             let index = y * context.bytesPerRow + x * 4
                             let red = bytes[index], green = bytes[index + 1], blue = bytes[index + 2]
                             hasColor = hasColor || red != green || green != blue
                             hasIntermediate = hasIntermediate || [red, green, blue].contains { $0 > 0 && $0 < 255 }
+                            if [red, green, blue].contains(where: { $0 > 0 && $0 < 255 }) { mixed += 1 }
                         }
                     }
                     precondition(hasColor)
                     if radius > 0 { precondition(hasIntermediate) }
+                    // The blur mixes the colors across both squares, not only where they meet.
+                    if radius > 0 && opaque { precondition(mixed > 600, "\\(mixed)") }
                 }
             }
             MainActor.assumeIsolated { verify() }
@@ -3354,6 +3373,90 @@ final class SwiftUIAppSceneTests: XCTestCase {
     }
 
     // SwiftUI/ViewBlur O3, O4, O6: the alpha of one row through the middle of a translucent square.
+    func testBlurRadiusAnimatesAndABlurredViewLeavesByAScaleTransition() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            @_silgen_name("_NashiHoldAnimationClock") @MainActor func holdClock(_ held: Bool)
+            @_silgen_name("_NashiAdvanceAnimationClock") @MainActor func advanceClock(_ seconds: TimeInterval)
+            @MainActor final class Driver { var change = {} }
+            struct Root: View {
+                let driver: Driver
+                let leaves: Bool
+                let opaque: Bool
+                @State private var changed = false
+                var square: some View { Color(UIColor.blue).frame(width: 40, height: 40) }
+                var body: some View {
+                    driver.change = { withAnimation(.linear(duration: 1)) { changed = true } }
+                    return ZStack {
+                        if !leaves {
+                            square.blur(radius: changed ? 20 : 0)
+                        } else if !changed {
+                            square.blur(radius: 4, opaque: opaque).transition(.scale)
+                        }
+                    }
+                    .frame(width: 200, height: 200).ignoresSafeArea()
+                }
+            }
+            @MainActor func verify() {
+                holdClock(true)
+                for (leaves, opaque) in [(false, false), (true, false), (true, true)] {
+                    let driver = Driver()
+                    let host = UIHostingController(rootView: Root(driver: driver, leaves: leaves, opaque: opaque))
+                    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
+                    window.rootViewController = host
+                    window.makeKeyAndVisible()
+                    host.view.backgroundColor = .clear
+                    window.layoutIfNeeded()
+                    // The alpha of the middle row, 100, at these columns. The square covers 80 to 120.
+                    func alphas() -> String {
+                        window.layoutIfNeeded()
+                        let context = CGContext(data: nil, width: 200, height: 200, bitsPerComponent: 8,
+                                                bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                        host.view.layer.render(in: context)
+                        let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                        return [100, 85, 135].map { String(bytes[100 * context.bytesPerRow + $0 * 4 + 3]) }
+                            .joined(separator: " ")
+                    }
+                    let start = alphas()
+                    driver.change()
+                    window.layoutIfNeeded()
+                    advanceClock(0.5)
+                    let half = alphas()
+                    advanceClock(1)
+                    print(start, half, alphas())
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-blur-animated", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ran = try execute([program.path])
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertEqual(ran.errors, "")
+        let lines = ran.output.split(separator: "\n").map { $0.split(separator: " ").compactMap { Int($0) } }
+        XCTAssertEqual(lines.map(\.count), [9, 9, 9], ran.output)
+        guard lines.map(\.count) == [9, 9, 9] else { return }
+        // Columns 100, 85 and 135 at the start, half way and at the end. At column 135 a deviation of 10
+        // leaves about 15 of 255, and one of 20 about 38.
+        let radius = lines[0]
+        XCTAssertEqual([radius[0], radius[1], radius[2]], [255, 255, 0], ran.output)
+        XCTAssertTrue((12...18).contains(radius[5]), ran.output)
+        XCTAssertTrue((34...42).contains(radius[8]), ran.output)
+        // Half way the square is half as large, so column 85 is outside it.
+        for leaving in [lines[1], lines[2]] {
+            XCTAssertTrue(leaving[0] > 240 && leaving[1] > 180, ran.output)
+            XCTAssertTrue(leaving[3] > 240 && leaving[4] < 30, ran.output)
+            XCTAssertEqual(Array(leaving[6...8]), [0, 0, 0], ran.output)
+        }
+    }
+
     func testBlurOpaqueAndInfiniteRadiusFollowTheRecordings() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -3364,8 +3467,12 @@ final class SwiftUIAppSceneTests: XCTestCase {
             @MainActor func verify() {
                 let square = Color(UIColor.blue.withAlphaComponent(0.5)).frame(width: 40, height: 40)
                 let radius = CGFloat(Double(CommandLine.arguments[1])!)
-                let host = UIHostingController(rootView: square.blur(radius: radius, opaque: CommandLine.arguments[2] == "opaque")
-                    .frame(width: 100, height: 100).ignoresSafeArea())
+                let content: AnyView = switch CommandLine.arguments[2] {
+                case "clipped": AnyView(square.clipped().blur(radius: 3).blur(radius: radius, opaque: true))
+                case "turned": AnyView(square.rotationEffect(.degrees(45)).blur(radius: radius, opaque: true))
+                case let mode: AnyView(square.blur(radius: radius, opaque: mode == "opaque"))
+                }
+                let host = UIHostingController(rootView: content.frame(width: 100, height: 100).ignoresSafeArea())
                 let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
                 window.rootViewController = host
                 window.makeKeyAndVisible()
@@ -3395,7 +3502,11 @@ final class SwiftUIAppSceneTests: XCTestCase {
         guard opaque.count == 9 else { return }
         XCTAssertEqual(Array(opaque[3...5]), [255, 255, 255], "\(opaque)")
         XCTAssertEqual([opaque[0], opaque[1], opaque[7], opaque[8]], [0, 0, 0, 0], "\(opaque)")
-        for edge in [opaque[2], opaque[6]] { XCTAssertTrue(edge > 0 && edge < 128, "\(opaque)") }
+        XCTAssertEqual([opaque[2], opaque[6]], [0, 0], "an opaque blur ends at its bounds: \(opaque)")
+        // Around a group that clips, turns or blurs, the cut is still where the square lies.
+        for mode in ["clipped", "turned"] {
+            XCTAssertEqual(try alphas("10", mode), [0, 0, 0, 255, 255, 255, 0, 0, 0], mode)
+        }
         let clear = try alphas("10", "clear")
         XCTAssertTrue(clear.count == 9 && clear[0] > 0 && clear[4] > clear[0] && clear[4] < 128, "\(clear)")
         XCTAssertEqual(try alphas("inf", "clear"), Array(repeating: 0, count: 9))

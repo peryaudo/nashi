@@ -85,7 +85,7 @@ open class CALayer: NSObject, NSSecureCoding {
     private var anchorOffset: CGPoint {
         CGPoint(x: anchorPoint.x * bounds.size.width, y: anchorPoint.y * bounds.size.height)
     }
-    private var anchor: CGPoint {
+    var anchor: CGPoint {
         CGPoint(x: bounds.origin.x + anchorOffset.x, y: bounds.origin.y + anchorOffset.y)
     }
 

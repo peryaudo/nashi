@@ -466,16 +466,35 @@ extension ViewEngine {
         let layerStart = colorLayers.count, tapStart = tapRegions.count
         // What is not a layer of this pass stays where it is, so a scale over it is not drawn.
         let placed = [placedViews, dragRegions.count, searchInputRegions.count]
-        let views = host.subviews.map(ObjectIdentifier.init)
+        let views = host.subviews.map(ObjectIdentifier.init), forms = formViews.count
         let preferences = noting({ self.withScale(x: x, y: y, anchor: anchor, $0) }, draw)
-        guard placed == [placedViews, dragRegions.count, searchInputRegions.count],
-              views == host.subviews.map(ObjectIdentifier.init) else { nashiUnimplemented("View.scaleEffect of UIKit content") }
+        // The groups of effects in the content, a blur's among them, hold layers, which scale with them.
+        let added = formViews.dropFirst(forms)
+        let groups = added.compactMap { $0 as? EffectGroupView }
+            .filter { group in group.subviews.allSatisfy { $0 is EffectGroupView } }
+        let outermost = groups.filter { $0.superview === destination }
+        guard placed == [placedViews - groups.count, dragRegions.count, searchInputRegions.count],
+              views == host.subviews.filter({ view in !outermost.contains { $0 === view } }).map(ObjectIdentifier.init)
+        else { nashiUnimplemented("View.scaleEffect of UIKit content") }
         func scaled(_ rect: CGRect, about point: CGPoint) -> CGRect {
             CGRect(x: point.x + (rect.minX - point.x) * x, y: point.y + (rect.minY - point.y) * y,
                    width: rect.width * x, height: rect.height * y).standardized
         }
         let local = destination.convert(anchor, from: host.window)
+        let origin = destination.bounds.origin
+        for group in outermost {
+            let about = CGPoint(x: local.x - origin.x, y: local.y - origin.y)
+            group.layer.setAffineTransform(group.layer.affineTransform()
+                .concatenating(CGAffineTransform(translationX: -about.x, y: -about.y))
+                .concatenating(CGAffineTransform(scaleX: x, y: y))
+                .concatenating(CGAffineTransform(translationX: about.x, y: about.y)))
+        }
         for layer in colorLayers.dropFirst(layerStart) {
+            var above = layer.superlayer
+            while let current = above, current !== destination.layer, !outermost.contains(where: { $0.layer === current }) {
+                above = current.superlayer
+            }
+            if let above, above !== destination.layer { continue }
             guard layer.superlayer === destination.layer else { nashiUnimplemented("View.scaleEffect of this content") }
             let transform = layer.transform
             layer.transform = CATransform3DIdentity

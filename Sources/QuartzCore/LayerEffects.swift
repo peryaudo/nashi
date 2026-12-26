@@ -10,7 +10,8 @@ internal enum NashiLayerEffect {
     /// Three rows of red, green, blue and a constant, on encoded unpremultiplied components.
     case colorMatrix([CGFloat])
     case shadow(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat, radius: CGFloat, offset: CGSize)
-    case blur(radius: CGFloat, opaque: Bool)
+    /// An opaque blur is cut at `extent`, or at the layer's bounds without one.
+    case blur(radius: CGFloat, opaque: Bool, extent: CGRect?)
 }
 
 @_silgen_name("_NashiSetLayerClip")
@@ -19,6 +20,12 @@ internal func nashiSetLayerClip(_ layer: CALayer, _ path: CGPath, _ evenOdd: Boo
     layer.nashiClipPath = path
     layer.nashiClipEvenOdd = evenOdd
     layer.nashiClipAntialiased = antialiased
+}
+
+@_silgen_name("_NashiLayerClipBounds")
+@usableFromInline
+internal func nashiLayerClipBounds(_ layer: CALayer) -> CGRect? {
+    layer.nashiClipPath?.boundingBoxOfPath
 }
 
 @_silgen_name("_NashiAddLayerShadow")
@@ -54,8 +61,8 @@ extension CALayer {
     func renderEffects(in ctx: CGContext, _ render: (CGContext) -> Void) {
         let effect = nashiEffects.removeLast()
         defer { nashiEffects.append(effect) }
-        if case let .blur(radius, opaque) = effect {
-            return renderBlurred(radius: radius, opaque: opaque, in: ctx, render)
+        if case let .blur(radius, opaque, extent) = effect {
+            return renderBlurred(radius: radius, opaque: opaque, extent: extent ?? bounds, in: ctx, render)
         }
         ctx.saveGState()
         defer { ctx.restoreGState() }

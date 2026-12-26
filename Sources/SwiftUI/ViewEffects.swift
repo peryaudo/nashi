@@ -157,6 +157,20 @@ extension ViewEngine {
         guard let group, !group.composes else { return apply(layer) }
         for child in layer.sublayers ?? [] { eachPart(child, apply) }
     }
+
+    /// The bounds of what a part draws, in its coordinates, for a group that composes: the union of
+    /// its parts' frames, without their turns and scales, cut by its own clip. Nil for another layer.
+    func drawnExtent(_ layer: CALayer) -> CGRect? {
+        guard formViews.contains(where: { $0 is EffectGroupView && $0.layer === layer }) else { return nil }
+        var union = CGRect.null
+        for child in layer.sublayers ?? [] where !child.isHidden {
+            let own = drawnExtent(child) ?? child.bounds
+            union = union.union(own.offsetBy(dx: child.position.x - child.anchorPoint.x * child.bounds.width - child.bounds.minX,
+                                             dy: child.position.y - child.anchorPoint.y * child.bounds.height - child.bounds.minY))
+        }
+        if let clip = nashiLayerClipBounds(layer) { union = union.intersection(clip) }
+        return union
+    }
 }
 
 private extension ViewEngine {
@@ -472,6 +486,9 @@ extension Path {
         return result
     }
 }
+
+@_silgen_name("_NashiLayerClipBounds")
+private func nashiLayerClipBounds(_ layer: CALayer) -> CGRect?
 
 @_silgen_name("_NashiSetLayerClip")
 @MainActor

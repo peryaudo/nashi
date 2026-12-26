@@ -11,7 +11,7 @@ internal import NashiRuntime
 
 // Internal Swift ABI entry point defined in QuartzCore/CALayer.swift.
 @_silgen_name("_NashiAddLayerBlur")
-private func nashiAddLayerBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
+private func nashiAddLayerBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool, _ extent: CGRect?)
 @_silgen_name("_NashiRemoveLayerBlurs")
 private func nashiRemoveLayerBlurs(_ layer: CALayer)
 
@@ -626,8 +626,10 @@ internal struct SafeArea {
         let destination = drawingView ?? host
         let container = FormControlContainer(frame: destination.convert(snapped, from: host.window))
         control.frame = CGRect(x: 0, y: 0, width: snapped.width + overhang.width, height: snapped.height + overhang.height)
-        control.isUserInteractionEnabled = false
-        container.isUserInteractionEnabled = false
+        // A switch is what a touch hits (ViewBlur `blurred_control_frame_and_hit`). It handles no
+        // touch itself, which so reaches the hosting view.
+        control.isUserInteractionEnabled = control is UISwitch
+        container.isUserInteractionEnabled = control is UISwitch
         container.addSubview(control)
         destination.addSubview(container)
         formViews.append(container)
@@ -666,7 +668,7 @@ internal struct SafeArea {
                 group.composes = true
                 layers.append(group.layer)
             }
-            for layer in layers { nashiAddLayerBlur(layer, radius, opaque) }
+            for layer in layers { nashiAddLayerBlur(layer, radius, opaque, opaque ? self.drawnExtent(layer) : nil) }
             self.blurredLayers += layers
         }
     }
@@ -944,7 +946,11 @@ internal struct SafeArea {
         let hit = super.hitTest(point, with: event)
         // Hosted navigation handles SwiftUI gestures in this view and takes no touches itself,
         // while its UIKit inputs need direct input and responder focus.
-        guard hit === self else { return uncovered(hit, at: point) }
+        var view = hit
+        while let current = view, !(current is UISwitch), current !== self { view = current.superview }
+        // A bar takes the touches over a switch under it.
+        if let control = view as? UISwitch, isCovered(control, at: point) { return self }
+        guard hit === self || view is UISwitch else { return uncovered(hit, at: point) }
         for region in engine.searchInputRegions.reversed() {
             if let input = region.hitTest(region.convert(point, from: self), with: event),
                input is NavigationSearchFieldContent || input is NavigationSearchCloseButton {
