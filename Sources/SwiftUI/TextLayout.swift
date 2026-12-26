@@ -61,7 +61,7 @@ extension EnvironmentValues {
 }
 
 @_silgen_name("_NashiTrackedSize")
-private func nashiTrackedSize(_ font: UIFont) -> CGFloat?
+internal func nashiTrackedSize(_ font: UIFont) -> CGFloat?
 
 /// A text's size, its lines in their frames, the font they are set in, whether any is cut and each
 /// line's width without its trailing spaces.
@@ -98,56 +98,31 @@ extension Text {
         layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers).size
     }
 
-    // A named face falls back to the system font's Latin face, then both to its cascade.
-    static func runs(_ text: String, font: UIFont, face: FontFace) -> [(face: FontFace, text: String)]? {
+    // A named face falls back to the system font's Latin face, then both to its cascade. A
+    // character's face is found once, however often the lines that hold it are measured.
+    @MainActor static func runs(_ text: String, font: UIFont, face: FontFace) -> [(face: FontFace, text: String)]? {
         let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)
-        return face.runs(text, then: [{ bold ? SystemFontFaces.bold : SystemFontFaces.regular }]
-                         + SystemFontFaces.cascade(bold: bold, systemSize: nashiTrackedSize(font))) {
-            [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+        let tracked = nashiTrackedSize(font)
+        func found(_ character: Character) -> FontFace? {
+            let key = FallbackKey(face: ObjectIdentifier(face), bold: bold, tracked: tracked, character: character)
+            if let known = fallbackFaces[key] { return known.chosen }
+            let chosen = face.runs(String(character), then: [{ bold ? SystemFontFaces.bold : SystemFontFaces.regular }]
+                                   + SystemFontFaces.cascade(bold: bold, systemSize: tracked)) {
+                [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+            }?.first?.face
+            if let chosen { fallbackFaces[key] = (face, chosen) }
+            return chosen
         }
-    }
-
-    // The only word of a line: its one part between spaces, or the one of several that has a letter or a digit.
-    private static func loneWord(_ line: Substring) -> Substring? {
-        let parts = line.split(whereSeparator: \.isWhitespace)
-        let words = parts.count == 1 ? parts : parts.filter { $0.contains { $0.isLetter || $0.isNumber } }
-        return words.count == 1 ? words[0] : nil
-    }
-
-    /// The lines of a paragraph wider than `limit`, broken after spaces and hyphens where it can be.
-    static func wrapped(_ line: Substring, limit: CGFloat, width: (Substring) -> CGFloat) -> [Substring] {
-        var remaining = line
-        var wrapped: [Substring] = []
-        while !remaining.isEmpty {
-            var end = remaining.startIndex
-            var opportunity: String.Index?
-            while end < remaining.endIndex {
-                let next = remaining.index(after: end)
-                let char = remaining[end]
-                let candidate = remaining[..<next]
-                if width(candidate) > limit && !char.isWhitespace { break }
-                end = next
-                if char.isWhitespace || char == "-" { opportunity = end }
-            }
-            if end < remaining.endIndex, let opportunity { end = opportunity }
-            if end == remaining.startIndex { end = remaining.index(after: end) }
-            wrapped.append(remaining[..<end])
-            remaining = remaining[end...]
-        }
-        // Two lines with one word on the second take the word before it down, if that narrows the
-        // widest line (SwiftUI/Text memo, "Short final words"). Longer texts keep their breaks
-        // (SwiftUI/TextContents/sum_wrapping).
-        if wrapped.count == 2, loneWord(wrapped[1]) != nil {
-            let words = wrapped[0].split(whereSeparator: \.isWhitespace)
-            if words.count >= 2, let word = words.last {
-                let moved = [wrapped[0][..<word.startIndex], line[word.startIndex..<wrapped[1].endIndex]]
-                func widest(_ parts: [Substring]) -> CGFloat {
-                    parts.map { width(Substring($0.reversed().drop(while: \.isWhitespace).reversed())) }.max() ?? 0
-                }
-                if widest(moved) < widest(wrapped) { wrapped = moved }
+        var runs: [(face: FontFace, text: String)] = []
+        for character in text {
+            guard let selected = found(character) else { return nil }
+            if runs.last?.face === selected {
+                runs[runs.count - 1].text.append(character)
+            } else {
+                runs.append((selected, String(character)))
             }
         }
-        return wrapped
+        return runs.isEmpty ? [(face, text)] : runs
     }
 
     @MainActor static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
@@ -156,6 +131,10 @@ extension Text {
         let text = modifiers.cased(text)
         if modifiers.scaleFactor < 1 { return scaledLayout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers) }
         let scale = UIScreen.main.scale
+        let key = TextLayoutKey(text: text, font: font, tracked: nashiTrackedSize(font), face: ObjectIdentifier(face), proposal: [proposal.width, proposal.height],
+                                alignment: alignment, direction: direction, lineLimit: modifiers.lineLimit, lineFloor: modifiers.lineFloor,
+                                spacing: modifiers.spacing, truncation: modifiers.truncation, kerning: modifiers.kerning, scale: scale)
+        if let made = textLayouts[key] { return made.result }
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
         guard !text.isEmpty else { return (CGSize(width: 0, height: 14), [], font, false, []) }
         func widthWithFallback(_ text: String) -> CGFloat {
@@ -198,8 +177,10 @@ extension Text {
                                        alignment: alignment, direction: direction)
             .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(stack.lineHeight)) }
         let boundsWidth = boundedWidth(frames, limit: limit)
-        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(modifiers.height(of: count, in: stack, font: font))),
-                Array(zip(lines, frames)), font, truncated, widths.prefix(count).map(\.visible))
+        let result: TextLayoutResult = (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(modifiers.height(of: count, in: stack, font: font))),
+                                        Array(zip(lines, frames)), font, truncated, widths.prefix(count).map(\.visible))
+        textLayouts[key] = (face, result)
+        return result
     }
 
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,

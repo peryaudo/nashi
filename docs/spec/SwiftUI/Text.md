@@ -75,7 +75,8 @@ Fetched 2026-12-20, one page at a time, in their JSON form under `https://develo
 ### Size and wrapping
 
 - D17. A text takes just the space that its rendered lines need [Text], never more in width or height than the lines shown [W237]. Its width is that of its widest line [V.align].
-- D18. Offered a width too small for the text and no bound on the height, it wraps. Line breaks in the string are kept [Text] [V.align].
+- D18. Offered a width too small for the text and no bound on the height, it wraps. Line breaks in the string are kept [Text] [V.align]. Where the target
+  breaks a line is in [TextLineBreaks](TextLineBreaks.md).
 - D19. Where the space is too small in both, it wraps, tightens, scales and truncates [Text]. By default no line limit is in force: [limit] says that nil means none.
 - D20. The ideal size of a text does not wrap it: a fixed-size text may reach beyond its parent [fixed].
 - D21. Neighboring texts in a stack get a distance that follows their baselines [W237]; no number is given.

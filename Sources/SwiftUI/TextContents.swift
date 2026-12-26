@@ -775,6 +775,30 @@ private func slice(_ runs: [StyledRun], _ range: Range<Int>) -> [StyledRun] {
     return length
 }
 
+// What of a run decides where its lines break.
+private struct StyledShaping: Hashable {
+    var length: Int
+    var font: UIFont
+    var face: ObjectIdentifier
+    var metrics: [CGFloat]
+
+    init(_ run: StyledRun) {
+        length = run.string.utf8.count
+        font = run.font
+        face = ObjectIdentifier(run.face)
+        metrics = [run.spacing, run.baselineOffset, run.ascender, nashiTrackedSize(run.font) ?? 0]
+    }
+}
+
+private struct StyledBreakKey: Hashable {
+    var paragraph: String
+    var shaping: [StyledShaping]
+    var limit: CGFloat
+}
+
+// The runs keep the faces that the key names alive.
+@MainActor private var styledBreaks = RecentValues<StyledBreakKey, (runs: [StyledRun], lengths: [Int])>()
+
 private struct StyledLine {
     var runs: [StyledRun]
     var frame: CGRect
@@ -807,8 +831,16 @@ private struct StyledLayout {
             lines.append((pieces(paragraph), pieces(paragraph), style))
             continue
         }
-        for part in Text.wrapped(paragraph, limit: limit, width: { advance(pieces($0)) }) {
-            lines.append((pieces(part), pieces(paragraph[part.startIndex...]), style))
+        let shaping = pieces(paragraph).map { StyledShaping($0) }
+        let key = StyledBreakKey(paragraph: String(paragraph), shaping: shaping, limit: limit)
+        let lengths = styledBreaks[key]?.lengths
+            ?? Text.wrapped(paragraph, limit: limit, width: { advance(pieces($0)) }).map(\.count)
+        styledBreaks[key] = (pieces(paragraph), lengths)
+        var start = paragraph.startIndex
+        for length in lengths {
+            let end = paragraph.index(start, offsetBy: length)
+            lines.append((pieces(paragraph[start..<end]), pieces(paragraph[start...]), style))
+            start = end
         }
     }
     func metrics(_ runs: [StyledRun], _ style: StyledRun) -> (ascent: CGFloat, height: CGFloat, step: CGFloat) {
