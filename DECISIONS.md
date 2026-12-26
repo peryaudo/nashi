@@ -2438,3 +2438,16 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (5): where git cannot say which files are unchanged, the check says so on standard error and reads every file.
 - Decision (6): the nightly ran no license check, so it now runs one with `--no-store` and reports a failure in its regression line.
 - Decision (7): a check lists the tree's files once and hands the list to its parts. The warm run of the whole command, self-test included, stayed above a quarter of the old one while the self-test's checks listed their trees seven times each.
+
+## ADR-0372 — A run at once holds more parts than it compiles, longest first
+
+- Date: 2026-12-25.
+- Purpose: end the probe phase of a check when its work is done, not when a few hosts at a time have worked through it (item `harness/probe-phase-tail`).
+- Situation: a part held one of `AT_ONCE` places, a quarter of the CPUs, from its build to its last launch. Builds are about a tenth of a part; the rest is a host that runs probes one after another on less than one processor (`harness/probe-phase.md`).
+- Decision (1): a run holds `3 * AT_ONCE` parts, each in a slot, and at most `AT_ONCE` of them build or type-check at once, so that the memory the compilers take is bounded as before. A host takes about 80 MB.
+- Decision (2): the parts are taken longest first: those without a recorded time, by their number of probes, then by the seconds of their builds and launches in an earlier run, kept by module or area beside the shared record of probes that do not compile. The order decides no result.
+- Decision (3): each part prints when it began and ended, its builds and launches and the processors they kept busy, so that the landing's check records the times of the whole set.
+- Rejected: dividing a long area into several hosts (a probe's host would differ from that of a serial run); more builds at once (memory); times kept in the tree (they change on every run).
+- Consequence: up to 24 slot directories under `.build/stages/`. On a loaded machine a run takes a larger share of the processors and each host gets less of one.
+- Not measured: a quiet machine; the holdout; see `harness/probe-phase.md`.
+- Reversal: set `SLOTS = AT_ONCE` in `conformance/ProbeKit/Linux/runner.py`.

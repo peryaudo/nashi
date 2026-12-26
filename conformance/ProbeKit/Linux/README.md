@@ -30,6 +30,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
 | `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
+| `parttimes.py`, `test_parttimes.py` | the times of a run's parts ("Times") and their tests, with those of the order of the parts and of the limit on the parts that compile at once |
 | `test_shared.py` | the same for the record that the worktrees of one repository share ("Shared with other worktrees"): a fresh worktree with several hundred probes that do not compile, a probe whose source changed since the record, and the record, its directory and its lock as entries that cannot be used |
 | `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, probes whose errors only the builds find with one type-check a part, a failed job of few primary sources with its outputs among its arguments, and frontends that fail, are ended, or are of no source of the stage |
 | `test_build_daemon.py` | runs the tests of tools/build itself that start no compiler (`tools/build --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
@@ -504,12 +505,19 @@ after another in the worktree's stages, as before. The times of a full check by 
 
 ## At once
 
-A run through tools/build builds and runs its parts at once, at most a quarter as many as there are CPUs (`AT_ONCE`: each build uses every CPU), each in
-a slot of its own: `.build/stages/<n>/` of the worktree, `<n>` from 1 to 4, which the runs of both
-builds of one `tools/conform` share (`Pool`). `NASHI_CONFORM_SERIAL` set to anything but the
-empty string keeps the serial run, with the worktree's stages and builds of the worktree, for a
-comparison and for the tests; a runner given a stand-in for the gateway runs serially unless it is
-asked for this (`at_once`). In a run at once:
+A run through tools/build builds and runs its parts at once. It holds at most three quarters as
+many parts as there are CPUs (`SLOTS`), each in a slot of its own, `.build/stages/<n>/` of the
+worktree, which the runs of both builds of one `tools/conform` share (`Pool`); of those, at most a
+quarter as many as there are CPUs build or type-check at once (`AT_ONCE`: a build may use every
+CPU and takes most of the memory), and the others run their hosts, each of which runs its probes
+one after another on one CPU (ADR-ADRNUMBER). The parts are taken longest first: those no earlier
+run timed, by their number of probes, and then the others by the seconds their builds and launches
+took, which a run at once keeps by module or area in `part-times-<kind>.json` beside the shared
+record of probes that do not compile ("Shared with other worktrees"). The order decides no result;
+a record that is not in its format is ignored and written again. `NASHI_CONFORM_SERIAL` set to
+anything but the empty string keeps the serial run, with the worktree's stages and builds of the
+worktree, for a comparison and for the tests; a runner given a stand-in for the gateway runs
+serially unless it is asked for this (`at_once`). In a run at once:
 
 1. The worktree's stages are emptied, and one build of the worktree is asked for
    (`tools/build --json`, the package and every step for the Nashi target, with only
@@ -567,6 +575,17 @@ a run builds and runs them: `tools/build` and `make check` otherwise build
 `Stage.swift` alone, and a probe that has stopped compiling is `build_error` in the next run and
 fails no other build. Only a run that was killed outright leaves its stage behind, until the
 next run.
+
+## Times
+
+A run through tools/build, or at once, prints on standard error a line for each part as it ends
+(`parttimes.py`): its build, which is the toolchain's or the target's, its number, module or area
+and number of public probes, when it began and ended after the run began, how many builds and
+launches it made, the seconds of each and how many processors each kept busy, and the seconds of
+the rest, in which a part at once waits for a place to build in. A line at the end gives how many processors the parts kept busy over the whole run. The
+processor seconds of a build are those tools/build gives (`cpu_seconds` of its answer); those of
+a host are sampled while it runs, so a launch shorter than one sample counts none. A line holds
+no name of a probe and no count of the holdout's.
 
 ## Filters
 

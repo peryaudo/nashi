@@ -7,6 +7,7 @@ runner does, the files it owns, its protocol with the host, and what each failur
 stated in README.md beside this file; the result document itself is the contract of
 tools/comparator/README.md ("Documents"), and the table of probes that of tools/gen-registry.
 """
+import contextlib
 import copy
 import fcntl
 import hashlib
@@ -30,6 +31,7 @@ import traceback
 
 sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
 from hang_limit import HANG_LIMIT
+import parttimes
 
 PLAN_VERSION = 2
 RESULT_SCHEMA = 1
@@ -180,6 +182,7 @@ STAGE_KEPT = (".gitignore", "Stage.swift")
 # share (README.md, "Shared with other worktrees"): its format, where it lies below the main
 # checkout, git's common directory's parent, and how long git may take to say where that is.
 SHARED_FORMAT = 1
+TIMES_FORMAT = 1
 SHARED_PARTS = (".build", "conform", "conformance", "holdout", "shared")
 GIT_TIMEOUT = 60
 # The runner of a real build asks git for the record; a runner with stand-ins shares none unless given one.
@@ -190,6 +193,7 @@ ASK_GIT = object()
 SERIAL = "NASHI_CONFORM_SERIAL"
 HOST_STARTS = 3  # how often the system is asked to start the host before the run stops
 AT_ONCE = max(1, len(os.sched_getaffinity(0)) // 4)  # each build of a stage uses every CPU; a quarter as many run at once
+SLOTS = 3 * AT_ONCE  # parts held at once: a host runs its probes on one CPU, and only AT_ONCE of the parts compile
 STAGES = (".build", "stages")
 # How long a part waits for the lock of its slot before it takes the slot for another run's.
 SLOT_WAIT = 5.0
@@ -508,6 +512,7 @@ class Shared:
 
     def __init__(self, directory, kind):
         self.directory = directory
+        self.times_path = os.path.join(directory, "part-times-%s.json" % kind)
         self.path = os.path.join(directory, "not-compiled-%s.json" % kind)
         self.lock_path = os.path.join(directory, "lock")
         self.usable = True
@@ -567,6 +572,46 @@ class Shared:
             return {}
         return {identifier: {digest: set(roots) for digest, roots in found.items()} for identifier, found in record["probes"].items()}
 
+    def times(self):
+        """By a part's module or area, the seconds its builds and launches took when a run last
+        ran it: what a run at once orders its parts by, and nothing else."""
+        def read():
+            if not os.path.lexists(self.times_path):
+                return {}
+            what = "the record of the times of the parts"
+            try:
+                record = strict_json(read_regular(self.times_path, what), what)
+                if not isinstance(record, dict) or sorted(record) != ["format", "seconds"] or not same(record["format"], TIMES_FORMAT) \
+                        or not isinstance(record["seconds"], dict) \
+                        or not all(type(value) in (int, float) and math.isfinite(value) and value >= 0 for value in record["seconds"].values()):
+                    raise ValueError("%s is not in the runner's format" % what)
+            except ValueError as error:
+                sys.stderr.write("conform: %s; it is ignored and written again\n" % error)
+                return {}
+            return record["seconds"]
+        return self.locked(read) or {}
+
+    def keep_times(self, seconds):
+        """Adds the times of the parts that ran to the record, in place of their earlier ones."""
+        earlier = self.times()
+
+        def change():
+            record = {"format": TIMES_FORMAT, "seconds": dict(earlier, **{scope: round(value, 1) for scope, value in seconds.items()})}
+            self.write(self.times_path, record)
+        self.locked(change)
+
+    def write(self, path, record):
+        temporary = None
+        try:
+            handle, temporary = tempfile.mkstemp(dir=self.directory, prefix=".tmp-")
+            with os.fdopen(handle, "wb") as f:
+                f.write((json.dumps(record, indent=1, sort_keys=True) + "\n").encode())
+            os.replace(temporary, path)
+        except OSError as error:
+            if temporary is not None and os.path.lexists(temporary):
+                os.unlink(temporary)
+            self.give_up("the shared record cannot be written (%s)" % type(error).__name__)
+
     def known(self):
         """The digests of the sources the record holds, by probe."""
         return {identifier: set(found) for identifier, found in (self.locked(self.read) or {}).items()}
@@ -585,16 +630,7 @@ class Shared:
                 held.setdefault(identifier, {}).setdefault(digest, set()).add(root)
             probes = {identifier: {digest: sorted(roots) for digest, roots in sorted(found.items()) if roots} for identifier, found in sorted(held.items())}
             record = {"format": SHARED_FORMAT, "probes": {identifier: found for identifier, found in probes.items() if found}}
-            temporary = None
-            try:
-                handle, temporary = tempfile.mkstemp(dir=self.directory, prefix=".tmp-")
-                with os.fdopen(handle, "wb") as f:
-                    f.write((json.dumps(record, indent=1, sort_keys=True) + "\n").encode())
-                os.replace(temporary, self.path)
-            except OSError as error:
-                if temporary is not None and os.path.lexists(temporary):
-                    os.unlink(temporary)
-                self.give_up("the shared record cannot be written (%s)" % type(error).__name__)
+            self.write(self.path, record)
         if failed or compiled:
             self.locked(change)
 
@@ -620,15 +656,17 @@ def frontends(sources, cpus, parts=1):
 
 class Pool:
     """The slots of the builds of stages of one tools/conform process (README.md, "At once"): at
-    most `size` parts are built and run at once, each in a slot of its own, shared by the runs of
-    both builds. A slot is held by one part from its staging to the end of its launches, under
+    most `size` parts are built and run at once, each in a slot of its own, and at most `builders`
+    of them build or type-check at once; shared by the runs of both builds. A slot is held by one part from its staging to the end of its launches, under
     the lock `.build/stages/<n>/lock`, so no two runs stage into one directory. It also makes the
     build of the worktree that every build of a stage goes by once, and stops every part when one
     stops."""
 
-    def __init__(self, root, size=AT_ONCE):
+    def __init__(self, root, size=None, builders=None):
         self.root = os.path.abspath(root)
-        self.size = size
+        self.builders = builders or (AT_ONCE if size is None else size)
+        self.size = size = size or SLOTS
+        self.compiling = threading.BoundedSemaphore(self.builders)
         self.slots = queue.Queue()
         for slot in range(1, size + 1):
             self.slots.put(slot)
@@ -639,6 +677,8 @@ class Pool:
         self.base_lock = threading.Lock()
         self.users = 0
         self.core = None
+        # The moment the times of its parts count from, of both runs that share it.
+        self.origin = time.monotonic()
 
     def enter(self):
         """A run begins to use the pool. While one does, the core limit of this process is the one
@@ -684,6 +724,17 @@ class Pool:
                 raise Stop(FAILED, "%s is held by another run of this worktree; no two runs stage into one directory"
                            % os.path.join(*STAGES, "%d" % slot))
             return slot, lock
+
+    @contextlib.contextmanager
+    def permit(self):
+        """One of the `builders` places of those that compile, waited for until there is one."""
+        while not self.compiling.acquire(timeout=0.2):
+            self.check()
+        try:
+            self.check()
+            yield
+        finally:
+            self.compiling.release()
 
     def held(self):
         """How many parts hold a slot now."""
@@ -833,6 +884,9 @@ class Runner:
         self.quiet_list = False
         self.timing = {"base": 0.0, "builds": 0.0, "runs": 0.0}
         self.times = {}
+        # The record of the part being run (parttimes.Part), None outside one.
+        self.record = None
+        self.host_cpu = 0.0
         # The clock when the first build of the part being built was asked for, the builds asked
         # for of that part, and, from the first failed build of the run on, what the seconds
         # of the budget are counted from: the first build of the part that build was of.
@@ -1506,6 +1560,10 @@ class Runner:
             self.timing["builds" if counted else "base"] += time.monotonic() - began
         return answer
 
+    def permit(self):
+        """What a build or a type-check of a part at once holds while it runs (Pool.permit)."""
+        return contextlib.nullcontext() if self.slot is None else self.pool.permit()
+
     def one_build(self, counted=True, reserved=False):
         """One build by tools/build. Returns its answer (None for a build that
         succeeded) and, for a build that was ended, what shows that and of which kind of
@@ -1517,7 +1575,9 @@ class Runner:
         arguments = ["--json"] + ([] if self.cpus is None else ["--cpus", "%d" % self.cpus])
         if self.slot is not None:
             arguments += ["--slot", "%d" % self.slot, "--stage", self.kind]
-        status, out, err = self.tool(self.gateway + arguments, 4000, cwd=self.root)
+        with self.permit():
+            began = time.monotonic()
+            status, out, err = self.tool(self.gateway + arguments, 4000, cwd=self.root)
         if status == 4:
             raise Stop(FAILED, "tools/build did not answer")
         try:
@@ -1528,6 +1588,7 @@ class Runner:
                 if not (isinstance(item, dict) and isinstance(item.get("file"), str) and type(item.get("line")) is int and type(item.get("column")) is int
                         and isinstance(item.get("severity"), str) and isinstance(item.get("message"), str)):
                     raise ValueError("the answer of tools/build holds a diagnostic that is not one")
+            cpu = parttimes.build_cpu(answer)
         except ValueError as error:
             raise Stop(FAILED, "%s (status %d): %s" % (error, status, one_line(err[-300:])))
         if status not in (0, 3) or (status == 0) != answer["build_ok"]:
@@ -1537,6 +1598,8 @@ class Runner:
                 raise Stop(FAILED, "tools/build answered for another stage than that of slot %d for the %s" % (self.slot, self.kind))
             cpus = answer.get("cpus")
             self.slot_cpus = cpus if type(cpus) is int and cpus > 0 else None
+        if self.record is not None:
+            self.record.build(time.monotonic() - began, cpu)
         if answer["build_ok"]:
             return None, None
         # What harness/limited says of the scope, and what the compiler says of a command
@@ -1813,6 +1876,10 @@ class Runner:
         return None
 
     def type_check(self, answer, staged, table, rows):
+        with self.permit():
+            return self.checked(answer, staged, table, rows)
+
+    def checked(self, answer, staged, table, rows):
         """The diagnostics by probe of a type-check of every source of the stage, which the
         failed build `answer` compiled. The build system stops every job of a build once one
         has failed, so a failed build names the probes of the jobs that failed first and not
@@ -1849,7 +1916,7 @@ class Runner:
         every = os.path.join(work, "sources")
         self.replace(every, ("\n".join(sources) + "\n").encode())
         count = frontends(len(sources), self.slot_cpus or self.cpus or len(os.sched_getaffinity(0)),
-                          self.pool.held() if self.pool is not None else 1)
+                          min(self.pool.held(), self.pool.builders) if self.pool is not None else 1)
 
         def command(name, primaries):
             mine = os.path.join(work, name)
@@ -2195,6 +2262,7 @@ class Runner:
         clock = self.clock_of(batch[0])
         if clock is not None:
             environment["NASHI_CLOCK"] = clock
+        began, self.host_cpu = time.monotonic(), 0.0
         try:
             with open(log_path, "wb") as log:
                 process = self.start_host(self.limiter + [self.host, os.path.join(directory, "plan.txt"), os.path.join(directory, "out")],
@@ -2221,6 +2289,8 @@ class Runner:
                         self.pool.check()
         except OSError as error:
             raise Stop(FAILED, "the host cannot be launched (%s: %s)" % (type(error).__name__, error.strerror))
+        if self.record is not None:
+            self.record.launch(time.monotonic() - began, self.host_cpu)
         with open(log_path, "rb") as f:
             f.seek(max(0, os.path.getsize(log_path) - MAX_LOG))
             log = f.read().decode("utf-8", "replace")
@@ -2241,6 +2311,8 @@ class Runner:
                 return True
             except subprocess.TimeoutExpired:
                 pass
+            # The last sample of a host that goes on is what it used, less at most one wait.
+            self.host_cpu = max(self.host_cpu, parttimes.process_cpu(process.pid))
             try:
                 now = os.lstat(journal).st_size
             except FileNotFoundError:
@@ -2576,6 +2648,14 @@ class Runner:
                       "found": kept["found"], "earlier": sorted(set(kept["earlier"])), "carried": sorted(set(kept["carried"]) & set(kept["probes"]))}
             self.replace(os.path.join(self.sealed, self.list_name), list_bytes(merged))
 
+    def longest_first(self, parts):
+        """The order in which a run at once takes its parts, so that none that takes long begins
+        when the others are done: the parts no earlier run timed, by their probes, and then the
+        others by their time (README.md, "At once")."""
+        shared = self.shared_record()
+        seconds = {} if shared is None else shared.times()
+        return sorted(range(len(parts)), key=lambda index: (-seconds.get(parts[index][0], math.inf), -len(parts[index][1])))
+
     def at_once_parts(self, parts, own, probes, part_of):
         """Builds, self-checks and runs the parts at once, each in a slot of the pool with a
         runner of its own (README.md, "At once"), and returns what `part_of` returned for each,
@@ -2607,7 +2687,7 @@ class Runner:
                     self.replace(os.path.join(directory, self.list_name), data)
             done, stops = [None] * len(parts), [None] * len(parts)
             order = queue.Queue()
-            for index in range(len(parts)):
+            for index in self.longest_first(parts):
                 order.put(index)
 
             def work():
@@ -2744,11 +2824,15 @@ class Runner:
         self.parts_probes, self.parts_left_out = len(built), 0
         excluded = {}
         began = time.monotonic()
+        records, order_of = [], {id(part): number for number, (_, part) in enumerate(parts)}
 
         def part_of(runner, area, part, own):
             """Builds, self-checks and runs one part with `runner`. Returns what its build left
             out and the probes of other modules it writes the documents of too."""
             taken = {probe.id for probe in part}
+            number = order_of[id(part)]
+            runner.record = parttimes.Part(runner.kind, number, area, sum(not probe.holdout for probe in part), time.monotonic())
+            records.append(runner.record)
             runner.begin_part()
             token, left = runner.build(part, own, [probe for probe in probes if probe.id not in taken], area)
             with self.budget.lock:
@@ -2774,6 +2858,11 @@ class Runner:
                     repeated.append((base, attempt))
                 else:
                     self.times.update({(probe.holdout, probe.id): probe.counted for probe in attempt})
+            runner.record.ended = time.monotonic()
+            if at_once or self.real_build:
+                sys.stderr.write(parttimes.line(runner.record, origin) + "\n")
+                sys.stderr.flush()
+            runner.record = None
             with self.budget.lock:
                 self.timing["runs"] += time.monotonic() - ran
             return left, more, repeated
@@ -2781,8 +2870,12 @@ class Runner:
         # A run of one part has nothing to run beside it, unless it shares a pool with the run of
         # the other build (tools/conform), whose builds must not meet the worktree's stages.
         at_once = self.at_once and (len(parts) > 1 or self.pool is not None)
+        origin = self.pool.origin if self.pool is not None else began
         if at_once:
             done = self.at_once_parts(parts, own, probes, part_of)
+            shared = None if self.requested_areas else self.shared_record()
+            if shared is not None:
+                shared.keep_times({record.scope: record.build_seconds + record.host_seconds for record in records if record.scope})
         else:
             done = [part_of(self, area, part, own) for area, part in parts]
         for left, more, _ in done:
@@ -2795,6 +2888,8 @@ class Runner:
                             time.monotonic() - began, self.builds, self.timing["builds"], "" if not at_once else
                             " after the build of the worktree of %d seconds" % self.timing["base"], self.timing["runs"],
                             ", summed over the parts" if at_once else ""))
+            if records:
+                sys.stderr.write(parttimes.summary(records, origin, time.monotonic(), len(os.sched_getaffinity(0))) + "\n")
             sys.stderr.flush()
         # Written when every part is settled: a run that stops leaves no result.
         for probe in selected:

@@ -68,6 +68,7 @@ import importlib.util
 import json
 import os
 import re
+import resource
 import shlex
 import shutil
 import stat
@@ -1202,6 +1203,7 @@ def main():
         return 2
     except (Failed, OSError) as error:
         say(log_path, error if isinstance(error, Failed) else "%s: %s" % (error.filename or "a file", error.strerror))
+    result["cpu_seconds"] = sum(used.ru_utime + used.ru_stime for used in map(resource.getrusage, (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)))
     result["ok"] = result["build_ok"] and result["tests_ok"] is not False
     result.update(diagnostics=diagnostics(log_path, package), log=log_path, tail="" if result["ok"] and not args.macro_plugin_trial else tail(log_path))
     note = ""
