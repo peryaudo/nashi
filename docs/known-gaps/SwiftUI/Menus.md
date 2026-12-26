@@ -35,6 +35,10 @@ What still differs from the recorded menus (`Tests/MenuLookApp`; the memo, M1 to
 - An open submenu replaces the menu: the menu is not kept behind it, narrowed to 242.5. The submenu's plate stands 3.5 points lower than on iOS and is 1 point
   higher: the separator under its first row takes 21, as every other does, where iOS gives that one 20, so the submenu's items stand 4.6 points lower.
   Where a submenu of a menu that opened upward stands is not recorded; the target puts it by the same rule.
+- The preview of a context menu casts the menu's faint shadow, where iOS casts a darker one: just under the recorded custom preview iOS has
+  (182, 181, 184) to (184, 184, 187) and the target (195, 194, 199) to (196, 195, 200) (at most 15 of 255). Beside the lifted view of the menu
+  without a preview iOS has (189, 189, 193) to (196, 197, 201), the target (202, 201, 206) to (205, 204, 209) (at most 16; part of it is the
+  missing 1.15).
 - Behind a context menu a white app is (206, 205, 210) where iOS has (206, 206, 210): the recorded dimming color, rounded as the target blends
   (at most 1 of 255).
 - Scroll indicators and the animation are not compared; a context menu in the dark style is not recorded.
