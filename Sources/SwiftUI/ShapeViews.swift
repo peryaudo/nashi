@@ -29,7 +29,7 @@ internal struct ShapePaint {
         guard !HiddenLayout.active else { return [:] }
         guard var paint else { nashiUnimplemented(api) }
         paint.mapping = pathRect
-        var (path, drawn) = strokeDrawing(of: shape, in: pathRect, paint: paint) ?? (node.shapePathInput!.path, paint)
+        var (path, drawn) = strokeDrawing(of: shape, in: pathRect, paint: paint) ?? (node.shapePathInput!.path.drawnOutline, paint)
         if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: pathRect.width) }
         engine.accessibility.shape(in: rect)
         engine.drawShape(path, paint: engine.animatedPaint(drawn, of: node), at: aligned.origin)

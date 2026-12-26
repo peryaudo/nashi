@@ -169,8 +169,26 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
   styles (`pixels_corner_circular`); the shape beside its `path(in:)` filled as a `Path` view (`pixels_corner_path_view`); a gradient of two equal stops and one to mid gray
   (`pixels_corner_gradient`); both edges of `stroke` and `strokeBorder` (`pixels_corner_stroked`); `clipShape` (`pixels_corner_clipped`); and smaller sizes (`pixels_corner_sizes`).
 
+## The drawn edge of continuous corners
+
+The answer to U27, from the eight `pixels_corner_*` probes.
+
+- What is filled, stroked or clipped to is not the outline `path(in:)` gives. A `Path` view of that outline is drawn as the shape is (`pixels_corner_path_view`), and so are a gradient fill and
+  `clipShape` (`pixels_corner_gradient`, `pixels_corner_clipped`).
+- A corner is two halves, each from a side to the diagonal. A half along a side of half length `h`, with radius `r` at most half the smaller side, lies between two curves by
+  `g = clamp((1.528665 r - h) / (0.528665 r), 0, 1)`: at 0 the roomy continuous curve, whose tail runs further along the side than that of `path(in:)`, and at 1 the quarter circle.
+  1.528665 is the extent of the continuous corner of `path(in:)` (`continuous_small`). So a square with `r = h` shows a circle, and a capsule's corner is circular across the short side
+  and still continuous along the long one (`pixels_corner_continuous_oblong`, `pixels_corner_circular`).
+- A half ends at the middle of its side. Where its curve gets there before it has reached the side, the outline stays inside the frame by that much: under a pixel at 330 points
+  (`pixels_corner_continuous_square`).
+- The control points of the two curves are fitted to the recorded edges of all eight probes together, with the weight above; no page gives them. The pixels of an antialiased edge are spread
+  wider on iOS than on the target; see [the gaps file](../../known-gaps/SwiftUI/ShapeKinds.md).
+
 ## Not probed
 
+- What is drawn for elliptical corners (`cornerSize` with two lengths), for `UnevenRoundedRectangle`, for a continuous rounded rectangle put into a `Path` with a transform or beside other
+  elements, and in a `Canvas`. Nashi applies the rule of each half to elliptical corners, with its side's radius, and draws the others by their elements. Would settle: the pixel rows of
+  `pixels_corner_*` for each.
 - The child evaluation counts after a state change for these shapes are outside the goal.
 - U18 for a path built from lines, at a point outside the shape but inside its bounds, level with a vertex that only one side of the shape has and where the boundary goes on in the same
   vertical direction: whether the two edges that meet there count once or twice is not recorded. Would settle: `contains` by both fill rules at (90, 50) for the closed polygon through (0, 0),

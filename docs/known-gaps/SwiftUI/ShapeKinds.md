@@ -34,6 +34,13 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 - `nan_input_stroked`: all four records. The oracle records 29 elements of NaN for `origin` and `size`, 31 finite and NaN elements with bounds (0, 2, 110, 70) for `radius` and 20 NaN elements for
   `lineWidth`; the target gives an empty outline for each, so that nothing is drawn. The elements follow no rule found.
 - `infinite_input_stroked`: the record `lineWidth` alone. The oracle records 20 elements of NaN and bounds that reach about 1.7e38 to each side of zero; the target gives an empty outline.
+- `pixels_corner_circular`, `pixels_corner_clipped`, `pixels_corner_continuous_oblong`, `pixels_corner_continuous_square`, `pixels_corner_gradient`, `pixels_corner_path_view`,
+  `pixels_corner_sizes`, `pixels_corner_stroked`: the pixels of the antialiased edges, which iOS spreads over about 1.2 pixels and the target covers by their area (PROMPT.md §7.6,
+  "Single pixels in a line of an app"). The largest difference of a gray is 0.58. Where an edge runs almost along the row or column read, a small difference in depth moves the first
+  painted index far: by up to 23 pixels in the topmost pixel row (`r065`), and up to 9 pixels in a row near the inner edge of a wide stroke. Outside the topmost row of filled shapes the edge
+  estimated along a row or column differs by at most 0.92 pixels. The colors of the outermost edge pixels are unequal in most cases, circles and circular corners included.
+- Continuous corners in a `Canvas`, in `UnevenRoundedRectangle`, and in the outline that `stroke(style:)` returns (filled without antialiasing by `strokeBorder(antialiased: false)`, or
+  as the fill of a pen that covers the whole shape) are drawn by `path(in:)`, not by the drawn edge of the memo. Not verified against the oracle.
 - `column_rows_filled_circle`, `column_rows_three_circles`: the colors of the two outermost rows of the filled circle of 90 points, where the oracle records full ink (0) and the target 3/255 (largest
   difference 0.012). `column_rows_fractional_sizes`: the same 3/255 on the circle of 90.5 points, and on the circle of 80 2/9 points 0.502 recorded and 0.514 on the target where the edge halves a pixel,
   and 0 and 0.012 where it does not. The frames and the first and last painted rows of every shape in the column probes equal the oracle's. These are single pixels of an antialiased edge

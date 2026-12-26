@@ -384,7 +384,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
                 // The recorded edges are smooth with and without `antialiased`.
                 nashiSetLayerClip(group.layer, CGPath(rect: frame, transform: nil), false, true)
             case let .clipShape(shape, style):
-                var path = shape.path(in: CGRect(origin: .zero, size: rect.size))
+                var path = shape.path(in: CGRect(origin: .zero, size: rect.size)).drawnOutline
                 if rightToLeft { path = path.mirrored(width: rect.width) }
                 nashiSetLayerClip(group.layer, path.cgPath(at: frame.origin), style.isEOFilled, style.isAntialiased)
             default: break

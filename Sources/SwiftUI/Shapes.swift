@@ -112,6 +112,9 @@ extension Path {
         let ry = min(max(0, cornerSize.height), limit)
         rectangleBounds = nil
         roundedBounds = elements.isEmpty ? rect.applying(transform) : nil
+        let drawnCorners = continuous && elements.isEmpty && transform == .identity && rx > 0 && ry > 0 &&
+            [rect.minX, rect.minY, rect.width, rect.height].allSatisfy(\.isFinite)
+        continuousCorners = drawnCorners ? ContinuousCorners(rect: rect.standardized, radii: CGSize(width: rx, height: ry)) : nil
         representation = elements.isEmpty ? (rx == 0 || ry == 0 ? .degenerateRounded : .rounded) : .elements
         // Normalized corner coordinates from continuous_small and rounded_circular.
         let extent: CGFloat = continuous ? 1.52866495 : 1

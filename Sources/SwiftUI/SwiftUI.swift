@@ -669,6 +669,7 @@ extension NavigationViewStyle where Self == StackNavigationViewStyle {
     @usableFromInline internal var representation: Representation = .empty
     @usableFromInline internal var rectangleBounds: CGRect? = nil
     @usableFromInline internal var roundedBounds: CGRect? = nil
+    @usableFromInline internal var continuousCorners: ContinuousCorners? = nil
     @usableFromInline internal enum Representation: Equatable, Sendable {
         case empty, rectangle, rounded, degenerateRounded, ellipse, stroked, elements
     }

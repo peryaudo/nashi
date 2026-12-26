@@ -416,10 +416,12 @@ internal func strokeDrawing(of shape: any Shape, in rect: CGRect, paint: ShapePa
     guard case .fill(let fill) = paint.operation, fill.isAntialiased,
           let stroked = shape as? any StrokeDrawnShape, stroked.style.lineWidth.isFinite,
           stroked.style.miterLimit.isFinite, stroked.style.hasNumberDashes else { return nil }
-    let path = stroked.traced(in: rect)
+    let traced = stroked.traced(in: rect)
+    let path = traced.drawnOutline
     guard path.hasFiniteElements else { return nil }
     let half = stroked.style.lineWidth / 2
-    guard path.turns(within: half) else { return nil }
+    // The outline of `path(in:)` is not the one of what is drawn of a continuous corner.
+    guard path != traced || path.turns(within: half) else { return nil }
     // A solid pen as wide as a convex shape leaves no hole, so the outer contour alone is filled,
     // which costs far less to rasterize than the chords below.
     let bounds = path.boundingRect
