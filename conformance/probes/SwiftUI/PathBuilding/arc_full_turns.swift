@@ -52,4 +52,16 @@ func probe_SwiftUI_PathBuilding_arc_full_turns(_ r: Recorder) {
             r.record("end\(Int(degrees))_" + (clockwise ? "cw" : "ccw"), values(path))
         }
     }
+    for clockwise in [false, true] {
+        let suffix = clockwise ? "cw" : "ccw"
+        for (name, start, end) in [("twice", 0.0, 720.0), ("twiceBack", 0, -720), ("quarterOn", 90, 450), ("quarterBack", 90, -270)] {
+            r.record(name + "_" + suffix, values(built {
+                $0.addArc(center: point(100, 60), radius: 30, startAngle: .degrees(start), endAngle: .degrees(end), clockwise: clockwise)
+            }))
+        }
+        r.record("afterLine_" + suffix, values(built {
+            $0.move(to: point(5, 5)); $0.addLine(to: point(20, 8))
+            $0.addArc(center: point(100, 60), radius: 30, startAngle: .degrees(0), endAngle: .degrees(360), clockwise: clockwise)
+        }))
+    }
 }

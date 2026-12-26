@@ -45,4 +45,6 @@ private func built(_ body: (inout Path) -> Void) -> Path {
 @MainActor
 func probe_SwiftUI_PathBuilding_curve_empty_path(_ r: Recorder) {
     r.record("cubic", values(built { $0.addCurve(to: point(40, 50), control1: point(10, 60), control2: point(30, 5)) }))
+    r.record("leftBelow", values(built { $0.addCurve(to: point(-40, 50), control1: point(-90, 60), control2: point(-30, 15)) }))
+    r.record("above", values(built { $0.addCurve(to: point(40, -50), control1: point(10, -60), control2: point(30, -5)) }))
 }

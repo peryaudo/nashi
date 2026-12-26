@@ -54,4 +54,10 @@ func probe_SwiftUI_PathBuilding_trim_closed_whole(_ r: Recorder) {
     let triangle = built { $0.addLines([point(0, 0), point(30, 0), point(30, 40)]); $0.closeSubpath() }
     r.record("triangle", values(triangle.trimmedPath(from: 0, to: 1)))
     r.record("triangleHalf", values(triangle.trimmedPath(from: 0.5, to: 1)))
+    let followed = built {
+        $0.addLines([point(0, 0), point(30, 0), point(30, 40)]); $0.closeSubpath()
+        $0.move(to: point(100, 0)); $0.addLine(to: point(100, 80))
+    }
+    r.record("triangleThenPart", values(followed.trimmedPath(from: 0, to: 0.8)))
+    r.record("triangleOnly", values(followed.trimmedPath(from: 0, to: 0.6)))
 }

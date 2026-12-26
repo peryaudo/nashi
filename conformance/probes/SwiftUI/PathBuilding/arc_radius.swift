@@ -55,4 +55,11 @@ func probe_SwiftUI_PathBuilding_arc_radius(_ r: Recorder) {
         }
         r.record("relative\(Int(radius * 2))", values(relative))
     }
+    for (place, center) in [("near", point(70, 40)), ("far", point(1000, 500))] {
+        for radius in [CGFloat(0.25), 0.5, 1, 3] {
+            r.record(place + String(Int(radius * 4)), values(built {
+                $0.addRelativeArc(center: center, radius: radius, startAngle: .degrees(45), delta: .degrees(135))
+            }))
+        }
+    }
 }

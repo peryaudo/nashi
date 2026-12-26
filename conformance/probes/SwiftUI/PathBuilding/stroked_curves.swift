@@ -50,4 +50,29 @@ func probe_SwiftUI_PathBuilding_stroked_curves(_ r: Recorder) {
     r.record("dashed", values(line.strokedPath(StrokeStyle(lineWidth: 4, dash: [20, 10]))))
     r.record("zeroWidth", values(line.strokedPath(StrokeStyle(lineWidth: 0))))
     r.record("empty", values(Path().strokedPath(StrokeStyle(lineWidth: 5))))
+    // one curve per record, from (0, 0) to (100, 0) or nearby
+    let cubics: [(String, CGPoint, CGPoint, CGPoint)] = [
+        ("gentle", point(100, 0), point(30, 20), point(70, 20)),
+        ("sharp", point(40, 0), point(160, 90), point(-120, 90)),
+        ("sShaped", point(100, 0), point(40, 70), point(60, -70)),
+        ("nearlyStraight", point(100, 0), point(33, 1), point(66, 1))
+    ]
+    let quads: [(String, CGPoint, CGPoint)] = [
+        ("gentle", point(100, 0), point(50, 30)),
+        ("sharp", point(20, 0), point(120, 90)),
+        ("sShaped", point(100, 60), point(100, 0)),
+        ("nearlyStraight", point(100, 0), point(50, 1))
+    ]
+    for width in [CGFloat(1), 10, 40] {
+        let style = StrokeStyle(lineWidth: width, lineCap: .butt)
+        for (name, end, first, second) in cubics {
+            let path = built { $0.move(to: point(0, 0)); $0.addCurve(to: end, control1: first, control2: second) }
+            r.record("cubic_" + name + "_" + String(Int(width)), values(path.strokedPath(style)))
+        }
+        for (name, end, control) in quads {
+            let path = built { $0.move(to: point(0, 0)); $0.addQuadCurve(to: end, control: control) }
+            r.record("quad_" + name + "_" + String(Int(width)), values(path.strokedPath(style)))
+        }
+    }
+    r.record("roundCapCubic", values(curve.strokedPath(StrokeStyle(lineWidth: 14, lineCap: .round, lineJoin: .round))))
 }

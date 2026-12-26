@@ -139,8 +139,14 @@ Shape and drawing
 
 ## Unspecified
 
-The turns of a sweep of 720 degrees or more against the asked direction; whether a whole 0 to 360 `addArc` closes on a non-empty path, and from other start angles; a partial
-trim that keeps a closed subpath whole, or a whole quadratic segment.
+The records below were added to the probes after the answers above, and the oracle has not answered them yet.
+
+- The outlines of single cubics and quadratics of four shapes at widths 1, 10 and 40 (`stroked_curves`), and with round caps and joins of a sharp polyline and a cubic
+  (`stroked_lines`, `stroked_curves`).
+- Whether the start (0, 1.875) of a curve's box on an empty path holds for points at negative coordinates (`curve_empty_path`, `quad_empty_path`).
+- The box of relative arcs of radius 0.25 to 3 at two centers (`arc_radius`).
+- Sweeps of 720 degrees with and against the asked direction, whole turns from 90 degrees, and a whole 0 to 360 `addArc` after an open line (`arc_full_turns`).
+- A partial trim that keeps a closed subpath whole, or a whole quadratic segment (`trim_closed_whole`, `trim_curve_pieces`).
 
 ## Not probed
 

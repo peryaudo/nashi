@@ -55,4 +55,9 @@ func probe_SwiftUI_PathBuilding_stroked_lines(_ r: Recorder) {
         r.record(name, values(stroked))
         r.record(name + "Equals", stroked == path.stroke(style: style).path(in: area))
     }
+    let zigzag = built { $0.addLines([point(10, 80), point(30, 10), point(45, 75), point(120, 60), point(50, 55)]) }
+    for width in [CGFloat(6), 20] {
+        let style = StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round)
+        r.record("zigzag" + String(Int(width)), values(zigzag.strokedPath(style)))
+    }
 }

@@ -45,4 +45,6 @@ private func built(_ body: (inout Path) -> Void) -> Path {
 @MainActor
 func probe_SwiftUI_PathBuilding_quad_empty_path(_ r: Recorder) {
     r.record("quad", values(built { $0.addQuadCurve(to: point(40, 50), control: point(10, 60)) }))
+    r.record("leftBelow", values(built { $0.addQuadCurve(to: point(-40, 50), control: point(-90, 60)) }))
+    r.record("above", values(built { $0.addQuadCurve(to: point(40, -50), control: point(10, -60)) }))
 }

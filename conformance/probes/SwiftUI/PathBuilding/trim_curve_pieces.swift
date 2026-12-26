@@ -53,4 +53,10 @@ func probe_SwiftUI_PathBuilding_trim_curve_pieces(_ r: Recorder) {
     r.record("otherCubic", values(other.trimmedPath(from: 0.35, to: 0.9)))
     r.record("eighth", values(circle.trimmedPath(from: 0, to: 0.125)))
     r.record("middle", values(circle.trimmedPath(from: 0.3, to: 0.6)))
+    let joined = built {
+        $0.move(to: point(0, 0)); $0.addLine(to: point(50, 0))
+        $0.addQuadCurve(to: point(150, 0), control: point(100, 80)); $0.addLine(to: point(200, 0))
+    }
+    r.record("wholeQuadCutBefore", values(joined.trimmedPath(from: 0.1, to: 1)))
+    r.record("wholeQuadCutAfter", values(joined.trimmedPath(from: 0, to: 0.9)))
 }
