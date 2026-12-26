@@ -126,7 +126,8 @@ and every field one kind of dot.
 - `look_border_corner_{light,dark}`: the corner is that of `UIBezierPath(roundedRect:cornerRadius:)` with radius 5,
   and the inside's with a radius one pixel less. Antialiased pixels differ by up to 9/255 (the gaps file).
 - `SwiftUI/TextFields/look_rounded_border_vertical` (light): the vertical field's line is one pixel wide, centered on
-  the edge, in `UIColor.opaqueSeparator`.
+  the edge, in `UIColor.opaqueSeparator`. `_vertical_dark`, `_vertical_disabled` and `_vertical_disabled_dark` ask for
+  the dark style and the disabled field; not recorded yet, so what the target draws there is not established.
 - `look_secure_dots_{17,34,51}`: `layer.render(in:)` has one filled circle a character in the text color, and
   `drawHierarchy` has nothing of them. In pixels, for 17, 34 and 51 points: a dot is 22, 42 and 63 wide and high; six
   begin at 5, 35, 66, 97, 128, 159; 10, 72, 135, 198, 261, 324; and 15, 108, 201, 295, 388, 482; the rows are 50-72,

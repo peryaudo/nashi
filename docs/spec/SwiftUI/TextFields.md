@@ -11,9 +11,10 @@ requests in [SessionRequests](../NashiHost/SessionRequests.md). What is left out
 
 "Documented behavior" comes from documentation. "Oracle answers" are what the public probes under
 `conformance/probes/SwiftUI/TextFields/` record; each names its probe. The set is bounded to 70 public probes,
-beside the four `look_rounded_border_*` probes of the item `UIKit/TextFieldLook`, which its goal counts. These record
+beside the seven `look_rounded_border_*` probes of the item `UIKit/TextFieldLook`, which its goal counts. These record
 the frame, the pixels across the top and left edges and the middle color of a `.roundedBorder` field 150 points wide:
-a one-line `TextField` in the light and the dark style, a vertical one, and a `SecureField` with 6 characters, which
+a one-line `TextField` in the light and the dark style, a vertical one in both styles, enabled and disabled (of these
+four only the light, enabled one is recorded yet), and a `SecureField` with 6 characters, which
 also records the dots' columns and rows, which `drawHierarchy` leaves out. What they show of the border is in
 [TextInput](../UIKit/TextInput.md), "Drawing".
 
