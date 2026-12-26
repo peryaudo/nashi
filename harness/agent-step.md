@@ -173,11 +173,13 @@ this form the process is no app here and is waited for as any other.
 A command at work has started the app when one of the `starters` is a
 running descendant of the runner, outside every app: a build or test that
 drives its app keeps it, also after its `nashi run` has exited. While
-`nashi run --wait` waits for the app, a shell with `-c`, `timeout` and the
-worker of `harness/long-run` above it only wait for it and are no such
-command; the app is ended, `nashi run` and these wrappers end with it, and
-their exit statuses, when they come within five seconds, are no result of a
-command. A shell that runs a script file is a command.
+`nashi run --wait` waits for the app, `timeout` and the worker of
+`harness/long-run` above it only wait for it and are no such command; the
+app is ended, `nashi run` and these wrappers end with it, and their exit
+statuses, when they come within five seconds, are no result of a command.
+A shell that is still above `nashi run` is a command at work, also with
+`-c`: what it does next cannot be told from its process, and a shell with
+nothing else to do has already become its command.
 
 In `steps.jsonl`, `ended_processes` lists each process the runner ended,
 at this bound, at the step cap, on a stop signal or as an app of `nashi run`,

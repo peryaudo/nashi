@@ -12753,12 +12753,13 @@ def running(pid):
         self.install_app()
         for name in ("long-run", "long_run_worker.py"):
             shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
-        # Behind a shell, as a session's tool starts a command, and behind long-run.
+        # Behind wrappers that have nothing else to do: `timeout`, and the worker of long-run.
         ran, turns, step = self.claude_turns(self.NASHI_RUN + f"""
-command = " ".join(nashi("run", "demo", "--wait"))
-subprocess.Popen(["bash", "-c", command + " > waited 2>&1; echo $? > status"], start_new_session=True)
+with open("waited", "w") as output:
+    subprocess.Popen(["timeout", "{HANG_LIMIT}", *nashi("run", "demo", "--wait")], stdout=output,
+                     stderr=subprocess.STDOUT, start_new_session=True)
 apps_recorded(1)
-subprocess.run(["harness/long-run", "start", "waiting", "bash", "-c", command + "; true"],
+subprocess.run(["harness/long-run", "start", "waiting", *nashi("run", "demo", "--wait")],
                check=True, capture_output=True, timeout={HANG_LIMIT})
 apps_recorded(2)
 """)
@@ -12767,7 +12768,7 @@ apps_recorded(2)
         self.assert_apps_ended(step, self.app_pids())
         self.assertEqual(len(step["ended_processes"]), 4)
         self.assertNotIn("continuations", step)
-        self.assertEqual(Path(self.root, "status").read_text(), "4\n")
+        self.assertEqual(Path(self.root, ".harness/long-run/waiting/exit").read_text(), "4\n")
         self.assertIn("app exited with status -9", Path(self.root, "waited").read_text())
 
     def test_an_app_beside_a_command_still_at_work_is_ended_and_the_command_waited_for(self):
@@ -12821,6 +12822,41 @@ if turn == 0:
         self.assertEqual(Path(self.root, "alive").read_text(), "[True, True, True, True] None")
         self.assertEqual(len(turns), 2)
         self.assert_apps_ended(step, self.app_pids())
+        self.assertEqual([r["reason"] for r in step["continuations"]], ["running command"])
+
+    def test_a_shell_with_more_to_do_keeps_the_app_that_its_run_waits_for(self):
+        self.make_rebase(0, conflict=False)
+        self.install_app()
+        for name in ("long-run", "long_run_worker.py"):
+            shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
+        # What the shell goes on to do while its own `nashi run --wait` waits: it looks at the app.
+        check = self.NASHI_RUN + """
+own = int(sys.argv[1])
+apps_recorded(2)
+time.sleep(2)
+pid = int(Path("apps").read_text().splitlines()[own].split()[0])
+Path(f"alive{own}").write_text(str(running(pid)))
+"""
+        ran, turns, step = self.claude_turns(self.NASHI_RUN + f"""
+import shlex
+write_check = Path("check.py").write_text({check!r})
+if turn == 0:
+    def script(own):
+        return (shlex.join(nashi("run", "demo", "--wait")) + " > /dev/null 2>&1 & "
+                + shlex.join([sys.executable, "check.py", str(own)]))
+    subprocess.Popen(["bash", "-c", script(0)], start_new_session=True)
+    apps_recorded(1)
+    subprocess.run(["harness/long-run", "start", "driving", "bash", "-c", script(1)],
+                   check=True, capture_output=True, timeout={HANG_LIMIT})
+    apps_recorded(2)
+""")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual([Path(self.root, f"alive{own}").read_text() for own in (0, 1)], ["True", "True"])
+        self.assertEqual(len(turns), 2)
+        # The runner ends the first shell's app; the worker of long-run ends what its command left.
+        self.assert_apps_ended(step, self.app_pids()[:2])
+        for pid in self.app_pids()[2:]:
+            self.assertFalse(Path("/proc", str(pid)).exists(), pid)
         self.assertEqual([r["reason"] for r in step["continuations"]], ["running command"])
 
     def test_a_record_that_a_process_began_after_or_that_names_no_starters_ends_nothing(self):

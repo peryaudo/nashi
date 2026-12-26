@@ -58,7 +58,6 @@ import argparse
 import ctypes
 from contextlib import ExitStack, contextmanager
 import hashlib
-import itertools
 import json
 import os
 import re
@@ -800,15 +799,10 @@ def waits_for_app(pid):
 
 
 def only_waits(pid):
-    """Whether a process above a `nashi run --wait` is no command of its own, but its wrapper."""
+    """Whether a process above a `nashi run --wait` has nothing else to do than to wait for it.
+    A shell with nothing else to do becomes its command, so one that is still there is at work."""
     argv = command_line(pid)
-    if not argv:
-        return False
-    name = os.path.basename(argv[0])
-    if name in {"sh", "bash", "dash", "zsh"}:
-        options = itertools.takewhile(lambda word: word.startswith("-"), argv[1:])
-        return any("c" in word and not word.startswith("--") for word in options)
-    return name == "timeout" or runs_long_run(pid)
+    return bool(argv) and (os.path.basename(argv[0]) == "timeout" or runs_long_run(pid))
 
 
 def left_apps(trees, table, ended_sessions):
