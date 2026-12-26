@@ -82,10 +82,7 @@ S stands for `https://developer.apple.com/documentation/swiftui`, V for S/view, 
 
 - A probe reads a number of lines from the height: with a test font of line height `h` and no line spacing, `height / h`. With line spacing `s`,
   D7 suggests `n * h + (n - 1) * s`; question S1 confirms it.
-- One rule for the step from a line's top to the next: line height plus `s` where `s > 0`, else line height plus the leading. Only a text style's
-  system font has a leading here ([CustomFonts](CustomFonts.md) O16). So the spacing takes the leading's place, which D7's wording of `s` as the
-  room between two lines asks for; S1-S3 show it for a font without one. The reserved height of L7 is apart from this rule.
-- One rule for the blanks of a shortened line: no white space stands on either side of the ellipsis, under `head`, `middle` and `tail`.
+- "Line spacing" and "Blanks beside an ellipsis" below give one rule each.
 - Underline, strikethrough, `textSelection` and `multilineTextAlignment` are expected to change no frame; the probes confirm that (questions U1,
   V1, A1). Their drawing is checked on the target by the unit test.
 - [Text](Text.md) records an earlier golden, `SwiftUI/Text/height_constraint`: a text in too little height for all lines keeps a two-line frame at a
@@ -171,20 +168,34 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
   (`selection_*`).
 - E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
 
-## Asked, awaiting the oracle
+### Line spacing
 
-- The system font with a spacing (`SystemFont/line_spacing_*`): heights and both baselines of one to three lines at `largeTitle`, `body`,
-  `footnote`, `caption2` and size 30, with no modifier and spacings 0, 0.5, 1, 1.7, 2, 5 and 10; reserved lines; a last baseline in a row. They
-  tell whether a positive spacing below the leading takes its place (the target) or the larger of the two counts, what an explicit 0 gives, and
-  whether reserved lines take the spacing.
-- The blanks beside an ellipsis (`truncation_blank*`, `truncation_no_break_space_at_cut`, `SystemFont/truncation_blanks_middle_default_font`):
-  cuts before, on and after a blank and between two blanks, beside remainders with and without each blank. The target leaves out any white space,
-  a no-break space too.
-- Where an underline lies in the system font (`SystemFont/underline_rows_at_size_12`, `_17`, `_34`): its first and last pixel row from the top and
-  the baseline. The target places it by the metrics of the replacement face.
+Probes under `SwiftUI/SystemFont/line_spacing_*`; a line's height is `lh`, the font's leading `l`, the spacing `s` (0 where unset).
+
+- One rule for the step from a line's top to the next: `lh + min(l, 0) + max(l, s, 0)`. So of a positive leading and the spacing the larger counts
+  (body, `l` 1.71: 0 to 1.7 change nothing, 2 does), and a negative leading counts beside the spacing (caption2, `l` -0.13: 0.5 gives
+  `lh - 0.13 + 0.5`). Only a text style's system font has a leading ([CustomFonts](CustomFonts.md) O16), so a named or fixed-size font gives `lh + s`.
+- The first baseline does not move; the last one is the steps before it, rounded up to a pixel, below the first
+  (`line_spacing_last_baseline_row`). The target lets a thousandth of a pixel not round up, since it holds a style's leading to six decimals.
+- The height reserved by `lineLimit(_:reservesSpace:)` is that of L7, without the spacing; the lines shown keep it between them
+  (`line_spacing_reserved_lines`).
+
+### Blanks beside an ellipsis
+
+- One rule: no white space stands on either side of the ellipsis, under `head`, `middle` and `tail`, a no-break space included
+  (`truncation_blank*`, `truncation_no_break_space_at_cut`, `SystemFont/truncation_blanks_middle_default_font`).
+
+### Underline in the system font
+
+- At 12, 17 and 34 points an underline's pixel rows are 4 to 6, 6 to 8 and 12 to 17 below the baseline at 3 pixels per point
+  (`SystemFont/underline_rows_at_size_*`). They allow a top of one multiple of the size, between 0.1127 and 0.1225, brought to the nearest pixel,
+  and a thickness of one multiple above 0.0556 and at most 0.0588, rounded up to a pixel. The target takes 240/2048 and 117/2048 within those
+  ranges, beside the system font's other vertical metrics; a strikethrough keeps the face's thickness.
 
 ## Not probed
 
+- The system font's underline at other sizes, weights and designs, in a text of several styles (which keeps the face's metrics), and the system
+  font's strikethrough: rows at sizes 10, 20, 28 and 48 would narrow the two multiples.
 - `reservesSpace: false` after an outer lower bound: the target leaves the bound. `...b` after one: the target drops it, as `a...` drops an
   outer upper bound.
 - A reserved height under a proposed height smaller than it: the target keeps the reserved height.

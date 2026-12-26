@@ -6,10 +6,11 @@ import Foundation
 import UIKit
 internal import NashiFontBackend
 
-/// The distance from one line's top to the next: the line spacing, where one is set, stands in the
-/// place of the leading (docs/spec/SwiftUI/TextModifiers.md, "Line spacing").
+/// The distance from one line's top to the next: of the line spacing and a positive leading the
+/// larger counts, and a negative leading counts beside either
+/// (docs/spec/SwiftUI/TextModifiers.md, "Line spacing").
 internal func lineStep(lineHeight: CGFloat, leading: CGFloat, spacing: CGFloat) -> CGFloat {
-    lineHeight + (spacing > 0 ? spacing : leading)
+    lineHeight + min(leading, 0) + max(leading, spacing, 0)
 }
 
 /// A text style's system font has the style's leading
@@ -38,6 +39,16 @@ internal struct TextLineStack {
     func height(of lines: Int) -> CGFloat { CGFloat(lines - 1) * step + lineHeight }
 }
 
+/// A shortened line has no white space beside its ellipsis, a no-break space included
+/// (docs/spec/SwiftUI/TextModifiers.md, "Blanks beside an ellipsis").
+internal func withoutBlanksBeforeCut(_ text: Substring) -> Substring {
+    var kept = text
+    while kept.last?.isWhitespace == true { kept.removeLast() }
+    return kept
+}
+
+internal func withoutBlanksAfterCut(_ text: Substring) -> Substring { text.drop(while: \.isWhitespace) }
+
 /// Ends the last of `count` shown lines in an ellipsis when lines are left out, and says whether it did.
 @MainActor internal func cutLastLine(of count: Int, lines: inout [String], widths: inout [(full: CGFloat, visible: CGFloat)],
                                      rests: [Substring], mode: Text.TruncationMode = .tail,
@@ -58,8 +69,7 @@ internal struct TextLineStack {
 @MainActor internal func truncatedTail(_ rest: Substring, limit: CGFloat, width: (String) -> CGFloat) -> (String, CGFloat) {
     let ellipsis = width("\u{2026}")
     func cut(at end: String.Index) -> (String, CGFloat) {
-        var kept = rest[..<end]
-        while kept.last?.isWhitespace == true { kept.removeLast() }
+        let kept = withoutBlanksBeforeCut(rest[..<end])
         let line = String(kept + "\u{2026}")
         guard kept.endIndex < rest.endIndex else { return (line, width(line)) }
         let next = String(rest[kept.endIndex])

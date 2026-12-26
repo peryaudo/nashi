@@ -274,6 +274,11 @@ extension UITextField: HostedTextInput {}
 @MainActor
 internal func nashiIsSystemFont(_ font: UIFont) -> Bool { font.isSystem }
 
+@_silgen_name("_NashiSystemUnderline")
+@usableFromInline
+@MainActor
+internal func nashiSystemUnderline(_ font: UIFont) -> (offset: CGFloat, thickness: CGFloat)? { font.systemUnderline }
+
 @_silgen_name("_NashiHostTextInput")
 @usableFromInline
 @MainActor

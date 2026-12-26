@@ -403,3 +403,8 @@ so a width that decides a line falls elsewhere.
 A recording of the advances of these characters in the system font, and of cut Japanese lines at
 steps of a third of a point, could settle them.
 
+## Middle cut in the default font
+
+`truncation_blanks_middle_default_font` fails on the replacement face's widths. The oracle records that only the remainder of 11 and 12 characters
+is as wide as the middle-cut line (188.666667; that of 10 and 13 is 188.333333). On the target both are 189, within the width tolerance of
+iOS, so the probe's list names both. The cut itself keeps no blank beside its ellipsis.

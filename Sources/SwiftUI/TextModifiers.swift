@@ -273,14 +273,9 @@ extension Text {
                                        width: (String) -> CGFloat) -> (String, CGFloat) {
     func measured(_ line: String) -> (String, CGFloat) { (line, width(line)) }
     let ellipsis = "\u{2026}"
-    func trimmedEnd(_ text: Substring) -> Substring {
-        var kept = text
-        while kept.last?.isWhitespace == true { kept.removeLast() }
-        return kept
-    }
-    func suffix(_ count: Int) -> Substring { rest.suffix(count).drop(while: \.isWhitespace) }
+    func suffix(_ count: Int) -> Substring { withoutBlanksAfterCut(rest.suffix(count)) }
     if mode != .tail {
-        let whole = measured(String(trimmedEnd(rest)))
+        let whole = measured(String(withoutBlanksBeforeCut(rest)))
         if whole.1 <= limit { return whole }
     }
     switch mode {
@@ -293,7 +288,7 @@ extension Text {
         // The front takes what fits half the room beside the ellipsis, the end what is left
         // (SwiftUI/TextModifiers/truncation_middle_single_word).
         let half = (limit - width(ellipsis)) / 2
-        let front = trimmedEnd(rest.prefix(longest(rest.count) { width(String(rest.prefix($0))) <= half })) + ellipsis
+        let front = withoutBlanksBeforeCut(rest.prefix(longest(rest.count) { width(String(rest.prefix($0))) <= half })) + ellipsis
         let room = rest.count - front.count + 1
         let count = longest(max(0, room)) { width(String(front + suffix($0))) <= limit }
         return measured(String(front + suffix(count)))
@@ -324,12 +319,13 @@ internal func longest(_ limit: Int, fits: (Int) -> Bool) -> Int {
     let scale = UIScreen.main.scale
     let unit = font.pointSize / CGFloat(face.units)
     guard width > 0, modifiers.underline?.isActive == true || modifiers.strikethrough?.isActive == true else { return }
+    let system = nashiSystemUnderline(font)
     guard let position = face.underlinePosition, let size = face.underlineThickness, size > 0 else {
         NashiRuntime.nashiUnimplemented(modifiers.underline?.isActive == true ? "View.underline(_:pattern:color:)" : "View.strikethrough(_:pattern:color:)")
     }
     let thickness = (size * unit * scale).rounded(.up) / scale
     let baseline = top + (font.ascender * scale).rounded() / scale
-    func stroke(_ decoration: TextLineDecoration, at y: CGFloat) {
+    func stroke(_ decoration: TextLineDecoration, at y: CGFloat, thickness: CGFloat) {
         context.setFillColor((decoration.color.map { environment.resolved($0.uiColor) } ?? color).cgColor)
         let end = start + width.rounded(.up)
         let dashes = decoration.pattern.dashes.map { $0 * thickness }
@@ -342,15 +338,20 @@ internal func longest(_ limit: Int, fits: (Int) -> Bool) -> Int {
         }
     }
     if let underline = modifiers.underline, underline.isActive {
-        // As Core Text places a single underline (docs/spec/CoreText/StringAttributes.md, O16): a
-        // thickness below the baseline in whole pixels, or lower where it then ends at the font's
-        // position.
-        let depth = (-position * unit * scale).rounded(.down) / scale
-        stroke(underline, at: baseline + max(thickness, depth - thickness))
+        if let system {
+            stroke(underline, at: baseline + (system.offset * scale).rounded() / scale,
+                   thickness: (system.thickness * scale).rounded(.up) / scale)
+        } else {
+            // As Core Text places a single underline (docs/spec/CoreText/StringAttributes.md, O16): a
+            // thickness below the baseline in whole pixels, or lower where it then ends at the font's
+            // position.
+            let depth = (-position * unit * scale).rounded(.down) / scale
+            stroke(underline, at: baseline + max(thickness, depth - thickness), thickness: thickness)
+        }
     }
     if let strikethrough = modifiers.strikethrough, strikethrough.isActive {
         let middle = baseline - font.xHeight / 2
-        stroke(strikethrough, at: ((middle - thickness / 2) * scale).rounded() / scale)
+        stroke(strikethrough, at: ((middle - thickness / 2) * scale).rounded() / scale, thickness: thickness)
     }
 }
 

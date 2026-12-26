@@ -341,6 +341,12 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     // Without the leading (docs/spec/UIKit/UIFontTextStyles.md S15).
     open var lineHeight: CGFloat { ascender - descender }
 
+    /// Where the system font's underline begins below the baseline and how thick it is, before either
+    /// is brought to pixels (docs/spec/SwiftUI/TextModifiers.md, "Underline in the system font").
+    internal var systemUnderline: (offset: CGFloat, thickness: CGFloat)? {
+        isSystem ? (pointSize * 240 / 2048, pointSize * 117 / 2048) : nil
+    }
+
     open class var labelFontSize: CGFloat { 17 } // docs/spec/UIKit/UIFontTextStyles.md S3
     open class var buttonFontSize: CGFloat { 18 } // docs/spec/UIKit/UIFontTextStyles.md S3
     open class var smallSystemFontSize: CGFloat { 12 } // docs/spec/UIKit/UIFontTextStyles.md S3

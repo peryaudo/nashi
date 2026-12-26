@@ -672,6 +672,10 @@ extension SecureField: LayoutView {
 @MainActor
 internal func nashiIsSystemFont(_ font: UIFont) -> Bool
 
+@_silgen_name("_NashiSystemUnderline")
+@MainActor
+internal func nashiSystemUnderline(_ font: UIFont) -> (offset: CGFloat, thickness: CGFloat)?
+
 @_silgen_name("_NashiHostTextInput")
 @MainActor
 private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
