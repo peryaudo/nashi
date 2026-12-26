@@ -205,29 +205,53 @@ extension Text {
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,
                                           visible: CGRect, color: UIColor, environment: EnvironmentValues,
                                           proposal: CGSize? = nil, modifiers: TextLayoutModifiers = .init()) -> UIImage? {
+        picture(text, font: font, face: face, rect: rect, visible: visible, color: color, environment: environment,
+                proposal: proposal, modifiers: modifiers).map { UIImage(cgImage: $0.image, scale: $0.scale, orientation: .up) }
+    }
+
+    /// The text's pixels, not yet painted: what a character or a line's decoration would trap on traps
+    /// here, but no glyph is filled. Decorated text is painted at once.
+    @MainActor internal static func picture(_ text: String, font: UIFont, face: FontFace, rect: CGRect,
+                                            visible: CGRect, color: UIColor, environment: EnvironmentValues,
+                                            proposal: CGSize? = nil, modifiers: TextLayoutModifiers = .init()) -> LazyPicture? {
         guard !text.isEmpty, !visible.isEmpty else { return nil }
         let scale = UIScreen.main.scale
         guard let width = Int(exactly: (visible.width * scale).rounded(.up)),
-              let height = Int(exactly: (visible.height * scale).rounded(.up)),
-              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+              let height = Int(exactly: (visible.height * scale).rounded(.up)), width > 0, height > 0 else { return nil }
         let offer = drawingProposal(text, font: font, face: face, proposal: proposal ?? rect.size, size: rect.size,
                                     alignment: environment.multilineTextAlignment, direction: environment.layoutDirection, modifiers: modifiers)
         let layout = layout(text, font: font, face: face, proposal: offer,
                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection, modifiers: modifiers)
         let font = layout.font
-        context.scaleBy(x: scale, y: scale)
-        context.setFillColor(color.cgColor)
+        let fill = color.cgColor
         let top = CGPoint(x: rect.minX - visible.minX, y: visible.height + (visible.minY - rect.minY))
-        fillGlyphs(layout.lines, font: font, face: face, origin: top, downward: false, in: context,
-                   modifiers: modifiers, filled: color.cgColor.alpha > 0) { line, frame, start in
-            drawDecorations(modifiers, in: context, font: font, face: face, start: start,
-                            width: layout.shownWidths[line], top: rect.minY - visible.minY + frame.minY,
-                            height: visible.height, color: color, environment: environment)
-            context.setFillColor(color.cgColor)
+        let paint: @MainActor (CGContext, Bool) -> Void = { context, filled in
+            context.scaleBy(x: scale, y: scale)
+            context.setFillColor(fill)
+            fillGlyphs(layout.lines, font: font, face: face, origin: top, downward: false, in: context,
+                       modifiers: modifiers, filled: filled && fill.alpha > 0) { line, frame, start in
+                drawDecorations(modifiers, in: context, font: font, face: face, start: start,
+                                width: layout.shownWidths[line], top: rect.minY - visible.minY + frame.minY,
+                                height: visible.height, color: color, environment: environment)
+                context.setFillColor(fill)
+            }
         }
-        guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: image, scale: scale, orientation: .up)
+        func bitmap(_ width: Int, _ height: Int) -> CGContext? {
+            CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        }
+        let whole: @MainActor () -> CGImage = {
+            guard let context = bitmap(width, height) else { nashiUnimplemented("Text") }
+            paint(context, true)
+            guard let image = context.makeImage() else { nashiUnimplemented("Text") }
+            return image
+        }
+        if modifiers.decorates {
+            let image = whole()
+            return LazyPicture(scale: scale) { image }
+        }
+        if let context = bitmap(1, 1) { paint(context, false) }
+        return LazyPicture(scale: scale, whole)
     }
 
     /// Fills the glyphs of a layout's lines. `origin` is the text's top-left corner in the context,

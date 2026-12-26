@@ -1086,6 +1086,15 @@ extension ViewEngine {
                 }
             }
             let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
+            // Text in one color without lines under or through it is painted when a picture is read.
+            if uniform && !modifiers.decorates && environment.foregroundGradient(own: text.foreground) == nil
+                && !runs.contains(where: { environment.foregroundGradient(own: $0.paint) != nil }) {
+                if let picture = Text.picture(content, font: first.font, face: first.face, rect: rect, visible: visible, color: first.color,
+                                              environment: environment, proposal: proposal, modifiers: modifiers) {
+                    self.drawPicture(picture, in: visible)
+                }
+                return [:]
+            }
             let image = uniform
                 ? Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible, color: first.color,
                              environment: environment, proposal: proposal, modifiers: modifiers)

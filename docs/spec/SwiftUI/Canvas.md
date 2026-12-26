@@ -182,9 +182,28 @@ Probe names are those of `SwiftUI/Canvas`.
 
 ## Drawing
 
-The canvas is one bitmap of the frame's pixels. Each operation makes its coverage and its colors over the pixels it can reach, passes them through the filters, the last added
+The canvas is one bitmap of the frame's pixels, made as "When pixels are made" says. Each operation makes its coverage and its colors over the pixels it can reach, passes them through the filters, the last added
 first, and composites them with the clip's mask, the opacity and the blend mode; without filters the mode acts only where the object covers. A blur is three box
 blurs, which approximate the Gaussian.
+
+## When pixels are made
+
+Nashi's own behavior, not Apple's: no part of it can be observed by a renderer. The renderer runs in the same layout passes, with the same size and context, as
+when every pass painted. A call of the context does at once all the renderer or the app can observe or that can trap: it resolves colors, shadings, images and texts,
+measures and lays out text, updates the clip bounds and the drawn bounds, and checks the arguments (of a stroke by making one pixel of it, of a text by asking for
+its glyphs' outlines). What is left, the pixels, is kept as a list of operations, each with the state it was drawn with: coverage, the colors of gradients, filters,
+clip masks, layers and compositing. The list is painted once, when the canvas' layer is first asked for its contents: by `nashi screenshot`, a frame of a live
+client or a window, `drawHierarchy`, another rendering of the layer into a context, or a recording. A list that a later pass replaces is dropped unpainted. An image
+drawn into a canvas by a subclass of `UIImage`, an animated one or one with cap insets is made at the call, since drawing it may run the app's code or trap.
+
+The same holds for two other bitmaps a pass made: a shape's fill in one color, and a text in one color without underline or strikethrough (decorated text is painted
+at once, since a face without the line's metrics traps). Shadows and the other layer effects were made only by a picture already. Gradient fills, strokes of shapes,
+symbols and images are still made in the pass.
+
+With a `TimelineView(.animation)` behind a full screen, what a pass costs is then layout, the renderer's own code and the recording; a test
+(`Tests/NashiBuildTests/test_canvas_when_seen.py`) holds the start with its first tree, and one tap, to 10 s of processor time each on the settled clock, with a
+build of kind `full`. In `realtime` a timeline shows the latest entry that has arrived, so a pass longer than 1/120 s leaves out the entries in between, and input is
+served between two passes; the same test shows it with a renderer that takes 0.2 s.
 
 ## Not probed
 

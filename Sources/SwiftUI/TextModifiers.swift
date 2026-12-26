@@ -196,6 +196,9 @@ internal struct TextLayoutModifiers {
         strikethrough = text.own.strikethrough ?? environment.textStrikethrough
     }
 
+    /// Whether a line is drawn under or through the text.
+    var decorates: Bool { underline?.isActive == true || strikethrough?.isActive == true }
+
     func cased(_ text: String) -> String {
         switch textCase {
         case .uppercase: return text.uppercased(with: locale)

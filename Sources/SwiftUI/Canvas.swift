@@ -34,10 +34,10 @@ private final class CanvasDrawing {
     let size: CGSize
     let scale: CGFloat
     let environment: EnvironmentValues
-    let image: UIImage?
+    let picture: LazyPicture?
 
-    init(revision: Int, size: CGSize, scale: CGFloat, environment: EnvironmentValues, image: UIImage?) {
-        (self.revision, self.size, self.scale, self.environment, self.image) = (revision, size, scale, environment, image)
+    init(revision: Int, size: CGSize, scale: CGFloat, environment: EnvironmentValues, picture: LazyPicture?) {
+        (self.revision, self.size, self.scale, self.environment, self.picture) = (revision, size, scale, environment, picture)
     }
 }
 
@@ -59,10 +59,10 @@ extension Canvas: LayoutView {
                 EvaluationContext.deferredOwner.withValue(closureOwner?.value) {
                     EvaluationContext.evaluate(on: node) { renderer(&context, size) }
                 }
-                drawing = CanvasDrawing(revision: revision, size: size, scale: scale, environment: environment, image: surface.image())
+                drawing = CanvasDrawing(revision: revision, size: size, scale: scale, environment: environment, picture: surface.picture())
                 node.updateValue = drawing
             }
-            if let image = drawing?.image { engine.drawImage(image, in: CGRect(origin: rect.origin, size: size)) }
+            if let picture = drawing?.picture { engine.drawPicture(picture, in: CGRect(origin: rect.origin, size: size)) }
             return [:]
         }).textless()
     }
@@ -74,7 +74,7 @@ extension Canvas: LayoutView {
 
     internal init(surface: CanvasSurface, environment: EnvironmentValues) {
         self.surface = surface
-        state = CanvasState(environment: environment, bounds: surface.bounds)
+        state = CanvasState(environment: environment, bounds: surface.geometry.bounds)
     }
 
     public var opacity: Double {
@@ -102,32 +102,36 @@ extension Canvas: LayoutView {
     public mutating func concatenate(_ matrix: CGAffineTransform) { state.transform = matrix.concatenating(state.transform) }
     public mutating func clip(to path: Path, style: FillStyle = FillStyle(), options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions()) {
         let inverse = options.isInverse("GraphicsContext.clip(to:style:options:)")
-        let device = surface.device(state.transform)
-        var mask = surface.coverage(of: path, .fill(style), device: device, region: surface.pixelBounds)
-        if inverse {
-            mask = mask.map { 255 - $0 }
-        } else {
-            state.clipBounds = state.clipBounds.intersection(path.boundingRect.applying(state.transform))
+        let geometry = surface.geometry
+        let device = geometry.device(state.transform)
+        // What the path's coverage would trap on traps here.
+        _ = path.paintedEdges(.fill(style))
+        if !inverse { state.clipBounds = state.clipBounds.intersection(path.boundingRect.applying(state.transform)) }
+        state.clip {
+            let mask = geometry.coverage(of: path, .fill(style), device: device, region: geometry.pixelBounds)
+            return inverse ? mask.map { 255 - $0 } : mask
         }
-        state.clip(with: mask)
     }
     public mutating func clipToLayer(opacity: Double = 1, options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions(), content: (inout GraphicsContext) throws -> Void) rethrows {
         let inverse = options.isInverse("GraphicsContext.clipToLayer(opacity:options:content:)")
         var layer = layerContext()
         try content(&layer)
         let factor = CanvasState.unit(opacity, "GraphicsContext.clipToLayer(opacity:options:content:)")
-        let pixels = layer.surface.pixels()
-        var mask = [UInt8](repeating: 0, count: surface.width * surface.height)
-        for index in mask.indices {
-            let value = UInt8((Double(pixels.data[index * 4 + 3]) * factor).rounded())
-            mask[index] = inverse ? 255 - value : value
-        }
         // The bounds narrow to the geometry drawn into the layer; an inverted mask leaves them.
         if !inverse {
             state.clipBounds = state.clipBounds.intersection(layer.surface.drawn)
             if layer.surface.drawnThroughFilter { state.clipBoundsKnown = false }
         }
-        state.clip(with: mask)
+        let geometry = layer.surface.geometry, operations = layer.surface.operations
+        state.clip {
+            let pixels = CanvasBitmap(geometry, painting: operations).pixels()
+            var mask = [UInt8](repeating: 0, count: geometry.width * geometry.height)
+            for index in mask.indices {
+                let value = UInt8((Double(pixels.data[index * 4 + 3]) * factor).rounded())
+                mask[index] = inverse ? 255 - value : value
+            }
+            return mask
+        }
     }
     public mutating func addFilter(_ filter: GraphicsContext.Filter, options: GraphicsContext.FilterOptions = GraphicsContext.FilterOptions()) {
         guard options.rawValue == 0 else { nashiUnimplemented("GraphicsContext.addFilter(_:options:)") }
@@ -135,7 +139,7 @@ extension Canvas: LayoutView {
     }
     /// A context that draws into a new transparent layer, with this one's transform and clip bounds.
     private func layerContext() -> GraphicsContext {
-        var layer = GraphicsContext(surface: CanvasSurface(size: surface.size, scale: surface.scale), environment: state.environment)
+        var layer = GraphicsContext(surface: CanvasSurface(size: surface.geometry.size, scale: surface.geometry.scale), environment: state.environment)
         layer.state.transform = state.transform
         layer.state.clipBounds = state.clipBounds
         layer.state.clipBoundsKnown = state.clipBoundsKnown

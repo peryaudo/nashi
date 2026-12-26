@@ -79,27 +79,17 @@ private func write(_ pixels: Pixels, to context: CGContext) {
     }
 }
 
-/// The layer that contexts draw into; copies of a context share it.
-@usableFromInline internal final class CanvasSurface {
+/// Where a layer lies: its size, and the pixels it has.
+internal struct CanvasGeometry: Sendable {
     let size: CGSize
     let scale: CGFloat
     let width, height: Int
-    private let context: CGContext?
-    /// The bounds, in the canvas' coordinates, of the geometry drawn into the layer.
-    private(set) var drawn = CGRect.null
-    private(set) var drawnThroughFilter = false
-
-    func note(_ bounds: CGRect, filtered: Bool) {
-        drawn = drawn.union(bounds)
-        if filtered && !bounds.isNull { drawnThroughFilter = true }
-    }
 
     init(size: CGSize, scale: CGFloat) {
         let columns = (size.width * scale).rounded(), rows = (size.height * scale).rounded()
         // A bound on the memory of one layer, not an oracle limit.
         guard columns >= 0, rows >= 0, columns * rows <= CGFloat(1 << 25) else { nashiUnimplemented("Canvas size") }
         (self.size, self.scale, width, height) = (size, scale, Int(columns), Int(rows))
-        context = bitmap(width, height)
     }
 
     var bounds: CGRect { CGRect(origin: .zero, size: size) }
@@ -109,15 +99,6 @@ private func write(_ pixels: Pixels, to context: CGContext) {
     func device(_ transform: CGAffineTransform) -> CGAffineTransform {
         guard transform.isFinite else { nashiUnimplemented("GraphicsContext.transform") }
         return transform.concatenating(CGAffineTransform(scaleX: scale, y: scale))
-    }
-
-    func image() -> UIImage? {
-        context?.makeImage().map { UIImage(cgImage: $0, scale: scale, orientation: .up) }
-    }
-
-    func pixels() -> Pixels {
-        guard let context else { return Pixels(pixelBounds) }
-        return read(context, pixelBounds)
     }
 
     /// A bitmap of `region` that draws in user space.
@@ -176,6 +157,58 @@ private func write(_ pixels: Pixels, to context: CGContext) {
         let left = clamped(found.minX.rounded(.down) - 1), top = clamped(found.minY.rounded(.down) - 1)
         return PixelRect(x: left, y: top, width: clamped(found.maxX.rounded(.up) + 1) - left,
                          height: clamped(found.maxY.rounded(.up) + 1) - top)
+    }
+}
+
+/// One drawing into a layer's pixels, with all it was drawn with.
+internal typealias CanvasOperation = @MainActor (CanvasBitmap) -> Void
+
+/// The layer that contexts draw into; copies of a context share it. It keeps what was drawn, in
+/// order, and makes no pixel of it.
+@usableFromInline internal final class CanvasSurface {
+    let geometry: CanvasGeometry
+    private(set) var operations: [CanvasOperation] = []
+    /// The bounds, in the canvas' coordinates, of the geometry drawn into the layer.
+    private(set) var drawn = CGRect.null
+    private(set) var drawnThroughFilter = false
+
+    init(size: CGSize, scale: CGFloat) { geometry = CanvasGeometry(size: size, scale: scale) }
+
+    func record(_ operation: @escaping CanvasOperation) { operations.append(operation) }
+
+    /// The image of what has been drawn so far; nil for a layer without pixels.
+    @MainActor func picture() -> LazyPicture? {
+        let geometry = geometry, operations = operations
+        guard geometry.width > 0, geometry.height > 0 else { return nil }
+        return LazyPicture(scale: geometry.scale) {
+            guard let image = CanvasBitmap(geometry, painting: operations).image() else { nashiUnimplemented("Canvas") }
+            return image
+        }
+    }
+
+    func note(_ bounds: CGRect, filtered: Bool) {
+        drawn = drawn.union(bounds)
+        if filtered && !bounds.isNull { drawnThroughFilter = true }
+    }
+}
+
+/// The pixels of a layer.
+internal final class CanvasBitmap {
+    private let width, height: Int
+    let pixelBounds: PixelRect
+    private let context: CGContext?
+
+    @MainActor init(_ geometry: CanvasGeometry, painting operations: [CanvasOperation]) {
+        (width, height, pixelBounds) = (geometry.width, geometry.height, geometry.pixelBounds)
+        context = bitmap(width, height)
+        for operation in operations { operation(self) }
+    }
+
+    func image() -> CGImage? { context?.makeImage() }
+
+    func pixels() -> Pixels {
+        guard let context else { return Pixels(pixelBounds) }
+        return read(context, pixelBounds)
     }
 
     /// Composites `source` with the mode and alpha, where `coverage`, of the source's rectangle, says how far.
@@ -236,7 +269,7 @@ internal struct CanvasFilter {
 /// One of the layers a filtered drawing is made of, and how it lies on those below.
 private struct FilteredLayer {
     let pixels: Pixels
-    let mode: GraphicsContext.BlendMode
+    let mode: CGBlendMode
 }
 
 /// What a copy of a context has of its own.
@@ -246,8 +279,8 @@ private struct FilteredLayer {
     var blendMode = GraphicsContext.BlendMode.normal
     var transform = CGAffineTransform.identity
     var filters: [CanvasFilter] = []
-    /// Nil where nothing is clipped; else one value for each pixel of the layer.
-    var mask: [UInt8]?
+    /// Nil where nothing is clipped.
+    var clip: CanvasClip?
     /// The bounds of the clips, in the canvas' coordinates.
     var clipBounds: CGRect
     var clipBoundsKnown = true
@@ -257,8 +290,9 @@ private struct FilteredLayer {
         clipBounds = bounds
     }
 
-    mutating func clip(with other: [UInt8]) {
-        mask = mask.map { zip($0, other).map(product) } ?? other
+    /// Narrows the clip by a mask of one value for each pixel of the layer.
+    mutating func clip(with mask: @escaping @MainActor () -> [UInt8]) {
+        clip = CanvasClip(clip, mask)
     }
 
     static func unit(_ value: Double, _ api: String) -> Double {
@@ -272,6 +306,45 @@ extension GraphicsContext.ClipOptions {
     internal func isInverse(_ api: String) -> Bool {
         guard rawValue & ~1 == 0 else { nashiUnimplemented(api) }
         return contains(.inverse)
+    }
+}
+
+/// The mask the clips of a context make, made when something is first painted through it.
+@usableFromInline internal final class CanvasClip {
+    private var earlier: CanvasClip?
+    private var next: (@MainActor () -> [UInt8])?
+    private var made: [UInt8]?
+
+    init(_ earlier: CanvasClip?, _ next: @escaping @MainActor () -> [UInt8]) {
+        (self.earlier, self.next) = (earlier, next)
+    }
+
+    deinit {
+        // Released in a loop, as it is made.
+        var rest = earlier
+        earlier = nil
+        while isKnownUniquelyReferenced(&rest) {
+            let after = rest!.earlier
+            rest!.earlier = nil
+            rest = after
+        }
+    }
+
+    @MainActor var values: [UInt8] {
+        // Without recursion: there may be any number of clips.
+        var chain = [CanvasClip]()
+        var clip: CanvasClip? = self
+        while let current = clip, current.made == nil {
+            chain.append(current)
+            clip = current.earlier
+        }
+        var values = clip?.made
+        for current in chain.reversed() {
+            let mask = current.next!()
+            values = values.map { zip($0, mask).map(product) } ?? mask
+        }
+        (made, earlier, next) = (values, nil, nil)
+        return values!
     }
 }
 
@@ -423,34 +496,6 @@ extension GraphicsContext {
         }
     }
 
-    /// The paint's premultiplied colors over a region, and its alpha where it is one color.
-    private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: PixelRect) -> (Pixels, Double) {
-        var result = Pixels(region)
-        func bytes(_ color: RGBA) -> (UInt8, UInt8, UInt8, UInt8) {
-            let c = color.clamped(lowerBound: .zero, upperBound: .one)
-            return (UInt8((c.x * c.w * 255).rounded()), UInt8((c.y * c.w * 255).rounded()),
-                    UInt8((c.z * c.w * 255).rounded()), UInt8((c.w * 255).rounded()))
-        }
-        func set(_ index: Int, _ value: (UInt8, UInt8, UInt8, UInt8)) {
-            (result.data[index * 4], result.data[index * 4 + 1], result.data[index * 4 + 2], result.data[index * 4 + 3]) = value
-        }
-        switch paint {
-        case .solid(let color):
-            let value = bytes(color)
-            for index in 0..<region.count { set(index, value) }
-            return (result, color.w)
-        case .varying(let color):
-            let inverse = device.inverted()
-            for row in 0..<region.height {
-                for column in 0..<region.width {
-                    let pixel = CGPoint(x: CGFloat(region.x + column) + 0.5, y: CGFloat(region.y + row) + 0.5)
-                    set(row * region.width + column, bytes(color(pixel.applying(inverse))))
-                }
-            }
-            return (result, 1)
-        }
-    }
-
     /// Tells the surface what an operation on a user-space rectangle draws within the clips.
     private func note(_ bounds: CGRect) {
         surface.note(bounds.applying(state.transform).intersection(state.clipBounds), filtered: !state.filters.isEmpty)
@@ -458,9 +503,10 @@ extension GraphicsContext {
 
     /// The pixels an operation on `bounds` has to make: with filters, all that can reach the layer.
     private func region(of bounds: CGRect) -> PixelRect {
-        let device = surface.device(state.transform)
-        var found = surface.pixelRect(of: bounds, device: device)
-        guard !state.filters.isEmpty else { return found.intersection(surface.pixelBounds) }
+        let geometry = surface.geometry
+        let device = geometry.device(state.transform)
+        var found = geometry.pixelRect(of: bounds, device: device)
+        guard !state.filters.isEmpty else { return found.intersection(geometry.pixelBounds) }
         let reach = state.filters.reduce(0) { $0 + self.reach($1) }
         // An inverted shadow reaches wherever there is nothing.
         let everywhere = state.filters.contains {
@@ -468,8 +514,8 @@ extension GraphicsContext {
             if case let .blur(_, opaque) = $0.filter.kind { return opaque }
             return false
         }
-        if everywhere { return surface.pixelBounds.expanded(by: reach) }
-        found = found.expanded(by: reach).intersection(surface.pixelBounds.expanded(by: reach))
+        if everywhere { return geometry.pixelBounds.expanded(by: reach) }
+        found = found.expanded(by: reach).intersection(geometry.pixelBounds.expanded(by: reach))
         return found
     }
 
@@ -477,8 +523,8 @@ extension GraphicsContext {
     /// the filter was added under.
     private func deviations(_ radius: CGFloat, _ filter: CanvasFilter) -> (x: Double, y: Double) {
         guard radius > 0 else { return (0, 0) }
-        let t = filter.transform
-        let x = radius * surface.scale * hypot(t.a, t.c), y = radius * surface.scale * hypot(t.b, t.d)
+        let t = filter.transform, scale = surface.geometry.scale
+        let x = radius * scale * hypot(t.a, t.c), y = radius * scale * hypot(t.b, t.d)
         // A shear, or unequal scales that are then turned, would blur along other axes than these.
         guard t.isFinite, abs(t.a * t.b + t.c * t.d) <= 1e-9 * hypot(t.a, t.c) * hypot(t.b, t.d), x <= 1024, y <= 1024 else {
             nashiUnimplemented("GraphicsContext.addFilter(_:options:)")
@@ -489,9 +535,9 @@ extension GraphicsContext {
     /// A shadow's offset in pixels, by the transform the shadow was added under.
     private func shadowOffset(_ offset: CGSize, _ filter: CanvasFilter) -> (x: Int, y: Int) {
         guard offset != .zero else { return (0, 0) }
-        let t = filter.transform
-        let x = ((offset.width * t.a + offset.height * t.c) * surface.scale).rounded()
-        let y = ((offset.width * t.b + offset.height * t.d) * surface.scale).rounded()
+        let t = filter.transform, scale = surface.geometry.scale
+        let x = ((offset.width * t.a + offset.height * t.c) * scale).rounded()
+        let y = ((offset.width * t.b + offset.height * t.d) * scale).rounded()
         guard abs(x) <= 4096, abs(y) <= 4096 else { nashiUnimplemented("GraphicsContext.addFilter(_:options:)") }
         return (Int(x), Int(y))
     }
@@ -510,24 +556,265 @@ extension GraphicsContext {
         }
     }
 
+    /// How something drawn now lies on the layer: through the filters, the last added first
+    /// (SwiftUI/Canvas/filter_later_drawing_order), the clips, the opacity and the blend mode.
+    @MainActor private func composition(paintAlpha: Double) -> Composition {
+        let mode = state.blendMode.cgBlendMode
+        let opacity = CanvasState.unit(state.opacity, "GraphicsContext.opacity")
+        var apart = false
+        let filters = state.filters.reversed().map { filter -> PreparedFilter in
+            switch filter.filter.kind {
+            case let .blur(radius, opaque):
+                return .blur(deviations(radius, filter), opaque: opaque)
+            case let .shadow(color, radius, offset, shadowMode, options):
+                let tint = components(color, state.environment)
+                if options.contains(.disablesGroup) {
+                    // Composited apart, each takes the context's mode and opacity by itself.
+                    guard shadowMode == .normal else { nashiUnimplemented("GraphicsContext.ShadowOptions.disablesGroup") }
+                    apart = true
+                }
+                return .shadow(tint, deviations(radius, filter), moved: shadowOffset(offset, filter),
+                               mode: shadowMode.cgBlendMode, options: options)
+            }
+        }
+        return Composition(filters: filters, apart: apart, clip: state.clip, mode: mode, opacity: opacity,
+                           paintAlpha: paintAlpha)
+    }
+
+    @MainActor internal func draw(_ path: Path, _ operation: ShapeOperation, _ shading: Shading) {
+        guard let edges = path.paintedEdges(operation) else { return }
+        let geometry = surface.geometry
+        let device = geometry.device(state.transform)
+        guard device.isInvertible else { return }
+        let bounds = CGRect(x: edges.minX, y: edges.minY, width: edges.maxX - edges.minX, height: edges.maxY - edges.minY)
+        let area = region(of: bounds)
+        guard !area.isEmpty else { return }
+        var drawn = path.boundingRect
+        if case .stroke(let style) = operation {
+            drawn = drawn.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
+            // What Core Graphics refuses of a stroke, it refuses here: one pixel of it is made at once.
+            _ = geometry.coverage(of: path, operation, device: device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1))
+        }
+        note(drawn)
+        let paint = paint(shading, bounds: path.boundingRect)
+        let composition = composition(paintAlpha: paint.alpha)
+        surface.record { bitmap in
+            let coverage = geometry.coverage(of: path, operation, device: device, region: area)
+            composition.composite(colors(paint, device: device, region: area), coverage: coverage, onto: bitmap)
+        }
+    }
+
+    /// A layer drawn as one object.
+    @MainActor internal func draw(_ layer: CanvasSurface) {
+        let area = surface.geometry.pixelBounds
+        surface.note(layer.drawn.intersection(state.clipBounds),
+                     filtered: !state.filters.isEmpty || layer.drawnThroughFilter)
+        // A transform without an inverse leaves a layer drawn under it with no area.
+        guard !area.isEmpty, state.transform.isInvertible else { return }
+        // Without filters the layer lies where its pixels are.
+        let grown = state.filters.isEmpty ? area : region(of: surface.geometry.bounds.applying(state.transform.inverted()))
+        guard !grown.isEmpty else { return }
+        let composition = composition(paintAlpha: 1)
+        let geometry = layer.geometry, operations = layer.operations
+        surface.record { bitmap in
+            var pixels = CanvasBitmap(geometry, painting: operations).pixels()
+            if !composition.filters.isEmpty {
+                var padded = Pixels(grown)
+                let shared = area.intersection(grown)
+                for row in shared.y..<shared.y + shared.height {
+                    let from = row * area.width * 4, to = ((row - grown.y) * grown.width - grown.x) * 4
+                    padded.data.replaceSubrange(to..<to + area.width * 4, with: pixels.data[from..<from + area.width * 4])
+                }
+                pixels = padded
+            }
+            composition.composite(pixels, coverage: [UInt8](repeating: 255, count: pixels.rect.count), onto: bitmap)
+        }
+    }
+
+    /// Draws `draw`'s user-space drawing of `rect` as it is, or as the mask of a shading. `deferred`,
+    /// `draw` runs when the layer is painted: it must then neither trap nor call the app.
+    @MainActor private func drawObject(in rect: CGRect, shading: Shading?, deferred: Bool,
+                                       _ draw: @escaping @MainActor (CGContext) -> Void) {
+        let geometry = surface.geometry
+        let device = geometry.device(state.transform)
+        guard [rect.minX, rect.minY, rect.width, rect.height].allSatisfy(\.isFinite) else {
+            nashiUnimplemented("GraphicsContext.draw(_:in:style:)")
+        }
+        guard device.isInvertible else { return }
+        note(rect)
+        let area = region(of: rect)
+        guard !area.isEmpty else { return }
+        let object: @MainActor () -> Pixels = {
+            guard let context = geometry.drawingContext(device, region: area) else { return Pixels(area) }
+            draw(context)
+            return read(context, area)
+        }
+        let made = deferred ? nil : object()
+        let paint = shading.map { self.paint($0, bounds: rect) }
+        let composition = composition(paintAlpha: paint?.alpha ?? 1)
+        surface.record { bitmap in
+            var pixels = made ?? object()
+            let coverage = alpha(pixels)
+            if let paint {
+                pixels = colors(paint, device: device, region: area)
+            } else {
+                // The colors apart from the coverage.
+                for index in 0..<area.count where coverage[index] > 0 {
+                    let a = Int(pixels.data[index * 4 + 3])
+                    for channel in 0..<4 { pixels.data[index * 4 + channel] = UInt8(min(255, (Int(pixels.data[index * 4 + channel]) * 255 + a / 2) / a)) }
+                }
+            }
+            composition.composite(pixels, coverage: coverage, onto: bitmap)
+        }
+    }
+
+    @MainActor internal func drawImage(_ image: ResolvedImage, in rect: CGRect, style: FillStyle) {
+        guard style.isAntialiased else { nashiUnimplemented("GraphicsContext.draw(_:in:style:)") }
+        let source = image.image
+        let dark = state.environment.colorScheme == .dark
+        // An app's subclass draws by its own code, and an animated or capped image may trap.
+        let plain = type(of: source) == UIImage.self && source.images == nil && source.capInsets == .zero
+        drawObject(in: rect, shading: image.shading, deferred: plain) { context in
+            UIGraphicsPushContext(context)
+            defer { UIGraphicsPopContext() }
+            UITraitCollection(userInterfaceStyle: dark ? .dark : .light).performAsCurrent {
+                source.draw(in: rect)
+            }
+        }
+    }
+
+    @MainActor internal func drawText(_ text: ResolvedText, in rect: CGRect) {
+        guard !text.content.isEmpty else { return }
+        let lines = Text.layout(text.content, font: text.font, face: text.face, proposal: rect.size,
+                                alignment: text.alignment, direction: text.direction).lines
+        // What has a color of its own keeps it.
+        let shading = text.own.map { Shading.color(Color(state.environment.foregroundColor(own: $0))) } ?? text.shading
+        // Glyphs may reach past their lines.
+        let bounds = lines.reduce(rect) { $0.union($1.1.offsetBy(dx: rect.minX, dy: rect.minY)) }
+            .insetBy(dx: -text.font.pointSize / 2, dy: -text.font.pointSize / 2)
+        let geometry = surface.geometry
+        let device = geometry.device(state.transform)
+        guard [rect.minX, rect.minY].allSatisfy(\.isFinite) else { nashiUnimplemented("GraphicsContext.draw(_:in:)") }
+        guard device.isInvertible else { return }
+        note(rect)
+        let area = region(of: bounds)
+        guard !area.isEmpty else { return }
+        let (font, face) = (text.font, text.face)
+        let fill: @MainActor (CGContext, Bool) -> Void = { context, filled in
+            context.setFillColor(CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [1, 1, 1, 1])!)
+            Text.fillGlyphs(lines, font: font, face: face, origin: rect.origin, downward: true, in: context, filled: filled)
+        }
+        // A character without a glyph traps here, where its outline is first asked for.
+        if let context = geometry.drawingContext(device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1)) {
+            fill(context, false)
+        }
+        let paint = paint(shading, bounds: rect)
+        let composition = composition(paintAlpha: paint.alpha)
+        surface.record { bitmap in
+            guard let context = geometry.drawingContext(device, region: area) else { return }
+            fill(context, true)
+            composition.composite(colors(paint, device: device, region: area), coverage: alpha(read(context, area)), onto: bitmap)
+        }
+    }
+}
+
+extension CanvasPaint {
+    /// Its alpha where it is one color.
+    fileprivate var alpha: Double {
+        if case .solid(let color) = self { return color.w }
+        return 1
+    }
+}
+
+/// The paint's premultiplied colors over a region.
+private func colors(_ paint: CanvasPaint, device: CGAffineTransform, region: PixelRect) -> Pixels {
+    var result = Pixels(region)
+    func bytes(_ color: RGBA) -> (UInt8, UInt8, UInt8, UInt8) {
+        let c = color.clamped(lowerBound: .zero, upperBound: .one)
+        return (UInt8((c.x * c.w * 255).rounded()), UInt8((c.y * c.w * 255).rounded()),
+                UInt8((c.z * c.w * 255).rounded()), UInt8((c.w * 255).rounded()))
+    }
+    func set(_ index: Int, _ value: (UInt8, UInt8, UInt8, UInt8)) {
+        (result.data[index * 4], result.data[index * 4 + 1], result.data[index * 4 + 2], result.data[index * 4 + 3]) = value
+    }
+    switch paint {
+    case .solid(let color):
+        let value = bytes(color)
+        for index in 0..<region.count { set(index, value) }
+    case .varying(let color):
+        let inverse = device.inverted()
+        for row in 0..<region.height {
+            for column in 0..<region.width {
+                let pixel = CGPoint(x: CGFloat(region.x + column) + 0.5, y: CGFloat(region.y + row) + 0.5)
+                set(row * region.width + column, bytes(color(pixel.applying(inverse))))
+            }
+        }
+    }
+    return result
+}
+
+/// A filter with what it takes from the context it was added to and drawn with.
+private enum PreparedFilter {
+    case blur((x: Double, y: Double), opaque: Bool)
+    case shadow(RGBA, (x: Double, y: Double), moved: (x: Int, y: Int), mode: CGBlendMode, options: GraphicsContext.ShadowOptions)
+}
+
+/// How one drawing is put on its layer, as the context was when it drew.
+private struct Composition {
+    let filters: [PreparedFilter]
+    let apart: Bool
+    let clip: CanvasClip?
+    let mode: CGBlendMode
+    let opacity: Double
+    let paintAlpha: Double
+
+    /// Draws what covers `coverage` of a region in the paint's colors there.
+    @MainActor func composite(_ paint: Pixels, coverage: [UInt8], onto bitmap: CanvasBitmap) {
+        let bounds = bitmap.pixelBounds
+        // The clip over the paint's rectangle, none of it outside the layer.
+        let mask: [UInt8]? = (clip?.values).map { mask in
+            var values = [UInt8](repeating: 0, count: paint.rect.count)
+            let area = paint.rect.intersection(bounds)
+            for row in area.y..<area.y + area.height {
+                for column in area.x..<area.x + area.width {
+                    values[(row - paint.rect.y) * paint.rect.width + column - paint.rect.x] = mask[row * bounds.width + column]
+                }
+            }
+            return values
+        }
+        if filters.isEmpty {
+            let weights = mask.map { zip($0, coverage).map(product) } ?? coverage
+            bitmap.composite(paint, coverage: weights, mode: mode, alpha: opacity)
+            return
+        }
+        var drawn = paint
+        for index in 0..<paint.rect.count {
+            for channel in 0..<4 { drawn.data[index * 4 + channel] = product(drawn.data[index * 4 + channel], coverage[index]) }
+        }
+        var layers = [FilteredLayer(pixels: drawn, mode: .normal)]
+        for filter in filters { layers = apply(filter, to: layers) }
+        for layer in apart ? layers.map(\.pixels) : [merged(layers)] {
+            bitmap.composite(layer, coverage: mask, mode: mode, alpha: opacity)
+        }
+    }
+
     /// The layers that filtered layers of one object become, bottom first. A blur takes each by itself,
     /// a shadow takes them as one object.
-    private func apply(_ filter: CanvasFilter, to layers: [FilteredLayer], paintAlpha: Double) -> [FilteredLayer] {
-        switch filter.filter.kind {
-        case let .blur(radius, opaque):
-            return layers.map { FilteredLayer(pixels: blur($0.pixels, radius, opaque, filter), mode: $0.mode) }
-        case let .shadow(color, radius, offset, mode, options):
+    private func apply(_ filter: PreparedFilter, to layers: [FilteredLayer]) -> [FilteredLayer] {
+        switch filter {
+        case let .blur(sigma, opaque):
+            return layers.map { FilteredLayer(pixels: blur($0.pixels, sigma, opaque), mode: $0.mode) }
+        case let .shadow(tint, sigma, moved, mode, options):
             let object = FilteredLayer(pixels: layers.count == 1 ? layers[0].pixels : merged(layers), mode: .normal)
-            let shadow = FilteredLayer(pixels: shadow(of: object.pixels, color, radius, offset, options, filter, paintAlpha: paintAlpha), mode: mode)
+            let shadow = FilteredLayer(pixels: shadow(of: object.pixels, tint, sigma, moved, options), mode: mode)
             if options.contains(.shadowOnly) { return [shadow] }
             return options.contains(.shadowAbove) ? [object, shadow] : [shadow, object]
         }
     }
 
-    private func blur(_ source: Pixels, _ radius: CGFloat, _ opaque: Bool, _ filter: CanvasFilter) -> Pixels {
+    private func blur(_ source: Pixels, _ sigma: (x: Double, y: Double), _ opaque: Bool) -> Pixels {
         let (width, height) = (source.rect.width, source.rect.height)
         var result = source
-        let sigma = deviations(radius, filter)
         for channel in 0..<4 {
             let plane = blurred((0..<source.rect.count).map { Float(source.data[$0 * 4 + channel]) }, width, height, sigma: sigma)
             for index in 0..<source.rect.count { result.data[index * 4 + channel] = UInt8(min(255, max(0, plane[index].rounded()))) }
@@ -544,17 +831,15 @@ extension GraphicsContext {
         return result
     }
 
-    private func shadow(of source: Pixels, _ color: Color, _ radius: CGFloat, _ offset: CGSize, _ options: ShadowOptions,
-                        _ filter: CanvasFilter, paintAlpha: Double) -> Pixels {
+    private func shadow(of source: Pixels, _ tint: RGBA, _ sigma: (x: Double, y: Double), _ moved: (x: Int, y: Int),
+                        _ options: GraphicsContext.ShadowOptions) -> Pixels {
         let (width, height) = (source.rect.width, source.rect.height)
         var mask = (0..<source.rect.count).map { Float(source.data[$0 * 4 + 3]) }
         if options.contains(.invertsAlpha) {
             let full = Float(paintAlpha * 255)
             mask = mask.map { max(0, full - $0) }
         }
-        mask = blurred(mask, width, height, sigma: deviations(radius, filter))
-        let moved = shadowOffset(offset, filter)
-        let tint = components(color, state.environment)
+        mask = blurred(mask, width, height, sigma: sigma)
         var shadow = Pixels(source.rect)
         for row in 0..<height {
             for column in 0..<width {
@@ -577,147 +862,10 @@ extension GraphicsContext {
             guard let source = bitmap(rect.width, rect.height) else { continue }
             write(layer.pixels, to: source)
             guard let image = source.makeImage() else { nashiUnimplemented("GraphicsContext") }
-            context.setBlendMode(layer.mode.cgBlendMode)
+            context.setBlendMode(layer.mode)
             context.draw(image, in: CGRect(x: 0, y: 0, width: rect.width, height: rect.height))
         }
         return read(context, rect)
-    }
-
-    /// Draws what covers `coverage` of a region in the paint's colors there, through filters, clips,
-    /// opacity and the blend mode.
-    private func composite(_ paint: Pixels, coverage: [UInt8], paintAlpha: Double) {
-        guard !paint.rect.isEmpty else { return }
-        let mode = state.blendMode.cgBlendMode
-        let opacity = CanvasState.unit(state.opacity, "GraphicsContext.opacity")
-        // The clip over the paint's rectangle, none of it outside the layer.
-        let clip: [UInt8]? = state.mask.map { mask in
-            var values = [UInt8](repeating: 0, count: paint.rect.count)
-            let area = paint.rect.intersection(surface.pixelBounds)
-            for row in area.y..<area.y + area.height {
-                for column in area.x..<area.x + area.width {
-                    values[(row - paint.rect.y) * paint.rect.width + column - paint.rect.x] = mask[row * surface.width + column]
-                }
-            }
-            return values
-        }
-        if state.filters.isEmpty {
-            let weights = clip.map { zip($0, coverage).map(product) } ?? coverage
-            surface.composite(paint, coverage: weights, mode: mode, alpha: opacity)
-            return
-        }
-        var drawn = paint
-        for index in 0..<paint.rect.count {
-            for channel in 0..<4 { drawn.data[index * 4 + channel] = product(drawn.data[index * 4 + channel], coverage[index]) }
-        }
-        // The filter added last acts first (SwiftUI/Canvas/filter_later_drawing_order).
-        var layers = [FilteredLayer(pixels: drawn, mode: .normal)]
-        var apart = false
-        for filter in state.filters.reversed() {
-            layers = apply(filter, to: layers, paintAlpha: paintAlpha)
-            if case let .shadow(_, _, _, shadowMode, options) = filter.filter.kind, options.contains(.disablesGroup) {
-                // Composited apart, each takes the context's mode and opacity by itself.
-                guard shadowMode == .normal else { nashiUnimplemented("GraphicsContext.ShadowOptions.disablesGroup") }
-                apart = true
-            }
-        }
-        for layer in apart ? layers.map(\.pixels) : [merged(layers)] {
-            surface.composite(layer, coverage: clip, mode: mode, alpha: opacity)
-        }
-    }
-
-    @MainActor internal func draw(_ path: Path, _ operation: ShapeOperation, _ shading: Shading) {
-        guard let edges = path.paintedEdges(operation) else { return }
-        let device = surface.device(state.transform)
-        guard device.isInvertible else { return }
-        let bounds = CGRect(x: edges.minX, y: edges.minY, width: edges.maxX - edges.minX, height: edges.maxY - edges.minY)
-        let area = region(of: bounds)
-        guard !area.isEmpty else { return }
-        var geometry = path.boundingRect
-        if case .stroke(let style) = operation { geometry = geometry.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2) }
-        note(geometry)
-        let coverage = surface.coverage(of: path, operation, device: device, region: area)
-        let (pixels, alpha) = colors(paint(shading, bounds: path.boundingRect), device: device, region: area)
-        composite(pixels, coverage: coverage, paintAlpha: alpha)
-    }
-
-    /// A layer drawn as one object.
-    @MainActor internal func draw(_ layer: CanvasSurface) {
-        let area = surface.pixelBounds
-        surface.note(layer.drawn.intersection(state.clipBounds),
-                     filtered: !state.filters.isEmpty || layer.drawnThroughFilter)
-        // A transform without an inverse leaves a layer drawn under it with no area.
-        guard !area.isEmpty, state.transform.isInvertible else { return }
-        let pixels = layer.pixels()
-        guard !state.filters.isEmpty else {
-            // Without filters the layer lies where its pixels are.
-            composite(pixels, coverage: [UInt8](repeating: 255, count: area.count), paintAlpha: 1)
-            return
-        }
-        let grown = region(of: surface.bounds.applying(state.transform.inverted()))
-        var padded = Pixels(grown)
-        for row in area.intersection(grown).y..<area.intersection(grown).y + area.intersection(grown).height {
-            let from = row * area.width * 4, to = ((row - grown.y) * grown.width - grown.x) * 4
-            padded.data.replaceSubrange(to..<to + area.width * 4, with: pixels.data[from..<from + area.width * 4])
-        }
-        composite(padded, coverage: [UInt8](repeating: 255, count: grown.count), paintAlpha: 1)
-    }
-
-    /// Draws `draw`'s user-space drawing of `rect` as it is, or as the mask of a shading.
-    @MainActor private func drawObject(in rect: CGRect, shading: Shading?, _ draw: (CGContext) -> Void) {
-        let device = surface.device(state.transform)
-        guard [rect.minX, rect.minY, rect.width, rect.height].allSatisfy(\.isFinite) else {
-            nashiUnimplemented("GraphicsContext.draw(_:in:style:)")
-        }
-        guard device.isInvertible else { return }
-        note(rect)
-        let area = region(of: rect)
-        guard let context = surface.drawingContext(device, region: area) else { return }
-        draw(context)
-        var pixels = read(context, area)
-        let coverage = alpha(pixels)
-        var paintAlpha = 1.0
-        if let shading {
-            (pixels, paintAlpha) = colors(paint(shading, bounds: rect), device: device, region: area)
-        } else {
-            // The colors apart from the coverage.
-            for index in 0..<area.count where coverage[index] > 0 {
-                let a = Int(pixels.data[index * 4 + 3])
-                for channel in 0..<4 { pixels.data[index * 4 + channel] = UInt8(min(255, (Int(pixels.data[index * 4 + channel]) * 255 + a / 2) / a)) }
-            }
-        }
-        composite(pixels, coverage: coverage, paintAlpha: paintAlpha)
-    }
-
-    @MainActor internal func drawImage(_ image: ResolvedImage, in rect: CGRect, style: FillStyle) {
-        guard style.isAntialiased else { nashiUnimplemented("GraphicsContext.draw(_:in:style:)") }
-        drawObject(in: rect, shading: image.shading) { context in
-            UIGraphicsPushContext(context)
-            defer { UIGraphicsPopContext() }
-            UITraitCollection(userInterfaceStyle: state.environment.colorScheme == .dark ? .dark : .light).performAsCurrent {
-                image.image.draw(in: rect)
-            }
-        }
-    }
-
-    @MainActor internal func drawText(_ text: ResolvedText, in rect: CGRect) {
-        guard !text.content.isEmpty else { return }
-        let lines = Text.layout(text.content, font: text.font, face: text.face, proposal: rect.size,
-                                alignment: text.alignment, direction: text.direction).lines
-        // What has a color of its own keeps it.
-        let shading = text.own.map { Shading.color(Color(state.environment.foregroundColor(own: $0))) } ?? text.shading
-        // Glyphs may reach past their lines.
-        let bounds = lines.reduce(rect) { $0.union($1.1.offsetBy(dx: rect.minX, dy: rect.minY)) }
-            .insetBy(dx: -text.font.pointSize / 2, dy: -text.font.pointSize / 2)
-        let device = surface.device(state.transform)
-        guard [rect.minX, rect.minY].allSatisfy(\.isFinite) else { nashiUnimplemented("GraphicsContext.draw(_:in:)") }
-        guard device.isInvertible else { return }
-        note(rect)
-        let area = region(of: bounds)
-        guard let context = surface.drawingContext(device, region: area) else { return }
-        context.setFillColor(CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [1, 1, 1, 1])!)
-        Text.fillGlyphs(lines, font: text.font, face: text.face, origin: rect.origin, downward: true, in: context)
-        let (pixels, paintAlpha) = colors(paint(shading, bounds: rect), device: device, region: area)
-        composite(pixels, coverage: alpha(read(context, area)), paintAlpha: paintAlpha)
     }
 }
 

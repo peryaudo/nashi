@@ -529,7 +529,11 @@ internal struct SafeArea {
                 let visible = shown.contains(rect) ? rect : rect.intersection(shown)
                     .applying(CGAffineTransform(scaleX: scale, y: scale)).integral
                     .applying(CGAffineTransform(scaleX: 1 / scale, y: 1 / scale))
-                if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
+                if environment.foregroundGradient(own: text.foreground) == nil, !modifiers.decorates {
+                    if let picture = Text.picture(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
+                        self.drawPicture(picture, in: visible)
+                    }
+                } else if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
                     if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
                 }
                 return [:]
@@ -677,10 +681,22 @@ internal struct SafeArea {
         maxY = (maxY * scale).rounded(.up) / scale
         guard minX < maxX, minY < maxY else { return }
         let region = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-        var kept = node?.shapeRaster
-        let drawn = paint.image(of: path, region: region.offsetBy(dx: -x, dy: -y), scale: scale, kept: &kept)
-        node?.shapeRaster = kept
-        guard let image = drawn else { return }
+        let own = region.offsetBy(dx: -x, dy: -y)
+        let rasterize = { [weak node] in
+            var kept = node?.shapeRaster
+            let drawn = paint.image(of: path, region: own, scale: scale, kept: &kept)
+            node?.shapeRaster = kept
+            return drawn
+        }
+        // A fill in one color cannot fail or call the app, so its pixels wait for a picture.
+        if case .fill = paint.operation, paint.color != nil, paint.gradient == nil {
+            drawPicture(LazyPicture(scale: scale) {
+                guard let image = rasterize() else { nashiUnimplemented(paint.operation.api) }
+                return image
+            }, in: region)
+            return
+        }
+        guard let image = rasterize() else { return }
         let layer = CALayer()
         layer.contents = image
         layer.contentsScale = scale
