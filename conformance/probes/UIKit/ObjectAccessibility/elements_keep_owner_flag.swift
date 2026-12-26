@@ -8,9 +8,11 @@ import ProbeKit
     let read = owner.accessibilityElements
     r.record(key + ".isNil", read == nil)
     r.record(key + ".count", read?.count ?? -1)
-    r.record(key + ".positions", (read ?? []).map { element in
+    let list: [Any] = read ?? []
+    let positions: [Int] = list.map { element in
         items.firstIndex { $0 === (element as AnyObject) } ?? -1
-    })
+    }
+    r.record(key + ".positions", positions)
     r.record(key + ".ownerIsElement", owner.isAccessibilityElement)
     r.record(key + ".itemsAreElements", items.map { $0.isAccessibilityElement })
 }

@@ -137,5 +137,8 @@ process when a session's tree is asked for and a view holds a written list.
 
 Public probes: `compile_*` for the declarations in `api-docs/UIKit.json`; `defaults_*` and `hint_defaults_*` (U1, U2);
 `writes_*`, `strings_*`, `elements_*`, `hint_and_value_*`, `frame_*` (U3–U5); `override_*` (U6); `activate_*`
-(U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). Holdout probes repeat part of these
+(U7–U10); `status_*`, `notification_*`, `hearing_*` (U11, U12); `post_*` (U13). `aa_client_values_after_each_call` sorts
+first in the area, to read a label, a switch and a bar button item before and after single calls; `defaults_bar_*` reads
+other bar button items, and `view_list_*` the count and elements of a view given a list. `UITabBarItem` is not declared
+in `api-docs` and is not asked. Holdout probes repeat part of these
 behaviors with other inputs.
