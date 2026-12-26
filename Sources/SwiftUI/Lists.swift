@@ -48,6 +48,7 @@ extension LayoutModifierView: ListRowWrapper { typealias WrappedRow = Content }
 extension LayeredLayoutView: ListRowWrapper { typealias WrappedRow = Content }
 extension StyleLayoutView: ListRowWrapper { typealias WrappedRow = Content }
 extension AppearanceView: ListRowWrapper { typealias WrappedRow = Content }
+extension TaskView: ListRowWrapper { typealias WrappedRow = Content }
 extension ChangeView: ListRowWrapper { typealias WrappedRow = Content }
 extension ReceiveView: ListRowWrapper { typealias WrappedRow = Content }
 extension TapLayoutView: ListRowWrapper { typealias WrappedRow = Content }

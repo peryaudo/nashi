@@ -153,6 +153,7 @@ internal protocol MountProperty {
     private var storedValue: Value
     private let lock = NSRecursiveLock()
     private weak var node: ViewNode?
+    private var attached = false
     private var readers: [ObjectIdentifier: WeakNode] = [:]
     private var hasCompared = false
 
@@ -189,7 +190,11 @@ internal protocol MountProperty {
         // A state assignment while evaluating the view is not applied to the mounted graph.
         guard EvaluationContext.node == nil else { return }
         let targets = lock.withLock {
-            guard node != nil else { return [ViewNode]() }
+            // State of a view that is gone keeps what a task still holding it writes.
+            guard node != nil else {
+                if attached { storedValue = value }
+                return [ViewNode]()
+            }
             let changed = !equal(storedValue, value, structural: !hasCompared, firstComparison: hasCompared ? .none : .state)
             hasCompared = true
             if changed { AnimationDriver.willReplace(self, storedValue, in: node) }
@@ -202,7 +207,10 @@ internal protocol MountProperty {
     }
 
     @MainActor func attach(to node: ViewNode) {
-        lock.withLock { self.node = node }
+        lock.withLock {
+            self.node = node
+            attached = true
+        }
     }
 }
 

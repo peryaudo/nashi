@@ -98,6 +98,7 @@ extension TabContentBuilder.Content: TabContentHolder {
     var modifiedView: any View { get }
 }
 extension AppearanceView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
+extension TaskView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension AppearanceEffectView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension BlurLayoutView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension ChangeView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }

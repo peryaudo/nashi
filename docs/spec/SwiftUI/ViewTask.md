@@ -12,7 +12,7 @@ Unless a line says "oracle", nothing below is an oracle answer; the recorded val
 - O1. (oracle, compile diagnostics) With the pinned SDK a call of `task` with `name:` matches only the form that also
   takes `executorPreference:`, with and without `id`. So D6, and the `name:` of the Declarations section, do not hold for
   the pinned iOS: the forms without an executor take no name, and a name is left out. Whether they take `file:` and
-  `line:` was not asked; the api-docs entries leave the three out. `Sources/SwiftUI/ViewTask.swift` still declares them.
+  `line:` was not asked; the api-docs entries and the target leave the three out.
 
 ## Sources
 
@@ -61,9 +61,8 @@ The pages for `task(priority:_:)` and `task(id:priority:_:)`, the names without 
 
 ## Declarations
 
-- `Sources/SwiftUI/ViewTask.swift` declares the two forms of [task] and [taskid]; the entries are under `SwiftUI/View`,
-  which is not transcribed whole. The calls `task { }`, `task(priority:) { }` and `task(id:) { }` are these forms with
-  defaults filled in.
+- `Sources/SwiftUI/ViewTask.swift` declares `task(priority:_:)` and `task(id:priority:_:)`, the forms of [task] and
+  [taskid] without the three parameters of O1; the entries are under `SwiftUI/View`, which is not transcribed whole.
 - The action is marked `@_inheritActorContext`, so that a closure written in a `body` may write the view's state without
   `await`, as the examples of [task] and [taskid] do. The pages' declarations do not show the attribute (U18).
 
@@ -80,6 +79,49 @@ about order or timing, the answer decides.
   at most 5 seconds past an input). A screen that loads by `task` has come to rest when a command returns, and a picture
   of the session shows the loaded texts. A longer sleep stays pending, and an action that never ends, such as one that
   reads an endless sequence, must not keep a command from returning.
+
+## Oracle answers
+
+What the goldens record. A question not named here has its answer in its probes' goldens alone.
+
+- U1, U2 (oracle). The action does not run inside the call that lays the view out: its first statement comes after
+  `onAppear` and `onChange(of:initial:)`, written inside or outside, and before `viewDidAppear`
+  (`appear_callbacks_around_inner_task`, `order_task_written_outside_appear`). So D8 does not hold for the pinned iOS.
+  A write before the first suspension gives one further evaluation (`order_write_before_first_suspension`).
+- U4, U5 (oracle). Tasks on one view start in the order written inside out, whatever their priorities
+  (`several_tasks_with_priorities`). A `Group` of two and a `ForEach` of three start one action each, an `EmptyView`
+  and an empty `Group` none (`task_on_groups_and_empty_content`), and so a controller without a window
+  (`task_in_controller_without_window`).
+- U6 to U8 (oracle). An action written in `body` is on the main thread, also after suspensions; a passed `nonisolated`
+  function and another actor's method are not, a `@MainActor` method is (`actor_of_closure_in_body`,
+  `actor_of_passed_functions`). The priority is the one given, `userInitiated` without one
+  (`priority_inside_the_action`), and `Task.name` is nil (`name_inside_the_action`).
+- U9 to U12 (oracle). `onDisappear` comes before the cancellation handler, and a sleep throws `CancellationError`
+  (`cancel_when_branch_removed`). An action that goes on writes the state of a parent, which shows, and of its removed
+  view, which reads the new value; the view put back has the initial one
+  (`ignored_cancellation_writes_parent_state`, `ignored_cancellation_writes_own_state`). A new root of the same type
+  starts nothing; taking the controller off its window cancels (`cancel_on_root_replacement_and_release`).
+- U13 to U15 (oracle). On a change of `id` the old sleep's error is recorded before the new action starts
+  (`cancel_handler_on_id_change`, `id_change_order`). Writes in one turn count by their last value
+  (`id_several_writes_in_one_turn`). Each value is compared with the one before it (`id_custom_equality`).
+- U16 (oracle). A view whose identity changes, and the branches of an `if`, start the new action before the old one's
+  cancellation is seen (`identity_change_and_branches`).
+- U17 (oracle). An action of `task(id:)` that writes its own `id` on each run is not started a third time again: the
+  third write starts nothing within the probe's wait (`self_written_id_runs`). The target starts it (gaps file).
+- U19, U20 (oracle). Actions follow `onAppear` and `onDisappear` for rows added, removed and moved and for rows of a
+  `List` or a lazy stack that scroll away and back; a `VStack` in a scroll view starts all and cancels none.
+- U21 to U23 (oracle). A sheet or cover leaves the presenter's action running. A pushed screen and a changed tab cancel
+  the covered view's action and start it anew on return, also with an unchanged `id`
+  (`sheet_content_and_presenter`, `pushed_screen_and_covered_screen`, `tab_left_and_revisited`).
+- U24 (oracle). A held removal cancels when it ends; a held insertion starts at its beginning; a view brought back
+  before its removal ends keeps its action (`removal_held_in_transition`, `insertion_held_in_transition`,
+  `brought_back_before_removal_ends`).
+
+## The target
+
+The action starts as a task of its isolation after the update actions of the pass that shows the view. A changed `id`
+cancels the old task at once and starts the new one on the next pass of the run loop, so that the old one has resumed
+first. The tests of R3 are `Tests/NashiBuildTests/test_task_picture.py`.
 
 ## How to observe
 
@@ -201,10 +243,12 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 | U23 | `tab_left_and_revisited`, `tabs_with_string_selection` |
 | U24 | `removal_held_in_transition`, `insertion_held_in_transition`, `brought_back_before_removal_ends` |
 
-The area is not in `conformance/TARGET_AREAS.txt` yet; its probes need the Nashi target, so the implementer adds the line.
+The area is in `conformance/TARGET_AREAS.txt`: its probes need the Nashi target.
 
 ## Not probed
 
 - U18: a method called without `self.` in a class that applies the modifier, and a function reference after a label
   `action:`.
 - The session's clock (R3): no probe drives a session.
+- U17: how many runs a chain of self-written `id` values makes when the writes are a frame or more apart, or when the
+  chain is longer. Chains of 2, 4 and 6 writes, each at once and each after a sleep of 100 ms, would settle it.
