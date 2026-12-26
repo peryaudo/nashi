@@ -107,14 +107,15 @@ Each names the public probes that show it.
   `activate_override_calling_inherited`).
 - U20: a `UIColor`, a `UIImage` and a `UINavigationItem` read the defaults of U1. An `NSMutableArray` of two strings
   reads them too but for `accessibilityElements`, which is a list of two (`defaults_value_and_collection_objects`).
-  The golden records only the count; the target gives the array's objects, for every `NSArray` given no list.
+  Unspecified until recorded: whether each entry is the array's object at that position, the reads of an immutable and
+  of an empty `NSArray`, and what a mutable array reads after a write of a list and then of nil. The target gives the
+  array's objects in each (an empty list for the empty one).
 - U21: writes read back on framework objects, on containers in a window, hidden and removed, and after a view moves;
   trait bits without a name are kept up to all 64; a list keeps strings, numbers and nested arrays; and overrides in
   subclasses of a controller, a recognizer, an image view and a scroll view are read through base types (the `writes_*`,
   `hint_written_*`, `frame_written_stays_*`, `elements_holding_*`, `elements_reversed_*` and `override_in_*` probes).
 
-Not probed: the list of an immutable or empty `NSArray`, of an array after a write of nil (the target gives its
-objects), and of an `NSSet` or `NSDictionary` (no list).
+Not probed: the list of an `NSSet` or `NSDictionary` (the target gives none).
 
 ## A view given a list
 
