@@ -9,8 +9,8 @@ A list and its sections are in [List](List.md), the switch and its value in [For
 ## Scope
 
 What must match is the global frame of each part and row, sample points, the accessibility that a probe reads, the `body` counts, and what a tap
-changes, for views at rest and ordinary sizes. In landscape a form's background reaches the edges of the screen. At most 60 public probes. How
-single pixels come out is bounded by PROMPT.md §7.6, "Single pixels in a line of an app".
+changes, for views at rest and ordinary sizes. In landscape a form's background reaches the edges of the screen. At most 60 public probes, and 12 more for
+[Controls in rows](#controls-in-rows). How single pixels come out is bounded by PROMPT.md §7.6, "Single pixels in a line of an app".
 
 ## Sources
 
@@ -157,13 +157,19 @@ first row, the `UISlider` and its parts stand inside the row's cell, and after t
 there, in a cell that is hidden. The target places the views of a row's controls in the row's view, and a row that
 goes out of sight keeps them in its hidden cell, with the text field's focus and the values. A row that was never in
 sight has none. `Tests/ControlsInRowsApp` puts each control into forms and plain lists in the window, lower in a stack,
-in a pushed page and in a sheet; its recording is not yet made, so nothing here is verified for those yet.
+in a pushed page and in a sheet; its recording is not yet made.
 
-Not verified against the oracle, and settled by that recording:
+Twelve public probes ask the same of the oracle. None has a golden yet, so nothing below is verified.
 
-- the same for the switch, the fields, the segmented control and the progress indicator, and for a plain `List`;
-- the frame of the scroll indicator at rest. The `Tests/SwipeApp` recording has a form in a sheet with it at window
-  (396, 808), 3 by 7; the target has it at y 802, as the lists of `SwiftUI/List`'s recordings have it.
+- `controls_form_window`, `controls_form_sheet`, `controls_form_pushed` and the three `controls_list_` probes of the same
+  places: each control's class, value, cell, hidden flags and frames, alone and beside a text, at rest, scrolled off by a
+  `ScrollViewReader` and scrolled back. The probes take as a cell the view that stands directly in the list's scroll view.
+- `controls_focus_and_state_across_scroll`: a text field's focus and values changed while the rows are off.
+- `controls_menu_picker_rows`: a `Picker` with no style, the menu on iOS, in a form and a plain list in the window.
+- `indicator_rest_window`, `indicator_rest_lower_in_stack`, `indicator_rest_pushed`, `indicator_rest_sheet`: the frame of
+  the scroll indicator at rest with the scroll view's frame, content size and insets. The `Tests/SwipeApp` recording has a
+  form lower in a stack of a sheet with it at window (396, 808), 3 by 7; the target has it at y 802, as the lists of
+  `SwiftUI/List`'s recordings have it.
 
 Which cells iOS uses again for other rows belongs to `SwiftUI/ListCells`.
 

@@ -31,7 +31,13 @@ members is declared by this item. Pages read 2026-12-24, under https://developer
 
 See [the memo](../../spec/SwiftUI/FormParts.md#controls-in-rows).
 
-- A `Picker` in the menu style is not in the target, so `Tests/ControlsInRowsApp` leaves it out.
+- A `Picker` in the menu style is not in the target, so `Tests/ControlsInRowsApp` leaves it out, and
+  `controls_menu_picker_rows` stays failing: it traps at `Picker.body`. It waits for the menu picker.
+- The target declares no `UIActivityIndicatorView`. The probes `controls_form_*` and `controls_list_*` look the class up by
+  name, so they build, and where the oracle records a spinner the target records none. They wait for that type
+  ([FormControls](FormControls.md)).
+- The probe count of the item is used up, so these are open, not verified against the oracle: a menu `Picker` in a sheet or a
+  pushed page, and the indicator of a form lower in a stack of a sheet other than in the `Tests/SwipeApp` recording.
 - The target's indicator at rest in a form in a sheet is 6 points higher than the `Tests/SwipeApp` recording's.
 - A sheet whose presenter leaves the view hierarchy stays on the screen in the target. Seen while writing the test app,
   which keeps its sheet last; not verified against the oracle.
