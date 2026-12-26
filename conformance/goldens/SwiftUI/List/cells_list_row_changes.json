@@ -1,0 +1,635 @@
+{
+  "probe": "SwiftUI/List/cells_list_row_changes",
+  "records": [
+    {
+      "key": "oneRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneRestScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "oneRestOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "oneRestCellCount",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "oneRestCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 74.0],
+        [16.0, 171.0, 370.0, 74.0],
+        [16.0, 245.0, 370.0, 74.0],
+        [16.0, 319.0, 370.0, 74.0],
+        [16.0, 393.0, 370.0, 74.0],
+        [16.0, 467.0, 370.0, 74.0],
+        [16.0, 541.0, 370.0, 74.0],
+        [16.0, 615.0, 370.0, 74.0],
+        [16.0, 689.0, 370.0, 74.0],
+        [16.0, 763.0, 370.0, 74.0],
+        [16.0, 837.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "oneRestCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "oneRestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "oneInsertedBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneInsertedBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "oneInsertedBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "oneInsertedBelowCellCount",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "oneInsertedBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 74.0],
+        [16.0, 171.0, 370.0, 74.0],
+        [16.0, 245.0, 370.0, 74.0],
+        [16.0, 319.0, 370.0, 74.0],
+        [16.0, 393.0, 370.0, 74.0],
+        [16.0, 467.0, 370.0, 74.0],
+        [16.0, 541.0, 370.0, 74.0],
+        [16.0, 615.0, 370.0, 74.0],
+        [16.0, 689.0, 370.0, 74.0],
+        [16.0, 763.0, 370.0, 74.0],
+        [16.0, 837.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "oneInsertedBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "oneInsertedBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "oneRemovedBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneRemovedBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "oneRemovedBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "oneRemovedBelowCellCount",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "oneRemovedBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 74.0],
+        [16.0, 171.0, 370.0, 74.0],
+        [16.0, 245.0, 370.0, 74.0],
+        [16.0, 319.0, 370.0, 74.0],
+        [16.0, 393.0, 370.0, 74.0],
+        [16.0, 467.0, 370.0, 74.0],
+        [16.0, 541.0, 370.0, 74.0],
+        [16.0, 615.0, 370.0, 74.0],
+        [16.0, 689.0, 370.0, 74.0],
+        [16.0, 763.0, 370.0, 74.0],
+        [16.0, 837.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "oneRemovedBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "oneRemovedBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "oneScrolledScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneScrolledScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "oneScrolledOffset",
+      "kind": "geometry",
+      "value": [0.0, 638.0]
+    },
+    {
+      "key": "oneScrolledCellCount",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "oneScrolledCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, -603.0, 370.0, 74.0],
+        [16.0, -529.0, 370.0, 74.0],
+        [16.0, -455.0, 370.0, 74.0],
+        [16.0, -381.0, 370.0, 74.0],
+        [16.0, -307.0, 370.0, 74.0],
+        [16.0, -233.0, 370.0, 74.0],
+        [16.0, -159.0, 370.0, 74.0],
+        [16.0, -85.0, 370.0, 74.0],
+        [16.0, -11.0, 370.0, 74.0],
+        [16.0, 63.0, 370.0, 74.0],
+        [16.0, 137.0, 370.0, 74.0],
+        [16.0, 211.0, 370.0, 74.0],
+        [16.0, 285.0, 370.0, 74.0],
+        [16.0, 359.0, 370.0, 74.0],
+        [16.0, 433.0, 370.0, 74.0],
+        [16.0, 507.0, 370.0, 74.0],
+        [16.0, 581.0, 370.0, 74.0],
+        [16.0, 655.0, 370.0, 74.0],
+        [16.0, 729.0, 370.0, 74.0],
+        [16.0, 803.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "oneScrolledCellHidden",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "oneScrolledIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 331.666667, 3.0, 333.0]
+      ]
+    },
+    {
+      "key": "oneInsertedAboveScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneInsertedAboveScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "oneInsertedAboveOffset",
+      "kind": "geometry",
+      "value": [0.0, 616.0]
+    },
+    {
+      "key": "oneInsertedAboveCellCount",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "oneInsertedAboveCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, -581.0, 370.0, 74.0],
+        [16.0, -507.0, 370.0, 74.0],
+        [16.0, -433.0, 370.0, 74.0],
+        [16.0, -359.0, 370.0, 74.0],
+        [16.0, -285.0, 370.0, 74.0],
+        [16.0, -211.0, 370.0, 74.0],
+        [16.0, -137.0, 370.0, 74.0],
+        [16.0, -11.0, 370.0, 74.0],
+        [16.0, 63.0, 370.0, 74.0],
+        [16.0, 137.0, 370.0, 74.0],
+        [16.0, 211.0, 370.0, 74.0],
+        [16.0, 285.0, 370.0, 74.0],
+        [16.0, 359.0, 370.0, 74.0],
+        [16.0, 433.0, 370.0, 74.0],
+        [16.0, 507.0, 370.0, 74.0],
+        [16.0, 581.0, 370.0, 74.0],
+        [16.0, 655.0, 370.0, 74.0],
+        [16.0, 729.0, 370.0, 74.0],
+        [16.0, 803.0, 370.0, 74.0],
+        [16.0, 825.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "oneInsertedAboveCellHidden",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, true]
+    },
+    {
+      "key": "oneInsertedAboveIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 299.333333, 3.0, 302.333333]
+      ]
+    },
+    {
+      "key": "oneRemovedAboveScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneRemovedAboveScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "oneRemovedAboveOffset",
+      "kind": "geometry",
+      "value": [0.0, 616.0]
+    },
+    {
+      "key": "oneRemovedAboveCellCount",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "oneRemovedAboveCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, -581.0, 370.0, 74.0],
+        [16.0, -507.0, 370.0, 74.0],
+        [16.0, -433.0, 370.0, 74.0],
+        [16.0, -359.0, 370.0, 74.0],
+        [16.0, -285.0, 370.0, 74.0],
+        [16.0, -211.0, 370.0, 74.0],
+        [16.0, -137.0, 370.0, 74.0],
+        [16.0, -11.0, 370.0, 74.0],
+        [16.0, -11.0, 370.0, 74.0],
+        [16.0, 63.0, 370.0, 74.0],
+        [16.0, 137.0, 370.0, 74.0],
+        [16.0, 211.0, 370.0, 74.0],
+        [16.0, 285.0, 370.0, 74.0],
+        [16.0, 359.0, 370.0, 74.0],
+        [16.0, 433.0, 370.0, 74.0],
+        [16.0, 507.0, 370.0, 74.0],
+        [16.0, 581.0, 370.0, 74.0],
+        [16.0, 655.0, 370.0, 74.0],
+        [16.0, 729.0, 370.0, 74.0],
+        [16.0, 803.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "oneRemovedAboveCellHidden",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "oneRemovedAboveIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 299.333333, 3.0, 302.333333]
+      ]
+    },
+    {
+      "key": "severalRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "severalRestScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "severalRestOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "severalRestCellCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "severalRestCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 52.0],
+        [16.0, 149.0, 370.0, 90.0],
+        [16.0, 239.0, 370.0, 130.0],
+        [16.0, 369.0, 370.0, 52.0],
+        [16.0, 421.0, 370.0, 90.0],
+        [16.0, 511.0, 370.0, 130.0],
+        [16.0, 641.0, 370.0, 52.0],
+        [16.0, 693.0, 370.0, 90.0],
+        [16.0, 783.0, 370.0, 130.0]
+      ]
+    },
+    {
+      "key": "severalRestCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "severalRestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "severalInsertedBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "severalInsertedBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "severalInsertedBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "severalInsertedBelowCellCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "severalInsertedBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 52.0],
+        [16.0, 149.0, 370.0, 90.0],
+        [16.0, 239.0, 370.0, 130.0],
+        [16.0, 369.0, 370.0, 52.0],
+        [16.0, 421.0, 370.0, 90.0],
+        [16.0, 511.0, 370.0, 130.0],
+        [16.0, 641.0, 370.0, 52.0],
+        [16.0, 693.0, 370.0, 90.0],
+        [16.0, 783.0, 370.0, 130.0]
+      ]
+    },
+    {
+      "key": "severalInsertedBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "severalInsertedBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "severalRemovedBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "severalRemovedBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "severalRemovedBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "severalRemovedBelowCellCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "severalRemovedBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 52.0],
+        [16.0, 149.0, 370.0, 90.0],
+        [16.0, 239.0, 370.0, 130.0],
+        [16.0, 369.0, 370.0, 52.0],
+        [16.0, 421.0, 370.0, 90.0],
+        [16.0, 511.0, 370.0, 130.0],
+        [16.0, 641.0, 370.0, 52.0],
+        [16.0, 693.0, 370.0, 90.0],
+        [16.0, 783.0, 370.0, 130.0]
+      ]
+    },
+    {
+      "key": "severalRemovedBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "severalRemovedBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "severalScrolledScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "severalScrolledScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "severalScrolledOffset",
+      "kind": "geometry",
+      "value": [0.0, 638.0]
+    },
+    {
+      "key": "severalScrolledCellCount",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "severalScrolledCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, -603.0, 370.0, 52.0],
+        [16.0, -551.0, 370.0, 90.0],
+        [16.0, -461.0, 370.0, 130.0],
+        [16.0, -331.0, 370.0, 52.0],
+        [16.0, -279.0, 370.0, 90.0],
+        [16.0, -189.0, 370.0, 130.0],
+        [16.0, -59.0, 370.0, 52.0],
+        [16.0, -7.0, 370.0, 90.0],
+        [16.0, 83.0, 370.0, 130.0],
+        [16.0, 213.0, 370.0, 52.0],
+        [16.0, 265.0, 370.0, 90.0],
+        [16.0, 355.0, 370.0, 130.0],
+        [16.0, 485.0, 370.0, 52.0],
+        [16.0, 537.0, 370.0, 90.0],
+        [16.0, 627.0, 370.0, 130.0],
+        [16.0, 757.0, 370.0, 52.0],
+        [16.0, 809.0, 370.0, 90.0]
+      ]
+    },
+    {
+      "key": "severalScrolledCellHidden",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "severalScrolledIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 318.0, 3.0, 315.666667]
+      ]
+    },
+    {
+      "key": "severalInsertedAboveScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "severalInsertedAboveScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "severalInsertedAboveOffset",
+      "kind": "geometry",
+      "value": [0.0, 638.0]
+    },
+    {
+      "key": "severalInsertedAboveCellCount",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "severalInsertedAboveCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, -603.0, 370.0, 52.0],
+        [16.0, -551.0, 370.0, 90.0],
+        [16.0, -461.0, 370.0, 130.0],
+        [16.0, -331.0, 370.0, 52.0],
+        [16.0, -279.0, 370.0, 90.0],
+        [16.0, -189.0, 370.0, 130.0],
+        [16.0, -7.0, 370.0, 52.0],
+        [16.0, 45.0, 370.0, 90.0],
+        [16.0, 135.0, 370.0, 130.0],
+        [16.0, 265.0, 370.0, 52.0],
+        [16.0, 317.0, 370.0, 90.0],
+        [16.0, 407.0, 370.0, 130.0],
+        [16.0, 537.0, 370.0, 52.0],
+        [16.0, 589.0, 370.0, 90.0],
+        [16.0, 679.0, 370.0, 130.0],
+        [16.0, 809.0, 370.0, 52.0],
+        [16.0, 861.0, 370.0, 90.0]
+      ]
+    },
+    {
+      "key": "severalInsertedAboveCellHidden",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "severalInsertedAboveIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 318.0, 3.0, 315.666667]
+      ]
+    },
+    {
+      "key": "severalRemovedAboveScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "severalRemovedAboveScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "severalRemovedAboveOffset",
+      "kind": "geometry",
+      "value": [0.0, 560.0]
+    },
+    {
+      "key": "severalRemovedAboveCellCount",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "severalRemovedAboveCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, -525.0, 370.0, 52.0],
+        [16.0, -473.0, 370.0, 90.0],
+        [16.0, -383.0, 370.0, 130.0],
+        [16.0, -253.0, 370.0, 52.0],
+        [16.0, -201.0, 370.0, 90.0],
+        [16.0, -111.0, 370.0, 130.0],
+        [16.0, -7.0, 370.0, 90.0],
+        [16.0, 71.0, 370.0, 52.0],
+        [16.0, 83.0, 370.0, 130.0],
+        [16.0, 213.0, 370.0, 52.0],
+        [16.0, 265.0, 370.0, 90.0],
+        [16.0, 355.0, 370.0, 130.0],
+        [16.0, 485.0, 370.0, 52.0],
+        [16.0, 537.0, 370.0, 90.0],
+        [16.0, 627.0, 370.0, 130.0],
+        [16.0, 757.0, 370.0, 52.0],
+        [16.0, 809.0, 370.0, 90.0]
+      ]
+    },
+    {
+      "key": "severalRemovedAboveCellHidden",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, false, true, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "severalRemovedAboveIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 259.333333, 3.0, 273.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f40d8f574613e0ce7515276bf138fb227c8048ca902d0e05b1b89c1b9692e2"
+}

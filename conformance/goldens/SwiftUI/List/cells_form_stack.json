@@ -1,0 +1,184 @@
+{
+  "probe": "SwiftUI/List/cells_form_stack",
+  "records": [
+    {
+      "key": "formOneBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formOneBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 238.0, 402.0, 636.0]
+    },
+    {
+      "key": "formOneBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "formOneBelowCellCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "formOneBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 273.0, 370.0, 74.0],
+        [16.0, 347.0, 370.0, 74.0],
+        [16.0, 421.0, 370.0, 74.0],
+        [16.0, 495.0, 370.0, 74.0],
+        [16.0, 569.0, 370.0, 74.0],
+        [16.0, 643.0, 370.0, 74.0],
+        [16.0, 717.0, 370.0, 74.0],
+        [16.0, 791.0, 370.0, 74.0],
+        [16.0, 865.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "formOneBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "formOneBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 830.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "formOneBetweenScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formOneBetweenScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 273.0, 402.0, 300.0]
+    },
+    {
+      "key": "formOneBetweenOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "formOneBetweenCellCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "formOneBetweenCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 308.0, 370.0, 74.0],
+        [16.0, 382.0, 370.0, 74.0],
+        [16.0, 456.0, 370.0, 74.0],
+        [16.0, 530.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "formOneBetweenCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "formOneBetweenIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 563.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "formSeveralBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formSeveralBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 238.0, 402.0, 636.0]
+    },
+    {
+      "key": "formSeveralBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "formSeveralBelowCellCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "formSeveralBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 273.0, 370.0, 52.0],
+        [16.0, 325.0, 370.0, 90.0],
+        [16.0, 415.0, 370.0, 130.0],
+        [16.0, 545.0, 370.0, 52.0],
+        [16.0, 597.0, 370.0, 90.0],
+        [16.0, 687.0, 370.0, 130.0],
+        [16.0, 817.0, 370.0, 52.0],
+        [16.0, 869.0, 370.0, 90.0]
+      ]
+    },
+    {
+      "key": "formSeveralBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "formSeveralBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 830.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "formSeveralBetweenScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formSeveralBetweenScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 273.0, 402.0, 300.0]
+    },
+    {
+      "key": "formSeveralBetweenOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "formSeveralBetweenCellCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "formSeveralBetweenCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 308.0, 370.0, 52.0],
+        [16.0, 360.0, 370.0, 90.0],
+        [16.0, 450.0, 370.0, 130.0]
+      ]
+    },
+    {
+      "key": "formSeveralBetweenCellHidden",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "formSeveralBetweenIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 563.0, 3.0, 7.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6259db0a0739d529aa45f8bc2c262785b8653b1aad7e57fcc3c824a1a5144d4f"
+}

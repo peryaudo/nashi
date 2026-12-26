@@ -1,0 +1,184 @@
+{
+  "probe": "SwiftUI/List/cells_list_stack",
+  "records": [
+    {
+      "key": "listOneBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listOneBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 238.0, 402.0, 636.0]
+    },
+    {
+      "key": "listOneBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "listOneBelowCellCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "listOneBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 273.0, 370.0, 74.0],
+        [16.0, 347.0, 370.0, 74.0],
+        [16.0, 421.0, 370.0, 74.0],
+        [16.0, 495.0, 370.0, 74.0],
+        [16.0, 569.0, 370.0, 74.0],
+        [16.0, 643.0, 370.0, 74.0],
+        [16.0, 717.0, 370.0, 74.0],
+        [16.0, 791.0, 370.0, 74.0],
+        [16.0, 865.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "listOneBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "listOneBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 830.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "listOneBetweenScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listOneBetweenScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 273.0, 402.0, 300.0]
+    },
+    {
+      "key": "listOneBetweenOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "listOneBetweenCellCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "listOneBetweenCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 308.0, 370.0, 74.0],
+        [16.0, 382.0, 370.0, 74.0],
+        [16.0, 456.0, 370.0, 74.0],
+        [16.0, 530.0, 370.0, 74.0]
+      ]
+    },
+    {
+      "key": "listOneBetweenCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "listOneBetweenIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 563.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "listSeveralBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listSeveralBelowScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 238.0, 402.0, 636.0]
+    },
+    {
+      "key": "listSeveralBelowOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "listSeveralBelowCellCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "listSeveralBelowCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 273.0, 370.0, 52.0],
+        [16.0, 325.0, 370.0, 90.0],
+        [16.0, 415.0, 370.0, 130.0],
+        [16.0, 545.0, 370.0, 52.0],
+        [16.0, 597.0, 370.0, 90.0],
+        [16.0, 687.0, 370.0, 130.0],
+        [16.0, 817.0, 370.0, 52.0],
+        [16.0, 869.0, 370.0, 90.0]
+      ]
+    },
+    {
+      "key": "listSeveralBelowCellHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "listSeveralBelowIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 830.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "listSeveralBetweenScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listSeveralBetweenScrollFrame",
+      "kind": "geometry",
+      "value": [0.0, 273.0, 402.0, 300.0]
+    },
+    {
+      "key": "listSeveralBetweenOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "listSeveralBetweenCellCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "listSeveralBetweenCellFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 308.0, 370.0, 52.0],
+        [16.0, 360.0, 370.0, 90.0],
+        [16.0, 450.0, 370.0, 130.0]
+      ]
+    },
+    {
+      "key": "listSeveralBetweenCellHidden",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "listSeveralBetweenIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 563.0, 3.0, 7.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79cbe3f320feda57b702ac7ec749ffece1c1a518c876e19adfd1fa40270cc82b"
+}
