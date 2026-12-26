@@ -58,6 +58,7 @@ import argparse
 import ctypes
 from contextlib import ExitStack, contextmanager
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -120,6 +121,8 @@ LONG_RUN_EXIT_S = 5
 # A continuation names at most this many ended processes; steps.jsonl names them all.
 PROMPT_PROCESSES = 40
 COMMAND_CHARACTERS = 1000
+# The clock of a file's time lags by a few milliseconds behind the one a process's start is read on.
+RECORD_SLACK_S = 0.1
 
 
 def codex_writable_roots():
@@ -745,6 +748,100 @@ def live_thread(pid):
     return None
 
 
+def read_record(path):
+    """(bytes, mtime) of a file of a session record, None when there is no regular file to read."""
+    try:
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as record:
+            info = os.fstat(record.fileno())
+            return (record.read(65536), info.st_mtime) if S_ISREG(info.st_mode) else None
+    except OSError:
+        return None
+
+
+def session_of(pid):
+    """The `nashi run` session directory that the process's environment names, or None."""
+    thread = live_thread(pid)
+    try:
+        environment = Path(f"/proc/{thread}/environ").read_bytes() if thread else b""
+    except OSError:
+        return None
+    for variable in environment.split(b"\0"):
+        name, _, value = variable.partition(b"=")
+        if name == b"NASHI_SESSION_DIRECTORY":
+            directory = Path(os.fsdecode(value))
+            if directory.is_absolute() and directory.parent.parts[-2:] == (".nashi", "sessions"):
+                return directory
+    return None
+
+
+def app_starters(pid, start, directory):
+    """The (pid, start tick) of who ran `nashi run`, when the process is the app that the session
+    record of the directory names (harness/agent-step.md, Apps of `nashi run`), else None."""
+    record, starters = read_record(directory / "pid"), read_record(directory / "starters")
+    if record is None or starters is None or record[0].strip() != b"%d" % pid:
+        return None
+    age = time.clock_gettime(time.CLOCK_BOOTTIME) - start / os.sysconf("SC_CLK_TCK")
+    # A process that began after the record was written has a reused number.
+    if age < time.time() - record[1] - RECORD_SLACK_S:
+        return None
+    try:
+        document = parse_json(starters[0].decode("utf-8"))
+        if document["version"] != 1:
+            return None
+        return [(int(who), int(began)) for who, began in document["starters"]]
+    except (ValueError, TypeError, KeyError, RecursionError):
+        return None
+
+
+def waits_for_app(pid):
+    argv = command_line(pid)
+    return (len(argv) > 3 and os.path.basename(argv[0]).startswith("python")
+            and os.path.basename(argv[1]) == "nashi" and argv[2] == "run" and "--wait" in argv)
+
+
+def only_waits(pid):
+    """Whether a process above a `nashi run --wait` is no command of its own, but its wrapper."""
+    argv = command_line(pid)
+    if not argv:
+        return False
+    name = os.path.basename(argv[0])
+    if name in {"sh", "bash", "dash", "zsh"}:
+        options = itertools.takewhile(lambda word: word.startswith("-"), argv[1:])
+        return any("c" in word and not word.startswith("--") for word in options)
+    return name == "timeout" or runs_long_run(pid)
+
+
+def left_apps(trees, table, ended_sessions):
+    """(what to end of apps that no command at work has started, with what they started,
+    their session directories, the processes that only waited for them)."""
+    members = [pid for tree in trees.values() for pid in tree]
+    children = {}
+    for pid in members:
+        children.setdefault(table[pid][0], []).append(pid)
+    sessions, apps = {}, {}
+    for pid in members:
+        if directory := session_of(pid):
+            sessions[pid] = directory
+            if (starters := app_starters(pid, table[pid][3], directory)) is not None:
+                tree = apps[pid] = ([pid], starters)
+                for member in tree[0]:
+                    tree[0].extend(children.get(member, ()))
+    in_apps = {member for tree, _ in apps.values() for member in tree}
+    targets = {pid for pid, directory in sessions.items() if directory in ended_sessions}
+    directories, waiting = set(), set()
+    for pid, (tree, starters) in apps.items():
+        waiter = table[pid][0] if waits_for_app(table[pid][0]) else None
+        above = [who for who, began in starters
+                 if who in table and who in members and who not in in_apps
+                 and table[who][3] == began and live_thread(who)]
+        if all(waiter and only_waits(who) for who in above):
+            targets.update(tree)
+            directories.add(sessions[pid])
+            if waiter:
+                waiting.update([waiter, *above])
+    return targets, directories, waiting
+
+
 def end_processes(targets, table, killed):
     """Kills the targets that still are descendants of this process. Returns what each was."""
     found = []
@@ -799,13 +896,21 @@ def recorded_commands(role, commands):
     return [shortened(names.safe(command)) for command in commands]
 
 
+def record_ended(role, cleanup, processes):
+    commands = recorded_commands(role, [process["command"] for process in processes])
+    cleanup.setdefault("ended_processes", []).extend(
+        dict(process, command=command) for process, command in zip(processes, commands))
+
+
 def reap_session(role, cleanup, deadline, stopped, diagnostics=None):
     """Waits for what the session left: (exit codes of what ended by itself, seconds waited,
-    what was ended at the bound for processes that are no command of long-run)."""
+    what was ended at the bound for processes that are no command of long-run). Apps of
+    `nashi run` that nothing at work has started are ended at once and are in neither."""
     tracked = {child.pid: child for child, _ in diagnostics.launches} if diagnostics else {}
     started = None
     results, ended = [], []
     killed, long_runs = set(), {}
+    app_sessions, waiters = set(), {}
     scan_at = 0
     while True:
         try:
@@ -814,7 +919,9 @@ def reap_session(role, cleanup, deadline, stopped, diagnostics=None):
             return results, None if started is None else round(time.monotonic() - started, 3), ended
         if pid:
             code = os.waitstatus_to_exitcode(status)
-            if all(pid != ended_pid for ended_pid, _ in killed):
+            # What only waited for an ended app ends with it and is no result of a command.
+            waited_on_app = time.monotonic() - waiters.get(pid, -LONG_RUN_EXIT_S) < LONG_RUN_EXIT_S
+            if not waited_on_app and all(pid != ended_pid for ended_pid, _ in killed):
                 results.append(code)
             if pid in tracked:
                 tracked[pid].returncode = code
@@ -829,6 +936,11 @@ def reap_session(role, cleanup, deadline, stopped, diagnostics=None):
             for direct, tree in trees.items():
                 if any(map(runs_long_run, tree)):
                     long_runs[direct] = now
+            apps, directories, waiting = left_apps(trees, table, app_sessions)
+            app_sessions |= directories
+            if found := end_processes(apps, table, killed):
+                waiters.update(dict.fromkeys(waiting, time.monotonic()))
+                record_ended(role, cleanup, [dict(process, kind="app") for process in found])
             over = now >= started + LEFTOVER_S
             targets = [pid for direct, tree in trees.items()
                        if capped or over and now - long_runs.get(direct, -LONG_RUN_EXIT_S) >= LONG_RUN_EXIT_S
@@ -838,9 +950,7 @@ def reap_session(role, cleanup, deadline, stopped, diagnostics=None):
                     cleanup["terminated_descendants"] = True
                 else:
                     ended += found
-                commands = recorded_commands(role, [process["command"] for process in found])
-                cleanup.setdefault("ended_processes", []).extend(
-                    dict(process, command=command) for process, command in zip(found, commands))
+                record_ended(role, cleanup, found)
         time.sleep(min(0.05, max(0.001, deadline - now)))
 
 

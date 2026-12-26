@@ -12676,6 +12676,202 @@ print(json.dumps({"session_id": "s", "result": "done"}))
         self.assertTrue(commands[0].endswith(" plain"), commands)
         self.assertRegex(commands[1], r"\Asha256:[0-9a-f]{64}\Z")
 
+    # An app of `nashi run`: it starts a process of its own and records both ids in `apps`.
+    APP = f"""#!/usr/bin/env python3
+import os, subprocess, sys, time
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep({HANG_LIMIT})  # leftover-app-child"])
+with open("apps", "a") as stream:
+    stream.write(f"{{os.getpid()}} {{child.pid}}\\n")
+time.sleep({HANG_LIMIT})  # leftover-app
+"""
+
+    # What a stub session or a command of one uses to run that app with the checkout's `nashi`.
+    NASHI_RUN = f"""
+import subprocess, sys, time
+from pathlib import Path
+
+def nashi(*args):
+    return [sys.executable, {os.path.join(ROOT, "nashi")!r}, *args]
+
+def run_app():
+    started = len(Path("apps").read_text().splitlines()) if Path("apps").exists() else 0
+    subprocess.run(nashi("run", "demo"), check=True, capture_output=True, timeout={HANG_LIMIT})
+    apps_recorded(started + 1)
+
+def apps_recorded(count):
+    deadline = time.monotonic() + {HANG_LIMIT}
+    while not Path("apps").exists() or len(Path("apps").read_text().splitlines()) < count:
+        assert time.monotonic() < deadline
+        time.sleep(0.01)
+
+def running(pid):
+    try:
+        return Path(f"/proc/{{pid}}/stat").read_text().rpartition(")")[2].split()[0] not in ("Z", "X")
+    except FileNotFoundError:
+        return False
+"""
+
+    def install_app(self):
+        write(Path(self.root, "leftover_app.py"), self.APP, 0o755)
+        subprocess.run([sys.executable, os.path.join(ROOT, "nashi"), "install", "demo", "leftover_app.py"],
+                       cwd=self.root, check=True, capture_output=True, timeout=HANG_LIMIT)
+        self.addCleanup(self.stop_apps)
+
+    def app_pids(self):
+        return [int(pid) for pid in Path(self.root, "apps").read_text().split()]
+
+    def stop_apps(self):
+        for pid in self.app_pids() if Path(self.root, "apps").exists() else ():
+            try:
+                if "leftover" in Path(f"/proc/{pid}/cmdline").read_text():
+                    os.kill(pid, signal.SIGKILL)
+            except (FileNotFoundError, ProcessLookupError):
+                pass
+
+    def assert_apps_ended(self, step, pids):
+        for pid in pids:
+            self.assertFalse(Path("/proc", str(pid)).exists(), pid)
+        ended = [process for process in step["ended_processes"] if process.get("kind") == "app"]
+        self.assertEqual(len(ended), len(pids), step["ended_processes"])
+        self.assertEqual(sum("leftover_app.py" in process["command"] for process in ended), len(pids) // 2, ended)
+        self.assertEqual(sum("# leftover-app-child" in process["command"] for process in ended), len(pids) // 2, ended)
+        self.assertNotIn("terminated_descendants", step)
+
+    def test_an_app_left_alone_is_ended_at_once_with_what_it_started(self):
+        self.make_rebase(0, conflict=False)
+        self.install_app()
+        # The bound stays at ten minutes, past the limit of this run.
+        ran, turns, step = self.claude_turns(self.NASHI_RUN + "run_app()\n")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 0"}), ran.stderr)
+        self.assertEqual(len(turns), 1)
+        self.assert_apps_ended(step, self.app_pids())
+        self.assertEqual(len(step["ended_processes"]), 2)
+        self.assertNotIn("continuations", step)
+
+    def test_a_run_that_waits_for_a_left_app_ends_with_it(self):
+        self.make_rebase(0, conflict=False)
+        self.install_app()
+        for name in ("long-run", "long_run_worker.py"):
+            shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
+        # Behind a shell, as a session's tool starts a command, and behind long-run.
+        ran, turns, step = self.claude_turns(self.NASHI_RUN + f"""
+command = " ".join(nashi("run", "demo", "--wait"))
+subprocess.Popen(["bash", "-c", command + " > waited 2>&1; echo $? > status"], start_new_session=True)
+apps_recorded(1)
+subprocess.run(["harness/long-run", "start", "waiting", "bash", "-c", command + "; true"],
+               check=True, capture_output=True, timeout={HANG_LIMIT})
+apps_recorded(2)
+""")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 0"}), ran.stderr)
+        self.assertEqual(len(turns), 1)
+        self.assert_apps_ended(step, self.app_pids())
+        self.assertEqual(len(step["ended_processes"]), 4)
+        self.assertNotIn("continuations", step)
+        self.assertEqual(Path(self.root, "status").read_text(), "4\n")
+        self.assertIn("app exited with status -9", Path(self.root, "waited").read_text())
+
+    def test_an_app_beside_a_command_still_at_work_is_ended_and_the_command_waited_for(self):
+        self.make_rebase(0, conflict=False)
+        self.install_app()
+        command = self.NASHI_RUN + f"""
+deadline = time.monotonic() + {HANG_LIMIT}
+while any(running(pid) for pid in map(int, Path("apps").read_text().split())):
+    assert time.monotonic() < deadline
+    time.sleep(0.05)
+Path("finished").write_text("after the app")
+raise SystemExit(7)
+"""
+        ran, turns, step = self.claude_turns(self.NASHI_RUN + f"""
+if turn == 0:
+    run_app()
+    subprocess.Popen([sys.executable, "-c", {command!r}], start_new_session=True)
+""")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual(Path(self.root, "finished").read_text(), "after the app")
+        self.assertEqual(len(turns), 2)
+        self.assertIn("Reaped process results: exit 7.", turns[1]["prompt"])
+        self.assertNotIn("Processes your session left", turns[1]["prompt"])
+        self.assert_apps_ended(step, self.app_pids())
+        self.assertEqual([r["reason"] for r in step["continuations"]], ["running command"])
+
+    def test_an_app_that_a_running_test_started_is_left_alone_until_the_test_ends(self):
+        self.make_rebase(0, conflict=False)
+        self.install_app()
+        # One app is driven after its `nashi run` has exited, one is waited for by the test's `nashi run --wait`.
+        test = self.NASHI_RUN + """
+run_app()
+waiting = subprocess.Popen(nashi("run", "demo", "--wait"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+apps_recorded(2)
+Path("started").touch()
+time.sleep(2)
+alive = [running(pid) for pid in map(int, Path("apps").read_text().split())]
+Path("alive").write_text(f"{alive} {waiting.poll()}")
+waiting.kill()
+waiting.wait()
+"""
+        ran, turns, step = self.claude_turns(self.NASHI_RUN + f"""
+if turn == 0:
+    subprocess.Popen([sys.executable, "-c", {test!r}], start_new_session=True)
+    deadline = time.monotonic() + {HANG_LIMIT}
+    while not Path("started").exists():
+        assert time.monotonic() < deadline
+        time.sleep(0.01)
+""")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual(Path(self.root, "alive").read_text(), "[True, True, True, True] None")
+        self.assertEqual(len(turns), 2)
+        self.assert_apps_ended(step, self.app_pids())
+        self.assertEqual([r["reason"] for r in step["continuations"]], ["running command"])
+
+    def test_a_record_that_a_process_began_after_or_that_names_no_starters_ends_nothing(self):
+        self.make_rebase(0, conflict=False)
+        # Each process ends by itself after three seconds, unless it is taken for an app.
+        command = """import os, time
+from pathlib import Path
+session = Path(os.environ["NASHI_SESSION_DIRECTORY"])
+(session / "pid").write_text(f"{os.getpid()}\\n")
+if session.name == "stale":
+    os.utime(session / "pid", (time.time() - 3600,) * 2)
+time.sleep(3)
+(session / "finished").touch()
+"""
+        ran, _, step = self.claude_turns(f"""
+import os, time
+if turn == 0:
+    for name in ("fresh", "stale", "unrecorded"):
+        session = Path(".nashi/sessions", name).resolve()
+        session.mkdir(parents=True)
+        if name != "unrecorded":
+            (session / "starters").write_text('{{"version": 1, "starters": []}}')
+        subprocess.Popen([sys.executable, "-c", {command!r}], start_new_session=True,
+                         env=dict(os.environ, NASHI_SESSION_DIRECTORY=str(session)))
+        while not (session / "pid").exists():
+            time.sleep(0.01)
+""")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual({name: Path(self.root, ".nashi/sessions", name, "finished").exists()
+                          for name in ("fresh", "stale", "unrecorded")},
+                         {"fresh": False, "stale": True, "unrecorded": True})
+        self.assertEqual([process["kind"] for process in step["ended_processes"]], ["app"])
+
+    def test_an_app_that_is_no_descendant_of_the_runner_stays_untouched(self):
+        self.make_rebase(0, conflict=False)
+        self.install_app()
+        subprocess.run([sys.executable, os.path.join(ROOT, "nashi"), "run", "demo"],
+                       cwd=self.root, check=True, capture_output=True, timeout=HANG_LIMIT)
+        deadline = time.monotonic() + HANG_LIMIT
+        while not Path(self.root, "apps").exists() or not Path(self.root, "apps").read_text().endswith("\n"):
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.01)
+        outside = self.app_pids()
+        ran, turns, step = self.claude_turns(self.NASHI_RUN + "run_app()\n")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        inside = self.app_pids()[len(outside):]
+        self.assert_apps_ended(step, inside)
+        self.assertEqual(len(step["ended_processes"]), 2)
+        for pid in outside:
+            self.assertNotEqual(Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[0], "Z", pid)
+
     def test_a_leftover_bound_outside_one_to_ten_minutes_is_refused(self):
         for value in ("0", "601", "-1", "nan", "inf", "1.5", ""):
             with self.subTest(value=value):

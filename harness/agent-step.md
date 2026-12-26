@@ -152,9 +152,37 @@ is bounded and ended the same way without a further continuation for it.
 The continuation counts among the three, with `reason`
 `leftover process`.
 
+### Apps of `nashi run`
+
+An app session left running is no command to wait for. Once the leader has
+exited, the runner ends at once, with SIGKILL, each descendant that is an
+app of `nashi run` that no command at work has started, with what the app
+started. Such an app does not count for the ten minutes, its end continues
+no session, and no prompt names it.
+
+A descendant is an app when `NASHI_SESSION_DIRECTORY` in its environment
+names a directory `.nashi/sessions/<id>` whose `pid` file holds its
+process id, and it began no later than that file was written (0.1 seconds
+are allowed for the two clocks), so that a reused number ends nothing.
+`nashi run` writes beside `pid`, before it, the session record `starters`,
+version 1: the JSON object `{"version": 1, "starters": [[pid, start], ...]}`
+with the process id and the start time (field 22 of `/proc/<pid>/stat`) of
+each process above it. Without a readable regular file of each name in
+this form the process is no app here and is waited for as any other.
+
+A command at work has started the app when one of the `starters` is a
+running descendant of the runner, outside every app: a build or test that
+drives its app keeps it, also after its `nashi run` has exited. While
+`nashi run --wait` waits for the app, a shell with `-c`, `timeout` and the
+worker of `harness/long-run` above it only wait for it and are no such
+command; the app is ended, `nashi run` and these wrappers end with it, and
+their exit statuses, when they come within five seconds, are no result of a
+command. A shell that runs a script file is a command.
+
 In `steps.jsonl`, `ended_processes` lists each process the runner ended,
-at this bound, at the step cap or on a stop signal, with `command`,
-`age_seconds` and `processor_seconds`. A command is cut to 1,000
+at this bound, at the step cap, on a stop signal or as an app of `nashi run`,
+with `command`, `age_seconds` and `processor_seconds`; an app and what it
+started also have `"kind": "app"`. A command is cut to 1,000
 characters. The record of a probe author or reviewer step holds
 `sha256:` and the hash in place of a command that names a holdout probe
 ([check signature](check-signature.md)), and of every command when the

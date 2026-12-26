@@ -2295,3 +2295,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Rejected: the voluntary context switches of the app's main thread (the first form of this assertion). The driver sleeps a 1 ms turn for as long as another thread runs or waits for a processor, so that count grows with the load: 800 to 2900 with the repair, one figure of 7854 without.
 - Unchanged: `assert_follows`. Both its clocks are the machine's monotonic clock, so a slow machine only widens its bounds.
 - Reversal: arm the 1 ms turn after every deadline again, and drop `SessionClock.taken`.
+
+## ADR-0391 — `nashi run` records who started an app
+
+- Date: 2026-12-26.
+- Purpose: `harness/agent-run` ends an app that nothing uses any more and keeps the app of a build or test that still runs (item `harness/session-leftovers`).
+- Found by reading: `nashi run` without `--wait` exits, and its app passes to the nearest subreaper, so that what runs when the session's leader has exited does not show who started the app.
+- Decision: `nashi run` writes the session record `starters`, the processes above it with their start times, and the runner reads it (`harness/agent-step.md`, Apps of `nashi run`). A session without it is waited for as any other process.
+- Rejected: ending every app (it would end the app under a running test); guessing from start times which running command an app belongs to (a command started before the app and unrelated to it would keep it); watching the process tree while the session runs (`nashi run` can live too short to be seen).
+- Reversal: remove `starters()` from `nashi` and `left_apps` from `harness/agent-run`.
