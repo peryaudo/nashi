@@ -45,7 +45,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run
           "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/land_trial.py", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/landing_line.py", "harness/landing_group.py", "harness/adr-purpose",
-          "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py",
+          "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py", "harness/listed_check.py",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", "harness/work_build.py", "harness/work_cpu.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
@@ -5669,6 +5669,53 @@ sys.exit(bool(cases))
         self.assertEqual(self.roles()[:3], ["implementer", "reviewer", "implementer"])
         self.assertEqual(self.roles().count("implementer"), 2)
         self.assertEqual(self.lands(), 2)
+
+
+    def record_whole_checks(self, failed=None):
+        """Has the stand-in check record its run as whole, as tools/check does; `failed` replaces
+        the commands the record names."""
+        write(self.path / "check.py", f"""# SPDX-License-Identifier: Apache-2.0
+import json, os, sys
+from pathlib import Path
+queue = Path(os.environ["REPORTS"])
+reports = json.loads(queue.read_text())
+if reports:
+    report = reports.pop(0)
+    print(report, end="")
+    queue.write_text(json.dumps(reports))
+    said = report.splitlines()[-1].removeprefix("make check: FAILED: ").split("; ")
+    Path(".build").mkdir(exist_ok=True)
+    Path(".build/check-run.json").write_text(json.dumps(dict(version=1, failed={failed!r} or said)))
+    sys.exit(1)
+""")
+        git(self.root, "commit", "-qm", "record whole checks", "--", "check.py")
+
+    def continuations(self):
+        return sum(f"shell start [.] harness/land {ITEM} --listed" in line
+                   for line in (self.run_dir / "log").read_text().splitlines())
+
+    def test_a_kept_check_is_gone_on_with_and_not_run_again(self):
+        self.record_whole_checks()
+        self.scenario({"implementer": {"mainEdit": ["harness/flaky-tests.txt", self.entry()]}})
+        with patch.dict(os.environ, CASES=self.case):
+            # One report: a second check would find none and pass, so the counts below tell them apart.
+            result = self.run_reports([self.failed(self.case)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(self.roles(), ["implementer", "reviewer"])
+        self.assertEqual((self.lands(), self.continuations()), (2, 1))
+        log = (self.run_dir / "log").read_text().splitlines()
+        first, second = (index for index, line in enumerate(log) if f"shell start [.] harness/land {ITEM}" in line)
+        self.assertEqual([line for line in log[first:second] if "harness/preland-lints" in line], [])
+
+    def test_only_the_landings_anew_count_toward_the_three(self):
+        # The record names another command than the report, so no check is gone on with.
+        self.record_whole_checks(failed=["tools/build --build-tests"])
+        self.scenario({"implementer": {"mainEdit": ["harness/flaky-tests.txt", self.entry()]}})
+        with patch.dict(os.environ, CASES=self.case):
+            result = self.run_reports([self.failed(self.case)] * 4)
+        self.assertEqual((result["status"], result["forPlanner"]["failures"]),
+                         ("blocked", {"main": [], "varying": [], "listed": self.units(self.case)}), result)
+        self.assertEqual((self.lands(), self.continuations()), (8, 4))
 
 
 class FixConflictTest(Scratch):

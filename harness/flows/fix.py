@@ -443,14 +443,29 @@ class Item(ItemStart):
         return dict(origin, item=[unit for unit in origin["item"] if unit not in units],
                     listed=origin.get("listed", []) + found)
 
-    def landing_repair(self, patch):
+    def landing_command(self, option=""):
+        command = f"harness/land {self.item}{option}"
+        if self.kind in ("app", "fuzz"):
+            match = re.search(r"`([^`]+)`", self.goal)
+            if not match:
+                self.stuck("the goal of a fuzz or app item must name its command between backquotes")
+            check = match[1]
+            if self.kind == "fuzz":
+                check = "export NASHI_FUZZ_RECHECK_DIFFS=1 && " + check
+            command += " --command " + quote(check)
+        return command
+
+    def landing_repair(self, patch, *, may_continue=True):
         if patch in self.failed_landings:
             output, origin, reports, overfits = self.failed_landings[patch]
             origin = self.listed_now(output, origin)
             if not origin["item"]:
                 del self.failed_landings[patch]
                 self.returned_landings.discard(patch)
-                self.land_over_listed(origin["listed"])
+                if may_continue and patch in self.continuable and not (origin["main"] or origin["varying"]):
+                    self.continued = origin["listed"]
+                else:
+                    self.land_over_listed(origin["listed"])
                 return self.landing_probe_task(patch)
             if patch in self.returned_landings:
                 self.stuck("the landing repair returned the same failed patch-id again",
@@ -1336,61 +1351,63 @@ class Item(ItemStart):
             if self.failed_landings:
                 reviewed_patch = self.steps.patch_id(self.wt)
                 if repair := self.landing_repair(reviewed_patch):
+                    self.continued = None
                     return repair
             self.enter("Land")
-            code, land = self.preland()
-            if land["status"] == "failed":
-                output = land["output"]
-                diagnostic = text(land.get("reason"))
-                detail = output + ("\n" + diagnostic if diagnostic else "")
-                signature = self.judge_failure(output)
-                if not signature:
-                    self.defect(f"harness/check-signature gave no valid result for {detail}")
-                collisions = [unit for unit in sorted(signature) if self.name_collision_areas(unit)]
-                if collisions:
-                    self.repair_name_collisions(output, collisions)
-                    signature.difference_update(map(tuple, collisions))
+            if self.continued:
+                # No pre-landing lints: their rebase would leave the commit that was checked.
+                units, self.continued = self.continued, None
+                code, land = self.land_when_root_clean(self.landing_command(" --listed"))
+                if land.get("status") == "anew":
+                    if code != 1 or not text(land.get("reason")):
+                        self.defect("invalid anew report from harness/land")
+                    self.land_over_listed(units)
+                    continue
+            else:
+                code, land = self.preland()
+                if land["status"] == "failed":
+                    output = land["output"]
+                    diagnostic = text(land.get("reason"))
+                    detail = output + ("\n" + diagnostic if diagnostic else "")
+                    signature = self.judge_failure(output)
                     if not signature:
-                        continue
-                state = self.lints.record(signature)
-                task = ("Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n"
-                        f"{output}\n{REPEAT if state == 'warn' else ''}")
-                if state == "stuck":
-                    self.stuck(f"pre-landing lints repeated three times in a row: {detail}",
-                               failure=task.rstrip() + ("\n" + diagnostic if diagnostic else ""))
-                origin = dict(item=sorted(signature), main=[], varying=[])
-                return self.repair_landing(output, origin, {}, preland_task=task.rstrip())
-            if land["status"] == "passed":
-                # Pre-landing lints may have rebased the branch.
-                if repair := self.check_codex_sessions():
-                    self.last_judge = repair
-                    return repair, []
-                if reviewed_patch is not None and (patch := self.steps.patch_id(self.wt)) != reviewed_patch:
-                    if repair := self.landing_repair(patch):
-                        return repair
-                if previous_varying:
-                    checked_tip = self.steps.branch_tip(self.wt)
-                    command = (f"harness/flaky resolve {quote(compact(previous_varying))}"
-                               f" {quote(checked_tip)} --new-listings")
-                    listing_check = self.run(".", command, True)
-                    listing_report = parsed(listing_check)
-                    if (listing_report is None or listing_check["exit"] != 0
-                            or type(listing_report.get("resolved")) is not bool):
-                        listing_error = utf16_tail(listing_check["tail"]) if listing_check else "no answer"
-                        self.defect(f"harness/flaky resolve gave no valid result: {listing_error}")
-                    if listing_report["resolved"]:
-                        # Main gained a listing while pre-landing lints were running.
-                        continue
-                command = f"harness/land {self.item}"
-                if self.kind in ("app", "fuzz"):
-                    match = re.search(r"`([^`]+)`", self.goal)
-                    if not match:
-                        self.stuck("the goal of a fuzz or app item must name its command between backquotes")
-                    check = match[1]
-                    if self.kind == "fuzz":
-                        check = "export NASHI_FUZZ_RECHECK_DIFFS=1 && " + check
-                    command += " --command " + quote(check)
-                code, land = self.land_when_root_clean(command)
+                        self.defect(f"harness/check-signature gave no valid result for {detail}")
+                    collisions = [unit for unit in sorted(signature) if self.name_collision_areas(unit)]
+                    if collisions:
+                        self.repair_name_collisions(output, collisions)
+                        signature.difference_update(map(tuple, collisions))
+                        if not signature:
+                            continue
+                    state = self.lints.record(signature)
+                    task = ("Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n"
+                            f"{output}\n{REPEAT if state == 'warn' else ''}")
+                    if state == "stuck":
+                        self.stuck(f"pre-landing lints repeated three times in a row: {detail}",
+                                   failure=task.rstrip() + ("\n" + diagnostic if diagnostic else ""))
+                    origin = dict(item=sorted(signature), main=[], varying=[])
+                    return self.repair_landing(output, origin, {}, preland_task=task.rstrip())
+                if land["status"] == "passed":
+                    # Pre-landing lints may have rebased the branch.
+                    if repair := self.check_codex_sessions():
+                        self.last_judge = repair
+                        return repair, []
+                    if reviewed_patch is not None and (patch := self.steps.patch_id(self.wt)) != reviewed_patch:
+                        if repair := self.landing_repair(patch, may_continue=False):
+                            return repair
+                    if previous_varying:
+                        checked_tip = self.steps.branch_tip(self.wt)
+                        command = (f"harness/flaky resolve {quote(compact(previous_varying))}"
+                                   f" {quote(checked_tip)} --new-listings")
+                        listing_check = self.run(".", command, True)
+                        listing_report = parsed(listing_check)
+                        if (listing_report is None or listing_check["exit"] != 0
+                                or type(listing_report.get("resolved")) is not bool):
+                            listing_error = utf16_tail(listing_check["tail"]) if listing_check else "no answer"
+                            self.defect(f"harness/flaky resolve gave no valid result: {listing_error}")
+                        if listing_report["resolved"]:
+                            # Main gained a listing while pre-landing lints were running.
+                            continue
+                    code, land = self.land_when_root_clean(self.landing_command())
             if land.get("clashes"):
                 self.steps.keep_clashes(land["clashes"])
             if land.get("interface_differences"):
@@ -1461,7 +1478,11 @@ class Item(ItemStart):
                     self.defect("harness/failure-origin gave no valid result for the failed landing")
                 main, varying = origin["main"], origin["varying"]
                 if not (origin["item"] or main or varying):
-                    self.land_over_listed(origin["listed"])
+                    # harness/land goes on with a check it kept; only a landing anew counts.
+                    if land.get("continuable") is True:
+                        self.continued = origin["listed"]
+                    else:
+                        self.land_over_listed(origin["listed"])
                     continue
                 self.listed_landings = 0
                 if not origin["item"]:
@@ -1486,6 +1507,10 @@ class Item(ItemStart):
                 saved = self.steps.step_output(judge).with_suffix(".judge.out")
                 overfits = self.steps.landing_overfits(judge)
                 self.failed_landings[failed_patch] = (saved, origin, reports, overfits)
+                if land.get("continuable") is True:
+                    self.continuable.add(failed_patch)
+                else:
+                    self.continuable.discard(failed_patch)
                 return self.repair_landing(land["output"], origin, reports, overfits=overfits)
             elif status == "judge-changed":
                 paths = land.get("paths")
@@ -1597,6 +1622,9 @@ class Item(ItemStart):
         self.failed_landings = {}
         self.returned_landings = set()
         self.listed_landings = 0
+        # The patch-ids whose failed check harness/land kept, and the listed units it is to go on over.
+        self.continuable = set()
+        self.continued = None
         self.landing_summaries = []
         self.review_holdouts = ()
         initial = self.args.get("initial")

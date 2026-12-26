@@ -3,7 +3,7 @@
 
 After a failure the failed public probes and the failed cases check-suites named run once more
 with the build of a Work step. Those the rerun shows passing fail by the kind of build and are
-named; holdout probes, which no Work step runs, never are.
+named; holdout probes, which no Work step runs, never are. A case listed as flaky runs no more.
 """
 import os
 import re
@@ -33,9 +33,9 @@ def run(wt, command):
     return done.returncode, done.stdout
 
 
-def failures(results):
+def failures(results, listed=frozenset()):
     """(public probes, Python tests as check-suites names them, Swift cases as <Suite>/<test>)
-    that the failed commands of a check name."""
+    that the failed commands of a check name, but those `listed` as (command, case)."""
     probes, python, swift = set(), set(), set()
     for command, status, said in results:
         if status == 0:
@@ -44,7 +44,7 @@ def failures(results):
             probes.update("%s/%s" % match for match in PROBE_FAILED.findall(said))
         if CHECK_SUITES.fullmatch(command):
             for line in said.splitlines():
-                if not (case := CHECKED_CASE.match(line)):
+                if not (case := CHECKED_CASE.match(line)) or (command, case[1]) in listed:
                     continue
                 if test := PYTHON_ID.fullmatch(case[1]):
                     python.add(test[2])
@@ -70,9 +70,17 @@ def passed_tests(log, python, swift):
     return passing | (python - failed - skipped)
 
 
-def report(wt, results, work=None, run=run, restore=None):
+def still_named(lines, results, listed=frozenset()):
+    """Those of the lines of report() that `results` still have a failure for."""
+    named = set().union(*failures(results, listed))
+    if not named:
+        return []
+    return [line for line in lines if not line.startswith(PREFIX) or line[len(PREFIX):] in named]
+
+
+def report(wt, results, work=None, run=run, restore=None, listed=frozenset()):
     """The lines a failed check adds; none where nothing differs or no Work build can be made."""
-    probes, python, swift = failures(results)
+    probes, python, swift = failures(results, listed)
     if not probes and not python and not swift:
         return []
     kind, _ = work if work is not None else build_kind.effective(wt, {build_kind.VARIABLE: build_kind.WORK})

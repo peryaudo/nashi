@@ -36,7 +36,7 @@ class FlakyCheckTest(unittest.TestCase):
         self.root = Path(tmp.name)
         for name in ("tools/check", "tools/lint-integrity", "harness/check_details.py",
                      "harness/check-signature", "harness/flaky_tests.py", "harness/holdout_names.py",
-                     "harness/build_kind.py", "harness/work_differences.py",
+                     "harness/build_kind.py", "harness/work_differences.py", "harness/listed_check.py",
                      "harness/check_worker.py", "harness/checkout_env.py"):
             path = self.root / name
             path.parent.mkdir(exist_ok=True)
@@ -426,6 +426,97 @@ class FlakyCheckTest(unittest.TestCase):
         status, report = self.report(f"FAIL: {OTHER}\n")
         self.assertEqual(status, 1, report)
         self.assertIn("make check: main's flaky tests were not read: ", report)
+
+    def check_with_repeat(self, during_repeat, *cases, failing=()):
+        """Runs the check where the suites fail `cases`, calling `during_repeat` while it repeats
+        them with the build of a Work step. Returns the status, the report and the cases repeated."""
+        repeated = []
+
+        def run(wt, command):
+            repeated.extend(command.split(" --only ")[1].split(","))
+            during_repeat()
+            return 1, ""
+
+        sys.path.append(str(ROOT / "harness"))
+        import build_kind
+        said = "".join(f"check-suites: failed test case {case}\n" for case in cases)
+        with patch.object(build_kind, "effective", lambda *args: (build_kind.WORK, None)), \
+                patch.object(build_kind, "switch", lambda *args: None), \
+                patch.object(subprocess, "run", self.stand_in_repeat(run)):
+            status, report = self.report(said, command=self.suites())
+        return status, report, sorted(repeated)
+
+    def stand_in_repeat(self, run):
+        """subprocess.run, but for the command that repeats cases."""
+        real = subprocess.run
+
+        def stand_in(args, **kwargs):
+            if args[:1] == ["harness/limited"] and "tools/build --test --only " in args[-1]:
+                status, output = run(kwargs["cwd"], args[-1])
+                return subprocess.CompletedProcess(args, status, output)
+            return real(args, **kwargs)
+
+        return stand_in
+
+    def list_on_main(self, *cases):
+        entries = ENTRY + "".join(f"{self.suites()}\t{case}\tharness/repair-b\n" for case in cases)
+        self.add_on_main_meanwhile("item/harness_other", entries)
+
+    def run_record(self):
+        path = self.root / ".build/check-run.json"
+        return json.loads(path.read_text()) if path.exists() else None
+
+    def test_a_listed_case_is_not_repeated(self):
+        self.list_on_main("ExampleTests.testListed")
+        status, report, repeated = self.check_with_repeat(
+            lambda: None, "ExampleTests.testListed", "ExampleTests.testOwn")
+        self.assertEqual((status, repeated), (1, ["ExampleTests/testOwn"]), report)
+
+    def test_an_entry_that_comes_during_the_repeat_passes_the_check_and_is_named(self):
+        self.git("switch", "-qc", "item/harness_other")
+
+        def meanwhile():
+            self.git("switch", "-q", "main")
+            self.list.write_text(ENTRY + f"{self.suites()}\tExampleTests.testLate\tharness/repair-b\n")
+            self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                     "commit", "-qm", "meanwhile", "--", "harness/flaky-tests.txt")
+            self.git("switch", "-q", "item/harness_other")
+
+        status, report, repeated = self.check_with_repeat(meanwhile, "ExampleTests.testLate")
+        self.assertEqual((status, repeated, report.splitlines()[-1]), (0, ["ExampleTests/testLate"], "make check: ok"),
+                         report)
+        self.assertIn(f"make check: listed on main late in the check: {self.suites()}: ExampleTests.testLate",
+                      report.splitlines())
+        self.assertNotIn("FAILED", report)
+        self.assertIsNone(self.run_record())
+
+    def test_an_entry_read_in_time_is_not_called_late(self):
+        self.list_on_main("ExampleTests.testListed")
+        status, report, repeated = self.check_with_repeat(lambda: None, "ExampleTests.testListed")
+        self.assertEqual((status, repeated), (0, []), report)
+        self.assertNotIn("listed on main late", report)
+
+    def test_the_record_and_report_of_a_check_let_a_landing_go_on_once_listed(self):
+        self.git("switch", "-qc", "item/harness_other")
+        status, report = self.report(f"FAIL: {OTHER}\n")
+        self.assertEqual((status, self.run_record()), (1, {"version": 1, "failed": [COMMAND]}), report)
+        sys.path.append(str(ROOT / "harness"))
+        import flaky_tests
+        import listed_check
+        (self.root / "check.out").write_text(report)
+        kept = self.root / "kept.json"
+        self.assertTrue(listed_check.keep(kept, self.root, self.root / "check.out", "0" * 40, "0" * 40))
+        record = listed_check.take(kept)
+        for entries, refused in (({(COMMAND, OTHER, REPAIR)}, False), ({(COMMAND, CASE, REPAIR)}, True)):
+            with self.subTest(refused=refused):
+                why = listed_check.refusal(record, self.root / "check.out", "0" * 40, entries)
+                self.assertEqual(why is not None, refused, why)
+
+    def test_a_check_that_did_not_run_everything_leaves_no_record(self):
+        (self.root / ".build").mkdir()
+        (self.root / ".build/check-run.json").write_text("an earlier run's")
+        status, report = self.report(f"FAIL: {OTHER}\n", command="tools/build --build-tests")
+        self.assertEqual((status, self.run_record()), (1, None), report)
 
     def test_repair_item_can_remove_its_entry(self):
         self.git("switch", "-qc", "item/harness_repair-a")

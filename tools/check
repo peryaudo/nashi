@@ -28,6 +28,9 @@ Every selected test runs. A unit-test or tool self-test command that exits 1 wit
 cases passes as quarantined when every case is listed in harness/flaky-tests.txt. Lints, build,
 probes and hook tests are protected. Main adds entries through the flaky loop, and only the
 named repair item can remove one. Quarantined commands contribute no failure units.
+
+A failed check repeats no listed case for the kind of build, reads main's list again just before
+it decides, and records a whole failed run for harness/land (harness/listed_check.py).
 """
 import concurrent.futures
 import json
@@ -44,6 +47,7 @@ from check_details import APP_SCENARIO_LIVE, failed_output, public_output
 from holdout_names import HoldoutNames
 from checkout_env import refused_under_tests, tests_env
 import flaky_tests
+import listed_check
 import work_differences
 
 TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
@@ -121,7 +125,7 @@ APP_TREE_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/test
                             r"conformance/ProbeKit/Sources/|Tests/NashiBuildTests/MinimalApp/)")
 TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harness/tests/test_oracle_app_scenario.py", "python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
-              API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 -B harness/tests/test_overfit_check.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 harness/tests/test_land_groups.py", "python3 -B harness/tests/test_landing_clashes.py", "python3 harness/tests/test_land_records.py", "python3 harness/tests/test_land_trial.py", RECORD_FILES_TEST, "python3 harness/tests/test_profiler.py",
+              API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 -B harness/tests/test_overfit_check.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 harness/tests/test_land_groups.py", "python3 -B harness/tests/test_landing_clashes.py", "python3 harness/tests/test_land_records.py", "python3 harness/tests/test_land_listed.py", "python3 harness/tests/test_land_trial.py", RECORD_FILES_TEST, "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_private_scenarios.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_build_units.py", "python3 -B harness/tests/test_build_kinds.py", FIRST_BUILD_TEST, "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
@@ -151,11 +155,14 @@ def flaky_entries():
     return entries
 
 
-def apply_quarantine(results, entries):
+def apply_quarantine(results, entries, late=frozenset()):
+    """The results that `entries` and `late`, which main got during the check's repeat, leave."""
     for command, status, output in results:
-        cases = flaky_tests.quarantined(command, status, output, entries)
+        cases = flaky_tests.quarantined(command, status, output, entries | late)
         if cases:
             print(f"make check: QUARANTINED (flaky): {command}: {', '.join(sorted(cases))}", flush=True)
+            if came := sorted(cases & {case for test_command, case, _ in late if test_command == command}):
+                print(f"make check: listed on main late in the check: {command}: {', '.join(came)}", flush=True)
         else:
             yield command, status, output
 
@@ -315,7 +322,7 @@ def main():
             print(refused, file=sys.stderr)
             return 2
     try:
-        entries = flaky_entries()
+        entries = set(flaky_entries())
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         diagnostic = f"flaky-tests: {error}"
         if validate_only:
@@ -368,6 +375,10 @@ def main():
         len(changed), ", ".join(modules) or "no module", " and the smoke list" if smoke else "", "yes" if len(lint) > len(LINT) else "no",
         "yes" if SUITES in after_build else "no"), flush=True)
 
+    listed_check.drop_run(WT)
+    # What this check has to run; a run record is written only where all of it ran.
+    planned = [BUILD, *lint, *after_build, *([probes] if probes else [])] \
+        + ([APP_LAUNCH_LIVE] if launch_live else []) + ([APP_SCENARIO_LIVE] if scenario_live else [])
     phases, results = {}, []
     began = time.monotonic()
     # The scenario judge restores its target clone. The API usage judge accepts
@@ -404,14 +415,28 @@ def main():
             elif b"bash" in first:
                 results.append(step(BASH_CHECK + path))
     phases["total_s"] = round(time.monotonic() - began, 1)
-    if any(status for _, status, _ in results):
+    ran = {command for command, _, _ in results}
+
+    def main_added():
         try:
-            entries = entries | flaky_tests.listed_since(WT, QUARANTINABLE)
+            return flaky_tests.listed_since(WT, QUARANTINABLE)
         except (OSError, ValueError, subprocess.CalledProcessError) as error:
             print(f"make check: main's flaky tests were not read: {error}", flush=True)
+            return set()
+
+    if any(status for _, status, _ in results):
+        entries = entries | main_added()
     results = list(apply_quarantine(results, entries))
-    waiting = [said for command, status, said in results if command in (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE) and status == 6]
-    results = [(command, status, said) for command, status, said in results if command not in (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE) or status != 6]
+    live = (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE)
+    waiting = [said for command, status, said in results if command in live and status == 6]
+    results = [(command, status, said) for command, status, said in results if command not in live or status != 6]
+    listed = {(command, case) for command, case, _ in entries}
+    differences = work_differences.report(WT, results, listed=listed)
+    # The repeat above takes minutes, in which main may list what is left.
+    if any(status for _, status, _ in results):
+        if late := main_added() - entries:
+            results = list(apply_quarantine(results, entries, late))
+            differences = work_differences.still_named(differences, results, listed)
     failed = [command for command, status, _ in results if status != 0]
     if waiting:
         print("oracle app-tree: waiting-for-oracle\n" + "\n".join(waiting).rstrip("\n"))
@@ -437,13 +462,15 @@ def main():
             print(said.rstrip("\n"))
         elif status == 0 and command.startswith(("tools/conform --changed", "tools/conform --smoke")):
             print(said.rstrip("\n")[-3000:])
-    for line in work_differences.report(WT, results):
+    for line in differences:
         print(line, flush=True)
     if unable:
         phases["judge_unable"] = "\n".join(unable)
     write_phases(phases)
     print("make check: phases %s" % json.dumps(phases, sort_keys=True))
     print("make check: %s" % ("FAILED: " + "; ".join(failed) if failed else "waiting-for-oracle" if waiting else "ok"))
+    if failed and not waiting and not unable and set(planned) <= ran:
+        listed_check.write_run(WT, failed)
     return 1 if failed else 6 if waiting else 0
 
 

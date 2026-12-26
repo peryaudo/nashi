@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Lands one item on main: harness/land <id> [--command <shell-command>], run from the root checkout.
+"""Lands one item on main: harness/land <id> [--listed] [--command <shell-command>], run from the root checkout.
 
 Rebase the item's branch onto main, run `make check` in its worktree, then, under the lock of
 harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
@@ -15,11 +15,13 @@ stopped in record files alone and the result equals the same rebase of the check
 them (ADR-0340); "judged" in the answer says which way was taken and why.
 Before `make check` it waits for an earlier landing that brings a public declaration the branch
 brings too, then rebases again (harness/landing-clashes.md).
+With --listed it goes on with the failed check of the tip instead, where main lists by now every case that
+failed it (land-result.md, "A failed check that is continued"); else the status is "anew".
 A dirty root gets up to five minutes to become clean, with the lock released between attempts.
 The next landing of the tip then goes on without `make check` (land-result.md, "A dirty root"). Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
-status merged | dirty | conflict | error | judge-changed | check-failed | judge-unable | waiting-for-oracle | root-dirty. See
+status merged | dirty | conflict | error | anew | judge-changed | check-failed | judge-unable | waiting-for-oracle | root-dirty. See
 harness/land-result.md, version 1, for conflict and dirty reports. A failed
 check the "output" file. A merge can carry a "warning" if cleanup failed and a "push"
 diagnostic if pushing failed. Exit status 0 only for merged.
@@ -39,12 +41,14 @@ import time
 
 sys.dont_write_bytecode = True
 import built_main
+import flaky_tests
 import land_trial
 from built_main import BUILD, BUILD_READS
 from checkout_env import checkout_env
 import landing_clashes
 import landing_group
 import landing_line
+import listed_check
 from record_files import is_record
 
 ROOT_WAIT_S = 300
@@ -264,6 +268,34 @@ def write_passed(wt, record):
 
 def head_of(wt):
     return git(wt, "rev-parse", "HEAD").stdout.strip()
+
+
+def listed_path(wt):
+    return passed_path(wt).with_name(listed_check.KEPT)
+
+
+def continue_listed(root, wt, report):
+    """Takes the kept failed check for a passed one where main lists by now all that failed it.
+
+    Returns why it cannot, or None."""
+    try:
+        record = listed_check.take(listed_path(wt))
+        if record is None:
+            return "no whole failed check of this item is on record"
+        # The cases that can be listed are those of main's tools/check.
+        commands = subprocess.run([sys.executable, os.path.join(root, "tools", "check"), "--flaky-commands"], cwd=root,
+                                  capture_output=True, text=True, timeout=120)
+        if commands.returncode:
+            return f"tools/check --flaky-commands failed (exit {commands.returncode})"
+        entries = flaky_tests.listed_on_main(wt, set(json.loads(commands.stdout)))
+        if why := listed_check.refusal(record, report, head_of(wt), entries):
+            return why
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        return f"the failed check cannot be read: {error}"
+    # From here on it stands as a passed check whose landing has only to go on.
+    write_passed(wt, dict(tip=record["tip"], built=record["built"], head=record["tip"], stopped=False,
+                          elsewhere=False, pending=False, broken=False, waiting=True))
+    return None
 
 
 def waited_check(wt):
@@ -515,10 +547,14 @@ def listed_repairs(root):
 def main():
     # What this run writes or judges rests on the full build (harness/build-kinds.md).
     os.environ["NASHI_BUILD_KIND"] = "full"
-    if len(sys.argv) != 2 and not (len(sys.argv) == 4 and sys.argv[2] == "--command" and sys.argv[3]):
-        sys.exit("usage: harness/land <id> [--command <shell-command>]")
-    item = sys.argv[1]
-    command = sys.argv[3] if len(sys.argv) == 4 else None
+    arguments = sys.argv[1:]
+    listed = arguments[1:2] == ["--listed"]
+    if listed:
+        del arguments[1]
+    if len(arguments) != 1 and not (len(arguments) == 3 and arguments[1] == "--command" and arguments[2]):
+        sys.exit("usage: harness/land <id> [--listed] [--command <shell-command>]")
+    item = arguments[0]
+    command = arguments[2] if len(arguments) == 3 else None
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     slug = item.replace("/", "_")
     wt, branch = os.path.join(root, ".worktrees", slug), "item/" + slug
@@ -829,6 +865,15 @@ def main():
     # A landing that was killed after its group brought main to its commit has nothing left to judge.
     if record := landing_group.merged(root, item, head_of(wt)):
         return landed_with_a_group(record)
+    output = os.path.join(wt, ".build", "check.out")
+    # A second attempt after a root that stayed dirty goes on as any landing does.
+    continued = False
+    if not listed:
+        listed_path(wt).unlink(missing_ok=True)
+    elif waited_check(wt) is None:
+        if why := continue_listed(root, wt, output):
+            return end("anew", reason=why)
+        continued = True
     if stopped := rebase(root, wt, item):
         status, fields = stopped
         return end(status, **fields)
@@ -852,7 +897,6 @@ def main():
             status, fields = stopped
             return end(status, **fields)
         built = main_of_tip()
-    output = os.path.join(wt, ".build", "check.out")
     os.makedirs(os.path.dirname(output), exist_ok=True)
     phases = Path(wt, ".build", "check-phases.json")
 
@@ -861,6 +905,8 @@ def main():
     def judge(target):
         nonlocal early
         phases.unlink(missing_ok=True)
+        if target == "check":
+            listed_check.drop_run(wt)
         with open(output, "w") as out:
             options = dict(cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                            env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1"))
@@ -883,7 +929,8 @@ def main():
         return status
 
     if kept := waited_check(wt):
-        why = f"the check of {kept['tip'][:10]} passed, and the landing only waited for a clean root since"
+        why = (f"main lists by now every case that failed the check of {kept['tip'][:10]}" if continued else
+               f"the check of {kept['tip'][:10]} passed, and the landing only waited for a clean root since")
     else:
         kept, why = keeps_check(root, wt, item)
     if kept is not None and kept["stopped"] and judge("check-records") != 0:
@@ -920,7 +967,15 @@ def main():
                 return end("judge-unable", output=output)
             if isinstance(answer["phases"], dict) and answer["phases"].get("oracle_waiting") is True:
                 return end("waiting-for-oracle", output=output)
-            return end("check-failed", output=output)
+            more = {}
+            # A check of another tip than the one in the worktree is nothing to go on with.
+            if not moved(wt, tip, "the check"):
+                try:
+                    if listed_check.keep(listed_path(wt), wt, output, tip, built):
+                        more["continuable"] = True
+                except (OSError, ValueError) as error:
+                    more["listed_record"] = f"could not keep the failed check: {error}"
+            return end("check-failed", output=output, **more)
         tip = head_of(wt)
         write_passed(wt, dict(tip=tip, built=built, head=tip, stopped=False, elsewhere=False, pending=False,
                               broken=False, waiting=False))

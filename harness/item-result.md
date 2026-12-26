@@ -337,8 +337,10 @@ a new streak. Goal findings have the separate stopping rule below.
   any set seen earlier for that judge.
 - Units that main lists as flaky are [`listed`](failure-origin.md#listed-units),
   and a repair task names them as not the worker's. When nothing but listed
-  units failed, no worker is asked and the flow lands again at once,
-  rebased, at most three times in a row. A fourth such failure ends the run
+  units failed, no worker is asked. Where the landing is `continuable`, the flow
+  has `harness/land` [go on with that check](land-result.md#a-failed-check-that-is-continued),
+  which counts toward nothing. Otherwise, and when it answers `anew`, the flow
+  lands again at once, rebased, at most three times in a row. A fourth such failure ends the run
   `blocked`, not `stuck`, with `forPlanner.failures` holding empty `main` and
   `varying` arrays and the `listed` units. Any other landing result starts
   the count anew. When a worker leaves the patch-id of a failed landing

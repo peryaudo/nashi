@@ -2313,3 +2313,14 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision: `nashi run` writes the session record `starters`, the processes above it with their start times, and the runner reads it (`harness/agent-step.md`, Apps of `nashi run`). A session without it is waited for as any other process.
 - Rejected: ending every app (it would end the app under a running test); guessing from start times which running command an app belongs to (a command started before the app and unrelated to it would keep it); watching the process tree while the session runs (`nashi run` can live too short to be seen).
 - Reversal: remove `starters()` from `nashi` and `left_apps` from `harness/agent-run`.
+
+## ADR-0392 — A check that only listed cases failed is not run a second time
+
+- Date: 2026-12-26.
+- Purpose: a flaky case that main lists late costs no second check of an hour (item `harness/listed-while-checking`).
+- Situation: a check of 55 minutes ended with all probes passed and two failed cases, one listed before and one listed a minute after its last phase. `tools/check` had read the list by then, repeated both with a Work step's build for eleven minutes and failed; the failure origin found both listed five seconds later and the flow had everything done anew.
+- Decision (1): `tools/check` repeats no listed case and reads main's list again just before it decides.
+- Decision (2): for a later entry `harness/land --listed` goes on with the failed check, kept with its tip, its report's digest and the record of a whole run, without pre-landing lints.
+- Rationale: the check had run everything that may not be listed, on the commit that lands; only the named cases that main excuses had failed. What may be listed is unchanged.
+- Rejected: continuing from the report alone (a build that failed leaves the unit tests and probes out, which only the check knows); asking failure origin inside `harness/land` (entries that come during its replays would be missed); pre-landing lints before the continuation (their rebase onto the list's commit leaves the checked tip).
+- Reversal: stop writing `continuable` in `harness/land`; the flow then lands anew.

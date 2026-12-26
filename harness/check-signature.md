@@ -216,6 +216,30 @@ XCTest suite failure that summarizes a named failing case of that suite
 does not count as an additional case. Missing, empty or fully skipped
 suites remain failures.
 
+A failed check repeats no listed case with the build of a Work step
+([build kinds](build-kinds.md)). It reads main's list once more, just before it
+decides, by the same rule. Cases that main listed during the repeat are
+quarantined then, and if none is left the check passes; each of them is named in
+a line `make check: listed on main late in the check: <command>: <ids>`.
+
+### Check run record, version 1
+
+A check that fails writes `.build/check-run.json` in its worktree if every phase
+and command it had to run for the change ran to a verdict: no build failure
+left the unit tests and probes out, no judge was unable and no oracle answer is
+awaited. It is a regular UTF-8 file with one JSON object of exactly the integer
+`version` 1 and `failed`, the nonempty array of the failed commands in the order
+of the report's `make check: FAILED: ` line.
+
+```json
+{"version":1,"failed":["conformance/ProbeKit/check-suites ExampleTests"]}
+```
+
+The check removes an earlier run's file when it starts. `harness/land` reads it
+to [continue a failed check](land-result.md#a-failed-check-that-is-continued).
+`harness/listed_check.py` is the one implementation; `test_flaky_tests.py` and
+`test_land_listed.py` test against this section.
+
 ### Python tests of testSwiftPMBuildCommand
 
 The XCTest case `NashiBuildTests.testSwiftPMBuildCommand` runs

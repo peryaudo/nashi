@@ -195,6 +195,37 @@ of `apps/`, `tools/api-usage/` or `docs/api-usage.md`). The build of the tip
 that is landed applies as above.
 Otherwise, and when `make check-records` fails, `make check` runs.
 
+## A failed check that is continued
+
+A case that main lists after the check read the list, but before the run is
+over, costs no second check. Where `make check` of a landing fails, the check
+[recorded its run as whole](check-signature.md#check-run-record-version-1), and
+HEAD is the checked tip in a clean worktree, `harness/land` keeps the check in
+`nashi-listed.json` of the worktree's git directory: the tip, the main under it,
+the failed commands and the SHA-256 of `.build/check.out`. The report then has
+`continuable: true`. `listed_record` says why a check that should have been kept
+was not.
+
+The flow asks [failure origin](failure-origin.md#listed-units) as after any
+failed landing. Where every unit of a `continuable` landing is `listed`, it
+calls `harness/land <id> --listed` (with `--command` where the item has one),
+without pre-landing lints, whose rebase would leave the checked tip. `--listed`
+goes on with the kept check only if all of these hold:
+
+- HEAD is the checked tip, and the worktree is clean (else `dirty`, as ever);
+- `.build/check.out` is byte for byte the report of that check, ends with its
+  `make check: FAILED: ` line and is not cut;
+- each command the check failed exited 1 and, by the entries of main's list but
+  those the item itself repairs, all the cases it names are
+  [listed](check-signature.md#flaky-test-list).
+
+Then the check counts as passed: `judged` is `kept`, and the landing goes on as
+after its own check, with the rebase, the build of a new tip, the item command
+and the fast-forward. Otherwise the status is `anew` (exit 1) with a `reason`,
+and nothing was rebased, judged or merged; the flow lands anew as it does for
+any listed failure. The kept check serves one attempt. A landing without
+`--listed` removes it.
+
 ## A dirty root
 
 The fast-forward needs a root checkout without uncommitted changes and the
