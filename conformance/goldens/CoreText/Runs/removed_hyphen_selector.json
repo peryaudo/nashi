@@ -388,9 +388,257 @@
       "key": "selectorLast.run1.font",
       "kind": "value",
       "value": ["Helvetica", "32.0"]
+    },
+    {
+      "key": "selectorBetween.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selectorBetween.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selectorBetween.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorBetween.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "selectorBetween.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "selectorBetween.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selectorBetween.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "selectorBetween.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorBetween.run1.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "selectorBetween.run1.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "selectorBetween.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selectorBetween.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "selectorBetween.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "selectorBetween.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorBetween.run0.bounds",
+      "kind": "geometry",
+      "value": [17.796875, 24.640625, 7.359375, 0.0]
+    },
+    {
+      "key": "selectorBetween.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorBetween.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorBetween.run1.bounds",
+      "kind": "geometry",
+      "value": [17.796875, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "selectorBetween.run0.glyphs",
+      "kind": "value",
+      "value": [68]
+    },
+    {
+      "key": "selectorBetween.run0.font",
+      "kind": "value",
+      "value": ["Helvetica", "32.0"]
+    },
+    {
+      "key": "selectorBetween.run1.glyphs",
+      "kind": "value",
+      "value": [69]
+    },
+    {
+      "key": "selectorBetween.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "selectorSymbol.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorSymbol.lineGlyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorSymbol.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorSymbol.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "selectorSymbol.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "selectorSymbol.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selectorSymbol.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "selectorSymbol.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "selectorSymbol.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [32.0, 0.0]
+      ]
+    },
+    {
+      "key": "selectorSymbol.run0.bounds",
+      "kind": "geometry",
+      "value": [32.0, 32.0001, 10.000031, 0.0]
+    },
+    {
+      "key": "selectorSymbol.run0.glyphs",
+      "kind": "value",
+      "value": [190]
+    },
+    {
+      "key": "selectorSymbol.run0.font",
+      "kind": "value",
+      "value": ["AppleColorEmoji", "32.0"]
+    },
+    {
+      "key": "firstSelectorLast.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstSelectorLast.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstSelectorLast.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstSelectorLast.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "firstSelectorLast.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "firstSelectorLast.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "firstSelectorLast.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "firstSelectorLast.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "firstSelectorLast.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "firstSelectorLast.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "firstSelectorLast.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69]
+    },
+    {
+      "key": "firstSelectorLast.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "05362191fca3bd9e16f169d92516e77bcc30c8e1dea2d76159a89c940a7f013f"
+  "source_sha256": "a8e0d4b46db11ae0e46c1cf9516e823ac3caf1881a8a293035353d6d614d9df8"
 }

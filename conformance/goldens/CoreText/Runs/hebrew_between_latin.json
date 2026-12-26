@@ -824,9 +824,515 @@
       "key": "split.run4.font",
       "kind": "value",
       "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenLineFeed.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinThenLineFeed.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "latinThenLineFeed.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinThenLineFeed.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "latinThenLineFeed.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "latinThenLineFeed.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "latinThenLineFeed.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenLineFeed.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "latinThenLineFeed.run1.range",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "latinThenLineFeed.run1.indices",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "latinThenLineFeed.run1.status",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinThenLineFeed.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenLineFeed.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinThenLineFeed.run2.range",
+      "kind": "value",
+      "value": [5, 1]
+    },
+    {
+      "key": "latinThenLineFeed.run2.indices",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "latinThenLineFeed.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "latinThenLineFeed.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenLineFeed.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [35.59375, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenLineFeed.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0],
+        [8.890625, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenLineFeed.run0.bounds",
+      "kind": "geometry",
+      "value": [44.484375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenLineFeed.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [44.484375, 0.0],
+        [63.625, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenLineFeed.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [19.140625, 0.0],
+        [20.09375, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenLineFeed.run1.bounds",
+      "kind": "geometry",
+      "value": [39.234375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenLineFeed.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [83.71875, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenLineFeed.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenLineFeed.run2.bounds",
+      "kind": "geometry",
+      "value": [0.0, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenLineFeed.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69, 3]
+    },
+    {
+      "key": "latinThenLineFeed.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenLineFeed.run1.glyphs",
+      "kind": "value",
+      "value": [1281, 1280]
+    },
+    {
+      "key": "latinThenLineFeed.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenLineFeed.run2.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "latinThenLineFeed.run2.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenLineFeed.lineWidth",
+      "kind": "geometry",
+      "value": 83.71875
+    },
+    {
+      "key": "latinThenLineFeed.lineTrailing",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "latinThenSpace.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinThenSpace.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "latinThenSpace.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinThenSpace.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "latinThenSpace.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "latinThenSpace.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "latinThenSpace.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenSpace.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "latinThenSpace.run1.range",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "latinThenSpace.run1.indices",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "latinThenSpace.run1.status",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinThenSpace.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenSpace.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinThenSpace.run2.range",
+      "kind": "value",
+      "value": [5, 1]
+    },
+    {
+      "key": "latinThenSpace.run2.indices",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "latinThenSpace.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "latinThenSpace.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenSpace.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [35.59375, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenSpace.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0],
+        [8.890625, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenSpace.run0.bounds",
+      "kind": "geometry",
+      "value": [44.484375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenSpace.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [44.484375, 0.0],
+        [62.21875, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenSpace.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [17.734375, 0.0],
+        [13.53125, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenSpace.run1.bounds",
+      "kind": "geometry",
+      "value": [31.265625, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenSpace.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [75.75, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenSpace.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [8.890625, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenSpace.run2.bounds",
+      "kind": "geometry",
+      "value": [8.890625, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenSpace.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69, 3]
+    },
+    {
+      "key": "latinThenSpace.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenSpace.run1.glyphs",
+      "kind": "value",
+      "value": [1283, 1282]
+    },
+    {
+      "key": "latinThenSpace.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenSpace.run2.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "latinThenSpace.run2.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenSpace.lineWidth",
+      "kind": "geometry",
+      "value": 84.640625
+    },
+    {
+      "key": "latinThenSpace.lineTrailing",
+      "kind": "geometry",
+      "value": 8.890625
+    },
+    {
+      "key": "rightToLeftSpace.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rightToLeftSpace.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rightToLeftSpace.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rightToLeftSpace.run0.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "rightToLeftSpace.run0.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "rightToLeftSpace.run0.status",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "rightToLeftSpace.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "rightToLeftSpace.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rightToLeftSpace.run1.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "rightToLeftSpace.run1.indices",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "rightToLeftSpace.run1.status",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "rightToLeftSpace.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "rightToLeftSpace.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [-8.890625, 0.0]
+      ]
+    },
+    {
+      "key": "rightToLeftSpace.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [8.890625, 0.0]
+      ]
+    },
+    {
+      "key": "rightToLeftSpace.run0.bounds",
+      "kind": "geometry",
+      "value": [8.890625, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "rightToLeftSpace.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [19.328125, 0.0]
+      ]
+    },
+    {
+      "key": "rightToLeftSpace.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [19.328125, 0.0],
+        [17.734375, 0.0]
+      ]
+    },
+    {
+      "key": "rightToLeftSpace.run1.bounds",
+      "kind": "geometry",
+      "value": [37.0625, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "rightToLeftSpace.run0.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "rightToLeftSpace.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "rightToLeftSpace.run1.glyphs",
+      "kind": "value",
+      "value": [1284, 1283]
+    },
+    {
+      "key": "rightToLeftSpace.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "rightToLeftSpace.lineWidth",
+      "kind": "geometry",
+      "value": 45.953125
+    },
+    {
+      "key": "rightToLeftSpace.lineTrailing",
+      "kind": "geometry",
+      "value": 8.890625
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8ed1c817da4baddefffbf1d5eabc88f9822ed2a55fab3622ce3086597dd88185"
+  "source_sha256": "74570d1a3dcbdf5fc2e22c83d666704eaa08fe53fd759994d6e8cdb3d2c9e6d8"
 }

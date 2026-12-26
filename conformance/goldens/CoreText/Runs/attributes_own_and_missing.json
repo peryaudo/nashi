@@ -60,9 +60,29 @@
       "key": "partFont.run1.font",
       "kind": "value",
       "value": ["Helvetica", "12.0"]
+    },
+    {
+      "key": "uiFont.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "uiFont.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans-Bold", "23.0"]
+    },
+    {
+      "key": "uiColor.run0.keys",
+      "kind": "value",
+      "value": ["NSColor", "NSFont"]
+    },
+    {
+      "key": "uiColor.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Bold", "19.0"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c65d8a1b0cb3f0602658893723191e136cbe7916ce3a3b040a17646e457958e6"
+  "source_sha256": "c09d603134e1cdaed205cb2c0d6fdbc23a439a50affaf85fae59f2ae04cbb9be"
 }

@@ -100,9 +100,74 @@
       "key": "word.run0.noContext",
       "kind": "value",
       "value": [6.445313, -20.751953, 199.462891, 93.212891]
+    },
+    {
+      "key": "scale.run0.identity.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scale.run0.identity",
+      "kind": "value",
+      "value": [16.40625, -31.12793, 226.367188, 134.326172]
+    },
+    {
+      "key": "scale.run0.runMatrix.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scale.run0.runMatrix",
+      "kind": "value",
+      "value": [16.40625, -31.12793, 226.367188, 134.326172]
+    },
+    {
+      "key": "shear.run0.identity.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shear.run0.identity",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 140.014648, 89.550781]
+    },
+    {
+      "key": "shear.run0.runMatrix.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shear.run0.runMatrix",
+      "kind": "value",
+      "value": [8.203125, -20.751953, 140.014648, 89.550781]
+    },
+    {
+      "key": "blankAway.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "blankAway.fresh.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blankAway.fresh",
+      "kind": "value",
+      "value": [72.216797, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "blankAway.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blankAway.moved",
+      "kind": "value",
+      "value": [102.216797, 40.0, 0.0, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "19280cc0b6a6835fad3427136443a8769a416be6828cb776515428b25f399426"
+  "source_sha256": "8a9f57d8051d8318a6fd08bbdfdf5ffa6de54b15d192af755775b647a44a5633"
 }

@@ -268,9 +268,145 @@
       "key": "gothic.run0.font",
       "kind": "value",
       "value": ["BIZUDGothic-Regular", "100.0"]
+    },
+    {
+      "key": "scaledAcute.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "scaledAcute.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "scaledAcute.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "scaledAcute.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "scaledAcute.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "scaledAcute.run0.status",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "scaledAcute.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "scaledAcute.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [37.841797, -16.601563],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "scaledAcute.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [75.683594, -24.902344],
+        [35.546875, 24.902344],
+        [111.230469, 0.0]
+      ]
+    },
+    {
+      "key": "scaledAcute.run0.bounds",
+      "kind": "geometry",
+      "value": [222.460938, 135.791016, 31.787109, 4.907227]
+    },
+    {
+      "key": "scaledAcute.run0.glyphs",
+      "kind": "value",
+      "value": [84, 707, 68]
+    },
+    {
+      "key": "scaledAcute.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    },
+    {
+      "key": "scaledBelow.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "scaledBelow.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "scaledBelow.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "scaledBelow.run0.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "scaledBelow.run0.indices",
+      "kind": "value",
+      "value": [0, 2, 3]
+    },
+    {
+      "key": "scaledBelow.run0.status",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "scaledBelow.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "scaledBelow.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [54.931641, 0.0],
+        [83.300781, 0.0]
+      ]
+    },
+    {
+      "key": "scaledBelow.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [109.863281, 0.0],
+        [56.738281, 0.0],
+        [111.230469, 0.0]
+      ]
+    },
+    {
+      "key": "scaledBelow.run0.bounds",
+      "kind": "geometry",
+      "value": [277.832031, 135.791016, 31.787109, 4.907227]
+    },
+    {
+      "key": "scaledBelow.run0.glyphs",
+      "kind": "value",
+      "value": [1584, 707, 81]
+    },
+    {
+      "key": "scaledBelow.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e9f0ed7c6e34e0655de1e0d7a6a5a50796f90b1aea4b7b8dfc01c0c894095d7b"
+  "source_sha256": "d5705dab93243d983b9724a82a61bf64592dbf6f21ad4534181cf557d74dd10a"
 }
