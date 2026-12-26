@@ -15,6 +15,7 @@ Read 2026-12-22 (`S` stands for `https://developer.apple.com/documentation/swift
 | [bg.style] | S/view/background(_:ignoressafeareaedges:) |
 | [tree] | the step `search` of `apps/clean-architecture-swiftui/recorded-trees.json`, against its step `launch` |
 | [app] | `Tests/KeyboardSafeAreaApp/recorded-trees.json`: the steps `launch`, `focus` (a text field tapped) and `dismiss` |
+| [stack] | `Tests/FieldsInNavigationApp/recorded-trees.json`: fields of a navigation stack, in a `Form` of its root and in a `safeAreaInset` of a pushed page |
 
 ## Documented behavior
 
@@ -40,6 +41,12 @@ All of O2–O6 are from [app], on the same screen; the pages say nothing of them
 - O5. A view that does not reach the safe area's bottom does not grow.
 - O6. After the field loses focus every recorded frame and inset is as at launch.
 
+From [stack], with inline titles:
+
+- O7. While a field of a navigation stack has the keyboard, the bar keeps its frame (62 to 116). Geometry readers over the stack, over its `Form` and over a
+  pushed `ScrollView` end at 539 with a bottom inset of 335, and a `safeAreaInset` field 40 high goes from 800 to 499. The `Form`'s own views keep the screen's
+  height, and its scroll indicator ends 3 above the keyboard.
+
 ## Target rules
 
 - K1. The keyboard is up while the first responder of the key window takes text input (`UIKeyInput`), however it got the focus: a tap, the search field or
@@ -50,8 +57,8 @@ All of O2–O6 are from [app], on the same screen; the pages say nothing of them
 - K4. A view takes the larger area in the dimensions in which it grows and stays where it is in the others (O4).
 - K5. A style as background ignores both regions (D3, read as every region, the default of `ignoresSafeArea`).
 - K6. A `GeometryReader` that ends at the keyboard's top reports the keyboard's height as its bottom inset; one that ignores the keyboard reports the container's (O2).
-- K7. A list that ends at the keyboard's top extends to the screen's edge with the keyboard's height as its bottom content inset, as the presented search list does.
-- K8. A navigation stack's content ends above the keyboard, and its bars and lists extend under it. This is read from the presented search list; no other case of it is observed.
+- K7. A list that ends at the keyboard's top extends to the screen's edge with the keyboard's height as its bottom content inset, as the presented search list does (O7).
+- K8. A navigation stack's content ends above the keyboard, its bar stays, and its lists extend under the keyboard (O7).
 
 ## Not probed
 

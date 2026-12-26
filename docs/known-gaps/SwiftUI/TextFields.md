@@ -32,6 +32,15 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 - After the second return key one reading has the unfocused secure field 20 high; the others, and the target, have
   20.333.
 
+`tools/app-scenario --source-directory Tests/FieldsInNavigationApp` stops at its step `push`: the recorded link is an
+element of a view of no public class, which the replay does not find. Its steps read by hand in a session, with a tap
+on the link's row, give the recorded frames of the fields, the bar, the list and the frame readers. They differ in:
+
+- iOS lays the form out in more passes at launch, so the recording logs frames of 0 and at 168 before the last ones.
+- The inline titles are 42.7 and 40.7 wide, where iOS has 41.3 and 40.
+- The return key after `Bo` leaves iOS's field with `no`: the keyboard corrects it. The target corrects nothing.
+- The views a focused field holds for its insertion point and selection are missing, as above.
+
 ## Not declared
 
 Nothing below is declared, so code that uses it does not build.
@@ -64,7 +73,7 @@ The target declares none of these, so no probe uses them and the oracle records 
 - `sendActions(for: .editingDidEndOnExit)` on the found field (U7; the delegate's return and a typed newline are
   recorded).
 
-A tap and the software keyboard's return key need a recorded app session.
+A tap and a typed newline are recorded in test apps; the software keyboard's own return key is not tapped by one.
 
 ## Accessibility modifiers on a field
 
