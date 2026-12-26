@@ -351,7 +351,8 @@ class Recorded(Scratch):
         self.stub.mkdir()
         self.answer(0)
         self.env["STUB"] = str(self.stub)
-        self.repository(("item", "private-scenarios", "app-recording", "flow_common.py", "oracle-request"),
+        self.repository(("item", "private-scenarios", "app-recording", "flow_common.py", "oracle-request",
+                         "recording_pixels.py"),
                         "- [ ] app Own/Reader -- `tools/app-scenario own --scenario reader` exits 0.\n")
         self.put(self.root, "harness/env.sh", "")
         self.put(self.root, "harness/oracle-daemon", DAEMON)

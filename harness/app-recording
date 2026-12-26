@@ -453,7 +453,7 @@ def record(milestone, item):
     path = request_file(item.replace("/", "_"))
     request = read_request(path)
     checkout = ["--checkout-daemon"] if changes_daemon() else []
-    report = record_tests(milestone, path, request, checkout)
+    report = record_tests(milestone, item, path, request, checkout)
     if report["status"] == "waiting" or not named_scenarios(item):
         return report
     paths, answers, waiting = record_private(item, checkout)
@@ -464,7 +464,7 @@ def record(milestone, item):
     return dict(status=status, paths=report.get("paths", []) + paths, **({"answers": answers} if answers else {}))
 
 
-def record_tests(milestone, path, request, checkout):
+def record_tests(milestone, item, path, request, checkout):
     """The recordings of the item's test app."""
     if request is None:
         return dict(status="none")
