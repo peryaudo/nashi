@@ -252,6 +252,12 @@ observed by pixels of `drawHierarchy`. Values are in steps of 255, over the blac
 
 The holdout samples the segmented picker and `ProgressView`, and the switches and the slider, with other inputs.
 
+## `Divider` over three grounds
+
+`Appearance/light_divider_white_ground`, `light_divider_black_ground` and `light_divider_colored_ground` ask the color and opacity of a horizontal and a vertical
+`Divider` with the window's [overrideUserInterfaceStyle](https://developer.apple.com/documentation/uikit/uiview/overrideuserinterfacestyle) set to light, each line
+centered between two pixels. The white one also asks the horizontal line in the dark style. No answer is recorded yet, and no value of the light line is taken without one.
+
 ## Oracle answers used in the implementation
 
 - F4 (`offset_right_to_left`): positive horizontal offset moves to the left in RTL.
