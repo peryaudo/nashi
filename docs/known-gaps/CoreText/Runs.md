@@ -18,3 +18,4 @@ Public probes left failing:
   `CTLineGetGlyphRuns`: `selectorSymbol`, U+263A U+FE0F, where the oracle records glyph 190 of AppleColorEmoji,
   advance 32 at 32 points, and `joinerTab`, "m" U+200D tab "n" in BIZ UDGothic Bold, where it records a first
   run of glyph 80 in Menlo-Bold, advance 21.673828 at 36 points. The target has neither font.
+- Review finding open, not verified against the oracle: `Sources/CoreText/CTRunLayout.swift`:197: `CTLineGetGlyphRuns` and `CTLineDraw` of a line that holds a tab and also a line separator (for example "a\tb\n") trap; the runs of such a line are not recorded.
