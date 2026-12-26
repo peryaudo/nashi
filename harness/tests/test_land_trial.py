@@ -18,6 +18,7 @@ import time
 import unittest
 
 sys.path.append(str(Path(__file__).resolve().parent))
+import held_at_sign
 import test_api_docs_merge as api_docs
 import test_land_builds as scratch
 from test_land_builds import HANG_LIMIT, ROOT
@@ -97,6 +98,11 @@ class LandTrialTests(unittest.TestCase):
 
     def wait_until(self, test):
         return f"until {test}; do sleep 0.05; done"
+
+    def wait_or_report(self, test, missing):
+        """wait_until with an end: what has not come by then stands in .git/missing."""
+        return (f"end=$(($(date +%s) + {held_at_sign.PATIENCE})); until {test}; do "
+                f"[ $(date +%s) -lt $end ] || {{ echo '{missing}' >> .git/missing; break; }}; sleep 0.05; done")
 
     def land(self, owners=False):
         env = dict(self.env, **({"NASHI_REBASE_OWNERS": "1"} if owners else {}))
@@ -278,13 +284,28 @@ class LandTrialTests(unittest.TestCase):
 
     def test_a_trial_that_takes_too_long_is_given_up(self):
         self.patch("TRIAL_S = 30", "TRIAL_S = 1")
+        # Both limits of the trial, in its process and in the landing, start at the driver's pid.
+        self.patch("from run_reaper import shared_oracle\n", "from run_reaper import shared_oracle\n"
+                   f"sys.path.append({str(held_at_sign.HERE)!r})\nimport held_at_sign\n"
+                   'subprocess, time = held_at_sign.trial_limits(Path(__file__).parents[1] / ".git/pid-driver")\n')
         self.git("commit", "-qm", "a short trial", "--", "harness/land_trial.py")
         self.item(self.ours(path="lib/hooked.txt"))
-        self.write(".git/driver-does", f"echo $$ > {self.root}/.git/pid-driver\nexec sleep {SLEEP}\n")
-        self.check_does(self.theirs("lib/hooked.txt"), self.wait_until("[ -s .git/pid-driver ]"), "sleep 3",
+        # The driver never ends by itself, so its end is the trial's doing.
+        # The driver's parent is git, and git's is the trial.
+        self.write(".git/driver-does", f"awk '{{print $4}}' /proc/$PPID/stat > {self.root}/.git/pid-trial\n"
+                   f"echo $$ > {self.root}/.git/pid-driver\nexec sleep {HANG_LIMIT}\n")
+        self.check_does(self.theirs("lib/hooked.txt"),
+                        self.wait_or_report("[ -s .git/pid-driver ]", "the merge driver wrote no .git/pid-driver"),
+                        self.wait_or_report('! kill -0 "$(cat .git/pid-driver)" 2>/dev/null',
+                                            "the merge driver was not ended"),
                         'kill -0 "$(cat .git/pid-driver)" 2>/dev/null || touch .git/driver-ended',
+                        # Gone once the landing has read what the trial answered.
+                        self.wait_or_report('! kill -0 "$(cat .git/pid-trial)" 2>/dev/null',
+                                            "the landing did not collect the trial"),
                         "rm .git/driver-does")
         report = self.land()
+        missing = self.root / ".git/missing"
+        self.assertFalse(missing.exists(), missing.exists() and missing.read_text())
         self.assert_ran_on(report)
         self.assertTrue((self.root / ".git/driver-ended").exists())
         self.assertEqual(report["status"], "merged", report)

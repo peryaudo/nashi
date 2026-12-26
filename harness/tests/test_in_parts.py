@@ -226,6 +226,8 @@ class InPartsTest(unittest.TestCase):
     def test_a_hung_process_is_killed_with_what_it_started(self):
         done, log = self.run_file("""
             import signal, subprocess
+            import held_at_sign
+            held_at_sign.hold_waits(LOG)  # The hung test is timed once it has started its child.
             in_parts.HANG_LIMIT = 3  # limit: the hang is what the test provokes
             class Hangs(unittest.TestCase):
                 def test_hangs(self):
@@ -234,6 +236,7 @@ class InPartsTest(unittest.TestCase):
                         f.write("child %d\\n" % child.pid)
                     signal.pause()
             """)
+        self.assertTrue(log, "no sign: the hung test started no child: " + done.stderr)
         self.assertEqual(done.returncode, 2, done.stderr)
         self.assertIn("in_parts: that part held __main__.Hangs.test_hangs, and was killed as hung\n", done.stderr)
         (_, child), = log

@@ -38,6 +38,7 @@ from unittest.mock import Mock, call, patch
 sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
 from flow_common import digest
 from hang_limit import HANG_LIMIT
+import held_at_sign
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -1834,11 +1835,17 @@ else:
         cap = "COMMAND_CAP = 8 * 3600"  # limit: the product's line, found to be replaced
         self.assertEqual(source.count(cap), 1)
         driver.write_text(source.replace(cap, "COMMAND_CAP = 1"))  # limit: the cap the test provokes
-        write(Path(self.root, "tools/nightly"), "#!/bin/sh\necho running\nexec sleep 20\n", 0o755)  # limit: the replaced one-second cap expires first
+        held = tempfile.TemporaryDirectory()
+        self.addCleanup(held.cleanup)
+        sign = Path(held.name, "running")
+        write(Path(self.root, "tools/nightly"),
+              f"#!/bin/sh\necho running\necho up > {shlex.quote(str(sign))}\nexec sleep {HANG_LIMIT}\n", 0o755)
         item = "nightly-2026-12-12"
         run = Path(self.root, "harness/state/runs", item)
         write(run / "result.json", '{"status":"clean"}\n')
-        result = self.flow("nightly", {"date": "2026-12-12"}, timeout=HANG_LIMIT)
+        result = self.flow("nightly", {"date": "2026-12-12"}, timeout=HANG_LIMIT,
+                           settings=held_at_sign.environment(held.name, "run-flow", sign))
+        self.assertTrue(sign.exists(), "no sign: tools/nightly did not print before the cap")
         self.assertEqual(result, {"status": "failed", "item": item, "reason": "running"})
         self.assertEqual(json.loads((run / "result.json").read_text()), result)
         self.assertEqual((run / (item + ".out")).read_text(), "running\n")
@@ -12687,8 +12694,21 @@ if turn == 0:
         with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
             ran, _, step = self.claude_turns(f"""
 if turn == 0:
-    subprocess.Popen(["bash", "-c", "sleep {HANG_LIMIT + 1} & sleep {HANG_LIMIT + 2}; wait"], start_new_session=True)
+    import time
+    tree = subprocess.Popen(["bash", "-c", "sleep {HANG_LIMIT + 1} & sleep {HANG_LIMIT + 2}; wait"], start_new_session=True)
+    # The bound on what a session leaves starts at the session's end: the whole tree is up by then.
+    def started():
+        children = Path(f"/proc/{{tree.pid}}/task/{{tree.pid}}/children").read_text().split()
+        return sorted(Path(f"/proc/{{pid}}/cmdline").read_bytes() for pid in children)
+    end = time.monotonic() + {held_at_sign.PATIENCE}
+    while started() != [b"sleep\\0{HANG_LIMIT + 1}\\0", b"sleep\\0{HANG_LIMIT + 2}\\0"]:
+        if time.monotonic() >= end:
+            Path("missing").write_text(f"no sign: the two sleeps did not start, only {{started()}}")
+            break
+        time.sleep(0.01)
 """)
+        missing = Path(self.root, "missing")
+        self.assertFalse(missing.exists(), missing.exists() and missing.read_text())
         self.assertEqual(ran.returncode, 0, ran.stderr)
         self.assertEqual(sorted(process["command"] for process in step["ended_processes"]),
                          [f"bash -c 'sleep {HANG_LIMIT + 1} & sleep {HANG_LIMIT + 2}; wait'",

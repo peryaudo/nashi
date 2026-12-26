@@ -33,6 +33,7 @@ from flow_steps import Steps
 
 sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
 from hang_limit import HANG_LIMIT
+import held_at_sign
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LONG_RUN = os.path.join(HARNESS, "long-run")
@@ -369,13 +370,18 @@ class LongRunTest(unittest.TestCase):
         self.assertEqual(self.run_it("start", "a").returncode, 2)
 
     def test_worker_limit_kills_a_child_that_created_a_new_session(self):
-        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="2")  # limit: the step limit the test provokes
+        held = tempfile.TemporaryDirectory()
+        self.addCleanup(held.cleanup)
+        sign = Path(held.name, "printed")
+        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="2",  # limit: the step limit the test provokes
+                   **held_at_sign.environment(held.name, "long_run_worker.py", sign))
         child_script = ('import os; print(os.getpid(), os.getsid(0), os.getsid(os.getppid()), flush=True); '
-                        'os.execlp("sleep", "sleep", "%d")') % HANG_LIMIT
+                        'open(%r, "w").write("printed"); os.execlp("sleep", "sleep", "%d")') % (str(sign), HANG_LIMIT)
         started = self.run_it("start", "bounded", "bash", "-c",
                               'setsid python3 -c "$1" & wait', "worker", child_script, env=env)
         self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
         result = self.wait_exited("bounded")
+        self.assertTrue(sign.exists(), "no sign: the escaped child printed no pid line before the limit")
         header, pid_line = result.stdout.rsplit("\n", 2)[:2]
         self.assertEqual(result.returncode, 0)
         self.assertEqual(header, "state=exited\nexit=124\nlong-run: stopped at the one-hour limit")
@@ -819,6 +825,7 @@ import shlex
 import signal
 import subprocess
 import sys
+import time
 import tomllib
 
 args = sys.argv[1:]
@@ -904,9 +911,15 @@ if case in ("deadline", "leftovers"):
     print("stdout before deadline", flush=True)
     print("stderr before deadline", file=sys.stderr, flush=True)
     if case == "leftovers":
+        parent = os.getpid()
         if os.fork():
             sys.exit(0)
         os.setsid()
+        end = time.monotonic() + HANG_LIMIT
+        while os.getppid() == parent and time.monotonic() < end:
+            time.sleep(0.01)
+        assert os.getppid() != parent, "the session did not exit"
+    (root / f"reached-{case}").write_text("reached")
     while True:
         signal.pause()
 
@@ -1031,8 +1044,13 @@ class CodexSessionCheckTest(unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=HANG_LIMIT)
 
-    def check(self, case, cap=str(HANG_LIMIT), checkout=None):
-        result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=checkout or self.repo,
+    def check(self, case, cap=str(HANG_LIMIT), checkout=None, cap_at=None):
+        """With `cap_at` the step cap runs out only once the stand-in has written that file."""
+        command = ["harness/agent-run", "--check-long-run"]
+        if cap_at:
+            command = [sys.executable, "-B", held_at_sign.__file__, str(cap_at), "NASHI_AGENT_STEP_CAP_S",
+                       str(self.repo / command[0]), *command[1:]]
+        result = subprocess.run(command, cwd=checkout or self.repo,
                                 env=dict(self.env, TEST_CHECK_CASE=case, NASHI_AGENT_STEP_CAP_S=cap,
                                          TEST_CHECK_ROOT=str(checkout or self.repo)),
                                 capture_output=True, text=True, timeout=HANG_LIMIT)
@@ -1157,7 +1175,9 @@ class CodexSessionCheckTest(unittest.TestCase):
         for case, reason in (("deadline", "Codex exceeded the session deadline"),
                              ("leftovers", "Codex left descendants running past the session deadline")):
             with self.subTest(case=case):
-                code, answer = self.check(case, cap="2")  # limit: the step cap the test provokes
+                sign = self.repo / f"reached-{case}"
+                code, answer = self.check(case, cap="2", cap_at=sign)  # limit: the step cap the test provokes
+                self.assertTrue(sign.exists(), f"no sign: the Codex stand-in wrote no {sign.name}")
                 self.assertEqual((code, answer["status"]), (1, "fails"), answer)
                 self.assertIn(reason, answer["reason"])
                 self.assertIn("stdout before deadline", answer["reason"])
