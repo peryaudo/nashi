@@ -102,6 +102,20 @@ Each names the public probes that show it.
 - U13: the four other notifications return, post nothing to `NotificationCenter.default` and change nothing on the
   argument (the `post_*` probes).
 
+- U19: the inherited `accessibilityActivate()` also returns false for a search bar, a scroll view and its refresh
+  control, which starts no refresh and moves no content, and to an override that calls it (`activate_container_views`,
+  `activate_override_calling_inherited`).
+- U20: a `UIColor`, a `UIImage` and a `UINavigationItem` read the defaults of U1. An `NSMutableArray` of two strings
+  reads them too but for `accessibilityElements`, which is a list of two (`defaults_value_and_collection_objects`).
+  The golden records only the count; the target gives the array's objects, for every `NSArray` given no list.
+- U21: writes read back on framework objects, on containers in a window, hidden and removed, and after a view moves;
+  trait bits without a name are kept up to all 64; a list keeps strings, numbers and nested arrays; and overrides in
+  subclasses of a controller, a recognizer, an image view and a scroll view are read through base types (the `writes_*`,
+  `hint_written_*`, `frame_written_stays_*`, `elements_holding_*`, `elements_reversed_*` and `override_in_*` probes).
+
+Not probed: the list of an immutable or empty `NSArray`, of an array after a write of nil (the target gives its
+objects), and of an `NSSet` or `NSDictionary` (no list).
+
 ## A view given a list
 
 Two recordings of `view_list_count_and_elements` differ in what `accessibilityElementCount()` and
@@ -168,6 +182,9 @@ process when a session's tree is asked for and a view holds a written list.
   probe `post_scroll_pause_and_resume`, since discarded). Precondition: the argument is such an identifier.
   `resumeAssistiveTechnology` was not reached. No probe posts either constant: the identifiers are those of
   `AssistiveTechnologyIdentifier`, which the area does not declare. So U13 is asked for the other four constants.
+
+`post_with_container_and_string_arguments` is quarantined: three oracle runs did not agree on it, so what is posted to
+`NotificationCenter.default` for a container or string argument is not established.
 
 ## Probe coverage
 
