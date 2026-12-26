@@ -98,7 +98,7 @@ private func mounted<V: View>(_ driver: Driver, _ root: V, animations: Bool = fa
 private func step(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UIWindow,
                   sorted: Bool = false, _ change: () -> Void = {}) {
     change()
-    settle(window)
+    settle(window, 0.04)
     let found = journal.drain()
     r.record(key, sorted ? found.sorted() : found)
 }
@@ -141,9 +141,13 @@ func probe_SwiftUI_ViewTask_list_short_rows_scrolled_in_parts(_ r: Recorder) {
     mounted(driver, root) { window in
         step(r, "mounted", journal, window, sorted: true)
         r.record("scrollViewFound", scrollView(window) != nil)
-        step(r, "aLittle", journal, window, sorted: true) { scroll(window, to: 250) }
-        step(r, "farther", journal, window, sorted: true) { scroll(window, to: 1500) }
-        step(r, "partWayBack", journal, window, sorted: true) { scroll(window, to: 700) }
-        step(r, "top", journal, window, sorted: true) { scroll(window, to: 0) }
+        step(r, "step1_at250", journal, window, sorted: true) { scroll(window, to: 250) }
+        step(r, "step2_at750", journal, window, sorted: true) { scroll(window, to: 750) }
+        step(r, "step3_at1250", journal, window, sorted: true) { scroll(window, to: 1250) }
+        step(r, "step4_at1500", journal, window, sorted: true) { scroll(window, to: 1500) }
+        step(r, "step5_at1100", journal, window, sorted: true) { scroll(window, to: 1100) }
+        step(r, "step6_at700", journal, window, sorted: true) { scroll(window, to: 700) }
+        step(r, "step7_at350", journal, window, sorted: true) { scroll(window, to: 350) }
+        step(r, "step8_at0", journal, window, sorted: true) { scroll(window, to: 0) }
     }
 }

@@ -100,8 +100,6 @@ private func timed(_ r: Recorder, _ key: String, _ journal: Journal, _ window: U
     journal.note("mark written")
     window.layoutIfNeeded()
     journal.note("mark layout")
-    ProbeRunLoop.turn()
-    journal.note("mark turn")
     settle(window)
     r.record(key, journal.drain())
 }

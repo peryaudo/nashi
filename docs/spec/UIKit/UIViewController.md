@@ -539,6 +539,12 @@ Every other member has an entry and, where its types exist, a declaration that t
 override calls super, as the pages require. "State" means, read inside each callback: `parent`, `view.superview` and
 `view.window` as nil or not, `isMovingToParent`, `isMovingFromParent`, `isBeingPresented`, `isBeingDismissed`.
 
+### Appearance against the main queue
+
+- M1. Where `viewDidAppear` of a window's first root falls against blocks on the main queue: one queued before the root is
+  set, the returns of `makeKeyAndVisible` and `layoutIfNeeded`, and a chain of three blocks queued after them. Probe
+  `appearance_against_main_queue`.
+
 ### Containment, with no window
 
 - C1. `addChild(_:)` on an empty container: the log, `children` and `parent` after it, and both of them read inside

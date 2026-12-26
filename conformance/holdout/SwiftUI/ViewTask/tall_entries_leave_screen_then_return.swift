@@ -98,7 +98,7 @@ private func mounted<V: View>(_ driver: Driver, _ root: V, animations: Bool = fa
 private func step(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UIWindow,
                   sorted: Bool = false, _ change: () -> Void = {}) {
     change()
-    settle(window)
+    settle(window, 0.04)
     let found = journal.drain()
     r.record(key, sorted ? found.sorted() : found)
 }
@@ -140,7 +140,11 @@ func probe_SwiftUI_ViewTask_tall_entries_leave_screen_then_return(_ r: Recorder)
     }
     mounted(driver, root) { window in
         step(r, "mounted", journal, window, sorted: true)
-        step(r, "down", journal, window, sorted: true) { scroll(window, to: 1800) }
-        step(r, "up", journal, window, sorted: true) { scroll(window, to: 0) }
+        step(r, "step1_at600", journal, window, sorted: true) { scroll(window, to: 600) }
+        step(r, "step2_at1200", journal, window, sorted: true) { scroll(window, to: 1200) }
+        step(r, "step3_at1800", journal, window, sorted: true) { scroll(window, to: 1800) }
+        step(r, "step4_at1200", journal, window, sorted: true) { scroll(window, to: 1200) }
+        step(r, "step5_at600", journal, window, sorted: true) { scroll(window, to: 600) }
+        step(r, "step6_at0", journal, window, sorted: true) { scroll(window, to: 0) }
     }
 }

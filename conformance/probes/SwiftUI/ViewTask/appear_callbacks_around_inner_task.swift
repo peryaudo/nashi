@@ -52,19 +52,10 @@ private struct Stage<Content: View>: View {
     }
 }
 
-private final class Host<Content: View>: UIHostingController<Content> {
-    var journal: Journal?
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        journal?.note("viewDidAppear")
-    }
-}
-
 @MainActor
 private func first<V: View>(_ r: Recorder, _ journal: Journal, _ driver: Driver, _ root: V,
                             _ body: (UIWindow) -> Void = { _ in }) {
-    let controller = Host(rootView: root)
-    controller.journal = journal
+    let controller = UIHostingController(rootView: root)
     let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
     let original = scene?.keyWindow
     let window = UIWindow(frame: UIScreen.main.bounds)
@@ -86,8 +77,6 @@ private func first<V: View>(_ r: Recorder, _ journal: Journal, _ driver: Driver,
     journal.note("mark visible")
     window.layoutIfNeeded()
     journal.note("mark layout")
-    ProbeRunLoop.turn()
-    journal.note("mark turn")
     ProbeRunLoop.run(for: 0.1)
     journal.note("mark run")
     r.record("mounting", journal.drain())

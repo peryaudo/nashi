@@ -27,17 +27,6 @@ private final class Journal: @unchecked Sendable {
 }
 
 @MainActor
-private func waiting(_ journal: Journal, _ name: String) async {
-    journal.note(name + " start")
-    do {
-        try await Task.sleep(for: .seconds(30))
-        journal.note(name + " slept")
-    } catch {
-        journal.note(name + (error is CancellationError ? " cancelled " : " failed ") + String(Task.isCancelled))
-    }
-}
-
-@MainActor
 private final class Driver {
     var set: (Int) -> Void = { _ in }
     var end: () -> Void = {}
@@ -94,34 +83,51 @@ private func mounted<V: View>(_ driver: Driver, _ root: V, animations: Bool = fa
     body(window)
 }
 
-@MainActor
-private func step(_ r: Recorder, _ key: String, _ journal: Journal, _ window: UIWindow,
-                  sorted: Bool = false, _ change: () -> Void = {}) {
-    change()
-    settle(window)
-    let found = journal.drain()
-    r.record(key, sorted ? found.sorted() : found)
+/// A view whose action writes the next id until the chain has made its writes.
+private struct Chain: View {
+    let journal: Journal
+    let last: Journal
+    let writes: Int
+    let delayed: Bool
+    @State private var current = 0
+
+    var body: some View {
+        let shown = current
+        let _ = last.note(String(shown))
+        Color.red.frame(width: 40, height: 40)
+            .task(id: shown) {
+                journal.note(String(shown))
+                if delayed {
+                    do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
+                }
+                if shown < writes { current = shown + 1 }
+            }
+    }
 }
 
 @MainActor
 func probe_SwiftUI_ViewTask_self_written_id_runs(_ r: Recorder) {
-    let journal = Journal(), driver = Driver()
-    let root = Stage(driver) { value in
-        let current = value.wrappedValue
-        Color.red.frame(width: 40, height: 40)
-            .task(id: current) {
-                journal.note("run \(current)")
-                if current < 3 { value.wrappedValue = current + 1 }
-                await waiting(journal, "after write \(current)")
-            }
+    let counts = [2, 4, 6]
+    let immediate = counts.map { _ in Journal() }, delayed = counts.map { _ in Journal() }
+    let immediateBodies = counts.map { _ in Journal() }, delayedBodies = counts.map { _ in Journal() }
+    let driver = Driver()
+    let root = Stage(driver) { _ in
+        VStack(spacing: 0) {
+            Chain(journal: immediate[0], last: immediateBodies[0], writes: counts[0], delayed: false)
+            Chain(journal: immediate[1], last: immediateBodies[1], writes: counts[1], delayed: false)
+            Chain(journal: immediate[2], last: immediateBodies[2], writes: counts[2], delayed: false)
+            Chain(journal: delayed[0], last: delayedBodies[0], writes: counts[0], delayed: true)
+            Chain(journal: delayed[1], last: delayedBodies[1], writes: counts[1], delayed: true)
+            Chain(journal: delayed[2], last: delayedBodies[2], writes: counts[2], delayed: true)
+        }
     }
     mounted(driver, root) { window in
-        settle(window, 0.2)
-        let found = journal.drain()
-        for value in 0...3 {
-            let names = ["run \(value)", "after write \(value) "]
-            r.record("value \(value)", found.filter { entry in names.contains { entry.hasPrefix($0) } }.sorted())
+        settle(window, 0.7)
+        for (index, count) in counts.enumerated() {
+            r.record("atOnce\(count) starts", immediate[index].drain())
+            r.record("atOnce\(count) lastBody", immediateBodies[index].drain().last ?? "none")
+            r.record("afterSleep\(count) starts", delayed[index].drain())
+            r.record("afterSleep\(count) lastBody", delayedBodies[index].drain().last ?? "none")
         }
-        r.record("entries", found.count)
     }
 }

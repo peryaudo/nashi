@@ -225,7 +225,7 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 |---|---|
 | U1, U2 | `appear_callbacks_around_inner_task`, `order_task_written_outside_appear`, `order_write_before_first_suspension` |
 | U3 | `nested_and_sibling_task_timing` |
-| U4 | `stacked_tasks_each_timing`, `several_tasks_with_priorities` |
+| U4 | `stacked_tasks_start_and_cancel`, `several_tasks_with_priorities` |
 | U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window` |
 | U6 | `actor_of_closure_in_body`, `actor_of_passed_functions` |
 | U7, U8 | `priority_inside_the_action`, `name_inside_the_action` |
@@ -244,6 +244,17 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 | U24 | `removal_held_in_transition`, `insertion_held_in_transition`, `brought_back_before_removal_ends` |
 
 The area is in `conformance/TARGET_AREAS.txt`: its probes need the Nashi target.
+
+How the timed records are made:
+
+- No record marks a single pass of the run loop, nor `viewDidAppear`: where an action's statements fell against those
+  differed between recordings. The marks are the probe's own calls (mounting, the write, the layout call), then the
+  settled journal. `viewDidAppear` against main-queue work is asked in
+  `conformance/probes/UIKit/UIViewController/appearance_against_main_queue.swift`.
+- A `List` is scrolled in steps shorter than its height, so that every row passed has been measured and the rows realized
+  do not depend on the estimate for the others.
+- `self_written_id_runs` asks chains of 2, 4 and 6 writes of the action's own `id`, each written at once and after a
+  100 ms sleep (U17).
 
 ## Not probed
 
