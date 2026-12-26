@@ -115,6 +115,19 @@ What the target does beyond the records:
   one-line field, the vertical field and SwiftUI's fields alike.
 - Setting `textColor` to `nil` traps, as the documentation says it raises.
 
+Look of the field, asked of the oracle by nine public probes, not recorded yet. They draw at three pixels to a point:
+
+- `look_border_edges_{light,dark}_{enabled,disabled}`: every pixel from 2 points outside to 4 inside the middle of the
+  top and left edges of an empty rounded field of 150 by 40 points, and the color at its middle, over white (light) or
+  black (dark) and over a saturated blue.
+- `look_border_corner_{light,dark}`: the pixel rows -1 to 11 across the top left corner and its diagonal, for the radius
+  and the line's width there.
+- `look_secure_dots_{17,34,51}`: the painted columns and rows, and the most opaque color, of 1, 3 and 6 secure
+  characters in a set text color with no border, both by `layer.render(in:)` and by `drawHierarchy`. A reading
+  without dots stands as recorded.
+
+The hosted fields are the `look_rounded_border_*` probes of `SwiftUI/TextFields`.
+
 Measured on the simulator's picture: `Tests/TextFieldLookApp`, with the lines and rectangles of
 `Tests/app-recordings/UIKit_TextFieldLook.json` (the numbers go to `Tests/TextFieldLookApp/recorded-pixels.json`):
 the rounded border in the light and dark styles, enabled and disabled, over two backgrounds, and six dots of secure

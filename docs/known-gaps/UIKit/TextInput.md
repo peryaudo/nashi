@@ -38,7 +38,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 - The borders and the vertical place of the text line are our own look (ADR-0301). Beside the
   simulator the rounded border's gray differs (204 of 255 there, `systemGray4`, 209, here), and the dots of a secure
   field are the replacement font's bullet, smaller and closer than iOS's (six at three pixels a point: 188 by 22
-  pixels there, 102 by 14 here). `Tests/TextFieldLookApp` is to measure both.
+  pixels there, 102 by 14 here). `Tests/TextFieldLookApp` is to measure both, and the `look_*` probes of this area and of `SwiftUI/TextFields`
+  ask for the same pixels; none has a golden yet. Open, not verified against the oracle.
 - The field of SwiftUI's search bar draws nothing itself; SwiftUI shows its text.
 
 ## `UITextView`

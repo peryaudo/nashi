@@ -10,7 +10,11 @@ requests in [SessionRequests](../NashiHost/SessionRequests.md). What is left out
 [the gaps file](../../known-gaps/SwiftUI/TextFields.md).
 
 "Documented behavior" comes from documentation. "Oracle answers" are what the public probes under
-`conformance/probes/SwiftUI/TextFields/` record; each names its probe. The set is bounded to 70 public probes.
+`conformance/probes/SwiftUI/TextFields/` record; each names its probe. The set is bounded to 70 public probes,
+beside the four `look_rounded_border_*` probes of the item `UIKit/TextFieldLook`, which its goal counts. These record
+the frame, the pixels across the top and left edges and the middle color of a `.roundedBorder` field 150 points wide:
+a one-line `TextField` in the light and the dark style, a vertical one, and a `SecureField` with 6 characters, which
+also records the dots' columns and rows. Not recorded yet.
 
 ## Sources
 
