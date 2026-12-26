@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunGetStatus",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "170b8412ba0e5cbe67b9b80b58d1ee9e0fd6105889ead5000a1e3c7d5213bc7a"
+}

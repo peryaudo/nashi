@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunGetStringIndices",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c527fde09f1708a908876c848e10061d8557f62121157a3b463ab4a8a12695a"
+}

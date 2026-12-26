@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunGetGlyphCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdd2bea6d0f9c6ba9253a3f0d3aaa1e908a734e1ad4f065e54d05eeda00fc72b"
+}

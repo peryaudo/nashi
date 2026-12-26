@@ -1,0 +1,348 @@
+{
+  "probe": "CoreText/Runs/split_color_and_underline",
+  "records": [
+    {
+      "key": "color.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "color.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "color.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "color.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "color.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "color.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "color.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "color.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "color.run1.range",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "color.run1.indices",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "color.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "color.run1.keys",
+      "kind": "value",
+      "value": ["CTForegroundColor", "NSFont"]
+    },
+    {
+      "key": "color.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "color.run2.range",
+      "kind": "value",
+      "value": [4, 2]
+    },
+    {
+      "key": "color.run2.indices",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "color.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "color.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "fromContext.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fromContext.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "fromContext.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fromContext.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "fromContext.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "fromContext.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fromContext.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "fromContext.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fromContext.run1.range",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "fromContext.run1.indices",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "fromContext.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fromContext.run1.keys",
+      "kind": "value",
+      "value": ["CTForegroundColorFromContext", "NSFont"]
+    },
+    {
+      "key": "fromContext.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fromContext.run2.range",
+      "kind": "value",
+      "value": [4, 2]
+    },
+    {
+      "key": "fromContext.run2.indices",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "fromContext.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fromContext.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "underline.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "underline.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "underline.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underline.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "underline.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "underline.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "underline.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "underline.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underline.run1.range",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "underline.run1.indices",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "underline.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "underline.run1.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSUnderline"]
+    },
+    {
+      "key": "underline.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underline.run2.range",
+      "kind": "value",
+      "value": [4, 2]
+    },
+    {
+      "key": "underline.run2.indices",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "underline.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "underline.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "underlineColor.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "underlineColor.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "underlineColor.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underlineColor.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "underlineColor.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "underlineColor.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "underlineColor.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "underlineColor.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underlineColor.run1.range",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "underlineColor.run1.indices",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "underlineColor.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "underlineColor.run1.keys",
+      "kind": "value",
+      "value": ["CTUnderlineColor", "NSFont"]
+    },
+    {
+      "key": "underlineColor.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "underlineColor.run2.range",
+      "kind": "value",
+      "value": [4, 2]
+    },
+    {
+      "key": "underlineColor.run2.indices",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "underlineColor.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "underlineColor.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41f04acfe3107afde214af151377431c50d4e0230d9803e2954cb7da8356a03c"
+}

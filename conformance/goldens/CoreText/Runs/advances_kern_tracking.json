@@ -1,0 +1,278 @@
+{
+  "probe": "CoreText/Runs/advances_kern_tracking",
+  "records": [
+    {
+      "key": "kernAll.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kernAll.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernAll.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernAll.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "kernAll.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "kernAll.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kernAll.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "kernAll.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [64.277344, 0.0],
+        [130.458984, 0.0]
+      ]
+    },
+    {
+      "key": "kernAll.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [64.277344, 0.0],
+        [66.181641, 0.0],
+        [60.615234, 0.0]
+      ]
+    },
+    {
+      "key": "kernAll.run0.bounds",
+      "kind": "geometry",
+      "value": [191.074219, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "kernAll.run0.glyphs",
+      "kind": "value",
+      "value": [36, 57, 82]
+    },
+    {
+      "key": "kernAll.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    },
+    {
+      "key": "kernNegative.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kernNegative.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernNegative.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernNegative.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "kernNegative.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "kernNegative.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kernNegative.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "kernNegative.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [49.615234, 0.0],
+        [99.230469, 0.0]
+      ]
+    },
+    {
+      "key": "kernNegative.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [49.615234, 0.0],
+        [49.615234, 0.0],
+        [21.783203, 0.0]
+      ]
+    },
+    {
+      "key": "kernNegative.run0.bounds",
+      "kind": "geometry",
+      "value": [121.013672, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "kernNegative.run0.glyphs",
+      "kind": "value",
+      "value": [81, 81, 3]
+    },
+    {
+      "key": "kernNegative.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    },
+    {
+      "key": "trackingAll.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "trackingAll.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "trackingAll.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "trackingAll.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "trackingAll.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "trackingAll.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trackingAll.run0.keys",
+      "kind": "value",
+      "value": ["CTTracking", "NSFont"]
+    },
+    {
+      "key": "trackingAll.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [66.277344, 0.0],
+        [134.458984, 0.0]
+      ]
+    },
+    {
+      "key": "trackingAll.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [66.277344, 0.0],
+        [68.181641, 0.0],
+        [62.615234, 0.0]
+      ]
+    },
+    {
+      "key": "trackingAll.run0.bounds",
+      "kind": "geometry",
+      "value": [197.074219, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "trackingAll.run0.glyphs",
+      "kind": "value",
+      "value": [36, 57, 82]
+    },
+    {
+      "key": "trackingAll.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    },
+    {
+      "key": "both.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "both.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "both.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "both.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "both.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "both.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "both.run0.keys",
+      "kind": "value",
+      "value": ["CTTracking", "NSFont", "NSKern"]
+    },
+    {
+      "key": "both.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [59.615234, 0.0]
+      ]
+    },
+    {
+      "key": "both.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [59.615234, 0.0],
+        [59.615234, 0.0]
+      ]
+    },
+    {
+      "key": "both.run0.bounds",
+      "kind": "geometry",
+      "value": [119.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "both.run0.glyphs",
+      "kind": "value",
+      "value": [81, 81]
+    },
+    {
+      "key": "both.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0de66f1e68b1d7063be6b72766fb9740e919d91c75aaaf9ca2c95285211fa5f"
+}

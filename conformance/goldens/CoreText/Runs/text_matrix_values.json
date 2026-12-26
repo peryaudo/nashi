@@ -1,0 +1,127 @@
+{
+  "probe": "CoreText/Runs/text_matrix_values",
+  "records": [
+    {
+      "key": "plain.run0",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "superscript.run0",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "offset.run0",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "scale.run0",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 1.5, 0.0, 0.0]
+    },
+    {
+      "key": "scale.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [33.320313, 0.0]
+      ]
+    },
+    {
+      "key": "scale.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [66.640625, 0.0],
+        [66.640625, 0.0]
+      ]
+    },
+    {
+      "key": "scale.run0.bounds",
+      "kind": "geometry",
+      "value": [133.28125, 54.316406, 12.714844, 1.962891]
+    },
+    {
+      "key": "shear.run0",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.2, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "shear.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [33.320313, 0.0]
+      ]
+    },
+    {
+      "key": "shear.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [33.320313, 0.0],
+        [33.320313, 0.0]
+      ]
+    },
+    {
+      "key": "shear.run0.bounds",
+      "kind": "geometry",
+      "value": [66.640625, 36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "rotation.run0",
+      "kind": "value",
+      "value": [0.0, 1.0, -1.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "rotation.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rotation.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rotation.run0.bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "translation.run0",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "translation.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [33.320313, 0.0]
+      ]
+    },
+    {
+      "key": "translation.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [33.320313, 0.0],
+        [33.320313, 0.0]
+      ]
+    },
+    {
+      "key": "translation.run0.bounds",
+      "kind": "geometry",
+      "value": [66.640625, 36.210938, 8.476563, 1.308594]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f293baab165a85faf442ee6c93174c06dd3cc854af5d34fefb5b958e0f60d9d7"
+}

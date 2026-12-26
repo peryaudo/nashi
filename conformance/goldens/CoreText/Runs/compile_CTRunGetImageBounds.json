@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunGetImageBounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21027fe348355923ccdc22445224f4a4f14ca4fb97fe4f29cc873b690474ab0d"
+}

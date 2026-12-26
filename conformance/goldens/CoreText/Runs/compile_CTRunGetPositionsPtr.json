@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunGetPositionsPtr",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6d538b39e422fabb2d08ad8785f9bdd54736fe60efbc4b0f98bef57aab32bec"
+}

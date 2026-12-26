@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunStatus_nonMonotonic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6165ad362d768e5f4e445651a11a914eb1a5332ddd60ac6153b56220f234c292"
+}

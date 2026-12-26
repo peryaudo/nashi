@@ -1,0 +1,73 @@
+{
+  "probe": "CoreText/Runs/status_constants",
+  "records": [
+    {
+      "key": "rightToLeft",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nonMonotonic",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "made",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "eight",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": "4294967295"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "containsRight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsMonotonic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalRaw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subtracted",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "563de1f4d7240aa2f996baea66ef4d0596b7564600c547d16a9083c7fdeb7abf"
+}

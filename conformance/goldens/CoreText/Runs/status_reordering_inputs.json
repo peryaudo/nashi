@@ -1,0 +1,400 @@
+{
+  "probe": "CoreText/Runs/status_reordering_inputs",
+  "records": [
+    {
+      "key": "latinMarks.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinMarks.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinMarks.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinMarks.run0.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "latinMarks.run0.indices",
+      "kind": "value",
+      "value": [0, 2, 3]
+    },
+    {
+      "key": "latinMarks.run0.status",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "latinMarks.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinMarks.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [13.046875, -5.3125],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "latinMarks.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [13.046875, -5.3125],
+        [4.75, 5.3125],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "latinMarks.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinMarks.run0.glyphs",
+      "kind": "value",
+      "value": [1675, 707, 69]
+    },
+    {
+      "key": "latinMarks.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinMarksOrdered.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinMarksOrdered.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinMarksOrdered.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinMarksOrdered.run0.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "latinMarksOrdered.run0.indices",
+      "kind": "value",
+      "value": [0, 2, 3]
+    },
+    {
+      "key": "latinMarksOrdered.run0.status",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "latinMarksOrdered.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinMarksOrdered.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [13.046875, -5.3125],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "latinMarksOrdered.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [13.046875, -5.3125],
+        [4.75, 5.3125],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "latinMarksOrdered.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinMarksOrdered.run0.glyphs",
+      "kind": "value",
+      "value": [1675, 707, 69]
+    },
+    {
+      "key": "latinMarksOrdered.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "hebrewPoints.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hebrewPoints.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hebrewPoints.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hebrewPoints.run0.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "hebrewPoints.run0.indices",
+      "kind": "value",
+      "value": [3, 2, 0]
+    },
+    {
+      "key": "hebrewPoints.run0.status",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "hebrewPoints.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "hebrewPoints.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [22.28125, 0.0],
+        [13.53125, 0.0]
+      ]
+    },
+    {
+      "key": "hebrewPoints.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [22.28125, 0.0],
+        [-8.75, 0.0],
+        [19.140625, 0.0]
+      ]
+    },
+    {
+      "key": "hebrewPoints.run0.bounds",
+      "kind": "geometry",
+      "value": [32.671875, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "hebrewPoints.run0.glyphs",
+      "kind": "value",
+      "value": [1282, 1264, 2299]
+    },
+    {
+      "key": "hebrewPoints.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "hebrewPointed.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hebrewPointed.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hebrewPointed.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hebrewPointed.run0.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "hebrewPointed.run0.indices",
+      "kind": "value",
+      "value": [3, 2, 0]
+    },
+    {
+      "key": "hebrewPointed.run0.status",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "hebrewPointed.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "hebrewPointed.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [28.203125, 0.0],
+        [16.953125, 0.0]
+      ]
+    },
+    {
+      "key": "hebrewPointed.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [28.203125, 0.0],
+        [-11.25, 0.0],
+        [23.359375, 0.0]
+      ]
+    },
+    {
+      "key": "hebrewPointed.run0.bounds",
+      "kind": "geometry",
+      "value": [40.3125, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "hebrewPointed.run0.glyphs",
+      "kind": "value",
+      "value": [1292, 1264, 2292]
+    },
+    {
+      "key": "hebrewPointed.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenHebrew.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "latinThenHebrew.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "latinThenHebrew.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "latinThenHebrew.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "latinThenHebrew.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "latinThenHebrew.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "latinThenHebrew.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenHebrew.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinThenHebrew.run1.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "latinThenHebrew.run1.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "latinThenHebrew.run1.status",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "latinThenHebrew.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "latinThenHebrew.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenHebrew.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenHebrew.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenHebrew.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [35.59375, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenHebrew.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [20.09375, 0.0]
+      ]
+    },
+    {
+      "key": "latinThenHebrew.run1.bounds",
+      "kind": "geometry",
+      "value": [20.09375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "latinThenHebrew.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69]
+    },
+    {
+      "key": "latinThenHebrew.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "latinThenHebrew.run1.glyphs",
+      "kind": "value",
+      "value": [1280]
+    },
+    {
+      "key": "latinThenHebrew.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31425c0aed576a2a4ca36c696af5e647a8979e3b81230246597c6e0a7faf7fe0"
+}

@@ -1,0 +1,169 @@
+{
+  "probe": "CoreText/Runs/ranges_frame_lines",
+  "records": [
+    {
+      "key": "lineCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "line0.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "line0.lineGlyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "line0.run0.count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "line0.run0.range",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "line0.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "key": "line0.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "line0.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "line0.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [10.65625, 0.0],
+        [28.453125, 0.0],
+        [46.25, 0.0],
+        [55.140625, 0.0],
+        [64.03125, 0.0],
+        [81.828125, 0.0],
+        [97.828125, 0.0]
+      ]
+    },
+    {
+      "key": "line0.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [10.65625, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0],
+        [8.890625, 0.0],
+        [8.890625, 0.0],
+        [17.796875, 0.0],
+        [16.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "line0.run0.bounds",
+      "kind": "geometry",
+      "value": [97.828125, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "line0.run0.glyphs",
+      "kind": "value",
+      "value": [85, 72, 71, 3, 73, 82, 91, 3]
+    },
+    {
+      "key": "line0.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "line1.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "line1.lineGlyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "line1.run0.count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "line1.run0.range",
+      "kind": "value",
+      "value": [8, 8]
+    },
+    {
+      "key": "line1.run0.indices",
+      "kind": "value",
+      "value": [8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    {
+      "key": "line1.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "line1.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "line1.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [24.90625, 0.0],
+        [42.703125, 0.0],
+        [60.5, 0.0],
+        [69.390625, 0.0],
+        [76.5, 0.0],
+        [94.296875, 0.0]
+      ]
+    },
+    {
+      "key": "line1.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [7.109375, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0],
+        [8.890625, 0.0],
+        [7.109375, 0.0],
+        [17.796875, 0.0],
+        [16.0, 0.0]
+      ]
+    },
+    {
+      "key": "line1.run0.bounds",
+      "kind": "geometry",
+      "value": [110.296875, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "line1.run0.glyphs",
+      "kind": "value",
+      "value": [69, 79, 88, 72, 3, 77, 68, 92]
+    },
+    {
+      "key": "line1.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a6566fe6d1950607a7712fd10e9724c6b96fdc18059b94131845dd31e9e56c1"
+}

@@ -1,0 +1,178 @@
+{
+  "probe": "CoreText/Runs/lantern_visitor_foreign_glyphs",
+  "records": [
+    {
+      "key": "bold.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bold.lineGlyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "bold.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bold.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "bold.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "bold.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bold.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "bold.run1.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bold.run1.range",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "bold.run1.indices",
+      "kind": "value",
+      "value": [3, 4, 5]
+    },
+    {
+      "key": "bold.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bold.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "bold.run2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bold.run2.range",
+      "kind": "value",
+      "value": [6, 4]
+    },
+    {
+      "key": "bold.run2.indices",
+      "kind": "value",
+      "value": [6, 7, 8, 9]
+    },
+    {
+      "key": "bold.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bold.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "edges.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "edges.lineGlyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "edges.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "edges.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "edges.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "edges.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "edges.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "edges.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "edges.run1.range",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "edges.run1.indices",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "edges.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "edges.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "edges.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "edges.run2.range",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "edges.run2.indices",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "edges.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "edges.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab4b936c7e60d2d51df1e99f95ec8d5633ac7d93f125159bb9ef32f182913389"
+}

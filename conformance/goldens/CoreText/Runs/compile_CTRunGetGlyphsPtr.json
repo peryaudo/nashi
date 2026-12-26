@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunGetGlyphsPtr",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9e7d4c341845db5e26c6a1275af6c26a5aac9eecf9f37c5c14dd5dab96e6d48"
+}

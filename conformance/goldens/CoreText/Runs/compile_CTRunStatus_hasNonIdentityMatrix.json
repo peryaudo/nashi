@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRunStatus_hasNonIdentityMatrix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6c7205a9fa95b9379777e0884cbb17ad85614b885ca8f0451767fbcafee9901"
+}

@@ -1,0 +1,276 @@
+{
+  "probe": "CoreText/Runs/combining_mark_places",
+  "records": [
+    {
+      "key": "acute.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "acute.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "acute.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "acute.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "acute.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "acute.run0.status",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "acute.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "acute.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [37.841797, -16.601563],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "acute.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [37.841797, -16.601563],
+        [17.773438, 16.601563],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "acute.run0.bounds",
+      "kind": "geometry",
+      "value": [111.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "acute.run0.glyphs",
+      "kind": "value",
+      "value": [84, 707, 68]
+    },
+    {
+      "key": "acute.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    },
+    {
+      "key": "circumflex.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "circumflex.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "circumflex.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "circumflex.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "circumflex.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "circumflex.run0.status",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "circumflex.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "circumflex.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [24.414063, 0.0]
+      ]
+    },
+    {
+      "key": "circumflex.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [24.414063, 0.0],
+        [25.585938, 0.0]
+      ]
+    },
+    {
+      "key": "circumflex.run0.bounds",
+      "kind": "geometry",
+      "value": [50.0, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "circumflex.run0.glyphs",
+      "kind": "value",
+      "value": [91, 708]
+    },
+    {
+      "key": "circumflex.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    },
+    {
+      "key": "below.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "below.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "below.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "below.run0.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "below.run0.indices",
+      "kind": "value",
+      "value": [0, 2, 3]
+    },
+    {
+      "key": "below.run0.status",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "below.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "below.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [54.931641, 0.0],
+        [83.300781, 0.0]
+      ]
+    },
+    {
+      "key": "below.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [54.931641, 0.0],
+        [28.369141, 0.0],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "below.run0.bounds",
+      "kind": "geometry",
+      "value": [138.916016, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "below.run0.glyphs",
+      "kind": "value",
+      "value": [1584, 707, 81]
+    },
+    {
+      "key": "below.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "100.0"]
+    },
+    {
+      "key": "gothic.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gothic.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "gothic.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "gothic.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "gothic.run0.indices",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "gothic.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gothic.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "gothic.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [50.0, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [50.0, 0.0],
+        [50.0, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run0.bounds",
+      "kind": "geometry",
+      "value": [100.0, 87.988281, 12.011719, 0.0]
+    },
+    {
+      "key": "gothic.run0.glyphs",
+      "kind": "value",
+      "value": [870, 68]
+    },
+    {
+      "key": "gothic.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "100.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f0ed7c6e34e0655de1e0d7a6a5a50796f90b1aea4b7b8dfc01c0c894095d7b"
+}

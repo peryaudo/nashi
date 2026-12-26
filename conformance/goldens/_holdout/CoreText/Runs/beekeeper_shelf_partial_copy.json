@@ -1,0 +1,37 @@
+{
+  "probe": "CoreText/Runs/beekeeper_shelf_partial_copy",
+  "records": [
+    {
+      "key": "glyphs",
+      "kind": "value",
+      "value": [82, 85, 64000, 64000, 64000, 64000, 64000, 64000]
+    },
+    {
+      "key": "positions",
+      "kind": "geometry",
+      "value": [
+        [73.318359, 0.0],
+        [95.308594, 0.0],
+        [-7.0, -7.0],
+        [-7.0, -7.0],
+        [-7.0, -7.0],
+        [-7.0, -7.0],
+        [-7.0, -7.0],
+        [-7.0, -7.0]
+      ]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [5, 6, 7, -7, -7, -7, -7, -7]
+    },
+    {
+      "key": "width",
+      "kind": "geometry",
+      "value": 36.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b1d714912bad9f97c27d3feee344a7768c8687887586183b530a6f2e7d4623"
+}

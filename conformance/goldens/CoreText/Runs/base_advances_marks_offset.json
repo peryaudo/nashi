@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/Runs/base_advances_marks_offset",
+  "records": [
+    {
+      "key": "mark.run0.base",
+      "kind": "geometry",
+      "value": [
+        [55.615234, 0.0],
+        [0.0, 0.0],
+        [55.615234, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "mark.run0.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [-17.773438, -16.601563],
+        [0.0, 0.0],
+        [2.001953, -20.019531]
+      ]
+    },
+    {
+      "key": "mark.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [37.841797, -16.601563],
+        [55.615234, 0.0],
+        [113.232422, -20.019531]
+      ]
+    },
+    {
+      "key": "mark.run0.second",
+      "kind": "geometry",
+      "value": [
+        [-17.773438, -16.601563],
+        [-1.0, -1.0]
+      ]
+    },
+    {
+      "key": "offset.run0.base",
+      "kind": "geometry",
+      "value": [
+        [55.615234, 0.0],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "offset.run0.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "offset.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 12.0],
+        [55.615234, 12.0]
+      ]
+    },
+    {
+      "key": "offset.run0.second",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [-1.0, -1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68fb304eb1a3e098305e11a9d98a8eb96459728da77c546e1ac5e22100f972cc"
+}

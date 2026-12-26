@@ -1,0 +1,148 @@
+{
+  "probe": "CoreText/Runs/typographic_widths",
+  "records": [
+    {
+      "key": "trailingSpaces.run0.width",
+      "kind": "geometry",
+      "value": 131.542969
+    },
+    {
+      "key": "trailingSpaces.run0.advanceSum",
+      "kind": "geometry",
+      "value": 131.542969
+    },
+    {
+      "key": "trailingSpaces.run0.middle",
+      "kind": "geometry",
+      "value": 60.229492
+    },
+    {
+      "key": "trailingSpaces.run0.fromOne",
+      "kind": "geometry",
+      "value": 101.904297
+    },
+    {
+      "key": "trailingSpaces.runSum",
+      "kind": "geometry",
+      "value": 131.542969
+    },
+    {
+      "key": "trailingSpaces.line",
+      "kind": "geometry",
+      "value": 131.542969
+    },
+    {
+      "key": "kern.run0.width",
+      "kind": "geometry",
+      "value": 146.265625
+    },
+    {
+      "key": "kern.run0.advanceSum",
+      "kind": "geometry",
+      "value": 146.265625
+    },
+    {
+      "key": "kern.run0.middle",
+      "kind": "geometry",
+      "value": 71.277344
+    },
+    {
+      "key": "kern.run0.fromOne",
+      "kind": "geometry",
+      "value": 110.626953
+    },
+    {
+      "key": "kern.runSum",
+      "kind": "geometry",
+      "value": 146.265625
+    },
+    {
+      "key": "kern.line",
+      "kind": "geometry",
+      "value": 146.265625
+    },
+    {
+      "key": "tracking.run0.width",
+      "kind": "geometry",
+      "value": 142.265625
+    },
+    {
+      "key": "tracking.run0.advanceSum",
+      "kind": "geometry",
+      "value": 142.265625
+    },
+    {
+      "key": "tracking.run0.middle",
+      "kind": "geometry",
+      "value": 69.277344
+    },
+    {
+      "key": "tracking.run0.fromOne",
+      "kind": "geometry",
+      "value": 107.626953
+    },
+    {
+      "key": "tracking.runSum",
+      "kind": "geometry",
+      "value": 142.265625
+    },
+    {
+      "key": "tracking.line",
+      "kind": "geometry",
+      "value": 142.265625
+    },
+    {
+      "key": "mixed.run0.width",
+      "kind": "geometry",
+      "value": 116.723633
+    },
+    {
+      "key": "mixed.run0.advanceSum",
+      "kind": "geometry",
+      "value": 116.723633
+    },
+    {
+      "key": "mixed.run0.middle",
+      "kind": "geometry",
+      "value": 38.916016
+    },
+    {
+      "key": "mixed.run0.fromOne",
+      "kind": "geometry",
+      "value": 80.615234
+    },
+    {
+      "key": "mixed.run1.width",
+      "kind": "geometry",
+      "value": 143.896484
+    },
+    {
+      "key": "mixed.run1.advanceSum",
+      "kind": "geometry",
+      "value": 143.896484
+    },
+    {
+      "key": "mixed.run1.middle",
+      "kind": "geometry",
+      "value": 81.689453
+    },
+    {
+      "key": "mixed.run1.fromOne",
+      "kind": "geometry",
+      "value": 124.448242
+    },
+    {
+      "key": "mixed.runSum",
+      "kind": "geometry",
+      "value": 260.620117
+    },
+    {
+      "key": "mixed.line",
+      "kind": "geometry",
+      "value": 260.620117
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3367ff29a330e3f054c864b430a548db85fafc2db473b4bce5ddba204a3e410"
+}

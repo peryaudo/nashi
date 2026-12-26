@@ -1,0 +1,208 @@
+{
+  "probe": "CoreText/Runs/split_equal_numbers",
+  "records": [
+    {
+      "key": "intDouble.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "intDouble.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "intDouble.run0.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "intDouble.run0.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "intDouble.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "intDouble.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "intDouble.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "doubleCGFloat.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "doubleCGFloat.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "doubleCGFloat.run0.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "doubleCGFloat.run0.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "doubleCGFloat.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "doubleCGFloat.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "doubleCGFloat.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "numberFloat.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "numberFloat.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "numberFloat.run0.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "numberFloat.run0.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "numberFloat.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "numberFloat.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "numberFloat.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "ligatureIntBool.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ligatureIntBool.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "ligatureIntBool.run0.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "ligatureIntBool.run0.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "ligatureIntBool.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "ligatureIntBool.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ligatureIntBool.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSLigature"]
+    },
+    {
+      "key": "unequal.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "unequal.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "unequal.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "unequal.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "unequal.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "unequal.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unequal.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "unequal.run1.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "unequal.run1.range",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "unequal.run1.indices",
+      "kind": "value",
+      "value": [3, 4, 5]
+    },
+    {
+      "key": "unequal.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unequal.run1.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbd1a59e2690c4b3b904e3dd2b56e6a1abed51188888321062dfaa636b3686d3"
+}

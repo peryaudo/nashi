@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/Runs/object_identity_values",
+  "records": [
+    {
+      "key": "typeStable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typeNotData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameLineEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameLineHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherLineEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashStable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoRunsEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07c79b9b66081d66682e05a2ccd49b60e2e70f754b7a98141e914fdf9af60e34"
+}

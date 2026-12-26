@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTLineGetGlyphRuns",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d815b3966cffa9434cad22068fc36d6e328614db3a4acf05f823862270268cb"
+}

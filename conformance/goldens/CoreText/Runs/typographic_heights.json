@@ -1,0 +1,108 @@
+{
+  "probe": "CoreText/Runs/typographic_heights",
+  "records": [
+    {
+      "key": "sizes.run0.whole",
+      "kind": "geometry",
+      "value": [111.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "sizes.run0.one",
+      "kind": "geometry",
+      "value": [55.615234, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "sizes.run1.whole",
+      "kind": "geometry",
+      "value": [40.0, 35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "sizes.run1.one",
+      "kind": "geometry",
+      "value": [20.0, 35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "sizes.line",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "raised.run0.whole",
+      "kind": "geometry",
+      "value": [111.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "raised.run0.one",
+      "kind": "geometry",
+      "value": [55.615234, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "raised.line",
+      "kind": "geometry",
+      "value": [105.527344, 6.191406, 3.271484]
+    },
+    {
+      "key": "raisedFar.run0.whole",
+      "kind": "geometry",
+      "value": [111.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "raisedFar.run0.one",
+      "kind": "geometry",
+      "value": [55.615234, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "raisedFar.line",
+      "kind": "geometry",
+      "value": [240.527344, 0.0, 3.271484]
+    },
+    {
+      "key": "lowered.run0.whole",
+      "kind": "geometry",
+      "value": [111.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "lowered.run0.one",
+      "kind": "geometry",
+      "value": [55.615234, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "lowered.line",
+      "kind": "geometry",
+      "value": [75.527344, 36.191406, 3.271484]
+    },
+    {
+      "key": "loweredFar.run0.whole",
+      "kind": "geometry",
+      "value": [111.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "loweredFar.run0.one",
+      "kind": "geometry",
+      "value": [55.615234, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "loweredFar.line",
+      "kind": "geometry",
+      "value": [0.0, 171.191406, 3.271484]
+    },
+    {
+      "key": "superscript.run0.whole",
+      "kind": "geometry",
+      "value": [111.230469, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "superscript.run0.one",
+      "kind": "geometry",
+      "value": [55.615234, 90.527344, 21.191406, 3.271484]
+    },
+    {
+      "key": "superscript.line",
+      "kind": "geometry",
+      "value": [90.527344, 21.191406, 3.271484]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f0eb5481a5cc2086e094ea7087b96b07c1aeae94d9e839fe73828d2036c995a"
+}

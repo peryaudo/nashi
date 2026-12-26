@@ -1,0 +1,135 @@
+{
+  "probe": "CoreText/Runs/base_advances_plain_kerned",
+  "records": [
+    {
+      "key": "plain.run0.base",
+      "kind": "geometry",
+      "value": [
+        [55.615234, 0.0],
+        [55.615234, 0.0],
+        [55.615234, 0.0],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "plain.run0.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "plain.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [55.615234, 0.0],
+        [55.615234, 0.0],
+        [55.615234, 0.0],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "plain.run0.advancesOnly",
+      "kind": "geometry",
+      "value": [55.615234, 55.615234, 55.615234, 55.615234]
+    },
+    {
+      "key": "plain.run0.originsOnly",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "kerned.run0.base",
+      "kind": "geometry",
+      "value": [
+        [59.277344, 0.0],
+        [66.699219, 0.0],
+        [50.0, 0.0],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "kerned.run0.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "kerned.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [59.277344, 0.0],
+        [66.699219, 0.0],
+        [50.0, 0.0],
+        [55.615234, 0.0]
+      ]
+    },
+    {
+      "key": "kerned.run0.advancesOnly",
+      "kind": "geometry",
+      "value": [59.277344, 66.699219, 50.0, 55.615234]
+    },
+    {
+      "key": "kerned.run0.originsOnly",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "kern.run0.base",
+      "kind": "geometry",
+      "value": [
+        [63.615234, 0.0],
+        [63.615234, 0.0]
+      ]
+    },
+    {
+      "key": "kern.run0.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "kern.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [63.615234, 0.0],
+        [63.615234, 0.0]
+      ]
+    },
+    {
+      "key": "kern.run0.advancesOnly",
+      "kind": "geometry",
+      "value": [63.615234, 63.615234]
+    },
+    {
+      "key": "kern.run0.originsOnly",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beaa6800db1f5ad285ce761cce5bd76e4e38797856a257b0619702ff01e275e6"
+}

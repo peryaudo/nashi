@@ -1,0 +1,250 @@
+{
+  "probe": "CoreText/Runs/justified_line_places",
+  "records": [
+    {
+      "key": "words.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "words.lineGlyphs",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "words.run0.count",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "words.run0.range",
+      "kind": "value",
+      "value": [0, 13]
+    },
+    {
+      "key": "words.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      "key": "words.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "words.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "words.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [26.029514, 0.0],
+        [52.059028, 0.0],
+        [69.855903, 0.0],
+        [98.862847, 0.0],
+        [115.986111, 0.0],
+        [147.328125, 0.0],
+        [165.125, 0.0],
+        [194.131944, 0.0],
+        [211.255208, 0.0],
+        [237.284722, 0.0],
+        [256.173611, 0.0],
+        [282.203125, 0.0]
+      ]
+    },
+    {
+      "key": "words.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [26.029514, 0.0],
+        [26.029514, 0.0],
+        [17.796875, 0.0],
+        [29.006944, 0.0],
+        [17.123264, 0.0],
+        [31.342014, 0.0],
+        [17.796875, 0.0],
+        [29.006944, 0.0],
+        [17.123264, 0.0],
+        [26.029514, 0.0],
+        [18.888889, 0.0],
+        [26.029514, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "words.run0.bounds",
+      "kind": "geometry",
+      "value": [300.0, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "words.run0.glyphs",
+      "kind": "value",
+      "value": [82, 81, 72, 3, 87, 90, 82, 3, 87, 75, 85, 72, 72]
+    },
+    {
+      "key": "words.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "trailing.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "trailing.lineGlyphs",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "trailing.run0.count",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "trailing.run0.range",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "trailing.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    },
+    {
+      "key": "trailing.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trailing.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "trailing.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [27.046875, 0.0],
+        [44.84375, 0.0],
+        [94.054688, 0.0],
+        [121.101563, 0.0],
+        [148.148438, 0.0],
+        [165.945313, 0.0],
+        [215.15625, 0.0],
+        [242.203125, 0.0],
+        [260.0, 0.0],
+        [260.0, 0.0]
+      ]
+    },
+    {
+      "key": "trailing.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [27.046875, 0.0],
+        [17.796875, 0.0],
+        [49.210938, 0.0],
+        [27.046875, 0.0],
+        [27.046875, 0.0],
+        [17.796875, 0.0],
+        [49.210938, 0.0],
+        [27.046875, 0.0],
+        [17.796875, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "trailing.run0.bounds",
+      "kind": "geometry",
+      "value": [260.0, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "trailing.run0.glyphs",
+      "kind": "value",
+      "value": [88, 83, 3, 68, 81, 71, 3, 82, 81, 3, 3]
+    },
+    {
+      "key": "trailing.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "oneWord.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneWord.lineGlyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "oneWord.run0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "oneWord.run0.range",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "oneWord.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "oneWord.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "oneWord.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "oneWord.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [46.65625, 0.0],
+        [88.0, 0.0],
+        [122.203125, 0.0]
+      ]
+    },
+    {
+      "key": "oneWord.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [46.65625, 0.0],
+        [41.34375, 0.0],
+        [34.203125, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "oneWord.run0.bounds",
+      "kind": "geometry",
+      "value": [140.0, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "oneWord.run0.glyphs",
+      "kind": "value",
+      "value": [90, 82, 85, 71]
+    },
+    {
+      "key": "oneWord.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd054f752791224f5657cdcf6f487a23b1f5321a910e2d8ffc00ad09c48b0fd7"
+}

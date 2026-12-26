@@ -1,0 +1,133 @@
+{
+  "probe": "CoreText/Runs/pointer_functions",
+  "records": [
+    {
+      "key": "short.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "short.run0.glyphsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short.run0.glyphsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short.run0.positionsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short.run0.positionsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short.run0.advancesNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short.run0.indicesNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short.run0.indicesSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "long.run0.glyphsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "long.run0.glyphsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.run0.positionsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "long.run0.positionsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.run0.advancesNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "long.run0.indicesNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "long.run0.indicesSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.runCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kerned.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kerned.run0.glyphsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kerned.run0.glyphsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kerned.run0.positionsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kerned.run0.positionsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kerned.run0.advancesNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kerned.run0.indicesNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kerned.run0.indicesSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffb9a596cd6c3ab385d1e94c98e239eb2cf7f8a55024b8469db8540898731a3c"
+}

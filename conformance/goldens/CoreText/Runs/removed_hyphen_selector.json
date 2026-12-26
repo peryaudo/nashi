@@ -1,0 +1,396 @@
+{
+  "probe": "CoreText/Runs/removed_hyphen_selector",
+  "records": [
+    {
+      "key": "hyphenInside.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hyphenInside.lineGlyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "hyphenInside.run0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "hyphenInside.run0.range",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "hyphenInside.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 3, 4]
+    },
+    {
+      "key": "hyphenInside.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hyphenInside.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "hyphenInside.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [16.0, 0.0],
+        [33.796875, 0.0],
+        [51.59375, 0.0]
+      ]
+    },
+    {
+      "key": "hyphenInside.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "hyphenInside.run0.bounds",
+      "kind": "geometry",
+      "value": [69.390625, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "hyphenInside.run0.glyphs",
+      "kind": "value",
+      "value": [70, 82, 82, 83]
+    },
+    {
+      "key": "hyphenInside.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "hyphenLast.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hyphenLast.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hyphenLast.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hyphenLast.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "hyphenLast.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "hyphenLast.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hyphenLast.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "hyphenLast.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [16.0, 0.0]
+      ]
+    },
+    {
+      "key": "hyphenLast.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "hyphenLast.run0.bounds",
+      "kind": "geometry",
+      "value": [33.796875, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "hyphenLast.run0.glyphs",
+      "kind": "value",
+      "value": [70, 82]
+    },
+    {
+      "key": "hyphenLast.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "hyphenFirst.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hyphenFirst.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hyphenFirst.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hyphenFirst.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "hyphenFirst.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "hyphenFirst.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hyphenFirst.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "hyphenFirst.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "hyphenFirst.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "hyphenFirst.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "hyphenFirst.run0.glyphs",
+      "kind": "value",
+      "value": [65535, 82, 83]
+    },
+    {
+      "key": "hyphenFirst.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "selectorInside.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorInside.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selectorInside.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selectorInside.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "selectorInside.run0.indices",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "selectorInside.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selectorInside.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "selectorInside.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorInside.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorInside.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "selectorInside.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69]
+    },
+    {
+      "key": "selectorInside.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "selectorLast.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selectorLast.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selectorLast.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorLast.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "selectorLast.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "selectorLast.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selectorLast.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "selectorLast.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "selectorLast.run1.range",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "selectorLast.run1.indices",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "selectorLast.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selectorLast.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "selectorLast.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "selectorLast.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorLast.run0.bounds",
+      "kind": "geometry",
+      "value": [17.796875, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "selectorLast.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorLast.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "selectorLast.run1.bounds",
+      "kind": "geometry",
+      "value": [17.796875, 24.640625, 7.359375, 0.0]
+    },
+    {
+      "key": "selectorLast.run0.glyphs",
+      "kind": "value",
+      "value": [68]
+    },
+    {
+      "key": "selectorLast.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "selectorLast.run1.glyphs",
+      "kind": "value",
+      "value": [69]
+    },
+    {
+      "key": "selectorLast.run1.font",
+      "kind": "value",
+      "value": ["Helvetica", "32.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05362191fca3bd9e16f169d92516e77bcc30c8e1dea2d76159a89c940a7f013f"
+}

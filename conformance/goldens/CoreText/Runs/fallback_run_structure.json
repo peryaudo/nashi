@@ -1,0 +1,408 @@
+{
+  "probe": "CoreText/Runs/fallback_run_structure",
+  "records": [
+    {
+      "key": "oneKana.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "oneKana.lineGlyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "oneKana.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "oneKana.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "oneKana.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "oneKana.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "oneKana.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "oneKana.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "oneKana.run1.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "oneKana.run1.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "oneKana.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "oneKana.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "oneKana.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "oneKana.run2.range",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "oneKana.run2.indices",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "oneKana.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "oneKana.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "twoKana.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "twoKana.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "twoKana.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "twoKana.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "twoKana.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "twoKana.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "twoKana.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "twoKana.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "twoKana.run1.range",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "twoKana.run1.indices",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "twoKana.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "twoKana.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "twoKana.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "twoKana.run2.range",
+      "kind": "value",
+      "value": [4, 2]
+    },
+    {
+      "key": "twoKana.run2.indices",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "twoKana.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "twoKana.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "kanaFirst.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kanaFirst.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kanaFirst.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kanaFirst.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "kanaFirst.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "kanaFirst.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kanaFirst.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "kanaFirst.run1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kanaFirst.run1.range",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "kanaFirst.run1.indices",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "kanaFirst.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "kanaFirst.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "narrowSpace.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "narrowSpace.lineGlyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "narrowSpace.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "narrowSpace.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "narrowSpace.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "narrowSpace.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "narrowSpace.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "narrowSpace.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "narrowSpace.run1.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "narrowSpace.run1.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "narrowSpace.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "narrowSpace.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "narrowSpace.run2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "narrowSpace.run2.range",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "narrowSpace.run2.indices",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "narrowSpace.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "narrowSpace.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "withKern.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "withKern.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "withKern.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "withKern.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "withKern.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "withKern.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withKern.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "withKern.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "withKern.run1.range",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "withKern.run1.indices",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "withKern.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withKern.run1.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "withKern.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "withKern.run2.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "withKern.run2.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "withKern.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withKern.run2.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ef045f64ec96f8f3217cb62b3ca1330102b6053779f0ebcf1668ac296a74bb6"
+}

@@ -1,0 +1,64 @@
+{
+  "probe": "CoreText/Runs/draw_glyph_subrange",
+  "records": [
+    {
+      "key": "second",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "second.after",
+      "kind": "geometry",
+      "value": [20.0, 30.0]
+    },
+    {
+      "key": "fromSecond",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "fromSecond.after",
+      "kind": "geometry",
+      "value": [20.0, 30.0]
+    },
+    {
+      "key": "third",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "third.after",
+      "kind": "geometry",
+      "value": [20.0, 30.0]
+    },
+    {
+      "key": "firstTwo",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "firstTwo.after",
+      "kind": "geometry",
+      "value": [20.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "501d73480d3064c5b8f86c30c8072c54202653d26840657853ceae3609b62165"
+}

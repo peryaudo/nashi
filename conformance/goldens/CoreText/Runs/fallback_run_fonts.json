@@ -1,0 +1,252 @@
+{
+  "probe": "CoreText/Runs/fallback_run_fonts",
+  "records": [
+    {
+      "key": "kana.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "kana.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "kana.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69]
+    },
+    {
+      "key": "kana.run1.font",
+      "kind": "value",
+      "value": ["HiraginoSans-W3", "32.0"]
+    },
+    {
+      "key": "kana.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "kana.run1.glyphs",
+      "kind": "value",
+      "value": [843]
+    },
+    {
+      "key": "kana.run2.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "kana.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "kana.run2.glyphs",
+      "kind": "value",
+      "value": [70, 71]
+    },
+    {
+      "key": "kana.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "kana.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [35.59375, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [32.0, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run1.bounds",
+      "kind": "geometry",
+      "value": [32.0, 28.16, 3.84, 16.0]
+    },
+    {
+      "key": "kana.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [67.59375, 0.0],
+        [83.59375, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "kana.run2.bounds",
+      "kind": "geometry",
+      "value": [33.796875, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "twoKana.run0.font",
+      "kind": "value",
+      "value": ["HiraginoSans-W6", "32.0"]
+    },
+    {
+      "key": "twoKana.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "twoKana.run0.glyphs",
+      "kind": "value",
+      "value": [852, 883]
+    },
+    {
+      "key": "twoKana.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [32.0, 0.0]
+      ]
+    },
+    {
+      "key": "twoKana.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [32.0, 0.0],
+        [32.0, 0.0]
+      ]
+    },
+    {
+      "key": "twoKana.run0.bounds",
+      "kind": "geometry",
+      "value": [64.0, 28.16, 3.84, 16.0]
+    },
+    {
+      "key": "narrowSpace.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "32.0"]
+    },
+    {
+      "key": "narrowSpace.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "narrowSpace.run0.glyphs",
+      "kind": "value",
+      "value": [19]
+    },
+    {
+      "key": "narrowSpace.run1.font",
+      "kind": "value",
+      "value": ["Menlo-Regular", "32.0"]
+    },
+    {
+      "key": "narrowSpace.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "narrowSpace.run1.glyphs",
+      "kind": "value",
+      "value": [1749]
+    },
+    {
+      "key": "narrowSpace.run2.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "32.0"]
+    },
+    {
+      "key": "narrowSpace.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "narrowSpace.run2.glyphs",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "narrowSpace.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowSpace.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowSpace.run0.bounds",
+      "kind": "geometry",
+      "value": [16.0, 28.15625, 3.84375, 0.0]
+    },
+    {
+      "key": "narrowSpace.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowSpace.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [19.265625, 0.0]
+      ]
+    },
+    {
+      "key": "narrowSpace.run1.bounds",
+      "kind": "geometry",
+      "value": [19.265625, 29.703125, 7.546875, 0.0]
+    },
+    {
+      "key": "narrowSpace.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [35.265625, 0.0]
+      ]
+    },
+    {
+      "key": "narrowSpace.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowSpace.run2.bounds",
+      "kind": "geometry",
+      "value": [16.0, 28.15625, 3.84375, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c959fe7cbf3c4b5d050750bc7baea22d2549bb594cd72849d7781779ac05d248"
+}

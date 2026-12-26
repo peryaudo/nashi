@@ -1,0 +1,53 @@
+{
+  "probe": "CoreText/Runs/glacier_survey_height_notes",
+  "records": [
+    {
+      "key": "run0.bounds",
+      "kind": "geometry",
+      "value": [120.0, 52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "run0.tail",
+      "kind": "geometry",
+      "value": [60.0, 52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "run1.bounds",
+      "kind": "geometry",
+      "value": [30.0, 52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "run2.bounds",
+      "kind": "geometry",
+      "value": [80.002441, 40.737305, 9.536133, 1.472168]
+    },
+    {
+      "key": "run2.tail",
+      "kind": "geometry",
+      "value": [27.487793, 40.737305, 9.536133, 1.472168]
+    },
+    {
+      "key": "run3.bounds",
+      "kind": "geometry",
+      "value": [30.0, 52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "run4.bounds",
+      "kind": "geometry",
+      "value": [90.0, 52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "run4.tail",
+      "kind": "geometry",
+      "value": [30.0, 52.792969, 7.207031, 0.0]
+    },
+    {
+      "key": "line",
+      "kind": "geometry",
+      "value": 350.002441
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bb36361204336f07d0c3cd8d3ccd8cb3155b393db7039c3f07e1a994a06230f"
+}

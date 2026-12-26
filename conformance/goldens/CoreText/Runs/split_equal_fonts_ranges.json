@@ -1,0 +1,113 @@
+{
+  "probe": "CoreText/Runs/split_equal_fonts_ranges",
+  "records": [
+    {
+      "key": "sameInstance.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameInstance.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "sameInstance.run0.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "sameInstance.run0.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "sameInstance.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "sameInstance.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sameInstance.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "equalInstances.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalInstances.lineGlyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "equalInstances.run0.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "equalInstances.run0.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "equalInstances.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "equalInstances.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equalInstances.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "equalDictionaries.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalDictionaries.lineGlyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "equalDictionaries.run0.count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "equalDictionaries.run0.range",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "equalDictionaries.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "key": "equalDictionaries.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equalDictionaries.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "826debd7d3879bac3050174ba183408aec8a63c95aa02ac8eb7f0ffe68c3f03f"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "CoreText/Runs/attributes_uikit_font",
+  "records": [
+    {
+      "key": "uiFont.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "uiFont.run0.isUIFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uiFont.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "24.0"]
+    },
+    {
+      "key": "uiColor.run0.keys",
+      "kind": "value",
+      "value": ["NSColor", "NSFont"]
+    },
+    {
+      "key": "uiColor.run0.isUIFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uiColor.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "18.0"]
+    },
+    {
+      "key": "coreFont.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "coreFont.run0.isUIFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreFont.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans-Bold", "21.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34b5e97159936293c12d6762ae4e3bd58e4b5e7ccbc4d1599c3f006957b02052"
+}

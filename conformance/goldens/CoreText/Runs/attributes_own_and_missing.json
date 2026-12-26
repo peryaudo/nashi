@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/Runs/attributes_own_and_missing",
+  "records": [
+    {
+      "key": "own.run0.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern", "NashiProbeUnknownKey"]
+    },
+    {
+      "key": "own.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "25.0"]
+    },
+    {
+      "key": "own.run0.kern",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "own.run0.custom",
+      "kind": "value",
+      "value": "kept"
+    },
+    {
+      "key": "noFont.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "noFont.run0.font",
+      "kind": "value",
+      "value": ["Helvetica", "12.0"]
+    },
+    {
+      "key": "noFontColor.run0.keys",
+      "kind": "value",
+      "value": ["CTForegroundColor", "NSFont"]
+    },
+    {
+      "key": "noFontColor.run0.font",
+      "kind": "value",
+      "value": ["Helvetica", "12.0"]
+    },
+    {
+      "key": "partFont.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "partFont.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans-Bold", "25.0"]
+    },
+    {
+      "key": "partFont.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "partFont.run1.font",
+      "kind": "value",
+      "value": ["Helvetica", "12.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c65d8a1b0cb3f0602658893723191e136cbe7916ce3a3b040a17646e457958e6"
+}

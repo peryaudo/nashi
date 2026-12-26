@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/Runs/status_attributes_matrices",
+  "records": [
+    {
+      "key": "plain.status",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "kern.status",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "tracking.status",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "offset.status",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "superscript.status",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "scale.status",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "shear.status",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "rotation.status",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "translation.status",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "identity.status",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d19b41d93efe0593529f5e6878c0c382a93e6269f71d7f3707ff35be998f2afb"
+}

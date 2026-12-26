@@ -1,0 +1,208 @@
+{
+  "probe": "CoreText/Runs/joined_kana_glyph",
+  "records": [
+    {
+      "key": "alone.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alone.lineGlyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alone.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alone.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "alone.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "alone.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "alone.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "alone.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "alone.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [40.0, 0.0]
+      ]
+    },
+    {
+      "key": "alone.run0.bounds",
+      "kind": "geometry",
+      "value": [40.0, 35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "alone.run0.glyphs",
+      "kind": "value",
+      "value": [12269]
+    },
+    {
+      "key": "alone.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "40.0"]
+    },
+    {
+      "key": "between.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "between.lineGlyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "between.run0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "between.run0.range",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "between.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 3, 5]
+    },
+    {
+      "key": "between.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "between.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "between.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [40.0, 0.0],
+        [80.0, 0.0],
+        [120.0, 0.0]
+      ]
+    },
+    {
+      "key": "between.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [40.0, 0.0],
+        [40.0, 0.0],
+        [40.0, 0.0],
+        [40.0, 0.0]
+      ]
+    },
+    {
+      "key": "between.run0.bounds",
+      "kind": "geometry",
+      "value": [160.0, 35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "between.run0.glyphs",
+      "kind": "value",
+      "value": [375, 12269, 12270, 377]
+    },
+    {
+      "key": "between.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "40.0"]
+    },
+    {
+      "key": "plainKana.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainKana.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plainKana.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plainKana.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "plainKana.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "plainKana.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainKana.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "plainKana.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [40.0, 0.0]
+      ]
+    },
+    {
+      "key": "plainKana.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [40.0, 0.0],
+        [40.0, 0.0]
+      ]
+    },
+    {
+      "key": "plainKana.run0.bounds",
+      "kind": "geometry",
+      "value": [80.0, 35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "plainKana.run0.glyphs",
+      "kind": "value",
+      "value": [384, 386]
+    },
+    {
+      "key": "plainKana.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "40.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ed87d82c8ca8074a76515193a8b061d118c90aca8161bfdae01fb3640a3d66f"
+}

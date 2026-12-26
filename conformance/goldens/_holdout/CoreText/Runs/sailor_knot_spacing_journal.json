@@ -1,0 +1,242 @@
+{
+  "probe": "CoreText/Runs/sailor_knot_spacing_journal",
+  "records": [
+    {
+      "key": "tight.runCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "tight.lineGlyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "tight.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "tight.run0.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "tight.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "tight.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tight.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "tight.run1.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tight.run1.range",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "tight.run1.indices",
+      "kind": "value",
+      "value": [2, 3, 4]
+    },
+    {
+      "key": "tight.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tight.run1.keys",
+      "kind": "value",
+      "value": ["NSFont", "NSKern"]
+    },
+    {
+      "key": "tight.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tight.run2.range",
+      "kind": "value",
+      "value": [5, 1]
+    },
+    {
+      "key": "tight.run2.indices",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "tight.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tight.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "tight.run3.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "tight.run3.range",
+      "kind": "value",
+      "value": [6, 2]
+    },
+    {
+      "key": "tight.run3.indices",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tight.run3.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tight.run3.keys",
+      "kind": "value",
+      "value": ["CTBaselineOffset", "NSFont"]
+    },
+    {
+      "key": "tight.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [71.09375, 0.0]
+      ]
+    },
+    {
+      "key": "tight.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [71.09375, 0.0],
+        [51.835938, 0.0]
+      ]
+    },
+    {
+      "key": "tight.run0.bounds",
+      "kind": "geometry",
+      "value": [122.929688, 72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "tight.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [122.929688, 0.0],
+        [173.289063, 0.0],
+        [222.203125, 0.0]
+      ]
+    },
+    {
+      "key": "tight.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [50.359375, 0.0],
+        [48.914063, 0.0],
+        [17.78125, 0.0]
+      ]
+    },
+    {
+      "key": "tight.run1.bounds",
+      "kind": "geometry",
+      "value": [117.054688, 72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "tight.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [239.984375, 0.0]
+      ]
+    },
+    {
+      "key": "tight.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [47.421875, 0.0]
+      ]
+    },
+    {
+      "key": "tight.run2.bounds",
+      "kind": "geometry",
+      "value": [47.421875, 72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "tight.run3.positions",
+      "kind": "geometry",
+      "value": [
+        [287.40625, -11.0],
+        [336.273438, -11.0]
+      ]
+    },
+    {
+      "key": "tight.run3.advances",
+      "kind": "geometry",
+      "value": [
+        [48.867188, 0.0],
+        [22.226563, 0.0]
+      ]
+    },
+    {
+      "key": "tight.run3.bounds",
+      "kind": "geometry",
+      "value": [71.09375, 72.421875, 16.953125, 2.617188]
+    },
+    {
+      "key": "tight.run0.glyphs",
+      "kind": "value",
+      "value": [58, 36]
+    },
+    {
+      "key": "tight.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans-Bold", "80.0"]
+    },
+    {
+      "key": "tight.run1.glyphs",
+      "kind": "value",
+      "value": [57, 60, 3]
+    },
+    {
+      "key": "tight.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans-Bold", "80.0"]
+    },
+    {
+      "key": "tight.run2.glyphs",
+      "kind": "value",
+      "value": [60]
+    },
+    {
+      "key": "tight.run2.font",
+      "kind": "value",
+      "value": ["LiberationSans-Bold", "80.0"]
+    },
+    {
+      "key": "tight.run3.glyphs",
+      "kind": "value",
+      "value": [82, 17]
+    },
+    {
+      "key": "tight.run3.font",
+      "kind": "value",
+      "value": ["LiberationSans-Bold", "80.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f400274a1a9dd4c4ce0305cb358d1a37bbdf9862968b626fab764bc5c7f5641f"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/Runs/cartographer_inkwell_outline_box",
+  "records": [
+    {
+      "key": "run0.fresh.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run0.fresh",
+      "kind": "value",
+      "value": [2.953125, -14.941406, 112.078125, 67.113281]
+    },
+    {
+      "key": "run0.moved.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run0.moved",
+      "kind": "value",
+      "value": [-9.046875, 51.058594, 112.078125, 67.113281]
+    },
+    {
+      "key": "run0.last.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "run0.last",
+      "kind": "value",
+      "value": [92.871094, 66.0, 10.160156, 10.722656]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eee6c821bdcb5112ef7a751c533ef3cbb74d7e85bcafd22833bcbd423170fb6"
+}

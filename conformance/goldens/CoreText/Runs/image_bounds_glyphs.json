@@ -1,0 +1,108 @@
+{
+  "probe": "CoreText/Runs/image_bounds_glyphs",
+  "records": [
+    {
+      "key": "h.run0.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "h.run0.whole",
+      "kind": "value",
+      "value": [8.203125, 0.0, 55.859375, 68.798828]
+    },
+    {
+      "key": "h.run0.noContext.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "h.run0.noContext",
+      "kind": "value",
+      "value": [8.203125, 0.0, 55.859375, 68.798828]
+    },
+    {
+      "key": "ag.run0.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ag.run0.whole",
+      "kind": "value",
+      "value": [0.195313, -20.751953, 115.673828, 89.550781]
+    },
+    {
+      "key": "ag.run0.noContext.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ag.run0.noContext",
+      "kind": "value",
+      "value": [0.195313, -20.751953, 115.673828, 89.550781]
+    },
+    {
+      "key": "space.run0.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.run0.whole",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.run0.noContext.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.run0.noContext",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "word.run0.whole.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "word.run0.whole",
+      "kind": "value",
+      "value": [6.445313, -20.751953, 199.462891, 93.212891]
+    },
+    {
+      "key": "word.run0.middle.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "word.run0.middle",
+      "kind": "value",
+      "value": [62.353516, -0.976563, 66.894531, 73.4375]
+    },
+    {
+      "key": "word.run0.fromTwo.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "word.run0.fromTwo",
+      "kind": "value",
+      "value": [82.03125, -0.976563, 123.876953, 54.785156]
+    },
+    {
+      "key": "word.run0.noContext.null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "word.run0.noContext",
+      "kind": "value",
+      "value": [6.445313, -20.751953, 199.462891, 93.212891]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19280cc0b6a6835fad3427136443a8769a416be6828cb776515428b25f399426"
+}

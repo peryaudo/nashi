@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/Runs/compile_CTRun_equal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65c912a09614f6f986a335ea686a6c267d7b2b5f05d9085c72239aa41267ee9c"
+}

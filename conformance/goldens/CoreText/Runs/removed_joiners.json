@@ -1,0 +1,476 @@
+{
+  "probe": "CoreText/Runs/removed_joiners",
+  "records": [
+    {
+      "key": "zwjFirst.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zwjFirst.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zwjFirst.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zwjFirst.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "zwjFirst.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "zwjFirst.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zwjFirst.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "zwjFirst.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "zwjFirst.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "zwjFirst.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "zwjFirst.run0.glyphs",
+      "kind": "value",
+      "value": [3, 68, 69]
+    },
+    {
+      "key": "zwjFirst.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "zwjInside.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zwjInside.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zwjInside.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zwjInside.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "zwjInside.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "zwjInside.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zwjInside.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "zwjInside.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "zwjInside.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "zwjInside.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "zwjInside.run0.glyphs",
+      "kind": "value",
+      "value": [68, 3, 69]
+    },
+    {
+      "key": "zwjInside.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "zwjLast.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zwjLast.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zwjLast.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "zwjLast.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "zwjLast.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "zwjLast.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zwjLast.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "zwjLast.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [35.59375, 0.0]
+      ]
+    },
+    {
+      "key": "zwjLast.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "zwjLast.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "zwjLast.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69, 3]
+    },
+    {
+      "key": "zwjLast.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "joinerFirst.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "joinerFirst.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "joinerFirst.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "joinerFirst.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "joinerFirst.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "joinerFirst.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "joinerFirst.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "joinerFirst.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "joinerFirst.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "joinerFirst.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "joinerFirst.run0.glyphs",
+      "kind": "value",
+      "value": [65535, 68, 69]
+    },
+    {
+      "key": "joinerFirst.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "joinerInside.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "joinerInside.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "joinerInside.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "joinerInside.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "joinerInside.run0.indices",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "joinerInside.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "joinerInside.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "joinerInside.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "joinerInside.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "joinerInside.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "joinerInside.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69]
+    },
+    {
+      "key": "joinerInside.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "joinerLast.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "joinerLast.lineGlyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "joinerLast.run0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "joinerLast.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "joinerLast.run0.indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "joinerLast.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "joinerLast.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "joinerLast.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "joinerLast.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.796875, 0.0],
+        [17.796875, 0.0]
+      ]
+    },
+    {
+      "key": "joinerLast.run0.bounds",
+      "kind": "geometry",
+      "value": [35.59375, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "joinerLast.run0.glyphs",
+      "kind": "value",
+      "value": [68, 69]
+    },
+    {
+      "key": "joinerLast.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    },
+    {
+      "key": "joinerAlone.runCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "joinerAlone.lineGlyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "joinerAlone.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "joinerAlone.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "joinerAlone.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "joinerAlone.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "joinerAlone.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "joinerAlone.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "joinerAlone.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "joinerAlone.run0.bounds",
+      "kind": "geometry",
+      "value": [0.0, 28.96875, 6.78125, 1.046875]
+    },
+    {
+      "key": "joinerAlone.run0.glyphs",
+      "kind": "value",
+      "value": [65535]
+    },
+    {
+      "key": "joinerAlone.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "32.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2591006969c6450647ecd261bc96a1d84385e02409dc65ad1ea8720602c839db"
+}

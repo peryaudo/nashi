@@ -1,0 +1,310 @@
+{
+  "probe": "CoreText/Runs/fonts_two_sizes",
+  "records": [
+    {
+      "key": "liberation.runCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "liberation.lineGlyphs",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "liberation.run0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "liberation.run0.range",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "liberation.run0.indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "liberation.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "liberation.run1.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "liberation.run1.range",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "liberation.run1.indices",
+      "kind": "value",
+      "value": [3, 4, 5, 6, 7]
+    },
+    {
+      "key": "liberation.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "liberation.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "liberation.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [32.015625, 0.0],
+        [42.679688, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [32.015625, 0.0],
+        [10.664063, 0.0],
+        [26.695313, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run0.bounds",
+      "kind": "geometry",
+      "value": [69.375, 43.453125, 10.171875, 1.570313]
+    },
+    {
+      "key": "liberation.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [69.375, 0.0],
+        [77.375, 0.0],
+        [90.703125, 0.0],
+        [99.601563, 0.0],
+        [103.15625, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [8.0, 0.0],
+        [13.328125, 0.0],
+        [8.898438, 0.0],
+        [3.554688, 0.0],
+        [3.554688, 0.0]
+      ]
+    },
+    {
+      "key": "liberation.run1.bounds",
+      "kind": "geometry",
+      "value": [37.335938, 14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "liberation.run0.glyphs",
+      "kind": "value",
+      "value": [37, 76, 74]
+    },
+    {
+      "key": "liberation.run0.font",
+      "kind": "value",
+      "value": ["LiberationSans", "48.0"]
+    },
+    {
+      "key": "liberation.run1.glyphs",
+      "kind": "value",
+      "value": [86, 80, 68, 79, 79]
+    },
+    {
+      "key": "liberation.run1.font",
+      "kind": "value",
+      "value": ["LiberationSans", "16.0"]
+    },
+    {
+      "key": "gothic.runCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "gothic.lineGlyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "gothic.run0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gothic.run0.range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "gothic.run0.indices",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "gothic.run0.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gothic.run0.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "gothic.run1.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gothic.run1.range",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "gothic.run1.indices",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "gothic.run1.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gothic.run1.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "gothic.run2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gothic.run2.range",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "gothic.run2.indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "gothic.run2.status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "gothic.run2.keys",
+      "kind": "value",
+      "value": ["NSFont"]
+    },
+    {
+      "key": "gothic.run0.positions",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run0.advances",
+      "kind": "geometry",
+      "value": [
+        [17.5, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run0.bounds",
+      "kind": "geometry",
+      "value": [17.5, 15.397949, 2.102051, 0.0]
+    },
+    {
+      "key": "gothic.run1.positions",
+      "kind": "geometry",
+      "value": [
+        [17.5, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run1.advances",
+      "kind": "geometry",
+      "value": [
+        [35.0, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run1.bounds",
+      "kind": "geometry",
+      "value": [35.0, 30.795898, 4.204102, 0.0]
+    },
+    {
+      "key": "gothic.run2.positions",
+      "kind": "geometry",
+      "value": [
+        [52.5, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run2.advances",
+      "kind": "geometry",
+      "value": [
+        [17.5, 0.0]
+      ]
+    },
+    {
+      "key": "gothic.run2.bounds",
+      "kind": "geometry",
+      "value": [17.5, 15.397949, 2.102051, 0.0]
+    },
+    {
+      "key": "gothic.run0.glyphs",
+      "kind": "value",
+      "value": [375]
+    },
+    {
+      "key": "gothic.run0.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "17.5"]
+    },
+    {
+      "key": "gothic.run1.glyphs",
+      "kind": "value",
+      "value": [377]
+    },
+    {
+      "key": "gothic.run1.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "35.0"]
+    },
+    {
+      "key": "gothic.run2.glyphs",
+      "kind": "value",
+      "value": [379]
+    },
+    {
+      "key": "gothic.run2.font",
+      "kind": "value",
+      "value": ["BIZUDGothic-Regular", "17.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f74c02734b12dc77d8c88b75be3ae08c0a4607660ac77c33b10828fc161d981e"
+}
