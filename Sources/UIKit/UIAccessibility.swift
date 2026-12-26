@@ -11,11 +11,11 @@ internal import NashiRuntime
 // docs/spec/UIKit/ObjectAccessibility.md: what an object was given reads back, and one that was
 // given nothing reads false, nil, no trait, a zero frame and, unless it is an array, no list.
 private final class AccessibilityWrites {
-    var isElement = false
-    var label: String?
+    var isElement: Bool?
+    var label: String??
     var value: String?
     var hint: String?
-    var traits: UIAccessibilityTraits = .none
+    var traits: UIAccessibilityTraits?
     var frame = CGRect.zero
     var elements: [Any]?
 }
@@ -31,13 +31,21 @@ extension NSObject {
         objc_setAssociatedObject(self, &accessibilityWritesKey, writes, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         write(writes)
     }
+    // As a view does, a bar button item reads the defaults of its class only while a session serves it
+    // (docs/spec/UIKit/ObjectAccessibility.md, "Bar button items").
+    @MainActor private var servedBarButtonItem: UIBarButtonItem? {
+        UIView.servesAccessibility ? self as? UIBarButtonItem : nil
+    }
     @objc @MainActor open var isAccessibilityElement: Bool {
-        get { accessibilityWrites?.isElement ?? false }
+        get { accessibilityWrites?.isElement ?? (servedBarButtonItem != nil) }
         set { writeAccessibility { $0.isElement = newValue } }
     }
     @objc @MainActor open var accessibilityLabel: String? {
-        get { accessibilityWrites?.label }
-        set { writeAccessibility { $0.label = newValue } }
+        get {
+            if let written = accessibilityWrites?.label { return written }
+            return servedBarButtonItem?.sessionAccessibilityLabel
+        }
+        set { writeAccessibility { $0.label = .some(newValue) } }
     }
     @objc @MainActor open var accessibilityValue: String? {
         get { accessibilityWrites?.value }
@@ -48,7 +56,7 @@ extension NSObject {
         set { writeAccessibility { $0.hint = newValue } }
     }
     @objc @MainActor open var accessibilityTraits: UIAccessibilityTraits {
-        get { accessibilityWrites?.traits ?? .none }
+        get { accessibilityWrites?.traits ?? (servedBarButtonItem == nil ? .none : .button) }
         set { writeAccessibility { $0.traits = newValue } }
     }
     @objc @MainActor open var accessibilityFrame: CGRect {
@@ -61,6 +69,7 @@ extension NSObject {
         get { accessibilityWrites?.elements ?? (self as? NSArray).map { $0.map { $0 } } }
         set { writeAccessibility { $0.elements = newValue } }
     }
+    // docs/spec/UIKit/ObjectAccessibility.md, U7: the inherited method activates nothing.
     @objc @MainActor open func accessibilityActivate() -> Bool { false }
 }
 
@@ -110,27 +119,27 @@ public struct UIAccessibility: BitwiseCopyable {
 
     // The settings of the oracle's simulator as it is configured; nothing on the target changes one.
     @MainActor public static var hearingDevicePairedEar: UIAccessibility.HearingDeviceEar {
-        []
+        [] // docs/spec/UIKit/ObjectAccessibility.md, U11
     }
     @available(iOS, introduced: 14.0, deprecated: 26.1)
-    @MainActor public static var buttonShapesEnabled: Bool { false }
-    @MainActor public static var isVoiceOverRunning: Bool { false }
-    @MainActor public static var isSwitchControlRunning: Bool { false }
-    @MainActor public static var isAssistiveTouchRunning: Bool { false }
-    @MainActor public static var isVideoAutoplayEnabled: Bool { true }
-    @MainActor public static var isBoldTextEnabled: Bool { false }
-    @MainActor public static var isClosedCaptioningEnabled: Bool { false }
-    @MainActor public static var prefersCrossFadeTransitions: Bool { false }
-    @MainActor public static var shouldDifferentiateWithoutColor: Bool { false }
-    @MainActor public static var isGrayscaleEnabled: Bool { false }
-    @MainActor public static var isGuidedAccessEnabled: Bool { false }
-    @MainActor public static var isDarkerSystemColorsEnabled: Bool { false }
-    @MainActor public static var isInvertColorsEnabled: Bool { false }
-    @MainActor public static var isMonoAudioEnabled: Bool { false }
-    @MainActor public static var isOnOffSwitchLabelsEnabled: Bool { false }
-    @MainActor public static var isReduceMotionEnabled: Bool { false }
-    @MainActor public static var isReduceTransparencyEnabled: Bool { false }
-    @MainActor public static var isShakeToUndoEnabled: Bool { true }
-    @MainActor public static var isSpeakScreenEnabled: Bool { false }
-    @MainActor public static var isSpeakSelectionEnabled: Bool { false }
+    @MainActor public static var buttonShapesEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isVoiceOverRunning: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isSwitchControlRunning: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isAssistiveTouchRunning: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isVideoAutoplayEnabled: Bool { true } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isBoldTextEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isClosedCaptioningEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var prefersCrossFadeTransitions: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var shouldDifferentiateWithoutColor: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isGrayscaleEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isGuidedAccessEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isDarkerSystemColorsEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isInvertColorsEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isMonoAudioEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isOnOffSwitchLabelsEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isReduceMotionEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isReduceTransparencyEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isShakeToUndoEnabled: Bool { true } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isSpeakScreenEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
+    @MainActor public static var isSpeakSelectionEnabled: Bool { false } // docs/spec/UIKit/ObjectAccessibility.md, U11
 }

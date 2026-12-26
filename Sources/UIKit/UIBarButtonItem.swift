@@ -159,31 +159,15 @@ open class UIBarButtonItem: UIBarItem {
     internal override var ignoresContent: Bool { systemItem != nil }
     internal override func enabledChanged() { (customView as? UIControl)?.isEnabled = isEnabled }
 
-    // docs/spec/UIKit/ObjectAccessibility.md, "Bar button items": as a view does, an item reads the
-    // defaults of its class only while a session serves it, and those of NSObject otherwise.
-    private var writtenIsAccessibilityElement: Bool?
-    private var writtenAccessibilityLabel: String??
-    private var writtenAccessibilityTraits: UIAccessibilityTraits?
-    open override var isAccessibilityElement: Bool {
-        get { writtenIsAccessibilityElement ?? UIView.servesAccessibility }
-        set { writtenIsAccessibilityElement = newValue }
-    }
-    open override var accessibilityLabel: String? {
-        get {
-            if let writtenAccessibilityLabel { return writtenAccessibilityLabel }
-            guard UIView.servesAccessibility else { return nil }
-            switch systemItem {
-            case nil: return title
-            case .done?: return "Done"
-            case .flexibleSpace?: return nil
-            default: nashiUnimplemented("UIBarButtonItem.accessibilityLabel of a system item")
-            }
+    // docs/spec/UIKit/ObjectAccessibility.md, "Bar button items": the label an item reads under a session
+    // until one is written.
+    internal var sessionAccessibilityLabel: String? {
+        switch systemItem {
+        case nil: return title
+        case .done?: return "Done"
+        case .flexibleSpace?: return nil
+        default: nashiUnimplemented("UIBarButtonItem.accessibilityLabel of a system item")
         }
-        set { writtenAccessibilityLabel = .some(newValue) }
-    }
-    open override var accessibilityTraits: UIAccessibilityTraits {
-        get { writtenAccessibilityTraits ?? (UIView.servesAccessibility ? .button : .none) }
-        set { writtenAccessibilityTraits = newValue }
     }
 
     // The selectors of the inherited accessors, which a button item answers and UIBarItem does not.
