@@ -262,7 +262,7 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 | Title mode (U22 to U24) | title_mode_inline_root, title_mode_large_root, title_mode_pushed_under_inline, title_mode_pushed_under_large, title_mode_large_pushed_over_inline, title_mode_on_view_or_stack, title_mode_changed_after_mount |
 | Declarations (C1) | compile_toolbar_members, compile_plain_view_branches |
 
-The widths beside the bars' labels are recorded by the app of [Widths](#widths), not by probes. The unit test
+The rules of [Widths](#widths) come from its app; the eight probes of the row above have no golden yet. The unit test
 `test_swiftui_toolbar_widths_match_recording` runs that app on the target and compares every label frame and shape with the recording.
 
 The holdout covers trailing and leading order with shapes, principal beside a title, a pushed screen, a sheet, the bottom bar, plain views, a
