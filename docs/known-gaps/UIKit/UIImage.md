@@ -7,8 +7,9 @@ https://developer.apple.com/documentation/uikit/uiimage (read 2026-12-19 and 202
 The class inventory now has oracle goldens for these compile probes. Their runtime behavior
 remains outside the M6 construction slice.
 
-- Asset catalogs: `init(resource:)`, and `imageAsset` of named and symbol images and their copies,
-  which traps, as do the members of `UIImageAsset` but `init()`. The by-name initializers find image sets
+- Asset catalogs: `init(resource:)`. An image's asset holds none of the variants of its image
+  set, and using it traps; `UIImageAsset` registers by appearance alone (memo, "Image assets and
+  identification"). The by-name initializers find image sets
   and PNG files (memo, "Images of the app's bundle"). Still missing: symbol sets, other idioms,
   gamuts and appearances, vector and single-scale images; `init(named:in:with:)` with a
   configuration and lookups on a subclass trap. The target's lookup without traits is always
@@ -29,14 +30,12 @@ remains outside the M6 construction slice.
   `init(CIImage:)`, `init(CIImage:scale:orientation:)` (two pages each),
   `init(named:inBundle:compatibleWithTraitCollection:)`, `init(named:inBundle:withConfiguration:)`.
 - Archives and item providers: `init(coder:)` and the conformances `NSCoding`, `NSSecureCoding`,
-  `NSItemProviderReading`, `NSItemProviderWriting`, and `preferredPresentationSizeForItemProvider`,
-  which traps.
-- `accessibilityIdentifier` of a named or symbol image, or of a copy of an identified image,
-  traps until written (memo, "Image assets and identification").
-- Open, not verified against the oracle: `accessibilityIdentifier`, `imageAsset` and the copies of
-  an image set of an asset catalog (no probe host holds a catalog), and `UIImageAsset` under
-  `UIImage.Configuration`.
-- `identifier_unwritten_button` waits for `UIButton`, a type the target does not declare.
+  `NSItemProviderReading`, `NSItemProviderWriting`.
+- Open, not verified against the oracle: `accessibilityIdentifier` and `imageAsset` of the
+  images of an asset catalog (no probe host holds one), and `UIImageAsset` under
+  `UIImage.Configuration` and other traits.
+- `identifier_unwritten_button` (the oracle records `nil` for both buttons) waits for `UIButton`, a type
+  the target does not declare.
 - Other conformances: `SendableMetatype`, `Copyable`, `Escapable`.
 
 `AttachableAsImage` is listed by Apple, but its Testing protocol requires Swift 6.3 and Xcode 26.4
@@ -73,8 +72,8 @@ absence of the JournalingSuggestions module, also observed in oracle request
 
 The target implements the construction, attribute, resizing, tint copy, drawing and encoding APIs,
 the last by `ImageIO`'s writer. The public probes below are unedited and unskipped. The target judge
-(`make conform FILTER=UIKit/UIImage`) reported `public 273/292 PASS (18 FAIL, 1 TRAP)`. IDs are
-relative to `UIKit/UIImage/`. Besides the six compile probes above, these remain.
+(`make conform FILTER=UIKit/UIImage`) reported `public 281/301 PASS (19 FAIL, 1 TRAP)`. IDs are
+relative to `UIKit/UIImage/`. Besides the six compile probes and `identifier_unwritten_button` above, these remain.
 
 ### One sample of a stretched part is between two source pixels
 

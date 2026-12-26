@@ -98,7 +98,7 @@ open class UIImageView: UIView {
     internal override func userInterfaceStyleDidChange() {
         super.userInterfaceStyleDidChange()
         let shown = isHighlighted ? highlightedImage ?? image : image
-        if shown?.counterpart != nil { updateContents() }
+        if shown?.hasVariants == true { updateContents() }
     }
 
     internal var sizingImage: UIImage? {

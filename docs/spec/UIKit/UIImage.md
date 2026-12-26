@@ -670,48 +670,55 @@ simulator's behavior is not observed.
 
 ## Image assets and identification
 
-Own-words summaries, read 2026-12-26. No oracle answer records any of this behavior; the
-compile probes show only the declarations.
+Own-words summaries of the pages, read 2026-12-26, with what the public probes record.
 
 - https://developer.apple.com/documentation/uikit/uiimage/imageasset: an image loaded from an
-  asset catalog has an asset that gives its other variants; an image not created from an asset
-  answers `nil`, as does one made from a `CIImage`. The target answers `nil` for an image made
-  from a bitmap, data or a file path. For an image looked up by name, a symbol, and their copies
-  it traps: it holds no asset object.
-- https://developer.apple.com/documentation/uikit/uiimageasset and its member pages: an asset
-  is made empty by `init()`, and images are registered under, retrieved by and removed by trait
-  collections or image configurations. The target declares the class; all but `init()` traps.
+  asset catalog has an asset that gives its other variants; the page says an image not created
+  from one answers `nil`. The simulator contradicts this: `UIImage()`, CGImage, data, file,
+  loose-file and symbol images and their rendering mode and tint copies all have an asset
+  (`image_asset_sources`). An image registered in an asset answers that asset, also after it
+  is unregistered (`asset_register`, `asset_unregister`).
+- https://developer.apple.com/documentation/uikit/uiimageasset and its member pages: images are
+  registered under, retrieved by and removed by trait collections or configurations; a second
+  registration for equal traits replaces the first. Recorded for registrations by appearance
+  alone: an empty asset answers no object; a light registration answers light, unspecified and
+  scale-only traits and not dark ones; with both, dark traits (with or without a scale) answer
+  the dark image. The answer is another object than the registered image, of its size, whose
+  `imageAsset` is the asset. Removing an appearance leaves the other. The page types
+  `image(with:)` as `UIImage`; since the simulator answers `nil`, the target declares
+  `UIImage!`.
+- The target traps for registration or removal under other traits or a configuration, for a
+  retrieval by configuration, for light traits where only dark is registered, for coding, and
+  for every use of the asset an image has unasked. An image view and drawing follow the
+  appearance of an image whose asset holds both (the class page says an image view does;
+  not probed).
 - https://developer.apple.com/documentation/uikit/uiaccessibilityidentification: a settable
-  string that identifies an element; `UIImage`, `UIImageView` and `UIView` conform. The target
-  stores what is written and reads it back, on an image and on a view (an image view through
-  `UIView`; its identifier and its image's are separate). The identifier is in no accessibility
-  tree of the target. Unwritten, an image made from a bitmap, data or a file path, and a view,
-  answer `nil`. Unwritten, a named or symbol image and a copy of an image with a written
-  identifier trap.
-- https://developer.apple.com/documentation/uikit/uiitemproviderpresentationsizeproviding:
-  `preferredPresentationSizeForItemProvider`, a size, without further prose. It traps on an image.
-
-Probes that record what the pages leave open, not yet answered by the oracle:
-
-| Probe | Records |
-|---|---|
-| `identifier_unwritten_images` | the unwritten identifier of `UIImage()`, CGImage, data, renderer, file, loose-file and symbol images |
-| `identifier_unwritten_views`, `identifier_unwritten_button` | that of new views, image views, a label and buttons |
-| `identifier_copies` | what rendering mode, tint, configuration, resizing, flip and thumbnail copies of a bitmap, a loose-file and a symbol image keep, their identity and equality, and equality under different identifiers |
-| `identifier_image_view` | an image view's identifier when its image has one |
-| `image_asset_sources` | whether `imageAsset` is nil by source, also on copies |
-| `presentation_size` | the size for scales 1 to 3, a right-oriented bitmap, a symbol and `UIImage()` |
-| `asset_register`, `asset_unregister` | `image(with:)` for matching and other traits, the images' `imageAsset`, and the answers after removal |
+  string that identifies an element. Unwritten it is `nil` on images of every source
+  (`identifier_unwritten_images`) and on views, image views and labels
+  (`identifier_unwritten_views`). No copy that is a new object takes it, and the same object
+  answers it (`identifier_copies`). Images of one CGImage with different identifiers are equal
+  and hash alike. An image view does not take its image's (`identifier_image_view`). The
+  identifier is in no accessibility tree of the target.
+- https://developer.apple.com/documentation/uikit/uiitemproviderpresentationsizeproviding: the
+  size an image presents is its `size`, in points and turned, `(0, 0)` for `UIImage()`
+  (`presentation_size`).
+- A symbol has no thumbnail: `preparingThumbnail(of:)` answers `nil` (`identifier_copies`).
+- A copy made resizable is unequal to its source when asked from the copy (`identifier_copies`),
+  while the source is equal to it (U51). The target takes the rule to be that a resizable
+  image equals only resizable ones; the probes cannot tell it from an effect of the source's
+  identifier.
 
 ## Not probed
 
-- `accessibilityIdentifier`, `imageAsset` and `UIImage.accessibilityIdentifier` of copies for an
-  image set of an asset catalog: the probes' host holds no catalog, so it would take a recording of
-  a test app. Loose files stand in for named images in the probes.
+- `accessibilityIdentifier` and `imageAsset` of the images of an asset catalog and their
+  copies: the probes' host holds no catalog. Loose files stand in for named images.
 - Whether writing a view's `accessibilityIdentifier` changes its accessibility element status or
   the tree.
-- `preferredPresentationSizeForItemProvider` of the orientations other than up and right.
-- `UIImageAsset`: registering, retrieving and removing by `UIImage.Configuration`.
+- `UIImageAsset`: registering, retrieving and removing by `UIImage.Configuration` or by traits
+  other than the appearance; light traits where only dark is registered; unspecified traits in
+  dark appearance; whether two retrievals give one object; the asset an image has unasked
+  (retrieval, registration into it, whether its copies share it); an image view showing an
+  image of an asset that holds both appearances.
 - Images of the app's bundle, beyond the recording's inputs: whether `Full` and `Full.png` give one
   object; a set asked with `.jpg`; `name@1x.png`; `init(imageLiteralResourceName:)`
   with a missing name (one launch ending there); `init(named:)` in an app launched in dark

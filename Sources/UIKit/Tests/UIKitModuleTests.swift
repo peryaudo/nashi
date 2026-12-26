@@ -1214,28 +1214,48 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
-    func testImageIdentifierIsStoredAndWhatIsUnspecifiedTraps() throws {
+    func testImageIdentifierIsNotCopiedAndRegisteredAssetFollowsTheView() throws {
         let build = try ModuleBuild.made()
         let source = """
             import Foundation
             import UIKit
             @MainActor func verify() {
-                let image = UIImage()
-                precondition(image.imageAsset == nil && image.accessibilityIdentifier == nil)
-                let identified: any UIAccessibilityIdentification = image
+                func image(_ side: Int) -> UIImage {
+                    let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+                                            space: CGColorSpaceCreateDeviceRGB(),
+                                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    return UIImage(cgImage: context.makeImage()!)
+                }
+                let light = UITraitCollection(userInterfaceStyle: .light)
+                let dark = UITraitCollection(userInterfaceStyle: .dark)
+                let first = image(2), second = image(3)
+                let identified: any UIAccessibilityIdentification = first
                 identified.accessibilityIdentifier = "logo"
-                precondition(image.accessibilityIdentifier == "logo")
-                image.accessibilityIdentifier = nil
-                precondition(image.accessibilityIdentifier == nil)
-                let view = UIImageView(image: image)
-                view.accessibilityIdentifier = "shown"
-                precondition(view.accessibilityIdentifier == "shown" && image.accessibilityIdentifier == nil)
+                precondition(first.accessibilityIdentifier == "logo")
+                precondition(first.withRenderingMode(.alwaysTemplate).accessibilityIdentifier == nil)
+                let asset = UIImageAsset()
+                let none: UIImage? = asset.image(with: light)
+                precondition(none == nil)
+                asset.register(first, with: light)
+                if let found: UIImage = asset.image(with: dark) { preconditionFailure("\\(found)") }
+                let resizable = first.resizableImage(withCapInsets: .zero)
+                precondition(first.isEqual(resizable) && !resizable.isEqual(first))
+                let view = UIImageView(image: first)
+                asset.register(second, with: dark)
+                precondition(first.imageAsset === asset && second.imageAsset === asset)
+                func shown() -> Int { (view.layer.contents as! CGImage).width }
+                precondition(shown() == 2)
+                view.overrideUserInterfaceStyle = .dark
+                precondition(shown() == 3)
+                view.overrideUserInterfaceStyle = .light
+                precondition(shown() == 2)
                 switch CommandLine.arguments.dropFirst().first {
-                case "copy":
-                    image.accessibilityIdentifier = "logo"
-                    _ = image.withRenderingMode(.alwaysTemplate).accessibilityIdentifier
-                case "size": _ = image.preferredPresentationSizeForItemProvider
-                case "asset": _ = UIImageAsset().image(with: UITraitCollection.current)
+                case "own": _ = image(1).imageAsset!.image(with: light)
+                case "traits": asset.register(first, with: UITraitCollection(displayScale: 2))
+                case "onlyDark":
+                    let other = UIImageAsset()
+                    other.register(second, with: dark)
+                    _ = other.image(with: light)
                 default: return
                 }
             }
@@ -1245,9 +1265,9 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         let ran = try execute([compiled.program.path])
         XCTAssertTrue(ran.silentSuccess, ran.everything)
-        for (argument, member) in [("copy", "UIImage.accessibilityIdentifier of a copy of an identified image"),
-                                   ("size", "UIImage.preferredPresentationSizeForItemProvider"),
-                                   ("asset", "UIImageAsset.image(with:)")] {
+        for (argument, member) in [("own", "UIImageAsset.image(with:) of an image's own asset"),
+                                   ("traits", "UIImageAsset.register(_:with:)"),
+                                   ("onlyDark", "UIImageAsset.image(with:) of light traits where only dark is registered")] {
             let trapped = try execute([compiled.program.path, argument])
             XCTAssertFalse(trapped.silentSuccess, trapped.everything)
             XCTAssertTrue(trapped.everything.contains("unimplemented API reached: \(member) ("), trapped.everything)

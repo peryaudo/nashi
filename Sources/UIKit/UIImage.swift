@@ -127,7 +127,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
     open func byPreparingForDisplay() async -> UIImage? { preparingForDisplay() }
     open func preparingThumbnail(of size: CGSize) -> UIImage? {
-        guard symbolName == nil else { nashiUnimplemented("UIImage.preparingThumbnail(of:) of a symbol") }
+        // A symbol has no bitmap and so no thumbnail.
         guard let backing else { return nil }
         // What a thumbnail keeps of an animation has not been observed.
         guard frames == nil else { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
@@ -149,7 +149,6 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
                             alignment: .zero, caps: .zero, resizingMode: .tile)
         image.nashiTint = nashiTint
         image.flips = flips
-        image.takeOrigin(from: self)
         return adapting(image) { $0.preparingThumbnail(of: size) ?? $0 }
     }
     open func prepareThumbnail(of size: CGSize, completionHandler: @escaping @Sendable (UIImage?) -> Void) {
@@ -195,27 +194,22 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         symbolName == nil ? nil : storedConfiguration as? SymbolConfiguration
     }
     open var traitCollection: UITraitCollection { nashiUnimplemented("UIImage.traitCollection") }
-    // docs/spec/UIKit/UIImage.md, "Image assets and identification".
+    // docs/spec/UIKit/UIImage.md, "Image assets and identification": every image has an asset, its
+    // own until it is registered in another.
     open var imageAsset: UIImageAsset? {
-        guard symbolName == nil, !fromNamedLookup else { nashiUnimplemented("UIImage.imageAsset of a named or symbol image") }
-        return nil
-    }
-    @MainActor open var accessibilityIdentifier: String? {
-        get {
-            if let writtenIdentifier { return writtenIdentifier }
-            guard symbolName == nil, !fromNamedLookup else {
-                nashiUnimplemented("UIImage.accessibilityIdentifier of a named or symbol image")
-            }
-            guard !identifierUnknown else {
-                nashiUnimplemented("UIImage.accessibilityIdentifier of a copy of an identified image")
-            }
-            return nil
+        assetLock.withLock {
+            if let storedAsset { return storedAsset }
+            let own = UIImageAsset(ownedByImage: ())
+            storedAsset = own
+            return own
         }
-        set { writtenIdentifier = .some(newValue) }
     }
-    @MainActor open var preferredPresentationSizeForItemProvider: CGSize {
-        nashiUnimplemented("UIImage.preferredPresentationSizeForItemProvider")
+    // No copy takes the identifier.
+    @MainActor open var accessibilityIdentifier: String? {
+        get { writtenIdentifier }
+        set { writtenIdentifier = newValue }
     }
+    @MainActor open var preferredPresentationSizeForItemProvider: CGSize { size }
     open func imageRestrictedToStandardDynamicRange() -> UIImage { nashiUnimplemented("UIImage.imageRestrictedToStandardDynamicRange()") }
     public func heicData() -> Data? { nashiUnimplemented("UIImage.heicData()") }
     open func stretchableImage(withLeftCapWidth leftCapWidth: Int, topCapHeight: Int) -> UIImage { nashiUnimplemented("UIImage.stretchableImage(withLeftCapWidth:topCapHeight:)") }
@@ -237,9 +231,9 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private var frames: [UIImage]?
     private var frameDuration: TimeInterval = 0
     private var flips = false
-    private var fromNamedLookup = false
-    private var writtenIdentifier: String??
-    private var identifierUnknown = false
+    private var writtenIdentifier: String?
+    private let assetLock = NSLock()
+    private var storedAsset: UIImageAsset?
     // A symbol image has a name, a symbol configuration and no backing.
     private var symbolName: String?
     private var storedConfiguration: Configuration?
@@ -270,8 +264,25 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         return copy
     }
 
+    /// A copy that belongs to no asset, and then the copy `asset` answers with.
+    func assetCopy(of asset: UIImageAsset? = nil) -> UIImage {
+        let copy = derived("UIImageAsset.register(_:with:)")
+        copy.storedAsset = asset
+        return copy
+    }
+
+    func register(in asset: UIImageAsset) {
+        assetLock.withLock { storedAsset = asset }
+    }
+
+    private var registeringAsset: UIImageAsset? { assetLock.withLock { storedAsset } }
+
+    /// Whether an appearance can change what is shown.
+    var hasVariants: Bool { counterpart != nil || registeringAsset?.variant(dark: true) != nil }
+
     /// The variant of the image for an appearance; the image itself where it has only one.
     package func nashiVariant(dark: Bool) -> UIImage {
+        if let registered = registeringAsset?.variant(dark: dark) { return registered }
         guard let counterpart, counterpart.isDark != dark else { return self }
         return counterpart.make() ?? self
     }
@@ -476,10 +487,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     // docs/spec/UIKit/UIImage.md, "Images of the app's bundle".
     static func nashiNamedImage(data: Data, scale: CGFloat, mode: RenderingMode) -> UIImage? {
         guard let decoded = decode(data) else { return nil }
-        let image = UIImage(backing: decoded.image, scale: scale, orientation: decoded.orientation, mode: mode,
-                            alignment: .zero, caps: .zero, resizingMode: .tile)
-        image.fromNamedLookup = true
-        return image
+        return UIImage(backing: decoded.image, scale: scale, orientation: decoded.orientation, mode: mode,
+                       alignment: .zero, caps: .zero, resizingMode: .tile)
     }
 
     private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {
@@ -537,9 +546,10 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     // docs/spec/UIKit/UIImage.md, U10: ordinary bitmap backing.
     open var isHighDynamicRange: Bool { false }
 
-    // UIImage.md U51: cap insets and resizing mode do not take part.
+    // UIImage.md U51: cap insets and resizing mode do not take part, but a resizable image
+    // is not equal to one that was never made resizable, asked from its side.
     open override func isEqual(_ object: Any?) -> Bool {
-        guard let other = object as? UIImage else { return false }
+        guard let other = object as? UIImage, !nashiResizable || other.nashiResizable else { return false }
         return self === other || (symbolName == other.symbolName && storedConfiguration == other.storedConfiguration
             && alignsAsGiven == other.alignsAsGiven && baselineOverride == other.baselineOverride
             && (symbolName == nil || flips == other.flips) && backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && nashiTint == other.nashiTint && frameDuration == other.frameDuration && frames == other.frames)
@@ -579,12 +589,6 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         storedConfiguration = other.storedConfiguration
         alignsAsGiven = other.alignsAsGiven
         baselineOverride = other.baselineOverride
-        takeOrigin(from: other)
-    }
-
-    private func takeOrigin(from other: UIImage) {
-        fromNamedLookup = other.fromNamedLookup
-        identifierUnknown = other.identifierUnknown || other.writtenIdentifier != nil
     }
 
     private var isOpaqueBacking: Bool {
