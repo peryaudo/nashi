@@ -15,7 +15,8 @@ oracle's is clear). A faint opaque text of radius 60 is up to 20 levels darker t
 ## A tap beside a blurred button
 
 The oracle's button takes a tap 6 points left of its frame (`button-halo`: the count goes to 2). The target's does not. A tap at the same place on the same button
-without the blur would tell a blur's reach from the tolerance of a touch.
+without the blur would tell a blur's reach from the tolerance of a touch. That is open, not verified against the oracle: a probe cannot send a touch, and the
+recorded scenario taps no unblurred button.
 
 ## Not covered
 

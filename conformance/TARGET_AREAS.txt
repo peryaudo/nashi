@@ -263,3 +263,4 @@ SwiftUI/ScrollPosition
 SwiftUI/ViewTask
 CoreText/Runs
 SwiftUI/TextLineBreaks
+SwiftUI/ViewBlur

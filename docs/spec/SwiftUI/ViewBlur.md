@@ -48,10 +48,15 @@ A screenshot of a whole screen of twelve rows under `blur(radius: 60)` takes at 
 build (`NASHI_BUILD_KIND=full`), in the app's process, the two screens in turn, the smallest of six runs each: 1.38 s without and 2.37 s with the blur, 1.7 times,
 at a load of 45 to 155 on 32 cores. The work build is compiled without optimization and says nothing about time.
 
+## Asked, not yet answered
+
+`ViewBlur/opaque_infinite_radius`, `ViewBlur/negative_infinite_radius` and `ViewBlur/opaque_negative_infinite_radius` record the pixels of a filled 100 by 60
+rectangle under an infinite radius with `opaque`, and under a negative infinite one without and with it. They have no golden yet.
+
 ## Not probed
 
 Each takes the behavior above.
 
-- An infinite radius with `opaque`, and a negative infinite radius.
 - A transparent blur of parts that do not cover each other whole where their edges are: one blur and a blur of each part differ there.
-- A tap beside an unblurred button's frame, which would say whether O7's second tap is the blur's doing.
+- A tap beside an unblurred button's frame, which would say whether O7's second tap is the blur's doing. A probe cannot send a touch, so it takes a scenario of an
+  app.
