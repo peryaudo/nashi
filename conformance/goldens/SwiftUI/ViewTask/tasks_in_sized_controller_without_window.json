@@ -2,22 +2,107 @@
   "probe": "SwiftUI/ViewTask/tasks_in_sized_controller_without_window",
   "records": [
     {
-      "key": "hasSize",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "sized",
+      "key": "sizeThatFits returned onAppear",
       "kind": "value",
       "value": []
     },
     {
-      "key": "later",
+      "key": "sizeThatFits returned actions",
       "kind": "value",
-      "value": ["keyed", "plain"]
+      "value": []
+    },
+    {
+      "key": "layout returned onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layout returned actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both, sizeThatFits returned onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both, sizeThatFits returned actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both, layout returned onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both, layout returned actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sizeThatFits later onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sizeThatFits later actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layout later onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layout later actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both later onAppear",
+      "kind": "value",
+      "value": ["top"]
+    },
+    {
+      "key": "both later actions",
+      "kind": "value",
+      "value": ["keyed start", "plain start"]
+    },
+    {
+      "key": "sizeThatFits released onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sizeThatFits released actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layout released onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layout released actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both released onAppear",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both released actions",
+      "kind": "value",
+      "value": ["keyed cancelled true", "plain cancelled true"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f561c47e47cfaa2e8039b1b608a342612ebd8c906015d6f2816b2b984f552cfa"
+  "source_sha256": "14302a6eae663822e2c6a0219c17598cd76cec088b76024527f65c1e8a87460a"
 }
