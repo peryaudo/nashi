@@ -6,7 +6,7 @@ texts of several parts in [TextContents](TextContents.md), truncation in
 [TextModifiers](TextModifiers.md). What is left open is in
 [the gaps file](../../known-gaps/SwiftUI/TextLineBreaks.md).
 
-The oracle has not run for this area.
+The oracle has run for this area.
 
 ## Source
 
@@ -16,27 +16,40 @@ The oracle has not run for this area.
 ## The target's rule
 
 - A paragraph's places for a break are those ICU gives by [U14] in the `root` locale, whatever the
-  environment's locale. Run and part boundaries are no places of their own.
+  environment's locale: `ja_JP` and `en_US` record the same lines, none by phrases
+  (`locale_phrase_breaks`, `line_break_locales`). Run and part boundaries are no places of their
+  own (`parts_boundary_inside_run`).
 - A line ends at the last place with what is before it fitting the width, its trailing white
-  space aside. White space stays on the line it follows.
+  space aside. White space stays on the line it follows. No mark hangs or is narrowed
+  (`marks_at_line_end`, `two_marks_in_a_row`).
 - Where no place fits, the line ends after the last character that fits, after one at least.
-- In a text of two lines, one word alone on the second takes the word before it down
-  ([Text](Text.md), "Short final words"; words are what white space parts).
+  A Latin run too long for a line starts on a line of its own (`long_latin_run_inside`).
 - Truncation cuts as [TextModifiers](TextModifiers.md) states, from the start of the last shown
   line.
 
-`SwiftUI/Text/wrap_break_opportunities`, `wrap_words`, the `wrap_short_end_*` probes and
-`SwiftUI/SystemFont/japanese_advance_text_wrapped` record cases of it.
+### Short final words
+
+In a text of two lines whose second is one word, what stands before it moves down.
+
+- After spaces that is the word before it, if the widest line gets narrower
+  ([Text](Text.md), "Short final words").
+- Where the lone word is Japanese (it holds kana or ideographs), only Japanese moves, a place
+  for a break at a time, while the second line is still one word and each step narrows the widest
+  line. A word is one of ICU's words (by its dictionary) or marks, the punctuation that ends the
+  line aside: `見える|海` becomes `見え|る海`, `温泉へ出|かける` becomes `温泉|へ出かける`, and a
+  second line that begins with a dash is not one word
+  (`lone_last_word`, `line_break_lone_word`, `line_break_locales`, `two_marks_in_a_row`).
+- Three lines and more keep their breaks.
 
 ## Probes
 
-No golden exists yet. The public probes are seven with the BIZ UDGothic face, under
-`SwiftUI/TextLineBreaks/`, and seven with the system font, under `SwiftUI/SystemFont/line_break_*`.
-Each records, for a text at widths a little below and above the natural width of its first
-characters (up to the deciding place), the width offered, the text's size and the characters on each
-drawn line. The lines are found by comparing the drawing with texts whose breaks are explicit, in
-means of blocks of 4 by 4 pixels and the right end of the ink. A line recorded with `~` matches such
-a text only except near its right end, as a narrowed or hanging mark would draw it; `?` matches none.
+The public probes are seven with the BIZ UDGothic face, under `SwiftUI/TextLineBreaks/`, and
+seven with the system font, under `SwiftUI/SystemFont/line_break_*`. Each records, for a text at
+widths a little below and above the natural width of its first characters (up to the deciding
+place), the width offered, the text's size and the characters on each drawn line. The lines are
+found by comparing the drawing with texts whose breaks are explicit, in means of blocks of 4 by 4
+pixels and the right end of the ink. A line recorded with `~` matches such a text only except near
+its right end; `?` matches none.
 
 | Question | Public probes |
 |---|---|
@@ -48,3 +61,8 @@ a text only except near its right end, as a narrowed or hanging mark would draw 
 | `ja_JP` against `en_US` (two sizes in the system font) | `locale_phrase_breaks`, `line_break_locales` |
 | `lineLimit(3)` under each truncation mode | `line_break_limit_three` |
 | Two parts whose boundary is inside a run | `parts_boundary_inside_run` |
+
+## Not probed
+
+- A lone Japanese word with punctuation after it, or one after a Latin word and a space.
+- A lone word in Hangul or another script without spaces.

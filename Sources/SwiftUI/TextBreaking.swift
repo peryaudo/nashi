@@ -87,7 +87,8 @@ extension Text {
             wrapped.append(line[characters[start]..<characters[end]])
             start = end
         }
-        return movingShortEnd(wrapped, of: line, width: width)
+        guard wrapped.count == 2 else { return wrapped }
+        return movingShortEnd(wrapped, of: line, places: places.map { characters[$0] }, width: width)
     }
 
     // The only word of a line: its one part between spaces, or the one of several that has a letter or a digit.
@@ -97,18 +98,51 @@ extension Text {
         return words.count == 1 ? words[0] : nil
     }
 
-    // Two lines with one word on the second take the word before it down, if that narrows the
-    // widest line (SwiftUI/Text memo, "Short final words"). Longer texts keep their breaks
-    // (SwiftUI/TextContents/sum_wrapping).
-    private static func movingShortEnd(_ lines: [Substring], of line: Substring,
+    // Kana and ideographs, which stand in words without spaces between them.
+    private static func isJapanese(_ character: Character) -> Bool {
+        character.unicodeScalars.contains {
+            $0.properties.isIdeographic || (0x3041...0x30FF).contains($0.value) || (0xFF66...0xFF9F).contains($0.value)
+        }
+    }
+
+    // Two lines with one word on the second take down what stands before it, a place at a time,
+    // while that narrows the widest line (docs/spec/SwiftUI/TextLineBreaks.md, "Short final
+    // words"). A word is what spaces part; in Japanese it is ICU's word. Longer texts keep their
+    // breaks (SwiftUI/TextContents/sum_wrapping).
+    private static func movingShortEnd(_ lines: [Substring], of line: Substring, places: [String.Index],
                                        width: (Substring) -> CGFloat) -> [Substring] {
-        guard lines.count == 2, loneWord(lines[1]) != nil else { return lines }
-        let words = lines[0].split(whereSeparator: \.isWhitespace)
-        guard words.count >= 2, let word = words.last else { return lines }
-        let moved = [lines[0][..<word.startIndex], line[word.startIndex..<lines[1].endIndex]]
+        guard var last = loneWord(lines[1]) else { return lines }
         func widest(_ parts: [Substring]) -> CGFloat {
             parts.map { width(Substring($0.reversed().drop(while: \.isWhitespace).reversed())) }.max() ?? 0
         }
-        return widest(moved) < widest(lines) ? moved : lines
+        let text = String(line)
+        guard let offsets = wordBreakOffsets(text) else { nashiUnimplemented("Text line breaking") }
+        // ICU's words and marks, the spaces between them aside, in UTF-16 offsets.
+        let units = Array(text.utf16)
+        let words = zip(offsets, offsets.dropFirst()).filter { start, end in
+            !String(decoding: units[start..<end], as: UTF16.self).allSatisfy(\.isWhitespace)
+        }
+        // Whether these characters of `line` are one word, the punctuation that ends them aside.
+        func isOneWord(_ part: Substring) -> Bool {
+            var kept = part
+            while let end = kept.last, !end.isLetter && !end.isNumber { kept.removeLast() }
+            let start = line[..<part.startIndex].utf16.count
+            let end = start + kept.utf16.count
+            return words.count(where: { $0.0 < end && $0.1 > start }) == 1
+        }
+        var result = lines
+        for place in places.reversed() where place < result[1].startIndex && place > line.startIndex {
+            let japanese = last.contains(where: isJapanese)
+            if japanese && !isOneWord(result[1]) { break }
+            // Only Japanese comes down to a Japanese word; before another word, a word after a space.
+            if japanese && !isJapanese(line[place]) { break }
+            if !japanese && !line[line.index(before: place)].isWhitespace { continue }
+            let moved = [line[..<place], line[place..<lines[1].endIndex]]
+            guard widest(moved) < widest(result) else { break }
+            result = moved
+            guard let word = loneWord(moved[1]) else { break }
+            last = word
+        }
+        return result
     }
 }

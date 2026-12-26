@@ -380,3 +380,28 @@ and 34.333333, title2 26.333333 and 27, title3 24 and 24.666667, headline 21.666
 - `scroll_view_large_title_width`: the oracle records the large title label "Rows" 87 points wide over a horizontal
   `ScrollView`, the target 91. The label's origin and height agree (`SwiftUI/ScrollContainers/large_title_over_scroll_view`).
   The width depends on the configured system font's metrics.
+
+## Line break probes
+
+[TextLineBreaks](../../spec/SwiftUI/TextLineBreaks.md) lists these. The stand-in system font's
+advances differ from the recorded ones by some points in Latin letters, spaces, brackets and marks,
+so a width that decides a line falls elsewhere.
+
+- `line_break_long_latin`: the oracle cuts `characteristically` after `characteristi` at its width;
+  the target keeps `characteristic`. Widths differ by up to 6 points.
+- `line_break_mixed_runs`: at about 39 points the oracle has `(第|二|期)|は来|週か`, the target
+  `(第|二|期)は|来週|から`. Widths differ by up to 5 points.
+- `line_break_lone_word`: the oracle fits `畑で 豆と 芋を` on a line that the target ends before
+  `を`; spaces are narrower on the oracle.
+- `line_break_two_marks`: the lines match; widths differ by up to 4 points.
+- `line_break_marks_at_end`: the lines match; two sizes at an iteration mark differ by up to 1 point.
+- `line_break_limit_three`: the oracle keeps one character more before or after the ellipsis on a
+  cut Japanese line, as if it tightened the line (`は雲が赤く、星…` in 131 points, where the
+  target has `は雲が赤く、…`), and draws a middle ellipsis that matches no explicit one. No rule for
+  the tightening follows from the recordings; the target cuts without it.
+- `line_break_locales`: the lines match. The probe lays out and draws several hundred texts and can
+  pass the runner's limit of 10 s on the target.
+
+A recording of the advances of these characters in the system font, and of cut Japanese lines at
+steps of a third of a point, could settle them.
+
