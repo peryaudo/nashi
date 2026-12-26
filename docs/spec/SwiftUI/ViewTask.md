@@ -265,6 +265,9 @@ How the timed records are made:
 - `model_written_id_runs` asks a chain of 4 writes into an `@Observable` model in place of `@State`, at once and
   after a 100 ms sleep. The oracle's three runs did not agree, so it is quarantined without a golden: whether the limit
   holds for such a model is not known, and the target keeps it to `@State`.
+- `tasks_in_sized_controller_without_window` records, for a controller never put in a window, `onAppear` and the actions
+  after `sizeThatFits` alone, after a bounds change with layout alone, after both, and after the controller's release
+  (U5).
 
 ## Not probed
 

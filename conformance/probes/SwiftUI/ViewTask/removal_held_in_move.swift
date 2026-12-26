@@ -166,7 +166,9 @@ func probe_SwiftUI_ViewTask_removal_held_in_move(_ r: Recorder) {
             withAnimation(Animation(Freeze(id: 3, dial: dial))) { driver.set(2) }
         }
         step(r, "further", journal, window, sorted: true) { dial.fraction = 0.75 }
-        step(r, "ended", journal, window, sorted: true) { dial.fraction = nil }
+        dial.fraction = nil
+        settle(window, 0.5)
+        r.record("ended", journal.drain().sorted())
         r.record("asked", dial.asked)
     }
 }
