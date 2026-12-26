@@ -18,33 +18,36 @@ import Glibc
         return processorTime() - start
     }
 
-    /// Reads every layer's contents, so that a picture that waits for a reader is painted within the cost.
-    static func read(_ layer: CALayer) {
-        _ = layer.contents
-        layer.sublayers?.forEach(read)
+    /// Reads the pictures of a layer and its sublayers, which paints those no one has read yet, so that a
+    /// picture that waits for a reader is painted within the cost, and counts them.
+    static func pictures(of layer: CALayer) -> Int {
+        (layer.contents == nil ? 0 : 1) + (layer.sublayers ?? []).reduce(0) { $0 + pictures(of: $1) }
     }
 
     /// The smallest cost of each view over runs that take the views in turn: of painting it in a new
     /// host, and of being asked for it again in a host that has drawn it. A busy machine only adds to a run.
-    static func costs(_ views: [AnyView]) -> [(first: Double, again: Double)] {
-        var least = views.map { _ in (first: Double.infinity, again: Double.infinity) }
+    /// `painted` says that every run had a picture to read both times.
+    static func costs(_ views: [AnyView]) -> [(first: Double, again: Double, painted: Bool)] {
+        var least = views.map { _ in (first: Double.infinity, again: Double.infinity, painted: true) }
         for _ in 0..<15 {
             for (index, view) in views.enumerated() {
                 let host = UIHostingController(rootView: view)
                 let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 874))
                 window.rootViewController = host
+                var read = (first: 0, again: 0)
                 let first = spent {
                     window.makeKeyAndVisible()
                     window.layoutIfNeeded()
-                    read(window.layer)
+                    read.first = pictures(of: window.layer)
                 }
                 let again = spent {
                     host.rootView = view
                     window.layoutIfNeeded()
-                    read(window.layer)
+                    read.again = pictures(of: window.layer)
                 }
                 window.isHidden = true
-                least[index] = (min(least[index].first, first), min(least[index].again, again))
+                least[index] = (min(least[index].first, first), min(least[index].again, again),
+                                least[index].painted && read.first > 0 && read.again > 0)
             }
         }
         return least
@@ -82,9 +85,12 @@ import Glibc
                     AnyView(shape.stroke(style: style).frame(width: width, height: height))
                 }
                 func compare<S: Shape>(_ name: String, circular: S, continuous: S) {
-                    let measured = costs([outlined(circular), painted(continuous), outlined(continuous)]).map(\.first)
-                    let limit = 3 * measured[0]
-                    for (form, cost) in zip(["stroke(_:style:)", "stroke(style:)"], measured.dropFirst()) {
+                    let measured = costs([outlined(circular), painted(continuous), outlined(continuous)])
+                    let limit = 3 * measured[0].first
+                    if !measured[0].painted { failures.append("\(name) circular \(width)x\(height) line \(line): no picture") }
+                    for (form, run) in zip(["stroke(_:style:)", "stroke(style:)"], measured.dropFirst()) {
+                        let cost = run.first
+                        if !run.painted { failures.append("\(name) \(form) \(width)x\(height) line \(line): no picture") }
                         if !(cost <= limit) {
                             failures.append("\(name) \(form) \(width)x\(height) line \(line): \(cost) ms, limit \(limit) ms")
                         }
@@ -106,6 +112,7 @@ import Glibc
         ]
         for (name, picture) in pictures {
             let cost = costs([picture])[0]
+            if !cost.painted { failures.append("no \(name) picture") }
             if !(cost.again < cost.first / 4) { failures.append("the same \(name) picture again: \(cost.again) ms after \(cost.first) ms") }
         }
         // A kept picture is not shown for another gradient.
