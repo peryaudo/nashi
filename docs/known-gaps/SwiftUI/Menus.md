@@ -28,8 +28,9 @@ collapsible section are not documented as items and trap too.
 
 What still differs from the recorded menus (`Tests/MenuLookApp`; the memo, M1 to M8):
 
-- No glass: the plate is plain, without iOS's light rim (at most 11 of 255 on the recorded lines, at a corner). Over the dimmed app iOS tints a
-  context menu's plate by what is behind it, 228 to 247 where the target keeps 250 (at most 22).
+- No glass: the plate is plain, without iOS's light rim. On the recorded lines of the light style that is at most 12 of 255 (255 at the plate's
+  edge, where the target has its shadow, 243); in the dark style at most 33 (48 at the left edge near a corner, where the target has the plate,
+  15). Over the dimmed app iOS tints a context menu's plate by what is behind it, 228 to 247 where the target keeps 250 (at most 22).
 - A preview made of the view itself is not scaled by 1.15, so it is smaller by that much and its menu stands up to 6 points higher for a view 80
   high.
 - An open submenu replaces the menu: the menu is not kept behind it, narrowed to 242.5. The submenu's plate stands 3.5 points lower than on iOS and is 1 point
