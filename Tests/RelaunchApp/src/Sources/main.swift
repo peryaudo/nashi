@@ -64,23 +64,27 @@ func recordEndings() {
     }
 }
 
-// The interface follows the device, as in Tests/XcodeGenRecordingApp.
-final class AppDelegate: NSObject, UIApplicationDelegate {
+// A UIKit app that hosts the view: the simulator did not turn a SwiftUI `App` whose delegate answered the same
+// (docs/known-gaps/NashiHost/Orientation.md).
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: Counts())
+        window.makeKeyAndVisible()
+        self.window = window
+        return true
+    }
+
     func application(_ application: UIApplication,
                      supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         .all
     }
 }
 
-struct RelaunchApp: App {
-    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
-
-    var body: some Scene {
-        WindowGroup { Counts() }
-    }
-}
-
 setvbuf(stdout, nil, _IOLBF, 0)
 record("start")
 MainActor.assumeIsolated { recordEndings() }
-RelaunchApp.main()
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(AppDelegate.self))

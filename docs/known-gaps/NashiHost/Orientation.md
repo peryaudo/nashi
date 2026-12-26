@@ -62,11 +62,11 @@ Not implemented (those declared trap with their name):
   warning and no trap.
 - Review finding open, not verified against the oracle: `Sources/UIKit/InterfaceOrientation.swift`:85: The size `viewWillTransition(to:with:)` passes on a turn to a controller presented `.overFullScreen`, `.overCurrentContext` or `.custom`: the target passes the size it passes a sheet.
 
-## A turn after a relaunch
+## A SwiftUI app that lists no orientations
 
-Recordings of an earlier scenario of `Tests/RelaunchApp` (commit efca68bf46, `Tests/RelaunchApp/recorded-trees.json`
-there) turned the device to landscape after a `relaunch` step: the simulator's window stayed 402 by 874 at the turn,
-at the tap after it and after a second relaunch with the device on its side. The target turns such an app (874 by
-402), and `tools/app-scenario` makes the turn the step says, so such a scenario does not replay. It is not known
-whether this comes from the simulator, from XCTest's relaunch or from a SwiftUI app. `Tests/RelaunchApp` now turns
-before its first relaunch.
+An earlier `Tests/RelaunchApp` (commit 5b6a0ffc96, `Tests/RelaunchApp/recorded-trees.json` there) was a SwiftUI
+`App` with no `UISupportedInterfaceOrientations`, whose `UIApplicationDelegateAdaptor` delegate answered all
+orientations. The device was turned to landscape before any relaunch: the simulator's window stayed 402 by 874 at
+the turn and at every later step. The target turns such an app (874 by 402), so that scenario does not replay.
+The same view in a `UIHostingController` under a UIKit app delegate is what the test app is now. A recording of a
+SwiftUI `App` with the list in `Info.plist` and without it would settle the rule.
