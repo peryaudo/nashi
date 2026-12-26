@@ -75,4 +75,34 @@ func probe_SwiftUI_PathBuilding_stroked_curves(_ r: Recorder) {
         }
     }
     r.record("roundCapCubic", values(curve.strokedPath(StrokeStyle(lineWidth: 14, lineCap: .round, lineJoin: .round))))
+    // the same single curves through CGPath, element by element
+    func outline(_ path: CGPath, _ width: CGFloat) -> [[Any]] {
+        var elements: [[Any]] = []
+        path.copy(strokingWithWidth: width, lineCap: .butt, lineJoin: .miter, miterLimit: 10).applyWithBlock { pointer in
+            let element = pointer.pointee
+            let count: Int
+            switch element.type {
+            case .closeSubpath: count = 0
+            case .addQuadCurveToPoint: count = 2
+            case .addCurveToPoint: count = 3
+            default: count = 1
+            }
+            elements.append([Int(element.type.rawValue), (0..<count).map { coordinates(element.points[$0]) }])
+        }
+        return elements
+    }
+    for width in [CGFloat(1), 10, 40] {
+        for (name, end, first, second) in cubics {
+            let path = CGMutablePath()
+            path.move(to: point(0, 0))
+            path.addCurve(to: end, control1: first, control2: second)
+            r.record("cg_cubic_" + name + "_" + String(Int(width)), outline(path, width))
+        }
+        for (name, end, control) in quads {
+            let path = CGMutablePath()
+            path.move(to: point(0, 0))
+            path.addQuadCurve(to: end, control: control)
+            r.record("cg_quad_" + name + "_" + String(Int(width)), outline(path, width))
+        }
+    }
 }

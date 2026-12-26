@@ -149,6 +149,8 @@ Shape and drawing
 - Where the offset of a curve is cut and where its control points lie (`stroked_curves`; [gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 - The arithmetic that puts the box of a small relative arc one unit of single precision from its height (`arc_radius`).
 - Whether a `.circular` rounded rectangle under a non-uniform scale limits its corners anew, as the continuous one does; the target scales its points.
+- Records added after the answers above: the outlines `CGPath` gives of the single curves of `stroked_curves` (whether it cuts and fits as `strokedPath` does), the box of a
+  shallow written cubic at three sizes and two places (`curve_bounds`), and the elements of a scaled `.circular` rounded rectangle (`derived_bounds`).
 
 ## Not probed
 

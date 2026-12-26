@@ -57,4 +57,6 @@ func probe_SwiftUI_PathBuilding_derived_bounds(_ r: Recorder) {
     let small = Path(ellipseIn: CGRect(x: 8, y: 6, width: 40, height: 24))
     r.record("flat", values(small.applying(CGAffineTransform(scaleX: 1, y: 0))))
     r.record("point", values(small.applying(CGAffineTransform(scaleX: 0, y: 0))))
+    let circular = Path(roundedRect: CGRect(x: 8, y: 6, width: 100, height: 60), cornerSize: CGSize(width: 16, height: 16), style: .circular)
+    r.record("circularScaled", values(circular.applying(CGAffineTransform(scaleX: 2, y: 0.5))))
 }
