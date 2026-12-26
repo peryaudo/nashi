@@ -1,0 +1,168 @@
+{
+  "probe": "UIKit/ObjectAccessibility/defaults_value_and_collection_objects",
+  "records": [
+    {
+      "key": "color.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "color.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "color.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "color.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "color.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "color.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "color.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "color.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "image.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "image.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "navigationItem.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "navigationItem.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "navigationItem.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "navigationItem.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "navigationItem.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "navigationItem.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "navigationItem.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "navigationItem.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "array.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "array.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "array.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "array.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "array.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "array.elementsIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array.elementsCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3df2448fd1cea99f51d074d7c2efe6cebb03c55170244fd2a0b3152543076b9"
+}

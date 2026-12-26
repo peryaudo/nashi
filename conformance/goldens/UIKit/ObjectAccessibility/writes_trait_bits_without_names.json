@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ObjectAccessibility/writes_trait_bits_without_names",
+  "records": [
+    {
+      "key": "object0",
+      "kind": "value",
+      "value": "1099511627776"
+    },
+    {
+      "key": "view0",
+      "kind": "value",
+      "value": "1099511627776"
+    },
+    {
+      "key": "object1",
+      "kind": "value",
+      "value": "35184372088833"
+    },
+    {
+      "key": "view1",
+      "kind": "value",
+      "value": "35184372088833"
+    },
+    {
+      "key": "object2",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "view2",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb4786446ce2a7a92c8f32fe0a65088b81f44b32f5286a03b5994339bb050f57"
+}

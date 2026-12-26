@@ -1,0 +1,138 @@
+{
+  "probe": "UIKit/ObjectAccessibility/writes_on_framework_objects",
+  "records": [
+    {
+      "key": "item.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.label",
+      "kind": "value",
+      "value": "Folder"
+    },
+    {
+      "key": "item.value",
+      "kind": "value",
+      "value": "12 unread"
+    },
+    {
+      "key": "item.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "item.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "item.frame",
+      "kind": "geometry",
+      "value": [100.25, 200.5, 10.0, 0.0]
+    },
+    {
+      "key": "item.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "color.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "color.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "color.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "color.hint",
+      "kind": "value",
+      "value": "Picks the tint"
+    },
+    {
+      "key": "color.traits",
+      "kind": "value",
+      "value": 132
+    },
+    {
+      "key": "color.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "color.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "color.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "controller.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controller.label",
+      "kind": "value",
+      "value": "Editor"
+    },
+    {
+      "key": "controller.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "controller.hint",
+      "kind": "value",
+      "value": "Edits a note"
+    },
+    {
+      "key": "controller.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "controller.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "controller.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controller.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "itemTitle",
+      "kind": "value",
+      "value": "Archive"
+    },
+    {
+      "key": "controllerTitle",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "957080ab4c671a507235b146846d68a24933494ec69c966b5aaad316332923b3"
+}

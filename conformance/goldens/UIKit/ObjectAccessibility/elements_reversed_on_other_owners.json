@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/ObjectAccessibility/elements_reversed_on_other_owners",
+  "records": [
+    {
+      "key": "scroll.positions",
+      "kind": "value",
+      "value": [3, 2, 1, 0]
+    },
+    {
+      "key": "control.positions",
+      "kind": "value",
+      "value": [3, 2, 1, 0]
+    },
+    {
+      "key": "image.positions",
+      "kind": "value",
+      "value": [3, 2, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd4327f53ab3eb94d1fa10fe7fb3f8a8c95cc5937b3570446e92ea191d112fa9"
+}

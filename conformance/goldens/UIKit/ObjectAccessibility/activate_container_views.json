@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_container_views",
+  "records": [
+    {
+      "key": "search",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scroll",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refresh",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isRefreshing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "offsetY",
+      "kind": "geometry",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56bd3070698d44abad07181840fe4a82f149f50f1c12818e221e8335c40a98d9"
+}

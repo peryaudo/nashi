@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/ObjectAccessibility/elements_holding_values_and_lists",
+  "records": [
+    {
+      "key": "controller.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "controller.string",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "controller.number",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "controller.nestedCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "item.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "item.string",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "item.number",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "item.nestedCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48d425fefa12c965f016a2bf87125026bcff14d784767d2c4e9b77388d5bcbc3"
+}

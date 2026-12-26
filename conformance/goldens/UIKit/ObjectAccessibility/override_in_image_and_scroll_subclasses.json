@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ObjectAccessibility/override_in_image_and_scroll_subclasses",
+  "records": [
+    {
+      "key": "image.label",
+      "kind": "value",
+      "value": "photo of image (image)"
+    },
+    {
+      "key": "image.value",
+      "kind": "value",
+      "value": "page 3"
+    },
+    {
+      "key": "scroll.label",
+      "kind": "value",
+      "value": "photo of scroll"
+    },
+    {
+      "key": "scroll.value",
+      "kind": "value",
+      "value": "page 3 (scroll)"
+    },
+    {
+      "key": "imageLog",
+      "kind": "value",
+      "value": ["photo of image"]
+    },
+    {
+      "key": "scrollLog",
+      "kind": "value",
+      "value": ["page 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd4bd15f2937d65cc81052a96d724506a328dbfa796a355abc656d6101a3f9e0"
+}

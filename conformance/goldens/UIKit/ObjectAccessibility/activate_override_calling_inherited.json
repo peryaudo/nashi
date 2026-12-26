@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ObjectAccessibility/activate_override_calling_inherited",
+  "records": [
+    {
+      "key": "view.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view.second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "control.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "control.second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "viewInherited",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "controlInherited",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "917265a40214ff47c0c85c8741d3cdbef7af77e53d82cc6d47aef2307544098a"
+}

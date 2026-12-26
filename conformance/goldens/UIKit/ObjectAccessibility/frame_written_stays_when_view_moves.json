@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/ObjectAccessibility/frame_written_stays_when_view_moves",
+  "records": [
+    {
+      "key": "attached",
+      "kind": "geometry",
+      "value": [7.5, 11.0, 13.0, 17.0]
+    },
+    {
+      "key": "moved",
+      "kind": "geometry",
+      "value": [7.5, 11.0, 13.0, 17.0]
+    },
+    {
+      "key": "scaled",
+      "kind": "geometry",
+      "value": [7.5, 11.0, 13.0, 17.0]
+    },
+    {
+      "key": "removed",
+      "kind": "geometry",
+      "value": [7.5, 11.0, 13.0, 17.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f2acc7b90fd5f17ac5a726054c83da2a6a6bb41a8204336bfd82b80a60088f9"
+}

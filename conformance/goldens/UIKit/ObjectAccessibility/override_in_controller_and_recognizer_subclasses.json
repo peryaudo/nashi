@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/ObjectAccessibility/override_in_controller_and_recognizer_subclasses",
+  "records": [
+    {
+      "key": "controller.before",
+      "kind": "value",
+      "value": "controller: nil"
+    },
+    {
+      "key": "controller.after",
+      "kind": "value",
+      "value": "controller: base controller"
+    },
+    {
+      "key": "controller.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gesture.before",
+      "kind": "value",
+      "value": "gesture: nil"
+    },
+    {
+      "key": "gesture.after",
+      "kind": "value",
+      "value": "gesture: base gesture"
+    },
+    {
+      "key": "gesture.element",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86dbd1cd358e25833979b9e77f0a3d57e6d423058c1ec500c31694134ebef566"
+}

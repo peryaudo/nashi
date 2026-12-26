@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/ObjectAccessibility/hint_written_on_container_views",
+  "records": [
+    {
+      "key": "scroll.attached",
+      "kind": "value",
+      "value": "use scroll"
+    },
+    {
+      "key": "scroll.hidden",
+      "kind": "value",
+      "value": "use scroll"
+    },
+    {
+      "key": "scroll.cleared",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "search.attached",
+      "kind": "value",
+      "value": "use search"
+    },
+    {
+      "key": "search.hidden",
+      "kind": "value",
+      "value": "use search"
+    },
+    {
+      "key": "search.cleared",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "control.attached",
+      "kind": "value",
+      "value": "use control"
+    },
+    {
+      "key": "control.hidden",
+      "kind": "value",
+      "value": "use control"
+    },
+    {
+      "key": "control.cleared",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aec54b924e9f8c2de650991373418870a0317fe8c9e28139bc2cbd8fec6da76"
+}
