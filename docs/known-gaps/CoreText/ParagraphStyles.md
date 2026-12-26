@@ -21,3 +21,5 @@ Ends in `nashiUnimplemented` with the member's name:
 - Carets and positions of a right-to-left line, other than its offsets.
 - `CTLineDraw` and `CTFrameDraw` of a justified, truncated, tabbed or right-to-left line.
 - A UIKit paragraph style with hyphenation or text lists.
+- Review finding open, not verified against the oracle: `Sources/CoreText/ParagraphLayout.swift`:97: With useGlyphPathBounds in the paragraph style's lineBoundsOptions, CTLineGetOffsetForStringIndex of a justified or truncated line, and CTLineGetStringIndexForPosition and CTLineEnumerateCaretOffsets of any line, are answered without the side-bearing shift.
+- Review finding open, not verified against the oracle: `Sources/CoreText/ParagraphLayout.swift`:174: The secondary offsets that CTLineGetOffsetForStringIndex gives behind the trailing spaces of a justified right-to-left line of a frame that ends in a hard break.
