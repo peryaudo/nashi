@@ -51,6 +51,13 @@ A screenshot of a whole screen of twelve rows under `blur(radius: 60)` takes at 
 build (`NASHI_BUILD_KIND=full`), in the app's process, the two screens in turn, the smallest of six runs each: 1.38 s without and 2.37 s with the blur, 1.7 times,
 at a load of 45 to 155 on 32 cores. The work build is compiled without optimization and says nothing about time.
 
+## Asked, not yet answered
+
+Under `SwiftUI/ViewBlur/`, with no golden yet: `shape_radii_transparent`, `shape_radii_opaque`, `image_radii` and `text_radii` (radii 3, 20 and 60; the text in a
+test font), `clip_inside_and_around`, `opacity_inside_and_around`, `rotation_inside_and_around` and `blur_around_blur` (each with and without `opaque`), and
+`blurred_control_frame_and_hit` (the frames of a blurred button and switches, and whether a hit test at a switch's center and 6 points beside it reaches it; a hit
+test is not a tap, and says nothing of the button's). The points of one row are recorded.
+
 ## Not probed
 
 Each takes the behavior above.
