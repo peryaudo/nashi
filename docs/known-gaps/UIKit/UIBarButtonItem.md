@@ -20,7 +20,7 @@ The memo is `docs/spec/UIKit/UIBarButtonItem.md`. `api-docs/UIKit.json` holds ev
 - No initializer with a primary action exists on the target for this reason, though the item's goal names one. There is no
   `init(primaryAction:)` of its own on the pages: it is the first row's initializer with its other arguments left at their defaults.
   An item that adds `UIAction` (`UIKit/UIControl` may) has to add these and `primaryAction`.
-- Conformances not declared, for want of the protocol: `UIAccessibilityIdentification` and `UIAppearance` of both classes,
+- Conformances not declared: `UIAccessibilityIdentification` of both classes; for want of the protocol, `UIAppearance` of both classes,
   `UIPopoverPresentationControllerSourceItem` and `UISpringLoadedInteractionSupporting` of `UIBarButtonItem`.
 
 ## Declared with no specified behavior, or unverifiable
@@ -43,7 +43,7 @@ Each names types or protocols the target does not declare (table and list above)
 - `compile_UIBarButtonItem_menus`: `UIAction`, `UIMenu`, `UIMenuElement`, `UIContextMenuConfiguration.ElementOrder`.
 - `compile_UIBarButtonItem_state_styling`: `UIControl.State`, `UIOffset`.
 - `compile_UIBarButtonItem_symbol_effects`: the `SymbolEffect` protocols and `SymbolEffectOptions`.
-- `compile_UIBarButtonItem_appearance_protocols`: `UIAccessibilityIdentification`, `UIAppearance`,
+- `compile_UIBarButtonItem_appearance_protocols`: the `UIAccessibilityIdentification` conformances, `UIAppearance`,
   `UIPopoverPresentationControllerSourceItem`, `UISpringLoadedInteractionSupporting`.
 
 ## Open, not verified against the oracle

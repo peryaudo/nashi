@@ -59,7 +59,7 @@ remain deferred.
 ### Missing prerequisites in other areas
 
 - `compile_conformances_UIImageView`: oracle compiles all inherited conformances (Q coverage).
-  Target lacks `CALayerDelegate`, `UIAccessibilityIdentification`,
+  Target lacks `CALayerDelegate`,
   `UIActivityItemsConfigurationProviding`, `UIAppearance`, `UIAppearanceContainer`,
   `UICoordinateSpace`, `UIDynamicItem`, `UIFocusEnvironment`, `UIFocusItem`,
   `UIFocusItemContainer`, `UILargeContentViewerItem`, `UIPasteConfigurationSupporting`,

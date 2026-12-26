@@ -247,7 +247,7 @@ The four `representable_…` probes read a `UIView` of their own and wait for th
 | U8 | `element_ignore` |
 | U9 | `element_combine_pairs`, `element_combine_counts` |
 | U10 | `element_contain` |
-| U11 | `identifier_and_hint_read_back` (waits for `UIAccessibilityIdentification`) |
+| U11 | `identifier_and_hint_read_back` (waits for `UIView.accessibilityHint`) |
 | U12 | `element_frames_under_layout` (its scrolling container is a `List`) |
 | U13 | `state_dependent_writes` |
 | Value types | `trait_constants_relations`, `trait_set_operations`, `trait_set_mutations`, `trait_remove_absent`, `trait_remove_present`, `trait_remove_several`, `trait_form_operations`, `trait_update_absent`, `trait_update_present`, `trait_update_partial`, `trait_remove_only_member`, `trait_remove_all_members`, `trait_remove_from_empty`, `child_behavior_equality` |

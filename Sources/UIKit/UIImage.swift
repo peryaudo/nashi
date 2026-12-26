@@ -149,6 +149,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
                             alignment: .zero, caps: .zero, resizingMode: .tile)
         image.nashiTint = nashiTint
         image.flips = flips
+        image.takeOrigin(from: self)
         return adapting(image) { $0.preparingThumbnail(of: size) ?? $0 }
     }
     open func prepareThumbnail(of size: CGSize, completionHandler: @escaping @Sendable (UIImage?) -> Void) {
@@ -194,6 +195,27 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         symbolName == nil ? nil : storedConfiguration as? SymbolConfiguration
     }
     open var traitCollection: UITraitCollection { nashiUnimplemented("UIImage.traitCollection") }
+    // docs/spec/UIKit/UIImage.md, "Image assets and identification".
+    open var imageAsset: UIImageAsset? {
+        guard symbolName == nil, !fromNamedLookup else { nashiUnimplemented("UIImage.imageAsset of a named or symbol image") }
+        return nil
+    }
+    @MainActor open var accessibilityIdentifier: String? {
+        get {
+            if let writtenIdentifier { return writtenIdentifier }
+            guard symbolName == nil, !fromNamedLookup else {
+                nashiUnimplemented("UIImage.accessibilityIdentifier of a named or symbol image")
+            }
+            guard !identifierUnknown else {
+                nashiUnimplemented("UIImage.accessibilityIdentifier of a copy of an identified image")
+            }
+            return nil
+        }
+        set { writtenIdentifier = .some(newValue) }
+    }
+    @MainActor open var preferredPresentationSizeForItemProvider: CGSize {
+        nashiUnimplemented("UIImage.preferredPresentationSizeForItemProvider")
+    }
     open func imageRestrictedToStandardDynamicRange() -> UIImage { nashiUnimplemented("UIImage.imageRestrictedToStandardDynamicRange()") }
     public func heicData() -> Data? { nashiUnimplemented("UIImage.heicData()") }
     open func stretchableImage(withLeftCapWidth leftCapWidth: Int, topCapHeight: Int) -> UIImage { nashiUnimplemented("UIImage.stretchableImage(withLeftCapWidth:topCapHeight:)") }
@@ -215,6 +237,9 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private var frames: [UIImage]?
     private var frameDuration: TimeInterval = 0
     private var flips = false
+    private var fromNamedLookup = false
+    private var writtenIdentifier: String??
+    private var identifierUnknown = false
     // A symbol image has a name, a symbol configuration and no backing.
     private var symbolName: String?
     private var storedConfiguration: Configuration?
@@ -451,8 +476,10 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     // docs/spec/UIKit/UIImage.md, "Images of the app's bundle".
     static func nashiNamedImage(data: Data, scale: CGFloat, mode: RenderingMode) -> UIImage? {
         guard let decoded = decode(data) else { return nil }
-        return UIImage(backing: decoded.image, scale: scale, orientation: decoded.orientation, mode: mode,
-                       alignment: .zero, caps: .zero, resizingMode: .tile)
+        let image = UIImage(backing: decoded.image, scale: scale, orientation: decoded.orientation, mode: mode,
+                            alignment: .zero, caps: .zero, resizingMode: .tile)
+        image.fromNamedLookup = true
+        return image
     }
 
     private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {
@@ -552,6 +579,12 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         storedConfiguration = other.storedConfiguration
         alignsAsGiven = other.alignsAsGiven
         baselineOverride = other.baselineOverride
+        takeOrigin(from: other)
+    }
+
+    private func takeOrigin(from other: UIImage) {
+        fromNamedLookup = other.fromNamedLookup
+        identifierUnknown = other.identifierUnknown || other.writtenIdentifier != nil
     }
 
     private var isOpaqueBacking: Bool {

@@ -20,14 +20,14 @@ target, so code that uses one does not compile. The list is from https://develop
   `assistiveAccessNavigationIcon`.
 - The accessibility members of `Text`, `Image` and other views, `AccessibilityTechnologies`, and the accessibility
   values of `EnvironmentValues` other than `accessibilityEnabled`.
-- Reading an identifier or a hint on the target: `UIAccessibilityIdentification` and `accessibilityHint` of UIKit are
-  not declared ([UIKit/AccessibilityBasics](../UIKit/AccessibilityBasics.md)).
+- Reading a hint on the target, and an identifier that a modifier writes: `accessibilityHint` of UIKit is
+  not declared, and no modifier writes `UIView.accessibilityIdentifier` ([UIKit/AccessibilityBasics](../UIKit/AccessibilityBasics.md)).
 
 Public probes that wait for a type the target does not declare:
 
 - `representable_written_properties`, `representable_trait_bits`, `representable_hidden_and_elements` and
   `representable_string_values`: `UIViewRepresentable`, of SwiftUI. The last also concatenates two `Text` values.
-- `identifier_and_hint_read_back`: `UIAccessibilityIdentification`, of UIKit; it also reads `UIView.accessibilityHint`.
+- `identifier_and_hint_read_back`: `UIView.accessibilityHint`, of UIKit.
 
 Under an accessibility client (the memo, "Under an accessibility client" and "Not probed"):
 

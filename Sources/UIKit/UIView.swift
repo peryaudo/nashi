@@ -1228,6 +1228,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.requireStillImages() }
     }
     open func endEditing(_ force: Bool) -> Bool { endsEditing(force) }
+    // docs/spec/UIKit/UIImage.md, "Image assets and identification": stored, and in no tree.
+    open var accessibilityIdentifier: String?
     open var accessibilityIgnoresInvertColors: Bool {
         get { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
         set { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }

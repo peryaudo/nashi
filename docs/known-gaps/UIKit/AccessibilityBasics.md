@@ -116,7 +116,7 @@ rows stay open: they have no public view type to derive their properties from, a
 - Containers: what `accessibilityElements`, `accessibilityElementCount()` and `accessibilityElement(at:)` answer for anything but a new view, their relatives, `accessibilityContainer`,
   `accessibilityContainerType`, `UIAccessibilityElement`, `accessibilityFrameInContainerSpace`, and the
   `accessibilityElements` member of a tree node, which only the segmented control of a SwiftUI `Picker` has on the target.
-- The other properties of the informal protocol: `accessibilityHint`, `accessibilityIdentifier`, `accessibilityPath`,
+- The other properties of the informal protocol: `accessibilityHint`, `accessibilityPath`,
   `accessibilityActivationPoint`, `accessibilityLanguage`, `accessibilityElementsHidden`, `accessibilityViewIsModal`,
   `shouldGroupAccessibilityChildren`, `accessibilityNavigationStyle`, the attributed variants of label, value and hint,
   `accessibilityRespondsToUserInteraction`, `accessibilityUserInputLabels`, `accessibilityTextualContext`, the block-based

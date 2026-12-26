@@ -1214,6 +1214,46 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testImageIdentifierIsStoredAndWhatIsUnspecifiedTraps() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                let image = UIImage()
+                precondition(image.imageAsset == nil && image.accessibilityIdentifier == nil)
+                let identified: any UIAccessibilityIdentification = image
+                identified.accessibilityIdentifier = "logo"
+                precondition(image.accessibilityIdentifier == "logo")
+                image.accessibilityIdentifier = nil
+                precondition(image.accessibilityIdentifier == nil)
+                let view = UIImageView(image: image)
+                view.accessibilityIdentifier = "shown"
+                precondition(view.accessibilityIdentifier == "shown" && image.accessibilityIdentifier == nil)
+                switch CommandLine.arguments.dropFirst().first {
+                case "copy":
+                    image.accessibilityIdentifier = "logo"
+                    _ = image.withRenderingMode(.alwaysTemplate).accessibilityIdentifier
+                case "size": _ = image.preferredPresentationSizeForItemProvider
+                case "asset": _ = UIImageAsset().image(with: UITraitCollection.current)
+                default: return
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "image-identification", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+        for (argument, member) in [("copy", "UIImage.accessibilityIdentifier of a copy of an identified image"),
+                                   ("size", "UIImage.preferredPresentationSizeForItemProvider"),
+                                   ("asset", "UIImageAsset.image(with:)")] {
+            let trapped = try execute([compiled.program.path, argument])
+            XCTAssertFalse(trapped.silentSuccess, trapped.everything)
+            XCTAssertTrue(trapped.everything.contains("unimplemented API reached: \(member) ("), trapped.everything)
+        }
+    }
+
     func testBitmapLayerUsesUprightContentsAndImageInitializerInstallsContents() throws {
         let build = try ModuleBuild.made()
         let source = """

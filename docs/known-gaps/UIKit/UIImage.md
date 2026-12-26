@@ -7,7 +7,8 @@ https://developer.apple.com/documentation/uikit/uiimage (read 2026-12-19 and 202
 The class inventory now has oracle goldens for these compile probes. Their runtime behavior
 remains outside the M6 construction slice.
 
-- Asset catalogs: `init(resource:)` and `imageAsset`. The by-name initializers find image sets
+- Asset catalogs: `init(resource:)`, and `imageAsset` of named and symbol images and their copies,
+  which traps, as do the members of `UIImageAsset` but `init()`. The by-name initializers find image sets
   and PNG files (memo, "Images of the app's bundle"). Still missing: symbol sets, other idioms,
   gamuts and appearances, vector and single-scale images; `init(named:in:with:)` with a
   configuration and lookups on a subclass trap. The target's lookup without traits is always
@@ -28,9 +29,11 @@ remains outside the M6 construction slice.
   `init(CIImage:)`, `init(CIImage:scale:orientation:)` (two pages each),
   `init(named:inBundle:compatibleWithTraitCollection:)`, `init(named:inBundle:withConfiguration:)`.
 - Archives and item providers: `init(coder:)` and the conformances `NSCoding`, `NSSecureCoding`,
-  `NSItemProviderReading`, `NSItemProviderWriting`, `UIItemProviderPresentationSizeProviding`.
-- Other conformances: `UIAccessibilityIdentification`,
-  `SendableMetatype`, `Copyable`, `Escapable`.
+  `NSItemProviderReading`, `NSItemProviderWriting`, and `preferredPresentationSizeForItemProvider`,
+  which traps.
+- `accessibilityIdentifier` of a named or symbol image, or of a copy of an identified image,
+  traps until written (memo, "Image assets and identification").
+- Other conformances: `SendableMetatype`, `Copyable`, `Escapable`.
 
 `AttachableAsImage` is listed by Apple, but its Testing protocol requires Swift 6.3 and Xcode 26.4
 (https://developer.apple.com/documentation/testing/attachableasimage). The oracle is pinned to
@@ -44,7 +47,7 @@ The two asynchronous preparation forms are also transcribed and probed. Oracle r
 `001797767881306-45606a48` rejected all six alternate initializer spellings as renamed. Their entries
 were removed and their probes repaired to reference the current initializer signatures directly.
 
-These nine public compile probes remain failing because their signature types or protocols are
+These six public compile probes remain failing because their signature types are
 missing. They remain unskipped and unedited.
 
 - `compile_UIImage_ciImage` — CoreImage's CIImage.
@@ -53,9 +56,6 @@ missing. They remain unskipped and unedited.
 - `compile_UIImage_init_CIImage_legacy` — CoreImage's CIImage.
 - `compile_UIImage_init_CIImage_scale_orientation_legacy` — CoreImage's CIImage.
 - `compile_UIImage_init_resource` — DeveloperToolsSupport's ImageResource.
-- `compile_UIImage_imageAsset` — UIKit's UIImageAsset.
-- `compile_UIImage_conforms_UIItemProviderPresentationSizeProviding` — UIKit's presentation-size protocol.
-- `compile_UIImage_conforms_UIAccessibilityIdentification` — UIKit's accessibility identification protocol.
 
 The Foundation reading, writing and coding protocols are available, and UIImage declares their
 required witnesses. `compile_UIImage_conforms_JournalingSuggestionAsset` passes by recording the
@@ -69,8 +69,8 @@ absence of the JournalingSuggestions module, also observed in oracle request
 
 The target implements the construction, attribute, resizing, tint copy, drawing and encoding APIs,
 the last by `ImageIO`'s writer. The public probes below are unedited and unskipped. The target judge
-(`make conform FILTER=UIKit/UIImage`) reported `public 270/292 PASS (21 FAIL, 1 TRAP)`. IDs are
-relative to `UIKit/UIImage/`. Besides the nine compile probes above, these remain.
+(`make conform FILTER=UIKit/UIImage`) reported `public 273/292 PASS (18 FAIL, 1 TRAP)`. IDs are
+relative to `UIKit/UIImage/`. Besides the six compile probes above, these remain.
 
 ### One sample of a stretched part is between two source pixels
 

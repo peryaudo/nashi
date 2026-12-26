@@ -60,9 +60,9 @@ member inventory and the enumerations `UIImage.Orientation`, `UIImage.RenderingM
   type references and the class members whose signature types exist. NSCoding, NSSecureCoding
   and the Foundation item-provider protocols have declaration-only witnesses; their required
   member signatures are documented by the protocol entries in `api-docs/Foundation.json`. The
-  target judge passes 55 of the 64 additional compile probes. The nine that require CIImage,
-  ImageResource, UIImageAsset or the two UIKit protocols await those declarations, as listed
-  in the known gaps.
+  target judge passes 58 of the 64 additional compile probes. The six that require CIImage or
+  ImageResource await those declarations, as listed in the known gaps. UIImageAsset and the
+  two UIKit protocols are in "Image assets and identification".
   Oracle request `001797767881306-45606a48` rejected the six alternate initializer spellings on [I]
   as renamed: the uppercase `CGImage` and `CIImage` labels are lowercase, and the two `inBundle`
   overloads use `in:compatibleWith:` and `in:with:`. The inventory keeps the current signatures;
@@ -668,8 +668,41 @@ No public golden for this area records a process ending. `init(imageLiteralResou
 name that finds no image stops the process in the target, having no other answer to give; the
 simulator's behavior is not observed.
 
+## Image assets and identification
+
+Own-words summaries, read 2026-12-26. No oracle answer records any of this behavior; the
+compile probes show only the declarations.
+
+- https://developer.apple.com/documentation/uikit/uiimage/imageasset: an image loaded from an
+  asset catalog has an asset that gives its other variants; an image not created from an asset
+  answers `nil`, as does one made from a `CIImage`. The target answers `nil` for an image made
+  from a bitmap, data or a file path. For an image looked up by name, a symbol, and their copies
+  it traps: it holds no asset object.
+- https://developer.apple.com/documentation/uikit/uiimageasset and its member pages: an asset
+  is made empty by `init()`, and images are registered under, retrieved by and removed by trait
+  collections or image configurations. The target declares the class; all but `init()` traps.
+- https://developer.apple.com/documentation/uikit/uiaccessibilityidentification: a settable
+  string that identifies an element; `UIImage`, `UIImageView` and `UIView` conform. The target
+  stores what is written and reads it back, on an image and on a view (an image view through
+  `UIView`; its identifier and its image's are separate). The identifier is in no accessibility
+  tree of the target. Unwritten, an image made from a bitmap, data or a file path, and a view,
+  answer `nil`. Unwritten, a named or symbol image and a copy of an image with a written
+  identifier trap.
+- https://developer.apple.com/documentation/uikit/uiitemproviderpresentationsizeproviding:
+  `preferredPresentationSizeForItemProvider`, a size, without further prose. It traps on an image.
+
 ## Not probed
 
+- `accessibilityIdentifier` of a new image made by `init()`, `init(cgImage:)`, `init(data:)`,
+  `init(contentsOfFile:)`, a renderer, `UIImage(named:)` and `UIImage(systemName:)`, and of a new
+  `UIView`, `UIImageView`, `UILabel` and `UIButton`; what each copy method (rendering mode,
+  tint, configuration, resizing, thumbnail) keeps of a written one; whether it changes equality;
+  whether an image view shows its image's; whether writing a view's changes its accessibility
+  element status or the tree.
+- `imageAsset` of named (catalog and loose file), symbol, data and file images and of their
+  copies; `preferredPresentationSizeForItemProvider` of images of scales 1 to 3, every
+  orientation and of `UIImage()`.
+- `UIImageAsset`: what `register`, `image(with:)` and the unregistering methods do.
 - Images of the app's bundle, beyond the recording's inputs: whether `Full` and `Full.png` give one
   object; a set asked with `.jpg`; `name@1x.png`; `init(imageLiteralResourceName:)`
   with a missing name (one launch ending there); `init(named:)` in an app launched in dark
