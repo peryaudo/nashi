@@ -126,7 +126,7 @@ extension Canvas: LayoutView {
             if layer.surface.drawnThroughFilter { state.clipBoundsKnown = false }
         }
         let geometry = layer.surface.geometry
-        nonisolated(unsafe) let operations = layer.surface.operations
+        let operations = layer.surface.operations
         let narrowing: @MainActor () -> [UInt8] = {
             // A mask is widened by whatever is later drawn through it.
             let pixels = CanvasBitmap(geometry, painting: operations, exact: true).pixels()

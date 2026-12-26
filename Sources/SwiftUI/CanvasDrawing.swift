@@ -256,7 +256,8 @@ internal struct CanvasOperation: @unchecked Sendable {
         operations.append(CanvasOperation(clip: clip, work: work))
         hold(bytes)
         guard held > geometry.width * geometry.height * 8 else { return }
-        let pixels = CanvasBitmap(geometry, painting: operations, exact: self.widens).pixels()
+        // A later drawing may widen what is kept.
+        let pixels = CanvasBitmap(geometry, painting: operations, exact: true).pixels()
         operations = [CanvasOperation(clip: nil, work: .whole(pixels))]
         held = pixels.data.count * 4
     }
