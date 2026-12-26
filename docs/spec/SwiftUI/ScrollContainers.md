@@ -212,6 +212,12 @@ Indicators and updates
   `visible` wins over the initializer. The thumbs are those of the `UIScrollView` memo, with 62 cleared at the screen's
   bottom for both (`indicators_by_default`, `indicators_with_each_visibility`,
   `indicators_initializer_off_modifier_visible`, `indicator_setting_in_nested_views`).
+- S21, the views. In the recording of `Tests/SwipeApp` (`harness/scenario-swipe`), a `ScrollView` across holds, in order,
+  the content view and one indicator, both of private classes; the only public view is a `UIView` in the indicator, of
+  the indicator's size. A row whose content overflows and has not been scrolled shows that mark 7 by 3 points at the
+  trailing end of its track; after a drag it has the thumb's length (84 and 73 2/3 points), and the indicator has
+  alpha 0. The target keeps the 7 points until the offset first changes. The full-screen goldens above, whose offset has
+  moved to the inset, show the whole length at rest.
 - S22. The offset stays under outside changes and is clamped when content no longer reaches it. No body of the owner or
   the reader runs for scrolling (`offset_after_outside_state_change`, `offset_after_row_inserted_above`,
   `offset_after_rows_removed`, `bodies_run_while_scrolling`).

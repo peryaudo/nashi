@@ -81,7 +81,9 @@ and three sections of equal rows.
 ## Choices no recording holds
 
 - A drag, its distance, deceleration and rubber band are those of the `UIScrollView` model. The indicator is drawn
-  visible after a finger has scrolled and until the program scrolls; iOS fades it away after a moment.
+  visible after a finger has scrolled and until the program scrolls; iOS fades it away after a moment. The settled tree
+  of `Tests/SwipeApp` has alpha 0 on the indicator after a drag, so a scenario's comparison of such a step differs there
+  on the target. When it fades is not recorded.
 - A tap reaches only what the scroll view shows, and a pinned view before what it covers.
 - A lazy stack looks through modifiers, the app's own among them, to the collection under them and applies each to
   every element, `tag(_:)`, `badge(_:)`, `onPreferenceChange(_:perform:)`, `transition(_:)`, `refreshable(action:)` and
@@ -94,7 +96,8 @@ and three sections of equal rows.
 - `LazyHStack(alignment:)` with a text baseline traps.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:725: A `ForEach` or `Group` under `sheet(isPresented:onDismiss:content:)` inside `LazyVStack` or `LazyHStack`: it is taken as one row, built at once without the stack's spacing and alignment.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:1317: The default spacing in a `VStack` beside a `LazyVStack` whose first or last view is an `Image(systemName:)`: the target's lazy stack does not pass that view's zero-spacing edge on to the outer stack.
-- A review finding that names a holdout probe is open, not verified against the oracle: The indicator subviews of a `ScrollView` whose content is shorter than the view under `scrollIndicators(.visible)`, and of a horizontal `ScrollView` whose content offset is set across its axis: not verified that the target places them as iOS does.
+- A review finding that names a holdout probe is open, not verified against the oracle: The indicator subviews of a `ScrollView` whose content is shorter than the view under `scrollIndicators(.visible)`, and of a horizontal `ScrollView` whose content offset is set across its axis: not verified that the target places them as iOS does. The recording of `Tests/SwipeApp` settles rows across whose content overflows (the memo, S21) and neither of these.
+- The views of a scroll view beyond S21 are not recorded: content no longer than the view (the target has no indicator), hidden indicators (the target has no view for them), both axes (the target puts the vertical indicator first), paged away from `Tests/SwipeApp`'s page, down or across at offset zero away from the screen's edges, in a stack, a list's row and a sheet after a position is set. A public probe that records the window's tree would settle each.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:473: ScrollView content wider than the proposal across the scroll axis: the width proposed to a flexible view beside a fixed child wider than the scroll view, in a vertical ScrollView (and the height in a horizontal one).
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:232: `scrollTo(_:anchor:)` called during the first showing of a scroll view but after `onAppear` (from an `onChange` of state that `onAppear` set), for a row in a section of a `LazyVStack` with full-width pinned headers: the resting offset is not verified against the oracle.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:1388: `scrollTo(_:anchor:)` with anchor `.center` from `onAppear`, for a row in a section of a `LazyVStack` whose pinned headers differ in width (some span the stack, others are narrower): the resting offset is not verified against the oracle.
