@@ -279,3 +279,5 @@ recorded answer wins, so their icons are not shown.
 | `xmark.seal.fill` | 1 | 1 |
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:13: Equality and hashing of `UIImage.Configuration`, for example of two reads of `UITraitCollection.imageConfiguration` from one collection, are unverified.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:281: What an image view shows, and its intrinsic size, after an appearance is unregistered from the asset of the image it shows and its interface style then changes.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:268: Whether copies (rendering mode, tint, configuration, resizable) of an image registered in a UIImageAsset keep that asset and follow the appearance; the target gives each copy an asset of its own.
