@@ -21,6 +21,11 @@ internal extension Character {
     }
 }
 
+private extension String {
+    /// The joiners and non-joiners, each of which keeps a glyph that shaping removes.
+    var joinerCount: Int { unicodeScalars.filter { $0 == "\u{200C}" || $0 == "\u{200D}" }.count }
+}
+
 internal extension CTFont {
     /// The glyphs of a line's visible text. A tab takes the pen to the next of the default tab
     /// stops, twelve of them 28 points apart; past the last one it has no width.
@@ -226,7 +231,7 @@ public class CTLine: Hashable {
             let (advance, count) = measure(String(visible.map { $0.character }), following: following)
             width = advance
             // Removed characters with no glyph before them to join count as one glyph.
-            glyphCount = count + (visible.first?.character.isRemovedByShaping == true ? 1 : 0)
+            glyphCount = count + text.joinerCount + (visible.first?.character.isStandingRemoved == true ? 1 : 0)
                 + text.filter { $0.isLineSeparator }.utf16.count
             let unspaced = String(visible[..<kept].map { $0.character })
             let spaces = String(visible[kept...].map { $0.character })
@@ -261,7 +266,7 @@ public class CTLine: Hashable {
         guard attributes.allSatisfy({ $0.font.matrix == matrix }) else { nashiUnimplemented(member) }
         width = penWidth(glyphs) * matrix.a
         // A joiner keeps a glyph, and removed characters with no glyph before them count as one.
-        glyphCount = glyphs.count + text.unicodeScalars.filter { $0 == "\u{200C}" || $0 == "\u{200D}" }.count
+        glyphCount = glyphs.count + text.joinerCount
             + (visible.first?.character.isStandingRemoved == true ? 1 : 0)
         let overhang = kept > 0 ? max(0, attributes[visible[kept - 1].at].tracking ?? 0) : 0
         // A frame lets hang only the tracking that every character before the white space has.
@@ -324,6 +329,11 @@ public class CTLine: Hashable {
         return self
     }
 
+    /// Of a line with a font that has neither a width nor a height only the runs are recorded.
+    internal func requireExtent(_ member: String) {
+        guard attributes.allSatisfy({ !$0.font.isFlat }) else { nashiUnimplemented(member) }
+    }
+
     public static func == (lhs: CTLine, rhs: CTLine) -> Bool {
         lhs.text == rhs.text && lhs.font == rhs.font && lhs.paints == rhs.paints &&
             lhs.range.location == rhs.range.location && lhs.composition === rhs.composition
@@ -345,6 +355,7 @@ public func CTLineGetTypographicBounds(
     _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?
 ) -> Double {
     let member = "CTLineGetTypographicBounds(_:_:_:_:)"
+    line.requireExtent(member)
     // The bounds are those of the faces that serve the line (docs/spec/UIKit/system-font-fallback.md),
     // each moved by its baseline offset.
     var segments: [(font: CTFont, shift: CGFloat, text: String)] = []
@@ -384,6 +395,9 @@ public func CTLineGetTypographicBounds(
     return Double(line.width)
 }
 
-public func CTLineGetTrailingWhitespaceWidth(_ line: CTLine) -> Double { Double(line.trailing) }
+public func CTLineGetTrailingWhitespaceWidth(_ line: CTLine) -> Double {
+    line.requireExtent("CTLineGetTrailingWhitespaceWidth(_:)")
+    return Double(line.trailing)
+}
 public func CTLineGetStringRange(_ line: CTLine) -> CFRange { line.range }
 public func CTLineGetGlyphCount(_ line: CTLine) -> CFIndex { line.glyphCount }

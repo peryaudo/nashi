@@ -147,6 +147,8 @@ public func CTRunGetImageBounds(_ run: CTRun, _ context: CGContext?, _ range: CF
     let glyphs = run.glyphRange(range)
     // With a context, the line of the run has to be alive; without it the process ends.
     precondition(context == nil || run.line != nil, "CTRunGetImageBounds(_:_:_:): the run's line has been released")
+    // Nor are the image bounds recorded for a font without a width or a height.
+    guard !run.font.isFlat else { nashiUnimplemented("CTRunGetImageBounds(_:_:_:)") }
     let matrix = run.font.matrix
     // Where the font matrix takes a position; the context's text matrix has no part in it.
     func placed(_ index: Int) -> CGPoint {
@@ -187,7 +189,7 @@ public func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange) {
     let member = "CTRunDraw(_:_:_:)"
     let matrix = context.textMatrix
     let glyphs = run.glyphRange(range)
-    guard [matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty]
+    guard !run.font.isFlat, [matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty]
         .allSatisfy({ $0.isFinite }) else { nashiUnimplemented(member) }
     // Core Graphics is sent to a foreground color that is none, and the process ends.
     let asked = run.paint.attributes

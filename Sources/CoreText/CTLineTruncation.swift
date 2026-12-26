@@ -279,6 +279,8 @@ public func CTLineCreateTruncatedLine(
     _ line: CTLine, _ width: Double, _ truncationType: CTLineTruncationType, _ truncationToken: CTLine?
 ) -> CTLine? {
     let member = "CTLineCreateTruncatedLine(_:_:_:_:)"
+    line.requireExtent(member)
+    truncationToken?.requireExtent(member)
     let tokenWidth = truncationToken?.width ?? 0
     let width = CGFloat(width)
     // A NaN width fails too.
@@ -590,6 +592,7 @@ public func CTLineCreateJustifiedLine(
     _ line: CTLine, _ justificationFactor: CGFloat, _ justificationWidth: Double
 ) -> CTLine? {
     let member = "CTLineCreateJustifiedLine(_:_:_:)"
+    line.requireExtent(member)
     let target = CGFloat(justificationWidth)
     guard target >= 0 else { return nil }
     if justificationFactor <= 0 { return CTLine(copying: line) }

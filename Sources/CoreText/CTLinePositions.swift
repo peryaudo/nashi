@@ -352,6 +352,7 @@ public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOp
 }
 
 public func CTLineGetPenOffsetForFlush(_ line: CTLine, _ flushFactor: CGFloat, _ flushWidth: Double) -> Double {
+    line.requireExtent("CTLineGetPenOffsetForFlush(_:_:_:)")
     // A NaN factor or width stays NaN, except beside a width of zero or less.
     guard !(flushWidth <= 0) else { return 0 }
     let factor = flushFactor.isNaN ? flushFactor : min(max(flushFactor, 0), 1)

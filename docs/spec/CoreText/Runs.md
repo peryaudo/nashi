@@ -174,7 +174,8 @@ Text matrix and attributes
   (`attributes_own_and_missing`, `attributes_uikit_font`).
 
 Drawing
-- U24. Runs drawn in turn give the line's picture and leave the text position (`draw_runs_against_line`).
+- U24. Runs drawn in turn give the line's picture and leave the text position (`draw_runs_against_line`). A tabbed, justified or truncated line draws as its runs do and moves the position by its
+  width (`draw_runs_against_line`).
 - U25. A sub-range draws its glyphs where they stand in the line (`draw_glyph_subrange`).
 - U26. Colors and stroke width are the line's; no underline is drawn; positions and outlines pass through the
   context's text matrix, the font's own matrix is left out, and the drawing mode is obeyed
@@ -214,5 +215,9 @@ These trap in `CTRunLayout.swift` or `CTRun.swift`; each is named with the input
 - Carets of a cut line that is kerned by attribute, and justifying it: settled by
   `CTLineGetOffsetForStringIndex` and `CTLineCreateJustifiedLine` of such a line.
 - Mark offsets under a font matrix with a nonzero `b`.
+- `CTLineDraw` of a tabbed, justified or truncated line with an underline.
+- A font whose matrix leaves neither a width nor a height, beyond its runs' positions, advances, typographic
+  bounds, status and matrix: the line's measures, cutting and justifying it, and drawing and image bounds of
+  its runs.
 - Vertical text, run delegates and the attributes that have no implementation
   ([StringAttributes gaps](../../known-gaps/CoreText/StringAttributes.md)).

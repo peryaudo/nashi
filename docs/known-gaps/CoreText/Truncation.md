@@ -34,8 +34,8 @@ Sizes are in points. Each entry says what traps with the function's name and the
 - On a justified truncated line, `CTLineGetOffsetForStringIndex` traps where the source had offsets of its own, and
   cutting it again traps where the source had only lost its trailing white space. Observe the offsets of all
   indexes of such lines, and cuts of them.
-- `CTLineDraw` of a truncated or justified line, or of a line with a tab, traps (so does `CTFrameDraw` of a frame
-  with one). Observe the pixels of such lines.
+- `CTLineDraw` of a truncated or justified line, or of a line with a tab, draws the glyphs where its runs have them
+  ([Runs](../../spec/CoreText/Runs.md) U24); with an underline it traps. Observe the pixels of such a line.
 
 ## Other gaps
 

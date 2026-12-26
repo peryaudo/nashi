@@ -87,11 +87,14 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     guard matrix.isFinite, !line.cuts else { nashiUnimplemented(member) }
     // What a font without a width or a height draws is not recorded.
     guard line.attributes.allSatisfy({ $0.font.hasMeasurableMatrix }) else { nashiUnimplemented(member) }
-    // Nor is it recorded what a truncated or justified line, or one with a tab, draws.
-    guard line.composition == nil, !line.text.contains("\t") else { nashiUnimplemented(member) }
     // Core Graphics is sent to a foreground color that is none, and the process ends.
     precondition(!line.attributes.contains { $0.foreground == .other && $0.hasCoreTextForeground },
                  "CTLineDraw(_:_:): the foreground color is not a CGColor")
+    // A truncated or justified line, and one with a tab, draws its runs where they stand.
+    if line.composition != nil || line.text.contains("\t") {
+        drawRuns(of: line, context, member: member)
+        return
+    }
     var pen = Pen()
     var placed: [PlacedGlyph] = []
     var hanging: CGFloat = 0
@@ -130,6 +133,30 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     drawGlyphs(runs, in: context)
     // A line of a font with a matrix leaves the position (U26).
     if first.font.hasIdentityMatrix { context.textPosition.x += line.width }
+}
+
+private func drawRuns(of line: CTLine, _ context: CGContext, member: String) {
+    let matrix = context.textMatrix
+    guard line.width.isFinite else { nashiUnimplemented(member) }
+    var drawn: [(paint: RunPaint, glyphs: [(origin: CGPoint, commands: [(UInt8, [CGPoint])])])] = []
+    for run in line.glyphRuns(member: member) {
+        let asked = run.paint.attributes
+        // Where such a line puts an underline is not recorded.
+        guard asked.underline == 0, run.font.hasIdentityMatrix else { nashiUnimplemented(member) }
+        precondition(!(asked.foreground == .other && asked.hasCoreTextForeground),
+                     "CTLineDraw(_:_:): the foreground color is not a CGColor")
+        let paint = RunPaint(asked, member: member)
+        if drawn.last?.paint != paint { drawn.append((paint, [])) }
+        for index in 0..<run.count {
+            let position = run.positions[index]
+            let origin = CGPoint(x: matrix.tx + position.x, y: matrix.ty + position.y)
+            let move = matrix.withoutTranslation.concatenating(CGAffineTransform(translationX: origin.x, y: origin.y))
+            drawn[drawn.count - 1].glyphs.append(
+                (origin, run.font.outline(UInt32(run.glyphs[index]), of: run.faces[index], applying: move)))
+        }
+    }
+    drawGlyphs(drawn, in: context)
+    context.textPosition.x += line.width
 }
 
 public func CTFrameDraw(_ frame: CTFrame, _ context: CGContext) {
