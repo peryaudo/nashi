@@ -49776,6 +49776,23 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/task(id:name:priority:file:line:_:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/ViewTask/compile_View_task_id"
+    },
+    {
+      "name": "WiggleSymbolEffect.custom(angle:)",
+      "kind": "method",
+      "declaration": "func custom(angle: Angle) -> WiggleSymbolEffect",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/symbols/wigglesymboleffect/custom(angle:)-1f09q",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "Symbols/SymbolEffects/compile_WiggleSymbolEffect_custom_angle_Angle"
     }
   ]
 }

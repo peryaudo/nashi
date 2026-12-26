@@ -60,7 +60,7 @@ Every type is `Equatable`, `Hashable` and `Sendable`. No type is discrete withou
 - D4. The page of `cumulative` says it cancels the iterative variant, and that of `iterative` that it
   cancels the cumulative one. No other page says how two modifiers combine.
 - D5. `custom(angle:)` takes degrees, clockwise from the positive x axis. A second overload takes a
-  SwiftUI `Angle` (see the known gaps).
+  SwiftUI `Angle`; Nashi declares it in `SwiftUI`, where it traps (see the known gaps).
 
 ## Options
 
