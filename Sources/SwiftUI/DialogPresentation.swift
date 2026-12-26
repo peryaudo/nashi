@@ -375,7 +375,7 @@ private func pixel(_ value: CGFloat) -> CGFloat { (value * 3 - 0.001).rounded(.u
 
 @MainActor private func modifiers(_ font: UIFont, pitch: CGFloat) -> TextLayoutModifiers {
     var result = TextLayoutModifiers()
-    if pitch > 0, let stack = TextLineStack(font: font) { result.spacing = max(0, pitch - stack.step) }
+    if let stack = TextLineStack(font: font), pitch > stack.step { result.spacing = pitch - stack.lineHeight }
     return result
 }
 

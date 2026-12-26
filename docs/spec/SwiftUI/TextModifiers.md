@@ -82,6 +82,10 @@ S stands for `https://developer.apple.com/documentation/swiftui`, V for S/view, 
 
 - A probe reads a number of lines from the height: with a test font of line height `h` and no line spacing, `height / h`. With line spacing `s`,
   D7 suggests `n * h + (n - 1) * s`; question S1 confirms it.
+- One rule for the step from a line's top to the next: line height plus `s` where `s > 0`, else line height plus the leading. Only a text style's
+  system font has a leading here ([CustomFonts](CustomFonts.md) O16). So the spacing takes the leading's place, which D7's wording of `s` as the
+  room between two lines asks for; S1-S3 show it for a font without one. The reserved height of L7 is apart from this rule.
+- One rule for the blanks of a shortened line: no white space stands on either side of the ellipsis, under `head`, `middle` and `tail`.
 - Underline, strikethrough, `textSelection` and `multilineTextAlignment` are expected to change no frame; the probes confirm that (questions U1,
   V1, A1). Their drawing is checked on the target by the unit test.
 - [Text](Text.md) records an earlier golden, `SwiftUI/Text/height_constraint`: a text in too little height for all lines keeps a two-line frame at a
@@ -168,6 +172,13 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
 - E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
 
 ## Not probed
+
+- A text style's system font with a spacing: one, two and three lines at `largeTitle`, `body`, `footnote`, `caption2` and at a fixed size, with
+  `s` of 0, 0.5, 1, 1.7, 2, 5 and 10, baselines included, tells whether a positive `s` below the leading takes its place (the target) or the larger
+  of the two counts, and what an explicit 0 does; with `lineLimit(_:reservesSpace:)`, whether the reserved lines take the spacing.
+- The blanks beside an ellipsis: one-line texts in a test font of equal widths, cut before, on and after a blank and between two blanks, under
+  each mode, also with a no-break space, which the target leaves out like any white space, and one `middle` line in the default font.
+- Where an underline lies in the system font at 12, 17 and 34 points. The target places it by the metrics of the replacement face.
 
 - `reservesSpace: false` after an outer lower bound: the target leaves the bound. `...b` after one: the target drops it, as `a...` drops an
   outer upper bound.

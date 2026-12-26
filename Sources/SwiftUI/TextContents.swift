@@ -843,22 +843,22 @@ private struct StyledLayout {
             start = end
         }
     }
-    func metrics(_ runs: [StyledRun], _ style: StyledRun) -> (ascent: CGFloat, height: CGFloat, step: CGFloat) {
+    func metrics(_ runs: [StyledRun], _ style: StyledRun) -> (ascent: CGFloat, height: CGFloat, leading: CGFloat) {
         let all = runs.isEmpty ? [style] : runs
         // A shifted run keeps room where it would stand unshifted (attributed_spacing_against_modifiers).
         let ascent = all.map { $0.ascender + max(0, $0.baselineOffset) }.max()!
         let descent = all.map { $0.lineHeight - $0.ascender - min(0, $0.baselineOffset) }.max()!
         let leading = all.map { $0.step - $0.lineHeight }.max()!
-        return (ascent, ascent + descent, ascent + descent + leading)
+        return (ascent, ascent + descent, leading)
     }
     var placed: [(top: CGFloat, ascent: CGFloat, height: CGFloat)] = []
     var top: CGFloat = 0
     for line in lines {
-        let (ascent, height, step) = metrics(line.shown, line.style)
+        let (ascent, height, leading) = metrics(line.shown, line.style)
         if !placed.isEmpty, proposal.height.isFinite, top + height > proposal.height + 0.001 { break }
         if placed.count == modifiers.limited(lines.count) { break }
         placed.append((top, ascent, height))
-        top += step + modifiers.spacing
+        top += lineStep(lineHeight: height, leading: leading, spacing: modifiers.spacing)
     }
     if let floor = modifiers.lineFloor, floor > 1 { nashiUnimplemented("View.lineLimit(_:reservesSpace:) on a text of several styles") }
     var shown = lines.prefix(placed.count).map(\.shown)

@@ -6,10 +6,16 @@ import Foundation
 import UIKit
 internal import NashiFontBackend
 
-/// The distance from one line's top to the next: a text style's system font adds the style's leading
+/// The distance from one line's top to the next: the line spacing, where one is set, stands in the
+/// place of the leading (docs/spec/SwiftUI/TextModifiers.md, "Line spacing").
+internal func lineStep(lineHeight: CGFloat, leading: CGFloat, spacing: CGFloat) -> CGFloat {
+    lineHeight + (spacing > 0 ? spacing : leading)
+}
+
+/// A text style's system font has the style's leading
 /// (SwiftUI/SystemFont/fonts_heights_of_explicit_lines); a named font's leading does not count.
-internal func lineStep(_ font: UIFont) -> CGFloat {
-    font.fontName.hasPrefix("NashiSystem") ? font.lineHeight + font.leading : font.lineHeight
+internal func lineStep(_ font: UIFont, spacing: CGFloat = 0) -> CGFloat {
+    lineStep(lineHeight: font.lineHeight, leading: font.fontName.hasPrefix("NashiSystem") ? font.leading : 0, spacing: spacing)
 }
 
 internal struct TextLineStack {
@@ -18,7 +24,7 @@ internal struct TextLineStack {
 
     /// Nil for a font whose lines have no finite, positive height.
     init?(font: UIFont, spacing: CGFloat = 0) {
-        (lineHeight, step) = (font.lineHeight, lineStep(font) + spacing)
+        (lineHeight, step) = (font.lineHeight, lineStep(font, spacing: spacing))
         guard lineHeight.isFinite, lineHeight > 0, step.isFinite, step > 0 else { return nil }
     }
 

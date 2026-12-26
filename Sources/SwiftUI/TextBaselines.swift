@@ -24,7 +24,7 @@ internal struct TextBaselines {
     init?(lines: Int, font: UIFont, scale: CGFloat, spacing: CGFloat = 0) {
         guard lines > 0 else { return nil }
         first = (font.ascender * scale).rounded() / scale
-        last = (CGFloat(lines - 1) * (lineStep(font) + spacing) * scale).rounded(.up) / scale + first
+        last = (CGFloat(lines - 1) * lineStep(font, spacing: spacing) * scale).rounded(.up) / scale + first
     }
 
     /// A container has the topmost first baseline and the bottommost last one of its children.
