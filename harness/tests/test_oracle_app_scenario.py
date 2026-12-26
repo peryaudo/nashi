@@ -754,6 +754,47 @@ class DeviceStepTests(unittest.TestCase):
         private.keep.assert_called_once_with("step 1: Sunrise Lullaby")
 
 
+class PressStepTests(unittest.TestCase):
+    PRESS = {"id": "hold", "action": "press", "point": [0.5, 0.25], "duration": 1.5}
+
+    def manifest(self, step):
+        return DeviceStepTests.manifest(self, step)["steps"][1]
+
+    def test_a_press_names_its_place_as_a_tap_does_and_a_duration(self):
+        for target in ({"point": [0.5, 0.25]}, {"element": {"type": "button", "label": "Hold"}},
+                       {"coordinate": [{"width": [1, 2], "height": [1, 2], "region": [0, 0, 1, 1]}]}):
+            for duration in (0.5, 1, 3):
+                with self.subTest(target=target, duration=duration):
+                    step = {"id": "hold", "action": "press", "duration": duration, **target}
+                    self.assertEqual(self.manifest(step)["duration"], duration)
+
+    def test_a_duration_outside_the_bounds_or_elsewhere_is_refused(self):
+        for duration in (0.49, 3.01, 0, -1, True, "1", None, float("nan"), float("inf")):
+            with self.subTest(duration), self.assertRaisesRegex(ValueError, "press duration|scenario"):
+                self.manifest(dict(self.PRESS, duration=duration))
+        for name, step, said in (
+                ("no duration", {k: v for k, v in self.PRESS.items() if k != "duration"}, "press duration"),
+                ("no target", {"id": "hold", "action": "press", "duration": 1}, "action target"),
+                ("tap", dict(self.PRESS, action="tap"), "step fields")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, said):
+                self.manifest(step)
+
+    def test_the_replay_holds_the_finger_for_the_duration(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        tree = runner["compare"].loads(json.dumps(snapshot_node("UIWindow", [])))
+        steps = [{"id": "launch", "action": "launch", "wait": {}}, {**self.PRESS, "wait": {}},
+                 {"id": "tap", "action": "tap", "point": [0.5, 0.25], "wait": {}}]
+        records = [{"tree": tree} for _ in steps]
+        records[0]["waitHeldAtFirstReading"] = True
+        command = Mock()
+        with patch.dict(runner["replay_steps"].__globals__, {"capture": Mock(return_value=(tree, True))}), \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(runner["replay_steps"](command, steps, records), 0)
+        x, y = command.call_args_list[0].args[1].split(",")
+        self.assertEqual(command.call_args_list, [unittest.mock.call("tap", f"{x},{y}", "--long", "1.5"),
+                                                  unittest.mock.call("tap", f"{x},{y}")])
+
+
 class FailureHeadTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -1562,6 +1603,30 @@ fi
             self.assertTrue(ask(dict(job, screenshots=False), None)["ok"])
             self.assertEqual(daemon.job_app_scenario(dict(job, screenshots="yes"))["exit"], 2)
             upload.assert_not_called()
+
+    def test_screenshots_of_a_source_directory_go_to_the_bucket_under_it(self):
+        request = load("scenario_source_request", ROOT / "harness/oracle-request")
+        daemon = load("scenario_source_daemon", ROOT / "harness/oracle-daemon")
+        args = request.arguments(["--kind", "app-scenario", "--source-directory", "Tests/DemoApp", "--screenshots"])
+        job = dict(request.app_job_fields(args, "worktree"), id="test", kind="app-scenario", probes=[])
+        self.assertEqual((job["source_directory"], job["screenshots"]), ("Tests/DemoApp", True))
+        image = b"\x89PNG\r\n\x1a\nbody"
+        with tempfile.TemporaryDirectory() as tmp:
+            self.root = Path(tmp)
+            app = self.root / "Tests/DemoApp"
+            (app / "src").mkdir(parents=True)
+            (app / "fixtures").mkdir()
+            (app / "scenario.json").write_text(json.dumps({
+                "version": 1, "project": "Own.xcodeproj", "target": "Own", "fixtures": [],
+                "steps": [{"id": "launch", "action": "launch",
+                           "wait": {"snapshot": {"fixtures": [], "changed": False}}}]}))
+            result, sent, upload = DescribedAppTests.record(
+                self, daemon, {k: job[k] for k in ("source_directory", "screenshots")}, screenshot=image)
+        self.assertTrue(result["ok"], result)
+        self.assertTrue(sent["command"].endswith("--source-directory Tests/DemoApp --screenshots"), sent["command"])
+        key = result["steps"][0]["screenshot"]
+        self.assertRegex(key, r"\Ashots/mac/env/Tests/DemoApp/[0-9a-f]{64}/launch\.png\Z")
+        self.assertEqual(upload.call_args.args[:2], (image, key))
 
     def test_the_mac_answers_a_screenshot_request_with_simctl(self):
         def simctl(argv, timeout):

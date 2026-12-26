@@ -32,7 +32,6 @@ collapsible section are not documented as items and trap too.
 - A view too large to be lifted whole without leaving the menu no room is made smaller (at most 55% of the safe area's height).
 - A title or subtitle of an item stands on one line.
 - The open menu does not follow a change of state, and does not close when its source goes away; a tap closes it.
-- `nashi tap --long` is not implemented ([NashiHost/TapAndType](../NashiHost/TapAndType.md)). A long press is a finger of a live session that stays.
 
 ## A slow tap in scrolling content
 

@@ -17,6 +17,7 @@ final class ScenarioTests: XCTestCase {
         let orientation: String?
         let service: String?
         let answer: String?
+        let duration: Double?
         let reactivate: Bool?
         let wait: Wait
     }
@@ -158,7 +159,7 @@ final class ScenarioTests: XCTestCase {
             func tap(_ coordinate: XCUICoordinate, snapshot: SnapshotNode?) throws {
                 let point = coordinate.screenPoint
                 let frame = app.frame
-                var lines = ["Step \(step.id): tap at screen point \(point)",
+                var lines = ["Step \(step.id): \(step.action) at screen point \(point)",
                              "Application frame: \(frame)",
                              "In-process views under the point:"]
                 if let snapshot, frame.width > 0, frame.height > 0, !snapshot.rect.isNull {
@@ -172,7 +173,11 @@ final class ScenarioTests: XCTestCase {
                     lines.append("(no window snapshot or application frame)")
                 }
                 try Data((lines.joined(separator: "\n") + "\n").utf8).write(to: actionDiagnostic, options: .atomic)
-                coordinate.tap()
+                if let duration = step.duration {
+                    coordinate.press(forDuration: duration)
+                } else {
+                    coordinate.tap()
+                }
             }
             try captureState()
             switch step.action {
@@ -203,7 +208,7 @@ final class ScenarioTests: XCTestCase {
                         return
                     }
                 }
-            case "tap", "type":
+            case "tap", "press", "type":
                 let target = step.element.map { element($0, in: app) }
                 if let target, target.waitForExistence(timeout: step.coordinate == nil && step.point == nil ? 20 : 2), target.isHittable {
                     let snapshot = try requestSnapshot(timeout: 5)

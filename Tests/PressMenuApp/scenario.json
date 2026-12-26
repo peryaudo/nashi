@@ -1,0 +1,7 @@
+{"version": 1, "project": "project.yml", "target": "PressMenu", "logPrefix": "PressMenu: ", "fixtures": [],
+ "steps": [
+  {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "menu", "action": "press", "element": {"type": "staticText", "label": "Hold me"}, "point": [0.5, 0.541], "duration": 1,
+   "wait": {"type": "button", "label": "Copy item"}},
+  {"id": "copy", "action": "tap", "element": {"type": "button", "label": "Copy item"},
+   "wait": {"type": "staticText", "label": "Copied"}}]}

@@ -32,14 +32,14 @@ private func noteSessionReading(_ window: UIWindow) throws {
 internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
     let application = UIApplication.shared
     switch request {
-    case .tap, .focus, .type, .orientation:
+    case .tap, .focus, .type, .orientation, .fingerDown:
         if application.isAway { return .failure("app is not in the foreground") }
     default:
         break
     }
     // What an input sets going runs on the settled clock (docs/spec/NashiHost/VirtualClock.md).
     switch request {
-    case .tap, .focus, .type, .orientation, .appearance, .background, .foreground, .terminate:
+    case .tap, .focus, .type, .orientation, .appearance, .background, .foreground, .terminate, .fingerDown, .fingerUp:
         SessionClock.shared?.openWindow()
     default:
         break
@@ -87,6 +87,15 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         guard let window = UIWindow.keyWindow else { return .failure("session provides no screenshot") }
         window.layoutIfNeeded()
         return screenshot(window)
+    case .fingerDown(let x, let y):
+        guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
+        window.layoutIfNeeded()
+        guard window.screen.bounds.contains(CGPoint(x: x, y: y)) else { return .failure("tap lies outside the screen") }
+        sessionTouches.deliver(.touch(SessionTouches.requested, .began, x: x, y: y, time: nil))
+        return .success([])
+    case .fingerUp(let x, let y):
+        sessionTouches.deliver(.touch(SessionTouches.requested, .ended, x: x, y: y, time: nil))
+        return .success([])
     case .tap(let x, let y):
         guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
         let point = CGPoint(x: x, y: y)

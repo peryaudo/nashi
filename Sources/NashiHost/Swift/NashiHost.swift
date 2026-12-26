@@ -57,6 +57,8 @@ public final class SessionRequestServer {
                 return .failure("session provides no orientation")
             case .audio:
                 return .failure("session provides no audio state")
+            case .fingerDown, .fingerUp:
+                return .failure("session provides no held touch")
             @unknown default:
                 return .failure("unknown session request")
             }

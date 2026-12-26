@@ -5,10 +5,14 @@ import os
 import re
 import runpy
 import shutil
+import signal
+import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+import zlib
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
@@ -16,6 +20,7 @@ from hang_limit import HANG_LIMIT
 
 sys.dont_write_bytecode = True
 
+import recording_pixels
 from flow_steps import Steps
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +41,17 @@ for path in sorted((root / "oracle/queue").glob("*.json")):
     said = stub / "error"
     refusal = said.read_text() if said.exists() else "the app did not build"
     result["lines" if status == 0 else "error"] = ["a \u00e9"] if status == 0 else refusal
+    if status == 0 and job.get("screenshots"):
+        # As the daemon: the picture goes into the bucket and the step names it.
+        frame = [0, 0, 874, 402] if (stub / "sideways").exists() else [0, 0, 402, 874]
+        result["steps"] = [{"id": name, "tree": {"rootFrame": frame},
+                            "screenshot": "shots/mac/env/Tests/DemoApp/hash/%s.png" % name}
+                           for name in ("launch", "open")]
+        picture = stub / "picture.png"
+        for step in result["steps"]:
+            kept = stub / "bucket" / step["screenshot"]
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_bytes(picture.read_bytes())
     with open(stub / "jobs", "a") as log:
         log.write(json.dumps(job) + "\n")
     temporary = root / "oracle/results" / (job["id"] + ".tmp")
@@ -43,6 +59,61 @@ for path in sorted((root / "oracle/queue").glob("*.json")):
     path.unlink()
     temporary.rename(temporary.with_suffix(".json"))
 '''
+
+
+# The bucket is a directory of $STUB.
+R2 = r'''#!/usr/bin/env python3
+import os, pathlib, sys, time
+stub = pathlib.Path(os.environ["STUB"])
+command, key = sys.argv[1], sys.argv[2]
+kept = stub / "bucket" / key
+if command == "exists":
+    sys.exit(0 if kept.is_file() else 1)
+data = kept.read_bytes()
+if (stub / "hang").exists():
+    pathlib.Path(sys.argv[3]).write_bytes(data)
+    (stub / "reached").write_text(sys.argv[3])
+    time.sleep(600)
+pathlib.Path(sys.argv[3]).write_bytes(data)
+'''
+
+
+def png(width, height, color_at, depth=8, channels=4, filters=(0,)):
+    """A PNG whose pixel (x, y) is color_at(x, y), its rows filtered in turn by `filters`."""
+    step = channels * depth // 8
+    rows, previous = [], bytes(width * step)
+    for y in range(height):
+        raw = bytearray()
+        for x in range(width):
+            for value in (*color_at(x, y), 255)[:channels]:
+                raw += (value * 257).to_bytes(2, "big") if depth == 16 else bytes([value])
+        kind = filters[y % len(filters)]
+        line = bytearray()
+        for i, byte in enumerate(raw):
+            left = raw[i - step] if i >= step else 0
+            up, corner = previous[i], previous[i - step] if i >= step else 0
+            estimate = left + up - corner
+            distances = (abs(estimate - left), abs(estimate - up), abs(estimate - corner))
+            paeth = (left, up, corner)[distances.index(min(distances))]
+            line.append((byte - (0, left, up, (left + up) // 2, paeth)[kind]) & 255)
+        rows.append(bytes([kind]) + bytes(line))
+        previous = bytes(raw)
+
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+    header = struct.pack(">IIBBBBB", width, height, depth, 2 if channels == 3 else 6, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"sRGB", b"\0")
+            + chunk(b"IDAT", zlib.compress(b"".join(rows))) + chunk(b"IEND", b""))
+
+
+def made_up(x, y):
+    """A screen of 30 by 60 pixels, 10 by 20 points: gray, with a black and a white pixel."""
+    if (x, y) == (4, 5):
+        return 0, 0, 0
+    if (x, y) == (5, 4):
+        return 255, 255, 255
+    return 100 + x, 50 + y, 7
 
 
 class Script(unittest.TestCase):
@@ -58,7 +129,14 @@ class Script(unittest.TestCase):
                         GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
                         GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
         (self.root / "harness").mkdir(parents=True)
-        for name in ("app-recording", "flow_common.py", "oracle-request"):
+        (self.root / "tools").mkdir()
+        (self.root / "tools/r2").write_text(R2)
+        (self.root / "tools/r2").chmod(0o755)
+        (self.stub / "picture.png").write_bytes(png(30, 60, made_up, filters=(0, 1, 2, 3, 4)))
+        self.temporary = base / "tmp"
+        self.temporary.mkdir()
+        self.env["TMPDIR"] = str(self.temporary)
+        for name in ("app-recording", "flow_common.py", "oracle-request", "recording_pixels.py"):
             shutil.copy2(ROOT / "harness" / name, self.root / "harness" / name)
         (self.root / "harness/env.sh").write_text("")
         (self.root / "harness/oracle-daemon").write_text(DAEMON)
@@ -214,6 +292,199 @@ print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True,
                 self.assertEqual(self.record(1)["status"], "refused")
         self.assertEqual(self.jobs(), [])
 
+    RECT = {"step": "open", "rect": [1, 1, 2, 1]}
+    ROW = {"step": "open", "line": "horizontal", "at": [1, 2], "pixels": 3}
+    COLUMN = {"step": "launch", "line": "vertical", "at": [2, 1], "pixels": 2}
+    PIXELS = "Tests/DemoApp/recorded-pixels.json"
+    TREES = "Tests/DemoApp/recorded-trees.json"
+
+    def measure_request(self, *measurements, steps=None):
+        entry = {"kind": "app-scenario", "measurements": list(measurements)}
+        if steps:
+            entry["steps"] = steps
+        self.write("Tests/DemoApp/scenario.json", json.dumps({"steps": [{"id": "launch"}, {"id": "open"}]}))
+        self.write(REQUEST, json.dumps({"version": 1, "source": "Tests/DemoApp", "recordings": [entry]}))
+        self.commit()
+
+    def committed(self, name):
+        return json.loads(self.git(self.wt, "show", "HEAD:" + name))
+
+    def test_each_measurement_of_a_made_up_picture_is_committed_beside_its_request(self):
+        self.measure_request(self.RECT, self.ROW, self.COLUMN)
+        self.assertEqual(self.record(), {"status": "recorded", "paths": [self.TREES, self.PIXELS]})
+        (job,) = self.jobs()
+        self.assertEqual((job["screenshots"], job["source_directory"]), (True, "Tests/DemoApp"))
+        trees = self.git(self.wt, "show", "HEAD:" + self.TREES)
+        self.assertNotIn("screenshot", trees)
+        self.assertNotIn("shots/", trees)
+        self.assertEqual(trees, json.dumps(json.loads(trees), indent=1) + "\n")
+        said = self.git(self.wt, "show", "HEAD:" + self.PIXELS)
+        self.assertNotIn("shots/", said)
+        rect, row, column = json.loads(said)["measurements"]
+        beside = dict(scale=3, size=[30, 60], profile="sRGB")
+        # Pixels 3..8 by 3..5: x averages 5.5, y 4; the black and the white pixel are in it.
+        inside = [made_up(x, y) for y in range(3, 6) for x in range(3, 9)]
+        self.assertEqual(rect, dict(beside, step="open", request=self.RECT, pixels=18,
+                                    mean=[round(sum(c[i] for c in inside) / 18, 2) for i in range(3)],
+                                    darkest=[0, 0, 0], lightest=[255, 255, 255]))
+        self.assertEqual(row, dict(beside, step="open", request=self.ROW,
+                                   values=[[103, 56, 7], [104, 56, 7], [105, 56, 7]]))
+        self.assertEqual(column, dict(beside, step="launch", request=self.COLUMN,
+                                      values=[[106, 53, 7], [106, 54, 7]]))
+        self.assertEqual(list(self.temporary.iterdir()), [])
+        self.assertEqual(self.git(self.wt, "status", "--porcelain"), "")
+
+    def test_new_measurements_are_taken_from_the_kept_pictures_and_old_ones_of_a_dropped_one_are_not(self):
+        self.measure_request(self.RECT)
+        self.record()
+        trees = self.git(self.wt, "show", "HEAD:" + self.TREES)
+        self.assertEqual(self.record()["status"], "current")
+        self.measure_request(self.ROW)
+        self.assertEqual(self.record()["status"], "recorded")
+        self.assertEqual(len(self.jobs()), 1)
+        self.assertEqual(self.git(self.wt, "show", "HEAD:" + self.TREES), trees)
+        self.assertEqual([m["request"] for m in self.committed(self.PIXELS)["measurements"]], [self.ROW])
+        shutil.rmtree(self.stub / "bucket")
+        self.measure_request(self.COLUMN)
+        self.assertEqual(self.record()["status"], "recorded")
+        self.assertEqual(len(self.jobs()), 2)
+        self.assertEqual([m["request"] for m in self.committed(self.PIXELS)["measurements"]], [self.COLUMN])
+        # A changed source is another input, whatever the bucket holds.
+        self.write("Tests/DemoApp/src/main.swift", "// changed\n")
+        self.commit()
+        self.record()
+        self.assertEqual(len(self.jobs()), 3)
+
+    def test_a_request_without_measurements_asks_for_no_picture_and_keeps_no_numbers(self):
+        plain = json.dumps({"version": 1, "source": "Tests/DemoApp", "recordings": [{"kind": "app-scenario"}]})
+        self.write(REQUEST, plain)
+        self.commit()
+        self.assertEqual(self.record(), {"status": "recorded", "paths": [self.TREES]})
+        self.assertNotIn("screenshots", self.jobs()[0])
+        self.assertFalse((self.stub / "bucket").exists())
+        self.measure_request(self.RECT)
+        self.record()
+        self.assertTrue(self.git(self.wt, "ls-files", self.PIXELS))
+        self.write(REQUEST, plain)
+        self.commit()
+        asked = len(self.jobs())
+        self.assertEqual(self.record()["paths"], [self.TREES])
+        self.assertEqual(len(self.jobs()), asked)
+        self.assertEqual(self.git(self.wt, "ls-files", self.PIXELS), "")
+        self.assertFalse((self.wt / self.PIXELS).exists())
+        self.assertEqual(self.git(self.wt, "status", "--porcelain"), "")
+
+    def test_a_request_beyond_the_bounds_is_refused_before_asking(self):
+        rect, line = {"step": "launch", "rect": [0, 0, 1, 1]}, dict(self.ROW, pixels=128)
+        cases = {"unknown step": [dict(self.RECT, step="absent")], "rectangles": [rect] * 61,
+                 "lines": [line] * 41, "length": [dict(line, pixels=129)], "none": [],
+                 "negative": [dict(rect, rect=[-1, 0, 1, 1])], "empty": [dict(rect, rect=[0, 0, 0, 1])],
+                 "infinite": [dict(rect, rect=[0, 0, 1e999, 1])], "extra": [dict(rect, extra=1)],
+                 "boolean": [dict(line, pixels=True)]}
+        for name, measurements in cases.items():
+            with self.subTest(name):
+                shutil.rmtree(Path(self.env["NASHI_STATE_DIR"]), ignore_errors=True)
+                self.measure_request(*measurements)
+                self.assertEqual(self.record(1)["status"], "refused")
+        shutil.rmtree(Path(self.env["NASHI_STATE_DIR"]), ignore_errors=True)
+        # A step beyond the recorded ones is unknown too.
+        self.measure_request(self.RECT, steps=1)
+        self.assertIn("unknown step", self.record(1)["error"])
+        self.assertEqual(self.jobs(), [])
+        self.measure_request(*[rect] * 60, *[dict(line, at=[0, 0], pixels=30)] * 40)
+        self.assertEqual(self.record()["status"], "recorded")
+
+    def test_apps_of_apps_are_never_measured(self):
+        self.write("apps/own/scenario.json", json.dumps({"steps": [{"id": "open"}]}))
+        self.write(REQUEST, json.dumps({"version": 1, "source": "apps/own",
+                                        "recordings": [{"kind": "app-scenario", "measurements": [self.RECT]}]}))
+        self.commit()
+        self.assertIn("under Tests/", self.record(1)["error"])
+        self.assertEqual(self.jobs(), [])
+
+    def test_a_rectangle_off_the_screen_a_sideways_step_and_an_unreadable_picture_are_refused(self):
+        for name, measurement, said in (("right", {"step": "open", "rect": [9, 0, 2, 1]}, "leaves the screen"),
+                                        ("below", dict(self.COLUMN, at=[0, 19.5]), "leaves the screen"),
+                                        ("no pixel", {"step": "open", "rect": [1, 1, 0.01, 1]}, "holds no pixel")):
+            with self.subTest(name):
+                shutil.rmtree(Path(self.env["NASHI_STATE_DIR"]), ignore_errors=True)
+                self.measure_request(measurement)
+                self.assertIn(said, self.record(1)["error"])
+                self.assertEqual(self.git(self.wt, "ls-files", self.PIXELS), "")
+        # The recording is committed, and the repaired request is measured from the same pictures.
+        asked = len(self.jobs())
+        self.measure_request(self.RECT)
+        self.assertEqual(self.record()["status"], "recorded")
+        self.assertEqual(len(self.jobs()), asked)
+        for name, spoil, said in (("damaged", lambda: (self.stub / "picture.png").write_bytes(b"not a picture"),
+                                   "not a PNG"),
+                                  ("sideways", lambda: ((self.stub / "sideways").touch(), (self.stub / "picture.png")
+                                                        .write_bytes(png(30, 60, made_up))), "on its side")):
+            with self.subTest(name):
+                shutil.rmtree(Path(self.env["NASHI_STATE_DIR"]), ignore_errors=True)
+                shutil.rmtree(self.stub / "bucket")
+                spoil()
+                self.write("Tests/DemoApp/src/main.swift", f"// {name}\n")
+                self.commit()
+                self.assertIn(said, self.record(1)["error"])
+                self.assertFalse((self.wt / self.PIXELS).exists())
+                self.assertEqual(list(self.temporary.iterdir()), [])
+
+    def test_a_failed_upload_is_refused_and_names_no_picture(self):
+        self.measure_request(self.RECT)
+        self.answer(4)
+        (self.stub / "error").write_text("tools/r2 put did not store shots/mac/env/Tests/DemoApp/h/open.png (status 1)")
+        said = self.record(1)["error"]
+        self.assertIn("did not store <a picture>", said)
+        self.assertNotIn("shots/", said)
+        self.assertEqual(self.git(self.wt, "ls-files", self.TREES, self.PIXELS), "")
+
+    def test_the_copy_of_a_picture_is_removed_when_a_signal_ends_the_step(self):
+        self.measure_request(self.RECT)
+        (self.stub / "hang").touch()
+        for number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+            with self.subTest(number):
+                (self.stub / "reached").unlink(missing_ok=True)
+                process = subprocess.Popen([str(self.root / "harness/app-recording"), "14", ITEM], cwd=self.wt,
+                                           env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                           start_new_session=True)
+                try:
+                    deadline = time.monotonic() + HANG_LIMIT
+                    while not (self.stub / "reached").exists() or not (self.stub / "reached").read_text():
+                        self.assertIsNone(process.poll())
+                        self.assertLess(time.monotonic(), deadline)
+                        time.sleep(0.01)
+                    copy = Path((self.stub / "reached").read_text())
+                    self.assertTrue(copy.exists())
+                    self.assertFalse(copy.is_relative_to(self.root))
+                    process.send_signal(number)
+                    self.assertNotEqual(process.wait(HANG_LIMIT), 0)
+                    self.assertFalse(copy.parent.exists())
+                finally:
+                    if process.poll() is None:
+                        os.killpg(process.pid, signal.SIGKILL)
+                        process.wait()
+
+
+class Decoder(unittest.TestCase):
+    def test_every_filter_depth_and_kind_gives_the_same_pixels(self):
+        def color(x, y):
+            return (x * 37 + y) % 256, (y * 91 + x * x) % 256, (x + y * 13) % 256
+        for depth in (8, 16):
+            for channels in (3, 4):
+                for kind in range(5):
+                    with self.subTest(depth=depth, channels=channels, kind=kind):
+                        picture = recording_pixels.Picture(png(7, 5, color, depth, channels, (kind,)))
+                        self.assertEqual([picture.pixel(x, y) for y in range(5) for x in range(7)],
+                                         [list(color(x, y)) for y in range(5) for x in range(7)])
+
+    def test_a_cut_or_changed_picture_is_refused(self):
+        data = png(4, 4, lambda x, y: (1, 2, 3))
+        changed = data[:40] + bytes([data[40] ^ 1]) + data[41:]
+        for name, spoiled in (("cut", data[:-20]), ("changed", changed), ("empty", b"")):
+            with self.subTest(name), self.assertRaises(recording_pixels.Unmeasurable):
+                recording_pixels.Picture(spoiled).pixel(3, 3)
+
 
 class FlowSteps(Steps):
     def __init__(self, reports):
@@ -305,6 +576,7 @@ class Guard(unittest.TestCase):
         recording = runpy.run_path(str(ROOT / ".claude/hooks/pretool.py"))["RECORDING_PATH"]
         for path, held in (("Tests/A/recorded-trees.json", True), ("Tests/A/recorded-launch.json", True),
                            ("Tests/A.recorded-launch.json", True), ("Tests/app-recordings/A.json", False),
+                           ("Tests/A/recorded-pixels.json", True),
                            ("Tests/A/scenario.json", False), ("apps/a/recorded-trees.json", False)):
             with self.subTest(path):
                 self.assertEqual(bool(protected.match(path)), held)

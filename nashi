@@ -2720,8 +2720,8 @@ def input_session(root, args):
     if args.command == "tap":
         if args.count > 1:
             raise UnimplementedInput("unimplemented API reached: nashi tap --count (multi-tap delivery)")
-        if args.long is not None:
-            raise UnimplementedInput("unimplemented API reached: nashi tap --long (timed touch delivery)")
+        if args.long is not None and args.long > LONGEST_ADVANCE:
+            raise ValueError(f"nashi tap --long takes at most {LONGEST_ADVANCE} seconds")
     elif args.submit:
         raise UnimplementedInput("unimplemented API reached: nashi type --submit (return-key delivery)")
 
@@ -2737,7 +2737,19 @@ def input_session(root, args):
 
     if args.command == "tap":
         x, y = input_point(directory, args.selector, args.nth)
-        send(3, f"{x},{y}")
+        if args.long is None:
+            send(3, f"{x},{y}")
+        else:
+            # The finger stays down while the session's clock moves on by the duration.
+            send(21, f"{x},{y}")
+            try:
+                advance = f"advance {max(1, round(args.long * 1e9))}".encode("ascii")
+                session_request(directory, 20, args.command, advance)
+                import nashi_notifications
+                nashi_notifications.command(directory, "s")
+                rest(directory, args.command)
+            finally:
+                send(22, f"{x},{y}")
     else:
         if not 0 < len(args.text.encode("utf-8")) <= 1_048_576:
             raise ValueError("input payload must contain 1 to 1048576 bytes")

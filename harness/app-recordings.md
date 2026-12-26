@@ -18,6 +18,7 @@ replaced by `_`:
  "recordings": [{"kind": "app-scenario", "steps": 1}, {"kind": "app-launch"}]}
 ```
 
+An `app-scenario` entry may also name `measurements` ("Measurements" below).
 No other field is allowed, and no kind may be named twice. `source` is a
 directory below `Tests/` whose components hold ASCII letters, digits, `_` and
 `-`. Its files and the request file are committed before the flow asks.
@@ -38,14 +39,66 @@ launch when the first step is the launch, and without it all steps run.
 `tools/app-scenario --source-directory <source>` reads the recorded trees, and
 `tools/app-launch-log <app directory> <response>` the launch log.
 
+A step of the scenario is a `launch`, `tap`, `press`, `type`, `rotate` or `permission`; `press` is a
+long press of `duration` 0.5 to 3 seconds (oracle/README.md).
+
+## Measurements
+
+Numbers of what stands in the simulator's whole-screen picture after a step:
+
+```json
+{"kind": "app-scenario", "steps": 2,
+ "measurements": [
+   {"step": "open", "rect": [16, 120, 200, 40]},
+   {"step": "open", "line": "horizontal", "at": [0, 200.5], "pixels": 128}
+ ]}
+```
+
+`step` is the id of a recorded step. `rect` is `[x, y, width, height]` in points of the screen; a
+`line` is one pixel wide, `horizontal` or `vertical`, begins at `at` (points) and is `pixels` long,
+at most 128. A request takes at most 60 rectangles and 40 lines. Points become pixel edges at 3
+pixels a point, rounded half up, and a measurement that leaves the screen or holds no pixel is
+refused. So is a step with the device on its side.
+
+The flow then asks with `--screenshots`. The daemon puts the pictures in the bucket, the flow reads
+them into a directory outside every worktree that it removes when it ends, also by SIGTERM, SIGINT
+or SIGHUP, and no worker is given a picture or its name. `<source>/recorded-trees.json` is
+committed as it would be without pictures, and the numbers as `<source>/recorded-pixels.json`,
+protected like the other recordings (version 1):
+
+```json
+{"version": 1, "input": "<hash of the source, the entry and the measurements>",
+ "measurements": [
+  {"step": "open", "request": {"step": "open", "rect": [16, 120, 200, 40]}, "scale": 3,
+   "size": [1206, 2622], "profile": "sRGB", "pixels": 72000,
+   "mean": [242.5, 242.5, 247.0], "darkest": [0, 0, 0], "lightest": [255, 255, 255]},
+  {"step": "open", "request": {"step": "open", "line": "horizontal", "at": [0, 200.5], "pixels": 2},
+   "scale": 3, "size": [1206, 2622], "profile": "sRGB", "values": [[255, 255, 255], [198, 198, 200]]}
+ ]}
+```
+
+Entries are in the order of the request. A color is `[red, green, blue]` as the picture stores it,
+in 8 bits (a 16-bit picture is rounded); `profile` is the picture's own color profile (`sRGB`, the
+name of its ICC profile, or `null`), by which no value is converted. `darkest` and `lightest` are the
+first pixels, row by row, of the lowest and highest luminance (Rec. 709 weights of the stored
+values); `mean` is per channel to two places.
+
+When only the measurements change, the pictures of the same input are measured again without a run
+on the simulator, as long as the bucket has them; otherwise the app is recorded again. A change of
+the source, the entry or the measurements removes the old file first, so a refusal leaves no numbers
+of an earlier request. A picture that is gone after a new run, or cannot be read, is a refusal that
+says so. Apps marked private are under `apps/`, which `source` cannot name, so nothing of them is
+measured into git.
+
 ## Commits
 
-Each response is committed as `harness/oracle-request` printed it, one commit
+Each response is committed as `harness/oracle-request` printed it (without the pictures' names,
+when the request has measurements), one commit
 each, with the trailer `App-Recording-Input`. It names the committed source,
 without its recordings, and the request entry. A later step asks again only
 when that value changes or the file is not the one committed.
 
-Only the flow writes the three paths above. The pre-tool hook refuses a
+Only the flow writes the three paths above and `recorded-pixels.json`. The pre-tool hook refuses a
 worker's write or removal, `harness/run-flow` stops an implementer step that
 changed one, and `harness/land` treats an uncommitted change to one as
 protected.

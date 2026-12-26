@@ -46,7 +46,7 @@ RG_SHORT_SWITCHES = frozenset(".0abcFhHiIlLnoNpqPsSuUvVwxz")
 GREP_SHORT_SWITCHES = frozenset("abchHiIlLnOoqrsRuvVwxzZEFGPyU")
 GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|(?:PASSING|VARYING)\.txt$|STATUS\.json$|quarantine\.txt$)")
 # Oracle recordings of an item's own test app (harness/app-recordings.md).
-RECORDING_PATH = re.compile(r"^Tests/(?:.*/)?(?:recorded-trees|(?:[^/]*\.)?recorded-launch)\.json$", re.I)
+RECORDING_PATH = re.compile(r"^Tests/(?:.*/)?(?:recorded-trees|recorded-pixels|(?:[^/]*\.)?recorded-launch)\.json$", re.I)
 RECORDING_MESSAGE = "only the flow writes the oracle's recordings of a test app (harness/app-recordings.md, PROMPT.md §2.3 item 3)."
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
 # Rules reserved for the planner and console, and what a worker edits only in an item worktree whose id

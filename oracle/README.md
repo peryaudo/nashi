@@ -392,7 +392,9 @@ the project, and the description and generated project below, are in that
 directory of `src/`; the whole `src/` is still sent, the daemon passes the
 directory to the Mac runner as `--project-directory`, and `tools/app-scenario`
 builds and runs it.
-`--screenshots` adds the optional boolean `screenshots` field. When true, the
+`--screenshots` adds the optional boolean `screenshots` field. It goes with
+`--source-directory` as with `--app`, and `harness/app-recording` passes it for a request with
+measurements (harness/app-recordings.md). When true, the
 Mac runner captures the simulator's screen with `xcrun simctl io` once each
 step's snapshot is accepted, and the daemon puts the PNG into the bucket and
 its key into the step's `screenshot`:
@@ -495,9 +497,11 @@ launch arguments, and two arrays:
   run. For a prefix, all fixtures remain available and only those required
   by the selected snapshot waits must be served.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
-  followed by `tap`, `type`, `rotate` or `permission`), and a `wait` element query or snapshot wait.
-  Tap and type specify an `element`, `coordinate`, or direct `point`, and type
-  specifies nonempty `text`. Launch may specify
+  followed by `tap`, `press`, `type`, `rotate` or `permission`), and a `wait` element query or snapshot wait.
+  Tap, press and type specify an `element`, `coordinate`, or direct `point`, and type
+  specifies nonempty `text`. `press` also has `duration`, a number of seconds from 0.5 to 3: the
+  runner holds its finger at the place for that long (`press(forDuration:)`), and the replay runs
+  `nashi tap <point> --long <duration>`. Launch may specify
   Boolean `reactivate` to press Home after launch, wait for the app to enter
   the background, then activate the same app before waiting for its content.
   The Countries scenario launches directly. The oracle landing run reported

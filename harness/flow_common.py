@@ -690,7 +690,8 @@ class ItemStart:
         return (f"If the goal needs the oracle's recordings of a test app, write Tests/app-recordings/{self.slug}.json "
                 "as harness/app-recordings.md says and commit it with the app. The flow records after your step and "
                 "hands you the committed paths, so put what waits for them in open, not unmet. Make no oracle "
-                "request and never edit a recording.")
+                "request and never edit a recording. For colors and pixels of the simulator's screen, name "
+                "measurements in the request, whose numbers the flow commits as recorded-pixels.json.")
 
     def implement(self, task, phase="Work"):
         self.enter(phase)

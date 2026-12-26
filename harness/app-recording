@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+import recording_pixels
 from flow_common import compact, parse_json
 
 VERSION = 1
@@ -101,7 +102,12 @@ def read_request(path):
     wanted, kinds = [], set()
     for entry in entries:
         kind = entry.get("kind") if isinstance(entry, dict) else None
-        if kind == "app-scenario" and set(entry) <= {"kind", "steps"}:
+        if kind == "app-scenario" and set(entry) <= {"kind", "steps", "measurements"}:
+            if "measurements" in entry:
+                try:
+                    recording_pixels.check_requests(entry["measurements"], step_ids(source, entry.get("steps")))
+                except recording_pixels.Unmeasurable as error:
+                    raise Invalid(f"{path}: {error}") from error
             steps = entry.get("steps")
             if "steps" in entry and (type(steps) is not int or not 1 <= steps <= 30):
                 raise Invalid(f"{path}: steps must be an integer from 1 to 30")
@@ -116,7 +122,7 @@ def read_request(path):
             output = f"{source}.recorded-launch.json" if nested is None else f"{source}/recorded-launch.json"
         else:
             raise Invalid(f'{path}: a recording is {{"kind": "app-launch"}} or '
-                          '{"kind": "app-scenario"} with an optional "steps"')
+                          '{"kind": "app-scenario"} with an optional "steps" and "measurements"')
         if kind in kinds:
             raise Invalid(f"{path}: {kind} is named twice")
         kinds.add(kind)
@@ -124,7 +130,30 @@ def read_request(path):
         if found is not None and not stat.S_ISREG(found):
             raise Invalid(f"{output} must be a regular file or absent")
         wanted.append((entry, ["--kind", kind, *arguments], output))
+    if "app-scenario" in kinds:
+        found = mode(pixels_file(source))
+        if found is not None and not stat.S_ISREG(found):
+            raise Invalid(f"{pixels_file(source)} must be a regular file or absent")
     return source, wanted
+
+
+def pixels_file(source):
+    return f"{source}/recorded-pixels.json"
+
+
+def step_ids(source, limit):
+    """The ids of the scenario's steps that a recording of `limit` steps runs."""
+    name = f"{source}/scenario.json"
+    found = mode(name)
+    if found is None or not stat.S_ISREG(found):
+        raise Invalid(f"{name} must be a regular file")
+    try:
+        ids = [step["id"] for step in parse_json(Path(name).read_text(encoding="utf-8"))["steps"]]
+    except (ValueError, RecursionError, KeyError, TypeError) as error:
+        raise Invalid(f"{name} holds no list of steps with ids") from error
+    if not all(isinstance(identifier, str) for identifier in ids):
+        raise Invalid(f"{name} holds no list of steps with ids")
+    return ids[:limit] if type(limit) is int else ids
 
 
 def input_key(source, entry, outputs):
@@ -175,6 +204,18 @@ def ask(arguments, kind):
                  + (done.stderr or done.stdout).decode(errors="replace").strip()[-2000:])
 
 
+def remove(milestone, output):
+    """Takes away numbers that are not those of the request and the source as they are now."""
+    if not git("ls-files", "--", output):
+        if mode(output) is not None:
+            os.remove(output)
+        return
+    git("rm", "-q", "-f", "--", output)
+    message = (f"[M{milestone}][conformance] Drop stale measurements\n\n"
+               f"They are not of the request and source now committed:\n{output}.\n")
+    git("commit", "-q", "-F", "-", "--", output, data=message.encode())
+
+
 def commit(milestone, output, data, key):
     fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
     with os.fdopen(fd, "wb") as stream:
@@ -184,6 +225,81 @@ def commit(milestone, output, data, key):
     message = (f"[M{milestone}][conformance] Record an app for the oracle\n\n"
                f"The oracle daemon's response, as returned, in\n{output}.\n\n{TRAILER}: {key}\n")
     git("commit", "-q", "-F", "-", "--", output, data=message.encode())
+
+
+def pictures_file(slug):
+    """Where the bucket's names of the last pictures of an item are kept, which no commit holds."""
+    return Path(state_directory(), "app-recording-pictures", slug)
+
+
+def kept_pictures(slug, key, steps):
+    """{step: bucket key} of the pictures made from the input `key`, or None."""
+    path = pictures_file(slug)
+    found = mode(path)
+    if found is None:
+        return None
+    try:
+        document = parse_json(path.read_text(encoding="utf-8")) if stat.S_ISREG(found) else None
+        kept, made_from = document["steps"], document["input"]
+        if not all(isinstance(value, str) for value in [made_from, *kept.values()]):
+            raise TypeError
+    except (ValueError, RecursionError, KeyError, TypeError, AttributeError) as error:
+        raise Failed(f"invalid record of pictures: {path}") from error
+    return kept if made_from == key and set(steps) <= set(kept) else None
+
+
+def scenario_steps(data, output):
+    """A recording, its steps by id, and those at which the app's window is wider than tall."""
+    try:
+        document = parse_json(data.decode("utf-8"))
+        steps = {step["id"]: step for step in document["steps"]}
+        sideways = {name for name, step in steps.items()
+                    if step["tree"]["rootFrame"][2] > step["tree"]["rootFrame"][3]}
+    except (ValueError, RecursionError, KeyError, TypeError, IndexError) as error:
+        raise Failed(f"{output} holds no steps with trees") from error
+    return document, steps, sideways
+
+
+def record_measured(milestone, slug, source, entry, arguments, output, outputs, checkout):
+    """An app-scenario with measurements: the paths committed, or None if the oracle did not answer."""
+    measurements = entry["measurements"]
+    key = input_key(source, {k: v for k, v in entry.items() if k != "measurements"}, outputs)
+    numbers_key = hashlib.sha256(f"{key}\0{compact(measurements)}".encode()).hexdigest()
+    pixels = pixels_file(source)
+    trees_current = current(output, key)
+    if trees_current and current(pixels, numbers_key):
+        return []
+    remove(milestone, pixels)
+    steps = list(dict.fromkeys(one["step"] for one in measurements))
+    committed, numbers = [], None
+    top = os.getcwd()
+    try:
+        kept = kept_pictures(slug, key, steps) if trees_current else None
+        if kept is not None:
+            sideways = scenario_steps(Path(output).read_bytes(), output)[2]
+            try:
+                numbers = recording_pixels.measure_all(measurements, kept, sideways, top)
+            except recording_pixels.Gone:
+                pass  # The bucket drops pictures after a while: the simulator is asked again.
+        if numbers is None:
+            data = ask(arguments + ["--screenshots"] + checkout, entry["kind"])
+            if data is None:
+                return None
+            document, by_id, sideways = scenario_steps(data, "the response")
+            keys = {name: step.pop("screenshot", None) for name, step in by_id.items()}
+            if not all(isinstance(value, str) for value in keys.values()) or not set(steps) <= set(keys):
+                raise Failed("the response does not name the pictures that were asked for")
+            # As harness/oracle-request prints a response without pictures.
+            commit(milestone, output, (json.dumps(document, indent=1) + "\n").encode(), key)
+            committed.append(output)
+            path = pictures_file(slug)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(compact(dict(input=key, steps=keys)) + "\n")
+            numbers = recording_pixels.measure_all(measurements, keys, sideways, top)
+    except recording_pixels.Unmeasurable as error:
+        raise Invalid(f"the flow could not measure the pictures: {error}") from error
+    commit(milestone, pixels, recording_pixels.document(numbers, numbers_key), numbers_key)
+    return committed + [pixels]
 
 
 def clipped(text):
@@ -353,7 +469,7 @@ def record_tests(milestone, path, request, checkout):
     if request is None:
         return dict(status="none")
     source, wanted = request
-    outputs = {f"{source}/recorded-trees.json", f"{source}/recorded-launch.json"}
+    outputs = {f"{source}/recorded-trees.json", f"{source}/recorded-launch.json", pixels_file(source)}
     status = git("status", "--porcelain", "--no-renames", "-z", "--untracked-files=all", "--", path, source)
     # An output an interrupted run left is recorded again.
     dirty = [name for line in status.split(b"\0") if line and (name := os.fsdecode(line[3:])) not in outputs]
@@ -361,8 +477,19 @@ def record_tests(milestone, path, request, checkout):
         raise Invalid("commit these before the flow records the app: " + ", ".join(dirty[:10]))
     if not git("ls-files", "--", path) or not git("ls-files", "--", source):
         raise Invalid(f"{path} and the files of {source} must be committed")
-    recorded = []
+    recorded, paths = [], []
     for entry, arguments, output in wanted:
+        paths.append(output)
+        if entry["kind"] == "app-scenario":
+            if "measurements" in entry:
+                committed = record_measured(milestone, item.replace("/", "_"), source, entry, arguments, output,
+                                            outputs, checkout)
+                if committed is None:
+                    return dict(status="waiting", paths=recorded)
+                recorded += committed
+                paths.append(pixels_file(source))
+                continue
+            remove(milestone, pixels_file(source))
         key = input_key(source, entry, outputs)
         if current(output, key):
             continue
@@ -371,7 +498,7 @@ def record_tests(milestone, path, request, checkout):
             return dict(status="waiting", paths=recorded)
         commit(milestone, output, data, key)
         recorded.append(output)
-    return dict(status="recorded" if recorded else "current", paths=[output for _, _, output in wanted])
+    return dict(status="recorded" if recorded else "current", paths=paths)
 
 
 def main(argv):
@@ -382,7 +509,7 @@ def main(argv):
         try:
             report = record(*argv)
         except Invalid as error:
-            text = clipped(str(error))
+            text = recording_pixels.redact(clipped(str(error)))
             count = count_refusal(argv[1])
             report = dict(status="refused", error=text, final=count > REFUSAL_LIMIT)
     except (Failed, OSError, UnicodeError) as error:

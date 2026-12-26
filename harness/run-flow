@@ -40,7 +40,7 @@ ROUND_LIMITS = {
     "agent starts": ("NASHI_FLOW_AGENT_LIMIT", 200),
 }
 PROTECTED = re.compile(r"conformance/(?:(?:probes|holdout|goldens|regressions)/|(?:PASSING\.txt|STATUS\.json|quarantine\.txt)\Z)"
-                       r"|Tests/(?:.*/)?(?:recorded-trees|(?:[^/]*\.)?recorded-launch)\.json\Z")
+                       r"|Tests/(?:.*/)?(?:recorded-trees|recorded-pixels|(?:[^/]*\.)?recorded-launch)\.json\Z")
 RULES = re.compile(r"harness/|tools/|\.claude/|(?:Makefile|Package\.swift|PROMPT\.md|CLAUDE\.md)\Z")
 
 

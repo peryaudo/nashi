@@ -18,6 +18,9 @@ public enum SessionRequest {
     case audio
     case tap(Double, Double)
     case focus(Double, Double)
+    /// A finger that stays on the screen between the two requests.
+    case fingerDown(Double, Double)
+    case fingerUp(Double, Double)
     case type(String)
     case background, foreground, terminate
     case appearance(dark: Bool)
@@ -159,7 +162,7 @@ public final class SessionTransport {
             }
             live(try duplicate(client))
             return true
-        case 3, 4, 6:
+        case 3, 4, 6, 21, 22:
             guard let size = readBytes(client, count: 4) else {
                 Self.sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))
                 return true
@@ -171,14 +174,19 @@ public final class SessionTransport {
                 Self.sendResponse(client, status: 1, bytes: Array("invalid input payload".utf8))
                 return true
             }
-            if request == 3 || request == 6 {
+            if request != 4 {
                 let parts = text.split(separator: ",", omittingEmptySubsequences: false)
                 guard parts.count == 2, let x = Double(parts[0]), let y = Double(parts[1]),
                       x.isFinite, y.isFinite else {
                     Self.sendResponse(client, status: 1, bytes: Array("invalid tap coordinates".utf8))
                     return true
                 }
-                decoded = request == 3 ? .tap(x, y) : .focus(x, y)
+                switch request {
+                case 3: decoded = .tap(x, y)
+                case 6: decoded = .focus(x, y)
+                case 21: decoded = .fingerDown(x, y)
+                default: decoded = .fingerUp(x, y)
+                }
             } else {
                 decoded = .type(text)
             }

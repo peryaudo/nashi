@@ -344,8 +344,19 @@ rootFrame, moved by the origin of the document root's `frame` when it has one (t
 place on the screen). Ambiguity produces a diagnostic listing candidate centers. `--nth`
 selects a one-based candidate. The launcher accepts `--count` with a positive
 integer, `--long` with finite positive seconds, and `type --submit`. Counts
-above one, long taps and submission report unimplemented (exit 4) before
+above one and submission report unimplemented (exit 4) before
 sending any input until the corresponding delivery paths exist.
+
+A long tap (`--long <seconds>`, at most 366 days) holds a finger down at the
+point for that long on the session's clock. Request bytes 21 (finger down) and
+22 (finger up) have the payload and the response of a tap; the finger is one of
+its own beside those of the live clients, and goes where a `began` of theirs
+would. Between the two the launcher moves the clock by the duration (request
+20), so the held time passes on the virtual clock in every mode; under `settled`
+and `realtime` the time the commands themselves take is added to it. The
+finger is lifted also when the advance fails. A down while this finger is down
+does nothing, and so does an up while it is not. Explicit host servers answer
+both with `session provides no held touch`.
 `type --into` requests focus before sending text. A failed focus request
 prevents text delivery. The regular tree response retains the oracle snapshot
 schema.

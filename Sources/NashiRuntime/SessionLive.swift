@@ -9,6 +9,11 @@ import Glibc
 public struct SessionFinger: Hashable, Sendable {
     public let client: Int
     public let number: UInt8
+
+    public init(client: Int, number: UInt8) {
+        self.client = client
+        self.number = number
+    }
 }
 
 @frozen public enum SessionTouchPhase: UInt8, Sendable {

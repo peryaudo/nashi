@@ -11,6 +11,8 @@ internal let sessionTouches = SessionTouches()
 /// The fingers that are down are one multi-finger sequence with one event, as on one screen.
 @MainActor
 internal final class SessionTouches {
+    /// The finger of the requests 21 and 22; live clients are numbered from 1.
+    static let requested = SessionFinger(client: 0, number: 0)
     private var fingers: [SessionFinger: UITouch] = [:] {
         // The settled clock runs while the app has a finger of a live client.
         didSet { SessionClock.shared?.fingerIsDown(!fingers.isEmpty) }
@@ -38,7 +40,8 @@ internal final class SessionTouches {
             let point = CGPoint(x: x, y: y)
             let time = time(sent, of: finger.client)
             if phase == .began {
-                if !application.isAway { begin(finger, at: point, time: time) }
+                // A finger that is down already stays where it is.
+                if !application.isAway && fingers[finger] == nil { begin(finger, at: point, time: time) }
             } else {
                 update(finger, phase, at: point, time: time)
             }

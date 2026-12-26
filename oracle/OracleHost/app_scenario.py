@@ -103,7 +103,7 @@ def manifest(directory):
         require(isinstance(step, dict) and name(step.get("id")) and step["id"] not in seen, "step id")
         seen.add(step["id"])
         action = step.get("action")
-        require(action == "launch" if index == 0 else action in ("tap", "type", *DEVICE_ACTIONS), "action")
+        require(action == "launch" if index == 0 else action in ("tap", "press", "type", *DEVICE_ACTIONS), "action")
         wait = step.get("wait")
         require(element(wait) or (isinstance(wait, dict) and set(wait) == {"snapshot"}
                 and structural_wait(wait["snapshot"]) and (index > 0 or not wait["snapshot"]["changed"])), "wait")
@@ -117,7 +117,7 @@ def manifest(directory):
         require(action != "permission" or not sideways, SIDEWAYS_PERMISSION)
         if action == "rotate":
             sideways = step["orientation"] == "landscape"
-        if action in ("tap", "type"):
+        if action in ("tap", "press", "type"):
             require("element" in step or "coordinate" in step or "point" in step, "action target")
             if "point" in step:
                 fields.add("point")
@@ -129,6 +129,10 @@ def manifest(directory):
             if "coordinate" in step:
                 fields.add("coordinate")
                 require(selectors(step["coordinate"]), "action coordinate")
+        if action == "press":
+            fields.add("duration")
+            duration = step.get("duration")
+            require(type(duration) in (int, float) and 0.5 <= duration <= 3, "press duration")
         if action == "type":
             fields.add("text")
             require(isinstance(step.get("text"), str) and step["text"], "typed text")

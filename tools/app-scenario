@@ -320,7 +320,8 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None):
             if point is None:
                 raise Plain(f"{label}: no matching input target")
             try:
-                command("tap", f"{point[0]},{point[1]}")
+                held = ("--long", str(step["duration"])) if step["action"] == "press" else ()
+                command("tap", f"{point[0]},{point[1]}", *held)
                 if step["action"] == "type":
                     command("type", "--", step["text"])
             except (OSError, ValueError, subprocess.TimeoutExpired) as error:

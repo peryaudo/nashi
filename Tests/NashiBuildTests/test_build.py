@@ -1224,6 +1224,24 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             source = package / "Sources/MinimalApp/main.swift"
             source.write_text(source.read_text() + """
 class TapView: UIView {}
+// Red is how long the finger was down, in tens of seconds; green says a timer of 1 s fired meanwhile.
+class HoldView: UIView {
+    var began: TimeInterval = 0
+    var timer: Timer?
+    var fired = false
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        began = touches.first!.timestamp
+        fired = false
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { self?.fired = true }
+        }
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        timer?.invalidate()
+        backgroundColor = UIColor(red: CGFloat(touches.first!.timestamp - began) / 10,
+                                  green: fired ? 1 : 0, blue: 0, alpha: 1)
+    }
+}
 class InputAppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     let field = UITextField(frame: CGRect(x: 10, y: 90, width: 100, height: 40))
@@ -1242,6 +1260,9 @@ class InputAppDelegate: UIResponder, UIApplicationDelegate {
         controller.view.addSubview(target)
         controller.view.addSubview(TapView(frame: CGRect(x: 200, y: 20, width: 100, height: 40)))
         controller.view.addSubview(field)
+        let hold = HoldView(frame: CGRect(x: 200, y: 150, width: 100, height: 40))
+        hold.backgroundColor = .black
+        controller.view.addSubview(hold)
         let secondField = UITextField(frame: CGRect(x: 10, y: 150, width: 100, height: 40))
         secondField.text = "second"
         controller.view.addSubview(secondField)
@@ -1285,7 +1306,6 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertAlmostEqual(red_component(), 0.1)
                 for options, message in (
                     (("--count", "2"), "unimplemented API reached: nashi tap --count (multi-tap delivery)"),
-                    (("--long", "1"), "unimplemented API reached: nashi tap --long (timed touch delivery)"),
                 ):
                     with self.subTest(options=options):
                         error = command("tap", "type=TapView", "--nth", "1", *options, status=4)
@@ -1308,6 +1328,21 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 command("tap", "type=MissingView", status=1)
                 command("tap", "type=TapView", "--nth", "3", status=1)
                 command("tap", "type=TapView", "--count", "0", status=2)
+                def held(node):
+                    if node["rootFrame"] == [200, 150, 100, 40]:
+                        return [node["backgroundColor"][:2]]
+                    return [match for child in node["children"] for match in held(child)]
+
+                command("clock", "mode", "manual")
+                for seconds, fired in (("1.5", 1), ("0.5", 0), ("3", 1)):
+                    with self.subTest(held=seconds):
+                        command("tap", "250,170", "--long", seconds)
+                        ((red, green),) = held(command("tree"))
+                        self.assertAlmostEqual(red, float(seconds) / 10, places=3)
+                        self.assertEqual(green, fired)
+                command("tap", "250,9000", "--long", "1", status=1)
+                command("tap", "250,170", "--long", "1e8", status=1)
+                command("clock", "mode", "settled")
                 for invalid in ("nan", "inf", "-inf", "0", "-1", "1e309"):
                     with self.subTest(duration=invalid):
                         command("tap", "60,40", "--long=" + invalid, status=2)
