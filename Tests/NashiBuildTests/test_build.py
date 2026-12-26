@@ -4559,6 +4559,80 @@ precondition(germanSize.width > englishSize.width)
                     self.assertNotEqual(run.returncode, 0)
                     self.assertIn("AnyTransition.scale(scale:anchor:) with a value that is not finite", run.stderr)
 
+    def test_swiftui_toolbar_widths_match_recording(self):
+        app = REPOSITORY / "Tests/ToolbarWidthsApp"
+        recorded = json.loads((app / "recorded-trees.json").read_bytes())["steps"]
+        self.assertEqual(len(recorded), 30)
+        # The 1/3 point that a system symbol in a shared shape differs by (SwiftUI/Toolbars gaps) and no more.
+        tolerance = 0.4
+
+        def nodes(tree):
+            if not tree["isHidden"]:
+                yield tree
+                for child in tree.get("children", []):
+                    yield from nodes(child)
+
+        def shapes(tree):
+            """The outermost views of a bar's height in the navigation bar's row or the bottom toolbar's."""
+            found = [node["rootFrame"] for node in nodes(tree)
+                     if any(abs(node["rootFrame"][1] - top) < 0.5 and abs(node["rootFrame"][3] - height) < 0.5
+                            for top, height in ((62, 44), (798, 48)))
+                     # Narrower than the window, and not iOS's own view around items cut by spacers.
+                     and node["rootFrame"][2] < 402 and node["rootFrame"][2] != 346]
+            spans = sorted({(round(y), round(x, 2), round(x + width, 2)) for x, y, width, _ in found if width > 0})
+            return [span for span in spans
+                    if not any(other != span and other[0] == span[0] and other[1] <= span[1] + tolerance
+                               and other[2] >= span[2] - tolerance for other in spans)]
+
+        def elements(tree):
+            return [element for node in nodes(tree) for element in node.get("accessibilityElements") or []]
+
+        with tempfile.TemporaryDirectory(prefix="nashi-toolbar-widths-") as scratch:
+            source = Path(scratch) / "app"
+            shutil.copytree(app / "src", source, ignore=shutil.ignore_patterns(".build"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            session = command("run", str(source)).strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                for screen, step in enumerate(recorded):
+                    if screen:
+                        button, = [element["frame"] for element in elements(recorded[screen - 1]["tree"])
+                                   if element["label"] == "Next"]
+                        command("tap", f"{button[0] + button[2] / 2},{button[1] + button[3] / 2}",
+                                "--session", session)
+                    tree = json.loads(command("tree", "--session", session, "--json"))
+                    frames = [node["rootFrame"] for node in nodes(tree)]
+                    report, = {element["label"] for element in elements(step["tree"])
+                               if (element["label"] or "").startswith("b0 ")}
+                    labels = {}
+                    for entry in report.split("; "):
+                        name, *frame = entry.rsplit(" ", 4)
+                        if not name.startswith("ruler "):
+                            labels[name] = [float(value) for value in frame]
+                    expected, got = shapes(step["tree"]), shapes(tree)
+                    if screen == 29:
+                        # Titles too long for the navigation bar go into an overflow menu on iOS (gaps).
+                        del labels["lead"], labels["trail"]
+                        expected, got = ([span for span in spans if span[0] == 798] for spans in (expected, got))
+                    for name, label in labels.items():
+                        with self.subTest(screen=screen, label=name):
+                            self.assertTrue(any(all(abs(a - b) <= tolerance for a, b in zip(frame, label))
+                                                for frame in frames), label)
+                    with self.subTest(screen=screen, shapes=True):
+                        self.assertEqual(len(got), len(expected), (got, expected))
+                        for mine, theirs in zip(got, expected):
+                            self.assertEqual(mine[0], theirs[0], (got, expected))
+                            self.assertAlmostEqual(mine[1], theirs[1], delta=tolerance, msg=(got, expected))
+                            self.assertAlmostEqual(mine[2], theirs[2], delta=tolerance, msg=(got, expected))
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_toolbar_picture_and_taps(self):
         with tempfile.TemporaryDirectory(prefix="nashi-toolbar-picture-") as scratch:
             executable = Path(scratch) / "toolbar-picture"

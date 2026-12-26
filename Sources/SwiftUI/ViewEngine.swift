@@ -451,6 +451,7 @@ internal struct SafeArea {
             layout.isImage = layout.isImage || child.isImage
             layout.isText = layout.isText || child.isText
         }
+        if view is any TitleKeepingControl { layout.isText = false }
         noteTransition(of: view, node: node, in: &layout)
         node.barButton = layout.barButton
         node.isHidden = layout.isHidden

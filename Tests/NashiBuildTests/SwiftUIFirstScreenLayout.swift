@@ -31,6 +31,10 @@ private extension View {
     }
 }
 
+private struct BareStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { configuration.label }
+}
+
 @main @MainActor struct FirstScreenLayout {
     static func main() {
         groupModifiers()
@@ -219,6 +223,7 @@ private extension View {
                     String(describing: type(of: $0)) == "NavigationToolbarHostingView"
                 }!
                 let text = item.convert(item.bounds, to: window)
+                precondition(!shaped || inset != 4 || text.width > 36, "the item is cut: \(text.width)")
                 // The text in its middle, `inset` past it on each side, 44 high, ending 16 from the bar's edge;
                 // without an inset the text is cut and the shape is 44 wide.
                 precondition(inset != nil || text.width <= 36, "the text is not cut: \(text.width)")
@@ -239,6 +244,10 @@ private extension View {
         inspect(content(Button(action: {}) { Text("Plant") }), shaped: true)
         // An item that is no button has the shape 4 past it; a hidden one has none.
         inspect(content(Color.clear.frame(width: 50, height: 20)), inset: 4, shaped: true)
+        // A link and a button of the app's own style keep their whole title, as does a field.
+        inspect(content(NavigationLink { Text("Twig") } label: { Text("Plantation") }), inset: 4, shaped: true)
+        inspect(content(Button(action: {}) { Text("Plantation") }.buttonStyle(BareStyle())), inset: 4, shaped: true)
+        inspect(content(TextField("Plantation", text: .constant("")).frame(minWidth: 60)), inset: 4, shaped: true)
         // A text that is no button is cut to what the smallest capsule holds.
         inspect(content(Text("Plant")), inset: nil, shaped: true)
         inspect(content(Text("Plant").hidden()), inset: 4, shaped: false)

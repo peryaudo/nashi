@@ -222,7 +222,8 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 - A lone button with a label that is neither a text nor an image has 10 (`confirmation_beside_primary_shape`, a rectangle in the navigation bar).
 - A `Text` that is no button is offered the smallest shape less its sides: 36 points wide in the navigation bar, with a height that holds one
   line (screen 8), and 38 in the bottom toolbar, where 17-point text takes two lines and 24-point text one (screens 9 to 18, 24, 25, 27, 28). It
-  is cut there, whatever its length, between `Spacer`s too. A `Text` as short as `A` is whole.
+  is cut there, whatever its length, between `Spacer`s too. A `Text` as short as `A` is whole. A control's title is no such `Text`: the target
+  does not cut the title of a `NavigationLink`, of a button under a style of the app's own or of a form control.
 - A button's title is not cut in the bottom toolbar, however long: the label of 401 points on screen 22 is wider than the bar leaves it.
 - In the bottom toolbar, of three runs cut by two `Spacer`s the first starts at the leading end, the last ends at the trailing one and the middle
   one is centred in the bar, also when the outer ones differ in width (screens 6, 13 to 16, 23).
@@ -234,6 +235,8 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
   wider than 32 points that is no system symbol.
 - A `Text` in the `status` placement, not verified against the oracle ([gaps](../../known-gaps/SwiftUI/Toolbars.md)): the target does not cut it.
   A view in a bar that is no button and no `Text` is offered the bar's width.
+- A `NavigationLink`, a button under a style of the app's own, a form control or a `Text` with a tap gesture in a bar: the target offers each the
+  bar's width, so that it keeps its whole title.
 - Four or more runs in the bottom toolbar (the free width is shared equally), and three runs too wide to keep the middle one centred.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
 - The overflow button's mark, label and menu.
@@ -258,7 +261,8 @@ and at least 44 in the navigation bar and 48 in the bottom toolbar.
 | Title mode (U22 to U24) | title_mode_inline_root, title_mode_large_root, title_mode_pushed_under_inline, title_mode_pushed_under_large, title_mode_large_pushed_over_inline, title_mode_on_view_or_stack, title_mode_changed_after_mount |
 | Declarations (C1) | compile_toolbar_members, compile_plain_view_branches |
 
-The widths beside the bars' labels are recorded by the app of [Widths](#widths), not by probes.
+The widths beside the bars' labels are recorded by the app of [Widths](#widths), not by probes. The unit test
+`test_swiftui_toolbar_widths_match_recording` runs that app on the target and compares every label frame and shape with the recording.
 
 The holdout covers trailing and leading order with shapes, principal beside a title, a pushed screen, a sheet, the bottom bar, plain views, a
 conditional item, hidden navigation, bottom and tab bars, a background over a list, the title mode and its inheritance, and the declarations.

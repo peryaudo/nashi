@@ -11,6 +11,17 @@ private protocol NavigationToolbarButton {}
 extension Button: NavigationToolbarButton {}
 extension Menu: NavigationToolbarButton {}
 
+// A control's title is not a text of its own: no bar cuts it.
+internal protocol TitleKeepingControl {}
+extension TapLayoutView: TitleKeepingControl {}
+extension ButtonLayout: TitleKeepingControl {}
+extension NavigationLink: TitleKeepingControl {}
+extension Toggle: TitleKeepingControl {}
+extension Picker: TitleKeepingControl {}
+extension Slider: TitleKeepingControl {}
+extension TextField: TitleKeepingControl {}
+extension SecureField: TitleKeepingControl {}
+
 @MainActor internal struct NavigationToolbarInput {
     let placement: ToolbarItemPlacementKind
     let view: any View
