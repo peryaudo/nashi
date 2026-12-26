@@ -210,4 +210,34 @@ func probe_CoreText_Runs_draw_runs_against_line(_ r: Recorder) {
     eachMixed.textPosition = CGPoint(x: 16, y: 60)
     for run in runs(mixed) { CTRunDraw(run, eachMixed, CFRangeMake(0, 0)) }
     sample("mixedRuns", eachMixed, spots)
+    // Tabbed, justified and truncated lines: the line's own drawing and its runs'.
+    let tall = font(regular, 96)
+    func compare(_ name: String, _ made: CTLine, _ spots: [(Double, Double)]) {
+        guard let byLine = canvas(), let byRuns = canvas() else { return }
+        byLine.textPosition = CGPoint(x: 20, y: 30)
+        CTLineDraw(made, byLine)
+        sample(name + ".line", byLine, spots)
+        position(name + ".lineAfter", byLine)
+        byRuns.textPosition = CGPoint(x: 20, y: 30)
+        for run in runs(made) { CTRunDraw(run, byRuns, CFRangeMake(0, 0)) }
+        sample(name + ".runs", byRuns, spots)
+    }
+    compare("tabbed", line(text("II\tI", tall)), [(33, 60), (60, 60), (75, 60), (89, 60), (103, 60)])
+    if let justified = CTLineCreateJustifiedLine(line(text("I I I", tall)), 1.0, 220) {
+        compare("justified", justified, [(33, 60), (86, 60), (130, 60), (140, 60), (227, 60)])
+    } else {
+        r.record("justified", false)
+    }
+    let long = line(text("IIIIIIII", tall))
+    let token = line(text("H", tall))
+    if let cut = CTLineCreateTruncatedLine(long, 130, .end, token) {
+        compare("cutEnd", cut, [(33, 60), (60, 60), (86, 50), (108, 50), (108, 63), (130, 50)])
+    } else {
+        r.record("cutEnd", false)
+    }
+    if let cut = CTLineCreateTruncatedLine(long, 130, .start, token) {
+        compare("cutStart", cut, [(33, 50), (54, 63), (54, 50), (77, 50), (102, 60), (129, 60)])
+    } else {
+        r.record("cutStart", false)
+    }
 }

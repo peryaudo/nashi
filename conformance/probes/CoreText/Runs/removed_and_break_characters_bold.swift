@@ -138,7 +138,7 @@ func probe_CoreText_Runs_removed_and_break_characters_bold(_ r: Recorder) {
         }
     }
 
-    for (name, string, faceName) in [("hyphenFeed", "ka\u{AD}ta\n", bold), ("joinerTab", "m\u{200D}\tn", gothicBold),
+    for (name, string, faceName) in [("hyphenFeed", "ka\u{AD}ta\n", bold), ("coveredJoinerTab", "m\u{200D}\tn", bold),
                                      ("joinerSeparator", "x\u{2060}\u{2028}y", bold), ("returnEnd", "uv\u{2060}\r\n", gothicBold),
                                      ("tabHyphen", "\tsu\u{AD}", bold)] {
         dump(name, line(text(string, font(faceName, 36))))

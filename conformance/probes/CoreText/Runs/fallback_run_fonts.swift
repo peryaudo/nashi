@@ -151,4 +151,7 @@ func probe_CoreText_Runs_fallback_run_fonts(_ r: Recorder) {
         }
         places(name, made)
     }
+    // Beside a tab and before a variation selector, where the font lacks the character.
+    dump("joinerTab", line(text("m\u{200D}\tn", font(gothicBold, 36))))
+    dump("selectorSymbol", line(text("\u{263A}\u{FE0F}", font(regular, 32))))
 }
