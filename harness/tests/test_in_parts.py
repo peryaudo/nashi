@@ -60,9 +60,12 @@ class InPartsTest(unittest.TestCase):
 
     def test_the_tests_of_every_module_named_run_and_can_fail(self):
         done, log = self.run_file("""
-            with open(os.path.join(os.path.dirname(LOG), "test_second.py"), "w") as f:
+            # Every test process runs this while others import the module: it appears as a whole.
+            second = os.path.join(os.path.dirname(LOG), "test_second.py")
+            with open(second + str(os.getpid()), "w") as f:
                 f.write("import unittest\\nclass Second(unittest.TestCase):\\n"
                         "    def test_second(self):\\n        self.fail()\\n    def test_third(self):\\n        pass\\n")
+            os.replace(f.name, second)
             class First(unittest.TestCase):
                 def test_first(self): ran("first")
             """, end="in_parts.main(('__main__', 'test_second'))")
