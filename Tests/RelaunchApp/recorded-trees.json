@@ -4,7 +4,7 @@
  "exit": 0,
  "schema": 1,
  "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
- "scenario_sha256": "14f597412e2ac519e94ef04504f9d993f1a73c8ecc23568460f6f0586d0d5e44",
+ "scenario_sha256": "c143e8297aff6335fa2060a661c35701972eb7041b2db4524775006868e71534",
  "steps": [
   {
    "id": "launch",
@@ -316,7 +316,315 @@
    ]
   },
   {
-   "id": "add",
+   "id": "turn",
+   "tree": {
+    "alpha": 1.0,
+    "backgroundColor": null,
+    "bounds": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "children": [
+     {
+      "alpha": 1.0,
+      "backgroundColor": null,
+      "bounds": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "children": [
+       {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "children": [
+         {
+          "accessibilityElements": [
+           {
+            "frame": [
+             162.166667,
+             366.5,
+             77.666667,
+             20.333333
+            ],
+            "label": "Defaults 0",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             180.5,
+             402.833333,
+             41.0,
+             20.333333
+            ],
+            "label": "File 0",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             173.666667,
+             439.166667,
+             54.666667,
+             20.333333
+            ],
+            "label": "State 0",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             101.0,
+             475.666667,
+             200.0,
+             60.0
+            ],
+            "label": "Add",
+            "traits": 1,
+            "value": null
+           }
+          ],
+          "alpha": 1.0,
+          "backgroundColor": [
+           1.0,
+           1.0,
+           1.0,
+           1.0
+          ],
+          "bounds": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "children": [],
+          "class": "<private>",
+          "frame": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "isHidden": false,
+          "layer": {
+           "bounds": [
+            0.0,
+            0.0,
+            402.0,
+            874.0
+           ],
+           "cornerRadius": 0.0,
+           "opacity": 1.0,
+           "position": [
+            201.0,
+            437.0
+           ],
+           "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ]
+          },
+          "rootFrame": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "tintColor": [
+           0.0,
+           0.533333,
+           1.0,
+           1.0
+          ]
+         }
+        ],
+        "class": "<private>",
+        "frame": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "isHidden": false,
+        "layer": {
+         "bounds": [
+          0.0,
+          0.0,
+          402.0,
+          874.0
+         ],
+         "cornerRadius": 0.0,
+         "opacity": 1.0,
+         "position": [
+          201.0,
+          437.0
+         ],
+         "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        },
+        "rootFrame": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "tintColor": [
+         0.0,
+         0.533333,
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "class": "<private>",
+      "frame": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "isHidden": false,
+      "layer": {
+       "bounds": [
+        0.0,
+        0.0,
+        402.0,
+        874.0
+       ],
+       "cornerRadius": 0.0,
+       "opacity": 1.0,
+       "position": [
+        201.0,
+        437.0
+       ],
+       "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      "rootFrame": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "tintColor": [
+       0.0,
+       0.533333,
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "class": "UIWindow",
+    "frame": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "isHidden": false,
+    "layer": {
+     "bounds": [
+      0.0,
+      0.0,
+      402.0,
+      874.0
+     ],
+     "cornerRadius": 0.0,
+     "opacity": 1.0,
+     "position": [
+      201.0,
+      437.0
+     ],
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rootFrame": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "tintColor": null
+   },
+   "logs": [
+    "Relaunch: start",
+    "Relaunch: shows defaults 0 file 0 state 0"
+   ]
+  },
+  {
+   "id": "add-turned",
    "tree": {
     "alpha": 1.0,
     "backgroundColor": null,
@@ -625,7 +933,7 @@
    ]
   },
   {
-   "id": "again",
+   "id": "again-turned",
    "tree": {
     "alpha": 1.0,
     "backgroundColor": null,
@@ -937,318 +1245,7 @@
    ]
   },
   {
-   "id": "turn",
-   "tree": {
-    "alpha": 1.0,
-    "backgroundColor": null,
-    "bounds": [
-     0.0,
-     0.0,
-     402.0,
-     874.0
-    ],
-    "children": [
-     {
-      "alpha": 1.0,
-      "backgroundColor": null,
-      "bounds": [
-       0.0,
-       0.0,
-       402.0,
-       874.0
-      ],
-      "children": [
-       {
-        "alpha": 1.0,
-        "backgroundColor": null,
-        "bounds": [
-         0.0,
-         0.0,
-         402.0,
-         874.0
-        ],
-        "children": [
-         {
-          "accessibilityElements": [
-           {
-            "frame": [
-             163.5,
-             366.5,
-             75.0,
-             20.333333
-            ],
-            "label": "Defaults 1",
-            "traits": 64,
-            "value": null
-           },
-           {
-            "frame": [
-             181.833333,
-             402.833333,
-             38.333333,
-             20.333333
-            ],
-            "label": "File 1",
-            "traits": 64,
-            "value": null
-           },
-           {
-            "frame": [
-             173.666667,
-             439.166667,
-             54.666667,
-             20.333333
-            ],
-            "label": "State 0",
-            "traits": 64,
-            "value": null
-           },
-           {
-            "frame": [
-             101.0,
-             475.666667,
-             200.0,
-             60.0
-            ],
-            "label": "Add",
-            "traits": 1,
-            "value": null
-           }
-          ],
-          "alpha": 1.0,
-          "backgroundColor": [
-           1.0,
-           1.0,
-           1.0,
-           1.0
-          ],
-          "bounds": [
-           0.0,
-           0.0,
-           402.0,
-           874.0
-          ],
-          "children": [],
-          "class": "<private>",
-          "frame": [
-           0.0,
-           0.0,
-           402.0,
-           874.0
-          ],
-          "isHidden": false,
-          "layer": {
-           "bounds": [
-            0.0,
-            0.0,
-            402.0,
-            874.0
-           ],
-           "cornerRadius": 0.0,
-           "opacity": 1.0,
-           "position": [
-            201.0,
-            437.0
-           ],
-           "transform": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0
-           ]
-          },
-          "rootFrame": [
-           0.0,
-           0.0,
-           402.0,
-           874.0
-          ],
-          "tintColor": [
-           0.0,
-           0.533333,
-           1.0,
-           1.0
-          ]
-         }
-        ],
-        "class": "<private>",
-        "frame": [
-         0.0,
-         0.0,
-         402.0,
-         874.0
-        ],
-        "isHidden": false,
-        "layer": {
-         "bounds": [
-          0.0,
-          0.0,
-          402.0,
-          874.0
-         ],
-         "cornerRadius": 0.0,
-         "opacity": 1.0,
-         "position": [
-          201.0,
-          437.0
-         ],
-         "transform": [
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          1.0
-         ]
-        },
-        "rootFrame": [
-         0.0,
-         0.0,
-         402.0,
-         874.0
-        ],
-        "tintColor": [
-         0.0,
-         0.533333,
-         1.0,
-         1.0
-        ]
-       }
-      ],
-      "class": "<private>",
-      "frame": [
-       0.0,
-       0.0,
-       402.0,
-       874.0
-      ],
-      "isHidden": false,
-      "layer": {
-       "bounds": [
-        0.0,
-        0.0,
-        402.0,
-        874.0
-       ],
-       "cornerRadius": 0.0,
-       "opacity": 1.0,
-       "position": [
-        201.0,
-        437.0
-       ],
-       "transform": [
-        1.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-       ]
-      },
-      "rootFrame": [
-       0.0,
-       0.0,
-       402.0,
-       874.0
-      ],
-      "tintColor": [
-       0.0,
-       0.533333,
-       1.0,
-       1.0
-      ]
-     }
-    ],
-    "class": "UIWindow",
-    "frame": [
-     0.0,
-     0.0,
-     402.0,
-     874.0
-    ],
-    "isHidden": false,
-    "layer": {
-     "bounds": [
-      0.0,
-      0.0,
-      402.0,
-      874.0
-     ],
-     "cornerRadius": 0.0,
-     "opacity": 1.0,
-     "position": [
-      201.0,
-      437.0
-     ],
-     "transform": [
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0
-     ]
-    },
-    "rootFrame": [
-     0.0,
-     0.0,
-     402.0,
-     874.0
-    ],
-    "tintColor": null
-   },
-   "logs": [
-    "Relaunch: start",
-    "Relaunch: shows defaults 0 file 0 state 0",
-    "Relaunch: added defaults 1 file 1 state 1",
-    "Relaunch: start",
-    "Relaunch: shows defaults 1 file 1 state 0"
-   ]
-  },
-  {
-   "id": "add-turned",
+   "id": "add",
    "tree": {
     "alpha": 1.0,
     "backgroundColor": null,
@@ -1560,7 +1557,7 @@
    ]
   },
   {
-   "id": "again-turned",
+   "id": "again",
    "tree": {
     "alpha": 1.0,
     "backgroundColor": null,
@@ -1877,6 +1874,6 @@
  ],
  "unmatched_requests": [],
  "missing_files": [],
- "id": "001798324990428-80bea514",
+ "id": "001798325647907-dc309b5e",
  "kind": "app-scenario"
 }
