@@ -26,24 +26,34 @@ internal struct TextStore<Key: Hashable, Value> {
     }
 }
 
-/// The font a text is set in and the face asked for. The key holds both, so that neither's identity
-/// passes to another object while it is in a store.
+/// The font a text is set in, the size its tracking is for and the face asked for. The key holds the font
+/// and the face, so that neither's identity passes to another object while it is in a store.
 internal struct TextFaceKey: Hashable {
     let font: UIFont
+    let tracked: CGFloat?
     let face: FontFace
 
-    static func == (left: Self, right: Self) -> Bool { left.face === right.face && left.font.isEqual(right.font) }
+    init(font: UIFont, face: FontFace) {
+        (self.font, self.face) = (font, face)
+        tracked = nashiTrackedSize(font)
+    }
+
+    static func == (left: Self, right: Self) -> Bool {
+        left.face === right.face && left.tracked == right.tracked && left.font.isEqual(right.font)
+    }
     func hash(into hasher: inout Hasher) {
+        hasher.combine(tracked)
         hasher.combine(ObjectIdentifier(face))
         hasher.combine(font.hash)
     }
 }
 
-/// Every input of `Text.layout`. Lengths are compared by their bits, so that an offer without a
-/// length, which is NaN, finds its own answer.
+/// Every input of `Text.layout`. The offer is taken as `layoutKey` has it; the other numbers are compared
+/// by their bits, so that a NaN finds its own answer.
 internal struct TextLayoutKey: Hashable {
     let text: [UInt8]
     let set: TextFaceKey
+    let offer: [CGFloat]
     let numbers: [UInt64]
     let limits: [Int?]
     let alignment: TextAlignment
@@ -56,8 +66,8 @@ internal struct TextLayoutKey: Hashable {
         // By code units: canonically equivalent strings are equal but not shown alike.
         self.text = Array(text.utf8)
         set = TextFaceKey(font: font, face: face)
-        numbers = [proposal.width, proposal.height, modifiers.spacing, modifiers.scaleFactor, modifiers.kerning, scale]
-            .map { Double($0).bitPattern }
+        offer = layoutKey(proposal)
+        numbers = [modifiers.spacing, modifiers.scaleFactor, modifiers.kerning, scale].map { Double($0).bitPattern }
         limits = [modifiers.lineLimit, modifiers.lineFloor]
         self.alignment = alignment
         self.direction = direction

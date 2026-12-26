@@ -9,9 +9,10 @@ screen, of texts of several styles, to the same bound.
 
 ## What is kept, and what waits
 
-- `Text.layout` answers are kept by every input (text, font, face, offer, alignment, direction, the text's
-  modifiers), and a line's width by its text, font and face (`Sources/SwiftUI/TextCache.swift`). How the
-  lines of a text are found is unchanged.
+- `Text.layout` answers are kept by every input (text, font, the size its tracking is for, face, offer,
+  alignment, direction, the text's modifiers), and a line's width by its text, font and face
+  (`Sources/SwiftUI/TextCache.swift`), in the one store of plain layouts. How the lines of a text are found
+  is that of [TextLineBreaks](../SwiftUI/TextLineBreaks.md).
 - A face is asked once whether it serves a character its own glyphs do not spell.
 - The pictures of texts, shapes, gradients and resampled images are painted when a layer's `contents`
   are first read, so a `tree` paints none of them. Shadows, clips and compositing were already work of
@@ -28,6 +29,8 @@ screen, of texts of several styles, to the same bound.
 ## Profile
 
 Processor time on a 32-thread x86-64 host under other work, `full` build, app built by `nashi build`.
+The "before" columns were taken before `SwiftUI/TextLineBreaks` changed how lines are found, which the
+time for finding and measuring lines depends on; they show the order of the parts, not today's cost.
 The parts are of a 20 ms sampler's stacks, so their sum is near the total and not equal to it; "other"
 holds view building and stacks that could not be unwound.
 
@@ -50,9 +53,10 @@ holds view building and stacks that could not be unwound.
 | Image resamplings | 2 | 2 |
 | Gradient pictures, shape pictures | 4, 1 | 0, 144 |
 
-After the change the first screen takes 0.4 to 0.6 s and the tap 1.6 to 2.0 s, with the same bodies run
-and, byte for byte, the same screenshots of both screens and of the list. No pass changed nothing, so
-none was left out. Neither `SwiftUI/TextLineBreaks` nor `SwiftUI/FrameCost` is needed for the bound.
+With the change, on the line finding of `SwiftUI/TextLineBreaks`, the first screen takes 0.6 s, the screen
+of texts of several styles 0.2 s and the tap 2.0 s (three runs each, at a load of 50 to 55), with 126
+bodies of the page and 142 of the mark as before. No pass changed nothing, so none was left out. The bound
+needs nothing of `SwiftUI/FrameCost`.
 
-A first `screenshot` now does the painting: about 22 s of processor time on the first screen, where the
-CLI waits 120 s for it. Painting itself is as slow as before.
+A first `screenshot` now does the painting, which took about 22 s of processor time on the first screen
+before the change of line finding; the CLI waits 120 s for it. Painting itself is as slow as before.

@@ -142,10 +142,6 @@ extension Text {
                                               modifiers: TextLayoutModifiers) -> TextLayoutResult {
         if modifiers.scaleFactor < 1 { return scaledLayout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers) }
         let scale = UIScreen.main.scale
-        let key = TextLayoutKey(text: text, font: font, tracked: nashiTrackedSize(font), face: ObjectIdentifier(face), proposal: layoutKey(proposal),
-                                alignment: alignment, direction: direction, lineLimit: modifiers.lineLimit, lineFloor: modifiers.lineFloor,
-                                spacing: modifiers.spacing, truncation: modifiers.truncation, kerning: modifiers.kerning, scale: scale)
-        if let made = textLayouts[key] { return made.result }
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
         guard !text.isEmpty else { return (CGSize(width: 0, height: 14), [], font, false, []) }
         func widthWithFallback(_ text: String) -> CGFloat {
@@ -191,10 +187,8 @@ extension Text {
                                        alignment: alignment, direction: direction)
             .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(stack.lineHeight)) }
         let boundsWidth = boundedWidth(frames, limit: limit)
-        let result: TextLayoutResult = (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(modifiers.height(of: count, in: stack, font: font))),
-                                        Array(zip(lines, frames)), font, truncated, widths.prefix(count).map(\.visible))
-        textLayouts[key] = (face, result)
-        return result
+        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(modifiers.height(of: count, in: stack, font: font))),
+                Array(zip(lines, frames)), font, truncated, widths.prefix(count).map(\.visible))
     }
 
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,

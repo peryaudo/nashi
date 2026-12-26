@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// docs/spec/SwiftUI/TextLineBreaks.md: where a paragraph's lines break, and the layouts kept.
+// docs/spec/SwiftUI/TextLineBreaks.md: where a paragraph's lines break, and the faces of characters kept.
 
 import Foundation
 import UIKit
@@ -23,29 +23,10 @@ internal struct RecentValues<Key: Hashable, Value> {
     }
 }
 
-/// What a plain text's layout follows from. The value keeps the face alive.
-internal struct TextLayoutKey: Hashable {
-    var text: String
-    var font: UIFont
-    var tracked: CGFloat?
-    var face: ObjectIdentifier
-    var proposal: [CGFloat]
-    var alignment: TextAlignment
-    var direction: LayoutDirection
-    var lineLimit: Int?
-    var lineFloor: Int?
-    var spacing: CGFloat
-    var truncation: Text.TruncationMode
-    var kerning: CGFloat
-    var scale: CGFloat
-}
-
 /// A proposal as a key: a dimension that is not finite bounds nothing, and NaN would equal nothing.
 internal func layoutKey(_ proposal: CGSize) -> [CGFloat] {
     [proposal.width, proposal.height].map { $0.isFinite ? $0 : .infinity }
 }
-
-@MainActor internal var textLayouts = RecentValues<TextLayoutKey, (face: FontFace, result: TextLayoutResult)>()
 
 /// What the face of a character in a text follows from. The value keeps both faces alive.
 internal struct FallbackKey: Hashable {
