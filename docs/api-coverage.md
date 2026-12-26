@@ -142,7 +142,7 @@ Unimplemented rows in the top 95% (98).
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
 | View | types | 9521 | SwiftUI/View: area is not listed in conformance/TARGET_AREAS.txt |
-| Text | types | 5591 | SwiftUI/TextType: area is not listed in conformance/TARGET_AREAS.txt |
+| Text | types | 5591 | SwiftUI/TextType: an unimplemented trap names Text<br>SwiftUI/TextType: area is not listed in conformance/TARGET_AREAS.txt |
 | Text.init(_:) | members | 4523 | SwiftUI/TextType: api-docs names no compile probe<br>SwiftUI/TextType: area is not listed in conformance/TARGET_AREAS.txt |
 | Button | types | 2371 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
 | Image | types | 2104 | SwiftUI/Image: area is not listed in conformance/TARGET_AREAS.txt |

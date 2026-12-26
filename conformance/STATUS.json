@@ -2,9 +2,9 @@
  "holdout_total": {
   "fail": 248,
   "no_golden": 0,
-  "pass": 11276,
+  "pass": 11277,
   "quarantined": 1,
-  "total": 11532,
+  "total": 11533,
   "trap": 7
  },
  "modules": {
@@ -3824,6 +3824,25 @@
       "trap": 0
      }
     },
+    "TextLineBreaks": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 1,
+      "quarantined": 0,
+      "total": 1,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 7,
+      "quarantined": 0,
+      "total": 7,
+      "trap": 0
+     }
+    },
     "TextModifiers": {
      "build": "target",
      "holdout": {
@@ -3992,15 +4011,15 @@
    "holdout": {
     "fail": 92,
     "no_golden": 0,
-    "pass": 654,
+    "pass": 655,
     "quarantined": 0,
-    "total": 746,
+    "total": 747,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 3449,
+   "pass": 3456,
    "quarantined": 3,
-   "total": 3892,
+   "total": 3899,
    "trap": 2
   },
   "UIKit": {
@@ -4772,9 +4791,9 @@
  "total": {
   "fail": 1295,
   "no_golden": 0,
-  "pass": 55943,
+  "pass": 55950,
   "quarantined": 4,
-  "total": 57274,
+  "total": 57281,
   "trap": 32
  }
 }

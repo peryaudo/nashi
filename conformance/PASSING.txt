@@ -48656,6 +48656,13 @@ SwiftUI/TextFields/trigger_and_axis_values
 SwiftUI/TextFields/typing_secure
 SwiftUI/TextFields/typing_vertical_writes
 SwiftUI/TextFields/typing_writes_binding
+SwiftUI/TextLineBreaks/locale_phrase_breaks
+SwiftUI/TextLineBreaks/lone_last_word
+SwiftUI/TextLineBreaks/long_latin_run_inside
+SwiftUI/TextLineBreaks/marks_at_line_end
+SwiftUI/TextLineBreaks/mixed_runs_and_units
+SwiftUI/TextLineBreaks/parts_boundary_inside_run
+SwiftUI/TextLineBreaks/two_marks_in_a_row
 SwiftUI/TextModifiers/alignment_of_underlined_line
 SwiftUI/TextModifiers/alignment_with_spacing
 SwiftUI/TextModifiers/alignment_with_truncation

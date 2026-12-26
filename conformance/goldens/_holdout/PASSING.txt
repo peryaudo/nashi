@@ -10128,6 +10128,7 @@ SwiftUI/TextFields/rustic_feather_summit
 SwiftUI/TextFields/silent_maple_orchard
 SwiftUI/TextFields/tidy_walnut_beacon
 SwiftUI/TextFields/velvet_compass_meadow
+SwiftUI/TextLineBreaks/evening_market_price_tags
 SwiftUI/TextModifiers/amber_glacier_path
 SwiftUI/TextModifiers/copper_meadow_signal
 SwiftUI/TextModifiers/crimson_fern_voyage
