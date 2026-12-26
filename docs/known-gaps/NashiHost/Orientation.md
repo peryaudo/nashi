@@ -61,3 +61,12 @@ Not implemented (those declared trap with their name):
   the key in its plist: such an app lists none, so a session turns it to any orientation, with the build's
   warning and no trap.
 - Review finding open, not verified against the oracle: `Sources/UIKit/InterfaceOrientation.swift`:85: The size `viewWillTransition(to:with:)` passes on a turn to a controller presented `.overFullScreen`, `.overCurrentContext` or `.custom`: the target passes the size it passes a sheet.
+
+## An app that lists no orientations
+
+A recording of `Tests/RelaunchApp` was tried on 2026-12-26 while the app had neither
+`UISupportedInterfaceOrientations` nor `application(_:supportedInterfaceOrientationsFor:)`. After a relaunch and a
+turn to landscape, the simulator's report of the failed step still showed the portrait frames (the button at
+x 101, y 475.7, 200 by 60); the target turns such an app. This is the report of a failed run and no committed
+recording, and it does not tell the missing list from the relaunch before the turn. A recording of a SwiftUI app
+without both, turned with and without a relaunch before it, would settle it.

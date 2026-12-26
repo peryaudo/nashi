@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# An app of the item harness/scenario-relaunch. It lists no orientations, so its interface follows
-# the device.
+# An app of the item harness/scenario-relaunch.
 name: Relaunch
 options:
   bundleIdPrefix: org.nashi

@@ -64,7 +64,17 @@ func recordEndings() {
     }
 }
 
+// The interface follows the device, as in Tests/XcodeGenRecordingApp.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        .all
+    }
+}
+
 struct RelaunchApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+
     var body: some Scene {
         WindowGroup { Counts() }
     }
