@@ -32,6 +32,8 @@ The area covers eight accessibility members of `NSObject`, and of `UIAccessibili
 - What these members read for an object that is no view under an accessibility client is not recorded.
 - Under an accessibility client the label of a system bar button item other than `done` and `flexibleSpace` is not
   recorded and ends the process. `UITabBarItem` and other objects that are no view read the defaults of `NSObject`.
+- With no session, a view given a list answers count 0 and no element, as the golden records. An earlier oracle run
+  of the same probe answered from the list (memo, "A view given a list").
 - The session's tree of a view that was given a list ends the process. So do the count, element and index of a view
   that lists elements of its own.
 - `post(notification:argument:)` ends the process for `pauseAssistiveTechnology` and `resumeAssistiveTechnology`: their

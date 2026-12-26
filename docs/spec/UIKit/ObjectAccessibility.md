@@ -104,12 +104,18 @@ Each names the public probes that show it.
 
 ## A view given a list
 
-`accessibilityElementCount()` and `accessibilityElement(at:)` of a `UIView` follow a list written to its
-`accessibilityElements`:
+Two recordings of `view_list_count_and_elements` differ in what `accessibilityElementCount()` and
+`accessibilityElement(at:)` of a `UIView` answer after a list was written to its `accessibilityElements`:
 
-- U14: the count is the list's, and the element at an index is the object the list holds there
-  (`view_list_count_and_elements`). After `[]` the count is 0; after nil it is `NSNotFound`
-  (9223372036854775807). The element at 0 is nil in both.
+- U14: in the golden, the count is 0 and the element at every index nil, with a list of two, after `[]` and after nil,
+  and the count of a view only ever given nil is 0 (`view_list_count_and_elements`).
+- The golden of commit b5178a345a, from an earlier oracle run of the same probe without its last record, holds the
+  other state: the count is the list's, the element at an index is the object the list holds there, after `[]` the
+  count is 0 and after nil it is `NSNotFound` (9223372036854775807).
+
+The written list itself reads back in the state of the golden (`elements_written_on_view`). The target follows the
+rule of the views and bar items: it answers as the earlier run while a session serves it, and as the golden otherwise.
+
 - U15: the element is nil, and the call returns, at the index equal to the count and at -1 with a list, and at -1
   after `[]` and after nil (`view_list_index_out_of_range`).
 
@@ -118,9 +124,7 @@ Each names the public probes that show it.
   declaration from N/index(ofaccessibilityelement:), read 2026-12-26). The target returns it for every view that
   lists no elements of its own.
 
-Unspecified until recorded: the count of a view that was only ever given nil (the 0 of a new view, or the `NSNotFound`
-of a removed list; last records of `view_list_count_and_elements`) and the index on a view never given a list (last
-record of `view_list_index_of_objects`).
+The index on a view never given a list is `NSNotFound` too (last record of `view_list_index_of_objects`).
 
 ## Bar button items
 

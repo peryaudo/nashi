@@ -100,7 +100,7 @@ Oracle material cited:
   (N/accessibilityelements, N/accessibilityelementcount(), N/accessibilityelement(at:), read 2026-12-22). `api-docs` names them on `UIView` in the D1 form. What a new view answers is recorded by the
   accessibility probes of `SwiftUI/Sheet`; other container behavior stays out of scope. Their goldens record no list, a count of 0 and no element at index 0 for a new view. The target answers so for every view that
   has no elements of its own. It keeps a written list and answers the container members of a view given one
-  from it ([ObjectAccessibility](ObjectAccessibility.md)), and ends the process on those of a view that lists its own
+  from it while a session serves it ([ObjectAccessibility](ObjectAccessibility.md)), and ends the process on those of a view that lists its own
   elements (the segmented control under a session).
 - The implementation keeps explicit writes, and reads the values of "Under an accessibility client" or the
   host-window defaults for a property the app has not written.

@@ -1301,15 +1301,19 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             super.accessibilityElements = newValue
         }
     }
-    // docs/spec/UIKit/ObjectAccessibility.md, "A view given a list".
+    // docs/spec/UIKit/ObjectAccessibility.md, "A view given a list": the container members answer from the
+    // list only while a session serves it.
     private var wasGivenAccessibilityElements = false
     open func accessibilityElementCount() -> Int {
         requireNoElements("UIView.accessibilityElementCount()")
+        guard UIView.servesAccessibility else { return 0 }
         return accessibilityElements?.count ?? (wasGivenAccessibilityElements ? NSNotFound : 0)
     }
     open func accessibilityElement(at index: Int) -> Any? {
         requireNoElements("UIView.accessibilityElement(at:)")
-        guard let elements = accessibilityElements, elements.indices.contains(index) else { return nil }
+        guard UIView.servesAccessibility, let elements = accessibilityElements, elements.indices.contains(index) else {
+            return nil
+        }
         return elements[index]
     }
     open func index(ofAccessibilityElement element: Any) -> Int {
