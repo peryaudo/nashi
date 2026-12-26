@@ -237,7 +237,7 @@ Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question an
 | U1, U2 | `appear_callbacks_around_inner_task`, `order_task_written_outside_appear`, `order_write_before_first_suspension` |
 | U3 | `nested_and_sibling_task_timing` |
 | U4 | `stacked_tasks_start_and_cancel`, `tasks_of_unlike_priority_each` |
-| U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window`, `tasks_in_sized_controller_without_window` |
+| U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window`, `tasks_in_sized_controller_without_window`, `sizing_alone_by_root_content` |
 | U6 | `actor_of_closure_in_body`, `actor_of_passed_functions` |
 | U7, U8 | `priority_inside_the_action`, `name_inside_the_action` |
 | U9, U10 | `cancel_when_branch_removed`, `cancel_handler_on_id_change`, `sleep_in_view_that_stays`, `sleep_again_after_cancellation` |
@@ -272,6 +272,9 @@ How the timed records are made:
 - `tasks_in_sized_controller_without_window` records, for controllers never put in a window, the callbacks and actions
   after `sizeThatFits` alone, after layout alone and after both, after a later write of the `id` without and with a
   layout, and after release (U5).
+- `sizing_alone_by_root_content` records `onAppear` and the action after `sizeThatFits` alone for roots with no state,
+  with no state but `onDisappear`, and with `@State` alone (U5). Until it is recorded, the target's starting of them in a
+  stateless root is not known to hold.
 
 ## Not probed
 
