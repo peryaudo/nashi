@@ -560,7 +560,8 @@ nashi assert <selector> [--text <s>] [--value <s>] [--enabled] [--visible] [--co
 ```
 nashi tap <selector> [--count <n>] [--long <seconds>]
 nashi swipe <selector> <up|down|left|right> [--distance <pt>] [--duration <seconds>]
-nashi swipe <x1>,<y1> <x2>,<y2> [--duration <seconds>]
+nashi swipe <x1>,<y1> <x2>,<y2> [--duration <seconds>] [--hold <seconds>]
+                                     --hold rests the finger before it lifts, so that no content runs on
 nashi scroll <selector> <up|down|left|right> [--until <selector>]
 nashi type <text> [--into <selector>] [--submit]
 nashi key <return|delete|escape|tab|…>
