@@ -380,7 +380,7 @@ internal extension CTLine {
                     return item
                 }, positions: Array(positions[first...last]), advances: Array(advances[first...last]),
                 baseAdvances: own.map { CGSize(width: $0.step * matrix.a, height: 0) },
-                range: CFRangeMake(range.location + low, upper - low), status: status))
+                range: CFRangeMake(range.location + low, upper - low), status: status, line: self))
             first = last + 1
         }
         return runs

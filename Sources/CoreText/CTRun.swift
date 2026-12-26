@@ -19,9 +19,11 @@ public class CTRun: Hashable {
     internal let attributes: RunAttributes
     internal let range: CFRange
     internal let status: CTRunStatus
+    /// The line that made the run, which the run does not keep.
+    internal weak var line: CTLine?
 
     internal init(_ glyphs: [RunGlyph], positions: [CGPoint], advances: [CGSize], baseAdvances: [CGSize],
-                  range: CFRange, status: CTRunStatus) {
+                  range: CFRange, status: CTRunStatus, line: CTLine) {
         self.glyphs = .allocate(capacity: glyphs.count)
         _ = self.glyphs.initialize(from: glyphs.map(\.glyph))
         self.positions = .allocate(capacity: glyphs.count)
@@ -36,6 +38,7 @@ public class CTRun: Hashable {
         attributes = paint.source.served(by: glyphs[0].face)
         self.range = range
         self.status = status
+        self.line = line
     }
 
     deinit {
@@ -142,6 +145,8 @@ public func CTRunGetTypographicBounds(
 public func CTRunGetImageBounds(_ run: CTRun, _ context: CGContext?, _ range: CFRange) -> CGRect {
     let member = "CTRunGetImageBounds(_:_:_:)"
     let glyphs = run.glyphRange(range)
+    // With a context, the line of the run has to be alive; without it the process ends.
+    precondition(context == nil || run.line != nil, "CTRunGetImageBounds(_:_:_:): the run's line has been released")
     let matrix = run.font.matrix
     // Where the font matrix takes a position; the context's text matrix has no part in it.
     func placed(_ index: Int) -> CGPoint {

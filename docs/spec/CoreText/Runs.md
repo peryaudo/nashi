@@ -197,6 +197,7 @@ Source: the oracle runs of this area, among them request 001798280446239-b6a574a
   baseline offset, superscript and kerning, then kana in BIZ UDGothic 44) ended the host process.
   `image_bounds_context_settings` did the same in an earlier run and answered once its lines were kept.
   Precondition (inferred from these two, not documented): the line that made the run is alive.
+  The target traps on it in `CTRunGetImageBounds` with a context; a run holds its line weakly to know.
 - Bounding probes: `image_bounds_glyphs` and `image_bounds_bold_transformed` ask for the bounds with the line
   in a local; `draw_runs_raised_and_spaced` draws runs taken from a temporary line and answered.
 
