@@ -778,8 +778,10 @@ class TakenByACheck(unittest.TestCase):
         self.assertEqual(done.returncode, 3, done.stdout + done.stderr)
         self.assertIn("the build was taken", done.stdout)
         self.assertEqual((self.store / "made.json").read_bytes(), (self.saved / "made.json").read_bytes())
-        # The build step of a later check judges again.
-        self.assertEqual(self.check(tree)[0], [])
+        # The build step of a later check judges again, and says that it runs on a taken build.
+        made, said = self.check(tree)
+        self.assertEqual(made, [])
+        self.assertIn("tools/build: took the kept build of %s;" % self.commit, said.splitlines()[0])
         self.assertEqual(self.check(tree, SOURCE_DATE_EPOCH="1")[0], self.made)
         # Without its flags.json the target is not whole, so that the kept build is taken once more.
         (tree / OUT / "flags.json").unlink()

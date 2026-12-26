@@ -555,14 +555,20 @@ def take_kept_build(log_path, threads, check_build):
         with open(log_path, "a") as log:
             log.write("tools/build: %s\n" % text)
 
+    def say(commit):
+        said = "took the kept build of %s; no unit of the Nashi target was made" % commit
+        note(said)
+        print("tools/build: %s" % said, file=sys.stderr, flush=True)
+
     swiftc, framework_units = frameworks_told(os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks"))
     taken = os.path.join(TARGET_OUT, first_build.TAKEN)
     try:
         if target_is_whole("1", unit_names(framework_units)):
             if check_build and os.path.lexists(taken):
                 # What an earlier check of this landing took is judged again.
-                first_build.still_taken(first_build.read_made(taken, {"version", "commit", "from", "at"}),
-                                        whole_inputs(swiftc), time.time())
+                record = first_build.read_made(taken, {"version", "commit", "from", "at"})
+                first_build.still_taken(record, whole_inputs(swiftc), time.time())
+                say(record["commit"])
             return True
         if not check_build:
             return False
@@ -577,9 +583,7 @@ def take_kept_build(log_path, threads, check_build):
         return False
     first_build.write_record(taken, dict(made, commit=commit))
     open(os.path.join(TARGET_OUT, "all-made"), "w").close()
-    said = "took the kept build of %s; no unit of the Nashi target was made" % commit
-    note(said)
-    print("tools/build: %s" % said, file=sys.stderr, flush=True)
+    say(commit)
     return True
 
 

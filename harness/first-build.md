@@ -85,11 +85,22 @@ asks when `from` or the age no longer holds, and any check that does not ask, ma
 again.
 
 `tools/build` says on standard error `tools/build: took the kept build of <commit>; no unit of the
-Nashi target was made`, `tools/check` prints the line, and the landing's report has `kept_build`
+Nashi target was made`, also in the build step of a later check that uses what an earlier one
+took, `tools/check` prints the line, and the landing's report has `kept_build`
 ([land-result.md](land-result.md)). Why a build is not taken stands in the build's log.
 
 The nightly reads no kept build. A landing that changes a script of the build, or anything else
 in the table, makes every unit.
+
+Measured on 2026-12-25 (32 CPUs, load average 50 to 70), one run each of the landing's build
+command, `tools/build --build-tests` under `NASHI_EVERY_UNIT=1`, in the worktree of a harness
+item whose package was already built, with a kept store in a temporary directory; neither run was
+part of a landing:
+
+| | wall seconds | units of the target made |
+|---|---|---|
+| before: every unit made | 1594 | every one |
+| after: the kept build taken | 14 | none |
 
 ## The work build
 
