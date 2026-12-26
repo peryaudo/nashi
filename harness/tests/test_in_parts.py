@@ -141,6 +141,85 @@ class InPartsTest(unittest.TestCase):
         self.assertIn("in_parts: a part of 1 tests ended with status 0 after none of them\n"
                       "in_parts: that part held __main__.Dies.test_dies\n", done.stderr)
 
+    def as_unittest(self, body):
+        """The runs of one file by in_parts and by unittest, and what the judge reads of each."""
+        each, log = self.run_file(body)
+        whole, _ = self.run_file(body, end="unittest.main()")
+        named = [check_details.details(COMMAND, done.stderr.split("\n"), False) for done in (each, whole)]
+        # A file whose fixtures leave no test to run is status 5 to unittest; a failure among them is 1 here.
+        expected = whole.returncode if whole.returncode != 5 else 1 if named[1] else 0
+        self.assertEqual(each.returncode, expected, each.stderr)
+        self.assertEqual(*named)
+        self.assertNotIn("in_parts: a part of", each.stderr)
+        return each, sorted(name for name, _ in log), named[0]
+
+    def test_a_fixture_that_fails_is_a_named_failure_with_status_1(self):
+        for fixture, name, tests in (
+                ("""
+                 class Broken(unittest.TestCase):
+                     @classmethod
+                     def setUpClass(cls): raise ValueError("no build")
+                     def test_a(self): ran("a")
+                     def test_b(self): ran("b")
+                 """, "setUpClass (__main__.Broken)", []),
+                ("""
+                 def setUpModule(): raise ValueError("no build")
+                 class Broken(unittest.TestCase):
+                     def test_a(self): ran("a")
+                 """, "setUpModule (__main__)", []),
+                ("""
+                 def setUpModule(): pass
+                 class Broken(unittest.TestCase):
+                     @classmethod
+                     def setUpClass(cls): raise ValueError("no build")
+                     def test_a(self): ran("a")
+                 class Fine(unittest.TestCase):
+                     def test_b(self): ran("b")
+                 """, "setUpClass (__main__.Broken)", ["b"])):
+            with self.subTest(name=name, tests=tests):
+                each, log, named = self.as_unittest(textwrap.dedent(fixture))
+                self.assertEqual((each.returncode, named, log), (1, {name}, tests), each.stderr)
+                listed = {(COMMAND, name, "harness/x")}
+                self.assertEqual(flaky_tests.quarantined(COMMAND, 1, each.stderr, listed), {name})
+
+    def test_a_class_or_module_skipped_by_its_fixture_passes(self):
+        for fixture, tests in (
+                ("""
+                 class Absent(unittest.TestCase):
+                     @classmethod
+                     def setUpClass(cls): raise unittest.SkipTest("not here")
+                     def test_a(self): ran("a")
+                     def test_b(self): ran("b")
+                 """, []),
+                ("""
+                 def setUpModule(): raise unittest.SkipTest("not here")
+                 class Absent(unittest.TestCase):
+                     def test_a(self): ran("a")
+                 """, []),
+                ("""
+                 def setUpModule(): pass
+                 class Absent(unittest.TestCase):
+                     @classmethod
+                     def setUpClass(cls): raise unittest.SkipTest("not here")
+                     def test_a(self): ran("a")
+                 class Fine(unittest.TestCase):
+                     def test_b(self): ran("b")
+                 """, ["b"])):
+            with self.subTest(fixture=fixture):
+                each, log, named = self.as_unittest(textwrap.dedent(fixture))
+                self.assertEqual((each.returncode, named, log), (0, set(), tests), each.stderr)
+                self.assertRegex(each.stderr, r"at a time, 1 skipped\n\Z")
+
+    def test_a_fixture_that_ends_its_process_is_an_error(self):
+        done, _ = self.run_file("""
+            class Dies(unittest.TestCase):
+                @classmethod
+                def setUpClass(cls): os._exit(1)
+                def test_a(self): pass
+            """)
+        self.assertEqual(done.returncode, 2, done.stderr)
+        self.assertIn("in_parts: that part held __main__.Dies.test_a\n", done.stderr)
+
     def test_a_hung_process_is_killed_with_what_it_started(self):
         done, log = self.run_file("""
             import signal, subprocess

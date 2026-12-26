@@ -24,6 +24,9 @@ from hang_limit import HANG_LIMIT
 
 PART = "--part"
 RAN = re.compile(r"^Ran (\d+) tests? in ", re.M)
+NO_TESTS = 5
+# unittest's heading for a setUpClass or setUpModule that raised: its tests are not run.
+FIXTURE_FAILED = re.compile(r"^ERROR: setUp(?:Class|Module) \([\w.]+\)$", re.M)
 SKIPPED = re.compile(r"^(?:OK|FAILED) \(.*?\bskipped=(\d+)", re.M)
 
 
@@ -53,13 +56,16 @@ def command_of(share):
 
 
 def judge(share, status, said):
-    """0 if every test of a process passed, 1 if tests failed, 2 if it did not run all of them."""
+    """0 if every test of a process passed, 1 if tests or fixtures failed, 2 if it did not run all
+    of them. A report that is complete accounts for the tests a fixture kept from running: by the
+    fixture's error, or as a skip."""
     ran = RAN.findall(said)
-    if status not in (0, 1) or not ran or int(ran[-1]) != len(share):
-        sys.stderr.write("in_parts: a part of %d tests ended with status %d after %s\n"
-                         % (len(share), status, ran[-1] if ran else "none of them"))
-        return 2
-    return status
+    accounted = ran and (int(ran[-1]) == len(share)
+                         or int(ran[-1]) < len(share) and (FIXTURE_FAILED.search(said) or SKIPPED.search(said)))
+    # unittest ends with 5, not 1, when a fixture's error is all that its run has to show.
+    if status == NO_TESTS and FIXTURE_FAILED.search(said):
+        status = 1
+    return status if status in (0, 1) and accounted else 2
 
 
 def write(said):
@@ -100,13 +106,15 @@ def run(tests):
     with concurrent.futures.ThreadPoolExecutor(max_workers=count) as pool:
         for share, status, hung, said in pool.map(run_unit, units.values()):
             skipped += sum(map(int, SKIPPED.findall(said)[-1:]))
-            ran = RAN.findall(said)
-            if status == 0 and ran and int(ran[-1]) == len(share):
+            judged = judge(share, status, said)
+            if status == 0 and judged == 0:
                 continue
             write(said)
-            judged = judge(share, status, said)
             result = max(result, judged)
             if judged == 2:
+                ran = RAN.findall(said)
+                sys.stderr.write("in_parts: a part of %d tests ended with status %d after %s\n"
+                                 % (len(share), status, ran[-1] if ran else "none of them"))
                 sys.stderr.write("in_parts: that part held %s%s\n"
                                  % (", ".join(share), ", and was killed as hung" if hung else ""))
             sys.stderr.flush()
