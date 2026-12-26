@@ -225,7 +225,11 @@ extension UITextField {
     if vertical {
         background(rect, radius: roundedCornerRadius)
         guard rect.width > 0, rect.height > 0 else { return }
-        context.setStrokeColor(UIColor.opaqueSeparator.resolvedColor(with: traits).cgColor)
+        // Translucent, so each half of the line takes its shade from what lies under it
+        // (SwiftUI/TextFields/look_rounded_border_vertical_disabled_dark).
+        let dark = traits.userInterfaceStyle == .dark
+        context.setStrokeColor((dark ? UIColor(red: 84.0 / 255, green: 84.0 / 255, blue: 88.0 / 255, alpha: 0.6)
+            : UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 0.29)).cgColor)
         context.setLineWidth(line)
         context.addPath(path(rect, radius: roundedCornerRadius))
         context.strokePath()

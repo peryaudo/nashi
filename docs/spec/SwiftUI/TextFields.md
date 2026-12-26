@@ -13,8 +13,7 @@ requests in [SessionRequests](../NashiHost/SessionRequests.md). What is left out
 `conformance/probes/SwiftUI/TextFields/` record; each names its probe. The set is bounded to 70 public probes,
 beside the seven `look_rounded_border_*` probes of the item `UIKit/TextFieldLook`, which its goal counts. These record
 the frame, the pixels across the top and left edges and the middle color of a `.roundedBorder` field 150 points wide:
-a one-line `TextField` in the light and the dark style, a vertical one in both styles, enabled and disabled (of these
-four only the light, enabled one is recorded yet), and a `SecureField` with 6 characters, which
+a one-line `TextField` in the light and the dark style, a vertical one in both styles, enabled and disabled, and a `SecureField` with 6 characters, which
 also records the dots' columns and rows, which `drawHierarchy` leaves out. What they show of the border is in
 [TextInput](../UIKit/TextInput.md), "Drawing".
 
@@ -226,7 +225,7 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
 - A rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
-- A vertical field with `roundedBorder`: its border in the dark style or disabled, where typed text sits inside its
+- A vertical field with `roundedBorder`: where typed text sits inside its
   view (the target has no `textContainerInset` or `caretRect`), how it scrolls under the focus, and what a tap on its margins does.
 - The insertion point of a vertical field in another font, and where it stands when the field is not scrolled.
 - The traits written onto a field, and a field inside `accessibilityElement(children:)`.

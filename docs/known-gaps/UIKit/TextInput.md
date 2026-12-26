@@ -45,10 +45,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
   42.67 and 53.0 points, target 33.0, 43.33 and 53.67), at 34 the fifth and sixth (87 and 108, target 86.33 and
   107.33), and at 51 the fourth and fifth by one pixel (98.33 and 129.33, target 98.67 and 129.67). Sizes, rows,
   color and the absence from `drawHierarchy` match. Six dots at further sizes could show the rule.
-- Not recorded yet: the vertical field's border in the dark style or disabled (the
-  `look_rounded_border_vertical_*` probes of `SwiftUI/TextFields` ask for it). Not asked, the goal's 16 probes being
-  used up: a disabled field with a `backgroundColor` of its own (the target leaves that color unshaded). Both are
-  open, not verified against the oracle.
+- Not asked, the goal's 16 probes being used up: a disabled field with a `backgroundColor` of its own (the target
+  leaves that color unshaded). Open, not verified against the oracle.
 - The dots and the border on the simulator's picture of the screen, as against these drawings, are not measured
   yet (`Tests/TextFieldLookApp`).
 - The field of SwiftUI's search bar draws nothing itself; SwiftUI shows its text.
