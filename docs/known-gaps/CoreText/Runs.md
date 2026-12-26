@@ -9,10 +9,9 @@
 
 Public probes left failing:
 - `attributes_uikit_font`: the oracle records that the font of a run is a `UIFont` (and casts to `CTFont`), for a
-  `UIFont` and for a `CTFont` in the string; the target answers a `CTFont`, which is no `UIFont`. It waits for the
-  two to be one class, as they are bridged on iOS. Keys, names and sizes agree; `attributes_own_and_missing`
-  judges those. `UIFont` would be a subclass of `CTFont`, so `UIKit` has to import `CoreText`, which is built
-  after it: `TARGET_UIKIT_IMPORTS` in `harness/target_modules.py` has to name `CoreText`.
+  `UIFont` and for a `CTFont` in the string; the target answers a `CTFont`, which is no `UIFont`. Keys, names and
+  sizes agree; `attributes_own_and_missing` judges those. It waits for `CoreText/FontClass`, which makes the two
+  one class after `harness/coretext-before-uikit` lets `UIKit` import `CoreText`.
 - `fallback_run_fonts`, `fallback_run_structure`: font fallback for characters a registered font lacks
   ([LineMeasure gaps](LineMeasure.md)). The oracle's faces are HiraginoSans-W3 and -W6 and Menlo-Regular, which
   the target does not have; creating the line traps. `fallback_run_fonts` also holds two such cases for
