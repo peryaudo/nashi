@@ -367,6 +367,36 @@
       "value": false
     },
     {
+      "key": "plain_inset",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "identifiedLater_inset",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "identifiedFirst_inset",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "plain_zeroInset",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "identifiedLater_zeroInset",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "identifiedFirst_zeroInset",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
       "key": "equalWithOtherIdentifiers",
       "kind": "value",
       "value": [true, true]
@@ -374,5 +404,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "984c0e13e898937faa736651d0ccb41219f607b49213010d784d1bf2fe63c9f8"
+  "source_sha256": "fb9d20067d786c5d8aa4492083ea10dd906ff30a433ec1adcf42178029bcb305"
 }

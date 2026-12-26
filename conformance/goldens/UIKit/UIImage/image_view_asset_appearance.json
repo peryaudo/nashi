@@ -1,0 +1,248 @@
+{
+  "probe": "UIKit/UIImage/image_view_asset_appearance",
+  "records": [
+    {
+      "key": "registeredLight_initial",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [8.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredLight_dark",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [8.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredLight_light",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [8.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredLight_darkAgain",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [8.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredLight_inherited",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [8.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredDark_initial",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [12.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredDark_dark",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [12.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredDark_light",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [12.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredDark_darkAgain",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [12.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "registeredDark_inherited",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [12.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedLight_initial",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [8.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedLight_dark",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [8.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedLight_light",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [8.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedLight_darkAgain",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [8.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedLight_inherited",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [8.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedDark_initial",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [12.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedDark_dark",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [12.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedDark_light",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [12.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedDark_darkAgain",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [12],
+        "darkContents": true,
+        "imageWidth": [12.0],
+        "intrinsic": 12.0,
+        "lightContents": false,
+        "sameImage": true
+      }
+    },
+    {
+      "key": "retrievedDark_inherited",
+      "kind": "value",
+      "value": {
+        "contentsWidth": [8],
+        "darkContents": false,
+        "imageWidth": [12.0],
+        "intrinsic": 8.0,
+        "lightContents": true,
+        "sameImage": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc8e35112d7daefe3dfe99e3524d7bd197b18ffa4018acf5db9213ea21c4fd7"
+}
