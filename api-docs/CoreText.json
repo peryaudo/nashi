@@ -5893,6 +5893,565 @@
       "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
       "area": "CoreText/StringAttributes",
       "compileProbe": "CoreText/StringAttributes/compile_CTUnderlineStyleModifiers"
+    },
+    {
+      "name": "CTRun",
+      "kind": "class",
+      "declaration": "class CTRun",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrun",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_type_CTRun",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTRun:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTRun : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrun",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRun"
+    },
+    {
+      "name": "CTRun:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTRun : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrun",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRun"
+    },
+    {
+      "name": "CTRun.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTRun, rhs: CTRun) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRun_equal"
+    },
+    {
+      "name": "CTRun.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRun_hash"
+    },
+    {
+      "name": "CTRun.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRun_hashValue"
+    },
+    {
+      "name": "CTRunStatus",
+      "kind": "struct",
+      "declaration": "struct CTRunStatus",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_type_CTRunStatus",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTRunStatus:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CTRunStatus : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_conformances_CTRunStatus"
+    },
+    {
+      "name": "CTRunStatus.rightToLeft",
+      "kind": "property",
+      "declaration": "static var rightToLeft: CTRunStatus { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus/righttoleft",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunStatus_rightToLeft"
+    },
+    {
+      "name": "CTRunStatus.nonMonotonic",
+      "kind": "property",
+      "declaration": "static var nonMonotonic: CTRunStatus { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus/nonmonotonic",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunStatus_nonMonotonic"
+    },
+    {
+      "name": "CTRunStatus.hasNonIdentityMatrix",
+      "kind": "property",
+      "declaration": "static var hasNonIdentityMatrix: CTRunStatus { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus/hasnonidentitymatrix",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunStatus_hasNonIdentityMatrix"
+    },
+    {
+      "name": "CTRunStatus.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrunstatus/init(rawvalue:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunStatus_init_rawValue"
+    },
+    {
+      "name": "CTRunStatus.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunStatus_rawValue"
+    },
+    {
+      "name": "CTRunStatus.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunStatus_init"
+    },
+    {
+      "name": "CTLineGetGlyphRuns(_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetGlyphRuns(_ line: CTLine) -> CFArray",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegetglyphruns(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTLineGetGlyphRuns"
+    },
+    {
+      "name": "CTRunGetTypeID()",
+      "kind": "function",
+      "declaration": "func CTRunGetTypeID() -> CFTypeID",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungettypeid()",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetTypeID"
+    },
+    {
+      "name": "CTRunGetGlyphCount(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetGlyphCount(_ run: CTRun) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetglyphcount(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetGlyphCount"
+    },
+    {
+      "name": "CTRunGetAttributes(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetAttributes(_ run: CTRun) -> CFDictionary",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetattributes(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetAttributes"
+    },
+    {
+      "name": "CTRunGetStatus(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetStatus(_ run: CTRun) -> CTRunStatus",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetstatus(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetStatus"
+    },
+    {
+      "name": "CTRunGetGlyphsPtr(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetGlyphsPtr(_ run: CTRun) -> UnsafePointer<CGGlyph>?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetglyphsptr(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetGlyphsPtr"
+    },
+    {
+      "name": "CTRunGetGlyphs(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetGlyphs(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGGlyph>)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetglyphs(_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetGlyphs"
+    },
+    {
+      "name": "CTRunGetPositionsPtr(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetPositionsPtr(_ run: CTRun) -> UnsafePointer<CGPoint>?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetpositionsptr(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetPositionsPtr"
+    },
+    {
+      "name": "CTRunGetPositions(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetPositions(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGPoint>)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetpositions(_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetPositions"
+    },
+    {
+      "name": "CTRunGetAdvancesPtr(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetAdvancesPtr(_ run: CTRun) -> UnsafePointer<CGSize>?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetadvancesptr(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetAdvancesPtr"
+    },
+    {
+      "name": "CTRunGetAdvances(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetAdvances(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGSize>)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetadvances(_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetAdvances"
+    },
+    {
+      "name": "CTRunGetStringIndicesPtr(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetStringIndicesPtr(_ run: CTRun) -> UnsafePointer<CFIndex>?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetstringindicesptr(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetStringIndicesPtr"
+    },
+    {
+      "name": "CTRunGetStringIndices(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetStringIndices(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CFIndex>)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetstringindices(_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetStringIndices"
+    },
+    {
+      "name": "CTRunGetStringRange(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetStringRange(_ run: CTRun) -> CFRange",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetstringrange(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetStringRange"
+    },
+    {
+      "name": "CTRunGetTypographicBounds(_:_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetTypographicBounds(_ run: CTRun, _ range: CFRange, _ ascent: UnsafeMutablePointer<CGFloat>?, _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?) -> Double",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungettypographicbounds(_:_:_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetTypographicBounds"
+    },
+    {
+      "name": "CTRunGetImageBounds(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetImageBounds(_ run: CTRun, _ context: CGContext?, _ range: CFRange) -> CGRect",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetimagebounds(_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetImageBounds"
+    },
+    {
+      "name": "CTRunGetBaseAdvancesAndOrigins(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetBaseAdvancesAndOrigins(_ runRef: CTRun, _ range: CFRange, _ advancesBuffer: UnsafeMutablePointer<CGSize>?, _ originsBuffer: UnsafeMutablePointer<CGPoint>?)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungetbaseadvancesandorigins(_:_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetBaseAdvancesAndOrigins"
+    },
+    {
+      "name": "CTRunDraw(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrundraw(_:_:_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunDraw"
+    },
+    {
+      "name": "CTRunGetTextMatrix(_:)",
+      "kind": "function",
+      "declaration": "func CTRunGetTextMatrix(_ run: CTRun) -> CGAffineTransform",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctrungettextmatrix(_:)",
+      "area": "CoreText/Runs",
+      "compileProbe": "CoreText/Runs/compile_CTRunGetTextMatrix"
     }
   ]
 }
