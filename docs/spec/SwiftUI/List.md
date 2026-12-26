@@ -409,6 +409,13 @@ Which rows of a list or a form have public backing views. `Tests/SwipeApp/record
 `harness/scenario-swipe`: a form of a slider and 18 rows in a sheet. `ScrollingList` below means the goldens
 `scroll_static_rows`, `scroll_rows`, `scroll_header` and `insertion_front`.
 
+The `cells_*` probes record the row views and their window frames, hidden or not, for 30 rows chosen by a condition (every
+fifth a button), all 44 points high or cycling through 20, 60 and 100: a list and a form that fill the window
+(`cells_list_window`, `cells_form_window`), stand lower and shorter in a `VStack` (`cells_list_stack`, `cells_form_stack`),
+in a sheet, filling it and under views 44 and 100 points high (`cells_list_sheet`, `cells_form_sheet`), on a pushed page and
+in a tab (`cells_pushed_page`, `cells_tab_page`), and across insertions and removals above and below the bounds
+(`cells_list_row_changes`, `cells_form_row_changes`). Each also records the vertical indicator's frame.
+
 - At rest only rows that reach into the list's bounds have cells: at launch the form has the slider's cell and those of
   rows 0 to 9, the last one at y 846.33, and none for rows 10 to 17. The `initialTree` of `ScrollingList` agrees. The
   target therefore gives no cell to a row that has not been in sight, also when its view was built with the list (a row

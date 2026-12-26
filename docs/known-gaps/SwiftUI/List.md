@@ -101,7 +101,9 @@ The rules that are followed are in [the memo](../../spec/SwiftUI/List.md#cells).
 keeps" as far as it speaks of the launch. From `Tests/SwipeApp/recorded-trees.json`, what differs or is not decided:
 
 - At launch the cells agree. The form's hidden scroll indicator, 3 by 7 points at x 396, is at y 808 on the simulator and
-  at y 830 on the target: a form in a sheet under other views, which `indicator_sheet` does not have.
+  at y 830 on the target: a form in a sheet under other views. `cells_form_sheet`, `cells_form_stack` and
+  `cells_list_sheet` record the frame before any scroll; until their goldens exist the difference is open, not verified
+  against the oracle.
 - Cells made ahead of a drag: at step `up` the simulator has hidden cells for rows 16 and 17, below the bounds, that the
   target makes only when they come into sight. How far ahead it goes does not follow from one drag of a form that ends two
   rows later.
