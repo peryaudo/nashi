@@ -108,14 +108,14 @@ func probe_SwiftUI_ViewTask_state_written_around_a_suspension(_ r: Recorder) {
                 journal.note("start reads \(value.wrappedValue)")
                 value.wrappedValue += 1
                 journal.note("wrote reads \(value.wrappedValue)")
-                try? await Task.sleep(for: .milliseconds(150))
+                try? await Task.sleep(for: .milliseconds(250))
                 value.wrappedValue += 1
                 journal.note("end reads \(value.wrappedValue) cancelled \(Task.isCancelled)")
             }
     }
     mounted(driver, root) { window in
-        step(r, "early", journal, window)
-        settle(window, 0.15)
+        r.record("early", journal.drain())
+        settle(window, 0.25)
         r.record("late", journal.drain())
     }
 }

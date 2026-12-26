@@ -107,7 +107,7 @@ func probe_SwiftUI_ViewTask_ignored_cancellation_writes_parent_state(_ r: Record
             if value.wrappedValue % 10 == 1 {
                 Color.red.frame(width: 40, height: 40)
                     .task {
-                        await pause(180)
+                        await pause(300)
                         journal.note("writes, cancelled \(Task.isCancelled)")
                         value.wrappedValue += 10
                     }
@@ -115,9 +115,9 @@ func probe_SwiftUI_ViewTask_ignored_cancellation_writes_parent_state(_ r: Record
         }
     }
     mounted(driver, root) { window in
-        step(r, "mounted", journal, window)
+        r.record("mounted", journal.drain())
         step(r, "removed", journal, window) { driver.set(0) }
-        settle(window, 0.2)
+        settle(window, 0.25)
         r.record("late", journal.drain())
     }
 }

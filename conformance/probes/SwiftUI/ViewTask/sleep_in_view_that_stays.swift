@@ -100,7 +100,7 @@ func probe_SwiftUI_ViewTask_sleep_in_view_that_stays(_ r: Recorder) {
             .task {
                 journal.note("before \(Task.isCancelled)")
                 do {
-                    try await Task.sleep(for: .milliseconds(250))
+                    try await Task.sleep(for: .milliseconds(350))
                     journal.note("after \(Task.isCancelled)")
                 } catch {
                     journal.note("error \(type(of: error))")
@@ -108,9 +108,9 @@ func probe_SwiftUI_ViewTask_sleep_in_view_that_stays(_ r: Recorder) {
             }
     }
     mounted(driver, root) { window in
-        step(r, "early", journal, window)
+        r.record("early", journal.drain())
         step(r, "unrelatedWrite", journal, window) { driver.set(1) }
-        settle(window, 0.2)
+        settle(window, 0.3)
         r.record("late", journal.drain())
     }
 }

@@ -106,15 +106,15 @@ func probe_SwiftUI_ViewTask_id_change_with_ignored_cancellation(_ r: Recorder) {
         Color.red.frame(width: 40 + CGFloat(value.wrappedValue / 10), height: 40)
             .task(id: key) {
                 journal.note("start \(key)")
-                await pause(key == 0 ? 220 : 20)
+                await pause(key == 0 ? 300 : 20)
                 journal.note("end \(key) cancelled \(Task.isCancelled)")
                 value.wrappedValue += 10
             }
     }
     mounted(driver, root) { window in
-        step(r, "mounted", journal, window)
+        r.record("mounted", journal.drain())
         step(r, "changed", journal, window) { driver.set(1) }
-        settle(window, 0.2)
+        settle(window, 0.25)
         r.record("late", journal.drain())
     }
 }

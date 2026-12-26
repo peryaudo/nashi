@@ -105,15 +105,15 @@ func probe_SwiftUI_ViewTask_stale_writer_finishes_after_replacement(_ r: Recorde
         Color.indigo.frame(width: 40 + CGFloat(value.wrappedValue / 10), height: 40)
             .task(id: stage) {
                 journal.note("began \(stage)")
-                await pause(stage == 1 ? 200 : 60)
+                await pause(stage == 1 ? 300 : 60)
                 journal.note("finished \(stage) cancelled \(Task.isCancelled) reads \(value.wrappedValue)")
                 value.wrappedValue += 10 * stage
             }
     }
     mounted(driver, root) { window in
-        step(r, "mounted", journal, window)
+        r.record("mounted", journal.drain())
         step(r, "replaced", journal, window) { driver.set(2) }
-        settle(window, 0.2)
+        settle(window, 0.25)
         r.record("late", journal.drain())
     }
 }

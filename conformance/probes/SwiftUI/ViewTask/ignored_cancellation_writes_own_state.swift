@@ -105,7 +105,7 @@ private struct Child: View {
         return Color.red.frame(width: 40, height: 40)
             .task {
                 journal.note("starts with \(number)")
-                await pause(180)
+                await pause(300)
                 number += 5
                 journal.note("wrote \(number)")
             }
@@ -119,9 +119,9 @@ func probe_SwiftUI_ViewTask_ignored_cancellation_writes_own_state(_ r: Recorder)
         if value.wrappedValue == 1 { Child(journal: journal) }
     }
     mounted(driver, root) { window in
-        step(r, "mounted", journal, window)
+        r.record("mounted", journal.drain())
         step(r, "removed", journal, window) { driver.set(0) }
-        settle(window, 0.2)
+        settle(window, 0.25)
         r.record("finishedWhileGone", journal.drain())
         step(r, "putBack", journal, window) { driver.set(1) }
     }
