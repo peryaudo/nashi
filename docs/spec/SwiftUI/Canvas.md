@@ -162,7 +162,8 @@ Probe names are those of `SwiftUI/Canvas`.
 - O19 (E20). The filter added last acts first: a blur added before a shadow takes the object and its shadow each by itself (`filter_later_drawing_order`, its
   opaque blurs).
 - O20. A right-to-left layout does not mirror the canvas' coordinates or its drawing (`origin_and_axis`).
-- O21 (strength of a shadow; no public probe, the recording of `Tests/GlowApp`, `recorded-launch.json`, eight samples along a row, radius 12 unless said). Of the
+- O21 (strength of a shadow; the recording of `Tests/GlowApp`, `recorded-launch.json`, eight samples along a row, radius 12 unless said; the probes
+  `glow_*` ask for the same samples of `.cyan` cases and of the black stroke's shadow colors, not yet answered by the oracle). Of the
   four things that could carry a weaker shadow, it is the thin shape, here always a stroke, and only where the `Canvas` draws it itself:
   - Color: a gray, `.cyan` and `.cyan` at half opacity scale the shadow of the black stroke by their components and alpha.
   - Compositing: over nothing, white, an opaque color and a gradient the shadow has one alpha, composited source-over.

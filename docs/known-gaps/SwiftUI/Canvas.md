@@ -63,8 +63,8 @@ opaque); the other cells differ by at most 6 levels. In `shadow_offset_under_tra
 
 ## The shadow of a stroke drawn in the canvas
 
-The shadow of a path that the canvas strokes itself is stronger on the target than on iOS, by up to twice the added light (memo O21). No public probe strokes under a
-shadow; the recording is `Tests/GlowApp/recorded-launch.json`. Its largest differences, of alpha or of a color component in levels of 255:
+The shadow of a path that the canvas strokes itself is stronger on the target than on iOS, by up to twice the added light (memo O21). The probes `glow_stroke_direct` and
+`glow_three_strokes_direct` observe it and are expected to fail; neither has a golden yet. The recording is `Tests/GlowApp/recorded-launch.json`. Its largest differences, of alpha or of a color component in levels of 255:
 
 | Case | Recorded | Target | Difference |
 |---|---|---|---|
