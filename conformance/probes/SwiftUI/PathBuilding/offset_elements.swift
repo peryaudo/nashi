@@ -56,4 +56,13 @@ func probe_SwiftUI_PathBuilding_offset_elements(_ r: Recorder) {
     let rect = CGRect(x: 5, y: 7, width: 100, height: 60)
     r.record("rectEquals", Path(rect).offsetBy(dx: 10, dy: 20) == Path(rect.offsetBy(dx: 10, dy: 20)))
     r.record("rect", values(Path(rect).offsetBy(dx: 10, dy: 20)))
+    let moved = rect.offsetBy(dx: 10, dy: 20)
+    let size = CGSize(width: 16, height: 16)
+    let rounded = Path(roundedRect: rect, cornerSize: size, style: .continuous)
+    r.record("continuousOffset", values(rounded.offsetBy(dx: 10, dy: 20)))
+    r.record("continuousApplied", values(rounded.applying(CGAffineTransform(scaleX: 2, y: 0.5))))
+    r.record("continuousEquals", rounded.offsetBy(dx: 10, dy: 20) == Path(roundedRect: moved, cornerSize: size, style: .continuous))
+    r.record("continuousTranslatedEquals", rounded.applying(CGAffineTransform(translationX: 10, y: 20))
+             == Path(roundedRect: moved, cornerSize: size, style: .continuous))
+    r.record("capsuleEquals", Capsule().path(in: rect).offsetBy(dx: 10, dy: 20) == Capsule().path(in: moved))
 }

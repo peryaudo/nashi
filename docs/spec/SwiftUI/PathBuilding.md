@@ -145,6 +145,10 @@ Shape and drawing
 
 - Where the offset of a curve is cut and where its control points lie (`stroked_curves`; [gaps](../../known-gaps/SwiftUI/PathBuilding.md)).
 - The arithmetic that puts the box of a small relative arc one unit of single precision from its height (`arc_radius`).
+- Records added after the answers above: whether a full turn closes its subpath with `addRelativeArc` from 0 or 360 degrees, and with `addArc` on a lone move, after a close
+  and from other whole-turn starts (`relative_turns`, `arc_full_turns`).
+- Records added after the answers above: the trim of a rounded rectangle (both corner styles) and a capsule, and whether an offset continuous shape equals the one built at
+  the new place (`shape_trim_path`, `offset_elements`).
 
 ## Not probed
 

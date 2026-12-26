@@ -50,4 +50,9 @@ func probe_SwiftUI_PathBuilding_relative_turns(_ r: Recorder) {
         }
         r.record("delta\(Int(degrees))", values(path))
     }
+    for (name, start, delta) in [("zeroFull", 0.0, 360.0), ("zeroFullBack", 0, -360), ("wholeFull", 360, 360)] {
+        r.record(name, values(built {
+            $0.addRelativeArc(center: point(100, 60), radius: 30, startAngle: .degrees(start), delta: .degrees(delta))
+        }))
+    }
 }
