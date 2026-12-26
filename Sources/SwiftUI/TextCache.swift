@@ -13,16 +13,16 @@ internal struct TextStore<Key: Hashable, Value> {
 
     init(capacity: Int) { self.capacity = capacity }
 
-    mutating func value(for key: Key, holding cost: Int, make: () -> Value) -> Value {
-        if let value = values[key] { return value }
-        let value = make()
+    subscript(key: Key) -> Value? { values[key] }
+
+    /// Records a value that was made outside the store: making one may ask the store again.
+    mutating func keep(_ value: Value, for key: Key, holding cost: Int) {
         held += cost + 1
         if held > capacity {
             values.removeAll()
             held = cost + 1
         }
         values[key] = value
-        return value
     }
 }
 
@@ -45,6 +45,7 @@ internal struct TextLayoutKey: Hashable {
     let text: [UInt8]
     let set: TextFaceKey
     let numbers: [UInt64]
+    let limits: [Int?]
     let alignment: TextAlignment
     let direction: LayoutDirection
     let truncation: Text.TruncationMode
@@ -57,7 +58,7 @@ internal struct TextLayoutKey: Hashable {
         set = TextFaceKey(font: font, face: face)
         numbers = [proposal.width, proposal.height, modifiers.spacing, modifiers.scaleFactor, modifiers.kerning, scale]
             .map { Double($0).bitPattern }
-            + [modifiers.lineLimit, modifiers.lineFloor].map { $0.map { UInt64(bitPattern: Int64($0)) &+ 1 } ?? 0 }
+        limits = [modifiers.lineLimit, modifiers.lineFloor]
         self.alignment = alignment
         self.direction = direction
         truncation = modifiers.truncation
@@ -86,8 +87,21 @@ internal struct TextPictureKey: Hashable {
     }
 }
 
+@MainActor internal final class TextStores {
+    var layouts = TextStore<TextLayoutKey, TextLayoutResult>(capacity: 1 << 20)
+    var widths = TextStore<TextWidthKey, CGFloat>(capacity: 1 << 20)
+    var pictures = TextStore<TextPictureKey, UIImage?>(capacity: 1 << 26)
+}
+
 @MainActor internal enum TextCache {
-    static var layouts = TextStore<TextLayoutKey, TextLayoutResult>(capacity: 1 << 20)
-    static var widths = TextStore<TextWidthKey, CGFloat>(capacity: 1 << 20)
-    static var pictures = TextStore<TextPictureKey, UIImage?>(capacity: 1 << 26)
+    private static let stores = TextStores()
+
+    /// The value of `key` in `store`, made and kept where the store has none.
+    static func value<Key: Hashable, Value>(_ key: Key, in store: ReferenceWritableKeyPath<TextStores, TextStore<Key, Value>>,
+                                            holding cost: Int, make: () -> Value) -> Value {
+        if let value = stores[keyPath: store][key] { return value }
+        let value = make()
+        stores[keyPath: store].keep(value, for: key, holding: cost)
+        return value
+    }
 }

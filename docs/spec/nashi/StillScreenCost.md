@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# What a screen without motion costs
+
+Nashi's own behavior; no Apple API behavior is defined here. The bound: from the start of the process to
+the first `nashi tree`, and from a tap to its answer, at most 10 s of processor time each in a `full`
+build, on the two screens of `Tests/NashiBuildTests/SwiftUIStillScreens.swift`
+(`Tests/NashiBuildTests/test_still_screen_cost.py`).
+
+## What is kept, and what waits
+
+- `Text.layout` answers are kept by every input (text, font, face, offer, alignment, direction, the text's
+  modifiers), and a line's width by its text, font and face (`Sources/SwiftUI/TextCache.swift`). How the
+  lines of a text are found is unchanged.
+- A face is asked once whether it serves a character its own glyphs do not spell.
+- The pictures of texts, shapes, gradients and resampled images are painted when a layer's `contents`
+  are first read, so a `tree` paints none of them. Shadows, clips and compositing were already work of
+  the reader of a picture. The picture of a plain text without underline or strikethrough is kept by its
+  inputs; a resampled image is kept by its view, as before.
+- A trap met only while painting now ends the app at the first reading of a picture, not at the layout.
+- Each pass still walks the views of the whole screen. A change of one letter measures the new beginnings
+  of the text and paints nothing until a picture is read.
+
+## Profile
+
+Processor time on a 32-thread x86-64 host under other work, `full` build, app built by `nashi build`.
+The parts are of a 20 ms sampler's stacks, so their sum is near the total and not equal to it; "other"
+holds view building and stacks that could not be unwound.
+
+| Part, seconds | First screen before | Tap on the page before |
+|---|---|---|
+| Painting texts | 9.3 | 241.5 |
+| Finding lines and measuring text | 37.6 | 8.6 |
+| Resampling images | 2.3 | 4.5 |
+| Gradient and shape pictures | 0.5 | 0.2 |
+| Reading PNG files | 0.1 | 0.1 |
+| Other | 11.2 | 27.8 |
+| Total from `/proc` (not the sum of the sampler) | 60.7 | 266 |
+
+| Times run, before | First screen | Tap on the page |
+|---|---|---|
+| Layout passes | 1 | 147 |
+| Bodies | 1 | 126 of the page, 142 of the mark |
+| `Text.layout` calls (distinct inputs) | 1418 (60) | 1734 (469) |
+| Text pictures | 9 | 144 |
+| Image resamplings | 2 | 2 |
+| Gradient pictures, shape pictures | 4, 1 | 0, 144 |
+
+After the change the first screen takes 0.4 to 0.6 s and the tap 1.6 to 2.0 s, with the same bodies run
+and, byte for byte, the same screenshots of both screens and of the list. No pass changed nothing, so
+none was left out. Neither `SwiftUI/TextLineBreaks` nor `SwiftUI/FrameCost` is needed for the bound.
+
+A first `screenshot` now does the painting: about 22 s of processor time on the first screen, where the
+CLI waits 120 s for it. Painting itself is as slow as before.

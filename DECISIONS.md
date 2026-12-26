@@ -2339,3 +2339,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): beside a public probe that ends with `timeout` on a `work` build, `tools/conform` says that the time says nothing about a check and gives the command for the `full` build. The verdict, the limit and the status stay.
 - Rejected: `-O` for every module (the cost ADR-0360 removed); a longer limit on `work` builds (it would change verdicts).
 - Reversal: empty `WORK_OPTIMIZED` in `harness/build_kind.py`.
+
+## ADR-0380 — A picture is painted when a layer's contents are first read
+
+- Date: 2026-12-25.
+- Purpose: a command that reads no picture pays for none (item `SwiftUI/StillScreenCost`, `docs/spec/nashi/StillScreenCost.md`).
+- Decision: `CALayer.contents` holds either a value or a closure that makes it on the first reading (`nashiSetContents(madeBy:)`, package). SwiftUI sets the closure for texts, shapes, gradients and resampled images, under the trait collection current at layout, so the pixels are those of a painting at layout.
+- Rejected: a flag that asks for pictures before a `screenshot` or a live client's frame (every reader of a layer would have to set it, and one that forgot would see nothing); painting at layout and keeping every picture (the first `tree` would still paint the whole screen).

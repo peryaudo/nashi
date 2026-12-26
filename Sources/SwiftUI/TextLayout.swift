@@ -131,7 +131,7 @@ extension Text {
         let text = modifiers.cased(text)
         let key = TextLayoutKey(text, font: font, face: face, proposal: proposal, alignment: alignment,
                                 direction: direction, modifiers: modifiers, scale: UIScreen.main.scale)
-        return TextCache.layouts.value(for: key, holding: key.text.count) {
+        return TextCache.value(key, in: \.layouts, holding: key.text.count) {
             madeLayout(text, font: font, face: face, proposal: proposal, alignment: alignment,
                        direction: direction, modifiers: modifiers)
         }
@@ -150,7 +150,7 @@ extension Text {
         guard !text.isEmpty else { return (CGSize(width: 0, height: 14), [], font, false, []) }
         func widthWithFallback(_ text: String) -> CGFloat {
             let key = TextWidthKey(text: Array(text.utf8), set: TextFaceKey(font: font, face: face))
-            return TextCache.widths.value(for: key, holding: key.text.count) {
+            return TextCache.value(key, in: \.widths, holding: key.text.count) {
                 guard let runs = runs(text, font: font, face: face) else { nashiUnimplemented("Text glyph fallback") }
                 return runs.reduce(0) { $0 + Text.advance(of: $1, asked: face, font: font) }
             }
@@ -254,7 +254,7 @@ extension Text {
         let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
         guard !overflow, pixels <= 1 << 24 else { return LazyPicture(scale: scale, whole) }
         return LazyPicture(scale: scale) {
-            let kept = TextCache.pictures.value(for: key, holding: pixels * 4) {
+            let kept = TextCache.value(key, in: \.pictures, holding: pixels * 4) {
                 UIImage(cgImage: whole(), scale: scale, orientation: .up)
             }
             guard let image = kept?.cgImage else { nashiUnimplemented("Text") }
