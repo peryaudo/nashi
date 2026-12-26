@@ -208,7 +208,7 @@ The holdout set (under `conformance/holdout/`) samples the same behaviors with a
 - G2: propagation through a parent of two lists is covered; competing styles need another in-scope distinct style.
 - L15/U7: the longer scroll round trip records a sequence consistent with backing-view reuse, including frames that belong to rows that have already left the viewport. Which particular backing is retained when several are available is still open.
 - U6: the settled conditional section probe records body counts after reinsertion, but does not read local state after reinsertion.
-- U8: the variable-height insertions establish the adjustment for an unmeasured insertion above the viewport. Deletions above the viewport and other changes of estimates are not covered.
+- U8: insertions and removals above the viewport are recorded ([Cells](#cells)). Several at once, moves, and changes of a measured height out of sight are not covered.
 
 The review set is closed. These questions remain open in the area rather than requiring further probes in this item.
 
@@ -237,7 +237,7 @@ The review set is closed. These questions remain open in the area rather than re
 - L14: `scroll_static_rows` records 11 initial bodies out of 32 independent rows. Its initial extent is 1961 points, consistent with the 74-point measured rows and 52-point estimates also used for collections.
 - S6: `header_font_environment` records a nil environment font in default rows and headers, and the title font when explicitly applied to a header. The two row bodies are evaluated before the two header bodies. `SystemFont/list_section_titles` records nearly equal header heights for the four title forms, and a 94-by-20.333333-point frame for the explicitly measured Text header. It does not establish the localization of a translated literal.
 - L14/S8: `scroll_generated_headers` records three initial header bodies, ten row bodies and nine row frame readings in a collection of twelve sections of four rows. The initial extent is 3237.5 points. After scrolling to 1600, two more header bodies and twelve more row bodies have been evaluated. The return trip does not reevaluate the earlier bodies. A model consistent with the initial extent uses an unmeasured header estimate of the pixel-aligned half-section gap and measures a row that leaves the viewport when the newly measured headers grow. The backing view for this additional row remains in the snapshot even though the row does not supply a preference frame. The oracle records its estimated height of 52 at global y = 880.666667 on mounting, and the later prefetched backing at y = 835 after scrolling. The implementation retains an estimated backing frame, using the current section’s header growth on mounting and accumulated header growth during scrolling, while keeping the measured content size for subsequent layout.
-- S1/U8: successive header frames in `scroll_generated_headers` and `list_section_titles` are consistent with accumulating the half-section gap of 17.5 points before aligning their origins to pixels. `insertion_variable_heights` records offsets of 650, 596 and 559. The respective decreases of 54 and 37 are the difference between the 52-point unmeasured row estimate and the 106- and 89-point heights of the previous leading visible rows.
+- S1/U8: successive header frames in `scroll_generated_headers` and `list_section_titles` are consistent with accumulating the half-section gap of 17.5 points before aligning their origins to pixels. `insertion_variable_heights` records offsets of 650, 596 and 559. The respective decreases of 54 and 37 are the difference between the 52-point unmeasured row estimate and the 106- and 89-point heights of the rows before the first row whose middle is in the bounds ([Cells](#cells)).
 - U4/U6: the updated `removal` and `section_updates` still record a backing UIView for an outgoing row after the longer settling wait. The latter records one evaluation each of the removed row and header after reinsertion. The target retains the backing for possible reuse and retains the conditional section's evaluated subtree.
 - L15/U7: `scroll_round_trips` preserves backing-view order after the short excursion and return. After the longer excursion the snapshot records a more complex reuse order. This establishes that leaving the preference viewport does not itself remove a backing view.
 
@@ -422,6 +422,14 @@ in a tab (`cells_pushed_page`, `cells_tab_page`), and across insertions and remo
   under an `if`, or a view of the app's own that the list cannot defer).
 - A cell that has been made stays while its row does, also out of sight (steps `up` and `end`; `ScrollingList` after a
   scroll).
-- After a finger's drag the cells outside the list's bounds are hidden (steps `up`, `end`, `back`). After
-  `setContentOffset` they are not (`scroll_static_rows`, `step0Tree`), unless they hold controls
-  ([Controls in rows](FormParts.md)).
+- A cell outside the list's bounds is hidden, after a finger's drag (`SwipeApp`, steps `up`, `end`, `back`) as after
+  `setContentOffset` (every scrolled snapshot of `ScrollingList`; `cells_*_row_changes`). So is a cell whose row was not
+  laid out this time, also where its old frame is inside the bounds: the row an insertion above pushes out keeps a cell at
+  y 825, hidden (`cells_list_row_changes`, `oneInsertedAbove`).
+- When rows come or go above the viewport, the content offset changes so that the first row whose middle is inside the
+  bounds keeps its index, whichever row has that index now. A new row counts 52 points until it is measured. With a row of
+  `h` points before that index, one insertion above moves the offset by `52 - h` (`insertion_variable_heights`: -54 and
+  -37; `cells_*_row_changes`: -22 with equal rows, 0 where `h` is 52). One removal moves it by the height of the row that
+  had the index less the removed row's (`cells_*_row_changes`: 0 with equal rows, -78 for 52 less 130).
+- A list in a tab has one more view with subviews in the scroll view, as large as its bounds (`cells_tab_page`), as a
+  pushed page's list has its navigation material (`cells_pushed_page`). What the tab's holds is not recorded.

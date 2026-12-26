@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""A form has cells for the rows it has had in sight, and a drag hides those it takes out of sight."""
+"""A form has cells for the rows it has had in sight, and hides those a drag takes out of sight."""
 import json
 import os
 from pathlib import Path

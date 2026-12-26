@@ -226,6 +226,21 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 
     private var contentOverflows: Bool { contentSize.height + insets.top + insets.bottom > bounds.height }
 
+    /// Rows that come or go above the viewport leave the index of the first row whose middle is in the bounds
+    /// where it was, and a new row counts 52 points until it is measured (List memo, "Cells").
+    func keepFirstVisibleIndex(_ rows: [ObjectIdentifier]) {
+        guard rows != dataRowOrder, let first = dataRowOrder.firstIndex(where: {
+            (dataRowFrames[$0]?.midY ?? 0) > contentOffset.y
+        }), first < rows.count else { return }
+        let above = { (ids: ArraySlice<ObjectIdentifier>) in
+            ids.reduce(0) { $0 + (self.dataRowFrames[$1]?.height ?? 52) }
+        }
+        let change = above(rows.prefix(first)) - above(dataRowOrder.prefix(first))
+        guard change != 0 else { return }
+        contentOffset.y += change
+        updateIndicator(for: contentOffset)
+    }
+
     /// S31: a list's indicator takes a new frame when its track changes or its content stops overflowing,
     /// besides when the offset changes. A change of content that fits leaves it.
     func reviseIndicator() {
@@ -450,8 +465,6 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let style = ListPaint(environment, appearance: appearance, width: viewport.width, sides: sides)
             scroll.indicatorMargins = style.margins.indicators
             let sections = listSections(content.rows)
-            // An unmeasured insertion above the viewport uses the minimum
-            // estimate rather than the measured height at its leading visible row.
             let dataRows = sections.flatMap(\.rows)
             if let mount = engine.navigationMount {
                 // The first rows of a list that was empty under a presented field compact its image.
@@ -466,23 +479,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     scroll.hasHadRows = true
                 }
             }
-            let previousIDs = Set(scroll.dataRowOrder)
-            let firstVisible = scroll.dataRowOrder.first {
-                guard let frame = scroll.dataRowFrames[$0] else { return false }
-                return frame.maxY > scroll.contentOffset.y
-            }.flatMap { scroll.dataRowFrames[$0] }
-            var estimateAdjustment: CGFloat = 0
-            for (index, row) in dataRows.enumerated() {
-                guard let id = row.rowIdentity, row.deferredRow != nil,
-                      !previousIDs.contains(id), index < scroll.dataRowOrder.count,
-                      let oldFrame = scroll.dataRowFrames[scroll.dataRowOrder[index]],
-                      oldFrame.maxY <= scroll.contentOffset.y else { continue }
-                estimateAdjustment += 52 - (firstVisible?.height ?? oldFrame.height)
-            }
-            if estimateAdjustment != 0 {
-                scroll.contentOffset.y += estimateAdjustment
-                scroll.updateIndicator(for: scroll.contentOffset)
-            }
+            scroll.keepFirstVisibleIndex(dataRows.compactMap(\.rowIdentity))
             let placed = scroll.place(sections, style: style, engine: engine, viewport: viewport.size, top: top)
             var rows = placed.rows
             scroll.dataRowOrder = dataRows.compactMap(\.rowIdentity)
@@ -549,11 +546,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     guard !header, !cell.retired else { return }
                     let kept = cell.layout.rowIdentity.flatMap { scroll.rowViews[$0] }
                     let holdsControls = kept?.views.isEmpty == false
-                    // A cell that leaves keeps its controls, hidden (SwiftUI/FormParts memo, "Controls in rows"),
-                    // and one that a finger's drag has taken out of sight is hidden whatever it holds (List memo,
-                    // "Cells"). The cell of the field with the focus stays shown
+                    // A cell out of the list's bounds or whose row was not laid out this time is hidden, and so is
+                    // one that keeps controls it does not draw (List memo, "Cells"). The cell of the field with the focus stays shown
                     // (controls_focus_and_state_across_scroll).
-                    if holdsControls || scroll.followedFinger && !cell.frame.intersects(visible) {
+                    if holdsControls || cell.layout.deferredRow != nil || !cell.frame.intersects(visible) {
                         container.isHidden = kept?.text.fields.contains(where: \.isFirstResponder) != true
                     }
                     if let kept, holdsControls {

@@ -89,7 +89,7 @@ The probes remain public and unskipped. Exact reuse order and the selection of u
 
 The longer removal and conditional-section probes, which had failed in the first run, now pass. The target retains the removed backing for possible reuse and the evaluated conditional section while it is absent. State after the reinsertion of a conditional section was not recorded.
 
-The variable-height insertion probe now agrees using the height difference between the 52-point row estimate and the previous leading visible row. A deletion above the visible region is not covered. The long static list and collection-generated headers now defer body evaluation and the multiline Text row and header-font environment probes agree.
+The variable-height insertion probe agrees by the rule of [Cells](../../spec/SwiftUI/List.md#cells) for rows that come or go above the viewport. The long static list and collection-generated headers now defer body evaluation and the multiline Text row and header-font environment probes agree.
 
 The negative non-View Section builder diagnostic and translation of a Section title literal in the main bundle remain open, as documented in the memo.
 
@@ -98,24 +98,26 @@ The accompanying `SwiftUI/SystemFont/list_section_titles` probe also remains fai
 ## Cells beyond the screen (M14)
 
 The rules that are followed are in [the memo](../../spec/SwiftUI/List.md#cells). This supersedes "The cells an app's form
-keeps" as far as it speaks of the launch. From `Tests/SwipeApp/recorded-trees.json`, what differs or is not decided:
+keeps" as far as it speaks of the launch.
 
-- At launch the cells agree. The form's hidden scroll indicator, 3 by 7 points at x 396, is at y 808 on the simulator and
-  at y 830 on the target: a form in a sheet under other views. `cells_form_sheet`, `cells_form_stack` and
-  `cells_list_sheet` record the frame before any scroll; until their goldens exist the difference is open, not verified
-  against the oracle.
+- `cells_tab_page` stays failing. In a tab the simulator has one more view with subviews in the list's scroll view, at
+  (0, 0, 402, 874): 12 such views against the target's 11 with rows of 44 points, and 10 against 9 with several heights.
+  The rows' cells agree. No recording shows what the view holds, so the target does not add it; a tree recording of a list
+  in a `TabView` would settle it.
+- `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows` and `scroll_static_rows` stay failing: which cell is kept
+  or used again after a scroll, and in which order (the table above).
+- At the launch of `Tests/SwipeApp/recorded-trees.json` the cells agree, and the form's hidden scroll indicator, 3 by 7
+  points at x 396, is at y 808 on the simulator and at y 830 on the target. `cells_form_sheet` records 830 for a form
+  under views 44 and 100 points high; what moves it under a text and two horizontal scroll views is not recorded.
 - Open, not verified against the oracle: the cells after rows are inserted or removed in a list or a form that does not fill
-  the window (in a stack, a sheet, a pushed page or a tab). `cells_list_row_changes` and `cells_form_row_changes` change the
-  rows of full-window ones only, and the goal's ten probes are used up.
-- Cells made ahead of a drag: at step `up` the simulator has hidden cells for rows 16 and 17, below the bounds, that the
-  target makes only when they come into sight. How far ahead it goes does not follow from one drag of a form that ends two
-  rows later.
+  the window (in a stack, a sheet, a pushed page or a tab), and several rows changed at once or moved above the viewport.
+- Cells made ahead of a drag: at step `up` of the same recording the simulator has hidden cells for rows 16 and 17, below
+  the bounds, that the target makes only when they come into sight. How far ahead it goes does not follow from one drag of a
+  form that ends two rows later.
 - The order of the hidden cells among the list's views: at `end` the simulator lists rows 6 down to 0 and the slider after
   row 17, and after `back` rows 13 to 17 after the slider. No rule for it follows.
-- Whether a cell is ever dropped or used again for another row: the 19 rows of this form all keep theirs.
+- Whether a cell is ever dropped or used again for another row: the 19 rows of that form all keep theirs.
   `Tests/ListCellsApp` asks this of 48 rows.
-- Whether it is the drag that hides a cell, or something else that the drag and `setContentOffset` differ in: each has one
-  recording.
 
 ## Collection links in an app root (M14)
 
