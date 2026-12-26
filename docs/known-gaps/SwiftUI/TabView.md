@@ -52,6 +52,10 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 ## Window-tree probes with frame differences
 
+The Reader app scenario recorded differences in the upright bar's window tree and a compact bar with 36-point items and images beside
+their titles, where the target then kept the upright bar. The probes and replay below cover parts of that comparison. Window trees in
+both size classes with one to five items, badges, and items without an image or title would extend the coverage.
+
 - `tree_five_symbol_tabs` and `tree_selection_change` differ in horizontal symbol placement. The first and third image origins in
   the five-item tree are 47 and 186.5 on iOS and 46.33 and 187 on the target. The first and third in the selection tree are
   98 and 273 on iOS and 98.67 and 272.33 on the target. The target aligns the image to the screen's pixel grid around each
