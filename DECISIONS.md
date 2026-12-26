@@ -2481,7 +2481,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Date: 2026-12-26.
 - Purpose: `CTTextAlignment(_:)` and `NSTextAlignment(_:)` need both types (item `CoreText/ParagraphStyles`).
 - Situation: `NSTextAlignment` is UIKit's, and `tools/build` builds UIKit before Core Text, so UIKit cannot name `CTTextAlignment`.
-- Decision: `Sources/CoreText/CTTextAlignmentConversions.swift` declares both under `#if canImport(UIKit)` with `public import UIKit`, and their two entries move to `api-docs/CoreText.json`. Their compile probes stay in `UIKit/ParagraphStyle`.
+- Decision: `Sources/CoreText/CTTextAlignmentConversions.swift` declares both under `#if canImport(UIKit)` with `public import UIKit`. Core Text exposes both, so both have entries in `api-docs/CoreText.json` (R13). `NSTextAlignment.init(_:)` is a member of UIKit's type, so it is also filed in `api-docs/UIKit.json` under its owner, `UIKit/ParagraphStyle`. Their compile probes stay in `UIKit/ParagraphStyle`.
 - Consequence: the target's Core Text links UIKit. Code that imports Core Text alone does not get UIKit's names, since the import is not re-exported.
 - Rejected: building Core Text before UIKit (a change of the build for two initializers).
 - Reversal: build Core Text before QuartzCore and UIKit and declare the two in UIKit.

@@ -35,7 +35,8 @@ Read 2026-12-26, the reference pages as their DocC data, at most one page per se
 The entries of `api-docs/CoreText.json` with `"area": "CoreText/ParagraphStyles"`, and the effect of the
 attribute on `CTFramesetter`, `CTTypesetter`, `CTFrame` and `CTLine`. The two conversions between
 `CTTextAlignment` and `NSTextAlignment` are declared in `Sources/CoreText/CTTextAlignmentConversions.swift`
-(ADR-0383); their entries are in `api-docs/CoreText.json`, their compile probes in
+(ADR-0383). Both have entries in `api-docs/CoreText.json`, and `NSTextAlignment(_:)` also one under its type's
+area in `api-docs/UIKit.json`; their compile probes are in
 [UIKit/ParagraphStyle](../UIKit/ParagraphStyle.md).
 
 ## Oracle diagnostic

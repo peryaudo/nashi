@@ -41,11 +41,13 @@ public class CTFramesetter: Hashable {
         var location = range.location
         let limit = range.location + range.length
         var above: FrameLine?
+        var rightToLeftScript: Bool?
         var end = location
         var extent: CGFloat = 0
         while location < limit {
             let hang = suggesting ? attributes[location..<limit].compactMap { $0.tracking }.max() ?? 0 : 0
-            let next = typesetter.frameLine(&location, limit: limit, width: width, hang: hang, member: member)
+            let next = typesetter.frameLine(&location, limit: limit, width: width, hang: hang,
+                                            rightToLeftScript: &rightToLeftScript, member: member)
             // Baselines stand apart by the rounded metrics of the two lines.
             var baseline = next.ascent
             if let above, let last = baselines.last { baseline = last + above.distance(to: next) }

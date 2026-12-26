@@ -67536,6 +67536,23 @@
       "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct/sender",
       "area": "UIKit/UIImageView",
       "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext"
+    },
+    {
+      "name": "NSTextAlignment.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ ctTextAlignment: CTTextAlignment)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(_:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment_init_CTTextAlignment"
     }
   ]
 }

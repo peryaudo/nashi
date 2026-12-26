@@ -200,9 +200,10 @@ internal struct FrameLine {
 
 extension CTTypesetter {
     /// The line of a frame of `width` that starts at `location`, which moves past it. `hang` is
-    /// what the width may be exceeded by when a size is suggested.
+    /// what the width may be exceeded by when a size is suggested. `rightToLeftScript` keeps what
+    /// the lines of a paragraph have found out about its first script.
     internal func frameLine(_ location: inout Int, limit: Int, width: CGFloat, hang: CGFloat,
-                            member: String) -> FrameLine {
+                            rightToLeftScript: inout Bool?, member: String) -> FrameLine {
         let start = location
         let style = paints[start].attributes.paragraph ?? HostParagraphStyle()
         validate(style, member: member)
@@ -213,8 +214,13 @@ extension CTTypesetter {
         let rightToLeft = style.baseWritingDirection == 1
         // The tail indent of a right-to-left paragraph is recorded from the trailing margin alone.
         guard !rightToLeft || style.tailIndent <= 0 else { nashiUnimplemented(member) }
-        if style.baseWritingDirection != 1 && style.alignment == 4 && paints[start].attributes.paragraph != nil {
-            requireLeftToRightScript(start, member: member)
+        if startsParagraph { rightToLeftScript = nil }
+        // Where the direction or the side follows the script, only left-to-right ones are recorded.
+        if paints[start].attributes.paragraph != nil && (style.baseWritingDirection == -1
+            || style.baseWritingDirection == 0 && (style.alignment == 3 || style.alignment == 4)) {
+            let found = rightToLeftScript ?? startsRightToLeft(paragraphOf: start)
+            rightToLeftScript = found
+            guard !found else { nashiUnimplemented(member) }
         }
 
         var count: Int
@@ -314,19 +320,28 @@ extension CTTypesetter {
         return CTLine(of: made, composition: composition, length: made.range.length, width: width, trailing: 0)
     }
 
-    /// Natural alignment follows the first script of the paragraph, and only left-to-right ones are
-    /// recorded.
-    private func requireLeftToRightScript(_ start: Int, member: String) {
-        var begin = start
-        while begin > 0 && !paragraphSeparators.contains(string.character(at: begin - 1)) { begin -= 1 }
-        for scalar in string.substring(from: begin).unicodeScalars {
-            if let unit = UInt16(exactly: scalar.value), paragraphSeparators.contains(unit) { return }
-            switch swift_u_charDirection(UChar32(scalar.value)) {
-            case U_LEFT_TO_RIGHT: return
-            case U_RIGHT_TO_LEFT, U_RIGHT_TO_LEFT_ARABIC: nashiUnimplemented(member)
+    /// Whether the first strong character of the paragraph that holds `start` is right-to-left. It
+    /// reads unit by unit, so framing stays linear in the text.
+    private func startsRightToLeft(paragraphOf start: Int) -> Bool {
+        var index = start
+        while index > 0 && !paragraphSeparators.contains(string.character(at: index - 1)) { index -= 1 }
+        while index < string.length {
+            let unit = string.character(at: index)
+            if paragraphSeparators.contains(unit) { break }
+            index += 1
+            var value = UChar32(unit)
+            if UTF16.isLeadSurrogate(unit) && index < string.length
+                && UTF16.isTrailSurrogate(string.character(at: index)) {
+                value = 0x10000 + (value - 0xD800) << 10 + UChar32(string.character(at: index)) - 0xDC00
+                index += 1
+            }
+            switch swift_u_charDirection(value) {
+            case U_LEFT_TO_RIGHT: return false
+            case U_RIGHT_TO_LEFT, U_RIGHT_TO_LEFT_ARABIC: return true
             default: continue
             }
         }
+        return false
     }
 
     /// NaN values are read back as given; what layout makes of them is not recorded.
