@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/ParagraphStyles/default_values_of_enumerations",
+  "records": [
+    {
+      "key": "alignment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.bytes",
+      "kind": "value",
+      "value": [4, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "lineBreakMode.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineBreakMode.bytes",
+      "kind": "value",
+      "value": [0, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "baseWritingDirection.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseWritingDirection.bytes",
+      "kind": "value",
+      "value": [255, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "lineBoundsOptions.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lineBoundsOptions.bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "009be91808de03c32f791f916ff9a525cd50694e1b3f5ae836465e979317f4f3"
+}

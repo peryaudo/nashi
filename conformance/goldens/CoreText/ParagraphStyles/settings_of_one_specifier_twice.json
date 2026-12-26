@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/ParagraphStyles/settings_of_one_specifier_twice",
+  "records": [
+    {
+      "key": "headIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.value",
+      "kind": "value",
+      "value": "9.0"
+    },
+    {
+      "key": "alignment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.bytes",
+      "kind": "value",
+      "value": [2, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "paragraphSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paragraphSpacing.value",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d974f62123a26e8885299040b9efb7385bac4133f717957d65c3ac50ba4bf5ee"
+}

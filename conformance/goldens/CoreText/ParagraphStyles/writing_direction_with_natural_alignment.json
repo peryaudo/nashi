@@ -1,0 +1,206 @@
+{
+  "probe": "CoreText/ParagraphStyles/writing_direction_with_natural_alignment",
+  "records": [
+    {
+      "key": "natural.stringRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "natural.visibleRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "natural.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "natural.origins",
+      "kind": "geometry",
+      "value": [
+        [30.0, 582.0],
+        [10.0, 562.0],
+        [30.0, 542.0]
+      ]
+    },
+    {
+      "key": "natural.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 9],
+        [17, 7]
+      ]
+    },
+    {
+      "key": "natural.widths",
+      "kind": "geometry",
+      "value": [80.0, 80.0, 70.0]
+    },
+    {
+      "key": "natural.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 0.0]
+    },
+    {
+      "key": "natural.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "natural.glyphs",
+      "kind": "value",
+      "value": [8, 9, 7]
+    },
+    {
+      "key": "natural.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0]
+      ]
+    },
+    {
+      "key": "leftToRight.stringRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "leftToRight.visibleRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "leftToRight.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "leftToRight.origins",
+      "kind": "geometry",
+      "value": [
+        [30.0, 582.0],
+        [10.0, 562.0],
+        [30.0, 542.0]
+      ]
+    },
+    {
+      "key": "leftToRight.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 9],
+        [17, 7]
+      ]
+    },
+    {
+      "key": "leftToRight.widths",
+      "kind": "geometry",
+      "value": [80.0, 80.0, 70.0]
+    },
+    {
+      "key": "leftToRight.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 0.0]
+    },
+    {
+      "key": "leftToRight.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "leftToRight.glyphs",
+      "kind": "value",
+      "value": [8, 9, 7]
+    },
+    {
+      "key": "leftToRight.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0]
+      ]
+    },
+    {
+      "key": "rightToLeft.stringRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "rightToLeft.visibleRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "rightToLeft.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rightToLeft.origins",
+      "kind": "geometry",
+      "value": [
+        [25.0, 582.0],
+        [35.0, 562.0],
+        [25.0, 542.0]
+      ]
+    },
+    {
+      "key": "rightToLeft.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 9],
+        [17, 7]
+      ]
+    },
+    {
+      "key": "rightToLeft.widths",
+      "kind": "geometry",
+      "value": [80.0, 80.0, 70.0]
+    },
+    {
+      "key": "rightToLeft.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 0.0]
+    },
+    {
+      "key": "rightToLeft.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "rightToLeft.glyphs",
+      "kind": "value",
+      "value": [8, 9, 7]
+    },
+    {
+      "key": "rightToLeft.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 0.0, -10.0],
+        [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 10.0, 0.0, 0.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f43ff22f6a915a10a8a665fd99d18e3924cc71a3c263f76c53402389f10315b6"
+}

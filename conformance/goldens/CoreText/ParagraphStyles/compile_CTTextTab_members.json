@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/ParagraphStyles/compile_CTTextTab_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01cdcc5f82aee3098735e8d3eb65ae42f3b6127794a320134dafe249ee6c8d67"
+}

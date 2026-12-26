@@ -1,0 +1,83 @@
+{
+  "probe": "CoreText/ParagraphStyles/alignment_conversions",
+  "records": [
+    {
+      "key": "fromUIKit.0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "roundTrip.0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fromUIKit.1",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "roundTrip.1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fromUIKit.2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "roundTrip.2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fromUIKit.3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "roundTrip.3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fromUIKit.4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "roundTrip.4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fromCoreText.0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fromCoreText.1",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fromCoreText.2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fromCoreText.3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fromCoreText.4",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b31d31f1a1801ce1e0fb16d740cbfaa0415d165b0f2f21aa45560f1869bd77"
+}

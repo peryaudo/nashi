@@ -1,0 +1,144 @@
+{
+  "probe": "CoreText/ParagraphStyles/uikit_paragraph_style_in_core_text",
+  "records": [
+    {
+      "key": "uikit.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "uikit.visibleRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "uikit.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "uikit.origins",
+      "kind": "geometry",
+      "value": [
+        [55.0, 582.0],
+        [55.0, 562.0],
+        [55.0, 542.0],
+        [55.0, 510.0]
+      ]
+    },
+    {
+      "key": "uikit.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "uikit.widths",
+      "kind": "geometry",
+      "value": [40.0, 40.0, 30.0, 30.0]
+    },
+    {
+      "key": "uikit.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0, 0.0]
+    },
+    {
+      "key": "uikit.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "uikit.glyphs",
+      "kind": "value",
+      "value": [4, 4, 4, 3]
+    },
+    {
+      "key": "uikit.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.visibleRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "coreTextUnderUIKitKey.origins",
+      "kind": "geometry",
+      "value": [
+        [7.5, 582.0],
+        [27.5, 562.0],
+        [27.5, 536.0]
+      ]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.widths",
+      "kind": "geometry",
+      "value": [80.0, 30.0, 30.0]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 0.0]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.glyphs",
+      "kind": "value",
+      "value": [8, 4, 3]
+    },
+    {
+      "key": "coreTextUnderUIKitKey.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "514f02e06281bb29189839d98d4f655559611d8a3c8e3951ef3233972a0194e2"
+}

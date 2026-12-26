@@ -1,0 +1,66 @@
+{
+  "probe": "CoreText/ParagraphStyles/repeating_interval_after_stops",
+  "records": [
+    {
+      "key": "frame.stringRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "frame.visibleRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "frame.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0]
+      ]
+    },
+    {
+      "key": "frame.ranges",
+      "kind": "value",
+      "value": [
+        [0, 10]
+      ]
+    },
+    {
+      "key": "frame.widths",
+      "kind": "geometry",
+      "value": [195.0]
+    },
+    {
+      "key": "frame.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "frame.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "frame.glyphs",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "frame.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 25.0, 35.0, 55.0, 65.0, 120.0, 130.0, 140.0, 185.0, 195.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d329eeb03529dc6aa47287e77df7cd72576c4b6b3fa3fb0e8e36ee141d1fb84"
+}

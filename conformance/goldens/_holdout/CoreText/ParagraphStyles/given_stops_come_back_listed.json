@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/ParagraphStyles/given_stops_come_back_listed",
+  "records": [
+    {
+      "key": "listed.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listed.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listed.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "listed.alignments",
+      "kind": "value",
+      "value": [4, 3, 1]
+    },
+    {
+      "key": "listed.locations",
+      "kind": "value",
+      "value": [210.0, 15.0, 77.0]
+    },
+    {
+      "key": "listed.hasOptions",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50318a8e3b6b199f4cb048cab16deaa45abcd0a81bf33f1d18bddc51cebbefd3"
+}

@@ -1,0 +1,132 @@
+{
+  "probe": "CoreText/ParagraphStyles/style_on_paragraph_terminator_only",
+  "records": [
+    {
+      "key": "terminator.stringRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "terminator.visibleRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "terminator.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "terminator.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0]
+      ]
+    },
+    {
+      "key": "terminator.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 3]
+      ]
+    },
+    {
+      "key": "terminator.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "terminator.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "terminator.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "terminator.glyphs",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "terminator.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "allButTerminator.stringRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "allButTerminator.visibleRange",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "allButTerminator.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "allButTerminator.origins",
+      "kind": "geometry",
+      "value": [
+        [70.0, 582.0],
+        [70.0, 548.0]
+      ]
+    },
+    {
+      "key": "allButTerminator.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 3]
+      ]
+    },
+    {
+      "key": "allButTerminator.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "allButTerminator.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "allButTerminator.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "allButTerminator.glyphs",
+      "kind": "value",
+      "value": [4, 3]
+    },
+    {
+      "key": "allButTerminator.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07d6d6bd2662dfd02f7dee111ceb813223fe17ef91b4d6d561d86d1193718e6c"
+}

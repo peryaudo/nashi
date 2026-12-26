@@ -1,0 +1,63 @@
+{
+  "probe": "CoreText/ParagraphStyles/copied_style_keeps_stored_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailing.value",
+      "kind": "value",
+      "value": "-13.5"
+    },
+    {
+      "key": "mode.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mode.bytes",
+      "kind": "value",
+      "value": [5, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "stops.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stops.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stops.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "stops.alignments",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "stops.locations",
+      "kind": "value",
+      "value": [88.0, 12.0]
+    },
+    {
+      "key": "stops.hasOptions",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "421beceecb70329b7f6d6c2e7a26d0eeedc4fdb2f8d41c5bd52542e154e21f41"
+}

@@ -1,0 +1,272 @@
+{
+  "probe": "CoreText/ParagraphStyles/line_height_limits_and_multiple",
+  "records": [
+    {
+      "key": "crossed.stringRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "crossed.visibleRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "crossed.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "crossed.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 575.0],
+        [0.0, 541.0],
+        [0.0, 507.0]
+      ]
+    },
+    {
+      "key": "crossed.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 3]
+      ]
+    },
+    {
+      "key": "crossed.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0, 30.0]
+    },
+    {
+      "key": "crossed.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "crossed.metrics",
+      "kind": "geometry",
+      "value": [
+        [25.0, 9.0, 0.0],
+        [25.0, 9.0, 0.0],
+        [25.0, 9.0, 0.0]
+      ]
+    },
+    {
+      "key": "crossed.glyphs",
+      "kind": "value",
+      "value": [4, 4, 3]
+    },
+    {
+      "key": "crossed.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "multipleAndMaximum.stringRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "multipleAndMaximum.visibleRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "multipleAndMaximum.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "multipleAndMaximum.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 568.0],
+        [0.0, 539.0],
+        [0.0, 510.0]
+      ]
+    },
+    {
+      "key": "multipleAndMaximum.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 3]
+      ]
+    },
+    {
+      "key": "multipleAndMaximum.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0, 30.0]
+    },
+    {
+      "key": "multipleAndMaximum.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "multipleAndMaximum.metrics",
+      "kind": "geometry",
+      "value": [
+        [32.0, -3.0, 0.0],
+        [32.0, -3.0, 0.0],
+        [32.0, -3.0, 0.0]
+      ]
+    },
+    {
+      "key": "multipleAndMaximum.glyphs",
+      "kind": "value",
+      "value": [4, 4, 3]
+    },
+    {
+      "key": "multipleAndMaximum.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "multipleAndMinimum.stringRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "multipleAndMinimum.visibleRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "multipleAndMinimum.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "multipleAndMinimum.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 584.0],
+        [0.0, 558.0],
+        [0.0, 532.0]
+      ]
+    },
+    {
+      "key": "multipleAndMinimum.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 3]
+      ]
+    },
+    {
+      "key": "multipleAndMinimum.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0, 30.0]
+    },
+    {
+      "key": "multipleAndMinimum.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "multipleAndMinimum.metrics",
+      "kind": "geometry",
+      "value": [
+        [16.0, 10.0, 0.0],
+        [16.0, 10.0, 0.0],
+        [16.0, 10.0, 0.0]
+      ]
+    },
+    {
+      "key": "multipleAndMinimum.glyphs",
+      "kind": "value",
+      "value": [4, 4, 3]
+    },
+    {
+      "key": "multipleAndMinimum.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "multipleAboveMinimum.stringRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "multipleAboveMinimum.visibleRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "multipleAboveMinimum.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "multipleAboveMinimum.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 562.0],
+        [0.0, 522.0],
+        [0.0, 482.0]
+      ]
+    },
+    {
+      "key": "multipleAboveMinimum.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 3]
+      ]
+    },
+    {
+      "key": "multipleAboveMinimum.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0, 30.0]
+    },
+    {
+      "key": "multipleAboveMinimum.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "multipleAboveMinimum.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "multipleAboveMinimum.glyphs",
+      "kind": "value",
+      "value": [4, 4, 3]
+    },
+    {
+      "key": "multipleAboveMinimum.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1dcea0c76b19491cccc41d3b78a07dae48fb3269994077d6040377074853c60"
+}

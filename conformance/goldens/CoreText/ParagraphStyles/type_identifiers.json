@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/ParagraphStyles/type_identifiers",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tab",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b45945947460cf34a2595fc8bc844504790ff7e8431614da6e968bd7a742997b"
+}

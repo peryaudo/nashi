@@ -1,0 +1,368 @@
+{
+  "probe": "CoreText/ParagraphStyles/out_of_range_values_read_back",
+  "records": [
+    {
+      "key": "negative.firstLineHeadIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.firstLineHeadIndent.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.headIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.headIndent.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.tailIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.tailIndent.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.defaultTabInterval.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.defaultTabInterval.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.lineHeightMultiple.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.lineHeightMultiple.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.maximumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.maximumLineHeight.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.minimumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.minimumLineHeight.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.paragraphSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.paragraphSpacing.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.paragraphSpacingBefore.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.paragraphSpacingBefore.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.maximumLineSpacing.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.minimumLineSpacing.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "negative.lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative.lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "-4.0"
+    },
+    {
+      "key": "nan.firstLineHeadIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.firstLineHeadIndent.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.headIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.headIndent.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.tailIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.tailIndent.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.defaultTabInterval.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.defaultTabInterval.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.lineHeightMultiple.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.lineHeightMultiple.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.maximumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.maximumLineHeight.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.minimumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.minimumLineHeight.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.paragraphSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.paragraphSpacing.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.paragraphSpacingBefore.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.paragraphSpacingBefore.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.maximumLineSpacing.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.minimumLineSpacing.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "nan.lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "infinite.firstLineHeadIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.firstLineHeadIndent.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.headIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.headIndent.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.tailIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.tailIndent.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.defaultTabInterval.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.defaultTabInterval.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.lineHeightMultiple.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.lineHeightMultiple.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.maximumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.maximumLineHeight.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.minimumLineHeight.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.minimumLineHeight.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.paragraphSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.paragraphSpacing.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.paragraphSpacingBefore.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.paragraphSpacingBefore.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.maximumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.maximumLineSpacing.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.minimumLineSpacing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.minimumLineSpacing.value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinite.lineSpacingAdjustment.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite.lineSpacingAdjustment.value",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1b9725130de90bdae768b43dabcd70d059ff2478b18d6da301352e22659706b"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreText/ParagraphStyles/read_of_count_and_unknown_specifier",
+  "records": [
+    {
+      "key": "empty.count.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.count.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "empty.unknown.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.unknown.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "set.count.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set.count.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "set.unknown.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set.unknown.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e98173ffa7c526e44883122bd7d572d3a3611596de77247a6aee5e2d646fba9"
+}

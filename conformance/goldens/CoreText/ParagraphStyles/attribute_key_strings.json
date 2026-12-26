@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/ParagraphStyles/attribute_key_strings",
+  "records": [
+    {
+      "key": "paragraphStyle",
+      "kind": "value",
+      "value": "NSParagraphStyle"
+    },
+    {
+      "key": "columnTerminators",
+      "kind": "value",
+      "value": "NSTabColumnTerminatorsAttributeName"
+    },
+    {
+      "key": "isUIKitKey",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f34ca67cf00101e1a0110e6de0cc28ef44b655e4d53d6bbcc0cdd15135ded05"
+}

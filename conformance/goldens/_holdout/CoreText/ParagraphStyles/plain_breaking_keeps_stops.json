@@ -1,0 +1,74 @@
+{
+  "probe": "CoreText/ParagraphStyles/plain_breaking_keeps_stops",
+  "records": [
+    {
+      "key": "width70.line",
+      "kind": "value",
+      "value": [3, 3, 6, 2]
+    },
+    {
+      "key": "width70.cluster",
+      "kind": "value",
+      "value": [2, 1, 2, 1, 5, 1, 2]
+    },
+    {
+      "key": "width130.line",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "width130.cluster",
+      "kind": "value",
+      "value": [5, 6, 3]
+    },
+    {
+      "key": "width175.line",
+      "kind": "value",
+      "value": [9, 5]
+    },
+    {
+      "key": "width175.cluster",
+      "kind": "value",
+      "value": [8, 6]
+    },
+    {
+      "key": "line.ranges",
+      "kind": "value",
+      "value": [
+        [0, 14]
+      ]
+    },
+    {
+      "key": "line.widths",
+      "kind": "geometry",
+      "value": [220.0]
+    },
+    {
+      "key": "line.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "line.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "line.glyphs",
+      "kind": "value",
+      "value": [14]
+    },
+    {
+      "key": "line.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 75.0, 85.0, 95.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 200.0, 210.0, 220.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70a2ea94302cd953c5177318dfa919460117c75140bb8cce14eb2c7dd2fab662"
+}

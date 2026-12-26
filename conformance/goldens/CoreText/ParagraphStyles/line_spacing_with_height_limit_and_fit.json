@@ -1,0 +1,280 @@
+{
+  "probe": "CoreText/ParagraphStyles/line_spacing_with_height_limit_and_fit",
+  "records": [
+    {
+      "key": "height44.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "height44.visibleRange",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "height44.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "height44.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 28.0],
+        [0.0, 1.0]
+      ]
+    },
+    {
+      "key": "height44.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4]
+      ]
+    },
+    {
+      "key": "height44.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "height44.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "height44.metrics",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0, 0.0],
+        [16.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "height44.glyphs",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "height44.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0]
+      ]
+    },
+    {
+      "key": "height50.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "height50.visibleRange",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "height50.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "height50.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 34.0],
+        [0.0, 7.0]
+      ]
+    },
+    {
+      "key": "height50.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4]
+      ]
+    },
+    {
+      "key": "height50.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "height50.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "height50.metrics",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0, 0.0],
+        [16.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "height50.glyphs",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "height50.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0]
+      ]
+    },
+    {
+      "key": "height58.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "height58.visibleRange",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "height58.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "height58.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 42.0],
+        [0.0, 15.0]
+      ]
+    },
+    {
+      "key": "height58.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4]
+      ]
+    },
+    {
+      "key": "height58.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0]
+    },
+    {
+      "key": "height58.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "height58.metrics",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0, 0.0],
+        [16.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "height58.glyphs",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "height58.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0]
+      ]
+    },
+    {
+      "key": "height80.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "height80.visibleRange",
+      "kind": "value",
+      "value": [0, 12]
+    },
+    {
+      "key": "height80.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "height80.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 64.0],
+        [0.0, 37.0],
+        [0.0, 10.0]
+      ]
+    },
+    {
+      "key": "height80.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 4]
+      ]
+    },
+    {
+      "key": "height80.widths",
+      "kind": "geometry",
+      "value": [30.0, 30.0, 30.0]
+    },
+    {
+      "key": "height80.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "height80.metrics",
+      "kind": "geometry",
+      "value": [
+        [16.0, 0.0, 0.0],
+        [16.0, 0.0, 0.0],
+        [16.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "height80.glyphs",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "height80.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0]
+      ]
+    },
+    {
+      "key": "suggested.size",
+      "kind": "geometry",
+      "value": [30.0, 97.0]
+    },
+    {
+      "key": "suggested.fit",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "limited.size",
+      "kind": "geometry",
+      "value": [30.0, 43.0]
+    },
+    {
+      "key": "limited.fit",
+      "kind": "value",
+      "value": [0, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a25f88bea2775337eaa0f4de268b07cd70d43ac4a6ec01e191089edaa866f3a5"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/ParagraphStyles/tab_options_read_back",
+  "records": [
+    {
+      "key": "terminators.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "terminators.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "terminators.keys",
+      "kind": "value",
+      "value": ["NSTabColumnTerminatorsAttributeName"]
+    },
+    {
+      "key": "terminators.setIsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "terminators.members",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "unknownKey.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownKey.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownKey.keys",
+      "kind": "value",
+      "value": ["nashiProbeKey"]
+    },
+    {
+      "key": "both.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both.keys",
+      "kind": "value",
+      "value": ["NSTabColumnTerminatorsAttributeName", "nashiProbeKey"]
+    },
+    {
+      "key": "both.setIsSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both.members",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "empty.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfa4ae6b73e0a4f90a53a530b58e83d749b9d3639fa114b98c9c470521ac3817"
+}

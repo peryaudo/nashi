@@ -1,0 +1,202 @@
+{
+  "probe": "CoreText/ParagraphStyles/paragraph_spacing_at_frame_start",
+  "records": [
+    {
+      "key": "start.stringRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "start.visibleRange",
+      "kind": "value",
+      "value": [0, 15]
+    },
+    {
+      "key": "start.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "start.origins",
+      "kind": "geometry",
+      "value": [
+        [20.0, 182.0],
+        [0.0, 162.0],
+        [0.0, 142.0],
+        [20.0, 111.0]
+      ]
+    },
+    {
+      "key": "start.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "start.widths",
+      "kind": "geometry",
+      "value": [40.0, 40.0, 30.0, 30.0]
+    },
+    {
+      "key": "start.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0, 0.0]
+    },
+    {
+      "key": "start.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "start.glyphs",
+      "kind": "value",
+      "value": [4, 4, 4, 3]
+    },
+    {
+      "key": "start.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "insideParagraph.stringRange",
+      "kind": "value",
+      "value": [4, 11]
+    },
+    {
+      "key": "insideParagraph.visibleRange",
+      "kind": "value",
+      "value": [4, 11]
+    },
+    {
+      "key": "insideParagraph.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "insideParagraph.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 182.0],
+        [0.0, 162.0],
+        [20.0, 131.0]
+      ]
+    },
+    {
+      "key": "insideParagraph.ranges",
+      "kind": "value",
+      "value": [
+        [4, 4],
+        [8, 4],
+        [12, 3]
+      ]
+    },
+    {
+      "key": "insideParagraph.widths",
+      "kind": "geometry",
+      "value": [40.0, 30.0, 30.0]
+    },
+    {
+      "key": "insideParagraph.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideParagraph.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "insideParagraph.glyphs",
+      "kind": "value",
+      "value": [4, 4, 3]
+    },
+    {
+      "key": "insideParagraph.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0],
+        [0.0, 10.0, 20.0, 30.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "secondParagraph.stringRange",
+      "kind": "value",
+      "value": [12, 3]
+    },
+    {
+      "key": "secondParagraph.visibleRange",
+      "kind": "value",
+      "value": [12, 3]
+    },
+    {
+      "key": "secondParagraph.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondParagraph.origins",
+      "kind": "geometry",
+      "value": [
+        [20.0, 182.0]
+      ]
+    },
+    {
+      "key": "secondParagraph.ranges",
+      "kind": "value",
+      "value": [
+        [12, 3]
+      ]
+    },
+    {
+      "key": "secondParagraph.widths",
+      "kind": "geometry",
+      "value": [30.0]
+    },
+    {
+      "key": "secondParagraph.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "secondParagraph.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "secondParagraph.glyphs",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "secondParagraph.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c48f49273f6a6682ea4d967560bdfac650d7ab7a37da0855f38392d93cb9454f"
+}

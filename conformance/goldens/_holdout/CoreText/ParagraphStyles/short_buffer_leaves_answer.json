@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/ParagraphStyles/short_buffer_leaves_answer",
+  "records": [
+    {
+      "key": "size2.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size2.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "size6.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size6.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "size12.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size12.bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 64, 51, 64, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a6afa89778fd4a5127510250ce30bb9bffccc08cdea50c5adf0a88003ee5049"
+}

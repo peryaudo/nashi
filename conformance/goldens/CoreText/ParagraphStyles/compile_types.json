@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/ParagraphStyles/compile_types",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa1d3b94a0ef9af1b196f6a8e72373dec570a7db86d120767b1886cbc1c04e87"
+}

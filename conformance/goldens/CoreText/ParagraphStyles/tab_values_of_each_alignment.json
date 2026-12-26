@@ -1,0 +1,83 @@
+{
+  "probe": "CoreText/ParagraphStyles/tab_values_of_each_alignment",
+  "records": [
+    {
+      "key": "0.alignment",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.location",
+      "kind": "value",
+      "value": 36.0
+    },
+    {
+      "key": "0.hasOptions",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.alignment",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.location",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.hasOptions",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.alignment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.location",
+      "kind": "value",
+      "value": -18.0
+    },
+    {
+      "key": "2.hasOptions",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.alignment",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.location",
+      "kind": "value",
+      "value": 12.25
+    },
+    {
+      "key": "3.hasOptions",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.alignment",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "4.location",
+      "kind": "value",
+      "value": 100000.0
+    },
+    {
+      "key": "4.hasOptions",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "790f522bc0749011f2148efb361587691387092f7cb6de3d50df44e3a786abec"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/ParagraphStyles/compile_CTParagraphStyle_functions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33fa411a6e932785c789f31f077d695c1a01707912ee05d07fcff5ac22dbe612"
+}

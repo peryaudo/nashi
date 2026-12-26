@@ -1,0 +1,138 @@
+{
+  "probe": "CoreText/ParagraphStyles/read_with_other_buffer_sizes",
+  "records": [
+    {
+      "key": "headIndent.0.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.0.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "headIndent.1.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.1.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "headIndent.4.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.4.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "headIndent.7.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headIndent.7.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "headIndent.8.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.8.bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 30, 64, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "headIndent.9.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.9.bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 30, 64, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "headIndent.16.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.16.bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 30, 64, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "alignment.0.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.0.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "alignment.1.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.1.bytes",
+      "kind": "value",
+      "value": [2, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "alignment.2.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.2.bytes",
+      "kind": "value",
+      "value": [2, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "alignment.8.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.8.bytes",
+      "kind": "value",
+      "value": [2, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "default.4.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default.4.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "default.16.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default.16.bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d08470755a7414bc2343a51c151ddece75dce42b20405dde0b1870cebcb02d49"
+}

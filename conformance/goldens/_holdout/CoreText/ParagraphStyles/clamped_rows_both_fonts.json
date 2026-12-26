@@ -1,0 +1,272 @@
+{
+  "probe": "CoreText/ParagraphStyles/clamped_rows_both_fonts",
+  "records": [
+    {
+      "key": "floor.fixed.stringRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "floor.fixed.visibleRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "floor.fixed.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "floor.fixed.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 579.0],
+        [0.0, 552.0]
+      ]
+    },
+    {
+      "key": "floor.fixed.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 5]
+      ]
+    },
+    {
+      "key": "floor.fixed.widths",
+      "kind": "geometry",
+      "value": [60.0, 50.0]
+    },
+    {
+      "key": "floor.fixed.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0]
+    },
+    {
+      "key": "floor.fixed.metrics",
+      "kind": "geometry",
+      "value": [
+        [21.0, 6.0, 0.0],
+        [21.0, 6.0, 0.0]
+      ]
+    },
+    {
+      "key": "floor.fixed.glyphs",
+      "kind": "value",
+      "value": [6, 5]
+    },
+    {
+      "key": "floor.fixed.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0]
+      ]
+    },
+    {
+      "key": "floor.proportional.stringRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "floor.proportional.visibleRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "floor.proportional.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "floor.proportional.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 581.0],
+        [0.0, 553.0],
+        [0.0, 525.0],
+        [0.0, 497.0]
+      ]
+    },
+    {
+      "key": "floor.proportional.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 6],
+        [12, 6],
+        [18, 6]
+      ]
+    },
+    {
+      "key": "floor.proportional.widths",
+      "kind": "geometry",
+      "value": [35.554688, 43.585938, 45.367188, 44.476563]
+    },
+    {
+      "key": "floor.proportional.trailing",
+      "kind": "geometry",
+      "value": [4.445313, 4.445313, 4.445313, 0.0]
+    },
+    {
+      "key": "floor.proportional.metrics",
+      "kind": "geometry",
+      "value": [
+        [19.0, 8.0, 0.523438],
+        [19.0, 8.0, 0.523438],
+        [19.0, 8.0, 0.523438],
+        [19.0, 8.0, 0.523438]
+      ]
+    },
+    {
+      "key": "floor.proportional.glyphs",
+      "kind": "value",
+      "value": [6, 6, 6, 6]
+    },
+    {
+      "key": "floor.proportional.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 5.328125, 8.882813, 16.882813, 25.78125, 31.109375, 35.554688],
+        [0.0, 8.0, 12.445313, 21.34375, 30.242188, 39.140625, 43.585938],
+        [0.0, 8.898438, 17.796875, 26.695313, 35.59375, 40.921875, 45.367188],
+        [0.0, 8.898438, 14.226563, 17.78125, 26.679688, 35.578125, 44.476563]
+      ]
+    },
+    {
+      "key": "ceiling.fixed.stringRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "ceiling.fixed.visibleRange",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "ceiling.fixed.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ceiling.fixed.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 585.0],
+        [0.0, 570.0]
+      ]
+    },
+    {
+      "key": "ceiling.fixed.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 5]
+      ]
+    },
+    {
+      "key": "ceiling.fixed.widths",
+      "kind": "geometry",
+      "value": [60.0, 50.0]
+    },
+    {
+      "key": "ceiling.fixed.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0]
+    },
+    {
+      "key": "ceiling.fixed.metrics",
+      "kind": "geometry",
+      "value": [
+        [15.0, 0.0, 0.0],
+        [15.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "ceiling.fixed.glyphs",
+      "kind": "value",
+      "value": [6, 5]
+    },
+    {
+      "key": "ceiling.fixed.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0]
+      ]
+    },
+    {
+      "key": "ceiling.proportional.stringRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "ceiling.proportional.visibleRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "ceiling.proportional.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ceiling.proportional.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 587.0],
+        [0.0, 571.0],
+        [0.0, 555.0],
+        [0.0, 539.0]
+      ]
+    },
+    {
+      "key": "ceiling.proportional.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 6],
+        [12, 6],
+        [18, 6]
+      ]
+    },
+    {
+      "key": "ceiling.proportional.widths",
+      "kind": "geometry",
+      "value": [35.554688, 43.585938, 45.367188, 44.476563]
+    },
+    {
+      "key": "ceiling.proportional.trailing",
+      "kind": "geometry",
+      "value": [4.445313, 4.445313, 4.445313, 0.0]
+    },
+    {
+      "key": "ceiling.proportional.metrics",
+      "kind": "geometry",
+      "value": [
+        [13.0, 2.0, 0.523438],
+        [13.0, 2.0, 0.523438],
+        [13.0, 2.0, 0.523438],
+        [13.0, 2.0, 0.523438]
+      ]
+    },
+    {
+      "key": "ceiling.proportional.glyphs",
+      "kind": "value",
+      "value": [6, 6, 6, 6]
+    },
+    {
+      "key": "ceiling.proportional.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 5.328125, 8.882813, 16.882813, 25.78125, 31.109375, 35.554688],
+        [0.0, 8.0, 12.445313, 21.34375, 30.242188, 39.140625, 43.585938],
+        [0.0, 8.898438, 17.796875, 26.695313, 35.59375, 40.921875, 45.367188],
+        [0.0, 8.898438, 14.226563, 17.78125, 26.679688, 35.578125, 44.476563]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "237c396cfd28f2d9647925ebc298fc117df236b86f924446d14cf6a0907f0a02"
+}

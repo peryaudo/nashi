@@ -1,0 +1,58 @@
+{
+  "probe": "CoreText/ParagraphStyles/suggested_size_with_indents_and_alignment",
+  "records": [
+    {
+      "key": "indents.size",
+      "kind": "geometry",
+      "value": [105.0, 61.0]
+    },
+    {
+      "key": "indents.fit",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "positiveTail.size",
+      "kind": "geometry",
+      "value": [70.0, 61.0]
+    },
+    {
+      "key": "positiveTail.fit",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "right.size",
+      "kind": "geometry",
+      "value": [110.0, 61.0]
+    },
+    {
+      "key": "right.fit",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "center.size",
+      "kind": "geometry",
+      "value": [110.0, 61.0]
+    },
+    {
+      "key": "center.fit",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "justified.size",
+      "kind": "geometry",
+      "value": [125.0, 61.0]
+    },
+    {
+      "key": "justified.fit",
+      "kind": "value",
+      "value": [0, 18]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0416b4e24efd0a8ef7227d5f78d1b158d476a259e6e17857607cc332d2220983"
+}

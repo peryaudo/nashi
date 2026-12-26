@@ -1,0 +1,93 @@
+{
+  "probe": "CoreText/ParagraphStyles/style_equality_and_copy",
+  "records": [
+    {
+      "key": "copyIsSame",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.headIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.headIndent.value",
+      "kind": "value",
+      "value": "5.0"
+    },
+    {
+      "key": "copy.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copy.alignments",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "copy.locations",
+      "kind": "value",
+      "value": [30.0]
+    },
+    {
+      "key": "copy.hasOptions",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "alikeIsSame",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alikeEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyIsSame",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicitDefaultEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "786b69988be0355cc01c53f51e1201aa909ae656748eae2f766deccf06592ec0"
+}

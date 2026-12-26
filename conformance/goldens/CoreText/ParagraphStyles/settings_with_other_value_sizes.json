@@ -1,0 +1,138 @@
+{
+  "probe": "CoreText/ParagraphStyles/settings_with_other_value_sizes",
+  "records": [
+    {
+      "key": "headIndent.0.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.0.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "after.0.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.0.value",
+      "kind": "value",
+      "value": "4.0"
+    },
+    {
+      "key": "headIndent.4.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.4.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "after.4.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.4.value",
+      "kind": "value",
+      "value": "4.0"
+    },
+    {
+      "key": "headIndent.7.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.7.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "after.7.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.7.value",
+      "kind": "value",
+      "value": "4.0"
+    },
+    {
+      "key": "headIndent.9.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.9.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "after.9.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.9.value",
+      "kind": "value",
+      "value": "4.0"
+    },
+    {
+      "key": "headIndent.16.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.16.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "after.16.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.16.value",
+      "kind": "value",
+      "value": "4.0"
+    },
+    {
+      "key": "alignment.0.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.0.bytes",
+      "kind": "value",
+      "value": [4, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "alignment.2.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.2.bytes",
+      "kind": "value",
+      "value": [4, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    },
+    {
+      "key": "alignment.8.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alignment.8.bytes",
+      "kind": "value",
+      "value": [4, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cc2df0fb0c55e0f4c95e6ff3bf845e5ebedf17c95cf73fc47e9473dc285f0ea"
+}

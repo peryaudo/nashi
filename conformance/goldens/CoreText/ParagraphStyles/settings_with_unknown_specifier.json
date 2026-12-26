@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/ParagraphStyles/settings_with_unknown_specifier",
+  "records": [
+    {
+      "key": "headIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headIndent.value",
+      "kind": "value",
+      "value": "5.0"
+    },
+    {
+      "key": "tailIndent.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tailIndent.value",
+      "kind": "value",
+      "value": "-6.0"
+    },
+    {
+      "key": "unknown.filled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown.bytes",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15d1d772864522c35a9ed34b2b923e30892fd2eddc8097f3c8fc1ef31348ade1"
+}

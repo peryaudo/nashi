@@ -1,0 +1,194 @@
+{
+  "probe": "CoreText/ParagraphStyles/alignment_between_indents",
+  "records": [
+    {
+      "key": "center.stringRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "center.visibleRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "center.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "center.origins",
+      "kind": "geometry",
+      "value": [
+        [45.0, 582.0],
+        [25.0, 562.0]
+      ]
+    },
+    {
+      "key": "center.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 10]
+      ]
+    },
+    {
+      "key": "center.widths",
+      "kind": "geometry",
+      "value": [80.0, 100.0]
+    },
+    {
+      "key": "center.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0]
+    },
+    {
+      "key": "center.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "center.glyphs",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "center.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]
+      ]
+    },
+    {
+      "key": "right.stringRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "right.visibleRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "right.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "right.origins",
+      "kind": "geometry",
+      "value": [
+        [60.0, 582.0],
+        [30.0, 562.0]
+      ]
+    },
+    {
+      "key": "right.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 10]
+      ]
+    },
+    {
+      "key": "right.widths",
+      "kind": "geometry",
+      "value": [80.0, 100.0]
+    },
+    {
+      "key": "right.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0]
+    },
+    {
+      "key": "right.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "right.glyphs",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "right.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]
+      ]
+    },
+    {
+      "key": "justified.stringRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "justified.visibleRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "justified.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "justified.origins",
+      "kind": "geometry",
+      "value": [
+        [30.0, 582.0],
+        [20.0, 562.0]
+      ]
+    },
+    {
+      "key": "justified.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 10]
+      ]
+    },
+    {
+      "key": "justified.widths",
+      "kind": "geometry",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "justified.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "justified.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "justified.glyphs",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "justified.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 12.222222, 26.666667, 38.888889, 55.0, 73.333333, 87.777778, 100.0, 110.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a9c7b479a90ad69255bb7ae7e2b8657ef3ce8cf5854a05570b681837095f67e"
+}

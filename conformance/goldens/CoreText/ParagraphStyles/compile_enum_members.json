@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/ParagraphStyles/compile_enum_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54c172d5d6313eb6cd8e8b66014fd935e6c2884c5be606016bce818a0781ea3c"
+}

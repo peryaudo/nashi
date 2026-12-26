@@ -1,0 +1,130 @@
+{
+  "probe": "CoreText/ParagraphStyles/typesetter_breaks_with_tabs",
+  "records": [
+    {
+      "key": "styled85.line",
+      "kind": "value",
+      "value": [3, 6, 6, 2]
+    },
+    {
+      "key": "styled85.cluster",
+      "kind": "value",
+      "value": [2, 1, 5, 1, 5, 1, 2]
+    },
+    {
+      "key": "plain85.line",
+      "kind": "value",
+      "value": [9, 8]
+    },
+    {
+      "key": "plain85.cluster",
+      "kind": "value",
+      "value": [9, 8]
+    },
+    {
+      "key": "styled115.line",
+      "kind": "value",
+      "value": [6, 6, 5]
+    },
+    {
+      "key": "styled115.cluster",
+      "kind": "value",
+      "value": [5, 6, 6]
+    },
+    {
+      "key": "plain115.line",
+      "kind": "value",
+      "value": [12, 5]
+    },
+    {
+      "key": "plain115.cluster",
+      "kind": "value",
+      "value": [12, 5]
+    },
+    {
+      "key": "styled185.line",
+      "kind": "value",
+      "value": [12, 5]
+    },
+    {
+      "key": "styled185.cluster",
+      "kind": "value",
+      "value": [13, 4]
+    },
+    {
+      "key": "plain185.line",
+      "kind": "value",
+      "value": [17]
+    },
+    {
+      "key": "plain185.cluster",
+      "kind": "value",
+      "value": [17]
+    },
+    {
+      "key": "frame.stringRange",
+      "kind": "value",
+      "value": [0, 17]
+    },
+    {
+      "key": "frame.visibleRange",
+      "kind": "value",
+      "value": [0, 17]
+    },
+    {
+      "key": "frame.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0]
+      ]
+    },
+    {
+      "key": "frame.ranges",
+      "kind": "value",
+      "value": [
+        [0, 12],
+        [12, 5]
+      ]
+    },
+    {
+      "key": "frame.widths",
+      "kind": "geometry",
+      "value": [180.0, 110.0]
+    },
+    {
+      "key": "frame.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0]
+    },
+    {
+      "key": "frame.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "frame.glyphs",
+      "kind": "value",
+      "value": [12, 5]
+    },
+    {
+      "key": "frame.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0],
+        [0.0, 10.0, 20.0, 90.0, 100.0, 110.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab3cccec62296a403457d1e236f7e0941ad0d7d7c2b73d8c40c8f28cbbcdc1a1"
+}

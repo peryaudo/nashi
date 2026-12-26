@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/ParagraphStyles/tab_equality",
+  "records": [
+    {
+      "key": "alike.same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alike.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alike.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alignment.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location.same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "options.same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "options.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "options.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "alikeOptions.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherOptions.equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee31ec66ae5aeac873ce0ff329805959c03d85e86303dcf094de77b0b03540b9"
+}

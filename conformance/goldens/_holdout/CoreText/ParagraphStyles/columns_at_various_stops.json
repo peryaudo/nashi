@@ -1,0 +1,70 @@
+{
+  "probe": "CoreText/ParagraphStyles/columns_at_various_stops",
+  "records": [
+    {
+      "key": "frame.stringRange",
+      "kind": "value",
+      "value": [0, 34]
+    },
+    {
+      "key": "frame.visibleRange",
+      "kind": "value",
+      "value": [0, 34]
+    },
+    {
+      "key": "frame.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frame.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0]
+      ]
+    },
+    {
+      "key": "frame.ranges",
+      "kind": "value",
+      "value": [
+        [0, 17],
+        [17, 17]
+      ]
+    },
+    {
+      "key": "frame.widths",
+      "kind": "geometry",
+      "value": [270.0, 240.0]
+    },
+    {
+      "key": "frame.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "frame.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "frame.glyphs",
+      "kind": "value",
+      "value": [17, 17]
+    },
+    {
+      "key": "frame.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 150.0, 160.0, 170.0, 180.0, 190.0, 230.0, 240.0, 250.0, 260.0, 270.0, 270.0],
+        [0.0, 10.0, 70.0, 80.0, 115.0, 125.0, 135.0, 145.0, 155.0, 165.0, 175.0, 185.0, 195.0, 205.0, 215.0, 225.0, 230.0, 240.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a024779ec350bebe9bd027c0f9b669f6ca6d4fdc3a96478570a452ce5c42c90b"
+}

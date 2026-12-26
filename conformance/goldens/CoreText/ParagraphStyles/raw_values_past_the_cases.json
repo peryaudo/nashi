@@ -1,0 +1,118 @@
+{
+  "probe": "CoreText/ParagraphStyles/raw_values_past_the_cases",
+  "records": [
+    {
+      "key": "alignment.4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "lineBreakMode.4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "alignment.5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "lineBreakMode.5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "alignment.6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "lineBreakMode.6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "alignment.7",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "lineBreakMode.7",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "alignment.100",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "lineBreakMode.100",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "alignment.255",
+      "kind": "value",
+      "value": 255
+    },
+    {
+      "key": "lineBreakMode.255",
+      "kind": "value",
+      "value": 255
+    },
+    {
+      "key": "writingDirection.-2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "writingDirection.-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "writingDirection.2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "writingDirection.3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "writingDirection.100",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "specifier.17",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "specifier.18",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "specifier.19",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "specifier.20",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "specifier.100",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ce6a6c803df39b21454548387af850caecc0396321ef08e5723d7c983b3d8d9"
+}

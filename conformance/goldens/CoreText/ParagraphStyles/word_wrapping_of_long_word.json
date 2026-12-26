@@ -1,0 +1,226 @@
+{
+  "probe": "CoreText/ParagraphStyles/word_wrapping_of_long_word",
+  "records": [
+    {
+      "key": "latin.stringRange",
+      "kind": "value",
+      "value": [0, 20]
+    },
+    {
+      "key": "latin.visibleRange",
+      "kind": "value",
+      "value": [0, 20]
+    },
+    {
+      "key": "latin.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "latin.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0],
+        [0.0, 522.0]
+      ]
+    },
+    {
+      "key": "latin.ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [3, 6],
+        [9, 6],
+        [15, 5]
+      ]
+    },
+    {
+      "key": "latin.widths",
+      "kind": "geometry",
+      "value": [30.0, 60.0, 60.0, 50.0]
+    },
+    {
+      "key": "latin.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "latin.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "latin.glyphs",
+      "kind": "value",
+      "value": [3, 6, 6, 5]
+    },
+    {
+      "key": "latin.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0]
+      ]
+    },
+    {
+      "key": "plain.stringRange",
+      "kind": "value",
+      "value": [0, 20]
+    },
+    {
+      "key": "plain.visibleRange",
+      "kind": "value",
+      "value": [0, 20]
+    },
+    {
+      "key": "plain.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "plain.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0],
+        [0.0, 522.0]
+      ]
+    },
+    {
+      "key": "plain.ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [3, 6],
+        [9, 6],
+        [15, 5]
+      ]
+    },
+    {
+      "key": "plain.widths",
+      "kind": "geometry",
+      "value": [30.0, 60.0, 60.0, 50.0]
+    },
+    {
+      "key": "plain.trailing",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "plain.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "plain.glyphs",
+      "kind": "value",
+      "value": [3, 6, 6, 5]
+    },
+    {
+      "key": "plain.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0]
+      ]
+    },
+    {
+      "key": "kinsoku.stringRange",
+      "kind": "value",
+      "value": [0, 9]
+    },
+    {
+      "key": "kinsoku.visibleRange",
+      "kind": "value",
+      "value": [0, 9]
+    },
+    {
+      "key": "kinsoku.count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "kinsoku.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0],
+        [0.0, 522.0],
+        [0.0, 502.0],
+        [0.0, 482.0]
+      ]
+    },
+    {
+      "key": "kinsoku.ranges",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 2],
+        [3, 2],
+        [5, 1],
+        [6, 2],
+        [8, 1]
+      ]
+    },
+    {
+      "key": "kinsoku.widths",
+      "kind": "geometry",
+      "value": [20.0, 40.0, 40.0, 20.0, 40.0, 20.0]
+    },
+    {
+      "key": "kinsoku.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "kinsoku.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "kinsoku.glyphs",
+      "kind": "value",
+      "value": [1, 2, 2, 1, 2, 1]
+    },
+    {
+      "key": "kinsoku.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 20.0],
+        [0.0, 20.0, 40.0],
+        [0.0, 20.0, 40.0],
+        [0.0, 20.0],
+        [0.0, 20.0, 40.0],
+        [0.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fda950e26ef0a0a3b42f6856bd25d730a039fdbb409cb42947e5c6bfde07f2b0"
+}

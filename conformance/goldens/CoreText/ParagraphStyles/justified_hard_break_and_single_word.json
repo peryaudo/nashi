@@ -1,0 +1,210 @@
+{
+  "probe": "CoreText/ParagraphStyles/justified_hard_break_and_single_word",
+  "records": [
+    {
+      "key": "hardBreak.stringRange",
+      "kind": "value",
+      "value": [0, 23]
+    },
+    {
+      "key": "hardBreak.visibleRange",
+      "kind": "value",
+      "value": [0, 23]
+    },
+    {
+      "key": "hardBreak.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "hardBreak.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0],
+        [0.0, 522.0]
+      ]
+    },
+    {
+      "key": "hardBreak.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 6],
+        [12, 9],
+        [21, 2]
+      ]
+    },
+    {
+      "key": "hardBreak.widths",
+      "kind": "geometry",
+      "value": [50.0, 105.0, 105.0, 20.0]
+    },
+    {
+      "key": "hardBreak.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "hardBreak.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "hardBreak.glyphs",
+      "kind": "value",
+      "value": [6, 6, 9, 2]
+    },
+    {
+      "key": "hardBreak.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 50.0],
+        [0.0, 12.890625, 25.78125, 57.5, 92.109375, 105.0, 105.0],
+        [0.0, 10.625, 21.25, 36.5625, 52.5, 63.125, 78.4375, 94.375, 105.0, 115.0],
+        [0.0, 10.0, 20.0]
+      ]
+    },
+    {
+      "key": "singleWord.stringRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "singleWord.visibleRange",
+      "kind": "value",
+      "value": [0, 18]
+    },
+    {
+      "key": "singleWord.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "singleWord.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0]
+      ]
+    },
+    {
+      "key": "singleWord.ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 10],
+        [14, 4]
+      ]
+    },
+    {
+      "key": "singleWord.widths",
+      "kind": "geometry",
+      "value": [105.0, 105.0, 40.0]
+    },
+    {
+      "key": "singleWord.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "singleWord.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "singleWord.glyphs",
+      "kind": "value",
+      "value": [4, 10, 4]
+    },
+    {
+      "key": "singleWord.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 28.75, 76.25, 105.0, 115.0],
+        [0.0, 10.277778, 20.833333, 31.388889, 41.944444, 52.5, 63.055556, 73.611111, 84.166667, 94.722222, 105.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0]
+      ]
+    },
+    {
+      "key": "insideWord.stringRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "insideWord.visibleRange",
+      "kind": "value",
+      "value": [0, 24]
+    },
+    {
+      "key": "insideWord.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "insideWord.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0]
+      ]
+    },
+    {
+      "key": "insideWord.ranges",
+      "kind": "value",
+      "value": [
+        [0, 10],
+        [10, 10],
+        [20, 4]
+      ]
+    },
+    {
+      "key": "insideWord.widths",
+      "kind": "geometry",
+      "value": [105.0, 105.0, 40.0]
+    },
+    {
+      "key": "insideWord.trailing",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideWord.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "insideWord.glyphs",
+      "kind": "value",
+      "value": [10, 10, 4]
+    },
+    {
+      "key": "insideWord.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.277778, 20.833333, 31.388889, 41.944444, 52.5, 63.055556, 73.611111, 84.166667, 94.722222, 105.0],
+        [0.0, 10.277778, 20.833333, 31.388889, 41.944444, 52.5, 63.055556, 73.611111, 84.166667, 94.722222, 105.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88dbcb3312afcbe389679bc4065401e55b43462d286f40a1b3024076103188f3"
+}

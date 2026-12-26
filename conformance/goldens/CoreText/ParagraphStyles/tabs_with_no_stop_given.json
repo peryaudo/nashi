@@ -1,0 +1,298 @@
+{
+  "probe": "CoreText/ParagraphStyles/tabs_with_no_stop_given",
+  "records": [
+    {
+      "key": "emptyZero.stringRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "emptyZero.visibleRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "emptyZero.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptyZero.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0]
+      ]
+    },
+    {
+      "key": "emptyZero.ranges",
+      "kind": "value",
+      "value": [
+        [0, 10]
+      ]
+    },
+    {
+      "key": "emptyZero.widths",
+      "kind": "geometry",
+      "value": [70.0]
+    },
+    {
+      "key": "emptyZero.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "emptyZero.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "emptyZero.glyphs",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "emptyZero.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 10.0, 20.0, 30.0, 30.0, 40.0, 50.0, 60.0, 60.0, 70.0]
+      ]
+    },
+    {
+      "key": "emptyInterval.stringRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "emptyInterval.visibleRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "emptyInterval.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptyInterval.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0]
+      ]
+    },
+    {
+      "key": "emptyInterval.ranges",
+      "kind": "value",
+      "value": [
+        [0, 10]
+      ]
+    },
+    {
+      "key": "emptyInterval.widths",
+      "kind": "geometry",
+      "value": [145.0]
+    },
+    {
+      "key": "emptyInterval.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "emptyInterval.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "emptyInterval.glyphs",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "emptyInterval.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 45.0, 55.0, 65.0, 90.0, 100.0, 110.0, 120.0, 135.0, 145.0]
+      ]
+    },
+    {
+      "key": "unsetInterval.stringRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "unsetInterval.visibleRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "unsetInterval.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unsetInterval.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0]
+      ]
+    },
+    {
+      "key": "unsetInterval.ranges",
+      "kind": "value",
+      "value": [
+        [0, 10]
+      ]
+    },
+    {
+      "key": "unsetInterval.widths",
+      "kind": "geometry",
+      "value": [122.0]
+    },
+    {
+      "key": "unsetInterval.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "unsetInterval.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "unsetInterval.glyphs",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "unsetInterval.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 28.0, 38.0, 48.0, 56.0, 66.0, 76.0, 86.0, 112.0, 122.0]
+      ]
+    },
+    {
+      "key": "unset.stringRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "unset.visibleRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "unset.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unset.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0]
+      ]
+    },
+    {
+      "key": "unset.ranges",
+      "kind": "value",
+      "value": [
+        [0, 19]
+      ]
+    },
+    {
+      "key": "unset.widths",
+      "kind": "geometry",
+      "value": [436.0]
+    },
+    {
+      "key": "unset.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "unset.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "unset.glyphs",
+      "kind": "value",
+      "value": [19]
+    },
+    {
+      "key": "unset.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 28.0, 38.0, 56.0, 84.0, 112.0, 140.0, 168.0, 196.0, 224.0, 252.0, 280.0, 308.0, 336.0, 346.0, 381.0, 391.0, 426.0, 436.0]
+      ]
+    },
+    {
+      "key": "negativeInterval.stringRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "negativeInterval.visibleRange",
+      "kind": "value",
+      "value": [0, 10]
+    },
+    {
+      "key": "negativeInterval.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "negativeInterval.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0]
+      ]
+    },
+    {
+      "key": "negativeInterval.ranges",
+      "kind": "value",
+      "value": [
+        [0, 10]
+      ]
+    },
+    {
+      "key": "negativeInterval.widths",
+      "kind": "geometry",
+      "value": [10.0]
+    },
+    {
+      "key": "negativeInterval.trailing",
+      "kind": "geometry",
+      "value": [0.0]
+    },
+    {
+      "key": "negativeInterval.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "negativeInterval.glyphs",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "negativeInterval.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 5.0, 5.0, 20.0, 5.0, 15.0, 10.0, 30.0, 5.0, 10.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4510d87690b2a4644277e1ddcee88db86dc7aa438a147f7f849568d4fd1f04de"
+}

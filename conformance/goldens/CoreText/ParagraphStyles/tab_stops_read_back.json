@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/ParagraphStyles/tab_stops_read_back",
+  "records": [
+    {
+      "key": "given.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "given.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "given.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "given.alignments",
+      "kind": "value",
+      "value": [1, 0, 2, 4]
+    },
+    {
+      "key": "given.locations",
+      "kind": "value",
+      "value": [90.0, 30.0, 60.0, 30.0]
+    },
+    {
+      "key": "given.hasOptions",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "sameArray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameTabs",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "empty.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.alignments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.locations",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.hasOptions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4493f605ebb4c564f47278f9be3718f5ec1769bc90b4c5054a07e49443175ba1"
+}

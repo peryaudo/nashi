@@ -1,0 +1,88 @@
+{
+  "probe": "CoreText/ParagraphStyles/fresh_style_reports_its_numbers",
+  "records": [
+    {
+      "key": "hanging.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hanging.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "trailing.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailing.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "interval.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "gap.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gap.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "floor.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "floor.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "ceiling.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ceiling.value",
+      "kind": "value",
+      "value": "10000000.0"
+    },
+    {
+      "key": "after.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "sides.filled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sides.bytes",
+      "kind": "value",
+      "value": [4, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6dab41a6a7a7b3eab59b4e86d04333358cc9c2352fb8a8f984bab58a3a39886"
+}

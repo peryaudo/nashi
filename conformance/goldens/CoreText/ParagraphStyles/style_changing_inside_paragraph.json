@@ -1,0 +1,206 @@
+{
+  "probe": "CoreText/ParagraphStyles/style_changing_inside_paragraph",
+  "records": [
+    {
+      "key": "later.stringRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "later.visibleRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "later.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "later.origins",
+      "kind": "geometry",
+      "value": [
+        [10.0, 582.0],
+        [15.0, 558.0],
+        [55.0, 526.0]
+      ]
+    },
+    {
+      "key": "later.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 3]
+      ]
+    },
+    {
+      "key": "later.widths",
+      "kind": "geometry",
+      "value": [80.0, 80.0, 30.0]
+    },
+    {
+      "key": "later.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0]
+    },
+    {
+      "key": "later.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "later.glyphs",
+      "kind": "value",
+      "value": [8, 8, 3]
+    },
+    {
+      "key": "later.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "firstCharacter.stringRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "firstCharacter.visibleRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "firstCharacter.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "firstCharacter.origins",
+      "kind": "geometry",
+      "value": [
+        [15.0, 582.0],
+        [10.0, 550.0],
+        [10.0, 526.0]
+      ]
+    },
+    {
+      "key": "firstCharacter.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 3]
+      ]
+    },
+    {
+      "key": "firstCharacter.widths",
+      "kind": "geometry",
+      "value": [80.0, 80.0, 30.0]
+    },
+    {
+      "key": "firstCharacter.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0]
+    },
+    {
+      "key": "firstCharacter.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "firstCharacter.glyphs",
+      "kind": "value",
+      "value": [8, 8, 3]
+    },
+    {
+      "key": "firstCharacter.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    },
+    {
+      "key": "absentAtStart.stringRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "absentAtStart.visibleRange",
+      "kind": "value",
+      "value": [0, 19]
+    },
+    {
+      "key": "absentAtStart.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "absentAtStart.origins",
+      "kind": "geometry",
+      "value": [
+        [0.0, 582.0],
+        [15.0, 562.0],
+        [55.0, 530.0]
+      ]
+    },
+    {
+      "key": "absentAtStart.ranges",
+      "kind": "value",
+      "value": [
+        [0, 8],
+        [8, 8],
+        [16, 3]
+      ]
+    },
+    {
+      "key": "absentAtStart.widths",
+      "kind": "geometry",
+      "value": [80.0, 80.0, 30.0]
+    },
+    {
+      "key": "absentAtStart.trailing",
+      "kind": "geometry",
+      "value": [10.0, 10.0, 0.0]
+    },
+    {
+      "key": "absentAtStart.metrics",
+      "kind": "geometry",
+      "value": [
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0],
+        [17.597656, 2.402344, 0.0]
+      ]
+    },
+    {
+      "key": "absentAtStart.glyphs",
+      "kind": "value",
+      "value": [8, 8, 3]
+    },
+    {
+      "key": "absentAtStart.offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        [0.0, 10.0, 20.0, 30.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "383e7c3d2c03024b4496fb5e62636961100c2168304ea6ab926c1264a95918c4"
+}
