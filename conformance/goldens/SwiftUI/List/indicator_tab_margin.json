@@ -1,0 +1,512 @@
+{
+  "probe": "SwiftUI/List/indicator_tab_margin",
+  "records": [
+    {
+      "key": "rows30Margin24RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows30Margin24RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "rows30Margin24RestAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin24RestSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin24RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows30Margin24RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin24RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin24RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1884.0]
+    },
+    {
+      "key": "rows30Margin24MiddleIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 787.0, 3.0, 311.333333]
+      ]
+    },
+    {
+      "key": "rows30Margin24MiddleOffset",
+      "kind": "geometry",
+      "value": [0.0, 516.0]
+    },
+    {
+      "key": "rows30Margin24MiddleAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin24MiddleSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin24MiddleInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows30Margin24MiddleFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin24MiddleBounds",
+      "kind": "geometry",
+      "value": [0.0, 516.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin24MiddleContentSize",
+      "kind": "geometry",
+      "value": [402.0, 2108.0]
+    },
+    {
+      "key": "rows30Margin24EndIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 1528.666667, 3.0, 280.333333]
+      ]
+    },
+    {
+      "key": "rows30Margin24EndOffset",
+      "kind": "geometry",
+      "value": [0.0, 1093.0]
+    },
+    {
+      "key": "rows30Margin24EndAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin24EndSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin24EndInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows30Margin24EndFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin24EndBounds",
+      "kind": "geometry",
+      "value": [0.0, 1093.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin24EndContentSize",
+      "kind": "geometry",
+      "value": [402.0, 2304.0]
+    },
+    {
+      "key": "rows30Margin60RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows30Margin60RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "rows30Margin60RestAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin60RestSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin60RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows30Margin60RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin60RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin60RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1920.0]
+    },
+    {
+      "key": "rows30Margin60MiddleIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 807.666667, 3.0, 306.0]
+      ]
+    },
+    {
+      "key": "rows30Margin60MiddleOffset",
+      "kind": "geometry",
+      "value": [0.0, 534.0]
+    },
+    {
+      "key": "rows30Margin60MiddleAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin60MiddleSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin60MiddleInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows30Margin60MiddleFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin60MiddleBounds",
+      "kind": "geometry",
+      "value": [0.0, 534.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin60MiddleContentSize",
+      "kind": "geometry",
+      "value": [402.0, 2116.0]
+    },
+    {
+      "key": "rows30Margin60EndIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 1575.0, 3.0, 279.333333]
+      ]
+    },
+    {
+      "key": "rows30Margin60EndOffset",
+      "kind": "geometry",
+      "value": [0.0, 1129.0]
+    },
+    {
+      "key": "rows30Margin60EndAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin60EndSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows30Margin60EndInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows30Margin60EndFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin60EndBounds",
+      "kind": "geometry",
+      "value": [0.0, 1129.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows30Margin60EndContentSize",
+      "kind": "geometry",
+      "value": [402.0, 2340.0]
+    },
+    {
+      "key": "rows100Margin24RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows100Margin24RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "rows100Margin24RestAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin24RestSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin24RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows100Margin24RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin24RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin24RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 5524.0]
+    },
+    {
+      "key": "rows100Margin24MiddleIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 2707.0, 3.0, 111.333333]
+      ]
+    },
+    {
+      "key": "rows100Margin24MiddleOffset",
+      "kind": "geometry",
+      "value": [0.0, 2336.0]
+    },
+    {
+      "key": "rows100Margin24MiddleAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin24MiddleSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin24MiddleInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows100Margin24MiddleFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin24MiddleBounds",
+      "kind": "geometry",
+      "value": [0.0, 2336.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin24MiddleContentSize",
+      "kind": "geometry",
+      "value": [402.0, 5832.0]
+    },
+    {
+      "key": "rows100Margin24EndIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 5378.0, 3.0, 105.666667]
+      ]
+    },
+    {
+      "key": "rows100Margin24EndOffset",
+      "kind": "geometry",
+      "value": [0.0, 4733.0]
+    },
+    {
+      "key": "rows100Margin24EndAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin24EndSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin24EndInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows100Margin24EndFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin24EndBounds",
+      "kind": "geometry",
+      "value": [0.0, 4733.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin24EndContentSize",
+      "kind": "geometry",
+      "value": [402.0, 6168.0]
+    },
+    {
+      "key": "rows100Margin60RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows100Margin60RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "rows100Margin60RestAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin60RestSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin60RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows100Margin60RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin60RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin60RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 5560.0]
+    },
+    {
+      "key": "rows100Margin60MiddleIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 2725.333333, 3.0, 110.666667]
+      ]
+    },
+    {
+      "key": "rows100Margin60MiddleOffset",
+      "kind": "geometry",
+      "value": [0.0, 2354.0]
+    },
+    {
+      "key": "rows100Margin60MiddleAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin60MiddleSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin60MiddleInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows100Margin60MiddleFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin60MiddleBounds",
+      "kind": "geometry",
+      "value": [0.0, 2354.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin60MiddleContentSize",
+      "kind": "geometry",
+      "value": [402.0, 5896.0]
+    },
+    {
+      "key": "rows100Margin60EndIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 5412.0, 3.0, 104.666667]
+      ]
+    },
+    {
+      "key": "rows100Margin60EndOffset",
+      "kind": "geometry",
+      "value": [0.0, 4769.0]
+    },
+    {
+      "key": "rows100Margin60EndAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin60EndSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows100Margin60EndInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows100Margin60EndFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin60EndBounds",
+      "kind": "geometry",
+      "value": [0.0, 4769.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows100Margin60EndContentSize",
+      "kind": "geometry",
+      "value": [402.0, 6232.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dc03a3cd16522cd18ccc84c3167b3a5ab9493ea4d0b4423597cb062bed43a9f"
+}
