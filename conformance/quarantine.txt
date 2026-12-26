@@ -3,3 +3,4 @@ SwiftUI/List/searchable_second_scroll_content oracle: 3 runs did not agree
 SwiftUI/List/searchable_second_scroll_frame oracle: 3 runs did not agree
 SwiftUI/Tint/toggle_track_turned_on oracle: 3 runs did not agree
 UIKit/UIViewController/appearance_against_main_queue oracle: 3 runs did not agree
+SwiftUI/ViewTask/model_written_id_runs oracle: 3 runs did not agree
