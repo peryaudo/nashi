@@ -87,19 +87,26 @@ style and, for the last two, in a `Form` their names state. The wait is longer t
 readings close together can fall into the switch's change. Their goldens hold the answers; a track turned on by a tap has no
 oracle probe.
 
-## Asked of a row's icon
+## A row's icon
 
 The documentation does not say whether a tint colors the icon of a row's `Label` or of `Toggle(_:systemImage:isOn:)`. Eight
-probes record the color at the center of a `circle.fill` icon under `.tint(.pink)`, in the light style; their goldens hold the
-answers. In a `Form` the tint is on the row's view, beside an untinted sibling row (`Tint/toggle_icon_row_tint`,
-`label_icon_row_tint`), on a `Section` around the row (`toggle_icon_section_tint`, `label_icon_section_tint`) or on the `Form`
-(`toggle_icon_form_tint`, `label_icon_form_tint`). Outside a list it is on the view in a `VStack` (`toggle_icon_outside_list`,
-`label_icon_outside_list`).
+probes record the color at the center of a `circle.fill` icon under `.tint(.pink)`, in the light style. The rule they give,
+the same for the label and the toggle: in a list or a form the icon takes the tint set on the list as a whole, and the accent
+blue (0, 136, 255) where the list has none; a tint set inside the list does not color it.
+
+- On the row's view the icon is blue, as in the untinted sibling row (`Tint/toggle_icon_row_tint`, `label_icon_row_tint`).
+- On a `Section` around the row it is blue (`toggle_icon_section_tint`, `label_icon_section_tint`).
+- On the `Form` it is the tint (`toggle_icon_form_tint`, `label_icon_form_tint`).
+- Outside a list it is black, tinted on the view or not (`toggle_icon_outside_list`, `label_icon_outside_list`).
 
 ## Not probed
 
 - `ShapeStyle.tint` in a disabled view and in a button's label: the target paints the environment's tint, else the system's
   blue. Samples of a shape and a text in each would settle it.
+- A row's icon under a tint on a view around the list, such as a `NavigationStack`: the target takes it for the list's
+  own, as the environment hands it on. A sample of the icon there would settle it.
+- A row's icon under a tint in the dark style, in a section's footer, and a `Label` with an icon that is no symbol:
+  samples of those icons.
 - The width a `Toggle` with an empty label reports in a list row (the target keeps the row's width), one in a list header,
   and one with an empty label beside other views of a row: their frames would settle it.
 - The track of a tinted `Toggle` turned on by a binding write: `Tint/toggle_track_turned_on` is quarantined, its oracle runs

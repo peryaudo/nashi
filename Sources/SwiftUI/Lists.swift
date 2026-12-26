@@ -456,6 +456,12 @@ internal enum SectionCardCorner {
     var retired = false
 }
 
+/// The tint set on a list as a whole, which colors its rows' label icons; one set inside the list does
+/// not (SwiftUI/Tint, "A row's icon").
+internal enum ListTintKey: EnvironmentKey {
+    static let defaultValue: Color? = nil
+}
+
 internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     let content: Content
     var isForm = false
@@ -473,6 +479,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
         var rows = environment
         rows.listContentMargins = [:]
         rows[FormRowKey.self] = isForm
+        rows[ListTintKey.self] = environment.tint
         // The rows are no members of a stack around the list, which would otherwise build them all at once.
         let content = stackAxis.$value.withValue(nil) {
             engine.build(content, node: node.child(0), environment: rows, revision: revision)

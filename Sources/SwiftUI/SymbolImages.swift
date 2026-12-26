@@ -188,7 +188,7 @@ extension Label: LayoutView {
             iconEnvironment.foregroundPaint = .color(Color(UIColor(white: 25.0 / 255, alpha: 1)))
         }
         if inList && environment.foregroundPaint == nil && environment.buttonContent == nil && environment.isEnabled {
-            iconEnvironment.foregroundPaint = .color(environment.tint ?? Color(.systemBlue))
+            iconEnvironment.foregroundPaint = .color(environment[ListTintKey.self] ?? Color(.systemBlue))
         }
         let icon = engine.build(self.icon, node: node.child(0), environment: iconEnvironment, revision: revision)
         if inBar { return icon }
