@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Appearance/light_divider_black_ground",
+  "records": [
+    {
+      "key": "horizontalPixel",
+      "kind": "sample",
+      "value": [0.066667, 0.066667, 0.07451, 1.0]
+    },
+    {
+      "key": "horizontalGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "horizontalPixelsAcross",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "horizontalFrame",
+      "kind": "geometry",
+      "value": [101.0, 400.833333, 200.0, 0.333333]
+    },
+    {
+      "key": "verticalPixel",
+      "kind": "sample",
+      "value": [0.066667, 0.066667, 0.07451, 1.0]
+    },
+    {
+      "key": "verticalGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "verticalPixelsAcross",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "verticalFrame",
+      "kind": "geometry",
+      "value": [200.833333, 451.0, 0.333333, 100.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "449285611adc25640889a06191f7192fc44e4a38f587be60847c560804cc25f7"
+}

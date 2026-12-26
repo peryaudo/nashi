@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Appearance/light_divider_white_ground",
+  "records": [
+    {
+      "key": "horizontalPixel",
+      "kind": "sample",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "horizontalGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "horizontalPixelsAcross",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "horizontalFrame",
+      "kind": "geometry",
+      "value": [101.0, 400.833333, 200.0, 0.333333]
+    },
+    {
+      "key": "verticalPixel",
+      "kind": "sample",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "verticalGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "verticalPixelsAcross",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "verticalFrame",
+      "kind": "geometry",
+      "value": [200.833333, 451.0, 0.333333, 100.0]
+    },
+    {
+      "key": "darkHorizontalPixel",
+      "kind": "sample",
+      "value": [0.596078, 0.596078, 0.607843, 1.0]
+    },
+    {
+      "key": "darkHorizontalGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkHorizontalPixelsAcross",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "darkHorizontalFrame",
+      "kind": "geometry",
+      "value": [101.0, 400.833333, 200.0, 0.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aee85e4a0290637394726466bae7b2b15becc3bd3c9e6c0d6e3e0465448ce1bb"
+}
