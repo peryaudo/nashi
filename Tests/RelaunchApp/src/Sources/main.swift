@@ -87,4 +87,4 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 setvbuf(stdout, nil, _IOLBF, 0)
 record("start")
 MainActor.assumeIsolated { recordEndings() }
-UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(AppDelegate.self))
+_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(AppDelegate.self))

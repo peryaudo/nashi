@@ -70,3 +70,12 @@ orientations. The device was turned to landscape before any relaunch: the simula
 the turn and at every later step. The target turns such an app (874 by 402), so that scenario does not replay.
 The same view in a `UIHostingController` under a UIKit app delegate is what the test app is now. A recording of a
 SwiftUI `App` with the list in `Info.plist` and without it would settle the rule.
+
+## A turn after a relaunch
+
+An earlier scenario of `Tests/RelaunchApp` (commit 8d5e998350, `Tests/RelaunchApp/recorded-trees.json` there) turned
+the UIKit-hosted app to landscape after a `relaunch` step. The simulator's window stayed 402 by 874 at the turn, at
+the tap after it and after a second relaunch with the device on its side. The target turns such an app (874 by 402),
+so `tools/app-scenario`, which makes each turn as its step says, does not replay that scenario. The test app now
+turns before its first relaunch. A recording of one app turned once before and once after a relaunch would tell
+whether the relaunch is the cause.
