@@ -14,14 +14,6 @@ extension FontFace {
         func place(_ added: [(UInt8, [CGPoint])], at origin: CGPoint) {
             commands += added.map { kind, points in (kind, points.map { CGPoint(x: $0.x + origin.x, y: $0.y + origin.y) }) }
         }
-        if let parts = digitParts(text) {
-            for part in parts {
-                let drawn = part.face.spacedOutlines(part.text, spacing: spacing, member: member)
-                place(drawn.commands, at: CGPoint(x: pen, y: 0))
-                pen += drawn.advance
-            }
-            return (commands, pen)
-        }
         let glyphs = shape(text, member: member)
         // How many characters begin in each cluster, by the UTF-16 offset that names it.
         let clusters = Set(glyphs.map(\.cluster)).sorted()

@@ -70,7 +70,7 @@ extension FontFace {
     public var underlineThickness: CGFloat? { position(HB_OT_METRICS_TAG_UNDERLINE_SIZE) }
 
     public func horizontalAdvance(_ glyph: UInt16) -> CGFloat {
-        CGFloat(hb_font_get_glyph_h_advance(font, hb_codepoint_t(glyph)))
+        advance(hb_codepoint_t(glyph))
     }
 
     /// The `OS/2` table's typographic ascender.
@@ -102,7 +102,7 @@ extension FontFace {
         guard hb_font_get_glyph_extents(font, hb_codepoint_t(glyph), &extents) != 0 else { return nil }
         guard extents.width != 0 || extents.height != 0 else { return (.zero, .zero) }
         // HarfBuzz measures downward from the top bearing, so its height is negative.
-        let left = CGFloat(extents.x_bearing), top = CGFloat(extents.y_bearing)
+        let left = CGFloat(extents.x_bearing) + shift(hb_codepoint_t(glyph)), top = CGFloat(extents.y_bearing)
         return (CGPoint(x: left, y: top + CGFloat(extents.height)), CGPoint(x: left + CGFloat(extents.width), y: top))
     }
 

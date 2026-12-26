@@ -17,12 +17,12 @@ public final class FontFace: @unchecked Sendable {
     var stated: StatedMetrics?
     public let subfamily: String
     public let units: UInt32
-    /// The face that serves ASCII digits in place of this one.
-    private let digitFace: FontFace?
+    /// The ASCII digits' glyphs that stand in an advance other than the file's.
+    private let digits: [hb_codepoint_t: DigitCell]
     /// What replaces the face's own advances of Japanese characters.
     private let japanese: JapaneseAdvances?
 
-    private init(_ other: FontFace, digitFace: FontFace? = nil, japanese: JapaneseAdvances? = nil) {
+    private init(_ other: FontFace, digits: [hb_codepoint_t: DigitCell] = [:], japanese: JapaneseAdvances? = nil) {
         face = hb_face_reference(other.face)
         font = hb_font_reference(other.font)
         path = other.path
@@ -31,7 +31,7 @@ public final class FontFace: @unchecked Sendable {
         fullName = other.fullName
         subfamily = other.subfamily
         units = other.units
-        self.digitFace = digitFace
+        self.digits = digits
         self.japanese = japanese
     }
 
@@ -39,27 +39,52 @@ public final class FontFace: @unchecked Sendable {
         FontFace(self, japanese: japanese)
     }
 
-    /// The face with the ASCII digits of `digits`, which has the same units per em.
-    public func withDigits(of digits: FontFace) -> FontFace {
-        guard digits.units == units else { nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)") }
-        return FontFace(self, digitFace: digits)
+    /// The face with each ASCII digit in the middle of the advance that `other` gives it, unkerned.
+    /// Both have the same units per em.
+    public func withDigitAdvances(of other: FontFace) -> FontFace {
+        let member = "UIFont.monospacedDigitSystemFont(ofSize:weight:)"
+        guard other.units == units else { nashiUnimplemented(member) }
+        var cells: [hb_codepoint_t: DigitCell] = [:]
+        for scalar in UInt32(0x30)...UInt32(0x39) {
+            guard let own = nominalGlyph(scalar), let theirs = other.nominalGlyph(scalar) else {
+                nashiUnimplemented(member)
+            }
+            let width = other.advance(hb_codepoint_t(theirs))
+            cells[hb_codepoint_t(own)] = DigitCell(advance: width, shift: (width - advance(hb_codepoint_t(own))) / 2)
+        }
+        return FontFace(self, digits: cells)
     }
 
-    private static func isDigit(_ character: Character) -> Bool { ("0"..."9").contains(character) }
+    func advance(_ glyph: hb_codepoint_t) -> CGFloat {
+        digits[glyph]?.advance ?? CGFloat(hb_font_get_glyph_h_advance(font, glyph))
+    }
 
-    // Nil when this face serves all of `text`; else its stretches of digits and of other characters.
-    func digitParts(_ text: String) -> [(face: FontFace, text: String)]? {
-        guard let digitFace, text.contains(where: Self.isDigit) else { return nil }
-        var parts: [(face: FontFace, text: String)] = []
-        for character in text {
-            let face = Self.isDigit(character) ? digitFace : self
-            if parts.last?.face === face {
-                parts[parts.count - 1].text.append(character)
-            } else {
-                parts.append((face, String(character)))
+    /// How far right of the file's place the glyph is drawn.
+    func shift(_ glyph: hb_codepoint_t) -> CGFloat { digits[glyph]?.shift ?? 0 }
+
+    // Shapes the buffer, then puts the digits in their cells. No pair with a digit is kerned,
+    // and a mark stays where it was on its digit.
+    private func shapeBuffer(_ buffer: OpaquePointer, _ features: [hb_feature_t]) {
+        hb_shape(font, buffer, features, UInt32(features.count))
+        guard !digits.isEmpty else { return }
+        var count: UInt32 = 0
+        guard let glyphs = hb_buffer_get_glyph_infos(buffer, &count),
+              let positions = hb_buffer_get_glyph_positions(buffer, nil) else { return }
+        var base: Int?
+        for index in 0..<Int(count) {
+            let glyph = glyphs[index].codepoint
+            guard positions[index].x_advance != 0 else {
+                if let base { positions[index].x_offset -= hb_position_t(shift(glyphs[base].codepoint)) }
+                continue
             }
+            if let cell = digits[glyph] {
+                positions[index].x_advance = hb_position_t(cell.advance)
+                if let base, digits[glyphs[base].codepoint] == nil {
+                    positions[base].x_advance = hb_font_get_glyph_h_advance(font, glyphs[base].codepoint)
+                }
+            }
+            base = index
         }
-        return parts
     }
 
     public init?(path: String) {
@@ -74,7 +99,7 @@ public final class FontFace: @unchecked Sendable {
         }
         self.face = face
         self.path = path
-        digitFace = nil
+        digits = [:]
         japanese = nil
         units = hb_face_get_upem(face)
         font = hb_font_create(face)!
@@ -197,17 +222,6 @@ public final class FontFace: @unchecked Sendable {
     // Shape outlines in the same font units as measurement. The graphics
     // backend rasterizes the quadratic and cubic contours.
     public func outlines(_ text: String) -> [(UInt8, [CGPoint])] {
-        if let parts = digitParts(text) {
-            var commands: [(UInt8, [CGPoint])] = []
-            var pen: CGFloat = 0
-            for part in parts {
-                commands += part.face.outlines(part.text).map { kind, points in
-                    (kind, points.map { CGPoint(x: $0.x + pen, y: $0.y) })
-                }
-                pen += part.face.measure(part.text, member: "Text glyph outlines").0
-            }
-            return commands
-        }
         var pen = CGPoint.zero
         return positioned(Array(text.utf16), member: "Text glyph outlines").flatMap { info, position, advance, _ in
             let origin = CGPoint(x: pen.x + CGFloat(position.x_offset), y: pen.y + CGFloat(position.y_offset))
@@ -244,7 +258,9 @@ public final class FontFace: @unchecked Sendable {
         withUnsafeMutablePointer(to: &outline) { pointer in
             hb_font_draw_glyph(font, glyph, functions, UnsafeMutableRawPointer(pointer))
         }
-        return outline.commands
+        let shift = shift(glyph)
+        guard shift != 0 else { return outline.commands }
+        return outline.commands.map { kind, points in (kind, points.map { CGPoint(x: $0.x + shift, y: $0.y) }) }
     }
 
     /// The advance of what `outlines` draws of `text`, missing glyphs included, in font units.
@@ -266,7 +282,7 @@ public final class FontFace: @unchecked Sendable {
             hb_feature_t(tag: setting.tag.utf8.reduce(0) { $0 << 8 | hb_tag_t($1) }, value: setting.value,
                          start: UInt32(setting.range.lowerBound), end: UInt32(setting.range.upperBound))
         }
-        hb_shape(font, buffer, settings, UInt32(settings.count))
+        shapeBuffer(buffer, settings)
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
         guard count > 0 else { return [] }
@@ -275,7 +291,7 @@ public final class FontFace: @unchecked Sendable {
         }
         return (0..<Int(count)).map { index in
             let info = glyphs[index], position = positions[index]
-            let nominal = CGFloat(hb_font_get_glyph_h_advance(font, info.codepoint))
+            let nominal = advance(info.codepoint)
             // A glyph that keeps no advance, such as a combining mark, gets none.
             guard let japanese, position.x_advance != 0, let ems = japanese.advance(scalar(of: text, at: Int(info.cluster)))
             else { return (info, position, CGFloat(position.x_advance), nominal) }
@@ -327,16 +343,6 @@ public final class FontFace: @unchecked Sendable {
 
     /// The advance and glyph count of `text`, shaped as `shape` does.
     public func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
-        if let parts = digitParts(text) {
-            // Nothing kerns across the change of face.
-            var total: (CGFloat, Int) = (0, 0)
-            for (index, part) in parts.enumerated() {
-                let joins = index == parts.count - 1 && part.face === self && following.first.map(Self.isDigit) != true
-                let (advance, count) = part.face.measure(part.text, following: joins ? following : "", member: member)
-                total = (total.0 + advance, total.1 + count)
-            }
-            return total
-        }
         let glyphs = shape(text, following: following, member: member)
         return (glyphs.reduce(0) { $0 + $1.advance }, glyphs.count)
     }
@@ -346,7 +352,7 @@ public final class FontFace: @unchecked Sendable {
     public func inkBox(_ glyph: UInt32, member: String) -> (x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) {
         var extents = hb_glyph_extents_t()
         guard hb_font_get_glyph_extents(font, glyph, &extents) != 0 else { nashiUnimplemented(member) }
-        return (CGFloat(extents.x_bearing), CGFloat(extents.y_bearing + extents.height),
+        return (CGFloat(extents.x_bearing) + shift(glyph), CGFloat(extents.y_bearing + extents.height),
                 CGFloat(extents.width), CGFloat(-extents.height))
     }
 
@@ -355,23 +361,13 @@ public final class FontFace: @unchecked Sendable {
     /// rectangle at its pen position.
     public func inkBoxes(_ text: String, member: String) 
             -> (boxes: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)], advance: CGFloat) {
-        if let parts = digitParts(text) {
-            var boxes: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)] = []
-            var pen: CGFloat = 0
-            for part in parts {
-                let (own, advance) = part.face.inkBoxes(part.text, member: member)
-                boxes += own.map { ($0.x + pen, $0.y, $0.width, $0.height) }
-                pen += advance
-            }
-            return (boxes, pen)
-        }
         guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
         hb_buffer_add_utf8(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        hb_shape(font, buffer, nil, 0)
+        shapeBuffer(buffer, [])
         var count: UInt32 = 0
         let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
         guard count > 0 else { return ([], 0) }
@@ -387,7 +383,7 @@ public final class FontFace: @unchecked Sendable {
                 nashiUnimplemented(member)
             }
             let position = positions[index]
-            let x = pen + CGFloat(position.x_offset) + CGFloat(extents.x_bearing)
+            let x = pen + CGFloat(position.x_offset) + shift(glyphs[index].codepoint) + CGFloat(extents.x_bearing)
             if extents.width == 0 || extents.height == 0 {
                 boxes.append((pen, 0, 0, 0))
             } else {
@@ -442,6 +438,12 @@ public struct ShapedGlyph {
     }
 }
 
+/// A digit's advance and the shift that centres its outline in it, in font units.
+struct DigitCell {
+    let advance: CGFloat
+    let shift: CGFloat
+}
+
 private struct GlyphOutline {
     var commands: [(UInt8, [CGPoint])] = []
     private var start: CGPoint?
@@ -474,11 +476,11 @@ public enum SystemFontFaces {
     public static let italic = required("NASHI_SYSTEM_FONT_ITALIC", style: "Italic")
     public static let boldItalic = required("NASHI_SYSTEM_FONT_BOLD_ITALIC", style: "BoldItalic")
 
-    // The system faces with the digits of the monospaced ones.
-    public static let tabularRegular = regular.withDigits(of: monospacedRegular)
-    public static let tabularBold = bold.withDigits(of: monospacedBold)
-    public static let tabularItalic = italic.withDigits(of: monospacedItalic)
-    public static let tabularBoldItalic = boldItalic.withDigits(of: monospacedBoldItalic)
+    // The system faces with their digits in the widths of the monospaced ones (ADR-0307).
+    public static let tabularRegular = regular.withDigitAdvances(of: monospacedRegular)
+    public static let tabularBold = bold.withDigitAdvances(of: monospacedBold)
+    public static let tabularItalic = italic.withDigitAdvances(of: monospacedItalic)
+    public static let tabularBoldItalic = boldItalic.withDigitAdvances(of: monospacedBoldItalic)
 
     public static let monospacedRegular = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_REGULAR", style: "Regular")
     public static let monospacedBold = monospaced("NASHI_SYSTEM_FONT_MONOSPACED_BOLD", style: "Bold")

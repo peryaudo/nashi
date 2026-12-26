@@ -915,6 +915,93 @@ final class UIKitImportTests: XCTestCase {
         }
     }
 
+    func testFixedWidthDigitsAreTheSystemFontsDigitsInTheMiddleOfTheirCells() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            import NashiFontBackend
+            typealias Outline = [(UInt8, [CGPoint])]
+            func same(_ a: Outline, _ b: Outline, movedBy dx: CGFloat) -> Bool {
+                a.count == b.count && zip(a, b).allSatisfy { x, y in
+                    x.0 == y.0 && x.1 == y.1.map { CGPoint(x: $0.x + dx, y: $0.y) }
+                }
+            }
+            @MainActor func check() {
+            let faces = [(SystemFontFaces.regular, SystemFontFaces.tabularRegular),
+                         (SystemFontFaces.bold, SystemFontFaces.tabularBold),
+                         (SystemFontFaces.italic, SystemFontFaces.tabularItalic),
+                         (SystemFontFaces.boldItalic, SystemFontFaces.tabularBoldItalic)]
+            let member = "test"
+            // Outlines are in font units, which every point size scales alike.
+            for (plain, tabular) in faces {
+                for digit in "0123456789".map(String.init) {
+                    let own = plain.measure(digit, member: member).0, cell = tabular.measure(digit, member: member).0
+                    let half = (cell - own) / 2
+                    precondition(own == 1139 && cell == 1229, "cell \\(digit) \\(own) \\(cell)")
+                    let drawn = tabular.outlines(digit)
+                    precondition(!drawn.isEmpty && same(drawn, plain.outlines(digit), movedBy: half), "outline \\(digit)")
+                    let glyph = tabular.nominalGlyph(digit.unicodeScalars.first!.value)!
+                    precondition(same(tabular.outline(UInt32(glyph)), plain.outline(UInt32(glyph)), movedBy: half), "glyph \\(digit)")
+                    precondition(tabular.horizontalAdvance(glyph) == cell, "advance \\(digit)")
+                    let box = tabular.glyphBox(glyph)!, source = plain.glyphBox(glyph)!
+                    precondition(box.low.x == source.low.x + half && box.high.x == source.high.x + half, "box \\(digit)")
+                    precondition(tabular.shape(digit, member: member).map(\\.advance) == [cell], "shape \\(digit)")
+                    precondition(tabular.drawnAdvance(digit) == cell)
+                }
+                // No pair with a digit is kerned, on either side of it, and the other characters keep theirs.
+                let one = tabular.measure("1", member: member).0
+                precondition(plain.measure("11", member: member).0 < 2 * plain.measure("1", member: member).0)
+                precondition(tabular.measure("11", member: member).0 == 2 * one)
+                precondition(tabular.measure("1", following: "1", member: member).0 == one)
+                for other in ["A", "7", ".", " "] {
+                    let beside = tabular.measure(other, member: member).0
+                    precondition(tabular.measure(other + "1", member: member).0 == beside + one, "before \\(other)")
+                    precondition(tabular.measure("1" + other, member: member).0 == one + beside, "after \\(other)")
+                }
+                precondition(tabular.measure("AV", member: member).0 == plain.measure("AV", member: member).0)
+                precondition(tabular.measure("AV", member: member).0 < plain.measure("A", member: member).0 + plain.measure("V", member: member).0)
+                // A mark stays where it is on its digit.
+                precondition(same(tabular.outlines("1\\u{302}"), plain.outlines("1\\u{302}"), movedBy: (one - plain.measure("1", member: member).0) / 2), "mark")
+            }
+            // UIKit's four faces measure and lay ink with the same cells.
+            func italic(_ font: UIFont) -> UIFont {
+                let traits = font.fontDescriptor.symbolicTraits.intersection(.traitBold).union(.traitItalic)
+                return UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(traits)!, size: font.pointSize)
+            }
+            func width(_ text: String, _ font: UIFont) -> CGFloat { (text as NSString).size(withAttributes: [.font: font]).width }
+            func ink(_ text: String, _ font: UIFont) -> CGRect {
+                (text as NSString).boundingRect(with: CGSize(width: 2000, height: 2000),
+                    options: [.usesLineFragmentOrigin, .usesDeviceMetrics], attributes: [.font: font], context: nil)
+            }
+            var names: Set<String> = []
+            for weight: UIFont.Weight in [.regular, .bold] {
+                for slanted in [false, true] {
+                    var plain = UIFont.systemFont(ofSize: 128, weight: weight)
+                    var tabular = UIFont.monospacedDigitSystemFont(ofSize: 128, weight: weight)
+                    if slanted { (plain, tabular) = (italic(plain), italic(tabular)) }
+                    names.insert(tabular.fontName)
+                    for digit in "0123456789".map(String.init) {
+                        let half = (width(digit, tabular) - width(digit, plain)) / 2
+                        precondition(half == 45.0 / 16, "width \\(digit) \\(half)")
+                        precondition(ink(digit, tabular) == ink(digit, plain).offsetBy(dx: half, dy: 0), "ink \\(digit)")
+                    }
+                }
+            }
+            precondition(names.count == 4, "\\(names)")
+            print("drawn")
+            }
+            MainActor.assumeIsolated { check() }
+            """
+        let compiled = try build.compile(source, name: "fixed-width-digits", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        guard compiled.ended.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let settings = ["REGULAR": "Regular", "BOLD": "Bold", "ITALIC": "Italic", "BOLD_ITALIC": "BoldItalic"]
+            .map { "NASHI_SYSTEM_FONT_\($0.key)=\(fonts.appendingPathComponent("LiberationSans-\($0.value).ttf").path)" }
+        let ran = try execute(["/usr/bin/env"] + settings + [compiled.program.path])
+        XCTAssertTrue(ran.status == 0 && !ran.signalled && ran.output == "drawn\n", ran.everything)
+    }
+
     func testDynamicColorEquality() throws {
         let build = try ModuleBuild.made()
         let source = """

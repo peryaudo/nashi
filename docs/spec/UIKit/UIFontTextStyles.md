@@ -210,8 +210,11 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   semibold up, and is named `NashiSystemMonospacedFont-` and the style.
 - T11b. `monospacedDigitSystemFont` reports the system font's traits, ascender and descender and is unequal to it
   (`monospaced_digit_factory_traits`, `monospaced_digit_factory_equality`). Its digits have one width and its letters do
-  not (`monospaced_digit_factory_widths`). The target takes the face of T4 for every character but the ASCII digits, which
-  come from the Liberation Mono face of that style (ADR-0307). The monospaced system font is also unequal to the plain one
+  not (`monospaced_digit_factory_widths`). The target draws every character, the ASCII digits included, from the face of T4
+  in the style, keeps that face's metrics, and gives each ASCII digit the advance that the digit has in the Liberation Mono
+  face of the style, which the line of `SystemFont/variant_factory_line_sizes` allows and the Liberation Sans advance alone
+  would miss (ADR-0307). The digit's outline moves right by half the difference of the two advances, and no pair with a
+  digit is kerned. Measuring, line layout and drawing take the advance and the place from one table, at every size. The monospaced system font is also unequal to the plain one
   (`monospaced_factory_equality`); all its letters and digits share one width (`monospaced_factory_one_width`).
 - T12. The monospaced faces are named by `NASHI_SYSTEM_FONT_MONOSPACED_REGULAR`, `..._BOLD`, `..._ITALIC` and
   `..._BOLD_ITALIC`, under the rules of T6; with neither a setting nor a staged file, the file beside the face of

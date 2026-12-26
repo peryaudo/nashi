@@ -68,8 +68,8 @@ metrics. The widths of their lines match. In em:
 
 - `systemFont(ofSize:weight:width:)` at `.compressed`, `.condensed`, `.expanded` or any other width than `.standard` ends
   the process: the product's fonts have no face of another width.
-- The monospaced system font and the digits of the fixed-width-digit one are Liberation Mono: the recorded strings are
-  within the allowance, though the advances are not Apple's.
+- The monospaced system font is Liberation Mono, and the digits of the fixed-width-digit one are those of Liberation Sans
+  in Mono's advance: the recorded strings are within the allowance, though the advances are not Apple's.
 - `xHeight` of the monospaced system font at a weight that is none of the named ones ends the process: none is recorded.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:214: `italicSystemFont(ofSize: 0).fontDescriptor.withSymbolicTraits([])`, then `UIFont(descriptor:size:)` at 17: the target keeps the italic face; the oracle answer is not recorded.
 - Review finding open, not verified against the oracle: `docs/spec/UIKit/UIFontTextStyles.md`:562: `monospacedDigitSystemFont(ofSize:weight:).fontDescriptor.withSymbolicTraits(.traitItalic)`: the resulting font's traits, digit widths and metrics.
