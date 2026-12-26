@@ -178,10 +178,14 @@ show so far.
   (230,170,35,255) gives red 134.6. The target truncates it to 134 in any request
   order; the oracle records 134 for frame 1 and for frame 2 asked first, and 135
   for frame 2 asked after frames 0 and 1, where frame 2's rectangle leaves the
-  sample untouched. No rule found gives both.
-- PNG reduction inputs without a probe: a width the factor divides with a height
-  it does not and the reverse, translucent, gray and interlaced PNG, factors above
-  16. The target uses the filter of memo U29 for all of them.
+  sample untouched. No rule found gives both. `apng_partial_over_request_order` and
+  `apng_partial_disposal_request_order` record more request orders; open, not verified
+  against the oracle until they have goldens.
+- PNG reduction, open, not verified against the oracle until they have goldens:
+  `subsample_png_divisible_width_rows`, `subsample_png_divisible_height_rows`,
+  `subsample_png_translucent_mixed_rows` and `subsample_png_gray_mixed_rows`.
+- PNG reduction inputs without a probe: interlaced PNG and factors above 16. The
+  target uses the filter of memo U29 for them.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/GIFAnimation.swift`:150: Open, not verified against the oracle: CGImageSourceCreateImageAtIndex on a GIF whose first or a later frame rectangle extends beyond the logical screen (image size and samples). The target keeps the screen size and clips the frame.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/Properties.swift`:420: UIImage.imageOrientation and CGImageSourceCopyPropertiesAtIndex Orientation for a PNG whose eXIf chunk has a wrong CRC, or that holds two eXIf chunks with different orientations.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/Properties.swift`:189: CGImageSourceCopyPropertiesAtIndex on a PNG with many large compressed text chunks, or with one that inflates to more than 8,000,000 bytes.

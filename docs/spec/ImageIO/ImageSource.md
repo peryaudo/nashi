@@ -648,12 +648,15 @@ dictionaries, layouts and sample values.
   frame using each disposal operation. The target composites encoded
   frames through the mapped index as with an included default image.
 - Use from several threads.
-- The PNG reduction of an image whose width the factor divides and whose height it does not,
-  or the reverse (which of width and height decides the pass order); of a translucent, gray
-  or interlaced PNG; and at a factor above 16.
+- The PNG reduction of an interlaced PNG and at a factor above 16.
+- Probes without a golden yet: the PNG reduction of an image whose width the factor divides
+  and whose height it does not, or the reverse (`subsample_png_divisible_width_rows`,
+  `subsample_png_divisible_height_rows`), and of a translucent and a gray PNG
+  (`subsample_png_translucent_mixed_rows`, `subsample_png_gray_mixed_rows`).
 - APNG composition after earlier requests. In `frame_order_png_over`, frame 2 requested after
   frames 0 and 1 has one more red level than frame 2 requested first, at a sample its rectangle
-  leaves untouched.
+  leaves untouched. `apng_partial_over_request_order` and
+  `apng_partial_disposal_request_order` record further request orders and have no golden yet.
 - The GenericCMYK to sRGB transform and the quantization of CMYK drawing. The table gives
   each probe that shows one of these or the point above, and the list
   under it the observation that would settle the rule. The rounding of the simulator's JPEG
