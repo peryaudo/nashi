@@ -68534,6 +68534,23 @@
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibility/isspeakselectionenabled",
       "area": "UIKit/ObjectAccessibility",
       "compileProbe": "UIKit/ObjectAccessibility/compile_UIAccessibility_isSpeakSelectionEnabled"
+    },
+    {
+      "name": "UIView.index(ofAccessibilityElement:)",
+      "kind": "method",
+      "declaration": "@MainActor func index(ofAccessibilityElement element: Any) -> Int",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/index(ofaccessibilityelement:)",
+      "area": "UIKit/ObjectAccessibility",
+      "compileProbe": "UIKit/ObjectAccessibility/compile_UIView_index_ofAccessibilityElement",
+      "note": "Documented on NSObject; declared on UIView in Nashi, as the other container members are."
     }
   ]
 }
