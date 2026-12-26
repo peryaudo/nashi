@@ -6,9 +6,6 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/Updates.md). T
 
 ## Left out by the item's goal
 
-- The `task` modifiers of `View`. The [index page](https://developer.apple.com/documentation/swiftui/view-fundamentals), section "Assigning tasks", lists
-  four: `task(name:priority:file:line:_:)`, `task(id:name:priority:file:line:_:)`, and one of each with `executorPreference`. A `Task` that an action or the app starts
-  is covered.
 - The timing of `onDisappear(perform:)` (declared) under navigation: push, pop, covering by a sheet, and changing tabs. Belongs with `SwiftUI/NavigationStack`
   and `SwiftUI/Sheet`.
 - Animation of changes: `Transaction`, transitions, and the timing of `onDisappear` after a

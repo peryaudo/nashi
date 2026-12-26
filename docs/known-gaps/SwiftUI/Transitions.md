@@ -15,7 +15,6 @@ Pages under https://developer.apple.com/documentation/swiftui.
 
 ## Not probed
 
-- Whether `task` runs during a held transition (U10): the target declares no `View.task`, so `callbacks_while_held` records `onAppear`, `onDisappear` and `onChange` only.
 - A tap on a view that is leaving (U14), and the duration of an insertion against that of a removal (U3).
 
 ## Probes left failing: single pixels (PROMPT.md §7.6, "Single pixels in a line of an app")
