@@ -5336,10 +5336,11 @@ class NarrowCasesTest(FailureOriginTest.__base__):
               report.replace(f"(status 1): {self.suites}", f"(status {status}): {self.suites}"))
         self.log.unlink(missing_ok=True)
         env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", **trees)
-        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+        ran = subprocess.run(["harness/failure-origin", "--version", "3", ITEM], cwd=self.root, capture_output=True,
                              text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
         answer = json.loads(ran.stdout)
+        self.assertEqual(answer.pop("version"), 3)
         answer.pop("observations", None)
         answer.pop("unobserved", None)
         return answer, [line.split("|")[-1] for line in self.log.read_text().splitlines()]
@@ -5464,9 +5465,10 @@ class NarrowCasesTest(FailureOriginTest.__base__):
         write(self.path / "harness/flaky-tests.txt", f"{self.suites}\t{self.other}\tharness/flaky-Suite\n")
         git(self.root, "commit", "-qm", "list a case", "--", "harness/flaky-tests.txt")
         answer, runs = self.origin(self.swift, self.other, ITEM_CASES="Suite/testOne")
+        # The listing is a commit of main that the item lacks: the case also runs on the landing's base.
         self.assertEqual((answer, runs), (self.answer(item=[self.swift], narrow=[self.swift],
                                                       listed=self.units(self.other)),
-                                          [self.only("Suite/testOne")] * 2))
+                                          [self.only("Suite/testOne")] * 3))
 
     def test_a_report_that_may_leave_a_failure_out_runs_the_whole_command(self):
         reports = dict(
@@ -5572,11 +5574,13 @@ sys.exit(bool(cases))
         self.log.unlink(missing_ok=True)
         env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", CASES=",".join(item_fails),
                    LIST_IN_REPLAY=listing)
-        ran = subprocess.run(["harness/failure-origin", *args, ITEM], cwd=self.root, capture_output=True,
-                             text=True, env=env, timeout=HANG_LIMIT)
+        ran = subprocess.run(["harness/failure-origin", "--version", "3", *args, ITEM], cwd=self.root,
+                             capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
         replays = self.log.read_text().splitlines() if self.log.exists() else []
         answer = json.loads(ran.stdout)
+        if "--listed" not in args:
+            self.assertEqual(answer.pop("version"), 3)
         if "replayed" in answer:
             self.assertEqual(answer.pop("replayed"),
                              dict(narrow=[], whole=sorted(answer["item"] + answer["main"] + answer["varying"])))

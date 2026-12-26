@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Replay failed landing commands. See failure-origin.md and check-signature.md, version 1."""
+"""Replay failed landing commands. See failure-origin.md (answer versions 1 to 3) and check-signature.md."""
 import hashlib
 import json
 import os
@@ -41,6 +41,14 @@ TIMES = Path(".build/conform/conformance/holdout/probe-times.jsonl")
 MAIN_PART = (4, 5)
 TIMED_OUT = 'the probe did not finish on Linux: status "timeout" '
 PUBLIC_RATCHET = re.compile(rf"RATCHET (({AREA})/[A-Za-z0-9_]+) is listed in PASSING\.txt and is now ")
+# The groups of each version of the answer (failure-origin.md, "Answer versions"). A new group, or a
+# changed meaning of an old one, is a new version.
+FORMS = {1: ("item", "main", "varying"),
+         2: ("item", "main", "varying", "listed"),
+         3: ("item", "main", "varying", "listed", "repaired")}
+# Why a unit of a group that an older form lacks stands in `varying` there.
+OUTSIDE_FORM = {"listed": "listed as flaky on main: not replayed and not the item's",
+                "repaired": "failed on the landing's base commit and passes on main: already repaired"}
 # Lines of `tools/conform --changed` whose failure belongs to no single area.
 NO_AREA = (CUT, "FAIL regression ", "Traceback ", "conform: no probes match the filter ")
 # The overfit rule's line of the landing's probe run, which names the area it judged.
@@ -120,9 +128,9 @@ def narrow_areas(command, lines, report):
     return sorted({named[name] for name in names}), next(iter(overfit), None)
 
 
-def main_has_area(area):
+def main_has_area(area, revision="refs/heads/main"):
     """Whether main has a probe of the area in either set."""
-    listed = git("ls-tree", "-r", "-z", "--name-only", "refs/heads/main", "--",
+    listed = git("ls-tree", "-r", "-z", "--name-only", revision, "--",
                  *(f"conformance/{kind}/{area}" for kind in ("probes", "holdout")))
     return any(path.endswith(b".swift") for path in listed.split(b"\0"))
 
@@ -430,6 +438,31 @@ def listed_now(item):
     return {"listed": sorted(listed_units(wt, commands, text, held))}
 
 
+def only_areas_missing(requests, revision):
+    """Whether every run is one of areas with a rate whose probes the commit has none of."""
+    return (any("overfit" in request for request in requests.values() if isinstance(request, dict))
+            and all(isinstance(request, dict) and "areas" in request
+                    and not any(main_has_area(area, revision) for area in request["areas"])
+                    for request in requests.values()))
+
+
+def in_form(answer, version):
+    """The answer in the version the caller knows. A unit of a group which that version lacks
+    stands in `varying`, which lays nothing on the item and asks for no repair."""
+    moved = {name: answer.pop(name) for name in OUTSIDE_FORM if name not in FORMS[version] and name in answer}
+    for name, units in moved.items():
+        answer["varying"] = sorted(set(answer["varying"]) | set(units))
+        answer.setdefault("unobserved", []).extend(dict(unit=unit, reason=OUTSIDE_FORM[name]) for unit in units)
+    # The older readers take an unavailable answer only where the item holds every unit.
+    if moved and "unavailable" in answer:
+        answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"),
+                                                         "replay unavailable: " + answer.pop("unavailable"))))
+    # Version 1 is the form of before the versions and names none.
+    if version > 1:
+        answer["version"] = version
+    return answer
+
+
 def classify(item):
     slug, wt, signature, landing_time, text, commands, held = open_report(item)
     branch_tip = git("rev-parse", "HEAD").decode().strip()
@@ -511,6 +544,7 @@ def classify(item):
 
     ledger_error, repeats, times_error = None, [], None
     verdicts, timed_answer, timed_record = {}, [], {}
+    timed_units, item_runs = {}, {}
 
     def recorded(tree):
         nonlocal times_error
@@ -540,6 +574,8 @@ def classify(item):
             runs["item"].append(recorded(wt))
             run_main(main, request)
             runs["main"].append(recorded(main))
+        timed_units.update(units)
+        item_runs.update(dict.fromkeys(units, runs["item"]))
         for unit, probes in sorted(units.items()):
             verdict, times = judged_by_times(probes, runs)
             if verdict is None:
@@ -598,6 +634,65 @@ def classify(item):
                 repeats.extend(rows)
         return again
 
+    def replay_base(base, candidates):
+        """The units of `candidates` that fail on the commit the landing was based on as well, and
+        why one of them could not be replayed there, or None."""
+        by_safe = {held.safe(command): command for command in commands}
+        wanted = {by_safe[unit[0]]: requests[by_safe[unit[0]]] for unit in candidates}
+        if only_areas_missing(wanted, base):
+            return set(), None
+
+        def run(tree, mode, request):
+            status, results = worker(tree, mode, request)
+            if status != "results":
+                raise Unavailable(replay_reason(status, results, "main").replace("main ", "base "))
+            return results
+
+        results, runs, problem, timed = [], [], None, {}
+        with main_tree(base) as tree:
+            # A build that fails is what a failed build unit looks for, not a replay that cannot run.
+            if BUILD in wanted:
+                results += run(tree, "item", {BUILD: wanted[BUILD]})
+            try:
+                if rest := {command: request for command, request in wanted.items() if command != BUILD}:
+                    ran = run(tree, "main", rest)
+                    if again := {command: commands[command] for command, _, said in ran
+                                 if "cases" in rest[command] and said.startswith(replay_cases.NO_VERDICT)}:
+                        ran = [row for row in ran if row[0] not in again] + run(tree, "main", again)
+                    results += ran
+                    # A probe that the base lacks did not fail there.
+                    timed = {unit: probes for unit, probes in timed_units.items() if unit in candidates and all(
+                        (tree / "conformance" / ("probes" if kind == "public" else "holdout")
+                         / (probe + ".swift")).is_file() for kind, probe in probes)}
+                if timed:
+                    runs.append(recorded(tree))
+                    alone = {}
+                    for unit, probes in timed.items():
+                        alone.setdefault(by_safe[unit[0]], set()).update(probe for _, probe in probes)
+                    alone = {command: {"probes": sorted(probes)} for command, probes in alone.items()}
+                    for _ in range(MORE_RUNS):
+                        run(tree, "main", alone)
+                        runs.append(recorded(tree))
+            except Unavailable as error:
+                problem, timed = str(error), {}
+                results = [row for row in results if row[0] == BUILD]
+            found = units(results)
+        failed = set()
+        for unit in candidates:
+            if unit not in timed_units:
+                if unit in found:
+                    failed.add(unit)
+            elif unit in timed:
+                if not all(any((row["set"], row["id"]) == probe for row in rows)
+                           for rows in runs for probe in timed[unit]):
+                    problem = "a probe at its limit left no record of its run on the base"
+                    continue
+                # A unit judged by its times fails on the base by the rule that lays it to main.
+                verdict, _ = judged_by_times(timed[unit], dict(item=item_runs[unit], main=runs))
+                if verdict == "main" or verdict is None and unit in found:
+                    failed.add(unit)
+        return failed, problem
+
     def units(results):
         failed = {command: text.split("\n") for command, code, text in results if code}
         observed = signature["failure_units"](failed, False, held)
@@ -626,9 +721,7 @@ def classify(item):
             first = {"item": recorded(wt), "main": []}
             # A rate of an area that main has no probe of cannot be main's: where that is all
             # there is to run on main, no tree of main is checked out and built.
-            if (any("overfit" in request for request in requests.values() if isinstance(request, dict))
-                    and all(isinstance(request, dict) and "areas" in request
-                            and not any(map(main_has_area, request["areas"])) for request in requests.values())):
+            if only_areas_missing(requests, "refs/heads/main"):
                 main_tip = git("rev-parse", "refs/heads/main").decode().strip()
                 main_results = []
             else:
@@ -640,6 +733,7 @@ def classify(item):
                     if again:
                         whole = {command: commands[command] for command in again}
                         narrowed.difference_update(map(held.safe, again))
+                        requests.update(whole)
                         item_results = [row for row in item_results if row[0] not in whole] + run_item(whole)
                         main_results = [row for row in main_results if row[0] not in whole] + run_main(main, whole)
                     judge_times(main, item_results, main_results, landed, first)
@@ -652,14 +746,34 @@ def classify(item):
         relist()
         return answered(dict(item=sorted(original), main=[], varying=[], unavailable=reason))
 
+    def sides():
+        repeated = original & branch
+        found = dict(item=repeated - baseline, main=repeated & baseline, varying=original - branch)
+        for unit, verdict in verdicts.items():
+            if unit in original:
+                for key, group in found.items():
+                    found[key] = group - {unit} | ({unit} if key == verdict else set())
+        return found
+
+    # What fails on the item alone may be a failure that main had then and has repaired since.
+    repaired, base_error = set(), None
+    # A unit that main has listed by now is not replayed again.
     relist()
-    repeated = original & branch
-    varying = sorted(original - branch)
-    answer = dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
-    for unit, verdict in verdicts.items():
-        if unit in original:
-            for key in ("item", "main", "varying"):
-                answer[key] = sorted(set(answer[key]) - {unit} | ({unit} if key == verdict else set()))
+    if candidates := sides()["item"] if main_tip else set():
+        try:
+            base = git("merge-base", main_tip, branch_tip).decode().strip()
+            if base != main_tip:
+                repaired, base_error = replay_base(base, candidates)
+        except (OSError, subprocess.CalledProcessError, Unavailable) as error:
+            base_error = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"
+
+    relist()
+    answer = {key: sorted(group) for key, group in sides().items()}
+    if repaired := sorted(repaired & original):
+        answer["item"] = sorted(set(answer["item"]) - set(repaired))
+        answer["repaired"] = repaired
+    if base_error:
+        answer["base_unavailable"] = base_error
     varying = answer["varying"]
     if requests:
         answer["replayed"] = dict(narrow=sorted(unit for unit in original if unit[0] in narrowed),
@@ -706,6 +820,21 @@ def classify(item):
     return answered(answer)
 
 
+def parse_arguments(arguments):
+    """(version, --listed, item). A version the script does not know ends it before any replay."""
+    version, usage = 1, "usage: harness/failure-origin [--version <n>] [--listed] <id>"
+    if arguments[:1] == ["--version"]:
+        if len(arguments) < 2 or arguments[1] not in map(str, FORMS):
+            fail("unknown answer version")
+        version, arguments = int(arguments[1]), arguments[2:]
+    listed_only = arguments[:1] == ["--listed"]
+    if listed_only:
+        arguments = arguments[1:]
+    if len(arguments) != 1 or not ITEM_ID.fullmatch(arguments[0]):
+        fail(usage)
+    return version, listed_only, arguments[0]
+
+
 if __name__ == "__main__":
     try:
         cleanup(ROOT)
@@ -727,12 +856,8 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--recheck"]:
     except (OSError, ValueError, KeyError, Unavailable, subprocess.CalledProcessError):
         fail("main check replay unavailable")
 elif __name__ == "__main__":
-    answer, arguments = classify, sys.argv[1:]
-    if arguments[:1] == ["--listed"]:
-        answer, arguments = listed_now, arguments[1:]
-    if len(arguments) != 1 or not ITEM_ID.fullmatch(arguments[0]):
-        fail("usage: harness/failure-origin [--listed] <id>")
+    version, listed_only, item = parse_arguments(sys.argv[1:])
     try:
-        print(json.dumps(answer(arguments[0])))
+        print(json.dumps(listed_now(item) if listed_only else in_form(classify(item), version)))
     except (OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.CalledProcessError):
         fail("cannot read the item, check commands or failure report")

@@ -1,19 +1,53 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Failure origin, version 1
+# Failure origin
 
-After a failed landing, the root checkout's `harness/failure-origin <id>`
+After a failed landing, the root checkout's `harness/failure-origin [--version <n>] <id>`
 reads the item's `.build/check.out`. The flow sets `NASHI_CHECK_OUTPUT`
 to the exact path from [landing](land-result.md). Relative paths start
 at the item worktree. Each invocation reads the report anew.
 
-Exit 0 gives one JSON object on one line. The three arrays, with `listed`
-where there is one, partition the original [check
+Exit 0 gives one JSON object on one line. Its groups, the arrays of
+[the version asked for](#answer-versions), partition the original [check
 signature](check-signature.md), including its redaction of sensitive
 fields. Each array is sorted and may be empty.
 
 ```json
-{"item":[["tools/conform --changed Demo","Demo/One/p"]],"main":[["tools/license-check","missing notice"]],"varying":[]}
+{"version":3,"item":[["tools/conform --changed Demo","Demo/One/p"]],"main":[["tools/license-check","missing notice"]],"varying":[],"repaired":[["tools/conform --changed Demo","Demo/Two/q"]]}
 ```
+
+## Answer versions
+
+The flow keeps its code for its whole run but calls the script of the root
+checkout, so the caller names the version of the answer it knows with
+`--version <n>`, before the other arguments, and the script answers in that
+form. A call that names none gets version 1. A version that the script does
+not know, or a missing number, exits 2 before anything is replayed. **A new group, or a changed meaning of an old one, is a new
+version** (`FORMS` in the script, `ORIGIN_FORMS` in `harness/flows/fix.py`).
+Fields that are not groups may be added to any version; a reader ignores
+those it does not know.
+
+| Version | Groups | `version` field |
+|---|---|---|
+| 1 | `item`, `main`, `varying` | none |
+| 2 | `item`, `main`, `varying`, `listed` | `2` |
+| 3 | `item`, `main`, `varying`, `listed`, `repaired` | `3` |
+
+`listed` and `repaired` are absent when empty. In a form without the group
+of a unit, the unit of [`listed`](#listed-units) or
+[`repaired`](#failures-main-has-repaired-since) stands in `varying`, which
+lays nothing on the item and asks no worker for a repair, and `unobserved`
+names it with the reason. No unit of `item` is ever moved. Since the older
+readers accept `unavailable` only with every unit in `item` or `listed`, an
+answer with a moved unit gives that diagnostic in `record_error` instead.
+The reader takes an answer without a `version` field as version 1, and
+refuses one of an unknown version or with a group its version lacks; its log
+says which condition the answer broke, without quoting a unit. The answer of
+`--listed` has one form in every version.
+
+`harness/check-signature` and `harness/land`, which the flow calls the same
+way, since 2026-12-20: the form of `check-signature`'s answer is unchanged,
+and `land` added the status `judge-unable` (2026-12-20), which the code of an
+older commit refuses, and `anew`, which only a call with `--listed` gets.
 
 The command checks the item branch and recognizes the commands of
 `tools/check` before running them. Each failed command (but a
@@ -41,6 +75,27 @@ starting, so cleanup preserves such directories until the owner exits.
 Abandoned directories are removed before removing their Git registrations,
 including locked registrations and partially deleted checkouts. The
 dispatcher also cleans abandoned checkouts when cancelling an item.
+
+## Failures main has repaired since
+
+A unit that fails again on the item's tree and passes on main is not yet the
+item's where main holds commits that the item's tree does not. The unit is
+then replayed once more on the main commit the landing was based on, the
+merge base of the item's `HEAD` and the replayed main commit, in a temporary
+checkout like main's and by the same request as main's (the areas, the cases,
+or the whole command; a command of cases that gives no verdict runs whole). A
+unit judged by [its times](#a-probe-at-its-limit) runs its probes there as
+often as on main and fails there where the rules lay it to `main`. A unit that
+fails there too is in `repaired`: main had it and has repaired it. It asks
+for no repair and writes no observation row. A `tools/build --build-tests`
+that fails is a failure of that build unit, not a replay that cannot run. A
+probe that the base lacks did not fail there.
+
+Where that replay cannot be run, or leaves no result for a unit, the unit
+stays with the item, and `base_unavailable` says why. Where main has not
+moved (the merge base is the replayed main commit) there is no third replay.
+[`without_replay`](#a-build-that-is-not-replayed) units and the answer of an
+unavailable comparison are not replayed on the base.
 
 ## Listed units
 

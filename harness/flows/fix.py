@@ -80,6 +80,14 @@ OVERFIT_TASK = (
     "commit nothing and return an empty areas array.")
 # Landings repeated in a row when only tests listed as flaky failed (harness/item-result.md).
 LISTED_RELANDINGS = 3
+# Landings repeated in a row when only failures that main has repaired since were left.
+REPAIRED_RELANDINGS = 2
+# The groups of each version of harness/failure-origin's answer (failure-origin.md, "Answer
+# versions"); the flow asks for the last. The first three groups are always there.
+ORIGIN_VERSION = 3
+ORIGIN_FORMS = {1: ("item", "main", "varying"),
+                2: ("item", "main", "varying", "listed"),
+                3: ("item", "main", "varying", "listed", "repaired")}
 # How long a landing waits in all for a clean root checkout, over its attempts (land-result.md).
 ROOT_WAIT_TOTAL_S = 3600
 # Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
@@ -429,6 +437,21 @@ class Item(ItemStart):
             self.finish("blocked", "only tests listed as flaky on main still fail after "
                         f"{LISTED_RELANDINGS} more landings")
 
+    def holdout_returned(self, keys):
+        for _, area in keys:
+            self.stuck(f"holdout landing failure returned after its owner answered in {area}")
+
+    def land_over_repaired(self, varying, repaired, listed):
+        """Count a landing to be repeated on the new main because nothing that failed is left for
+        the item or still fails on main."""
+        self.listed_landings = 0
+        self.repaired_landings += 1
+        if self.repaired_landings > REPAIRED_RELANDINGS:
+            self.planner.update(item=self.item, failures=dict(main=[], varying=varying, repaired=repaired,
+                                                              **({"listed": listed} if listed else {})))
+            self.finish("blocked", "only failures that main has repaired since still fail after "
+                        f"{REPAIRED_RELANDINGS} more landings")
+
     def listed_now(self, output, origin):
         """The failed landing's origin, less the item units that main has listed since."""
         answer = self.land_answer(".", f"NASHI_CHECK_OUTPUT={quote(str(output))} "
@@ -462,7 +485,8 @@ class Item(ItemStart):
             if not origin["item"]:
                 del self.failed_landings[patch]
                 self.returned_landings.discard(patch)
-                if may_continue and patch in self.continuable and not (origin["main"] or origin["varying"]):
+                if may_continue and patch in self.continuable and not (
+                        origin["main"] or origin["varying"] or origin.get("repaired")):
                     self.continued = origin["listed"]
                 else:
                     self.land_over_listed(origin["listed"])
@@ -1031,37 +1055,14 @@ class Item(ItemStart):
         return signature
 
     def failure_origin(self, path, signature):
-        """harness/failure-origin.md, version 1. Require an exact partition."""
-        answer = self.land_answer(".", f"NASHI_CHECK_OUTPUT={quote(path)} harness/failure-origin {self.item}")
-        remaining = signature.copy()
-        if answer and "listed" in answer:
-            keys = ("item", "main", "varying", "listed")
-        else:
-            keys = ("item", "main", "varying")
-        for key in keys:
-            if not answer or not isinstance(answer.get(key), list):
-                return None
-            for unit in answer[key]:
-                if not isinstance(unit, list) or not all(isinstance(s, str) for s in unit) or tuple(unit) not in remaining:
-                    return None
-                remaining.remove(tuple(unit))
-        laid = answer["item"] + answer.get("listed", [])
-        if "unavailable" in answer and (not text(answer["unavailable"]) or len(laid) != len(signature)):
-            return None
-        if remaining or ("record_error" in answer and not text(answer["record_error"])):
+        """harness/failure-origin.md, "Answer versions". Require an exact partition, and say in the
+        log which condition a refused answer broke, without quoting a unit."""
+        answer = self.land_answer(".", f"NASHI_CHECK_OUTPUT={quote(path)} harness/failure-origin "
+                                  f"--version {ORIGIN_VERSION} {self.item}")
+        if broken := self.broken_origin(answer, signature):
+            self.steps.log(f"harness/failure-origin answer refused: {broken}")
             return None
         unobserved = answer.get("unobserved", [])
-        if not isinstance(unobserved, list):
-            return None
-        varying = {tuple(unit) for unit in answer["varying"]}
-        for entry in unobserved:
-            if not isinstance(entry, dict) or set(entry) != {"unit", "reason"} or not text(entry["reason"]):
-                return None
-            unit = entry["unit"]
-            if (not isinstance(unit, list) or not all(isinstance(part, str) for part in unit)
-                    or tuple(unit) not in varying):
-                return None
-            varying.remove(tuple(unit))
         if unobserved:
             self.planner.setdefault("unobservedVarying", []).extend(unobserved)
             self.planner["item"] = self.item
@@ -1071,6 +1072,54 @@ class Item(ItemStart):
         if "observations" in answer:
             self.steps.keep_origin(self.step_name(), answer)
         return answer
+
+    @staticmethod
+    def broken_origin(answer, signature):
+        """The condition that an answer of harness/failure-origin breaks, or None."""
+        if not isinstance(answer, dict):
+            return "no single JSON object from an exit status of 0"
+        # Version 1 names no version.
+        version = answer.get("version", 1)
+        if type(version) is not int or version not in ORIGIN_FORMS:
+            return "unknown answer version"
+        groups = ORIGIN_FORMS[version]
+        if extra := sorted(set(ORIGIN_FORMS[ORIGIN_VERSION]) - set(groups) & set(answer)):
+            return f"version {version} has no group {', '.join(extra)}"
+        remaining = signature.copy()
+        for key in groups:
+            if key not in answer and key not in ORIGIN_FORMS[1]:
+                continue
+            if not isinstance(answer.get(key), list):
+                return f"the group {key} is not a list"
+            for unit in answer[key]:
+                if not isinstance(unit, list) or not all(isinstance(s, str) for s in unit):
+                    return f"a unit of {key} is not a list of strings"
+                if tuple(unit) not in remaining:
+                    return f"a unit of {key} is not of the signature or stands twice"
+                remaining.remove(tuple(unit))
+        if remaining:
+            return "a unit of the signature is in no group"
+        if "unavailable" in answer:
+            if not text(answer["unavailable"]):
+                return "unavailable is not a text"
+            if len(answer["item"] + answer.get("listed", [])) != len(signature):
+                return "unavailable, but a unit is in neither item nor listed"
+        for key in ("record_error", "base_unavailable"):
+            if key in answer and not text(answer[key]):
+                return f"{key} is not a text"
+        unobserved = answer.get("unobserved", [])
+        if not isinstance(unobserved, list):
+            return "unobserved is not a list"
+        varying = {tuple(unit) for unit in answer["varying"]}
+        for entry in unobserved:
+            if not isinstance(entry, dict) or set(entry) != {"unit", "reason"} or not text(entry["reason"]):
+                return "an unobserved entry is not a unit and a reason"
+            unit = entry["unit"]
+            if (not isinstance(unit, list) or not all(isinstance(part, str) for part in unit)
+                    or tuple(unit) not in varying):
+                return "an unobserved unit is not in varying or stands twice"
+            varying.remove(tuple(unit))
+        return None
 
     def repair_summary(self, role, summary):
         if self.steps.names_holdout(self.wt, summary):
@@ -1086,9 +1135,13 @@ class Item(ItemStart):
         task = f"{lead} Fix only the following item failures in the item worktree and commit.\n{self.steps.repair_units(units)}"
         if origin.get("unavailable"):
             task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
+        if origin.get("base_unavailable"):
+            task += (f"\nharness/failure-origin could not replay on the landing's base commit "
+                     f"({origin['base_unavailable']}). What it could not show there counts as the item's.")
         others = dict(main=origin["main"], varying=origin["varying"])
-        if origin.get("listed"):
-            others["listed"] = origin["listed"]
+        for key in ("listed", "repaired"):
+            if origin.get(key):
+                others[key] = origin[key]
         if any(others.values()):
             task += "\nThese failures are not yours. Leave them alone.\n" + self.steps.repair_units(others)
         return task
@@ -1416,7 +1469,7 @@ class Item(ItemStart):
                     {*self.planner.get("interfaceDifferences", []), *land["interface_differences"]}))
             status = land.get("status", "undefined")
             if status != "check-failed":
-                self.listed_landings = 0
+                self.listed_landings = self.repaired_landings = 0
             phases = land.get("phases")
             if status == "judge-unable" or (status == "check-failed" and isinstance(phases, dict) and "judge_unable" in phases):
                 reason = phases.get("judge_unable") if isinstance(phases, dict) else None
@@ -1470,13 +1523,21 @@ class Item(ItemStart):
                 if not signature:
                     self.defect("harness/check-signature gave no valid result for the failed landing")
                 reports = self.steps.landing_holdouts(self.wt, judge)
-                for (_, area), (_, probes) in reports.items():
-                    if probes & self.answered_holdouts:
-                        self.stuck(f"holdout landing failure returned after its owner answered in {area}")
+                returned = [key for key, (_, probes) in reports.items() if probes & self.answered_holdouts]
+                # Where main has moved, the failure may be one it has repaired since: ask first.
+                if returned and not self.steps.behind_main(self.wt):
+                    self.holdout_returned(returned)
                 origin = self.failure_origin(land["output"], signature)
                 if not origin:
                     self.defect("harness/failure-origin gave no valid result for the failed landing")
                 main, varying = origin["main"], origin["varying"]
+                repaired = origin.get("repaired", [])
+                self.holdout_returned([key for key in returned if list(key) not in repaired])
+                if repaired and not (origin["item"] or main):
+                    self.land_over_repaired(varying, repaired, origin.get("listed", []))
+                    previous_varying = previous_base = None
+                    continue
+                self.repaired_landings = 0
                 if not (origin["item"] or main or varying):
                     # harness/land goes on with a check it kept; only a landing anew counts.
                     if land.get("continuable") is True:
@@ -1622,6 +1683,7 @@ class Item(ItemStart):
         self.failed_landings = {}
         self.returned_landings = set()
         self.listed_landings = 0
+        self.repaired_landings = 0
         # The patch-ids whose failed check harness/land kept, and the listed units it is to go on over.
         self.continuable = set()
         self.continued = None

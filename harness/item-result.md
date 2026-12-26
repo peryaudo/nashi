@@ -335,6 +335,16 @@ a new streak. Goal findings have the separate stopping rule below.
   the warning and third-occurrence rule. A pre-landing lint report
   repeats if it contains all units of the preceding failure or equals
   any set seen earlier for that judge.
+- Units that failed on the main commit the landing was based on as well, and
+  pass on main now, are [`repaired`](failure-origin.md#failures-main-has-repaired-since):
+  a repair task names them as not the worker's. When no unit is left for the
+  item and none that main still fails, the flow lands again on the new main
+  without a worker, at most twice in a row; a third such failure ends the run
+  `blocked` with `forPlanner.failures` holding an empty `main`, the `varying`
+  units and the `repaired` ones. Any other landing result starts the count
+  anew. A failure of a holdout probe that returns after its owner answered
+  ends the run `stuck` only where its unit is not `repaired`. A unit that
+  fails again after the new landing, with main unmoved, is the item's.
 - Units that main lists as flaky are [`listed`](failure-origin.md#listed-units),
   and a repair task names them as not the worker's. When nothing but listed
   units failed, no worker is asked. Where the landing is `continuable`, the flow
