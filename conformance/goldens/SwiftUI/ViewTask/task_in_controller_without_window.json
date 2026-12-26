@@ -10,9 +10,24 @@
       "key": "later",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "laidOutAgain",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": []
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "629b8ab11fce70b32892f6c457a09af6504849db1dc4d3efc1ce34182b6fbdae"
+  "source_sha256": "ce6851ceff6c1e5b39352127f409016af154c701c6a506dc36b5b4388a4adc4c"
 }

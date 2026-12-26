@@ -2,7 +2,7 @@
   "probe": "SwiftUI/ViewTask/tasks_in_sized_controller_without_window",
   "records": [
     {
-      "key": "sizeThatFits returned onAppear",
+      "key": "sizeThatFits returned callbacks",
       "kind": "value",
       "value": []
     },
@@ -12,7 +12,7 @@
       "value": []
     },
     {
-      "key": "layout returned onAppear",
+      "key": "layout returned callbacks",
       "kind": "value",
       "value": []
     },
@@ -22,7 +22,7 @@
       "value": []
     },
     {
-      "key": "both, sizeThatFits returned onAppear",
+      "key": "both, sizeThatFits returned callbacks",
       "kind": "value",
       "value": []
     },
@@ -32,7 +32,7 @@
       "value": []
     },
     {
-      "key": "both, layout returned onAppear",
+      "key": "both, layout returned callbacks",
       "kind": "value",
       "value": []
     },
@@ -42,17 +42,17 @@
       "value": []
     },
     {
-      "key": "sizeThatFits later onAppear",
+      "key": "sizeThatFits later callbacks",
       "kind": "value",
-      "value": []
+      "value": ["top appeared"]
     },
     {
       "key": "sizeThatFits later actions",
       "kind": "value",
-      "value": []
+      "value": ["keyed 8 start", "plain start"]
     },
     {
-      "key": "layout later onAppear",
+      "key": "layout later callbacks",
       "kind": "value",
       "value": []
     },
@@ -62,27 +62,47 @@
       "value": []
     },
     {
-      "key": "both later onAppear",
+      "key": "both later callbacks",
       "kind": "value",
-      "value": ["top"]
+      "value": ["top appeared"]
     },
     {
       "key": "both later actions",
       "kind": "value",
-      "value": ["keyed start", "plain start"]
+      "value": ["keyed 8 start", "plain start"]
     },
     {
-      "key": "sizeThatFits released onAppear",
+      "key": "both written callbacks",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "both written actions",
+      "kind": "value",
+      "value": ["keyed 8 cancelled true", "keyed 9 start"]
+    },
+    {
+      "key": "both laid out again callbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both laid out again actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sizeThatFits released callbacks",
+      "kind": "value",
+      "value": ["top disappeared"]
     },
     {
       "key": "sizeThatFits released actions",
       "kind": "value",
-      "value": []
+      "value": ["keyed 8 cancelled true", "plain cancelled true"]
     },
     {
-      "key": "layout released onAppear",
+      "key": "layout released callbacks",
       "kind": "value",
       "value": []
     },
@@ -92,17 +112,17 @@
       "value": []
     },
     {
-      "key": "both released onAppear",
+      "key": "both released callbacks",
       "kind": "value",
-      "value": []
+      "value": ["top disappeared"]
     },
     {
       "key": "both released actions",
       "kind": "value",
-      "value": ["keyed cancelled true", "plain cancelled true"]
+      "value": ["keyed 9 cancelled true", "plain cancelled true"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "14302a6eae663822e2c6a0219c17598cd76cec088b76024527f65c1e8a87460a"
+  "source_sha256": "124047ba610e5a0d687f5438a657c4e814e4b63671a4a1421eedd813cfdcbd30"
 }
