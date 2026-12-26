@@ -168,6 +168,36 @@ Each is **Unspecified: confirm with a probe**.
   An insertion held: the start at the beginning. A view brought back before its removal ends: the same action goes on,
   or a new one (Transitions, U10).
 
+## Probes
+
+Public probes are under `conformance/probes/SwiftUI/ViewTask/`. Each question and the probes that ask it:
+
+| Question | Public probes |
+|---|---|
+| U1, U2 | `order_task_written_inside_appear`, `order_task_written_outside_appear`, `order_write_before_first_suspension` |
+| U3 | `order_parent_child_and_siblings` |
+| U4 | `several_tasks_on_one_view`, `several_tasks_with_priorities` |
+| U5 | `task_on_groups_and_empty_content`, `task_in_controller_without_window` |
+| U6 | `actor_of_closure_in_body`, `actor_of_passed_functions` |
+| U7, U8 | `priority_inside_the_action`, `name_inside_the_action` |
+| U9, U10 | `cancel_when_branch_removed`, `cancel_handler_on_id_change`, `sleep_in_view_that_stays`, `sleep_again_after_cancellation` |
+| U11 | `ignored_cancellation_writes_parent_state`, `ignored_cancellation_writes_own_state`, `id_change_with_ignored_cancellation` |
+| U12 | `cancel_on_root_replacement_and_release` |
+| U13 to U15 | `id_change_order`, `id_several_writes_in_one_turn`, `id_unchanged_while_body_reruns`, `id_custom_equality`, `id_optional_through_nil` |
+| U16 | `identity_change_and_branches`, `identity_of_a_stack_changed`, `removed_and_reinserted_three_times` |
+| U17 | `state_written_around_a_suspension`, `action_changes_its_own_id` |
+| U18 | `compile_View_task`, `compile_View_task_id` |
+| U19 | `foreach_rows_inserted_removed_moved`, `foreach_names_edited_in_a_row` |
+| U20 | `list_rows_scrolled_away_and_back`, `list_short_rows_scrolled_in_parts`, `lazy_stack_rows_scrolled_away_and_back`, `stack_rows_scrolled_away_and_back` |
+| U21 | `sheet_content_and_presenter`, `cover_content_and_presenter` |
+| U22 | `pushed_screen_and_covered_screen` |
+| U23 | `tab_left_and_revisited`, `tabs_with_string_selection` |
+| U24 | `removal_held_in_transition`, `insertion_held_in_transition`, `brought_back_before_removal_ends` |
+
+The area is not in `conformance/TARGET_AREAS.txt` yet; its probes need the Nashi target, so the implementer adds the line.
+
 ## Not probed
 
-All of U1 to U24. The inputs that would settle each are the ones it names.
+- U18: a method called without `self.` in a class that applies the modifier, and a function reference after a label
+  `action:`.
+- The session's clock (R3): no probe drives a session.
