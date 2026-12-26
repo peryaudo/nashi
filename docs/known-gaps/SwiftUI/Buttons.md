@@ -47,8 +47,9 @@ label. `Button(_:systemImage:action:)` and `Button(_:systemImage:role:action:)` 
 - `default_font_bar`: a navigation bar button under no style. The text style matches; the frame does not. iOS records it 36 high and 24
   wider than its title of 185.33 by 20.33, the target gives the title's frame. It is not about the font, and one label size gives no rule: a
   bar button's frame recorded at several label sizes could settle it.
-- `default_font_set_font` ran past the 10 seconds a probe gets in every run on a loaded machine, so its values are not compared on the
-  target. `default_font_bar` and `default_font_larger_category` finished in some runs only.
+- `default_font_set_font` was changed to a short title and to tell a weight only as heavier than the regular face; its new golden is open,
+  not verified against the oracle. `default_font_bar` and `default_font_larger_category` finished within the 10 seconds a probe gets on a
+  loaded machine in some runs only.
 - `bordered_tinted`: a tinted bordered button in a navigation bar. iOS records content (4, 129, 59) over (212, 233, 221), the target draws
   the content in the tint, (26, 140, 77). No rule from one tint; bar buttons with several tints could settle it.
 - Single pixels at a platter's antialiased corners and in its shading (PROMPT.md §7.6, "Single pixels in a line of an app"), largest
