@@ -28,4 +28,7 @@ func probe_UIKit_ObjectAccessibility_view_list_count_and_elements(_ r: Recorder)
     view.accessibilityElements = nil
     r.record("removed.count", view.accessibilityElementCount())
     element(r, "removed.first", view, at: 0, items)
+    let onlyNil = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+    onlyNil.accessibilityElements = nil
+    r.record("onlyNil.count", onlyNil.accessibilityElementCount())
 }

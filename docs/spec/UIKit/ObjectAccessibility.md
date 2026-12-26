@@ -118,8 +118,9 @@ Each names the public probes that show it.
   declaration from N/index(ofaccessibilityelement:), read 2026-12-26). The target returns it for every view that
   lists no elements of its own.
 
-Not probed: the count of a view that was only ever given nil (the target keeps the 0 of a new view), and the index on
-a new view (`NSNotFound`, as above).
+Unspecified until recorded: the count of a view that was only ever given nil (the 0 of a new view, or the `NSNotFound`
+of a removed list; last records of `view_list_count_and_elements`) and the index on a view never given a list (last
+record of `view_list_index_of_objects`).
 
 ## Bar button items
 

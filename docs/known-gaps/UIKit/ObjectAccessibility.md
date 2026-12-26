@@ -58,4 +58,5 @@ launch that reads them before and after each call would settle it:
 `defaults_bar_button_items` and `defaults_nonview_uikit_objects` (its `barItem.element`, `.label` and `.traits`) record
 a bar button item read under an accessibility client: an element titled by the item, with trait `button`. The target,
 with no session, gives false, nil and no trait, which `defaults_system_item_labels` records for the same system item
-`done`. The same fresh-launch recording would settle it.
+`done`. No probe controls which of the two states it is recorded in or can have a launch of its own, so no recording is
+asked that would settle it.
