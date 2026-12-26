@@ -122,6 +122,46 @@
       "value": -1
     },
     {
+      "key": "layer.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layer.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layer.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layer.hint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layer.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "layer.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
       "key": "array.element",
       "kind": "value",
       "value": false
@@ -154,17 +194,17 @@
     {
       "key": "array.elementsIsNil",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "array.elementsCount",
       "kind": "value",
-      "value": -1
+      "value": 2
     },
     {
       "key": "array.sameAtPosition",
       "kind": "value",
-      "value": []
+      "value": [true, true]
     },
     {
       "key": "immutable.element",
@@ -199,17 +239,17 @@
     {
       "key": "immutable.elementsIsNil",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "immutable.elementsCount",
       "kind": "value",
-      "value": -1
+      "value": 2
     },
     {
       "key": "immutable.sameAtPosition",
       "kind": "value",
-      "value": []
+      "value": [true, true]
     },
     {
       "key": "empty.element",
@@ -244,30 +284,30 @@
     {
       "key": "empty.elementsIsNil",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "empty.elementsCount",
       "kind": "value",
-      "value": -1
+      "value": 0
     },
     {
       "key": "rewritten.elementsIsNil",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "rewritten.elementsCount",
       "kind": "value",
-      "value": -1
+      "value": 2
     },
     {
       "key": "rewritten.sameAtPosition",
       "kind": "value",
-      "value": []
+      "value": [true, true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f859b6484e4c547770c5e97123f2dad884a22cb4140405d13c695df3347b1fec"
+  "source_sha256": "9aead1b322ee8a23fff494b8bad03e4bf5b018271f5be00a49361916c2caf639"
 }

@@ -4,17 +4,17 @@
     {
       "key": "initial.element",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "initial.label",
       "kind": "value",
-      "value": "my nil"
+      "value": "my level"
     },
     {
       "key": "initial.value",
       "kind": "value",
-      "value": "my 25%"
+      "value": "my quarter"
     },
     {
       "key": "initial.hint",
@@ -24,7 +24,7 @@
     {
       "key": "initial.traits",
       "kind": "value",
-      "value": 69632
+      "value": 65538
     },
     {
       "key": "written.element",
@@ -39,7 +39,7 @@
     {
       "key": "written.value",
       "kind": "value",
-      "value": "my 25%"
+      "value": "my quarter"
     },
     {
       "key": "written.hint",
@@ -54,10 +54,10 @@
     {
       "key": "setterLog",
       "kind": "value",
-      "value": ["label=gain", "element=false"]
+      "value": ["element=true", "label=level", "label=gain", "element=false"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "78b69e0430dbf56ac6870a7cd5140904a949ec219f74190fabff91f8b7e16f77"
+  "source_sha256": "c612959dda3a15fdba744cc83db9bc8ebd2ee07252ac2006a1a798ddd889fb99"
 }

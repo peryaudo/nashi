@@ -4,17 +4,17 @@
     {
       "key": "initial.element",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "initial.label",
       "kind": "value",
-      "value": "my nil"
+      "value": "my power"
     },
     {
       "key": "initial.value",
       "kind": "value",
-      "value": "my 1"
+      "value": "my engaged"
     },
     {
       "key": "initial.hint",
@@ -24,7 +24,7 @@
     {
       "key": "initial.traits",
       "kind": "value",
-      "value": 9007199254806529
+      "value": 65538
     },
     {
       "key": "written.element",
@@ -39,7 +39,7 @@
     {
       "key": "written.value",
       "kind": "value",
-      "value": "my 1"
+      "value": "my seven"
     },
     {
       "key": "written.hint",
@@ -59,10 +59,10 @@
     {
       "key": "setterLog",
       "kind": "value",
-      "value": ["element=true", "label=given"]
+      "value": ["element=false", "label=power", "element=true", "label=given"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "420e0f979d1acb0e752404cce53b67c5be67826ec73fb11ebbe6d2285068de8f"
+  "source_sha256": "3e49689028beb3d7bf6ba072069d3987ec243377dd8352c027d74514c8543ff0"
 }

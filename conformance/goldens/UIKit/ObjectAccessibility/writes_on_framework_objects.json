@@ -2,6 +2,86 @@
   "probe": "UIKit/ObjectAccessibility/writes_on_framework_objects",
   "records": [
     {
+      "key": "layer.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer.label",
+      "kind": "value",
+      "value": "Badge"
+    },
+    {
+      "key": "layer.value",
+      "kind": "value",
+      "value": "8 new"
+    },
+    {
+      "key": "layer.hint",
+      "kind": "value",
+      "value": "Shows the list"
+    },
+    {
+      "key": "layer.traits",
+      "kind": "value",
+      "value": 65538
+    },
+    {
+      "key": "layer.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "layerAgain.element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerAgain.label",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "layerAgain.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "layerAgain.hint",
+      "kind": "value",
+      "value": "Shows the list"
+    },
+    {
+      "key": "layerAgain.traits",
+      "kind": "value",
+      "value": 65538
+    },
+    {
+      "key": "layerAgain.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerAgain.elementsIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerAgain.elementsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
       "key": "item.element",
       "kind": "value",
       "value": false
@@ -134,5 +214,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "957080ab4c671a507235b146846d68a24933494ec69c966b5aaad316332923b3"
+  "source_sha256": "9798335ef475bdcecbb21cb5c320bc5eb14b58735df614c24e136fb408179bd6"
 }

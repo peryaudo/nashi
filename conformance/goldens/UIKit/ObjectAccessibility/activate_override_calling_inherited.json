@@ -22,6 +22,16 @@
       "value": true
     },
     {
+      "key": "layer.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer.second",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "viewInherited",
       "kind": "value",
       "value": [false, false]
@@ -30,9 +40,14 @@
       "key": "controlInherited",
       "kind": "value",
       "value": [false, false]
+    },
+    {
+      "key": "layerInherited",
+      "kind": "value",
+      "value": [false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "917265a40214ff47c0c85c8741d3cdbef7af77e53d82cc6d47aef2307544098a"
+  "source_sha256": "1f387cc71959bfebbaa39b1e818a4ce6ca69a8d0d58f179664a5b5818d4c42c6"
 }

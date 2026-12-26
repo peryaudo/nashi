@@ -89,7 +89,7 @@
     {
       "key": "barItem.label",
       "kind": "value",
-      "value": "Done"
+      "value": "Finish"
     },
     {
       "key": "barItem.value",
@@ -104,7 +104,7 @@
     {
       "key": "barItem.traits",
       "kind": "value",
-      "value": 1
+      "value": 65536
     },
     {
       "key": "barItem.frame",
@@ -124,5 +124,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a017f963a1d0f07acdcd109cfa24446e15da155e62cfde4c2e70a852e4e19bcc"
+  "source_sha256": "44f94f506b16cbcc06fbb8c289ffd932821411ebc0d85cf9df4bf11489fbef80"
 }

@@ -4,17 +4,17 @@
     {
       "key": "initial.element",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "initial.label",
       "kind": "value",
-      "value": "my Total"
+      "value": "my sum"
     },
     {
       "key": "initial.value",
       "kind": "value",
-      "value": "my nil"
+      "value": "my zero"
     },
     {
       "key": "initial.hint",
@@ -24,7 +24,7 @@
     {
       "key": "initial.traits",
       "kind": "value",
-      "value": 65600
+      "value": 65538
     },
     {
       "key": "written.element",
@@ -59,10 +59,10 @@
     {
       "key": "setterLog",
       "kind": "value",
-      "value": ["element=true", "label=given"]
+      "value": ["element=false", "label=sum", "element=true", "label=given"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b69afd5a4038ee1bef5226f17653c6ff8ca183826adb76acbe8ddcdde98f632a"
+  "source_sha256": "dd7d20637ab143f28b41124a16cff639fa90a2f4db925e6c0f02df0b17aee0d5"
 }

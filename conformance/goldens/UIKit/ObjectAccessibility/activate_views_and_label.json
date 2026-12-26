@@ -25,9 +25,39 @@
       "key": "buttonTraitView",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "detachedSlider",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detachedSegments",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedSlider",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedSegments",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sliderValue",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "selectedSegment",
+      "kind": "value",
+      "value": 2
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "00f4c7148ef1e29ba5f96846c910fc7e7839d1a3924ca4b70ff82a642782e124"
+  "source_sha256": "eb26aef6585a5c0a8970b76ddefd923d18bed8d63a8124a76fd6fdb823a128f3"
 }

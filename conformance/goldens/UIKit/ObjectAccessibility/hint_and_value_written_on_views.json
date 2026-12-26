@@ -29,7 +29,7 @@
     {
       "key": "labelText",
       "kind": "value",
-      "value": "Changed"
+      "value": "Heading"
     },
     {
       "key": "removedViewHint",
@@ -54,5 +54,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "83271d1486278d0e899f1e80d79987b70f82b9c240c13ef06cff65bffd9808ca"
+  "source_sha256": "750014ced01b1e1d2a3e7020f157d740e2a495a835a7e33b17778ee3a8757657"
 }

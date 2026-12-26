@@ -9,12 +9,12 @@
     {
       "key": "disabled.element",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "disabled.label",
       "kind": "value",
-      "value": "Save"
+      "value": "given disabled"
     },
     {
       "key": "disabled.value",
@@ -24,17 +24,17 @@
     {
       "key": "disabled.traits",
       "kind": "value",
-      "value": 1
+      "value": 2
     },
     {
       "key": "untitled.element",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "untitled.label",
       "kind": "value",
-      "value": null
+      "value": "given untitled"
     },
     {
       "key": "untitled.value",
@@ -44,17 +44,17 @@
     {
       "key": "untitled.traits",
       "kind": "value",
-      "value": 1
+      "value": 2
     },
     {
       "key": "image.element",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "image.label",
       "kind": "value",
-      "value": null
+      "value": "given image"
     },
     {
       "key": "image.value",
@@ -64,17 +64,17 @@
     {
       "key": "image.traits",
       "kind": "value",
-      "value": 1
+      "value": 2
     },
     {
       "key": "done.element",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "done.label",
       "kind": "value",
-      "value": "Done"
+      "value": "given done"
     },
     {
       "key": "done.value",
@@ -84,17 +84,17 @@
     {
       "key": "done.traits",
       "kind": "value",
-      "value": 1
+      "value": 2
     },
     {
       "key": "flexibleSpace.element",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "flexibleSpace.label",
       "kind": "value",
-      "value": null
+      "value": "given flexibleSpace"
     },
     {
       "key": "flexibleSpace.value",
@@ -104,17 +104,17 @@
     {
       "key": "flexibleSpace.traits",
       "kind": "value",
-      "value": 1
+      "value": 2
     },
     {
       "key": "custom.element",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "custom.label",
       "kind": "value",
-      "value": null
+      "value": "given custom"
     },
     {
       "key": "custom.value",
@@ -124,10 +124,10 @@
     {
       "key": "custom.traits",
       "kind": "value",
-      "value": 1
+      "value": 2
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ef8ee5192c889f4de8bf146309a9efa6a52b2da3b3d85d99500bb3319b758915"
+  "source_sha256": "195a47a40a5be4bb750cd430f46f48fee1b94cbd2f255e285c5be27d298b294e"
 }
