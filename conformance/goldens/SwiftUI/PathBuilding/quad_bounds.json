@@ -1,0 +1,64 @@
+{
+  "probe": "SwiftUI/PathBuilding/quad_bounds",
+  "records": [
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 5.0, 100.0, 45.0],
+        "current": [110.0, 50.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 50.0]
+            ]
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [110.0, 50.0],
+              [30.0, -40.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 92.0, 61.034485],
+        "current": [60.0, 34.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 30.0]
+            ]
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [60.0, 34.0],
+              [140.0, 90.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d13c207397063758f3332811c4747bd151786858ac9efb82b373a80c35980850"
+}

@@ -1,0 +1,126 @@
+{
+  "probe": "SwiftUI/PathBuilding/trim_measure",
+  "records": [
+    {
+      "key": "linesHalf",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 10.0, 40.0],
+        "current": [10.0, 40.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 40.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "linesMiddle",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 0.0, 5.0, 45.0],
+        "current": [10.0, 45.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 45.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "unevenHalf",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 49.779526, 0.0],
+        "current": [49.779526, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [49.779526, 0.0],
+              [3.832606, 0.0],
+              [7.665211, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "mixedHalf",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 100.0, 60.0],
+        "current": [100.0, 12.810015],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 0.0],
+              [0.0, 80.0],
+              [100.0, 80.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 12.810015]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "934e69203d2d2ebae2669b604288d91700b7dd226b141b13a339f5ad16319eb9"
+}

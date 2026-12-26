@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/PathBuilding/tangent_singular_transform",
+  "records": [
+    {
+      "key": "flat",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 0.0, 90.0, 20.0],
+        "current": [100.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.423261, 0.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 0.0],
+              [91.8617, 0.0],
+              [100.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e4a5a0bbc5b6557ebc0c3d419d8f8b661e9d80e91d6028dce9a5ad8cfcb7fef"
+}

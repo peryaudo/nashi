@@ -1,0 +1,190 @@
+{
+  "probe": "SwiftUI/PathBuilding/ellipse_append",
+  "records": [
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 40.0, 24.0],
+        "current": [48.0, 18.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [48.0, 18.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 30.0],
+              [48.0, 24.627417],
+              [39.045695, 30.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [8.0, 18.0],
+              [16.954305, 30.0],
+              [8.0, 24.627417]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 6.0],
+              [8.0, 11.372583],
+              [16.954305, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [48.0, 18.0],
+              [39.045695, 6.0],
+              [48.0, 11.372583]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "equalsInit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterLine",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 82.0, 84.0],
+        "current": [48.0, 18.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [70.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [90.0, 90.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [48.0, 18.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 30.0],
+              [48.0, 24.627417],
+              [39.045695, 30.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [8.0, 18.0],
+              [16.954305, 30.0],
+              [8.0, 24.627417]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 6.0],
+              [8.0, 11.372583],
+              [16.954305, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [48.0, 18.0],
+              [39.045695, 6.0],
+              [48.0, 11.372583]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "afterMove",
+      "kind": "value",
+      "value": {
+        "bounds": [-30.0, 5.0, 100.0, 65.0],
+        "current": [-16.0, 30.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [70.0, 70.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [-16.0, 30.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [-23.0, 55.0],
+              [-16.0, 43.807119],
+              [-19.134007, 55.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [-30.0, 30.0],
+              [-26.865993, 55.0],
+              [-30.0, 43.807119]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [-23.0, 5.0],
+              [-30.0, 16.192881],
+              [-26.865993, 5.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [-16.0, 30.0],
+              [-19.134007, 5.0],
+              [-16.0, 16.192881]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f75e6bdf033ed0de18629bf4af5da10396ae94207566ff3b44ae5fe5f7e5a8"
+}

@@ -1,0 +1,91 @@
+{
+  "probe": "SwiftUI/PathBuilding/trim_empty_and_twice",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": {
+        "bounds": [100.0, 0.0, 0.0, 50.0],
+        "current": [100.0, 50.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 50.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "twiceAgain",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 50.0, 0.0],
+        "current": [50.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "bounds": [100.0, 0.0, 0.0, 50.0],
+        "current": [100.0, 50.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 50.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2945d1c93da17b4a88788126221845c21a8166afd57b44a435b589e121c38dd4"
+}

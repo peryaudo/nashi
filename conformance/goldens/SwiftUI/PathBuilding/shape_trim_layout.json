@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/PathBuilding/shape_trim_layout",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fixed": [166.0, 380.0, 70.0, 70.0],
+        "ideal": [196.0, 454.0, 10.0, 10.0],
+        "rectangle": [156.0, 468.0, 90.0, 40.0],
+        "rectangleIdeal": [196.0, 512.0, 10.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f31a3c9cf7146e749d5a0a66bc3423689ae596e1cf21e95b5fb39a99a3c01ac2"
+}

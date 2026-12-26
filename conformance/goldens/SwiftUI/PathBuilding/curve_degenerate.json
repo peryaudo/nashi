@@ -1,0 +1,122 @@
+{
+  "probe": "SwiftUI/PathBuilding/curve_degenerate",
+  "records": [
+    {
+      "key": "cubicAtCurrent",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 6.0, 0.0, 0.0],
+        "current": [5.0, 6.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 6.0],
+              [5.0, 6.0],
+              [5.0, 6.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "quadAtCurrent",
+      "kind": "value",
+      "value": {
+        "bounds": [15.0, 16.0, 0.0, 0.0],
+        "current": [15.0, 16.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [15.0, 16.0]
+            ]
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [15.0, 16.0],
+              [15.0, 16.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "twoMoves",
+      "kind": "value",
+      "value": {
+        "bounds": [1.0, 1.0, 59.0, 38.923641],
+        "current": [60.0, 35.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1.0, 1.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [20.0, 30.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [60.0, 35.0],
+              [30.0, 60.0],
+              [50.0, 10.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "twoMovesQuad",
+      "kind": "value",
+      "value": {
+        "bounds": [2.0, 3.0, 64.0, 54.274727],
+        "current": [66.0, 36.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [2.0, 3.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [22.0, 33.0]
+            ]
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [66.0, 36.0],
+              [40.0, 80.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4446be4013bbbf9a0c43d03e581a4a89764628a03c3898f0ef0ea006111d3c24"
+}

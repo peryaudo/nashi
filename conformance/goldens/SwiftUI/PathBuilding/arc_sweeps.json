@@ -1,0 +1,264 @@
+{
+  "probe": "SwiftUI/PathBuilding/arc_sweeps",
+  "records": [
+    {
+      "key": "ccw90",
+      "kind": "value",
+      "value": {
+        "bounds": [100.0, 60.0, 40.0, 40.0],
+        "current": [100.0, 100.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 100.0],
+              [140.0, 82.09139],
+              [122.09139, 100.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "cw90",
+      "kind": "value",
+      "value": {
+        "bounds": [100.0, 20.0, 40.0, 40.0],
+        "current": [100.0, 20.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 20.0],
+              [140.0, 37.90861],
+              [122.09139, 20.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "ccw135",
+      "kind": "value",
+      "value": {
+        "bounds": [71.715729, 60.0, 68.284271, 40.0],
+        "current": [71.715729, 88.284271],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 100.0],
+              [140.0, 82.09139],
+              [122.09139, 100.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [71.715729, 88.284271],
+              [89.39134, 100.0],
+              [79.217184, 95.785726]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "cw135",
+      "kind": "value",
+      "value": {
+        "bounds": [71.715729, 20.0, 68.284271, 40.0],
+        "current": [71.715729, 31.715729],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 20.0],
+              [140.0, 37.90861],
+              [122.09139, 20.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [71.715729, 31.715729],
+              [89.39134, 20.0],
+              [79.217184, 24.214274]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "ccw270",
+      "kind": "value",
+      "value": {
+        "bounds": [60.0, 20.0, 80.0, 80.0],
+        "current": [100.0, 20.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 100.0],
+              [140.0, 82.09139],
+              [122.09139, 100.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [60.0, 60.0],
+              [77.90861, 100.0],
+              [60.0, 82.09139]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 20.0],
+              [60.0, 37.90861],
+              [77.90861, 20.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "cw270",
+      "kind": "value",
+      "value": {
+        "bounds": [60.0, 20.0, 80.0, 80.0],
+        "current": [100.0, 100.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 20.0],
+              [140.0, 37.90861],
+              [122.09139, 20.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [60.0, 60.0],
+              [77.90861, 20.0],
+              [60.0, 37.90861]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 100.0],
+              [60.0, 82.09139],
+              [77.90861, 100.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "ccw45",
+      "kind": "value",
+      "value": {
+        "bounds": [128.284271, 60.0, 11.715729, 28.284271],
+        "current": [128.284271, 88.284272],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [128.284271, 88.284272],
+              [140.0, 70.60866],
+              [135.785726, 80.782817]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "cw45",
+      "kind": "value",
+      "value": {
+        "bounds": [128.284271, 31.715729, 11.715729, 28.284271],
+        "current": [128.284271, 31.715728],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [128.284271, 31.715728],
+              [140.0, 49.39134],
+              [135.785726, 39.217183]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4728ac1b77f56abb6909a1de143a3b722733ac51dd7cf0f82605fdfdf0e095e"
+}

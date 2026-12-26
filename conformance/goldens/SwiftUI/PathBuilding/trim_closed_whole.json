@@ -1,0 +1,217 @@
+{
+  "probe": "SwiftUI/PathBuilding/trim_closed_whole",
+  "records": [
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 40.0, 40.0],
+        "current": [0.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 40.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "equals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 40.0, 40.0],
+        "current": [40.0, 40.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 40.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 24.0, 40.0],
+        "current": [0.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [24.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "nearly",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 40.0, 40.0],
+        "current": [0.0, 0.159998],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 0.159998]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "triangle",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 30.0, 40.0],
+        "current": [0.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 40.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "triangleHalf",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 30.0, 40.0],
+        "current": [0.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [30.0, 30.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfa17316d323019567268bcfd2c506bd6a1668ad7f6c8b5f4e74783f6382741d"
+}

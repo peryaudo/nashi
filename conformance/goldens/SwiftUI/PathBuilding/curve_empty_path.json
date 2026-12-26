@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/PathBuilding/curve_empty_path",
+  "records": [
+    {
+      "key": "cubic",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 1.875, 40.0, 48.125],
+        "current": [],
+        "elements": [
+          {
+            "kind": "curve",
+            "points": [
+              [40.0, 50.0],
+              [10.0, 60.0],
+              [30.0, 5.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da7727a10100826859e79efd87aa2dba552a758b384e1eea861654f65dfc0873"
+}

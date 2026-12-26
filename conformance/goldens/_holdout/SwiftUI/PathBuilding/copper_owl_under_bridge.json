@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/PathBuilding/copper_owl_under_bridge",
+  "records": [
+    {
+      "key": "cubic",
+      "kind": "value",
+      "value": {
+        "bounds": [-20.0, 6.058047, 90.0, 91.082664],
+        "current": [70.0, 90.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [-20.0, 8.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [70.0, 90.0],
+              [160.0, -12.0],
+              [-90.0, 130.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "quad",
+      "kind": "value",
+      "value": {
+        "bounds": [14.0, 41.833332, 89.706665, 48.166668],
+        "current": [96.0, 70.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [14.0, 90.0]
+            ]
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [96.0, 70.0],
+              [130.0, 5.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f56b50e78dafcb80bf2bcf467ae2f6ba371a2fb64a4adc65bddfaa975b6081c7"
+}

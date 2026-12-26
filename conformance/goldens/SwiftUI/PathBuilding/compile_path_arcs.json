@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/PathBuilding/compile_path_arcs",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f18c2f9721d44721c9e6e1547b5ef3aa3458d0de91fb45b843631d790a490b84"
+}

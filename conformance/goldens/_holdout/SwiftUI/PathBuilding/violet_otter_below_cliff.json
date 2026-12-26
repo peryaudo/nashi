@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/PathBuilding/violet_otter_below_cliff",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": {
+        "bounds": [12.0, 40.0, 0.0, 94.5],
+        "current": [12.0, 134.5],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [12.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [12.0, 134.5]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": {
+        "bounds": [13.499997, 25.0, 120.300003, 135.0],
+        "current": [133.800003, 83.399994],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [13.499997, 160.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [62.0, 160.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [90.0, 25.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [133.800003, 83.399994]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "beyond",
+      "kind": "value",
+      "value": {
+        "bounds": [12.0, 40.0, 0.0, 54.0],
+        "current": [12.0, 94.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [12.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [12.0, 94.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d994d89700a3530b2cc90b27977efcdb908e5cc4ae16bce2e6cef961a8725b8a"
+}

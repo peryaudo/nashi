@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/PathBuilding/curve_bounds",
+  "records": [
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 24.019236, 100.0, 51.961525],
+        "current": [110.0, 50.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 50.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [110.0, 50.0],
+              [40.0, -40.0],
+              [80.0, 140.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 42.287426, 115.840675, 57.712574],
+        "current": [110.0, 50.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 100.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 50.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [110.0, 50.0],
+              [-30.0, 90.0],
+              [150.0, 20.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65f3598b693977e31b4d19c3c05f86e1d9925888289a598422781e9dcc879326"
+}

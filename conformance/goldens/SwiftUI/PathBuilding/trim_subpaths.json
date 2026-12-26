@@ -1,0 +1,272 @@
+{
+  "probe": "SwiftUI/PathBuilding/trim_subpaths",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 100.0, 70.0],
+        "current": [100.0, 70.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 0.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 70.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "atEnd",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 100.0, 50.0],
+        "current": [100.0, 50.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 0.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 50.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "across",
+      "kind": "value",
+      "value": {
+        "bounds": [20.0, 0.0, 200.0, 80.0],
+        "current": [220.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [20.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 0.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 80.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [200.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [220.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "fromJoint",
+      "kind": "value",
+      "value": {
+        "bounds": [200.0, 0.0, 40.0, 0.0],
+        "current": [240.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [200.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [240.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 300.0, 300.0],
+        "current": [300.0, 300.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 0.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 80.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [200.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [240.0, 0.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [300.0, 300.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "zeroLength",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 5.0, 15.0, 5.0],
+        "current": [20.0, 10.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 5.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 5.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [9.0, 9.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 10.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "zeroLengthHalf",
+      "kind": "value",
+      "value": {
+        "bounds": [15.0, 10.0, 5.0, 0.0],
+        "current": [20.0, 10.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [15.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 10.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73bf28079761b387c950e9529064f8a332b64908238ad5b197d18790891b2b84"
+}

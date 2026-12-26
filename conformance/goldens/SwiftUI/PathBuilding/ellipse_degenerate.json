@@ -1,0 +1,185 @@
+{
+  "probe": "SwiftUI/PathBuilding/ellipse_degenerate",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 40.0, 40.0, 20.0],
+        "current": [50.0, 50.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [50.0, 50.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [30.0, 60.0],
+              [50.0, 55.522847],
+              [41.045695, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [10.0, 50.0],
+              [18.954305, 60.0],
+              [10.0, 55.522847]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [30.0, 40.0],
+              [10.0, 44.477153],
+              [18.954305, 40.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [50.0, 50.0],
+              [41.045695, 40.0],
+              [50.0, 44.477153]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "zeroWidth",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 6.0, 0.0, 20.0],
+        "current": [5.0, 16.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 16.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 26.0],
+              [5.0, 21.522847],
+              [5.0, 26.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 16.0],
+              [5.0, 26.0],
+              [5.0, 21.522847]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 6.0],
+              [5.0, 10.477153],
+              [5.0, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 16.0],
+              [5.0, 6.0],
+              [5.0, 10.477153]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "zeroBoth",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 6.0, 0.0, 0.0],
+        "current": [5.0, 6.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 6.0],
+              [5.0, 6.0],
+              [5.0, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 6.0],
+              [5.0, 6.0],
+              [5.0, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 6.0],
+              [5.0, 6.0],
+              [5.0, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 6.0],
+              [5.0, 6.0],
+              [5.0, 6.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": {
+        "bounds": [2.0, 3.0, 0.0, 0.0],
+        "current": [2.0, 3.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [2.0, 3.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e652b2441b9a4972a8e842af129707d52976dcfbeddfa71bbe6b02dee0628a1a"
+}

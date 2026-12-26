@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/PathBuilding/trim_nan_fraction",
+  "records": [
+    {
+      "key": "fromNaN",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "toNaN",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a6ebd28f8bd552529f31858bb5896c4eeecd7a29c22f8965dda59b6a3912e4"
+}

@@ -1,0 +1,352 @@
+{
+  "probe": "SwiftUI/PathBuilding/add_after_shape",
+  "records": [
+    {
+      "key": "rectLines",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 82.0, 76.0],
+        "current": [90.0, 82.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [8.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 30.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 30.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [70.0, 80.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [90.0, 82.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "rectCurve",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 62.0, 74.0],
+        "current": [70.0, 80.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [8.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 30.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 30.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [70.0, 80.0],
+              [20.0, 60.0],
+              [60.0, 30.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "rectArc",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 102.0, 104.0],
+        "current": [100.0, 110.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [8.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 30.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 30.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [110.0, 100.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 110.0],
+              [110.0, 105.522847],
+              [105.522847, 110.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "ellipseLines",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 82.0, 76.0],
+        "current": [90.0, 82.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [48.0, 18.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 30.0],
+              [48.0, 24.627417],
+              [39.045695, 30.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [8.0, 18.0],
+              [16.954305, 30.0],
+              [8.0, 24.627417]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 6.0],
+              [8.0, 11.372583],
+              [16.954305, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [48.0, 18.0],
+              [39.045695, 6.0],
+              [48.0, 11.372583]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [70.0, 80.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [90.0, 82.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "ellipseCurve",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 62.0, 74.0],
+        "current": [70.0, 80.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [48.0, 18.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 30.0],
+              [48.0, 24.627417],
+              [39.045695, 30.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [8.0, 18.0],
+              [16.954305, 30.0],
+              [8.0, 24.627417]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 6.0],
+              [8.0, 11.372583],
+              [16.954305, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [48.0, 18.0],
+              [39.045695, 6.0],
+              [48.0, 11.372583]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [70.0, 80.0],
+              [20.0, 60.0],
+              [60.0, 30.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "ellipseArc",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 6.0, 102.0, 104.0],
+        "current": [100.0, 110.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [48.0, 18.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 30.0],
+              [48.0, 24.627417],
+              [39.045695, 30.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [8.0, 18.0],
+              [16.954305, 30.0],
+              [8.0, 24.627417]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [28.0, 6.0],
+              [8.0, 11.372583],
+              [16.954305, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [48.0, 18.0],
+              [39.045695, 6.0],
+              [48.0, 11.372583]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [110.0, 100.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 110.0],
+              [110.0, 105.522847],
+              [105.522847, 110.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d837a1c2d36b9c0fb4135548caeb92fa261bc1f5a233476d8ec41d218addaf8"
+}

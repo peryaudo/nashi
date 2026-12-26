@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/PathBuilding/compile_shape_trim",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a667ec4dcd1fece67df3939690699d243665fada0c31b049369841340027b6e2"
+}

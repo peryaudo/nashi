@@ -1,0 +1,120 @@
+{
+  "probe": "SwiftUI/PathBuilding/tangent_transformed",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 14.015807, 103.0, 25.001232],
+        "current": [113.0, 39.017042],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [86.064083, 14.09211]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [112.924932, 37.081125],
+              [99.829743, 13.022933],
+              [111.855754, 23.315465]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [113.0, 39.017042],
+              [112.974958, 37.725218],
+              [113.0, 38.371009]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 12.903043, 190.0, 12.502542],
+        "current": [200.0, 25.405584],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [139.699476, 13.173712]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [198.927489, 22.830453],
+              [166.721382, 11.751506],
+              [193.238667, 16.074977]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [200.0, 25.405584],
+              [199.640569, 23.677235],
+              [200.0, 24.54024]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 58.578796, 67.023331],
+        "current": [65.227108, 87.023331],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [58.056174, 54.143482]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [65.227108, 87.023331],
+              [68.569559, 61.613147],
+              [71.675503, 75.854384]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b753f5c179db6340d3a0c6eb47bd0e2119a8e2889bf51c2889e9c053ea62ccae"
+}

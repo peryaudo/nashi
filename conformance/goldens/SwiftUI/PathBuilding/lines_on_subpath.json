@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftUI/PathBuilding/lines_on_subpath",
+  "records": [
+    {
+      "key": "open",
+      "kind": "value",
+      "value": {
+        "bounds": [1.0, 2.0, 59.0, 53.0],
+        "current": [60.0, 55.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 5.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [40.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [60.0, 55.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "loneMove",
+      "kind": "value",
+      "value": {
+        "bounds": [9.0, 8.0, 51.0, 47.0],
+        "current": [60.0, 55.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [9.0, 8.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [40.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [60.0, 55.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "onePoint",
+      "kind": "value",
+      "value": {
+        "bounds": [2.0, 2.0, 31.0, 42.0],
+        "current": [33.0, 44.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [2.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 4.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [33.0, 44.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09e26c8cbe89a682336caf37d9d819d3b3f801b09180231724ad0e16a3ee853d"
+}

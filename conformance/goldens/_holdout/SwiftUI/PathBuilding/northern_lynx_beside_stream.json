@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/PathBuilding/northern_lynx_beside_stream",
+  "records": [
+    {
+      "key": "corner",
+      "kind": "value",
+      "value": {
+        "bounds": [46.384727, 94.685043, 93.615273, 35.314957],
+        "current": [47.232844, 94.685046],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 130.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [66.197289, 122.619729]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [46.495553, 98.539829],
+              [54.107324, 121.410732],
+              [45.286556, 110.629794]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [47.232844, 94.685046],
+              [46.625985, 97.235502],
+              [46.872731, 95.945442]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": {
+        "bounds": [4.306528, 7.0, 27.047445, 109.953995],
+        "current": [31.353973, 114.515132],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [8.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [4.32142, 98.228786]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [21.581587, 116.939387],
+              [3.920894, 108.161839],
+              [11.648534, 116.538861]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [31.353973, 114.515132],
+              [25.003336, 117.077361],
+              [28.393442, 116.236371]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38dea154a511359160f38a8cefdd382548217c632b731e077cc014af3b1fc6b3"
+}

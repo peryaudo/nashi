@@ -1,0 +1,146 @@
+{
+  "probe": "SwiftUI/PathBuilding/trim_curve_pieces",
+  "records": [
+    {
+      "key": "quad",
+      "kind": "value",
+      "value": {
+        "bounds": [25.597015, 5.0, 68.805969, 21.304178],
+        "current": [94.402985, 26.304178],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [25.597015, 26.304174]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [94.402985, 26.304178],
+              [48.532341, -2.101393],
+              [71.467667, -2.101392]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "cubic",
+      "kind": "value",
+      "value": {
+        "bounds": [25.792892, 24.019239, 54.489784, 48.27021],
+        "current": [80.282677, 72.289452],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [25.792892, 24.976288]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [80.282677, 72.289452],
+              [43.082783, 17.166273],
+              [62.223881, 59.338898]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "otherCubic",
+      "kind": "value",
+      "value": {
+        "bounds": [46.461109, 25.105583, 28.12244, 70.061272],
+        "current": [74.583549, 94.512985],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [46.461109, 25.105583]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [74.583549, 94.512985],
+              [62.075932, 55.529285],
+              [37.694717, 101.168663]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "eighth",
+      "kind": "value",
+      "value": {
+        "bounds": [85.355339, 50.0, 14.644661, 35.355339],
+        "current": [85.355339, 85.355339],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 50.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [85.355339, 85.355339],
+              [100.0, 63.807117],
+              [94.403557, 76.307121]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 20.602282, 34.514381, 76.953438],
+        "current": [9.550939, 20.602282],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [34.514381, 97.555717]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [0.0, 50.0],
+              [14.480052, 91.036324],
+              [0.0, 72.20916]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [9.550939, 20.602282],
+              [0.0, 39.012806],
+              [3.543884, 28.853329]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6611cde624c9d07e6cc98436f6c5606c8afda72728d890ed177ab930d0029d97"
+}

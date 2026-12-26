@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/PathBuilding/quad_empty_path",
+  "records": [
+    {
+      "key": "quad",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 1.875, 40.0, 49.592892],
+        "current": [],
+        "elements": [
+          {
+            "kind": "quad",
+            "points": [
+              [40.0, 50.0],
+              [10.0, 60.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe4253cb8609a04ccb4a67f89a158241d06829244cba4a0a19577706f8ad1fa0"
+}

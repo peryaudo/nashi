@@ -1,0 +1,114 @@
+{
+  "probe": "SwiftUI/PathBuilding/rusty_wren_behind_lantern",
+  "records": [
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": {
+        "bounds": [17.0, 54.0, 34.042206, 47.03524],
+        "current": [51.042206, 55.267673],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [27.715559, 101.03524]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [17.0, 80.0],
+              [21.221287, 96.308296],
+              [17.0, 88.647118]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [43.0, 54.0],
+              [17.0, 65.640594],
+              [28.640596, 54.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [51.042206, 55.267673],
+              [45.806828, 54.0],
+              [48.509773, 54.444767]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "ellipse",
+      "kind": "value",
+      "value": {
+        "bounds": [17.729639, 93.464638, 50.540726, 43.535362],
+        "current": [17.729639, 93.464645],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [68.270363, 93.464638]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [43.0, 137.0],
+              [65.51059, 118.446632],
+              [55.243607, 137.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [17.729639, 93.464645],
+              [30.756393, 137.0],
+              [20.489412, 118.44664]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": {
+        "bounds": [17.0, 23.0, 35.399998, 114.0],
+        "current": [17.0, 23.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [52.399998, 137.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [17.0, 137.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [17.0, 23.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a114bfb2c68f36661cbc9131d1211cd79f68fe6fbfbb9524d71d4e215700149e"
+}

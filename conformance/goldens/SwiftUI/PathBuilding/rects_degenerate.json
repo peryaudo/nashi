@@ -1,0 +1,245 @@
+{
+  "probe": "SwiftUI/PathBuilding/rects_degenerate",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 40.0, 40.0, 20.0],
+        "current": [10.0, 40.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 60.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": {
+        "bounds": [-1.7014117331926443e+38, -1.7014117331926443e+38, 3.4028234663852886e+38, 3.4028234663852886e+38],
+        "current": [8.0, 6.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [8.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [48.0, 30.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 30.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              ["+Infinity", "+Infinity"]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["+Infinity", "+Infinity"]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["+Infinity", "+Infinity"]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["+Infinity", "+Infinity"]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "bounds": [21.0, -2.0, 62.0, 74.0],
+        "current": [73.0, 42.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [21.0, -2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [61.0, -2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [61.0, 22.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [21.0, 22.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [73.0, 42.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [83.0, 42.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [83.0, 72.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [73.0, 72.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "bounds": [-8.071796, 9.196153, 46.641014, 95.085876],
+        "current": [26.961523, 73.301269],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [3.928203, 9.196152]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [38.569219, 29.196152]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [26.569219, 49.980762]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-8.071797, 29.980762]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [26.961523, 73.301269]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [35.621777, 78.301269]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.621777, 104.282031]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.961523, 99.282031]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8589b461a6df917083d150937b277d2a4bd2730b00d307cc35c4087bfbd27ff4"
+}

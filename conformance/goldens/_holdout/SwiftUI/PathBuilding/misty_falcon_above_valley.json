@@ -1,0 +1,84 @@
+{
+  "probe": "SwiftUI/PathBuilding/misty_falcon_above_valley",
+  "records": [
+    {
+      "key": "arc",
+      "kind": "value",
+      "value": {
+        "bounds": [21.0, 13.0, 109.195724, 58.0],
+        "current": [130.195724, 16.182863],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [130.195709, 67.817139]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [96.0, 71.0],
+              [119.941887, 69.851814],
+              [108.317719, 71.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [21.0, 42.0],
+              [54.578644, 71.0],
+              [21.0, 58.016258]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [96.0, 13.0],
+              [21.0, 25.983742],
+              [54.578644, 13.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [130.195724, 16.182863],
+              [108.317726, 13.0],
+              [119.941902, 14.148187]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "wave",
+      "kind": "value",
+      "value": {
+        "bounds": [43.118984, 37.76112, 96.910126, 54.120358],
+        "current": [140.029114, 37.76112],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [43.118984, 85.266197]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [140.029114, 37.76112],
+              [63.065685, 99.206047],
+              [93.595474, 94.519318]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6e4a46103d485dc01c958863b3aefa6931f45e50c1962571eb6050a46a9bbda"
+}

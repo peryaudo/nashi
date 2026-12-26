@@ -1,0 +1,173 @@
+{
+  "probe": "SwiftUI/PathBuilding/add_after_close",
+  "records": [
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 12.0, 80.0, 70.0],
+        "current": [90.0, 82.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 14.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 40.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [70.0, 80.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [90.0, 82.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 12.0, 60.0, 68.0],
+        "current": [70.0, 80.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 14.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 40.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "line",
+            "points": [
+              [70.0, 80.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "curve",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 12.0, 60.0, 68.0],
+        "current": [70.0, 80.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 14.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 40.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [70.0, 80.0],
+              [20.0, 60.0],
+              [60.0, 30.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "quad",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 12.0, 60.0, 68.0],
+        "current": [70.0, 80.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [50.0, 14.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 40.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [70.0, 80.0],
+              [20.0, 60.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b06408af81ab45065d39f6342f83393134fffa010dfc6d0c19eb93f15dfe874"
+}

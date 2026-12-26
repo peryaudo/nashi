@@ -1,0 +1,163 @@
+{
+  "probe": "SwiftUI/PathBuilding/trim_fractions",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 100.0, 0.0],
+        "current": [100.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": {
+        "bounds": [100.0, 0.0, 0.0, 100.0],
+        "current": [100.0, 100.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [100.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 100.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 100.0, 100.0],
+        "current": [100.0, 100.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 100.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case7",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": false,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "case8",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": false,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "case9",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c302072daa1f615095d3d9224e5dfbe5adf3ea094385fef341388c5b19d984b"
+}

@@ -1,0 +1,112 @@
+{
+  "probe": "SwiftUI/PathBuilding/tangent_corners",
+  "records": [
+    {
+      "key": "right",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 90.0, 25.0],
+        "current": [100.0, 45.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 20.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 45.0],
+              [88.807119, 20.0],
+              [100.0, 31.192881]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "acute",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 10.0, 88.544006, 44.046219],
+        "current": [91.907559, 54.046221],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [89.698404, 31.735928]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [98.118161, 46.470503],
+              [96.092297, 33.479717],
+              [99.86195, 40.076611]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [91.907559, 54.046221],
+              [97.219871, 49.764235],
+              [94.961159, 52.51942]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "leftTurn",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 87.437149, 78.973465, 12.562851],
+        "current": [88.973467, 87.437146],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 100.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [64.561463, 100.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [88.973467, 87.437146],
+              [74.249996, 100.0],
+              [83.342122, 95.321029]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e64ec12f7d731f8ab6b25666b8b5abbcefabf2a15827e951dd17691f843cc64"
+}

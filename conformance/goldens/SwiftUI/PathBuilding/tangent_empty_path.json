@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/PathBuilding/tangent_empty_path",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "bounds": [45.104328, 18.041731, 8.189564, 6.075634],
+        "current": [53.293892, 24.117364],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [45.104329, 18.041732]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [53.293892, 24.117364],
+              [48.313286, 19.325314],
+              [51.13485, 21.418563]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20df6d509173d20de6283ff1cd6153e706d217fe0933e168476e50f5324244ab"
+}

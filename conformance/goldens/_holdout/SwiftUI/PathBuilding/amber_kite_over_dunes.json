@@ -1,0 +1,84 @@
+{
+  "probe": "SwiftUI/PathBuilding/amber_kite_over_dunes",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [21.0, 7.0, 119.0, 88.0],
+        "current": [31.0, 7.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [21.0, 33.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [77.0, 41.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [52.0, 95.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [140.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [121.0, 66.0]
+            ]
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [31.0, 7.0],
+              [155.0, 90.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "open",
+      "kind": "value",
+      "value": {
+        "bounds": [8.0, 3.0, 36.0, 58.0],
+        "current": [8.0, 61.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [44.0, 3.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [8.0, 61.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56768f445640d96b23460a84cee01fe9df9226d320bd0908e38e91158893624b"
+}

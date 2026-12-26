@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/PathBuilding/compile_path_derived",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1092b2181de205cb619f458492f35bbb31283a0053ffa3988629bf1f8750e024"
+}

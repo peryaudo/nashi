@@ -1,0 +1,199 @@
+{
+  "probe": "SwiftUI/PathBuilding/tangent_degenerate",
+  "records": [
+    {
+      "key": "atContact",
+      "kind": "value",
+      "value": {
+        "bounds": [75.0, 20.0, 25.0, 25.0],
+        "current": [100.0, 45.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [75.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 20.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 45.0],
+              [88.807119, 20.0],
+              [100.0, 31.192881]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "collinear",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 30.0, 30.0],
+        "current": [30.0, 30.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 30.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "reversing",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 80.0, 0.0],
+        "current": [80.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 0.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "zeroRadius",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 90.0, 0.0],
+        "current": [100.0, 20.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 20.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 20.0],
+              [100.0, 20.0],
+              [100.0, 20.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "longRadius",
+      "kind": "value",
+      "value": {
+        "bounds": [-60.0, 20.0, 90.0, 90.0],
+        "current": [30.0, 110.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-60.0, 20.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [30.0, 110.0],
+              [-10.294373, 20.0],
+              [30.0, 60.294373]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "afterClose",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 8.199007, 90.0, 31.800993],
+        "current": [100.0, 28.099751],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 40.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [81.990074, 8.199007]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [100.0, 28.099751],
+              [92.21411, 9.221411],
+              [100.0, 17.824722]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74a39f21f1a02f8c1161be8fe5a478a79e58c26951fcd64ca585f0883d2cc2fb"
+}

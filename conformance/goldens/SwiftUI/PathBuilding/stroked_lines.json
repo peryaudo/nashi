@@ -1,0 +1,452 @@
+{
+  "probe": "SwiftUI/PathBuilding/stroked_lines",
+  "records": [
+    {
+      "key": "polyline",
+      "kind": "value",
+      "value": {
+        "bounds": [9.900031, 8.001249, 87.737236, 64.3237],
+        "current": [9.900031, 15.998751],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [9.900031, 15.998751]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [89.900031, 17.998751]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [86.745066, 11.675047]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [46.745066, 67.675047]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [53.254934, 72.324953]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [93.254934, 16.324953]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [97.63727, 10.189682]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [90.099969, 10.001249]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.099969, 8.001249]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.900031, 15.998751]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "polylineEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "square",
+      "kind": "value",
+      "value": {
+        "bounds": [17.0, 17.0, 66.0, 46.0],
+        "current": [20.0, 17.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [20.0, 23.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 23.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [77.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [77.0, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 57.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 57.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [23.0, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [23.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 23.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [20.0, 17.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [17.0, 20.0],
+              [18.343146, 17.0],
+              [17.0, 18.343146]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [17.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [20.0, 63.0],
+              [17.0, 61.656854],
+              [18.343146, 63.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 63.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [83.0, 60.0],
+              [81.656854, 63.0],
+              [83.0, 61.656854]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [83.0, 20.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [80.0, 17.0],
+              [83.0, 18.343146],
+              [81.656854, 17.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 17.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "squareEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bevel",
+      "kind": "value",
+      "value": {
+        "bounds": [4.0, 6.0, 90.882401, 70.0],
+        "current": [9.850047, 17.998126],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [9.850047, 17.998126]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [89.850047, 19.998126]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [85.117599, 10.512571]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [45.117599, 66.512571]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [46.512571, 74.882401],
+              [43.191545, 69.209046],
+              [43.816095, 72.956347]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [54.882401, 73.487429],
+              [49.209046, 76.808455],
+              [52.956347, 76.183905]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [94.882401, 17.487429]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [90.149953, 8.001874]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.149953, 6.001874]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [4.001874, 11.850047],
+              [6.83728, 5.919057],
+              [4.084691, 8.537373]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [9.850047, 17.998126],
+              [3.919057, 15.16272],
+              [6.537373, 17.915309]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "bevelEquals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bevelSquare",
+      "kind": "value",
+      "value": {
+        "bounds": [15.0, 15.0, 70.0, 50.0],
+        "current": [20.0, 15.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [20.0, 25.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 25.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 55.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 55.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [25.0, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [25.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 25.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [20.0, 15.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 65.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 65.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [85.0, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [85.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 15.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 15.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "bevelSquareEquals",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d488bc1b21cc6243c9502a5061580204c0c26cec1d2e8a7109f96e034991a536"
+}

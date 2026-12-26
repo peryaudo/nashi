@@ -1,0 +1,158 @@
+{
+  "probe": "SwiftUI/PathBuilding/path_append_moves",
+  "records": [
+    {
+      "key": "emptyAppended",
+      "kind": "value",
+      "value": {
+        "bounds": [1.0, 2.0, 29.0, 3.0],
+        "current": [30.0, 5.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 5.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "onEmpty",
+      "kind": "value",
+      "value": {
+        "bounds": [40.0, 50.0, 20.0, 5.0],
+        "current": [60.0, 55.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [40.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [60.0, 55.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "loneAfterMove",
+      "kind": "value",
+      "value": {
+        "bounds": [3.0, 9.0, 67.0, 0.0],
+        "current": [70.0, 9.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [3.0, 9.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [70.0, 9.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "afterTrailingMove",
+      "kind": "value",
+      "value": {
+        "bounds": [1.0, 2.0, 79.0, 78.0],
+        "current": [60.0, 55.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [30.0, 5.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [80.0, 80.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [40.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [60.0, 55.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "loneThenLine",
+      "kind": "value",
+      "value": {
+        "bounds": [40.0, 9.0, 35.0, 66.0],
+        "current": [75.0, 75.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [40.0, 50.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [60.0, 55.0]
+            ]
+          },
+          {
+            "kind": "move",
+            "points": [
+              [70.0, 9.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 75.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99d97c73ab4e7981b074a26c82acb59e185075ecb459ce0f826653269aacb134"
+}

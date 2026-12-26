@@ -1,0 +1,109 @@
+{
+  "probe": "SwiftUI/PathBuilding/lines_counts",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "oneOnEmpty",
+      "kind": "value",
+      "value": {
+        "bounds": [13.0, 17.0, 0.0, 0.0],
+        "current": [13.0, 17.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [13.0, 17.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "noneAfterMove",
+      "kind": "value",
+      "value": {
+        "bounds": [3.0, 4.0, 0.0, 0.0],
+        "current": [3.0, 4.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [3.0, 4.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "several",
+      "kind": "value",
+      "value": {
+        "bounds": [13.0, 17.0, 77.0, 58.0],
+        "current": [40.0, 75.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [13.0, 17.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [90.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [40.0, 75.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": {
+        "bounds": [-5.0, -6.0, 12.0, 8.0],
+        "current": [7.0, 2.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [-5.0, -6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, 2.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55fde98b45ab6dfed23f0b0270b7d96977413d3bdb481d7f42be39aa21635ba3"
+}
