@@ -177,7 +177,7 @@ names one of them outside a comment. Its exceptions are listed in the file
 with their reasons. A file that has such a reader leaves the list.
 
 When `make check` passes, the landing records the tip, and the main under
-it, in `nashi-passed.json` of the worktree's git directory (version 2 of the
+it, in `nashi-passed.json` of the worktree's git directory (version 3 of the
 record is `PASSED_FIELDS` of `harness/land`; a record of other fields is
 unreadable). Every rebase `harness/land`
 and `harness/preland-lints` run afterwards notes whether it started from the
@@ -221,7 +221,10 @@ goes on with the kept check only if all of these hold:
 
 Then the check counts as passed: `judged` is `kept`, and the landing goes on as
 after its own check, with the rebase, the build of a new tip, the item command
-and the fast-forward. Otherwise the status is `anew` (exit 1) with a `reason`,
+and the fast-forward. The record of the passed check says `listed: true`, and it
+stands only for this landing and its [wait for a clean root](#a-dirty-root): a
+landing of it that ends with any status but `root-dirty` removes it, so the next
+one runs `make check`. Otherwise the status is `anew` (exit 1) with a `reason`,
 and nothing was rebased, judged or merged; the flow lands anew as it does for
 any listed failure. The kept check serves one attempt. A landing without
 `--listed` removes it.

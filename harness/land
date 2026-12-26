@@ -233,7 +233,7 @@ def replay(wt, command, options, trace, owned):
 
 PASSED = "nashi-passed.json"
 PASSED_FIELDS = dict(tip=str, built=str, head=str, stopped=bool, elsewhere=bool, pending=bool, broken=bool,
-                     waiting=bool)
+                     waiting=bool, listed=bool)
 
 
 def passed_path(wt):
@@ -294,14 +294,30 @@ def continue_listed(root, wt, report):
         return f"the failed check cannot be read: {error}"
     # From here on it stands as a passed check whose landing has only to go on.
     write_passed(wt, dict(tip=record["tip"], built=record["built"], head=record["tip"], stopped=False,
-                          elsewhere=False, pending=False, broken=False, waiting=True))
+                          elsewhere=False, pending=False, broken=False, waiting=False, listed=True))
     return None
 
 
-def waited_check(wt):
-    """The record of the passed check of HEAD whose landing went on to wait for a clean root, or None."""
+def note_waiting(wt, waiting):
+    """Notes in the record of a passed check whether its landing is waiting for a clean root. A check
+    that was only continued stands for no longer than that wait."""
     record, _ = read_passed(wt)
-    if (record is None or not record["waiting"] or record["broken"] or record["stopped"]
+    if record is not None and (waiting or record["listed"]):
+        record["waiting"] = waiting
+        write_passed(wt, record)
+
+
+def drop_continued(wt):
+    record, _ = read_passed(wt)
+    if record is not None and record["listed"]:
+        passed_path(wt).unlink()
+
+
+def waited_check(wt, continued=False):
+    """The record of the passed check of HEAD whose landing went on to wait for a clean root, or that
+    this landing has just continued, or None."""
+    record, _ = read_passed(wt)
+    if (record is None or not (record["waiting"] or continued) or record["broken"] or record["stopped"]
             or record["head"] != head_of(wt)
             or any(git(wt, "cat-file", "-e", record[name] + "^{commit}", check=False).returncode
                    for name in ("tip", "built"))):
@@ -569,6 +585,8 @@ def main():
         if waiting["began"] is not None:
             answer["root_wait_s"] = round(time.monotonic() - waiting["began"], 1)
         if status != "root-dirty":
+            if os.path.isdir(wt):
+                drop_continued(wt)
             try:
                 root_wait_path(root, item).unlink(missing_ok=True)
             except OSError as error:
@@ -681,6 +699,8 @@ def main():
         status = git(root, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all",
                      binary=True).stdout
         if not status:
+            if waiting.pop("status", None) is not None:
+                note_waiting(wt, False)
             return True
         if status == waiting.get("status"):
             return False
@@ -689,11 +709,8 @@ def main():
         new = sorted(set(waiting["paths"]) | set(paths))
         if waiting["began"] is None:
             waiting["began"] = time.monotonic()
-            # From here on the next landing of this tip needs no other check.
-            record, _ = read_passed(wt)
-            if record is not None:
-                record["waiting"] = True
-                write_passed(wt, record)
+        # From here on the next landing of this tip needs no other check.
+        note_waiting(wt, True)
         if new != waiting["paths"]:
             waiting["paths"] = new
             if problem := note_root_wait(root_wait_path(root, item), item, new):
@@ -867,10 +884,14 @@ def main():
         return landed_with_a_group(record)
     output = os.path.join(wt, ".build", "check.out")
     # A second attempt after a root that stayed dirty goes on as any landing does.
-    continued = False
+    waited = waited_check(wt)
+    continued = bool(waited and waited["listed"])
+    if continued:
+        # The wait is over with this attempt; a root that is still dirty notes it again.
+        note_waiting(wt, False)
     if not listed:
         listed_path(wt).unlink(missing_ok=True)
-    elif waited_check(wt) is None:
+    elif waited is None:
         if why := continue_listed(root, wt, output):
             return end("anew", reason=why)
         continued = True
@@ -928,7 +949,7 @@ def main():
             pass
         return status
 
-    if kept := waited_check(wt):
+    if kept := waited_check(wt, continued):
         why = (f"main lists by now every case that failed the check of {kept['tip'][:10]}" if continued else
                f"the check of {kept['tip'][:10]} passed, and the landing only waited for a clean root since")
     else:
@@ -978,7 +999,7 @@ def main():
             return end("check-failed", output=output, **more)
         tip = head_of(wt)
         write_passed(wt, dict(tip=tip, built=built, head=tip, stopped=False, elsewhere=False, pending=False,
-                              broken=False, waiting=False))
+                              broken=False, waiting=False, listed=False))
 
     # The check built the tip it passed; a kept one built the tip it judged then, not this one.
     built_tip = kept["tip"] if kept else head_of(wt)

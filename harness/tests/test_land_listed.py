@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 sys.path.insert(0, str(ROOT / "harness/tests"))
 from hang_limit import HANG_LIMIT
 import test_land_builds as scratch
+import test_land_records as records
 
 SUITE = "python3 harness/tests/test_long_run.py"
 PROBES = "tools/conform --changed Demo"
@@ -45,6 +46,8 @@ class LandListedTests(unittest.TestCase):
         self.write("check.sh", CHECK)
         self.git("add", "check.sh")
         self.git("commit", "-qm", "a check that fails on request")
+        # The record of a wait for the root belongs to the scratch repository.
+        self.env["NASHI_STATE_DIR"] = str(self.root / "harness/state")
         self.wt = self.root / ".worktrees/Demo_First"
         scratch.LandBuilds.item(self, "First", "Sources/first.swift", "func first() {}\n")
 
@@ -105,6 +108,62 @@ class LandListedTests(unittest.TestCase):
         (self.root / ".git/report").unlink()
         report = self.land()
         self.assertEqual((report["status"], report["judged"]["way"], self.checks()), ("merged", "checked", 2), report)
+
+    def continued_then(self, build_status):
+        """Continues a check, onto a main whose new source makes the landing build, which ends so."""
+        self.failed_check()
+        self.listed(entry())
+        self.write("Sources/other.swift", "func other() {}\n")
+        self.git("add", "Sources/other.swift")
+        self.git("commit", "-qm", "another source")
+        self.write(".git/status-Demo_First", build_status)
+        report = self.land("--listed")
+        (self.root / ".git/status-Demo_First").unlink()
+        (self.root / ".git/report").unlink()
+        return report
+
+    def assert_checks_again(self):
+        report = self.land()
+        self.assertEqual((report["status"], report["judged"]["way"], self.checks()), ("merged", "checked", 2), report)
+
+    def test_a_continued_landing_that_fails_its_build_leaves_no_passed_check(self):
+        self.assertEqual(self.continued_then("3")["status"], "check-failed")
+        self.assert_checks_again()
+
+    def test_a_continued_landing_that_errs_leaves_no_passed_check(self):
+        self.assertEqual(self.continued_then("5")["status"], "error")
+        self.assert_checks_again()
+
+    def test_a_continued_check_stands_through_the_wait_for_a_clean_root_alone(self):
+        self.failed_check()
+        self.listed(entry())
+        self.write("dirt", "")
+        self.assertEqual(self.waiting_land("--listed")["status"], "root-dirty")
+        (self.root / "dirt").unlink()
+        report = self.land("--listed")
+        self.assertEqual((report["status"], report["judged"]["way"], self.checks()), ("merged", "kept", 1), report)
+
+    def test_a_failure_after_the_wait_of_a_continued_check_checks_again(self):
+        self.failed_check()
+        self.listed(entry())
+        self.write("dirt", "")
+        self.assertEqual(self.waiting_land("--listed")["status"], "root-dirty")
+        (self.root / "dirt").unlink()
+        self.write("Sources/other.swift", "func other() {}\n")
+        self.git("add", "Sources/other.swift")
+        self.git("commit", "-qm", "another source")
+        self.write(".git/status-Demo_First", "3")
+        self.assertEqual(self.land("--listed")["status"], "check-failed")
+        (self.root / ".git/status-Demo_First").unlink()
+        (self.root / ".git/report").unlink()
+        self.assert_checks_again()
+
+    def waiting_land(self, *options):
+        """A landing whose root stays dirty, on a clock that waits no time."""
+        done = subprocess.run([sys.executable, "-c", records.REPLACED_CLOCK, "inf", "Demo/First", *options],
+                              cwd=self.root, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertTrue(done.stdout, done.stderr)
+        return json.loads(done.stdout)
 
     def test_the_kept_check_serves_one_time(self):
         self.failed_check()
