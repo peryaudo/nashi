@@ -87,6 +87,8 @@ public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
     guard matrix.isFinite, !line.cuts else { nashiUnimplemented(member) }
     // What a font without a width or a height draws is not recorded.
     guard line.attributes.allSatisfy({ $0.font.hasMeasurableMatrix }) else { nashiUnimplemented(member) }
+    // Drawing a frame line with explicit right-to-left offsets is unrecorded.
+    guard line.rightToLeftOffsets == nil else { nashiUnimplemented(member) }
     // Core Graphics is sent to a foreground color that is none, and the process ends.
     precondition(!line.attributes.contains { $0.foreground == .other && $0.hasCoreTextForeground },
                  "CTLineDraw(_:_:): the foreground color is not a CGColor")

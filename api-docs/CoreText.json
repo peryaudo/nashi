@@ -7663,6 +7663,40 @@
       "url": "https://developer.apple.com/documentation/coretext/cttexttabgettypeid()",
       "area": "CoreText/ParagraphStyles",
       "compileProbe": "CoreText/ParagraphStyles/compile_CTTextTab_members"
+    },
+    {
+      "name": "NSTextAlignment.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ ctTextAlignment: CTTextAlignment)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment_init_CTTextAlignment"
+    },
+    {
+      "name": "CTTextAlignment.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ nsTextAlignment: NSTextAlignment)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/init(_:)",
+      "area": "CoreText/ParagraphStyles",
+      "compileProbe": "UIKit/ParagraphStyle/compile_CTTextAlignment_init_NSTextAlignment"
     }
   ]
 }

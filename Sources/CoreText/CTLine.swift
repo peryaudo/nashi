@@ -26,37 +26,6 @@ private extension String {
     var joinerCount: Int { unicodeScalars.filter { $0 == "\u{200C}" || $0 == "\u{200D}" }.count }
 }
 
-internal extension CTFont {
-    /// The glyphs of a line's visible text. A tab takes the pen to the next of the default tab
-    /// stops, twelve of them 28 points apart; past the last one it has no width.
-    func lineGlyphs(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {
-        guard text.contains("\t") else { return face.shape(text, following: following, member: member) }
-        guard hasIdentityMatrix, let space = face.shape(" ", member: member).first else { nashiUnimplemented(member) }
-        var glyphs: [ShapedGlyph] = []
-        var pen: CGFloat = 0
-        var offset = 0
-        let parts = text.split(separator: "\t", omittingEmptySubsequences: false)
-        for (number, part) in parts.enumerated() {
-            if number > 0 {
-                let next = (floor(pen / 28) + 1) * 28
-                let stop = next <= 12 * 28 ? next : pen
-                glyphs.append(ShapedGlyph(glyph: space.glyph, cluster: offset, advance: (stop - pen) / scale,
-                                          adjustment: 0, offset: .zero))
-                pen = stop
-                offset += 1
-            }
-            let after = number == parts.count - 1 ? following : ""
-            for var glyph in face.shape(String(part), following: after, member: member) {
-                glyph.cluster += offset
-                pen += glyph.advance * scale
-                glyphs.append(glyph)
-            }
-            offset += part.utf16.count
-        }
-        return glyphs
-    }
-}
-
 // The first font of a string and the attributes of each of its UTF-16 units. `allowsFlat` takes a
 // font whose matrix leaves neither a width nor a height.
 internal func lineStyle(_ text: NSAttributedString, allowsFlat: Bool = false,
@@ -118,6 +87,13 @@ public class CTLine: Hashable {
     internal let following: String
     internal let cuts: Bool
     internal private(set) var range: CFRange
+    /// Where the pen starts, from the edge the tab stops are measured from.
+    internal let tabOrigin: CGFloat
+    /// The ascent and descent a frame's line height limits gave the line.
+    internal var limitedMetrics: (ascent: CGFloat, descent: CGFloat)?
+    /// The offsets of a right-to-left line of a frame, one for each index from its start to its end.
+    internal var rightToLeftOffsets: [CGFloat]?
+    internal var paragraph: HostParagraphStyle? { attributes.first?.paragraph }
     internal let width: CGFloat
     /// The width without trailing white space and without what tracking adds behind the last
     /// character before it.
@@ -178,7 +154,8 @@ public class CTLine: Hashable {
     /// `following` is what comes after the line in its paragraph. A line that `cuts` a surrogate
     /// pair holds the replacement character for the half, which takes the missing glyph.
     internal init(text: String, font: CTFont?, paints: [TextPaint], location: Int,
-                  following: String = "", cuts: Bool = false, member: String) {
+                  following: String = "", cuts: Bool = false, tabOrigin: CGFloat = 0, member: String) {
+        self.tabOrigin = tabOrigin
         self.text = text
         self.font = font
         self.paints = paints
@@ -211,13 +188,24 @@ public class CTLine: Hashable {
                 $0.font == font && $0.kern == nil && $0.tracking == nil && $0.ligatures == nil
                     && $0.baselineOffset == 0 && [nil, 0].contains($0.superscript)
             }) else { nashiUnimplemented(member) }
+            if tabbed {
+                // No answer says where a cut pair leaves the tab stops.
+                guard !cuts else { nashiUnimplemented(member) }
+                // A tab's width depends on what follows it, so the line is laid out once.
+                let glyphs = font.lineGlyphs(String(visible.map { $0.character }), following: following,
+                                             style: attributes.first?.paragraph, tabOrigin: tabOrigin,
+                                             member: member)
+                let unspaced = visible[..<kept].reduce(0) { $0 + $1.character.utf16.count }
+                width = glyphs.reduce(0) { $0 + $1.advance } * font.scale
+                glyphCount = glyphs.count + text.joinerCount
+                    + (visible.first?.character.isStandingRemoved == true ? 1 : 0)
+                    + text.filter { $0.isLineSeparator }.utf16.count
+                trailing = glyphs.filter { $0.cluster >= unspaced }.reduce(0) { $0 + $1.advance } * font.scale
+                visibleWidth = width - trailing
+                fittingWidth = visibleWidth
+                return
+            }
             func measure(_ part: String, following: String = "") -> (CGFloat, Int) {
-                if part.contains("\t") {
-                    // No answer says where a cut pair leaves the tab stops.
-                    guard !cuts else { nashiUnimplemented(member) }
-                    let glyphs = font.lineGlyphs(part, following: following, member: member)
-                    return (glyphs.reduce(0) { $0 + $1.advance } * font.scale, glyphs.count)
-                }
                 guard cuts else { return font.measure(part, following: following, member: member) }
                 let pieces = part.split(separator: "\u{FFFD}", omittingEmptySubsequences: false)
                 var total = (CGFloat(pieces.count - 1) * font.missingAdvance, pieces.count - 1)
@@ -245,9 +233,6 @@ public class CTLine: Hashable {
             }
             if spaces.isEmpty {
                 trailing = 0
-            } else if tabbed {
-                // A tab's width depends on where it stands, so it is not measured by itself.
-                trailing = advance - shown
             } else {
                 trailing = measure(spaces, following: following).0
             }
@@ -299,6 +284,7 @@ public class CTLine: Hashable {
         following = source.following
         cuts = source.cuts
         self.composition = composition
+        tabOrigin = source.tabOrigin
         range = CFRangeMake(source.range.location, length)
         self.width = width
         self.trailing = trailing
@@ -315,6 +301,9 @@ public class CTLine: Hashable {
         following = source.following
         cuts = source.cuts
         composition = source.composition
+        tabOrigin = source.tabOrigin
+        limitedMetrics = source.limitedMetrics
+        rightToLeftOffsets = source.rightToLeftOffsets
         range = source.range
         width = source.width
         trailing = source.trailing
@@ -347,6 +336,8 @@ public class CTLine: Hashable {
 public func CTLineCreateWithAttributedString(_ attrString: CFAttributedString) -> CTLine {
     let member = "CTLineCreateWithAttributedString(_:)"
     let (font, paints) = lineStyle(attrString, allowsFlat: true, member: member)
+    // A right-to-left base direction is recorded in frames alone.
+    guard paints.first?.attributes.paragraph?.baseWritingDirection != 1 else { nashiUnimplemented(member) }
     return CTLine(text: attrString.string, font: font, paints: paints, location: 0, member: member)
 }
 
@@ -385,6 +376,13 @@ public func CTLineGetTypographicBounds(
         let next = (ascent: ascent + segment.shift, descent: descent - segment.shift, leading: leading)
         bounds = bounds.map { (max($0.ascent, next.ascent), max($0.descent, next.descent),
                                max($0.leading, next.leading)) } ?? next
+    }
+    if let limited = line.limitedMetrics {
+        // A maximum line height can leave a descent below zero.
+        ascent?.pointee = limited.ascent
+        descent?.pointee = limited.descent
+        leading?.pointee = bounds?.leading ?? line.leading
+        return Double(line.width)
     }
     // A truncated or justified line, and an empty one, have the metrics of their fonts.
     let found = bounds ?? (line.ascent, line.descent, line.leading)

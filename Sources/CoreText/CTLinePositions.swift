@@ -70,7 +70,7 @@ internal extension CTLine {
             }
             index += length
         }
-        return font.lineGlyphs(visible, member: member).map {
+        return font.lineGlyphs(visible, style: paragraph, tabOrigin: tabOrigin, member: member).map {
             var glyph = $0
             glyph.cluster = indexes[$0.cluster]
             return glyph
@@ -95,6 +95,12 @@ internal extension CTLine {
     /// The characters in visual order. Those that shaping joins into one glyph share its
     /// advance equally.
     func caretUnits(member: String) -> [CaretUnit] {
+        // Carets of a right-to-left line are recorded by their offsets alone.
+        guard rightToLeftOffsets == nil else { nashiUnimplemented(member) }
+        return leftToRightCaretUnits(member: member)
+    }
+
+    func leftToRightCaretUnits(member: String) -> [CaretUnit] {
         if let composition { return composition.caretUnits(member: member) }
         var clusters: [Int: [LineGlyph]] = [:]
         for glyph in styledGlyphs(member: member) { clusters[glyph.cluster, default: []].append(glyph) }
@@ -242,6 +248,13 @@ public func CTLineGetOffsetForStringIndex(
 ) -> CGFloat {
     let member = "CTLineGetOffsetForStringIndex(_:_:_:)"
     guard !line.cuts else { nashiUnimplemented(member) }
+    // Glyph path bounds in the paragraph style move every offset by the first glyph's side bearing.
+    let shift = line.glyphPathShift(member: member)
+    if let table = line.rightToLeftOffsets ?? line.backwardTabOffsets(member: member) {
+        let index = max(0, min(charIndex - line.range.location, table.count - 1))
+        secondaryOffset?.pointee = table[index] - shift
+        return table[index] - shift
+    }
     var offset: CGFloat = 0
     if let split = line.composition?.splitOffset, charIndex - line.range.location == split.index {
         secondaryOffset?.pointee = split.secondary
@@ -263,8 +276,8 @@ public func CTLineGetOffsetForStringIndex(
             offset = units.last?.trailing ?? 0
         }
     }
-    secondaryOffset?.pointee = offset
-    return offset
+    secondaryOffset?.pointee = offset - shift
+    return offset - shift
 }
 
 public func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint) -> CFIndex {

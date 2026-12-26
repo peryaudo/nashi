@@ -170,9 +170,9 @@ private func kind(of character: Character) -> LineGroup.Kind {
     }
 }
 
-private extension CTLine {
+internal extension CTLine {
     /// Whether nothing but kerning by attribute sets the line apart from a plain one.
-    var isOnlyKerned: Bool {
+    private var isOnlyKerned: Bool {
         !isPlain && !cuts && !text.contains("\t") && attributes.allSatisfy {
             $0.font == font && $0.tracking == nil && $0.ligatures == nil && $0.baselineOffset == 0
                 && [nil, 0].contains($0.superscript)
@@ -180,7 +180,7 @@ private extension CTLine {
     }
 
     /// The glyphs of a line that is only kerned, each advance with what its attribute adds.
-    func kernedGlyphs(_ font: CTFont, member: String) -> [ShapedGlyph] {
+    private func kernedGlyphs(_ font: CTFont, member: String) -> [ShapedGlyph] {
         guard font.hasIdentityMatrix, !isBidirectional else { nashiUnimplemented(member) }
         return shapeLine(text, attributes, member: member).compactMap { glyph in
             guard let face = glyph.face else { return nil }

@@ -2475,3 +2475,13 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Purpose: extend ADR-0400's compile preflight to toolchain parts and parts run without slots.
 - Decision: use the Swift driver's printed frontend job for either stage kind. For the toolchain stage, use the debug ProbeStage settings of `Package.swift` and the modules from the worktree's SwiftPM binary directory. A serial or one-part run prepares the worktree once with an empty stage when it reaches preflight before any successful part build.
 - Consequence: stale exclusions are checked before the stage's first build in both modes. The existing fallback covers errors that only a build can find. The toolchain settings used for preflight follow the ProbeStage settings in `Package.swift`.
+
+## ADR-0383 — Core Text imports UIKit for the two alignment conversions
+
+- Date: 2026-12-26.
+- Purpose: `CTTextAlignment(_:)` and `NSTextAlignment(_:)` need both types (item `CoreText/ParagraphStyles`).
+- Situation: `NSTextAlignment` is UIKit's, and `tools/build` builds UIKit before Core Text, so UIKit cannot name `CTTextAlignment`.
+- Decision: `Sources/CoreText/CTTextAlignmentConversions.swift` declares both under `#if canImport(UIKit)` with `public import UIKit`, and their two entries move to `api-docs/CoreText.json`. Their compile probes stay in `UIKit/ParagraphStyle`.
+- Consequence: the target's Core Text links UIKit. Code that imports Core Text alone does not get UIKit's names, since the import is not re-exported.
+- Rejected: building Core Text before UIKit (a change of the build for two initializers).
+- Reversal: build Core Text before QuartzCore and UIKit and declare the two in UIKit.

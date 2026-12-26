@@ -427,6 +427,57 @@ public enum HostTextObjects {
     public nonisolated(unsafe) static var font: (@Sendable (Any) -> (face: FontFace, size: CGFloat)?)?
     /// The `CGColor`, which this module does not name; nil for what is no color.
     public nonisolated(unsafe) static var color: (@Sendable (Any) -> AnyObject?)?
+    /// Nil for what is no paragraph style of UIKit.
+    public nonisolated(unsafe) static var paragraphStyle: (@Sendable (Any) -> HostParagraphStyle?)?
+}
+
+/// What a paragraph style asks of a layout, in the raw values of Core Text's enumerations
+/// (docs/spec/CoreText/ParagraphStyles.md). UIKit's styles are read into it too.
+public struct HostParagraphStyle: Equatable, Sendable {
+    /// The characters of a decimal tab's column, a set of Foundation's, which this module does not
+    /// name. Two are equal when they are one object.
+    public final class Terminators: Equatable, Sendable {
+        public let contains: @Sendable (Unicode.Scalar) -> Bool
+
+        public init(contains: @escaping @Sendable (Unicode.Scalar) -> Bool) { self.contains = contains }
+
+        public static func == (lhs: Terminators, rhs: Terminators) -> Bool { lhs === rhs }
+    }
+
+    public struct TabStop: Equatable, Sendable {
+        public var alignment: UInt8
+        public var location: CGFloat
+        /// Nil for a tab that is not decimal.
+        public var terminators: Terminators?
+
+        public init(alignment: UInt8, location: CGFloat, terminators: Terminators? = nil) {
+            self.alignment = alignment
+            self.location = location
+            self.terminators = terminators
+        }
+    }
+
+    public static let defaultTabStops = (1...12).map { TabStop(alignment: 0, location: CGFloat($0) * 28) }
+
+    public var alignment: UInt8 = 4
+    public var firstLineHeadIndent: CGFloat = 0
+    public var headIndent: CGFloat = 0
+    public var tailIndent: CGFloat = 0
+    public var tabStops = defaultTabStops
+    public var defaultTabInterval: CGFloat = 0
+    public var lineBreakMode: UInt8 = 0
+    public var lineHeightMultiple: CGFloat = 0
+    public var maximumLineHeight: CGFloat = 0
+    public var minimumLineHeight: CGFloat = 0
+    public var paragraphSpacing: CGFloat = 0
+    public var paragraphSpacingBefore: CGFloat = 0
+    public var baseWritingDirection: Int8 = -1
+    public var maximumLineSpacing: CGFloat = 10_000_000
+    public var minimumLineSpacing: CGFloat = 0
+    public var lineSpacingAdjustment: CGFloat = 0
+    public var lineBoundsOptions: UInt = 0
+
+    public init() {}
 }
 
 /// One glyph of a shaped string, in font units. `cluster` counts UTF-16 code units.

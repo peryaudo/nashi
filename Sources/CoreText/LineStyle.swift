@@ -29,6 +29,7 @@ internal struct LineAttributes: Equatable {
     var strokeColor: TextColor?
     var underline: Int32 = 0
     var underlineColor: TextColor?
+    var paragraph: HostParagraphStyle?
 
     /// The points added after each character: tracking supersedes kern (D3).
     var spacing: CGFloat { tracking ?? kern ?? 0 }
@@ -40,7 +41,7 @@ internal struct LineAttributes: Equatable {
 
 // Attributes that change what Core Text lays out or draws and that nothing here does.
 private let unimplementedKeys: Set<String> = [
-    "NSParagraphStyle", "NSWritingDirection", "NSAttachment", "NSLanguage", "CTLanguage", "CTRunDelegate",
+    "NSWritingDirection", "NSAttachment", "NSLanguage", "CTLanguage", "CTRunDelegate",
     "CTVerticalForms", "CTHorizontalInVerticalForms", "NSGlyphInfo", "CTGlyphInfo", "CTCharacterShape",
     "CTRubyAnnotation", "CTBaselineClass", "CTBaselineInfo", "CTBaselineReferenceInfo", "CTBackgroundColor",
     "CTAdaptiveImageProvider",
@@ -117,6 +118,12 @@ private func readAttributes(_ attributes: [NSAttributedString.Key: Any], allowsF
         result.underline = exact
     }
     result.underlineColor = color(value(kCTUnderlineColorAttributeName)) ?? color(value("NSUnderlineColor"))
+    if let given = value(kCTParagraphStyleAttributeName) {
+        guard let style = (given as? CTParagraphStyle)?.settings ?? HostTextObjects.paragraphStyle?(given) else {
+            nashiUnimplemented(member)
+        }
+        result.paragraph = style
+    }
     // Only a matrix that keeps the advances forward is measured, and none of the attributes
     // beyond the colors is observed with a matrix.
     guard result.font.hasMeasurableMatrix || allowsFlat && result.font.isFlat else { nashiUnimplemented(member) }

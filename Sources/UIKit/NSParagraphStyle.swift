@@ -152,7 +152,10 @@ open class NSParagraphStyle: NSObject, NSCopying, NSMutableCopying, NSSecureCodi
 
     fileprivate var values = Values()
 
-    public override init() { super.init() }
+    public override init() {
+        _ = servesCoreText
+        super.init()
+    }
     public required init?(coder: NSCoder) { nashiUnimplemented("NSParagraphStyle.init(coder:)") }
 
     private nonisolated(unsafe) static let shared = NSParagraphStyle()

@@ -8,8 +8,8 @@ in [LineMeasure.md](LineMeasure.md), the typesetter and other paths in [Typesett
 and justified lines in [Truncation.md](Truncation.md). The gaps are in
 [the gaps file](../../known-gaps/CoreText/ParagraphStyles.md).
 
-State of this memo (2026-12-26): documentation, and one oracle build diagnostic. Goldens are recorded for part
-of the probes; the behavior below is still as the documentation states it.
+State of this memo (2026-12-26): documentation, one oracle build diagnostic, and the goldens of the public probes.
+Where "Recorded" below differs from "Documented behavior", the recording holds. U1 to U28 are answered there.
 
 ## Sources
 
@@ -34,8 +34,8 @@ Read 2026-12-26, the reference pages as their DocC data, at most one page per se
 
 The entries of `api-docs/CoreText.json` with `"area": "CoreText/ParagraphStyles"`, and the effect of the
 attribute on `CTFramesetter`, `CTTypesetter`, `CTFrame` and `CTLine`. The two conversions between
-`CTTextAlignment` and `NSTextAlignment` are declared in `Sources/UIKit/CTTextAlignmentConversions.swift`, since
-Core Text does not know `NSTextAlignment`; both entries are in `api-docs/UIKit.json` under
+`CTTextAlignment` and `NSTextAlignment` are declared in `Sources/CoreText/CTTextAlignmentConversions.swift`
+(ADR-0383); their entries are in `api-docs/CoreText.json`, their compile probes in
 [UIKit/ParagraphStyle](../UIKit/ParagraphStyle.md).
 
 ## Oracle diagnostic
@@ -216,16 +216,99 @@ Layout: break modes and the rest
 - U28. An `NSParagraphStyle` under UIKit's key in a Core Text framesetter, and a `CTParagraphStyle` under it:
   obeyed or ignored.
 
+## Recorded
+
+Names in parentheses are public probes of `CoreText/ParagraphStyles`.
+
+The values
+- Raw values: alignment left 0, right 1, center 2, justified 3, natural 4; line break mode 0 to 5 in the order of
+  D18; writing direction natural -1, left to right 0, right to left 1; specifiers 0 to 18 in the order of the
+  table, with `lineSpacing` 10. `init(rawValue:)` keeps any number. (raw_values_of_enumerations,
+  raw_values_past_the_cases)
+- The keys are `NSParagraphStyle` and `NSTabColumnTerminatorsAttributeName`. (attribute_key_strings)
+- Defaults: natural, word wrapping, natural direction, 12 left tabs at 28, 56 and so on, no line bounds options,
+  `maximumLineSpacing` 10000000, every other number 0. (default_values_of_numbers,
+  default_values_of_enumerations, default_tab_stops)
+- A read of `count` or of an unknown number, or into a buffer smaller than required, is false and leaves the
+  buffer; a larger buffer takes the required bytes. A setting of another size than required, or of an unknown
+  specifier, is ignored. The last of two settings wins. (read_of_count_and_unknown_specifier,
+  read_with_other_buffer_sizes, settings_with_other_value_sizes, settings_of_one_specifier_twice)
+- Negative, NaN and infinite numbers are read back as given. (out_of_range_values_read_back)
+- `lineSpacing` and `minimumLineSpacing` are one value. (line_spacing_specifiers_read_back)
+- Tab stops are read back as the array and tabs given, in the given order. A style equals another that sets the
+  same specifiers to equal values; setting a default differs from leaving it unset. Equal tabs have different
+  hashes. (tab_stops_read_back, style_equality_and_copy, tab_equality)
+
+Which style applies
+- A line takes the style of its first character. Line breaking, alignment, heights and the spacing below it are
+  that style's. (style_changing_inside_paragraph, style_on_paragraph_terminator_only)
+- LF, CR, CR LF and U+2029 end a paragraph; U+0085 and U+2028 end a line only. (paragraph_separators)
+
+A line in a frame of width W
+- Margin m: `firstLineHeadIndent` for a paragraph's first line, else `headIndent`. Right edge r: `tailIndent`
+  when positive, else W + `tailIndent`. The line breaks at r - m; where that leaves no room it takes one
+  character. (indents_leaving_no_room, tail_indent_signs, negative_head_indents)
+- x is m for left, r - v for right and m + (r - m - v) / 2 for center, v the width without trailing white space.
+  Justified lines, but the last of a paragraph and of the text, are justified to r - m and report that width and
+  no trailing white space. (alignment_*, justified_*)
+- The suggested width is the largest m + v, plus `-tailIndent` when that is positive.
+  (suggested_size_with_indents_and_alignment)
+- Character wrapping breaks as `CTTypesetterSuggestClusterBreak` does. Clipping and the truncating modes make one
+  line of each paragraph; a truncating one is cut as `CTLineCreateTruncatedLine` cuts it with U+2026.
+  (char_wrapping_mode, clipping_mode, truncating_modes)
+
+Right-to-left base direction, on Latin text
+- Natural alignment is right. With tail t (0 or negative), the room runs from t to W - m + 2t. The line's x is
+  where its text without trailing white space starts; that white space hangs to the left. Offsets follow the
+  bidirectional algorithm, a right-to-left character's offset being its right edge and the line's end the left
+  edge. Tab locations count from the right, where left and right tabs change places.
+  (writing_direction_with_natural_alignment, right_to_left_with_given_alignment, tab_locations_with_alignment)
+
+Tabs
+- The pen starts at m in a frame and at 0 in a line of its own; alignment moves the laid-out line afterwards. A
+  tab takes the first stop, sorted by location, beyond the pen. Past the last stop L, `defaultTabInterval` i
+  gives L + (floor((pen - L) / i) + 1) i, for a negative i too; with i 0 the tab has no width.
+  (tabs_past_the_last_stop, tabs_with_no_stop_given, tab_locations_with_indents)
+- A right tab ends the following text, up to the next tab, at its location, and a center tab centers it there; the
+  pen never moves back for either. Justified and natural tabs are left tabs. (tab_of_each_alignment,
+  tab_columns_between_two_tabs, tab_stops_already_passed)
+- A tab with column terminators puts the middle of the first terminator at its location, whatever its alignment;
+  a column without one ends there. (tab_column_terminators)
+- `CTLineCreateWithAttributedString` and the typesetter use the tabs, and no indent or alignment; the typesetter's
+  breaks follow the tabs and nothing else of the style. (tabs_in_line_and_typesetter_line,
+  typesetter_breaks_with_tabs, typesetter_under_layout_settings)
+
+Heights and spacing, for a line of rounded ascent a and descent d
+- A positive multiple k raises a by (a + d)(k - 1); the reported metrics stay.
+- With h the height then, the limited height is h held below a positive maximum and then above a positive minimum.
+  The difference goes half to the ascent, rounded down, and the rest to the descent, and the line reports the
+  result, a negative descent included. (line_height_limits_and_multiple, maximum_line_height,
+  minimum_line_height)
+- The space below a line is its leading plus `lineSpacingAdjustment`, raised to a positive
+  `minimumLineSpacing`, held below `maximumLineSpacing`, and rounded. (line_spacing_adjustment,
+  minimum_and_maximum_line_spacing, deprecated_line_spacing_layout)
+- Between paragraphs, the positive parts of the one's `paragraphSpacing` and the next one's
+  `paragraphSpacingBefore` are added. Nothing comes before a frame's first line or after its last.
+  (paragraph_spacing_between_paragraphs, paragraph_spacing_of_two_styles, paragraph_spacing_at_frame_start)
+
+The rest
+- With `useGlyphPathBounds` in the style's `lineBoundsOptions`, offsets move back by the first glyph's left side
+  bearing; `excludeTypographicLeading` and `useOpticalBounds` change nothing. (line_bounds_options_setting)
+- An `NSParagraphStyle` under UIKit's key is obeyed as a Core Text one is. (uikit_paragraph_style_in_core_text)
+
 ## Not probed
 
 - A negative setting count, a count beyond the array, a nil value pointer and a tab alignment with no case: each
   may end the process. Inputs that would settle them: counts -1 and 1 with a nil array; a `tabStops` value that
   is nil or an array holding something other than a tab.
 - Right-to-left scripts, mixed direction, vertical text and hyphenation.
+- Line spacing together with paragraph spacing: both are added. A style with `minimumLineSpacing` 8 and
+  `paragraphSpacing` 10 over two paragraphs would settle it.
+- UIKit's `lineSpacing` under Core Text is read as `lineSpacingAdjustment`; the two readings differ only with a
+  font that has leading. Liberation Sans with a UIKit style of `lineSpacing` 8 would settle it.
 
 ## Declarations
 
-`Sources/CoreText/CTParagraphStyle.swift`, `Sources/CoreText/CTTextTab.swift` and
-`Sources/UIKit/CTTextAlignmentConversions.swift`; every body is `nashiUnimplemented`. The enumerations are
-structs with static members, as the other Core Text enumerations are here. The attribute already traps in
-`Sources/CoreText/LineStyle.swift` under `"NSParagraphStyle"`.
+`Sources/CoreText/CTParagraphStyle.swift`, `CTTextTab.swift` and `CTTextAlignmentConversions.swift`; the layout
+is in `ParagraphLayout.swift`. The enumerations are structs with static members, as the other Core Text
+enumerations are here.

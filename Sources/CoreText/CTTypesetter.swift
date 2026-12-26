@@ -10,7 +10,7 @@ public class CTTypesetter: Hashable {
     internal let font: CTFont?
     internal let paints: [TextPaint]
     // Bridged once: each read of an attributed string's text can copy it whole.
-    private let string: NSString
+    internal let string: NSString
     private let units: [UInt16]
     private let breakOffsets: Set<Int>?
 
@@ -40,6 +40,20 @@ public class CTTypesetter: Hashable {
             if characters.reduce(0, { $0 + $1.utf16.count }) >= length { return (characters, false) }
             stop += min(stop - start, limit - stop)
         }
+    }
+
+    /// The units from `start` through the first hard break, or up to `limit`.
+    internal func lineCount(from start: Int, limit: Int) -> Int {
+        var end = start
+        while end < limit {
+            let unit = units[end]
+            end += 1
+            if let scalar = Unicode.Scalar(unit), Character(scalar).isLineSeparator {
+                if unit == 0x0D && end < limit && units[end] == 0x0A { end += 1 }
+                break
+            }
+        }
+        return end - start
     }
 
     /// The character of the text that holds the unit at `index`.
@@ -76,13 +90,14 @@ public class CTTypesetter: Hashable {
     }
 
     /// The line of the units in `range`, whose string range is at `location`.
-    internal func line(_ range: Range<Int>, following: String, member: String) -> CTLine {
+    internal func line(_ range: Range<Int>, following: String, tabOrigin: CGFloat = 0, member: String) -> CTLine {
         // A range may end inside a character of the text, whose units then count once each.
         let text = String(decoding: units[range], as: UTF16.self)
         return CTLine(text: text, font: range.isEmpty ? nil : paints[range.lowerBound].attributes.font,
                       paints: Array(paints[range]),
                       location: range.isEmpty ? 0 : range.lowerBound,
-                      following: apart(text, following, at: range.upperBound, member: member), cuts: cuts(range), member: member)
+                      following: apart(text, following, at: range.upperBound, member: member), cuts: cuts(range),
+                      tabOrigin: tabOrigin, member: member)
     }
 
     /// The line a caller asks for: a length of 0 goes on to the end of the string.
@@ -90,13 +105,16 @@ public class CTTypesetter: Hashable {
         precondition(range.location >= 0 && range.location <= units.count && range.length >= 0)
         precondition(range.length <= units.count - range.location)
         let end = range.length == 0 ? units.count : range.location + range.length
-        return line(range.location..<end, following: following(end), member: member)
+        let line = line(range.location..<end, following: following(end), member: member)
+        // A right-to-left base direction is recorded in frames alone.
+        guard line.paragraph?.baseWritingDirection != 1 else { nashiUnimplemented(member) }
+        return line
     }
 
     /// The number of units from `start`, and no further than `limit`, that a line of `width`
     /// takes. A line breaks between words; a cluster break falls between any two characters.
     internal func breakCount(from start: Int, limit: Int, width: Double, cluster: Bool,
-                             member: String) -> Int {
+                             tabOrigin: CGFloat = 0, member: String) -> Int {
         precondition(start >= 0 && start <= limit && limit <= units.count)
         // No answer says what a NaN width or a rotated or sheared font breaks.
         guard !width.isNaN, font?.isUpright != false, let breakOffsets else { nashiUnimplemented(member) }
@@ -138,7 +156,7 @@ public class CTTypesetter: Hashable {
             }
             let line = CTLine(text: candidate, font: paints[start].attributes.font,
                               paints: Array(paints[start..<offsets[end + 1]]), location: start, following: next,
-                              cuts: cuts(start..<offsets[end + 1]), member: member)
+                              cuts: cuts(start..<offsets[end + 1]), tabOrigin: tabOrigin, member: member)
             if Double(cluster ? line.width : line.fittingWidth) > width {
                 if !cluster && opportunity > 0 {
                     end = opportunity

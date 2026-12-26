@@ -268,3 +268,4 @@ SwiftUI/ViewBlur
 UIKit/UITextField
 UIKit/CommonSymbols
 Symbols/SymbolEffects
+CoreText/ParagraphStyles

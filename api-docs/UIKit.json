@@ -41007,23 +41007,6 @@
       "requirementOf": "RawRepresentable"
     },
     {
-      "name": "NSTextAlignment.init(_:)",
-      "kind": "init",
-      "declaration": "init(_ ctTextAlignment: CTTextAlignment)",
-      "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "13.1",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(_:)",
-      "area": "UIKit/ParagraphStyle",
-      "compileProbe": "UIKit/ParagraphStyle/compile_NSTextAlignment_init_CTTextAlignment"
-    },
-    {
       "name": "NSTextBlock",
       "kind": "class",
       "declaration": "class NSTextBlock",
@@ -67553,23 +67536,6 @@
       "url": "https://developer.apple.com/documentation/uikit/uisymboleffectcompletioncontext-swift.struct/sender",
       "area": "UIKit/UIImageView",
       "compileProbe": "UIKit/UIImageView/compile_type_UISymbolEffectCompletionContext"
-    },
-    {
-      "name": "CTTextAlignment.init(_:)",
-      "kind": "init",
-      "declaration": "init(_ nsTextAlignment: NSTextAlignment)",
-      "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "13.1",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/coretext/cttextalignment/init(_:)",
-      "area": "UIKit/ParagraphStyle",
-      "compileProbe": "UIKit/ParagraphStyle/compile_CTTextAlignment_init_NSTextAlignment"
     }
   ]
 }
