@@ -114,3 +114,14 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2104: Default VStack spacing next to a ZStack (or an overlaid implicit group) of exactly one view that is a Text or a row containing text: the target uses the inner view's text distances, which no oracle answer confirms.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3308: Segmented Picker titles and ideal width under environment(\.sizeCategory, _) other than large: the target keeps the large footnote.
+
+## Control sizes
+
+The probes named `control_size_*` have no golden yet; what they ask is not verified against the oracle
+([memo](../../spec/SwiftUI/FormControls.md#control-sizes)).
+
+- `control_size_spinner_indicator` names `UIActivityIndicatorView`, which the target does not declare. It does not build there and waits for that
+  type from UIKit. The frames and colors of the indicator are recorded by the other `control_size_spinner*` probes, which do not name it.
+- `control_size_picker_long_title` records an ideal width that follows the advances of the system face, which the target does not have.
+- Whether the same indicator view stays when the size changes is asked only of its image view (`control_size_change`).
+

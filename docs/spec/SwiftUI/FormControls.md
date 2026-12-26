@@ -425,16 +425,24 @@ The target decides these by the documentation, and where it is silent by the las
 What would settle them on the oracle is a real touch from outside of the process, by XCUITest: taps on the switch, on the label, on each segment and on the track, and a drag in three parts,
 with the written values and the calls of `onEditingChanged` shown on screen.
 
-## Not probed: control sizes
+## Control sizes
 
 `controlSize(_:)` replaces the system size of the controls within a view ([Buttons](Buttons.md), D11). The pages cited there give no metric for a
-circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any size, and every probe of this area records them at `regular`. Until
-recordings exist, the target ends the app with `View.controlSize(_:)` for the other sizes. The inputs that would settle it, each of the four controls at
-`mini`, `small`, `large` and `extraLarge` beside `regular`, in the light and the dark style:
+circular `ProgressView`, a `Toggle`, a `Slider` or a segmented `Picker` at any size. The probes named `control_size_*` ask for them at `mini`, `small`,
+`regular`, `large` and `extraLarge`, in the light and the dark style. Until their goldens exist, nothing is known of the answers.
 
-- the frame of the control, its neighbors in a stack with default spacing, its public UIKit views and sample points;
-- the spinner alone, beside a text and tinted; a toggle on and off, a slider at two values, a picker with two and with three segments;
-- one size set around a group of the four and a bordered button, the innermost of two sizes, and a size that changes while the control is shown.
+| Probe | What it records |
+|---|---|
+| `control_size_spinner` | the indicator alone: frame, image views, colors at its center and on three circles, sorted by brightness since it turns |
+| `control_size_spinner_neighbors` | beside a text, and between colors and a text with default spacing |
+| `control_size_spinner_tint` | tinted red, and the circular style set under `small` |
+| `control_size_spinner_indicator` | the `UIActivityIndicatorView`s below the host with style and color, and the view tree |
+| `control_size_toggle`, `_slider`, `_picker` | frames, public views and sample points: on and off, values 0.25 and 1, two and three segments; a fixed width and the ideal size |
+| `control_size_toggle_stacks`, `_slider_stacks`, `_picker_stacks` | the places of neighbors with default spacing |
+| `control_size_picker_long_title` | the ideal size with one long title, which shows the title font |
+| `control_size_group`, `_nested`, `_change` | one size around all controls and a bordered button, the inner of two sizes, a size that changes while shown |
+
+Widths of texts in the system face are not recorded where the control's own measure can be told without them.
 
 ## Probe coverage
 
