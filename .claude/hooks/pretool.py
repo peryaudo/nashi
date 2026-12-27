@@ -753,7 +753,8 @@ def restricted_record_roots(role):
         # Protect the sealed input directory and its recursive ancestors (harness/agent-step.md).
         for state in {os.path.join(ROOT, "harness", "state"), os.environ.get("NASHI_STATE_DIR")} - {None, ""}:
             sealed = os.path.abspath(os.path.join(state, "task-inputs", "conformance", "holdout"))
-            roots.extend(dict.fromkeys((sealed, os.path.realpath(sealed))))
+            if os.path.lexists(sealed):
+                roots.extend(dict.fromkeys((sealed, os.path.realpath(sealed))))
     readers = PRIVILEGED_ROLES | {PLANNER}
     if role not in readers or os.environ.get("NASHI_ROLE", "") not in readers:
         # Protect both stable exit records and any earlier run-local records.
@@ -820,7 +821,7 @@ def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
             if os.path.basename(root) == "worker-exits":
                 message = WORKER_EXIT_MESSAGE
             elif root.endswith("/task-inputs/conformance/holdout"):
-                message = "implementers must scope searches away from sealed task inputs (PROMPT.md §7.4)."
+                message = "implementers must scope file commands away from sealed task inputs (PROMPT.md §7.4)."
             else:
                 message = TRANSCRIPT_MESSAGE
             if (candidate == root or candidate.startswith(root + "/")
