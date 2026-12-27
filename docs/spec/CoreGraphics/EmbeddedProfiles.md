@@ -21,7 +21,8 @@ The colorants use Bradford adaptation of the
 The direct initializer retains the input profile as an unnamed RGB space, with
 profile-based equality, output support and a wide-gamut flag only for Display
 P3. ImageIO also retains the embedded profile in the image's unnamed space.
-ImageIO reports the canonical label for recognized colorimetry. Drawing uses
+ImageIO reports the canonical label for recognized colorimetry; no golden yet says whether
+iOS does so for a profile described in other words. Drawing uses
 the existing RGB conversion for those primaries and curves.
 
 ## Probes
@@ -35,6 +36,10 @@ produces an unnamed space and each tagged control has the sRGB name. Both
 files in each pair have the label `sRGB IEC61966-2.1` and identical recorded
 samples after drawing into sRGB.
 
+Three further file probes use the sRGB profile with the description `Nashi generated sample`,
+to tell the profile's own description from a label chosen by colorimetry in `ProfileName`.
+Their goldens are still to be recorded.
+
 | Probe | What it records |
 |---|---|
 | `CoreGraphics/ColorSpaces/icc_generated_srgb` | name, model, equality with the named sRGB space, `isWideGamutRGB`, `supportsOutput` |
@@ -43,6 +48,9 @@ samples after drawing into sRGB.
 | `ImageIO/HEIC/embedded_srgb_profile` | color-space name, `ProfileName` and sRGB bitmap samples of an HEIC file with the profile and one tagged by NCLX |
 | `ImageIO/ImageSource/png_generated_srgb_profile` | the same for PNG (`iCCP`; control with an `sRGB` chunk) |
 | `ImageIO/ImageSource/jpeg_generated_srgb_profile` | the same for JPEG (APP2; control with Exif ColorSpace 1) |
+| `ImageIO/HEIC/redescribed_srgb_profile` | color-space name, `ProfileName` and samples of an HEIC file with the re-described profile |
+| `ImageIO/ImageSource/png_redescribed_srgb_profile` | the same for PNG |
+| `ImageIO/ImageSource/jpeg_redescribed_srgb_profile` | the same for JPEG |
 
 The profiles are ICC 2.1 display profiles with D50 colorants computed from the published
 primaries and one 1024-entry `curv` table shared by the three channels. The `CGColorSpace`

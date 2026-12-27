@@ -45,12 +45,13 @@ NCLX control. See [EmbeddedProfiles](../CoreGraphics/EmbeddedProfiles.md).
 
 ## Probes
 
-Eleven public probes in `conformance/probes/ImageIO/HEIC/`: ten of the HEIC item and one of
-CoreGraphics/EmbeddedProfiles (`embedded_srgb_profile`); there is no holdout probe. Each holds its file as bytes, made on Linux by libheif 1.17.6 and the x265
+Twelve public probes in `conformance/probes/ImageIO/HEIC/`: ten of the HEIC item and two of
+CoreGraphics/EmbeddedProfiles (`embedded_srgb_profile`, `redescribed_srgb_profile`); there is no holdout probe. Each holds its file as bytes, made on Linux by libheif 1.17.6 and the x265
 encoder of its plugin package (not installed, only unpacked for the making) from flat quadrants
 whose values the probe's header names. The files are lossy 4:2:0 HEVC at quality 95 with an NCLX
-color tag, except that one of the two files of `embedded_srgb_profile` carries an ICC profile
-in place of it. Each of the ten has an oracle golden; `embedded_srgb_profile` waits for one.
+color tag, except that one of the two files of `embedded_srgb_profile` and the file of
+`redescribed_srgb_profile` carry an ICC profile in place of it. `redescribed_srgb_profile`
+waits for an oracle golden; the others have one.
 
 | Probe | Input | What the recording tells |
 |---|---|---|
@@ -65,6 +66,7 @@ in place of it. Each of the ten has an oracle golden; `embedded_srgb_profile` wa
 | `decoded_ten_bit` | 10-bit | source depth, layout, samples in 8-bit sRGB |
 | `primary_second_image` | two images, the second primary | order, primary index, the image UIImage loads |
 | `embedded_srgb_profile` | a generated sRGB matrix profile; the same pixels with NCLX | color-space name, profile name, samples ([EmbeddedProfiles](../CoreGraphics/EmbeddedProfiles.md)) |
+| `redescribed_srgb_profile` | the same profile with another description | color-space name, profile name, samples |
 
 The area is registered in `conformance/TARGET_AREAS.txt`. On Linux the probes require
 `libheif` with its HEVC decoder. [BACKLOG.md](../../../BACKLOG.md) assigns comparator
