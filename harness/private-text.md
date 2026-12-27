@@ -34,7 +34,8 @@ The report gives the commit, path, line numbers and category for each refusal,
 with separate totals for types and other declarations. It omits the protected
 probe and golden paths. No matching text is printed.
 
-The initial audit checked all 500 commits in this scope and reported zero
+The audit at main tip `352e9aec4a1c28e4294918f41a8d433a85fbfa68` checked
+all 500 commits in this scope and reported zero
 refused lines for types and zero for other declarations. The false-refusal
 count was therefore zero for both categories. The check includes both
 categories.
