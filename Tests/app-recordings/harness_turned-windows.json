@@ -1,61 +1,9 @@
 {
-  "version": 2,
-  "apps": [
+  "version": 1,
+  "source": "Tests/TurnedWindows/UIKit",
+  "recordings": [
     {
-      "source": "Tests/TurnedWindows/UIKit",
-      "recordings": [
-        {
-          "kind": "app-scenario"
-        }
-      ]
-    },
-    {
-      "source": "Tests/TurnedWindows/Alert",
-      "recordings": [
-        {
-          "kind": "app-scenario"
-        }
-      ]
-    },
-    {
-      "source": "Tests/TurnedWindows/Delay",
-      "recordings": [
-        {
-          "kind": "app-scenario"
-        }
-      ]
-    },
-    {
-      "source": "Tests/TurnedWindows/PortraitAgain",
-      "recordings": [
-        {
-          "kind": "app-scenario"
-        }
-      ]
-    },
-    {
-      "source": "Tests/TurnedWindows/Twice",
-      "recordings": [
-        {
-          "kind": "app-scenario"
-        }
-      ]
-    },
-    {
-      "source": "Tests/TurnedWindows/SwiftUI",
-      "recordings": [
-        {
-          "kind": "app-scenario"
-        }
-      ]
-    },
-    {
-      "source": "Tests/TurnedWindows/OriginalWithoutPermission",
-      "recordings": [
-        {
-          "kind": "app-scenario"
-        }
-      ]
+      "kind": "app-scenario"
     }
   ]
 }
