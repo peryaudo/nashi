@@ -80,6 +80,25 @@ class ListCellTests(unittest.TestCase):
                     client.close()
                 os.kill(process, signal.SIGKILL)
 
+            # A list in a stack builds its rows as they come into sight, as a list alone does.
+            identifier = command("run", "list-cells", "--arg", "stacked").strip()
+            session = Path(scratch) / ".nashi/sessions" / identifier
+            process = int((session / "pid").read_text())
+            client = None
+            try:
+                client = Client(session)
+                client.settle()
+                shown = list(cells(json.loads(command("tree", "--session", session.name))))
+                appeared = sorted(int(line.split()[1]) for line in (session / "output.log").read_text().splitlines()
+                                  if line.startswith("appear "))
+                self.assertGreater(len(shown), 0)
+                self.assertLess(len(shown), 40)
+                self.assertEqual(appeared, list(range(len(shown))))
+            finally:
+                if client:
+                    client.close()
+                os.kill(process, signal.SIGKILL)
+
 
 if __name__ == "__main__":
     unittest.main()

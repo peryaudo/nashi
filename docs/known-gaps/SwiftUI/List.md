@@ -116,11 +116,29 @@ keeps" as far as it speaks of the launch.
   form that ends two rows later.
 - The order of the hidden cells among the list's views: at `end` the simulator lists rows 6 down to 0 and the slider after
   row 17, and after `back` rows 13 to 17 after the slider. No rule for it follows.
-- Whether a cell is ever dropped or used again for another row: the 19 rows of that form all keep theirs.
-  `Tests/ListCellsApp` asks this of 48 rows.
-- The item's goal asks for drags in that app, and it has none: it scrolls by animated `setContentOffset` from buttons,
-  since the scenario runner of the item's branch, which the recording runs, has no `swipe` action. What a finger's drags do
-  to the cells of a list that long is not recorded; the same app recorded with `swipe` steps would settle it.
+- Cells of a long list, from `Tests/ListCellsApp/recorded-trees.json`, 48 rows of 52 points scrolled by animated
+  `setContentOffset` from buttons. The rows in the bounds agree at every step. The hidden cells differ: the simulator makes
+  cells ahead and holds 29 at most after the first scroll, and the target makes one when a row comes into sight and keeps it.
+
+  | Step (offset) | Simulator's hidden rows | Target's hidden rows |
+  |---|---|---|
+  | `nudge` (100) | 0, 17–27 | 0 |
+  | `down-1` (834) | 1, 4, 11–14, 31–37 | 0–14 |
+  | `down-2` (1568) | 14, 17, 19, 22–28, 45–47 | 0–28 |
+  | `end` (1817) | 14, 17, 19, 22–33 | 0–33 |
+  | `up-1` (1083) | 14, 16–19 (17 and 19 twice), 22–24, 35–38 | 0–19, 35–47 |
+  | `up-2` (349) | 1–5, 14, 17, 19, 21–24 (22 twice), 35 | 0–5, 21–47 |
+  | `top` (0) | 14–24 (17, 19 and 22 twice) | 15–47 |
+  | `again` (100) | 0, 14, 17–27 | 0, 17–47 |
+
+- In the same recording, the order of the log lines within a step differs: the simulator passes the offsets of its
+  animation, so that a row appears before the one above it leaves, while the target's animated `setContentOffset` jumps and
+  says all appearances first. Each step's lines are the same ones. That is the animation of a scroll view, not of a list.
+- Open, not examined: a replay of that app finds no element for a tap by the label of one of its buttons above the list
+  (`nudge: no matching input target`); a tap at the button's place works.
+- The item's goal asks for drags in that app, and it has none: it scrolls from buttons, since the scenario runner of the
+  item's branch, which the recording runs, has no `swipe` action. What a finger's drags do to the cells of a list that long
+  is not recorded; the same app recorded with `swipe` steps would settle it.
 
 ## Collection links in an app root (M14)
 

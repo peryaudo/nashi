@@ -408,7 +408,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
         var rows = environment
         rows.listContentMargins = [:]
         rows[FormRowKey.self] = isForm
-        let content = engine.build(content, node: node.child(0), environment: rows, revision: revision)
+        // The rows are no members of a stack around the list, which would otherwise build them all at once.
+        let content = stackAxis.$value.withValue(nil) {
+            engine.build(content, node: node.child(0), environment: rows, revision: revision)
+        }
         engine.isDiscoveringListRows = discovering
         engine.isBuildingList = prior
         engine.appendListUpdates(engine.takeUpdates(from: updatePosition))

@@ -433,3 +433,10 @@ in a tab (`cells_pushed_page`, `cells_tab_page`), and across insertions and remo
   had the index less the removed row's (`cells_*_row_changes`: 0 with equal rows, -78 for 52 less 130).
 - A list in a tab has one more view with subviews in the scroll view, as large as its bounds (`cells_tab_page`), as a
   pushed page's list has its navigation material (`cells_pushed_page`). What the tab's holds is not recorded.
+- The rows of a list under other views in a stack are built as they come into sight, as those of a list alone are.
+  `Tests/ListCellsApp/recorded-trees.json` scrolls such a list of 48 rows with buttons, by animated `setContentOffset`: at
+  launch rows 0 to 14 have cells and `onAppear`, and after each of the eight scrolls the rows in the bounds, the offset and
+  the rows that have appeared and disappeared agree with the target.
+- The same recording has cells for rows out of the bounds that the target lacks or keeps otherwise. At launch there are
+  15 cells, after the first scroll (by 100) 28, the added ones below the bounds, and from then on 29: cells are made ahead
+  and dropped or used again. Which rows keep one does not follow a rule found here.
