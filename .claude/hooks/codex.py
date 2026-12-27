@@ -163,6 +163,10 @@ def shell_directory(command, event, role):
     match = CD_PREFIX.match(command)
     if match:
         directory, = shlex.split(match["path"])
+        if ("NASHI_REBASE_PATHS" in os.environ and directory == item_directory()
+                and directory == os.path.realpath(directory)):
+            # The shared rebase rule checks each command and accepts semicolon-separated reads.
+            return directory
         source = guarded_source(command)
         if os.path.isabs(directory) and directory == os.path.realpath(directory) and guarded_command(source):
             if uses_unchecked_directory(command, source):

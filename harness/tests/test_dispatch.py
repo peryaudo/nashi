@@ -9414,7 +9414,11 @@ class DispatcherWatchTest(Scratch):
         results = []
         for hook in ("pretool.py", "codex.py"):
             with self.subTest(hook=hook, command=command):
-                result = self.worker_hook(command, hook=hook, cwd=worktree,
+                shell_command = command
+                if hook == "codex.py":
+                    shell_command = re.sub(rf"^cd {re.escape(str(worktree))}(?: && |; )", "", command)
+                    shell_command = codex_cd(shell_command, worktree)
+                result = self.worker_hook(shell_command, hook=hook, cwd=worktree,
                                           NASHI_REBASE_PATHS=json.dumps(owned),
                                           NASHI_REBASE_INPUTS=json.dumps([str(main)]), **extra)
                 self.assertEqual(result.returncode, expected, result.stderr)
