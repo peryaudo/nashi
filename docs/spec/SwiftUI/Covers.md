@@ -187,6 +187,8 @@ interactive dismissal disabled.
 
 In `large_detent_dismiss_button_hit`, the window hit test at the geometry marker's center returns a descendant of the sheet's view. Calling the button action from code increments its counter once, writes `false` twice through the presentation binding, and leaves no presented controller. The probe records no touch delivery or accessibility label.
 
+The private Conversations oracle scenario records the image-only dismissal control as a labeled accessibility element with the button trait and a nonempty frame when the sheet is open. The following step taps the control and records the return to the presenter. The scenario does not instrument the action count or binding writes.
+
 ## Oracle answers
 
 Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public probes of this area.
