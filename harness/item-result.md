@@ -489,7 +489,11 @@ tree. The flow requests the note from the implementer if missing and checks
 for it before landing. A holds verdict goes to the implementer once as
 a must-fix `Goal unmet:` finding. Another report of that point by the
 implementer, or another holds verdict, ends the run stuck with the earlier
-reason and the new report. Later reviews receive the verdicts. They omit
+reason and the new report. A holds verdict can carry `repairable: true`: the
+implementer can still reach the point in this run with the recordings, probes
+and files it has. While the verdict says so and each repair changed the tree,
+the point goes back to the implementer, for at most four repairs of one point,
+and its reports in between end nothing. Later reviews receive the verdicts. They omit
 a held point if repaired and give its current verdict if still outstanding.
 
 Work and Review checkpoints with these points carry

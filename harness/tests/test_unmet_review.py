@@ -119,6 +119,53 @@ class UnmetReviewTest(fixture.Scratch):
         self.assertIn(again["reason"], result["reason"])
         self.assertEqual(self.roles(), ["implementer", "implementer", "reviewer", "implementer", "reviewer"])
 
+    REPAIRABLE = dict(HOLDS, repairable=True, reason="Two values are left. Look at the rounding.")
+
+    def test_a_repairable_point_goes_on_while_the_branch_changes(self):
+        result = self.run_work([{"unmet": POINT}] * 6 + [{}],
+                               [review(self.REPAIRABLE), review(self.REPAIRABLE), review()])
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(self.roles().count("reviewer"), 3)
+        self.assertNotIn("openUnmet", result.get("forPlanner") or {})
+        repairs = [call["task"] for call in self.calls() if call["role"] == "implementer"
+                   and "Goal unmet: " + POINT in call["task"]]
+        self.assertEqual(len(repairs), 2)
+        self.assertIn(self.REPAIRABLE["reason"], repairs[0])
+
+    def test_a_repairable_point_ends_after_four_repairs(self):
+        result = self.run_work([{"unmet": POINT}] * 20, [review(self.REPAIRABLE)] * 9)
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertIn(POINT, result["reason"])
+        self.assertEqual(self.roles().count("reviewer"), 5)
+
+    def test_a_repairable_point_ends_when_a_repair_changes_nothing(self):
+        result = self.run_work([{"unmet": POINT}] * 2 + [{"unmet": POINT, "noWrite": True}] * 4,
+                               [review(self.REPAIRABLE)] * 3)
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual(self.roles().count("reviewer"), 2)
+
+    def test_a_point_no_longer_repairable_ends_the_run(self):
+        result = self.run_work([{"unmet": POINT}] * 6, [review(self.REPAIRABLE), review(HOLDS)])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertIn("Reviewer again: " + HOLDS["reason"], result["reason"])
+
+    def assert_refused(self, verdict):
+        result = self.run_work([{"unmet": POINT}] * 2, [review(verdict)] * 2)
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertRegex(result["reason"], "unmet verdict")
+
+    def test_repairable_must_be_a_boolean(self):
+        self.assert_refused(dict(HOLDS, repairable="yes"))
+
+    def test_an_open_point_is_not_repairable(self):
+        self.assert_refused(dict(OPEN, repairable=True))
+
+    def test_a_checkpoint_keeps_whether_a_point_is_repairable(self):
+        valid = self.load_script("harness/phase_resume.py").valid_unmet_decision
+        held = dict(verdict="holds", reason=HOLDS["reason"])
+        self.assertTrue(valid(held) and valid(dict(held, repairable=True)))
+        self.assertFalse(valid(dict(held, repairable="yes")) or valid(dict(held, file=NOTE)))
+
     def test_missing_verdict_invalidates_review(self):
         report = {"unmet": POINT + "\n" + SECOND}
         result = self.run_work([report, report], [review(OPEN), review(OPEN)])

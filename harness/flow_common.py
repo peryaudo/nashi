@@ -947,7 +947,8 @@ class ItemStart:
                 return
             for point in unmet_lines(done["unmet"]):
                 decision = self.unmet_points.get(point, {})
-                if decision.get("verdict") == "holds":
+                # The reviewer decides again on a point that it holds repairable.
+                if decision.get("verdict") == "holds" and not decision.get("repairable"):
                     reason = f"Goal unmet: {point}\nReviewer: {decision['reason']}\nImplementer: {done['unmet']}"
                     if self.planner:
                         self.planner.update(status="stuck", reason=reason)

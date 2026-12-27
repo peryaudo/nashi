@@ -136,7 +136,8 @@ def valid_unmet_decision(decision):
     if not isinstance(reason, str) or not reason.strip():
         return False
     if decision.get("verdict") == "holds":
-        return decision.keys() == {"verdict", "reason"}
+        return (decision.keys() - {"repairable"} == {"verdict", "reason"}
+                and type(decision.get("repairable", False)) is bool)
     return (decision.get("verdict") == "open" and decision.keys() == {"verdict", "reason", "file"}
             and bool(unmet_note_path(decision["file"])))
 

@@ -52,6 +52,7 @@ REVIEW = {
             'verdict': {'type': 'string', 'enum': ['holds', 'open']},
             'reason': {'type': 'string'},
             'file': {'type': 'string', 'description': 'For open, the gaps file, memo or DECISIONS.md'},
+            'repairable': {'type': 'boolean', 'description': 'For holds, true if the implementer can still repair it in this run'},
         }, 'required': ['number', 'verdict', 'reason']}},
     },
     'required': ['findings'],
@@ -87,6 +88,8 @@ CLOSED_SET = ("\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of
 FUZZ_LIMIT = 10
 # Public probes the probe author may add for overfit failures in one run of an item.
 OVERFIT_PROBE_LIMIT = 15
+# Repairs of one goal point that the reviewer holds and calls repairable (ADR-0404, decision (4)).
+UNMET_REPAIR_LIMIT = 4
 OVERFIT_TASK = (
     "The {judged} failed the overfit rule of PROMPT.md §7.4 for {areas}. Compare the public and holdout sets of "
     "each with its spec memo, and add public probes for the inputs and rules that the public set leaves out: "
@@ -180,6 +183,10 @@ def unmet_verdict_error(answer, points):
             fields.add("file")
             if not unmet_note_path(entry.get("file")):
                 return "an open unmet verdict needs a gaps file, memo or DECISIONS.md"
+        elif "repairable" in entry:
+            fields.add("repairable")
+            if type(entry["repairable"]) is not bool:
+                return "repairable of an unmet verdict must be true or false"
         if entry.keys() != fields:
             return "unexpected fields in unmet verdict"
     if required - seen:
@@ -1075,6 +1082,8 @@ class Item(ItemStart):
                   "For a point with a holds verdict, return holds again if it still blocks the goal, "
                   "or open if it now qualifies. Omit it if repaired. Keep earlier open verdicts in view. "
                   "Give the reason and, for open, the documentation path where the point belongs. "
+                  "For holds, set `repairable` to true if the implementer can still reach the point in this run "
+                  "with the recordings, probes and files it has, and say in the reason what to do next. "
                   "The flow creates the corresponding repair requests.")
         rules += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
         # The reviewer reads the whole diff, so the oldest exchanges can go when the task would be too long.
@@ -1159,9 +1168,9 @@ class Item(ItemStart):
         for index, finding in must:
             if index not in held and finding["problem"].startswith("Goal unmet: "):
                 point = finding["problem"].removeprefix("Goal unmet: ")
-                if self.unmet_points.get(point, {}).get("verdict") == "holds":
+                if self.unmet_points.get(point, {}).get("verdict") == "holds" and not self.repairs_go_on(point, state):
                     self.repeated_unmet(point, finding["problem"])
-        verdict_work = self.apply_unmet_verdicts(unmet, review.get("unmetVerdicts", []))
+        verdict_work = self.apply_unmet_verdicts(unmet, review.get("unmetVerdicts", []), state)
         if state == self.reviewed_state and verdict_work and verdict_work == self.previous_verdict_work:
             self.stuck("The unmet-review repair left the tree unchanged.\n" + compact(verdict_work))
         self.previous_verdict_work = verdict_work
@@ -1198,14 +1207,21 @@ class Item(ItemStart):
         reason = f"Goal unmet: {point}\nEarlier reviewer verdict: {self.unmet_points[point]['reason']}\n{current}"
         self.end_review(reason, f"Goal unmet: {point}")
 
-    def apply_unmet_verdicts(self, points, verdicts):
+    def repairs_go_on(self, point, state):
+        """Whether a held point may come back once more: its last repair changed the tree, and rounds are left."""
+        return (self.unmet_points[point].get("repairable") is True and state != self.reviewed_state
+                and self.unmet_repairs.get(point, 0) < UNMET_REPAIR_LIMIT)
+
+    def apply_unmet_verdicts(self, points, verdicts, state):
         findings = []
         for entry in verdicts:
             point = points[entry["number"]]
             decision = {key: value for key, value in entry.items() if key != "number"}
             if decision["verdict"] == "holds":
-                if self.unmet_points[point].get("verdict") == "holds":
+                if self.unmet_points[point].get("verdict") == "holds" and not (
+                        decision.get("repairable") and self.repairs_go_on(point, state)):
                     self.repeated_unmet(point, f"Reviewer again: {decision['reason']}")
+                self.unmet_repairs[point] = self.unmet_repairs.get(point, 0) + 1
                 findings.append(dict(file="", where="other", mustFix=True,
                                      problem=f"Goal unmet: {point}", reason=decision["reason"]))
             self.unmet_points[point] = decision
@@ -1964,6 +1980,7 @@ class Item(ItemStart):
         self.review_round = self.steps.review_rounds(self.item)
         self.previous_goal_findings = set()
         self.previous_verdict_work = []
+        self.unmet_repairs = {}
         # Problem texts of returned review findings this run classed as gaps.
         self.gapped = set()
         self.lints = History()
