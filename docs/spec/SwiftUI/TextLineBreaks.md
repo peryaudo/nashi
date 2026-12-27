@@ -38,10 +38,17 @@ In a text of two lines whose second is one word, what stands before it moves dow
   ICU's words (by its dictionary) or marks, the punctuation that ends the line aside:
   `見える|海` becomes `見え|る海`, and a second line that begins with a dash is not one word
   (`lone_last_word`, `line_break_lone_word`, `two_marks_in_a_row`).
+- The same rule applies across a space between Japanese words. In all three
+  `lone_word_after_space` samples the drawn second line starts with the final
+  character before the space.
 - One layout moves once. A text is drawn by laying it out again at the width it reported, where
   the second line may be one word again and move once more: `line_break_locales` records the
   width of `温泉へ|出かける` for a text whose drawn lines are `温泉|へ出かける`. A cut or scaled
   text is drawn under the proposal it was sized with.
+- After a second wrap, center and trailing alignment still use the measured frame. In
+  `line_break_moved_word_alignment`, the test face at a proposal of 161 points reports
+  a width of 140 points and draws lines of 120 and 100 points, with centered origins of
+  10 and 20 points and trailing origins of 20 and 40 points.
 - Three lines and more keep their breaks.
 
 ## Probes
@@ -77,7 +84,13 @@ beside the lines, each line's range of characters and the natural width of that 
 text's size, and the viewport and content size of a vertical `ScrollView` of at most 40 points of
 height in the column. `line_break_moved_word_alignment` records, for each line, where its ink starts
 less where the same line's ink starts when drawn alone, which is its origin inside the text's frame.
-These twelve newest probes wait for their first recordings.
+The five test-face column probes agree with the existing line-break rule at these
+widths, including a break inside a bold run. Their measured text sizes and scroll
+geometry also match the recordings.
+The system subheadline recordings also match for kana and kanji, end marks, and bold
+spans. In the Latin-unit and bracket samples, differences in the line advances affect
+which breaks fit and the resulting scroll widths. The measured differences are in
+[the gaps file](../../known-gaps/SwiftUI/TextLineBreaks.md).
 
 ## Not probed
 

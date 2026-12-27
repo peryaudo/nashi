@@ -224,7 +224,12 @@ extension Text {
                                  })
         let font = layout.font
         let fill = color.cgColor
-        let top = CGPoint(x: rect.minX - visible.minX, y: visible.height + (visible.minY - rect.minY))
+        // A second wrap can narrow the lines without changing the frame they align in.
+        let inset = layout.lines.count > 1 && offer.width == rect.width
+            ? max(0, rect.width - layout.size.width)
+                * lineAlignmentFraction(environment.multilineTextAlignment, direction: environment.layoutDirection)
+            : 0
+        let top = CGPoint(x: rect.minX - visible.minX + inset, y: visible.height + (visible.minY - rect.minY))
         let paint: @MainActor (CGContext, Bool) -> Void = { context, filled in
             context.scaleBy(x: scale, y: scale)
             context.setFillColor(fill)
@@ -306,15 +311,18 @@ extension Text {
     internal static func alignedLineFrames(_ widths: [(full: CGFloat, visible: CGFloat)], lineHeight: CGFloat,
                                            alignment: TextAlignment, direction: LayoutDirection) -> [CGRect] {
         let visibleWidth = widths.map { $0.visible }.max() ?? 0
-        let fraction: CGFloat
-        switch alignment {
-        case .leading: fraction = direction == .leftToRight ? 0 : 1
-        case .center: fraction = 0.5
-        case .trailing: fraction = direction == .leftToRight ? 1 : 0
-        }
+        let fraction = lineAlignmentFraction(alignment, direction: direction)
         return widths.enumerated().map { index, line in
             CGRect(x: (visibleWidth - line.visible) * fraction, y: CGFloat(index) * lineHeight,
                    width: line.full, height: lineHeight)
+        }
+    }
+
+    private static func lineAlignmentFraction(_ alignment: TextAlignment, direction: LayoutDirection) -> CGFloat {
+        switch alignment {
+        case .leading: direction == .leftToRight ? 0 : 1
+        case .center: 0.5
+        case .trailing: direction == .leftToRight ? 1 : 0
         }
     }
 }
