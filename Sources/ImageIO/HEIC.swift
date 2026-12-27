@@ -52,7 +52,7 @@ final class HEICImage {
         if let profile = read.icc,
            let space = CGColorSpace(iccData: Data(bytes: profile, count: read.icc_size)),
            space.model == .rgb {
-            return space
+            return space.embeddedMatrixSpaceName.flatMap(CGColorSpace.init(name:)) ?? space
         }
         let name: CFString
         // NCLX values are H.273 color primaries and transfer characteristics.

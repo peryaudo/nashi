@@ -425,6 +425,9 @@ extension CGContext {
               pixelWidth <= 16_384 else {
             // An image whose provider gives nothing draws nothing (ImageSource U65).
             if (image.croppedBits?.provider ?? image.dataProvider)?.data == nil { return }
+            if sampleSpace?.hasUnsupportedRGBProfile == true {
+                nashiUnimplemented(api + ": unsupported RGB ICC profile")
+            }
             nashiUnimplemented(api)
         }
         // U7: quality none never interpolates. The other qualities share the

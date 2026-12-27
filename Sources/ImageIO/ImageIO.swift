@@ -337,7 +337,7 @@ func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightA
         }
     }
     if decoded.unsupported_profile != 0 {
-        nashiUnimplemented("CGImageSourceCreateImageAtIndex")
+        nashiUnimplemented("CGImageSourceCreateImageAtIndex: unsupported ICC profile")
     }
     guard success != 0 else { return nil }
     defer { nashi_source_free(decoded.pixels) }
@@ -348,7 +348,7 @@ func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightA
     let data = Data(bytes: pixels, count: stride * height)
     let space: CGColorSpace?
     if decoded.palette_count != 0 {
-        let base = CGColorSpace(name: CGColorSpace.sRGB)!
+        let base = CGColorSpace(name: decoded.display_p3 != 0 ? CGColorSpace.displayP3 : CGColorSpace.sRGB)!
         space = withUnsafeBytes(of: &decoded.palette) { bytes in
             CGColorSpace(indexedBaseSpace: base, last: Int(decoded.palette_count) - 1,
                          colorTable: bytes.bindMemory(to: UInt8.self).baseAddress!)

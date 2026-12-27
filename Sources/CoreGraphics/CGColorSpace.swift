@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Color spaces (docs/spec/CoreGraphics/ColorSpaces.md).
+internal import CNashiPixman
 internal import FoundationEssentials
 internal import NashiRuntime
 
@@ -147,7 +148,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case recreated(Definition)          // from the profile of a system space
         case derived(Definition, Variant)   // an unnamed variant of a system space
         case indexed(base: CGColorSpace, table: [UInt8])
-        case profile([UInt8])               // from any other ICC profile
+        case profile([UInt8], matrix: Colorimetry.Primaries?)
         case pattern(base: CGColorSpace?)
     }
 
@@ -197,7 +198,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
             !$0.device && $0.standard == nil && ICCProfile.bytes(of: $0) == profile.bytes
         }
         guard let known else {
-            self.init(.profile(profile.bytes), model: profile.model)
+            self.init(.profile(profile.bytes, matrix: profile.matrix), model: profile.model)
             return
         }
         if known.recreatedAsCopy {
@@ -256,7 +257,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .recreated(let definition): bytes = ICCProfile.bytes(of: definition)
         case .derived: nashiUnimplemented("CGColorSpace.copyICCData()")
         case .indexed, .pattern: return nil
-        case .profile(let profile): bytes = profile
+        case .profile(let profile, _): bytes = profile
         }
         return CFData.nashiCopy(of: Data(bytes: bytes, count: bytes.count))
     }
@@ -267,6 +268,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         switch kind {
         case .system, .recreated, .derived: return true
         case .indexed: return false
+        case .profile(_, .some): return true
         case .profile, .pattern: nashiUnimplemented("CGColorSpace.supportsOutput")
         }
     }
@@ -278,6 +280,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case .derived(let definition, let variant):
             return definition.wide || variant != .linearized && model == .rgb
         case .indexed: return false
+        case .profile(_, let matrix?): return matrix == .displayP3
         case .profile, .pattern: nashiUnimplemented("CGColorSpace.isWideGamutRGB")
         }
     }
@@ -285,7 +288,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     private func transfer(_ member: String) -> Transfer? {
         switch kind {
         case .system(let definition), .recreated(let definition): return definition.transfer
-        case .derived: return nil
+        case .derived, .profile(_, .some): return nil
         case .indexed(let base, _):
             base.requireStandardBase(member)
             return nil
@@ -308,7 +311,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     fileprivate var usesExtendedRange: Bool {
         switch kind {
         case .system(let definition): return definition.extended
-        case .recreated: return false
+        case .recreated, .profile(_, .some): return false
         case .derived(_, let variant): return variant != .linearized
         case .indexed(let base, _):
             base.requireStandardBase("CGColorSpaceUsesExtendedRange")
@@ -319,7 +322,8 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
 
     var componentRange: ComponentRange {
         switch kind {
-        case .profile: return .unknown
+        case .profile(_, nil): return .unknown
+        case .profile(_, .some): return .unit
         case .system(let definition) where definition.transfer != nil: return .unknown
         case .indexed, .pattern: return .unit
         case .system, .recreated, .derived: return usesExtendedRange ? .unbounded : .unit
@@ -356,6 +360,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     // The colorimetry of RGB samples that image drawing converts besides device RGB
     // and sRGB: spaces with other primaries or another curve.
     var sampleColorimetry: Colorimetry? {
+        if case .profile(_, let matrix?) = kind { return Colorimetry(primaries: matrix) }
         guard model == .rgb, self != CGColorSpace.linearGenericRGB, let colorimetry,
               colorimetry != Colorimetry() else { return nil }
         return colorimetry
@@ -370,8 +375,22 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
             let linear = variant != .extended
             return Colorimetry(primaries: definition.primaries, linear: linear,
                                gamma: linear ? nil : definition.gamma)
+        case .profile(_, let matrix?): return Colorimetry(primaries: matrix)
         case .indexed, .profile, .pattern: return nil
         }
+    }
+
+    package var embeddedMatrixSpaceName: CFString? {
+        switch kind {
+        case .profile(_, .sRGB): return Self.sRGB
+        case .profile(_, .displayP3): return Self.displayP3
+        default: return nil
+        }
+    }
+
+    var hasUnsupportedRGBProfile: Bool {
+        if case .profile(_, nil) = kind { return model == .rgb }
+        return false
     }
 
     fileprivate func variant(_ variant: Variant, _ member: String) -> CGColorSpace? {
@@ -410,7 +429,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
             return definition.model == .lab ? .recreatedLab(definition.name) : .system(definition.name)
         case .derived(let definition, let variant): return .derived(definition.name, variant)
         case .indexed(let base, let table): return .indexed(base, table)
-        case .profile(let bytes): return .profile(bytes)
+        case .profile(let bytes, _): return .profile(bytes)
         case .pattern(let base): return .pattern(base)
         }
     }
@@ -488,6 +507,14 @@ private struct ICCProfile {
         else { return nil }
         self.bytes = Array(bytes[0..<size])
         self.model = model
+    }
+
+    var matrix: Colorimetry.Primaries? {
+        switch bytes.withUnsafeBufferPointer({ nashi_icc_matrix($0.baseAddress, $0.count) }) {
+        case NashiICCMatrixSRGB: return .sRGB
+        case NashiICCMatrixDisplayP3: return .displayP3
+        default: return nil
+        }
     }
 
     static func bytes(of definition: Definition) -> [UInt8] {

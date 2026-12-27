@@ -443,8 +443,9 @@ Choices of the implementation where nothing above decides:
   https://www.color.org/specification/ICC.1-2022-05.pdf.
 - A profile that is not one of these is accepted when its header, size and tag table are whole and
   its color signature is gray, RGB, CMYK, XYZ or Lab. The space is unnamed with that model.
-  Gamut, output support, HDR, extended range, the variants and conversion are unimplemented for it.
-  Settled by recording those members for profiles written by the probe.
+  Gamut, output support, HDR, extended range and conversion are implemented for the two
+  matrix and curve combinations in [EmbeddedProfiles](EmbeddedProfiles.md). Variants
+  and the behavior of other profiles require recordings of those profiles.
 - The variants of an unnamed variant, of a space recreated from a linear or Lab profile, and the
   profile of an unnamed variant are unimplemented.
 - `CGColor` components outside 0 to 1 in an HDR space are unimplemented. For Lab see "Lab".

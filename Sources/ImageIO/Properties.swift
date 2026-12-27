@@ -248,6 +248,23 @@ private func inflated(_ bytes: ArraySlice<UInt8>) -> [UInt8]? {
     return Array(UnsafeBufferPointer(start: result, count: length))
 }
 
+private func embeddedProfileName(_ matrix: NashiICCMatrix) -> String? {
+    switch matrix {
+    case NashiICCMatrixSRGB: return srgbProfile
+    case NashiICCMatrixDisplayP3: return "Display P3"
+    default: return nil
+    }
+}
+
+private func pngEmbeddedProfileName(_ body: [UInt8]) -> String? {
+    guard let end = body.firstIndex(of: 0), end > 0, end <= 79,
+          body.dropFirst(end + 1).first == 0,
+          let profile = inflated(body.dropFirst(end + 2)) else { return nil }
+    return profile.withUnsafeBufferPointer {
+        embeddedProfileName(nashi_icc_matrix($0.baseAddress, $0.count))
+    }
+}
+
 /// The keyword and text of a `tEXt`, `zTXt` or `iTXt` chunk.
 private func pngText(_ chunk: PNGChunk) -> (String, String)? {
     guard let end = chunk.body.firstIndex(of: 0) else { return nil }
@@ -362,6 +379,11 @@ private func pngImageProperties(_ data: Data, index: Int, factor: Int) -> Proper
     if !gray && found["iCCP"] == nil && found["cICP"] == nil && (statesSRGB || plainPalette) {
         properties.set(kCGImagePropertyProfileName, srgbProfile)
     }
+    let profiles = chunks.prefix { $0.kind != "IDAT" }.filter { $0.kind == "iCCP" }
+    if !gray, profiles.count == 1, let profile = profiles.first, profile.intact,
+       let name = pngEmbeddedProfileName(profile.body) {
+        properties.set(kCGImagePropertyProfileName, name)
+    }
     if !gray && found["iCCP"] == nil && found["cICP"] == [12, 13, 0, 1] {
         properties.set(kCGImagePropertyProfileName, "Display P3")
     }
@@ -424,13 +446,12 @@ private func jpegImageProperties(_ data: Data, factor: Int) -> PropertyValues {
     properties.set(kCGImagePropertyColorModel,
                    header.gray != 0 ? kCGImagePropertyColorModelGray :
                    header.cmyk != 0 ? kCGImagePropertyColorModelCMYK : kCGImagePropertyColorModelRGB)
-    // U51: the name of an embedded profile is not read.
     if header.icc == 0 {
         properties.set(kCGImagePropertyProfileName,
                        header.gray != 0 ? "Generic Gray Gamma 2.2 Profile" :
                        header.cmyk != 0 ? "Generic CMYK Profile" : srgbProfile)
-    } else if header.display_p3 != 0 {
-        properties.set(kCGImagePropertyProfileName, "Display P3")
+    } else if let name = embeddedProfileName(header.icc_matrix) {
+        properties.set(kCGImagePropertyProfileName, name)
     }
     if header.jfif != 0 {
         let jfif = kCGImagePropertyJFIFDictionary
