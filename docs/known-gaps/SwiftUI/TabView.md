@@ -123,3 +123,5 @@ oracle's top bar backing spans 874 points from x 0, while the target's backing
 spans 750 from x 62. The first tab symbol starts at (359, 349.333) on iOS and
 (361, 349.667) on the target. A recording that varies safe-area width and tab
 title widths independently could separate the backing and item layout rules.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:374: The alpha of the bottom edge-effect views of a `List` under a tab bar whose content ends near the top of the effect, at rest and after a scroll or overscroll that moves the content across that line.
