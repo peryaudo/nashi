@@ -93,7 +93,9 @@ struct Cover: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .onAppear { turn(.landscapeRight) }
+        // Asked once the presentation is over: a request made as the cover appears did not turn the
+        // simulator (SwiftUI/List/indicator_turning_cover).
+        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { turn(.landscapeRight) } }
     }
 }
 

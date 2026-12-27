@@ -15,3 +15,7 @@ targets:
       path: Generated/Info.plist
       properties:
         UILaunchScreen: {}
+        # The two ways this app's screens stand.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeRight
