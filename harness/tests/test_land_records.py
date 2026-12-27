@@ -261,6 +261,8 @@ class LandRecordsTests(unittest.TestCase):
         cases = [
             ["Tests/NashiBuildTests/test_demo.py"],
             ["Sources/Demo/Tests/DemoTests.swift"],
+            ["Sources/Foundation/Bridge/Tests/BridgeTests.swift",
+             "Sources/Foundation/Array/Tests/Programs/Arrays/main.swift"],
             ["harness/tests/test_demo.py"],
             ["Sources/Demo/Tests/Programs/main.swift", "Tests/Fixtures/sample.json"],
             ["docs/known-gaps/Demo/First.md"],

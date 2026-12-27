@@ -78,7 +78,7 @@ def is_gap(path):
 
 
 def is_test(path):
-    return bool(re.match(r"(?:Tests/|Sources/[^/]+/Tests/|harness/tests/).+", path))
+    return bool(re.match(r"(?:Tests/|Sources/(?:[^/]+/)*Tests/|harness/tests/).+", path))
 
 
 def keeps_after_conflict(path):
@@ -154,7 +154,9 @@ LIVE_JUDGES = {
 
 # These readers are covered directly by the reduced check or print a reference.
 RESOLUTION_READERS_ALLOWED = {
+    ("Package.swift", "Sources/Foundation/Bridge/Tests"),
     ("Package.swift", "Sources/ObjCRuntime/Tests"),
+    ("Package.swift", "Sources/UIKit/SystemIcons/Tests"),
     ("Package.swift", "Sources/UIKit/Tests"),
     ("tools/build", "Sources/UIKit/Tests"),
     ("tools/build", "Tests/NashiBuildTests/run_tests.py"),

@@ -241,10 +241,11 @@ fails when something a build, unit test, probe or `tools/conform` reads
 names one of them outside a comment. Its exceptions are listed in the file
 with their reasons. A file that has such a reader leaves the list.
 
-For this rule, test paths are under `Tests/`, `Sources/*/Tests/` and
-`harness/tests/`. Gap paths are `docs/known-gaps.md` and paths below
-`docs/known-gaps/`. A product build, probe or judge that reads one of these
-paths makes the conflict ineligible. The reader check in
+For this rule, test paths are under `Tests/`, `harness/tests/` and any
+`Tests/` directory below `Sources/`, regardless of depth. Gap paths are
+`docs/known-gaps.md` and paths below `docs/known-gaps/`. A product build,
+probe or judge that reads one of these paths makes the conflict ineligible.
+The reader check in
 `harness/record_files.py` looks for references and symbolic links in those
 inputs. It allows the test wiring, the gaps readers rerun here, and references
 that print a name without reading the file.

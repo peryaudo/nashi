@@ -79,6 +79,21 @@ class ResolvedCheckTests(unittest.TestCase):
                 actual = set(CHECK["tool_tests"]([path], False))
                 self.assertEqual(actual & {launch, tree, scenario}, expected)
 
+    def test_nested_package_test_wiring_and_product_reader(self):
+        path = "Sources/UIKit/SystemIcons/Tests/SystemIconsTests.swift"
+        self.git("init", "-qb", "main")
+        self.write("Package.swift", '.testTarget(name: "SystemIconsTests", path: "Sources/UIKit/SystemIcons/Tests")\n')
+        self.write(path, 'let fixture = "Sources/UIKit/SystemIcons/Tests/SystemIconsTests.swift"\n')
+        self.git("add", "--", "Package.swift", path)
+        self.assertTrue(keeps_after_conflict(path))
+        self.assertFalse(keeps_after_conflict("Sources/UIKit/SystemIcons/Tests.swift"))
+        self.assertEqual(list(resolution_readers(str(self.root), [path])), [])
+
+        reader = "Sources/UIKit/SystemIcons/Reader.swift"
+        self.write(reader, f'let fixture = "{path}"\n')
+        self.git("add", "--", reader)
+        self.assertEqual(list(resolution_readers(str(self.root), [path])), [f"{reader}:1: names {path}"])
+
     def test_judges_and_product_builds_disqualify_a_fixture_by_name_or_link(self):
         path = "Tests/DemoTests/Fixtures/sample.json"
         self.git("init", "-qb", "main")
