@@ -49,7 +49,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py", "harness/listed_check.py",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/findings-holdout", "harness/long_run_client.py",
-          "harness/private_text.py", "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", "harness/work_build.py", "harness/work_cpu.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py",
+          "harness/private_text.py", "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/role_read_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", "harness/work_build.py", "harness/work_cpu.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py",
           "harness/root_index.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 NAME_LINT = "harness/holdout-names-check"
@@ -12163,7 +12163,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")
         super().setUp()
         git(self.root, "init", "-qb", "main")
         os.makedirs(os.path.join(self.root, "harness"))
-        for name in ("agent-run", "checkout_env.py", "flow_common.py", "long_run_client.py"):
+        for name in ("agent-run", "checkout_env.py", "flow_common.py", "long_run_client.py", "role_read_forms.py"):
             shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
         write(os.path.join(self.root, ".claude/agents/nashi-reviewer.md"), "---\nname: nashi-reviewer\nmodel: claude-opus-5-5\n---\n\nReview.\n")
         write(os.path.join(self.root, ".claude/agents/nashi-implementer.md"), "---\nname: nashi-implementer\nmodel: gpt-6.3-astra\nharness: codex\neffort: high\n---\n\nImplement.\n")

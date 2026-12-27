@@ -102,6 +102,7 @@ class LandTrialTests(unittest.TestCase):
                    '        log.write(onto + "\\n")\n    result = onto\n')
         # What the hook reads where the landing redacts paths.
         shutil.copy2(ROOT / "harness/rebase_forms.py", self.root / "harness/rebase_forms.py")
+        shutil.copy2(ROOT / "harness/role_read_forms.py", self.root / "harness/role_read_forms.py")
         self.write("harness/adr-purpose", "#!/bin/sh\nexit 0\n")
         (self.root / "harness/adr-purpose").chmod(0o755)
         # `settles` merges what git cannot; `hooked` does what .git/driver-does says.

@@ -77,6 +77,7 @@ from stat import S_IMODE, S_ISREG
 sys.dont_write_bytecode = True
 
 from checkout_env import checkout_env, may_read_transcripts, transcript_roots
+from role_read_forms import read_task
 from flow_common import RESUMABLE_GIT_OPERATIONS, TASK_LIMIT_BYTES, parse_json
 from long_run_client import MAX_REQUEST, SOCKET_ENV  # harness/agent-step.md, long-run protocol v1
 
@@ -276,6 +277,9 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
 
 
 def worker_task(role, task):
+    if "NASHI_REBASE_PATHS" not in os.environ:
+        directory = ROOT if role == "reviewer" else item_worktree() or ROOT
+        task = read_task(role, directory, ROOT, task)
     if role not in {"implementer", "probe-author"}:
         return task
     script = shlex.quote(os.path.join(ROOT, "harness", "long-run"))

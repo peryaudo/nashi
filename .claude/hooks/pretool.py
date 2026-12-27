@@ -24,6 +24,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "harness"))
 from checkout_env import may_read_transcripts, transcript_roots
 from rebase_forms import REBASE_CONTEXT_OPTIONS, REBASE_FIXED_OPTIONS, REBASE_SHELL_SYNTAX
+from role_read_forms import (GOLDEN, LITERAL_PROGRAM, ORACLE, RECORDING, REPLAY_OUTPUT,
+                             json_read, role_paths, scoped_reads)
 
 ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -116,8 +118,7 @@ UNREADABLE_TARGET_MESSAGE = ("the hook cannot read what this command writes, and
                              "change into your item worktree (cd .worktrees/<slug>) first (PROMPT.md §4).")
 GOLDEN_MESSAGE = "goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3)."
 # The hook reads Python's `open(` near a golden's path as a write, so a script gets the records on standard input.
-GOLDEN_READ_FORM = ("cat conformance/goldens/<Module>/<Area>/<probe>.json | "
-                    "python3 -c 'import json, sys; print(json.load(sys.stdin))'")
+GOLDEN_READ_FORM = json_read(GOLDEN)
 WORKER_WRITE_MESSAGE = "workers write and commit only inside their item worktree (.worktrees/<slug>/), never in the root checkout (PROMPT.md §4)."
 
 
@@ -158,6 +159,14 @@ def implementer_read_scope(cwd):
     if slug_of(".", cwd).startswith("harness_"):
         return "harness/, tools/, .claude/, or an explicit file outside the holdout"
     return "conformance/probes/, conformance/goldens/<Module>/, or Sources/"
+
+
+def read_form(role, cwd, kind):
+    return scoped_reads(*role_paths(role, cwd))[kind]
+
+
+def deny_with_form(message, form):
+    deny(f"{message} Example: `{form}`.", journal_message=message)
 
 
 def rel(path, base):
@@ -722,7 +731,8 @@ def check_git(args, role, cwd):
                     or any(re.fullmatch(r"-[a-zA-Z]*[ip][a-zA-Z]*", f) for f in flags)
                     or any(p.startswith(":") or SHELL_PATTERN.search(p)
                            or rel(p, directory) == "." for p in paths)):
-                deny("workers commit only literal files by explicit path after `--`. " + BACKLOG_MESSAGE)
+                deny_with_form("workers commit only literal files by explicit path after `--`. " + BACKLOG_MESSAGE,
+                               read_form(role, directory, "commit"))
         if sub in {"rm", "mv", "restore", "checkout", "update-index"} and any(
                 is_backlog(p, directory) for p in rest):
             deny(BACKLOG_MESSAGE)
@@ -731,8 +741,9 @@ def check_git(args, role, cwd):
         if patch_view:
             pathspecs = rest[rest.index("--") + 1:] if "--" in rest else []
             if not pathspecs or any(exposes_holdout(rel(p, directory)) or re.search(r"[*?\[]", p) for p in pathspecs):
-                deny(f"implementers must give git {sub} explicit pathspecs after `--` scoped to "
-                     f"{implementer_read_scope(directory)} so that holdout probes are not shown (PROMPT.md §7.4).")
+                deny_with_form(f"implementers must give git {sub} explicit pathspecs after `--` scoped to "
+                               f"{implementer_read_scope(directory)} so that holdout probes are not shown (PROMPT.md §7.4).",
+                               read_form(role, directory, sub))
 
 
 def redirection(word):
@@ -830,12 +841,16 @@ def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
                 message = TRANSCRIPT_MESSAGE
             if (candidate == root or candidate.startswith(root + "/")
                     or recursive and root.startswith(candidate.rstrip("/") + "/")):
+                if message == TRANSCRIPT_MESSAGE:
+                    deny(f"{message} {REPLAY_OUTPUT}", journal_message=message)
                 deny(message)
             if pattern and SHELL_PATTERN.search(candidate):
                 prefixes = [candidate[:i] for i, char in enumerate(candidate) if char == "/" and i]
                 ancestors = [root[:i] for i, char in enumerate(root) if char == "/" and i]
                 if (any(fnmatch.fnmatchcase(root, p) for p in [*prefixes, candidate])
                         or any(fnmatch.fnmatchcase(p, candidate) for p in ancestors)):
+                    if message == TRANSCRIPT_MESSAGE:
+                        deny(f"{message} {REPLAY_OUTPUT}", journal_message=message)
                     deny(message)
 
 
@@ -1184,6 +1199,8 @@ def check_bash_writes(words, start, cwd, role, write_rules):
                 if pattern is GOLDEN_PATH:
                     deny(f"{message} To read a golden's records in a script, pipe the file to one that "
                          f"reads standard input and names no file: {GOLDEN_READ_FORM}", journal_message=message)
+                if pattern is RECORDING_PATH:
+                    deny_with_form(message, json_read(RECORDING))
                 deny(message)
 
 
@@ -1575,7 +1592,10 @@ def check_root_targets(targets, cwd, role):
         for place in root_places(os.path.join(cwd, target)):
             if role == REVIEWER and REVIEW_FINDINGS.match(os.path.relpath(place, ROOT)):
                 continue
-            deny(REVIEWER_MESSAGE if role == REVIEWER else WORKER_WRITE_MESSAGE)
+            message = REVIEWER_MESSAGE if role == REVIEWER else WORKER_WRITE_MESSAGE
+            if role != REVIEWER and os.path.relpath(place, ROOT).startswith("oracle/results/"):
+                deny_with_form(message, json_read(os.path.join(ROOT, ORACLE)))
+            deny(message)
 
 
 def check_root_shell(command, cwd, role, depth=0):
@@ -1712,7 +1732,8 @@ def check_bash(event, role):
                 deny("implementers must not enter the holdout (PROMPT.md §7.4).")
             continue
         if words[start].startswith("$") or words[start].startswith("`"):
-            deny("the program of a command must be written out, not taken from a variable or substitution, so that it can be checked.")
+            deny_with_form("the program of a command must be written out, not taken from a variable or substitution, so that it can be checked.",
+                           LITERAL_PROGRAM)
 
         if role in LONG_RUN_ROLES and executable:
             check_long_run(words, start, command_cwd)
@@ -1825,8 +1846,9 @@ def check_bash(event, role):
                     unexpanded = targets
                 for a in targets or (["."] if recursive else []):
                     if a in {"*", "**"} or (a in unexpanded and pattern_reaches_holdout(a, cwd)) or exposes_holdout(rel(os.path.join(cwd, a), cwd)):
-                        deny(f"implementers must scope file commands to {implementer_read_scope(cwd)}, "
-                             "without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).")
+                        deny_with_form(f"implementers must scope file commands to {implementer_read_scope(cwd)}, "
+                                       "without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).",
+                                       read_form(role, cwd, "search"))
 
 
     check_root_shell(raw, event.get("cwd") or ROOT, role)
@@ -1894,8 +1916,9 @@ def check_read(event, role, path, recursive):
         if HOLDOUT_PATH.search(r + "/"):
             deny("implementers must not read conformance/holdout/, its goldens, or the oracle's queue, which names holdout probes (PROMPT.md §7.4).")
         if recursive and exposes_holdout(r):
-            deny(f"implementers must give searches a path scoped to {implementer_read_scope(base)} "
-                 "so the holdout is not read (PROMPT.md §7.4).")
+            deny_with_form(f"implementers must give searches a path scoped to {implementer_read_scope(base)} "
+                           "so the holdout is not read (PROMPT.md §7.4).",
+                           read_form(role, base, "search"))
 
 
 def command_names_holdout(command, cwd):

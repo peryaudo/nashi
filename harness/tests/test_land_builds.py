@@ -33,7 +33,7 @@ COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/c
           "harness/failure-origin", "harness/replay_cases.py", "harness/check_worker.py", "harness/flaky_tests.py",
           "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py",
           "harness/record_files.py", "harness/land_trial.py", "harness/listed_check.py", "harness/run_reaper.py", "harness/long_run_worker.py",
-          "tools/check", "toolchain/SWIFT_VERSION", "harness/rebase_forms.py",
+          "tools/check", "toolchain/SWIFT_VERSION", "harness/rebase_forms.py", "harness/role_read_forms.py",
           "harness/build_kind.py", "harness/work_differences.py", "harness/root_index.py",
           "harness/early_check.py", "harness/work_cpu.py"]
 HOOK = '''root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
