@@ -29,9 +29,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKLOG = os.path.join(ROOT, "BACKLOG.md")
-sys.path.insert(0, os.path.join(ROOT, "harness"))
-sys.dont_write_bytecode = True
-import root_index
 FIRST_APP = re.compile(r"^## M\d+ First app first")
 STUCK = re.compile(r" -- stuck: .*$| \(stuck: .*\)$")
 LINE = re.compile(r"^- \[( |x|!)\] (area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)$")
@@ -86,6 +83,10 @@ def first_rank(items, first_items):
 
 
 def commit_backlog(text, message):
+    # Only a commit needs it: a copy of this file alone still lists a queue.
+    sys.path.insert(0, os.path.join(ROOT, "harness"))
+    sys.dont_write_bytecode = True
+    import root_index
     # Never include someone else's pending changes in the commit or its rollback.
     dirty = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--", "BACKLOG.md"],
                            check=True, stdout=subprocess.PIPE, env=dict(os.environ, GIT_OPTIONAL_LOCKS="0")).stdout
