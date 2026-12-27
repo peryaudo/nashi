@@ -2856,7 +2856,7 @@ class Runner:
             self.signatures = self.package_signatures(list(own.values()))
             owners = {probe.id: index for index, (_, part) in enumerate(parts) for probe in part}
             self.owners, self.lists = owners, {}
-            self.normal = self.normalized(probes, self.signatures, parts)
+            self.normal = self.normalized(probes, self.signatures, parts if self.checks_first and self.kind == "target" else ())
             first = None
             if os.path.lexists(self.list_path()):
                 try:

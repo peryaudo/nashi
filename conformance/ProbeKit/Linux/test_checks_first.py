@@ -203,8 +203,12 @@ class Divided(Case):
     def test_divided_hosts_write_the_serial_results(self):
         self.probes()
         names = self.NAMES + ["Beta/One/fine"]
-        serial = at_once.new_runner(self.made, False)
-        serial.kind = "target"
+        serial = at_once.command().AreaRunner(
+            self.made.root, {"Alpha/One", "Beta/One"}, True,
+            gateway=[self.made.path("gateway")], registry=self.made.runner.registry,
+            limiter=[], at_once=False,
+        )
+        serial.part_probes = self.made.part_probes
         with unittest.mock.patch("sys.stderr", io.StringIO()):
             serial.run().close()
         self.assertEqual(self.launched(), [self.NAMES])

@@ -249,7 +249,7 @@ class Twins(unittest.TestCase):
             self.assertEqual(outcomes[1][1], expect_stop)
         for parts in ((".build", "conform", "conformance", "holdout", "results"), (".build", "conform", "results")):
             self.assertEqual(files_below(self.serial.path(*parts)), files_below(self.at_once.path(*parts)))
-        listed = [os.path.join(made.root, ".build", "conform", "conformance", "holdout", "excluded.json") for made in (self.serial, self.at_once)]
+        listed = [made.runner.list_path() for made in (self.serial, self.at_once)]
         if expect_stop is not None:
             # The parts at once that another part's stop ended kept what they had found; nothing else differs.
             return self.at_once.errors
@@ -270,10 +270,10 @@ class SameAsSerialStops(Twins):
     def test_a_list_that_cannot_be_read_or_is_of_an_earlier_format_is_settled_as_serially(self):
         self.both(self.probes)
         self.run_both(kinds=(runner.PUBLIC, runner.HOLDOUT))
-        listed = (".build", "conform", "conformance", "holdout", "excluded.json")
+        listed = (*self.at_once.runner.sealed_parts, self.at_once.runner.list_name)
         self.both(lambda made: made.write("/".join(listed), "{not json"))
         said = self.run_both(kinds=(runner.PUBLIC, runner.HOLDOUT))
-        self.assertEqual(said.count("it is ignored and written again"), 1)
+        self.assertEqual(said.count("it is ignored and written again"), 1, said)
         self.assertEqual(self.serial.errors.count("it is ignored and written again"), 1)
 
         def former(made):
