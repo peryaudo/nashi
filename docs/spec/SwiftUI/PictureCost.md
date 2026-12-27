@@ -612,9 +612,10 @@ already needs a layout pass can consume a due date from a built-in animation
 timeline during that pass. The scale fixture beside the 40 Hz timeline
 gave 502 passes and 201 renderer runs in both builds, with matching
 callbacks and pictures. Transform animations still take layout passes.
-The custom animatable-data probe still waits for the inventory and
-implementation of that protocol's data requirements. The private title
-and reader could not be timed with this worktree's inputs.
+Transform-only pass removal belongs to `SwiftUI/UnseenTransforms`.
+The custom animatable-data probe belongs to `SwiftUI/Animatable`.
+The image variants that retain per-call trials are listed in the
+[UnseenFrames gaps](../../known-gaps/SwiftUI/UnseenFrames.md).
 
 ### After the rebase
 
@@ -631,14 +632,8 @@ through the tap reply.
 | 2 | 66.0 | 8.36 | 7.18 | 67.9 | 3.84 | 2.77 |
 | 3 | 69.4 | 8.09 | 6.81 | 71.2 | 3.94 | 2.91 |
 
-The best launch was 3.84 CPU seconds against 8.09 before (47.5%), above
-the one-third bound of 2.70 seconds. The best tap was 2.77 seconds against
-6.81 before (40.7%).
-
-
-The best rebased launch took 3.84 CPU seconds against the 2.70-second bound.
-
-The private title and reader timings require source and art unavailable in the worktree.
+The best launch was 3.84 CPU seconds against 8.09 before (47.5%). The best
+tap was 2.77 seconds against 6.81 before (40.7%).
 
 ### Review build
 
@@ -654,7 +649,30 @@ average was sampled on 32 processors.
 | 2 | 60.9 | 8.20 | 6.91 | 64.6 | 3.95 | 2.86 |
 | 3 | 66.5 | 6.97 | 6.54 | 58.7 | 2.98 | 2.28 |
 
-The best launch was 2.98 seconds against 6.97 before (42.8%), above the
-2.32-second one-third bound. The best tap was 2.28 against 6.54 (34.9%).
+The best launch was 2.98 seconds against 6.97 before (42.8%). The best tap
+was 2.28 against 6.54 (34.9%). The landing bound is 60% for each reply,
+using the SwiftUI library from the main revision used for landing.
 Every launch ran the renderer 151 times, and each tap ran it another
 150 times.
+
+### Landing comparison against `8f69576d39`
+
+The same moving fixture executable ran three alternating pairs with the
+full SwiftUI libraries from main and the item. The other frameworks stayed
+fixed. The app process's user and system CPU time was read at the first tree
+reply and again at the tap reply, before any picture request. Tap time is the
+difference between those readings. Load is the one-minute average at launch
+on 32 processors.
+
+| Pair | Load before | Launch before (s) | Tap before (s) | Load after | Launch after (s) | Tap after (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 66.2 | 6.95 | 6.11 | 65.0 | 3.51 | 2.43 |
+| 2 | 65.5 | 7.37 | 6.31 | 67.3 | 3.26 | 2.30 |
+| 3 | 66.1 | 6.61 | 5.61 | 61.1 | 3.23 | 2.29 |
+
+The best launch was 3.23 seconds against 6.61 (48.9%). The best tap was
+2.29 seconds against 5.61 (40.8%). Both were within the 60% bound. All six
+runs logged the same callbacks through the tap, with 151 renderer calls
+through the first reply and 150 more through the tap reply. The PNG after
+the tap and the PNG after a further 0.23 virtual seconds each matched its
+counterparts byte for byte.

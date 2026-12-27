@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps for SwiftUI/UnseenFrames
 
-The pre-change public Canvas run reported 57 passes and 27 failures.
+The pre-change and full-build item public Canvas runs each reported 57
+passes and the same 27 failures.
 The existing [Canvas gaps](Canvas.md) give the recorded and target values
 for these single-pixel differences. This item changes what it costs to
 record a draw.
@@ -33,6 +34,12 @@ record a draw.
 - `SwiftUI/Canvas/stroke_under_scale`
 - `SwiftUI/Canvas/style_shading_unit_rectangle`
 - `SwiftUI/Canvas/text_at_anchor_points`
+
+## Image trials
+
+Tinted, template, appearance-dependent and callback-backed images keep their
+per-call trials. The fixed-image trial cache covers images whose resolved input
+can be reused across renderer runs.
 
 ## A schedule date together with an animation step
 
