@@ -46,3 +46,23 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:228: The color of the selected item's image and title of a `TabView` under `tint(_:)` with a gray, black or white color, a color with an opacity below 1, or a color outside sRGB: the target shifts the lightness as it does for the recorded tints.
 - `tree_compact_height` depends on the declaration of `UITraitOverrides.verticalSizeClass` in UIKit's trait override area.
   The oracle reports a compact window trait and an 83-point bar, so the portrait probe does not exercise the landscape plate.
+
+## Window-tree probes with frame differences
+
+- `tree_five_symbol_tabs` and `tree_selection_change` differ in horizontal symbol placement. The first and third image origins in
+  the five-item tree are 47 and 186.5 on iOS and 46.33 and 187 on the target. The first and third in the selection tree are
+  98 and 273 on iOS and 98.67 and 272.33 on the target. The target aligns the image to the screen's pixel grid around each
+  item's middle. Recordings that swap symbols between slots and change the screen width could distinguish symbol offsets
+  from item alignment.
+- `tree_three_tabs_tinted` records a selected view 122.67 points wide beside a long title. The target's available-width
+  distribution and substitute font give 107.02. The first and last images are at 71 and 302.33 on iOS and at 63.33 and
+  310.33 on the target. A series of title lengths in each slot, with all item and title frames recorded, could distinguish
+  equal-width compression from a width based on the title's measurement.
+- `tree_title_or_image_badges` differs in badge width and horizontal placement. For the word badge and the two-digit badge,
+  iOS records widths of 25.67 and 13.33 and starts of 215.33 and 302.33. The target uses its font measurements around the
+  painted badge center, giving widths of 29.33 and 17.67 and starts of 213.83 and 301.17. The selected view also starts at
+  68 on iOS and 68.5 on the target. Recordings with more badge strings, multiple lengths and the badge's enclosing frame
+  could separate text measurement from placement and rounding.
+- `tree_scroll_view_under_bar` matches the three edge-effect frames. Its scroll indicator starts at 53.67 and is 367.67 points
+  high on iOS, while the target's existing scroll indicator starts at 3 and is 434.67 high. Measurements at rest with
+  different content heights and widths, with and without the tab bar, could distinguish inset and track-length rules.
