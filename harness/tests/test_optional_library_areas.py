@@ -172,15 +172,19 @@ class OptionalAreas(test_modules.CommandCase):
                     os.mkfifo(path)
                 elif kind == "directory":
                     path.mkdir()
-                code, _, error = self.conform("--optional-libraries")
-                self.assertEqual(code, 2)
-                self.assertIn(LIST, error)
-                if other is not None:
-                    other.unlink()
-                if kind == "directory":
-                    path.rmdir()
-                elif kind in ("fifo", "symlink"):
-                    path.unlink()
+                try:
+                    code, _, error = self.conform("--optional-libraries")
+                    self.assertEqual(code, 2)
+                    diagnostic = (f"{other.relative_to(self.tree.root)} differs only in case from {path.name}"
+                                  if kind == "case" else LIST)
+                    self.assertIn(diagnostic, error)
+                finally:
+                    if other is not None:
+                        other.unlink()
+                    if kind == "directory":
+                        path.rmdir()
+                    elif kind in ("fifo", "symlink"):
+                        path.unlink()
 
 
 if __name__ == "__main__":

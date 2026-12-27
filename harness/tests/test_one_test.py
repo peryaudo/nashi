@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 import aac_library
 import build_units
 from hang_limit import HANG_LIMIT
+import optional_libraries
 
 COPIED = ("Makefile", "tools/build", "harness/env.sh", "harness/limited", "harness/checkout_env.py",
           "harness/aac_library.py", "harness/check_details.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
@@ -110,6 +111,9 @@ class OneTest(unittest.TestCase):
         for unit in ("frameworks", "QuartzCore", "NashiPublicSuffixes", "UIKit", *inventory["TARGET_SWIFT_MODULES"], *inventory["TARGET_EXECUTABLES"]):
             cls.write(".build/nashi-target/records/%s.json" % unit,
                       json.dumps(dict(version=1, inputs="", read={}, outputs={}, interface="")))
+        libraries = {name: optional_libraries.available(name, HANG_LIMIT) for name in optional_libraries.PACKAGES}
+        cls.write(".build/nashi-target/frameworks/" + optional_libraries.RECORD,
+                  optional_libraries.encode(libraries))
         # None of them was kept, so they are up to date under the checks' NASHI_EVERY_UNIT too.
         cls.write(".build/nashi-target/all-made", "")
         cls.write(".build/nashi-target/frameworks/aac-input", build_units.digest(aac_library.discover().key))
