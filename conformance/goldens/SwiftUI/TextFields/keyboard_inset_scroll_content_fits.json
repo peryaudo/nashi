@@ -1,0 +1,117 @@
+{
+  "probe": "SwiftUI/TextFields/keyboard_inset_scroll_content_fits",
+  "records": [
+    {
+      "key": "rest.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rest.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 120.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 84.0, 0.0]
+      ]
+    },
+    {
+      "key": "rest.frames",
+      "kind": "geometry",
+      "value": {
+        "button": [372.666667, 807.333333, 17.333333, 15.333333],
+        "field": [12.0, 804.0, 352.666667, 22.0],
+        "row": [0.0, 790.0, 402.0, 50.0]
+      }
+    },
+    {
+      "key": "rest.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "focused.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focused.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 120.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 385.0, 0.0]
+      ]
+    },
+    {
+      "key": "focused.frames",
+      "kind": "geometry",
+      "value": {
+        "button": [372.666667, 506.333333, 17.333333, 15.333333],
+        "field": [12.0, 504.666667, 352.666667, 18.666667],
+        "row": [0.0, 489.0, 402.0, 50.0]
+      }
+    },
+    {
+      "key": "focused.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "typed.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "typed.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 120.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 385.0, 0.0]
+      ]
+    },
+    {
+      "key": "typed.frames",
+      "kind": "geometry",
+      "value": {
+        "button": [372.666667, 506.333333, 17.333333, 15.333333],
+        "field": [12.0, 504.666667, 352.666667, 18.666667],
+        "row": [0.0, 489.0, 402.0, 50.0]
+      }
+    },
+    {
+      "key": "typed.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "resigned.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "resigned.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 120.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 84.0, 0.0]
+      ]
+    },
+    {
+      "key": "resigned.frames",
+      "kind": "geometry",
+      "value": {
+        "button": [372.666667, 807.333333, 17.333333, 15.333333],
+        "field": [12.0, 805.666667, 352.666667, 18.666667],
+        "row": [0.0, 790.0, 402.0, 50.0]
+      }
+    },
+    {
+      "key": "resigned.first",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a61ec5855f90ee9ebd55c6f111328f526b458a0003f82dc1f9dec1863ff15628"
+}
