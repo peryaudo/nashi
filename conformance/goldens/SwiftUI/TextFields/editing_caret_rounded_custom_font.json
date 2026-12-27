@@ -1,0 +1,948 @@
+{
+  "probe": "SwiftUI/TextFields/editing_caret_rounded_custom_font",
+  "records": [
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 34.0]
+    },
+    {
+      "key": "empty.displayScale",
+      "kind": "geometry",
+      "value": 3.0
+    },
+    {
+      "key": "empty.font",
+      "kind": "geometry",
+      "value": [19.0, 16.717773, -2.282227, 0.0, 19.0]
+    },
+    {
+      "key": "empty.textRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "empty.editingRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "empty.caretStart",
+      "kind": "geometry",
+      "value": [0.0, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "empty.caretEnd",
+      "kind": "geometry",
+      "value": [0.0, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "empty.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.0.inField",
+      "kind": "geometry",
+      "value": [7.0, 6.0, 2.0, 22.0]
+    },
+    {
+      "key": "empty.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "empty.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.1.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "empty.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.2.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "empty.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.3.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "empty.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.4.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "empty.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.5.inField",
+      "kind": "geometry",
+      "value": [8.0, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "empty.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.6.inField",
+      "kind": "geometry",
+      "value": [8.0, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "empty.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "inserted.bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 34.0]
+    },
+    {
+      "key": "inserted.displayScale",
+      "kind": "geometry",
+      "value": 3.0
+    },
+    {
+      "key": "inserted.font",
+      "kind": "geometry",
+      "value": [19.0, 16.717773, -2.282227, 0.0, 19.0]
+    },
+    {
+      "key": "inserted.textRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "inserted.editingRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "inserted.caretStart",
+      "kind": "geometry",
+      "value": [0.0, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "inserted.caretEnd",
+      "kind": "geometry",
+      "value": [46.666667, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "inserted.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "inserted.0.inField",
+      "kind": "geometry",
+      "value": [7.0, 6.0, 2.0, 22.0]
+    },
+    {
+      "key": "inserted.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "inserted.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "inserted.1.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "inserted.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "inserted.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "inserted.2.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "inserted.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "inserted.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "inserted.3.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "inserted.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "inserted.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "inserted.4.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "inserted.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "inserted.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "inserted.5.inField",
+      "kind": "geometry",
+      "value": [8.0, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "inserted.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "inserted.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "inserted.6.inField",
+      "kind": "geometry",
+      "value": [8.0, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "inserted.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "inserted.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "inserted.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inserted.text",
+      "kind": "value",
+      "value": "Nashi"
+    },
+    {
+      "key": "beforeReturn.bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 34.0]
+    },
+    {
+      "key": "beforeReturn.displayScale",
+      "kind": "geometry",
+      "value": 3.0
+    },
+    {
+      "key": "beforeReturn.font",
+      "kind": "geometry",
+      "value": [19.0, 16.717773, -2.282227, 0.0, 19.0]
+    },
+    {
+      "key": "beforeReturn.textRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "beforeReturn.editingRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "beforeReturn.caretStart",
+      "kind": "geometry",
+      "value": [0.0, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "beforeReturn.caretEnd",
+      "kind": "geometry",
+      "value": [46.666667, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "beforeReturn.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "beforeReturn.0.inField",
+      "kind": "geometry",
+      "value": [53.5, 6.0, 2.0, 22.0]
+    },
+    {
+      "key": "beforeReturn.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "beforeReturn.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "beforeReturn.1.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "beforeReturn.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "beforeReturn.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "beforeReturn.2.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "beforeReturn.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "beforeReturn.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "beforeReturn.3.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "beforeReturn.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "beforeReturn.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "beforeReturn.4.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "beforeReturn.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "beforeReturn.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "beforeReturn.5.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeReturn.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "beforeReturn.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "beforeReturn.6.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeReturn.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "beforeReturn.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "beforeReturn.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeReturn.text",
+      "kind": "value",
+      "value": "Nashi"
+    },
+    {
+      "key": "returned.bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 34.0]
+    },
+    {
+      "key": "returned.displayScale",
+      "kind": "geometry",
+      "value": 3.0
+    },
+    {
+      "key": "returned.font",
+      "kind": "geometry",
+      "value": [19.0, 16.717773, -2.282227, 0.0, 19.0]
+    },
+    {
+      "key": "returned.textRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "returned.editingRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "returned.caretStart",
+      "kind": "geometry",
+      "value": [0.0, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "returned.caretEnd",
+      "kind": "geometry",
+      "value": [46.666667, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "returned.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "returned.0.inField",
+      "kind": "geometry",
+      "value": [53.5, 6.0, 2.0, 22.0]
+    },
+    {
+      "key": "returned.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "returned.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "returned.1.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "returned.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "returned.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "returned.2.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "returned.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "returned.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "returned.3.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "returned.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "returned.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "returned.4.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "returned.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "returned.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "returned.5.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "returned.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "returned.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "returned.6.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "returned.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "returned.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "returned.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned.text",
+      "kind": "value",
+      "value": "Nashi"
+    },
+    {
+      "key": "settled.bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 34.0]
+    },
+    {
+      "key": "settled.displayScale",
+      "kind": "geometry",
+      "value": 3.0
+    },
+    {
+      "key": "settled.font",
+      "kind": "geometry",
+      "value": [19.0, 16.717773, -2.282227, 0.0, 19.0]
+    },
+    {
+      "key": "settled.textRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "settled.editingRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "settled.caretStart",
+      "kind": "geometry",
+      "value": [0.0, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "settled.caretEnd",
+      "kind": "geometry",
+      "value": [46.666667, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "settled.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "settled.0.inField",
+      "kind": "geometry",
+      "value": [53.5, 6.0, 2.0, 22.0]
+    },
+    {
+      "key": "settled.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "settled.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "settled.1.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "settled.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "settled.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "settled.2.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "settled.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "settled.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "settled.3.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "settled.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "settled.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "settled.4.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "settled.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "settled.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "settled.5.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "settled.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "settled.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "settled.6.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "settled.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "settled.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "settled.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settled.text",
+      "kind": "value",
+      "value": "Nashi"
+    },
+    {
+      "key": "resignation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned.bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 34.0]
+    },
+    {
+      "key": "resigned.displayScale",
+      "kind": "geometry",
+      "value": 3.0
+    },
+    {
+      "key": "resigned.font",
+      "kind": "geometry",
+      "value": [19.0, 16.717773, -2.282227, 0.0, 19.0]
+    },
+    {
+      "key": "resigned.textRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "resigned.editingRect",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 388.0, 30.0]
+    },
+    {
+      "key": "resigned.caretStart",
+      "kind": "geometry",
+      "value": [0.0, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "resigned.caretEnd",
+      "kind": "geometry",
+      "value": [46.666667, 4.666667, 2.0, 20.666667]
+    },
+    {
+      "key": "resigned.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.0.inField",
+      "kind": "geometry",
+      "value": [53.5, 6.0, 2.0, 22.0]
+    },
+    {
+      "key": "resigned.0.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.1.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "resigned.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.2.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "resigned.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.3.inField",
+      "kind": "geometry",
+      "value": [7.0, 2.0, 2.0, 0.0]
+    },
+    {
+      "key": "resigned.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.4.inField",
+      "kind": "geometry",
+      "value": [-0.25, -11.5, 16.5, 16.5]
+    },
+    {
+      "key": "resigned.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.5.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "resigned.5.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.6.inField",
+      "kind": "geometry",
+      "value": [54.5, 31.0, 0.0, 0.0]
+    },
+    {
+      "key": "resigned.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "resigned.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.text",
+      "kind": "value",
+      "value": "Nashi"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "618567d573f98de1eb8dcc50900008f2c4609f5afdb023c811775d31b5b483b1"
+}
