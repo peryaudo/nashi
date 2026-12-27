@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Lands one item on main: harness/land <id> [--listed] [--command <shell-command>], run from the root checkout.
+"""Lands one item on main from the root checkout. See harness/land-result.md for options.
 
 Rebase the item's branch onto main, run `make check` in its worktree, then, under the lock of
 harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
@@ -586,8 +586,21 @@ def main():
     listed = arguments[1:2] == ["--listed"]
     if listed:
         del arguments[1]
+    unmet_notes = {}
+    if arguments[1:2] == ["--unmet-notes"]:
+        from flow_common import committed_unmet_note, parse_json, unmet_lines, unmet_note_path
+
+        try:
+            unmet_notes = parse_json(arguments[2])
+            if (not isinstance(unmet_notes, dict) or not unmet_notes
+                    or not all(unmet_lines(point) == [point] and "\0" not in point and unmet_note_path(path)
+                               for point, path in unmet_notes.items())):
+                raise ValueError("expected a nonempty object mapping points to note paths")
+        except (IndexError, ValueError, RecursionError) as error:
+            sys.exit(f"land: invalid --unmet-notes: {error}")
+        del arguments[1:3]
     if len(arguments) != 1 and not (len(arguments) == 3 and arguments[1] == "--command" and arguments[2]):
-        sys.exit("usage: harness/land <id> [--listed] [--command <shell-command>]")
+        sys.exit("usage: harness/land <id> [--listed] [--unmet-notes <json>] [--command <shell-command>]")
     item = arguments[0]
     command = arguments[2] if len(arguments) == 3 else None
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -619,6 +632,12 @@ def main():
 
     def build_reads(*revisions):
         return any(BUILD_READS.match(path) for path in changed_paths(*revisions))
+
+    def note_git(*args, exits=(0,)):
+        result = git(wt, *args, check=False)
+        if result.returncode not in exits:
+            raise ValueError(f"git {args[0]} exited {result.returncode} while checking an open goal note")
+        return result
 
     def main_of_tip():
         return git(wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
@@ -1039,7 +1058,7 @@ def main():
             if line is None:
                 # Held until this process ends; the kernel frees the lock of a killed holder.
                 began = time.monotonic()
-                offer = None if command is not None or special(item) else head_of(wt)
+                offer = None if command is not None or unmet_notes or special(item) else head_of(wt)
                 try:
                     line, others, unread, ticket = landing_line.enter(root, item, offer)
                 except (landing_line.LineError, landing_group.GroupError, OSError) as error:
@@ -1096,6 +1115,12 @@ def main():
                     # Run outside the main lock again on the newly rebased tip.
                     continue
                 if root_clean():
+                    try:
+                        if any(not committed_unmet_note(note_git, path, point)
+                               for point, path in unmet_notes.items()):
+                            return end("unmet-note-missing")
+                    except ValueError as error:
+                        return end("error", reason=str(error))
                     target = branch
                     if item in listed_repairs(root):
                         commit = git(root, "rev-parse", branch).stdout.strip()

@@ -411,7 +411,8 @@ a new streak. Goal findings have the separate stopping rule below.
   recorded message, except for [an old base](#an-old-base-under-unmet-work).
 - Otherwise, if the implementer returns `unmet` without `probeFindings`, the flow
   asks once in the same session whether a probe could settle the issue. If the second answer still has `unmet`
-  without findings, the flow stops with that reason, except for [an old base](#an-old-base-under-unmet-work).
+  without findings, the flow checks for [an old base](#an-old-base-under-unmet-work)
+  and then applies [the unmet review rule](#unmet-work-and-open-goal-points-adr-0151-adr-0167-and-adr-0404).
   Findings go through the regular probe repair loop. An answered finding raised again still stops immediately.
 - The flow compares nonempty `probeFindings` reports from Work as sets
   of finding strings across the run. As with lint failures, a report
@@ -450,10 +451,9 @@ remains after a hook rule's message, and the
 branch lacks commits of main, the flow rebases the branch as
 [Start does](#rebase-kept-branches-before-the-first-build), with the same
 rebase records, dirty repairs, conflict owners and conflict limit. It then
-asks the implementer once more in the same session, naming the points left
-open, the branch's new tip and main's tip. If that answer still has `unmet`
-without findings, or the branch already held main's tip, the run ends `stuck`
-with `unmet`. This happens at most once in a run.
+asks the implementer once more in the same session, naming the remaining
+points, the branch's new tip and main's tip. This happens at most once in a run.
+If unmet remains, the same eligibility rule applies as on a current branch.
 
 Uncommitted work is never set aside or overwritten by the rebase. The dirty
 repair of this rebase asks the implementer to commit all of it and discard
@@ -465,12 +465,38 @@ already requested, then checks the goldens, before the question. When the
 rebase for an old base runs inside a Start rebase's repair, the areas are
 left to Start, which requests them as after any Start conflict.
 
-## Unmet work and open goal points (ADR-0151 and ADR-0167)
+## Unmet work and open goal points (ADR-0151, ADR-0167 and ADR-0404)
 
-A nonempty `unmet` from a worker in either flow ends the run `stuck` with
-that text as the reason. It describes what the worker could not do of
-the work this step was given and why later phases cannot go on from it.
-What a later phase supplies is never `unmet`. The branch stays available.
+`unmet` describes what the worker could not do of the work it was given.
+What a later phase supplies is never `unmet`. After the probe question
+and any old-base retry, remaining implementer unmet in Work goes to
+Review for a fix or area with a committed diff, a clean worktree and a
+passing Work build on the changed branch. Otherwise the run ends stuck
+and keeps the branch. An unmet after a recorded hook refusal follows the
+hook refusal path, and app and fuzz runs keep their existing stop.
+
+The implementer gives one point per nonblank line and reuses its text on
+retry. Review receives the numbered points and previous verdicts with the
+ordinary diff and goal. Its answer includes an `unmetVerdicts` array with
+one entry per undecided point. Each entry has `number`, `verdict` and
+`reason`. An `open` verdict also gives `file`. A missing or duplicate
+required verdict invalidates the answer. Verdicts stay outside the findings file.
+
+An open verdict follows the conditions of ADR-0404. The named gaps file,
+spec memo or `DECISIONS.md` must contain the point verbatim in the committed
+tree. The flow requests the note from the implementer if missing and checks
+for it before landing. A holds verdict goes to the implementer once as
+a must-fix `Goal unmet:` finding. Another report of that point by the
+implementer, or another holds verdict, ends the run stuck with the earlier
+reason and the new report. Later reviews receive the verdicts. They omit
+a held point if repaired and give its current verdict if still outstanding.
+
+Work and Review checkpoints with these points carry
+`work_result: {"unmetReview": {...}}`, mapping each point's text to an empty
+object while pending, or to its verdict fields without the number. All
+landing checks still run. A landed result gives the planner
+`forPlanner.openUnmet`, an array with the point text, verdict, reason and
+file. The planner decides how to queue each point.
 
 The optional `open` array records points of the goal that later phases
 still have to make true or verify. The flow retains each point verbatim

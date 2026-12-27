@@ -25,6 +25,10 @@ definition (`.claude/agents/nashi-reviewer.md`), not of the hook. The file
 is one JSON array, UTF-8, of exactly the finding objects of the reviewer's answer, in the same
 order, with the same keys and values.
 
+The separate `unmetVerdicts` field of a review answer is specified in
+[item result](item-result.md#unmet-work-and-open-goal-points-adr-0151-adr-0167-and-adr-0404).
+Only the ordinary `findings` array goes in this file.
+
 A finding may hold `gaps`, a string `docs/known-gaps/<Module>/<Area>.md`: the reviewer's mark, in a
 closed probe set (PROMPT.md §7.6, "Bound of the review"), of a finding that would need a new probe or
 an oracle request the flow cannot make. The flows treat such a finding as not must-fix. It comes with

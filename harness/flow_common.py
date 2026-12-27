@@ -26,10 +26,29 @@ LANDING_JUDGES = ("What you cannot check yourself, such as the pass rates of an 
                   "and does not belong in `unmet`.")
 IMPLEMENTER_GOAL = (UNMET + " In open, list any points of the item's goal that only the landing's judges can verify. "
                     + LANDING_JUDGES)
+UNMET_REVIEW_GUIDANCE = ("Report each remaining unmet point on its own line. "
+                         "Reuse the exact line for a point a reviewer already judged.")
 
 # The build of an item's start where its first Work step is the implementer's: of that step's kind
 # (harness/build-kinds.md). Where only a full build can be made, tools/build makes that.
 WORK_BUILD = "NASHI_BUILD_KIND=work make build"
+
+
+def unmet_lines(unmet):
+    return [line.strip() for line in unmet.splitlines() if line.strip()]
+
+
+def unmet_note_path(path):
+    return isinstance(path, str) and re.fullmatch(
+        r"DECISIONS\.md|docs/(?:known-gaps|spec)/[\w-]+/[\w.-]+\.md", path, re.ASCII)
+
+
+def committed_unmet_note(git, path, point):
+    """Check the committed regular file, including when landing just rebased it."""
+    entry = git("ls-tree", "HEAD", "--", path).stdout
+    if entry.partition(" ")[0] not in ("100644", "100755"):
+        return False
+    return git("grep", "-q", "-I", "-F", "-e", point, "HEAD", "--", path, exits=(0, 1)).returncode == 0
 
 # What can change a verdict besides the judged code (harness/item-result.md, earlier verdicts).
 # The judge's directories are taken whole: a list of single tools would miss one.
@@ -588,6 +607,7 @@ class ItemStart:
         self.next_probe_number = 1
         self.work_probe_numbers = set()
         self.open_points = list(args.get("open_points", []))
+        self.unmet_points = dict(args.get("startup", {}).get("unmet_points", {}))
         self.sent_exchanges = set()
         self.last_review = ""
         self.review_history = []
@@ -621,6 +641,11 @@ class ItemStart:
             result["_end_kind"] = kind
         if failure:
             result["_end_failure"] = failure
+        if status == "landed":
+            points = [dict(point=point, **decision) for point, decision in self.unmet_points.items()
+                      if decision.get("verdict") == "open"]
+            if points:
+                self.planner.update(item=self.item, status=status, openUnmet=points)
         if self.planner:
             result["forPlanner"] = self.planner
         if status in WAITING and self.probes_closed():
@@ -640,7 +665,9 @@ class ItemStart:
     def resume_from(self):
         phase, completed = self.steps.resume_from(self.wt, self.kept)
         self.open_points.extend(completed.get("open", []))
-        self.planner.update(completed.get("work_result") or {})
+        result = dict(completed.get("work_result") or {})
+        self.unmet_points.update(result.pop("unmetReview", {}))
+        self.planner.update(result)
         return phase
 
     def completed(self, phase):
@@ -650,6 +677,8 @@ class ItemStart:
         result = None
         if self.kind in ("app", "fuzz") and "exit" in self.planner:
             result = {key: self.planner[key] for key in ("item", "exit", "result", "fuzz") if key in self.planner}
+        elif self.unmet_points:
+            result = {"unmetReview": self.unmet_points}
         self.steps.completed(phase, self.wt, self.open_points, result)
 
     def enter(self, phase):
@@ -864,7 +893,7 @@ class ItemStart:
             if self.probes_closed():
                 task += "\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of the review)."
         if phase == "Work" and self.records_apps():
-            task += "\n" + self.app_recording_guidance()
+            task += "\n" + self.app_recording_guidance() + "\n" + UNMET_REVIEW_GUIDANCE
         if phase == "Work" and self.records_private():
             task += "\n" + PRIVATE_SCENARIO_GUIDANCE
         if phase == "Work" and (running := self.steps.running_declarations()):
@@ -901,6 +930,17 @@ class ItemStart:
                 self.steps.stop_refused(refusal, done["unmet"])
             self.stuck(done["unmet"])
 
+        def check_returned():
+            if phase != "Work" or not done.get("unmet"):
+                return
+            for point in unmet_lines(done["unmet"]):
+                decision = self.unmet_points.get(point, {})
+                if decision.get("verdict") == "holds":
+                    reason = f"Goal unmet: {point}\nReviewer: {decision['reason']}\nImplementer: {done['unmet']}"
+                    if self.planner:
+                        self.planner.update(status="stuck", reason=reason)
+                    self.stuck(reason)
+
         def ask_again(question, history):
             nonlocal done, given, refusal
             self.open_points.extend(open_points("implementer", done))
@@ -917,30 +957,60 @@ class ItemStart:
             reopened.extend(self.collect_implementer_disputes(done, before))
             done = with_reopened(done)
 
+        if not refusal:
+            check_returned()
         if left_unmet() and not refusal:
             ask_again("Could a probe settle what you reported in unmet? "
                       "If so, return it in probeFindings. Otherwise, return the remaining unmet.",
                       "Prior unmet:\n" + self.steps.task_input(done["unmet"], "prior unmet") + "\n")
+            if not refusal:
+                check_returned()
         # A repair that the stale rebase itself asked for leaves the verdict to the question after it.
         if left_unmet() and not self.stale_rebasing:
-            if self.stale_asked or not self.steps.behind_main(self.wt):
-                give_up()
-            unmet = done["unmet"]
-            findings = self.rebase_stale()
-            self.enter(phase)
-            ask_again(MOVED_BASE.format(tip=self.steps.branch_tip(self.wt),
-                                        main=self.steps.main_tip(self.wt),
-                                        unmet=self.steps.task_input(unmet, "points left open")), "")
+            refused_before_rebase = bool(refusal)
+            findings = []
+            if not self.stale_asked and self.steps.behind_main(self.wt):
+                unmet = done["unmet"]
+                findings = self.rebase_stale()
+                self.enter(phase)
+                ask_again(MOVED_BASE.format(tip=self.steps.branch_tip(self.wt),
+                                            main=self.steps.main_tip(self.wt),
+                                            unmet=self.steps.task_input(unmet, "points left open")), "")
+                if not refusal:
+                    check_returned()
             if left_unmet():
-                give_up()
+                if (refused_before_rebase or refusal or phase != "Work" or self.kind not in ("fix", "area")
+                        or not self.defer_unmet(done["unmet"])):
+                    give_up()
             done = dict(done, probeFindings=[*findings, *done.get("probeFindings", [])])
         self.open_points.extend(open_points("implementer", done))
         if self.review_pending and not self.stale_rebasing:
             response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
+            if done.get("unmet"):
+                response["unmet"] = done["unmet"]
             self.record_review_answer("Implementer", response)
             self.review_pending = False
         given = frozenset(number for number in given if number in self.probe_answers)
         return done.get("probeFindings", []), given, done["summary"]
+
+    def defer_unmet(self, unmet):
+        if not self.steps.branch_changes(self.wt, []) or not self.steps.clean_for_unmet_review(self.wt):
+            return False
+        points = unmet_lines(unmet)
+        if not points:
+            return False
+        if self.steps.names_holdout(self.wt, unmet):
+            self.stuck("an unmet goal point names a holdout probe")
+        built = self.run(self.wt, WORK_BUILD)
+        if not built:
+            self.defect("the Work build for unmet review gave no answer")
+        if built["exit"] != 0:
+            self.stuck(f"{unmet}\nWork build failed (exit {built['exit']}): {utf16_tail(built['tail'])}")
+        if not self.steps.clean_for_unmet_review(self.wt):
+            return False
+        for point in points:
+            self.unmet_points.setdefault(point, {})
+        return True
 
     def record_codex_check_failure(self, name, check, detail):
         check.failures += 1
@@ -1008,7 +1078,8 @@ class ItemStart:
         return dict(step=self.step, conflicts=self.conflicts, record_conflicts=self.record_conflicts,
                     early_conflicts=self.early_conflicts, last_dirty=self.last_dirty,
                     dirty_warned=self.dirty_warned, start_findings=self.start_findings,
-                    last_judge=self.last_judge, codex_checks=self.codex_checks, stale_asked=self.stale_asked)
+                    last_judge=self.last_judge, codex_checks=self.codex_checks, stale_asked=self.stale_asked,
+                    unmet_points=self.unmet_points)
 
     def start_worktree(self):
         self.kept = self.steps.kept_branch(self.slug)

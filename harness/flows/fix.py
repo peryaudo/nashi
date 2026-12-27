@@ -8,7 +8,7 @@ from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHO
                          WORK_BUILD, area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
-                         task_prefix, with_history, work_answer_text, work_error)
+                         task_prefix, unmet_note_path, with_history, work_answer_text, work_error)
 
 # Standalone fixes start at Work on any doubt. An area handoff uses the
 # area's selected phase. See harness/item-result.md. Land is always required.
@@ -41,7 +41,14 @@ REVIEW = {
         'gap': { 'type': 'string', 'description': 'with gaps: the unverified behavior, public, without holdout names, source or values' },
         'repeated': { 'type': 'boolean', 'description': 'raised and answered before, with no new golden, test result or changed line that bears on it' },
         'declined': { 'type': 'integer', 'description': 'the number of the probe finding, declined for want of an allowance and listed in the task, that this finding raises again' },
-    }, 'required': ['file', 'problem', 'mustFix', 'where'] } } },
+    }, 'required': ['file', 'problem', 'mustFix', 'where'] } },
+        'unmetVerdicts': {'type': 'array', 'items': {'type': 'object', 'properties': {
+            'number': {'type': 'integer'},
+            'verdict': {'type': 'string', 'enum': ['holds', 'open']},
+            'reason': {'type': 'string'},
+            'file': {'type': 'string', 'description': 'For open, the gaps file, memo or DECISIONS.md'},
+        }, 'required': ['number', 'verdict', 'reason']}},
+    },
     'required': ['findings'],
 }
 
@@ -144,6 +151,34 @@ def review_error(answer):
             return f"findings[{index}].gaps must be docs/known-gaps/<Module>/<Area>.md"
         if "gaps" in finding and not (isinstance(finding.get("gap"), str) and finding["gap"].strip()):
             return f"findings[{index}].gap must state what is unverified"
+
+
+def unmet_verdict_error(answer, points):
+    verdicts = answer.get("unmetVerdicts", [])
+    if not isinstance(verdicts, list):
+        return "unmetVerdicts must be an array"
+    required = {number for number, decision in points.items() if not decision}
+    seen = set()
+    for entry in verdicts:
+        if not isinstance(entry, dict):
+            return "each unmet verdict must be an object"
+        number = entry.get("number")
+        if (type(number) is not int or number not in points or number in seen
+                or points[number].get("verdict") == "open"):
+            return "each unmet verdict must give a distinct pending or held point number"
+        seen.add(number)
+        verdict = entry.get("verdict")
+        if verdict not in ("holds", "open") or not text(entry.get("reason")):
+            return "each unmet verdict needs holds or open and a reason"
+        fields = {"number", "verdict", "reason"}
+        if verdict == "open":
+            fields.add("file")
+            if not unmet_note_path(entry.get("file")):
+                return "an open unmet verdict needs a gaps file, memo or DECISIONS.md"
+        if entry.keys() != fields:
+            return "unexpected fields in unmet verdict"
+    if required - seen:
+        return "missing verdicts for unmet points " + compact(sorted(required - seen))
 
 
 def classification_error(answer, numbers):
@@ -519,6 +554,10 @@ class Item(ItemStart):
 
     def landing_command(self, option=""):
         command = f"harness/land {self.item}{option}"
+        notes = {point: decision["file"] for point, decision in self.unmet_points.items()
+                 if decision.get("verdict") == "open"}
+        if notes:
+            command += " --unmet-notes " + quote(compact(notes))
         if self.kind in ("app", "fuzz"):
             match = re.search(r"`([^`]+)`", self.goal)
             if not match:
@@ -1007,6 +1046,18 @@ class Item(ItemStart):
             rules = self.steps.task_history(rules, "Reopenable declined probe findings:", (
                 f"Probe finding {number}: {self.probe_answers[number].finding}" for number in sorted(reopenable)),
                 sealed=True)
+        unmet = dict(enumerate(self.unmet_points, 1))
+        decisions = {number: self.unmet_points[point] for number, point in unmet.items()}
+        if unmet:
+            points = compact([dict(number=number, point=point, **decisions[number])
+                              for number, point in unmet.items()])
+            rules += ("\nImplementer's unmet points (ADR-0404):\n"
+                + self.steps.task_input(points, "implementer unmet points")
+                + "\nReturn an unmetVerdicts entry for every point without a verdict. "
+                  "For a point with a holds verdict, return holds again if it still blocks the goal, "
+                  "or open if it now qualifies. Omit it if repaired. Keep earlier open verdicts in view. "
+                  "Give the reason and, for open, the documentation path where the point belongs. "
+                  "The flow creates the corresponding repair requests.")
         rules += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
         # The reviewer reads the whole diff, so the oldest exchanges can go when the task would be too long.
         history = ["\n".join(exchange) for exchange in self.review_history]
@@ -1028,6 +1079,10 @@ class Item(ItemStart):
             nonlocal held
             if reason := review_error(answer):
                 return reason
+            if reason := unmet_verdict_error(answer, decisions):
+                return reason
+            if answer.get("unmetVerdicts") and self.steps.names_holdout(self.wt, compact(answer["unmetVerdicts"])):
+                return HoldoutAnswer("the reviewer's unmet verdicts name a holdout probe")
             for index, finding in enumerate(answer["findings"]):
                 if "declined" in finding and (finding["declined"] not in reopenable or not finding["mustFix"]
                                               or "gaps" in finding):
@@ -1050,6 +1105,16 @@ class Item(ItemStart):
         if barred:
             self.record_gaps(findings)
         earlier = self.review_exchange
+        # A normal goal finding can also identify an earlier held point.
+        for index, finding in must:
+            if index not in held and finding["problem"].startswith("Goal unmet: "):
+                point = finding["problem"].removeprefix("Goal unmet: ")
+                if self.unmet_points.get(point, {}).get("verdict") == "holds":
+                    self.repeated_unmet(point, finding["problem"])
+        verdict_work = self.apply_unmet_verdicts(unmet, review.get("unmetVerdicts", []))
+        if state == self.reviewed_state and verdict_work and verdict_work == self.previous_verdict_work:
+            self.stuck("The unmet-review repair left the tree unchanged.\n" + compact(verdict_work))
+        self.previous_verdict_work = verdict_work
         unchanged = self.record_review(state, findings, held, must)
         if barred:
             # The unchanged-tree check compares what the owners changed, not this record.
@@ -1059,13 +1124,13 @@ class Item(ItemStart):
         raised = [(i, f) for i, f in must if "declined" in f and i not in held]
         self.gapped -= {f["problem"] for _, f in raised}
         must = self.class_returned([pair for pair in must if pair not in raised], held, earlier, unchanged)
-        if not must and not raised:
+        if not must and not raised and not verdict_work:
             self.previous_goal_findings = set()
             self.last_review = compact([])
             return None, []
         # Keep indexes in the complete review, including findings that need no repair.
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held] + raised
-        code = [f for i, f in must if f.get("where") != "probe" and i not in held]
+        code = [f for i, f in must if f.get("where") != "probe" and i not in held] + verdict_work
         self.last_review = compact(code)
         self.previous_goal_findings = goal_findings - self.gapped
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
@@ -1078,6 +1143,34 @@ class Item(ItemStart):
                     + self.steps.task_input(self.last_review, "must-fix review findings"))
         self.review_pending = bool(task or probes)
         return task, [f for _, f in probes]
+
+    def repeated_unmet(self, point, current):
+        reason = f"Goal unmet: {point}\nEarlier reviewer verdict: {self.unmet_points[point]['reason']}\n{current}"
+        self.end_review(reason, f"Goal unmet: {point}")
+
+    def apply_unmet_verdicts(self, points, verdicts):
+        findings = []
+        for entry in verdicts:
+            point = points[entry["number"]]
+            decision = {key: value for key, value in entry.items() if key != "number"}
+            if decision["verdict"] == "holds":
+                if self.unmet_points[point].get("verdict") == "holds":
+                    self.repeated_unmet(point, f"Reviewer again: {decision['reason']}")
+                findings.append(dict(file="", where="other", mustFix=True,
+                                     problem=f"Goal unmet: {point}", reason=decision["reason"]))
+            self.unmet_points[point] = decision
+        return findings + self.unmet_note_findings()
+
+    def unmet_note_findings(self):
+        return [dict(file=decision["file"], where="other", mustFix=True,
+                     problem=f"Record this open goal point verbatim in {decision['file']} and commit: {point}")
+                for point, decision in self.unmet_points.items()
+                if decision.get("verdict") == "open"
+                and not self.steps.committed_unmet_note(self.wt, decision["file"], point)]
+
+    def unmet_note_repair(self):
+        if findings := self.unmet_note_findings():
+            return "Restore the required open goal notes and commit.\n" + compact(findings)
 
     def reopen_reviewed(self, probes, raised):
         """`probes` with each review finding of `raised` as the new finding it is."""
@@ -1515,6 +1608,8 @@ class Item(ItemStart):
                 for entry in answer["disputes"] if entry["class"] == PROBE_ONLY}
 
     def land(self):
+        if task := self.unmet_note_repair():
+            return task, []
         if task := self.settle_disputes():
             return task, []
         # Track the current streak separately from recurrences across worker repairs.
@@ -1563,6 +1658,8 @@ class Item(ItemStart):
                     return self.repair_landing(output, origin, {}, preland_task=task.rstrip())
                 if land["status"] == "passed":
                     # Pre-landing lints may have rebased the branch.
+                    if task := self.unmet_note_repair():
+                        return task, []
                     if repair := self.check_codex_sessions():
                         self.last_judge = repair
                         return repair, []
@@ -1627,6 +1724,10 @@ class Item(ItemStart):
                 self.finish("landed", land["commit"])
             if status == "error" and code == 1 and text(land.get("reason")):
                 self.landing_error("harness/land", land)
+            if status == "unmet-note-missing":
+                if code == 1 and (task := self.unmet_note_repair()):
+                    return task, []
+                self.defect("invalid unmet-note-missing report from harness/land")
             if status == "conflict":
                 if code != 1 or land.get("item") != self.item or land.get("pending") is not True:
                     self.defect("invalid pending conflict report from harness/land")
@@ -1810,6 +1911,7 @@ class Item(ItemStart):
         self.reviews = 0
         self.review_round = self.steps.review_rounds(self.item)
         self.previous_goal_findings = set()
+        self.previous_verdict_work = []
         # Problem texts of returned review findings this run classed as gaps.
         self.gapped = set()
         self.lints = History()

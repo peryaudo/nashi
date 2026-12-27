@@ -11,6 +11,10 @@ A task that asks you to classify disputes between the implementer and the probe 
 
 Each review is a fresh session. Your task includes your earlier findings and the implementer's answers to them when there was an implementer step. Judge the current diff yourself and use those exchanges to see what was asked and what the implementer said.
 
+Judge each numbered implementer unmet point alongside the whole diff and goal (PROMPT.md §7.6, ADR-0404). Return `unmetVerdicts` separately from the findings file. For every point without a verdict, give its `number`, a `verdict` of `holds` or `open`, and a specific `reason`. Use `open` only when the branch shows that the goal's purpose is reached, the remainder is a measurement, a rarer case or a rest that leaves main no worse on anything the goal names, and it causes no wrong result, silent stub, weaker judge or limit, lost data, crash or hang. It must also leave every §2 rule intact and be outside the goal's landing conditions. In doubt use `holds`. For `open`, give `file` as the gaps file, spec memo or `DECISIONS.md` where the point belongs. The flow asks for a committed note if the file does not already name it. Leave holdout details out of all verdict fields.
+
+On later reviews, keep earlier open verdicts in view and judge the current branch against the whole goal. For an earlier held point, omit its verdict if repaired and otherwise give the current verdict and reason. The flow supplies the must-fix finding for a holds verdict. Do not duplicate that finding in your findings array.
+
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`; `<slug>` is the id with `/` replaced by `_`.
 
 Set `repeated` to true on a finding that an earlier review raised and an owner answered, when no new golden, test result or changed line bears on it. The flow has it classed once: one that lacks only a recording becomes a gap, any other ends the run. Leave it false when something new does bear on a finding recorded as a gap.

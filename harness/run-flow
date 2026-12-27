@@ -510,6 +510,8 @@ class Driver:
             self.journal.invalidate(self.resume.PHASES[self.name][0])
 
     def completed(self, phase, directory, points, work_result):
+        if phase == "Work" and work_result and "unmetReview" in work_result:
+            self.update_metadata(lambda meta: meta.update(workFinished=True))
         if self.journal is None or phase not in self.resume.PHASES[self.name]:
             return
         if points and self.names_holdout(directory, "\n".join(points)):
@@ -612,6 +614,16 @@ class Driver:
             raise Stuck(f"git diff could not compare the item branch with main (exit {done.returncode}): "
                         + self.common.utf16_tail(done.stderr.strip()))
         return done.returncode == 1
+
+    def clean_for_unmet_review(self, directory):
+        return not self.start_git(directory, "status", "--porcelain", "--untracked-files=all",
+                                  private=True).stdout
+
+    def committed_unmet_note(self, directory, path, point):
+        def git(*args, exits=(0,)):
+            return self.start_git(directory, *args, exits=exits, private=True)
+
+        return self.common.committed_unmet_note(git, path, point)
 
     def stop(self, signum, frame):
         sessions = tuple(self.sessions)

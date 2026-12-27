@@ -9,6 +9,8 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
+from flow_common import unmet_lines, unmet_note_path
+
 PHASES = {
     "area": ("Spec and probes", "Oracle", "Work", "Review"),
     "fix": ("Work", "Review"),
@@ -113,11 +115,30 @@ def valid_given(given):
 def valid_work_result(result, item, flow):
     if result is None:
         return True
+    if isinstance(result, dict) and result.keys() == {"unmetReview"}:
+        points = result["unmetReview"]
+        return (isinstance(points, dict) and bool(points)
+                and all(unmet_lines(point) == [point] and valid_unmet_decision(decision)
+                        for point, decision in points.items()))
     return (
         flow == "fix" and isinstance(result, dict)
         and result.keys() in ({"item", "exit", "result"}, {"item", "exit", "result", "fuzz"})
         and result["item"] == item and type(result["exit"]) is int and isinstance(result["result"], str)
         and ("fuzz" not in result or valid_fuzz_stats(result["fuzz"], result["exit"])))
+
+
+def valid_unmet_decision(decision):
+    if not isinstance(decision, dict):
+        return False
+    if not decision:
+        return True
+    reason = decision.get("reason")
+    if not isinstance(reason, str) or not reason.strip():
+        return False
+    if decision.get("verdict") == "holds":
+        return decision.keys() == {"verdict", "reason"}
+    return (decision.get("verdict") == "open" and decision.keys() == {"verdict", "reason", "file"}
+            and bool(unmet_note_path(decision["file"])))
 
 
 # The command and planner contracts are in fuzz/minimize/README.md and item-result.md.

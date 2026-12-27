@@ -344,6 +344,14 @@ inspect unmerged paths, abort the rebase or restore HEAD. These rules also apply
 [A dirty root](#a-dirty-root) and the retry rule in `harness/item-result.md`. A successful merge may
 include a cleanup `warning` or a failed `push` diagnostic.
 
+After the item id and optional `--listed`, the flow can pass
+`--unmet-notes <json>` (ADR-0404). The JSON object maps each open point's
+verbatim text to its gaps file, spec memo or `DECISIONS.md`. Such a landing
+goes alone. Under the main lock after the final rebase, the committed
+regular text files must still contain those points. If any is missing,
+`unmet-note-missing` exits 1 before the fast-forward, and the flow asks
+for a note repair. The ordinary checks and their continuation rules apply.
+
 `waiting-for-oracle` gives the `output` file and `phases.oracle_waiting: true` when the live app-tree
 judge returns status 6 and all other checks pass. The check writes this flag into
 `.build/check-phases.json` because `make` translates a nonzero command exit status. The flow parks

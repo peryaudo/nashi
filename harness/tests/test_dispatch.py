@@ -2180,17 +2180,33 @@ exit $code
         self.assert_asked_on_main(moved, git(self.root, "log", "-1", "--format=%H", "--grep=concurrent edit",
                                              "main").strip())
 
-    def test_unmet_on_a_current_branch_ends_stuck_without_a_rebase(self):
-        result = self.unmet_run({"unmet": "no Type yet"}, {"unmet": "still no Type"})
-        self.assertEqual((result["status"], result["reason"]), ("stuck", "still no Type"))
+    def test_unmet_on_a_current_branch_reaches_review_without_a_rebase(self):
+        self.advance(kept=False)
+        point = "still no Type"
+        verdict = dict(number=1, verdict="open", reason="The required type works.",
+                       file="docs/spec/Foundation/Demo.md")
+        self.scenario({"implementer": {"turns": [{"unmet": "no Type yet"},
+                       {"unmet": point, "write": verdict["file"], "contents": point + "\n"}]},
+                       "reviewer": {"output": json.dumps(dict(findings=[], unmetVerdicts=[verdict]))}})
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(result["forPlanner"]["openUnmet"][0]["point"], point)
         self.assertEqual(len(self.implementer_calls()), 2)
         self.assert_rebases()
 
-    def test_second_unmet_after_the_rebase_ends_stuck_even_if_main_moved_again(self):
-        result = self.unmet_run(self.moves_main(), {"unmet": "still no Type"},
-                                {"unmet": "main lacks it too", "mainEdits": [["main-file", "moved again\n"]]})
-        self.assertEqual((result["status"], result["reason"]), ("stuck", "main lacks it too"))
-        self.assertEqual(len(self.implementer_calls()), 3)
+    def test_second_unmet_after_the_rebase_goes_to_review_even_if_main_moved_again(self):
+        point = "main lacks it too"
+        reason = "The goal requires this type."
+        verdict = dict(number=1, verdict="holds", reason=reason)
+        self.scenario({"implementer": {"turns": [self.moves_main(), {"unmet": "still no Type"},
+                       {"unmet": point, "mainEdits": [["main-file", "moved again\n"]]},
+                       {"unmet": point, "noWrite": True}]},
+                       "reviewer": {"output": json.dumps(dict(findings=[], unmetVerdicts=[verdict]))}})
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertIn(reason, result["reason"])
+        self.assertIn("Implementer: " + point, result["reason"])
+        self.assertEqual(len(self.implementer_calls()), 4)
         self.assertEqual(len(self.rebase_records()), 1)
 
     def test_unmet_on_an_old_branch_resolves_the_rebase_conflict_first(self):
@@ -3298,9 +3314,13 @@ class PhaseResumeTest(Scratch):
 
     def assert_restart_clears_record(self, reason):
         self.item("park")
-        self.scenario({"implementer": {"unmet": "stop before Work ends"}})
+        pending = "Sources/pending.txt"
+        self.scenario({"implementer": {"unmet": "stop before Work ends", "uncommitted": True, "write": pending}})
         start = len(self.calls())
-        status, roles, _, meta = self.run_item("fix")
+        try:
+            status, roles, _, meta = self.run_item("fix")
+        finally:
+            (self.wt / pending).unlink(missing_ok=True)
         self.assertEqual((status, roles, meta["start_phase"], meta["start_reason"]),
                          ("stuck", ["implementer", "implementer"], "Work", reason))
         first, retry = self.calls()[start:]
@@ -3348,7 +3368,10 @@ class PhaseResumeTest(Scratch):
 
     def stuck_over_a_verdict(self):
         """A run that ends stuck as the item's own failure, and the record it leaves."""
-        self.scenario({"implementer": {"unmet": "the rates are too far apart"}})
+        point = "the rates are too far apart"
+        verdict = dict(number=1, verdict="holds", reason="The goal requires the rates to match.")
+        self.scenario({"implementer": {"unmet": point},
+                       "reviewer": {"output": json.dumps(dict(findings=[], unmetVerdicts=[verdict]))}})
         self.assertEqual(self.run_item("fix")[0], "stuck")
         end = self.read_record()["end"]
         tip = git(self.root, "rev-parse", "item/" + self.slug).strip()
@@ -6009,23 +6032,28 @@ else:
                                         "hookRefusal": "current"}, landed=False)
 
     def test_work_hook_refusal_from_earlier_step_does_not_prompt(self):
+        point = "The work remains blocked."
+        verdict = dict(number=1, verdict="holds", reason="The goal requires the blocked work.")
         self.scenario({"implementer": {"turns": [
             {"unmet": "The work is blocked.", "hookRefusal": "earlier"},
-            {"unmet": "The work remains blocked."}]}})
+            {"unmet": point}, {"unmet": point, "noWrite": True}]},
+            "reviewer": {"output": json.dumps(dict(findings=[], unmetVerdicts=[verdict]))}})
         result = self.run_item([])
         self.assertEqual(result["status"], "stuck", result)
-        self.assertEqual(result["reason"], "The work remains blocked.")
+        self.assertIn("Implementer: " + point, result["reason"])
+        self.assertIn(verdict["reason"], result["reason"])
         journal = Path(self.root, "harness/state/dispatch/events.jsonl")
         record = json.loads(journal.read_text())
         self.assertEqual(record["step_id"], "earlier-work-step")
-        self.assert_route(self.work + ["implementer"])
+        self.assert_route(self.work + ["implementer"] + self.review + self.work)
         for call in self.calls():
             self.assertNotIn(self.refusal_question, call["task"])
 
-    def test_unmet_worker_goal_keeps_branch_without_review_or_landing(self):
+    def test_unmet_worker_goal_keeps_dirty_branch_without_review_or_landing(self):
         reason = "The real session could not start.\nThe worker verified the fixture only."
         confirmed = "The required session cannot start and a probe cannot supply it."
-        self.scenario({"implementer": {"turns": [{"unmet": reason}, {"unmet": confirmed}]}})
+        self.scenario({"implementer": {"turns": [
+            {"unmet": reason}, {"unmet": confirmed, "uncommitted": True}]}})
         main = git(self.root, "rev-parse", "main")
         result = self.run_item([])
         self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo", reason=confirmed))
@@ -6036,7 +6064,8 @@ else:
         self.assertNotIn(self.refusal_question, retry["task"])
         self.assertEqual(retry["mode"], "continued")
         self.assertEqual(git(self.root, "rev-parse", "main"), main)
-        self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\nx\n")
+        self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\n")
+        self.assertEqual(Path(self.root, ".worktrees/Foundation_Demo/Sources/demo.txt").read_text(), "x\nx\n")
 
     def test_unmet_observation_becomes_a_probe_finding(self):
         point = "Verify the nonzero input still passes at landing."
