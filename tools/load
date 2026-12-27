@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Whether the machine has room for one more item: prints {"cpu_busy", "work_build",
-"mem_available_gib", "memory_short", "items", "waiting", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
+"cpu_busy_15_min", "mem_available_gib", "memory_short", "items", "waiting", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
 tools/profiler keeps, or over a few seconds sampled here when it is not running. `cpu_busy` is the
 whole; `work_build` is the part of it that the run of the kept work build took, which does not count
 for room (harness/first-build.md, "The run's processor time"), and 0 when that cannot be read. There
@@ -9,6 +9,11 @@ is room while the rest of the CPUs is below CPU_BUSY, the memory available holds
 (ITEM_PEAK_GIB; `memory_short` says that it does not), fewer than NASHI_MAX_ITEMS (default 16) items are at work, and fewer than
 NASHI_MAX_WORKTREES (default 24) item worktrees exist. An item is not at work while it waits for
 the oracle's answer about an area: there is one simulator, and the wait uses nothing here.
+
+Beyond NASHI_FULL_CPU_ITEMS (default 12) items at work there is room only while, besides that, the CPU
+without the kept work build was below CPU_BUSY on average over the last 15 minutes, by the profiler's
+samples; `cpu_busy_15_min` is that average, and null where the samples do not cover the 15 minutes.
+This holds with --first-app too.
 
   tools/load                              room for one more item
   tools/load --beside-first-app           the same for an item that is not of the first rank while the
@@ -20,7 +25,9 @@ the oracle's answer about an area: there is one simulator, and the wait uses not
 
 harness/run-priority.md states the rule."""
 import json
+import math
 import os
+import stat as file_type
 import subprocess
 import sys
 import time
@@ -36,6 +43,8 @@ ITEM_PEAK_GIB = 8  # one `make check` of Foundation peaked at 6.4 GiB (2026-12-0
 WORKTREES = os.path.join(ROOT, ".worktrees")
 SAMPLES = os.path.expanduser("~/.cache/nashi-profiler/utilization.tsv")
 SAMPLE_S = 5  # tools/profiler's interval: each of its samples is the average over that much before it
+CALM_S = 15 * 60
+GAP_S = 60  # samples further apart than this leave time between them uncovered
 
 
 def stat():
@@ -68,6 +77,41 @@ def busy(record):
     return 100.0 * (1 - (idle2 - idle) / ticks), run
 
 
+def calm_busy(record):
+    """CPU busy % without the run of `record`, on average over the last CALM_S, or None where the
+    profiler's samples do not cover that time."""
+    try:
+        with open(SAMPLES, opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)) as f:
+            if not file_type.S_ISREG(os.fstat(f.fileno()).st_mode):
+                raise ValueError("not a regular file")
+            lines = f.readlines()[-400:]
+        rows = []
+        for line in lines:
+            if line.endswith("\n"):  # the profiler may be writing the last one
+                words = line.split("\t")
+                row = float(words[0]), float(words[1])
+                if not all(map(math.isfinite, row)):
+                    raise ValueError("a sample that is not finite")
+                rows.append(row)
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, IndexError) as error:
+        print("%s: the samples cannot be read: %s" % (SAMPLES, error), file=sys.stderr)
+        return None
+    rows.sort()
+    now = time.time()
+    begin = sum(row[0] <= now - CALM_S for row in rows) - 1  # the last sample from before the time
+    if begin < 0:
+        return None
+    stamps = [row[0] for row in rows[begin:]]
+    if any(to - since > GAP_S for since, to in zip(stamps, stamps[1:] + [now])) or len(stamps) < 2:
+        return None
+    since, to = stamps[0], stamps[-1]
+    cpu = sum(row[1] for row in rows[begin + 1:]) / (len(stamps) - 1)
+    run = 100.0 * work_cpu.seconds_between(record, since, to) / ((to - since) * stat()[2]) if record else 0.0
+    return cpu - min(max(run, 0.0), max(cpu, 0.0))
+
+
 def waiting():
     """The item worktrees in which `harness/oracle-request --area` runs. The requests of a fuzz run
     are not counted: its Linux side works meanwhile."""
@@ -97,13 +141,20 @@ with open("/proc/meminfo") as f:
     available = [int(line.split()[1]) for line in f if line.startswith("MemAvailable:")][0] / 1024 ** 2
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 items = subprocess.run(["git", "-C", root, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout.count("branch refs/heads/item/")
-cpu, run = busy(work_cpu.read(os.path.join(ROOT, work_cpu.RECORD)))
+record = work_cpu.read(os.path.join(ROOT, work_cpu.RECORD))
+cpu, run = busy(record)
+calm = calm_busy(record)
 run = min(max(run, 0.0), max(cpu, 0.0))
 waits = waiting()
 idle = min(items, len(waits))
 memory_short = available <= ITEM_PEAK_GIB
-room = ((cpu - run < CPU_BUSY or bool(set(lower) - waits)) and not memory_short
+if items - idle < int(os.environ.get("NASHI_FULL_CPU_ITEMS", "12")):
+    cpu_room = cpu - run < CPU_BUSY or bool(set(lower) - waits)
+else:
+    cpu_room = cpu - run < CPU_BUSY and calm is not None and calm < CPU_BUSY
+room = (cpu_room and not memory_short
         and items - idle < int(os.environ.get("NASHI_MAX_ITEMS", "16")) - reserved
         and items < int(os.environ.get("NASHI_MAX_WORKTREES", "24")) - reserved)
-print(json.dumps({"cpu_busy": round(cpu, 1), "work_build": round(run, 1), "mem_available_gib": round(available, 1),
+print(json.dumps({"cpu_busy": round(cpu, 1), "work_build": round(run, 1),
+                  "cpu_busy_15_min": None if calm is None else round(calm, 1), "mem_available_gib": round(available, 1),
                   "memory_short": memory_short, "items": items, "waiting": idle, "room": room}))

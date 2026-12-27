@@ -1,10 +1,11 @@
-# Priority of item runs, version 2
+# Priority of item runs, version 3
 
 What the first app's build waits for is not to be slowed by the other items (ADR-0279,
 ADR-0352). `tools/dispatch`, `tools/next-work`, `tools/load` and `harness/oracle-daemon`
 follow this document; `harness/tests/test_run_priority.py`, `test_next_work.py` and
 `test_dispatch.py` (`LoadTest`, `FirstAppDispatchTest`, `FirstRankDispatchTest`) test it, and
-`test_land_builds.py` (`LineBuildPriorityTests`) the build of a landing.
+`test_land_builds.py` (`LineBuildPriorityTests`) the build of a landing;
+`test_start_on_a_full_machine.py` the full processors, the landing left and the events.
 
 ## Whose item it is
 
@@ -72,10 +73,35 @@ while a line of the first rank stands in the backlog, an item outside the rank i
 only if two of the items at work
 (`NASHI_MAX_ITEMS`) and two of the worktrees (`NASHI_MAX_WORKTREES`) stay free
 (`tools/load --beside-first-app`). An item of the first rank is started however busy the
-CPUs are while a run of lower priority is at work (`tools/load --first-app <slug>...`;
+CPUs are while a run of lower priority is at work, up to 12 items at work (see "Full
+processors") (`tools/load --first-app <slug>...`;
 the options of `tools/load` keep the names they had when the rank was the heading).
 The number of items at work is the same as before. The memory limit holds for every item. An
 item without room does not hold back a later one that has it.
+
+## Full processors
+
+More items on a full machine land fewer (ADR-0382). Beyond 12 items at work, counted as for
+`NASHI_MAX_ITEMS`, an item of any rank is started only while the CPU without the kept work
+build is below `CPU_BUSY` and was below it on average over the last 15 minutes. So the
+exception above for the first rank holds only up to 12. The setting `NASHI_FULL_CPU_ITEMS`
+changes the 12. The average is of the samples `tools/profiler` keeps: they must reach back
+over the whole 15 minutes with no gap above 60 s, or no item is started beyond 12, also
+while no profiler runs.
+
+## A landing left
+
+Among runnable items of the same rank, one whose recorded phase is Land starts before the
+others, in the order of the backlog: its branch is there, its last run ended for a cause
+outside the item after Review, and its goal is unchanged ([item-result.md](item-result.md)).
+This moves no item past one of the other rank.
+
+## What the events record
+
+`item-started` and `item-ended` carry `load_15_min` (the load average over 15 minutes),
+`cpu_pressure_some_avg300` (`some avg300` of `/proc/pressure/cpu`, absent where the kernel
+does not give it) and `land_items` (the items at work whose flow is in its Land phase, not
+counting the one that starts or ended; `null` when a run's log cannot be read).
 
 ## Time limits measured by the clock
 

@@ -152,7 +152,7 @@ replaced as a whole:
 `{"version": 1, "pid": <the script's>, "start": <its start time in /proc/<pid>/stat>,
 "intervals": [[<from>, <to>, <processor seconds>], ...]}`
 
-`from` and `to` are Unix seconds. Intervals of the last 120 s are held, also those of
+`from` and `to` are Unix seconds. Intervals of the last 20 minutes are held, also those of
 an earlier run. With the profiler's samples, `tools/load` takes the seconds of the
 intervals that lie in the time the samples cover, each spread evenly over its
 interval. Without them it reads the time of the recorded process before and after its

@@ -14,7 +14,7 @@ import time
 PROC = "/proc"
 RECORD = os.path.join("harness", "state", "work-build-cpu.json")
 # How long the record holds an interval: longer than tools/load looks back.
-KEPT_S = 120
+KEPT_S = 20 * 60
 
 
 def fields(pid):
