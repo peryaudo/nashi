@@ -600,8 +600,12 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let dataRowOrder = dataRows.compactMap(\.rowIdentity)
             scroll.keepFirstVisibleIndex(dataRowOrder)
             let turned = scroll.hasLaidOut && oldWidth != viewport.width
+            // A top accessory can obscure more of the old viewport than the new bottom band reserves.
+            // Include that uncovered part in the measurement band, without retaining its backings.
+            let uncovered = max(0, area.added.top - bottom)
             let placed = scroll.place(sections, style: style, engine: engine, viewport: viewport.size, top: top,
-                                      remeasureRows: turned, previousViewportEnd: turnedToCompact ? oldViewportEnd : nil)
+                                      remeasureRows: turned, previousViewportEnd: turnedToCompact ? oldViewportEnd : nil,
+                                      additionalPrefetch: uncovered)
             var rows = placed.rows
             scroll.dataRowOrder = dataRowOrder
             scroll.dataRowFrames = placed.dataFrames

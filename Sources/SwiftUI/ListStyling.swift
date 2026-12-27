@@ -652,7 +652,7 @@ internal struct ListSection {
 extension ListEditingScrollContainer {
     /// The places of the sections' boxes, building the deferred ones that come into sight.
     func place(_ sections: [ListSection], style: ListPaint, engine: ViewEngine, viewport: CGSize, top: CGFloat,
-               remeasureRows: Bool, previousViewportEnd: CGFloat?) -> ListPlacement {
+               remeasureRows: Bool, previousViewportEnd: CGFloat?, additionalPrefetch: CGFloat) -> ListPlacement {
         let scroll = self
         let appearance = style.appearance, margins = style.margins, cardWidth = style.cardWidth
         let flat = style.flat, rtl = style.rightToLeft, separators = style.separators
@@ -672,7 +672,7 @@ extension ListEditingScrollContainer {
         var editable: [ListRowEditor.Row] = []
         let offset = scroll.hasLaidOut ? scroll.contentOffset.y : -top
         let viewportEnd = offset + viewport.height
-        let turnPrefetchEnd = previousViewportEnd.map { $0 + viewport.height / 2 }
+        let turnPrefetchEnd = previousViewportEnd.map { $0 + viewport.height / 2 + additionalPrefetch }
         // A finger's drag has cells made ahead of it, three quarters of the list's height far (List memo, "Cells").
         let ahead = viewport.height * 0.75
         let cellsStart = scroll.fingerTravel < 0 ? offset - ahead : offset

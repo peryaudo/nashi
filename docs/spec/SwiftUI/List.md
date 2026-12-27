@@ -583,6 +583,9 @@ their appearance handlers. Neither dismissal nor the turn back evaluates more ro
 The content height grows from 1895 to 2007 points on the landscape turn and stays there after returning to portrait.
 
 The target estimates the prefetch extent from the previous viewport end plus half the new viewport height.
+When the top safe-area accessory exceeds the bottom exclusion in the compact layout, the excess also
+contributes to the measurement band. The long variable-row recording, which has the larger top accessory,
+then reaches the same last measured row as the two shorter recordings.
 It uses estimated row positions to decide which rows to measure, so a taller measured row does not shorten the
 prefetch. It stores the resulting sizes without appearing the extra rows. `indicator_turn_back` records a
 52-point inset reduction under the collapsed title and a portrait content height consistent with one additional

@@ -374,6 +374,11 @@ failing. Their resting indicators agree except where said.
 | `indicator_landscape` | Initial content height for the bare 30-row list now agrees. At the middle and end offsets the oracle heights are 2063 and 2231, against 2035 and 2203 on the target. The end indicator is also positioned and sized differently. Under navigation and tab bars the resting indicator is 48⅔ points long on iOS and 51⅔ on the target. |
 | `indicator_turning_cover` | The simulator did not turn for the request from the cover's `onAppear`, and the target turns, so what is recorded while covered and after differs. |
 
+For the titled return, extending the compact prefetch band by the restored viewport's extra reach and translating
+the band by the measured growth and the change in the first row's origin still gave 1916 and 5556 in the public
+judge. Selecting new rows in updated rather than prior estimated positions was also tried on the compact turn.
+It measured one extra row in the 17-row variable list and left its restored extent eight points too tall.
+
 `offscreen_rows_measured_in_turn`, `indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and
 `indicator_cover_restored_first` pass with the prefetch rule in the [List memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14).
 The first probe sees row body evaluations and appearances. It does not see size proposals themselves, which
@@ -410,11 +415,15 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:545: The vertical indicator of a List with rows taller than 52 points after its width changes without a turn of the screen (for example when a sibling view or a horizontal padding changes); the target takes it as a turn and, when narrowing, computes it from 52-point rows.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:708: The top of the vertical indicator of a ScrollView in landscape that ends short of the screen's trailing edge (for example the leading pane of an HStack): the target keeps 62 points clear there, while a List in the same place keeps none.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:571: The offset and title of a List under a large title in landscape when rows are removed while its title is collapsed, so that the remaining rows fit: the target returns to the expanded title's resting offset.
-- Open in the app walkthroughs: the scroll indicator of a `List` with `contentMargins` and a top
-  `safeAreaInset` in a `TabView` was 112.667 points high on iOS and 112 on the target
-  at steps 5 and 7 of `start` and differed by two pixels at steps 8 and 9 of `reader`.
-  `indicator_tab_margin_inset_variable_rows` and `indicator_variable_rows_turn_back` isolate the fractional cell
-  height and width-dependent content size in a public list. The walkthroughs still need comparison after the repair.
+- The repaired target was replayed against the existing recordings at steps 5 and 7 of `start` and 8 and 9
+  of `reader`. At all four steps the scroll bounds are 402 × 874 with origin (0, −114), and the indicator
+  starts at (396, 3) with a width of 3 on both systems. Its height is still 112⅔ points on iOS and 112 on the
+  target. The target installs the portrait return thumb using estimated row heights, so correcting measured
+  row heights and measuring more offscreen rows do not directly change that denominator. With the same track,
+  the two rounded thumb lengths would be consistent with iOS sizing from a roughly 0.6% smaller total extent.
+  The walkthrough trees do not record the content extent or indicator track insets at installation, so they cannot
+  distinguish a different transient extent from a different bottom track exclusion. The public variable-row probes
+  agree on the thumb and do not reproduce this difference.
 
 ### Geometry observations in variable rows
 
@@ -432,11 +441,11 @@ sample also differs on the resting thumb even with the same reported content ext
 the first layout at the middle offset and the content extent at initial thumb installation under both bars would
 distinguish which geometry is being used in each case.
 
-The long variable-row recording builds four rows on the compact turn. The target's cutoff in estimated row
-positions builds three. In landscape and after the return, iOS reports 2481⅓ and 2513⅓ points respectively,
-against 2433 and 2465 on the target. The other two variable-row recordings agree on the extents. Keeping the
-initial row heights fixed while moving the top inset through several positions around the longer list's cutoff
-would distinguish a viewport-based estimate from a band that carries over part of the previous row layout.
+All three variable-row recordings now agree on the built rows and content extents at the turn and return.
+The long list builds four additional rows and reports 2481⅓ points in landscape and 2513⅓ in portrait.
+Its remaining failures are the geometry observations. In the long list iOS reports 12 at each width change
+and 28 on the final scroll through the list, against 4 and 39 on the target. In the margin variant the
+respective counts are 12, 11 and 10 on iOS against 5, 5 and 20 on the target.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:877: A `List` first shown in landscape and then scrolled, or given a new content height: whether the vertical indicator stays inside the trailing safe-area inset or moves to the window's edge.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:791: A long `List` moved far down with `ScrollViewProxy.scrollTo` and then turned to landscape: which of the unmeasured rows above the viewport are measured in the turn, and whether the visible rows keep their place.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:566: A `List` turned to landscape and then, without a scroll, given enough new rows above the rows shown before the turn to push them out of sight: whether and when their `onDisappear` is called.
