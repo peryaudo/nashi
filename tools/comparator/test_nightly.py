@@ -307,7 +307,7 @@ class Record(Case):
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
 
     def run_nightly(self, completed=None, selected=None, advance="", report_failure="", judge_stderr=None,
-                    license_status=0, integrity_status=0, registry_status=0):
+                    license_status=0, integrity_status=0, registry_status=0, real_varying_check=False):
         done = self.conform(*(["--confirm", selected] if selected else []))
         args = ["--confirm", selected] if selected else ["2026-12-12"]
         command = nightly()
@@ -374,6 +374,22 @@ exit "$LICENSE_STATUS"
 : > "$(git rev-parse --git-common-dir)/{tool}-ran"
 echo "{tool}: discarded diagnostic"
 exit "${variable}"
+''', executable=True)
+            if real_varying_check:
+                shutil.copy2(os.path.join(os.path.dirname(NIGHTLY), "lint-integrity"),
+                             os.path.join(root, "tools", "integrity-rules"))
+                write("tools/lint-integrity", '''#!/usr/bin/env python3
+import os
+import pathlib
+import runpy
+import subprocess
+import sys
+
+assert sys.argv[1:] == ["--no-store"]
+common = subprocess.check_output(["git", "rev-parse", "--git-common-dir"], text=True).strip()
+pathlib.Path(common, "lint-integrity-ran").touch()
+rules = runpy.run_path("tools/integrity-rules")
+sys.exit(rules["verdict"](lambda errors: rules["check_varying_lists"](errors, os.getcwd())))
 ''', executable=True)
             write("tools/clone-apps", '''#!/usr/bin/env bash
 if [ "$REPORT_FAILURE" = clone ]; then exit 1; fi
@@ -621,6 +637,12 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
                           "api_coverage": "written"})
         self.assertEqual(lines, ["- [ ] existing"])
         self.assertEqual(self.tree.listed(HOLDOUT), [])
+
+    def test_integrity_checks_the_clean_checkout_before_varying_is_recorded(self):
+        self.probe("M/A/varying", "PPF", True)
+        result, lines = self.run_nightly(real_varying_check=True)
+        self.assertEqual((result["status"], result["areas"], result["varying"]), ("clean", [], ["M/A"]))
+        self.assertEqual(lines, ["- [ ] existing"])
 
     def test_nightly_confirm_commits_a_holdout_variation_without_naming_it(self):
         self.probe("M/A/" + SECRET, "PPPFF", True, HOLDOUT)

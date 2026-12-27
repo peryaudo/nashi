@@ -202,8 +202,10 @@ use.
 
 Lint-integrity reads every source and memo it checks. Its syntax reports
 depend on all Swift files in the module, so the report key covers the
-ordered paths and their blobs, with the SwiftSyntax executable in the
-store version. If any Swift input is ineligible, the module runs through
+ordered paths and their blobs. The store version covers the declaration
+tool's sources, SwiftPM manifest, selected compiler, host SwiftSyntax and
+SwiftParser libraries, and loader settings. These inputs identify the tool
+across independently built checkouts. If any Swift input is ineligible, the module runs through
 SwiftSyntax. Memo findings depend on the memo's text. The check still
 validates the tree and recomputes naming, inheritance and policy decisions.
 
@@ -216,7 +218,8 @@ Protected inputs are parsed fresh on every run. The compiler still resolves
 overloads and checks cross-file conflicts from the current declarations.
 Registry generation uses its standalone path.
 
-The full nightly bypasses all three stores by running
+The full nightly bypasses all three stores before conformance writes its
+record, on the clean measured checkout. It runs
 `tools/license-check --no-store`, `tools/lint-integrity --no-store` and
 `tools/gen-registry --check --no-store`.
 
@@ -288,3 +291,9 @@ took 40.0% of the old time and warm registry checking took 21.6%. Every
 measured warm run was below half of its paired original run. All paired
 commands exited 0. The fresh integrity and registry commands, shared store
 tests, registry self-test and nightly regression tests also exited 0.
+
+Those timings compare runs within one checkout. The entry-point tests
+exercise reuse across two worktrees, including the same diagnostics with
+an empty, warm, damaged or different-version store and with the store
+bypassed. The separate cross-checkout timing remains unverified because
+the command hook refused the benchmark launch.

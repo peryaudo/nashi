@@ -621,6 +621,43 @@ def module_reports(root, cache=None):
     return reports
 
 
+def swift_decls_environment(root):
+    result = subprocess.run(["bash", "-c", ". harness/env.sh && env -0"], cwd=root,
+                            stdin=subprocess.DEVNULL, capture_output=True, check=True)
+    return dict(os.fsdecode(field).split("=", 1) for field in result.stdout.split(b"\0") if field)
+
+
+def swift_decls_inputs(root):
+    """The SwiftPM target's inputs and the host SwiftSyntax installation it links."""
+    import lint_store
+
+    environment = swift_decls_environment(root)
+    if lint_store.loader_override(environment):
+        return None
+    compiler = shutil.which("swiftc", path=environment["PATH"])
+    driver = shutil.which("swift", path=environment["PATH"])
+    if not compiler or not driver:
+        return None
+    binary_dir = os.path.dirname(os.path.realpath(compiler))
+    host = os.path.join(os.path.dirname(binary_dir), "lib", "swift", "host")
+    settings = hashlib.sha256(lint_store.loader_settings(environment))
+    for executable in (driver, compiler, os.path.join(binary_dir, "swift-frontend")):
+        settings.update(lint_store.executable_identity(executable))
+    sources = files_below(root, "tools/swift-decls/Sources")
+    inputs = ["Package.swift", "toolchain/SWIFT_VERSION", "harness/env.sh", *sources]
+    for relative in inputs:
+        settings.update(os.fsencode(relative) + b"\0")
+        fd = os.open(os.path.join(root, relative), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as source:
+            if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+                return None
+            settings.update(hashlib.file_digest(source, "sha256").digest())
+    for library in ("libSwiftSyntax.so", "libSwiftParser.so"):
+        with open(os.path.join(host, library), "rb") as binary:
+            settings.update(hashlib.file_digest(binary, "sha256").digest())
+    return settings.digest()
+
+
 class Findings:
     """Module syntax reports and individual memo findings, with fresh tree-wide checks."""
 
@@ -639,15 +676,12 @@ class Findings:
             trusted = lint_store.unchanged_since_main(root, ("Sources", "docs/spec"))
             if not trusted:
                 return None
-            tool = swift_decls_tool()
-            # SwiftPM can relink the identical tool in another checkout. Use its bytes, not
-            # the directory or mtime of a temporary hard link made for this invocation.
-            with open(tool, "rb") as binary:
-                settings = hashlib.file_digest(binary, "sha256").digest()
-            settings += lint_store.loader_settings()
+            settings = swift_decls_inputs(root)
+            if settings is None:
+                return None
             imported = sorted((name, getattr(module, "__file__", None)) for name, module in sys.modules.copy().items())
             version = lint_store.version(__file__, imported, settings)
-        except (OSError, ValueError, lint_store.CannotCheck):
+        except (CannotCheck, OSError, ValueError, KeyError, subprocess.CalledProcessError, lint_store.CannotCheck):
             return None
         if version is None:
             return None

@@ -197,16 +197,18 @@ class Store:
                         os.remove(path)
 
 
-def loader_override():
+def loader_override(environment=None):
     """Overrides that can inject a different compiler or library at the same path."""
-    return any(value for key, value in os.environ.items()
+    environment = os.environ if environment is None else environment
+    return any(value for key, value in environment.items()
                if key.startswith(("LD_", "DYLD_")) or key == "SWIFT_DRIVER_SWIFT_FRONTEND_EXEC")
 
 
-def loader_settings():
+def loader_settings(environment=None):
     """Environment overrides that affect the Swift frontend or dynamic loading."""
-    return repr(sorted((key, value) for key, value in os.environ.items()
-                       if key == "SDKROOT" or key.startswith(("SWIFT_", "LD_", "DYLD_")))).encode()
+    environment = os.environ if environment is None else environment
+    return repr(sorted((key, value) for key, value in environment.items()
+                       if key == "SDKROOT" or key.startswith(("SWIFT_", "SWIFTPM_", "LD_", "DYLD_")))).encode()
 
 
 def executable_identity(path):

@@ -230,10 +230,10 @@ def main():
         commit = git("rev-parse", "HEAD", where=wt)
         if commit != git("rev-parse", "refs/heads/main") or git("status", "--porcelain", where=wt):
             sys.exit("nightly: the worktree must be clean and at main's tip")
-        regressed, varying, taken_off = conform(wt, selected)
-        differences = interface_differences(wt) if selected is None else []
         lint_failures = uncached_lints(wt) if selected is None else {}
         licenses = lint_failures.get("tools/license-check --no-store", 0)
+        regressed, varying, taken_off = conform(wt, selected)
+        differences = interface_differences(wt) if selected is None else []
         report_written = api_report(wt)
         paths = list(RECORD)
         if report_written:
