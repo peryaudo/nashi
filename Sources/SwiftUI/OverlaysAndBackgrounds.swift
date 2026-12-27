@@ -90,8 +90,13 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
             return ViewLayout(count: base.count, options: base.options, transition: base.transition, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect, proposal in
                 let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
                 if inFront {
+                    let earlier = engine.tapRegions
+                    engine.tapRegions = []
                     var preferences = base.render(in: rect, proposal: proposal)
+                    let baseRegions = engine.tapRegions
+                    engine.tapRegions = []
                     merge(&preferences, layer.render(in: layerRect, proposal: rect.size))
+                    engine.tapRegions = earlier + engine.tapRegions + baseRegions
                     return preferences
                 }
                 var preferences = layer.render(in: layerRect, proposal: rect.size)
