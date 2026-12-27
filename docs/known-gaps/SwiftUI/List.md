@@ -387,3 +387,5 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
 ([FormParts](FormParts.md#controls-in-rows)) is still unexplained.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:545: The vertical indicator of a List with rows taller than 52 points after its width changes without a turn of the screen (for example when a sibling view or a horizontal padding changes); the target takes it as a turn and, when narrowing, computes it from 52-point rows.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:708: The top of the vertical indicator of a ScrollView in landscape that ends short of the screen's trailing edge (for example the leading pane of an HStack): the target keeps 62 points clear there, while a List in the same place keeps none.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:571: The offset and title of a List under a large title in landscape when rows are removed while its title is collapsed, so that the remaining rows fit: the target returns to the expanded title's resting offset.
