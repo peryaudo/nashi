@@ -9,9 +9,11 @@ The following inputs have no recording.
 - A mirrored container (`imir`), other container rotations, and Exif orientations other than 6.
 - A premultiplied alpha item, and an image with alpha loaded by `UIImage(contentsOfFile:)`.
 - A tiled (grid) image, an image sequence, and a `mif1` file whose major brand is not HEVC.
-- HEIC thumbnails made with and without the transform option from a non-square file
-  with a container rotation. Compare dimensions and corner samples at the same maximum
-  pixel size.
+- Open, not verified against the oracle: `CGImageSourceCreateThumbnailAtIndex` on a
+  non-square HEIC with a container rotation (reported orientation 6), with the transform
+  option on and off at the same maximum pixel size. The target is meant to apply the reported
+  orientation when the option is on. A recording of the thumbnail dimensions and corner
+  colors for both settings could settle it. The goal's ten public probes are all used.
 - A damaged or cut-off file.
 
 Comparator selection for `conformance/probes/ImageIO/HEIC/` when libheif is absent
