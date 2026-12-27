@@ -564,3 +564,8 @@ The target estimates the prefetch extent from the previous viewport end plus hal
 It uses estimated row positions to decide which rows to measure, so a taller measured row does not shorten the
 prefetch. It stores the resulting sizes without mounting or appearing the extra rows. The recordings establish
 the extra measurements in these configurations but do not determine the exact prefetch extent.
+
+`indicator_grown_under_cover` compares a `List` in a `TabView` that has 5 rows at launch and gets 30 while a cover is over it
+with one that has 30 from launch. The screen is turned to landscape under the cover, the cover dismissed and portrait
+restored; each step reads the scroll view's content size, bounds, adjusted insets, offset and indicator frame. It has no
+recording yet.

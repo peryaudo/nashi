@@ -274,3 +274,7 @@ probe varies image layout or rendering modifiers, or presents several image-bear
 image, and how often the image appeared and disappeared. The recording finds no public `UIImageView` in either case.
 The image appears by the insertion sample and disappears between the removal sample and the settled sample in
 both cases. This overlay and opacity transition therefore do not reproduce the Reader's hidden image view.
+
+`cover_tree_landscape_menu`, `cover_tree_landscape_list` and `cover_tree_landscape_status_bar` show a cover, turn the screen
+to landscape, and read the window's public views and image views before, while and after one thing is toggled in the cover's
+content: a `Menu` with a symbol `Label`, a `List` of 30 rows, or `statusBarHidden(_:)`. They have no recording yet.
