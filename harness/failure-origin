@@ -479,20 +479,11 @@ def classify(item):
     if any(line.startswith("make check: ended early for an item fault: ") for line in text):
         import early_check
         base = git("merge-base", "refs/heads/main", "HEAD").decode().strip()
+        names = git("diff", "--name-only", "--no-renames", "-z", base, "HEAD", "--")
+        changed = set(os.fsdecode(names).split("\0")) - {""}
         for command, lines in list(commands.items()):
             units = signature["failure_units"]({command: lines}, False, held) - listed
-            paths = {path for path in [early_check.python_file(command)] if path}
-            for unit in units:
-                if len(unit) == 2:
-                    paths.update(early_check.discovered_case_paths(command, unit[1], wt))
-                    if match := early_check.PYTHON_ID.fullmatch(unit[1]):
-                        paths.add(f"Tests/NashiBuildTests/{match[2].split('.')[0]}.py")
             swift = early_check.CHECK_SUITES.fullmatch(command)
-            if swift:
-                paths.update(("Sources", "Tests"))
-            if not paths:
-                continue
-            changed = set(os.fsdecode(git("diff", "--name-only", "-z", base, "HEAD", "--", *sorted(paths))).split("\0"))
             suites = early_check.swift_suites(wt, changed, "\n".join(lines)) if swift else set()
             if units and all(len(unit) == 2 and (
                     early_check.own_test(command, unit[1], changed, wt)

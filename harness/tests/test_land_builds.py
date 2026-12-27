@@ -572,20 +572,24 @@ class EarlyLandingTests(LandBuilds):
         self.assertEqual(enclosing.read_text(), "outer run")
 
     def test_early_failure_in_a_changed_swift_test_does_not_replay(self):
-        path = "Sources/Demo/Tests/Example.swift"
-        command = "conformance/ProbeKit/check-suites Demo"
         case = "Example.testFailure"
-        self.item("First", path, "import XCTest\nfinal class Example: XCTestCase {}\n")
-        report = ".worktrees/Demo_First/.build/check.out"
-        self.write(report, f"make check: ended early for an item fault: changed XCTest suite: {case}\n"
-                   f"make check: no answer: {command}\n"
-                   f"$ {command}\n{path}:3: error: {case} : fixture diagnostic\n"
-                   f"check-suites: failed test case {case}\n"
-                   f"make check: FAILED (status 1): {command}\nmake check: FAILED: {command}\n")
-        answer = self.origin("First")
-        self.assertEqual(answer["item"], [[command, case]], answer)
-        self.assertNotIn("unavailable", answer)
-        self.assertEqual(self.builds(), [])
+        for item, suite, path in (
+            ("First", "Demo", "Sources/Demo/Tests/Example.swift"),
+            ("Second", "SwiftDeclsTests", "tools/swift-decls/Tests/Example.swift"),
+        ):
+            with self.subTest(path=path):
+                command = f"conformance/ProbeKit/check-suites {suite}"
+                self.item(item, path, "import XCTest\nfinal class Example: XCTestCase {}\n")
+                report = f".worktrees/Demo_{item}/.build/check.out"
+                self.write(report, f"make check: ended early for an item fault: changed XCTest suite: {case}\n"
+                           f"make check: no answer: {command}\n"
+                           f"$ {command}\n{path}:3: error: {case} : fixture diagnostic\n"
+                           f"check-suites: failed test case {case}\n"
+                           f"make check: FAILED (status 1): {command}\nmake check: FAILED: {command}\n")
+                answer = self.origin(item)
+                self.assertEqual(answer["item"], [[command, case]], answer)
+                self.assertNotIn("unavailable", answer)
+                self.assertEqual(self.builds(), [])
 
     def test_third_landing_completes_the_failed_check_and_first_two_do_not_replay(self):
         path = "harness/tests/test_example.py"
