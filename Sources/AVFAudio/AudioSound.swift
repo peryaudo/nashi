@@ -121,10 +121,18 @@ struct AudioSound {
         let containers = [(0, "FORM", "AIFF"), (0, "caff", "CAF"), (0, "fLaC", "FLAC"), (0, "OggS", "Ogg"),
                           (4, "ftyp", "MPEG-4"), (0, "RF64", "RF64"), (0, "RIFX", "RIFX"), (0, "#!AMR", "AMR")]
         for (offset, magic, name) in containers where matches(bytes, offset, magic) {
+            if name == "MPEG-4" { requireAACDecoder() }
             nashiUnimplemented("AVAudioPlayer: \(name) audio")
         }
         if bytes.count >= 2 && bytes[0] == 0xFF && bytes[1] & 0xF6 == 0xF0 {
+            requireAACDecoder()
             nashiUnimplemented("AVAudioPlayer: AAC audio")
+        }
+    }
+
+    private static func requireAACDecoder() {
+        guard nashi_audio_has_aac() != 0 else {
+            nashiUnimplemented("AVAudioPlayer: AAC decoder (LGPL libavcodec, libavformat, libavutil and libswresample)")
         }
     }
 

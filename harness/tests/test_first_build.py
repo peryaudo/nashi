@@ -900,9 +900,14 @@ class WholeInputs(unittest.TestCase):
         cls.tool = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
         loader.exec_module(cls.tool)
 
-    def inputs(self):
+    def inputs(self, prefix=""):
         with mock.patch.object(self.tool, "WT", str(self.tree)):
-            return self.tool.whole_inputs("/nowhere/swiftc")
+            return self.tool.whole_inputs("/nowhere/swiftc", self.tool.aac_library.Decoder({"prefix": prefix}, []))
+
+    def test_optional_aac_is_compared_for_the_whole_build(self):
+        before = self.inputs()
+        after = self.inputs("/ffmpeg")
+        self.assertEqual([name for name in before if before[name] != after[name]], ["AAC decoder"])
 
     def test_one_byte_in_any_file_the_build_reads_and_a_file_no_rule_knows_are_another_input(self):
         before = self.inputs()
@@ -966,7 +971,7 @@ class WholeInputs(unittest.TestCase):
         with self.assertRaisesRegex(first_build.Unusable, "links out of what is compared"):
             self.inputs()
         with self.assertRaisesRegex(first_build.Unusable, "compiler cannot be told"):
-            self.tool.whole_inputs(None)
+            self.tool.whole_inputs(None, self.tool.aac_library.Decoder({"prefix": ""}, []))
 
     def test_an_age_that_is_not_one_of_at_most_a_day_is_refused(self):
         inputs = {"files": "a"}

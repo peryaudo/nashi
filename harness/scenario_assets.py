@@ -295,8 +295,8 @@ def is_aac_sound(ffprobe, path):
 
 
 def convert_sounds(paths):
-    """Rewrites each AAC sound among `paths` as WAV under its own name, since Nashi has no AAC
-    decoder (PROMPT.md §2.2 item 9: an aid of the tests alone). Returns how many."""
+    """Rewrites each AAC sound among `paths` as WAV under its own name, when the optional AAC
+    decoder is absent (PROMPT.md §2.2 item 9: an aid of the tests alone). Returns how many."""
     candidates = []
     for path in paths:
         with open(path, "rb") as stream:

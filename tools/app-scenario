@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 import app_scenario
 import run
 from comparator import compare
+import aac_library
 import scenario_assets
 
 
@@ -495,7 +496,7 @@ def assets_of(app, private, scenario):
 @contextlib.contextmanager
 def laid_out(app, scenario, project_directory, assets):
     """A copy of the app's source with the assets laid in, below the ignored .build/ of this
-    checkout, held by one process at a time; its AAC sounds are WAV. What SwiftPM and nashi built
+    checkout, held by one process at a time. What SwiftPM and nashi built
     in the copy last time is kept."""
     top = directory(APPS_ROOT)
     for part in (".build", "app-assets", app.name, scenario):
@@ -517,7 +518,14 @@ def laid_out(app, scenario, project_directory, assets):
         shutil.copytree(app / "src", copy, symlinks=True, ignore=shutil.ignore_patterns(*scenario_assets.RESERVED))
         if os.path.lexists(kept):
             directory(kept).rename(built)
-        scenario_assets.convert_sounds(assets.lay(copy))
+        paths = assets.lay(copy)
+        if paths:
+            try:
+                aac = aac_library.discover()
+            except aac_library.Error as error:
+                raise scenario_assets.Refused(f"AAC discovery failed: {error}") from error
+            if not aac.flags:
+                scenario_assets.convert_sounds(paths)
         yield copy
 
 

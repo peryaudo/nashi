@@ -21,24 +21,32 @@ AVIF only, so reading HEIC also needs `libheif-plugin-libde265`, which `pkg-conf
 ask for that package. libheif loads the plugins a deployer has installed, so a reader has to look at
 what that loading brings into the process.
 
-## AAC: no library passes
+## AAC with FFmpeg
 
-`libavcodec` is not linked. The installed one (6.1.1, `7:6.1.1-3ubuntu5`) is a GPL build: its
-`avcodec_license()` answers "GPL version 2 or later" and its `avcodec_configuration()` holds
-`--enable-gpl`. The package's copyright file says the same and that the `-extra` flavor is GPL-3+.
+Nashi can link a system installation of FFmpeg's `libavcodec`, `libavformat`, `libavutil` and
+`libswresample` as shared libraries (ADR-0406). Each library must report `LGPL version 2.1 or later`
+or `LGPL version 3 or later` from its own license function. The Ubuntu 24.04 build of FFmpeg 6.1.1
+reports GPL because it was configured with `--enable-gpl`. The Nashi build reports the rejection
+and builds without AAC support. The audio backend checks all four answers again when queried at
+runtime. With the libraries absent or rejected, `AVAudioPlayer` names the missing LGPL decoder
+when it encounters AAC or MPEG-4 audio. Playback and format behavior are covered by
+[`AVFAudio/AACDecoding`](../../../BACKLOG.md).
 
-No other library passes PROMPT.md §2.2 items 3 to 5:
+For a separate host installation, start from an [official FFmpeg release](https://ffmpeg.org/download.html)
+and configure it as shared-only, with the AAC decoder and ADTS and MOV demuxers enabled. For
+example, from an FFmpeg 6.1 release directory:
 
-| Library of the system | License | Why not |
-|---|---|---|
-| libfdk-aac (`libfdk-aac2` 2.0.2, the stripped form) | Fraunhofer's "Software License for The Fraunhofer FDK AAC Codec Library for Android" | Not on the list of item 3 nor a case of item 4; it grants no patent license and sets terms of its own for binaries |
-| FAAD2 (`libfaad2` 2.11.1) | GPL-2.0-or-later | Item 5 |
-| GStreamer's AAC elements | by the library behind them: libavcodec (this GPL build), libfdk-aac or FAAD2 | As above |
-| vo-aacenc, libfaac | | Encoders, which decode nothing |
-| opencore-amr (`libopencore-amrnb0`, `-amrwb0`) | | AMR, not AAC |
-| Symphonia (`librust-symphonia-codec-aac-dev`) | | Rust source, no system library that `pkg-config` finds |
+```sh
+aac_prefix="$HOME/.local/ffmpeg-lgpl"
+./configure --prefix="$aac_prefix" --enable-shared --disable-static \
+    --disable-gpl --disable-nonfree --disable-autodetect --disable-programs --disable-doc
+make -j
+make install
+```
 
-Ubuntu 24.04 packages no libxaac and no AAC decoder of opencore. So the build looks for no AAC
-library, and `AVAudioPlayer` traps on AAC as before (`AVAudioPlayer: AAC audio` for an ADTS stream,
-`AVAudioPlayer: MPEG-4 audio` for an MPEG-4 file). A system whose `libavcodec` is an LGPL build,
-or a packaged decoder under a license of item 3, would need this document and the build changed.
+Set `NASHI_AAC_LIBRARY_PREFIX="$HOME/.local/ffmpeg-lgpl"` in `~/.nashi.env`. The build rereads
+that file and adds the prefix's `lib/pkgconfig` to the search path of the FFmpeg pkg-config query.
+With the setting absent it uses the normal pkg-config search. The installed shared libraries stay
+outside Nashi. The audio backend records their directories in its ELF run path so the programs
+that use it can load them. Nashi's license checks do not grant patent rights. AAC patent licensing
+is the deployer's responsibility (PROMPT.md §2.3a, [FFmpeg licensing](https://ffmpeg.org/legal.html)).

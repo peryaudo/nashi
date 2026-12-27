@@ -21,6 +21,9 @@ typedef struct {
 // code, which is negative, and leaves `clip` empty. No sound device is opened.
 __attribute__((visibility("default"))) int nashi_audio_decode(const void *bytes, size_t count, NashiAudioClip *clip);
 
+// Whether the optional shared libraries are present and report an accepted license.
+__attribute__((visibility("default"))) int nashi_audio_has_aac(void);
+
 __attribute__((visibility("default"))) void nashi_audio_clip_free(NashiAudioClip *clip);
 
 // `clip` at `speed` times its pace with its pitch kept, by the vendored libsonic. Returns 0 and

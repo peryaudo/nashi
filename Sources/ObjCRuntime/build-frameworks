@@ -140,13 +140,14 @@ SOURCES = os.path.dirname(HERE)
 ROOT = os.path.dirname(SOURCES)
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, "harness"))
+import aac_library
 import build_kind
 import compiler_threads
 import relocation
 # The tree that toolchain/ really lies in: ThirdParty/ holds the sources of its pins.
 PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
 FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
-MADE = ("include", "lib", "obj", "toolchain", "flags.json", "host-plugins", "swift-plugin-server")
+MADE = ("include", "lib", "obj", "toolchain", "flags.json", "aac-input", "host-plugins", "swift-plugin-server")
 MARKER = ".nashi-frameworks"
 # The name the assembly of each architecture of the target carries (<what>-<name>.S).
 ASSEMBLY_NAMES = {"aarch64": "arm64", "x86_64": "x86_64"}
@@ -187,7 +188,7 @@ FOUNDATION_UPCOMING = ("InferSendableFromCaptures", "MemberImportVisibility")
 FOUNDATION_OPTIONS = {"FoundationEssentials": ["-DDATA_LEGACY_ABI", "-module-abi-name", "Foundation"]}
 # The units of a build with --reuse, in the order they are made (the names of their records).
 UNIT_NAMES = tuple("frameworks." + name for name in (
-    "headers", "host-plugins", "runtime", "c-interfaces", "locale-data", "NashiRuntime", "ObjectiveC", "Combine",
+    "headers", "host-plugins", "runtime", "c-interfaces", "audio-backend", "locale-data", "NashiRuntime", "ObjectiveC", "Combine",
     "NashiSwiftDataSupport", "FoundationCollections", "FoundationEssentials", "FoundationInternationalization",
     "CoreGraphics", "Foundation", "NashiFontBackend", "ImageIO", "CoreFoundation"))
 
@@ -1164,27 +1165,42 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     units.append(Unit("runtime", build=lambda trace: build_objc4(out, clang, machine, threads, timeout), swift=False,
                       claims=[os.path.join(PINNED, "ThirdParty", "objc4")], outputs=[os.path.join("lib", "swift"), os.path.join("obj", "objc4")]))
 
+    if reuse is None:
+        aac = aac_library.discover()
+        if aac.rejection:
+            print("build-frameworks: AAC decoder disabled: " + aac.rejection, file=sys.stderr)
+    else:
+        aac = aac_library.Decoder(**reuse["aac"])
+    audio = os.path.join(HERE, "AudioBackend")
+    audio_flags = ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl", *aac.flags]
+    if aac.flags:
+        audio_flags.append(os.path.join(audio, "aac.c"))
+
+    def build_audio(trace):
+        build_interface_library(clang, triple, include, lib, audio, "CNashiAudio", "NashiAudio",
+                                audio_flags, timeout, autolink=True)
+        with open(os.path.join(out, "aac-input"), "w") as stream:
+            stream.write(units_of.digest(aac.key))
+
     interfaces = [
         lambda: build_public_suffix_library(clang, triple, include, lib, timeout),
         lambda: build_interface_library(
             clang, triple, include, lib, os.path.join(SOURCES, "Foundation", "Curl"), "CNashiCurl", "NashiCurl", curl_flags, timeout),
         lambda: build_interface_library(
             clang, triple, include, lib, os.path.join(SOURCES, "CryptoKit", "Crypto"), "CNashiCrypto", "NashiCrypto", crypto_flags, timeout),
-        # Only the functions each interface's header exports are visible. miniaudio's warnings are not
-        # Nashi's, and it opens a sound library only when a device is asked for, so none is linked.
-        lambda: build_interface_library(
-            clang, triple, include, lib, os.path.join(HERE, "AudioBackend"), "CNashiAudio", "NashiAudio",
-            ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout, autolink=True),
         lambda: build_markdown_library(clang, triple, include, lib, objects, timeout),
     ]
     units.append(Unit("c-interfaces", build=lambda trace: at_once([Step(call) for call in interfaces], threads), swift=False,
                       command=[curl_flags, crypto_flags],
                       claims=[os.path.join(ROOT, "ThirdParty", "libpsl"), os.path.join(SOURCES, "Foundation", "Curl"),
-                              os.path.join(SOURCES, "CryptoKit", "Crypto"), os.path.join(HERE, "AudioBackend"),
-                              os.path.join(ROOT, "ThirdParty", "miniaudio"), os.path.join(PINNED, "ThirdParty", "swift-cmark"),
+                              os.path.join(SOURCES, "CryptoKit", "Crypto"),
+                              os.path.join(PINNED, "ThirdParty", "swift-cmark"),
                               os.path.join(HERE, "MarkdownBackend")],
-                      outputs=[os.path.join("include", name) for name in ("CNashiPSL", "CNashiCurl", "CNashiCrypto", "CNashiAudio", "CNashiMarkdown")]
-                      + [os.path.join("lib", "lib%s.so" % name) for name in ("NashiPSL", "NashiCurl", "NashiCrypto", "NashiAudio", "NashiMarkdown")]))
+                      outputs=[os.path.join("include", name) for name in ("CNashiPSL", "CNashiCurl", "CNashiCrypto", "CNashiMarkdown")]
+                      + [os.path.join("lib", "lib%s.so" % name) for name in ("NashiPSL", "NashiCurl", "NashiCrypto", "NashiMarkdown")]))
+    units.append(Unit("audio-backend", build=build_audio, swift=False, command=[audio_flags, aac.key],
+                      claims=[audio, os.path.join(ROOT, "ThirdParty", "miniaudio")],
+                      outputs=["include/CNashiAudio", "lib/libNashiAudio.so", "aac-input"]))
     apple_data_object = os.path.join(objects, "Foundation-AppleICUResources.o")
     apple_data = os.path.join(foundation_sources, "LocaleData", "AppleICULocaleData.swift") in foundation_swift
     if apple_data:
@@ -1325,7 +1341,7 @@ def main():
     except NoToolchain as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return NO_TOOLCHAIN
-    except Failed as error:
+    except (Failed, aac_library.Error) as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return FAILED
     except OSError as error:

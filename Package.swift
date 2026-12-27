@@ -50,7 +50,7 @@ let package = Package(
         .target(name: "CNashiCurl", dependencies: ["CLibcurl"], path: "Sources/Foundation/Curl",
                 exclude: ["System"], sources: ["shim.c"], publicHeadersPath: "."),
         .testTarget(name: "CurlTests", dependencies: ["CNashiCurl"]),
-        .target(name: "CNashiAudio", path: "Sources/ObjCRuntime/AudioBackend", sources: ["shim.c"], publicHeadersPath: ".",
+        .target(name: "CNashiAudio", path: "Sources/ObjCRuntime/AudioBackend", exclude: ["aac.c"], sources: ["shim.c"], publicHeadersPath: ".",
                 cSettings: [.headerSearchPath("../../../ThirdParty/miniaudio")]),
         .testTarget(name: "MiniaudioTests", dependencies: ["CNashiAudio"]),
         // The C interface of the system's libcrypto for CryptoKit (ADR-0313), which

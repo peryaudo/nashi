@@ -87,6 +87,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "harness"))
 from checkout_env import checkout_env, refused_under_tests, tests_env
 from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_UIKIT_IMPORTS, TARGET_EXECUTABLES, TARGET_UNITS
+import aac_library
 import build_kind
 import build_units
 import first_build
@@ -385,7 +386,7 @@ def toolchain():
 
 # The scripts and modules that step 2 runs or loads besides those below Sources/ and toolchain/.
 BUILD_SCRIPTS = ("tools/build", "tools/build-harfbuzz", "harness/limited", "harness/env.sh", "harness/build_kind.py",
-                 "harness/build_units.py", "harness/check_details.py", "harness/check_events.py",
+                 "harness/build_units.py", "harness/aac_library.py", "harness/check_details.py", "harness/check_events.py",
                  "harness/checkout_env.py", "harness/first_build.py", "harness/relocation.py",
                  "harness/target_modules.py", "harness/compiler_threads.py")
 SOURCE_TREES = ("Sources", "ThirdParty", "toolchain")
@@ -397,7 +398,14 @@ BUILD_VARIABLES = re.compile(r"PATH|CC|CXX|CPP|AR|CFLAGS|CPPFLAGS|CXXFLAGS|LDFLA
 PATH_COMMANDS = ("swiftc", "clang", "c++", "ar", "pkg-config", "ccache", "python3")
 
 
-def whole_inputs(swiftc):
+def discover_aac():
+    try:
+        return aac_library.discover(ENV)
+    except aac_library.Error as error:
+        raise Failed("AAC discovery: %s" % error) from error
+
+
+def whole_inputs(swiftc, aac):
     """{kind of input: digest} of everything step 2 reads, each compared as a whole. Unlike a unit's
     record it names no unit, so that a file no rule knows counts too."""
     if not swiftc:
@@ -418,6 +426,7 @@ def whole_inputs(swiftc):
     return {"files": build_units.digest(files),
             "compilers": build_units.digest([tools["swiftc"], tools["official"]]),
             "system packages": tools["system"],
+            "AAC decoder": build_units.digest(aac.key),
             "commands": build_units.digest(build_units.placeless(
                 [shutil.which(name, path=ENV.get("PATH")) for name in PATH_COMMANDS], WT)),
             "environment": build_units.digest(build_units.placeless(environment, WT))}
@@ -548,6 +557,18 @@ def read_report(path):
         raise Failed("%s is not a report of the units of the frameworks: %s" % (path, error))
 
 
+def aac_stamp():
+    return os.path.join(TARGET_OUT, "frameworks", "aac-input")
+
+
+def same_aac(aac):
+    try:
+        with open(aac_stamp()) as stream:
+            return stream.read() == build_units.digest(aac.key)
+    except FileNotFoundError:
+        return False
+
+
 def target_is_whole(every, names):
     """Whether step 2 has nothing to do. Like a rule of make, nothing is made while flags.json is
     newer than every source and what the records name is whole; for the checks, only if no unit of
@@ -556,7 +577,7 @@ def target_is_whole(every, names):
     return bool(every != "force" and (not every or os.path.isfile(os.path.join(TARGET_OUT, "all-made")))
                 and up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
                                os.path.join("harness", "target_modules.py"), os.path.join("harness", "build_units.py"),
-                               os.path.join("harness", "build_kind.py"),
+                               os.path.join("harness", "build_kind.py"), os.path.join("harness", "aac_library.py"),
                                os.path.join("tools", "build-harfbuzz"), os.path.join("harness", "relocation.py"))
                 and os.path.isfile(read_flags(final)["swiftc"])
                 and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)
@@ -581,16 +602,17 @@ def take_kept_build(log_path, threads, check_build):
     swiftc, framework_units = frameworks_told(os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks"))
     taken = os.path.join(TARGET_OUT, first_build.TAKEN)
     try:
-        if target_is_whole("1", unit_names(framework_units)):
+        aac = discover_aac()
+        if same_aac(aac) and target_is_whole("1", unit_names(framework_units)):
             if check_build and os.path.lexists(taken):
                 # What an earlier check of this landing took is judged again.
                 record = first_build.read_made(taken, {"version", "commit", "from", "at"})
-                first_build.still_taken(record, whole_inputs(swiftc), time.time())
+                first_build.still_taken(record, whole_inputs(swiftc, aac), time.time())
                 say(record["commit"])
             return True
         if not check_build:
             return False
-        commit, made = first_build.take(WT, first_build_store(), toolchain(), whole_inputs(swiftc), time.time())
+        commit, made = first_build.take(WT, first_build_store(), toolchain(), whole_inputs(swiftc, aac), time.time())
         _, units = build_target(log_path, threads, "")
         if units.made:
             raise first_build.Unusable("the unit %s of it does not stand" % units.made[0])
@@ -635,14 +657,20 @@ def build_target(log_path, threads, every):
     build_frameworks = os.path.join(sources, "ObjCRuntime", "build-frameworks")
     swiftc, framework_units = frameworks_told(build_frameworks)
     names = unit_names(framework_units)
+    aac = discover_aac()
+    if aac.rejection:
+        message = "tools/build: AAC decoder disabled: " + aac.rejection
+        print(message, file=sys.stderr)
+        with open(log_path, "a") as log:
+            log.write(message + "\n")
     # A check makes a target that was taken anew, unless take_kept_build has judged it.
-    if not (every and os.path.lexists(taken)) and target_is_whole(every, names):
+    if not (every and os.path.lexists(taken)) and same_aac(aac) and target_is_whole(every, names):
         return [], None
     # What a build from nothing is made from, told before it: harness/land keeps it with the build.
     began, inputs = time.time(), None
     if every and KIND == build_kind.FULL:
         try:
-            inputs = whole_inputs(swiftc)
+            inputs = whole_inputs(swiftc, aac)
         except (first_build.Unusable, build_units.Unreadable) as error:
             with open(log_path, "a") as log:
                 log.write("tools/build: this build cannot be taken by a later check: %s\n" % error)
@@ -706,7 +734,8 @@ def build_target(log_path, threads, every):
     request, report = (os.path.join(TARGET_OUT, "frameworks-%s.json" % name) for name in ("request", "report"))
     with open(request, "w") as f:
         json.dump({"top": WT, "records": TARGET_OUT, "every": every != "", "tools": tools_for_later,
-                   "framework_sources": claimed_files(FRAMEWORK_SOURCES), "forget": list(earlier), "report": report}, f)
+                   "framework_sources": claimed_files(FRAMEWORK_SOURCES), "forget": list(earlier), "report": report,
+                   "aac": aac._asdict()}, f)
     if os.path.lexists(report):
         os.remove(report)
     if not framework_units:
@@ -739,8 +768,10 @@ def build_target(log_path, threads, every):
                 raise Failed("the module %s was not built for %s: the compiler ended with status %d" % (module, flags["triple"], status))
 
         private = (private_flags or {}).get("swiftc_flags", [])
+        linked = [os.path.join(frameworks, "lib", "libNashiAudio.so")] if module == "AVFAudio" else []
         make(module, claims=module_sources(module), command=without_threads(command),
              flags=dict(flags, swiftc_flags=flags["swiftc_flags"] + private), out=out,
+             inputs={path: build_units.file_digest(path) for path in linked} if linked else None,
              outputs=[os.path.join(out, name) for name in ("include", "lib")], build=build)
         return with_module(flags, out)
 

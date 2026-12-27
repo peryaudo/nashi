@@ -19,7 +19,7 @@ the script or what it reads changes; `UIKit` claims the same sources, since it l
 ## The units of the frameworks
 
 `UNIT_NAMES` of `Sources/ObjCRuntime/build-frameworks` names them, in the order they are made:
-`headers`, `host-plugins`, `runtime` (objc4), `c-interfaces` (PSL, curl, crypto, audio),
+`headers`, `host-plugins`, `runtime` (objc4), `c-interfaces` (PSL, curl, crypto, Markdown), `audio-backend`,
 `locale-data`, `NashiRuntime`, `ObjectiveC`, `Combine`, `NashiSwiftDataSupport`,
 `FoundationCollections` (with the C modules and ICU), `FoundationEssentials`,
 `FoundationInternationalization`, `CoreGraphics` (with its Clipper2 archive), `Foundation`,
@@ -30,6 +30,13 @@ and the trace shows it: a change of the font backend keeps them.
 
 `tools/build` passes `--reuse <request>` (`harness/build_units.py`, `make_units`) and takes back the
 units made, kept and differing. Run with `--out` alone, the script makes everything.
+
+The version 1 reuse request carries `aac` from `harness/aac_library.py` as a JSON object with
+`key` (the host prefix, flags and input digests), `flags` (C and linker arguments, empty when
+disabled) and `rejection` (a one-line explanation or the empty string). The audio unit alone
+keys on this object’s inputs and writes their digest to `frameworks/aac-input`. The outer
+build checks that digest before using the fast path. The AVFAudio unit keys on the resulting
+`libNashiAudio.so` it links. See [optional codecs](../docs/spec/toolchain/optional-codecs.md).
 
 `include/` and `lib/` are shared. A unit names what it makes there (`outputs`) and its record lists
 those files; made again, it removes them and no other, also one it no longer declares. Before the
@@ -70,8 +77,7 @@ take. The C compilers of one unit still run at once.
   worktree, and the names of the Swift modules there.
 
 `read` holds the Swift modules of the worktree that the compiler loaded, directly or through another
-module (`-emit-loaded-module-trace`); a unit without a Swift compile is offered none. Shared
-libraries are in neither.
+module (`-emit-loaded-module-trace`); a unit without a Swift compile is offered none.
 
 ## Kept or made
 

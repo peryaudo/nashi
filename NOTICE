@@ -425,3 +425,8 @@ dynamically (ADR-0375); not vendored.
 libheif and libde265, LGPL-3.0-or-later, https://github.com/strukturag/. Where the system has libheif, ImageIO links
 it dynamically, and libheif loads libde265 itself (ADR-0389); neither is vendored or shipped. The patents of HEVC are
 not licensed with Nashi.
+
+FFmpeg's libavcodec, libavformat, libavutil and libswresample, https://ffmpeg.org/, are optional
+external shared libraries. Nashi accepts LGPL-2.1-or-later and LGPL-3.0-or-later builds
+(ADR-0406). Nashi ships none of these libraries. AAC patent licensing is the deployer's
+responsibility (PROMPT.md §2.3a).

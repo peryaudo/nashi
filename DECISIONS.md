@@ -2485,3 +2485,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Consequence: the target's Core Text links UIKit. Code that imports Core Text alone does not get UIKit's names, since the import is not re-exported.
 - Rejected: building Core Text before UIKit (a change of the build for two initializers).
 - Reversal: build Core Text before QuartzCore and UIKit and declare the two in UIKit.
+
+## ADR-0406 — Optional LGPL FFmpeg libraries for AAC
+
+Use the maintained FFmpeg shared libraries through pkg-config on Linux x86_64 and arm64.
+Accept LGPL builds of all four libraries and check their license functions again before
+decoding. Keep the install separate from Nashi and put its library directories in the
+audio backend's run path. The decoder needs no network. See
+[Optional codecs](docs/spec/toolchain/optional-codecs.md) for host setup and patent terms.

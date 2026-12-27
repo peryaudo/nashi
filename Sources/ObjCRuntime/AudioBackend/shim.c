@@ -29,6 +29,12 @@ int nashi_audio_decode(const void *bytes, size_t count, NashiAudioClip *clip) {
     return 0;
 }
 
+#ifndef NASHI_HAVE_AAC
+int nashi_audio_has_aac(void) {
+    return 0;
+}
+#endif
+
 void nashi_audio_clip_free(NashiAudioClip *clip) {
     ma_free(clip->samples, NULL);
     *clip = (NashiAudioClip){0};
