@@ -196,6 +196,15 @@ class OptionalAAC(unittest.TestCase):
                                 check=False, timeout=HANG_LIMIT)
         self.assertEqual(result.returncode, 1)
 
+    def test_unconfigured_prefix_uses_the_normal_pkg_config_search(self):
+        self.install()
+        env = dict(self.env, PKG_CONFIG_LIBDIR=str(self.pc))
+        decoder = aac_library.discover(env)
+        self.assertEqual(decoder.key["prefix"], "")
+        self.assertEqual(decoder.rejection, "")
+        self.assertIn("-DNASHI_HAVE_AAC", decoder.flags)
+        self.assertEqual(self.available(self.build_audio("default-search", decoder)), "1")
+
 
 if __name__ == "__main__":
     unittest.main()
