@@ -90,7 +90,12 @@ private struct Bar: View {
     require(plate.clipsToBounds, "the tinted layer is not clipped")
     require(near(plate.frame.width, 86) && plate.frame.height == 54 && plate.layer.cornerRadius == 27,
             "plate \(plate.frame) radius \(plate.layer.cornerRadius)")
-    let ground = plate.superview!.subviews[0]
+    // TabView/tree_one_and_two_tabs records the tinted images before the selected view.
+    let grounds = plate.superview!.subviews.prefix { $0 !== plate }.filter {
+        $0.frame.height == 62 && $0.layer.cornerRadius == 31 && $0.frame.width > 172
+    }
+    require(grounds.count == 1, "expected one ground behind the selected plate")
+    let ground = grounds[0]
     require(ground.frame.height == 62 && ground.layer.cornerRadius == 31 && ground.frame.width > 172,
             "ground \(ground.frame)")
     let groundColor = components(ground.backgroundColor), plateColor = components(plate.backgroundColor)
@@ -98,7 +103,13 @@ private struct Bar: View {
                  : groundColor[0] > 0.9 && plateColor[0] < groundColor[0] - 0.05,
             "ground \(groundColor) plate \(plateColor)")
 
-    let badge = all.compactMap { $0 as? UILabel }.first { $0.text == "3" }!
+    // TabView/tree_title_or_image_badges records a clear badge label in each item group.
+    let badges = all.compactMap { $0 as? UILabel }.filter { $0.text == "3" }
+    require(badges.filter { $0.backgroundColor == .clear && $0.textColor == .clear }.count == 2,
+            "expected one clear badge label in each item group")
+    let paintedBadges = badges.filter { $0.textColor == .white }
+    require(badges.count == 3 && paintedBadges.count == 1, "expected one painted badge label")
+    let badge = paintedBadges[0]
     let pill = badge.superview!
     let red = components(pill.backgroundColor?.resolvedColor(with: traits))
     require(red[0] > 0.8 && red[1] < 0.4 && red[2] < 0.4, "badge color \(red)")

@@ -198,6 +198,8 @@ and in landscape, and from the nine public tree probes below. The probes record 
   402 by 874). It holds a tinted image group, the selected item's view with two children, then the plain image group
   (`tree_one_and_two_tabs`, `tree_three_tabs_tinted`, `tree_five_symbol_tabs`). The second child of the selected view has a NaN
   corner radius. The plain images have black tint in light style and white tint in dark style (`tree_drawn_images_dark`).
+  The target paints its selection highlight separately from the recorded selected view. The tinted title is painted
+  inside that highlight and the plain title remains in the plain item, for two drawing layers.
 - The selected view moves to the selected item. Its frame is the item expanded by 4 points horizontally and inset by 4 vertically
   in the upright app recording. Badge labels appear after their corresponding images in both groups and have clear backgrounds.
   An item with only a title can have a 1 by 2/3 point image view (`tree_title_or_image_badges`, `tree_selection_change`).
@@ -253,8 +255,6 @@ Each takes the behavior that assumes the least.
 - An item's rectangle is its share of the bar's width. Settled by touches beside and between items.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
 - A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.
-- The landscape layout for a title-only item and a badge. The target uses equal margins for the title and aligns the badge
-  to the image or item center. A landscape recording with both would settle the geometry.
 - The colors and shapes of the bar (ADR-0301).
 - The selected item of a bar with no tint in the dark style: the target shifts the system's blue there as it shifts a tint. A dark
   sample of it would settle it.

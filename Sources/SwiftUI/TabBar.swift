@@ -5,6 +5,7 @@
 import Foundation
 import UIKit
 import CoreGraphics
+import QuartzCore
 internal import NashiRuntime
 
 /// What one item of the bar shows.
@@ -97,7 +98,6 @@ private struct SymbolBox {
 
 // A view of the bar that UIKit's recorded tree of an app holds as one of a private class (memo, "The bar in an app's window tree").
 @MainActor private final class TabBarPart: UIView {}
-private final class TabBarImageView: UIImageView {}
 @MainActor private final class UITabBar: UIView {}
 
 @MainActor private final class TabBarController: UIViewController {
@@ -189,9 +189,9 @@ private final class TabBarImageView: UIImageView {}
         let plain = UIColor(white: (dark ? 243 : 25) / 255, alpha: 1)
         func part(_ index: Int) -> CGRect { frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY) }
         let selectedInk = selectedColor(environment)
-        func contents(_ parent: UIView, _ index: Int, color: UIColor, imageTint: UIColor, shownOnly: Bool = false) {
+        func contents(_ parent: UIView, _ index: Int, color: UIColor, imageTint: UIColor, drawsTitle: Bool = true, drawsOnly: Bool = false) {
             fill(parent, with: items[index], compact: compact, size: frames[index].size, origin: frames[index].minX,
-                 color: color, imageTint: imageTint, shownOnly: shownOnly, environment: environment, scale: scale)
+                 color: color, imageTint: imageTint, drawsTitle: drawsTitle, drawsOnly: drawsOnly, environment: environment, scale: scale)
         }
         // The two item layers carry the badge. A single foreground copy paints it over the lens.
         func badgePlate(_ index: Int, tint: UIColor, foreground: Bool) -> UIView? {
@@ -230,8 +230,7 @@ private final class TabBarImageView: UIImageView {}
         for index in items.indices {
             let copy = TabBarPart(frame: part(index))
             view.addSubview(copy)
-            contents(copy, index, color: selectedInk, imageTint: tint)
-            for label in copy.subviews { label.isAccessibilityElement = false }
+            contents(copy, index, color: selectedInk, imageTint: tint, drawsTitle: false)
             if let pill = badgePlate(index, tint: tint, foreground: false) { view.addSubview(pill) }
         }
         // The fill, shadow and rim of the shapes of a navigation bar; no glass (ADR-0301).
@@ -251,6 +250,7 @@ private final class TabBarImageView: UIImageView {}
             second.layer.cornerRadius = .nan
             lens.addSubview(second)
         }
+        let paintedLens = lensFrame.map { compact ? $0 : part(selected).insetBy(dx: 0, dy: 4).integral }
         for index in items.indices {
             let itemView = TabBarItemView(frame: part(index))
             view.addSubview(itemView)
@@ -265,22 +265,17 @@ private final class TabBarImageView: UIImageView {}
                 itemView.activate = actions[index]
             }
             if let pill = badgePlate(index, tint: dark ? .white : .black, foreground: false) { view.addSubview(pill) }
-            // The lens's fill hides the selected item's plain copy.
-            if index == selected, let lensFrame {
-                view.addSubview(plate(lensFrame, color: UIColor(white: dark ? 0.3 : 0.86, alpha: 1)))
-            }
         }
         // What shows through the lens: the tinted items once more, seen and not held by the window's tree.
-        if let lensFrame {
-            let window = TabBarPart(frame: lensFrame)
-            window.bounds.origin = lensFrame.origin
+        if let paintedLens {
+            let window = plate(paintedLens, color: UIColor(white: dark ? 0.3 : 0.86, alpha: 1))
+            window.bounds.origin = paintedLens.origin
             window.clipsToBounds = true
-            window.layer.cornerRadius = lensFrame.height / 2
             view.addSubview(window)
             for index in items.indices {
                 let copy = TabBarPart(frame: part(index))
                 window.addSubview(copy)
-                contents(copy, index, color: selectedInk, imageTint: tint, shownOnly: true)
+                contents(copy, index, color: selectedInk, imageTint: tint, drawsOnly: true)
                 for label in copy.subviews { label.isAccessibilityElement = false }
             }
         }
@@ -365,7 +360,7 @@ private final class TabBarImageView: UIImageView {}
 
     // `origin` is the item's left edge in the window, on whose pixels and points images rest.
     private func fill(_ parent: UIView, with item: TabBarItem, compact: Bool, size itemSize: CGSize, origin: CGFloat,
-                      color: UIColor, imageTint: UIColor, shownOnly: Bool, environment: EnvironmentValues, scale: CGFloat) {
+                      color: UIColor, imageTint: UIColor, drawsTitle: Bool, drawsOnly: Bool, environment: EnvironmentValues, scale: CGFloat) {
         func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
         let center = itemSize.width / 2
         let traits = environment.colorTraits
@@ -373,10 +368,15 @@ private final class TabBarImageView: UIImageView {}
         let imageSize = item.imageSize(compact: compact, scale: scale)
         let compactImageX: CGFloat = item.title == nil ? 24 : 6
         func show(_ image: UIImage, at frame: CGRect) {
-            let view = shownOnly ? TabBarImageView(image: image) : UIImageView(image: image)
+            let view = UIImageView(image: drawsOnly ? image.withRenderingMode(.alwaysOriginal) : image)
             view.tintColor = imageTint
             view.frame = frame
-            parent.addSubview(view)
+            if drawsOnly {
+                view.layer.backingView = nil
+                parent.layer.addSublayer(view.layer)
+            } else {
+                parent.addSubview(view)
+            }
         }
         if let name = item.symbol {
             let box = SymbolBox(name)
@@ -402,14 +402,14 @@ private final class TabBarImageView: UIImageView {}
             let x = compact ? compactImageX : (origin + center - size.width / 2).rounded(.down) - origin
             let y = compact ? pixel((itemSize.height - size.height) / 2) : (item.title == nil ? 31 : 24) - size.height / 2
             show(tinted(picture, resolved), at: CGRect(origin: CGPoint(x: x, y: y), size: size))
-        } else if !shownOnly && item.title != nil {
+        } else if !drawsOnly && item.title != nil {
             let frame = compact ? CGRect(x: 5, y: itemSize.height / 2, width: 1, height: 1)
                 : CGRect(x: (origin + center).rounded() - origin, y: 71.0 / 3, width: 1, height: 2.0 / 3)
             let empty = UIImageView(frame: frame)
             empty.tintColor = imageTint
             parent.addSubview(empty)
         }
-        guard let title = item.title else { return }
+        guard drawsTitle, let title = item.title else { return }
         let text = label(title, font: compact ? Self.compactTitleFont : Self.titleFont, color: resolved)
         let width = (textWidth(text) * scale).rounded(.up) / scale
         if compact {

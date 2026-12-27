@@ -816,6 +816,7 @@ internal struct SafeArea {
     /// The set's chevron at the trailing edge of a linked list row, pointing away from the leading edge
     /// (PROMPT.md §2.2 item 10). Its box, insets and color are those of the SwiftUI/List/link_mark_* recordings.
     func drawDisclosureMark(in row: CGRect, enabled: Bool, environment: EnvironmentValues) {
+        guard !HiddenLayout.active, let host else { return }
         let size = CGSize(width: 7, height: 12)
         let scale = UIScreen.main.scale
         let rightToLeft = environment.layoutDirection == .rightToLeft
@@ -828,7 +829,13 @@ internal struct SafeArea {
         // The recorded insets differ by a pixel between the two directions.
         let x = rightToLeft ? row.minX + 8 / 3 : row.maxX - 7 / 3 - size.width
         let origin = CGPoint(x: (x * scale).rounded() / scale, y: ((row.midY - size.height / 2) * scale).rounded() / scale)
-        drawImage(mark, in: CGRect(origin: origin, size: size))
+        let destination = drawingView ?? host
+        let drawing = CALayer()
+        drawing.contents = mark.cgImage
+        drawing.contentsScale = mark.scale
+        drawing.frame = destination.convert(CGRect(origin: origin, size: size), from: host.window)
+        destination.layer.addSublayer(drawing)
+        colorLayers.append(drawing)
     }
 
     func drawIndicator(_ image: UIImageView, in rect: CGRect, tint: UIColor?, color: UIColor) {
