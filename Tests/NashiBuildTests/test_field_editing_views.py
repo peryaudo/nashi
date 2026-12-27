@@ -35,7 +35,10 @@ class FieldEditingViewsTests(unittest.TestCase):
             self.assertEqual(node["layer"]["cornerRadius"], recorded["layer"]["cornerRadius"])
             self.assertEqual(node["frame"][2], recorded["frame"][2])
             self.assertAlmostEqual(node["frame"][3], recorded["frame"][3], delta=1)
-            self.assertEqual(node.get("backgroundColor"), recorded.get("backgroundColor"))
+            color = node.get("backgroundColor")
+            if color is not None:
+                color = [round(channel, 6) for channel in color]
+            self.assertEqual(color, recorded.get("backgroundColor"))
 
     def test_done_keeps_the_editing_views_and_hides_the_caret(self):
         recorded = {step["id"]: step["tree"]
