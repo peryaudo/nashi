@@ -954,6 +954,11 @@ internal func scrollRead(_ id: AnyHashable, anchor: UnitPoint?) -> ScrollRequest
         if let anchor = settings.anchor(for: .alignment) {
             if pass.isShort(.horizontal) { result.x = pass.anchored(anchor).x }
             if pass.isShort(.vertical) { result.y = pass.anchored(anchor).y }
+            if !followed, pass.axes.contains(.vertical), previous.isShort(.vertical), !pass.isShort(.vertical),
+               anchor.y > 0, abs(old.y - previous.anchored(anchor).y) < 0.5 {
+                result.y = pass.clamped(pass.anchored(anchor)).y
+                followed = true
+            }
         }
         return (result, followed)
     }

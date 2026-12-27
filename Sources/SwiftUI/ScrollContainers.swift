@@ -287,6 +287,8 @@ internal func scrollIndicatorTopClearance(for viewport: CGRect, in window: UIWin
 
 @MainActor internal final class ScrollViewContainer: UIScrollView {
     var insets = UIEdgeInsets.zero
+    var alignmentExtension: CGFloat = 0
+    private var verticalIndicatorInsets = UIEdgeInsets.zero
     /// The insets before a collapsed large title took its 52 points off the top one.
     var expanded = UIEdgeInsets.zero
     /// The safe area at the sides, which no content inset covers.
@@ -310,6 +312,14 @@ internal func scrollIndicatorTopClearance(for viewport: CGRect, in window: UIWin
     private(set) var titleCollapsed = false
 
     override var adjustedContentInset: UIEdgeInsets { insets }
+    override var verticalScrollIndicatorInsets: UIEdgeInsets {
+        get { verticalIndicatorInsets }
+        set {
+            verticalIndicatorInsets = newValue
+            measured = nil
+            engine?.requestLayout(of: "ScrollView", because: "its vertical indicator insets changed")
+        }
+    }
     override var safeAreaInsets: UIEdgeInsets {
         UIEdgeInsets(top: insets.top, left: max(insets.left, sideSafe.left),
                      bottom: insets.bottom, right: max(insets.right, sideSafe.right))
@@ -407,8 +417,9 @@ internal func scrollIndicatorTopClearance(for viewport: CGRect, in window: UIWin
                 last = min(last, max(0, 62 - side))
             }
             if shows.vertical, let y = thumb(bounds.height, contentSize.height, insets.top, insets.bottom, offset.y,
-                                             first, last) {
-                vertical = CGRect(x: offset.x + bounds.width - 6, y: offset.y + y.start, width: 3, height: y.length)
+                                             first + verticalIndicatorInsets.top, last + verticalIndicatorInsets.bottom) {
+                vertical = CGRect(x: offset.x + bounds.width - 6 - verticalIndicatorInsets.right,
+                                  y: offset.y + y.start, width: 3, height: y.length)
             }
             // Once moved, where the content runs on downward, the track across leaves the other indicator its 3 points.
             let other: CGFloat = hasMoved && shows.vertical && overflowsDown ? 3 : 0
@@ -546,7 +557,8 @@ extension ScrollView: LayoutView {
             scroll.shows = indicators
             scroll.updating = true
             defer { scroll.updating = false }
-            let previousSize = scroll.bounds.size
+            let previousSize = CGSize(width: scroll.bounds.width, height: scroll.bounds.height - scroll.alignmentExtension)
+            let previousOffset = scroll.contentOffset
             let destination = engine.drawingView ?? host
             scroll.tintColor = engine.tabInsets == nil ? nil : environment.tintColor
             destination.addSubview(scroll)
@@ -554,7 +566,7 @@ extension ScrollView: LayoutView {
             scroll.frame = destination.convert(viewport, from: host.window)
 
             let atRest = CGPoint(x: -insets.left, y: -insets.top)
-            var offset = state.installed ? scroll.contentOffset : atRest
+            var offset = state.installed ? previousOffset : atRest
             // An inset that changes keeps the content where it was against it.
             let moved = state.installed && scroll.expanded != insets
             if moved {
@@ -622,7 +634,7 @@ extension ScrollView: LayoutView {
             }
 
             var content = contentSize(offer)
-            let old = (offset: scroll.contentOffset, installed: state.installed)
+            let old = (offset: previousOffset, installed: state.installed)
             // An offset the app set stays until the content or the view changes, as in UIScrollView.
             if !state.installed || moved || content != scroll.contentSize || previousSize != viewport.size {
                 offset = clamped(offset, content)
@@ -669,6 +681,17 @@ extension ScrollView: LayoutView {
                 scroll.contentOffset = offset
                 scroll.settleTitle()
             }
+            // A short aligned scroll view represents the unused space above its content
+            // in the leading inset and extends its backing viewport by the same amount.
+            var extensionHeight: CGFloat = 0
+            if vertical, pass.isShort(.vertical), let anchor = environment.scrollSettings.anchor(for: .alignment) {
+                extensionHeight = max(0, pass.rest.y - pass.anchored(anchor).y)
+            }
+            let placedOffset = scroll.contentOffset
+            scroll.alignmentExtension = extensionHeight
+            scroll.frame.size.height = viewport.height + extensionHeight
+            scroll.insets.top = adjusted.top + extensionHeight
+            scroll.contentOffset = placedOffset
             if !state.installed { state.firstRender = engine.renderCount }
             state.installed = true
             for view in scroll.subviews { view.removeFromSuperview() }
