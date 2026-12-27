@@ -546,3 +546,48 @@ Three further alternating lower-level pairs measured total process CPU
 The best new time of 0.333 seconds was 3.9% of the best old time of 8.546
 seconds, below the 25% bound. All six launches returned the baseline
 result document.
+
+## Recording moving canvases without a picture
+
+The moving fixture can start an endless opacity animation beside the timeline.
+A tap opens a second title and starts a new timeline and fade. The first-picture
+tests hold 150 renderer runs with the timeline alone and 151 when the fade
+starts, in distinct layout passes and with zero one-pixel bitmap trials.
+The test for drawings that trap before a picture still checks the fill, clip,
+image and width diagnostics.
+
+A fill or clip can certify its transformed path coordinates using the bounds
+of the path's control points. When that bound is inconclusive, checking
+individual curve coordinates preserves the trial bitmap's diagnostics.
+Computing the control bounds takes one traversal. Small gradients of
+framework colors reuse their resolved stops within a renderer invocation.
+
+The same fixture executable ran three alternating pairs against full builds.
+The before build used the SwiftUI implementation at `bd3854dddb` and the
+after build used the recording changes above. Other libraries were held
+fixed. Launch is the app process's CPU time through the first tree reply.
+Tap is its additional CPU time through the tap reply. Both precede any
+picture read. Load is the one-minute average at launch on 32 processors.
+
+| Pair | Load before | Launch before (s) | Tap before (s) | Load after | Launch after (s) | Tap after (s) |
+|---|---|---|---|---|---|---|
+| 1 | 72.0 | 8.26 | 6.41 | 77.0 | 4.58 | 3.41 |
+| 2 | 192.4 | 8.63 | 7.23 | 190.0 | 4.18 | 3.54 |
+| 3 | 263.1 | 8.57 | 7.26 | 261.4 | 4.31 | 3.32 |
+
+The best launch was 50.6% of the baseline and the best tap was 51.8%.
+The one-third launch bound is 2.75 CPU seconds. All six runs logged the
+same app callbacks in order, with 151 renderer runs through the first reply
+and another 150 through the tap reply. The first picture after the tap and
+the picture after another 0.23 virtual seconds of movement each matched
+their counterparts byte for byte across all six runs.
+
+The remaining recording work includes one-pixel stroke, text and image
+trials. Text layout already reuses the shared text layout cache. Colors
+that can invoke a caller-supplied provider still resolve at each call.
+
+The animation driver still steps at its usual rate. Pure drawing changes
+would need to be separated from updates that can reach app callbacks before
+passes can be deferred to readers. Timeline and animation updates still
+use separate timers. The private title and reader could not be timed with
+this worktree's inputs.
