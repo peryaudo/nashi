@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """A screen without motion answers its first command soon, and a change of little costs little
 (docs/spec/nashi/StillScreenCost.md). The screens are SwiftUIStillScreens.swift."""
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -138,6 +139,60 @@ class StillScreenCostTests(unittest.TestCase):
         self.assertGreaterEqual(max(letters, default=0), 100)
         self.assertGreaterEqual(lines.count("BODY mark"), 100)
         self.assertLessEqual(used, PROCESSOR_SECONDS)
+
+    def test_a_frame_of_the_pulsing_dots_lays_nothing_out(self):
+        self.launch("--arg", "reader")
+        self.command("tree")
+        # On the row's title; then on the picture, which goes on to the next line.
+        self.command("tap", "100,194")
+        self.command("tree")
+        start = len(self.log().splitlines())
+        self.command("tap", "437,150")
+        lines = self.log().splitlines()[start:]
+        typed = [line for line in lines if line.startswith("BODY reader 1 ")]
+        self.assertEqual(typed[-1:], ["BODY reader 1 40"])
+        # The screen is laid out for the tap and each letter, its switch read at most twice a pass, and not
+        # for the frames of the dots, some 200 in the five seconds after the line stands.
+        self.assertGreaterEqual(lines.count("BODY pass"), 40)
+        self.assertLessEqual(lines.count("BODY pass"), 3 * len(typed))
+        # The dots still pulse.
+        self.command("clock", "mode", "manual")
+        pictures = []
+        for index in range(2):
+            self.command("screenshot", "-o", f"dots{index}.png")
+            pictures.append((self.package / f"dots{index}.png").read_bytes())
+            self.command("clock", "advance", "0.25")
+        self.assertNotEqual(pictures[0], pictures[1])
+        self.assertEqual(self.log().splitlines()[start:].count("BODY pass"), lines.count("BODY pass"))
+
+    def test_a_finite_fade_comes_to_rest_over_a_covered_pulse(self):
+        self.launch("--arg", "hidden-pulse")
+        self.command("tree")
+        self.command("tap", "40,437")  # Start the pulse.
+
+        def clock():
+            return datetime.fromisoformat(json.loads(self.command("clock", "--json"))["time"])
+
+        before = clock()
+        self.command("tap", "40,437")
+        elapsed = (clock() - before).total_seconds()
+        self.assertGreaterEqual(elapsed, 0.71)
+        self.assertLess(elapsed, 1)
+
+    def test_a_fade_that_ends_brings_every_view_under_it_to_its_end(self):
+        pictures = []
+        for arguments in (["--arg", "fade", "--arg", "lit"], ["--arg", "fade"]):
+            self.launch(*arguments)
+            self.command("tree")
+            if "lit" not in arguments:
+                self.command("screenshot", "-o", "faded.png")
+                self.assertNotEqual((self.package / "faded.png").read_bytes(), pictures[0])
+                # On neither color; the settled clock passes the whole fade.
+                # No reading of the tree until the picture is taken: it would lay the screen out again.
+                self.command("tap", "40,437")
+            self.command("screenshot", "-o", "lit.png")
+            pictures.append((self.package / "lit.png").read_bytes())
+        self.assertEqual(pictures[1], pictures[0])
 
 
 if __name__ == "__main__":

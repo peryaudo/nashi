@@ -105,6 +105,10 @@ internal struct SafeArea {
         }
     }
     var tapRegions: [TapRegion] = []
+    /// What the last pass drew under opacities on their way, and whether a frame needs a pass all the same.
+    var fadingParts: [FadingPart] = []
+    var framesNeedPasses = false
+    var isDrawingPass: Bool { rendering }
     var searchInputRegions: [NavigationSearchRegion] = []
     /// The bars of this picture, which take the touches over what lies under them.
     var coveringBars: [UIView] = []
@@ -383,6 +387,8 @@ internal struct SafeArea {
             searchInputRegions.removeAll()
             dragRegions.removeAll()
             departures.removeAll()
+            fadingParts.removeAll()
+            framesNeedPasses = false
             let rendered = EvaluationContext.atRoot {
                 let environment = rootEnvironment()
                 let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
@@ -392,6 +398,7 @@ internal struct SafeArea {
                 drawRemainingDepartures()
                 return preferences
             }
+            if !fadingParts.allSatisfy(\.isHeld) { framesNeedPasses = true }
             animation.endPass(of: self)
             finish(root)
             textEntry.endPass()
@@ -605,16 +612,33 @@ internal struct SafeArea {
         return buildBody(view, node: node, environment: environment, revision: revision)
     }
 
-    func withOpacity(_ opacity: Double, _ draw: () -> Preferences) -> Preferences {
+    /// `value` is what `opacity` was shown from, of `target`, for the frames of an opacity on its way.
+    func withOpacity(_ opacity: Double, of value: AnimatedValue? = nil, to target: Double = 1, _ draw: () -> Preferences) -> Preferences {
+        let inner = fadingParts.count
         let start = colorLayers.count, controlStart = formViews.count, indicatorStart = indicatorViews.count
         let fieldStart = textEntry.drawnCount
+        let showing = isRendering && !HiddenLayout.active
         let preferences = noting({ self.withOpacity(opacity, $0) }, draw)
-        let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
+        let alpha = FadingPart.alpha(opacity)
+        let fading = value.flatMap { showing && $0.pass == animation.pass && $0.isRunning ? $0 : nil }
+        let drawn = fading == nil ? [] : colorLayers.dropFirst(start).map { (layer: $0, base: $0.opacity) }
         for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
         // Views fade through their containers, so a control keeps its own alpha.
         for view in formViews.dropFirst(controlStart) where !(view is EffectGroupView) { view.alpha *= CGFloat(alpha) }
         for view in indicatorViews.dropFirst(indicatorStart) { view.alpha *= CGFloat(alpha) }
         for view in textEntry.drawn.dropFirst(fieldStart) { view.alpha *= CGFloat(alpha) }
+        if let fading {
+            // Only layers that are its alone: views, a fade within, and an effect that has taken them
+            // into a picture of its own are drawn by a pass.
+            if fadingParts.count > inner || formViews.count > controlStart || indicatorViews.count > indicatorStart
+                || textEntry.drawnCount > fieldStart {
+                framesNeedPasses = true
+            } else {
+                fadingParts.append(FadingPart(value: fading, target: target, alpha: alpha, layers: drawn))
+            }
+        } else {
+            for index in fadingParts.indices.dropFirst(inner) { fadingParts[index].outer.append(alpha) }
+        }
         return preferences
     }
 

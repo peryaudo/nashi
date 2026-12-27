@@ -538,7 +538,8 @@ internal nonisolated struct AppearanceEffectView<Content: View>: View, LayoutVie
                 case let .offset(distance):
                     return engine.drawOffset(distance, of: node, in: rect, environment: environment) { layout.draw($0, proposal) }
                 case let .opacity(value):
-                    return engine.withOpacity(engine.animatedOpacity(value, of: node)) { layout.draw(rect, proposal) }
+                    let shown = engine.animatedOpacity(value, of: node)
+                    return engine.withOpacity(shown, of: node.animated, to: value) { layout.draw(rect, proposal) }
                 case let .animation(animation):
                     return engine.animation.drawing(over: animation) { layout.draw(rect, proposal) }
                 default:

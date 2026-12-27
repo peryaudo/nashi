@@ -227,6 +227,36 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         return map
     }
+    /// Where `parentMap` only moves, by how much, found with its additions and without its matrices.
+    private var parentShift: CGPoint? {
+        guard CATransform3DIsIdentity(transform), parent.map({ CATransform3DIsIdentity($0.sublayerTransform) }) ?? true else { return nil }
+        let a = anchor
+        var x = -a.x + position.x, y = -a.y + position.y
+        if let parent {
+            let pivot = parent.anchor
+            x = x + -pivot.x + pivot.x
+            y = y + -pivot.y + pivot.y
+        }
+        return x.isFinite && y.isFinite ? CGPoint(x: x, y: y) : nil
+    }
+    private static func convert(_ p: CGPoint, _ outward: [CALayer], _ inward: [CALayer]) -> CGPoint {
+        var point = p
+        for layer in outward {
+            if point.x.isFinite, point.y.isFinite, let shift = layer.parentShift {
+                point = CGPoint(x: point.x + shift.x, y: point.y + shift.y)
+            } else {
+                point = project(point, layer.parentMap)
+            }
+        }
+        for layer in inward {
+            if point.x.isFinite, point.y.isFinite, let shift = layer.parentShift {
+                point = CGPoint(x: point.x - shift.x, y: point.y - shift.y)
+            } else {
+                point = unproject(point, layer.parentMap)
+            }
+        }
+        return point
+    }
     private static func project(_ p: CGPoint, _ t: CATransform3D) -> CGPoint {
         let w = CATransform3DIsAffine(t) ? 1 : max(p.x * t.m14 + p.y * t.m24 + t.m44, 0)
         return CGPoint(x: (p.x * t.m11 + p.y * t.m21 + t.m41) / w,
@@ -273,13 +303,26 @@ open class CALayer: NSObject, NSSecureCoding {
         let xs = corners.map { $0.x }, ys = corners.map { $0.y }
         return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
     }
+    private static func mapRect(_ rect: CGRect, from source: CALayer?, to destination: CALayer?) -> CGRect {
+        if rect.isNull || rect.isInfinite { return rect }
+        let (outward, inward) = conversionPaths(source, destination)
+        requireUnflipped(outward + inward)
+        return mapRect(rect) { convert($0, outward, inward) }
+    }
     private var ancestry: [CALayer] {
         var layers: [CALayer] = [self]
         while let parent = layers.last?.parent { layers.append(parent) }
         return layers
     }
     private static func conversionPaths(_ source: CALayer?, _ destination: CALayer?) -> ([CALayer], [CALayer]) {
-        var outward = source?.ancestry ?? [], inward = destination?.ancestry ?? []
+        var outward: [CALayer] = [], current = source
+        while let layer = current {
+            // Up to an ancestor, the way goes no further.
+            if layer === destination { return (outward, []) }
+            outward.append(layer)
+            current = layer.parent
+        }
+        var inward = destination?.ancestry ?? []
         while let a = outward.last, let b = inward.last, a === b {
             outward.removeLast()
             inward.removeLast()
@@ -294,17 +337,22 @@ open class CALayer: NSObject, NSSecureCoding {
     open func convert(_ p: CGPoint, to l: CALayer?) -> CGPoint {
         let (outward, inward) = Self.conversionPaths(self, l)
         Self.requireUnflipped(outward + inward)
-        let rootPoint = outward.reduce(p) { Self.project($0, $1.parentMap) }
-        return inward.reduce(rootPoint) { Self.unproject($0, $1.parentMap) }
+        return Self.convert(p, outward, inward)
     }
     open func convert(_ p: CGPoint, from l: CALayer?) -> CGPoint {
         let (outward, inward) = Self.conversionPaths(l, self)
         Self.requireUnflipped(outward + inward)
-        let rootPoint = outward.reduce(p) { Self.project($0, $1.parentMap) }
-        return inward.reduce(rootPoint) { Self.unproject($0, $1.parentMap) }
+        return Self.convert(p, outward, inward)
     }
-    open func convert(_ r: CGRect, to l: CALayer?) -> CGRect { Self.mapRect(r) { convert($0, to: l) } }
-    open func convert(_ r: CGRect, from l: CALayer?) -> CGRect { Self.mapRect(r) { convert($0, from: l) } }
+    // The corners go one way, which is found once, unless a subclass has its own say about a point.
+    open func convert(_ r: CGRect, to l: CALayer?) -> CGRect {
+        guard type(of: self) == CALayer.self else { return Self.mapRect(r) { convert($0, to: l) } }
+        return Self.mapRect(r, from: self, to: l)
+    }
+    open func convert(_ r: CGRect, from l: CALayer?) -> CGRect {
+        guard type(of: self) == CALayer.self else { return Self.mapRect(r) { convert($0, from: l) } }
+        return Self.mapRect(r, from: l, to: self)
+    }
 
     // Declarations recorded by the compile probes. Their runtime behavior awaits its spec memo.
     public init(layer: Any) { nashiUnimplemented("CALayer.init(layer:)") }

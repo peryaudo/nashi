@@ -170,6 +170,7 @@ internal enum CurrentTransaction {
             return !window.isHidden
         }
         for case let engine? in watched.map(\.engine) {
+            if engine.drawFadingFrame() { continue }
             engine.host?.setNeedsLayout()
             engine.host?.window?.layoutIfNeeded()
         }
@@ -278,6 +279,8 @@ internal struct AnimatableVector: VectorArithmetic {
     let journal = WriteJournal()
     private(set) var pass = 0
     private(set) var moving = false
+    /// The values that the last pass or frame left on their way.
+    private var movingValues: Set<ObjectIdentifier> = []
     private var frameRects: [(model: CGRect, shown: CGRect, alignment: Alignment)] = []
     /// How far the offsets around what is being drawn have moved it.
     private(set) var offset = CGPoint.zero
@@ -285,8 +288,24 @@ internal struct AnimatableVector: VectorArithmetic {
     func beginPass(followsChange: Bool) {
         pass += 1
         moving = false
+        movingValues = []
         if !followsChange { journal.discard() }
         transaction = journal.begin()
+    }
+
+    func stillMoving(_ value: AnimatedValue) {
+        moving = true
+        movingValues.insert(ObjectIdentifier(value))
+    }
+
+    /// Whether nothing is on its way but some of `values`.
+    func isMovingOnly(_ values: [AnimatedValue]) -> Bool {
+        movingValues.isSubset(of: values.map(ObjectIdentifier.init))
+    }
+
+    func beginFrame() {
+        moving = false
+        movingValues = []
     }
 
     /// After the drawing and before any action, which sees every state as it is.
@@ -349,7 +368,7 @@ internal struct AnimatableVector: VectorArithmetic {
         if once && value.pass == pass && !value.shows(target) { return target }
         value.pass = pass
         let result = value.shown(target, animation: transaction.animation, frame: AnimationClock.frame)
-        if value.isRunning { moving = true }
+        if value.isRunning { stillMoving(value) }
         // A value on the way, unlike its ends, may be one that nothing can draw.
         return result.allSatisfy(\.isFinite) ? result : target
     }
