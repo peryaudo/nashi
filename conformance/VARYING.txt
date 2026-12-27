@@ -1,4 +1,0 @@
-SwiftUI/ScrollPosition/phase_of_animated_binding_write 2026-12-27 3 2
-SwiftUI/ScrollPosition/phase_of_animated_position_write 2026-12-27 1 4
-SwiftUI/ScrollPosition/phase_of_animated_reader_scroll 2026-12-27 3 2
-SwiftUI/ScrollPosition/phase_without_animation_and_plain_action 2026-12-27 4 1

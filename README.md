@@ -28,7 +28,7 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 | QuartzCore | 923 | 907 | 98.3% |
 | Security | 40 | 40 | 100.0% |
 | SwiftData | 439 | 426 | 97.0% |
-| SwiftUI | 4616 | 4067 | 88.1% |
+| SwiftUI | 4616 | 4069 | 88.1% |
 | UIKit | 6925 | 6461 | 93.3% |
 | UserNotifications | 229 | 229 | 100.0% |
 <!-- status:end -->
