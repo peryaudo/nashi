@@ -146,6 +146,34 @@ private func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool)
     return part
 }
 
+@MainActor private enum FormThumbLook {
+    static let size = CGSize(width: 37, height: 24)
+    static let margin: CGFloat = 7
+    static let shadow: CGImage? = {
+        let scale: CGFloat = 3
+        let area = CGRect(origin: .zero, size: size).insetBy(dx: -margin, dy: -margin)
+        let width = Int(area.width * scale), height = Int(area.height * scale)
+        guard let context = CGContext(data: nil, width: width, height: height,
+                                      bitsPerComponent: 8, bytesPerRow: width * 4,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.translateBy(x: margin * scale, y: CGFloat(height) - margin * scale)
+        context.scaleBy(x: scale, y: -scale)
+        let radius = size.height / 2
+        let capsule = CGPath(roundedRect: CGRect(origin: .zero, size: size),
+                             cornerWidth: radius, cornerHeight: radius, transform: nil)
+        context.addRect(area)
+        context.addPath(capsule)
+        context.clip(using: .evenOdd)
+        let shade = UIColor(white: 0, alpha: 0.24).cgColor
+        context.setShadow(offset: CGSize(width: 0, height: -2 * scale), blur: 4 * scale, color: UIColor.black.cgColor)
+        context.setFillColor(shade)
+        context.addPath(capsule)
+        context.fillPath()
+        return context.makeImage()
+    }()
+}
+
 /// `drawn` paints the white thumb in a layer, so that the views stay those of the recorded trees: in a slider
 /// (SwiftUI/Tint/slider_parts_tinted) and a switch (SwiftUI/Tint/toggle_track_at_rest).
 @MainActor private func formThumb(in parent: UIView, frame: CGRect, tint: UIColor? = nil, drawn: Bool = false) {
@@ -153,6 +181,14 @@ private func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool)
     container.tintColor = tint
     _ = formPart(in: container, frame: container.bounds, color: .white, radius: .nan)
     guard drawn, container.bounds.width > 0, container.bounds.height > 0 else { return }
+    if let image = FormThumbLook.shadow {
+        let shadow = CALayer()
+        let margin = FormThumbLook.margin
+        shadow.frame = container.bounds.insetBy(dx: -margin, dy: -margin)
+        shadow.contents = image
+        shadow.nashiScreenOnly = true
+        container.layer.addSublayer(shadow)
+    }
     let thumb = CALayer()
     thumb.frame = container.bounds
     thumb.cornerRadius = container.bounds.height / 2
@@ -244,7 +280,8 @@ extension Toggle: LayoutView {
             on.tintColor = .white
             on.alpha = value ? 1 : 0
             symbols.addSubview(on)
-            formThumb(in: control, frame: CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24), tint: value ? green : gray, drawn: true)
+            formThumb(in: control, frame: CGRect(origin: CGPoint(x: value ? 24 : 2, y: 2), size: FormThumbLook.size),
+                      tint: value ? green : gray, drawn: true)
             engine.drawControl(control, in: slot, overhang: CGSize(width: 2, height: 0))
             // The switch reports no tint of its own; the view around it holds the tint (SwiftUI/Tint/toggle_track_at_rest).
             if let container = control.superview { applyTint(environment.tintColor, to: container) }
@@ -288,9 +325,10 @@ extension Slider: LayoutView {
             engine.drawControl(slider, in: rect)
             engine.accessibility.slider(slider, enabled: environment.isEnabled, in: rect)
             // The 37-point thumb keeps its size in a narrower slider: its travel is then negative.
-            let inset: CGFloat = 18.5
+            let size = FormThumbLook.size
+            let inset = size.width / 2
             let offset = (rect.width - 2 * inset) * fraction
-            let thumb = CGRect(x: rect.minX + offset, y: rect.midY - 12, width: 2 * inset, height: 24)
+            let thumb = CGRect(origin: CGPoint(x: rect.minX + offset, y: rect.midY - size.height / 2), size: size)
             _ = formPart(in: slider, frame: CGRect(x: 0, y: 21.5, width: rect.width, height: 3))
             let radius: CGFloat = rect.width > 0 ? 3 : 0
             let track = formPart(in: slider, frame: CGRect(x: 0, y: 12.5, width: rect.width, height: 6), radius: radius)
@@ -302,7 +340,7 @@ extension Slider: LayoutView {
             let filledHeight = rect.width > 0 ? 6 : 6 * fraction
             _ = formPart(in: track, frame: CGRect(x: 0, y: 6 - filledHeight, width: filled, height: filledHeight), color: environment.tinted(or:
                 environment.colorScheme == .dark ? environment.resolved(.tintColor) : slider.tintColor), radius: radius)
-            formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24),
+            formThumb(in: slider, frame: CGRect(origin: CGPoint(x: offset.rounded(), y: 4), size: size),
                       drawn: true)
             engine.dragRegions.append(FormDragRegion(thumb: thumb, fraction: fraction, width: rect.width,
                                                      editing: editing, write: { moved in

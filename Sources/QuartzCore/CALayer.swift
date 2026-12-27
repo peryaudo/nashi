@@ -62,6 +62,7 @@ open class CALayer: NSObject, NSSecureCoding {
     package var nashiSheetLook = NashiSheetLook()
     package var nashiCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
     package var nashiScreenCornerCut: ((CGRect) -> (outline: CGPath, corners: [CGRect]))?
+    package var nashiScreenOnly = false
     // A shape on a bar's material casts a soft shadow and has a thin rim (MaterialEdge.swift).
     var nashiHasMaterialEdge = false
     open var backgroundColor: CGColor? { didSet { modelChanged(unless: backgroundColor == oldValue) } }
@@ -999,7 +1000,7 @@ open class CALayer: NSObject, NSSecureCoding {
     // SolidColorViews U1–U5: opacity fades the composed subtree.
     private func renderSubtree(in ctx: CGContext) {
         if !nashiEffects.isEmpty { return renderEffects(in: ctx) { self.renderSubtree(in: $0) } }
-        guard !isHidden, opacity > 0 else { return }
+        guard !isHidden, opacity > 0, !nashiScreenOnly || ctx.nashiPicturesScreen else { return }
         // Only the square-cornered border of finite width is drawn.
         guard borderWidth <= 0 || (borderWidth.isFinite && cornerRadius <= 0),
               CATransform3DIsIdentity(sublayerTransform) else {

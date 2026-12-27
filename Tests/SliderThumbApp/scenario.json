@@ -1,0 +1,7 @@
+{"version": 1, "project": "project.yml", "target": "SliderThumb", "fixtures": [],
+ "steps": [
+   {"id": "launch", "action": "launch",
+    "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+   {"id": "dark", "action": "tap", "point": [0.8483, 0.0973],
+    "wait": {"snapshot": {"fixtures": [], "changed": true}}}
+ ]}

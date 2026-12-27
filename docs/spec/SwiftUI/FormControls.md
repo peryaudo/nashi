@@ -327,6 +327,14 @@ draws 31 about their middle; in a form's row it asks for 31. Not probed: a slide
 `VStack`, or in a row taller than 52 points; the target counts 22 in a list there too, so the slider reaches 4.5 points
 past its place above and below.
 
+### Thumb in the session picture
+
+`SwiftUI/Tint/slider_parts_tinted` and the slider frame probes record the white thumb and its 37 by 24 point
+frame. In a target session picture on white, the capsule was painted but blended into the row except where it
+covered the track. The Slider and Toggle capsules cast a soft shadow in the session picture. The shadow is in a
+layer beneath the capsule, outside the UIView tree. The screen-only shadow follows ADR-0301; the
+`Tests/SliderThumbApp` request measures the simulator's capsule and shadow.
+
 ## Unspecified: remaining or additional cases
 
 ### All controls

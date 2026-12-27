@@ -67,8 +67,8 @@ class Session:
         return logs[-1].read_text()[-4000:] if logs else ""
 
     def __enter__(self):
-        session = json.loads(self.command("run", *self.run, "--json"))["session"]
-        self.pid = int((self.directory / ".nashi/sessions" / session / "pid").read_text())
+        self.identifier = json.loads(self.command("run", *self.run, "--json"))["session"]
+        self.pid = int((self.directory / ".nashi/sessions" / self.identifier / "pid").read_text())
         return self
 
     def __exit__(self, *_):
