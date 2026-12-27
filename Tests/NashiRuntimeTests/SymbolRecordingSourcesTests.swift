@@ -83,6 +83,30 @@ print("files", files)
 print("names", names.count, "nil", missing.count, "entries", held.count)
 print(problems.sorted().prefix(5).joined(separator: "; "))
 
+let commonFolder = URL(fileURLWithPath: CommandLine.arguments[2])
+let partNames = ["point_17", "point_100", "style_sizes", "integer_point"]
+var common: [String: String] = [:]
+for batch in 0..<4 {
+    let file = commonFolder.appendingPathComponent("sizes_batch_\(batch).json")
+    let json = try! JSONSerialization.jsonObject(with: Data(contentsOf: file)) as! [String: Any]
+    for record in json["records"] as! [[String: Any]] {
+        let key = record["key"] as! String
+        precondition(common.updateValue(record["value"] as! String, forKey: key) == nil, "duplicate: \(key)")
+    }
+}
+var commonProblems: [String] = []
+for (name, text) in nashiSymbolSizesCommon {
+    let parts = text.split(separator: "|", omittingEmptySubsequences: false)
+    precondition(parts.count == partNames.count, name)
+    for (part, value) in zip(partNames, parts) {
+        let key = "\(part) \(name)"
+        if common.removeValue(forKey: key) != String(value) { commonProblems.append("not as recorded: \(key)") }
+    }
+}
+commonProblems.append(contentsOf: common.keys.map { "missing from source: \($0)" })
+print("common names", nashiSymbolSizesCommon.count)
+print(commonProblems.sorted().prefix(5).joined(separator: "; "))
+
 // The line outside the domain: entries are width, height, top, left, bottom, right and baseline.
 func text(_ e: SymbolEntry) -> String { "\([e.w, e.h, e.top, e.left, e.bottom, e.right, e.base].map { Int($0) })" }
 // Part k, entry i holds the width 1000 k + i and the top inset 10 k - i.
@@ -104,10 +128,12 @@ print("huge", huge.w.isFinite && huge.w >= 0 && huge.top.isFinite)
 private let boxComparison = #"""
 import Foundation
 
-let json = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
-let lines = (json as! [String: Any])["lines"] as! [String]
+func recordedLines(_ path: String) -> [String] {
+    let json = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: path)))
+    return (json as! [String: Any])["lines"] as! [String]
+}
 var boxes: [String: String] = [:], sizes: [String: [String]] = [:]
-for line in lines {
+for line in recordedLines(CommandLine.arguments[1]) {
     let fields = line.split(separator: " ").map(String.init)
     if fields[0] == "box", nashiSymbolSizes[fields[1]] ?? nashiSymbolSizesFromApps[fields[1]] != nil,
        fields.dropFirst(2).allSatisfy({ $0.contains(":") }) {
@@ -121,6 +147,15 @@ for line in lines {
         sizes[fields[1], default: []].append(String(text))
     }
 }
+var commonBoxes: [String: String] = [:]
+for line in recordedLines(CommandLine.arguments[2]) {
+    let fields = line.split(separator: " ").map(String.init)
+    guard fields[0] == "box", nashiSymbolSizesCommon[fields[1]] != nil,
+          fields.dropFirst(2).allSatisfy({ $0.contains(":") }) else { continue }
+    let value = fields.dropFirst(2).map { $0.split(separator: ":")[1].replacingOccurrences(of: ",", with: " ") }
+    precondition(commonBoxes.updateValue(value.joined(separator: ","), forKey: fields[1]) == nil, line)
+}
+boxes.merge(commonBoxes) { earlier, _ in earlier }
 var problems = Set(boxes.keys).union(nashiSymbolBoxes.keys).filter { boxes[$0] != nashiSymbolBoxes[$0] }
     .map { "box not as recorded: \($0)" }
 var parts = 0
@@ -144,13 +179,16 @@ final class SymbolRecordingSourcesTests: XCTestCase {
         let main = scratch.appendingPathComponent("main.swift")
         try comparison.write(to: main, atomically: false, encoding: .utf8)
         let program = scratch.appendingPathComponent("compare").path
-        let sources = ["SymbolSizeRule.swift", "SymbolSizeData.swift", "SymbolAppSizeData.swift"]
+        let sources = ["SymbolSizeRule.swift", "SymbolSizeData.swift", "SymbolAppSizeData.swift", "SymbolCommonSizeData.swift"]
             .map { root.appendingPathComponent("Sources/UIKit/\($0)").path }
         _ = try run(["/usr/bin/env", "swiftc", "-o", program, main.path] + sources, in: scratch)
         let goldens = root.appendingPathComponent("conformance/goldens/UIKit/SymbolLookup").path
-        XCTAssertEqual(try run([program, goldens], in: scratch), """
+        let commonGoldens = root.appendingPathComponent("conformance/goldens/UIKit/CommonSymbols").path
+        XCTAssertEqual(try run([program, goldens, commonGoldens], in: scratch), """
             files 308
             names 636 nil 2 entries 137578
+
+            common names 311
 
             between [3001, 6, 30, 0, 0, 0, 1]
             sparse [504, 6, 1, 0, 0, 0, 1]
@@ -171,12 +209,13 @@ final class SymbolRecordingSourcesTests: XCTestCase {
         let main = scratch.appendingPathComponent("main.swift")
         try boxComparison.write(to: main, atomically: false, encoding: .utf8)
         let program = scratch.appendingPathComponent("compare").path
-        let sources = ["SymbolSizeData.swift", "SymbolAppSizeData.swift", "SymbolBoxData.swift"]
+        let sources = ["SymbolSizeData.swift", "SymbolAppSizeData.swift", "SymbolBoxData.swift", "SymbolCommonSizeData.swift"]
             .map { root.appendingPathComponent("Sources/UIKit/\($0)").path }
         _ = try run(["/usr/bin/env", "swiftc", "-o", program, main.path] + sources, in: scratch)
         let recording = root.appendingPathComponent("Tests/SymbolExtentApp/recorded-launch.json").path
-        XCTAssertEqual(try run([program, recording], in: scratch), """
-            names 635 sizes 1 parts 4
+        let commonRecording = root.appendingPathComponent("Tests/CommonSymbolsApp/recorded-launch.json").path
+        XCTAssertEqual(try run([program, recording, commonRecording], in: scratch), """
+            names 946 sizes 1 parts 4
 
 
             """)
