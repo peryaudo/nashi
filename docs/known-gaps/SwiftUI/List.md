@@ -435,6 +435,10 @@ scroll through every row, the oracle reports four new observations and the targe
 varies row size and position independently would distinguish geometry readers invalidated by width, height or origin
 from geometry readers evaluated when the backing is prepared offscreen.
 
+The effective track length of the indicator in this screen is open, not verified against the oracle:
+`indicator_turn_back_row_heights_long`, now with 93 rows for a thumb of about 112 points, asks for the indicator at
+the bottom and top offsets and `verticalScrollIndicatorInsets` after the turn back, and awaits its recording.
+
 The `indicator_landscape` recordings show the bare 30-row list growing by the height of one more replacement
 of an estimated row than the target reports at the middle offset. They do not identify that row. The under-bars
 sample also differs on the resting thumb even with the same reported content extent. Row identities and heights on

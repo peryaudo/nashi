@@ -202,31 +202,26 @@ private func indicatorSizedUpright(_ root: UIView) -> Bool {
     }
 }
 
-// Goes down the whole list after the other samples, so that every row is laid out once.
+// The indicator with the list at its bottom offset and at its top offset, each beside the scroll
+// view's geometry at that moment. The list is left at its top, where it was.
 @MainActor
-private func allRows(_ r: Recorder, _ window: UIWindow, _ root: UIView, _ journal: Journal) {
+private func ends(_ r: Recorder, _ key: String, _ window: UIWindow, _ root: UIView) {
     guard let view = scroller(root) else { return }
-    var heights: [Int: Double] = [:]
-    var y = -view.adjustedContentInset.top
-    for _ in 0..<12 {
-        view.contentOffset = CGPoint(x: 0, y: y)
-        window.layoutIfNeeded()
-        ProbeRunLoop.turn(2)
-        window.layoutIfNeeded()
-        heights.merge(journal.sized) { _, new in new }
-        let end = view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height
-        if y >= end { break }
-        y = min(y + 400, end)
-    }
-    let all = heights.keys.sorted().map { [Double($0), heights[$0] ?? 0] }
-    r.record("allSized", all, as: all.isEmpty ? .value : .geometry)
-    r.record("allContentSize", [Double(view.contentSize.width), Double(view.contentSize.height)], as: .geometry)
+    let end = view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height
+    view.contentOffset = CGPoint(x: 0, y: end)
+    window.layoutIfNeeded()
+    observe(r, key + "Bottom", root)
+    r.record(key + "BottomIndicatorInsets", values(view.verticalScrollIndicatorInsets), as: .geometry)
+    view.contentOffset = CGPoint(x: 0, y: -view.adjustedContentInset.top)
+    window.layoutIfNeeded()
+    observe(r, key + "Top", root)
+    r.record(key + "TopIndicatorInsets", values(view.verticalScrollIndicatorInsets), as: .geometry)
 }
 
 @MainActor
 func probe_SwiftUI_List_indicator_turn_back_row_heights_long(_ r: Recorder) {
     let journal = Journal()
-    mounted(r, Tabbed { Added(count: 41, margin: 16, inset: 100, journal: journal) }) { window, root in
+    mounted(r, Tabbed { Added(count: 93, margin: 16, inset: 100, journal: journal) }) { window, root in
         // The rows start from what the list shows when first mounted.
         stand(r, "before", window)
         sample(r, "before", root, journal)
@@ -245,9 +240,12 @@ func probe_SwiftUI_List_indicator_turn_back_row_heights_long(_ r: Recorder) {
             return true
         }, timeout: 0.35)
         r.record("firstFound", found)
+        // Without a turn of the run loop since the first sample. What the scrolls measure stays
+        // measured, so the samples at rest follow them.
+        ends(r, "first", window, root)
         settle(window, 0.12)
         stand(r, "rest", window)
         sample(r, "rest", root, journal)
-        allRows(r, window, root, journal)
+        ends(r, "rest", window, root)
     }
 }

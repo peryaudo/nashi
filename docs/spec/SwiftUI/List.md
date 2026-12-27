@@ -521,15 +521,19 @@ The 17-row list reports content heights of 1186⅓ before the turn, 1233⅓ in l
 at the first upright sample and at rest.
 Three probes record which row heights are there around such a turn: `indicator_turn_back_row_heights` (17 rows,
 top margin 16, inset 52), `indicator_turn_back_row_heights_margin` (23, 37, 52) and
-`indicator_turn_back_row_heights_long` (41, 16, 100). They sample before the turn, turned, at the first pass of the
+`indicator_turn_back_row_heights_long` (93, 16, 100; first recorded with 41). They sample before the turn, turned, at the first pass of the
 run loop that finds the indicator placed for the upright screen (without asking for a layout) and at rest. Each
 sample holds the content size, adjusted insets, indicator, visible cell frames, and the rows whose bodies were
 evaluated or whose content was laid out since the sample before, with the content heights. A last pass scrolls
-through the list and records content heights and the final content size. All three goldens show that the
+through the list and records content heights and the final content size. The long probe now has no such pass.
+Instead, to tell the indicator's track from the content extent, it scrolls to the bottom and top offsets after the
+first upright sample and again after the sample at rest, and records the indicator, `verticalScrollIndicatorInsets`
+and the scroll view's geometry at each, so its sample at rest follows the first of these scrolls. The golden for
+these inputs is not recorded yet. The goldens of the first recording, the long one with 41 rows, show that the
 landscape turn has built rows through index 12 and that returning to portrait builds no additional rows.
 Row 11's text is laid out at 15 points in landscape and 30 in portrait even though it is outside the
 visible cell set. The retained cells include text rows that shrink from 60 to 52 points in landscape.
-The 23-row and 41-row lists gain 47 points of content on turning and a further 32 on returning, as does
+The 23-row and 41-row recordings gain 47 points of content on turning and a further 32 on returning, as does
 the 17-row list. The 23-row list also gains a visible backing for row 9 in landscape, where its new origin
 is within the old viewport end.
 
