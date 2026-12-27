@@ -100,7 +100,20 @@ output of a check is the table of its builds.
   of a whole check. An attempt of the public probes of `SwiftUI` at a load of
   300 was still in the build of the worktree after 30 minutes and was stopped.
 - A quiet machine.
-- A run with the holdout.
-- `tools/conform --same-as-serial` of the repository's probes, which runs the
-  holdout. The stand-in comparisons include a timed part that runs first in one host and
-  then in several hosts in `test_checks_first.py`.
+- A run with the holdout, including the repository-wide comparison with
+  `tools/conform --same-as-serial`.
+
+ADR-0337 assigns the whole-phase measurements, the full build table, and any
+run with the holdout to the console.
+
+## Serial and concurrent verification
+
+The focused runner tests (`test_checks_first`, `test_parttimes`, and
+`test_at_once`) passed all 43 cases, including a serial and concurrent
+comparison and a timed part that runs first in one host and then in several
+hosts. The compiler-job parser passed all four cases in `test_typecheck_job`.
+
+For ImageIO, `tools/conform --filter ImageIO --no-write --json` printed
+identical reports for 1,140 public verdicts with and without
+`NASHI_CONFORM_SERIAL`. Both runs exited 1. Each had one target part and one
+toolchain part containing only runner self-checks.
