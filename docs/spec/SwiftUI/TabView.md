@@ -226,7 +226,9 @@ and in landscape, and from the nine public tree probes below. The probes record 
   the scroll container's width, extending through the side safe areas where the viewport reaches them (`turn` and `lines`).
   They start 64.8 points above the bar and end with the screen. The second is black with alpha 0. The image starts 4.8 points
   lower, is 240 points wider than the first two views, and is centered vertically on the screen's bottom
-  with alpha 0.01 (`tree_list_under_bar`, `tree_scroll_view_under_bar`). List indicator geometry belongs to SwiftUI/ListIndicator.
+  with alpha 0.01 (`tree_list_under_bar`, `tree_scroll_view_under_bar`). In the start scenario, step 6 retains all three
+  views with zero effective alpha when the content ends above the effect. Steps 4, 5 and 7 have an exposed effect.
+  List indicator geometry belongs to SwiftUI/ListIndicator.
 - Under the tinted tab view in the app recording, the list backing views and the bottom edge-effect views inherit the
   orange tint (`launch`, `turn`, `rows` and `lines`).
 

@@ -106,11 +106,6 @@ The badge labels matched the recorded 12-point font size and 14.33-point height 
 
 ## Start screen tree
 
-Open, not verified against the oracle: the public views of the bar are not those of iOS, so the tree of a screen with
-a `TabView` differs. An app scenario's recording (2026-12-26) has two `UIView`s and a `UIImageView` over the bottom
-of the screen, two sets of item image views, selection views of another width and no public label view, where the
-target has one plate with its image views and labels. The window-tree probes above cover frame differences in other
-configurations. Tree snapshots of bars with two to five items would settle when the start screen's extra views
-appear: with and without a badge, over a short and a scrolling content, in portrait, landscape and behind a
-`fullScreenCover`, with every public view's class, order, frame, alpha, colors and corner radius. The goal counts no
-probes that may be added, so its count is used up.
+Step 4 in the start scenario records a hidden, zero-size `UIImageView` above the compact tab bar, after both copies
+of the item images in the public window tree. The target has no corresponding view. Its enclosing recorded
+view is private. The recording does not identify the public API that causes the placeholder to appear.

@@ -378,6 +378,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     let local = scroll.convert(region, from: window)
     let material = ListDecoration(frame: scroll.bounds)
     material.isUserInteractionEnabled = false
+    // The start replay retains the effect's views when the list ends above the effect.
+    material.alpha = scroll.contentSize.height > local.minY ? 1 : 0
     scroll.addSubview(material)
     addNavigationMaterial(to: material, height: region.height, atBottom: true, includesImage: true,
                           top: local.minY - scroll.bounds.minY,
