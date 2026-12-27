@@ -45,9 +45,10 @@ The area covers eight accessibility members of `NSObject`, and of `UIAccessibili
 
 ## Public probes left failing
 
-Waiting on types the target does not declare (`UIButton`, `UIAction`, `UIControl.Event`):
-`activate_bare_control`, `activate_by_element_flag`, `activate_disabled_button`, `activate_enabled_button`,
-`activate_override_in_button_subclass`, `activate_switch`, `hint_defaults_attached_views`,
-`hint_defaults_detached_views`.
+- `activate_by_element_flag`, `hint_defaults_attached_views`, `hint_defaults_detached_views` need `UIButton`.
+- `activate_bare_control` and `activate_switch` need `UIAction`, `UIControl.Event` and `UIControl.addAction(_:for:)`
+  to observe whether activation dispatches control events.
+- `activate_disabled_button`, `activate_enabled_button` and `activate_override_in_button_subclass` need `UIButton`
+  and the same control event APIs.
 
 - Review finding open, not verified against the oracle: `docs/spec/UIKit/ObjectAccessibility.md`:152: Under an accessibility client, what a UIBarButtonItem reads by default (element flag, label, value, traits), and what accessibilityElementCount() and accessibilityElement(at:) of a UIView given a list answer, including after the list is set to nil: no current recording holds these, though the target computes them from earlier ones.
