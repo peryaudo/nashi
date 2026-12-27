@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Tests/TurnedWindows/Alert",
+  "source": "Tests/TurnedWindows/Delay",
   "recordings": [
     {
       "kind": "app-scenario"

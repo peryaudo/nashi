@@ -96,3 +96,4 @@ Each rotate wait accepts either window shape.
 | Trial | Device readback | Window before and after | First size change |
 |---|---|---|---|
 | [UIKit baseline](../../../Tests/TurnedWindows/UIKit/recorded-trees.json) | `landscapeLeft` | 402 × 874 points both times | None in five seconds |
+| [SpringBoard alert granted](../../../Tests/TurnedWindows/Alert/recorded-trees.json) | `landscapeLeft` | 402 × 874 points both times | None in five seconds |
