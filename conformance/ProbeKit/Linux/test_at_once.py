@@ -474,13 +474,15 @@ class BothBuildsAtOnce(unittest.TestCase):
         made.write("gateway.sleep", "0.6")
         return made
 
-    def run_areas(self, made, at_once, prefix=None, conform=None):
+    def run_areas(self, made, at_once, prefix=None, conform=None, timing=None):
         conform = conform or command()
         listed = frozenset({"Tgt/Area", "Tgt/More"})
         pair = []
         for on_target in (False, True):
             one = conform.AreaRunner(made.root, listed, on_target, gateway=[made.path("gateway")], registry=made.runner.registry, limiter=[], at_once=at_once)
             one.launch_allowance, one.part_probes = HANG_LIMIT, 1
+            if timing is not None:
+                one.shared = timing[one.kind]
             pair.append(one)
         with unittest.mock.patch("sys.stderr", io.StringIO()):
             session = conform.run_areas(tuple(pair), listed, prefix, dict(kinds=(runner.PUBLIC, runner.HOLDOUT), timeout=runner.DEFAULT_TIMEOUT))
@@ -490,7 +492,15 @@ class BothBuildsAtOnce(unittest.TestCase):
     def test_both_builds_run_at_once_in_one_pool_and_write_what_they_write_one_after_the_other(self):
         serial, at_once = self.make(), self.make()
         at_once.write("gateway.meet", "kinds")
-        one, other = self.run_areas(serial, False), self.run_areas(at_once, True)
+        timing = {kind: runner.Shared(at_once.path("timing"), kind) for kind in ("toolchain", "target")}
+        timing["toolchain"].keep_times({}, 6000.0)
+        timing["target"].keep_times({}, 8000.0)
+        one = self.run_areas(serial, False)
+        other = self.run_areas(at_once, True, timing=timing)
+        phase = timing["target"].phase()
+        self.assertGreater(phase, 0)
+        self.assertNotEqual(phase, 8000.0)
+        self.assertEqual(timing["toolchain"].phase(), phase)
         self.assertEqual((sorted(one.left_out), sorted(one.target_areas)), (sorted(other.left_out), sorted(other.target_areas)))
         for parts in ((".build", "conform", "conformance", "holdout", "results"), (".build", "conform", "results")):
             self.assertEqual(files_below(serial.path(*parts)), files_below(at_once.path(*parts)))
