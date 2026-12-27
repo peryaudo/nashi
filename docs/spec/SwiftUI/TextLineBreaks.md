@@ -72,3 +72,13 @@ case's lines.
 
 - A lone Japanese word with punctuation after it, or one after a Latin word and a space.
 - A lone word in Hangul or another script without spaces.
+- A two-line Japanese text whose second line is a lone word after a space, with the
+  preceding Japanese word long enough to distinguish moving the whole word from moving
+  one character. The `spacedWord` cases in `lone_last_word` end in `と 遊ぶ` on the
+  drawn second line. That line includes two space-delimited words, so its final
+  appearance alone does not identify the rule for the initial break.
+- The origins of the drawn lines in a centered or trailing Japanese text when sizing
+  moves a short last word and drawing moves it again at the reported width.
+- The line ranges and advances of mixed Japanese and Latin paragraphs in 300, 310
+  and 320 point proposals, with and without bold. The existing short samples do
+  not isolate differences between the two fonts' advances at those widths.
