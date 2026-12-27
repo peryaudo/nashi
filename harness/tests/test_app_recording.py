@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """The app-recording step (harness/app-recordings.md): script, flow and hook."""
+import hashlib
 import json
 import os
 import re
@@ -119,6 +120,8 @@ def made_up(x, y):
 
 
 class Script(unittest.TestCase):
+    GOAL = "Record the demo."
+
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(prefix="nashi-app-recording-")
         self.addCleanup(scratch.cleanup)
@@ -132,6 +135,8 @@ class Script(unittest.TestCase):
                         GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
         (self.root / "harness").mkdir(parents=True)
         (self.root / "tools").mkdir()
+        shutil.copy2(ROOT / "tools/next-work", self.root / "tools/next-work")
+        (self.root / "BACKLOG.md").write_text(f"- [ ] app {ITEM} -- {self.GOAL}\n")
         (self.root / "tools/r2").write_text(R2)
         (self.root / "tools/r2").chmod(0o755)
         (self.stub / "picture.png").write_bytes(png(30, 60, made_up, filters=(0, 1, 2, 3, 4)))
@@ -231,11 +236,47 @@ print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True,
         self.assertEqual(self.git(self.wt, "rev-parse", "HEAD"), head)
         self.assertEqual(self.git(self.wt, "status", "--porcelain"), "")
 
+    def update_main_backlog(self, text):
+        (self.root / "BACKLOG.md").write_text(text, encoding="utf-8")
+        self.git(self.root, "commit", "-qm", "change queue", "--", "BACKLOG.md")
+
+    def refusal_count(self):
+        return Path(self.env["NASHI_STATE_DIR"]) / "app-recording-refusals/UIKit_Demo"
+
+    def assert_count(self, count, goal=GOAL):
+        digest = hashlib.sha256(goal.encode("utf-8")).hexdigest()
+        self.assertEqual(self.refusal_count().read_text(), f"{count} {digest}\n")
+
+    def test_a_changed_goal_on_main_starts_at_one(self):
+        self.answer(4)
+        for final in (False, False, True):
+            self.assertEqual(self.record(1)["final"], final)
+        self.assert_count(3)
+
+        goal = "Record the revised café demo -- including launch."
+        self.update_main_backlog(f"- [ ] app {ITEM} -- {goal}\n")
+        for count, final in ((1, False), (2, False), (3, True)):
+            self.assertEqual(self.record(1)["final"], final)
+            self.assert_count(count, goal)
+
+    def test_an_old_counter_without_a_hash_starts_at_one(self):
+        counter = self.refusal_count()
+        counter.parent.mkdir(parents=True)
+        counter.write_text("3\n")
+        self.answer(4)
+        self.assertFalse(self.record(1)["final"])
+        self.assert_count(1)
+
+    def test_a_missing_main_line_fails_without_spending_an_attempt(self):
+        self.answer(4)
+        self.assertFalse(self.record(1)["final"])
+        self.update_main_backlog("# Backlog\n")
+        self.assertEqual(self.record(1), f"app-recording: BACKLOG.md on main has no line for {ITEM}\n")
+        self.assert_count(1)
+
     def test_a_required_window_turn_failure_keeps_the_count(self):
         self.answer(4)
-        state = Path(self.env["NASHI_STATE_DIR"]) / "app-recording-refusals"
         self.assertFalse(self.record(1)["final"])
-        counter = state / "UIKit_Demo"
         marker = self.stub / "window-failure"
         marker.touch()
         message = ("turn: The simulator's window did not turn to landscape. Window size: 402 by 874 points. "
@@ -245,13 +286,13 @@ print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True,
         report = self.record(1)
         self.assertEqual(report, {"status": "refused", "final": False, "error":
                          "the oracle daemon refused the app-scenario request (exit 4): " + message})
-        self.assertEqual(counter.read_text(), "1\n")
+        self.assert_count(1)
         marker.unlink()
         self.assertFalse(self.record(1)["final"])
         self.assertTrue(self.record(1)["final"])
         marker.touch()
         self.assertFalse(self.record(1)["final"])
-        self.assertEqual(counter.read_text(), "3\n")
+        self.assert_count(3)
 
     def test_a_batch_records_each_source_in_order_and_reuses_committed_results(self):
         self.answer(0)
@@ -273,7 +314,7 @@ print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True,
         state = Path(self.env["NASHI_STATE_DIR"]) / "app-recording-refusals"
         saved = state / "UIKit_Demo.error.txt"
         self.assertEqual(saved.read_text(encoding="utf-8"), refused["error"])
-        self.assertEqual((state / "UIKit_Demo").read_text(), "1\n")
+        self.assert_count(1)
 
         self.answer(0)
         self.assertEqual(self.record()["status"], "recorded")

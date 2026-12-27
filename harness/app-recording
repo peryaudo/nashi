@@ -369,23 +369,45 @@ def refusal_paths(item):
     return path, saved
 
 
+def refusal_goal_hash(item):
+    backlog = git("show", "refs/heads/main:BACKLOG.md").decode("utf-8")
+    next_work = Path(__file__).resolve().parents[1] / "tools/next-work"
+    done = subprocess.run([next_work, "--stdin"], input=backlog, capture_output=True,
+                          text=True, encoding="utf-8")
+    if done.returncode:
+        raise Failed(f"tools/next-work failed (exit {done.returncode}): {done.stderr.strip()}")
+    index = json.loads(done.stdout)["item_lines"].get(item)
+    if index is None:
+        raise Failed(f"BACKLOG.md on main has no line for {item}")
+    goal = backlog.split("\n")[index].partition(" -- ")[2]
+    goal = re.sub(r" -- stuck: .*$| \(stuck: .*\)$", "", goal)
+    return hashlib.sha256(goal.encode("utf-8")).hexdigest()
+
+
+def replace_refusal_file(path, text):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     prefix=".refusal-", delete=False) as stream:
+        stream.write(text)
+    os.replace(stream.name, path)
+
+
 def save_refusal(item, error, counted):
     """Save the latest error and return whether the counted refusal limit was exceeded."""
     path, saved = refusal_paths(item)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    goal_hash = refusal_goal_hash(item) if counted else None
     count = 0
     found = mode(path)
     if found is not None:
-        text = path.read_text() if stat.S_ISREG(found) else ""
-        if not re.fullmatch(r"[0-9]{1,6}\n", text):
+        text = path.read_text(encoding="utf-8") if stat.S_ISREG(found) else ""
+        entry = re.fullmatch(r"([0-9]{1,6})(?: ([0-9a-f]{64}))?\n", text)
+        if entry is None:
             raise Failed(f"invalid refusal count: {path}")
-        count = int(text)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                     prefix=".refusal-", delete=False) as stream:
-        stream.write(error)
-    os.replace(stream.name, saved)
+        if goal_hash is not None and entry[2] == goal_hash:
+            count = int(entry[1])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    replace_refusal_file(saved, error)
     if counted:
-        path.write_text(f"{count + 1}\n")
+        replace_refusal_file(path, f"{count + 1} {goal_hash}\n")
     return counted and count + 1 > REFUSAL_LIMIT
 
 

@@ -354,6 +354,8 @@ class Recorded(Scratch):
         self.repository(("item", "private-scenarios", "app-recording", "flow_common.py", "oracle-request",
                          "recording_pixels.py", "scenario_assets.py"),
                         "- [ ] app Own/Reader -- `tools/app-scenario own --scenario reader` exits 0.\n")
+        (self.root / "tools").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "tools/next-work", self.root / "tools/next-work")
         self.put(self.root, "harness/env.sh", "")
         self.put(self.root, "harness/oracle-daemon", DAEMON)
         (self.root / "harness/oracle-daemon").chmod(0o755)
