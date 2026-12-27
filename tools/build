@@ -842,6 +842,10 @@ def typecheck_job(stage):
         raise Failed("the compiler's driver ended with status %d on the stage %s: %s" % (ran.returncode, stage, ran.stderr[-2000:]))
     for line in ran.stdout.splitlines():
         words = shlex.split(line)
+        # A long command line is printed as a response file, which is gone when the driver ends,
+        # and after `#` the arguments it held.
+        if len(words) > 2 and words[1].startswith("@") and words[2] == "#":
+            words = words[:1] + words[3:]
         if "-frontend" in words and "-primary-file" in words:
             return words
     raise Failed("the compiler's driver printed no frontend job for the stage %s" % stage)
