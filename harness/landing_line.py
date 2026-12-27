@@ -16,6 +16,7 @@ import stat
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 
 sys.dont_write_bytecode = True
 import landing_group
@@ -24,6 +25,8 @@ from long_run_worker import child_pids, enable_subreaper, reap_children
 TICKETS = "nashi-line"
 CHECK_QUEUE = "nashi-check-line"
 CHECK_ACTIVE = "nashi-check-active"
+IDLE_LANDINGS = "nashi-landing-wait"
+ITEM_ID = re.compile(r"[A-Za-z0-9_.+-]+(?:/[A-Za-z0-9_.+-]+)*")
 CHECK_LIMIT = "NASHI_FULL_CPU_CHECKS"
 # The time a waiting landing entered the line, on the system's monotonic clock, and its process.
 TICKET = re.compile(r"(?P<since>\d{20})-(?P<pid>[1-9]\d*)\Z")
@@ -47,26 +50,33 @@ def stopped(pid):
     return stat.rpartition(b")")[2].split()[0] in (b"T", b"t", b"Z")
 
 
-def waiting(directory):
+def waiting(directory, on_error=None):
     """(ticket name, item) of the landings that wait now; removes what ended ones left."""
     found = []
     for path in directory.iterdir():
         if path.name.startswith("."):
             continue
-        match = TICKET.match(path.name)
-        if not match or path.is_symlink() or (path.exists() and not path.is_file()):
-            raise LineError(f"{path}: not a ticket of the line")
         try:
+            match = TICKET.match(path.name)
+            if not match or path.is_symlink() or (path.exists() and not path.is_file()):
+                raise LineError(f"{path}: not a ticket of the line")
             with regular_file(path, "r") as stream:
                 try:
                     fcntl.flock(stream, fcntl.LOCK_SH | fcntl.LOCK_NB)
                 except BlockingIOError:
                     if not stopped(int(match["pid"])):
-                        found.append((path.name, stream.read()))
+                        item = stream.read()
+                        if on_error is not None and not ITEM_ID.fullmatch(item):
+                            raise LineError(f"{path}: invalid item ID")
+                        found.append((path.name, item))
                     continue
                 path.unlink(missing_ok=True)
         except FileNotFoundError:
             continue
+        except (OSError, LineError, ValueError) as error:
+            if on_error is None:
+                raise
+            on_error(error)
     return found
 
 
@@ -78,6 +88,46 @@ def regular_file(path, mode):
         stream.close()
         raise LineError(f"{path}: not a regular file of the line")
     return stream
+
+
+def idle_directory(root):
+    directory = Path(root, ".git", IDLE_LANDINGS)
+    if directory.is_symlink():
+        raise LineError(f"{directory}: not a directory of landing waits")
+    return directory
+
+
+@contextmanager
+def idle_landing(root, item):
+    """Publish a locked ticket just for the polling wait, with no child work inside."""
+    directory = idle_directory(root)
+    directory.mkdir(exist_ok=True)
+    path = directory / f"{time.monotonic_ns():020d}-{os.getpid()}"
+    temporary = path.with_name("." + path.name)
+    with regular_file(temporary, "x") as ticket:
+        try:
+            fcntl.flock(ticket, fcntl.LOCK_EX)
+            ticket.write(item)
+            ticket.flush()
+            os.replace(temporary, path)
+            yield
+        finally:
+            path.unlink(missing_ok=True)
+            temporary.unlink(missing_ok=True)
+
+
+def idle_landings(root):
+    """The item IDs with readable, live wait tickets (harness/run-priority.md)."""
+    def unreadable(error):
+        print(f"landing wait ticket cannot be read: {error}", file=sys.stderr)
+
+    try:
+        return {item for _, item in waiting(idle_directory(root), on_error=unreadable)}
+    except FileNotFoundError:
+        return set()
+    except (OSError, LineError) as error:
+        unreadable(error)
+        return set()
 
 
 def first_rank(root):
@@ -199,7 +249,8 @@ def enter_check(root, item, log):
                 if began is None:
                     began = time.monotonic()
                     log(f"waiting for a place to check ({ahead} ahead)")
-                time.sleep(CHECK_RETRY_S)
+                with idle_landing(root, item):
+                    time.sleep(CHECK_RETRY_S)
         seconds = 0.0 if began is None else time.monotonic() - began
         if began is not None:
             log(f"wait for a place to check ended after {seconds:.1f}s")

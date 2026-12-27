@@ -13,6 +13,7 @@ import unittest
 
 import test_landing_clashes as fixtures
 import dispatch_watch
+import landing_line
 
 
 class CheckLineTests(fixtures.LandingCase):
@@ -47,8 +48,10 @@ class CheckLineTests(fixtures.LandingCase):
         self.checking("First", first)
         second = self.launch("Second")
         log = self.waiting_for_place("Second", second)
+        self.until(lambda: "Demo/Second" in landing_line.idle_landings(self.root), second)
         self.cpu(89)
         self.checking("Second", second)
+        self.assertEqual(landing_line.idle_landings(self.root), set())
         self.assertIn("wait for a place to check ended", log.read_text())
         self.assertIsNone(first.poll())
         self.go("Second", 2)
@@ -123,6 +126,7 @@ class CheckLineTests(fixtures.LandingCase):
             fcntl.flock(lock, fcntl.LOCK_EX)
             first = self.start("First")
             self.until(lambda: any((self.root / ".git/nashi-line").glob("[0-9]*")), first)
+            self.assertEqual(landing_line.idle_landings(self.root), set())
             second = self.launch("Second")
             self.checking("Second", second)
             self.assertIsNone(first.poll())

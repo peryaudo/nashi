@@ -388,8 +388,11 @@ class Landing:
                 why.append("whose changes conflict in " + ", ".join(clash["files"]))
             log(f"waiting for the landing of {clash['item']}, " + ", and ".join(why))
             with stream:
-                while (running_still := held(stream)) and time.monotonic() < deadline:
-                    time.sleep(0.2)
+                running_still = held(stream)
+                if running_still and time.monotonic() < deadline:
+                    with landing_line.idle_landing(self.root, self.item):
+                        while (running_still := held(stream)) and time.monotonic() < deadline:
+                            time.sleep(0.2)
             clash["ended"] = not running_still
             log(f"the landing of {clash['item']} " + ("ended" if clash["ended"] else "is still running; going on"))
             clashes.append(clash)

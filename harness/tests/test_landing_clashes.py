@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "harness"))
 sys.path.append(str(ROOT / "harness/tests"))
 import landing_clashes
+import landing_line
 import land_trial
 from hang_limit import HANG_LIMIT
 import test_land_builds
@@ -555,6 +556,9 @@ class ConflictTests(LandingCase):
         self.assertEqual(original.count(needle), 1)
         source.write_text(original.replace(needle,
             f'        marker = Path({str(self.root / ".git/first-attempt")!r})\n'
+            '        if earlier is not None:\n'
+            '            from landing_line import idle_landings\n'
+            f'            assert not idle_landings({str(self.root)!r}), "trial counted as a wait"\n'
             '        if earlier is not None and not marker.exists():\n'
             '            marker.touch()\n'
             '            sys.exit("first attempt could not answer")\n' + needle))
@@ -563,12 +567,14 @@ class ConflictTests(LandingCase):
         self.conflicting()
         first, second = self.first_then_second_of_the_items()
         self.assert_waits_for_first(second)
+        self.assertEqual(landing_line.idle_landings(self.root), {"Demo/Second"})
         self.go("First")
         self.assertEqual(self.finish(first)["status"], "merged")
         answer = self.finish(second)
         self.assertEqual(answer["status"], "conflict", answer)
         self.assert_conflict_clash(answer)
         self.assertEqual(answer["trials"], dict(made=2, repeated=1, given_up=0))
+        self.assertEqual(landing_line.idle_landings(self.root), set())
 
     def assert_nobody_waits(self, first, second, why):
         answer = self.finish(second)

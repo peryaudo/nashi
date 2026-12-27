@@ -2,10 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Starting items on full processors (harness/run-priority.md): the room tools/load gives beyond 12
 items at work, the landing left that the dispatcher starts first, and what its events record."""
+from contextlib import ExitStack, redirect_stderr
+import io
 import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -17,6 +20,7 @@ from hang_limit import HANG_LIMIT
 
 sys.dont_write_bytecode = True
 import test_dispatch as base
+import landing_line
 from phase_resume import goal_hash
 import work_cpu
 
@@ -31,7 +35,8 @@ class FullProcessorsTest(unittest.TestCase):
         (self.root / "tools").mkdir()
         (self.root / "harness/state").mkdir(parents=True)
         shutil.copy(ROOT / "tools/load", self.root / "tools/load")
-        shutil.copy(ROOT / "harness/work_cpu.py", self.root / "harness/work_cpu.py")
+        for name in ("work_cpu.py", "landing_line.py", "landing_group.py", "long_run_worker.py"):
+            shutil.copy(ROOT / "harness" / name, self.root / "harness" / name)
         base.write(self.root / "harness/oracle-request", "import sys\nprint(1, flush=True)\nsys.stdin.read()\n")
         self.samples = self.root / "home/.cache/nashi-profiler/utilization.tsv"
         self.samples.parent.mkdir(parents=True)
@@ -55,15 +60,15 @@ class FullProcessorsTest(unittest.TestCase):
             rows += ["%f\t%f\t1\n" % (now - second, cpu) for second in range(ago, until, -step)]
         self.samples.write_text("".join(rows))
 
-    def load(self, *options, **settings):
+    def load(self, *options, script="tools/load", expect_short=False, **settings):
         env = dict(os.environ, HOME=str(self.root / "home"), **settings)
         for name in ("NASHI_MAX_ITEMS", "NASHI_MAX_WORKTREES", "NASHI_FULL_CPU_ITEMS"):
             if name not in settings:
                 env.pop(name, None)
-        done = subprocess.run([sys.executable, self.root / "tools/load", *options], env=env,
+        done = subprocess.run([sys.executable, self.root / script, *options], env=env,
                               capture_output=True, text=True, check=True, timeout=HANG_LIMIT)
         found = json.loads(done.stdout)
-        if found["memory_short"]:
+        if found["memory_short"] and not expect_short:
             self.skipTest("not enough free memory for any item")
         return found
 
@@ -134,6 +139,90 @@ class FullProcessorsTest(unittest.TestCase):
         self.addCleanup(process.communicate)
         process.stdout.readline()
         self.assertIs(self.room(*self.FIRST), True)
+
+    def test_three_waiters_release_only_full_cpu_places(self):
+        self.items(12)
+        self.busy((960, 99))
+        code = """
+import sys
+from landing_line import idle_landing
+with idle_landing(sys.argv[1], 'A/2'):
+    sys.stdin.read()
+"""
+        child = subprocess.Popen([sys.executable, "-c", code, str(self.root)],
+                                 env=dict(os.environ, PYTHONPATH=str(self.root / "harness")),
+                                 stdin=subprocess.PIPE, text=True)
+
+        def reap():
+            if child.poll() is None:
+                child.kill()
+            child.communicate(timeout=HANG_LIMIT)
+        self.addCleanup(reap)
+        with ExitStack() as waits:
+            waits.enter_context(landing_line.idle_landing(self.root, "A/0"))
+            waits.enter_context(landing_line.idle_landing(self.root, "A/1"))
+            # The child leaves its ticket on disk when killed.
+            directory = landing_line.idle_directory(self.root)
+            deadline = time.monotonic() + HANG_LIMIT
+            while "A/2" not in landing_line.idle_landings(self.root):
+                self.assertIsNone(child.poll())
+                self.assertLess(time.monotonic(), deadline)
+                time.sleep(0.02)
+            found = self.load(*self.FIRST)
+            self.assertEqual((found["items"], found["waiting"], found["landing_waiting"], found["room"]),
+                             (12, 0, 3, True))
+            self.assertFalse(self.room("--beside-first-app"))
+            self.assertFalse(self.room(*self.FIRST, NASHI_MAX_WORKTREES="12"))
+            script = (self.root / "tools/load").read_text()
+            base.write(self.root / "tools/load-full", script.replace("ITEM_PEAK_GIB = 8 ", "ITEM_PEAK_GIB = 10 ** 9 "))
+            found = self.load(*self.FIRST, script="tools/load-full", expect_short=True)
+            self.assertEqual((found["memory_short"], found["landing_waiting"], found["room"]), (True, 3, False))
+
+            ticket = next(path for path in directory.iterdir() if path.name.endswith(f"-{child.pid}"))
+            os.kill(child.pid, signal.SIGSTOP)
+            deadline = time.monotonic() + HANG_LIMIT
+            while not landing_line.stopped(child.pid):
+                self.assertLess(time.monotonic(), deadline)
+                time.sleep(0.02)
+            self.assertEqual(self.load(*self.FIRST)["landing_waiting"], 2)
+            os.kill(child.pid, signal.SIGCONT)
+            deadline = time.monotonic() + HANG_LIMIT
+            while landing_line.stopped(child.pid):
+                self.assertLess(time.monotonic(), deadline)
+                time.sleep(0.02)
+            ticket.write_bytes(b"\xff")
+            self.assertEqual(self.load(*self.FIRST)["landing_waiting"], 2)
+            child.kill()
+            self.assertEqual(child.wait(timeout=HANG_LIMIT), -signal.SIGKILL)
+            self.assertTrue(ticket.exists())
+            self.assertEqual(self.load(*self.FIRST)["landing_waiting"], 2)
+            self.assertFalse(ticket.exists())
+
+            self.items(16)
+            for number in (3, 4, 5):
+                waits.enter_context(landing_line.idle_landing(self.root, f"A/{number}"))
+            found = self.load(*self.FIRST)
+            self.assertEqual((found["landing_waiting"], found["room"]), (5, False))
+            self.assertTrue(self.room(*self.FIRST, NASHI_MAX_ITEMS="17"))
+        self.assertEqual(self.load(*self.FIRST)["landing_waiting"], 0)
+        self.assertFalse(self.room(*self.FIRST, NASHI_MAX_ITEMS="17"))
+
+    def test_bad_ticket_entries_do_not_hide_a_live_wait(self):
+        with landing_line.idle_landing(self.root, "A/0"):
+            directory = landing_line.idle_directory(self.root)
+            ticket, = directory.iterdir()
+            names = [directory / f"{index:020d}-{os.getpid()}" for index in range(3)]
+            names[0].symlink_to(ticket)
+            names[1].mkdir()
+            os.mkfifo(names[2])
+            invalid = directory / (ticket.name + ".Ticket")
+            invalid.touch()
+            (directory / ".unpublished").mkdir()
+            with redirect_stderr(io.StringIO()) as stderr:
+                self.assertEqual(landing_line.idle_landings(self.root), {"A/0"})
+            expected = [f"landing wait ticket cannot be read: {path}: not a ticket of the line"
+                        for path in (*names, invalid)]
+            self.assertCountEqual(stderr.getvalue().splitlines(), expected)
 
     def test_an_item_outside_the_rank_keeps_its_places_and_the_limit(self):
         self.busy((960, 99))
@@ -251,6 +340,10 @@ if not os.path.exists("harness/state/release"):
         self.start()
         log = Path(self.root, "harness/state/runs/A_one/log")
         self.wait_for(lambda _: log.exists() and "phase Land" in log.read_text())
+        self.enterContext(landing_line.idle_landing(self.root, "A/one"))
+        status = json.loads(self.dispatch("status", "--json").stdout)
+        self.assertTrue(next(run for run in status["runs"] if run["item"] == "A/one")["landing_waiting"])
+        self.assertIn("landing waiting (no full-CPU place)", self.dispatch("status").stdout)
         Path(self.root, "harness/state/go").touch()
         started = self.wait_for(lambda line: line["event"] == "item-started" and line["item"] == "A/two")
         second = Path(self.root, "harness/state/runs/A_two/log")
@@ -264,6 +357,7 @@ if not os.path.exists("harness/state/release"):
                                             "full avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"):
             with self.subTest(line["event"]):
                 self.assertEqual((line["land_items"], line["cpu_pressure_some_avg300"]), (1, 37.5))
+                self.assertEqual(line["landing_waiting"], 1)
                 self.assertGreaterEqual(line["load_15_min"], 0)
 
     def test_the_events_record_the_load_without_the_pressure_file(self):

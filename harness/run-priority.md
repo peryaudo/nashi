@@ -1,4 +1,4 @@
-# Priority of item runs, version 3
+# Priority of item runs, version 4
 
 What the first app's build waits for is not to be slowed by the other items (ADR-0279,
 ADR-0352). `tools/dispatch`, `tools/next-work`, `tools/load` and `harness/oracle-daemon`
@@ -81,13 +81,30 @@ item without room does not hold back a later one that has it.
 
 ## Full processors
 
-More items on a full machine land fewer (ADR-0382). Beyond 12 items at work, counted as for
-`NASHI_MAX_ITEMS`, an item of any rank is started only while the CPU without the kept work
+More items on a full machine land fewer (ADR-0382). Beyond 12 items at work, an item
+of any rank is started only while the CPU without the kept work
 build is below `CPU_BUSY` and was below it on average over the last 15 minutes. So the
 exception above for the first rank holds only up to 12. The setting `NASHI_FULL_CPU_ITEMS`
 changes the 12. The average is of the samples `tools/profiler` keeps: they must reach back
 over the whole 15 minutes with no gap above 60 s, or no item is started beyond 12, also
 while no profiler runs.
+
+A landing waiting for another item to land before its check, or for a place to check,
+takes no place toward these 12 while it only waits. It still counts toward
+`NASHI_MAX_ITEMS` and `NASHI_MAX_WORKTREES`, with the same memory limit. Rebase trials,
+checks, waits for locks, the line for the build after the check, and waits for a clean
+root checkout all count as work. Several waiters can go on together and temporarily
+take more than 12 places. They all go on, and a full machine admits no more items
+until fewer than 12 places are taken.
+
+`harness/landing_line.py` publishes each wait as a locked ticket in
+`.git/nashi-landing-wait/`. The name records monotonic time and the process ID as
+for the landing line. The UTF-8 contents are the item ID. The ticket counts only
+while the process is live and running and holds its lock. The owner removes it on
+leaving the wait, and readers remove unlocked tickets left by dead processes.
+An unreadable ticket leaves its item counted as work. `tools/load` reports
+`landing_waiting` alongside the oracle wait count `waiting`, and
+`tools/dispatch status` marks the waiting runs.
 
 ## A landing left
 
@@ -102,6 +119,27 @@ This moves no item past one of the other rank.
 `cpu_pressure_some_avg300` (`some avg300` of `/proc/pressure/cpu`, absent where the kernel
 does not give it) and `land_items` (the items at work whose flow is in its Land phase, not
 counting the one that starts or ended; `null` when a run's log cannot be read).
+They also carry `landing_waiting`, the number of items with live landing wait tickets.
+The start event's `load` includes the counts used for its admission decision.
+
+### Before landing wait tickets
+
+On 2026-12-27 UTC, the last six complete hours sampled for this change gave the
+following figures. Starts and landings come from `events.jsonl`. Peak in Land is
+the largest `land_items` sampled at an item start or end. Wait minutes sum
+the portions of matched peer and check waits in retained run logs that overlap
+each hour, rounded to the nearest minute. One minute with two items waiting
+counts twice. Pruned logs and waits without an end marker are missing, so the
+minutes are a lower bound. The older events do not carry a live waiter count.
+
+| Hour UTC | Starts | Landed | Peak in Land | Logged wait minutes |
+|---|---:|---:|---:|---:|
+| 07:00 | 3 | 2 | 11 | 31 |
+| 08:00 | 7 | 7 | 10 | 113 |
+| 09:00 | 11 | 2 | 11 | 181 |
+| 10:00 | 1 | 1 | 12 | 292 |
+| 11:00 | 5 | 2 | 12 | 179 |
+| 12:00 | 6 | 3 | 12 | 86 |
 
 ## Time limits measured by the clock
 

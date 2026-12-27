@@ -13589,7 +13589,8 @@ class LoadTest(unittest.TestCase):
         (self.root / "tools").mkdir()
         (self.root / "harness").mkdir()
         shutil.copy(os.path.join(ROOT, "tools/load"), self.root / "tools/load")
-        shutil.copy(os.path.join(ROOT, "harness/work_cpu.py"), self.root / "harness/work_cpu.py")
+        for name in ("work_cpu.py", "landing_line.py", "landing_group.py", "long_run_worker.py"):
+            shutil.copy(Path(ROOT, "harness", name), self.root / "harness" / name)
         write(self.root / "harness/oracle-request", "import sys\nprint(1, flush=True)\nsys.stdin.read()\n")
         samples = self.root / "home/.cache/nashi-profiler/utilization.tsv"
         samples.parent.mkdir(parents=True)

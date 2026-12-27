@@ -17,7 +17,8 @@ without consulting the queue, processes or load itself.
 - `load` is the object from `tools/load`. It reports `cpu_busy` as a
   percentage, `mem_available_gib` in GiB, the integer count `items`,
   the integer count `waiting` of those that wait for the oracle's answer
-  about an area and take no place, and the boolean decision `room`. An empty object means load was unavailable.
+  about an area and take no place, `landing_waiting` for landings exempt
+  from the full-CPU count, and the boolean decision `room`. An empty object means load was unavailable.
 - `deferred` is present while `tools/dispatch defer` keeps the items of a
   milestone and later from starting: `milestone`, and `until` in epoch
   seconds. They stay in the queue, and nothing is asked of the planner for it.
@@ -43,6 +44,8 @@ without consulting the queue, processes or load itself.
   A live run waiting for [check admission](land-result.md#admission-to-the-landing-check)
   has `check_wait` with `since` (the run log timestamp) and `ahead` (the
   number ahead at the start of the wait). Text status shows the same fields.
+  A live run in Land with a live wait ticket has `landing_waiting: true`.
+  Text status marks it as taking no full-CPU place. See [priority of item runs](run-priority.md#full-processors).
 - `first_rank` is the array of that name of [the queue snapshot](next-work.md),
   present while the backlog has one; [the rank](run-priority.md) says what rests
   on it. Text status lists it. A run entry has `lower_priority: true` if the run

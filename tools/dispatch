@@ -101,6 +101,7 @@ import dispatch_watch
 from dispatch_journal import append_event
 from flaky_observations import record_areas
 from flow_common import TASK_LIMIT_BYTES
+from landing_line import idle_landings
 from origin_worktrees import cleanup as cleanup_origins
 from phase_resume import PHASES, goal_hash, read_record, record_path
 from work_build import WorkBuild
@@ -267,7 +268,8 @@ def cpu_pressure():
 
 def load_figures():
     """What item-started and item-ended record of the machine (harness/run-priority.md)."""
-    figures = {"load_15_min": round(os.getloadavg()[2], 2), "land_items": land_items()}
+    figures = {"load_15_min": round(os.getloadavg()[2], 2), "land_items": land_items(),
+               "landing_waiting": len(idle_landings(ROOT))}
     pressure = cpu_pressure()
     if pressure is not None:
         figures["cpu_pressure_some_avg300"] = pressure
@@ -1352,11 +1354,11 @@ class Loop:
                     continue
                 args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": item["milestone"]}
                 run_id = uuid.uuid4().hex
+                figures = load_figures()
                 pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"], "lower_priority": not first,
                                    "kind": item["kind"], "run_id": run_id, "backlog_commit": tip},
                             [os.path.join(ROOT, "harness", "run-flow"), FLOW_OF[item["kind"]], json.dumps(args)])
                 self.clear_planner_cancellation(item["id"])
-                figures = load_figures()
                 event("item-started", item=item["id"], kind=item["kind"], pid=pid, load=load, **figures)
                 live.add(slug)
                 break
@@ -1886,6 +1888,7 @@ def status(as_json):
     memory = read_json(path("memory.json"), {})
     now = time.time()
     found = runs()
+    landing_waiters = idle_landings(ROOT)
     running = []
     for run in found.values():
         last = phase = ""
@@ -1937,6 +1940,8 @@ def status(as_json):
                 snapshot.update(activity.figures(now))
         # A record another run left is not shown: the flow drops it before its first landing.
         if run["alive"] and phase == "Land" and isinstance(meta.get("id"), str):
+            if meta["id"] in landing_waiters:
+                snapshot["landing_waiting"] = True
             if check_wait is not None:
                 snapshot["check_wait"] = check_wait
             if wait := root_wait_record(meta["id"]):
@@ -2053,6 +2058,8 @@ def status(as_json):
                                                "" if run["alive"] else "  (ended, not yet recorded)"))
         if run.get("start_phase"):
             print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
+        if run.get("landing_waiting"):
+            print("    landing waiting (no full-CPU place)")
         if wait := run.get("check_wait"):
             print("    waiting for a place to check since %s (%d ahead)" % (wait["since"], wait["ahead"]))
         if wait := run.get("root_wait"):
