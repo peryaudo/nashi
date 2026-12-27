@@ -1904,7 +1904,7 @@ def command_names_holdout(command, cwd):
                if "/" in word or word in {"holdout", "_holdout"})
 
 
-def rebase_read_hint(event, role):
+def rebase_read_hint(event, role, *, explicit_cd=False):
     inp = event.get("tool_input")
     cwd = event.get("cwd") or ROOT
     if not isinstance(inp, dict) or not isinstance(cwd, str):
@@ -1929,7 +1929,7 @@ def rebase_read_hint(event, role):
             path = os.path.relpath(os.path.join(base, candidate), worktree)
             if path not in assigned:
                 continue
-            prefix = "" if cwd == worktree else shlex.join(["cd", "--", worktree]) + " && "
+            prefix = "" if cwd == worktree and not explicit_cd else shlex.join(["cd", "--", worktree]) + " && "
             for args in (["cat", "--", "./" + path], ["sed", "-n", "1,80p", "./" + path],
                          ["git", "status", "--short", "--", "./" + path]):
                 command = prefix + shlex.join(args)
@@ -1971,7 +1971,7 @@ def command_shape(command, tool):
     return " | ".join(shapes) or tool
 
 
-def record_rejection(event, role, message):
+def record_rejection(event, role, message, *, omit_command=False):
     if not os.environ.get("NASHI_AGENT_SESSION"):
         return
     try:
@@ -1991,7 +1991,7 @@ def record_rejection(event, role, message):
         command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
         # A command can name a probe without naming its path.
         full_command = role == os.environ.get("NASHI_ROLE") == "implementer"
-        if full_command and "§7.4" not in message and "holdout" not in message.casefold():
+        if full_command and not omit_command and "§7.4" not in message and "holdout" not in message.casefold():
             cwd = event.get("cwd")
             cwd = cwd if isinstance(cwd, str) and cwd else ROOT
             if not isinstance(command, str) or not command_names_holdout(command, cwd):
@@ -2022,7 +2022,7 @@ def main():
         hint = ""
         if "NASHI_REBASE_PATHS" in os.environ and str(error).startswith("during a rebase resolution"):
             try:
-                hint = rebase_read_hint(event, role)
+                hint = rebase_read_hint(event, role, explicit_cd=os.environ.get("NASHI_CODEX_EXPLICIT_CD") == "1")
             except Exception as hint_error:  # A diagnostic cannot change the refusal verdict.
                 sys.stderr.write(f"pretool: cannot suggest a rebase command ({type(hint_error).__name__})\n")
         sys.stderr.write(f"REJECTED by .claude/hooks/pretool.py: {error}{hint}\n")

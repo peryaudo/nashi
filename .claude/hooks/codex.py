@@ -17,7 +17,7 @@ import shlex
 import subprocess
 import sys
 
-from pretool import join_lines, lex, strip_heredocs
+from pretool import join_lines, lex, rebase_read_hint, record_rejection
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.realpath(os.path.join(HERE, "..", ".."))
@@ -67,7 +67,7 @@ def patch_files(patch):
 def pretool(event):
     """Runs the rules on one event of the shape Claude Code gives; ends the hook when they refuse it."""
     done = subprocess.run([sys.executable, PRETOOL], input=json.dumps(event), capture_output=True, text=True,
-                          env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT), timeout=50)
+                          env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_CODEX_EXPLICIT_CD="1"), timeout=50)
     if done.returncode == 0:
         return
     sys.stderr.write(done.stderr or "REJECTED by .claude/hooks/pretool.py (exit %d)\n" % done.returncode)
@@ -84,21 +84,62 @@ def item_directory():
     return os.path.join(ROOT, ".worktrees", item.replace("/", "_")) if item else ROOT
 
 
-def shell_directory(command):
+def guarded_command(command):
+    command = command.rstrip()
+    header, newline, body = command.partition("\n")
+    if newline and (here := re.search(r"<<[ \t]*'([a-zA-Z_][a-zA-Z0-9_]*)'[ \t]*$", header)):
+        tokens = lex(header)
+        if (tokens and tokens[-2:] == ["<<", "'" + here[1] + "'"]
+                and not any(word.startswith("#") for word in tokens)
+                and tokens.count("<<") == 1 and body.split("\n").count(here[1]) == 1
+                and body.split("\n")[-1] == here[1]):
+            command = header
+    if "\n" in command:
+        physical = lex(command)
+        if physical is None or any(word.startswith("#") for word in physical):
+            return False
+    tokens = lex(join_lines(command))
+    if tokens is None:
+        return False
+    for token in tokens:
+        if not re.fullmatch(r"[;&|()<>\n]+", token):
+            continue
+        operators = re.findall(r"&&|\|&|[<>]+&?|[;&|()\n]", token)
+        # A newline immediately after an AND or pipe operator continues that list.
+        for index, operator in enumerate(operators):
+            if operator in (";", "&"):
+                return False
+            if operator == "\n" and not (index and operators[index - 1] in ("&&", "|", "|&")):
+                return False
+        if "||" in token:
+            return False
+    return True
+
+
+def directory_refusal(event, role, reason):
+    hint = ""
+    if "NASHI_REBASE_PATHS" in os.environ:
+        reason = "during a rebase resolution, " + reason
+        try:
+            hint = rebase_read_hint(event, role, explicit_cd=True)
+        except Exception:
+            pass
+    # With no verified directory, the raw command may refer to protected files.
+    journal_event = dict(event, tool_input={})
+    record_rejection(journal_event, role, reason, omit_command=True)
+    deny(reason + hint)
+
+
+def shell_directory(command, event, role):
     match = CD_PREFIX.match(command)
     if match:
         directory, = shlex.split(match["path"])
-        if os.path.isabs(directory) and directory == os.path.realpath(directory):
-            tokens = lex(strip_heredocs(join_lines(command)).rstrip())
-            if tokens is not None and not any(
-                token not in ("&&", "|", "|&")
-                and re.fullmatch(r"[;&|()\n]+", token)
-                and (";" in token or "\n" in token or "||" in token or "&" in token)
-                for token in tokens
-            ):
-                return directory
+        if os.path.isabs(directory) and directory == os.path.realpath(directory) and guarded_command(command):
+            return directory
     prefix = shlex.join(["cd", "--", item_directory()])
-    deny(f"Run a single command or an && chain starting with `{prefix} && ` and omit the workdir argument.")
+    directory_refusal(event, role,
+                      f"run a single command or an && chain starting with `{prefix} && ` and omit the workdir argument.")
+
 
 def resume_workdir_sample(event, inp, command):
     """Observe only the fixed, read-only commands of the scratch resume check."""
@@ -118,7 +159,9 @@ def resume_workdir_sample(event, inp, command):
                + ["tool_input." + key for key in inputs if inp[key] == target])
     path = os.path.join(scratch, f"sample-{key}.json")
     with open(path, "x", encoding="utf-8") as stream:
-        json.dump(dict(fields=fields, input_fields=inputs, directory_fields=matches), stream)
+        json.dump(dict(fields=fields, input_fields=inputs, directory_fields=matches,
+                       tool_name=event["tool_name"],
+                       namespace=event.get("tool_namespace") or event.get("namespace")), stream)
     sys.exit(0)
 
 
@@ -146,15 +189,19 @@ def main():
         if not isinstance(command, str) or not command.strip():
             deny("the shell call carries no command text; failing closed.")
         resume_workdir_sample(event, inp, command)
-        base["cwd"] = shell_directory(command)
-        pretool(dict(base, tool_name="Bash", tool_input=dict(inp, command=command)))
+        checked = dict(base, tool_name="Bash", tool_input=dict(inp, command=command))
+        checked["cwd"] = shell_directory(command, checked, role)
+        pretool(checked)
     elif tool in PATCH_TOOLS:
         patch = inp.get("command") if isinstance(inp, dict) else None
         if not isinstance(patch, str):
             deny("the patch call carries no patch text; failing closed.")
         files = patch_files(patch)
-        if any(not os.path.isabs(path) for _, path in files):
-            deny(f"Write every patch path as an absolute path, starting with {item_directory()}/ for item files.")
+        relative = next((path for _, path in files if not os.path.isabs(path)), None)
+        if relative is not None:
+            event = dict(base, tool_name="Edit", tool_input={"file_path": relative})
+            directory_refusal(event, role,
+                              f"write every patch path as an absolute path, starting with {item_directory()}/ for item files.")
         for verb, path in files:
             pretool(dict(base, tool_name="Write" if verb in ("Add File", "Move to") else "Edit", tool_input={"file_path": path}))
     elif tool == "view_image":
@@ -162,7 +209,8 @@ def main():
         if not isinstance(path, str) or not path.strip():
             deny("view_image carries no path; failing closed.")
         if not os.path.isabs(path):
-            deny(f"Write the image path as an absolute path, starting with {item_directory()}/ for item files.")
+            directory_refusal(dict(base, tool_name="Read", tool_input={"file_path": path}), role,
+                              f"write the image path as an absolute path, starting with {item_directory()}/ for item files.")
         pretool(dict(base, tool_name="Read", tool_input={"file_path": path}))
     elif tool in AGENT_AND_MCP_TOOLS or tool.startswith("mcp__"):
         deny("%r: a worker starts no agent and reaches no MCP server (PROMPT.md §4)." % tool)

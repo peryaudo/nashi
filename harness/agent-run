@@ -1445,13 +1445,31 @@ def workdir_report(scratch):
         if any(path.is_symlink() or not path.is_file() for path in (event, output)):
             raise ValueError(f"incomplete {tool} workdir sample")
         sample = parse_json(event.read_text(encoding="utf-8"))
+        if (not isinstance(sample, dict) or not isinstance(sample.get("tool_name"), str)
+                or (sample.get("namespace") is not None and not isinstance(sample["namespace"], str))):
+            raise ValueError(f"invalid {tool} workdir sample event")
         lines = output.read_text(encoding="utf-8").splitlines()
         if len(lines) != 1 or not os.path.isabs(lines[0]):
             raise ValueError(f"invalid {tool} workdir sample output")
         samples[tool] = dict(sample, ran_in=lines[0])
     if not samples:
         raise ValueError("Codex made no workdir sample call")
-    return json.dumps(samples, sort_keys=True)
+    direct, nested = samples.get("direct"), samples.get("nested")
+    if not nested:
+        explanation = "The check observed no call for the nested request with code mode disabled."
+    elif direct and (direct["tool_name"], direct["namespace"]) == (nested["tool_name"], nested["namespace"]):
+        explanation = ("The two requests reached the hook with identical tool identities. "
+                       "The CLI flags disable the code-mode interface. "
+                       "Nested integrations dispatch child tools individually to this hook, "
+                       "so identical identities cannot establish which interface invoked either call.")
+    elif nested["namespace"]:
+        explanation = (f"The nested request reached the hook through namespace {nested['namespace']!r}. "
+                       "The launch flags disable the CLI code-mode feature. "
+                       "The separately named tool namespace is still exposed in this session.")
+    else:
+        explanation = ("The nested request reached the hook without a namespace. "
+                       "The CLI code-mode flags do not identify how the session dispatched that call.")
+    return json.dumps(samples, sort_keys=True) + ". " + explanation
 
 
 def run_resume_check(scratch):
@@ -1510,9 +1528,7 @@ def run_resume_check(scratch):
                 report = workdir_report(scratch)
             except ValueError as error:
                 return "fails", str(error)
-    return "works", ("the continued step returned the token from the first process. Workdir samples: " + report
-                     + ". The launch disables code_mode and code_mode_only in the CLI; a nested sample means "
-                     "the service still exposed nested tool dispatch in this session.")
+    return "works", "the continued step returned the token from the first process. Workdir samples: " + report
 
 
 def check_resume():

@@ -965,6 +965,12 @@ def run_codex_workdir_cases():
     def patch(path, **kwargs):
         return tool("apply_patch", command=f"*** Begin Patch\n*** Delete File: {path}\n*** End Patch", **kwargs)
 
+    prefix = shlex.join(["cd", "--", ITEM]) + " && "
+    for suffix in ("true ;<fixture.md cat", "true ||<fixture.md cat", "true\n>fixture.md",
+                   "true #<<'X'\ncat fixture.md\nX", "true '<<X'\ncat fixture.md\nX",
+                   "true # |\ncat fixture.md", "true # " + chr(92) + "\ncat fixture.md"):
+        checks.append(functools.partial(check, "implementer", "unguarded separator",
+                                        tool("exec_command", command=prefix + suffix), DENY, prefix))
     for role in ("implementer", "probe-author", "spec-author", "reviewer", "planner"):
         for workdir in (ITEM, protected, outside, ".worktrees/Foundation_NSSet", ITEM + "/../Foundation_NSSet", None):
             args = {"workdir": workdir} if workdir is not None else {}

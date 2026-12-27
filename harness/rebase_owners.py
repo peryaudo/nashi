@@ -24,8 +24,9 @@ DRIVERS = ("api-docs-merge", "lines-merge", "appends-merge")
 NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
 
 
-def rebase_read_help(owned):
-    commands = "".join("  " + command + "\n" for command in rebase_read_examples(owned))
+def rebase_read_help(owned, *, codex_worktree=None):
+    prefix = shlex.join(["cd", "--", str(codex_worktree)]) + " && " if codex_worktree else ""
+    commands = "".join("  " + prefix + command + "\n" for command in rebase_read_examples(owned))
     return ("Use one command at a time. Read with a quoted search pattern, a literal sed range or "
             "these other forms, naming only the files assigned to you (adjust files, counts and "
             "patterns as needed; the merge driver snapshots named below are also readable):\n"
@@ -295,7 +296,7 @@ def resolve(driver, root, item, error, report):
                         "Keep both sides' intent. Touch only these paths. Leave the resolutions unstaged. "
                         f"Run each Codex file command starting with `{shlex.join(['cd', '--', str(worktree)])} && ` "
                         f"and omit the workdir argument. Use absolute Codex patch paths under {worktree}/. "
-                        + rebase_read_help(owned)
+                        + rebase_read_help(owned, codex_worktree=worktree)
                         + "Use the edit tools or explicit paths with cp, rm, tee or file redirection "
                         "for edits. "
                         "To take a whole side, use git checkout or git restore with --ours or "

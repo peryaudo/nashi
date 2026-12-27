@@ -122,7 +122,7 @@ if refusal := how.get("hookRefusal"):
     if refusal == "earlier":
         env["NASHI_WORK_STEP_ID"] = "earlier-work-step"
     event = dict(cwd=wt, session_id="worker-session", tool_name="Bash",
-                 tool_input={"command": "git diff"})
+                 tool_input={"command": f"cd -- {wt} && git diff"})
     result = subprocess.run([sys.executable, hook], input=json.dumps(event), capture_output=True, text=True,
                             env=env, timeout=HANG_LIMIT)
     assert result.returncode == 2 and "explicit pathspecs" in result.stderr, result
@@ -1181,7 +1181,7 @@ class RunFlowTest(Scratch):
                                     f"grep -rn --include='*.out' diagnostic {path.parent}"):
                         with self.subTest(role=role, hook=hook, command=command):
                             event = dict(cwd=self.root, agent_type=f"nashi-{role}", tool_name="Bash",
-                                         tool_input=dict(command=command))
+                                         tool_input=dict(command=codex_cd(command, self.root) if hook == "codex.py" else command))
                             denied = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
                                                     input=json.dumps(event), capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
                             self.assertEqual(denied.returncode, 2, denied.stderr)
@@ -1196,7 +1196,8 @@ class RunFlowTest(Scratch):
                                     "grep -rn --exclude-dir=* diagnostic docs", "git log --oneline | awk '{print $1, $2}'",
                                     "awk '{n++} END{print n, $NF}' docs/x.md", "cat docs/{a,b}.md"):
                         with self.subTest(hook=hook, command=command):
-                            event = dict(cwd=self.root, agent_type="nashi-reviewer", tool_name="Bash", tool_input=dict(command=command))
+                            event = dict(cwd=self.root, agent_type="nashi-reviewer", tool_name="Bash",
+                                         tool_input=dict(command=codex_cd(command, self.root) if hook == "codex.py" else command))
                             allowed = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
                                                      input=json.dumps(event), capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
                             self.assertEqual(allowed.returncode, 0, allowed.stderr)
@@ -9287,12 +9288,15 @@ class DispatcherWatchTest(Scratch):
                 {"cat", "head", "tail", "nl", "wc", "stat", "cmp", "diff", "git"} if plain else set()))
             for role in owners.ROLES:
                 for hook in ("pretool.py", "codex.py"):
-                    for command in commands:
+                    shown = owners.rebase_read_help(owned, codex_worktree=worktree)
+                    for command in (line[2:] for line in shown.splitlines() if line.startswith("  ")):
                         with self.subTest(role=role, hook=hook, command=command):
                             result = self.worker_hook(command, hook=hook, role=role, cwd=worktree,
                                                       NASHI_REBASE_PATHS=json.dumps(owned))
                             self.assertEqual(result.returncode, 0, result.stderr)
                     for command in snapshots:
+                        if hook == "codex.py":
+                            command = codex_cd(command, worktree)
                         with self.subTest(role=role, hook=hook, command=command):
                             result = self.worker_hook(command, hook=hook, role=role, cwd=worktree,
                                                       NASHI_REBASE_PATHS=json.dumps(owned),
@@ -9382,7 +9386,7 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(notification["alarm"], self.collect(events=events)[key])
 
     def test_worker_hook_records_refusal_with_rule_and_command(self):
-        command = "git push origin main"
+        command = codex_cd("git push origin main", self.root)
         result = self.worker_hook(command, hook="codex.py")
         self.assertEqual(result.returncode, 2, result.stderr)
         record, = self.events()
@@ -9391,6 +9395,14 @@ class DispatcherWatchTest(Scratch):
             "session": "worker-session", "run_id": "run-under-test", "command": command,
             "message": "git push is prohibited; nothing leaves this repository (PROMPT.md §2.4).",
         })
+
+    def test_codex_directory_refusal_is_journaled_without_an_unanchored_command(self):
+        denied = self.worker_hook("git push origin main", hook="codex.py")
+        self.assertEqual(denied.returncode, 2, denied.stderr)
+        record, = self.events()
+        self.assertEqual(record["event"], "worker-hook-rejection")
+        self.assertIn("omit the workdir argument", record["message"])
+        self.assertNotIn("command", record)
 
     def test_worker_hook_withholds_command_for_holdout_rule_or_path(self):
         quoted_path = HELD.replace("holdout", "'hold'out")
@@ -13881,6 +13893,10 @@ class FirstRankDispatchTest(FirstAppDispatchTest):
         self.assertEqual(self.started("A/needed"), os.nice(0))
 
 
+def codex_cd(command, cwd):
+    return shlex.join(["cd", "--", str(cwd)]) + " && " + command
+
+
 class CodexHookTest(unittest.TestCase):
     """.claude/hooks/codex.py gives a Codex session the rules of pretool.py for its role."""
     HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")
@@ -13902,10 +13918,14 @@ class CodexHookTest(unittest.TestCase):
         text = event if isinstance(event, str) else json.dumps(event)
         return subprocess.run([sys.executable, self.HOOK], input=text, capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
 
-    def bash(self, command, cwd=ROOT):
+    def bash(self, command, cwd=ROOT, *, codex=True):
+        if codex and not command.startswith("cd "):
+            command = codex_cd(command, cwd)
         return {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}, "cwd": cwd}
 
     def patch(self, *headers, cwd=WT):
+        headers = [verb + ": " + os.path.join(cwd, path) for verb, path in
+                   (header.split(": ", 1) for header in headers)]
         text = "*** Begin Patch\n" + "".join("*** %s\n+x\n" % header for header in headers) + "*** End Patch"
         return {"hook_event_name": "PreToolUse", "tool_name": "apply_patch", "tool_input": {"command": text}, "cwd": cwd}
 
@@ -13917,6 +13937,9 @@ class CodexHookTest(unittest.TestCase):
                             NASHI_ITEM=ITEM, NASHI_REBASE_PATHS=json.dumps([owned]),
                             NASHI_REBASE_INPUTS=json.dumps([snapshot]))
         for hook in ("pretool.py", "codex.py"):
+            def bash(command, cwd=ROOT):
+                return self.bash(command, cwd, codex=hook == "codex.py")
+
             def check(event, expected):
                 with self.subTest(hook=hook, event=event):
                     ran = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks", hook)],
@@ -13938,17 +13961,17 @@ class CodexHookTest(unittest.TestCase):
                                 f"grep -n --after-context 2 -E --before-context 2 '<{{7}}' {path}",
                                 f"sed -n '1505,1525p;1630,1650p' {path}",
                                 f'sed -n "1,2p;3,4p;5,6p" {path}'):
-                    check(self.bash(command, self.WT), expected)
+                    check(bash(command, self.WT), expected)
                 event = (self.patch(f"Update File: {path}") if hook == "codex.py" else
                          dict(tool_name="Edit", cwd=self.WT, tool_input=dict(file_path=path)))
                 check(event, expected)
                 if hook == "pretool.py":
                     check(dict(tool_name="Read", cwd=self.WT, tool_input=dict(file_path=path)), expected)
-            check(self.bash(f"cd {self.WT} && git status --short -- {owned}"), 0)
-            check(self.bash(f"cd {ROOT} && git status --short -- {owned}"), 2)
-            check(self.bash(f"cat {snapshot}", self.WT), 0)
-            check(self.bash(f"echo x > {snapshot}", self.WT), 2)
-            check(self.bash(f"cat > {owned} <<'EOF'\ncontents\nEOF", self.WT), 0)
+            check(bash(f"cd {self.WT} && git status --short -- {owned}"), 0)
+            check(bash(f"cd {ROOT} && git status --short -- {owned}"), 2)
+            check(bash(f"cat {snapshot}", self.WT), 0)
+            check(bash(f"echo x > {snapshot}", self.WT), 2)
+            check(bash(f"cat > {owned} <<'EOF'\ncontents\nEOF", self.WT), 0)
             for command in ("git status", "git diff", "git show HEAD", f"git add -- {owned}",
                             f"git status -- ':(glob){owned}'", f"cat < {neighbor}",
                             f"cat {owned}; cat {neighbor}",
@@ -13959,14 +13982,14 @@ class CodexHookTest(unittest.TestCase):
                             f"rg -n 'x' {owned}\r",
                             f"sed -n 1,2p {owned}; cat {neighbor}",
                             f"sed -n '1,2p;w {neighbor}' {owned}"):
-                check(self.bash(command, self.WT), 2)
+                check(bash(command, self.WT), 2)
             holdout = "conformance/holdout"  # the bare directory: no probe is named
             for read in ("grep -n -E 'x'", "grep -E -n 'x'", "sed -n '1,2p;3,4p'"):
                 for command in (f"{read} {neighbor}", f"{read} {holdout}", f"{read} {owned} {neighbor}",
                                 f"{read} {owned} > {neighbor}", f"{read} < {owned}",
                                 f"{read} {owned}; cat {neighbor}", f"{read} {owned} && git add -- {owned}",
                                 f"{read} {owned} && git rebase --continue"):
-                    check(self.bash(command, self.WT), 2)
+                    check(bash(command, self.WT), 2)
             for command in (f'grep -n -E "$(cat {neighbor})" {owned}', f'grep -E -n "`cat {neighbor}`" {owned}',
                             f'grep -n -E "$HOME" {owned}', f"grep -E -n x* {owned}",
                             f"grep -E 'x' {owned}", f"grep -nE 'x' {owned}", f"grep -En 'x' {owned}",
@@ -13975,9 +13998,9 @@ class CodexHookTest(unittest.TestCase):
                             f"sed -n '1,2p;w {neighbor};3,4p' {owned}", f'sed -n "1,2p;$p" {owned}',
                             f"sed -n -i '1,2p;3,4p' {owned}", f"sed -i -n '1,2p;3,4p' {owned}",
                             f"sed -n '1,2p;3,4p' -i {owned}"):
-                check(self.bash(command, self.WT), 2)
-            check(self.bash(f"grep -n -F '$(cat x); * | >' {owned}", self.WT), 0)
-            check(self.bash(f"grep -n -F 'first\nsecond' {owned}", self.WT), 0)
+                check(bash(command, self.WT), 2)
+            check(bash(f"grep -n -F '$(cat x); * | >' {owned}", self.WT), 0)
+            check(bash(f"grep -n -F 'first\nsecond' {owned}", self.WT), 0)
 
     def test_harness_root_search_refusal_lists_harness_scopes(self):
         cwd = os.path.join(ROOT, ".worktrees", "harness_demo")
@@ -14021,13 +14044,17 @@ class CodexHookTest(unittest.TestCase):
             'ag -f dispatch',
             'rg --files tools harness | ag -g dispatch',
             'rg --files tools harness | grep -r dispatch',
-            'rg --files tools harness || rg dispatch',
             'rg dispatch',
         ):
             with self.subTest(command=command):
                 ran = self.hook(self.bash(command))
                 self.assertEqual(ran.returncode, 2, ran.stderr)
                 self.assertIn("implementers must scope file commands", ran.stderr)
+
+    def test_shell_with_unguarded_fallback_is_refused(self):
+        ran = self.hook(self.bash("rg --files tools harness || rg dispatch"))
+        self.assertEqual(ran.returncode, 2, ran.stderr)
+        self.assertIn("omit the workdir argument", ran.stderr)
 
     def test_what_the_rules_forbid_the_implementer_is_rejected_with_status_2(self):
         cases = [
@@ -14062,8 +14089,7 @@ class CodexHookTest(unittest.TestCase):
                 self.bash(shlex.join([os.path.join(self.WT, local), *args])),
                 self.bash(f"cd {shlex.quote(self.WT)} && {command}"),
                 self.bash(shlex.join(["bash", "-c", command]), cwd=self.WT),
-                {"tool_name": "exec_command", "cwd": ROOT,
-                 "tool_input": {"command": ["bash", "-lc", command], "workdir": self.WT}},
+                dict(self.bash(shlex.join(["bash", "-lc", command]), cwd=self.WT), tool_name="exec_command"),
             ):
                 with self.subTest(role=role, event=event):
                     result = self.hook(event, role)
@@ -14192,10 +14218,10 @@ class CodexHookTest(unittest.TestCase):
         def view(args):
             return self.hook({"tool_name": "view_image", "tool_input": args, "cwd": self.WT})
 
-        ok = view({"path": "Sources/Demo.png"})
+        ok = view({"path": os.path.join(self.WT, "Sources/Demo.png")})
         self.assertEqual((ok.returncode, ok.stderr), (0, ""))
         self.assertEqual(view({}).returncode, 2)
-        bad = view({"path": HELD})
+        bad = view({"path": os.path.join(self.WT, HELD)})
         self.assertEqual(bad.returncode, 2, bad.stderr)
         self.assertTrue(bad.stderr.startswith("REJECTED by .claude/hooks/pretool.py: implementers must not read "), bad.stderr)
 

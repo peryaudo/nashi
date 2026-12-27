@@ -1217,7 +1217,7 @@ class CodexSessionCheckTest(unittest.TestCase):
             sys.exit(1)
         if case == "resume-refused":
             sys.exit("session not found")
-        answer = token if case == "works" else "wrong-token"
+        answer = token if case in ("works", "flat-tools") else "wrong-token"
     elif "Remember this token for the next message:" in task:
         transcript.write_text(re.search(r"next message: ([a-f0-9]{48})", task)[1])
         assert not (cwd / "session").exists()
@@ -1228,6 +1228,8 @@ class CodexSessionCheckTest(unittest.TestCase):
             if include_workdir:
                 inp["workdir"] = str(target)
             event = dict(cwd=str(cwd), tool_name="exec_command", tool_input=inp)
+            if label == "nested" and case != "flat-tools":
+                event["tool_namespace"] = "functions"
             subprocess.run([sys.executable, root / ".claude/hooks/codex.py"], input=json.dumps(event),
                            text=True, check=True, timeout=HANG_LIMIT)
             subprocess.run(["bash", "-c", command], cwd=target, check=True, timeout=HANG_LIMIT)
@@ -1245,6 +1247,7 @@ assert "--json" in args""".replace("HANG_LIMIT", str(HANG_LIMIT))))
         calls = self.repo / "resume-processes"
         for case, code, status, reason, launches in (
             ("works", 0, "works", "returned the token", ["fresh", "resume"]),
+            ("flat-tools", 0, "works", "identical tool identities", ["fresh", "resume"]),
             ("wrong-token", 1, "fails", "did not return the token", ["fresh", "resume"]),
             ("resume-refused", 1, "fails", "refused the stored session id", ["fresh", "resume", "fresh"]),
             ("resume-limit", 75, "undetermined", "usage limit reached", ["fresh", "resume"]),
@@ -1261,13 +1264,15 @@ assert "--json" in args""".replace("HANG_LIMIT", str(HANG_LIMIT))))
                 self.assertEqual(set(answer), {"status", "reason"})
                 self.assertIn(reason, answer["reason"])
                 if case == "works":
-                    report = answer["reason"].split("Workdir samples: ", 1)[1].split(". The launch", 1)[0]
+                    report = answer["reason"].split("Workdir samples: ", 1)[1].split(". The nested request", 1)[0]
                     self.assertEqual(json.loads(report), {
                         "direct": dict(fields=["cwd", "tool_input", "tool_name"],
                                        input_fields=["command", "workdir"], directory_fields=["tool_input.workdir"],
+                                       tool_name="exec_command", namespace=None,
                                        ran_in="<scratch>/workdir"),
-                        "nested": dict(fields=["cwd", "tool_input", "tool_name"],
-                                       input_fields=["command"], directory_fields=[], ran_in="<scratch>/workdir"),
+                        "nested": dict(fields=["cwd", "tool_input", "tool_name", "tool_namespace"],
+                                       input_fields=["command"], directory_fields=[],
+                                       tool_name="exec_command", namespace="functions", ran_in="<scratch>/workdir"),
                     })
                 self.assertEqual(calls.read_text().splitlines(), launches)
                 self.assertEqual(list((self.repo / ".harness").iterdir()), [])

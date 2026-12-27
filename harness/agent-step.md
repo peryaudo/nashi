@@ -294,10 +294,11 @@ the implementer's model and the active sandbox setting. The first task
 gives Codex a random token to remember. The judge keeps its copy in memory.
 The first step also asks for a fixed `pwd -P` command with a scratch
 `workdir` through each available direct or nested shell interface. The hook
-records the event and input field names and which fields carry the requested
-directory. The command writes its actual directory into a scratch file.
+records the tool name, any namespace, the event and input field names, and
+which fields carry the requested directory. The command writes its actual directory into a scratch file.
 The verdict reports both observations for each sampled interface, alongside
-the launch's code-mode settings.
+the launch's code-mode settings. Request labels identify the intended tools.
+The verdict says when the hook identities cannot distinguish the interfaces.
 
 Worker shell calls start with a literal absolute `cd -- <directory> &&`
 so the hook can judge paths from the command's own directory. Use a single
