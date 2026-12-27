@@ -328,6 +328,15 @@ class Script(unittest.TestCase):
                         beside.chmod(0o755)
                         shutil.rmtree(beside)
 
+    def test_an_area_with_an_absent_optional_library_is_not_judged(self):
+        self.probes(holdout_failing=0, public_failing=5)
+        self.write("conformance/OPTIONAL_LIBRARIES.txt", AREA + " libheif\n")
+        path = ".build/conform/results/optional-libraries.json"
+        self.write(path, json.dumps({"version": 1, "libraries": {"libheif": False}}))
+        self.assertEqual(self.answer(), NOT_JUDGED)
+        self.write(path, json.dumps({"version": 1, "libraries": {"libheif": True}}))
+        self.assertEqual(self.answer(), FAILS)
+
     def test_an_area_the_rule_does_not_reach_is_not_run(self):
         self.probes(holdout_failing=0)
         self.probes(holdout_failing=5, area=OTHER)

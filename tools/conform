@@ -113,6 +113,8 @@ Usage:
       would write, the probes the builds left out, and the areas judged on the target. Prints
       each public probe that differs, of the holdout the area and a count, and the seconds of
       each run. Exits 0 when they are the same, 1 when not. Writes nothing of the tree's record.
+  tools/conform --optional-libraries [--root <tree>]
+      Lint the area requirements in conformance/OPTIONAL_LIBRARIES.txt. Builds and runs nothing.
   tools/conform --target-areas [--root <tree>]
       The check of conformance/TARGET_AREAS.txt by itself (PROMPT.md §6.3; "Target
       areas" below), which `make check` runs whatever the change reaches: the file is there
@@ -844,7 +846,7 @@ def optional_libraries_check(args):
     held = history[0] if history else {}
     removed = sorted(held.keys() - areas.keys())
     for area in removed:
-        print("%s no longer lists %s, which it held in commit %s" % (path, area, held[area][:12]), file=sys.stderr)
+        print("conform: %s no longer lists %s, which it held in commit %s" % (path, area, held[area][:12]), file=sys.stderr)
     if removed:
         return 1
     print("conform: %s is valid" % path)

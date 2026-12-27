@@ -1284,7 +1284,7 @@ CHECK_OWNERS = {
     r"tools/api-docs-check --check": _api_docs_owner,
     r"tools/(?:lint-integrity|license-check|thirdparty-similarity)|harness/holdout-names-check": _path_lint_owner,
     r"tools/conform --(?:goldens|target-areas)|tools/gen-registry --check": "probe-author",
-    r"tools/build --build-tests": "implementer",
+    r"tools/build --build-tests|tools/conform --optional-libraries": "implementer",
     r"conformance/ProbeKit/check-suites(?: --self-test| [A-Za-z0-9_]+(?: [A-Za-z0-9_]+)*)": "implementer",
     r"tools/api-usage/run --check docs/api-usage\.md": "implementer",
     r"harness/adr-purpose|harness/record_files\.py --check|tools/(?:claudemd-check|hook-test|readme-check)": "implementer",

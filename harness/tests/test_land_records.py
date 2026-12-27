@@ -47,7 +47,7 @@ sys.argv[0] = "harness/land"
 sys.exit(land.main())
 """
 LINTS = ("harness/adr-purpose", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check",
-         "tools/hook-test", "tools/gen-registry --check", "tools/conform --target-areas",
+         "tools/hook-test", "tools/gen-registry --check", "tools/conform --target-areas", "tools/conform --optional-libraries",
          "tools/api-docs-check --check", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
          "harness/holdout-names-check", "harness/record_files.py --check", "tools/thirdparty-similarity")
 RECORD_TESTS = ("harness/tests/test_appends_merge.py", "harness/tests/test_quarantined_probe_repair.py",

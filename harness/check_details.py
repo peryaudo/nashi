@@ -59,7 +59,7 @@ LINTS = {"tools/check", "harness/adr-purpose", "tools/claudemd-check", "tools/li
 
 
 def lint_lines(command, preland):
-    return preland or command.split()[0] in LINTS or " --check" in command
+    return preland or command == "tools/conform --optional-libraries" or command.split()[0] in LINTS or " --check" in command
 
 
 def public_output(command, text, held, preland=False):

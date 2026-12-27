@@ -110,7 +110,7 @@ def overfit(top, area, *, landing=False):
             raise ValueError
         if area in optional:
             skipped = optional[area]
-            if (report["mode"] != "plain" or area in report["areas"] or area in report["overfit"]
+            if (ran.returncode != 0 or report["mode"] != "plain" or area in report["areas"] or area in report["overfit"]
                     or type(skipped) is not dict or set(skipped) != {"library", "public"}
                     or not isinstance(skipped["library"], str) or not skipped["library"]
                     or type(skipped["public"]) is not int or skipped["public"] < 0):
