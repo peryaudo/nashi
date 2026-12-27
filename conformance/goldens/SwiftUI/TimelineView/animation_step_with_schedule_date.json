@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TimelineView/animation_step_with_schedule_date",
+  "records": [
+    {
+      "key": "runs on the way",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "new date and new value in one run",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "new date without a new value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "new value under the old date",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "run with nothing new",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dates step by whole intervals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value never falls",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events with a new date and value",
+      "kind": "value",
+      "value": "content data body render"
+    },
+    {
+      "key": "events with a new value only",
+      "kind": "value",
+      "value": "data body render"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9ab35b22576ed7be2deeeb7bf9e293a4f3c3350a01210a4a14f1df0e81a1ed3"
+}
