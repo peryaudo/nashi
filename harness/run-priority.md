@@ -102,6 +102,8 @@ until fewer than 12 places are taken.
 for the landing line. The UTF-8 contents are the item ID. The ticket counts only
 while the process is live and running and holds its lock. The owner removes it on
 leaving the wait, and readers remove unlocked tickets left by dead processes.
+For check admission the same ticket covers the first refusal through all
+subsequent queue polls, until admission or departure from the queue.
 An unreadable ticket leaves its item counted as work. `tools/load` reports
 `landing_waiting` alongside the oracle wait count `waiting`, and
 `tools/dispatch status` marks the waiting runs.
@@ -126,20 +128,23 @@ The start event's `load` includes the counts used for its admission decision.
 
 On 2026-12-27 UTC, the last six complete hours sampled for this change gave the
 following figures. Starts and landings come from `events.jsonl`. Peak in Land is
-the largest `land_items` sampled at an item start or end. Wait minutes sum
+the largest `land_items` sampled at an item start or end. CPU places held is the
+range of `load.items - load.waiting` sampled at that hour's `item-started` events,
+before each new item starts. For the hour after landing, use the same start
+events and also subtract `load.landing_waiting`. Wait minutes sum
 the portions of matched peer and check waits in retained run logs that overlap
 each hour, rounded to the nearest minute. One minute with two items waiting
 counts twice. Pruned logs and waits without an end marker are missing, so the
 minutes are a lower bound. The older events do not carry a live waiter count.
 
-| Hour UTC | Starts | Landed | Peak in Land | Logged wait minutes |
-|---|---:|---:|---:|---:|
-| 07:00 | 3 | 2 | 11 | 31 |
-| 08:00 | 7 | 7 | 10 | 113 |
-| 09:00 | 11 | 2 | 11 | 181 |
-| 10:00 | 1 | 1 | 12 | 292 |
-| 11:00 | 5 | 2 | 12 | 179 |
-| 12:00 | 6 | 3 | 12 | 86 |
+| Hour UTC | Starts | Landed | CPU places held | Peak in Land | Logged wait minutes |
+|---|---:|---:|---:|---:|---:|
+| 07:00 | 3 | 2 | 12–14 | 11 | 31 |
+| 08:00 | 7 | 7 | 10–15 | 10 | 113 |
+| 09:00 | 11 | 2 | 10–14 | 11 | 181 |
+| 10:00 | 1 | 1 | 13 | 12 | 292 |
+| 11:00 | 5 | 2 | 11–13 | 12 | 179 |
+| 12:00 | 6 | 3 | 10–11 | 12 | 86 |
 
 ## Time limits measured by the clock
 

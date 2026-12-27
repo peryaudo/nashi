@@ -10,6 +10,7 @@ import signal
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 import test_landing_clashes as fixtures
 import dispatch_watch
@@ -56,6 +57,29 @@ class CheckLineTests(fixtures.LandingCase):
         self.assertIsNone(first.poll())
         self.go("Second", 2)
         self.assertEqual(self.finish(second)["status"], "check-failed")
+
+    def test_check_wait_ticket_stays_live_during_admission_polls(self):
+        active = self.root / ".git" / landing_line.CHECK_ACTIVE
+        active.mkdir()
+        polls = []
+
+        def cpu_room(root):
+            self.assertEqual(root, self.root)
+            self.assertLess(len(polls), 3)
+            polls.append(landing_line.idle_landings(root))
+            return len(polls) == 3
+
+        with (active / f"{time.monotonic_ns():020d}-{os.getpid()}").open("w") as holder:
+            fcntl.flock(holder, fcntl.LOCK_EX)
+            holder.write("Demo/First")
+            holder.flush()
+            with (mock.patch.object(landing_line, "check_limit", return_value=1),
+                  mock.patch.object(landing_line, "check_cpu_room", side_effect=cpu_room),
+                  mock.patch.object(landing_line.time, "sleep")):
+                check, _ = landing_line.enter_check(self.root, "Demo/Second", lambda _: None)
+                with check:
+                    self.assertEqual(polls, [set(), {"Demo/Second"}, {"Demo/Second"}])
+                    self.assertEqual(landing_line.idle_landings(self.root), set())
 
     def test_rank_then_ticket_age_and_a_killed_holder(self):
         self.write("BACKLOG.md", fixtures.test_land_builds.RANKED)

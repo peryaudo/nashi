@@ -16,7 +16,7 @@ import stat
 import subprocess
 import sys
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 
 sys.dont_write_bytecode = True
 import landing_group
@@ -99,7 +99,7 @@ def idle_directory(root):
 
 @contextmanager
 def idle_landing(root, item):
-    """Publish a locked ticket just for the polling wait, with no child work inside."""
+    """Publish a locked ticket for a peer wait or a refused check admission."""
     directory = idle_directory(root)
     directory.mkdir(exist_ok=True)
     path = directory / f"{time.monotonic_ns():020d}-{os.getpid()}"
@@ -229,7 +229,7 @@ def enter_check(root, item, log):
         fcntl.flock(ticket, fcntl.LOCK_EX)
         ticket.write(item)
         ticket.flush()
-        with regular_file(Path(root, ".git", "nashi-check-line.lock"), "a") as lock:
+        with regular_file(Path(root, ".git", "nashi-check-line.lock"), "a") as lock, ExitStack() as wait:
             fcntl.flock(lock, fcntl.LOCK_EX)
             os.replace(temporary, queued)
             fcntl.flock(lock, fcntl.LOCK_UN)
@@ -248,9 +248,9 @@ def enter_check(root, item, log):
                 fcntl.flock(lock, fcntl.LOCK_UN)
                 if began is None:
                     began = time.monotonic()
+                    wait.enter_context(idle_landing(root, item))
                     log(f"waiting for a place to check ({ahead} ahead)")
-                with idle_landing(root, item):
-                    time.sleep(CHECK_RETRY_S)
+                time.sleep(CHECK_RETRY_S)
         seconds = 0.0 if began is None else time.monotonic() - began
         if began is not None:
             log(f"wait for a place to check ended after {seconds:.1f}s")

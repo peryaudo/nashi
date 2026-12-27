@@ -171,7 +171,11 @@ with idle_landing(sys.argv[1], 'A/2'):
             found = self.load(*self.FIRST)
             self.assertEqual((found["items"], found["waiting"], found["landing_waiting"], found["room"]),
                              (12, 0, 3, True))
-            self.assertFalse(self.room("--beside-first-app"))
+            self.busy((960, 99), (60, 10))
+            beside = self.load("--beside-first-app")
+            self.assertEqual((beside["cpu_busy"] < 90, beside["cpu_busy_15_min"] > 90, beside["room"]),
+                             (True, True, True))
+            self.busy((960, 99))
             self.assertFalse(self.room(*self.FIRST, NASHI_MAX_WORKTREES="12"))
             script = (self.root / "tools/load").read_text()
             base.write(self.root / "tools/load-full", script.replace("ITEM_PEAK_GIB = 8 ", "ITEM_PEAK_GIB = 10 ** 9 "))
@@ -198,8 +202,13 @@ with idle_landing(sys.argv[1], 'A/2'):
             self.assertEqual(self.load(*self.FIRST)["landing_waiting"], 2)
             self.assertFalse(ticket.exists())
 
+        self.busy((960, 99), (60, 10))
+        beside = self.load("--beside-first-app")
+        self.assertEqual((beside["items"], beside["landing_waiting"], beside["room"]), (12, 0, False))
+        self.busy((960, 99))
+        with ExitStack() as waits:
             self.items(16)
-            for number in (3, 4, 5):
+            for number in range(5):
                 waits.enter_context(landing_line.idle_landing(self.root, f"A/{number}"))
             found = self.load(*self.FIRST)
             self.assertEqual((found["landing_waiting"], found["room"]), (5, False))
