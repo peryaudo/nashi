@@ -21,6 +21,10 @@ The other gaps of [SwiftData/Store](Store.md) apply to a store on disk as well.
 - **A later process reads what an earlier one saved.** Probes run within one process. The cross-process unit test on the
   target passes; no statement is made that it matches the oracle.
 - **File interoperability:** the SQLite layout is specific to Nashi. Interchange with Apple's stores is outside the scope.
+- **Floating-point boundaries of optional attributes (open):** nil, negative zero, both infinities and NaN in
+  `Float?` and `Double?` attributes, saved and fetched after reopening, with nilness, sign and classification.
+  `floating_point_boundaries` records nonoptional `Double` only (memo, D8 and "Not probed"). It takes an oracle
+  recording that the closed probe set gives no allowance for; no behavior is claimed to match.
 - Opening the store under the default name, and an empty array of configurations (memo, "Not probed").
 - Two processes that use one file at the same time, and competing edits of two contexts
   ([Store](Store.md#saves-of-two-contexts-with-competing-edits)).
