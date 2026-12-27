@@ -28,6 +28,8 @@ Pages under https://developer.apple.com/documentation/swiftui.
 
 ## Not observed
 
+- Open, not verified against the oracle: a tap at the middle of that button, and with it the action count, the binding's write and the dismissal that the tap itself makes. No public call delivers a touch in the probe host; `large_detent_dismiss_button_hit` records the hit test and calls the action from code. A recording of an app under real touches would settle it.
+
 - Open, not verified against the oracle: the accessibility label, traits and frame of an image-only button with an accessibility label in a top-trailing overlay of a `.large` sheet, whether it can be hit at that frame, and whether its activation dismisses the sheet. The probe host is no accessibility client, and `large_detent_labeled_image_button` records no element that carries the label. A recording under a client would settle it.
 
 - A negative, infinite or NaN height or fraction: negative is taken as zero, an infinite one as the large sheet, NaN traps.

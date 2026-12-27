@@ -230,6 +230,8 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 (see the accessibility answers), so only a recording of a test app under a session can give the traits, label and
 value. None was made, and nothing above states a rule for them.
 
+`keyboard_inset_field_enables_button` (beyond the area's bound, under the allowance of `HumanApp/Conversations`, ADR-0376) puts a field and a button that is disabled while the field is empty in a bottom `safeAreaInset`. At rest, with the field focused and after typing into it, it records the button's frame and `isEnabled`, the field's responder state and the hit test at the button's middle. No public call delivers a touch and the probe host is no accessibility client, so it observes no tap and no label.
+
 ## Declarations
 
 In `Sources/SwiftUI/TextFields.swift`, and the three trait properties in `Sources/UIKit/UITextField+Traits.swift`; implemented in the same file and in

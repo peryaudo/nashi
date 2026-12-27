@@ -84,6 +84,8 @@ Nothing below is declared, so code that uses it does not build.
 
 ## Not observed by the probes
 
+- Open, not verified against the oracle: a tap on a button beside a focused field in a bottom `safeAreaInset`, after typing has enabled it, and the button's accessibility label. `keyboard_inset_field_enables_button` records its frame, its enabled state and the hit test at its middle. A recording of an app under real touches would settle it.
+
 The target declares none of these, so no probe uses them and the oracle records nothing about them:
 
 - a field in a `Form` (U1; the styles are recorded in a stack and a `List`);

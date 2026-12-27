@@ -147,7 +147,7 @@ A recording of a test app under XCUITest that drags, logging the writes and call
 
 ## Probe coverage
 
-There are 61 public probes, one of them the compile probe. Each behavioral probe mounts in a visible light window with animations off. After the mount and after each settled step it records the journal
+There are 62 public probes, one of them the compile probe. Each behavioral probe mounts in a visible light window with animations off. After the mount and after each settled step it records the journal
 since the step before (lifecycle calls, `onDismiss` and binding writes), the values of the states, the presented controller (presence, style, frame) and the last global frame and safe area insets of each
 measured view. Steps that call `dismiss`, write the binding or change an item or a selection also record the journal before settling.
 
@@ -166,6 +166,7 @@ measured view. Steps that call `dismiss`, write the binding or change an item or
 | `drawn_partial_edges`, `drawn_partial_surroundings` | W1 |
 | `indicator_*` | W2 |
 | `large_detent_labeled_image_button` | the frame of an image-only button in a top-trailing overlay of a `.large` sheet; its accessibility label and activation are not observed (below) |
+| `large_detent_dismiss_button_hit` | the hit test at the middle of the button of the same overlay, and the button's action, which calls `dismiss`, called from code: its count, the binding's writes and the presentation |
 | `disabled_*` | N1, N2 |
 
 The drawing probes read `drawHierarchy(in:afterScreenUpdates:)` at three pixels per point: where the sheet's color starts from each side, the cuts on the diagonal of two left corners, presenter samples
