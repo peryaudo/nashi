@@ -83,12 +83,16 @@ interface and no relaunch of an app that had turned. A recording of `Tests/Xcode
 permission step, and one of a turned app that is then launched again, would settle it.
 
 
-The harness/turned-windows request in `Tests/app-recordings/harness_turned-windows.json` starts with the
-UIKit baseline. The flow reads that request from its root checkout's version 1 recorder, so each trial
+The harness/turned-windows request in `Tests/app-recordings/harness_turned-windows.json` selects one trial at a time.
+The flow reads that request from its root checkout's version 1 recorder, so each trial
 is requested separately. Under `Tests/TurnedWindows/`, the request order is `UIKit`, `Alert`, `Delay`,
 `PortraitAgain`, `Twice`, `SwiftUI`, and `OriginalWithoutPermission`.
 
 The seven trials exercise the device setter. They compare a UIKit delegate baseline with its permission alert answered
 through SpringBoard, delayed readiness, portrait set again before turning, a repeated landscape
 request, and a SwiftUI `App`. A copy of `XcodeGenRecordingApp` also runs without the permission step.
-Each rotate wait accepts either window shape. The trial results are pending the flow's oracle run.
+Each rotate wait accepts either window shape.
+
+| Trial | Device readback | Window before and after | First size change |
+|---|---|---|---|
+| [UIKit baseline](../../../Tests/TurnedWindows/UIKit/recorded-trees.json) | `landscapeLeft` | 402 × 874 points both times | None in five seconds |

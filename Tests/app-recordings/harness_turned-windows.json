@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Tests/TurnedWindows/UIKit",
+  "source": "Tests/TurnedWindows/Alert",
   "recordings": [
     {
       "kind": "app-scenario"
