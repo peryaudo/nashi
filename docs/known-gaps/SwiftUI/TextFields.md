@@ -114,6 +114,7 @@ settle it. The probe set of this area is closed and at its bound of 70, so none 
 
 A `TextField` that has been typed into and submitted holds six public views on iOS (an insertion point of 2 points in
 the tint, selection marks and two empty views), and none in the target. An app scenario's recording (2026-12-26) shows
-one state. Tree snapshots of a `UITextField` and a SwiftUI `TextField` would settle it: before focus, focused and
-empty, after typing, and after return with `submitLabel(.done)`, with the public subviews' frames, colors, corner radii
-and hidden flags. The goal counts no probes that may be added, so its count is used up.
+one state. The public probe
+`editing_views_by_font_size` records the field's text and editing rectangles and its public subviews at three font
+sizes: before focus, right after typing, right after return without a layout in between, settled and resigned. It
+waits for the oracle. The target's `UITextField` has no `caretRect(for:)`, so the caret is read from the subviews.

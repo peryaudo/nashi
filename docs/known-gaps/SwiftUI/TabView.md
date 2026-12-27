@@ -108,4 +108,7 @@ The badge labels matched the recorded 12-point font size and 14.33-point height 
 
 Step 4 in the start scenario records a hidden, zero-size `UIImageView` above the compact tab bar, after both copies
 of the item images in the public window tree. The target has no corresponding view. Its enclosing recorded
-view is private. The recording does not identify the public API that causes the placeholder to appear.
+view is private. The recording does not identify the public API that causes the placeholder to appear. Public probes
+`tree_toolbar_items_regular_height` and `tree_toolbar_items_compact_height` record the window tree of a tab holding a
+`NavigationStack` with no toolbar item, a text item and a symbol item; the second turns the screen to landscape. They
+wait for the oracle.

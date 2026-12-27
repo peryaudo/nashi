@@ -35,7 +35,8 @@ the measured frame and retains its own glyph rasterization.
 Open, not verified against the oracle: a Japanese paragraph mixed with Latin words and bold runs, in a column about 310
 points wide with the system font, takes one line more on iOS than in the target, which makes a `ScrollView` of it
 3 points narrower and 20 points longer (an app scenario's recording, 2026-12-26). Which line breaks differ is not
-recorded. The column probes above cover Latin units and brackets. Probes of such paragraphs at `.subheadline` in
-columns of 300 to 320 points would settle it: Latin words, digits, brackets, `、` and `。` at a line's end and Markdown
-bold, in a vertical `ScrollView` with a `maxHeight`, with each line's range and width, the text's size and the scroll
-view's width and content height. The goal counts no probes that may be added, so its count is used up.
+recorded. The column probes above cover Latin units and brackets. The public probe
+`SwiftUI/ScrollContainers/wrapping_text_width_by_proposal` records the container, text, scroll view bounds, content
+size and resting indicator of a vertical `ScrollView` of Japanese paragraphs with Latin words and bold runs at five
+proposed widths, in the strict test font. It waits for the oracle and records no line ranges; the system font's
+breaks at `.subheadline` stay unrecorded.
