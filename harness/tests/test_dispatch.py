@@ -1578,7 +1578,9 @@ echo '{"id":"job"}'
         self.assertNotIn("First ambiguity", authors[1]["task"])
         reviewers = [call for call in calls if call["role"] == "reviewer"]
         self.assertEqual([call["mode"] for call in reviewers], ["fresh", "fresh"])
-        self.assertTrue(all("--session-file" not in call["argv"] for call in reviewers))
+        for call in reviewers:
+            self.assertEqual(call["argv"][-3:], ["--session-file", "reviewer.session", "--task-pair"])
+            self.assertEqual(call["handoff"], call["task"])
 
         self.scenario({"implementer": {"turns": [{}, {}, {}, {}, {"probeFindings": ["New run"]}]}})
         result = self.flow("fix", ARGS)
