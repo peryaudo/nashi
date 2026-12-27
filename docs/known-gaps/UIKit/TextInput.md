@@ -19,6 +19,10 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
   position operations used by [FieldEditingViews](../spec/UIKit/FieldEditingViews.md).
 - A touch on secure text does not choose an insertion position from the dots. The drawing and programmatic
   selection use the same pixel-rounded dot spacing.
+- Review finding open, not verified against the oracle: how a tap in a focused secure `UITextField` sets
+  `selectedTextRange`, although the goal of `UIKit/TextFieldLook` has the hit places follow the dots' pitch. The goal's
+  16 public probes are used up. A recording could settle it: in a six-character field, the UTF-16 offset of
+  `selectedTextRange.start` after a tap just before and just after one dot, then the same with the leading dots clipped.
 
 ## Keyboards
 
