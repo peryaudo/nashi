@@ -2,7 +2,7 @@
 # ImageIO/HEIC
 
 The ImageIO calls used here follow the API descriptions cited in [ImageSource](ImageSource.md)
-under [type], [count], [primary], [props] and [image]. UIKit's file initializer uses the decoded
+under [type], [count], [primary], [props], [image] and [turn]. UIKit's file initializer uses the decoded
 image and its orientation through the existing UIImage loading path.
 [UIImage file initializer](https://developer.apple.com/documentation/uikit/uiimage/init(contentsoffile:))
 
@@ -11,7 +11,11 @@ library. When libheif is absent, recognition of the HEIC file traps and names li
 libheif decodes the image and applies its container transforms. ImageIO keeps the clean
 aperture, reverses the orientation transform on the decoded pixels, and reports orientation
 from the selected item's container properties. UIKit presents that orientation through
-the existing UIImage loading path.
+the existing UIImage loading path. When a thumbnail is made from a HEIC image with
+`kCGImageSourceCreateThumbnailWithTransform` enabled, the target applies the selected
+image's reported orientation through the existing thumbnail renderer. The documented
+transform option is the basis for this behavior. The public goldens cover the stored
+image and reported orientation, and the thumbnail itself is listed under Not probed.
 
 ## Oracle observations
 
