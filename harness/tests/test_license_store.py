@@ -327,7 +327,7 @@ class Store(lc.SelfTest):
     def test_entries_of_versions_long_unused_are_removed(self):
         self.begin()
         os.makedirs(self.directory)
-        old = time.time() - (lc.STORE_DAYS + 1) * 86400
+        old = time.time() - (lc.lint_store.STORE_DAYS + 1) * 86400
         for name, age in (("a" * 64 + ".entries", old), (".new-left", old), ("b" * 64 + ".entries", time.time()), ("another", old)):
             with open(os.path.join(self.directory, name), "w"):
                 pass
@@ -339,7 +339,7 @@ class Store(lc.SelfTest):
         kept = lc.Kept(self.directory, "c" * 64)
         for blob in (b"1" * 40, b"2" * 40, b"3" * 40):
             kept.put(blob, ([], None, False, bytes(32)))
-        with mock.patch.object(lc, "STORE_ENTRIES_LIMIT", 2):
+        with mock.patch.object(lc.lint_store, "STORE_ENTRIES_LIMIT", 2):
             kept.save({b"2" * 40})
         self.assertEqual(list(lc.Kept(self.directory, "c" * 64).lines), [b"2" * 40])
 

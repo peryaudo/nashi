@@ -307,7 +307,7 @@ class Record(Case):
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
 
     def run_nightly(self, completed=None, selected=None, advance="", report_failure="", judge_stderr=None,
-                    license_status=0):
+                    license_status=0, integrity_status=0, registry_status=0):
         done = self.conform(*(["--confirm", selected] if selected else []))
         args = ["--confirm", selected] if selected else ["2026-12-12"]
         command = nightly()
@@ -317,7 +317,8 @@ class Record(Case):
             env = dict(git_env(root), MEASURED_FIXTURE=self.tree.root, ADVANCE=advance,
                        CONFORM_REPORT=done.stdout, CONFORM_STATUS=str(done.returncode),
                        CONFORM_ARGS=json.dumps(done.args[1:]), REPORT_FAILURE=report_failure,
-                       LICENSE_STATUS=str(license_status), LICENSE_RAN=os.path.join(root, ".git", "license-ran"))
+                       LICENSE_STATUS=str(license_status), LICENSE_RAN=os.path.join(root, ".git", "license-ran"),
+                       INTEGRITY_STATUS=str(integrity_status), REGISTRY_STATUS=str(registry_status))
             if judge_stderr is not None:
                 env.update(CONFORM_REPORT="", CONFORM_STATUS="3", CONFORM_STDERR=judge_stderr)
             # The fixture's commits are the nightly's own, in its own repository, whoever runs the test.
@@ -365,6 +366,14 @@ esac
 : > "$LICENSE_RAN"
 echo "license-check: $LICENSE_STATUS $(pwd)"
 exit "$LICENSE_STATUS"
+''', executable=True)
+            for tool, arguments, variable in (("lint-integrity", "--no-store", "INTEGRITY_STATUS"),
+                                               ("gen-registry", "--check --no-store", "REGISTRY_STATUS")):
+                write("tools/" + tool, f'''#!/usr/bin/env bash
+[ "$*" = "{arguments}" ] || exit 9
+: > "$(git rev-parse --git-common-dir)/{tool}-ran"
+echo "{tool}: discarded diagnostic"
+exit "${variable}"
 ''', executable=True)
             write("tools/clone-apps", '''#!/usr/bin/env bash
 if [ "$REPORT_FAILURE" = clone ]; then exit 1; fi
@@ -449,7 +458,8 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
             self.assertNotIn(SECRET, result.stdout + result.stderr)
             self.assertNotIn("license-check: ", result.stdout + result.stderr)
             if judge_stderr is None:
-                self.assertEqual(os.path.exists(os.path.join(root, ".git", "license-ran")), selected is None)
+                for marker in ("license-ran", "lint-integrity-ran", "gen-registry-ran"):
+                    self.assertEqual(os.path.exists(os.path.join(root, ".git", marker)), selected is None)
             if judge_stderr is not None:
                 self.assertEqual(git("rev-parse", "HEAD"), measured)
                 self.assertEqual(git("tag", "--list", "nightly-good"), "")
@@ -482,7 +492,12 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
             self.assertEqual(report["commit"], measured[:8])
             self.assertEqual(report["api_coverage"], "failed" if report_failure else "written")
             self.assertEqual(report.get("license_check", 0), 0 if selected else license_status)
-            if selected or report["areas"] or license_status:
+            other_lints = {"tools/lint-integrity --no-store": integrity_status,
+                           "tools/gen-registry --check --no-store": registry_status}
+            self.assertEqual(report.get("lint_checks", {}), {} if selected else {
+                lint: status for lint, status in other_lints.items() if status})
+            self.assertNotIn("discarded diagnostic", result.stdout + result.stderr)
+            if selected or report["areas"] or license_status or integrity_status or registry_status:
                 self.assertEqual(git("tag", "--list", "nightly-good"), "")
             else:
                 self.assertEqual(git("rev-parse", "nightly-good^{commit}"), measured)
@@ -553,6 +568,15 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
 
     def test_a_license_check_that_cannot_run_heads_the_backlog_too(self):
         self.license_check_fails(2)
+
+    def test_failed_uncached_lints_head_the_backlog_and_keep_the_record(self):
+        report, lines = self.run_nightly(integrity_status=1, registry_status=3)
+        self.assertEqual((report["status"], report["areas"]), ("regressed", []))
+        self.assertEqual(len(lines), 2)
+        self.assertTrue(lines[0].startswith(
+            "- [ ] fix nightly/regression-2026-12-12 -- `tools/lint-integrity --no-store` ends with status 1 at `"
+        ), lines)
+        self.assertIn("`tools/gen-registry --check --no-store` ends with status 3 at `", lines[0])
 
     def test_a_failed_license_check_joins_the_line_of_a_regression(self):
         self.probe("N/C/broken", "FFF", True)

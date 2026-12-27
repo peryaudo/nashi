@@ -532,10 +532,11 @@ varying areas in the [observation ledger](../../harness/failure-origin.md#probe-
 An area can appear in both for different probes. Only `areas` determines whether the
 nightly queues a regression for probes. `test_nightly.py` exercises both commands.
 
-The full nightly also runs `tools/license-check --no-store`, which reads every file. A status
-other than 0 adds the check to the regression line (or makes that line), keeps the nightly-good
-tag where it was, and gives the JSON line `status` `regressed` and `license_check`, the status.
-What the check prints is not passed on.
+The full nightly runs the three [lints with fresh findings](../../harness/preland-lints.md#kept-lint-findings-version-1).
+A nonzero status adds the command to the regression line, keeps the nightly-good tag in place,
+and gives the JSON line status `regressed`. `license_check` gives the failing license check's
+status. `lint_checks` maps the other failed commands to their statuses. The nightly keeps the
+commands' diagnostic text out of its output and record.
 
 The nightly installs the record with
 `harness/commit-main --from-nightly <worktree> [--regression <line>] <path>... -m <message>`.

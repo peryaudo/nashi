@@ -22,6 +22,7 @@
     private (tools/clone-apps). Its file names may be the app's, so only their number is said.
 
     tools/lint-integrity                         run the self-test, then check this tree (make check)
+    tools/lint-integrity --no-store              run the full check with fresh findings
     tools/lint-integrity --self-test             run the self-test only
     tools/lint-integrity --print-section2-hash   print the hash of PROMPT.md §2.1-§2.3
 
@@ -228,13 +229,17 @@ def built_swift_decls():
     raise CannotCheck("swift build --product swift-decls left no .build/debug/swift-decls in 5 builds")
 
 
+def swift_decls_tool():
+    if not BUILT:
+        BUILT.append(built_swift_decls())
+    return os.path.join(BUILT[0].name, "swift-decls")
+
+
 def swift_decls(root, paths):
     """The report of tools/swift-decls on `paths`, checked against the format of its README."""
     if not paths:
         return {}
-    if not BUILT:
-        BUILT.append(built_swift_decls())
-    tool = os.path.join(BUILT[0].name, "swift-decls")
+    tool = swift_decls_tool()
     done = subprocess.run([tool] + paths, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
     if done.returncode != 0:
         fault = re.fullmatch(r"swift-decls: (.+: the parser reports syntax errors)", done.stderr.strip())
@@ -607,9 +612,114 @@ def check_no_javascript(errors, root):
                     inspect(relative)
 
 
-def module_reports(root):
-    """The tools/swift-decls report of each module directory of Sources/, by module."""
-    return {module: swift_decls(root, [f for f in files if f.endswith(".swift")]) for module, files in sorted(source_files(root).items())}
+def module_reports(root, cache=None):
+    """The syntax report of each module, whose extensions depend on the whole module."""
+    reports = {}
+    for module, files in sorted(source_files(root).items()):
+        paths = [path for path in files if path.endswith(".swift")]
+        reports[module] = cache.swift_reports(paths) if cache and paths else swift_decls(root, paths)
+    return reports
+
+
+class Findings:
+    """Module syntax reports and individual memo findings, with fresh tree-wide checks."""
+
+    def __init__(self, root, store, trusted):
+        self.root, self.store, self.trusted = root, store, trusted
+        self.current = set()
+
+    @classmethod
+    def open(cls, root):
+        import lint_store
+
+        directory = lint_store.store_directory("lint-integrity")
+        if directory is None or lint_store.loader_override():
+            return None
+        try:
+            trusted = lint_store.unchanged_since_main(root, ("Sources", "docs/spec"))
+            if not trusted:
+                return None
+            tool = swift_decls_tool()
+            # SwiftPM can relink the identical tool in another checkout. Use its bytes, not
+            # the directory or mtime of a temporary hard link made for this invocation.
+            with open(tool, "rb") as binary:
+                settings = hashlib.file_digest(binary, "sha256").digest()
+            settings += lint_store.loader_settings()
+            imported = sorted((name, getattr(module, "__file__", None)) for name, module in sys.modules.copy().items())
+            version = lint_store.version(__file__, imported, settings)
+        except (OSError, ValueError, lint_store.CannotCheck):
+            return None
+        if version is None:
+            return None
+        return cls(root, lint_store.Store(directory, version, b"nashi-integrity-findings 1\n"), trusted)
+
+    def get(self, key):
+        self.current.add(key)
+        payload = self.store.payload(key)
+        if payload is not None:
+            try:
+                return json.loads(payload)
+            except (ValueError, RecursionError):
+                pass
+        return None
+
+    def put(self, key, value):
+        self.store.put_payload(key, json.dumps(value, separators=(",", ":")).encode())
+
+    def swift_reports(self, paths):
+        blobs = [self.trusted.get(os.fsencode(path)) for path in paths]
+        if None in blobs:
+            return swift_decls(self.root, paths)
+        # Keep the module order and filenames in the key. Always verify the input
+        # can be read, even when the index already says it has the right content.
+        before = self.swift_inputs(paths, blobs)
+        if before is None:
+            return swift_decls(self.root, paths)
+        identity = hashlib.sha256(b"swift\0")
+        for path, blob in zip(paths, blobs):
+            identity.update(os.fsencode(path) + b"\0" + blob + b"\0")
+        key = identity.hexdigest().encode()
+        saved = self.get(key)
+        if isinstance(saved, dict) and sorted(saved) == paths and all(
+            isinstance(value, dict) and value.get("path") == path
+            and all(isinstance(value.get(field), list) for field in
+                    ("comments", "declarations", "inheritance", "stubs", "unremovedAppleLanguages"))
+            for path, value in saved.items()
+        ):
+            return saved
+        reports = swift_decls(self.root, paths)
+        if before == self.swift_inputs(paths, blobs):
+            self.put(key, reports)
+        return reports
+
+    def swift_inputs(self, paths, blobs):
+        from lint_store import blob_id
+
+        stable = []
+        for path, blob in zip(paths, blobs):
+            try:
+                fd = os.open(os.path.join(self.root, path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                with os.fdopen(fd, "rb") as file:
+                    status = os.fstat(file.fileno())
+                    if not stat.S_ISREG(status.st_mode) or blob_id(file.read(), blob) != blob:
+                        return None
+                    stable.append((status.st_dev, status.st_ino, status.st_ctime_ns, status.st_mtime_ns))
+            except OSError:
+                return None
+        return stable
+
+    def memo(self, path, text):
+        blob = self.trusted.get(os.fsencode(path))
+        if blob is None:
+            return memo_findings(text)
+        key = hashlib.sha256(b"memo\0" + text.encode()).hexdigest().encode()
+        saved = self.get(key)
+        if isinstance(saved, list) and all(isinstance(row, list) and len(row) == 2
+                and type(row[0]) is int and row[0] > 0 and isinstance(row[1], str) for row in saved):
+            return saved
+        findings = memo_findings(text)
+        self.put(key, findings)
+        return findings
 
 
 def unique_fields(pairs):
@@ -892,26 +1002,35 @@ def blocks(text):
             piece += (" " if piece else "") + words
 
 
-def check_memos(errors, root):
+def memo_findings(source):
+    findings = []
+    section = 0  # the depth of the heading "Ended the process" the text is under
+    for text, starts in blocks(source):
+        heading = re.match(r"(#+) ", text)
+        if heading:
+            depth = len(heading.group(1))
+            if not section or depth <= section:
+                section = depth if ENDED.search(text) else 0
+        found = [(m.start(), "tells what a crash of Apple's code printed") for pattern in CRASH_TEXT for m in pattern.finditer(text)]
+        places = [(m.start(1), m.group(1)) for m in CRASH_PLACE.finditer(text)]
+        if section:
+            places += [(m.start(), m.group()) for m in re.finditer(SOURCE_FILE, text)]
+        found += [(at, "names %s as the source file of a crash" % name) for at, name in places if not REPOSITORY_PATH.match(name)]
+        for number, what in sorted({(max(line for offset, line in starts if offset <= at), what) for at, what in found}):
+            findings.append((number, what))
+    return findings
+
+
+def check_memos(errors, root, cache=None):
     memos = files_below(root, "docs/spec")
     if not memos:
         raise CannotCheck("docs/spec holds no memo")
     for relative in memos:
-        section = 0  # the depth of the heading "Ended the process" the text is under
-        for text, starts in blocks(regular_text(root, relative)):
-            heading = re.match(r"(#+) ", text)
-            if heading:
-                depth = len(heading.group(1))
-                if not section or depth <= section:
-                    section = depth if ENDED.search(text) else 0
-            found = [(m.start(), "tells what a crash of Apple's code printed") for pattern in CRASH_TEXT for m in pattern.finditer(text)]
-            places = [(m.start(1), m.group(1)) for m in CRASH_PLACE.finditer(text)]
-            if section:
-                places += [(m.start(), m.group()) for m in re.finditer(SOURCE_FILE, text)]
-            found += [(at, "names %s as the source file of a crash" % name) for at, name in places if not REPOSITORY_PATH.match(name)]
-            for number, what in sorted({(max(line for offset, line in starts if offset <= at), what) for at, what in found}):
-                errors.append("%s:%d: %s; a memo says that the process ended, the precondition and the probes that bound it (§2.1.3)"
-                              % (relative, number, what))
+        text = regular_text(root, relative)
+        findings = cache.memo(relative, text) if cache else memo_findings(text)
+        for number, what in findings:
+            errors.append("%s:%d: %s; a memo says that the process ended, the precondition and the probes that bound it (§2.1.3)"
+                          % (relative, number, what))
 
 
 def git(root, *args, statuses=(0,)):
@@ -999,8 +1118,9 @@ def check_flaky_tests(root):
     check["flaky_tests"].read(root, check["QUARANTINABLE"])
 
 
-def check_repository(errors):
-    reports = module_reports(ROOT)
+def check_repository(errors, use_store=False):
+    cache = Findings.open(ROOT) if use_store else None
+    reports = module_reports(ROOT, cache)
     check_prompt(errors)
     check_sources(errors, ROOT, reports)
     check_images(errors)
@@ -1011,12 +1131,14 @@ def check_repository(errors):
     check_backlog(errors, ROOT)
     check_cache_lifetime(errors, ROOT)
     check_run_loop_clock(errors, ROOT, reports)
-    check_memos(errors, ROOT)
+    check_memos(errors, ROOT, cache)
     check_old_rule_files(errors, ROOT)
     check_varying_lists(errors, ROOT)
     check_checkout_loads(errors, ROOT)
     check_probe_process_state(errors, ROOT)
     check_private_apps(errors, ROOT)
+    if cache:
+        cache.store.save(cache.current)
 
 
 def verdict(check):
@@ -1037,10 +1159,10 @@ def main(argv):
     if argv == ["--print-section2-hash"]:
         print(section2_hash())
         return 0
-    if argv not in ([], ["--self-test"]):
-        print("usage: tools/lint-integrity [--self-test | --print-section2-hash]", file=sys.stderr)
+    if argv not in ([], ["--no-store"], ["--self-test"]):
+        print("usage: tools/lint-integrity [--no-store | --self-test | --print-section2-hash]", file=sys.stderr)
         return 2
-    if not argv:
+    if argv != ["--self-test"]:
         try:
             check_flaky_tests(ROOT)
         except (OSError, ValueError, subprocess.CalledProcessError) as error:
@@ -1051,9 +1173,9 @@ def main(argv):
     if not result.wasSuccessful() or result.skipped or result.testsRun == 0:
         print("lint-integrity: the self-test failed")
         return 1
-    if argv:
+    if argv == ["--self-test"]:
         return 0
-    return verdict(check_repository)
+    return verdict(lambda errors: check_repository(errors, use_store=not argv))
 
 
 class SelfTest(unittest.TestCase):

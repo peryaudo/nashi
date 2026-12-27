@@ -118,13 +118,26 @@ def interface_differences(wt):
     return units
 
 
-def license_check(wt):
-    """The status of tools/license-check, run without its store so that every file is read. What it
-    prints may name files that only the holdout's readers see, so none of it is passed on."""
-    status = subprocess.run(["tools/license-check", "--no-store"], cwd=wt, capture_output=True).returncode
-    if status != 0:
-        print("nightly: tools/license-check --no-store ended with status %d" % status, file=sys.stderr)
-    return status
+UNCACHED_LINTS = (
+    ("tools/license-check", "--no-store"),
+    ("tools/lint-integrity", "--no-store"),
+    ("tools/gen-registry", "--check", "--no-store"),
+)
+
+
+def uncached_lints(wt):
+    """Statuses of failed lints. Their output can contain protected paths."""
+    failures = {}
+    for command in UNCACHED_LINTS:
+        try:
+            status = subprocess.run(command, cwd=wt, capture_output=True).returncode
+        except OSError:
+            status = 2
+        if status:
+            name = " ".join(command)
+            print("nightly: %s ended with status %d" % (name, status), file=sys.stderr)
+            failures[name] = status
+    return failures
 
 
 def conform(wt, selected=None):
@@ -219,7 +232,8 @@ def main():
             sys.exit("nightly: the worktree must be clean and at main's tip")
         regressed, varying, taken_off = conform(wt, selected)
         differences = interface_differences(wt) if selected is None else []
-        licenses = license_check(wt) if selected is None else 0
+        lint_failures = uncached_lints(wt) if selected is None else {}
+        licenses = lint_failures.get("tools/license-check --no-store", 0)
         report_written = api_report(wt)
         paths = list(RECORD)
         if report_written:
@@ -230,8 +244,8 @@ def main():
         if regressed:
             failures.append("probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
                 good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8]))
-        if licenses:
-            failures.append("`tools/license-check --no-store` ends with status %d at `%s`: run it on main and fix what it names" % (licenses, commit[:8]))
+        for lint, status in lint_failures.items():
+            failures.append("`%s` ends with status %d at `%s`: run it on main and fix what it names" % (lint, status, commit[:8]))
         if failures:
             repair = "- [ ] fix nightly/regression-%s -- " % suffix
             install.extend(["--regression", repair + "; ".join(failures)])
@@ -249,8 +263,8 @@ def main():
         message = "%s\n\nNightly date: %s\nMilestone: M%d\n%s ran on %s. %s" % (
             subject, stamp, number, coverage, commit[:8],
             "Listed probes regressed in %s and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
-        if licenses:
-            message += " tools/license-check --no-store failed and a fix item heads the backlog."
+        for lint in lint_failures:
+            message += " %s failed and a fix item heads the backlog." % lint
         message += "\n\nProbe-Repair-Record: " + json.dumps(dict(nightly=selected, measured=commit))
         if subprocess.run(install + paths + ["-m", message],
                           cwd=ROOT, stdout=subprocess.PIPE).returncode != 0:
@@ -267,11 +281,14 @@ def main():
         print(failed, file=sys.stderr, flush=True)
         print(json.dumps(dict(status="failed", item=item, reason=failed)))
         return 1
-    result = dict(status="regressed" if regressed or licenses else "clean", item=item, commit=commit[:8],
+    result = dict(status="regressed" if regressed or lint_failures else "clean", item=item, commit=commit[:8],
                   areas=regressed, varying=varying,
                   api_coverage="written" if report_written else "failed")
     if licenses:
         result["license_check"] = licenses
+    other_lints = {lint: status for lint, status in lint_failures.items() if lint != "tools/license-check --no-store"}
+    if other_lints:
+        result["lint_checks"] = other_lints
     if selected is not None:
         result["taken_off"] = taken_off
     if differences:

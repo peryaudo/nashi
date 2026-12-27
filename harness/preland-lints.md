@@ -178,3 +178,113 @@ stays in memory until the root judge writes its report.
 - `tools/lint-integrity` checks Python under `harness/` for new in-process
   load sites and module-path changes. Its own backlog check loads the
   `next-work` script beside it.
+
+## Kept lint findings, version 1
+
+`tools/lint_store.py` supplies the same eligibility and persistence code to
+license-check, lint-integrity and gen-registry. Each tool keeps one entry file
+per version under its own directory in `$XDG_CACHE_HOME/nashi/` or
+`~/.cache/nashi/`. A version covers the check, its Python modules and the
+toolchain and settings its findings use. Git must identify a regular file
+with the same blob at the same path on main and in the index, with an
+unchanged working copy. Files subject to Git conversions, assume-unchanged
+or skip-worktree go through the fresh check.
+
+The file begins with its tool's versioned header. Every subsequent line
+contains the first 16 hexadecimal digits of the SHA-256 of the rest of the
+line, a space, a key, a space and the tool's payload. The license format
+starts with `nashi-license-store 1` and keeps its existing license facts.
+`nashi-integrity-findings 1` keeps JSON syntax reports and memo findings.
+`nashi-registry-declarations 1` keeps JSON arrays of declarations with
+their kinds and byte ranges. Corrupt and duplicate entries are misses.
+Replacement is atomic, and an unavailable store leaves the fresh check in
+use.
+
+Lint-integrity reads every source and memo it checks. Its syntax reports
+depend on all Swift files in the module, so the report key covers the
+ordered paths and their blobs, with the SwiftSyntax executable in the
+store version. If any Swift input is ineligible, the module runs through
+SwiftSyntax. Memo findings depend on the memo's text. The check still
+validates the tree and recomputes naming, inheritance and policy decisions.
+
+Registry checking lists and reads every probe and validates size and UTF-8
+on every run. It keeps successful public parses by blob and compiler
+identity. For conditional compilation, the key also covers the probe path
+and the default Linux module and header search trees. Conditional files
+are parsed fresh when the search environment cannot be identified.
+Protected inputs are parsed fresh on every run. The compiler still resolves
+overloads and checks cross-file conflicts from the current declarations.
+Registry generation uses its standalone path.
+
+The full nightly bypasses all three stores by running
+`tools/license-check --no-store`, `tools/lint-integrity --no-store` and
+`tools/gen-registry --check --no-store`.
+
+## Repository lint measurements
+
+The item measured the contents of main at
+`5c7b137d8a96d941befcc0b9c7cda4e359658cfb` in its clean worktree, with HEAD
+at that commit. The worktree's branch name adds the normal item check of the
+nightly varying lists to lint-integrity. CPU seconds are user plus system
+time, including child processes, from GNU time. Every baseline command
+exited 0.
+
+| Command | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `tools/lint-integrity` | 41.13 | 40.69 | 37.35 | 39.47 | 36.46 |
+| `tools/gen-registry --check` | 251.76 | 226.93 | 238.69 | 210.16 | 200.76 |
+| `tools/thirdparty-similarity` | 1.00 | 0.76 | 0.93 | 0.85 | 0.68 |
+
+The phase figures are means from process-CPU instrumentation of the same
+baseline code. Integrity uses three profiles with nested read timing.
+Registry and similarity use five profiles each. Profiling includes child
+CPU and subtracts nested reads or verdict work from their enclosing phases.
+Directory enumeration and file reads count as reading. Reads inside a
+compiler subprocess are included in that subprocess's phase. The verdict
+column includes orchestration and process overhead.
+
+| Command | Total CPU s | Self-test | Reading | Work on files | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `tools/lint-integrity` | 39.89 | 4.24 (10.6%) | 3.66 (9.2%) | 25.49 (63.9%) | 6.49 (16.3%) |
+| `tools/gen-registry --check` | 224.43 | 0 | 3.91 (1.7%) | 219.34 (97.7%) | 1.18 (0.5%) |
+| `tools/thirdparty-similarity` | 0.857 | 0 | 0.853 (99.6%) | 0 | 0.004 (0.4%) |
+
+- Integrity's work on files includes Swift declaration reporting, source
+  checks, memo checks, Python checkout-load inspection and the run-loop
+  clock checks. Its fastest detailed profile spent 23.08 CPU seconds
+  there. SwiftPM already kept the built SwiftSyntax helper. The lint
+  recomputed its reports and memo findings on each invocation.
+- Registry's file work includes Swift batch parsing and the individual
+  compiler runs for conditional clauses. Across the four profiles that
+  split the frontend calls, these used averages of 33.15 and 163.06 CPU
+  seconds respectively, before Python extraction. Overload checks and
+  conflict decisions count toward the verdict. The toolchain already
+  reused its Clang module cache. Probe declarations were computed afresh.
+  The self-test runs as a separate command.
+- Similarity uses Git's main comparison and index to select candidates.
+  On the unchanged checkout the default invocation tokenized and compared
+  zero files. The comparison test suite runs separately. Similarity stays
+  below the 20-second threshold and keeps its existing implementation.
+
+For the cache comparison, the original scripts and the worktree commands ran
+in alternation against the same checkout. The original scripts were saved
+outside the tracked tree before editing. Each new command first filled a
+private cache directory. The load readings are the Linux one-minute averages
+at the starts of each old and new command. CPU seconds include the lints'
+normal self-tests and child processes.
+
+The first pair refilled the store after the executable eligibility check
+changed the store version. The following pairs used the final warm store.
+
+| Command | Pair | Old CPU s | Warm CPU s | Old load | Warm load |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `tools/lint-integrity` | 2 | 41.91 | 16.81 | 52.03 | 172.20 |
+| `tools/lint-integrity` | 3 | 40.18 | 16.06 | 133.65 | 92.86 |
+| `tools/gen-registry --check` | 2 | 251.80 | 54.45 | 141.19 | 150.99 |
+| `tools/gen-registry --check` | 3 | 254.92 | 60.34 | 83.03 | 94.84 |
+
+Using the lowest CPU time for each version in these pairs, warm integrity
+took 40.0% of the old time and warm registry checking took 21.6%. Every
+measured warm run was below half of its paired original run. All paired
+commands exited 0. The fresh integrity and registry commands, shared store
+tests, registry self-test and nightly regression tests also exited 0.

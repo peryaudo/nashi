@@ -8,6 +8,7 @@
     tools/gen-registry --public-only        leave the holdout out of the table (it is still checked)
     tools/gen-registry --root <dir>         use <dir>/conformance instead of this repository's
     tools/gen-registry --check              check the tree and write no table (what `make check` runs)
+    tools/gen-registry --check --no-store   check with the compiler for every source
     tools/gen-registry --self-test          run the unit tests
 
 What a probe is
@@ -52,7 +53,7 @@ JSON: `{"schema": 2, "probes": [{"id", "function", "path", "holdout"}, ...]}`, s
 
 --check (report version 1)
 --------------------------
-Checks the tree as for a table and writes none; it goes with no option but --root. On success it
+Checks the tree as for a table and writes none; it goes with --root and --no-store. On success it
 prints `gen-registry: OK <n> probes`. Everything that fails for a table fails here, a missing
 probe tree included: git keeps no empty directory, so a tree without probes is kept in the
 repository by a hidden file in it (`.gitkeep`), which is passed over.
@@ -108,6 +109,7 @@ A failure of this tool that is none of the above is reported as `gen-registry: i
 import argparse
 import concurrent.futures
 import functools
+import hashlib
 import itertools
 import json
 import os
@@ -121,6 +123,7 @@ import tempfile
 import unittest
 import unittest.mock
 
+sys.dont_write_bytecode = True
 TABLE_FORMAT = 2
 MAX_SOURCE_BYTES = 16 * 1024 * 1024
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -225,7 +228,11 @@ def scan_tree(root, tree, holdout, errors, check=False):
     return probes
 
 
-def check_source(root, probe, errors):
+def source_stamp(status):
+    return status.st_dev, status.st_ino, status.st_ctime_ns, status.st_mtime_ns
+
+
+def check_source(root, probe, errors, identity=None):
     """Return the source bytes, reporting any file that is not readable UTF-8 within the limit."""
     try:
         # Without O_NONBLOCK a FIFO that took the file's place after the listing would block here.
@@ -240,6 +247,8 @@ def check_source(root, probe, errors):
                 errors.append("%s: not a regular file" % probe.path)
                 return
             data = b"" if status.st_size > MAX_SOURCE_BYTES else f.read(MAX_SOURCE_BYTES + 1)
+            if identity is not None:
+                identity.append(source_stamp(status))
         if status.st_size > MAX_SOURCE_BYTES or len(data) > MAX_SOURCE_BYTES:
             errors.append("%s: larger than 16 MiB, which no source that is read may be" % probe.path)
             return
@@ -276,9 +285,13 @@ def swift_release(root):
     return "swift-%s-RELEASE-ubuntu24.04-%s" % (version.decode("ascii"), os.uname().machine)
 
 
-def compiler(arguments, paths, extra=b""):
+def compiler_path():
     base = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.expanduser("~/.local/toolchains")
-    swiftc = os.path.join(base, swift_release(ROOT), "usr", "bin", "swiftc")
+    return os.path.join(base, swift_release(ROOT), "usr", "bin", "swiftc")
+
+
+def compiler(arguments, paths, extra=b""):
+    swiftc = compiler_path()
     # The oracle ships this script without the harness Python modules.
     env = dict(os.environ, CLANG_MODULE_CACHE_PATH=os.path.join(os.path.realpath(ROOT), ".build", "clang-module-cache"))
     # Neither the syntax trees nor raw diagnostics may reach the caller's output.
@@ -416,17 +429,136 @@ def conflicts(probes):
     return pairs
 
 
-def declaration_errors(root, probes):
+def compiler_imports(swiftc):
+    """Identity of the default Linux module and header search trees."""
+    if sys.platform != "linux" or any(os.environ.get(key) for key in (
+        "SDKROOT", "CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH",
+        "LIBRARY_PATH", "SWIFT_DRIVER_SWIFT_FRONTEND_EXEC",
+    )):
+        return None
+    installations = {os.path.dirname(os.path.dirname(path)) for path in (swiftc, os.path.realpath(swiftc))}
+    roots = [os.path.join(install, path) for install in sorted(installations)
+             for path in ("lib/swift", "lib/clang", "include")]
+    roots.extend(("/usr/local/include", "/usr/include", "/usr/lib/gcc"))
+    identity = hashlib.sha256()
+    seen = set()
+
+    def visit(path):
+        identity.update(os.fsencode(path) + b"\0")
+        try:
+            status = os.stat(path)
+        except FileNotFoundError:
+            identity.update(b"absent\0")
+            return
+        identity.update(repr((status.st_dev, status.st_ino, status.st_mode, status.st_size,
+                              status.st_mtime_ns, status.st_ctime_ns)).encode() + b"\0")
+        key = status.st_dev, status.st_ino
+        if stat.S_ISDIR(status.st_mode) and key not in seen:
+            seen.add(key)
+            with os.scandir(path) as entries:
+                children = sorted(entry.path for entry in entries)
+            for child in children:
+                visit(child)
+
+    for directory in roots:
+        visit(directory)
+    return identity.digest()
+
+
+def declaration_store(root):
+    """Compiler facts for public files only. The oracle's table generator is standalone."""
+    import lint_store
+
+    directory = lint_store.store_directory("gen-registry")
+    if directory is None:
+        return None
+    try:
+        trusted = lint_store.unchanged_since_main(root, (TREES[0][0],))
+        if not trusted or lint_store.loader_override():
+            return None
+        swiftc = compiler_path()
+        settings = lint_store.executable_identity(swiftc)
+        settings += lint_store.executable_identity(os.path.join(os.path.dirname(swiftc), "swift-frontend"))
+        imports = compiler_imports(swiftc)
+        imported = sorted((name, getattr(module, "__file__", None)) for name, module in sys.modules.copy().items())
+        version = lint_store.version(__file__, imported, settings)
+    except (OSError, ValueError, CheckFailure, lint_store.CannotCheck):
+        return None
+    if version is None:
+        return None
+    return lint_store.Store(directory, version, b"nashi-registry-declarations 1\n"), trusted, imports
+
+
+def stored_declarations(store, blob, size):
+    payload = store.payload(blob)
+    if payload is None:
+        return None
+    try:
+        entries = json.loads(payload)
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(entries, list):
+        return None
+    for entry in entries:
+        if not isinstance(entry, list) or len(entry) != 4:
+            return None
+        name, kind, start, end = entry
+        if (not isinstance(name, str) or not name or not isinstance(kind, str)
+                or kind not in DECLARATIONS or type(start) is not int or type(end) is not int
+                or not 0 <= start <= end < size):
+            return None
+    return entries
+
+
+def cached_parse_inputs(probes, cache):
+    """Restore successful public parses with their inputs and compiler context."""
+    from lint_store import blob_id
+
+    store, trusted, imports = cache
+    pending, keys, missed = [], set(), []
+    for probe in probes:
+        blob = trusted.get(os.fsencode(probe.path)) if not probe.holdout else None
+        conditional = b"#if" in probe.source
+        if blob is None or (conditional and imports is None) or blob_id(probe.source, blob) != blob:
+            pending.append(probe)
+            continue
+        key = blob
+        if conditional:
+            key = hashlib.sha256(blob + b"\0" + imports + b"\0" + os.fsencode(probe.path)).hexdigest().encode()
+        keys.add(key)
+        entries = stored_declarations(store, key, len(probe.source))
+        if entries is None:
+            pending.append(probe)
+            missed.append((probe, blob, key))
+        else:
+            probe.declarations = entries
+    return pending, keys, missed
+
+
+def declaration_errors(root, probes, cache=None):
     areas = {}
     for probe in probes:
         probe.full_path = os.path.abspath(os.path.join(root, probe.path))
         areas.setdefault(probe.id.rsplit("/", 1)[0], []).append(probe)
     # Bound the argument list and the size of each AST. A batch is only parsed, never linked.
-    batches = [probes[i:i + 256] for i in range(0, len(probes), 256)]
+    pending, keys, missed = cached_parse_inputs(probes, cache) if cache else (probes, (), ())
+    batches = [pending[i:i + 256] for i in range(0, len(pending), 256)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 1)) as pool:
         invalid = set().union(*pool.map(parse_batch, batches))
     if invalid:
         return ["%s: Swift syntax error" % area for area, files in areas.items() if any(p.full_path in invalid for p in files)]
+
+    if missed:
+        from lint_store import blob_id
+
+        store, _, _ = cache
+        for probe, blob, key in missed:
+            # The compiler reopened the file by path. Do not save a report for a changed file.
+            stamps = []
+            candidate = check_source(root, probe, [], stamps)
+            if stamps == [probe.stamp] and candidate is not None and blob_id(candidate, blob) == blob:
+                store.put_payload(key, json.dumps(probe.declarations, separators=(",", ":")).encode())
+        store.save(keys)
 
     errors, protected = [], {}
     held = {p.id for p in probes if p.holdout}
@@ -458,7 +590,7 @@ def collision(group):
     return "%s: probe ids differ only in case: %s" % (areas, " ".join(p.id for p in group))
 
 
-def collect(root, check=False):
+def collect(root, check=False, use_store=False):
     """All probes sorted by id, and errors in the tree or the additional --check pass."""
     errors = []
     probes = []
@@ -498,9 +630,11 @@ def collect(root, check=False):
         # Lowercased, because the oracle builds on a file system that ignores case.
         by_function.setdefault(probe.function.lower(), []).append(probe)
         problems = []
-        source = check_source(root, probe, problems)
+        stamps = [] if use_store and not probe.holdout else None
+        source = check_source(root, probe, problems, stamps)
         if check:
             probe.source = source
+            probe.stamp = stamps[0] if stamps else None
         if check and probe.holdout and problems:
             errors.append("%s: unreadable source in conformance/holdout" % probe.id.rsplit("/", 1)[0])
         else:
@@ -513,7 +647,8 @@ def collect(root, check=False):
             errors.append("%s: these paths give the same function name %s (§7.1)"
                           % (", ".join(p.path for p in group), group[0].function))
     if check and probes and not errors:
-        errors += declaration_errors(root, probes)
+        cache = declaration_store(root) if use_store else None
+        errors += declaration_errors(root, probes, cache)
     return probes, sorted(errors)
 
 
@@ -631,6 +766,7 @@ def main(argv):
     parser.add_argument("--public-only", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--no-store", action="store_true")
     options = parser.parse_args(argv)
     if options.self_test:
         if argv != ["--self-test"]:
@@ -638,6 +774,8 @@ def main(argv):
         suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
         result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
         return 0 if result.testsRun and not result.skipped and result.wasSuccessful() else 1
+    if options.no_store and not options.check:
+        parser.error("--no-store requires --check")
     if options.output == "":
         parser.error("--output needs the path of a file")
     if options.root == "":
@@ -645,7 +783,7 @@ def main(argv):
     if options.check:
         if options.output is not None or options.public_only or options.format is not None:
             parser.error("--check takes no other option than --root")
-    probes, errors = collect(options.root, check=options.check)
+    probes, errors = collect(options.root, check=options.check, use_store=options.check and not options.no_store)
     if errors:
         for error in errors:
             complain(error)
