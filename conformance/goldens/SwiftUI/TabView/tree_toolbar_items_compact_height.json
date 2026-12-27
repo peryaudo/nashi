@@ -1,0 +1,251 @@
+{
+  "probe": "SwiftUI/TabView/tree_toolbar_items_compact_height",
+  "records": [
+    {
+      "key": "emptyVerticalSizeClass",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptyWindow",
+      "kind": "geometry",
+      "value": [874.0, 402.0]
+    },
+    {
+      "key": "emptyNodes",
+      "kind": "value",
+      "value": ["0 UILabel", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "emptyFrames",
+      "kind": "geometry",
+      "value": [
+        [419.333333, 35.666667, 35.0, 20.666667],
+        [0.0, 24.0, 874.0, 54.0],
+        [0.0, 338.0, 874.0, 64.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333]
+      ]
+    },
+    {
+      "key": "emptyAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "emptyHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "emptyCornerRadii",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "emptyBackgroundNodes",
+      "kind": "value",
+      "value": ["0"]
+    },
+    {
+      "key": "emptyBackgrounds",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "emptyTints",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.533333, 1.0, 1.0],
+        "1": [0.0, 0.533333, 1.0, 1.0],
+        "2": [0.0, 0.533333, 1.0, 1.0],
+        "3": [0.0, 0.533333, 1.0, 1.0],
+        "4": [0.0, 0.533333, 1.0, 1.0],
+        "5": [0.0, 0.533333, 1.0, 1.0],
+        "6": [0.0, 0.533333, 1.0, 1.0],
+        "7": [0.0, 0.533333, 1.0, 1.0],
+        "8": [0.0, 0.0, 0.0, 1.0],
+        "9": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "emptyTexts",
+      "kind": "value",
+      "value": {
+        "0": "Title"
+      }
+    },
+    {
+      "key": "textVerticalSizeClass",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "textWindow",
+      "kind": "geometry",
+      "value": [874.0, 402.0]
+    },
+    {
+      "key": "textNodes",
+      "kind": "value",
+      "value": ["0 UILabel", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "textFrames",
+      "kind": "geometry",
+      "value": [
+        [419.333333, 35.666667, 35.0, 20.666667],
+        [0.0, 24.0, 874.0, 54.0],
+        [0.0, 338.0, 874.0, 64.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333]
+      ]
+    },
+    {
+      "key": "textAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "textHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "textCornerRadii",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "textBackgroundNodes",
+      "kind": "value",
+      "value": ["0"]
+    },
+    {
+      "key": "textBackgrounds",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "textTints",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.533333, 1.0, 1.0],
+        "1": [0.0, 0.533333, 1.0, 1.0],
+        "2": [0.0, 0.533333, 1.0, 1.0],
+        "3": [0.0, 0.533333, 1.0, 1.0],
+        "4": [0.0, 0.533333, 1.0, 1.0],
+        "5": [0.0, 0.533333, 1.0, 1.0],
+        "6": [0.0, 0.533333, 1.0, 1.0],
+        "7": [0.0, 0.533333, 1.0, 1.0],
+        "8": [0.0, 0.0, 0.0, 1.0],
+        "9": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "textTexts",
+      "kind": "value",
+      "value": {
+        "0": "Title"
+      }
+    },
+    {
+      "key": "symbolVerticalSizeClass",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "symbolWindow",
+      "kind": "geometry",
+      "value": [874.0, 402.0]
+    },
+    {
+      "key": "symbolNodes",
+      "kind": "value",
+      "value": ["0 UILabel", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "symbolFrames",
+      "kind": "geometry",
+      "value": [
+        [419.333333, 35.666667, 35.0, 20.666667],
+        [0.0, 24.0, 874.0, 54.0],
+        [0.0, 338.0, 874.0, 64.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333]
+      ]
+    },
+    {
+      "key": "symbolAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "symbolHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "symbolCornerRadii",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "symbolBackgroundNodes",
+      "kind": "value",
+      "value": ["0"]
+    },
+    {
+      "key": "symbolBackgrounds",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "symbolTints",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.533333, 1.0, 1.0],
+        "1": [0.0, 0.533333, 1.0, 1.0],
+        "2": [0.0, 0.533333, 1.0, 1.0],
+        "3": [0.0, 0.533333, 1.0, 1.0],
+        "4": [0.0, 0.533333, 1.0, 1.0],
+        "5": [0.0, 0.533333, 1.0, 1.0],
+        "6": [0.0, 0.533333, 1.0, 1.0],
+        "7": [0.0, 0.533333, 1.0, 1.0],
+        "8": [0.0, 0.0, 0.0, 1.0],
+        "9": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "symbolTexts",
+      "kind": "value",
+      "value": {
+        "0": "Title"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a5bd611759b591333a6bc39eed4594a8c647c3cd89893902b248d2969d2d0ac"
+}
