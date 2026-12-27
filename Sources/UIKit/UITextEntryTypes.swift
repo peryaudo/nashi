@@ -220,6 +220,7 @@ open class UITextField: UIControl, UIKeyInput {
     open weak var delegate: (any UITextFieldDelegate)?
     private var storedText = ""
     private var cursor = 0
+    private var editingViews: FieldEditingViews?
     internal var hosting: HostedTextHosting?
     internal var storedKeyboardType = UIKeyboardType.default
     internal var storedReturnKeyType = UIReturnKeyType.default
@@ -254,6 +255,11 @@ open class UITextField: UIControl, UIKeyInput {
     }
     internal override func didAcquireFocus() {
         cursor = storedText.count
+        if editingViews == nil && !isContentHosted {
+            let views = FieldEditingViews()
+            editingViews = views
+            addSubview(views)
+        }
         hosting?.gainedFocus()
     }
     open var hasText: Bool { !storedText.isEmpty }
@@ -286,7 +292,9 @@ open class UITextField: UIControl, UIKeyInput {
     }
     internal override func layoutBackingContents() {
         // Every app callback runs before the layers change.
-        let image = isContentHosted ? nil : contentImage(cursor: isFirstResponder ? cursor : nil)
+        editingViews?.isHidden = isContentHosted
+        let image = isContentHosted ? nil : contentImage(cursor: isFirstResponder ? cursor : nil,
+                                                         editingViews: editingViews)
         guard let image else {
             contentLayer?.removeFromSuperlayer()
             contentLayer = nil

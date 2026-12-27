@@ -1,21 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// What a text field draws: docs/spec/UIKit/TextInput.md, "Drawing". The border and the
-// insertion point have a plausible look of our own (ADR-0301).
+// What a text field draws: docs/spec/UIKit/TextInput.md, "Drawing".
 import Foundation
 import CoreGraphics
 internal import NashiRuntime
 internal import NashiFontBackend
 
-private let insertionPointWidth: CGFloat = 2
+internal let insertionPointWidth: CGFloat = 2
 private let roundedCornerRadius: CGFloat = 6
 
 extension UITextField {
-    // The field's picture and its scale, or nil when there is nothing to draw. `cursor` is the
-    // insertion point's place in the text while the field is first responder.
-    internal func contentImage(cursor: Int?) -> (image: CGImage, scale: CGFloat)? {
+    internal func contentImage(cursor: Int?, editingViews: FieldEditingViews?) -> (image: CGImage, scale: CGFloat)? {
         let size = bounds.size, text = text ?? "", placeholder = placeholder ?? ""
         let showsPlaceholder = text.isEmpty && !placeholder.isEmpty
+        editingViews?.update(in: bounds, tint: tintColor, focused: cursor != nil)
         guard borderStyle != BorderStyle.none || !text.isEmpty || showsPlaceholder || cursor != nil else { return nil }
         let scale = window?.screen.scale ?? UIScreen.main.scale
         guard size.width > 0, size.height > 0, bounds.minX.isFinite, bounds.minY.isFinite,
@@ -64,10 +62,10 @@ extension UITextField {
                 if !line.isEmpty { nashiFillText(line, font: font, in: context, member: "UITextField drawing") }
                 context.restoreGState()
                 if let prefix {
-                    context.setFillColor(tintColor.resolvedColor(with: styleTraits).cgColor)
-                    let caretX = min(max(x + prefix, area.minX), area.maxX - insertionPointWidth)
-                    context.fill(CGRect(x: caretX, y: baseline + font.descender,
-                                        width: insertionPointWidth, height: font.lineHeight))
+                    let end = min(max(x + prefix - insertionPointWidth / 2, area.minX),
+                                  area.maxX - insertionPointWidth)
+                    let height = min(rect.height, font.lineHeight.rounded(.up) + (isSecureTextEntry ? 0 : 1))
+                    editingViews?.placeCaret(in: rect, at: bounds.minX + end, height: height)
                 }
                 context.restoreGState()
             }
