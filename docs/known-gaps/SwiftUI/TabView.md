@@ -57,6 +57,8 @@ Without that directory the app fails to launch. The directory contains no files 
 
 After restoring the directory, the replay reached all ten checkpoints. Steps 0 and 6 passed.
 The replay after rebasing onto `846e67d9a8` returned the same results.
+The Reader integration run of `tools/clone-apps fizzlemo-ios && tools/app-scenario fizzlemo-ios --scenario reader`
+restored the pinned app. Its app build timed out after 180 seconds, before any checkpoint comparison.
 In steps 1–5 and 7 the simulator has a hidden, zero-size `UIImageView` as the last public child of the covered window.
 The target ends after the preceding child. In each failing covered checkpoint, the image view's immediate
 parent has the same window frame as the Menu accessibility element. This localizes the difference to the menu
