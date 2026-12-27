@@ -57,8 +57,19 @@ func timeDraw() {
     }
 }
 
+enum Placement: CaseIterable {
+    case inside, horizontalClip, verticalClip, left, right, bottom, top
+
+    var crossesBitmapEdge: Bool {
+        switch self {
+        case .left, .right, .bottom, .top: true
+        case .inside, .horizontalClip, .verticalClip: false
+        }
+    }
+}
+
 func compare(_ width: Int, _ space: CGColorSpace, _ alpha: UInt32, _ order: UInt32, _ destination: UInt32,
-             translucent: Bool, flips: Int, placement: Int) {
+             translucent: Bool, flips: Int, placement: Placement) {
     let height = width == 1 ? 1 : 3
     let image = picture(width, height, space, alpha, order, translucent: translucent)
     func render(rows: Bool) -> Data {
@@ -69,18 +80,33 @@ func compare(_ width: Int, _ space: CGColorSpace, _ alpha: UInt32, _ order: UInt
         for offset in 0..<size {
             storage[offset] = UInt8(truncatingIfNeeded: offset * 23 + 61)
         }
-        if placement == 1 {
+        if placement == .horizontalClip {
             context.clip(to: CGRect(x: 0, y: 1.25, width: CGFloat(width + 4), height: 2.75))
-        } else if placement == 2 {
+        } else if placement == .verticalClip {
             context.clip(to: CGRect(x: 0.25, y: 0, width: CGFloat(width), height: 7))
         }
-        context.translateBy(x: flips & 1 != 0 ? CGFloat(width + 2) : 0, y: flips & 2 != 0 ? 5 : 0)
-        context.scaleBy(x: flips & 1 != 0 ? -1 : 1, y: flips & 2 != 0 ? -1 : 1)
-        let rect = CGRect(x: placement == 2 ? -1 : 1, y: 1, width: width, height: height)
+        let flipX = flips & 1 != 0, flipY = flips & 2 != 0
+        var x = 1, y = flipY ? 4 - height : 1
+        switch placement {
+        case .inside, .horizontalClip: break
+        case .verticalClip: x = flipX ? 3 : -1
+        case .left: x = -1
+        case .right: x = context.width - width + 1
+        case .bottom: y = -1
+        case .top: y = context.height - height + 1
+        }
+        context.translateBy(x: CGFloat(x + (flipX ? width : 0)), y: CGFloat(y + (flipY ? height : 0)))
+        context.scaleBy(x: flipX ? -1 : 1, y: flipY ? -1 : 1)
+        let rect = CGRect(x: 0, y: 0, width: width, height: height)
         if rows {
             context.draw(image, in: rect)
         } else {
             context.drawImage(image, in: rect, byTiling: false, forLayer: false, useUnscaledRows: false)
+        }
+        if placement.crossesBitmapEdge && alpha == 3 {
+            // Straight-alpha images use the byte rows when enabled, and otherwise convert samples.
+            precondition((context.imageComponentConversions == 0) == rows,
+                         "Unexpected draw path at the \(placement) edge with flips \(flips)")
         }
         return Data(bytes: context.data!, count: size)
     }
@@ -101,7 +127,7 @@ func compareDraws() {
                         for width in [1, 5] {
                             for translucent in [false, true] {
                                 for flips in 0..<4 {
-                                    for placement in 0..<3 {
+                                    for placement in Placement.allCases where !placement.crossesBitmapEdge || width > 1 {
                                         compare(width, space, alpha, order, destinationOrder | destinationAlpha,
                                                 translucent: translucent, flips: flips, placement: placement)
                                     }
