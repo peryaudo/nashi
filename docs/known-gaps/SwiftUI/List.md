@@ -421,9 +421,13 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
   target. The target installs the portrait return thumb using estimated row heights, so correcting measured
   row heights and measuring more offscreen rows do not directly change that denominator. With the same track,
   the two rounded thumb lengths would be consistent with iOS sizing from a roughly 0.6% smaller total extent.
+  With the same total extent and a track near 671 points, they would instead be consistent with a track about
+  four points longer.
   The walkthrough trees do not record the content extent or indicator track insets at installation, so they cannot
-  distinguish a different transient extent from a different bottom track exclusion. The public variable-row probes
-  agree on the thumb and do not reproduce this difference.
+  distinguish a different transient extent from a different bottom track exclusion in those steps. The
+  93-row public recording confirms that the established track calculation and estimated return extent can
+  produce the iOS thumb together. It records a 105-point thumb at a different top inset and does not reproduce
+  the walkthrough discrepancy.
 
 ### Geometry observations in variable rows
 
@@ -435,9 +439,10 @@ scroll through every row, the oracle reports four new observations and the targe
 varies row size and position independently would distinguish geometry readers invalidated by width, height or origin
 from geometry readers evaluated when the backing is prepared offscreen.
 
-The effective track length of the indicator in this screen is open, not verified against the oracle:
-`indicator_turn_back_row_heights_long`, now with 93 rows for a thumb of about 112 points, asks for the indicator at
-the bottom and top offsets and `verticalScrollIndicatorInsets` after the turn back, and awaits its recording.
+The new `indicator_turn_back_row_heights_long` golden establishes a 615-point effective track in its
+93-row screen. Its first upright thumb is 105 points. Both bottom samples end three points above the
+adjusted bottom inset. The two scroll excursions also show that thumb length can reflect the extent
+before the scroll lays out additional rows. See [the memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14).
 
 The `indicator_landscape` recordings show the bare 30-row list growing by the height of one more replacement
 of an estimated row than the target reports at the middle offset. They do not identify that row. The under-bars
@@ -445,11 +450,13 @@ sample also differs on the resting thumb even with the same reported content ext
 the first layout at the middle offset and the content extent at initial thumb installation under both bars would
 distinguish which geometry is being used in each case.
 
-All three variable-row recordings now agree on the built rows and content extents at the turn and return.
-The long list builds four additional rows and reports 2481⅓ points in landscape and 2513⅓ in portrait.
-Its remaining failures are the geometry observations. In the long list iOS reports 12 at each width change
-and 28 on the final scroll through the list, against 4 and 39 on the target. In the margin variant the
-respective counts are 12, 11 and 10 on iOS against 5, 5 and 20 on the target.
+The original three variable-row recordings agree on the built rows and content extents at the turn and return.
+The former 41-row list builds four additional rows and reports 2481⅓ points in landscape and 2513⅓ in portrait.
+It reported 12 geometry observations at each width change and 28 on the final scroll through the list, against
+4 and 39 on the target. The current 93-row probe replaces the final scroll through the list with two excursions
+to the bottom and back. The target matches its indicator and content extent samples. The row geometry
+observation counts in landscape, at the first upright sample and at rest are 12, 12 and 19 on iOS against
+4, 4 and 11 on the target. In the margin variant the counts are 12, 11 and 10 on iOS against 5, 5 and 20 on the target.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:877: A `List` first shown in landscape and then scrolled, or given a new content height: whether the vertical indicator stays inside the trailing safe-area inset or moves to the window's edge.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:791: A long `List` moved far down with `ScrollViewProxy.scrollTo` and then turned to landscape: which of the unmeasured rows above the viewport are measured in the turn, and whether the visible rows keep their place.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:566: A `List` turned to landscape and then, without a scroll, given enough new rows above the rows shown before the turn to push them out of sight: whether and when their `onDisappear` is called.

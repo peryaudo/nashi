@@ -166,6 +166,16 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var collapsibleTitle: CGFloat = 0
     private var indicatorLayout: (top: CGFloat, bottom: CGFloat, clearance: CGFloat, height: CGFloat, overflows: Bool)?
     var indicatorMargins = UIEdgeInsets.zero
+    private var verticalIndicatorInsets = UIEdgeInsets.zero
+    override var verticalScrollIndicatorInsets: UIEdgeInsets {
+        get { verticalIndicatorInsets }
+        set {
+            guard newValue != verticalIndicatorInsets else { return }
+            verticalIndicatorInsets = newValue
+            if indicatorFrame != nil { updateIndicator(for: contentOffset) }
+            engine?.requestLayout(of: "List", because: "its vertical indicator insets changed")
+        }
+    }
     var preferenceOrder: [ObjectIdentifier] = []
     var mountedRowOrder: [ObjectIdentifier] = []
     var backingFrames: [ObjectIdentifier: CGRect] = [:]
@@ -261,13 +271,15 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         // The screen's lower scroll-indicator exclusion is 62 points, including
         // the safe-area inset of 34 points. UIKit/UIScrollView memo S23, S31.
         let inset = insets.bottom + indicatorMargins.bottom
-        return insets.bottom > 0 && usesScreenIndicatorClearance ? max(inset, 62) : inset
+        let clearance = insets.bottom > 0 && usesScreenIndicatorClearance ? max(inset, 62) : inset
+        return clearance + verticalIndicatorInsets.bottom
     }
 
     /// A list under the screen's upper corners keeps the same clearance there, in either orientation.
     var indicatorTopExclusion: CGFloat {
         let inset = adjustedContentInset.top + indicatorMargins.top
-        return usesScreenIndicatorClearance ? max(inset, screenTopClearance) : inset
+        let clearance = usesScreenIndicatorClearance ? max(inset, screenTopClearance) : inset
+        return clearance + verticalIndicatorInsets.top
     }
 
     private var contentOverflows: Bool { contentSize.height + insets.top + insets.bottom > bounds.height }
@@ -315,14 +327,14 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         let adjusted = adjustedContentInset
         let total = (contentHeight ?? contentSize.height) + adjusted.top + insets.bottom
         let top = indicatorTopExclusion
-        let x = bounds.width - 6 - indicatorMargins.right
+        let x = bounds.width - 6 - indicatorMargins.right - verticalIndicatorInsets.right
         let track = max(0, bounds.height - top - indicatorBottomExclusion - 6)
         let overflow = total - bounds.height
         let scale = UIScreen.main.scale
         guard overflow > 0 else {
             // S29: fitting content has its share of the track; before the first layout the list has none.
             guard indicatorLayout != nil else { indicatorFrame = nil; return }
-            let fitted = insets.top + indicatorMargins.top - collapsibleTitle
+            let fitted = insets.top + indicatorMargins.top + verticalIndicatorInsets.top - collapsibleTitle
             let length = max(7, total - fitted - indicatorBottomExclusion - 6)
             indicatorFrame = CGRect(x: x,
                 y: bounds.height - indicatorBottomExclusion - 3 - length, width: 3, height: length)
@@ -883,8 +895,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             // Before any scroll, a list that starts below the screen's top stands clear of the safe area alone
             // (SwiftUI/FormParts/indicator_rest_*). A scrolled track keeps the screen's clearance there too.
             let exclusion = viewport.minY <= 0 ? scroll.indicatorBottomExclusion
-                : scroll.insets.bottom + scroll.indicatorMargins.bottom
-            let initialIndicator = CGRect(x: viewport.width - sides.right - 6,
+                : scroll.insets.bottom + scroll.indicatorMargins.bottom + scroll.verticalScrollIndicatorInsets.bottom
+            let initialIndicator = CGRect(x: viewport.width - sides.right - 6 - scroll.verticalScrollIndicatorInsets.right,
                 y: viewport.height - exclusion - 3 - initialLength, width: 3, height: initialLength)
             let indicatorFrame = (scroll.indicatorFrame ?? initialIndicator).offsetBy(dx: 0, dy: scroll.contentOffset.y)
             let indicator = decoration(indicatorFrame, on: scroll)

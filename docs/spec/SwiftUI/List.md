@@ -528,14 +528,30 @@ evaluated or whose content was laid out since the sample before, with the conten
 through the list and records content heights and the final content size. The long probe now has no such pass.
 Instead, to tell the indicator's track from the content extent, it scrolls to the bottom and top offsets after the
 first upright sample and again after the sample at rest, and records the indicator, `verticalScrollIndicatorInsets`
-and the scroll view's geometry at each, so its sample at rest follows the first of these scrolls. The golden for
-these inputs is not recorded yet. The goldens of the first recording, the long one with 41 rows, show that the
-landscape turn has built rows through index 12 and that returning to portrait builds no additional rows.
+and the scroll view's geometry at each, so its sample at rest follows the first of these scrolls. Both long
+recordings show that the landscape turn has built rows through index 12 and that returning to portrait builds
+no additional rows before the first scroll.
 Row 11's text is laid out at 15 points in landscape and 30 in portrait even though it is outside the
 visible cell set. The retained cells include text rows that shrink from 60 to 52 points in landscape.
 The 23-row and 41-row recordings gain 47 points of content on turning and a further 32 on returning, as does
-the 17-row list. The 23-row list also gains a visible backing for row 9 in landscape, where its new origin
+the 17-row and 93-row lists. The 23-row list also gains a visible backing for row 9 in landscape, where its new origin
 is within the old viewport end.
+
+In the 93-row `indicator_turn_back_row_heights_long` recording, the portrait bounds are 874 points high
+and the adjusted insets are 170 and 83 points. The thumb starts three points from the top of the viewport at
+the top offset. At both bottom-offset samples its bottom is at viewport y = 788, three points above the
+83-point inset. The reported `verticalScrollIndicatorInsets` are zero on both excursions. The effective
+track is 615 points. At the first upright sample the 105-point thumb agrees with the rounded track formula
+using the 4872-point estimated content extent, including the top and bottom margins. The reported extent at
+that sample is already 5217⅓ points. The first bottom thumb is 98⅓ points, which agrees with the extent
+before scrolling even though scrolling lays out more rows and increases the extent to 5545. The first top
+thumb and the second bottom thumb are both 92⅔ points, consistent with 5545. After the second scroll to the
+top, the 91⅓-point thumb is consistent with the new extent of 5632. These observations support the existing
+rule that the indicator uses the content extent available when its frame is calculated.
+The backing List exposes the explicit vertical indicator insets separately from the safe area and the
+SwiftUI indicator margins, as the zero insets alongside the 615-point track demonstrate. Writing nonzero
+values on a List backing and changing them during a turn are not probed. The target uses the same explicit
+edge adjustments as the SwiftUI ScrollView backing.
 
 The target measures previously measured rows again when the width changes, using the new row width
 even for rows outside the viewport. On the compact turn, an unmeasured row beyond the viewport can
