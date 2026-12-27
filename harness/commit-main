@@ -4,9 +4,13 @@
 # --from-flaky <directory> <main-tip> installs the backlog and optional flaky test list under the lock.
 # Takes the lock every write to main takes (harness/land's fast-forward too), requires the root
 # tree to be clean but for the paths given, and commits exactly those paths.
+# Its writes of the index wait for another git process's index.lock (harness/root_index.py).
 set -euo pipefail
 root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 cd "$root"
+# write_index <git argument>...: a write of the index that concerns "${paths[@]}".
+write_index() { python3 "$root/harness/root_index.py" write "$root" "${#paths[@]}" "${paths[@]}" "$@"; }
+read_index() { python3 "$root/harness/root_index.py" read "$root" "$@"; }
 nightly=
 regression=
 flaky=
@@ -55,7 +59,7 @@ if [ -n "$flaky" ]; then
     rollback_flaky() {
         local status=$?
         if [ "$status" -ne 0 ]; then
-            git restore --source="$flaky_tip" --staged --worktree -- "${paths[@]}" || {
+            write_index restore --source="$flaky_tip" --staged --worktree -- "${paths[@]}" || {
                 echo "commit-main: could not restore the flaky record" >&2; exit 1;
             }
         fi
@@ -174,11 +178,11 @@ if [ -z "$nightly" ] && [ -z "$flaky" ] && [ -f tools/readme-status ] && [ -f RE
     for path in "${paths[@]}"; do
         case "${path#./}" in BACKLOG.md) with_backlog=1 ;; README.md) with_readme=1 ;; esac
     done
-    if [ -n "$with_backlog" ] && { [ -n "$with_readme" ] || git diff --quiet HEAD -- README.md; }; then
+    if [ -n "$with_backlog" ] && { [ -n "$with_readme" ] || read_index diff --quiet HEAD -- README.md; }; then
         said="$(python3 tools/readme-status 2>&1)" || {
             echo "commit-main: cannot regenerate the status block of README.md: $said" >&2; exit 1;
         }
-        if [ -z "$with_readme" ] && ! git diff --quiet HEAD -- README.md; then
+        if [ -z "$with_readme" ] && ! read_index diff --quiet HEAD -- README.md; then
             paths+=(README.md)
             echo "commit-main: README.md is committed too, its status block regenerated from BACKLOG.md" >&2
         fi
@@ -190,7 +194,7 @@ selected="$(git ls-files --cached --others --exclude-standard --with-tree=HEAD -
 if [[ $'\n'"$selected"$'\n' == *$'\nDECISIONS.md\n'* ]]; then
     harness/adr-purpose --for-commit
 fi
-git add -A -- "${paths[@]}"
+write_index add -A -- "${paths[@]}"
 commit_options=()
 if git diff --cached --quiet -- "${paths[@]}"; then
     [ -n "$nightly" ] || exit 0
@@ -199,7 +203,7 @@ else
     status=$?
     [ "$status" -eq 1 ] || exit "$status"
 fi
-git commit -q "${commit_options[@]}" -m "$2" -- "${paths[@]}"
+write_index commit -q "${commit_options[@]}" -m "$2" -- "${paths[@]}"
 trap - EXIT
 if [ -z "$flaky" ]; then
     git rev-parse --short HEAD

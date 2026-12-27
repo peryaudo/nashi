@@ -34,6 +34,7 @@ class NextWorkTest(unittest.TestCase):
         for sub in ("tools", "harness"):
             os.mkdir(os.path.join(self.dir, sub))
         shutil.copy(TOOL, os.path.join(self.dir, "tools", "next-work"))
+        shutil.copy(os.path.join(REPO, "harness", "root_index.py"), os.path.join(self.dir, "harness"))
         commit = os.path.join(self.dir, "harness", "commit-main")
         with open(commit, "w") as f:
             f.write(COMMIT)

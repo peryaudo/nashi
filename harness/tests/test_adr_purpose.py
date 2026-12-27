@@ -38,7 +38,7 @@ class AdrPurposeTest(unittest.TestCase):
     def init_repo(self, content):
         self.git("init", "-q", "-b", "main")
         (self.root / "harness").mkdir()
-        for name in ("adr-purpose", "commit-main"):
+        for name in ("adr-purpose", "commit-main", "root_index.py"):
             shutil.copy2(HARNESS / name, self.root / "harness" / name)
         self.decisions.write_text(content, encoding="utf-8")
         self.other.write_text("before\n")

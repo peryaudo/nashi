@@ -29,6 +29,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKLOG = os.path.join(ROOT, "BACKLOG.md")
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+sys.dont_write_bytecode = True
+import root_index
 FIRST_APP = re.compile(r"^## M\d+ First app first")
 STUCK = re.compile(r" -- stuck: .*$| \(stuck: .*\)$")
 LINE = re.compile(r"^- \[( |x|!)\] (area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)$")
@@ -85,7 +88,7 @@ def first_rank(items, first_items):
 def commit_backlog(text, message):
     # Never include someone else's pending changes in the commit or its rollback.
     dirty = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--", "BACKLOG.md"],
-                           check=True, stdout=subprocess.PIPE).stdout
+                           check=True, stdout=subprocess.PIPE, env=dict(os.environ, GIT_OPTIONAL_LOCKS="0")).stdout
     if dirty:
         sys.exit("next-work: BACKLOG.md has uncommitted changes")
     committed = False
@@ -98,7 +101,9 @@ def commit_backlog(text, message):
     finally:
         if not committed:
             # A refusal can come before git add or after it, e.g. from a commit hook.
-            subprocess.run(["git", "-C", ROOT, "restore", "--staged", "--worktree", "--", "BACKLOG.md"], check=True)
+            restored = root_index.run(ROOT, ["restore", "--staged", "--worktree", "--", "BACKLOG.md"], ["BACKLOG.md"])
+            sys.stderr.buffer.write(restored.stderr)
+            restored.check_returncode()
 
 
 def main():

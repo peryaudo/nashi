@@ -51,6 +51,7 @@ import landing_group
 import landing_line
 import listed_check
 from record_files import is_record
+import root_index
 
 ROOT_WAIT_S = 300
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
@@ -63,10 +64,20 @@ PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:q
 
 
 def git(where, *args, check=True, binary=False):
-    done = subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=not binary)
+    # A status refreshes the index and takes its lock unless told not to.
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0") if args[0] == "status" else None
+    done = subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=not binary, env=env)
     if check and done.returncode != 0:
         sys.exit("land: git %s: %s" % (" ".join(args), os.fsdecode(done.stderr).strip()))
     return done
+
+
+def fast_forward(root, target):
+    """Brings the root checkout's main to `target`, waiting for another git process's index.lock."""
+    paths = git(root, "diff", "--no-renames", "--name-only", "-z", "HEAD", target, "--").stdout.split("\0")[:-1]
+    done = root_index.run(root, ["merge", "-q", "--ff-only", target], paths, stdout=subprocess.PIPE)
+    if done.returncode:
+        sys.exit(f"land: git merge -q --ff-only {target}: {os.fsdecode(done.stderr).strip()}")
 
 
 def dirty_paths(root, item, status):
@@ -825,7 +836,7 @@ def main():
                             landing_group.note(root, dict(
                                 item=part["item"], tip=part["tip"], commit=part["commit"], top=top, built=built_tip,
                                 items=items, since=began_at, built_s=float(answer["built_s"])))
-                        git(root, "merge", "-q", "--ff-only", top)
+                        fast_forward(root, top)
                         for member in members:
                             landing_group.withdraw(root, member["ticket"])
                         answer.update(commit=git(root, "rev-parse", "--short", own).stdout.strip(), group=items)
@@ -1111,7 +1122,7 @@ def main():
                         target = git(root, "commit-tree", f"{commit}^{{tree}}", "-p", commit,
                                      "-m", "[M4][harness] Record probe repair landing",
                                      "-m", f"Probe-Repair-Record: {record}").stdout.strip()
-                    git(root, "merge", "-q", "--ff-only", target)
+                    fast_forward(root, target)
                     answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
                     record_build(built_tip, git(root, "rev-parse", "HEAD").stdout.strip(), wt, began_at)
                     break

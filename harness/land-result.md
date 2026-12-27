@@ -236,6 +236,14 @@ and nothing was rebased, judged or merged; the flow lands anew as it does for
 any listed failure. The kept check serves one attempt. A landing without
 `--listed` removes it.
 
+## The root's index lock
+
+A git command outside the lock of `harness/commit-main` may hold the index of
+the root checkout for a moment. The fast-forward, like the writes of the index
+in `harness/commit-main` and `tools/next-work`, then waits for up to 60 seconds
+(`harness/root_index.py`) and fails as before after that, naming the lock, its
+age and the processes seen. No program removes the lock.
+
 ## A dirty root
 
 The fast-forward needs a root checkout without uncommitted changes and the

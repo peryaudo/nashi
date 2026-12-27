@@ -336,7 +336,8 @@ class Record(Case):
                 if executable:
                     os.chmod(target, 0o755)
 
-            for script in ("tools/nightly", "tools/readme-status", "harness/commit-main", "harness/dispatch_watch.py"):
+            for script in ("tools/nightly", "tools/readme-status", "harness/commit-main", "harness/root_index.py",
+                           "harness/dispatch_watch.py"):
                 source = os.path.join(os.path.dirname(NIGHTLY), "..", script)
                 os.makedirs(os.path.join(root, os.path.dirname(script)), exist_ok=True)
                 shutil.copy2(source, os.path.join(root, script))
