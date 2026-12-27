@@ -520,3 +520,10 @@ an 83-point thumb turned, and a 515-point thumb after returning to portrait.
 The target matches those indicators. The measured content heights after the
 turn differ and are tracked in the known gaps.
 Not probed: a landscape left, a bottom inset together with these, and a turn made while a list is scrolled.
+
+## The window tree under a cover and turns (M14)
+
+Unspecified: what `fullScreenCover(isPresented:onDismiss:content:)` over a `TabView` with a `List`, and a turn to landscape and back while
+it is up, do to the public views of the window. The public probe `cover_turn_tree` records, before the cover, under it, after each turn and
+after its dismissal, the classes, frames, alpha and hidden state of the recorded views (cells left out) and of the scroll views' indicators,
+so that what differs at launch can be told from what the cover or a turn changes.
