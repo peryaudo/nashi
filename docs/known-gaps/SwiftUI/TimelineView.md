@@ -21,6 +21,11 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/TimelineView.m
 - A timeline whose content is empty at the time, in a row that a list builds but does not draw, goes on while the row is
   scrolled out: the target learns that such a row is out of sight from its content not being drawn.
 
+- `SwiftUI/TimelineView/animation_step_with_schedule_date` waits for
+  `Animatable.AnimatableData` and `animatableData` in the public inventory
+  and target implementation. The target draws the model value directly,
+  so it has no intermediate data writes or joint date-and-value draws.
+
 ## No documentation page
 
 - `AnimationTimelineSchedule.Entries`: S/animationtimelineschedule/entries did not give a documentation page. The type is known only

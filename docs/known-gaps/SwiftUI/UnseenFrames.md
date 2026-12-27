@@ -36,12 +36,11 @@ record a draw.
 
 ## A schedule date together with an animation step
 
-`SwiftUI/TimelineView/animation_step_with_schedule_date` asks what one run of a
-`Canvas` gets when a 1/30 s `animation` schedule runs beside a 1 s linear
-`withAnimation` of the app's own `Animatable` view. It has no golden yet, so what
-iOS does here is not verified against the oracle.
+`SwiftUI/TimelineView/animation_step_with_schedule_date` records one run of
+a Canvas when a 1/30-second timeline runs beside a one-second linear
+animation of a custom view. The golden has both joint date-and-value runs
+and value-only runs. It has no date-only runs while the value is in motion.
 
-On the target (`make conform FILTER=SwiftUI/TimelineView`) `animatableData` is
-never written: the first run of the renderer after the change draws the end value,
-with the date of the run before it, and each later run brings a new date only. The
-probe records no run with the value on its way there.
+The target draws the model value directly, with no intermediate data
+writes. The missing `Animatable` requirements are named in
+[TimelineView gaps](TimelineView.md).

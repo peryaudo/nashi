@@ -176,3 +176,23 @@ visible window, first with interval 0 and then with -10, and drove the run loop 
 be given beyond a mounted periodic schedule whose interval is not positive. The same schedules' `entries(from:mode:)` return
 (`periodic_entries_degenerate_interval`), and `periodic_mounted_millisecond_interval` mounts a small positive interval.
 The target traps when a view mounts a `periodic` schedule whose interval is not positive, NaN among them.
+
+## Timeline dates alongside animating view data
+
+`animation_step_with_schedule_date` records one-second linear animation
+of a custom view's `animatableData` alongside a timeline with a 1/30-second
+minimum interval. During the sampled interior of the animation, a new
+date always accompanied a new value. Some runs had a new value under the
+previous date. There were no runs with neither input changed. Dates
+advanced by whole schedule intervals and the value never fell.
+
+The most common order with a new date and value was content closure,
+data write, body, and Canvas renderer. With a new value alone it was data
+write, body, and renderer. These records give event patterns and minimum
+counts. They do not give exact frame times or an exact count.
+
+The target's `Animatable` declaration is currently a marker. A custom
+view draws the model value directly until the protocol's associated type
+and writable data requirement are inventoried and implemented. Drawing
+a timeline date and a custom view's animated value together depends on
+that implementation.
