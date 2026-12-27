@@ -14,6 +14,10 @@ public final class CGImage: Hashable, @unchecked Sendable {
     public let dataProvider: CGDataProvider?
     public let shouldInterpolate: Bool
     public let renderingIntent: CGColorRenderingIntent
+    /// The bytes used by a draw cannot change or invoke a data-provider callback.
+    package var nashiHasFixedDrawSource: Bool {
+        (croppedBits?.provider ?? dataProvider)?.hasFixedBytes == true && maskState == nil && decode == nil
+    }
     public var isMask: Bool { colorSpace == nil }
     public var alphaInfo: CGImageAlphaInfo { CGImageAlphaInfo(rawValue: bitmapInfo.rawValue & 31)! }
     public var byteOrderInfo: CGImageByteOrderInfo { CGImageByteOrderInfo(rawValue: bitmapInfo.rawValue & 28672)! }

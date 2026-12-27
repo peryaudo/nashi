@@ -270,9 +270,57 @@ internal struct CanvasOperation: @unchecked Sendable {
     let work: CanvasWork
 }
 
-/// Successful one-pixel stroke trials. Only small keys are retained across renderer calls.
-internal final class CanvasStrokeTrials {
-    private var checked: Set<[UInt64]> = []
+/// Successful one-pixel drawing trials. Only small keys are retained across renderer calls.
+internal final class CanvasTrials {
+    private struct TextLine: Hashable {
+        let bytes: [UInt8]
+        let frame: [UInt64]
+    }
+
+    private struct TextTrial: Hashable {
+        let font: TextFaceKey
+        let placement: [UInt64]
+        let lines: [TextLine]
+    }
+
+    private struct ImageTrial {
+        weak var image: UIImage?
+        let placement: [UInt64]
+    }
+
+    private var images: [ImageTrial] = []
+    private var strokes: Set<[UInt64]> = []
+    private var texts: Set<TextTrial> = []
+
+    @MainActor fileprivate func check(text: GraphicsContext.ResolvedText, lines: [(String, CGRect)],
+                                      origin: CGPoint, transform: CGAffineTransform, _ trial: () -> Void) {
+        guard text.content.utf8.count <= 256, lines.count <= 16 else { return trial() }
+        func bits(_ value: CGFloat) -> UInt64 { Double(value).bitPattern }
+        let placement = [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty,
+                         origin.x, origin.y, text.font.pointSize, text.font.ascender].map(bits)
+        let key = TextTrial(font: TextFaceKey(font: text.font, face: text.face), placement: placement,
+                            lines: lines.map { line, frame in
+            TextLine(bytes: Array(line.utf8), frame: [frame.minX, frame.minY].map(bits))
+        })
+        guard !texts.contains(key) else { return }
+        trial()
+        if texts.count == 32 { texts.removeAll(keepingCapacity: true) }
+        texts.insert(key)
+    }
+
+    @MainActor fileprivate func check(image: UIImage, rect: CGRect, transform: CGAffineTransform, _ trial: () -> Void) {
+        guard image.nashiHasFixedDrawSource else { return trial() }
+        let placement = [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty,
+                         rect.origin.x, rect.origin.y, rect.size.width, rect.size.height]
+            .map { Double($0).bitPattern }
+        guard !images.contains(where: { $0.image === image && $0.placement == placement }) else { return }
+        trial()
+        if images.count == 16 {
+            images.removeAll { $0.image == nil }
+            if images.count == 16 { images.removeAll(keepingCapacity: true) }
+        }
+        images.append(ImageTrial(image: image, placement: placement))
+    }
 
     fileprivate func check(path: Path, style: StrokeStyle, transform: CGAffineTransform, _ trial: () -> Void) {
         guard path.elements.count <= 32, style.dash.count <= 32 else { return trial() }
@@ -291,10 +339,10 @@ internal final class CanvasStrokeTrials {
                 key.append(bits(point.y))
             }
         }
-        guard !checked.contains(key) else { return }
+        guard !strokes.contains(key) else { return }
         trial()
-        if checked.count == 64 { checked.removeAll(keepingCapacity: true) }
-        checked.insert(key)
+        if strokes.count == 64 { strokes.removeAll(keepingCapacity: true) }
+        strokes.insert(key)
     }
 }
 
@@ -302,7 +350,7 @@ internal final class CanvasStrokeTrials {
 /// order, and makes no pixel of it.
 @usableFromInline internal final class CanvasSurface {
     let geometry: CanvasGeometry
-    let strokeTrials: CanvasStrokeTrials
+    let trials: CanvasTrials
     private(set) var operations: [CanvasOperation] = []
     /// Whether one of the drawings widens a small difference, so that all of them are made exactly.
     private(set) var widens = false
@@ -318,9 +366,9 @@ internal final class CanvasStrokeTrials {
 
     func countTrials(in child: CanvasSurface) { bitmapTrials += child.bitmapTrials }
 
-    init(size: CGSize, scale: CGFloat, strokeTrials: CanvasStrokeTrials = CanvasStrokeTrials()) {
+    init(size: CGSize, scale: CGFloat, trials: CanvasTrials = CanvasTrials()) {
         geometry = CanvasGeometry(size: size, scale: scale)
-        self.strokeTrials = strokeTrials
+        self.trials = trials
     }
 
     func hold(_ bytes: Int) { held += bytes }
@@ -973,7 +1021,7 @@ extension GraphicsContext {
             drawn = drawn.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
             let trial = PixelRect(x: area.x, y: area.y, width: 1, height: 1)
             let transform = geometry.bitmapTransform(device, region: trial).concatenating(.identity)
-            surface.strokeTrials.check(path: path, style: style, transform: transform) {
+            surface.trials.check(path: path, style: style, transform: transform) {
                 surface.trialBitmap()
                 _ = geometry.coverage(of: path, operation, device: device, region: trial, exact: true)
             }
@@ -1020,7 +1068,7 @@ extension GraphicsContext {
     /// Draws `draw`'s user-space drawing of `rect` as it is, or as the mask of a shading. `deferred`,
     /// `draw` runs when the layer is painted, and at the call only for the pixel at the middle, so that
     /// it traps there; it must call no code of the app.
-    @MainActor private func drawObject(in rect: CGRect, shading: Shading?, deferred: Bool,
+    @MainActor private func drawObject(in rect: CGRect, shading: Shading?, deferred: Bool, image: UIImage,
                                        _ draw: @escaping @MainActor (CGContext) -> Void) {
         let geometry = surface.geometry
         let device = geometry.device(state.transform)
@@ -1040,9 +1088,13 @@ extension GraphicsContext {
         if deferred {
             let middle = geometry.pixelRect(of: CGRect(x: rect.midX, y: rect.midY, width: 0, height: 0), device: device)
             // `pixelRect` leaves a pixel around: the middle itself is the next one in.
-            if let context = geometry.probe(device, region: PixelRect(x: middle.x + 1, y: middle.y + 1, width: 1, height: 1)) {
-                surface.trialBitmap()
-                draw(context)
+            let trial = PixelRect(x: middle.x + 1, y: middle.y + 1, width: 1, height: 1)
+            let transform = geometry.bitmapTransform(device, region: trial).concatenating(.identity)
+            surface.trials.check(image: image, rect: rect, transform: transform) {
+                if let context = geometry.probe(device, region: trial) {
+                    surface.trialBitmap()
+                    draw(context)
+                }
             }
         }
         let paint = shading.map { self.paint($0, bounds: rect) }
@@ -1073,7 +1125,7 @@ extension GraphicsContext {
         let dark = state.environment.colorScheme == .dark
         // An app's subclass draws by its own code, and an animated or capped image may trap.
         let plain = type(of: source) == UIImage.self && source.images == nil && source.capInsets == .zero
-        drawObject(in: rect, shading: image.shading, deferred: plain) { context in
+        drawObject(in: rect, shading: image.shading, deferred: plain, image: source) { context in
             UIGraphicsPushContext(context)
             defer { UIGraphicsPopContext() }
             UITraitCollection(userInterfaceStyle: dark ? .dark : .light).performAsCurrent {
@@ -1104,9 +1156,13 @@ extension GraphicsContext {
             Text.fillGlyphs(lines, font: font, face: face, origin: rect.origin, downward: true, in: context)
         }
         // A character without a glyph, or an outline Core Graphics refuses, traps here.
-        if let context = geometry.probe(device, region: area) {
-            surface.trialBitmap()
-            fill(context)
+        let trial = PixelRect(x: area.x, y: area.y, width: 1, height: 1)
+        let transform = geometry.bitmapTransform(device, region: trial).concatenating(.identity)
+        surface.trials.check(text: text, lines: lines, origin: rect.origin, transform: transform) {
+            if let context = geometry.probe(device, region: trial) {
+                surface.trialBitmap()
+                fill(context)
+            }
         }
         let paint = paint(shading, bounds: rect)
         let composition = composition(paintAlpha: paint.alpha, over: area)

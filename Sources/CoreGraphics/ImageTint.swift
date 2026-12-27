@@ -17,9 +17,7 @@ private enum TintedImagesKept {
     private static let entries = 128
 
     static func image(_ source: CGImage, tint: [CGFloat], render: () -> CGImage) -> CGImage {
-        let provider = source.croppedBits?.provider ?? source.dataProvider
-        guard provider?.hasFixedBytes == true, source.maskState == nil, source.decode == nil,
-              source.width <= capacity / 4 / source.height else {
+        guard source.nashiHasFixedDrawSource, source.width <= capacity / 4 / source.height else {
             return render()
         }
         if let found = kept.withLock({ cache -> CGImage? in

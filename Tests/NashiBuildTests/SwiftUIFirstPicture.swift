@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import SwiftUI
+import UIKit
 import Glibc
 
 private func mark(_ event: String) {
@@ -75,6 +76,19 @@ private struct BlinkingLight: View {
     }
 }
 
+@MainActor private enum TrialImages {
+    static let first = tile(.white)
+    static let second = tile(.orange)
+
+    private static func tile(_ color: UIColor) -> Image {
+        let size = CGSize(width: 8, height: 8)
+        return Image(uiImage: UIGraphicsImageRenderer(size: size).image { context in
+            color.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+        })
+    }
+}
+
 private struct MovingLights: View {
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
@@ -88,6 +102,18 @@ private struct MovingLights: View {
                     canvas.stroke(line, with: .color(.white), lineWidth: 2)
                     canvas.stroke(line, with: .color(.white), lineWidth: 2)
                     canvas.stroke(line, with: .color(.white), lineWidth: 4)
+                }
+                if CommandLine.arguments.contains("--repeat-text") {
+                    let rect = CGRect(x: 20, y: 20, width: 100, height: 30)
+                    canvas.draw(Text("Market"), in: rect)
+                    canvas.draw(Text("Market"), in: rect)
+                    canvas.draw(Text("Square"), in: rect)
+                }
+                if CommandLine.arguments.contains("--repeat-images") {
+                    let rect = CGRect(x: 20, y: 20, width: 8, height: 8)
+                    canvas.draw(TrialImages.first, in: rect)
+                    canvas.draw(TrialImages.first, in: rect)
+                    canvas.draw(TrialImages.second, in: rect)
                 }
                 let band = Path(CGRect(origin: .zero, size: size))
                 let colors = [Color.clear, .purple.opacity(0.24), .blue.opacity(0.18), .clear]

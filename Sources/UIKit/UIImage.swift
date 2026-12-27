@@ -281,6 +281,14 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     /// Whether an appearance can change what is shown.
     var hasVariants: Bool { counterpart != nil || registeringAsset?.variant(dark: true) != nil }
 
+    /// Whether a plain drawing trial can be reused without invoking an image provider.
+    package var nashiHasFixedDrawSource: Bool {
+        type(of: self) == UIImage.self && registeringAsset == nil && counterpart == nil &&
+            symbolName == nil && nashiTint == nil && mode != .alwaysTemplate &&
+            frames == nil && storedCaps == .zero && !(nashiResizable && storedResizingMode == .tile) &&
+            backing?.nashiHasFixedDrawSource == true
+    }
+
     /// The variant of the image for an appearance; the image itself where it has only one.
     package func nashiVariant(dark: Bool) -> UIImage {
         if let registered = registeringAsset?.variant(dark: dark) { return registered }

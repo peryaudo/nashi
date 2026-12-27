@@ -592,8 +592,19 @@ With the same executable and libraries apart from SwiftUI, the two builds
 each ran the renderer 150 times. The trial count fell from 450 to 2, and
 the callback logs and PNG bytes were identical.
 
-Larger strokes still run their own trials, as do text glyphs and deferred
-images. Text layout already reuses the shared text layout cache. Colors
+A separate cache retains up to 32 successful trials of small text
+layouts, identified by the font and face, line bytes and positions, and
+the trial transform. The two text builds each ran the renderer 150 times
+with identical callbacks and PNG bytes, and bitmap trials dropped from
+450 to 2. Text layout itself uses the shared text layout cache.
+
+A canvas also keeps up to 16 successful trials of plain images with fixed
+drawing bytes, keyed by image identity, destination and trial transform.
+It holds only weak references to those images. The fixed-image fixture
+ran the renderer 150 times in each build, with 450 trials before and 2
+after and identical callback logs and PNG bytes. Larger strokes and text
+layouts still run their own trials, as do deferred images with mutable
+providers, appearance variants or tint. Colors
 that can invoke a caller-supplied provider still resolve at each call.
 
 The animation driver still steps at its usual rate. Pure drawing changes

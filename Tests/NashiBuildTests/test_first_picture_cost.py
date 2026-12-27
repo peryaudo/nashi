@@ -29,7 +29,13 @@ class FirstPictureCostTests(unittest.TestCase):
     def test_repeated_strokes_reuse_their_bitmap_trials(self):
         self.check_picture(moving=True, repeated_strokes=True)
 
-    def check_picture(self, *, moving, blinking=False, repeated_strokes=False):
+    def test_repeated_text_reuses_its_bitmap_trials(self):
+        self.check_picture(moving=True, repeated_text=True)
+
+    def test_fixed_images_reuse_their_bitmap_trials(self):
+        self.check_picture(moving=True, repeated_images=True)
+
+    def check_picture(self, *, moving, blinking=False, repeated_strokes=False, repeated_text=False, repeated_images=False):
         with tempfile.TemporaryDirectory(prefix="nashi-first-picture-") as scratch:
             project = Path(scratch)
             sources = project / "Sources"
@@ -69,6 +75,10 @@ class FirstPictureCostTests(unittest.TestCase):
                 arguments += ("--arg=--blinking-title",)
             if repeated_strokes:
                 arguments += ("--arg=--repeat-strokes",)
+            if repeated_text:
+                arguments += ("--arg=--repeat-text",)
+            if repeated_images:
+                arguments += ("--arg=--repeat-images",)
             session = project / ".nashi/sessions" / command("run", *arguments)["session"]
             pid = int((session / "pid").read_text())
             try:
@@ -89,7 +99,7 @@ class FirstPictureCostTests(unittest.TestCase):
             canvas = [tuple(map(int, match.groups())) for line in output if (
                 match := re.fullmatch(r"nashi: canvas pass=(\d+) bitmapTrials=(\d+)", line))]
             trials = [0] * renderer_runs
-            if repeated_strokes:
+            if repeated_strokes or repeated_text or repeated_images:
                 trials[0] = 2
             self.assertEqual([count for _, count in canvas], trials)
             canvas_passes = [index for index, _ in canvas]
