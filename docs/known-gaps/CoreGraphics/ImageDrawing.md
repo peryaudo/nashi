@@ -3,12 +3,9 @@
 
 ## Probes left failing
 
-- `blend_luminosity`: at pixel (20, 8), source alpha 0.6 over the opaque
-  backdrop under `.luminosity`, the oracle records bytes (59, 245, 201, 255) and
-  the target gives (57, 245, 201, 255). The same colors filled as rectangles
-  show the same difference: the arithmetic of the nonseparable modes is not
-  settled by the goldens (BlendModes memo, "Byte-ramp comparisons") and belongs
-  to `CoreGraphics/BlendModes`.
+The public ImageDrawing probes pass on the full build, including
+`blend_luminosity`. Unsettled nonseparable blend arithmetic is tracked in
+the BlendModes memo under "Byte-ramp comparisons".
 
 ## Behavior no golden decides
 

@@ -22,8 +22,8 @@
 }
 
 /// Source over destination.
-@inline(__always) private func over(_ source: UInt32, _ destination: UInt32) -> UInt32 {
-    let rest = 255 - source >> 24
+@inline(__always) func over(_ source: UInt32, _ destination: UInt32, alphaShift: UInt32 = 24) -> UInt32 {
+    let rest = 255 - (source >> alphaShift & 255)
     let low = saturatedPair(scaledPair(destination & 0x00FF_00FF, rest), source & 0x00FF_00FF)
     let high = saturatedPair(scaledPair((destination >> 8) & 0x00FF_00FF, rest), (source >> 8) & 0x00FF_00FF)
     return low | high << 8

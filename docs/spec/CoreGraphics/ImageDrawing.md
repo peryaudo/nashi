@@ -503,3 +503,28 @@ Remaining questions beyond the observations above; each point names inputs that 
   not whether drawing does. Draw before and after the change.
 - **A snapshot drawn into its own context**, its rectangle overlapping the source region.
 - Contexts of 16 bits or float components as the destination, with samples above 1.
+
+## Unscaled draw cost
+
+For an axis-aligned, whole-pixel one-to-one mapping without color conversion
+or a shadow, a fully covered row of 8-bit samples can stay in byte arithmetic
+under normal blending at alpha 1.
+Matching opaque bytes can be copied. Straight samples are premultiplied before
+source over. A partly covered row still goes through the previous sampler and
+compositor. The differential test compares the entire bitmap, including row
+padding, across byte orders, alpha kinds, flips, offsets and clips. This
+comparison preserves Nashi's previous arithmetic and does not measure the oracle.
+
+On item-start main (`a8b2eb35cbe`, full build), an upright 1206 × 2622
+straight-alpha sRGB image drawn over an sRGB bitmap took 1.276 s of processor
+time, virtually all inside `drawImage`. Alternating builds at a one-minute
+load of 59–62, the new byte path took 8.2 ms for that layout, using the
+smallest of three draws per run. The existing premultiplied paths measured
+22 ms for RGBA and 8.4 ms for BGRA on the same baseline. The full-build test
+holds a 100 ms bound for all three layouts.
+
+For the first `nashi screenshot` of the full screen in
+`Tests/NashiBuildTests/SwiftUIFrameCost.swift` on that baseline, five
+`drawImage` calls used 35 ms of the app's 1390 ms of processor time (2.5%),
+at a one-minute load of 47. The profile used thread CPU timers around
+`drawImage` and process CPU time from launch through the screenshot.

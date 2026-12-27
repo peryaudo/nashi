@@ -168,6 +168,26 @@ struct ImagePixels {
                  table: table, colorimetry: colorimetry, target: target, bytes: bytes)
     }
 
+    func byteRows(gray: Bool) -> ImageByteRows? {
+        guard !converts, !image.isMask, table == nil, decode == nil,
+              image.bitsPerComponent == 8, image.pixelFormatInfo == .packed,
+              image.colorSpace?.model == (gray ? .monochrome : .rgb),
+              bitOffset >= 0, bitOffset % 8 == 0, image.width > 0, image.height > 0 else { return nil }
+        let (length, overflow) = image.width.multipliedReportingOverflow(by: components)
+        let start = bitOffset / 8
+        guard !overflow, stride >= length, length <= bytes.count - start,
+              image.height - 1 <= (bytes.count - start - length) / stride else { return nil }
+        let kind = image.alphaInfo.rawValue
+        let first = kind == 2 || kind == 4 || kind == 6
+        func offset(_ index: Int) -> Int { little ? components - 1 - index : index }
+        let red = first ? 1 : 0
+        return ImageByteRows(bytes: bytes, start: start, stride: stride, components: components,
+                             red: offset(red), green: offset(gray ? red : red + 1),
+                             blue: offset(gray ? red : red + 2),
+                             alpha: (1...4).contains(kind) ? offset(first ? 0 : components - 1) : nil,
+                             straight: kind == 3 || kind == 4)
+    }
+
     /// Copies an already-premultiplied image into RGBA rows without filtering or blending.
     func copyRGBA(to destination: UnsafeMutableRawPointer, rowBytes: Int) -> Bool {
         guard !converts, !image.isMask, table == nil, decode == nil, colorants == 3, components == 4,
@@ -200,16 +220,19 @@ struct ImagePixels {
         return true
     }
 
-    /// The samples as words of premultiplied RGBA, row by row, where the image's bytes are them but
-    /// for their order: eight bits a component, sRGB or device RGB, no decode array.
+    var hasRGBAWordsLayout: Bool {
+        let kind = image.alphaInfo
+        return !converts && !image.isMask && table == nil && decode == nil && colorants == 3 && components == 4
+            && image.bitsPerComponent == 8 && image.bitsPerPixel == 32 && image.pixelFormatInfo == .packed
+            && (little ? kind == .premultipliedFirst : kind == .premultipliedLast || kind == .noneSkipLast)
+    }
+
+    /// Premultiplied RGBA words in the image's sample space, with alpha supplied for a skipped byte.
     func words() -> [UInt32]? {
-        guard !converts, !image.isMask, table == nil, decode == nil, colorants == 3, components == 4,
-              image.bitsPerComponent == 8, image.bitsPerPixel == 32, image.pixelFormatInfo == .packed,
-              !halfFloat, image.width > 0, image.height > 0, bitOffset % 8 == 0 else { return nil }
+        guard hasRGBAWordsLayout, image.width > 0, image.height > 0, bitOffset % 8 == 0 else { return nil }
         let kind = image.alphaInfo, start = bitOffset / 8
         // Red first in memory, or blue first: the two layouts of bitmaps here.
-        let blueFirst = little && kind == .premultipliedFirst
-        guard blueFirst || !little && (kind == .premultipliedLast || kind == .noneSkipLast) else { return nil }
+        let blueFirst = little
         let (width, height) = (image.width, image.height)
         guard start >= 0, stride >= width * 4, bytes.count >= start + (height - 1) * stride + width * 4 else { return nil }
         let opaque: UInt32 = kind == .noneSkipLast ? 0xFF00_0000 : 0
@@ -359,7 +382,7 @@ struct ImagePixels {
 
 extension CGContext {
     /// Whether `count` bytes of a coverage, from `start` on, are all 255.
-    fileprivate static func isFull(_ coverage: UnsafeBufferPointer<UInt8>, from start: Int, count: Int) -> Bool {
+    static func isFull(_ coverage: UnsafeBufferPointer<UInt8>, from start: Int, count: Int) -> Bool {
         let bytes = UnsafeRawBufferPointer(coverage)
         var index = start
         while index + 8 <= start + count {
@@ -410,8 +433,9 @@ extension CGContext {
         drawImage(image, in: rect, byTiling: false, forLayer: false, sourceMap: sourceMap, mapKey: mapKey)
     }
 
-    func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
-                   sourceMap: LayerImageSourceMap? = nil, mapKey: [CGFloat]? = nil, filtersReductions: Bool = true) {
+    package func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
+                           sourceMap: LayerImageSourceMap? = nil, mapKey: [CGFloat]? = nil,
+                           filtersReductions: Bool = true, useUnscaledRows: Bool = true) {
         let api = forLayer ? "CALayer.render(in:)" : "CGContext.draw(_:in:byTiling:)"
         imageWeightComputations = 0
         imageComponentConversions = 0
@@ -516,6 +540,21 @@ extension CGContext {
         let coverage = byTiling ? tilingCoverage : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
         painted = true
+
+        var finishedRows: Set<Int> = []
+        if useUnscaledRows && unitMapping && deviceTransform.b == 0 && deviceTransform.c == 0
+            && sourceMap == nil && !forLayer && !byTiling && state.blend == .normal && state.alpha == 1
+            && state.shadow == nil, let coverage {
+            let existingRows = a > 0 && d > 0 && state.clip == nil
+                && source.hasRGBAWordsLayout && usesRGBAWordDestination
+            if !existingRows, let bytes = source.byteRows(gray: drawsGray) {
+                let (_, rows) = pixelsReached(by: rect)
+                finishedRows = drawUnscaledRows(bytes, width: image.width, height: image.height,
+                                                origin: origin, flipX: a < 0, flipY: d < 0,
+                                                rows: rows, coverage: coverage)
+                if finishedRows.count == rows.count { return }
+            }
+        }
 
         // A draw that scales, turns, tiles or maps its image samples it. The samples of the last such draws
         // on RGBA bytes under the normal mode are kept and laid on again.
@@ -835,9 +874,8 @@ extension CGContext {
             }
         }
         // An upright image drawn or scaled up over RGBA bytes: the same samples a word at a time.
-        if !composesPixels && mode == .normal && sourceMap == nil && !reduceX && !reduceY && directAxes && !byTiling
-            && state.alpha == 1 && state.blend == .normal && graySpace == nil && !drawingLittleEndian
-            && (drawingAlphaInfo == .premultipliedLast || drawingAlphaInfo == .noneSkipLast)
+        if mode == .normal && sourceMap == nil && !reduceX && !reduceY && directAxes && !byTiling
+            && state.alpha == 1 && state.blend == .normal && graySpace == nil && usesRGBAWordDestination
             && (!forLayer || filtered || unitMapping), let words = source.words() {
             let (columnsToDraw, rowsToDraw) = pixelsReached(by: rect)
             let firstColumn = columnsToDraw.lowerBound, firstRow = rowsToDraw.lowerBound
@@ -884,7 +922,7 @@ extension CGContext {
             var line = [UInt32](repeating: 0, count: pixelWidth)
             var amounts = [UInt32](repeating: 0, count: pixelWidth)
             let clip = state.clip
-            for row in rowsToDraw {
+            for row in rowsToDraw where !finishedRows.contains(row) {
                 guard let coverage, let span = Self.reach(of: coverage, row: row, width: pixelWidth) else { continue }
                 let reached = span.clamped(to: columnsToDraw)
                 guard !reached.isEmpty else { continue }
@@ -934,7 +972,7 @@ extension CGContext {
         var maskPixels = [UInt32](repeating: 0, count: pixelWidth)
         // A draw that is not tiled covers nothing outside the box of its rectangle.
         let (columns, rows) = byTiling ? (0..<pixelWidth, 0..<pixelHeight) : pixelsReached(by: rect)
-        for row in rows {
+        for row in rows where !finishedRows.contains(row) {
             for column in columns {
                 let amount = Self.coverageProduct(coverage?[row*pixelWidth+column] ?? 255,
                                                   state.clip?[row*pixelWidth+column] ?? 255)
@@ -1052,6 +1090,11 @@ extension CGContext {
 }
 
 extension CGContext {
+    private var usesRGBAWordDestination: Bool {
+        drawingPixelBytes == 4 && !drawingLittleEndian
+            && (drawingAlphaInfo == .premultipliedLast || drawingAlphaInfo == .noneSkipLast)
+    }
+
     /// Lays kept samples on the bitmap, through the coverage and the clip, as the draw that took them did.
     private func lay(_ image: SampledImage, coverage: [UInt8]?) {
         var amounts = [UInt32](repeating: 0, count: image.width)

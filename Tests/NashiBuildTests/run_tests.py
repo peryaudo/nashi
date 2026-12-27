@@ -43,6 +43,8 @@ from hang_limit import HANG_LIMIT
 
 # The tests that run after the others, one process at a time: a method, or a class as a whole.
 APART = {
+    "test_unscaled_image_draw.UnscaledImageDrawTests.test_full_screen_draw_processor_cost":
+        "measures the processor time of unscaled bitmap draws",
     "test_audio.AudioDeviceTests":
         "reads a sound device at the pace it plays and measures how long each sound lasts",
     "test_network_live.NetworkLiveTests":
