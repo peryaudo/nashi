@@ -614,6 +614,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             var identifiedPreferences: [ObjectIdentifier: Preferences] = [:]
             var currentOrder: [ObjectIdentifier] = []
             let visible = CGRect(origin: scroll.contentOffset, size: viewport.size)
+            let drawnHeaders = placed.headers.compactMap { cell -> CGRect? in
+                guard cell.layout.count > 0, cell.layout.deferredRow == nil, cell.frame.intersects(visible) else { return nil }
+                return cell.frame.offsetBy(dx: viewport.minX - visible.minX, dy: viewport.minY - visible.minY)
+            }
             var textLeadingForSeparator: [CGFloat: CGFloat] = [:]
             var carried: UIView?
             @MainActor func render(_ cell: ListCell, header: Bool) {
@@ -682,8 +686,19 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     let region = engine.tapRegions.removeLast()
                     let row = cell.frame.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
                     let hitRect = row.intersection(rowTapBounds)
-                    if !hitRect.isEmpty {
-                        engine.tapRegions.append(.init(node: region.node, rect: hitRect, count: region.count,
+                    // Section headers draw above rows and span the same card width.
+                    var exposed = hitRect.isEmpty ? [] : [hitRect]
+                    for headerFrame in drawnHeaders {
+                        exposed = exposed.flatMap { rect -> [CGRect] in
+                            let covered = rect.intersection(headerFrame)
+                            guard !covered.isEmpty else { return [rect] }
+                            let above = CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: covered.minY - rect.minY)
+                            let below = CGRect(x: rect.minX, y: covered.maxY, width: rect.width, height: rect.maxY - covered.maxY)
+                            return [above, below].filter { !$0.isEmpty }
+                        }
+                    }
+                    for rect in exposed {
+                        engine.tapRegions.append(.init(node: region.node, rect: rect, count: region.count,
                                                        action: region.action, press: region.press))
                     }
                 }
