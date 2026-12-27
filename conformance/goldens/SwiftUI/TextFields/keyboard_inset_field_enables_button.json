@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/TextFields/keyboard_inset_field_enables_button",
+  "records": [
+    {
+      "key": "restButtonFrame",
+      "kind": "geometry",
+      "value": [372.666667, 807.333333, 17.333333, 15.333333]
+    },
+    {
+      "key": "restButtonEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restFieldFirst",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "restHitFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restHitIsField",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "focusedButtonFrame",
+      "kind": "geometry",
+      "value": [372.666667, 506.333333, 17.333333, 15.333333]
+    },
+    {
+      "key": "focusedButtonEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "focusedFieldFirst",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "focusedHitFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focusedHitIsField",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "typedButtonFrame",
+      "kind": "geometry",
+      "value": [372.666667, 506.333333, 17.333333, 15.333333]
+    },
+    {
+      "key": "typedButtonEnabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typedFieldFirst",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "typedHitFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typedHitIsField",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "actions",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78f1a6ec37e29d5e6f8c5a9bdd713fd766504145fa8486d0c12761baad428c99"
+}
