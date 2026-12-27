@@ -28,12 +28,9 @@ def rebase_read_help(owned, main_diff=None, *, codex_worktree=None):
     prefix = shlex.join(["cd", "--", str(codex_worktree)]) + " && " if codex_worktree else ""
     commands = "".join("  " + prefix + command + "\n"
                        for command in rebase_read_examples(owned, main_diff))
-    command_rules = (
-        "Use one command at a time. " if codex_worktree else
-        "Run one read, or join reads with ; or &&, and pipe a read only into head -n <lines>, "
-        "tail -n <lines> or wc -l. "
-    )
-    return (command_rules + "Read with a quoted search pattern, a literal sed range or "
+    return ("Run one read, or join reads with ; or &&, and pipe a read only into head -n <lines>, "
+            "tail -n <lines> or wc -l. Write search options separately and include -n or -c. "
+            "Read with a quoted search pattern, a literal sed range or "
             "these other forms, naming only the files assigned to you (adjust files, counts and "
             "patterns as needed; the merge driver snapshots named below are also readable):\n"
             + commands)

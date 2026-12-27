@@ -465,6 +465,13 @@ def rebase_worktree():
     return os.path.join(ROOT, ".worktrees", os.environ["NASHI_ITEM"].replace("/", "_"))
 
 
+def rebase_path_deny(rule):
+    assigned = ", ".join(json.loads(os.environ["NASHI_REBASE_PATHS"]))
+    message = "during a rebase resolution, use only the paths assigned to this role"
+    deny(f"during a rebase resolution, path rule: {rule}; the assigned paths are {assigned}; {message}",
+         journal_message=message)
+
+
 def check_owned_path(path, cwd, *, read=False, link_entry=False):
     worktree = rebase_worktree()
     allowed = {os.path.join(worktree, name) for name in json.loads(os.environ["NASHI_REBASE_PATHS"])}
@@ -472,22 +479,15 @@ def check_owned_path(path, cwd, *, read=False, link_entry=False):
         allowed.update(json.loads(os.environ.get("NASHI_REBASE_INPUTS", "[]")))
     target = os.path.abspath(os.path.join(cwd, path))
     parent = os.path.dirname(target)
-    message = "during a rebase resolution, use only the paths assigned to this role"
-
-    def refuse(rule):
-        assigned = ", ".join(json.loads(os.environ["NASHI_REBASE_PATHS"]))
-        deny(f"during a rebase resolution, {rule}; the assigned paths are {assigned}; {message}",
-             journal_message=message)
-
     if (".." in path.split("/") or os.path.realpath(cwd) != cwd
             or target not in allowed or os.path.realpath(parent) != parent):
-        refuse(f"path rule: {path!r} is not an assigned path written directly")
+        rebase_path_deny(f"{path!r} is not an assigned path written directly")
     try:
         mode = os.lstat(target).st_mode
     except FileNotFoundError:
         return
     if not stat.S_ISREG(mode) and not (link_entry and stat.S_ISLNK(mode)):
-        refuse(f"path rule: {path!r} is not a regular file")
+        rebase_path_deny(f"{path!r} is not a regular file")
 
 
 
@@ -519,14 +519,14 @@ def check_rebase_git(args, cwd):
         if rest[1:] not in ([], ["--"], ["--", path]):
             deny("during a rebase resolution, show one assigned index-stage file")
         if path not in json.loads(os.environ["NASHI_REBASE_PATHS"]):
-            deny("during a rebase resolution, use only the paths assigned to this role")
+            rebase_path_deny(f"{path!r} is not an assigned index-stage path")
         return
     if sub == "diff" and rest[:2] == ["--no-ext-diff", "--no-textconv"] and len(rest) == 4:
         ours, theirs = rest[2:]
         # During a rebase stage 1 is the base, 2 main's side and 3 the worker's own.
         if (ours[:3], theirs[:3]) in {(":1:", ":2:"), (":1:", ":3:"), (":2:", ":3:")} and ours[3:] == theirs[3:]:
             if ours[3:] not in json.loads(os.environ["NASHI_REBASE_PATHS"]):
-                deny("during a rebase resolution, use only the paths assigned to this role")
+                rebase_path_deny(f"{ours[3:]!r} is not an assigned index-stage path")
             return
     if sub not in REBASE_GIT_OPTIONS or "--" not in rest:
         deny("during a rebase resolution, the flow owns Git's index and rebase. Scope Git output to assigned paths")
@@ -571,6 +571,7 @@ def rebase_join_deny(rule):
 def check_rebase_search_options(prog, args):
     """Takes the reading options off the front of args."""
     switches = REBASE_SEARCH_SWITCHES[prog]
+    original = args.copy()
     numbered = False
     while args and args[0].startswith("-"):
         option = args.pop(0)
@@ -584,9 +585,13 @@ def check_rebase_search_options(prog, args):
                 count = args.pop(0) if args else ""
         elif cluster and option != "-":
             letters, context, count = cluster.groups()
-            # A rule an earlier hook test holds: -n and -E stand apart.
-            if "n" in letters and "E" in letters:
-                rebase_search_deny(f"option rule: {option} joins -n with -E; give them apart, as in -n -E")
+            if len(letters) + bool(context) > 1:
+                split = ["-" + letter for letter in letters]
+                if context:
+                    split.append("-" + context + count)
+                index = len(original) - len(args) - 1
+                example = " ".join([prog, *original[:index], *split, *args])
+                rebase_search_deny(f"option rule: {option} groups search options; write them apart as `{example}`")
             numbered = numbered or "n" in letters or "c" in letters
             if not context:
                 continue

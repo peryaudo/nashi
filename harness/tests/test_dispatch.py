@@ -9440,9 +9440,9 @@ class DispatcherWatchTest(Scratch):
             f"git show :1:{path} && git status --short -- {path}", f"cd {worktree} && {search}; cat {path}",
             f"cd {worktree}; cat {path}", f'grep -n "a\\|b" {path}', f'rg -n "\\.x\\s" {path}',
             f"sed -n '/^<<<<<<</,/^>>>>>>>/p' {path}", f"sed -n '/a\\/b;c/,$p' {path}", f"sed -n '7p' {path}",
-            f'sed -n "7p" {snapshot}', f"grep -ni 'x' {path}", f"grep -w -c -F 'x' {path}",
-            f"grep -F -i -n 'x' {path}", f"grep -A2 -in 'x' {path}", f"grep -inwA 2 'x' {path}",
-            f"grep --context=2 -n -C3 'x' {path}", f"rg -c 'x' {path}", f"rg -inFw -B1 'x' {path}",
+            f'sed -n "7p" {snapshot}', f"grep -n -i 'x' {path}", f"grep -w -c -F 'x' {path}",
+            f"grep -F -i -n 'x' {path}", f"grep -A2 -i -n 'x' {path}", f"grep -i -n -w -A 2 'x' {path}",
+            f"grep --context=2 -n -C3 'x' {path}", f"rg -c 'x' {path}", f"rg -i -n -F -w -B1 'x' {path}",
             f"{search} | head -n 3", f"cat {path} | tail -5", f"{diff} :1:{path} :3:{path} | head -n40",
             f"sed -n '1,9p' {path} | wc -l", f"{search} | wc -l; cat {path} | head -n 1",
             f"grep -n 'a;b|c&&d' {path}",
@@ -9457,7 +9457,8 @@ class DispatcherWatchTest(Scratch):
         read = f"cat {path}"
         unassigned = f"is not an assigned path written directly; the assigned paths are {', '.join(owned)}"
         cases = [
-            (f"{diff} :1:{other} :3:{other}", None, "only the paths assigned to this role"),
+            (f"{diff} :1:{other} :3:{other}", f"{diff} :1:{other} :3:{other}",
+             f"{other!r} is not an assigned index-stage path; the assigned paths are {', '.join(owned)}"),
             (f"{diff} :3:{path} :1:{path}", None, "the flow owns Git's index"),
             (f"{diff} :1:{path} :3:{other}", None, "the flow owns Git's index"),
             (f"{read}; cat {other}", f"cat {other}", unassigned),
@@ -9492,7 +9493,10 @@ class DispatcherWatchTest(Scratch):
             (f"grep -n -v 'x' {path}", None, "option rule: -v is not an admitted option of grep"),
             (f"grep -n -r 'x' {path}", None, "option rule: -r is not"),
             (f"rg -n -E 'x' {path}", None, "option rule: -E is not an admitted option of rg"),
-            (f"grep -En 'x' {path}", None, "-En joins -n with -E"),
+            (f"grep -En 'x' {path}", None, f"write them apart as `grep -E -n 'x' {path}`"),
+            (f"grep -nE 'x' {path}", None, f"write them apart as `grep -n -E 'x' {path}`"),
+            (f"rg -inF -w 'x' {path}", None, f"write them apart as `rg -i -n -F -w 'x' {path}`"),
+            (f"grep -n -iA2 'x' {path}", None, f"write them apart as `grep -n -i -A2 'x' {path}`"),
             (f"grep -i 'x' {path}", None, "grep needs -n or -c"),
             (f"grep -n -A 'x' {path}", None, "-A needs a literal count"),
             (f"cat -A {path}", None, "option rule: -A is not an admitted option of cat"),
@@ -9520,7 +9524,7 @@ class DispatcherWatchTest(Scratch):
         text = owners.rebase_read_help(owned, str(main))
         commands = [line[2:] for line in text.splitlines() if line.startswith("  ")]
         forms = [r":1:\S+ :3:", r":1:\S+ :2:", r"; (grep|sed) ", r" && ", r'"[^"]*\\\|', r"sed -n '/[^']*/,/[^']*/p'",
-                 r"sed -n '/[^']*/,\$p'", r"sed -n '\d+p'", r"grep -\w{2,}", r"rg -\w{2,}", r"-[ABC]\d",
+                 r"sed -n '/[^']*/,\$p'", r"sed -n '\d+p'", r"grep -c -i -w -E", r"rg -i -n -F -w", r"-[ABC] \d",
                  r" \| head -n \d+$", r" \| tail -n \d+$", r" \| wc -l$"]
         for form in forms:
             with self.subTest(form=form):
