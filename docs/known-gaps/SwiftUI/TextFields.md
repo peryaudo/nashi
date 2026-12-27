@@ -133,3 +133,13 @@ in the scenario, which submits from the keyboard immediately after typing.
 `SwiftUI/TextFields/editing_caret_rounded_custom_font` have simulator
 goldens. They cannot compile on the target until the UIKit inventory and
 `UITextField` include `caretRect(for:)` and `endOfDocument`.
+
+Open, not verified against the oracle: where the caret and the zero-size
+accessory of a rounded system-font field at 20 points with
+`.submitLabel(.done)` stand after the software keyboard's Return, pressed
+right after typing or after a layout pass. The `editing_caret_*` probes call
+the delegate directly. A probe has no public call that presses the keyboard's
+key: `submit_newline_text` records that `insertText("go\n")` on a one-line
+field leaves the text `go ` and the focus, and runs no `onSubmit` action. A
+session recording of an app that reads the field's editing views after the
+keyboard's Return, with and without a layout pass before it, could settle it.
