@@ -28,6 +28,13 @@ Both pixel probes passed at the standard limit in the full-build verification of
 
 Non-finite points, radii and angles trap. See also "Not probed" in the memo.
 
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:692: `==` of a circular `RoundedCornerStyle` rounded rectangle path that was extended with `addLine` or `addRect`, against a path with the same elements built another way, is not verified; the target may give false.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:278: `strokedPath(_:)`, `trimmedPath(from:to:)`, drawing, and a following `addLine(to:)` on a path whose first element is from `addCurve` or `addQuadCurve` on an empty path are not verified.
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:406: The `boundingRect` of `strokedPath(_:)` with a round line cap, for a path with a lone or trailing `move(to:)`, is not verified.
+The three entries below are review findings that are open, not verified against the oracle. Each needs records that no golden of this area holds. The goal allows 50 public probes and all 50 are used.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:692: `==` of a circular `RoundedCornerStyle` rounded rectangle path that was extended with `addLine(to:)` or `addRect(_:)`,
+  against a path with the same elements built another way; the target may give false. `offset_elements` and `derived_bounds` compare or read rounded rectangles that were not extended. To settle: a probe
+  that records `==` and both element lists, once for each of the two calls.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:278: `strokedPath(_:)`, `trimmedPath(from:to:)`, drawing, and a following `addLine(to:)` on a path whose first element
+  is from `addCurve` or `addQuadCurve` on an empty path. `curve_empty_path` and `quad_empty_path` record only the elements, `boundingRect`, `currentPoint` and `isEmpty` of the lone curve. To settle:
+  for a lone cubic and a lone quadratic, probes of the path that `strokedPath(_:)`, `trimmedPath(from:to:)` and `addLine(to:)` each leave, and of the filled curve with samples on both sides of it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:406: the elements and `boundingRect` of `strokedPath(_:)` with a round line cap, for a lone `move(to:)` and for a line
+  followed by a move outside the line's outline. The round caps that `stroked_lines` records are on paths without such a move. To settle: a probe that records both paths.

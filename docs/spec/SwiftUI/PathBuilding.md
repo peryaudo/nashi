@@ -160,4 +160,6 @@ Shape and drawing
 - Downstream use of paths beginning with a curve and no move. For each curve kind, record the elements, current point and bounds after stroking, partial trimming
   and appending a line, and sample the fill on either side of the curve.
 - Round-cap stroke bounds with a lone move or a trailing move. Record the bounds and elements for a lone move and for a line followed by a move outside its outline.
+- `==` of a circular rounded rectangle extended by `addLine(to:)` or `addRect(_:)`; `strokedPath`, `trimmedPath`, drawing and `addLine(to:)` after a curve that is the first element of its path; the
+  round-cap outline of a lone or trailing move. What would settle each is in [the gaps](../../known-gaps/SwiftUI/PathBuilding.md).
 - A trim that is animated (`animatableData`); not declared ([gaps](../../known-gaps/SwiftUI/Shapes.md)).
