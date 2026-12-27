@@ -101,7 +101,7 @@ public final class SessionClock: @unchecked Sendable {
     /// Where `DispatchTime` stood when the session began.
     private let dispatchStart = DispatchTime.now().uptimeNanoseconds
 
-    private init(drivenByLoops: Bool) {
+    init(drivenByLoops: Bool) {
         self.drivenByLoops = drivenByLoops
         // A probe's dates are those of the day it runs, as on the simulator: the text of a date
         // near `Date()` is compared with one recorded there.
@@ -334,21 +334,24 @@ public final class SessionClock: @unchecked Sendable {
 
     /// Moves the clock to the first deadline ahead: a queued block's, a source's, or `limit`.
     /// Nothing runs: the owners are woken, and what is due is taken by them and by `runDue`,
-    /// so that a timer of a run loop fires before a block of a queue. False when there is no
-    /// deadline ahead.
+    /// so that a timer of a run loop fires before a block of a queue. Returns true when the
+    /// clock moved or a block is already due, so the caller can service it without waiting.
     public func move(toward limit: Int64?) -> Bool {
+        enum Progress { case due, moved, idle }
         let watchers = locked { sources }
         let waiting = watchers.compactMap { $0.next() }
-        let moved = locked { () -> Bool in
-            let ahead = (waiting + [limit, items.first?.deadline].compactMap { $0 }).filter { $0 > uptime }
-            guard let next = ahead.min() else { return false }
+        let progress = locked { () -> Progress in
+            let first = items.first?.deadline
+            if let first, first <= uptime { return .due }
+            let ahead = (waiting + [limit, first].compactMap { $0 }).filter { $0 > uptime }
+            guard let next = ahead.min() else { return .idle }
             uptime = next
-            return true
+            return .moved
         }
-        if moved {
+        if progress == .moved {
             for source in watchers { source.wake() }
         }
-        return moved
+        return progress != .idle
     }
 
     /// Takes the blocks that are due off the queue. Called with the lock held.

@@ -420,9 +420,9 @@ open class RunLoop: NSObject {
         let end = limit - now.seconds < RunLoopClock.intervalLimit
             ? RunLoopClock.nanoseconds(limit - now.seconds, after: now) : nil
         RunLoopLock.unlock()
-        let moved = clock.move(toward: end)
+        let progressed = clock.move(toward: end)
         RunLoopLock.lock()
-        if !moved && !wakePending {
+        if !progressed && !wakePending {
             RunLoopClock.waitBriefly(on: condition)
         }
     }
