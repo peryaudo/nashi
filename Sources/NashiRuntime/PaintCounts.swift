@@ -12,6 +12,8 @@ public final class NashiPaintCounts: Sendable {
         case texts
         /// Shadows of layers blurred.
         case shadows
+        /// Draws that sampled an image they scaled, turned or tiled.
+        case images
     }
 
     private let counts = Mutex([Int](repeating: 0, count: Kind.allCases.count))

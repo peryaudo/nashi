@@ -160,6 +160,14 @@ struct ImagePixels {
         }
     }
 
+    var identity: Identity {
+        Identity(layout: [image.width, image.height, image.bitsPerComponent, image.bitsPerPixel, stride, bitOffset,
+                          components, colorants, Int(image.bitmapInfo.rawValue), Int(image.pixelFormatInfo.rawValue)],
+                 flags: [image.isMask, image.shouldInterpolate, little, halfFloat, decode != nil],
+                 numbers: [paint.x, paint.y, paint.z, paint.w] + (decode?.flatMap { [$0.0, $0.1] } ?? []),
+                 table: table, colorimetry: colorimetry, target: target, bytes: bytes)
+    }
+
     /// The samples as words of premultiplied RGBA, row by row, where the image's bytes are them but
     /// for their order: eight bits a component, sRGB or device RGB, no decode array.
     func words() -> [UInt32]? {
@@ -357,18 +365,21 @@ extension CGContext {
         drawImage(image, in: rect, byTiling: byTiling, forLayer: false)
     }
 
-    package func drawLayerImage(_ image: CGImage, in rect: CGRect,
+    // `mapKey` is all that `sourceMap` follows from, by which the samples are kept: without it a mapped
+    // image is sampled anew at every draw.
+    package func drawLayerImage(_ image: CGImage, in rect: CGRect, mapKey: [CGFloat]? = nil,
                                 sourceMap: LayerImageSourceMap? = nil) {
-        drawImage(image, in: rect, byTiling: false, forLayer: true, sourceMap: sourceMap)
+        drawImage(image, in: rect, byTiling: false, forLayer: true, sourceMap: sourceMap, mapKey: mapKey)
     }
 
     // A draw whose source positions `sourceMap` gives, composited as `draw(_:in:)` is.
-    package func drawMappedImage(_ image: CGImage, in rect: CGRect, sourceMap: @escaping LayerImageSourceMap) {
-        drawImage(image, in: rect, byTiling: false, forLayer: false, sourceMap: sourceMap)
+    package func drawMappedImage(_ image: CGImage, in rect: CGRect, mapKey: [CGFloat]? = nil,
+                                 sourceMap: @escaping LayerImageSourceMap) {
+        drawImage(image, in: rect, byTiling: false, forLayer: false, sourceMap: sourceMap, mapKey: mapKey)
     }
 
     func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
-                   sourceMap: LayerImageSourceMap? = nil, filtersReductions: Bool = true) {
+                   sourceMap: LayerImageSourceMap? = nil, mapKey: [CGFloat]? = nil, filtersReductions: Bool = true) {
         let api = forLayer ? "CALayer.render(in:)" : "CGContext.draw(_:in:byTiling:)"
         imageWeightComputations = 0
         imageComponentConversions = 0
@@ -457,6 +468,34 @@ extension CGContext {
         let coverage = byTiling ? tilingCoverage : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
         painted = true
+
+        // A draw that scales, turns, tiles or maps its image samples it. The samples of the last such draws
+        // on RGBA bytes under the normal mode are kept and laid on again.
+        let resamples = !unitMapping || byTiling || sourceMap != nil
+        var key: SampledImageKey?
+        var sampled: SampledImage?
+        if resamples && (sourceMap == nil || mapKey != nil) && drawingPixelBytes == 4 && !drawingLittleEndian
+            && (drawingAlphaInfo == .premultipliedLast || drawingAlphaInfo == .noneSkipLast)
+            && state.blend == .normal && state.shadow == nil && !(drawsGray && space?.model != .monochrome) {
+            let numbers: [CGFloat] = [rect.minX, rect.minY, rect.width, rect.height, deviceTransform.a,
+                                      deviceTransform.b, deviceTransform.c, deviceTransform.d, deviceTransform.tx,
+                                      deviceTransform.ty, state.alpha] + (mapKey ?? [])
+            let box = SampledImage(coverage: coverage, width: pixelWidth, height: pixelHeight)
+            let drawn = SampledImageKey(numbers: numbers.map { Double($0).bitPattern },
+                                        ways: [pixelWidth, pixelHeight, byTiling ? 1 : 0, forLayer ? 1 : 0,
+                                               filtersReductions ? 1 : 0, Int(state.interpolationQuality),
+                                               box.left, box.top, box.width, box.height],
+                                        source: source.identity, clip: state.clip.map { box.part(of: $0, rowsOf: pixelWidth) })
+            if let found = SampledImagesKept.image(for: drawn) {
+                lay(found, coverage: coverage)
+                return
+            }
+            key = drawn
+            sampled = box
+            sampled!.words = [UInt32](repeating: 0, count: box.width * box.height)
+        }
+        if resamples { nashiPaintCounts.add(.images) }
+        defer { if let key, let sampled { SampledImagesKept.keep(sampled, for: key) } }
 
         func decodePixel(_ x: Int, _ y: Int) -> SIMD4<Double> {
             let (value, reads) = source.pixel(x, y)
@@ -791,6 +830,11 @@ extension CGContext {
                 let line32 = (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self)
                 if straight && clip == nil,
                    coverage.withUnsafeBufferPointer({ Self.isFull($0, from: row * pixelWidth + reached.lowerBound, count: reached.count) }) {
+                    if sampled != nil {
+                        for column in reached {
+                            sampled![column, row] = words[rows[row].left * image.width + columns[column].left]
+                        }
+                    }
                     words.withUnsafeBufferPointer {
                         nashiOverRow($0.baseAddress! + rows[row].left * image.width + columns[reached.lowerBound].left, faded: nil,
                                      on: line32 + reached.lowerBound, count: reached.count)
@@ -811,6 +855,9 @@ extension CGContext {
                     let upper = sample(top + across.left) * across.weights.0 + sample(top + across.right) * across.weights.1
                     let lower = sample(bottom + across.left) * across.weights.0 + sample(bottom + across.right) * across.weights.1
                     line[column] = nashiPixel((upper * down.weights.0 + lower * down.weights.1) * 255)
+                }
+                if sampled != nil {
+                    for column in reached where amounts[column] != 0 { sampled![column, row] = line[column] }
                 }
                 line.withUnsafeBufferPointer { line in
                     amounts.withUnsafeBufferPointer { amounts in
@@ -915,6 +962,9 @@ extension CGContext {
                 }
                 pixels[column] = packed
             }
+            if sampled != nil {
+                for column in 0..<pixelWidth where maskPixels[column] != 0 { sampled![column, row] = pixels[column] }
+            }
             guard let destination else { continue }
             pixels.withUnsafeMutableBufferPointer { colors in
                 maskPixels.withUnsafeMutableBufferPointer { masks in
@@ -933,6 +983,28 @@ extension CGContext {
                         pixman_image_composite32(PIXMAN_OP_OVER, source, mask, destination,
                                                  first, 0, first, 0, first, Int32(row), count, 1)
                     }
+                }
+            }
+        }
+    }
+}
+
+extension CGContext {
+    /// Lays kept samples on the bitmap, through the coverage and the clip, as the draw that took them did.
+    private func lay(_ image: SampledImage, coverage: [UInt8]?) {
+        var amounts = [UInt32](repeating: 0, count: image.width)
+        let clip = state.clip
+        image.words.withUnsafeBufferPointer { words in
+            for line in 0..<image.height {
+                let row = image.top + line
+                for column in 0..<image.width {
+                    let index = row * pixelWidth + image.left + column
+                    amounts[column] = UInt32(Self.coverageProduct(coverage?[index] ?? 255, clip?[index] ?? 255)) << 24
+                }
+                let onto = (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self) + image.left
+                amounts.withUnsafeBufferPointer {
+                    nashiMaskedRow(words.baseAddress! + line * image.width, amounts: $0.baseAddress!,
+                                   on: onto, count: image.width)
                 }
             }
         }

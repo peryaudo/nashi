@@ -766,7 +766,8 @@ open class CALayer: NSObject, NSSecureCoding {
                     }
                     return LayerImageAxisSample(coordinate: source, offset: 0, count: Int(pixels), deviceScale: 1)
                 }
-                ctx.drawLayerImage(image, in: unit) { u, v in
+                let key = [1, leadingX, trailingX, leadingY, trailingY, pixelWidth, pixelHeight, width, height]
+                ctx.drawLayerImage(image, in: unit, mapKey: key) { u, v in
                     (tiled(u, leadingX, trailingX, pixels: pixelWidth, extent: width),
                      tiled(v, leadingY, trailingY, pixels: pixelHeight, extent: height), false)
                 }
@@ -862,7 +863,9 @@ open class CALayer: NSObject, NSSecureCoding {
                 return (sample, index)
             }
             if endX < 1 || endY < 1 { ctx.clip(to: CGRect(x: 0, y: 1 - endY, width: endX, height: endY)) }
-            ctx.drawLayerImage(image, in: unit) { u, v in
+            let key = [2, size.width, size.height, scale, deviceWidth, deviceHeight, zeroCenter ? 1 : 0]
+                + sourceX + sourceY + destX + destY
+            ctx.drawLayerImage(image, in: unit, mapKey: key) { u, v in
                 let (horizontal, column) = map(u, source: sourceX, destination: destX,
                                                nominalExtent: size.width * scale, deviceExtent: deviceWidth)
                 let (vertical, row) = map(v, source: sourceY, destination: destY,
@@ -956,7 +959,12 @@ open class CALayer: NSObject, NSSecureCoding {
             scale: scale, limit: image.height,
             deviceExtent: (transform.c * transform.c + transform.d * transform.d).squareRoot())
         let nearest = ctx.interpolationQuality == .none
-        ctx.drawLayerImage(image, in: unit) { u, v in
+        var key: [CGFloat] = [3, nearest ? 1 : 0]
+        for axis in [horizontal, vertical] {
+            key += [axis.origin, CGFloat(axis.limit), axis.deviceExtent, CGFloat(axis.source.count)]
+            key += axis.source + axis.destination
+        }
+        ctx.drawLayerImage(image, in: unit, mapKey: key) { u, v in
             (horizontal.sample(u, nearest: nearest), vertical.sample(v, nearest: nearest), false)
         }
     }

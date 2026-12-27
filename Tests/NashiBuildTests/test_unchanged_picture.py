@@ -17,7 +17,7 @@ from test_canvas import DESCRIPTION
 
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parent.parent
-KINDS = ("shapes", "texts", "shadows")
+KINDS = ("shapes", "texts", "shadows", "images")
 # The buttons of the app, by the change each makes.
 CHANGES = {1: "color", 2: "image", 3: "size", 4: "appearance", 5: "scale"}
 
@@ -54,7 +54,7 @@ class UnchangedPictureTests(unittest.TestCase):
         equal bytes: one encoder writes both."""
         path = self.package.parent / f"{name}.png"
         self.command("screenshot", "-o", path, "--session", session.name)
-        counts = re.findall(r"nashi: painted shapes=(\d+) texts=(\d+) shadows=(\d+)",
+        counts = re.findall(r"nashi: painted shapes=(\d+) texts=(\d+) shadows=(\d+) images=(\d+)",
                             (session / "output.log").read_text())[-1]
         return path.read_bytes(), dict(zip(KINDS, map(int, counts)))
 
@@ -68,7 +68,7 @@ class UnchangedPictureTests(unittest.TestCase):
         session = self.run_app()
         first, counts = self.picture(session, "first")
         # Twelve rows of a fill, an outline and a circle, of which those on the screen are painted.
-        for kind, least in (("shapes", 24), ("texts", 16), ("shadows", 8)):
+        for kind, least in (("shapes", 24), ("texts", 16), ("shadows", 8), ("images", 1)):
             self.assertGreaterEqual(counts[kind], least, kind)
         again, unchanged = self.picture(session, "again")
         self.assertEqual(self.painted(counts, unchanged), dict.fromkeys(KINDS, 0))
@@ -103,10 +103,11 @@ class UnchangedPictureTests(unittest.TestCase):
 
 # The row's background alone: its texts, its outline and its circle are kept, and its shadow, whose alpha
 # is what it was.
-AFTER_ONE_ROW = {"shapes": 1, "texts": 0, "shadows": 0}
+AFTER_ONE_ROW = {"shapes": 1, "texts": 0, "shadows": 0, "images": 0}
 # Every row is painted whether or not the scroll view shows it, so no shape. The texts of the row that
 # comes into view and the shadows of what was clipped away, which casts its shadow only now that it shows.
-AFTER_ONE_SCROLL = {"shapes": 0, "texts": 4, "shadows": 12}
+# The texts' pictures lie off the pixels of the screen and have moved, so they are sampled at their new places.
+AFTER_ONE_SCROLL = {"shapes": 0, "texts": 4, "shadows": 12, "images": 24}
 
 if __name__ == "__main__":
     unittest.main()

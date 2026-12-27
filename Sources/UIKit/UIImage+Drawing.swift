@@ -139,6 +139,9 @@ extension UIImage {
               let y = axis(pixels: image.height, extent: region?.height, length: target.height,
                            deviceScale: (ctm.c * ctm.c + ctm.d * ctm.d).squareRoot(),
                            insets: (caps.top, caps.bottom)) else { return }
-        context.drawMappedImage(image, in: target) { u, v in (x(u), y(v), false) }
+        let key: [CGFloat] = [4, caps.left, caps.top, caps.right, caps.bottom, region?.width ?? -1, region?.height ?? -1,
+                              scale, target.width, target.height, ctm.a, ctm.b, ctm.c, ctm.d,
+                              resizingMode == .tile ? 1 : 0]
+        context.drawMappedImage(image, in: target, mapKey: key) { u, v in (x(u), y(v), false) }
     }
 }
