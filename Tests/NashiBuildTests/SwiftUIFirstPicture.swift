@@ -19,16 +19,27 @@ struct FirstPicture: App {
 }
 
 private struct TitleScreen: View {
+    @State private var showingMap = false
+
     var body: some View {
         let _ = mark("body")
+        let moving = CommandLine.arguments.contains("--moving-title")
         ZStack {
             Color.black.ignoresSafeArea()
-            if CommandLine.arguments.contains("--moving-title") {
-                MovingLights().frame(width: 390, height: 700)
-                BlinkingLight().allowsHitTesting(false).accessibilityHidden(true)
+            if moving {
+                ZStack {
+                    MovingLights().frame(width: 390, height: 700)
+                    BlinkingLight().allowsHitTesting(false).accessibilityHidden(true)
+                }
+                .id(showingMap)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    mark("tap")
+                    showingMap.toggle()
+                }
             }
             VStack(spacing: 16) {
-                Text("Night Market").font(.largeTitle)
+                Text(showingMap ? "Night Market Map" : "Night Market").font(.largeTitle)
                 Image("poster").resizable().frame(width: 320, height: 360)
                     .clipShape(RoundedRectangle(cornerRadius: 18))
                     .shadow(color: .white.opacity(0.25), radius: 10)
