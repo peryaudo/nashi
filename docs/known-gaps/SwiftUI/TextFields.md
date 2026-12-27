@@ -112,23 +112,24 @@ settle it. The probe set of this area is closed and at its bound of 70, so none 
 
 ## Editing views
 
-`editing_views_by_font_size` records the rounded field and its public editing
-subviews before focus, immediately after typing and a direct delegate Return,
-after layout and after resignation. The target implements the editing
-rectangle and centers the caret in the rounded field. The 19-point example
-records a caret 22 points high, versus 20.667 on the target. The recordings
-do not distinguish the font's line metrics from rounding applied to the caret.
-Field and caret measurements across fonts and adjacent point sizes could
-distinguish those rules.
+`editing_views_by_font_size` records visible caret heights of 14, 22 and 34
+points at custom font sizes 12, 19 and 31. The target rounds each half of
+the padded line up to a whole point for the visible caret in rounded fields.
+The target judge reports `editing_views_by_font_size` failing at size 31
+after layout. The recording places the zero-size accessory at (91.5, 3⅔)
+and the target places it at (84.5, 40), below the caret as at the smaller
+sizes. Recordings at adjacent sizes and with the same caret position reached
+with different text widths could distinguish the placement rules.
 
-In step 3 of the start scenario the target matches the caret's horizontal
-position and the inactive handle tint. The recording has a 26-point caret
-and the target has a 24-point caret. The zero-size accessory is 23 points
-farther to the right on the target. The recording captures the field after
-submission and does not establish what positioned the accessory before focus
-was lost.
+Step 3 of the start scenario records a 26-point system-font caret and a
+zero-size accessory 23 points left of the target's prior position. The
+public system-font recordings place the accessory at the caret's center
+through direct delegate Return and resignation. They do not show the shift
+in the scenario, which submits from the keyboard immediately after typing.
 
-The `editing_caret_*` probes under `SwiftUI/SystemFont` and
-`SwiftUI/TextFields` ask for these metrics and have not been verified against
-the oracle. The target declares no `caretRect(for:)` or `endOfDocument` on
-`UITextField`, so they do not build on it.
+`SwiftUI/SystemFont/editing_caret_rounded_20`,
+`SwiftUI/SystemFont/editing_caret_rounded_neighbors`,
+`SwiftUI/SystemFont/editing_caret_borderless_20`, and
+`SwiftUI/TextFields/editing_caret_rounded_custom_font` have simulator
+goldens. They cannot compile on the target until the UIKit inventory and
+`UITextField` include `caretRect(for:)` and `endOfDocument`.

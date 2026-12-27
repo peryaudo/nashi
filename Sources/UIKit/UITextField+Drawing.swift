@@ -179,8 +179,10 @@ extension UITextField {
         }
         if selection.isEmpty {
             let left = (caretX * 2).rounded() / 2
-            let caret = CGRect(x: left, y: caretTop, width: caretWidth, height: caretHeight)
-            views.placeCaret(caret, accessoryY: caretTop + caretHeight.rounded(.up) + 3)
+            let vertical = insertionViewGeometry(in: rect, font: font, scale: scale,
+                                                 fallback: (caretTop, caretHeight))
+            let caret = CGRect(x: left, y: vertical.top, width: caretWidth, height: vertical.height)
+            views.placeCaret(caret, accessoryY: caret.minY + caret.height.rounded(.up) + 3)
         } else {
             let top = hostedCustomFont ? caretTop
                 : ((caretTop + (caretHeight - gutter) / 2) * scale + 0.001).rounded(.down) / scale
@@ -189,6 +191,27 @@ extension UITextField {
             let tint = !hosted && inheritsDefaultTint ? FieldEditingViews.inactiveHandleColor : tintColor
             views.placeHandles(from: first, to: last, top: top, height: gutter, tint: tint)
         }
+    }
+
+    private func insertionViewGeometry(in rect: CGRect, font: UIFont, scale: CGFloat,
+                                       fallback: (top: CGFloat, height: CGFloat)) -> (top: CGFloat, height: CGFloat) {
+        guard hosting != nil, !isSecureTextEntry else { return fallback }
+        if borderStyle == .roundedRect {
+            if font.isSystem {
+                // The rounded host reserves four points above and below the occupied line.
+                let height = min(rect.height, max(0, (bounds.height - 8).rounded(.up)))
+                return ((rect.midY - height / 2).rounded(.down), height)
+            }
+            let line = font.lineHeight + 5 / 3
+            let halfHeight = (line / 2).rounded(.up)
+            let height = min(rect.height, 2 * halfHeight)
+            return (max(rect.minY, rect.midY.rounded(.down) - height / 2), height)
+        }
+        if borderStyle == .none, font.isSystem {
+            let line = ((font.lineHeight + 5 / 3) * scale - 0.001).rounded(.up) / scale
+            return (rect.minY, min(rect.height, line))
+        }
+        return fallback
     }
 
     private func drawnWidth(_ line: String, font: UIFont) -> CGFloat {

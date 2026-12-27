@@ -65,12 +65,14 @@ The selection observations exercise `beginningOfDocument`,
 The target resolves offsets in UTF-16 and uses grapheme boundaries for edits.
 A replacement or backspace consumes a nonempty selection.
 
-The target measures the run it draws, including the ordinary masked run for a
-secure field. For a hosted custom font, caret and handle heights use the same
-pixel-rounded line metric as the occupied single-line field. The unbordered
-field starts the caret at the top of the text rectangle. The accessory views follow the caret by three
-points after rounding the height up to a whole point. The UIKit and SwiftUI
-known gaps record where simulator placement differs from these rules.
+The target measures the run it draws, including the masked run for a secure
+field. For a rounded SwiftUI field with a system font, it uses the occupied
+field height less the eight points reserved for the border. With a custom
+font, it rounds each half of the padded line out to a whole point about the
+whole-point center. A borderless SwiftUI field with a system font starts the
+caret at the top of the text rectangle and uses the pixel-rounded padded line.
+The target places the accessory at the caret's horizontal center and three
+points below its whole-point bottom. The known gaps record exceptions.
 
 ## Caret and font metrics
 
@@ -83,8 +85,18 @@ metrics, the display scale and the public descendants. They cover a rounded
 field with the system font at 19, 20 and 21 points, a borderless one at 20 and
 a rounded one with `BIZUDGothic-Regular` at 19. Each reads the focused empty
 field, the field right after insertion, the laid-out field before a direct
-delegate Return, right after it, after layout and after resignation. They have
-no golden yet, so they establish no fact so far.
+delegate Return, right after it, after layout and after resignation.
+
+`editing_caret_rounded_neighbors` records public caret rectangle heights of
+24⅔ and 27 points at sizes 19 and 21, with view heights of 26 and 27 points.
+`editing_caret_rounded_20` records 25⅔ points from the API and 26 points in
+the view. `editing_caret_borderless_20` records 25⅔ points in both places.
+`editing_caret_rounded_custom_font` records a font line height of 19, an API
+rectangle height of 20⅔, and a view height of 22 points. The public caret
+rectangle responds immediately to insertion, while the caret and accessory
+views retain their previous frames until layout. A direct delegate Return
+leaves focus intact in these recordings. After resignation the views retain
+their last frames.
 
 ## Not probed
 

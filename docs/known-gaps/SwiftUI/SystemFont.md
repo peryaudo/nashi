@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftUI/SystemFont
 
+`editing_caret_rounded_20`, `editing_caret_rounded_neighbors` and
+`editing_caret_borderless_20` await the two text-position API declarations
+listed under [Editing views](TextFields.md#editing-views).
+
 System-font probes accompany [SwiftUI/Text](Text.md). The refreshed probe set establishes the environment alignment values, empty text height, and public font and Text equality. The target agrees with these observations. The updated mixed-neighbor spacing also passes. The earlier target run covered 19 probes and reported 16 passing. The NavigationView item adds 13 title snapshots, all failing on font metrics in the latest 16/32 run. See [NavigationView](NavigationView.md) for their names and measured differences. All five segmented picker ideal-size probes pass within the system-font tolerance. The three remaining failures are described below.
 
 - `bold_styles`: each of the refreshed oracle and target `Font` and `Text` equality comparisons distinguishes the emphasis and explicit weight values. The bold caption2 sample still measures 41.666667 points on the oracle and 39.333333 on the target. The two system weights use the same configured bold face, and its glyph widths differ from the oracle font. The exact rendered weight cannot be independently identified by the public APIs in scope.
