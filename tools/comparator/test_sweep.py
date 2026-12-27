@@ -201,9 +201,9 @@ class Sweep(unittest.TestCase):
         real = sweep.judge_run
         made = []
 
-        def drops_in_run_3(root, results, area):
+        def drops_in_run_3(root, results, area, unavailable):
             made.append(area)
-            found = real(root, results, area)
+            found = real(root, results, area, unavailable)
             if len(made) == 3 * 2 + 2:  # the T/C run of the third random-seed run
                 del found[(PUBLIC, "T/C/fine")]
             return found
@@ -216,15 +216,36 @@ class Sweep(unittest.TestCase):
         real = sweep.judge_run
         made = []
 
-        def drops_in_the_last(root, results, area):
+        def drops_in_the_last(root, results, area, unavailable):
             made.append(area)
-            found = real(root, results, area)
+            found = real(root, results, area, unavailable)
             if len(made) == 2 * 2 + 4:  # the T/C run of the second pinned run
                 del found[(PUBLIC, "T/C/fine")]
             return found
         with unittest.mock.patch.object(sweep, "judge_run", drops_in_the_last):
             self.assertEqual(self.sweep(runs=2), sweep.CHANGED)
         self.assertIn("UNSTEADY T/C/fine: pinned PASS, %s; random seeds 2 PASS" % sweep.MISSING, self.lines)
+
+    def test_an_area_without_its_library_is_left_out_using_the_session(self):
+        self.s.tree.write(self.s.tree.path(*judge.optional_libraries.AREAS), "T/B libheif\n")
+        for kind, probe_id in self.s.ids:
+            if judge.area_of(probe_id) == "T/B":
+                self.s.pinned[probe_id] = lambda _: None
+        self.s.script["T/C/fine"] = lambda _: FAIL_VALUE
+
+        def run(area, pinned):
+            session = self.s.run(area, pinned)
+            session.unavailable = {"T/B": "libheif"} if area == "T/B" else {}
+            return session
+
+        self.assertEqual(sweep.sweep(self.s.root, ["T/B", "T/C"], run, self.s.sealed,
+                                     runs=2, say=self.lines.append), sweep.CHANGED)
+        self.assertEqual(self.s.calls, [("T/B", True)] + calls(["T/C"], 2))
+        left_out = "LEFT OUT T/B: libheif absent from the build"
+        self.assertEqual(self.lines.count(left_out), 1)
+        self.assertIn(left_out + "\n", self.s.account())
+        self.assertIn("SEED-SENSITIVE T/C/fine: pinned PASS, PASS; random seeds 2 FAIL", self.lines)
+        self.assertTrue(all(session.closed for session in self.s.sessions))
 
     def test_the_number_of_runs_is_bounded_on_both_sides_and_checked_before_anything_runs(self):
         for runs in (sweep.MIN_RUNS - 1, sweep.MAX_RUNS + 1, 0, -3, True, 2.0, "3", None, float("nan")):

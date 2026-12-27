@@ -95,6 +95,18 @@ class OptionalAreas(test_modules.CommandCase):
         replay = self.report("--root", self.tree.root, "--no-write", "--filter", AREA, status=0)
         self.assertEqual(replay["optional_skips"], report["optional_skips"])
 
+    def test_a_deleted_listed_probe_violates_the_ratchet_without_its_library(self):
+        self.built(True)
+        self.report("--holdout", "--record", status=0)
+        self.built(False)
+        Path(self.tree.path("conformance/probes", PROBE + ".swift")).unlink()
+        report = self.report("--ratchet", "--modules", "ImageIO", status=1)
+        self.assertEqual(report["optional_skips"], {AREA: {"public": 1, "library": "libheif"}})
+        self.assertEqual(report["ratchet"]["probes"], [
+            {"id": PROBE, "result": "MISSING",
+             "details": ["the probe is listed as passing but its source is gone"]},
+        ])
+
     def test_check_smoke_omits_only_the_unavailable_area(self):
         self.built(True)
         self.report("--holdout", "--record", status=0)

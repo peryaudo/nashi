@@ -909,7 +909,9 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         for area, library in skipped.items()
     }
     report.pending_moves = listed[HOLDOUT] & set(probes[PUBLIC])
-    report.listed = sum(area_of(probe_id) not in unavailable for kind in sets for probe_id in listed[kind])
+    existing_probes = {kind: set(probes[kind]) for kind in sets}
+    report.listed = sum(area_of(probe_id) not in unavailable or probe_id not in existing_probes[kind]
+                        for kind in sets for probe_id in listed[kind])
     verdicts = {}
     check = observed_probe if require_observed else judge_probe
 
@@ -958,14 +960,16 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         elif HOLDOUT not in sets:
             report.ratchet.append({"id": probe_id, "set": HOLDOUT, "result": "MISSING", "details": ["the move was not verified"]})
     for kind in sets:
-        existing = set(probes[kind])
+        existing = existing_probes[kind]
         for probe_id in sorted(listed[kind]):
-            if area_of(probe_id) in unavailable or probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
+            if probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
                 continue
             if probe_id not in existing:
                 if kind == HOLDOUT and probe_id in report.moves:
                     continue
                 report.ratchet.append({"id": probe_id, "set": kind, "result": "MISSING", "details": ["the probe is listed as passing but its source is gone"]})
+                continue
+            if area_of(probe_id) in unavailable:
                 continue
             result, details = verdict(kind, probe_id)
             if result != PASS:

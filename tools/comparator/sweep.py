@@ -12,6 +12,9 @@ judges each run as a plain run that writes nothing and reports two kinds of prob
 - UNSTEADY: the two pinned runs disagree, so the probe changes for another cause than the seed
   (ADR-0056 (d)) and is not reported under the seed.
 
+An area whose optional library is absent from the first pinned build is reported once and left
+out of the remaining runs.
+
 It decides nothing for a merge and is no part of `make check`: the planner queues each probe it
 reports as a burndown on Sources/. Because the last run is pinned, the result documents it leaves
 in the runners' results directories are those of a pinned run, never of a random seed.
@@ -52,11 +55,14 @@ def tally(results):
     return ", ".join("%d %s" % (n, result) for result, n in sorted(counts.items(), key=lambda item: (-item[1], item[0])))
 
 
-def judge_run(root, results, area):
-    """{(set, id): result} of both sets of the area, judged on `results` without writing."""
-    report = judge.run(root, prefix=area, holdout=True, results_dir=results, mode="plain", write=False)
+def judge_run(root, results, area, unavailable):
+    """The verdicts of both sets of the area, or None if its library is unavailable."""
+    report = judge.run(root, prefix=area, holdout=True, results_dir=results, mode="plain", write=False,
+                       unavailable=unavailable)
     if report.problems:
         raise SweepError(["the judge found a problem in the results of %s: %s" % (area, problem) for problem in report.problems])
+    if area in report.optional_skips:
+        return None
     found = {}
     for entry in report.entries:
         key = (entry["set"], entry["id"])
@@ -71,7 +77,7 @@ def judge_run(root, results, area):
 def sweep(root, areas, run, sealed, runs=RUNS, say=print):
     """The sweep (module docstring) over `areas`. `run(prefix, pinned)` makes a run of both sets
     under the filter, with the hash seed pinned or not, and returns its session (`results`,
-    `close`). `sealed` is the directory, below a path the hooks close, for the full account.
+    `unavailable`, `close`). `sealed` is the directory, below a path the hooks close, for the full account.
     Returns STEADY or CHANGED; a ConformError, a SweepError, or the runner's Stop is the caller's
     to report, after the account says how far the sweep came."""
     check_runs(runs)
@@ -87,14 +93,26 @@ def sweep(root, areas, run, sealed, runs=RUNS, say=print):
         say("seed-sweep: conformance/TARGET_AREAS.txt lists no area; nothing was run")
         return STEADY
     pinned, random = [], []
+    left_out = {}
     held_passing = judge.held_passing_ids(root)
 
     def one_run(seed_pinned):
         found = {}
         for area in areas:
+            if area in left_out:
+                continue
             session = run(area, seed_pinned)
             try:
-                found.update(judge_run(root, session.results, area))
+                unavailable = getattr(session, "unavailable", {})
+                verdicts = judge_run(root, session.results, area, unavailable)
+                if verdicts is None:
+                    if pinned:
+                        raise SweepError(["optional library availability changed during the sweep of %s" % area])
+                    line = "LEFT OUT %s: %s absent from the build" % (area, unavailable[area])
+                    left_out[area] = line
+                    say(line)
+                else:
+                    found.update(verdicts)
             finally:
                 session.close()
         return found
@@ -110,12 +128,15 @@ def sweep(root, areas, run, sealed, runs=RUNS, say=print):
         lines = ["the sweep did not finish: %d of 2 pinned runs and %d of %d random-seed runs of %s were judged when it stopped (%s)"
                  % (len(pinned), len(random), runs, ", ".join(areas), type(error).__name__)]
         lines += list(error.args[0]) if isinstance(error, SweepError) else []
+        lines += list(left_out.values())
         lines += account_lines(pinned, random)
         write_account(sealed, lines)
         if isinstance(error, SweepError):
             raise SweepError(["the runs could not be judged; the account is in %s" % shown_path])
         raise
-    write_account(sealed, ["2 runs under the pinned hash seed and %d under a random one, of %s" % (runs, ", ".join(areas))]
+    judged_areas = [area for area in areas if area not in left_out]
+    write_account(sealed, ["2 runs under the pinned hash seed and %d under a random one, of %s"
+                           % (runs, ", ".join(judged_areas) or "no areas")] + list(left_out.values())
                   + account_lines(pinned, random))
     found = [(label, (judge.reporting_kind(kind, probe_id, held_passing), probe_id), first, others)
              for label, (kind, probe_id), first, others in findings(pinned, random)]
@@ -128,7 +149,7 @@ def sweep(root, areas, run, sealed, runs=RUNS, say=print):
             count = held.count(area)
             say("%s %d holdout probe%s of %s" % (label, count, "" if count == 1 else "s", area))
     say("seed-sweep: %d runs of %d area%s under a random hash seed and 2 pinned: %s; the full account is in %s"
-        % (runs, len(areas), "" if len(areas) == 1 else "s", summary(found), shown_path))
+        % (runs, len(judged_areas), "" if len(judged_areas) == 1 else "s", summary(found), shown_path))
     return CHANGED if found else STEADY
 
 
