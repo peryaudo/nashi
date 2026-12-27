@@ -1092,10 +1092,9 @@ class Item(ItemStart):
             whole = with_history(task, heading, bounded) + rules
         held = set()
         pending = set()
+        reconciling = False
 
-        def validate(answer):
-            # A findings file refused for its content is an invalid answer (harness/agent-step.md).
-            nonlocal held
+        def answer_error(answer):
             if reason := review_error(answer):
                 return reason
             if reason := unmet_verdict_error(answer, decisions):
@@ -1107,16 +1106,25 @@ class Item(ItemStart):
                                               or "gaps" in finding):
                     return (f"findings[{index}].declined must be one of {compact(sorted(reopenable))}, on a mustFix "
                             "finding without gaps")
-            current = {finding_fingerprint(finding) for finding in answer["findings"]}
-            checked = self.naming_holdout(answer["findings"], pending)
+
+        def validate(answer):
+            nonlocal held, reconciling
+            findings = answer.get("findings") if isinstance(answer, dict) else None
+            objects = [value for value in findings if isinstance(value, dict)] if isinstance(findings, list) else []
+            current = {finding_fingerprint(finding) for finding in objects}
+            reason = answer_error(answer)
+            if reason and not reconciling:
+                pending.update(current)
+                return reason
+            checked = self.naming_holdout(objects, pending)
             if isinstance(checked, FindingsRetry):
+                reconciling = True
                 pending.update(current)
                 return checked
-            if isinstance(checked, str):
-                if pending:
-                    pending.update(current)
-                return checked
-            if pending:
+            if reason or isinstance(checked, str):
+                pending.update(current)
+                return reason or checked
+            if reconciling:
                 withdrawals = answer.get("withdrawals", [])
                 withdrawn = set()
                 if isinstance(withdrawals, list):
@@ -1124,9 +1132,9 @@ class Item(ItemStart):
                         if not isinstance(withdrawal, dict):
                             continue
                         finding = withdrawal.get("finding")
-                        reason = withdrawal.get("reason")
-                        if (isinstance(finding, dict) and isinstance(reason, str)
-                                and reason.strip() and len(reason.splitlines()) == 1):
+                        explanation = withdrawal.get("reason")
+                        if (isinstance(finding, dict) and isinstance(explanation, str)
+                                and explanation.strip() and len(explanation.splitlines()) == 1):
                             withdrawn.add(finding_fingerprint(finding))
                 if pending - current - withdrawn:
                     pending.update(current)

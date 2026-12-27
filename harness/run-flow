@@ -868,6 +868,10 @@ class Driver:
                         if held.named(answer_text) or self.names_holdout(directory, answer_text):
                             reason = "the probe author's answer names a holdout probe"
                 outcome = "no answer: " + reason if reason else "ok"
+            if findings_retries and (code and code not in (os.EX_TEMPFAIL, os.EX_DATAERR)
+                                     or not code and answer is None and answer_mode is None):
+                # A failed reply may still have written findings. Keep the reply failure as the retry cause.
+                validate(None)
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
                 self.check_protected(before)
@@ -932,7 +936,7 @@ class Driver:
                 if first_failure is not None:
                     raise HarnessDefect(f"the {role} gave no answer twice (first: {first_failure}, second: {reason})")
                 first_failure = reason
-                if fresh_task is not None:
+                if fresh_task is not None and role != "reviewer":
                     (self.run_dir / f"{role}.session").unlink(missing_ok=True)
 
             def retry(prompt):
@@ -941,7 +945,7 @@ class Driver:
                     return f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
                 return f"{prompt}\nThe previous session gave no valid answer ({reason})."
 
-            if refusal is not None and fresh_task is not None:
+            if refusal is not None and fresh_task is not None and not findings_retries:
                 task = f"{reason} Give your corrected final answer for this step.\nITEM: {self.item}"
             else:
                 task = retry(task)

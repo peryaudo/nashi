@@ -86,7 +86,8 @@ the answer invalid and uses the ordinary invalid-answer retry (see `harness/agen
 Exit 4 or 5 gives the same reviewer session up to two chances to rewrite the findings file
 and answer from it. The correction prompt gives the diagnostic without quoting findings.
 A corrected answer must carry forward every finding from the earlier files and answers
-or explain each withdrawal. Omitting an earlier finding without an explanation uses one
+or explain each withdrawal. An intervening invalid answer keeps the reviewer session and
+does not erase findings from that attempt. Omitting an earlier finding without an explanation uses one
 of the same retries. Only the final accepted findings are passed to the workers, gaps
 recorder, or review history. A third reconciliation failure ends the item in Review.
 Failures of the checking machinery end the step immediately.

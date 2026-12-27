@@ -7520,6 +7520,11 @@ fi
 
     def test_area_handoff_uses_startup_code_after_main_changes(self):
         root = Path(self.root)
+        guard = """import __main__
+from pathlib import Path
+if Path(getattr(__main__, "__file__", "")).resolve() != Path(__file__).with_name("findings-holdout").resolve():
+    raise ImportError("the running flow must use its startup flow_common module")
+"""
         for replacement in ("import", "syntax"):
             with self.subTest(replacement=replacement):
                 if replacement == "syntax":
@@ -7532,7 +7537,10 @@ set -eu
 cd ../..
 cat > harness/flows/fix.py <<'PY_SOURCE'
 {fix}PY_SOURCE
-echo 'del ItemStart' >> harness/flow_common.py
+cat > harness/flow_common.new <<'PY_SOURCE'
+{guard}PY_SOURCE
+cat harness/flow_common.py >> harness/flow_common.new
+mv harness/flow_common.new harness/flow_common.py
 harness/commit-main harness/flows/fix.py harness/flow_common.py -m 'replace live flow modules' \
     > "$NASHI_RUN_DIR/replacement"
 echo '{{"id":"job"}}'
@@ -7548,7 +7556,7 @@ echo '{{"id":"job"}}'
                 self.assertNotEqual(changed, original[:len(changed)])
                 self.assertEqual(git(self.root, "show", f"{changed}:harness/flows/fix.py"), fix)
                 self.assertEqual(git(self.root, "show", f"{changed}:harness/flow_common.py"),
-                                 git(self.root, "show", f"{original}:harness/flow_common.py") + "del ItemStart\n")
+                                 guard + git(self.root, "show", f"{original}:harness/flow_common.py"))
                 self.assertEqual([call["role"] for call in self.calls()[calls:]],
                                  ["spec-author", "probe-author", "implementer", "reviewer"])
                 self.assertEqual(json.loads((self.run_dir / "meta.json").read_text())["flowCommit"], original)

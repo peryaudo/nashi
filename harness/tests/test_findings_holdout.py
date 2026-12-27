@@ -341,6 +341,8 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
             role = "nashi-" + role
             steps.events.append(dict(type=role, prompt=payload, mode=mode, handoff=handoff))
             answer = steps.answer(role, payload)
+            if role == "nashi-reviewer" and steps.reviews == steps.scenario.get("no_answer_at"):
+                return 0, b"", b""
             if handoff is not None:
                 answer = dict(answer=answer, session_mode=mode)
             return 0, json.dumps(answer).encode(), b""
@@ -975,6 +977,30 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assert_no_leak(out)
                 self.assertNotIn(SECRET, retry["prompt"] + out["log"])
                 self.assertNotIn(withdrawn["problem"], json.dumps(out))
+
+    def test_an_invalid_correction_preserves_its_findings_and_reviewer(self):
+        public = FINDINGS[1]
+        added = dict(public, problem="A separate defect found during reconciliation.")
+        cases = {
+            "refused file": (self.BAD_FILES["not JSON"][0], dict(findings=[public, added]), None),
+            "invalid verdict": (json.dumps([public, added]), dict(findings=[public, added], unmetVerdicts="invalid"), None),
+            "missing answer": (json.dumps([public, added]), dict(findings=[]), 2),
+        }
+        for path, args in self.cases():
+            for fault, (written, invalid, no_answer_at) in cases.items():
+                with self.subTest(workflow=os.path.basename(path), fault=fault):
+                    out = self.drive_writes(
+                        path, args, writes=["[]", written], no_answer_at=no_answer_at,
+                        answers=[dict(findings=[public]), invalid, dict(findings=[public]),
+                                 dict(findings=[public, added])])
+                    self.assertEqual(out["result"]["status"], "landed", out["result"])
+                    reviews = [e for e in out["events"] if e["type"] == "nashi-reviewer"]
+                    self.assertEqual([e["mode"] for e in reviews],
+                                     ["fresh", "continued", "continued", "continued", "fresh"])
+                    self.assertIn("without an explained withdrawal", reviews[3]["prompt"])
+                    tasks = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                    self.assertEqual([json.loads(p.splitlines()[1]) for p in tasks], [[public, added]])
+                    self.assertNotIn(added["problem"], out["log"])
 
     def test_a_missing_file_can_be_written_in_the_same_session(self):
         for path, args in self.cases():
