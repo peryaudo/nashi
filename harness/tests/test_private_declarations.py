@@ -69,14 +69,38 @@ class PrivateDeclarations(unittest.TestCase):
         shutil.rmtree(os.path.join(self.root, "apps", "tiny", "src"))
         self.assertEqual(self.commit(f"Use {self.name}.\n", path="notes.md"), (0, ""))
 
+    def test_unparseable_source_blocks_hook_and_range(self):
+        self.assertEqual(self.commit(f"Use {self.name}.\n", path="old.md", worker=False), (0, ""))
+        path = "apps/tiny/src/App/Broken.swift"
+        for content in ("struct {{{\n", "struct Candle {}\n".encode("utf-16")):
+            with self.subTest(encoding=type(content).__name__):
+                fixture.write(self.root, path, content)
+                code, error = self.commit(f"Use {self.name}.\n", path="notes.md")
+                diagnostic = ("private-text: cannot check the commit: a Swift source of a private app "
+                              "cannot be read for its declarations\n")
+                self.assertEqual((code, error), (1, diagnostic))
+                done = self.check_range()
+                self.assertEqual((done.returncode, done.stderr), (2, diagnostic))
+
+    def test_path_keeps_a_shared_word_and_withholds_a_private_word(self):
+        fixture.write(self.root, "apps/tiny/src/App/Preferences.swift", "struct PetPreferences {}\n")
+        fixture.write(self.root, "shared.md", "Use PetPreferences for the public example.\n")
+        self.git(self.root, "add", "--", "shared.md")
+        self.git(self.root, "commit", "-qm", fixture.SUBJECT, "--", "shared.md")
+        self.assert_refusal("PetPreferences/[withheld].md", 1,
+                            path=f"PetPreferences/{self.name}.md", content=f"Use {self.name}.\n")
+
+    def check_range(self):
+        return subprocess.run([sys.executable, "-I", "harness/private_text.py", "--range"], cwd=self.work,
+                              env=fixture.environment(False), capture_output=True, text=True,
+                              timeout=fixture.HANG_LIMIT)
+
     def test_middle_commit_is_checked_after_removal(self):
         self.assertEqual(self.commit("Overview\n", path="notes.md"), (0, ""))
         self.assertEqual(self.commit(f"Use {self.name}.\n", path="notes.md", worker=False), (0, ""))
         middle = self.git(self.work, "rev-parse", "HEAD").strip()
         self.assertEqual(self.commit("Revised overview\n", path="notes.md"), (0, ""))
-        done = subprocess.run([sys.executable, "-I", "harness/private_text.py", "--range"], cwd=self.work,
-                              env=fixture.environment(False), capture_output=True, text=True,
-                              timeout=fixture.HANG_LIMIT)
+        done = self.check_range()
         self.assertEqual(done.returncode, 1)
         self.assertIn(f"private-text: commit {middle}\n", done.stderr)
         self.assertIn(f"private-text: notes.md: lines 1: {self.reason}\n", done.stderr)

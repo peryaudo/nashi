@@ -597,8 +597,16 @@ class Clone:
         return clone_sources(self.root)
 
     @cached_property
+    def swift_paths(self):
+        return list(swift_files(self.root))
+
+    @cached_property
     def declarations(self):
-        return declared_names(list(swift_files(self.root)))
+        return declared_names(self.swift_paths)
+
+    @property
+    def has_material(self):
+        return bool(self.files or self.asset_names or self.contents or self.swift_paths)
 
     @cached_property
     def words(self):
@@ -636,16 +644,22 @@ def held_declarations(names, baseline, paths):
     return names.intersection(WORD.findall(done.stdout.decode("utf-8", "replace")))
 
 
-def declaration_refusals(clone, change, blocks, free, *, kind=None, stages=STAGES):
-    candidates = {word for _, _, lines in blocks for line in lines for word in WORD.findall(line)} & clone.words
-    if not candidates or clone.declarations is None:
-        return {}
+def unshared_declarations(clone, words, change, stages, kind=None):
+    if clone.declarations is None:
+        return set()
     types, declared = clone.declarations
-    other = {name for name in declared - types if compound(name)}
+    other = {name for name in (declared - types) & words if compound(name)}
+    types = types & words
     names = {"types": types, "other declarations": other, None: types | other}
-    candidates &= names[kind]
+    candidates = names[kind]
     for paths in stages:
         candidates -= held_declarations(candidates, change.baseline, paths)
+    return candidates
+
+
+def declaration_refusals(clone, change, blocks, free, *, kind=None, stages=STAGES):
+    words = {word for _, _, lines in blocks for line in lines for word in WORD.findall(line)} & clone.words
+    candidates = unshared_declarations(clone, words, change, stages, kind) if words else set()
     if not candidates:
         return {}
     found = {}
@@ -703,10 +717,9 @@ def check_blocks(clone, change, blocks):
     for where, reason in file_refusals(names, contents, change):
         found.setdefault((where, reason), set())
     found.update(declarations)
-    result = {}
-    for (place, reason), numbers in found.items():
-        result.setdefault((safe_place(place, clone), reason), set()).update(numbers)
-    return result
+    if clone.declarations is None and not found:
+        raise Failed("a Swift source of a private app cannot be read for its declarations")
+    return safe_refusals(found, clone, change, STAGES)
 
 
 def commits(base, tip, *options):
@@ -721,7 +734,7 @@ def commits(base, tip, *options):
 def check_range():
     clone = current_clone()
     status = 0
-    if clone.files or clone.asset_names or clone.contents:
+    if clone.has_material:
         base = git("rev-parse", "refs/heads/main").decode("ascii").strip()
         for change in commits(base, "HEAD"):
             found = check_blocks(clone, change, added_blocks(change.message(), change, change.paths()))
@@ -752,9 +765,9 @@ def audit():
         free = free_names(clone, documentation, quoted, change)
         for label in counts:
             found = declaration_refusals(clone, change, blocks, free, kind=label, stages=stages)
-            for (place, _), lines in sorted(found.items()):
-                counts[label] += len(lines)
-                print(change.commit, printable_path(safe_place(place, clone)), ranges(lines), label)
+            counts[label] += sum(map(len, found.values()))
+            for (place, _), lines in sorted(safe_refusals(found, clone, change, stages).items()):
+                print(change.commit, printable_path(place), ranges(lines), label)
         checked += 1
     if checked != AUDIT_COUNT:
         raise Failed("the history report did not check 500 commits")
@@ -765,17 +778,20 @@ def audit():
     return 0
 
 
-def safe_place(place, clone):
-    if place != MESSAGE and clone.declarations:
-        types, names = clone.declarations
-        place = WORD.sub(lambda match: "[withheld]" if match[0] in types
-                         or (match[0] in names and compound(match[0])) else match[0], place)
-    return place
+def safe_refusals(found, clone, change, stages):
+    words = {word for place, _ in found if place != MESSAGE for word in WORD.findall(place)}
+    withheld = unshared_declarations(clone, words, change, stages) if words else set()
+    result = {}
+    for (place, reason), numbers in found.items():
+        if place != MESSAGE and withheld:
+            place = WORD.sub(lambda match: "[withheld]" if match[0] in withheld else match[0], place)
+        result.setdefault((place, reason), set()).update(numbers)
+    return result
 
 
 def check(message_file):
     clone = current_clone()
-    if not (clone.files or clone.asset_names or clone.contents):
+    if not clone.has_material:
         return {}
     try:
         with open(message_file, "rb") as f:

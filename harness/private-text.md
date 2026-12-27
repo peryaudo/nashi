@@ -12,9 +12,11 @@ matching a name in text.
 A whole-word match anywhere in main's files permits that word. The API
 inventory on main is included in that search. Newly added API material can
 use the existing ADR-0371 exception in the inventory entry and associated
-module documentation when it meets the ADR's requirements. Unreadable
-declarations grant no ADR-0371 exception. The existing checks for line runs,
-quoted text, Japanese text and private assets also run.
+module documentation when it meets the ADR's requirements. If Swift
+declarations cannot be read, the check reports an existing refusal or exits 2.
+The existing checks for line runs, quoted text, Japanese text and private
+assets also run. Diagnostic paths withhold declaration words only when the
+shared-text exception does not apply.
 
 ## Declaration reader protocol, version 1
 
