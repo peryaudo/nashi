@@ -201,39 +201,53 @@ public class ModelContainer: Equatable, @unchecked Sendable {
     }
 
     internal func refreshDisk() throws {
-        guard !diskStores.isEmpty else { return }
-        var loaded: [MemoryRecord] = []
-        for store in diskStores {
-            let snapshot = try store.read()
-            loaded += snapshot.records
+        var updates: [(DiskStore, (order: UInt64, records: [MemoryRecord], deleted: [MemoryRecord]))] = []
+        do {
+            for store in diskStores {
+                if let snapshot = try store.read() { updates.append((store, snapshot)) }
+            }
+        } catch {
+            for (store, _) in updates { store.invalidate() }
+            throw error
+        }
+        guard !updates.isEmpty else { return }
+        func isReloaded(_ record: MemoryRecord) -> Bool {
+            updates.contains { $0.0.contains(record.identifier.entityName) }
+        }
+        records.removeAll(where: isReloaded)
+        deletedRecords = deletedRecords.filter { !isReloaded($0.value) }
+        recordIndices = Dictionary(uniqueKeysWithValues: records.enumerated().map {
+            ($0.element.identifier.token, $0.offset)
+        })
+        for (_, snapshot) in updates {
+            for record in snapshot.records { storeRecord(record) }
             for deleted in snapshot.deleted { deletedRecords[deleted.identifier.token] = deleted }
             nextIdentifier = max(nextIdentifier, snapshot.order)
-            store.identifier = snapshot.identifier
         }
-        records.removeAll { record in diskStores.contains { $0.contains(record.identifier.entityName) } }
-        recordIndices = Dictionary(uniqueKeysWithValues: records.enumerated().map { ($0.element.identifier.token, $0.offset) })
-        for record in loaded { storeRecord(record) }
     }
 
     internal func persistDisk() throws {
-        let writable = diskStores.filter { $0.configuration.allowsSave }
-        let updates = try writable.map { store in
-            (store, try store.encode(records.filter { store.contains($0.identifier.entityName) },
-                                    deleted: deletedRecords.values.filter { store.contains($0.identifier.entityName) },
-                                    order: nextIdentifier),
-             try Data(contentsOf: store.configuration.url))
+        let updates = try diskStores.filter { $0.configuration.allowsSave }.map { store in
+            (store, try store.prepare(records.filter { store.contains($0.identifier.entityName) },
+                                      deleted: deletedRecords.values.filter { store.contains($0.identifier.entityName) }))
         }
-        var completed = 0
+        var committed: [DiskStore] = []
         do {
-            for (store, data, _) in updates {
-                try data.write(to: store.configuration.url, options: .atomic)
-                completed += 1
+            for (store, rows) in updates { try store.stage(rows, order: nextIdentifier) }
+            for (store, _) in updates {
+                try store.commit()
+                committed.append(store)
             }
         } catch {
-            for (store, _, old) in updates.prefix(completed) {
-                try old.write(to: store.configuration.url, options: .atomic)
+            var failure = error
+            for (store, _) in updates {
+                do { try store.cancel() } catch {
+                    store.invalidate()
+                    failure = error
+                }
             }
-            throw error
+            for store in committed { store.invalidate() }
+            throw failure
         }
     }
 

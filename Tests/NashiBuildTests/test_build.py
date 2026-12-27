@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import base64
+import signal
+import sqlite3
 import contextlib
 import hashlib
 import importlib.util
@@ -292,38 +294,54 @@ class BuildTests(unittest.TestCase):
         (package / "Package.swift").write_text(manifest)
         return package
 
+    def swiftdata_disk_runner(self, scratch):
+        executable = scratch / "disk-app"
+        flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+        compiled = subprocess.run(
+            [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+             "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftDataDiskApp.swift"),
+             *flags["link_flags"], "-o", str(executable)],
+            capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(compiled.returncode, 0, compiled.stderr)
+
+        def run(mode, directory, **environment):
+            directory.mkdir(exist_ok=True)
+            return subprocess.run([executable, mode], cwd=scratch,
+                                  env=dict(os.environ, NASHI_DATA_CONTAINER=str(directory), **environment),
+                                  capture_output=True, text=True, timeout=HANG_LIMIT)
+        return run
+
     def test_swiftdata_disk_cross_process(self):
         with tempfile.TemporaryDirectory(prefix="nashi-swiftdata-") as scratch:
             scratch = Path(scratch)
-            executable = scratch / "disk-app"
-            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
-            compiled = subprocess.run(
-                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
-                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftDataDiskApp.swift"),
-                 *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=HANG_LIMIT)
-            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            execute = self.swiftdata_disk_runner(scratch)
 
             def run(mode, directory, succeeds=True):
-                directory.mkdir(exist_ok=True)
-                result = subprocess.run([executable, mode], cwd=scratch,
-                                        env=dict(os.environ, NASHI_DATA_CONTAINER=str(directory)),
-                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                result = execute(mode, directory)
                 if succeeds:
                     self.assertEqual(result.returncode, 0, result.stderr)
                 else:
                     self.assertNotEqual(result.returncode, 0)
-                return result.stdout
+                return result
 
             original = scratch / "original"
-            identifier = run("write", original)
-            self.assertEqual(run("read", original), identifier)
+            identifier = run("write", original).stdout
+            self.assertEqual(run("read", original).stdout, identifier)
             run("empty", scratch / "fresh")
             run("implicit", scratch / "implicit")
             store = original / "Library/Application Support/default.store"
             saved = store.read_bytes()
-            run("different", original, succeeds=False)
-            self.assertEqual(store.read_bytes(), saved)
+            self.assertEqual(saved[:16], b"SQLite format 3\0")
+            for mode in ("addedRequired", "changedType"):
+                run(mode, original, succeeds=False)
+                self.assertEqual(store.read_bytes(), saved)
+            new_schema = scratch / "new-schema"
+            shutil.copytree(original, new_schema)
+            run("addedDefault", new_schema)
+            run("different", original)
+            self.assertEqual(run("read", original).stdout, identifier)
+            saved = store.read_bytes()
+
             blocked = scratch / "blocked"
             blocked.mkdir()
             (blocked / "Library").write_text("not a directory")
@@ -335,25 +353,88 @@ class BuildTests(unittest.TestCase):
             finally:
                 store.parent.chmod(0o700)
 
-            envelope = json.loads(saved)
-            altered_envelope = dict(envelope)
-            encoded_payload = envelope["payload"]
-            altered_envelope["payload"] = ("A" if encoded_payload[0] != "A" else "B") + encoded_payload[1:]
-            altered = json.dumps(altered_envelope, sort_keys=True, separators=(",", ":")).encode()
-            payload = json.loads(base64.b64decode(envelope["payload"]))
-            payload["version"] += 1
-            modified = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+            payload = b'{"deleted":[],"format":"NashiSwiftData","identifier":"00000000-0000-4000-8000-000000000001","order":0,"rows":[],"schema":[],"version":1}'
             checksum = 14695981039346656037
-            for byte in modified:
+            for byte in payload:
                 checksum = ((checksum ^ byte) * 1099511628211) & ((1 << 64) - 1)
-            unknown_version = json.dumps({"payload": base64.b64encode(modified).decode(), "checksum": checksum},
-                                         sort_keys=True, separators=(",", ":")).encode()
-            for invalid in (b"", saved[:len(saved) // 2], altered, unknown_version):
+            legacy = json.dumps({"payload": base64.b64encode(payload).decode(), "checksum": checksum},
+                                sort_keys=True, separators=(",", ":")).encode()
+            versioned = scratch / "wrong-version.sqlite"
+            versioned.write_bytes(saved)
+            with sqlite3.connect(versioned) as database:
+                database.execute("PRAGMA user_version = 2")
+            for invalid in (b"x" * 4096, saved[:len(saved) // 2], versioned.read_bytes(), legacy):
                 store.write_bytes(invalid)
-                run("read", original, succeeds=False)
+                failure = run("read", original, succeeds=False)
                 self.assertEqual(store.read_bytes(), invalid)
+                if invalid == legacy:
+                    self.assertIn(f"Earlier Nashi store at {store}. Removing it starts a new store.",
+                                  failure.stderr.splitlines())
+            store.write_bytes(b"")
+            run("empty", original)
+            self.assertTrue(store.read_bytes().startswith(b"SQLite format 3\0"))
             store.write_bytes(saved)
-            self.assertEqual(run("read", original), identifier)
+            self.assertEqual(run("read", original).stdout, identifier)
+
+    def test_swiftdata_sqlite_rows_and_crash_recovery(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-swiftdata-sqlite-") as scratch:
+            scratch = Path(scratch)
+            run = self.swiftdata_disk_runner(scratch)
+            library = scratch / "trace.so"
+            compiled = subprocess.run(
+                ["cc", "-shared", "-fPIC", str(HERE / "SwiftDataSQLiteTrace.c"), "-ldl", "-o", str(library)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+
+            large = scratch / "large"
+            result = run("seed", large)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            relative_store = Path("Library/Application Support/default.store")
+            with sqlite3.connect(large / relative_store) as database:
+                table, = database.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE 'entity_%'").fetchone()
+                self.assertEqual(database.execute(f'SELECT count(*) FROM "{table}"').fetchone(), (5000,))
+                database.execute("CREATE TABLE write_audit (operation TEXT)")
+                for operation in ("INSERT", "UPDATE", "DELETE"):
+                    database.execute(f"""
+                        CREATE TRIGGER audit_{operation} AFTER {operation} ON "{table}"
+                        BEGIN INSERT INTO write_audit VALUES ('{operation}'); END
+                    """)
+            result = run("updateOne", large)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with sqlite3.connect(large / relative_store) as database:
+                changes = database.execute("SELECT operation FROM write_audit").fetchall()
+                self.assertGreaterEqual(len(changes), 1)
+                self.assertLessEqual(len(changes), 10)
+                persisted = database.execute(
+                    f'SELECT count(*) FROM "{table}" WHERE attribute_76616c7565 = ?', (b"-1",)).fetchone()
+                self.assertEqual(persisted, (1,))
+
+            baseline = scratch / "baseline"
+            seeded = run("seedCrash", baseline)
+            self.assertEqual(seeded.returncode, 0, seeded.stderr)
+            reloaded = scratch / "reload"
+            seeded = run("seedReload", reloaded)
+            self.assertEqual(seeded.returncode, 0, seeded.stderr)
+            result = run("reload", reloaded, LD_PRELOAD=str(library), NASHI_TEST_TRACE_READS="1")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr.splitlines().count("entity row scan"), 3, result.stderr)
+
+            for point in range(1, 21):
+                with self.subTest(point=point):
+                    interrupted = scratch / f"interrupted-{point}"
+                    shutil.copytree(baseline, interrupted)
+                    killed = run("crashSave", interrupted, LD_PRELOAD=str(library), NASHI_TEST_SAVE_STOP=str(point))
+                    self.assertEqual(killed.returncode, -signal.SIGKILL, killed.stderr)
+                    if point == 19:
+                        store = interrupted / relative_store
+                        self.assertTrue(store.with_name(store.name + "-journal").is_file())
+                        self.assertNotEqual(store.read_bytes(), (baseline / relative_store).read_bytes())
+                    reopened = run("inspectCrash", interrupted)
+                    self.assertEqual(reopened.returncode, 0, reopened.stderr)
+                    start = 100 if point == 20 else 0
+                    expected = ",".join(map(str, range(start, start + 18)))
+                    self.assertEqual(reopened.stdout.strip(), expected)
 
     def test_swiftdata_saves_after_a_no_action_batch_delete(self):
         with tempfile.TemporaryDirectory(prefix="nashi-swiftdata-") as scratch:

@@ -79,32 +79,47 @@ Out of scope, and trapping: see [the gaps file](../../known-gaps/SwiftData/Store
 
 These are Nashi's own requirements and not statements about Apple's software.
 
-- **D1. The format is Nashi's own.** Neither direction of exchange with Apple's software is claimed. The
-  implementer states the format, and any dependency it takes, in an ADR. The file identifies its format and
-  format version, and its schema.
+- **D1. Nashi uses SQLite** as decided in ADR-0350. The file identifies its format version and schema.
+  Interchange with Apple's store files is outside the scope.
 - **D2. Never from memory alone.** A configuration that is not in memory reads and writes its file. When the
-  directory or the file cannot be created, read or written, the operation throws or traps; it does not fall
-  back to memory.
-- **D3. A save is whole.** When `save()` returns, the file holds the new state. When it throws, the file holds
-  the state before the save and the changes stay pending. An interruption during a save leaves the old state
-  or the new one, and nothing between them.
-- **D4. Damage and other schemas are noticed.** A file that exists but is empty, truncated, altered, of an
-  unknown format version or written for another schema ends in a thrown error or a trap. "No file" is the only
-  state that means an empty store. Opening does not rewrite or remove a file it refuses.
+  directory or the file cannot be created, read or written, the operation throws or traps.
+- **D3. A save is whole per file.** A save stages each writable file in its own SQLite transaction. Interruption
+  leaves each file at the old or new state. There is no transaction spanning configuration files.
+- **D4. An empty file is an empty store** and is initialized when writable (`empty_file`). A damaged file,
+  unsupported format, or former Nashi JSON file is refused without rewriting it. A schema can add entities,
+  including an entirely unrelated set, and optional or defaulted attributes. Existing entities outside the
+  requested schema remain in the file. A changed attribute type and a new required attribute without a
+  default cause opening to fail without rewriting the file.
 - **D5. What identifies a schema** is its contents: entities, properties with their types, optionality,
-  uniqueness and relationships. It must not depend on the order in which the types were passed or on
-  hashes that vary between processes.
+  uniqueness and relationships. It does not depend on type order or hashes that vary between processes.
 - **D6. Identity outlives the process.** The store's identifier and the models' permanent identifiers are kept
-  in the file, and the identifier of a deleted model is not given out again after reopening. S5 decides what
-  equality the target must show.
-- **D7. Two containers on one file** in one process must not overwrite each other's saved data when they write
-  in turn. S8 decides what each sees of the other's saves.
-- **D8. Every stored value kind** that `SwiftData/Store` accepts is read back equal, and -0.0, the infinities,
-  NaN, empty text and data, and nil are kept as such. A kind the file cannot hold traps or throws at the save.
+  in the file, and the identifier of a deleted model is not given out again after reopening.
+- **D7. Two containers on one file** in one process must preserve each other's saves when they write in turn.
+  The SQLite connection's change counter controls reloading. A writer that sees an intervening commit after
+  its last read refuses the save, leaving the context's changes pending.
+- **D8. Stored values** keep ordinary values, signed infinities, empty text and data, and nil. At the disk
+  boundary, floating-point attributes normalize negative zero and NaN to positive zero
+  (`value_kinds_reopen`, `floating_point_boundaries`).
 - **D9. The place** comes from the same lookup as Foundation's directories, so that the file lies in the data
   container of `NASHI_DATA_CONTAINER` when it is set
   ([SandboxDirectories](../Foundation/SandboxDirectories.md#notes-for-the-target)). The container creates the
   directory of a URL that the configuration made, if it is missing. S11 decides this for a given URL.
+
+## SQLite layout
+
+The SQLite application ID identifies a Nashi store, and SQLite's user version identifies its layout.
+`store_metadata` holds the store UUID and the last save order. `store_schema` maps entity names to their
+property descriptions, including types, optionality, uniqueness and relationship metadata. Each
+`entity_` table has the model UUID as its primary key, the permanent save order, a deletion flag for
+tombstones still needed by relationships, and an `attribute_` BLOB column for each attribute. Entity and
+attribute names in SQL identifiers use hex-encoded UTF-8. SwiftData uses Codable for individual attribute
+values. There is no separate file envelope.
+
+`store_links` stores an owner UUID, relationship name, position and target UUID for each link.
+SQLite journals changes to entity rows, links and metadata together. A save compares incoming rows with
+the last rows known to the connection and issues writes only for differences. Schema changes use the
+same transaction mechanism. When adding an attribute, the column's SQLite default supplies the
+encoded model default or nil to existing rows.
 
 ## Unspecified: confirm with a probe
 
@@ -180,15 +195,13 @@ The questions:
   container; each input is a probe of its own.
 - **S12. A file that is not a store.** At the URL of the configuration the probe writes 4096 bytes of the
   letter "x", or a file of no bytes, before the container is made: an error (which constant, or which domain
-  and code), or an empty store? Are the bytes of the first file still there afterwards? If the oracle opens
-  the file of no bytes as an empty store, D4 stands all the same, and the difference goes into the gaps file.
+  and code), or an empty store? Are the bytes of the first file still there afterwards?
 - **S13. Another schema.** Save one model under a schema, then open the file with: (a) the same types in the
   other order; (b) the same types and another schema version; (c) one more model type; (d) only an unrelated
   type; (e) a type of the same entity name with one more optional property (two types of one name in two
   enclosing enums; record first that `Schema.entityName(for:)` agrees for them). For each: opened or an
   error, which, and the data found. By [C] some of these are migrated. (a) has to work on the target by D5.
-  For the rest the target may end in an error or a trap where the oracle migrates, and the gaps file then
-  names them.
+  D4 describes the schema changes the target accepts.
 - **S14. After removal.** Containers let go, the files removed as by the rule above, a new container of the same
   configuration: empty, and is the `storeIdentifier` after a save another than before?
 - **S15. Value kinds.** The kinds of `SwiftData/Store` U15, saved and read in a new container: the same answer
@@ -210,8 +223,11 @@ whatever they show. The set closes after the second review round of the item.
   within one process: the gaps file names it as not verified against the oracle.
 - The form of the first app: `ModelConfiguration(nil, schema: schema, isStoredInMemoryOnly: false)`, then
   `ModelContainer(for:configurations:)`; and an empty array of configurations, which uses the default name too.
-- D3 with a directory that cannot be written; D4 with the target's own file truncated, with a changed byte,
-  with another format version, and with another schema.
+- D3 with a directory that cannot be written and a process killed after each of 18 row writes, immediately
+  before commit, and immediately after commit. D4 with a truncated database, a changed layout version,
+  a legacy JSON store, a changed attribute type and a new required attribute without a default.
+- One changed attribute in a 5,000-row store touches at most ten entity rows. Repeated fetches retain cached
+  rows through the container's own save and until another connection commits.
 
 ## Not probed
 
@@ -221,6 +237,9 @@ whatever they show. The set closes after the second review round of the item.
 - The moment of autosave of `mainContext` on an on-disk store. An insert with autosave on, then a second
   container's count after a fixed number of run loop turns, would show it; the timing may vary.
 - Two processes that hold one file at the same time, and the data after a process is killed during a save.
+- Floating-point boundaries for optional Float and Double attributes. Save nil, negative zero, both infinities,
+  and NaN and record nilness, sign and classification after reopen. The target applies the same normalization
+  as it does to a nonoptional scalar when a value is present.
 
 ## Public oracle coverage
 
@@ -282,17 +301,17 @@ The following observations are from the named public goldens in `conformance/gol
   `long_configuration_name`): missing parent directories are created. Existing directory URLs give
   loadIssueModelContainer; slash names and overlong names give their respective configuration errors.
 - S12 (`damaged_file`, `empty_file`): damaged contents are preserved and opening gives
-  loadIssueModelContainer. A zero-byte file opens empty and is changed. D4 requires rejection on target.
+  loadIssueModelContainer. A zero-byte file opens empty and is changed.
 - S13 (`schema_reordered`, `schema_added_entity`, `schema_added_property`, `schema_version`, `schema_unrelated`):
   reordering entities, adding an entity or optional property and changing only the version open and retain the recorded rows;
-  the unrelated schema also opens. D4 requires rejection of different schema contents.
+  the unrelated schema also opens and stores the unrelated entity.
 - S5 (`reopen_identifiers`): registered lookup before fetch is false; the four comparison results
   are false, true, true, false; four distinct rows remain after another insertion.
 - S14 (`remove_store_reopen`): removing the file gives an empty store and a different store identifier.
 - S16 (`model_actor_reopen`): the actor saves without error and its label reopens.
 - S15 (`value_kinds_reopen`, `floating_point_boundaries`): ordinary values compare equal,
   negative zero reopens as positive zero, infinities retain their signs, and NaN reopens as zero.
-  D8 requires preserving signed zero and NaN on target.
+
 
 ## Ended the process
 

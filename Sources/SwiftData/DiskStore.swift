@@ -1,61 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
+internal import NashiStore
 
 internal final class DiskStore {
     let configuration: ModelConfiguration
     private let schema: Schema
-    private let signature: [EntitySignature]
-
-    private struct EntitySignature: Codable, Equatable {
-        let name: String
-        let properties: [PropertySignature]
-    }
-
-    private struct PropertySignature: Codable, Equatable {
-        let name: String
-        let type: String
-        let unique: Bool
-        let destination: String?
-        let inverse: String?
-        let deleteRule: String?
-    }
-    var identifier = UUID().uuidString
-
-    private struct Row: Codable {
-        let identifier: PersistentIdentifier
-        let attributes: [String: Data]
-        let relationships: [String: [UUID]]
-    }
-
-    private struct Snapshot: Codable {
-        let format: String
-        let version: Int
-        let schema: [EntitySignature]
-        let identifier: String
-        let order: UInt64
-        let rows: [Row]
-        let deleted: [Row]
-    }
-
-    private struct Envelope: Codable {
-        let payload: Data
-        let checksum: UInt64
-    }
+    private let store: RowStore
+    var identifier: String { store.identifier.uuidString }
 
     init(_ configuration: ModelConfiguration, schema: Schema) throws {
         self.configuration = configuration
         self.schema = configuration.schema ?? schema
-        signature = self.schema.entities.sorted { $0.name < $1.name }.map { entity in
-            let attributes = entity.attributes.map {
-                PropertySignature(name: $0.name, type: Self.attributeTypeName($0.valueType), unique: $0.isUnique,
-                                  destination: nil, inverse: nil, deleteRule: nil)
-            }
-            let relationships = entity.relationships.map {
-                PropertySignature(name: $0.name, type: String(describing: $0.valueType), unique: $0.isUnique,
-                                  destination: $0.destination, inverse: $0.inverseName, deleteRule: String(describing: $0.deleteRule))
-            }
-            return EntitySignature(name: entity.name, properties: (attributes + relationships).sorted { $0.name < $1.name })
-        }
         if configuration.explicitURL == nil {
             guard !configuration.name.contains("/"), !configuration.name.contains("\0") else {
                 throw SwiftDataError.configurationFileNameContainsInvalidCharacters
@@ -64,14 +19,30 @@ internal final class DiskStore {
                 throw SwiftDataError.configurationFileNameTooLong
             }
         }
+        var entities: [String: [StoreProperty]] = [:]
+        var defaults: [String: [String: Data]] = [:]
         do {
-            if FileManager.default.fileExists(atPath: configuration.url.path) {
-                identifier = try read().identifier
-            } else {
-                guard configuration.allowsSave else { throw SwiftDataError.loadIssueModelContainer }
-                try FileManager.default.createDirectory(at: configuration.url.deletingLastPathComponent(), withIntermediateDirectories: true)
-                try encode([], order: 0).write(to: configuration.url, options: .atomic)
+            for entity in self.schema.entities {
+                let attributes = entity.attributes.map {
+                    StoreProperty(name: $0.name, type: Self.attributeTypeName($0.valueType),
+                                  optional: $0.isOptional, unique: $0.isUnique)
+                }
+                let relationships = entity.relationships.map {
+                    StoreProperty(name: $0.name, type: String(describing: $0.valueType),
+                                  optional: $0.isOptional, unique: $0.isUnique, destination: $0.destination,
+                                  inverse: $0.inverseName, deleteRule: String(describing: $0.deleteRule))
+                }
+                entities[entity.name] = attributes + relationships
+                for attribute in entity.attributes {
+                    if let value = attribute.defaultValue as? any Encodable {
+                        defaults[entity.name, default: [:]][attribute.name] = try Self.encodeAttribute(value, as: attribute.valueType)
+                    } else if attribute.isOptional {
+                        defaults[entity.name, default: [:]][attribute.name] = Data("null".utf8)
+                    }
+                }
             }
+            store = try RowStore(url: configuration.url, writable: configuration.allowsSave,
+                                 entities: entities, defaults: defaults)
         } catch { throw SwiftDataError.loadIssueModelContainer }
     }
 
@@ -93,15 +64,17 @@ internal final class DiskStore {
 
     func contains(_ entity: String) -> Bool { schema.modelTypes[entity] != nil }
 
-    private func checksum(_ data: Data) -> UInt64 {
-        data.reduce(14695981039346656037) { ($0 ^ UInt64($1)) &* 1099511628211 }
-    }
-
-    private func encoder() -> JSONEncoder {
+    private static func encodeAttribute(_ value: any Encodable, as type: Any.Type) throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         encoder.nonConformingFloatEncodingStrategy = .convertToString(positiveInfinity: "+Infinity", negativeInfinity: "-Infinity", nan: "NaN")
-        return encoder
+        if let number = value as? Double, type == Double.self || type == Optional<Double>.self {
+            return try encoder.encode(number.isNaN || number == 0 ? 0.0 : number)
+        }
+        if let number = value as? Float, type == Float.self || type == Optional<Float>.self {
+            return try encoder.encode(number.isNaN || number == 0 ? Float.zero : number)
+        }
+        return try encoder.encode(value)
     }
 
     private func decoder() -> JSONDecoder {
@@ -110,7 +83,7 @@ internal final class DiskStore {
         return decoder
     }
 
-    private func encodeRow(_ record: MemoryRecord) throws -> Row {
+    private func encodeRow(_ record: MemoryRecord, deleted: Bool) throws -> StoreRow {
         var attributes: [String: Data] = [:]
         var relationships: [String: [UUID]] = [:]
         for property in record.type.schemaMetadata {
@@ -121,20 +94,16 @@ internal final class DiskStore {
                     throw SwiftDataError.modelValidationFailure
                 }
                 let valueType = Swift.type(of: property.keypath).valueType
-                if valueType == Double.self, let number = value as? Double {
-                    attributes[property.name] = try encoder().encode(number.bitPattern)
-                } else if valueType == Float.self, let number = value as? Float {
-                    attributes[property.name] = try encoder().encode(number.bitPattern)
-                } else {
-                    attributes[property.name] = try encoder().encode(value)
-                }
+                attributes[property.name] = try Self.encodeAttribute(value, as: valueType)
             }
         }
-        return Row(identifier: record.identifier, attributes: attributes, relationships: relationships)
+        guard let order = record.identifier.savedOrder else { throw SwiftDataError.modelValidationFailure }
+        return StoreRow(entity: record.identifier.entityName, token: record.identifier.token, order: order,
+                        deleted: deleted, attributes: attributes, relationships: relationships)
     }
 
-    func encode(_ records: [MemoryRecord], deleted: [MemoryRecord] = [], order: UInt64) throws -> Data {
-        let rows = try records.map(encodeRow)
+    func prepare(_ records: [MemoryRecord], deleted: [MemoryRecord]) throws -> [StoreRow] {
+        let rows = try records.map { try encodeRow($0, deleted: false) }
         let deletedByToken = Dictionary(uniqueKeysWithValues: deleted.map { ($0.identifier.token, $0) })
         var reachable: [UUID: MemoryRecord] = [:]
         var pending = records.flatMap { $0.relationshipTokens.values.flatMap { $0 } }
@@ -143,7 +112,7 @@ internal final class DiskStore {
             reachable[token] = tombstone
             pending += tombstone.relationshipTokens.values.flatMap { $0 }
         }
-        let tombstones = try reachable.values.map(encodeRow)
+        let tombstones = try reachable.values.map { try encodeRow($0, deleted: true) }
         let byToken = Dictionary(uniqueKeysWithValues: (records + Array(reachable.values)).map { ($0.identifier.token, $0) })
         var visiting = Set<UUID>()
         var visited = Set<UUID>()
@@ -160,31 +129,21 @@ internal final class DiskStore {
             visited.insert(token)
         }
         for token in byToken.keys { try validate(token) }
-        let payload = try encoder().encode(Snapshot(format: "NashiSwiftData", version: 1, schema: signature,
-                                                    identifier: identifier, order: order, rows: rows, deleted: tombstones))
-        return try encoder().encode(Envelope(payload: payload, checksum: checksum(payload)))
+        return rows + tombstones
     }
 
-    func read() throws -> (identifier: String, order: UInt64, records: [MemoryRecord], deleted: [MemoryRecord]) {
+    func stage(_ rows: [StoreRow], order: UInt64) throws { try store.stage(rows, order: order) }
+    func commit() throws { try store.commit() }
+    func cancel() throws { try store.cancel() }
+    func invalidate() { store.invalidate() }
+
+    func read() throws -> (order: UInt64, records: [MemoryRecord], deleted: [MemoryRecord])? {
         do {
-            let attributes = try FileManager.default.attributesOfItem(atPath: configuration.url.path)
-            let kind = attributes[.type]
-            guard kind as? FileAttributeType == .typeRegular || kind as? String == FileAttributeType.typeRegular.rawValue else {
-                throw SwiftDataError.loadIssueModelContainer
-            }
-            let data = try Data(contentsOf: configuration.url)
-            let envelope = try decoder().decode(Envelope.self, from: data)
-            guard try encoder().encode(envelope) == data else { throw SwiftDataError.loadIssueModelContainer }
-            guard envelope.checksum == checksum(envelope.payload) else { throw SwiftDataError.loadIssueModelContainer }
-            let snapshot = try decoder().decode(Snapshot.self, from: envelope.payload)
-            guard snapshot.format == "NashiSwiftData", snapshot.version == 1, snapshot.schema == signature,
-                  UUID(uuidString: snapshot.identifier) != nil else { throw SwiftDataError.loadIssueModelContainer }
-            var seen = Set<UUID>()
-            let rawRecords = try (snapshot.rows + snapshot.deleted).map { row in
-                guard let type = schema.modelTypes[row.identifier.entityName],
-                      row.identifier.storeIdentifier == snapshot.identifier,
-                      let order = row.identifier.savedOrder, order <= snapshot.order,
-                      seen.insert(row.identifier.token).inserted else { throw SwiftDataError.loadIssueModelContainer }
+            guard let snapshot = try store.readChanges() else { return nil }
+            let rawRecords = try snapshot.rows.map { row in
+                guard let type = schema.modelTypes[row.entity] else { throw SwiftDataError.loadIssueModelContainer }
+                let identifier = PersistentIdentifier(token: row.token, storeIdentifier: identifier,
+                                                      entityName: row.entity, savedOrder: row.order)
                 var values: [AnyKeyPath: Any] = [:]
                 var relationships: [AnyKeyPath: [UUID]] = [:]
                 for property in type.schemaMetadata {
@@ -197,16 +156,10 @@ internal final class DiskStore {
                         guard let data = row.attributes[property.name], let codable = valueType as? any Decodable.Type else {
                             throw SwiftDataError.loadIssueModelContainer
                         }
-                        if valueType == Double.self {
-                            values[property.keypath] = Double(bitPattern: try decoder().decode(UInt64.self, from: data))
-                        } else if valueType == Float.self {
-                            values[property.keypath] = Float(bitPattern: try decoder().decode(UInt32.self, from: data))
-                        } else {
-                            values[property.keypath] = try decoder().decode(codable, from: data)
-                        }
+                        values[property.keypath] = try decoder().decode(codable, from: data)
                     }
                 }
-                return MemoryRecord(identifier: row.identifier, type: type, values: values, relationshipTokens: relationships)
+                return MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: relationships)
             }
             let byToken = Dictionary(uniqueKeysWithValues: rawRecords.map { ($0.identifier.token, $0) })
             var restored: [UUID: MemoryRecord] = [:]
@@ -231,9 +184,12 @@ internal final class DiskStore {
                 restored[token] = complete
                 return complete
             }
-            let records = try snapshot.rows.map { try restore($0.identifier.token) }
-            let deleted = try snapshot.deleted.map { try restore($0.identifier.token) }
-            return (snapshot.identifier, snapshot.order, records, deleted)
-        } catch { throw SwiftDataError.loadIssueModelContainer }
+            let records = try snapshot.rows.filter { !$0.deleted }.map { try restore($0.token) }
+            let deleted = try snapshot.rows.filter(\.deleted).map { try restore($0.token) }
+            return (snapshot.order, records, deleted)
+        } catch {
+            store.invalidate()
+            throw SwiftDataError.loadIssueModelContainer
+        }
     }
 }
