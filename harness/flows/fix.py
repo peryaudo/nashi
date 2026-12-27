@@ -6,7 +6,7 @@ from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHO
                          HoldoutAnswer, Refusal, ReopenedFinding, declined_error,
                          QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, FINDINGS_REFUSED, FINDINGS_DIFFER, FINDINGS_MISSING, FindingsRetry, Finished, ItemStart, ProbeExchange, WithheldFinding,
                          WORK_BUILD, area_error,
-                         author_error, canonical, check_owner, compact, digest, finding_fingerprint, finding_number_task, repeat_error,
+                         author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          task_prefix, unmet_note_path, with_history, work_answer_text, work_error)
 
@@ -1111,7 +1111,7 @@ class Item(ItemStart):
             nonlocal held, reconciling
             findings = answer.get("findings") if isinstance(answer, dict) else None
             objects = [value for value in findings if isinstance(value, dict)] if isinstance(findings, list) else []
-            current = {finding_fingerprint(finding) for finding in objects}
+            current = {self.steps.finding_fingerprint(finding) for finding in objects}
             reason = answer_error(answer)
             if reason and not reconciling:
                 pending.update(current)
@@ -1135,7 +1135,7 @@ class Item(ItemStart):
                         explanation = withdrawal.get("reason")
                         if (isinstance(finding, dict) and isinstance(explanation, str)
                                 and explanation.strip() and len(explanation.splitlines()) == 1):
-                            withdrawn.add(finding_fingerprint(finding))
+                            withdrawn.add(self.steps.finding_fingerprint(finding))
                 if pending - current - withdrawn:
                     pending.update(current)
                     diagnostic = "an earlier finding was omitted without an explained withdrawal"

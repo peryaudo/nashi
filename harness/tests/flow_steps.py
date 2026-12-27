@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Drive the real Python flows with deterministic agent and command responses."""
+import hashlib
 import runpy
 import sys
 import tempfile
@@ -161,6 +162,11 @@ class Steps:
         if role == "nashi-spec-author":
             return "done"
         raise AssertionError(role)
+
+    def finding_fingerprint(self, finding):
+        from flow_common import finding_fingerprint
+
+        return finding_fingerprint(finding, hashlib.sha256)
 
     def shell(self, name, directory, command, phase, *, capture=False):
         self.events.append(dict(type="nashi-runner", command=command, dir=directory))

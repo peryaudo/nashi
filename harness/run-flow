@@ -972,6 +972,9 @@ class Driver:
                 err = raw.read() + err
         return child.returncode, out, err
 
+    def finding_fingerprint(self, finding):
+        return self.common.finding_fingerprint(finding, hashlib.sha256)
+
     def shell(self, name, directory, command, phase, *, capture=False):
         return self.command(name, directory, command, capture)
 

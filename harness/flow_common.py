@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 """Shared flow decisions and helpers for the review findings check."""
-import hashlib
 import json
 import re
 
@@ -362,8 +361,8 @@ class FindingsRetry:
         self.stop_reason = stop_reason
 
 
-def finding_fingerprint(finding):
-    return hashlib.sha256(canonical(finding).encode("utf-8", "surrogatepass")).hexdigest()
+def finding_fingerprint(finding, sha256):
+    return sha256(canonical(finding).encode("utf-8", "surrogatepass")).hexdigest()
 
 
 def canonical(findings):
