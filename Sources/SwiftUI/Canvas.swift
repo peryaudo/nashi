@@ -65,7 +65,9 @@ extension Canvas: LayoutView {
                 var context = GraphicsContext(surface: surface, environment: environment)
                 // What the renderer reads redraws the canvas when it changes.
                 EvaluationContext.deferredOwner.withValue(closureOwner?.value) {
-                    EvaluationContext.evaluate(on: node) { renderer(&context, size) }
+                    EvaluationContext.evaluate(on: node) {
+                        NashiCostParts.measure(.canvas) { renderer(&context, size) }
+                    }
                 }
                 surface.trials.finish()
                 paints.finish()
@@ -131,6 +133,8 @@ extension Canvas: LayoutView {
         }
     }
     public mutating func clipToLayer(opacity: Double = 1, options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions(), content: (inout GraphicsContext) throws -> Void) rethrows {
+        let cost = NashiCostParts.begin(.graphicsLayer)
+        defer { NashiCostParts.end(cost) }
         let inverse = options.isInverse("GraphicsContext.clipToLayer(opacity:options:content:)")
         var layer = layerContext()
         let child = layer.surface
@@ -148,6 +152,8 @@ extension Canvas: LayoutView {
         let geometry = layer.surface.geometry
         let operations = layer.surface.operations
         let narrowing: @MainActor () -> [UInt8] = {
+            let cost = NashiCostParts.begin(.graphicsLayer, counting: false)
+            defer { NashiCostParts.end(cost) }
             // A mask is widened by whatever is later drawn through it.
             let pixels = CanvasBitmap(geometry, painting: operations, exact: true).pixels()
             var mask = [UInt8](repeating: 0, count: geometry.width * geometry.height)
@@ -181,6 +187,8 @@ extension Canvas: LayoutView {
         return layer
     }
     public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows {
+        let cost = NashiCostParts.begin(.graphicsLayer)
+        defer { NashiCostParts.end(cost) }
         var layer = layerContext()
         let child = layer.surface
         defer { surface.countTrials(in: child) }

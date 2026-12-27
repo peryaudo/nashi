@@ -367,6 +367,73 @@ evaluation and layout. Image scaling took 0.999 s, layer tree painting
 took 1.435 s, and the two PNG writes took 1.142 s. The five alpha filters
 took 53.3 ms within layer painting.
 
+### Title screen fixture by part
+
+`Tests/NashiBuildTests/SwiftUICostByParts.swift` uses generated pictures.
+A shadowed lantern changes its offset and a caption on a capsule changes
+its opacity over the full-screen picture. At each date of a 30 Hz
+timeline, the Canvas fills 52 ellipses and strokes 26. Their positions and
+diameters change with the date. A state pass that renders the same date
+again uses a slightly different diameter, so each stroke needs a fresh
+one-pixel trial. The private title screen measurements above provide the
+comparison counts of 452 passes, 300 animation steps, 151 renderer calls
+and three pictures scaled.
+
+The following command measures three fresh runs on the full build.
+
+```sh
+NASHI_BUILD_KIND=full NASHI_MEASURE_COST_FIXTURE=1 make test \
+  ONLY=test_cost_by_parts.CostByPartsTests.test_title_reports_exclusive_costs_without_changing_the_session
+```
+
+The fixture separates launch through the first clock answer, a tap and
+the first screenshot. Each interval includes the CLI's clock requests
+for that operation. The timers in
+[`NASHI_COST_PARTS`](../nashi/CostByParts.md) report exclusive processor
+time.
+
+Each part cell gives CPU milliseconds and calls for that interval. A dash
+means zero CPU and zero calls. Deferred drawing can spend CPU in the
+picture interval even though its calls were made earlier.
+
+| Part | Launch 1 | Launch 2 | Launch 3 | Tap 3 | Picture 3 |
+|---|---:|---:|---:|---:|---:|
+| One-minute load | 95.01 | 105.42 | 181.29 | 244.92 | 252.01 |
+| `startup` | 31.6 / 1 | 34.8 / 1 | 32.4 / 1 | — | — |
+| `bodies` | 0.7 / 3 | 0.7 / 3 | 0.7 / 3 | 0.2 / 1 | — |
+| `canvas` | 83.2 / 152 | 85.1 / 152 | 110.8 / 152 | 108.1 / 151 | — |
+| `timeline` | 4.4 / 151 | 5.3 / 151 | 5.8 / 151 | 5.7 / 151 | — |
+| `passInitial` | 0.5 / 1 | 0.5 / 1 | 0.5 / 1 | — | — |
+| `passState` | 0.3 / 1 | 0.2 / 1 | 0.2 / 1 | 0.2 / 1 | — |
+| `passTimeline` | 24.7 / 149 | 28.0 / 149 | 36.0 / 149 | 36.0 / 150 | — |
+| `passOffset` | 42.6 / 300 | 49.0 / 300 | 62.7 / 300 | 60.7 / 300 | — |
+| `passLayout` | 0.1 / 1 | 0.1 / 1 | 0.2 / 1 | — | — |
+| `animationSteps` | 69.9 / 300 | 70.4 / 300 | 93.5 / 300 | 93.6 / 300 | — |
+| `layout` | 807.8 / 452 | 824.5 / 452 | 1013.2 / 452 | 981.2 / 451 | — |
+| `textMeasure` | 7.4 / 1808 | 7.5 / 1808 | 8.5 / 1808 | 8.3 / 1804 | — |
+| `textLayout` | 22.9 / 2712 | 23.3 / 2712 | 30.0 / 2712 | 28.3 / 2706 | — |
+| `graphicsFill` | 60.0 / 7904 | 60.7 / 7904 | 70.0 / 7904 | 68.0 / 7852 | 9.3 / 0 |
+| `graphicsStroke` | 84.1 / 3952 | 86.0 / 3952 | 113.9 / 3952 | 111.8 / 3926 | 224.6 / 0 |
+| `trialStroke` | 3170.4 / 3952 | 3176.9 / 3952 | 3251.7 / 3952 | 3242.4 / 3926 | — |
+| `imageDecode` | 14.9 / 2 | 14.7 / 2 | 16.1 / 2 | — | — |
+| `imageScale` | — | — | — | — | 100.4 / 4 |
+| `paintShapes` | — | — | — | — | 29.4 / 1 |
+| `paintTexts` | — | — | — | — | 9.8 / 1 |
+| `paintImages` | — | — | — | — | 51.0 / 5 |
+| `paintShadows` | — | — | — | — | 69.6 / 1 |
+| `paintGroups` | — | — | — | — | 11.9 / 3 |
+| `statusBar` | — | — | — | — | 110.3 / 1 |
+| `png` | — | — | — | — | 431.5 / 1 |
+| `rest` | 263.9 / 0 | 265.5 / 0 | 356.2 / 0 | 363.5 / 0 | 76.5 / 0 |
+| Process CPU (ms) | 4689.4 | 4733.0 | 5202.2 | 5107.8 | 1124.2 |
+
+Across launch, tap and picture in run 3, the five largest parts were
+`trialStroke` (6494.1 ms), `layout` (1994.4 ms), `rest` (796.1 ms), `graphicsStroke` (450.2 ms),
+and `png` (431.5 ms). The fixture made 152 renderer
+calls at launch across 151 timeline content evaluations. The tap interval
+had 151 renderer calls. The 3,952 launch trials and 3,926 tap trials match
+one trial per stroke.
+
 ### Moving fixture on main
 
 A separate full-build profile at a one-minute load of 60.4 used main's

@@ -137,6 +137,18 @@ private struct Drawing {
         }
     }
 
+    private func costPart(for transition: AnyTransition) -> NashiCostPart {
+        var part = NashiCostPart.passOpacity
+        for effect in leaving ? transition.removal : transition.insertion {
+            switch effect {
+            case .move: return .passOffset
+            case .scale: part = .passScale
+            case .opacity: break
+            }
+        }
+        return part
+    }
+
     /// Directions that make the same kinds of change share their values, so that one that turns goes
     /// on from where the other is. Otherwise each direction has its own.
     private static func slots(_ transition: AnyTransition) -> [Slot] {
@@ -194,7 +206,10 @@ private struct Drawing {
         }
         let target = state(leaving ? true : nil)
         let animation = leaving ? removal : engine.animation.transaction.animation
-        let shown = engine.animation.drawing(with: animation) { engine.animation.shown(target, of: node, engine: engine) }
+        let part = NashiCostParts.enabled ? costPart(for: transition) : .passOther
+        let shown = engine.animation.drawing(with: animation) {
+            engine.animation.shown(target, of: node, engine: engine, costPart: part)
+        }
 
         // At rest the view is drawn as it is.
         if shown == state(nil) { return layout.render(in: rect, proposal: proposal) }

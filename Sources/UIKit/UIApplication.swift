@@ -12,7 +12,8 @@ public func UIApplicationMain(
     _ principalClassName: String?,
     _ delegateClassName: String?
 ) -> Int32 {
-    MainActor.assumeIsolated {
+    NashiCostParts.enteredMain()
+    return MainActor.assumeIsolated {
         let principal: UIApplication.Type
         if let principalClassName {
             guard let type = NSClassFromString(principalClassName) as? UIApplication.Type else {

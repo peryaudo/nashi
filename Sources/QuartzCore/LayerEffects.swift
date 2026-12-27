@@ -121,6 +121,8 @@ private func nashiApply(_ matrix: [CGFloat], to pixels: UnsafeMutablePointer<UIn
 /// Gaussian whose standard deviation is the radius.
 private func nashiCastShadow(in pixels: UnsafeMutablePointer<UInt8>, width: Int, height: Int,
                              color: [CGFloat], alpha: CGFloat, sigma: CGFloat, dx: Int, dy: Int) {
+    let cost = NashiCostParts.begin(.paintShadows)
+    defer { NashiCostParts.end(cost) }
     guard sigma <= 512, abs(dx) <= 1 << 20, abs(dy) <= 1 << 20 else {
         nashiUnimplemented("View.shadow(color:radius:x:y:)")
     }

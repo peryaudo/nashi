@@ -847,6 +847,8 @@ public final class CGContext: Hashable {
     }
 
     private func beginLayer(_ operation: String) {
+        let cost = NashiCostParts.begin(.paintGroups)
+        defer { NashiCostParts.end(cost) }
         guard storedBitsPerComponent == 8 else { nashiUnimplemented(operation) }
         let (pixels, overflow) = pixelWidth.multipliedReportingOverflow(by: pixelHeight)
         guard !overflow, pixels <= Int.max / 4, let buffer = calloc(pixels, 4) else {
@@ -862,6 +864,8 @@ public final class CGContext: Hashable {
 
     public func endTransparencyLayer() {
         guard let layer = layers.popLast() else { return }
+        let cost = NashiCostParts.begin(.paintGroups, counting: false)
+        defer { NashiCostParts.end(cost) }
         defer { free(layer.storage) }
         restoreGState()
         maskLayer(layer.storage)

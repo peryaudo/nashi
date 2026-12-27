@@ -212,7 +212,7 @@ private func bitmap(of window: UIWindow) -> Result<(width: UInt32, height: UInt3
     window.setScreenPictureContents(false)
     context.translateBy(x: bounds.origin.x - window.frame.origin.x, y: bounds.origin.y - window.frame.origin.y)
     drawKeyboard(in: context, over: window)
-    drawSystemChrome(in: context, over: window)
+    NashiCostParts.measure(.statusBar) { drawSystemChrome(in: context, over: window) }
     nashiPaintCounts.report()
     var rgba = withExtendedLifetime(context) {
         Array(UnsafeRawBufferPointer(start: data, count: byteCount))

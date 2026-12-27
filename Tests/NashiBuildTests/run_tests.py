@@ -45,6 +45,8 @@ from hang_limit import HANG_LIMIT
 APART = {
     "test_unscaled_image_draw.UnscaledImageDrawTests.test_full_screen_draw_processor_cost":
         "measures the processor time of unscaled bitmap draws",
+    "test_cost_by_parts.CostByPartsTests":
+        "compares the app's CPU report with its process accounting",
     "test_audio.AudioDeviceTests":
         "reads a sound device at the pace it plays and measures how long each sound lasts",
     "test_network_live.NetworkLiveTests":

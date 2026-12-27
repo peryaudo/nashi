@@ -67,6 +67,8 @@ extension CGContext {
     func castShadow(of shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool,
                     alpha: CGFloat) {
         guard let shadow = state.shadow, casts(shape.finiteContours.controlBounds, shadow) else { return }
+        let cost = NashiCostParts.begin(.paintShadows)
+        defer { NashiCostParts.end(cost) }
         let region = shadowRegion(shadow)
         let margin = CGFloat(shadow.radius)
         let moved = shape.applying(CGAffineTransform(translationX: shadow.x + margin, y: shadow.y + margin))
@@ -81,6 +83,8 @@ extension CGContext {
     func castImageShadow(of image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
                          sourceMap: LayerImageSourceMap?) {
         guard let shadow = state.shadow, byTiling || casts(rect.applying(deviceTransform), shadow) else { return }
+        let cost = NashiCostParts.begin(.paintShadows)
+        defer { NashiCostParts.end(cost) }
         let region = shadowRegion(shadow)
         guard let scratch = CGContext(data: nil, width: region.width, height: region.height,
                                       bitsPerComponent: 8, bytesPerRow: region.width * 4,
@@ -104,6 +108,8 @@ extension CGContext {
     // A transparency layer casts as one object by its alpha (D9).
     func castLayerShadow(of layer: UnsafeMutableRawPointer) {
         guard let shadow = state.shadow else { return }
+        let cost = NashiCostParts.begin(.paintShadows)
+        defer { NashiCostParts.end(cost) }
         let region = shadowRegion(shadow)
         guard abs(shadow.x) < CGFloat(region.width), abs(shadow.y) < CGFloat(region.height) else { return }
         let dx = Int(shadow.x) + shadow.radius, dy = shadow.radius - Int(shadow.y)

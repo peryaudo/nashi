@@ -358,7 +358,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
     /// A scale and its anchor are shown part of the way while a change of them is animated.
     @MainActor private static func shown(_ effect: Effect, of node: ViewNode, engine: ViewEngine) -> Effect {
         guard case let .scale(x, y, anchor) = effect else { return effect }
-        let values = engine.animation.shown([x, y, anchor.x, anchor.y].map(Double.init), of: node, engine: engine)
+        let values = engine.animation.shown([x, y, anchor.x, anchor.y].map(Double.init), of: node, engine: engine, costPart: .passScale)
         return .scale(x: values[0], y: values[1], anchor: UnitPoint(x: values[2], y: values[3]))
     }
 

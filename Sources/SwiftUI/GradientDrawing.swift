@@ -116,6 +116,8 @@ extension ShapePaint {
         let key = ShapeRaster.Key(elements: path.elements, operation: operation, color: color?.cgColor,
                                   gradient: gradient, mapping: mapping, region: region, scale: scale)
         if let kept, kept.key == key { return kept.image }
+        let cost = NashiCostParts.begin(.paintShapes)
+        defer { NashiCostParts.end(cost) }
         nashiPaintCounts.add(.shapes)
         // A gradient takes the coverage of a mask of any opaque color.
         guard let mask = path.image(operation, color: (color ?? .white).cgColor, region: region, scale: scale) else { return nil }

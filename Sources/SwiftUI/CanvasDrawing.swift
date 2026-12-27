@@ -1091,6 +1091,13 @@ extension GraphicsContext {
     }
 
     @MainActor internal func draw(_ path: Path, _ operation: ShapeOperation, _ shading: Shading) {
+        let part: NashiCostPart
+        switch operation {
+        case .fill: part = .graphicsFill
+        case .stroke: part = .graphicsStroke
+        }
+        let cost = NashiCostParts.begin(part)
+        defer { NashiCostParts.end(cost) }
         guard let edges = path.paintedEdges(operation) else { return }
         let geometry = surface.geometry
         let device = geometry.device(state.transform)
@@ -1109,6 +1116,8 @@ extension GraphicsContext {
             let trial = PixelRect(x: area.x, y: area.y, width: 1, height: 1)
             let transform = geometry.bitmapTransform(device, region: trial).concatenating(.identity)
             surface.trials.check(path: path, style: style, transform: transform) {
+                let trialCost = NashiCostParts.begin(.trialStroke)
+                defer { NashiCostParts.end(trialCost) }
                 surface.trialBitmap()
                 _ = geometry.coverage(of: path, operation, device: device, region: trial, exact: true)
             }
@@ -1117,6 +1126,8 @@ extension GraphicsContext {
         let paint = paint(shading, bounds: pathBounds)
         let composition = composition(paintAlpha: paint.alpha, over: area)
         surface.record(clip: state.clip, widens: widens, .apart { exact in
+            let deferredCost = NashiCostParts.begin(part, counting: false)
+            defer { NashiCostParts.end(deferredCost) }
             let coverage = geometry.coverage(of: path, operation, device: device, region: area, exact: exact)
             return composition.composites(colors(paint, device: device, region: area, coverage: coverage, exact: exact),
                                           of: area, coverage: coverage, exact: exact)
@@ -1137,6 +1148,8 @@ extension GraphicsContext {
         let composition = composition(paintAlpha: 1, over: grown)
         let geometry = layer.geometry, operations = layer.operations, layerWidens = layer.widens
         surface.record(clip: state.clip, widens: widens, holding: layer.held, .inPlace { exact in
+            let cost = NashiCostParts.begin(.graphicsLayer, counting: false)
+            defer { NashiCostParts.end(cost) }
             var pixels = CanvasBitmap(geometry, painting: operations, exact: exact || layerWidens).pixels()
             if !composition.filters.isEmpty {
                 var padded = Pixels(grown)
@@ -1178,9 +1191,11 @@ extension GraphicsContext {
             let trial = PixelRect(x: middle.x + 1, y: middle.y + 1, width: 1, height: 1)
             let transform = geometry.bitmapTransform(device, region: trial).concatenating(.identity)
             surface.trials.check(image: image, rect: rect, transform: transform) {
-                if let context = geometry.probe(device, region: trial) {
-                    surface.trialBitmap()
-                    draw(context)
+                NashiCostParts.measure(.trialImage) {
+                    if let context = geometry.probe(device, region: trial) {
+                        surface.trialBitmap()
+                        draw(context)
+                    }
                 }
             }
         }
@@ -1189,6 +1204,8 @@ extension GraphicsContext {
         requireDrawable(area, merges: true)
         let composition = composition(paintAlpha: paint?.alpha ?? 1, over: area)
         surface.record(clip: state.clip, widens: widens, holding: (made?.data.count ?? 0) * 4, .inPlace { exact in
+            let cost = NashiCostParts.begin(.graphicsImage, counting: false)
+            defer { NashiCostParts.end(cost) }
             var pixels = (made ?? object()).data
             let coverage = pixels.map { UInt8(truncatingIfNeeded: $0 >> 24) }
             if let paint {
@@ -1207,6 +1224,8 @@ extension GraphicsContext {
     }
 
     @MainActor internal func drawImage(_ image: ResolvedImage, in rect: CGRect, style: FillStyle) {
+        let cost = NashiCostParts.begin(.graphicsImage)
+        defer { NashiCostParts.end(cost) }
         guard style.isAntialiased else { nashiUnimplemented("GraphicsContext.draw(_:in:style:)") }
         let source = image.image
         let dark = state.environment.colorScheme == .dark
@@ -1222,6 +1241,8 @@ extension GraphicsContext {
     }
 
     @MainActor internal func drawText(_ text: ResolvedText, in rect: CGRect) {
+        let cost = NashiCostParts.begin(.graphicsText)
+        defer { NashiCostParts.end(cost) }
         guard !text.content.isEmpty else { return }
         let lines = Text.layout(text.content, font: text.font, face: text.face, proposal: rect.size,
                                 alignment: text.alignment, direction: text.direction).lines
@@ -1246,14 +1267,18 @@ extension GraphicsContext {
         let trial = PixelRect(x: area.x, y: area.y, width: 1, height: 1)
         let transform = geometry.bitmapTransform(device, region: trial).concatenating(.identity)
         surface.trials.check(text: text, lines: lines, origin: rect.origin, transform: transform) {
-            if let context = geometry.probe(device, region: trial) {
-                surface.trialBitmap()
-                fill(context)
+            NashiCostParts.measure(.trialText) {
+                if let context = geometry.probe(device, region: trial) {
+                    surface.trialBitmap()
+                    fill(context)
+                }
             }
         }
         let paint = paint(shading, bounds: rect)
         let composition = composition(paintAlpha: paint.alpha, over: area)
         surface.record(clip: state.clip, widens: widens, .inPlace { exact in
+            let deferredCost = NashiCostParts.begin(.graphicsText, counting: false)
+            defer { NashiCostParts.end(deferredCost) }
             guard let context = geometry.drawingContext(device, region: area) else { return [] }
             fill(context)
             let coverage = alphas(context, area)

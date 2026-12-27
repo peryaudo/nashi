@@ -507,6 +507,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
 
     private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {
+        let cost = NashiCostParts.begin(.imageDecode)
+        defer { NashiCostParts.end(cost) }
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               // An image without pixels (ImageSource U65) is read as a partial JPEG too.
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil).flatMap({ $0.dataProvider?.nashiBytes == nil ? nil : $0 })

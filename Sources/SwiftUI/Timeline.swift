@@ -179,7 +179,7 @@ extension TimelineView: LayoutView where Content : View {
             let date = timeline.date
             node.body = EvaluationContext.deferredOwner.withValue(closureOwner?.value) {
                 EvaluationContext.evaluate(on: node) {
-                    withObservationTracking { content(date) } onChange: { [weak node] in
+                    withObservationTracking { NashiCostParts.measure(.timeline) { content(date) } } onChange: { [weak node] in
                         node?.invalidateObservedProperty()
                     }
                 }
@@ -315,6 +315,7 @@ extension TimelineView: LayoutView where Content : View {
         advance(to: max(now, due))
         arm()
         if schedule is AnimationTimelineSchedule, AnimationClock.joinDueFrame(node, at: now) { return }
+        if NashiCostParts.enabled { node.engine?.timelinePassPending = true }
         node.inputChanged()
     }
 }

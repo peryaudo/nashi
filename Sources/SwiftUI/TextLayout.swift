@@ -98,7 +98,9 @@ extension Text {
     @MainActor internal static func measure(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                             alignment: TextAlignment, direction: LayoutDirection,
                                             modifiers: TextLayoutModifiers = .init()) -> CGSize {
-        layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers).size
+        NashiCostParts.measure(.textMeasure) {
+            layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers).size
+        }
     }
 
     // A named face falls back to the system font's Latin face, then both to its cascade. A
@@ -131,6 +133,8 @@ extension Text {
     @MainActor static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                           alignment: TextAlignment, direction: LayoutDirection,
                                           modifiers: TextLayoutModifiers = .init()) -> TextLayoutResult {
+        let cost = NashiCostParts.begin(.textLayout)
+        defer { NashiCostParts.end(cost) }
         let text = modifiers.cased(text)
         let key = TextLayoutKey(text, font: font, face: face, proposal: proposal, alignment: alignment,
                                 direction: direction, modifiers: modifiers, scale: UIScreen.main.scale)
@@ -246,6 +250,8 @@ extension Text {
                       space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
         }
         let whole: @MainActor () -> CGImage = {
+            let cost = NashiCostParts.begin(.paintTexts)
+            defer { NashiCostParts.end(cost) }
             nashiPaintCounts.add(.texts)
             guard let context = bitmap(width, height) else { nashiUnimplemented("Text") }
             nashiTextPaintings += 1

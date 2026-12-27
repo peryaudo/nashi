@@ -74,7 +74,7 @@ extension ViewEngine {
         animation.beginFrame()
         for part in solidColorParts where part.value.isRunning {
             part.show(at: AnimationClock.frame)
-            if part.value.isRunning { animation.stillMoving(part.value) }
+            if part.value.isRunning { animation.stillMoving(part.value, costPart: .passColor) }
         }
         return true
     }
@@ -90,7 +90,7 @@ extension ViewEngine {
         for part in fadingParts.filter({ $0.value.isRunning }) {
             let shown = part.value.shown([part.target], animation: nil, frame: AnimationClock.frame)[0]
             part.show(FadingPart.alpha(shown.isFinite ? shown : part.target))
-            if part.value.isRunning { animation.stillMoving(part.value) }
+            if part.value.isRunning { animation.stillMoving(part.value, costPart: .passOpacity) }
         }
         return true
     }

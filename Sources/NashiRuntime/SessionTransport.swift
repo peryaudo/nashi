@@ -238,7 +238,7 @@ public final class SessionTransport {
         var length = UInt64(bytes.count).bigEndian
         let header = [status] + withUnsafeBytes(of: &length) { Array($0) }
         guard sendBytes(client, header) else { return }
-        _ = sendBytes(client, bytes)
+        if sendBytes(client, bytes) { NashiCostParts.report() }
     }
 
     private static func sendBytes(_ client: Int32, _ bytes: [UInt8]) -> Bool {

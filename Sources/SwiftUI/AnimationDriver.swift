@@ -198,6 +198,8 @@ internal enum CurrentTransaction {
             return !window.isHidden
         }
         for case let engine? in watched.map(\.engine) {
+            let cost = NashiCostParts.begin(.animationSteps)
+            defer { NashiCostParts.end(cost) }
             if engine.drawFadingFrame() || engine.drawSolidColorFrame() { continue }
             engine.animation.drawingClockFrame(at: date) {
                 engine.host?.setNeedsLayout()
@@ -310,11 +312,21 @@ internal struct AnimatableVector: VectorArithmetic {
     private(set) var pass = 0
     private(set) var moving = false
     private(set) var clockFrameDate: Date?
+    private(set) var costPass: NashiCostPart?
+    private var movingCostParts: Set<NashiCostPart> = []
 
     func drawingClockFrame(at date: Date?, _ draw: () -> Void) {
         let previous = clockFrameDate
+        let previousCostPass = costPass
         clockFrameDate = date
-        defer { clockFrameDate = previous }
+        if NashiCostParts.enabled {
+            costPass = [.passOffset, .passScale, .passOther, .passColor, .passOpacity]
+                .first(where: movingCostParts.contains) ?? .passOther
+        }
+        defer {
+            clockFrameDate = previous
+            costPass = previousCostPass
+        }
         draw()
     }
     /// The values that the last pass or frame left on their way.
@@ -327,13 +339,15 @@ internal struct AnimatableVector: VectorArithmetic {
         pass += 1
         moving = false
         movingValues = []
+        movingCostParts.removeAll()
         if !followsChange { journal.discard() }
         transaction = journal.begin()
     }
 
-    func stillMoving(_ value: AnimatedValue) {
+    func stillMoving(_ value: AnimatedValue, costPart: NashiCostPart = .passOther) {
         moving = true
         movingValues.insert(ObjectIdentifier(value))
+        if NashiCostParts.enabled { movingCostParts.insert(costPart) }
     }
 
     /// Whether nothing is on its way but some of `values`.
@@ -344,6 +358,7 @@ internal struct AnimatableVector: VectorArithmetic {
     func beginFrame() {
         moving = false
         movingValues = []
+        movingCostParts.removeAll()
     }
 
     /// After the drawing and before any action, which sees every state as it is.
@@ -395,7 +410,7 @@ internal struct AnimatableVector: VectorArithmetic {
 
     /// What is shown of `target`, the value of `node`. A node over several rects, as a frame over
     /// several members, is one value only for the first of a pass: `once` leaves the others as they are.
-    func shown(_ target: [Double], of node: ViewNode, engine: ViewEngine, once: Bool = false) -> [Double] {
+    func shown(_ target: [Double], of node: ViewNode, engine: ViewEngine, once: Bool = false, costPart: NashiCostPart = .passOther) -> [Double] {
         // A measurement or a hidden drawing is no frame of the view.
         guard engine.isRendering, !HiddenLayout.active else { return target }
         guard let value = node.animated else {
@@ -406,7 +421,7 @@ internal struct AnimatableVector: VectorArithmetic {
         if once && value.pass == pass && !value.shows(target) { return target }
         value.pass = pass
         let result = value.shown(target, animation: transaction.animation, frame: AnimationClock.frame)
-        if value.isRunning { stillMoving(value) }
+        if value.isRunning { stillMoving(value, costPart: costPart) }
         // A value on the way, unlike its ends, may be one that nothing can draw.
         return result.allSatisfy(\.isFinite) ? result : target
     }
@@ -463,7 +478,7 @@ extension ViewEngine {
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return color }
         let model = Oklab.components(red: Double(red), green: Double(green), blue: Double(blue)) + [Double(alpha)]
-        let shown = animation.shown(model, of: node, engine: self)
+        let shown = animation.shown(model, of: node, engine: self, costPart: .passColor)
         let displayed = SolidColorPart.color(shown, model: model, original: color)
         if let layer = solidLayer, isRendering, let value = node.animated,
            value.pass == animation.pass, value.isRunning {
@@ -480,13 +495,13 @@ extension ViewEngine {
 
     /// Draws the content of an offset modifier.
     func drawOffset(_ distance: CGSize, of node: ViewNode, in rect: CGRect, environment: EnvironmentValues, _ draw: (CGRect) -> Preferences) -> Preferences {
-        let values = animation.shown([distance.width, distance.height].map(Double.init), of: node, engine: self)
+        let values = animation.shown([distance.width, distance.height].map(Double.init), of: node, engine: self, costPart: .passOffset)
         let moved = CGSize(width: environment.layoutDirection == .rightToLeft ? -values[0] : values[0], height: values[1])
         return animation.drawing(movedBy: moved) { draw(rect.offsetBy(dx: moved.width, dy: moved.height)) }
     }
 
     func animatedOpacity(_ opacity: Double, of node: ViewNode) -> Double {
-        animation.shown([opacity], of: node, engine: self)[0]
+        animation.shown([opacity], of: node, engine: self, costPart: .passOpacity)[0]
     }
 
     /// Draws a frame modifier laid out in `rect`. While its rect moves, its content is laid out in the

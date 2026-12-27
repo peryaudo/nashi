@@ -883,7 +883,7 @@ private struct StyledPictureKey: Hashable {
     let key = StyledPictureKey(layout: kept.key, numbers: TextPictureKey.placing(rect, visible: visible), colors: colors)
     if let image = StyledCache.pictures[key] { return image }
     nashiPaintCounts.add(.texts)
-    let image = painted()
+    let image = NashiCostParts.measure(.paintTexts) { painted() }
     StyledCache.pictures.keep(image, for: key, holding: Int(pixels.rounded(.up)) * 4)
     return image
 }
@@ -891,6 +891,8 @@ private struct StyledPictureKey: Hashable {
 @MainActor private func styledLayout(_ runs: [StyledRun], empty: StyledRun, proposal: CGSize,
                                      alignment: TextAlignment, direction: LayoutDirection,
                                      modifiers: TextLayoutModifiers) -> StyledLayout {
+    let cost = NashiCostParts.begin(.textLayout)
+    defer { NashiCostParts.end(cost) }
     let scale = UIScreen.main.scale
     func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
     let text = runs.map(\.string).joined()
@@ -1187,7 +1189,7 @@ extension ViewEngine {
         }
         let sizing: (CGSize) -> CGSize = uniform
             ? { Text.measure(content, font: first.font, face: first.face, proposal: $0, alignment: alignment, direction: direction, modifiers: modifiers) }
-            : { styled($0).layout.size }
+            : { proposal in NashiCostParts.measure(.textMeasure) { styled(proposal).layout.size } }
         var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: sizing,
                                 rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil,
                                 textSpacing: TextSpacing(font: first.font, scale: UIScreen.main.scale), draw: { rect, proposal in

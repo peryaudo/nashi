@@ -436,6 +436,8 @@ extension CGContext {
     package func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, forLayer: Bool,
                            sourceMap: LayerImageSourceMap? = nil, mapKey: [CGFloat]? = nil,
                            filtersReductions: Bool = true, useUnscaledRows: Bool = true) {
+        let paintCost = forLayer ? NashiCostParts.begin(.paintImages) : nil
+        defer { NashiCostParts.end(paintCost) }
         let api = forLayer ? "CALayer.render(in:)" : "CGContext.draw(_:in:byTiling:)"
         imageWeightComputations = 0
         imageComponentConversions = 0
@@ -590,6 +592,8 @@ extension CGContext {
                 sampled!.words = [UInt32](repeating: 0, count: box.width * box.height)
             }
         }
+        let scaleCost = forLayer && resamples ? NashiCostParts.begin(.imageScale) : nil
+        defer { NashiCostParts.end(scaleCost) }
         if resamples { nashiPaintCounts.add(.images) }
         defer { if let key, let sampled { SampledImagesKept.keep(sampled, for: key) } }
 

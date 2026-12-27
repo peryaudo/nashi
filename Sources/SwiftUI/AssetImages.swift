@@ -200,6 +200,8 @@ extension Image {
             }
             let from = (width: Int(sourceWidth), height: Int(sourceHeight)), to = (width: Int(width), height: Int(height))
             let drawn = PaintedOnce {
+                let cost = NashiCostParts.begin(.imageScale)
+                defer { NashiCostParts.end(cost) }
                 let bitmap = level == .high && (to.width < from.width || to.height < from.height)
                     ? Self.reducedSmoothly(image, scheme: scheme, from: from, to: to)
                     : Self.sampled(image, scheme: scheme, from: from, to: to, nearest: nearest)

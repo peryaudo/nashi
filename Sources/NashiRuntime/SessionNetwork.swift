@@ -50,7 +50,8 @@ public final class SessionNetwork: @unchecked Sendable {
         set(online: online).notify(queue: .global()) {
             // Success with an empty payload: a status byte and an eight byte length, all zero.
             let response = [UInt8](repeating: 0, count: 9)
-            _ = response.withUnsafeBytes { send(client, $0.baseAddress, $0.count, Int32(MSG_NOSIGNAL)) }
+            let written = response.withUnsafeBytes { send(client, $0.baseAddress, $0.count, Int32(MSG_NOSIGNAL)) }
+            if written == response.count { NashiCostParts.report() }
             close(client)
         }
     }

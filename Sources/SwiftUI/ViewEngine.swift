@@ -130,6 +130,7 @@ internal struct SafeArea {
     private var layoutRounds = LayoutRounds()
     // Whether state or the environment changed since the last pass, and before the pass under way.
     var changePending = false
+    var timelinePassPending = false
     private(set) var passFollowsChange = false
     private var preferenceActions: [() -> Void] = []
     private var updateActions: [() -> Void] = []
@@ -205,6 +206,8 @@ internal struct SafeArea {
         }
     }
     func sizeThatFits(_ view: any View, proposal: CGSize) -> CGSize {
+        let cost = NashiCostParts.begin(.layout)
+        defer { NashiCostParts.end(cost) }
         defer { finish(root, measuring: true) }
         let layout = EvaluationContext.atRoot { build(view, node: root, environment: rootEnvironment(), revision: rootRevision) }
         let insets = host?.safeAreaInsets ?? .zero
@@ -368,6 +371,15 @@ internal struct SafeArea {
         var passes = 0
         let reportPasses = getenv("NASHI_CANVAS_COUNTS") != nil
         repeat {
+            let cause: NashiCostPart
+            if !hasRendered && passes == 0 { cause = .passInitial }
+            else if passes == 0, let step = animation.costPass { cause = step }
+            else if timelinePassPending { cause = .passTimeline }
+            else if changePending { cause = .passState }
+            else { cause = .passLayout }
+            timelinePassPending = false
+            let cost = NashiCostParts.begin(cause)
+            defer { NashiCostParts.end(cost) }
             passes += 1
             renderRequested = false
             requestedFrame = nil
@@ -406,14 +418,16 @@ internal struct SafeArea {
             fadingParts.removeAll()
             solidColorParts.removeAll()
             framesNeedPasses = false
-            let rendered = EvaluationContext.atRoot {
-                let environment = rootEnvironment()
-                let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
-                drawRemainingDepartures()
-                let preferences = layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment), proposal: currentFrame.size)
-                // Those of content built while drawing, as a geometry reader's, have no layout around.
-                drawRemainingDepartures()
-                return preferences
+            let rendered = NashiCostParts.measure(.layout) {
+                EvaluationContext.atRoot {
+                    let environment = rootEnvironment()
+                    let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
+                    drawRemainingDepartures()
+                    let preferences = layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment), proposal: currentFrame.size)
+                    // Those of content built while drawing, as a geometry reader's, have no layout around.
+                    drawRemainingDepartures()
+                    return preferences
+                }
             }
             if !fadingParts.allSatisfy(\.isHeld) ||
                 !solidColorParts.allSatisfy({ $0.layer.backgroundColor == $0.initial }) {
@@ -959,8 +973,8 @@ internal struct SafeArea {
             node.previous = evaluatedInput
             node.body = EvaluationContext.evaluate(on: node) {
                 let prepared = updated(mounted, initial: initial)
-                if !node.externalProperties.values.contains(where: { $0 is any ExternalMountStorage }) { return animation.followingModel(of: node) { prepared.body } }
-                return withObservationTracking { prepared.body } onChange: { [weak node] in
+                if !node.externalProperties.values.contains(where: { $0 is any ExternalMountStorage }) { return animation.followingModel(of: node) { NashiCostParts.measure(.bodies) { prepared.body } } }
+                return withObservationTracking { NashiCostParts.measure(.bodies) { prepared.body } } onChange: { [weak node] in
                     node?.invalidateObservedProperty()
                 }
             }

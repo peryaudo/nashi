@@ -83,7 +83,7 @@ private final class DefaultAppDelegate: NSObject, UIApplicationDelegate {}
         let mounted = engine.prepare(scene, node: node, environment: environment, inputChanged: !initial)
         node.dirty = false
         return EvaluationContext.evaluate(on: node) {
-            content(of: engine.updated(mounted, initial: initial).body, parent: node)
+            content(of: NashiCostParts.measure(.bodies) { engine.updated(mounted, initial: initial).body }, parent: node)
         }
     }
 }
@@ -145,7 +145,7 @@ extension Group: LaunchScene where Content: Scene {
         node.dirty = false
         let content = EvaluationContext.atRoot {
             EvaluationContext.evaluate(on: node) {
-                evaluation.content(of: engine.updated(mounted, initial: initial).body, parent: node)
+                evaluation.content(of: NashiCostParts.measure(.bodies) { engine.updated(mounted, initial: initial).body }, parent: node)
             }
         }
         node.finishVisits()
@@ -176,6 +176,7 @@ extension Group: LaunchScene where Content: Scene {
 
 public extension App {
     @MainActor @preconcurrency static func main() {
+        NashiCostParts.enteredMain()
         AppDelegateStorage.beginLaunch()
         let launch = AppLaunch<Self>()
         let delegate = AppDelegateStorage.finishLaunch()

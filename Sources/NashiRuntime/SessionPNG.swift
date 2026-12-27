@@ -5,6 +5,8 @@ internal import CNashiPNG
 
 // SessionRequests.md: tightly packed, straight-alpha RGBA from the upper left.
 public func encodeSessionPNG(width: UInt32, height: UInt32, rgba: [UInt8]) -> [UInt8]? {
+    let cost = NashiCostParts.begin(.png)
+    defer { NashiCostParts.end(cost) }
     let (pixels, overflow) = Int(width).multipliedReportingOverflow(by: Int(height))
     let (bytes, byteOverflow) = pixels.multipliedReportingOverflow(by: 4)
     guard width > 0, height > 0, !overflow, !byteOverflow, bytes == rgba.count else { return nil }
