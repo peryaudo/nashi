@@ -70,6 +70,7 @@ class LandRecordsTests(unittest.TestCase):
     writes = scratch.LandBuildsTests.writes
     builds = scratch.LandBuildsTests.builds
     on_main = scratch.LandBuildsTests.on_main
+    occupy_check_place = scratch.LandBuilds.occupy_check_place
 
     def setUp(self):
         scratch.LandBuildsTests.setUp(self)
@@ -162,6 +163,16 @@ class LandRecordsTests(unittest.TestCase):
                 self.resolve(self.both([path]))
                 self.assert_kept()
                 self.assertEqual(self.git("show", "main:" + path), "main\nitem\n")
+
+    def test_a_landing_that_keeps_its_check_does_not_queue_on_a_full_machine(self):
+        self.stopped_after_a_passed_check()
+        self.resolve(self.both(["DECISIONS.md"]))
+        self.occupy_check_place()
+        report = self.land()
+        self.assertEqual(report["status"], "merged", report)
+        self.assertEqual(report["judged"]["way"], "kept", report)
+        self.assertNotIn("check_wait_s", report)
+        self.assertEqual((self.runs("checks"), self.runs("records")), (1, 1))
 
     def test_conflicts_in_all_record_files_keep_the_check_and_the_build_of_new_code_still_runs(self):
         self.stopped_after_a_passed_check(RECORDS, main_also=self.writes("Sources/other.swift"))

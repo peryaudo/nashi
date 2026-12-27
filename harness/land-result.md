@@ -37,10 +37,12 @@ the subsequent landing build use no check place.
 
 After admission, landing rebases onto current main and tries clashes
 before it starts the check. A rebase conflict is reported immediately.
-If landing must wait for another item, it yields its place and temporarily
-withdraws its clash record. After that wait it seeks admission again
-before refreshing the rebase and comparisons. The later build line and
-the wait for a clean root take no check place.
+If landing must wait for another item, it yields its place and keeps the
+same clash record locked. After that wait it seeks admission again before
+refreshing the rebase and comparisons. If a trial ends a running check
+early, landing reports any rebase stop before seeking admission again.
+Keeping a passed check, the later build line and the wait for a clean
+root take no check place.
 
 `check_wait_s` is the sum of the waits for check admission in the attempt.
 The run log records `waiting for a place to check (<number> ahead)` on

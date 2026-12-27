@@ -59,6 +59,7 @@ exit 3
 ''',
     "harness/limited": '#!/bin/sh\nexec "$@"\n',
     "harness/push-main": "#!/bin/sh\nexit 0\n",
+    "tools/load": "print('false')\n",
     "tools/claudemd-check": "#!/bin/sh\necho 'missing notice'; exit 1\n",
     ".gitignore": ".build/\n.worktrees/\n.git-bin/\nharness/state/\n__pycache__/\n",
     "BACKLOG.md": "- [ ] fix Demo/First -- one\n- [ ] fix Demo/Second -- two\n",
@@ -103,6 +104,17 @@ class LandBuilds(unittest.TestCase):
     def write(self, path, text):
         (self.root / path).parent.mkdir(parents=True, exist_ok=True)
         (self.root / path).write_text(text)
+
+    def occupy_check_place(self):
+        """Hold the only check place with a live ticket on the fixture's busy machine."""
+        directory = self.root / ".git/nashi-check-active"
+        directory.mkdir(exist_ok=True)
+        path = directory / f"{time.monotonic_ns():020d}-{os.getpid()}"
+        ticket = self.enterContext(path.open("x"))
+        fcntl.flock(ticket, fcntl.LOCK_EX)
+        ticket.write("Demo/Holder")
+        ticket.flush()
+        self.env["NASHI_FULL_CPU_CHECKS"] = "1"
 
     def item(self, name, path, text):
         subprocess.run(["harness/item", "start", "Demo/" + name], cwd=self.root, env=self.env, check=True,

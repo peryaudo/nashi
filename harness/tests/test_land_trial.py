@@ -48,6 +48,7 @@ class LandTrialTests(unittest.TestCase):
     on_main = scratch.LandBuilds.on_main
     start = scratch.LandBuildsTests.start
     wait_for = scratch.LandBuildsTests.wait_for
+    occupy_check_place = scratch.LandBuilds.occupy_check_place
 
     def setUp(self):
         scratch.LandBuilds.setUp(self)
@@ -179,6 +180,22 @@ class LandTrialTests(unittest.TestCase):
         self.assertIs(report["pending"], True)
         self.assertEqual(self.git("diff", "--name-only", "--diff-filter=U", where=self.wt), "lib/shared.txt\n")
         self.assertEqual(self.left(), [])
+
+    def test_an_early_conflict_is_reported_while_another_check_holds_the_place(self):
+        self.item(self.ours())
+        self.env["NASHI_FULL_CPU_CHECKS"] = "1"
+        self.check_does("touch .git/check-started", self.wait_until("[ -f .git/other-check ]"),
+                        self.theirs(), f"sleep {SLEEP}")
+        landing = self.start("First")
+        self.wait_for((self.root / ".git/check-started").exists, landing)
+        self.occupy_check_place()
+        self.write(".git/other-check", "")
+        out, err = landing.communicate(timeout=HANG_LIMIT)
+        self.assertTrue(out, err)
+        report = json.loads(out)
+        self.assertEqual(report["status"], "conflict", report)
+        self.assertEqual(report["early"]["paths"], ["lib/shared.txt"])
+        self.assertFalse(self.finished())
 
     def test_a_main_that_moves_twice_is_tried_twice(self):
         self.item(self.ours())

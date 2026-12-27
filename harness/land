@@ -939,6 +939,7 @@ def main():
     place = None
     built = None
     changed = []
+    kinds = []
 
     def leave_check_line():
         nonlocal place
@@ -946,37 +947,38 @@ def main():
             place.close()
             place = None
 
-    def before_clash_wait():
-        # A landing with a dependency is neither a check nor a peer others should wait for.
-        leave_check_line()
-        landing.release()
+    def refresh(*, after_early=False):
+        nonlocal built, changed, kinds
+        onto = git(root, "rev-parse", "refs/heads/main").stdout.strip() if after_early else None
+        if stopped := rebase(root, wt, item):
+            status, fields = stopped
+            if status == "conflict" and after_early:
+                fields["early"] = stopped_at(onto, fields)
+            return end(status, **fields)
+        built = main_of_tip()
+        changed = changed_paths("main...HEAD")
+        backlog = git(root, "cat-file", "blob", "refs/heads/main:BACKLOG.md").stdout
+        kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), backlog, re.M)
+        if any(JUDGES.match(path) for path in changed) and not (
+                item.startswith("harness/") and [kind for kind, _ in kinds] == ["fix"]):
+            return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
+        return None
 
-    def prepare(*, needs_check=False, after_early=False):
-        nonlocal place, built, changed
+    def prepare(*, admit=True, refreshed=False):
+        nonlocal place
         while True:
-            if needs_check or not waited_check(wt, continued):
+            if admit:
                 try:
                     place, seconds = landing_line.enter_check(root, item, landing_clashes.log)
                 except (landing_line.LineError, OSError) as error:
                     return end("error", reason=f"could not wait for a place to check: {error}")
                 answer["check_wait_s"] = round(answer.get("check_wait_s", 0.0) + seconds, 1)
-            onto = git(root, "rev-parse", "refs/heads/main").stdout.strip()
-            if stopped := rebase(root, wt, item):
+            if not refreshed and (result := refresh()) is not None:
                 leave_check_line()
-                status, fields = stopped
-                if status == "conflict" and after_early:
-                    fields["early"] = stopped_at(onto, fields)
-                return end(status, **fields)
-            built = main_of_tip()
-            changed = changed_paths("main...HEAD")
-            backlog = git(root, "cat-file", "blob", "refs/heads/main:BACKLOG.md").stdout
-            kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), backlog, re.M)
-            if any(JUDGES.match(path) for path in changed) and not (
-                    item.startswith("harness/") and [kind for kind, _ in kinds] == ["fix"]):
-                leave_check_line()
-                return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
+                return result
+            refreshed = False
             try:
-                clashes, seconds = landing.wait(lambda paths: redacted(root, item, paths), before_clash_wait)
+                clashes, seconds = landing.wait(lambda paths: redacted(root, item, paths), leave_check_line)
             except (landing_clashes.ClashError, OSError) as error:
                 leave_check_line()
                 return end("error", reason=f"could not compare the declarations of landing items: {error}")
@@ -991,8 +993,13 @@ def main():
             answer.setdefault("clashes", []).extend(clashes)
             answer["clash_wait_s"] = round(answer.get("clash_wait_s", 0.0) + seconds, 1)
 
-    if (result := prepare()) is not None:
-        return result
+    def kept_check():
+        if kept := waited_check(wt, continued):
+            why = (f"main lists by now every case that failed the check of {kept['tip'][:10]}" if continued else
+                   f"the check of {kept['tip'][:10]} passed, and the landing only waited for a clean root since")
+            return kept, why
+        return keeps_check(root, wt, item)
+
     os.makedirs(os.path.dirname(output), exist_ok=True)
     phases = Path(wt, ".build", "check-phases.json")
 
@@ -1027,20 +1034,25 @@ def main():
             pass
         return status
 
-    if kept := waited_check(wt, continued):
-        why = (f"main lists by now every case that failed the check of {kept['tip'][:10]}" if continued else
-               f"the check of {kept['tip'][:10]} passed, and the landing only waited for a clean root since")
-    else:
-        kept, why = keeps_check(root, wt, item)
-    if kept is not None:
-        leave_check_line()
-        if kept["stopped"] and judge("check-records") != 0:
+    kept = why = None
+    record, _ = read_passed(wt)
+    if waited_check(wt, continued) or (record and record["stopped"] and not record["elsewhere"]
+                                      and not record["broken"] and record["head"] == head_of(wt)):
+        if (result := refresh()) is not None:
+            return result
+        kept, why = kept_check()
+        if kept:
+            if (result := prepare(admit=False, refreshed=True)) is not None:
+                return result
+            kept, why = kept_check()
+        if kept and kept["stopped"] and judge("check-records") != 0:
             kept, why = None, "a check of the record files failed after every stop was in them"
             answer["phases"] = {}
-    if kept is None and place is None:
-        landing.release()
-        if (result := prepare(needs_check=True)) is not None:
+    if kept is None:
+        if (result := prepare()) is not None:
             return result
+        if why is None:
+            _, why = kept_check()
     answer["judged"] = dict(way="kept" if kept else "checked", why=why)
     if kept:
         # The build that applies compares main with the tip that was checked.
@@ -1058,8 +1070,9 @@ def main():
             failed = left_behind(tip, "the ended check")
             if failed is not None:
                 return failed
-            landing.release()
-            if (result := prepare(needs_check=True, after_early=True)) is not None:
+            if (result := refresh(after_early=True)) is not None:
+                return result
+            if (result := prepare()) is not None:
                 return result
         if status != 0:
             if isinstance(answer["phases"], dict) and "judge_unable" in answer["phases"]:

@@ -133,7 +133,7 @@ class CheckLineTests(fixtures.LandingCase):
     during = fixtures.test_land_builds.LandBuilds.during
     writes = fixtures.test_land_builds.LandBuilds.writes
 
-    def test_a_clash_waiter_yields_its_place_and_does_not_block_a_peer(self):
+    def test_a_clash_waiter_yields_its_place_but_keeps_its_clash_order(self):
         # Second conflicts with both First and Third. Third and First change independent lines.
         path = "docs/known-gaps/Demo/Area.md"
         self.write(path, "first\nkeep\nkeep\nkeep\nlast\n")
@@ -143,23 +143,47 @@ class CheckLineTests(fixtures.LandingCase):
         self.item("Second", path, "Second\nkeep\nkeep\nkeep\nSecond\n")
         self.item("Third", path, "first\nkeep\nkeep\nkeep\nThird\n")
         self.pausing_check("First")
+        self.pausing_check("Second")
         self.pausing_check("Third")
         first = self.start("First", NASHI_FULL_CPU_CHECKS="2")
         self.checking("First", first)
         second = self.start("Second", NASHI_FULL_CPU_CHECKS="2")
         self.waiting("Second", second)
         third = self.start("Third", NASHI_FULL_CPU_CHECKS="2")
-        self.checking("Third", third)
+        third_log = self.waiting("Third", third)
+        self.assertIn("waiting for the landing of Demo/Second", third_log.read_text())
         fourth = self.launch("Fourth", NASHI_FULL_CPU_CHECKS="2")
-        self.waiting_for_place("Fourth", fourth)
-        self.go("Third", 2)
         self.checking("Fourth", fourth)
-        self.assertIsNone(second.poll())
-        self.assertIsNone(first.poll())
-        self.go("Fourth", 2)
+        self.assertFalse((self.root / ".git/checking-Third").exists())
+        self.assertNotIn("the landing of Demo/Second ended", third_log.read_text())
+        fifth = self.launch("Fifth", NASHI_FULL_CPU_CHECKS="3")
+        self.checking("Fifth", fifth)
         self.go("First", 2)
+        self.waiting_for_place("Second", second)
+        self.assertNotIn("the landing of Demo/Second ended", third_log.read_text())
+        self.assertFalse((self.root / ".git/checking-Third").exists())
+        self.go("Fifth", 2)
+        self.checking("Second", second)
+        self.assertFalse((self.root / ".git/checking-Third").exists())
+        self.go("Second", 2)
+        self.checking("Third", third)
+        self.go("Third", 2)
+        self.go("Fourth", 2)
+        self.assertEqual(self.finish(fifth)["status"], "check-failed")
         self.assertEqual(self.finish(fourth)["status"], "check-failed")
-        self.assertEqual(self.finish(second)["status"], "merged")
+        self.assertEqual(self.finish(second)["status"], "check-failed")
+        self.assertEqual(self.finish(third)["clashes"],
+                         [{"item": "Demo/Second", "ended": True, "declarations": [], "files": [path]}])
+
+    def test_a_varying_landing_merges_with_the_backlog_scope(self):
+        self.write("BACKLOG.md", "- [ ] fix Demo/AreaVarying -- repair a varying probe\n")
+        self.git("add", "--", "BACKLOG.md")
+        self.git("commit", "-qm", "queue the varying repair")
+        scope = self.git("rev-parse", "main").strip()
+        self.item("AreaVarying", "docs/repair.md", "repair\n")
+        self.assertEqual(self.finish(self.start("AreaVarying"))["status"], "merged")
+        expected = f'"scope": "{scope}"'
+        self.assertIn(expected, self.git("log", "-1", "--format=%B", "main"))
 
 
 class WatchTests(unittest.TestCase):

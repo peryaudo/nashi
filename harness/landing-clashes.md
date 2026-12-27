@@ -30,7 +30,9 @@ what its branch brings and writes `.git/nashi-landing/<slug>.json` in the
 root repository, also when it brings nothing:
 `{"version":1,"item":<id>,"tip":<commit>,"declarations":[<declaration>]}`,
 with the tip that the rebase gave. It holds an exclusive `flock` on the file
-until it withdraws the record, fast-forwards main, or ends. A `<declaration>` is
+until it fast-forwards main or ends. It refreshes the same record after
+rebasing and still compares only with landings that registered earlier.
+A `<declaration>` is
 `{"name","kind","modules","areas","files"}`. The record's `version` stays 1:
 it only gained `tip`, which a landing of the version before ignores, and a
 record without it is of such a landing and is not tried. Records are written
@@ -60,7 +62,7 @@ whose tip its own conflicts. A landing of an item of the first rank
 a rank that cannot be read counts as not the first, and `rank_unread` says
 why. The landing waits until that record's lock is free, at most 7200 seconds
 for all of them together (`NASHI_LANDING_CLASH_WAIT_S`, 1 to 7200, shortens
-it). Before waiting it withdraws its own record and gives up its
+it). Before waiting it keeps its own clash record locked and gives up its
 [place to check](land-result.md#admission-to-the-landing-check).
 Then it seeks admission again, rebases, and compares against earlier
 landings whose tips it has not already waited for. A conflict of that

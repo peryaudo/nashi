@@ -244,13 +244,14 @@ def held(stream):
 
 
 class Landing:
-    """One landing's record, withdrawn while it waits for a clash."""
+    """One landing's record, held until the merge or process exit."""
 
     def __init__(self, root, wt, item):
         self.root, self.wt, self.item = root, wt, item
         self.directory = Path(root, ".git", "nashi-landing")
         self.lock = Path(root, ".git", "nashi-landing.lock")
         self.record = None
+        self.predecessors = set()
         self.unread = self.rank_unread = None
         self.trials_failed = []
         self.compared_waits = set()
@@ -269,7 +270,10 @@ class Landing:
         self.directory.mkdir(exist_ok=True)
         with self.lock.open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            first = self.record is None
             for other in sorted(self.directory.glob("*.json")):
+                if other == path and not first:
+                    continue
                 stream = other.open(encoding="utf-8")
                 if not held(stream):
                     stream.close()
@@ -277,6 +281,10 @@ class Landing:
                     continue
                 if other == path:
                     raise ClashError(f"another landing of {self.item} is running")
+                identity = (other.name, os.fstat(stream.fileno()).st_ino)
+                if not first and identity not in self.predecessors:
+                    stream.close()
+                    continue
                 try:
                     record = json.load(stream)
                     if record["version"] != 1:
@@ -291,9 +299,14 @@ class Landing:
                 except (ValueError, KeyError, TypeError) as error:
                     raise ClashError(f"{other}: not a landing record ({error!r})") from error
                 earlier.append((stream, dict(item=record["item"], declarations=shared), theirs))
-            self.record = path.open("w", encoding="utf-8")
-            fcntl.flock(self.record, fcntl.LOCK_EX)
+                self.predecessors.add(identity)
+            if first:
+                self.record = path.open("w", encoding="utf-8")
+                fcntl.flock(self.record, fcntl.LOCK_EX)
+            # Keep the inode and its lock so peers already waiting still see a live landing.
+            self.record.seek(0)
             json.dump(dict(version=1, item=self.item, tip=tip, declarations=mine), self.record)
+            self.record.truncate()
             self.record.flush()
         return earlier
 
@@ -301,7 +314,7 @@ class Landing:
         """Compares and waits. Returns (clashes, seconds waited); no clashes means no wait.
 
         `redact` makes the conflicting paths of a trial fit to be told. `before_wait`
-        gives up admission and the live record before waiting on any peer."""
+        gives up check admission before waiting on any peer."""
         import land_trial
         import landing_line
         value = os.environ.get(WAIT_VARIABLE, str(WAIT_S))
