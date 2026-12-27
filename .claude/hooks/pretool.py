@@ -229,7 +229,11 @@ def strip_heredocs(command):
         delimiter = re.sub(r"[\\'\"]", "", m.group(1))
         quoted = delimiter != m.group(1)
         feeder = re.split(r"[;&|]+", line[:m.start()])[-1].split()
-        to_shell = any(os.path.basename(w) in SHELLS or os.path.basename(w) in REMOTE_TOOLS for w in feeder)
+        shell_programs = SHELLS | REMOTE_TOOLS
+        to_shell = any(os.path.basename(w) in shell_programs for w in feeder)
+        if not to_shell:
+            to_shell = any(program(words)[1] in shell_programs
+                           for words, _, _, _ in simple_commands(line[:m.start()]))
         body = []
         while i < len(lines) and lines[i].strip() != delimiter:
             body.append(lines[i])
@@ -1648,11 +1652,12 @@ def check_long_run(words, start, cwd):
         deny(message + " Run this in the item worktree: " + replacement, journal_message=message)
 
 
-def cd_target(args):
-    """The directory a cd with these arguments names."""
+def cd_target(args, *, default="~"):
+    """The directory named by cd, or the supplied default when it has no operand."""
     targets = [a for i, a in enumerate(args) if not redirection(a) and not (i and redirection(args[i - 1]) and not re.search(r"&\d$", args[i - 1]))]
     targets = [a for a in targets if a not in {"-L", "-P", "-e", "-@", "--"}]
-    return os.path.expanduser(targets[-1] if targets else "~")
+    target = targets[-1] if targets else default
+    return os.path.expanduser(target) if target is not None else None
 
 
 def check_bash(event, role):

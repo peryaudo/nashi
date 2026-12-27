@@ -975,10 +975,18 @@ def run_codex_workdir_cases():
     for workdir in (ROOT, protected):
         for suffix in ("cd - && pwd", "cd -- '-' && echo x > fixture.md",
                        "stat ~-/fixture.md", 'stat "${OLDPWD}/fixture.md"',
-                       "bash -c 'cd - && pwd'"):
+                       "bash -c 'cd - && pwd'", "printf '%s' '<<X' |\n bash -c 'cd - && pwd'",
+                       "pushd - && pwd", "x=- && cd $x && pwd", "cd $(echo -) && pwd",
+                       'x=- && pushd "$x" && pwd', "popd && pwd", "cd -P && pwd",
+                       "bash <<'X'\ncd - && pwd\nX", "command 'bash' <<'X'\nstat ~-/fixture.md\nX",
+                       """bash <<'X'\nstat "${OLDPWD}/fixture.md"\nX"""):
             checks.append(functools.partial(check, "implementer", "previous directory",
                                             tool("exec_command", command=prefix + suffix, workdir=workdir),
                                             DENY, "in place of the previous directory", rebase=False))
+        for suffix in ("bash <<'X'\ncd -- . && pwd\nX", "cat <<'X'\ncd - && pwd\nX"):
+            checks.append(functools.partial(check, "implementer", "checked or inert heredoc",
+                                            tool("exec_command", command=prefix + suffix, workdir=workdir),
+                                            ALLOW, "", rebase=False))
     for role in ("implementer", "probe-author", "spec-author", "reviewer", "planner"):
         for workdir in (ITEM, protected, outside, ".worktrees/Foundation_NSSet", ITEM + "/../Foundation_NSSet", None):
             args = {"workdir": workdir} if workdir is not None else {}

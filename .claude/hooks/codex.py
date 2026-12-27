@@ -18,8 +18,8 @@ import subprocess
 import sys
 
 from pretool import (
-    cd_target, join_lines, lex, program, rebase_read_hint, record_rejection,
-    simple_commands,
+    REMOTE_TOOLS, SHELLS, cd_target, join_lines, lex, program, rebase_read_hint, record_rejection,
+    simple_commands, strip_heredocs,
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -123,14 +123,25 @@ def guarded_command(command):
     return True
 
 
-def uses_previous_directory(command):
+def uses_unchecked_directory(command, header):
+    # Only the heredoc verified by guarded_source may contain inert data.
+    if header != command.rstrip() and not any(
+        program(words)[1] in SHELLS | REMOTE_TOOLS for words, _, _, _ in simple_commands(header)
+    ):
+        command = strip_heredocs(command)
     command = join_lines(command)
     if "OLDPWD" in command or "~-" in command:
         return True
     for words, _, _, _ in simple_commands(command):
         start, name = program(words)
-        if name == "cd" and cd_target(words[start + 1:]) == "-":
+        # The shared hook tracks cd, but it cannot resolve expansions or the shell's directory stack.
+        if name in ("pushd", "popd"):
             return True
+        if name == "cd":
+            arguments = words[start + 1:]
+            if (cd_target(arguments, default=None) in (None, "-")
+                    or any(re.search(r"[$`*?\[{}~()]", word) for word in arguments)):
+                return True
     return False
 
 
@@ -154,8 +165,8 @@ def shell_directory(command, event, role):
         directory, = shlex.split(match["path"])
         source = guarded_source(command)
         if os.path.isabs(directory) and directory == os.path.realpath(directory) and guarded_command(source):
-            if uses_previous_directory(source):
-                directory_refusal(event, role, f"use explicit paths inside {item_directory()} in place of the previous directory.")
+            if uses_unchecked_directory(command, source):
+                directory_refusal(event, role, f"use explicit cd paths inside {item_directory()} in place of the previous directory, directory stack, or a computed target.")
             return directory
     prefix = shlex.join(["cd", "--", item_directory()])
     directory_refusal(event, role,
