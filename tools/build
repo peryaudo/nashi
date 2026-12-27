@@ -557,16 +557,17 @@ def read_report(path):
         raise Failed("%s is not a report of the units of the frameworks: %s" % (path, error))
 
 
-def aac_stamp():
-    return os.path.join(TARGET_OUT, "frameworks", "aac-input")
-
-
 def same_aac(aac):
+    path = os.path.join(TARGET_OUT, "frameworks", "aac-input")
     try:
-        with open(aac_stamp()) as stream:
-            return stream.read() == build_units.digest(aac.key)
+        handle = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
     except FileNotFoundError:
         return False
+    expected = build_units.digest(aac.key).encode("ascii")
+    with os.fdopen(handle, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise Failed("%s is not a regular file" % path)
+        return stream.read(len(expected) + 1) == expected
 
 
 def target_is_whole(every, names):

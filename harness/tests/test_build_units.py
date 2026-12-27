@@ -25,7 +25,7 @@ from hang_limit import HANG_LIMIT
 
 sys.dont_write_bytecode = True
 
-COPIED = ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
+COPIED = ("tools/build", "harness/aac_library.py", "harness/env.sh", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
           "harness/relocation.py", "harness/first_build.py", "harness/compiler_threads.py", "Sources/UIKit/build-module", "toolchain/SWIFT_VERSION")
 
 FRAMEWORKS = '''#!/usr/bin/env python3
@@ -33,7 +33,7 @@ FRAMEWORKS = '''#!/usr/bin/env python3
 import importlib.machinery, importlib.util, json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 # The bottom of the frameworks, their middle and their end, behind a C header and a C object.
-UNIT_NAMES = ("frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base")
+UNIT_NAMES = ("frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base", "frameworks.audio-backend")
 
 def kept_swiftc():
     return %(swiftc)r
@@ -101,6 +101,12 @@ def main():
     def sources(directory):
         return [os.path.join(HERE, directory, name) for name in sorted(os.listdir(os.path.join(HERE, directory)))]
 
+    def audio(trace):
+        stamp = build_units.digest(request["aac"]["key"])
+        for path in (os.path.join(out, "aac-input"), os.path.join(lib, "libNashiAudio.so")):
+            with open(path, "w") as stream:
+                stream.write(stamp)
+
     units = [
         build_units.Unit("frameworks.headers", build=headers, claims=[os.path.join(HERE, "c")],
                          outputs=[os.path.join("include", "CBase"), os.path.join("lib", "libNashiCrypto.a")]),
@@ -109,6 +115,8 @@ def main():
         swift("Bottom", sources("bottom"), []),
         swift("Middle", sources("middle"), ["-lBottom"]),
         swift("Base", [os.path.join(HERE, "Base.swift"), *sources("base")], ["-lMiddle", "-lBottom", *shaped], [linked]),
+        build_units.Unit("frameworks.audio-backend", build=audio, command=request["aac"]["key"],
+                         outputs=["aac-input", "lib/libNashiAudio.so"]),
     ]
     build_units.make_units(request, out, units, empty)
     flags = {"version": 1, "triple": triple, "swiftc": kept_swiftc(), "clang": clang,
@@ -192,7 +200,7 @@ EXTRA = '// SPDX-License-Identifier: Apache-2.0\nfunc extra() -> String { "" }\n
 MAIN = '// SPDX-License-Identifier: Apache-2.0\nimport SwiftUI\nprint(swiftUI())\n'
 
 
-FRAMEWORK_UNITS = ("frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base")
+FRAMEWORK_UNITS = ("frameworks.headers", "frameworks.object", "frameworks.bottom", "frameworks.middle", "frameworks.base", "frameworks.audio-backend")
 
 
 def nashi_swiftc():
@@ -308,6 +316,43 @@ class ReuseTests(unittest.TestCase):
     def test_nothing_changed_makes_nothing(self):
         self.assertEqual(self.program(), "1230 5 6\n")
         self.assertEqual(self.build()[0], [])
+
+    def test_changing_aac_prefix_only_makes_the_audio_backend_and_its_client(self):
+        host = self.tree.parent / "aac-host"
+        host.mkdir(exist_ok=True)
+        setting = host / ".nashi.env"
+        env = dict(os.environ, HOME=str(host), NASHI_EVERY_UNIT="")
+        env.setdefault("NASHI_TOOLCHAIN_DIR", str(Path.home() / ".local/toolchains"))
+
+        def build(sources):
+            command = " && ".join([". harness/env.sh"] * sources + ['exec "$@"'])
+            done = subprocess.run(["bash", "-c", command, "aac-build", sys.executable, "-B", "tools/build", "--json"],
+                                  cwd=self.tree, env=env, capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            keys = {name: json.loads((self.records() / f"{name}.json").read_text())["inputs"]
+                    for name in self.later("frameworks.headers")}
+            log = Path(json.loads(done.stdout)["log"]).read_text()
+            made = [line.split()[2].rstrip(":") for line in log.splitlines()
+                    if line.startswith("tools/build: unit ") and " made in " in line]
+            return keys, made
+
+        original, _ = build(1)
+        setting.write_text(f'NASHI_AAC_LIBRARY_PREFIX="{host / "ffmpeg"}"\n')
+        once, made = build(1)
+        affected = {"frameworks.audio-backend", "AVFAudio"}
+        self.assertEqual(original.keys(), once.keys())
+        self.assertEqual({name for name in original if original[name] != once[name]}, affected)
+        self.assertEqual(set(made), affected)
+        self.assertEqual(build(3), (once, []))
+        setting.unlink()
+        self.assertEqual(build(1), (original, ["frameworks.audio-backend", "AVFAudio"]))
+
+    def test_aac_input_stamp_refuses_a_fifo(self):
+        stamp = self.tree / ".build/nashi-target/frameworks/aac-input"
+        stamp.unlink()
+        os.mkfifo(stamp)
+        _, report = self.build(status=3)
+        self.assertIn(f"{stamp} is not a regular file", report["tail"])
 
     def test_a_body_of_swiftui(self):
         self.change("Sources/SwiftUI/A.swift", '"\\(uiBody())', '"b\\(uiBody())')
@@ -435,7 +480,7 @@ class ReuseTests(unittest.TestCase):
         self.assertIn("include/stray.h was made by no unit", Path(report["log"]).read_text())
 
     def test_a_stopped_build_in_the_frameworks(self):
-        for unit in ("frameworks.bottom", "frameworks.middle", "frameworks.base"):
+        for unit in ("frameworks.bottom", "frameworks.middle", "frameworks.base", "frameworks.audio-backend"):
             with self.subTest(unit=unit):
                 self.setUp()
                 (self.records() / "building.json").write_text(json.dumps({"unit": unit}))

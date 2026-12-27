@@ -559,7 +559,7 @@ class FirstBuildOfTheTool(unittest.TestCase):
 
 
 # What the real steps of the frameworks read, below the worktree.
-REAL = ("Sources/ObjCRuntime/build-frameworks", "Sources/ObjCRuntime/HostPlugins", "harness/relocation.py", "harness/compiler_threads.py",
+REAL = ("Sources/ObjCRuntime/build-frameworks", "Sources/ObjCRuntime/HostPlugins", "harness/aac_library.py", "harness/relocation.py", "harness/compiler_threads.py",
         "tools/build-harfbuzz", "toolchain/SWIFT_VERSION", "ThirdParty/objc4", "ThirdParty/harfbuzz",
         "ThirdParty/swift-foundation/Sources/FoundationMacros", "ThirdParty/icu/LocaleData")
 C_SOURCE = """// SPDX-License-Identifier: Apache-2.0

@@ -19,10 +19,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "harness"))
+import aac_library
+import build_units
 from hang_limit import HANG_LIMIT
 
 COPIED = ("Makefile", "tools/build", "harness/env.sh", "harness/limited", "harness/checkout_env.py",
-          "harness/check_details.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
+          "harness/aac_library.py", "harness/check_details.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
           "harness/first_build.py", "harness/relocation.py", "harness/hang_limit.py", "toolchain/SWIFT_VERSION",
           "Tests/NashiBuildTests/run_tests.py")
 
@@ -109,6 +111,7 @@ class OneTest(unittest.TestCase):
                       json.dumps(dict(version=1, inputs="", read={}, outputs={}, interface="")))
         # None of them was kept, so they are up to date under the checks' NASHI_EVERY_UNIT too.
         cls.write(".build/nashi-target/all-made", "")
+        cls.write(".build/nashi-target/frameworks/aac-input", build_units.digest(aac_library.discover().key))
         cls.write(".build/nashi-target/flags.json", json.dumps(dict(
             version=1, triple="stand-in", swiftc="/bin/true", clang="/bin/true",
             swiftc_flags=[], clang_flags=[], link_flags=[])))
@@ -333,7 +336,7 @@ class Processes(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory(prefix="nashi-run-tests-")
         self.addCleanup(scratch.cleanup)
         self.tree = Path(scratch.name).resolve()
-        for name in ("Tests/NashiBuildTests/run_tests.py", "harness/check_details.py",
+        for name in ("Tests/NashiBuildTests/run_tests.py", "harness/aac_library.py", "harness/check_details.py",
                      "harness/checkout_env.py", "harness/hang_limit.py"):
             self.write(name, (ROOT / name).read_text(encoding="utf-8"))
         self.count(2)

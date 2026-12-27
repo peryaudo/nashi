@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "harness"))
 sys.path.insert(0, str(ROOT / "harness/tests"))
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
+import aac_library
 import app_scenario
 from hang_limit import HANG_LIMIT
 import scenario_assets
@@ -365,6 +366,31 @@ fi
         status, _, error = self.run_scenario()
         self.assertEqual((status, self.built.read_text().split()), (0, [str(self.own.source)]), error)
         self.assertFalse((self.own.root / ".build").exists())
+
+    def test_lay_out_keeps_aac_only_with_the_optional_decoder(self):
+        sound = NAMES[0]
+        original = M4A + b"test sound"
+        (self.own.files / sound).write_bytes(original)
+
+        def convert(paths):
+            path = self.copy / PLACE / sound
+            self.assertIn(path, paths)
+            self.assertEqual(path.read_bytes(), original)
+            path.write_bytes(b"RIFF" + original)
+            return 1
+
+        with patch.object(scenario_assets, "convert_sounds", side_effect=convert) as converter:
+            with patch.object(aac_library, "discover", return_value=aac_library.Decoder({}, ["-DNASHI_HAVE_AAC"])):
+                status, _, error = self.run_scenario("--lay-out")
+                self.assertEqual(status, 0, error)
+                self.assertEqual((self.copy / PLACE / sound).read_bytes(), original)
+                converter.assert_not_called()
+            with patch.object(aac_library, "discover", return_value=aac_library.Decoder({}, [])):
+                status, _, error = self.run_scenario("--lay-out")
+                self.assertEqual(status, 0, error)
+                self.assertEqual((self.copy / PLACE / sound).read_bytes(), b"RIFF" + original)
+                converter.assert_called_once()
+        self.assertEqual((self.own.files / sound).read_bytes(), original)
 
     def test_lay_out_makes_the_copy_and_needs_no_recording(self):
         (self.own.records / "recorded-trees.json").unlink()

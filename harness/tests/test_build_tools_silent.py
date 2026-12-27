@@ -26,7 +26,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.tree = Path(scratch.name)
         subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=HANG_LIMIT)
-        for name in ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py",
+        for name in ("tools/build", "harness/aac_library.py", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py",
                      "harness/build_kind.py", "harness/first_build.py", "harness/relocation.py", "harness/compiler_threads.py",
                      "toolchain/SWIFT_VERSION"):
             destination = self.tree / name
@@ -44,7 +44,11 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.script("tools/build-harfbuzz", "printf '%s\\n' '{\"swiftc_flags\":[],\"link_flags\":[]}'\n")
         flags = dict(version=1, triple="stand-in", swiftc=str(self.tree / "fake-swiftc"), clang="/bin/true",
                      swiftc_flags=[], clang_flags=[], link_flags=[])
-        self.script(FRAMEWORKS, 'mkdir -p "$2"\n'
+        stamp = ('import json, sys; sys.path.insert(0, "harness"); import build_units; '
+                 'print(build_units.digest(json.load(open(sys.argv[1]))["aac"]["key"]), end="")')
+        self.script(FRAMEWORKS, 'mkdir -p "$2/lib"\n'
+                    'touch "$2/lib/libNashiAudio.so"\n'
+                    f'python3 -B -c {shlex.quote(stamp)} "$4" > "$2/aac-input"\n'
                     f"""printf '%s\\n' '{json.dumps(flags)}' > "$2/flags.json"\n""")
         self.script(UIKIT, 'mkdir -p "$4"\n'
                     f"""printf '%s\\n' '{json.dumps(flags)}' > "$4/flags.json"\n""")
