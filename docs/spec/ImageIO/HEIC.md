@@ -41,11 +41,12 @@ image and reported orientation, and the thumbnail itself is listed under Not pro
 
 ## Probes
 
-Ten public probes in `conformance/probes/ImageIO/HEIC/`, the number the item's goal gives; there
-is no holdout probe. Each holds its file as bytes, made on Linux by libheif 1.17.6 and the x265
+Eleven public probes in `conformance/probes/ImageIO/HEIC/`: ten of the HEIC item and one of
+CoreGraphics/EmbeddedProfiles (`embedded_srgb_profile`); there is no holdout probe. Each holds its file as bytes, made on Linux by libheif 1.17.6 and the x265
 encoder of its plugin package (not installed, only unpacked for the making) from flat quadrants
 whose values the probe's header names. The files are lossy 4:2:0 HEVC at quality 95 with an NCLX
-color tag. Each probe has an oracle golden.
+color tag, except that one of the two files of `embedded_srgb_profile` carries an ICC profile
+in place of it. Each of the ten has an oracle golden; `embedded_srgb_profile` waits for one.
 
 | Probe | Input | What the recording tells |
 |---|---|---|
@@ -59,6 +60,7 @@ color tag. Each probe has an oracle golden.
 | `decoded_display_p3` | NCLX Display P3 | color space and its conversion into sRGB |
 | `decoded_ten_bit` | 10-bit | source depth, layout, samples in 8-bit sRGB |
 | `primary_second_image` | two images, the second primary | order, primary index, the image UIImage loads |
+| `embedded_srgb_profile` | a generated sRGB matrix profile; the same pixels with NCLX | color-space name, profile name, samples ([EmbeddedProfiles](../CoreGraphics/EmbeddedProfiles.md)) |
 
 The area is registered in `conformance/TARGET_AREAS.txt`. On Linux the probes require
 `libheif` with its HEVC decoder. [BACKLOG.md](../../../BACKLOG.md) assigns comparator

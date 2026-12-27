@@ -25,14 +25,28 @@ an identified profile. Drawing uses the existing RGB conversion for those
 primaries and curves, including when a CGImage is constructed with the unnamed
 space directly.
 
+## Probes
+
+Six public probes; their oracle goldens are still to be recorded, so nothing above about the
+direct initializer's metadata or the file metadata is verified yet. There is no holdout probe.
+
+| Probe | What it records |
+|---|---|
+| `CoreGraphics/ColorSpaces/icc_generated_srgb` | name, model, equality with the named sRGB space, `isWideGamutRGB`, `supportsOutput` |
+| `CoreGraphics/ColorSpaces/icc_redescribed_srgb` | the same for another description |
+| `CoreGraphics/ColorSpaces/icc_generated_display_p3` | the same for Display P3 colorants, against the named Display P3 space |
+| `ImageIO/HEIC/embedded_srgb_profile` | color-space name, `ProfileName` and sRGB bitmap samples of an HEIC file with the profile and one tagged by NCLX |
+| `ImageIO/ImageSource/png_generated_srgb_profile` | the same for PNG (`iCCP`; control with an `sRGB` chunk) |
+| `ImageIO/ImageSource/jpeg_generated_srgb_profile` | the same for JPEG (APP2; control with Exif ColorSpace 1) |
+
+The profiles are ICC 2.1 display profiles with D50 colorants computed from the published
+primaries and one 1024-entry `curv` table shared by the three channels. The `CGColorSpace`
+probes build them when they run; the picture files carry the same bytes as the builder
+gives for sRGB.
+
 ## Not probed
 
-- No public recording available for this item establishes the direct initializer's
-  name, model, equality with the named space, wide-gamut flag or output support
-  for generated sRGB, renamed sRGB or Display P3 matrix profiles.
-- The file metadata choices and drawn samples need a recording of each format
-  with the generated profile and the corresponding file tagged sRGB without ICC.
-  Existing observations for HEIC with NCLX only are in the HEIC memo.
 - A separately built profile cannot establish whether iOS recognizes the usual
   desktop sRGB profile by its exact bytes. That remains open.
+- A picture file with a Display P3 matrix profile.
 - Other RGB matrix profiles are listed in [MatrixProfiles](../../known-gaps/CoreGraphics/MatrixProfiles.md).
