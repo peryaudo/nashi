@@ -607,11 +607,19 @@ layer without another view pass. The moving solid-color fixture dropped
 from 452 passes to 152 with the same 151 renderer calls, callback log,
 and PNG bytes both after settling and during manual movement. Pending
 layout, a detached layer, or another kind of moving value takes the full
-pass. An animation frame that
-already needs a layout pass can consume a due date from a built-in animation
-timeline during that pass. The scale fixture beside the 40 Hz timeline
+pass. An animation frame that already needs a layout pass can consume a due
+date from a built-in animation timeline during that pass. When the timeline
+timer arrives first and the animation timer is already due at the same clock
+reading, the timeline advances its date and leaves its layout request for
+the animation tick. Holding the animation clock delivers any such request.
+The scale fixture beside the 40 Hz timeline
 gave 502 passes and 201 renderer runs in both builds, with matching
 callbacks and pictures. Transform animations still take layout passes.
+With a 120 Hz schedule beside the same scale animation, four timeline
+updates join passes that the animation already needs. The full-build
+comparison dropped from 602 to 598 passes, with 302 renderer runs and zero
+bitmap trials. The callback logs, including every timeline date, and both
+PNGs at the first reply and after another 0.23 virtual seconds agreed.
 Transform-only pass removal belongs to `SwiftUI/UnseenTransforms`.
 The custom animatable-data probe belongs to `SwiftUI/Animatable`.
 The image variants that retain per-call trials are listed in the

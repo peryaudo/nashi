@@ -29,6 +29,9 @@ class FirstPictureCostTests(unittest.TestCase):
     def test_first_picture_with_a_moving_canvas_and_solid_color_animation(self):
         self.check_picture(moving=True, changing_color=True)
 
+    def test_due_timeline_runs_inside_an_animation_pass(self):
+        self.check_picture(moving=True, coincident_timeline=True)
+
     def test_repeated_strokes_reuse_their_bitmap_trials(self):
         self.check_picture(moving=True, repeated_strokes=True)
 
@@ -42,7 +45,8 @@ class FirstPictureCostTests(unittest.TestCase):
         self.check_picture(moving=True, repeated_grid=True)
 
     def check_picture(self, *, moving, blinking=False, repeated_strokes=False, repeated_text=False,
-                      repeated_images=False, repeated_grid=False, changing_color=False):
+                      repeated_images=False, repeated_grid=False, changing_color=False,
+                      coincident_timeline=False):
         with tempfile.TemporaryDirectory(prefix="nashi-first-picture-") as scratch:
             project = Path(scratch)
             sources = project / "Sources"
@@ -82,6 +86,8 @@ class FirstPictureCostTests(unittest.TestCase):
                 arguments += ("--arg=--blinking-title",)
             if changing_color:
                 arguments += ("--arg=--changing-color",)
+            if coincident_timeline:
+                arguments += ("--arg=--scale-mark", "--arg=--coincident-timeline")
             if repeated_strokes:
                 arguments += ("--arg=--repeat-strokes",)
             if repeated_text:
@@ -104,7 +110,20 @@ class FirstPictureCostTests(unittest.TestCase):
                     pass
 
             callbacks = [line for line in output if line.startswith("FirstPicture ")]
+            if coincident_timeline:
+                prefix = "FirstPicture timeline "
+                dates = [float(line.removeprefix(prefix)) for line in callbacks if line.startswith(prefix)]
+                callbacks = [line for line in callbacks if not line.startswith(prefix)]
+                expected_dates = [788_961_600.0, 788_961_600.0]
+                date = expected_dates[-1]
+                for _ in range(300):
+                    date += 1.0 / 120
+                    date += 1.0 / 120
+                    expected_dates.append(date)
+                self.assertEqual(dates, expected_dates)
             renderer_runs = 151 if blinking or changing_color else 150 if moving else 0
+            if coincident_timeline:
+                renderer_runs = 302
             self.assertEqual(callbacks.count("FirstPicture canvas"), renderer_runs)
             callbacks = [line for line in callbacks if line != "FirstPicture canvas"]
             canvas = [tuple(map(int, match.groups())) for line in output if (
@@ -121,6 +140,9 @@ class FirstPictureCostTests(unittest.TestCase):
                 view_passes = [int(match[1]) for line in output if (
                     match := re.fullmatch(r"nashi: view pass=(\d+)", line))]
                 expected_passes = 152 if blinking or changing_color else 150
+                if coincident_timeline:
+                    expected_passes = 598
+                self.assertEqual(len(view_passes), expected_passes)
                 self.assertEqual(view_passes, list(range(1, expected_passes + 1)))
             counts = [tuple(map(int, match.groups())) for line in output if (
                 match := re.fullmatch(r"nashi: painted shapes=(\d+) texts=(\d+) shadows=(\d+) images=(\d+)", line))]

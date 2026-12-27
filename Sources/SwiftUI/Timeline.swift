@@ -311,8 +311,10 @@ extension TimelineView: LayoutView where Content : View {
     private func arrive(_ due: Date) {
         timer = nil
         guard let node, node.engine?.host?.window != nil else { return }
-        advance(to: max(Date(), due))
+        let now = Date()
+        advance(to: max(now, due))
         arm()
+        if schedule is AnimationTimelineSchedule, AnimationClock.joinDueFrame(node, at: now) { return }
         node.inputChanged()
     }
 }

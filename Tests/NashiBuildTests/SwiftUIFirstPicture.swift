@@ -122,10 +122,13 @@ private struct ChangingColor: View {
 private struct MovingLights: View {
     var body: some View {
         let scaling = CommandLine.arguments.contains("--scale-mark")
-        return TimelineView(.animation(minimumInterval: scaling ? 1.0 / 40 : 1.0 / 30)) { timeline in
+        let coincident = CommandLine.arguments.contains("--coincident-timeline")
+        let interval = coincident ? 1.0 / 120 : scaling ? 1.0 / 40 : 1.0 / 30
+        return TimelineView(.animation(minimumInterval: interval)) { timeline in
             Canvas { canvas, size in
                 mark("canvas")
                 let time = timeline.date.timeIntervalSinceReferenceDate
+                if coincident { mark("timeline \(time)") }
                 if CommandLine.arguments.contains("--repeat-strokes") {
                     var line = Path()
                     line.move(to: CGPoint(x: 20, y: 20))

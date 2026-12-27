@@ -121,6 +121,9 @@ internal enum CurrentTransaction {
     private static var scheduled = Date(timeIntervalSinceReferenceDate: 0)
     private struct Watched { weak var engine: ViewEngine? }
     private static var watched: [Watched] = []
+    private struct DueInput { weak var node: ViewNode? }
+    private static var dueInputs: [DueInput] = []
+    private static var drawingTick = false
 
     static func watch(_ engine: ViewEngine) {
         if !watched.contains(where: { $0.engine === engine }) { watched.append(Watched(engine: engine)) }
@@ -132,8 +135,29 @@ internal enum CurrentTransaction {
         if held {
             timer?.invalidate()
             timer = nil
+            deliverDueInputs()
         } else {
             run()
+        }
+    }
+
+    // The timeline timer can arrive first when both timers are due at the same Date.
+    static func joinDueFrame(_ node: ViewNode, at date: Date) -> Bool {
+        guard !drawingTick, let timer, timer.fireDate <= date,
+              let engine = node.engine, engine.animation.moving,
+              let window = engine.host?.window, !window.isHidden,
+              watched.contains(where: { $0.engine === engine }) else { return false }
+        engine.noteChange()
+        node.dirty = true
+        dueInputs.append(DueInput(node: node))
+        return true
+    }
+
+    private static func deliverDueInputs() {
+        let inputs = dueInputs
+        dueInputs.removeAll(keepingCapacity: true)
+        for input in inputs {
+            if let node = input.node, node.dirty { node.engine?.invalidate() }
         }
     }
 
@@ -160,6 +184,9 @@ internal enum CurrentTransaction {
         // A repeating timer's next date is the first point of its schedule still to come.
         frame += max(1, Int((next.timeIntervalSince(scheduled) * framesPerSecond).rounded()))
         scheduled = next
+        drawingTick = true
+        defer { drawingTick = false }
+        deliverDueInputs()
         draw(at: Date())
         if watched.isEmpty { timer = nil }
         return !watched.isEmpty
