@@ -233,6 +233,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/Bridge/StringFormat.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFString.c`)
 - `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFRunLoop.c`)
 - `Sources/Foundation/RunLoop/RunLoopSupport.m`: cites without adapting: `swiftlang/swift-corelibs-libdispatch` (`src/queue.c`)
+- `Sources/NashiRuntime/SessionClock.swift`: cites without adapting: `swiftlang/swift-corelibs-libdispatch` (`dispatch/time.h`)
 - `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
 - `Sources/Foundation/Set/include/Foundation/NSNull.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/OptionalBridgingHelper.mm`)
 - `Sources/Foundation/String/NSStringAdditions.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSRange.swift`)
