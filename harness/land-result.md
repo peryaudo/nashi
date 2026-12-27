@@ -487,3 +487,31 @@ only their assigned diagnostics through the usual routing. The probe
 author promotes the colliding probes and adds holdout replacements.
 The flow requests and commits goldens for every named holdout area,
 including other areas, and goes back to Land when no other repair is needed.
+
+## Checks ended for an item fault
+
+A flow gives each run a private version 1 landing check record
+`{"version":1,"ends":N,"units":[[command,unit], ...]}`. A command-wide unit
+has only the command field. The state begins empty. Failure-origin records
+the units it assigned to the item at the most recent failed landing.
+A retry runs their commands first in their phase and tries individually
+selectable Python and XCTest cases before running the full command.
+
+On the first two early ends in a run, a completed check command can report a
+fault in a changed Python test file, a case in a changed XCTest suite, a tree
+rule diagnostic naming a changed path, or a unit failure-origin assigned at the
+preceding failed landing. The check consults the flaky list in the worktree and
+main's latest additions before it ends on any case. After two early ends the
+check completes and reports every failure. Standalone checks have no run record.
+
+The check sends a version 1 private handoff containing the decisive command,
+its redacted failure output, the reason and failure unit, and the commands
+that have yet to give a result. The landing watcher terminates and reaps the
+check's processes with the same shared-oracle exception as a rebase stop.
+The output has `make check: ended early for an item fault` and
+`make check: no answer` lines, followed by the ordinary failed command record.
+The result is `check-failed`, with `phases.ended_early_s` measuring the check
+through cleanup. The flow routes the report through failure-origin. It assigns
+a command's reported cases directly to the item when they all come from its
+changed Python test files. An early-ended check is never kept. Only a full
+passing check can authorize landing.

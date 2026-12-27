@@ -35,7 +35,9 @@ it decides, and records a whole failed run for harness/land (harness/listed_chec
 import concurrent.futures
 import json
 import os
+from pathlib import Path
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -49,6 +51,10 @@ from checkout_env import refused_under_tests, tests_env
 import flaky_tests
 import listed_check
 import work_differences
+
+EARLY = None
+PRIORITY = set()
+PREVIOUS = set()
 
 TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
                "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests SwiftDeclsTests PublicSuffixTests AppleICULocaleDataTests").split()
@@ -233,6 +239,15 @@ def tool_tests(changed, full):
     return [command for command, inputs in INPUT_TESTS if any(inputs.match(path) for path in changed)] + live
 
 
+def preland_extra(check, changed, existing, filter_flaky):
+    record = os.environ.get("NASHI_LANDING_CHECK_STATE")
+    if not ((record and os.path.lexists(record)) or
+            any(path.startswith(("harness/tests/", "tools/api-usage/Tests/")) for path in changed)):
+        return []
+    from preland_tests import extra
+    return extra(check, changed, existing, filter_flaky)
+
+
 def preland_tests(changed):
     """The self-tests harness/preland-lints runs for these changed paths."""
     selected = {*tool_tests(changed, False), *record_checks(changed, False)}
@@ -290,22 +305,65 @@ def cpu():
     return sum(words), words[3] + words[4]
 
 
-def step(command, cwd=WT, env=None):
+def step(command, cwd=WT, env=None, collect=True):
     if command in SELF_TESTS:
         env = tests_env(cwd, env)
     # Under harness/limited: in the slice of the builds and tests, with a memory limit of its own.
     done = subprocess.run(["harness/limited", "bash", "-c", command], cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-    return command, done.returncode, done.stdout
+    result = command, done.returncode, done.stdout
+    if collect and EARLY is not None:
+        observe(result)
+    return result
+
+
+def observe(result, partial=False):
+    EARLY.report(result, new_flaky_entries, partial)
+    if EARLY.ended.is_set():
+        # Landing owns process-tree cleanup. Do not start more work or print a
+        # second result while the watcher picks up the terminal handoff.
+        from threading import Event
+        Event().wait()
+
+
+def first_cases(command, env):
+    from early_check import python_file, unittest_selector
+
+    names = sorted(unit[1] for unit in PREVIOUS if len(unit) == 2 and unit[0] == command)
+    if not names:
+        return
+    result = None
+    if command == SUITES:
+        from replay_cases import is_case, replay
+        selected = [name for name in names if is_case(name)]
+        if selected:
+            result = replay(command, selected, Path(WT), os.environ if env is None else env,
+                            lambda *args: step(*args, collect=False))
+    elif path := python_file(command):
+        selected = [name for case in names if (name := unittest_selector(case))]
+        if selected:
+            argv = shlex.split(command)
+            # unittest accepts class/case selectors after the script. Use the
+            # canonical command's test environment and failure identity.
+            args = shlex.join([*argv[:argv.index(path) + 1], *selected])
+            _, status, said = step(args, env=tests_env(WT, env), collect=False)
+            result = command, status, said
+    if EARLY is not None and result is not None:
+        observe(result, partial=True)
 
 
 def phase(name, commands, phases, environments=None):
     """Runs the commands at once; returns the results and records the phase's seconds and CPU utilization."""
     began, (total, idle) = time.monotonic(), cpu()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(commands))) as pool:
-        if environments:
-            results = list(pool.map(lambda command: step(command, env=environments.get(command)), commands))
-        else:
-            results = list(pool.map(step, commands))
+    early = [command for command in commands if command in PRIORITY]
+    remaining = [command for command in commands if command not in PRIORITY]
+    def invoke(command):
+        return step(command, env=environments.get(command)) if environments else step(command)
+    results = []
+    for command in early:
+        first_cases(command, environments.get(command) if environments else None)
+        results.append(invoke(command))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(remaining))) as pool:
+        results += list(pool.map(invoke, remaining))
     total2, idle2 = cpu()
     phases[name + "_s"] = round(time.monotonic() - began, 1)
     phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)
@@ -336,7 +394,32 @@ def write_phases(phases):
         json.dump(phases, f)
 
 
+def syntax_checks():
+    for directory in ("tools", "harness", ".claude/hooks", "harness/git-hooks"):
+        for name in sorted(os.listdir(os.path.join(WT, directory))):
+            path = os.path.join(directory, name)
+            if not os.path.isfile(os.path.join(WT, path)):
+                continue
+            with open(os.path.join(WT, path), "rb") as f:
+                first = f.readline()
+            if first.startswith(b"#!") and not os.access(os.path.join(WT, path), os.X_OK):
+                yield path, True
+            elif b"python3" in first:
+                yield PYTHON_CHECK + path, False
+            elif b"bash" in first:
+                yield BASH_CHECK + path, False
+
+
+def new_flaky_entries():
+    try:
+        return flaky_tests.listed_since(WT, QUARANTINABLE)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"make check: main's flaky tests were not read: {error}", flush=True)
+        return None
+
+
 def main():
+    global EARLY, PRIORITY, PREVIOUS
     # Command list protocol in harness/failure-origin.md.
     if sys.argv[1:] == ["--flaky-commands"]:
         print(json.dumps(sorted(QUARANTINABLE)))
@@ -412,6 +495,14 @@ def main():
     # What this check has to run; a run record is written only where all of it ran.
     planned = [BUILD, *lint, *after_build, *([probes] if probes else [])] \
         + ([APP_LAUNCH_LIVE] if launch_live else []) + ([APP_SCENARIO_LIVE] if scenario_live else [])
+    syntax = list(syntax_checks())
+    if os.environ.get("NASHI_LANDING_CHECK_STATE") or os.environ.get("NASHI_LANDING_CHECK_SIGNAL"):
+        import early_check
+        _, _, PREVIOUS = early_check.state()
+        PRIORITY = {unit[0] for unit in PREVIOUS}
+        if signal := os.environ.get(early_check.SIGNAL):
+            EARLY = early_check.Check(WT, changed, [*planned, *(command for command, _ in syntax)],
+                                      entries, PREVIOUS, signal)
     phases, results = {}, []
     began = time.monotonic()
     # The scenario judge restores its target clone. The API usage judge accepts
@@ -434,31 +525,19 @@ def main():
         results += phase("app-launch", [APP_LAUNCH_LIVE], phases)
     if scenario_live:
         results += phase("app-scenario", [APP_SCENARIO_LIVE], phases)
-    for directory in ("tools", "harness", ".claude/hooks", "harness/git-hooks"):
-        for name in sorted(os.listdir(os.path.join(WT, directory))):
-            path = os.path.join(directory, name)
-            if not os.path.isfile(os.path.join(WT, path)):
-                continue
-            with open(os.path.join(WT, path), "rb") as f:
-                first = f.readline()
-            if first.startswith(b"#!") and not os.access(os.path.join(WT, path), os.X_OK):
-                results.append((path, 1, "lint: %s has a shebang but is not executable\n" % path))
-            elif b"python3" in first:
-                results.append(step(PYTHON_CHECK + path))
-            elif b"bash" in first:
-                results.append(step(BASH_CHECK + path))
+    for command, problem in syntax:
+        if problem:
+            result = (command, 1, f"lint: {command} has a shebang but is not executable\n")
+            if EARLY is not None:
+                observe(result)
+            results.append(result)
+        else:
+            results.append(step(command))
     phases["total_s"] = round(time.monotonic() - began, 1)
     ran = {command for command, _, _ in results}
 
-    def main_added():
-        try:
-            return flaky_tests.listed_since(WT, QUARANTINABLE)
-        except (OSError, ValueError, subprocess.CalledProcessError) as error:
-            print(f"make check: main's flaky tests were not read: {error}", flush=True)
-            return set()
-
     if any(status for _, status, _ in results):
-        entries = entries | main_added()
+        entries = entries | (new_flaky_entries() or set())
     results = list(apply_quarantine(results, entries))
     live = (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE)
     waiting = [said for command, status, said in results if command in live and status == 6]
@@ -467,7 +546,7 @@ def main():
     differences = work_differences.report(WT, results, listed=listed)
     # The repeat above takes minutes, in which main may list what is left.
     if any(status for _, status, _ in results):
-        if late := main_added() - entries:
+        if late := (new_flaky_entries() or set()) - entries:
             results = list(apply_quarantine(results, entries, late))
             differences = work_differences.still_named(differences, results, listed)
     failed = [command for command, status, _ in results if status != 0]

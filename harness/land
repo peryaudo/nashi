@@ -1006,21 +1006,57 @@ def main():
     phases = Path(wt, ".build", "check-phases.json")
 
     early = None
+    ended_for_fault = False
 
     def judge(target):
-        nonlocal early
+        nonlocal early, ended_for_fault
         phases.unlink(missing_ok=True)
         if target == "check":
             listed_check.drop_run(wt)
+
+        def watched(options, **watch):
+            try:
+                return land_trial.watched(["make", target], root, wt, built, trial_counts, **watch, **options)
+            finally:
+                leave_check_line()
+
         with open(output, "w") as out:
             options = dict(cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                            env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1", NASHI_KEPT_BUILD=wt))
-            if target == "check":
+            if target == "check" and os.environ.get("NASHI_LANDING_CHECK_STATE"):
+                import early_check
                 try:
-                    status, early, failed = land_trial.watched(
-                        ["make", target], root, wt, built, trial_counts, **options)
-                finally:
+                    _, ends, previous = early_check.state()
+                    with tempfile.TemporaryDirectory(prefix="nashi-check-") as directory:
+                        fault = Path(directory, "fault.json")
+                        if early_check.can_end(ends):
+                            options["env"][early_check.SIGNAL] = str(fault)
+                        started = time.monotonic()
+                        status, early, failed = watched(options, fault=fault)
+                        if early == {"fault": True}:
+                            early = None
+                            ended_for_fault = True
+                            notice = early_check.read_notice(fault)
+                            answer["phases"] = {"ended_early_s": round(time.monotonic() - started, 1)}
+                            check_command = notice["command"]
+                            out.write(f"{early_check.ENDED}: {notice['reason']}: {notice['unit']}\n")
+                            out.write("make check: no answer: " + ("; ".join(notice["pending"]) or "none") + "\n")
+                            out.write(f"$ {check_command}\n{notice['body']}\n"
+                                      f"make check: FAILED (status 1): {check_command}\n"
+                                      f"make check: FAILED: {check_command}\n")
+                            status = 1
+                            early_check.save(ends + 1, previous)
+                            shutil.rmtree(os.path.join(wt, ".build", "nashi-target", "stage"), ignore_errors=True)
+                except (OSError, ValueError, KeyError, TypeError) as error:
                     leave_check_line()
+                    reason = diagnostic(str(error).encode())
+                    answer["phases"] = {"judge_unable": f"could not use the landing check record: {reason}"}
+                    out.write(f"land: {answer['phases']['judge_unable']}\n")
+                    return 1
+                if failed:
+                    answer["trial_failed"] = diagnostic(failed.encode())
+            elif target == "check":
+                status, early, failed = watched(options)
                 if failed:
                     answer["trial_failed"] = diagnostic(failed.encode())
             else:
@@ -1030,6 +1066,8 @@ def main():
             note_differences(out.read())
         if target == "check" and early:
             return None
+        if ended_for_fault:
+            return status
         try:
             with phases.open() as f:
                 answer["phases"] = json.load(f)
@@ -1084,7 +1122,7 @@ def main():
                 return end("waiting-for-oracle", output=output)
             more = {}
             # A check of another tip than the one in the worktree is nothing to go on with.
-            if not moved(wt, tip, "the check"):
+            if not ended_for_fault and not moved(wt, tip, "the check"):
                 try:
                     if listed_check.keep(listed_path(wt), wt, output, tip, built):
                         more["continuable"] = True

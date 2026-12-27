@@ -43,7 +43,7 @@ import held_at_sign
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
-          "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
+          "harness/checkout_env.py", "harness/early_check.py", "harness/preland_tests.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/land_trial.py", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/landing_line.py", "harness/landing_group.py", "harness/adr-purpose",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py", "harness/listed_check.py",
@@ -7966,6 +7966,14 @@ exit 129
         self.fail_self_tests(command)
         self.item_changes("Sources/UIKit/build-module")
         self.assert_self_test_stops(command)
+
+    def test_preland_stops_on_a_new_independent_test(self):
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        path = "harness/tests/test_extra_fixture.py"
+        write(wt / path, self.FAILING_TEST)
+        git(wt, "add", "--", path)
+        git(wt, "commit", "-qm", "add independent test", "--", path)
+        self.assert_self_test_stops("python3 -B " + path)
 
     def test_preland_runs_no_self_test_without_such_a_change(self):
         tests = load_check().PRELAND_TESTS

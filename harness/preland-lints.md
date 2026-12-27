@@ -320,3 +320,28 @@ Loads are the Linux one-minute averages at each command's start.
 The lowest warm time was 49.1% of the lowest uncached time. All commands
 exited 0. The cache directory still contained exactly the single entry file
 written by the first checkout, and its checksum was unchanged.
+
+## Extra tests from the item and its last failed landing
+
+After the regular pre-landing tests, the worker considers changed Python
+harness self-tests and standalone API usage tests, plus individually
+selectable failures in those tests that failure-origin assigned to the item
+at the last failed landing of this run. Previously failing cases go first.
+The selection excludes tests requiring the built target. Target-dependent
+failure units are left to their ordinary check phase. A branch with neither
+eligible changed tests nor eligible prior failures runs no extra tests.
+
+For `test_dispatch.py`, `test_flaky_loop.py`, and `test_land_builds.py`, a
+changed file contributes only changed classes, determined by comparing their
+Python syntax trees to the merge base. A previous failure can contribute its
+own case even when that class did not change. Tests already selected by
+`PRELAND_TESTS` keep their existing selection and budget.
+
+The extra commands run in sequence with a budget of 60 processor seconds
+each and 180 processor seconds combined. The worker samples the process
+tree's CPU use, including time used by children that their parent has waited
+for. It stops commands at the sampled limit or when an extra invocation
+has waited 180 elapsed seconds. Tests deferred by the budget are named in the
+`tools/check --preland-budget` row and run in the ordinary check. That row
+also records the extra processor seconds spent. Any actual failure uses the
+ordinary pre-landing failure route and the canonical command's flaky list.

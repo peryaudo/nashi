@@ -235,8 +235,10 @@ def tried(wt, tip, onto, earlier, counts):
     return None, failed
 
 
-def watched(argv, root, wt, seen, counts, **options):
-    """Runs the check and trials for new main tips, retrying unanswered trials with backoff."""
+def watched(argv, root, wt, seen, counts=None, fault=None, **options):
+    """Watch a check for item faults and rebase stops, retrying unanswered trials with backoff."""
+    if counts is None:
+        counts = dict(made=0, repeated=0, given_up=0)
     enable_subreaper()
     tip = subprocess.run(["git", "-C", wt, "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
     tip = tip.stdout.strip()
@@ -257,6 +259,9 @@ def watched(argv, root, wt, seen, counts, **options):
                 return child.wait(timeout=POLL_S), None, failed
             except subprocess.TimeoutExpired:
                 pass
+            if fault is not None and fault.is_file():
+                stop_check(child)
+                return None, {"fault": True}, failed
             now = time.monotonic()
             if trial is not None and trial.poll() is not None:
                 stops, reason = answer_of(trial)

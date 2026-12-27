@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from importlib import import_module
@@ -99,7 +100,8 @@ class Driver:
         self.name, self.item = name, item
         self.slug = item.replace("/", "_")
         self.run_dir = Path(os.environ.get("NASHI_RUN_DIR") or ROOT / "harness/state/runs" / self.slug)
-        self.env = dict(os.environ, NASHI_RUN_DIR=str(self.run_dir), NASHI_ITEM=item)
+        self.env = dict(os.environ, NASHI_RUN_DIR=str(self.run_dir), NASHI_ITEM=item,
+                        NASHI_LANDING_CHECK_STATE=str(self.run_dir.absolute() / f"landing-check-{uuid.uuid4().hex}.json"))
         self.owner_only_sessions = set()
         self.flow_commit = None
         self.children = {}

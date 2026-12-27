@@ -82,6 +82,8 @@ def preland(check, quick):
         raise ValueError("lint results do not match the requested commands")
     if any(code for command, code, _ in results if command in tests):
         results = without_flaky(results, tests, check)
+    if quick and "preland_extra" in check:
+        results += check["preland_extra"](check, changed, commands, without_flaky)
     return results
 
 

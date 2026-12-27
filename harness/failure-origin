@@ -476,6 +476,23 @@ def classify(item):
                 if not signature["failure_units"]({command: lines}, False, held) <= listed}
     # A build that failed on the compiler's error over a main that is known to build is the item's.
     skipped, unreplayed, built_error = set(), None, None
+    if any(line.startswith("make check: ended early for an item fault: ") for line in text):
+        import early_check
+        base = git("merge-base", "refs/heads/main", "HEAD").decode().strip()
+        for command, lines in list(commands.items()):
+            units = signature["failure_units"]({command: lines}, False, held) - listed
+            paths = {path for path in [early_check.python_file(command)] if path}
+            for unit in units:
+                if len(unit) == 2 and (match := early_check.PYTHON_ID.fullmatch(unit[1])):
+                    paths.add(f"Tests/NashiBuildTests/{match[2].split('.')[0]}.py")
+            if not paths:
+                continue
+            changed = set(os.fsdecode(git("diff", "--name-only", "-z", base, "HEAD", "--", *sorted(paths))).split("\0"))
+            if units and all(len(unit) == 2 and early_check.own_test(command, unit[1], changed) for unit in units):
+                skipped |= units
+                original -= units
+                originally_named.discard(command)
+                del commands[command]
     if BUILD in commands and names_compiler_error(text, wt):
         base = git("merge-base", "refs/heads/main", "HEAD").decode().strip()
         try:
@@ -483,8 +500,9 @@ def classify(item):
         except (OSError, ValueError, RecursionError, subprocess.CalledProcessError) as error:
             known, built_error = False, "built commits of main: " + str(error)
         if known:
-            skipped = {unit for unit in original if unit[0] == BUILD}
-            original -= skipped
+            build_units = {unit for unit in original if unit[0] == BUILD}
+            skipped |= build_units
+            original -= build_units
             originally_named.discard(BUILD)
             unreplayed = dict(command=BUILD, commit=base)
             commands = {command: lines for command, lines in commands.items() if command != BUILD}
@@ -498,6 +516,14 @@ def classify(item):
         if built_error:
             diagnostic = "diagnostic redacted" if held.named(built_error) else built_error
             answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"), diagnostic)))
+        if os.environ.get("NASHI_LANDING_CHECK_STATE"):
+            import early_check
+            try:
+                _, ends, _ = early_check.state()
+                early_check.save(ends, {tuple(unit) for unit in answer["item"]})
+            except (OSError, ValueError) as error:
+                answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"),
+                                                                 "landing check record: " + str(error))))
         return answer
 
     previous, memory_error = [], None
