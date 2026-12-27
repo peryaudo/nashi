@@ -559,6 +559,7 @@ internal nonisolated struct ButtonLayout<Label: View>: View, LayoutView {
     let label: Label
     let role: ButtonRole?
     let action: @MainActor () -> Void
+    var isLink = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
