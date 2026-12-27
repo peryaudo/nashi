@@ -2451,3 +2451,14 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Consequence: up to 24 slot directories under `.build/stages/`. On a loaded machine a run takes a larger share of the processors and each host gets less of one.
 - Not measured: a quiet machine; the holdout; see `harness/probe-phase.md`.
 - Reversal: set `SLOTS = AT_ONCE` in `conformance/ProbeKit/Linux/runner.py`.
+
+## ADR-0400 — A part is type-checked before its first build, and a long one runs in several hosts
+
+- Date: 2026-12-26.
+- Purpose: make no build twice for the same answer, and end the phase when its work is done (item `harness/probe-phase-tail`).
+- Situation: in a landing's check 33 parts made 51 builds. A probe the list keeps out was staged and found again by a failed build whenever another probe or its module had changed. A part of the target is built as one whole module, so its failed job names no primary source and no type-check followed it. `SwiftUI/SymbolImages`, 516 probes, outlasts every other part.
+- Decision (1): before the first build of a part at once of the target, the probes whose status is in question are type-checked as primary sources among all sources of the stage, by the command line `tools/build --typecheck-job` takes from the compiler's driver. What it names is left out; the rest goes into the one build. Nothing is left out on a record alone: each probe in question is checked against the modules as they are.
+- Decision (2): a part whose time by an earlier run is more than a third of that run runs its probes in several hosts at once, in contiguous pieces of the id order. A probe then runs in a host that ran no more probes before it. This supersedes the rejection of dividing an area in ADR-0372.
+- Rejected: trusting the record when only other probes changed (a probe may compile beside another's declaration, and `test_pending.py` holds that); the same type-check for the toolchain's build (SwiftPM gives its frontend command only for a failed job, and reading its build manifest would depend on a private format).
+- Consequence: a serial run and a run of one part keep the failed build. The record of times gets the run's length (format 2).
+- Reversal: set `checks_first` to false, or `LONG_PART` above 1, in `conformance/ProbeKit/Linux/runner.py`.

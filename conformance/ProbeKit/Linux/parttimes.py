@@ -4,6 +4,7 @@ that takes (README.md, "Times"). A record holds a module or area name, counts an
 name of a probe, and of the holdout nothing."""
 import math
 import os
+import threading
 
 TICKS = os.sysconf("SC_CLK_TCK")
 
@@ -16,16 +17,22 @@ class Part:
         self.began, self.ended = began, began
         self.builds, self.build_cpu, self.build_seconds = 0, 0.0, 0.0
         self.launches, self.host_cpu, self.host_seconds = 0, 0.0, 0.0
+        # Of each build: why it was made, the probes left out of it, and whether it succeeded.
+        self.made = []
+        # The hosts of a part that is divided note their launches from several threads.
+        self.lock = threading.Lock()
 
-    def build(self, seconds, cpu):
+    def build(self, seconds, cpu, why=None, left=0, succeeded=True):
+        self.made.append((why, left, succeeded, seconds))
         self.builds += 1
         self.build_seconds += seconds
         self.build_cpu += cpu
 
     def launch(self, seconds, cpu):
-        self.launches += 1
-        self.host_seconds += seconds
-        self.host_cpu += cpu
+        with self.lock:
+            self.launches += 1
+            self.host_seconds += seconds
+            self.host_cpu += cpu
 
 
 def build_cpu(answer):
@@ -58,6 +65,13 @@ def line(part, origin):
                part.builds, "" if part.builds == 1 else "s", part.build_seconds, busy(part.build_cpu, part.build_seconds),
                part.launches, "" if part.launches == 1 else "es", part.host_seconds, busy(part.host_cpu, part.host_seconds),
                max(0.0, part.ended - part.began - part.build_seconds - part.host_seconds)))
+
+
+def build_lines(part):
+    """A line of standard error for each build of a part: a row of the table of a check."""
+    return ["conform: part-build: %s part %d (%s): build %d, %s, without %d probes, %s after %.0f s"
+            % (part.kind, part.number + 1, part.scope or "all", number + 1, why or "unstated", left, "built" if succeeded else "failed", seconds)
+            for number, (why, left, succeeded, seconds) in enumerate(part.made)]
 
 
 def summary(parts, origin, ended, cpus):

@@ -182,7 +182,11 @@ STAGE_KEPT = (".gitignore", "Stage.swift")
 # share (README.md, "Shared with other worktrees"): its format, where it lies below the main
 # checkout, git's common directory's parent, and how long git may take to say where that is.
 SHARED_FORMAT = 1
-TIMES_FORMAT = 1
+TIMES_FORMAT = 2
+# A part whose time by an earlier run is more than this share of that run's phase runs its probes in
+# several hosts at once, each given this many pieces of them, one after another.
+LONG_PART = 1 / 3
+PIECES_PER_HOST = 4
 SHARED_PARTS = (".build", "conform", "conformance", "holdout", "shared")
 GIT_TIMEOUT = 60
 # The runner of a real build asks git for the record; a runner with stand-ins shares none unless given one.
@@ -574,29 +578,43 @@ class Shared:
 
     def times(self):
         """By a part's module or area, the seconds its builds and launches took when a run last
-        ran it: what a run at once orders its parts by, and nothing else."""
+        ran it: what a run at once orders and divides its parts by, and nothing else."""
+        return self.timed()["seconds"]
+
+    def phase(self):
+        """The seconds from the start of the last recorded run to its end, 0 when none says."""
+        return self.timed()["phase"]
+
+    def timed(self):
+        none = {"phase": 0, "seconds": {}}
+
+        def seconds_of(value):
+            return type(value) in (int, float) and math.isfinite(value) and value >= 0
+
         def read():
             if not os.path.lexists(self.times_path):
-                return {}
+                return none
             what = "the record of the times of the parts"
             try:
                 record = strict_json(read_regular(self.times_path, what), what)
-                if not isinstance(record, dict) or sorted(record) != ["format", "seconds"] or not same(record["format"], TIMES_FORMAT) \
-                        or not isinstance(record["seconds"], dict) \
-                        or not all(type(value) in (int, float) and math.isfinite(value) and value >= 0 for value in record["seconds"].values()):
+                if not isinstance(record, dict) or sorted(record) != ["format", "phase", "seconds"] or not same(record["format"], TIMES_FORMAT) \
+                        or not isinstance(record["seconds"], dict) or not seconds_of(record["phase"]) \
+                        or not all(map(seconds_of, record["seconds"].values())):
                     raise ValueError("%s is not in the runner's format" % what)
             except ValueError as error:
                 sys.stderr.write("conform: %s; it is ignored and written again\n" % error)
-                return {}
-            return record["seconds"]
-        return self.locked(read) or {}
+                return none
+            return record
+        return self.locked(read) or none
 
-    def keep_times(self, seconds):
-        """Adds the times of the parts that ran to the record, in place of their earlier ones."""
-        earlier = self.times()
+    def keep_times(self, seconds, phase=None):
+        """Adds the times of the parts that ran to the record, in place of their earlier ones,
+        and the length of the run when it is given."""
+        earlier = self.timed()
 
         def change():
-            record = {"format": TIMES_FORMAT, "seconds": dict(earlier, **{scope: round(value, 1) for scope, value in seconds.items()})}
+            record = {"format": TIMES_FORMAT, "phase": earlier["phase"] if phase is None else round(phase, 1),
+                      "seconds": dict(earlier["seconds"], **{scope: round(value, 1) for scope, value in seconds.items()})}
             self.write(self.times_path, record)
         self.locked(change)
 
@@ -667,6 +685,8 @@ class Pool:
         self.builders = builders or (AT_ONCE if size is None else size)
         self.size = size = size or SLOTS
         self.compiling = threading.BoundedSemaphore(self.builders)
+        # No more hosts run at once than parts are held, however many a part that is divided has.
+        self.hosting = threading.BoundedSemaphore(size)
         self.slots = queue.Queue()
         for slot in range(1, size + 1):
             self.slots.put(slot)
@@ -725,16 +745,23 @@ class Pool:
                            % os.path.join(*STAGES, "%d" % slot))
             return slot, lock
 
-    @contextlib.contextmanager
     def permit(self):
         """One of the `builders` places of those that compile, waited for until there is one."""
-        while not self.compiling.acquire(timeout=0.2):
+        return self.held_place(self.compiling)
+
+    def place(self):
+        """One of the `size` places of the hosts that run, waited for until there is one."""
+        return self.held_place(self.hosting)
+
+    @contextlib.contextmanager
+    def held_place(self, places):
+        while not places.acquire(timeout=0.2):
             self.check()
         try:
             self.check()
             yield
         finally:
-            self.compiling.release()
+            places.release()
 
     def held(self):
         """How many parts hold a slot now."""
@@ -886,7 +913,11 @@ class Runner:
         self.times = {}
         # The record of the part being run (parttimes.Part), None outside one.
         self.record = None
-        self.host_cpu = 0.0
+        # Of the part being run: how many hosts run its probes at once, and why its next build is made.
+        self.hosts = 1
+        self.why = None
+        # Whether a part at once type-checks the probes an earlier run left out before its first build.
+        self.checks_first = self.real_build
         # The clock when the first build of the part being built was asked for, the builds asked
         # for of that part, and, from the first failed build of the run on, what the seconds
         # of the budget are counted from: the first build of the part that build was of.
@@ -1599,7 +1630,7 @@ class Runner:
             cpus = answer.get("cpus")
             self.slot_cpus = cpus if type(cpus) is int and cpus > 0 else None
         if self.record is not None:
-            self.record.build(time.monotonic() - began, cpu)
+            self.record.build(time.monotonic() - began, cpu, self.why, self.left_out[0], answer["build_ok"])
         if answer["build_ok"]:
             return None, None
         # What harness/limited says of the scope, and what the compiler says of a command
@@ -1875,6 +1906,51 @@ class Runner:
             return argv, sorted(set(os.path.normpath(path) for path in sources))
         return None
 
+    def typecheck_job(self):
+        """The command line of a frontend job of the stage as it is (tools/build --typecheck-job),
+        or None when it gives none."""
+        arguments = ["--json", "--slot", "%d" % self.slot, "--stage", self.kind, "--typecheck-job"]
+        status, out, err = self.tool(self.gateway + arguments, 4000, cwd=self.root)
+        try:
+            answer = strict_json(out, "the answer of tools/build")
+            job = answer.get("job") if isinstance(answer, dict) else False
+            if status != 0 or not isinstance(answer, dict) or answer.get("slot") != self.slot or answer.get("build") != self.kind \
+                    or "job" not in answer or not (job is None or isinstance(job, list) and len(job) > 2 and all(isinstance(word, str) for word in job)):
+                raise ValueError("tools/build did not answer with the job of the stage")
+        except ValueError as error:
+            raise Stop(FAILED, "%s (status %d): %s" % (error, status, one_line(err[-300:])))
+        return job
+
+    def check_first(self, staged, own, suspects):
+        """Stages `staged` and the runner's own probes and type-checks those of `suspects`, among
+        every source of the stage, as the failed build that would name them did: returns the
+        diagnostics by probe and whether the type-check settles all of `suspects`. None when
+        tools/build gives no job to check them with."""
+        probes = sorted(staged + own, key=lambda probe: probe.id)
+        _, table, rows = self.write_stage(probes)
+        job = self.typecheck_job()
+        if job is None:
+            return None
+        began = time.monotonic()
+        primaries = sorted(os.path.join(self.stage, *probe.staged_parts()) for probe in staged if probe.id in suspects)
+        sources = sorted(set(os.path.normpath(word) for word in job if word.endswith(".swift") and self.in_stage(word)))
+        with self.permit():
+            result = self.frontends_check(job, sources, primaries, probes, table, rows)
+        with self.budget.lock:
+            self.timing["builds"] += time.monotonic() - began
+        if result is None:
+            return None
+        blamed, conclusive = result
+        self.blame_importers(staged, blamed)
+        for identifier, detail in blamed.items():
+            # As a build says it: each error once, and of a probe with a missing import that alone.
+            said = list(dict.fromkeys(detail.splitlines()))
+            blamed[identifier] = "\n".join([line for line in said if NO_MODULE.search(line)] or said)
+        for probe in staged:
+            if not probe.holdout and probe.id in blamed:
+                blamed[probe.id] = self.protect_failure(blamed[probe.id], self.named_holdout(blamed[probe.id]))
+        return blamed, conclusive
+
     def type_check(self, answer, staged, table, rows):
         with self.permit():
             return self.checked(answer, staged, table, rows)
@@ -1894,9 +1970,21 @@ class Runner:
         if job is None:
             return None
         argv, sources = job
+        missing = any(item["severity"] == "error" and NO_MODULE.fullmatch(item["message"]) for item in answer.get("diagnostics", []))
+        result = self.frontends_check(argv, sources, sources, staged, table, rows, self.builds, missing)
+        return None if result is None else result[0]
+
+    def frontends_check(self, argv, sources, primaries, staged, table, rows, build=None, missing=False):
+        """A type-check by the command line `argv` of a frontend job of the stage, of the sources
+        `primaries` among `sources`, a share to each of several frontends: the diagnostics by
+        probe and whether every source of `primaries` was checked, or None when `sources` are
+        not those of `staged`. `build` is the number of the failed build the job is of, None for the type-check
+        before a part's first build, and `missing` says that it found a module missing."""
+        of = "before a part's first build" if build is None else "of build %d" % build
         expected = {os.path.join(self.stage, *probe.staged_parts()) for probe in staged} | {table}
         if sources is None or not expected <= set(sources):
-            sys.stderr.write("conform: the failed job of build %d does not compile the sources of this stage; no type-check follows it\n" % self.builds)
+            sys.stderr.write("conform: the %s does not compile the sources of this stage; no type-check follows it\n"
+                             % ("job of the stage " + of if build is None else "failed job " + of))
             return None
         base, skip = [argv[0], "-frontend", "-typecheck"], False
         for word in argv[2:]:
@@ -1915,12 +2003,12 @@ class Runner:
                 os.unlink(path)
         every = os.path.join(work, "sources")
         self.replace(every, ("\n".join(sources) + "\n").encode())
-        count = frontends(len(sources), self.slot_cpus or self.cpus or len(os.sched_getaffinity(0)),
+        count = frontends(len(primaries), self.slot_cpus or self.cpus or len(os.sched_getaffinity(0)),
                           min(self.pool.held(), self.pool.builders) if self.pool is not None else 1)
 
-        def command(name, primaries):
+        def command(name, share):
             mine = os.path.join(work, name)
-            self.replace(mine, ("\n".join(primaries) + "\n").encode())
+            self.replace(mine, ("\n".join(share) + "\n").encode())
             return self.limiter + base + ["-diagnostic-style", "llvm", "-filelist", every, "-primary-filelist", mine]
 
         def was_ended(status, err):
@@ -1930,14 +2018,12 @@ class Runner:
         def unplaced(status, err):
             return status == 1 and not any(item["severity"] == "error" for item in self.log_diagnostics(err))
 
-        commands = [command("primary-%d" % index, sources[index::count]) for index in range(count)]
+        commands = [command("primary-%d" % index, primaries[index::count]) for index in range(count)]
         done = None
         # The compiler suppresses diagnostics after a fatal missing import, even while it spends
         # time type-checking the bodies. Resolve imports with the very same primary shares first
         # when the failed build saw that error, and require it in every answer before using them.
-        if self.kind == "toolchain" and "-show-diagnostics-after-fatal" not in base and any(
-                item["severity"] == "error" and NO_MODULE.fullmatch(item["message"])
-                for item in answer.get("diagnostics", [])):
+        if self.kind == "toolchain" and "-show-diagnostics-after-fatal" not in base and missing:
             action = len(self.limiter) + 2
             imports = self.tools_at_once([argv[:action] + ["-resolve-imports"] + argv[action + 1:] for argv in commands],
                                          TYPE_CHECK_TIMEOUT, cwd=self.root)
@@ -1973,16 +2059,17 @@ class Runner:
             elif status not in (0, 1) or unplaced(status, err):
                 said = os.path.join(*self.kept_parts(), "type-check", "said-%d.txt" % index)
                 self.replace(os.path.join(self.root, said), err.encode("utf-8", "replace"))
-                raise Stop(FAILED, "the type-check of the stage after build %d ended with status %d%s; what it said is in %s"
-                           % (self.builds, status, "" if status != 1 else " and named no error in a file", said))
+                raise Stop(FAILED, "the type-check of the stage %s ended with status %d%s; what it said is in %s"
+                           % (of if build is None else "after build %d" % build, status, "" if status != 1 else " and named no error in a file", said))
             items += found
         if silent:
-            sys.stderr.write("conform: %d of the %d frontends of the type-check of the stage of build %d gave an error in no file; the builds find its source\n"
-                             % (silent, count, self.builds))
+            sys.stderr.write("conform: %d of the %d frontends of the type-check of the stage %s gave an error in no file; the builds find its source\n"
+                             % (silent, count, of))
         if ended:
-            sys.stderr.write("conform: a frontend of the type-check of the stage of build %d was ended; the build names what it named\n" % self.builds)
-            return {}
-        return self.blame({"diagnostics": items}, staged, table, rows)[0]
+            sys.stderr.write("conform: a frontend of the type-check of the stage %s was ended; the build names what it named\n" % of)
+            return {}, False
+        blamed, stray = self.blame({"diagnostics": items}, staged, table, rows)
+        return blamed, not silent and not stray
 
     def outside(self, own, answer, blamed, stray):
         """The stop for a build that fails with none of the tree's probes staged."""
@@ -2025,6 +2112,7 @@ class Runner:
         When `log`, of the build of them all, names some as what the compiler crashed on, and
         the build of these alone fails, they are the candidates: two small builds, not a dozen.
         Returns the probe, what the build said of it, and whether that was placed in it."""
+        self.why = "the search for the probe behind an error that names none"
         _, answer, blamed, bare, _ = self.attempt(own)
         if answer is not None:
             raise self.outside(own, answer, blamed, bare)
@@ -2152,6 +2240,27 @@ class Runner:
         # probe left out no longer declares what it uses; the builds find that one and every
         # error a type-check does not find. One type-check a build of a part, then.
         checked = False
+        self.why = "the part's first build"
+        suspects = set(trusted) | (pending - set(excluded))
+        if suspects and self.checks_first and self.slot is not None and self.kind == "target":
+            # One type-check of the probes in question decides what a failed build would name.
+            staged = [probe for probe in probes if probe.id not in excluded]
+            self.left_out = counts()
+            named = self.check_first(staged, own, suspects)
+            if named is not None:
+                by_id = {probe.id: probe for probe in staged}
+                # An error in the runner's own probes is the build's to report.
+                blamed, conclusive = {identifier: detail for identifier, detail in named[0].items() if identifier in by_id}, named[1]
+                excluded.update((identifier, (detail, found(by_id[identifier], True))) for identifier, detail in blamed.items())
+                if shared is not None:
+                    shared.note(self.root, {identifier: by_id[identifier].digest for identifier in blamed}, {})
+                trusted = {} if conclusive else {identifier: entry for identifier, entry in trusted.items() if identifier not in blamed}
+                pending -= set(excluded)
+                if blamed:
+                    keep(elsewhere | (pending - hinted))
+                sys.stderr.write("conform: the type-check before a part's first build was of %d probes an earlier run left out and names %d%s\n"
+                                 % (len(suspects), len(blamed), "" if conclusive else "; it does not settle the others"))
+                sys.stderr.flush()
         while True:
             staged = [probe for probe in probes if probe.id not in excluded]
             self.left_out = counts()
@@ -2175,6 +2284,7 @@ class Runner:
             pending -= set(excluded)
             keep(elsewhere | (pending - hinted))
             failed()
+            self.why = "leaving out what build %d named" % self.builds
             if again:
                 sys.stderr.write("conform: %d of them were not named by this build and stay left out as an earlier run found them, "
                                  "their sources and the package being as they were\n" % len(again))
@@ -2257,12 +2367,24 @@ class Runner:
         plan += ["class %s" % name for name in classes] + ["probe %s %s" % (probe.id, probe.digest) for probe in batch]
         self.replace(os.path.join(directory, "plan.txt"), ("\n".join(plan) + "\n").encode())
         log_path = os.path.join(directory, "log.txt")
-        killed = False
         environment = self.host_environment(timezone)
         clock = self.clock_of(batch[0])
         if clock is not None:
             environment["NASHI_CLOCK"] = clock
-        began, self.host_cpu = time.monotonic(), 0.0
+        used = [0.0]
+        with contextlib.nullcontext() if self.slot is None else self.pool.place():
+            status, killed, seconds = self.run_host(directory, log_path, timeout, environment, used)
+        if self.record is not None:
+            self.record.launch(seconds, used[0])
+        with open(log_path, "rb") as f:
+            f.seek(max(0, os.path.getsize(log_path) - MAX_LOG))
+            log = f.read().decode("utf-8", "replace")
+        return directory, status, killed, log
+
+    def run_host(self, directory, log_path, timeout, environment, used):
+        """The host's process for the plan in `directory`: its exit status, whether it had to be
+        killed, and the seconds it took."""
+        killed, began = False, time.monotonic()
         try:
             with open(log_path, "wb") as log:
                 process = self.start_host(self.limiter + [self.host, os.path.join(directory, "plan.txt"), os.path.join(directory, "out")],
@@ -2275,7 +2397,7 @@ class Runner:
                         process.wait()
                         raise
                 try:
-                    killed = not self.wait_for_host(process, os.path.join(directory, "out", "journal.txt"), timeout)
+                    killed = not self.wait_for_host(process, os.path.join(directory, "out", "journal.txt"), timeout, used)
                 finally:
                     # Whatever the probes left running goes with the host.
                     try:
@@ -2289,19 +2411,14 @@ class Runner:
                         self.pool.check()
         except OSError as error:
             raise Stop(FAILED, "the host cannot be launched (%s: %s)" % (type(error).__name__, error.strerror))
-        if self.record is not None:
-            self.record.launch(time.monotonic() - began, self.host_cpu)
-        with open(log_path, "rb") as f:
-            f.seek(max(0, os.path.getsize(log_path) - MAX_LOG))
-            log = f.read().decode("utf-8", "replace")
-        return directory, status, killed, log
+        return status, killed, time.monotonic() - began
 
     def probe_bound(self, timeout):
         """The wall-clock time a probe of this limit may take: the self-check's limit is longer
         than the bound, and the host ends no probe before its limit."""
         return max(self.wall_bound, timeout)
 
-    def wait_for_host(self, process, journal, timeout):
+    def wait_for_host(self, process, journal, timeout, used=None):
         """Waits for the host to end, for as long as its journal goes on growing: False when
         nothing was added to it for the wall-clock bound of a probe and the launch allowance."""
         size, since = None, time.monotonic()
@@ -2312,7 +2429,8 @@ class Runner:
             except subprocess.TimeoutExpired:
                 pass
             # The last sample of a host that goes on is what it used, less at most one wait.
-            self.host_cpu = max(self.host_cpu, parttimes.process_cpu(process.pid))
+            if used is not None:
+                used[0] = max(used[0], parttimes.process_cpu(process.pid))
             try:
                 now = os.lstat(journal).st_size
             except FileNotFoundError:
@@ -2417,6 +2535,39 @@ class Runner:
             batch = list(itertools.takewhile(lambda probe: self.clock_of(probe) == clock, remaining[:PLAN_PROBES]))
             remaining = remaining[self.launch_once(batch, token, timeout, timezone, classes,
                                                    parts or self.sealed_parts + ("launch",), strict):]
+
+    def launch_divided(self, probes, token, timeout, timezone, classes):
+        """`launch`, in `hosts` hosts at once when there are more than one: the probes, in order,
+        in pieces that each host takes one after another. Every probe runs once, in a host
+        that has run no more probes before it than in one launch of them all."""
+        if self.hosts <= 1 or len(probes) < 2:
+            return self.launch(probes, token, timeout, timezone, classes)
+        size = math.ceil(len(probes) / (self.hosts * PIECES_PER_HOST))
+        pieces = queue.Queue()
+        for at in range(0, len(probes), size):
+            pieces.put(probes[at:at + size])
+        failures = []
+
+        def work():
+            while not failures:
+                try:
+                    piece = pieces.get_nowait()
+                except queue.Empty:
+                    return
+                try:
+                    self.launch(piece, token, timeout, timezone, classes)
+                except BaseException as error:
+                    failures.append(error)
+
+        others = [threading.Thread(target=work, daemon=True) for _ in range(min(self.hosts, pieces.qsize()) - 1)]
+        for other in others:
+            other.start()
+        work()
+        for other in others:
+            other.join()
+        if failures:
+            # A host that was stopped for another's failure says nothing of its own.
+            raise next((error for error in failures if not isinstance(error, Cancelled)), failures[0])
 
     def self_check(self, own, token, timezone, without=()):
         """Runs the runner's own probes and requires of each the outcome it was written for:
@@ -2656,6 +2807,15 @@ class Runner:
         seconds = {} if shared is None else shared.times()
         return sorted(range(len(parts)), key=lambda index: (-seconds.get(parts[index][0], math.inf), -len(parts[index][1])))
 
+    def hosts_of(self, parts):
+        """By part, how many hosts run its probes: more than one for a part whose time by an
+        earlier run is more than LONG_PART of that run's (README.md, "At once")."""
+        shared = self.shared_record()
+        if shared is None:
+            return [1] * len(parts)
+        times, longest = shared.times(), shared.phase() * LONG_PART
+        return [1 if longest <= 0 else max(1, min(self.pool.size, len(part), math.ceil(times.get(area, 0) / longest))) for area, part in parts]
+
     def at_once_parts(self, parts, own, probes, part_of):
         """Builds, self-checks and runs the parts at once, each in a slot of the pool with a
         runner of its own (README.md, "At once"), and returns what `part_of` returned for each,
@@ -2686,6 +2846,11 @@ class Runner:
                 if data is not None:
                     self.replace(os.path.join(directory, self.list_name), data)
             done, stops = [None] * len(parts), [None] * len(parts)
+            hosts = self.hosts_of(parts)
+            if max(hosts, default=1) > 1:
+                sys.stderr.write("conform: %d part%s took more than a third of an earlier run; each runs its probes in several hosts at once, %s\n"
+                                 % (sum(one > 1 for one in hosts), "" if sum(one > 1 for one in hosts) == 1 else "s",
+                                    ", ".join("%s in %d" % (parts[index][0], one) for index, one in enumerate(hosts) if one > 1)))
             order = queue.Queue()
             for index in self.longest_first(parts):
                 order.put(index)
@@ -2704,7 +2869,9 @@ class Runner:
                         return
                     try:
                         area, part = parts[index]
-                        done[index] = part_of(self.part_runner(index, slot), area, part, self.own_probes())
+                        runner = self.part_runner(index, slot)
+                        runner.hosts = hosts[index]
+                        done[index] = part_of(runner, area, part, self.own_probes())
                     except Stop as stop:
                         stops[index] = stop
                         pool.cancel()
@@ -2825,6 +2992,7 @@ class Runner:
         excluded = {}
         began = time.monotonic()
         records, order_of = [], {id(part): number for number, (_, part) in enumerate(parts)}
+        whole = []
 
         def part_of(runner, area, part, own):
             """Builds, self-checks and runs one part with `runner`. Returns what its build left
@@ -2853,15 +3021,18 @@ class Runner:
                     probe.settle(None)
                     if probe.id in left:
                         probe.settle("build_error", left[probe.id])
-                runner.launch([probe for probe in attempt if probe.status is None], token, timeout, timezone, classes)
+                runner.launch_divided([probe for probe in attempt if probe.status is None], token, timeout, timezone, classes)
                 if base is not None:
                     repeated.append((base, attempt))
                 else:
                     self.times.update({(probe.holdout, probe.id): probe.counted for probe in attempt})
             runner.record.ended = time.monotonic()
             if at_once or self.real_build:
-                sys.stderr.write(parttimes.line(runner.record, origin) + "\n")
+                sys.stderr.write("".join(line + "\n" for line in [parttimes.line(runner.record, origin)] + parttimes.build_lines(runner.record)))
                 sys.stderr.flush()
+            # The time of a part that ran only some of its probes says nothing of the next run.
+            if len(mine) == len(part):
+                whole.append(runner.record)
             runner.record = None
             with self.budget.lock:
                 self.timing["runs"] += time.monotonic() - ran
@@ -2875,7 +3046,8 @@ class Runner:
             done = self.at_once_parts(parts, own, probes, part_of)
             shared = None if self.requested_areas else self.shared_record()
             if shared is not None:
-                shared.keep_times({record.scope: record.build_seconds + record.host_seconds for record in records if record.scope})
+                shared.keep_times({record.scope: record.build_seconds + record.host_seconds for record in whole if record.scope},
+                                  time.monotonic() - origin if len(whole) == len(records) else None)
         else:
             done = [part_of(self, area, part, own) for area, part in parts]
         for left, more, _ in done:

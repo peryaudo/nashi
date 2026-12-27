@@ -30,6 +30,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
 | `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
+| `test_checks_first.py` | tests of the type-check before a part's first build and of the parts whose probes several hosts run |
 | `parttimes.py`, `test_parttimes.py` | the times of a run's parts ("Times") and their tests, with those of the order of the parts and of the limit on the parts that compile at once |
 | `test_shared.py` | the same for the record that the worktrees of one repository share ("Shared with other worktrees"): a fresh worktree with several hundred probes that do not compile, a probe whose source changed since the record, and the record, its directory and its lock as entries that cannot be used |
 | `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, probes whose errors only the builds find with one type-check a part, a failed job of few primary sources with its outputs among its arguments, and frontends that fail, are ended, or are of no source of the stage |
@@ -510,10 +511,10 @@ many parts as there are CPUs (`SLOTS`), each in a slot of its own, `.build/stage
 worktree, which the runs of both builds of one `tools/conform` share (`Pool`); of those, at most a
 quarter as many as there are CPUs build or type-check at once (`AT_ONCE`: a build may use every
 CPU and takes most of the memory), and the others run their hosts, each of which runs its probes
-one after another on one CPU (ADR-ADRNUMBER). The parts are taken longest first: those no earlier
+one after another on one CPU (ADR-0372). The parts are taken longest first: those no earlier
 run timed, by their number of probes, and then the others by the seconds their builds and launches
-took, which a run at once keeps by module or area in `part-times-<kind>.json` beside the shared
-record of probes that do not compile ("Shared with other worktrees"). The order decides no result;
+took, which a run at once keeps by module or area, with the seconds of the whole run, in
+`part-times-<kind>.json` beside the shared record of probes that do not compile ("Shared with other worktrees"). The order decides no result;
 a record that is not in its format is ignored and written again. `NASHI_CONFORM_SERIAL` set to
 anything but the empty string keeps the serial run, with the worktree's stages and builds of the
 worktree, for a comparison and for the tests; a runner given a stand-in for the gateway runs
@@ -539,7 +540,7 @@ serially unless it is asked for this (`at_once`). In a run at once:
    (`tools/build`, "Builds of stages").
 4. Everything else of the part is as in a serial run: its builds, its self-check, its launches in
    the plan's order one at a time on the main actor of one host process, and its stage taken away
-   when it ends. The signatures of the package are those of the worktree's stage, read once.
+   when it ends. But two things ("The type-check before a part's first build", "Divided parts"). The signatures of the package are those of the worktree's stage, read once.
 5. The list of probes that do not compile is that of the serial run. A serial run's first part
    reads the list as it was, and every later part reads the list as the parts before left it,
    which holds of its probes what the first part's normalization of the list made of them, since
@@ -556,12 +557,38 @@ serially unless it is asked for this (`at_once`). In a run at once:
    another's; no result is written, as when a serial run stops. Of the two builds' runs at once the
    toolchain's stop comes first.
 
+### The type-check before a part's first build
+
+A part of the target's build that has probes the list keeps out whose status is in question (one to
+be tried again, or one to be staged once after a change of another probe) is type-checked before
+its first build. The stage is written with all of them, `tools/build --slot <n> --stage target
+--typecheck-job` gives the command line of a frontend job of the stage, building nothing, and the
+runner type-checks those probes, and no other, as primary sources among every source of the stage
+("The type-check after a failed build"). The probes it names are left out as a failed build would
+leave them out, with the same diagnostics, and the list and the shared record keep them; the rest
+are built with the others, so the part has one build unless an error is one only a build finds,
+which that build names. A type-check that is not conclusive (a frontend that was ended, an error
+placed in no probe) leaves the list's entries to the builds as before, and so does a
+`tools/build` that gives no job. A part of the toolchain's build, a serial run and a run of one
+part have no such type-check: the toolchain's frontend command is known only from a failed build.
+
+### Divided parts
+
+A part whose time by an earlier run, its builds and launches, is more than a third of that run's
+length (`LONG_PART`) runs its probes in as many hosts at once as make it no more than a third,
+at most `SLOTS` and one a probe. The probes, in id order, are cut into four pieces for each host,
+and each host takes a piece at a time and launches it as a part is launched, so every probe runs
+once, in a host that has run no more probes before it than in one launch of the part, under the
+same limits. No more hosts than `SLOTS` run at once in all the parts together, as before. A run
+records the times only of parts it ran whole, and the run's length only when it ran every part
+whole. A part of one build still has one build: the build is not divided.
+
 So every probe's result document, both lists, `STATUS.json`, the probes left out and the number of
-builds are those of the serial run of the same tree; `test_at_once.py` holds each run at once of
+builds but for that type-check are those of the serial run of the same tree; `test_at_once.py` holds each run at once of
 its trees to the serial one, through changes of probes and of the package, holdout probes, the
 search by halving, probes built apart, a filter, modules, a list that cannot be read or is of an
-earlier format, a budget used up, and a build that fails outside the probes. A part's probes stay
-in one host process: its launches take seconds of the part's minute. One line on standard error
+earlier format, a budget used up, and a build that fails outside the probes;
+`test_checks_first.py` holds the type-check before a first build and the divided parts. One line on standard error
 gives the parts, how many at once, the seconds of the run of the probes, of its builds and of the
 build of the worktree, and of the self-checks and launches.
 
@@ -582,7 +609,9 @@ A run through tools/build, or at once, prints on standard error a line for each 
 (`parttimes.py`): its build, which is the toolchain's or the target's, its number, module or area
 and number of public probes, when it began and ended after the run began, how many builds and
 launches it made, the seconds of each and how many processors each kept busy, and the seconds of
-the rest, in which a part at once waits for a place to build in. A line at the end gives how many processors the parts kept busy over the whole run. The
+the rest, in which a part at once waits for a place to build in. After a part's line, one line a
+build (`conform: part-build:`) gives why it was made, how many probes were left out of it and how
+long it took: together the table of the builds of a check. A line at the end gives how many processors the parts kept busy over the whole run. The
 processor seconds of a build are those tools/build gives (`cpu_seconds` of its answer); those of
 a host are sampled while it runs, so a launch shorter than one sample counts none. A line holds
 no name of a probe and no count of the holdout's.
