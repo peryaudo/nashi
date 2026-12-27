@@ -7,11 +7,32 @@ image and its orientation through the existing UIImage loading path.
 [UIImage file initializer](https://developer.apple.com/documentation/uikit/uiimage/init(contentsoffile:))
 
 ADR-0389 and [Optional codecs](../toolchain/optional-codecs.md) describe the optional system
-library. The no-library diagnostic is a Nashi deployment rule. The decoder uses libheif for
-image items, container transforms, and RGB conversion. It reads the TIFF orientation
-from an Exif item when present, uses an embedded RGB ICC profile when available, and maps
-NCLX primaries and transfer characteristics to Core Graphics spaces otherwise. Untagged
-decoded RGB uses sRGB. These choices have no HEIC oracle recordings yet.
+library. The no-library diagnostic is a Nashi deployment rule. libheif decodes the image and applies its container transforms. ImageIO keeps the
+clean aperture and reverses the orientation transform on the decoded pixels. It reports
+the orientation from the selected item's container properties. UIKit presents that orientation through the
+existing UIImage loading path.
+
+## Oracle observations
+
+- `source_opaque_properties` records `public.heic`, one image, and primary index zero.
+  The image properties report RGB, source dimensions and depth, orientation 1, the profile
+  name `sRGB IEC61966-2.1`, and a numeric primary marker of 1. The alpha and named-color-space
+  properties are absent for this file.
+- `orientation_exif_six`, `orientation_container_rotation`, and `orientation_rotation_and_exif`
+  all record the same stored dimensions and sample positions for ImageIO and the backing
+  CGImage. Exif orientation 6 alone leaves the reported orientation at 1. The clockwise
+  container rotation yields orientation 6, with or without that Exif tag. UIKit reports
+  `.right` and swaps the logical size when the container specifies the rotation.
+- `decoded_opaque_image` and `file_opaque_uiimage` record 8-bit sRGB in four bytes per pixel
+  with the last byte skipped. `decoded_alpha_item` records the same layout with straight
+  alpha in the last byte and a true source alpha property. Its drawn samples show the
+  effect of the alpha channel in the destination.
+- `decoded_display_p3` records the profile name `Display P3` and a named Display P3 space
+  on the CGImage. The samples are drawn into sRGB.
+- `decoded_ten_bit` records a 10-bit sRGB image with 32-bit little-endian RGB101010 pixels
+  and two leading padding bits. The decoder preserves the three 10-bit components.
+- `primary_second_image` records the two images in file order and primary index 1.
+  The primary marker occurs only on the second image. UIImage loads the first image.
 
 ## Probes
 
@@ -19,7 +40,7 @@ Ten public probes in `conformance/probes/ImageIO/HEIC/`, the number the item's g
 is no holdout probe. Each holds its file as bytes, made on Linux by libheif 1.17.6 and the x265
 encoder of its plugin package (not installed, only unpacked for the making) from flat quadrants
 whose values the probe's header names. The files are lossy 4:2:0 HEVC at quality 95 with an NCLX
-color tag. No oracle recording exists yet.
+color tag. Each probe has an oracle golden.
 
 | Probe | Input | What the recording tells |
 |---|---|---|
@@ -34,7 +55,7 @@ color tag. No oracle recording exists yet.
 | `decoded_ten_bit` | 10-bit | source depth, layout, samples in 8-bit sRGB |
 | `primary_second_image` | two images, the second primary | order, primary index, the image UIImage loads |
 
-The probes need the area in `conformance/TARGET_AREAS.txt` and, on a Linux build, `libheif` with
-its HEVC decoder. The comparator has no way yet to skip them where the library is absent.
+The area is registered in `conformance/TARGET_AREAS.txt`. On Linux the probes require
+`libheif` with its HEVC decoder. The comparator has no way yet to skip them where the library is absent.
 
 What no probe asks is in [the known gaps](../../known-gaps/ImageIO/HEIC.md).

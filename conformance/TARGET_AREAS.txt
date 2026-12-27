@@ -199,6 +199,7 @@ CoreGraphics/CGContext
 CoreGraphics/CGImageInventory
 UIKit/DrawRect
 ImageIO/ImageDestination
+ImageIO/HEIC
 UIKit/ParagraphStyle
 UIKit/UIFontMetrics
 CoreText/LinePositions

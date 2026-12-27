@@ -400,7 +400,7 @@ func sourceCanvasImage(_ canvas: Data, width: Int, height: Int, opaque: Bool) ->
 // Shared metadata lookup for UIKit's PNG and JPEG initialization (UIImage memo U7).
 package func nashiImageSourceOrientation(_ source: CGImageSource) -> UInt32 {
     if source.type == "public.heic" {
-        return UInt32(HEICImage(source.data, index: 0).orientation ?? 0)
+        return UInt32(HEICImage(source.data, index: 0).orientation)
     }
     return UInt32(sourceExifOrientation(source.data, type: source.type))
 }

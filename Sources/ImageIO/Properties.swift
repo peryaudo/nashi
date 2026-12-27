@@ -66,7 +66,7 @@ private func addIPTC(_ records: [UInt8], to properties: inout ImageProperties) {
 // MARK: - Exif
 
 /// The TIFF structure that holds Exif data: the entries of its directories.
-struct TIFFStructure {
+private struct TIFFStructure {
     struct Entry {
         let type: Int
         let count: Int

@@ -24,30 +24,29 @@ func recognizesHEIC(_ data: Data) -> Bool {
 }
 
 final class HEICImage {
-    private var read = NashiHEICImage()
+    private let read: NashiHEICImage
+    let orientation: Int
+    private let index: Int32
 
     init(_ data: Data, index: Int32 = -1, decode: Bool = false) {
+        self.index = index
+        var result = NashiHEICImage()
         data.withUnsafeBytes {
-            nashi_heif_read($0.baseAddress, $0.count, index, decode ? 1 : 0, &read)
+            nashi_heif_read($0.baseAddress, $0.count, index, decode ? 1 : 0, &result)
         }
+        read = result
+        orientation = result.width > 0 ? HEICOrientation.read(from: data, item: result.item_id) : 1
     }
 
     deinit {
-        nashi_source_free(read.exif)
         nashi_source_free(read.icc)
         nashi_source_free(read.pixels)
     }
 
     var count: Int { Int(read.count) }
     var primaryIndex: Int { Int(read.primary) }
-
-    var orientation: Int? {
-        guard let exif = read.exif, read.exif_size >= 4 else { return nil }
-        let bytes = UnsafeRawBufferPointer(start: exif, count: read.exif_size)
-        let offset = bytes.prefix(4).reduce(0) { $0 << 8 | Int($1) }
-        guard offset <= bytes.count - 4 else { return nil }
-        return TIFFStructure(Array(bytes.dropFirst(4 + offset)))?.orientation
-    }
+    private var width: Int { Int(orientation >= 5 ? read.height : read.width) }
+    private var height: Int { Int(orientation >= 5 ? read.width : read.height) }
 
     private var colorSpace: CGColorSpace? {
         if let profile = read.icc,
@@ -76,27 +75,68 @@ final class HEICImage {
     var properties: PropertyValues? {
         guard read.width > 0, read.height > 0 else { return nil }
         var values: PropertyValues = [
-            kCGImagePropertyPixelWidth: Int(read.width),
-            kCGImagePropertyPixelHeight: Int(read.height),
+            kCGImagePropertyPixelWidth: width,
+            kCGImagePropertyPixelHeight: height,
             kCGImagePropertyColorModel: kCGImagePropertyColorModelRGB,
-            kCGImagePropertyHasAlpha: read.alpha != 0,
+            kCGImagePropertyOrientation: orientation,
         ]
         if read.depth > 0 { values[kCGImagePropertyDepth] = Int(read.depth) }
-        values[kCGImagePropertyOrientation] = orientation
-        values[kCGImagePropertyNamedColorSpace] = colorSpace?.name
+        if read.alpha != 0 { values[kCGImagePropertyHasAlpha] = true }
+        if index == read.primary { values[kCGImagePropertyPrimaryImage] = 1 }
+        switch colorSpace?.name {
+        case CGColorSpace.sRGB: values[kCGImagePropertyProfileName] = "sRGB IEC61966-2.1"
+        case CGColorSpace.displayP3: values[kCGImagePropertyProfileName] = "Display P3"
+        default: break
+        }
         return values
     }
 
     var image: CGImage? {
         guard let pixels = read.pixels, let space = colorSpace,
-              let provider = CGDataProvider(bytes: Data(bytes: pixels, count: read.stride * Int(read.height))) else {
+              let provider = CGDataProvider(bytes: storedPixels(pixels)) else {
             return nil
         }
-        let alpha: CGImageAlphaInfo = read.alpha == 0 ? .noneSkipLast :
+        let packed = read.packed_rgb10 != 0
+        let alpha: CGImageAlphaInfo = read.alpha == 0 ? (packed ? .noneSkipFirst : .noneSkipLast) :
             read.premultiplied == 0 ? .last : .premultipliedLast
-        return CGImage(width: Int(read.width), height: Int(read.height),
-                       bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: read.stride,
-                       space: space, bitmapInfo: CGBitmapInfo(rawValue: alpha.rawValue), provider: provider,
+        var bitmap = CGBitmapInfo(rawValue: alpha.rawValue)
+        if packed {
+            bitmap.formUnion(CGBitmapInfo(rawValue: CGImagePixelFormatInfo.RGB101010.rawValue))
+            bitmap.insert(.byteOrder32Little)
+        }
+        return CGImage(width: width, height: height,
+                       bitsPerComponent: packed ? 10 : 8, bitsPerPixel: 32, bytesPerRow: width * 4,
+                       space: space, bitmapInfo: bitmap, provider: provider,
                        decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    }
+
+    // libheif applies both the clean aperture and orientation. Reverse the latter
+    // so the CGImage keeps the cropped pixels in their stored orientation.
+    private func storedPixels(_ pixels: UnsafeRawPointer) -> Data {
+        let size = read.stride * Int(read.height)
+        guard orientation != 1 else { return Data(bytes: pixels, count: size) }
+        var result = Data(count: size)
+        let width = width, height = height
+        result.withUnsafeMutableBytes { (bytes: UnsafeMutableRawBufferPointer) in
+            guard let target = bytes.baseAddress else { return }
+            for y in 0..<height {
+                for x in 0..<width {
+                    let source: (x: Int, y: Int)
+                    switch orientation {
+                    case 2: source = (width - 1 - x, y)
+                    case 3: source = (width - 1 - x, height - 1 - y)
+                    case 4: source = (x, height - 1 - y)
+                    case 5: source = (y, x)
+                    case 6: source = (height - 1 - y, x)
+                    case 7: source = (height - 1 - y, width - 1 - x)
+                    case 8: source = (y, width - 1 - x)
+                    default: source = (x, y)
+                    }
+                    target.advanced(by: (y * width + x) * 4).copyMemory(
+                        from: pixels.advanced(by: source.y * read.stride + source.x * 4), byteCount: 4)
+                }
+            }
+        }
+        return result
     }
 }

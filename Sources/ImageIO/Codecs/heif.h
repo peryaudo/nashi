@@ -6,8 +6,10 @@
 
 typedef struct {
     int count, primary, width, height, depth, alpha, premultiplied, primaries, transfer;
-    void *exif, *icc, *pixels;
-    size_t exif_size, icc_size, stride;
+    uint32_t item_id;
+    int packed_rgb10;
+    void *icc, *pixels;
+    size_t icc_size, stride;
 } NashiHEICImage;
 
 // libheif is an optional, dynamically linked system library (ADR-0389).
@@ -16,17 +18,6 @@ typedef struct {
 static inline int nashi_heif_present(void) { return 1; }
 
 static inline void nashi_heif_metadata(const struct heif_image_handle *handle, NashiHEICImage *out) {
-    heif_item_id exif_id;
-    if (heif_image_handle_get_list_of_metadata_block_IDs(handle, "Exif", &exif_id, 1) == 1) {
-        size_t size = heif_image_handle_get_metadata_size(handle, exif_id);
-        void *exif = size ? malloc(size) : NULL;
-        if (exif && heif_image_handle_get_metadata(handle, exif_id, exif).code == heif_error_Ok) {
-            out->exif = exif;
-            out->exif_size = size;
-        } else {
-            free(exif);
-        }
-    }
     size_t size = heif_image_handle_get_raw_color_profile_size(handle);
     void *icc = size ? malloc(size) : NULL;
     if (icc && heif_image_handle_get_raw_color_profile(handle, icc).code == heif_error_Ok) {
@@ -44,20 +35,37 @@ static inline void nashi_heif_metadata(const struct heif_image_handle *handle, N
 }
 
 static inline void nashi_heif_pixels(const struct heif_image_handle *handle, NashiHEICImage *out) {
+    int rgb10 = out->depth == 10 && !out->alpha;
+    int input_pixel_bytes = rgb10 ? 6 : 4;
+    enum heif_chroma chroma = rgb10 ? heif_chroma_interleaved_RRGGBB_BE : heif_chroma_interleaved_RGBA;
     struct heif_image *image = NULL;
-    if (heif_decode_image(handle, &image, heif_colorspace_RGB, heif_chroma_interleaved_RGBA, NULL).code != heif_error_Ok)
-        return;
+    struct heif_error error = heif_decode_image(handle, &image, heif_colorspace_RGB, chroma, NULL);
+    if (error.code != heif_error_Ok) return;
     int pitch = 0;
     const uint8_t *plane = heif_image_get_plane_readonly(image, heif_channel_interleaved, &pitch);
     int width = heif_image_get_width(image, heif_channel_interleaved);
     int height = heif_image_get_height(image, heif_channel_interleaved);
     if (plane && width > 0 && height > 0 && pitch > 0 &&
-        (size_t)width <= (size_t)pitch / 4 && (size_t)height <= SIZE_MAX / (size_t)pitch) {
+        (size_t)width <= (size_t)pitch / input_pixel_bytes && (size_t)height <= PTRDIFF_MAX / (size_t)pitch) {
         size_t stride = (size_t)width * 4;
         uint8_t *pixels = malloc(stride * (size_t)height);
         if (pixels) {
-            for (int row = 0; row < height; row++)
-                memcpy(pixels + (size_t)row * stride, plane + (size_t)row * pitch, stride);
+            for (int row = 0; row < height; row++) {
+                const uint8_t *source = plane + (size_t)row * pitch;
+                uint8_t *target = pixels + (size_t)row * stride;
+                if (!rgb10) {
+                    memcpy(target, source, stride);
+                    continue;
+                }
+                for (int column = 0; column < width; column++, source += 6, target += 4) {
+                    uint32_t red = (uint32_t)source[0] << 8 | source[1];
+                    uint32_t green = (uint32_t)source[2] << 8 | source[3];
+                    uint32_t blue = (uint32_t)source[4] << 8 | source[5];
+                    uint32_t packed = red << 20 | green << 10 | blue;
+                    for (int byte = 0; byte < 4; byte++) target[byte] = (uint8_t)(packed >> (8 * byte));
+                }
+            }
+            out->packed_rgb10 = rgb10;
             out->pixels = pixels;
             out->stride = stride;
             out->width = width;
@@ -86,6 +94,7 @@ static inline void nashi_heif_read(const void *bytes, size_t length, int index, 
     struct heif_image_handle *handle = NULL;
     if (index >= 0 && index < out->count &&
         heif_context_get_image_handle(context, ids[index], &handle).code == heif_error_Ok) {
+        out->item_id = ids[index];
         out->width = heif_image_handle_get_width(handle);
         out->height = heif_image_handle_get_height(handle);
         out->depth = heif_image_handle_get_luma_bits_per_pixel(handle);
