@@ -444,12 +444,38 @@ class Driver:
         if not areas:
             return False
         tip = self.branch_tip(directory)
-        if after == tip or self.start_git(
-                directory, "merge-base", "--is-ancestor", after, tip, exits=(0, 1)).returncode:
+        if after == tip:
             return False
+        ranges = self.probe_recording_ranges(directory, after, tip)
         paths = [f":(glob)conformance/goldens/{area}/*.json" for area in areas]
-        return bool(self.start_git(directory, "log", "-1", "--format=%H", "--diff-filter=AM",
-                                   f"{after}..{tip}", "--not", "main", "--", *paths).stdout.strip())
+        return any(self.start_git(directory, "log", "-1", "--format=%H", "--diff-filter=AM",
+                                  span, "--not", "main", "--", *paths).stdout.strip() for span in ranges)
+
+    def probe_recording_ranges(self, directory, after, tip):
+        """Follow the item ref across rebases while keeping each replay out of the recording ranges."""
+        def ancestor(base, head):
+            return self.start_git(directory, "merge-base", "--is-ancestor", base, head,
+                                  exits=(0, 1)).returncode == 0
+
+        if ancestor(after, tip):
+            return [f"{after}..{tip}"]
+        ref = f"refs/heads/item/{self.slug}"
+        history = self.start_git(directory, "reflog", "show", "--format=%H%x00%gs", ref).stdout
+        updates = []
+        for entry in history.rstrip("\n").split("\n") if history else ():
+            commit, separator, action = entry.partition("\0")
+            if not separator or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
+                raise HarnessDefect("git reflog gave an invalid item branch update")
+            updates.append((commit, action))
+        ranges = []
+        for (rebased, action), (original, _) in zip(updates, updates[1:]):
+            if not action.startswith("rebase (finish):") or not ancestor(rebased, tip):
+                continue
+            ranges.append(f"{rebased}..{tip}")
+            tip = original
+            if ancestor(after, tip):
+                return [*ranges, f"{after}..{tip}"]
+        return []
 
     def drop_root_wait(self, item):
         """Forgets the wait for a clean root that harness/land recorded (land-result.md)."""

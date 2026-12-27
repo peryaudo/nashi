@@ -579,7 +579,10 @@ Each exchange has a positive `number`, its original finding's `root`
 number, the answer's commit `tip`, the changed public probe `areas` it
 requested, `finding`, `answer`, `summary`, and booleans `used` and
 `recorded`. The latter remembers that a qualifying golden was committed
-even if a later rebase changes its commit ID. The former remembers that
+even if a later rebase changes its commit ID. For an interrupted
+recording, the flow follows the item branch's Git reflog across completed
+rebases. It checks commits after the answer on each side of a rebase,
+excluding the replay itself and commits on main. The former remembers that
 the flow handed back the finding's one additional round. A new branch
 or successful landing clears the record. A different goal does not use
 the record. An unreadable or invalid record stops the flow.

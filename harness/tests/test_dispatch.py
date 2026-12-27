@@ -1498,6 +1498,51 @@ git commit -qm 'record observation' -- {golden}
             else:
                 path.unlink()
 
+    def test_a_kept_probe_recording_follows_rebases_on_both_sides_of_the_golden(self):
+        flow = self.load_script("harness/run-flow")
+        driver = flow.Driver.__new__(flow.Driver)
+        root = Path(self.root)
+        driver.state_dir = root / "harness/state"
+        driver.common = driver.load_helper("flow_common")
+        driver.resume = driver.load_helper("phase_resume")
+        driver.slug = ITEM.replace("/", "_")
+        directory = f".worktrees/{driver.slug}"
+        wt = root / directory
+        self.add_item_worktree()
+
+        def commit(tree, relative, contents):
+            path = tree / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents)
+            git(tree, "add", "--", relative)
+            git(tree, "commit", "-qm", relative, "--", relative)
+
+        golden_dir = f"conformance/goldens/{ITEM}"
+        commit(wt, f"{golden_dir}/earlier.json", '{"value":0}\n')
+        commit(wt, f"conformance/probes/{ITEM}/narrower.swift", "// observe the result\n")
+        tip = driver.branch_tip(directory)
+        driver.keep_probe_recordings(ITEM, "goal", [
+            dict(number=1, root=1, tip=tip, areas=[ITEM], finding="Record the result.",
+                 answer="Added a probe.", summary="Added a probe.", used=False, recorded=False)])
+
+        def has_recording():
+            exchange, = driver.kept_probe_recordings(ITEM, "goal")
+            self.assertFalse(exchange["recorded"])
+            return driver.new_probe_goldens(directory, exchange["tip"], exchange["areas"])
+
+        commit(root, f"{golden_dir}/main_only.json", '{"value":1}\n')
+        git(wt, "rebase", "main")
+        self.assertNotEqual(driver.branch_tip(directory), tip)
+        self.assertFalse(has_recording())
+
+        commit(wt, f"{golden_dir}/narrower.json", '{"value":2}\n')
+        self.assertTrue(has_recording())
+        recorded_tip = driver.branch_tip(directory)
+        commit(root, "second-main-change.txt", "Advance main again.\n")
+        git(wt, "rebase", "main")
+        self.assertNotEqual(driver.branch_tip(directory), recorded_tip)
+        self.assertTrue(has_recording())
+
     def test_kept_disputes_are_read_back_or_refused(self):
         flow = self.load_script("harness/run-flow")
         driver = flow.Driver.__new__(flow.Driver)
