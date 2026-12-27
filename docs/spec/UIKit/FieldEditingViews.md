@@ -17,13 +17,21 @@ The caret view uses the same measured text advance as the field draws with.
 It keeps the existing steady visibility while the field is focused. The overlay
 does not intercept touches or supply accessibility elements.
 
-## Not probed
+## Probes awaiting recordings
 
-Select part and then all of the text in a directly mounted `UITextField`,
-a hosted `TextField` and a hosted `SecureField`. Record the public descendants,
-their local and field-relative frames, colors, corner radii and effective
-visibility. Record these same values before and after resigning and reacquiring
-focus with a `TextField` in a list row, and in an empty directly mounted
-`UITextField` with a border and a custom font. These inputs would settle what
-changes with selection, which geometry applies outside the recorded default
-hosted style, and what survives reacquisition.
+The `editing_views_*` probes under `conformance/probes/UIKit/UITextField/` and
+`conformance/probes/SwiftUI/TextFields/` record each public descendant of a field
+(class, depth-first place among the public ones, local and field-relative frame,
+background color, corner radius, hidden flag, and visibility through all
+ancestors). Their inputs are: a directly mounted field, a hosted `TextField` and
+`SecureField`, alone and in a `List` row, before focus, focused and empty, after
+typing, after return, after focus returns and after it is taken away; a selection
+of some characters, of all, and collapsed again; and bordered, tinted directly
+mounted fields with a test font at two sizes. They have no golden yet, so what
+the simulator does at these inputs is open. A probe lists a view only when its
+class is exactly one of a few public UIKit classes.
+
+The selection probes use `UITextInput` members (`beginningOfDocument`,
+`position(from:offset:)`, `textRange(from:to:)`, `selectedTextRange`,
+https://developer.apple.com/documentation/uikit/uitextinput) that the target's
+`UITextField` does not declare yet.
