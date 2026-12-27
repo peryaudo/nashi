@@ -59,7 +59,8 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
   equal-width compression from a width based on the title's measurement.
 - `tree_title_or_image_badges` differs in badge width and horizontal placement. For the word badge and the two-digit badge,
   iOS records widths of 25.67 and 13.33 and starts of 215.33 and 302.33. The target uses its font measurements around the
-  painted badge center, giving widths of 29.33 and 17.67 and starts of 213.83 and 301.17. The selected view also starts at
+  painted badge center, giving widths of 27.33 and 16.67 and starts of 214.83 and 301.67. The first badge label starts at
+  115 on iOS and 115.5 on the target. The selected view also starts at
   68 on iOS and 68.5 on the target. Recordings with more badge strings, multiple lengths and the badge's enclosing frame
   could separate text measurement from placement and rounding.
 - `tree_scroll_view_under_bar` matches the three edge-effect frames. Its scroll indicator starts at 53.67 and is 367.67 points
@@ -74,7 +75,9 @@ the centers of the simulator's recorded control frames. The target exposed neith
 simulator exposed both as accessibility elements. The same tree comparator reported differences on all six steps.
 
 Both turns reached the recorded window sizes. In order, the selected tabs were Rows, Rows, Lines, the long title, the long
-title, and Rows. The compact plate and items matched the recorded heights of 44 and 36 points.
+title, and Rows. The bar container matched the recorded (0, 338, 874, 64) compact frame and the
+(0, 791, 402, 83) upright frame. The compact plate and items matched the recorded heights of 44 and 36 points.
+The badge labels matched the recorded 12-point font size and 14.33-point height in both orientations.
 
 - **`turn`, `lines` and `longer`.** The plate at y 338 starts at x 228 on iOS and 235 on Linux, with widths 417.67 and 403.67.
   The four item widths are 78.33, 80, 173.33 and 66 on iOS and 78.33, 78.67, 160.67 and 66 on Linux. The corresponding image
@@ -85,8 +88,8 @@ title, and Rows. The compact plate and items matched the recorded heights of 44 
   measurements from each item's padding or explain the distinct badge offsets. Varying compact symbols, title lengths and
   badge widths independently would separate these effects.
 - **`launch`, `turn-back` and `rows`.** The last three images start at x 113.33, 232.67 and 328 on iOS and 116, 234 and
-  327 on Linux. The upright word badge label is 25.67 points wide on iOS and 29.33 on Linux. Both upright badge labels are
-  12-point on iOS and 13-point on Linux. In `turn-back` the selected view starts at x 151.67 versus 157.03 and is 162
+  327 on Linux. The upright badge labels start at x 136.33 and 232.67 on iOS and 139.50 and 233.50 on Linux.
+  Their widths are 10.33 and 25.67 on iOS and 10 and 27.33 on Linux. In `turn-back` the selected view starts at x 151.67 versus 157.03 and is 162
   versus 153.96 points wide. Recordings with varied titles and badges would distinguish font metrics from item alignment.
 - **Badges in all six steps.** The simulator records accessibility metadata on the badge labels. The target attaches the badge
   value to the tab's accessibility element and leaves the drawing labels out of accessibility.

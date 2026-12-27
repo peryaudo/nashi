@@ -201,7 +201,8 @@ and in landscape, and from the nine public tree probes below. The probes record 
 - The selected view moves to the selected item. Its frame is the item expanded by 4 points horizontally and inset by 4 vertically
   in the upright app recording. Badge labels appear after their corresponding images in both groups and have clear backgrounds.
   An item with only a title can have a 1 by 2/3 point image view (`tree_title_or_image_badges`, `tree_selection_change`).
-- The landscape app recording shows a 44-point plate resting on the bottom safe area. Its 36-point items have 4-point gaps and
+- In landscape the bar's container spans the window from the plate's top to the window's bottom
+  (874 by 64 at (0, 338) in the app recording). Its 44-point plate rests on the bottom safe area. The 36-point items have 4-point gaps and
   end margins, and lay out 6 points, the image, 8 points, the title in 12-point medium, 12 points. The selected view takes the
   item's frame. Setting only the window's vertical size class to compact in portrait leaves the bar 83 points high, with upright
   item geometry (`tree_compact_height`).
@@ -211,7 +212,8 @@ and in landscape, and from the nine public tree probes below. The probes record 
   Both image groups show the star at 22.33 by 20.67 and the drawn images at their original 24 by 20. The image-only item places
   its image 24 points from the leading edge and 18 from the trailing edge. Both groups of the title-only item have a 1-by-1
   image at (5, 18) and begin the title at (14, 11), relative to the item. The badge starts at the item's top, near its trailing
-  edge, with 12-point text. The `Lines` tab takes its title and drawn image from a `Label`. The `turn-back` step restores
+  edge. The badge labels use 12-point text in both orientations, with a recorded height of 14.33 points.
+  The `Lines` tab takes its title and drawn image from a `Label`. The `turn-back` step restores
   the 402 by 874 window and the upright geometry with the long title still selected. The `rows` step selects the first
   item and restores the list. The repeat recording in commit `cd3ac806d8`, after the fixture began configuring its scene
   explicitly, reproduced all six trees.

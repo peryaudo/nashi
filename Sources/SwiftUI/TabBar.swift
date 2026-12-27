@@ -147,7 +147,8 @@ private final class TabBarImageView: UIImageView {}
 
     /// Draws the bar with its top at `top`, and returns each item's rectangle in the window. In a compact height
     /// an item is 36 points high with its image beside its title.
-    func show(_ items: [TabBarItem], selected: Int, top: CGFloat, bottom: CGFloat, compact: Bool, in rect: CGRect, engine: ViewEngine,
+    func show(_ items: [TabBarItem], selected: Int, top: CGFloat, compact: Bool, in rect: CGRect,
+              container: CGRect, engine: ViewEngine,
               environment: EnvironmentValues, actions: [@MainActor () -> Void]) -> [CGRect] {
         guard let host = engine.host else { return [] }
         let scale = UIScreen.main.scale
@@ -173,8 +174,8 @@ private final class TabBarImageView: UIImageView {}
         if view.superview !== destination { destination.addSubview(view) }
         destination.bringSubviewToFront(view)
         if attaching { controller.didMove(toParent: engine.controller) }
-        let bounds = compact ? bar : CGRect(
-            x: rect.minX, y: top, width: rect.width, height: max(bar.height, bottom - top))
+        let bounds = CGRect(
+            x: container.minX, y: top, width: container.width, height: max(bar.height, container.maxY - top))
         view.frame = destination.convert(bounds, from: host.window)
         view.bounds.origin = CGPoint(x: bounds.minX - bar.minX, y: bounds.minY - bar.minY)
         view.isUserInteractionEnabled = false
@@ -196,20 +197,25 @@ private final class TabBarImageView: UIImageView {}
         func badgePlate(_ index: Int, tint: UIColor, foreground: Bool) -> UIView? {
             let item = items[index]
             guard let text = item.badge else { return nil }
-            let font = UIFont.systemFont(ofSize: compact ? 12 : 13)
+            let font = UIFont.systemFont(ofSize: 12)
             let badge = foreground ? label(text, font: font, color: .white) : nashiMakeDrawnLabel(.zero)
             badge.text = text
             badge.font = font
             badge.textColor = foreground ? .white : .clear
             badge.backgroundColor = .clear
             badge.tintColor = tint
-            let written = (textWidth(badge) * scale).rounded(.up) / scale
+            func pixelWidth(_ width: CGFloat) -> CGFloat { (width * scale).rounded(.up) / scale }
+            let written = pixelWidth(textWidth(badge))
             let badgeWidth = max(55.0 / 3, written + 8)
             // A badge overlaps its image's trailing edge; over a title alone it starts 4 points before the middle.
             let lead = item.hasImage ? item.imageSize.width / 2 - 14.0 / 3 : -4
             let leftEdge = compact ? frames[index].maxX + 4 - badgeWidth : frames[index].midX + lead
             let scaled = leftEdge * scale
-            let left = (scaled + 0.001).rounded(.down) / scale
+            let snappedLeft = (scaled + 0.001).rounded(.down) / scale
+            // Keep the upright badge centered at its established placement as its label and plate narrow.
+            let uprightWidth = (text as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 13)]).width
+            let placementWidth = max(55.0 / 3, pixelWidth(uprightWidth) + 8)
+            let left = compact ? snappedLeft : snappedLeft + (placementWidth - badgeWidth) / 2
             let pill = plate(CGRect(x: left - bar.minX, y: compact ? 4 : 6, width: badgeWidth, height: 55.0 / 3),
                              color: foreground ? .systemRed : .clear)
             let padding: CGFloat = foreground ? 0 : 1.5
