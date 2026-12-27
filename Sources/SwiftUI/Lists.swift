@@ -366,7 +366,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     let material = ListDecoration(frame: scroll.bounds)
     material.isUserInteractionEnabled = false
     scroll.addSubview(material)
-    addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: true, alpha: 1)
+    addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: true)
 }
 
 // The tab bar's bottom edge effect extends past the viewport where it meets the window's side safe areas.
