@@ -142,3 +142,5 @@ The `done` step also records the submission label. Placement when Return
 precedes layout remains open. The public editing probes call the delegate
 directly. `submit_newline_text` records that `insertText("go\n")` leaves
 the text `go ` and focus in the field without running `onSubmit`.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UITextField+Drawing.swift`:202: Visible caret height of a focused rounded TextField with the system font at sizes other than 19, 20 and 21, including the default 17: the target takes the field's height less 8 points whatever the font.
