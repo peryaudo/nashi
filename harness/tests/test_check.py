@@ -359,6 +359,15 @@ class CheckOwners(unittest.TestCase):
         main = CHECK["main"]
         command = "tools/conform --changed Foundation"
         diagnostic = "conform: the regression cases could not be run: the host cannot be launched (OSError: Cannot allocate memory)"
+        table = []
+        for part in range(1, 34):
+            label = f"target part {part} (Foundation/Area{part})"
+            table.extend([
+                f"conform: time: {label} from 0 to 8 s: 1 build",
+                f"conform: part-build: {label}: build 1, the part's first build, without {part} probes, built after 7 s",
+            ])
+        summary = "conform: Foundation: 10 public and 10 holdout probes run; no listed probe regressed"
+        transcript = "\n".join([diagnostic, *table[:-1], "padding\n" * 3000, table[-1], summary])
         for conform_exit, lint_exit in ((3, 0), (3, 1), (1, 0), (0, 3)):
             with self.subTest(conform_exit=conform_exit, lint_exit=lint_exit), tempfile.TemporaryDirectory() as root:
                 def git(*args, **options):
@@ -367,7 +376,7 @@ class CheckOwners(unittest.TestCase):
 
                 def phase(name, commands, phases):
                     return [(check, conform_exit if check == command else lint_exit if check == "tools/lint-integrity" else 0,
-                             diagnostic + "\n" + "padding\n" * 3000 + "conform: Foundation: 10 public and 10 holdout probes run; no listed probe regressed"
+                             transcript
                              if check == command else "lint diagnostic") for check in commands]
 
                 output = io.StringIO()
@@ -378,6 +387,9 @@ class CheckOwners(unittest.TestCase):
                     self.assertEqual(main(), 1)
                 phases = json.loads((Path(root) / ".build/check-phases.json").read_text())
                 self.assertEqual(phases.get("judge_unable"), f"{command} (status 3):\n{diagnostic}" if conform_exit == 3 else None)
+                lines = output.getvalue().splitlines()
+                self.assertEqual([line for line in lines if line.startswith(("conform: time:", "conform: part-build:"))], table)
+                self.assertIn(summary, lines)
                 if conform_exit == 3:
                     self.assertIn(diagnostic, phases["judge_unable"].splitlines())
 

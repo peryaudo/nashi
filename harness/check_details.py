@@ -317,6 +317,23 @@ def details(command, lines, preland):
     return names | (areas - covered)
 
 
+def probe_build_line(command, line):
+    return command.startswith(("tools/conform --changed", "tools/conform --smoke")) and line.startswith(
+        ("conform: time:", "conform: part-build:"))
+
+
+def successful_probe_output(command, text):
+    """Keep the complete probe build table and the ordinary tail."""
+    text = text.rstrip("\n")
+    cut = max(0, len(text) - 3000)
+    start = text.rfind("\n", 0, cut) + 1
+    end = text.find("\n", cut)
+    if probe_build_line(command, text[start:end if end >= 0 else None]):
+        cut = start
+    head = (line for line in text[:cut].split("\n") if probe_build_line(command, line))
+    return "".join(line + "\n" for line in head) + text[cut:]
+
+
 def failed_output(command, text, held):
     """Keep complete failure lines before the tail (harness/check-signature.md, version 1)."""
     if command != APP_SCENARIO_LIVE:
@@ -338,7 +355,7 @@ def failed_output(command, text, held):
     end = text.find("\n", cut)
     boundary = text[start:end if end >= 0 else None]
     # Never split a failure or let a fragment look like a new diagnostic.
-    whole = start == cut or details(command, [boundary], False)
+    whole = start == cut or probe_build_line(command, boundary) or details(command, [boundary], False)
     head = text[:start if whole else start + len(boundary) + 1].split("\n")
     prefix = kept_lines(command, text.split("\n"), head)
     return "".join(line + "\n" for line in prefix) + CUT + ("\n" + text[start:] if whole else " " + text[cut:])
@@ -358,7 +375,7 @@ def kept_lines(command, lines, head):
     traced = chosen is not None and chosen == last_exception(lines)
     prefix = []
     for line in head:
-        if details(command, [line], False) or line == PYTHON_ACCOUNT or (traced and line == TRACEBACK):
+        if probe_build_line(command, line) or details(command, [line], False) or line == PYTHON_ACCOUNT or (traced and line == TRACEBACK):
             prefix.append(line)
         elif line.strip() == chosen:
             prefix.append(line)
