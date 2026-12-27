@@ -94,10 +94,11 @@ private struct Tree {
 }
 
 @MainActor
-private func walk(_ view: UIView, _ depth: Int, _ window: UIWindow, _ tree: inout Tree) {
-    // Rows are the list's subject, not the bar's: a cell is left out with all it holds.
+private func walk(_ view: UIView, _ depth: Int, _ window: UIWindow, _ skipsCells: Bool,
+                  _ tree: inout Tree) {
+    // A menu in a list row stands in a cell, so only the other containers leave cells out.
     let name = String(describing: type(of: view))
-    if name.hasSuffix("Cell") { return }
+    if skipsCells && name.hasSuffix("Cell") { return }
     var below = depth
     if publicClasses.contains(name) {
         let rect = view.convert(view.bounds, to: window)
@@ -107,14 +108,14 @@ private func walk(_ view: UIView, _ depth: Int, _ window: UIWindow, _ tree: inou
         tree.hidden.append(view.isHidden)
         below += 1
     }
-    for child in view.subviews { walk(child, below, window, &tree) }
+    for child in view.subviews { walk(child, below, window, skipsCells, &tree) }
 }
 
 // Nodes are in the order of the window's tree, each with its depth among recorded views.
 @MainActor
-private func recordTree(_ r: Recorder, _ key: String, _ window: UIWindow) {
+private func recordTree(_ r: Recorder, _ key: String, _ window: UIWindow, skipsCells: Bool = true) {
     var tree = Tree()
-    for child in window.subviews { walk(child, 0, window, &tree) }
+    for child in window.subviews { walk(child, 0, window, skipsCells, &tree) }
     r.record(key + "Nodes", tree.nodes)
     r.record(key + "Frames", tree.frames, as: tree.frames.isEmpty ? .value : .geometry)
     r.record(key + "Alphas", tree.alphas)
@@ -124,10 +125,17 @@ private func recordTree(_ r: Recorder, _ key: String, _ window: UIWindow) {
 @MainActor
 func probe_SwiftUI_Menus_tree_image_menu(_ r: Recorder) {
     withFace(r) {
-        present(Menu {
+        let menu = Menu {
             Button("A") {}
         } label: {
             Image(uiImage: picture(24, 24))
-        }.font(Font.custom("BIZUDGothic-Regular", fixedSize: 20))) { window in recordTree(r, "tree", window) }
+        }.font(Font.custom("BIZUDGothic-Regular", fixedSize: 20))
+        present(menu) { window in recordTree(r, "tree", window) }
+        present(NavigationStack {
+            Color.clear.toolbar {
+                ToolbarItem(placement: .topBarTrailing) { menu }
+            }
+        }) { window in recordTree(r, "toolbar", window) }
+        present(List { menu }) { window in recordTree(r, "row", window, skipsCells: false) }
     }
 }

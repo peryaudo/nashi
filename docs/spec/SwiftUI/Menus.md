@@ -14,9 +14,10 @@ them, at its place. Single pixels follow PROMPT.md §7.6, "Single pixels in a li
 second input of its own are counted apart (the item's goal).
 
 Three further probes, `tree_label_menu`, `tree_text_menu` and `tree_image_menu`, record the views of public classes in the window tree of a
-closed `Menu` whose label is a `Label`, a `Text` and an `Image`: order, depth, frame, alpha and hidden flag. All three oracle
-trees are empty for the public classes these probes select. In particular, they do not show the zero-size hidden image view
-seen in the app scenario.
+closed `Menu` whose label is a `Label`, a `Text` and an `Image`: order, depth, frame, alpha and hidden flag. Each records the menu in three
+containers: alone as the root view (`tree`), as a trailing navigation bar item (`toolbar`) and as a `List` row (`row`, cells included).
+With the menu alone, the oracle's trees hold none of the public classes these probes select. The `toolbar` and `row` records await an
+oracle run.
 
 ## Sources
 
