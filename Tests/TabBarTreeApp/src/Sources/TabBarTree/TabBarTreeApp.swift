@@ -2,9 +2,34 @@
 // The app of the item SwiftUI/TabBarTree: a bar with a symbol, a drawn image, a title alone and an image
 // alone, over a List, a ScrollView and plain content, turned to landscape and back.
 import SwiftUI
+import UIKit
 
-@main struct TabBarTreeApp: App {
-    var body: some Scene { WindowGroup { RootView() } }
+@main
+@MainActor
+struct TabBarTreeApp {
+    static func main() {
+        UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil,
+                          NSStringFromClass(TabBarTreeDelegate.self))
+    }
+}
+
+@MainActor
+final class TabBarTreeDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: RootView())
+        window.makeKeyAndVisible()
+        self.window = window
+        return true
+    }
+
+    func application(_ application: UIApplication,
+                     supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        .allButUpsideDown
+    }
 }
 
 struct RootView: View {
