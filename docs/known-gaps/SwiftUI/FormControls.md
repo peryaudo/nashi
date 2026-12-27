@@ -142,8 +142,12 @@ Seen in `Tests/SwipeApp/recorded-trees.json`. These are no part of `harness/scen
 - The 140-point drags of `Tests/DragDistancesApp` (`middle-140`, `uislider-middle-140-left`): the simulator ends at 0.611
   and 0.397, the target at 0.582 and 0.418, 11.9 points of finger further on the simulator than the rule of the memo's
   "Dragging a slider" gives. A `UISlider` read 0.432 when the finger lifted and 0.397 by the next step, so the value goes
-  on after the lift. Drags of 100 to 200 points at two or three speeds, with the value logged after the lift, could settle
-  when and how far.
+  on after the lift.
+- Open, not verified against the oracle: those two steps again at 100 and 400 points a second, from the same start points
+  and with the same rest of half a second before the lift, logging each touch's time and place, the value at each change,
+  and the value at the lift and after settling. It could settle when the value goes on and how far. It was not made, for
+  the reasons given under [UIScrollView](../UIKit/UIScrollView.md#how-far-a-drag-carries-the-content): a `swipe` step takes
+  no speed, and the app's 24 steps are used.
 - Smaller differences of up to a few points come from the last events of the simulator's synthesized drag (the memo of
   `UIScrollView`, D-drag5): 60 points in `Tests/SwipeApp` read 64% on the simulator and 65% on the target.
 - `SwiftUI/ControlsInRows`: the simulator has the `UISlider` and its parts inside the row's cell; the target has them beside

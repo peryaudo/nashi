@@ -102,7 +102,17 @@ which differs between drags of one length (200 points moved a view down by 185.3
   against 190); the drags of 24 and 40 points differ by 0.67.
 
 A recording of the same drags with every touch event's time and place, at several speeds, could tell where the simulator's
-events fall. `UIScrollViewDelegate` declares no callback and `UIScrollView.delegate` traps, so `DragDistancesApp` sets it
+events fall.
+
+Open, not verified against the oracle: the steps `down-200`, `across-200` and `uiscroll-200` of `DragDistancesApp` again at
+100 and 400 points a second, from the same start points and with the same rest of half a second before the lift, logging
+each touch's time and place, the offset at each change, and the offset at the lift and after settling. The item's goal asks
+for drags at two other speeds where the lengths give no rule. It was not made: a scenario's `swipe` step takes no speed
+(`oracle/README.md`; the runner and the replay drag at 200 points a second), and the app already holds the 24 steps that
+the goal allows. It takes an optional speed in the runner and the replay, and room for six steps here and four for the
+sliders ([FormControls](../SwiftUI/FormControls.md#a-dragged-slider-and-the-controls-in-a-forms-rows)).
+
+`UIScrollViewDelegate` declares no callback and `UIScrollView.delegate` traps, so `DragDistancesApp` sets it
 on iOS only; the order of `scrollViewWillBeginDragging`, `scrollViewDidScroll`, `scrollViewWillEndDragging` and
 `scrollViewDidEndDragging` is in its recording. A swipe action and a move of a list's row
 ([ListStyling](../../spec/SwiftUI/ListStyling.md)) still begin 10 points away in a straight line; no drag of one is recorded.
