@@ -9522,6 +9522,21 @@ class DispatcherWatchTest(Scratch):
         for row in self.events():
             self.assertNotIn("assigned.json", row["message"])
 
+    def test_rebase_search_option_suggestions_pass_both_hooks(self):
+        _, owned, main = self.rebase_read_fixture()
+        for options, fixed in (
+            ("grep -i", "grep -n -i"),
+            ("rg -F", "rg -n -F"),
+            ("grep -iE", "grep -n -i -E"),
+            ("rg -iF", "rg -n -i -F"),
+            ("grep -iwA 2 -nE", "grep -i -w -A 2 -n -E"),
+        ):
+            suffix = f" 'x' {owned[0]}"
+            for stderr in self.rebase_both_hooks(options + suffix, 2, owned=owned, main=main):
+                suggestion, = re.findall(r"(?:write them apart as|use) `([^`]+)`", stderr)
+                self.assertEqual(suggestion, fixed + suffix)
+                self.rebase_both_hooks(suggestion, 0, owned=owned, main=main)
+
     def test_rebase_task_shows_every_new_reading_form(self):
         owners = self.load_script("harness/rebase_owners.py")
         worktree, owned, main = self.rebase_read_fixture()

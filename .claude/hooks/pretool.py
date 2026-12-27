@@ -571,7 +571,8 @@ def rebase_join_deny(rule):
 def check_rebase_search_options(prog, args):
     """Takes the reading options off the front of args."""
     switches = REBASE_SEARCH_SWITCHES[prog]
-    original = args.copy()
+    normalized = []
+    grouped = []
     numbered = False
     while args and args[0].startswith("-"):
         option = args.pop(0)
@@ -581,29 +582,39 @@ def check_rebase_search_options(prog, args):
         name, equals, count = option.partition("=")
         cluster = re.fullmatch(rf"-([{switches}]*)(?:([ABC])([0-9]*))?", option)
         if name in REBASE_CONTEXT_OPTIONS and name.startswith("--"):
+            normalized.append(option)
             if not equals:
                 count = args.pop(0) if args else ""
+                normalized.append(count)
         elif cluster and option != "-":
             letters, context, count = cluster.groups()
             if len(letters) + bool(context) > 1:
-                split = ["-" + letter for letter in letters]
-                if context:
-                    split.append("-" + context + count)
-                index = len(original) - len(args) - 1
-                example = " ".join([prog, *original[:index], *split, *args])
-                rebase_search_deny(f"option rule: {option} groups search options; write them apart as `{example}`")
+                grouped.append(option)
+            normalized.extend("-" + letter for letter in letters)
             numbered = numbered or "n" in letters or "c" in letters
             if not context:
                 continue
-            count = count or (args.pop(0) if args else "")
+            normalized.append("-" + context + count)
+            if not count:
+                count = args.pop(0) if args else ""
+                normalized.append(count)
         elif option in REBASE_FIXED_OPTIONS:
+            normalized.append(option)
             continue
         else:
             rebase_search_deny(f"option rule: {option} is not an admitted option of {prog}")
         if not re.fullmatch(r"[0-9]+", count):
             rebase_search_deny(f"option rule: {option} needs a literal count of context lines")
+    problems = []
+    if grouped:
+        problems.append(f"{', '.join(grouped)} groups search options")
     if not numbered:
-        rebase_search_deny(f"option rule: {prog} needs -n or -c")
+        problems.append(f"{prog} needs -n or -c")
+        normalized.insert(0, "-n")
+    if problems:
+        example = " ".join([prog, *normalized, *args])
+        instruction = "write them apart as" if grouped else "use"
+        rebase_search_deny(f"option rule: {'; '.join(problems)}; {instruction} `{example}`")
 
 
 def check_rebase_search(tokens, cwd):
