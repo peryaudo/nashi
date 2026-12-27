@@ -562,7 +562,8 @@ class Scratch(ScratchDirectory):
 class ScratchStateIsolationTest(ScratchDirectory):
     def test_both_suites_ignore_the_checkout_lists_and_ledger(self):
         checkout = Path(self.root)
-        files = [*COPIED, "harness/hang_limit.py", "harness/tests/test_dispatch.py", "harness/tests/test_flaky_loop.py"]
+        files = [*COPIED, "harness/hang_limit.py", "harness/tests/held_at_sign.py",
+                 "harness/tests/test_dispatch.py", "harness/tests/test_flaky_loop.py"]
         for name in files:
             (checkout / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(ROOT, name), checkout / name)
