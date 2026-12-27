@@ -81,8 +81,10 @@ The clock time falls to 0.47 and 0.41; the processor time rises by 22 and 7 %.
 ## The builds of a check
 
 Each build prints a line `conform: part-build:` with its part, why it was made,
-how many of its part's public probes it left out, and its seconds, after the line of its part: the
-output of a check is the table of its builds.
+how many of its part's public probes it left out, and its seconds. The check
+retains every part timing and build row when it clips the rest of the verdict
+output. The check test exercises both successful and failed runs with a
+33-part table.
 
 ## What is not divided
 
@@ -134,6 +136,19 @@ CoreText matched all 852 public verdicts and exited 1 in both modes, with one
 target part and one toolchain self-check part. Three public diagnostic details
 differed between the reports. The concurrent run was retried on its own after
 the combined command reached the harness's one-hour limit.
+
+Combine split into 23 target parts. The serial public command completed in
+2,525 seconds on the work build. Both modes exited 1 and matched all 7,341
+public verdicts and the separate regression verdicts. The target used 24
+builds in serial mode and 23 concurrently, with the same three compile
+exclusions.
+
+UIKit split into 33 target parts and one toolchain part with 136 public
+probes. The serial public command completed in 1,483 seconds on the work
+build. Both modes exited 1 and matched all 6,925 public verdicts. One public
+diagnostic row differed. The target went from 51 builds to 33 with the same
+241 compile exclusions, and the toolchain went from two builds to one with
+the same 136 exclusions.
 
 The public runs reported that the shared-record lock could not be opened.
 They exercised the worktree's compile exclusions. The focused tests cover
