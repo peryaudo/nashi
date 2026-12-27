@@ -162,3 +162,65 @@ decode arrays are drawn through the existing tint path each time. A frame of a m
 `Image(uiImage:).resizable(resizingMode: .tile)` without cap insets is drawn stretched over its frame, not tiled, so the
 tiled image of the screen measured is one scaled image. The documentation says that the mode repeats the image; no recording
 says what iOS shows ([known gaps](../../known-gaps/SwiftUI/Controls.md)).
+
+## Start and first picture
+
+The console measured 9.54 processor seconds for a cold start through the title screen's first screenshot
+with the human app's own art on full build `50e4ad21df`. That reading includes PNG encoding and has no
+phase breakdown. It is the cold-start result recorded on main in `a10fa9e147`.
+
+`Tests/NashiBuildTests/SwiftUIFirstPicture.swift` has a poster and twelve smaller pictures, with rounded
+clips, a poster shadow, and two text lines. The test generates all thirteen input PNGs and their asset catalog.
+It makes the screenshot the first request and checks the app's initialization, body evaluation and appearance
+callbacks in order, as well as the work reported for the picture. The recorded image count is Core Graphics
+sampled draws. SwiftUI's own asset resampling happens separately.
+
+The full-build baseline at `50e4ad21df` used 32 processors with a one-minute load average of 56.8.
+One instrumented first picture used 1.90 processor seconds. The largest measured phase was layer
+painting. Times within layout or painting are included in those totals.
+
+| Part | Processor milliseconds | Calls |
+|---|---:|---:|
+| Process start through entry to main, including loader work | 32 | 1 |
+| Evaluation and layout, including asset lookup | 233 | 1 |
+| Asset catalog lookup, read and decode | 211 | 13 |
+| Decode alone | 195 | 13 |
+| Layer painting, including text, shapes, clipping, shadows and images | 1051 | 1 |
+| SwiftUI image scaling | 103 | 13 |
+| Ending the shadow group | 4 | 1 |
+| Status bar and home indicator | 263 | 1 |
+| PNG encoding | 306 | 2 |
+
+The fixture runs no animation or Canvas before the first request. Font loading and text and shape
+painting were not timed separately. Paint counters reported two text rasters, one shadow blur,
+two Core Graphics image samples, and zero SwiftUI shape rasters.
+
+The coverage rasterizer copies finished rows of tiles into the bitmap. A uniformly covered tile can
+write its constant rows directly, and an empty tile needs no write. The scale of the FreeType span grid
+is a power of two, so shifting a clipped span's coordinates gives the same device pixel indices as
+division. Both changes keep the sample positions and the coverage calculation.
+Rectangular coverage copies the horizontal samples directly on rows with full vertical coverage.
+For an axis-aligned image on an RGBA bitmap, the sampler prepares rows and columns only within the
+same conservative device-pixel bounds already used by the general image draw. The coverage and
+clip still choose which pixels receive those samples.
+
+The comparison rebuilt Core Graphics from the item base and ran the same full-build fixture with
+the old and new library in turn, three times each. The process clock includes launch and the
+first screenshot. Load is the one-minute average at the first screenshot request on 32 processors.
+
+| Run | Load before | CPU before | Without PNG | Load after | CPU after | Without PNG |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 242.8 | 2.010 s | 1.686 s | 293.1 | 1.970 s | 1.648 s |
+| 2 | 324.2 | 2.050 s | 1.731 s | 344.6 | 1.970 s | 1.644 s |
+| 3 | 343.9 | 1.910 s | 1.606 s | 314.3 | 1.860 s | 1.559 s |
+
+All six pictures were byte-for-byte identical, with the same callback order and paint counts.
+The best runs saved 47 ms excluding PNG, about 3%. A third of the baseline would be 0.535 s
+excluding PNG. Layer painting is the largest phase identified in the baseline, at 1.051 s.
+It includes 0.103 s of image scaling, leaving about 0.948 s of other layer work. The measured
+changes recover only a small part of that cost.
+
+The generated screen is less costly than the private title screen. A fresh profile of the
+private title screen could not run in this item worktree. The app build stopped on a
+`_FoundationCShims/NashiFormatterTypes.h` lookup, and this worktree began before the HEIC reader
+for the supplied art reached main. The console's 9.54 s remains the available full-build total.

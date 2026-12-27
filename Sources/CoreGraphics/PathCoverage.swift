@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 internal import CNashiFreeType
+import Glibc
 internal import NashiRuntime
 internal import Synchronization
 
@@ -286,9 +287,18 @@ extension PathCore {
         // Only the pixels the rectangle reaches are computed: a small clip costs little in a large bitmap.
         var result = [UInt8](repeating: 0, count: width * height)
         guard let left = xs.firstIndex(where: { $0 != 0 }), let right = xs.lastIndex(where: { $0 != 0 }) else { return result }
-        for (y, rowCoverage) in ys.enumerated() where rowCoverage != 0 {
-            let offset = (height - 1 - y) * width
-            for x in left...right { result[offset + x] = UInt8(Int(xs[x]) * Int(rowCoverage) / 255) }
+        xs.withUnsafeBufferPointer { columns in
+            result.withUnsafeMutableBufferPointer { pixels in
+                for (y, rowCoverage) in ys.enumerated() where rowCoverage != 0 {
+                    let offset = (height - 1 - y) * width
+                    if rowCoverage == 255 {
+                        (pixels.baseAddress! + offset + left).update(from: columns.baseAddress! + left,
+                                                                    count: right - left + 1)
+                    } else {
+                        for x in left...right { pixels[offset + x] = UInt8(Int(columns[x]) * Int(rowCoverage) / 255) }
+                    }
+                }
+            }
         }
         return result
     }
@@ -414,7 +424,9 @@ extension PathCore {
         }
 
         mutating func add(y: Int, spans: UnsafeBufferPointer<FT_Span>) {
-            let row = height - 1 - y / scale
+            // The clipped spans start at nonnegative coordinates and the scale is a power of two.
+            let shift = scale.trailingZeroBitCount
+            let row = height - 1 - (y >> shift)
             let offset = row * width
             let differenceOffset = row * (width + 1)
             let scale = scale, floorsArea = floorsArea
@@ -423,7 +435,7 @@ extension PathCore {
             for span in spans {
                 let start = Int(span.x), end = start + Int(span.len)
                 guard start < end else { continue }
-                let first = start / scale, last = (end - 1) / scale
+                let first = start >> shift, last = (end - 1) >> shift
                 // FreeType rounds a sample's area down to 256ths and stops at 255.
                 // For a floored average, count twice the middle of that step.
                 var coverage = Int(span.coverage)
@@ -567,9 +579,13 @@ extension PathCore {
                 let w = min(tileSize, rightmost - left), h = min(tileSize, topmost - bottom)
                 if curved, let value = Self.uniformCoverage(of: outlineSides,
                                                             in: CGRect(x: left, y: bottom, width: w, height: h), rule: rule) {
-                    for row in 0..<h {
-                        let offset = (height - bottom - h + row) * width + left
-                        result.replaceSubrange(offset..<(offset + w), with: repeatElement(value, count: w))
+                    if value != 0 {
+                        result.withUnsafeMutableBytes { bytes in
+                            for row in 0..<h {
+                                let offset = (height - bottom - h + row) * width + left
+                                memset(bytes.baseAddress! + offset, Int32(value), w)
+                            }
+                        }
                     }
                     continue
                 }
@@ -628,9 +644,13 @@ extension PathCore {
                                                      quantization: quantization ?? (curved ? .area : .nearest),
                                                      units: min(units, 1_024))
                 }
-                for row in 0..<h {
-                    let offset = (height - bottom - h + row) * width + left
-                    result.replaceSubrange(offset..<(offset + w), with: tile[(row * w)..<((row + 1) * w)])
+                tile.withUnsafeBytes { source in
+                    result.withUnsafeMutableBytes { target in
+                        for row in 0..<h {
+                            let offset = (height - bottom - h + row) * width + left
+                            (target.baseAddress! + offset).copyMemory(from: source.baseAddress! + row * w, byteCount: w)
+                        }
+                    }
                 }
             }
         }

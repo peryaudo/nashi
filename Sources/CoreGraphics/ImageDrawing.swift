@@ -794,11 +794,13 @@ extension CGContext {
             && state.alpha == 1 && state.blend == .normal && graySpace == nil && !drawingLittleEndian
             && (drawingAlphaInfo == .premultipliedLast || drawingAlphaInfo == .noneSkipLast)
             && (!forLayer || filtered || unitMapping), let words = source.words() {
+            let (columnsToDraw, rowsToDraw) = pixelsReached(by: rect)
+            let firstColumn = columnsToDraw.lowerBound, firstRow = rowsToDraw.lowerBound
             var columns: [(left: Int, right: Int, weights: (Double, Double))] = []
             var rows = columns
-            columns.reserveCapacity(pixelWidth)
-            rows.reserveCapacity(pixelHeight)
-            for column in 0..<pixelWidth {
+            columns.reserveCapacity(columnsToDraw.count)
+            rows.reserveCapacity(rowsToDraw.count)
+            for column in columnsToDraw {
                 let point = CGPoint(x: CGFloat(column)+0.5, y: 0.5).applying(inverse)
                 let x = (point.x-rect.minX)*CGFloat(image.width)/rect.width
                 guard filtered else {
@@ -811,7 +813,7 @@ extension CGContext {
                 let weights = nearestX ? filter.nearest : filter.phase
                 columns.append((filter.left, filter.right, (Double(weights.0), Double(weights.1))))
             }
-            for row in 0..<pixelHeight {
+            for row in rowsToDraw {
                 let point = CGPoint(x: 0.5, y: CGFloat(pixelHeight-row)-0.5).applying(inverse)
                 let y = (rect.maxY-point.y)*CGFloat(image.height)/rect.height
                 guard filtered else {
@@ -837,18 +839,21 @@ extension CGContext {
             var line = [UInt32](repeating: 0, count: pixelWidth)
             var amounts = [UInt32](repeating: 0, count: pixelWidth)
             let clip = state.clip
-            for row in 0..<pixelHeight {
-                guard let coverage, let reached = Self.reach(of: coverage, row: row, width: pixelWidth) else { continue }
+            for row in rowsToDraw {
+                guard let coverage, let span = Self.reach(of: coverage, row: row, width: pixelWidth) else { continue }
+                let reached = span.clamped(to: columnsToDraw)
+                guard !reached.isEmpty else { continue }
+                let down = rows[row - firstRow]
                 let line32 = (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self)
                 if straight && clip == nil,
                    coverage.withUnsafeBufferPointer({ Self.isFull($0, from: row * pixelWidth + reached.lowerBound, count: reached.count) }) {
                     if sampled != nil {
                         for column in reached {
-                            sampled![column, row] = words[rows[row].left * image.width + columns[column].left]
+                            sampled![column, row] = words[down.left * image.width + columns[column - firstColumn].left]
                         }
                     }
                     words.withUnsafeBufferPointer {
-                        nashiOverRow($0.baseAddress! + rows[row].left * image.width + columns[reached.lowerBound].left, faded: nil,
+                        nashiOverRow($0.baseAddress! + down.left * image.width + columns[reached.lowerBound - firstColumn].left, faded: nil,
                                      on: line32 + reached.lowerBound, count: reached.count)
                     }
                     continue
@@ -858,7 +863,7 @@ extension CGContext {
                     let amount = Self.coverageProduct(coverage[index], clip?[index] ?? 255)
                     amounts[column] = UInt32(amount) << 24
                     guard amount != 0 else { continue }
-                    let across = columns[column], down = rows[row]
+                    let across = columns[column - firstColumn]
                     guard filtered else {
                         line[column] = words[down.left * image.width + across.left]
                         continue
