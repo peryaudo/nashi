@@ -48,6 +48,11 @@ points and rests before it lifts (oracle/README.md):
  "wait": {"snapshot": {"fixtures": [], "changed": false}}}
 ```
 
+A `rotate` step does not turn the simulator's window for most apps
+(`docs/known-gaps/NashiHost/Orientation.md`). An app that must be recorded turned has a button that
+sets the orientations it answers and calls `requestGeometryUpdate` on its window's scene; the scenario
+taps it and waits for a `UIWindow` of the turned size.
+
 A `relaunch` step ends the app and launches it again with the data it has kept. It has a `wait` like that of
 the launch and no other field, is never the first step, and a scenario holds at most three (oracle/README.md):
 
