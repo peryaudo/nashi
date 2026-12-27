@@ -79,14 +79,10 @@ since the app's source changed.
 
 `Tests/XcodeGenRecordingApp`, a UIKit app answering the same, turned after a permission alert was answered. The cause
 of the difference is not known. `Tests/RelaunchApp` now answers portrait alone, so its recording holds no turned
-interface and no relaunch of an app that had turned. A recording of `Tests/XcodeGenRecordingApp` without its
-permission step, and one of a turned app that is then launched again, would settle it.
+interface and no relaunch of an app that had turned.
 
-
-The harness/turned-windows request in `Tests/app-recordings/harness_turned-windows.json` selects one trial at a time.
-The flow reads that request from its root checkout's version 1 recorder, so each trial
-is requested separately. Under `Tests/TurnedWindows/`, the request order is `UIKit`, `Alert`, `Delay`,
-`PortraitAgain`, `Twice`, `SwiftUI`, and `OriginalWithoutPermission`.
+The harness/turned-windows flow recorded each trial separately from
+`Tests/app-recordings/harness_turned-windows.json`. That request now points to the final trial.
 
 The seven trials exercise the device setter. They compare a UIKit delegate baseline with its permission alert answered
 through SpringBoard, delayed readiness, portrait set again before turning, a repeated landscape
@@ -101,3 +97,10 @@ Each rotate wait accepts either window shape.
 | [Portrait set again](../../../Tests/TurnedWindows/PortraitAgain/recorded-trees.json) | `portrait`, then `landscapeLeft` | 402 × 874 points throughout | None in either five-second window |
 | [Landscape requested twice](../../../Tests/TurnedWindows/Twice/recorded-trees.json) | `landscapeLeft` twice | 402 × 874 points throughout | None in either five-second window |
 | [SwiftUI lifecycle](../../../Tests/TurnedWindows/SwiftUI/recorded-trees.json) | `landscapeLeft` | 402 × 874 points both times | None in five seconds |
+| [Original app without the permission step](../../../Tests/TurnedWindows/OriginalWithoutPermission/recorded-trees.json) | `landscapeLeft`, then `portrait` | 402 × 874 points throughout | None in either five-second window |
+
+All seven scenarios completed. None of these conditions made a portrait window follow the device into landscape
+within five seconds. The original app's earlier turn followed a granted alert, but granting the alert in the
+trial app did not reproduce it. The runner keeps the device setting and reports what the window did.
+When a turned window is needed, use the scenario button and `requestGeometryUpdate` procedure in
+[the app recording guide](../../../harness/app-recordings.md).
