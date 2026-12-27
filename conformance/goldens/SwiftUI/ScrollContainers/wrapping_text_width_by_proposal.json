@@ -1,0 +1,168 @@
+{
+  "probe": "SwiftUI/ScrollContainers/wrapping_text_width_by_proposal",
+  "records": [
+    {
+      "key": "width268Container",
+      "kind": "geometry",
+      "value": [67.0, 391.0, 268.0, 120.0]
+    },
+    {
+      "key": "width268Text",
+      "kind": "geometry",
+      "value": [69.666667, 391.0, 262.666667, 151.0]
+    },
+    {
+      "key": "width268ViewFrame",
+      "kind": "geometry",
+      "value": [69.666667, 391.0, 262.666667, 120.0]
+    },
+    {
+      "key": "width268Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 262.666667, 120.0]
+    },
+    {
+      "key": "width268ContentSize",
+      "kind": "geometry",
+      "value": [262.666667, 151.0]
+    },
+    {
+      "key": "width268Indicator",
+      "kind": "geometry",
+      "value": [
+        [256.666667, 110.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "width297Container",
+      "kind": "geometry",
+      "value": [52.5, 391.0, 297.0, 120.0]
+    },
+    {
+      "key": "width297Text",
+      "kind": "geometry",
+      "value": [58.666667, 391.0, 285.0, 136.0]
+    },
+    {
+      "key": "width297ViewFrame",
+      "kind": "geometry",
+      "value": [58.666667, 391.0, 285.0, 120.0]
+    },
+    {
+      "key": "width297Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 285.0, 120.0]
+    },
+    {
+      "key": "width297ContentSize",
+      "kind": "geometry",
+      "value": [285.0, 136.0]
+    },
+    {
+      "key": "width297Indicator",
+      "kind": "geometry",
+      "value": [
+        [279.0, 110.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "width310Container",
+      "kind": "geometry",
+      "value": [46.0, 391.0, 310.0, 120.0]
+    },
+    {
+      "key": "width310Text",
+      "kind": "geometry",
+      "value": [51.0, 391.0, 300.0, 121.0]
+    },
+    {
+      "key": "width310ViewFrame",
+      "kind": "geometry",
+      "value": [51.0, 391.0, 300.0, 120.0]
+    },
+    {
+      "key": "width310Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 300.0, 120.0]
+    },
+    {
+      "key": "width310ContentSize",
+      "kind": "geometry",
+      "value": [300.0, 121.0]
+    },
+    {
+      "key": "width310Indicator",
+      "kind": "geometry",
+      "value": [
+        [294.0, 110.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "width323Container",
+      "kind": "geometry",
+      "value": [39.5, 391.0, 323.0, 120.0]
+    },
+    {
+      "key": "width323Text",
+      "kind": "geometry",
+      "value": [39.666667, 391.0, 323.0, 106.0]
+    },
+    {
+      "key": "width323ViewFrame",
+      "kind": "geometry",
+      "value": [39.666667, 391.0, 323.0, 120.0]
+    },
+    {
+      "key": "width323Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 323.0, 120.0]
+    },
+    {
+      "key": "width323ContentSize",
+      "kind": "geometry",
+      "value": [323.0, 106.0]
+    },
+    {
+      "key": "width323Indicator",
+      "kind": "geometry",
+      "value": [
+        [317.0, 110.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "width341Container",
+      "kind": "geometry",
+      "value": [30.5, 391.0, 341.0, 120.0]
+    },
+    {
+      "key": "width341Text",
+      "kind": "geometry",
+      "value": [36.0, 391.0, 330.0, 106.0]
+    },
+    {
+      "key": "width341ViewFrame",
+      "kind": "geometry",
+      "value": [36.0, 391.0, 330.0, 120.0]
+    },
+    {
+      "key": "width341Bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 330.0, 120.0]
+    },
+    {
+      "key": "width341ContentSize",
+      "kind": "geometry",
+      "value": [330.0, 106.0]
+    },
+    {
+      "key": "width341Indicator",
+      "kind": "geometry",
+      "value": [
+        [324.0, 110.0, 3.0, 7.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e7af8956ddf06ea3d47d74f749d216d4fd36782f2b3bb89b99952f718d20f0"
+}
