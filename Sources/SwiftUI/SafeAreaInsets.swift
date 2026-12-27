@@ -118,11 +118,18 @@ extension ViewEngine {
                            width: rect.width + left + right, height: rect.height + top + bottom))
     }
 
-    /// How far a list in `rect` reaches sideways: over the added areas it ends at.
-    func addedSides(of rect: CGRect) -> UIEdgeInsets {
-        guard let area = addedArea else { return .zero }
-        let insets = area.edgeInsets(of: rect)
-        return UIEdgeInsets(top: 0, left: insets.left, bottom: 0, right: insets.right)
+    /// How far a list in `rect` reaches sideways: over the added areas it ends at, and over the
+    /// screen's own safe area where it ends at that.
+    func sideSafeArea(of rect: CGRect, host: UIView) -> UIEdgeInsets {
+        let added = addedArea?.edgeInsets(of: rect) ?? .zero
+        let safe = detachedSheetInsets ?? host.safeAreaInsets
+        let frame = host.convert(host.bounds, to: host.window)
+        // A tab view's insets name no sides, so an added area inside one has the screen's still to reach.
+        func side(_ covered: CGFloat, _ distance: CGFloat, _ inset: CGFloat) -> CGFloat {
+            covered == 0 && abs(distance - inset) < 0.001 ? inset : covered
+        }
+        return UIEdgeInsets(top: 0, left: side(added.left, rect.minX - frame.minX, safe.left),
+                            bottom: 0, right: side(added.right, frame.maxX - rect.maxX, safe.right))
     }
 }
 

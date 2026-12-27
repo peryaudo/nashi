@@ -397,8 +397,10 @@ a separator of (56, 56, 59) and a black empty list, as the target draws them.
 
 A list's background (`systemGroupedBackground`, or `systemBackground` for the plain style and an empty list) goes on past the safe area on
 every side where the list meets it, to the edge of the screen or of the sheet that hosts it, while rows, titles and separators stay between the
-insets. This holds for a list alone, in a `NavigationStack`, on a pushed screen, in a tab and in a sheet. The target draws the part beside the
-list as a layer, so no view's frame changes. `backgroundReach` in `Sources/SwiftUI/SystemParts.swift` decides how far a background reaches.
+insets. This holds for a list alone, in a `NavigationStack`, on a pushed screen, in a tab and in a sheet. At the sides the list's scroll view
+itself reaches the screen's edge, and reports the side insets in `safeAreaInsets` but not in `adjustedContentInset`
+(`SwiftUI/List/indicator_landscape`); a `ScrollView` that only goes down does the same (`indicator_scroll_view`). The rest the target draws
+as a layer. `backgroundReach` in `Sources/SwiftUI/SystemParts.swift` decides how far a background reaches.
 
 Not probed: a landscape picture of any of these. Pictures of a grouped and a plain list in both landscape orientations and both styles, alone,
 pushed, in a tab and in a sheet, over a presenter of another color, would settle the reach and the sheet's edges.
@@ -449,7 +451,7 @@ in a tab (`cells_pushed_page`, `cells_tab_page`), and across insertions and remo
 Twelve public probes ask where the indicator of rows that overflow stands. Each uses 30 and 100 rows of fixed height
 50 and records, for the scroll view that overflows, the indicator frames (its subviews 3 points wide, in its own
 coordinates), content offset, adjusted and safe-area insets, window frame, bounds and content size: at rest, at a
-middle offset and at the end, unless the table says otherwise. No golden records them yet.
+middle offset and at the end, unless the table says otherwise.
 
 | Probe | Screen |
 |---|---|
@@ -465,6 +467,24 @@ middle offset and at the end, unless the table says otherwise. No golden records
 | `indicator_turning_cover` | behind and in a `fullScreenCover` that turns the screen; the list behind before, while covered (at rest) and after |
 | `indicator_form` | a `Form` under no bar, a navigation bar, a tab bar and both |
 | `indicator_scroll_view` | a `ScrollView` under the same, and turned and back for no bar and both bars |
+
+What they record, for `List`, `Form` and `ScrollView` alike:
+
+- The indicator is 3 wide and ends 3 from the window's edge, also in landscape (x 868 of 874).
+- Its track is the view's height less 6 and less a clearance at each end. At the top that is the adjusted inset with a large title collapsed
+  (116, also while the title is expanded and the inset is 168); at the bottom the adjusted inset. A view under the screen's corners keeps at
+  least 62 at either end, in either orientation.
+- Its length is that track times the view's height over the content plus the adjusted insets, at least 36 (the UIScrollView memo, S23), and
+  its place is the offset's share of the scrollable extent. A list that has not scrolled keeps 7 points at the track's end.
+- A list takes the frame when the offset or an inset changes, with the content as it stands then. After a turn that widens the list that is
+  the content from before the turn; after one that narrows it, every row at its estimate of 52 (`indicator_turn_back`; the values fit no
+  measured content).
+- A large title that a turn to landscape made inline stays collapsed after the turn back: the top inset is 116 and the offset at rest -116.
+- A scrolled large-title list reports 116 in `adjustedContentInset` once the title has collapsed.
+- A list at its top stays there across a turn.
+- A tab view's bottom safe area over a compact height is 64, five less than the bar's 49 over the inset of 20 would give.
+- A `requestGeometryUpdate` from the `onAppear` of a `fullScreenCover` did not turn the screen (`indicator_turning_cover`,
+  `CoveredOrientation` 1). One recording gives no rule; the target turns ([gaps](../../known-gaps/SwiftUI/List.md#the-indicator-in-bars-and-after-turns-m14)).
 
 Each probe that turns the screen leaves it upright. The indicator's opacity, which fades by time, is not recorded.
 Not probed: a landscape left, a bottom inset together with these, and a turn made while a list is scrolled.

@@ -62,7 +62,7 @@ The behavior is in [the memo](../../spec/SwiftUI/List.md#section-header-text-m14
 - The corner is a curve fitted to rows 370 wide and 52 to 130 high ([memo](../../spec/SwiftUI/List.md#the-section-cards-corners)). Rows
   between 74 and 120 high or outside those heights, a list narrower than two corners and the dark appearance are not observed.
 - The area's public probes that still fail are `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows` and `scroll_static_rows`,
-  and `indicator_sheet` ([below](#the-indicator-of-rows-that-fit)).
+  and the three [below](#the-indicator-in-bars-and-after-turns-m14).
 - `card_corner_row_heights` spends most of its time drawing the window offscreen at three pixels a point, so its margin to the probe time
   limit of 10 seconds depends on the machine's load. It passes by itself at a load of about 57.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3068: Whether content of a default-style List row that reaches past the row's top or bottom edge into a neighbouring row of the same section is cut there; the target cuts it.
@@ -311,11 +311,8 @@ content that change while the screen is covered. The overlay controls are not af
 ## The indicator of rows that fit
 
 Item `UIKit/HiddenIndicatorLength` (memo `docs/spec/UIKit/UIScrollView.md`, S31). Item `SwiftUI/ListQuarantined` judged the
-public `SwiftUI/List` probes at 69/76 with two quarantined. Beside the four scrolling probes above, one fails:
-
-| Public probe | What differs or is waited for |
-|---|---|
-| `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
+public `SwiftUI/List` probes at 69/76 with two quarantined. `indicator_sheet`, which then waited for
+`navigationBarTitleDisplayMode(.large)`, passes since.
 
 ### The second scroll view of a presented search
 
@@ -352,3 +349,24 @@ there until a touch.
 ## The cells an app's form keeps
 
 `SwiftUI/ListCells`. What is left of the difference is under [Cells beyond the screen](#cells-beyond-the-screen-m14).
+
+## The indicator in bars and after turns (M14)
+
+Item `SwiftUI/ListIndicator` ([memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14)). Three of its probes stay
+failing. Their resting indicators agree except where said.
+
+| Public probe | Oracle and target |
+|---|---|
+| `indicator_turn_back` | Every indicator, offset and inset agrees; `contentSize` does not. After the turn iOS has measured three or four more 80-point rows than the target: 1968 against 1884 (30 rows, margin and inset), 1944 against 1832 (30 rows under a title, turned back), 5584 against 5472 (100 rows). |
+| `indicator_landscape` | The same difference: 2007 against 1895 for 30 rows alone. The offsets the probe sets from the content size, and so the middle and end indicators, differ with it. Under a navigation and a tab bar with 30 rows iOS's resting indicator is 48.67 long, taken from the content after the turn, and the target's 51.67, from the content before it; without the tab bar iOS takes the content before the turn (`indicator_turn_back`). |
+| `indicator_turning_cover` | The simulator did not turn for the request from the cover's `onAppear`, and the target turns, so what is recorded while covered and after differs. |
+
+No rule found says which rows iOS measures after a turn. A recording that could settle it reads each row's frame and the content size right
+after turns of lists of 30 rows of 50 and of 100 points. For the cover, one that records the orientation after requests from the `onAppear`
+of a cover and of a sheet, with and without animation, and from a button in the cover, could give the rule.
+
+Not verified against the oracle: a turn made while a list is scrolled, landscape left, a horizontal or two-axis `ScrollView` in landscape
+(its sides are as before), and a launch in landscape.
+
+The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/ControlsInRowsApp` record
+([FormParts](FormParts.md#controls-in-rows)) is still unexplained.

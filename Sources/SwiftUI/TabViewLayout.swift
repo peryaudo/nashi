@@ -388,7 +388,10 @@ extension TabView: LayoutView {
                 top: safe.top, left: safe.left, bottom: covered, right: safe.right))
             let contentTop = max(rect.minY, safeTop)
             let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - toolbars.tabBarInset)
-            let contentBottom = max(contentTop, min(barTop, hostFrame.maxY - keyboard))
+            // Over a compact height the content keeps 5 points less clear of the bar
+            // (SwiftUI/List/indicator_landscape).
+            let barInset = host.traitCollection.verticalSizeClass == .compact && !toolbars.hidesTabBar ? barTop + 5 : barTop
+            let contentBottom = max(contentTop, min(barInset, hostFrame.maxY - keyboard))
             let region = CGRect(x: rect.minX, y: contentTop, width: rect.width, height: contentBottom - contentTop)
             var preferences: Preferences = [:]
             if let layout {
@@ -399,7 +402,7 @@ extension TabView: LayoutView {
                     frame: CGRect(x: rect.minX, y: top, width: rect.width, height: reach.maxY - top),
                     insets: UIEdgeInsets(top: contentTop - top, left: 0, bottom: reach.maxY - contentBottom, right: 0),
                     hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false)
-                engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barTop, right: 0)
+                engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barInset, right: 0)
                 preferences = layout.render(in: placed(layout.size(region.size), in: region, alignment: .center, environment: environment))
                 engine.navigationRegion = oldRegion
                 engine.tabInsets = oldInsets

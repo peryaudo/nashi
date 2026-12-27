@@ -149,7 +149,11 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 @MainActor internal class ListScrollContainer: UIScrollView {
     var refreshAction: (@Sendable () async -> Void)?
     lazy var refreshPresentation = RefreshIndicatorPresentation()
+    /// The insets with a large title expanded, which the offset and the rows are placed against.
     var insets = UIEdgeInsets.zero
+    /// The safe area at the sides, which the rows keep clear of and no content inset covers.
+    var sideInsets = UIEdgeInsets.zero
+    var meetsScreenTop = false
     weak var engine: ViewEngine?
     var hasLaidOut = false
     var installedUnderExpandedTitle = false
@@ -184,15 +188,43 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         carriesTitle && placedTop == insets.top && bounds.origin.y < -insets.top ? bounds.origin.y : nil
     }
 
-    /// After a layout the title follows the offset the list was left at, which its own clamps may have moved.
-    func settleTitle() {
-        if carriesTitle { titleCollapsed = bounds.origin.y + insets.top >= 52 }
+    /// A large title that a turn to a compact height took inline stays collapsed after the turn back.
+    func turned(compact: Bool) {
+        if carriesTitle && compact { titleCollapsed = true }
     }
 
-    override var adjustedContentInset: UIEdgeInsets { insets }
+    /// After a layout the title follows the offset the list was left at, which its own clamps may have moved.
+    func settleTitle() {
+        guard carriesTitle else { return }
+        let offset = bounds.origin
+        titleCollapsed = offset.y + insets.top >= 52
+        // The layout already has the offset that belongs to this title.
+        takeUpInsets()
+        bounds.origin = offset
+    }
+
+    /// The offset moves with the top and left insets, as a scroll view's does when they change.
+    func takeUpInsets() {
+        let updated = updating
+        updating = true
+        defer { updating = updated }
+        contentSize = CGSize(width: contentSize.width, height: contentSize.height)
+    }
+
+    /// A collapsed large title takes its 52 points off the top inset.
+    override var adjustedContentInset: UIEdgeInsets {
+        var adjusted = insets
+        if carriesTitle && titleCollapsed { adjusted.top -= 52 }
+        return adjusted
+    }
     override var isScrollEnabled: Bool { get { listScrollsEnabled } set { setListScrollsEnabled(newValue) } }
     // S31: the recorded lists have no content inset, so their safe area is the adjusted inset.
-    override var safeAreaInsets: UIEdgeInsets { insets }
+    override var safeAreaInsets: UIEdgeInsets {
+        var safe = adjustedContentInset
+        safe.left = sideInsets.left
+        safe.right = sideInsets.right
+        return safe
+    }
 
     override var contentOffset: CGPoint {
         get { bounds.origin }
@@ -201,14 +233,18 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
             let scale = UIScreen.main.scale
             var offset = CGPoint(x: (newValue.x * scale).rounded() / scale, y: (newValue.y * scale).rounded() / scale)
             guard offset != bounds.origin else { return }
+            var collapses: Bool?
             if !updating && carriesTitle {
-                // The title's 52 points collapse or return, and the offset moves by as much.
-                let collapses = offset.y + insets.top >= 52
-                if collapses != titleCollapsed { offset.y += collapses ? 52 : -52 }
-                titleCollapsed = collapses
+                collapses = offset.y + insets.top >= 52
                 placedTop = insets.top
             }
             bounds.origin = offset
+            // The title's 52 points collapse or return with the inset, and the offset moves by as much.
+            if let collapses, collapses != titleCollapsed {
+                titleCollapsed = collapses
+                takeUpInsets()
+                offset = bounds.origin
+            }
             if !updating {
                 scrollRevision += 1
                 updateIndicator(for: offset)
@@ -222,6 +258,12 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         // the safe-area inset of 34 points. UIKit/UIScrollView memo S23, S31.
         let inset = insets.bottom + indicatorMargins.bottom
         return insets.bottom > 0 && usesScreenIndicatorClearance ? max(inset, 62) : inset
+    }
+
+    /// A list under the screen's upper corners keeps the same clearance there, in either orientation.
+    var indicatorTopExclusion: CGFloat {
+        let inset = adjustedContentInset.top + indicatorMargins.top
+        return meetsScreenTop && usesScreenIndicatorClearance ? max(inset, 62) : inset
     }
 
     private var contentOverflows: Bool { contentSize.height + insets.top + insets.bottom > bounds.height }
@@ -243,12 +285,13 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 
     /// S31: a list's indicator takes a new frame when its track changes or its content stops overflowing,
     /// besides when the offset changes. A change of content that fits leaves it.
-    func reviseIndicator() {
+    /// A turn has already `taken` its frame, from the content as it stood then.
+    func reviseIndicator(taken: Bool = false) {
         let now = (top: insets.top + indicatorMargins.top - collapsibleTitle, bottom: indicatorBottomExclusion,
                    height: bounds.height, overflows: contentOverflows)
         let last = indicatorLayout
         indicatorLayout = now
-        if let last, last.top != now.top || last.bottom != now.bottom || last.height != now.height
+        if !taken, let last, last.top != now.top || last.bottom != now.bottom || last.height != now.height
             || last.overflows && !now.overflows {
             updateIndicator(for: contentOffset)
         }
@@ -262,9 +305,10 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         engine?.invalidate()
     }
 
-    func updateIndicator(for offset: CGPoint) {
-        let total = contentSize.height + insets.top + insets.bottom
-        let top = insets.top + indicatorMargins.top
+    func updateIndicator(for offset: CGPoint, contentHeight: CGFloat? = nil) {
+        let adjusted = adjustedContentInset
+        let total = (contentHeight ?? contentSize.height) + adjusted.top + insets.bottom
+        let top = indicatorTopExclusion
         let x = bounds.width - 6 - indicatorMargins.right
         let track = max(0, bounds.height - top - indicatorBottomExclusion - 6)
         let overflow = total - bounds.height
@@ -272,13 +316,14 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         guard overflow > 0 else {
             // S29: fitting content has its share of the track; before the first layout the list has none.
             guard indicatorLayout != nil else { indicatorFrame = nil; return }
-            let length = max(7, total - (top - collapsibleTitle) - indicatorBottomExclusion - 6)
+            let fitted = insets.top + indicatorMargins.top - collapsibleTitle
+            let length = max(7, total - fitted - indicatorBottomExclusion - 6)
             indicatorFrame = CGRect(x: x,
                 y: bounds.height - indicatorBottomExclusion - 3 - length, width: 3, height: length)
             return
         }
         let length = max(36, (track * bounds.height / total * scale).rounded() / scale)
-        let progress = min(1, max(0, (offset.y + insets.top) / overflow))
+        let progress = min(1, max(0, (offset.y + adjusted.top) / overflow))
         let position = ((top + 3 + (track - length) * progress) * scale).rounded() / scale
         indicatorFrame = CGRect(x: x, y: position, width: 3, height: length)
     }
@@ -426,7 +471,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let bounds = area.frame
             let top = rect.minY <= bounds.minY + safe.top ? safe.top : 0
             let bottom = rect.maxY >= bounds.maxY - safe.bottom ? safe.bottom : 0
-            let sides = engine.addedSides(of: rect)
+            let sides = engine.sideSafeArea(of: rect, host: host)
             let viewport = CGRect(x: rect.minX - sides.left, y: rect.minY - top,
                                   width: rect.width + sides.left + sides.right, height: rect.height + top + bottom)
             let scroll = node.listScroll as? ListEditingScrollContainer ?? ListEditingScrollContainer.forList()
@@ -441,6 +486,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             engine.listContainers.append(wrapper)
             wrapper.addSubview(scroll)
             engine.accessibility.container(in: viewport)
+            let oldWidth = scroll.bounds.width
             scroll.frame = wrapper.bounds
             scrollingList(scroll, engine: engine, environment: environment)
             let presentsSearch = engine.navigationScreen?.search?.session.active == true
@@ -449,12 +495,17 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 && scroll.contentOffset.y == -scroll.insets.top
             scroll.presentsSearch = presentsSearch
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
+            scroll.sideInsets = sides
+            scroll.meetsScreenTop = viewport.minY <= 0
+            // Before the offset is held to the content, it moves with the inset.
+            if scroll.hasLaidOut { scroll.takeUpInsets() }
             if followsTop { scroll.contentOffset = CGPoint(x: 0, y: -top) }
             if engine.navigationScreen?.defersSearchRowPresentation == true && !scroll.hasLaidOut {
                 engine.requestLayout(of: "List", because: "its rows wait for the search field")
                 return [:]
             }
             scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
+            scroll.turned(compact: host.traitCollection.verticalSizeClass == .compact)
             scroll.carriesTitle = engine.navigationRegion?.title != nil
             let overscroll = scroll.keptOverscroll
             if scroll.hasLaidOut {
@@ -489,6 +540,15 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             scroll.dataRowFrames = placed.dataFrames
             for actions in placed.deferredUpdates.reversed() { engine.appendListUpdates(actions) }
             let height = placed.height
+            // A turn gives the indicator its frame before the rows are measured again: from the content
+            // as it was where the list grows wider, and from rows at their estimate where it narrows
+            // (SwiftUI/List/indicator_turn_back).
+            let turned = scroll.hasLaidOut && oldWidth != viewport.width
+            if turned {
+                let estimate = placed.dataFrames.values.reduce(height) { $0 - ($1.height - 52) }
+                scroll.updateIndicator(for: scroll.contentOffset,
+                                       contentHeight: viewport.width > oldWidth ? scroll.contentSize.height : estimate)
+            }
             scroll.contentSize = CGSize(width: viewport.width, height: height)
             if !scroll.hasLaidOut {
                 scroll.installedUnderExpandedTitle = engine.navigationRegion?.replacesNonScrollingTitle == true
@@ -640,8 +700,9 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             if let carried { scroll.bringSubviewToFront(carried) }
             if let region = engine.navigationRegion, region.hasLargeTitle, let title = region.title {
                 // The expanded title scrolls with the list, while the inline title remains in the bar.
-                let titleBlock = ListDecoration(frame: CGRect(x: 0, y: -52, width: viewport.width, height: 52))
-                fillScrollingTitle(titleBlock, title: title, width: viewport.width, pushed: region.isPushed)
+                let width = viewport.width - sides.left - sides.right
+                let titleBlock = ListDecoration(frame: CGRect(x: sides.left, y: -52, width: width, height: 52))
+                fillScrollingTitle(titleBlock, title: title, width: width, pushed: region.isPushed)
                 titleBlock.alpha = scroll.titleCollapsed ? 0 : 1
                 scroll.addSubview(titleBlock)
                 if scroll.contentOffset.y > -top, !HiddenLayout.active, let ground = scroll.backgroundColor {
@@ -696,7 +757,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 scroll.refreshControl = nil
             }
             scroll.collapsibleTitle = !presentsSearch && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0
-            scroll.reviseIndicator()
+            scroll.reviseIndicator(taken: turned)
             // A searchable large-title list has a collapsible 52-point title track.
             // The resting indicator has the track's length less its two 3-point margins.
             let titleTrack: CGFloat = engine.navigationScreen?.search != nil && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0

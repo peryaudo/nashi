@@ -281,6 +281,8 @@ private final class ScrollIndicatorFrame: UIView {}
     var insets = UIEdgeInsets.zero
     /// The insets before a collapsed large title took its 52 points off the top one.
     var expanded = UIEdgeInsets.zero
+    /// The safe area at the sides, which no content inset covers.
+    var sideSafe = UIEdgeInsets.zero
     var axes = Axis.Set.vertical {
         didSet { fingerAxes = (axes.contains(.horizontal), axes.contains(.vertical)) }
     }
@@ -299,7 +301,10 @@ private final class ScrollIndicatorFrame: UIView {}
     private(set) var titleCollapsed = false
 
     override var adjustedContentInset: UIEdgeInsets { insets }
-    override var safeAreaInsets: UIEdgeInsets { insets }
+    override var safeAreaInsets: UIEdgeInsets {
+        UIEdgeInsets(top: insets.top, left: max(insets.left, sideSafe.left),
+                     bottom: insets.bottom, right: max(insets.right, sideSafe.right))
+    }
     override var showsVerticalScrollIndicator: Bool {
         get { shows.vertical }
         set { shows.vertical = newValue }
@@ -332,6 +337,11 @@ private final class ScrollIndicatorFrame: UIView {}
         animatingScroll(self, animated: animated) { self.contentOffset = contentOffset }
     }
 
+    /// A large title that a turn to a compact height took inline stays collapsed after the turn back.
+    func turned(compact: Bool) {
+        if carriesTitle && compact { titleCollapsed = true }
+    }
+
     func settleTitle() {
         titleCollapsed = carriesTitle && bounds.origin.y + expanded.top >= 52
     }
@@ -341,7 +351,7 @@ private final class ScrollIndicatorFrame: UIView {}
 
     /// The indicators of the ScrollContainers memo, S21. `side` is how far the view ends short of the screen's
     /// trailing edge, and `card` what a list's rounded card takes from the ends of a track across.
-    func addIndicators(screenBottom: Bool, side: CGFloat, card: UIEdgeInsets, dark: Bool) {
+    func addIndicators(screenTop: Bool, screenBottom: Bool, largeTitle: Bool, side: CGFloat, card: UIEdgeInsets, dark: Bool) {
         let offset = contentOffset
         let scale = UIScreen.main.scale
         func align(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
@@ -371,7 +381,11 @@ private final class ScrollIndicatorFrame: UIView {}
         var vertical = kept?.vertical, horizontal = kept?.horizontal
         let corner: CGFloat = screenBottom ? 62 : 0
         if kept == nil {
-            var first = insets.top
+            // The track begins under a large title's collapsed bar, also while the title is expanded
+            // (SwiftUI/List/indicator_scroll_view).
+            var first = largeTitle && !titleCollapsed ? insets.top - 52 : insets.top
+            // As at the bottom, the screen's corners are kept clear at the top, in either orientation.
+            if screenTop { first = max(first, 62) }
             var last = insets.bottom > 0 ? max(insets.bottom, corner) : insets.bottom
             // A view that ends short of the screen's side clears only that much less of its corner.
             if side > 0 {
@@ -493,7 +507,16 @@ extension ScrollView: LayoutView {
             var safe = engine.addedArea?.container ?? engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
             let area = engine.safeArea(of: host)
             if area.keyboard > area.container.bottom { safe.bottom = area.insets(endingAt: rect.maxY).bottom }
-            let viewport = backgroundReach(rect, host: area.frame, safe: safe)
+            var viewport = backgroundReach(rect, host: area.frame, safe: safe)
+            // A scroll view that only goes down reaches the screen's sides, as a list does.
+            var sideSafe = UIEdgeInsets.zero
+            if vertical && !horizontal {
+                sideSafe = engine.sideSafeArea(of: rect, host: host)
+                let left = min(viewport.minX, rect.minX - sideSafe.left)
+                let right = max(viewport.maxX, rect.maxX + sideSafe.right)
+                viewport.origin.x = left
+                viewport.size.width = right - left
+            }
             var insets = UIEdgeInsets.zero
             if vertical {
                 insets.top = rect.minY - viewport.minY
@@ -524,6 +547,8 @@ extension ScrollView: LayoutView {
                 offset.y += scroll.expanded.top - insets.top
             }
             scroll.expanded = insets
+            scroll.sideSafe = sideSafe
+            scroll.turned(compact: host.traitCollection.verticalSizeClass == .compact)
             scroll.carriesTitle = vertical && engine.navigationRegion?.title != nil
             var adjusted = insets
             if scroll.carriesTitle && scroll.titleCollapsed { adjusted.top -= 52 }
@@ -666,7 +691,9 @@ extension ScrollView: LayoutView {
                 card.left = max(0, SectionCardCorner.radius - (viewport.minX - row.minX))
                 card.right = max(0, SectionCardCorner.radius - (row.maxX - viewport.maxX))
             }
-            scroll.addIndicators(screenBottom: viewport.maxY >= area.frame.maxY && safe.bottom > 0,
+            scroll.addIndicators(screenTop: viewport.minY <= 0 && safe.top + safe.bottom > 0,
+                                 screenBottom: viewport.maxY >= area.frame.maxY && safe.bottom > 0,
+                                 largeTitle: vertical && engine.navigationRegion?.hasLargeTitle == true,
                                  side: area.frame.maxX - viewport.maxX, card: card,
                                  dark: environment.colorScheme == .dark)
             return preferences
