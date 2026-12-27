@@ -497,12 +497,21 @@ the units it assigned to the item at the most recent failed landing.
 A retry runs their commands first in their phase and tries individually
 selectable Python and XCTest cases before running the full command.
 
-On the first two early ends in a run, a completed check command can report a
+On the first two early ends in a run, a check command can report a
 fault in a changed Python test file, a case in a changed XCTest suite, a tree
 rule diagnostic naming a changed path, or a unit failure-origin assigned at the
 preceding failed landing. The check consults the flaky list in the worktree and
 main's latest additions before it ends on any case. After two early ends the
 check completes and reports every failure. Standalone checks have no run record.
+
+Standalone Python tests report unittest failures as their results arrive.
+The build reports XCTest case endings from the runner's output and the
+Python build test runner reports its own named failures. They append
+version 1 JSON lines with `kind`, `case`, and `diagnostic` strings to a
+private channel scoped to the check command. The check can decide on those
+cases before the command returns. It lists a command interrupted this way
+among the commands with no complete answer. The ordinary command transcript
+and exit status still decide the verdict when the check runs to completion.
 
 The check sends a version 1 private handoff containing the decisive command,
 its redacted failure output, the reason and failure unit, and the commands

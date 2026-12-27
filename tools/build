@@ -962,6 +962,28 @@ def test_runners():
     return runners
 
 
+def run_case_stream(command, env):
+    from check_details import XCTEST, PYTHON_SWIFT_CASE
+    from check_events import send
+
+    diagnostics, output = {}, bytearray()
+    # XCTest can buffer its stdout when writing to a pipe.
+    prefix = ["stdbuf", "-oL"] if shutil.which("stdbuf") else []
+    with subprocess.Popen([LIMITED, *prefix, *command], cwd=WT, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env) as process:
+        for raw in process.stdout:
+            output.extend(raw)
+            line = raw.decode("utf-8", "replace").rstrip("\r\n")
+            if match := XCTEST[1].match(line):
+                diagnostics[match[1]] = line[:1000]
+            if match := XCTEST[0].match(line):
+                case = match[1]
+                # run_tests.py reports its individual Python cases on the same channel.
+                if case != PYTHON_SWIFT_CASE and not case.endswith("." + PYTHON_SWIFT_CASE):
+                    send("swift", case, diagnostics.get(case, ""), tree=WT)
+    return bytes(output), process.returncode
+
+
 def run_test_runners(runners, log_path):
     """Every runner at once, each as `swift test` runs it (its XCTest tests, then its Swift Testing
     tests), each under harness/limited; what each printed goes to the log whole, runner after runner."""
@@ -969,8 +991,13 @@ def run_test_runners(runners, log_path):
         env = dict(tests_env(WT, ENV), NO_COLOR="1", LD_LIBRARY_PATH=os.pathsep.join(part for part in (ENV.get("LD_LIBRARY_PATH"), os.path.dirname(runner)) if part))
         parts = []
         for command, passing in (([runner], (0,)), ([runner, "--testing-library", "swift-testing"], (0, NO_TESTS_FOUND))):
-            done = subprocess.run([LIMITED] + command, cwd=WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
-            parts.append((command, done.stdout, done.returncode, done.returncode in passing))
+            if env.get("NASHI_CHECK_CASE_EVENTS"):
+                output, status = run_case_stream(command, env)
+            else:
+                done = subprocess.run([LIMITED] + command, cwd=WT, stdin=subprocess.DEVNULL,
+                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+                output, status = done.stdout, done.returncode
+            parts.append((command, output, status, status in passing))
         return parts
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(runners)) as pool:

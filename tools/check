@@ -41,6 +41,7 @@ import shlex
 import subprocess
 import sys
 import time
+import tempfile
 
 WT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.dont_write_bytecode = True
@@ -305,12 +306,51 @@ def cpu():
     return sum(words), words[3] + words[4]
 
 
+def live_test(command, args, cwd, env, script):
+    from check_events import CHANNEL, TREE, records
+    from check_details import PYTHON_ACCOUNT, PYTHON_ID, UNITTEST
+
+    with tempfile.TemporaryFile() as output, tempfile.NamedTemporaryFile() as events:
+        environment = dict(os.environ if env is None else env, **{CHANNEL: events.name, TREE: os.path.realpath(cwd)})
+        if script:
+            test = shlex.split(command)
+            args = ["harness/limited", *test[:test.index(script)], "harness/check_events.py", *test[test.index(script):]]
+        with subprocess.Popen(args, cwd=cwd, env=environment, stdin=subprocess.DEVNULL,
+                              stdout=output, stderr=subprocess.STDOUT) as process:
+            while True:
+                complete = process.poll() is not None
+                for row in records(events, complete):
+                    kind, case = row["kind"], row["case"]
+                    if script and kind == "python" and UNITTEST.fullmatch("FAIL: " + case):
+                        observe((command, 1, "FAIL: " + case + "\n"), partial=True)
+                    elif command == SUITES:
+                        if kind == "build-python" and PYTHON_ID.fullmatch(case):
+                            observe((command, 1, f"{PYTHON_ACCOUNT}\ncheck-suites: failed test case {case}\n"),
+                                    partial=True)
+                        elif kind == "swift" and re.fullmatch(r"(?:\w+\.)+test\w*", case):
+                            observe((command, 1, f"{row['diagnostic']}\ncheck-suites: failed test case {case}\n"),
+                                    partial=True)
+                if complete:
+                    break
+                time.sleep(0.1)
+        output.seek(0)
+        return command, process.returncode, output.read().decode("utf-8", "replace")
+
+
 def step(command, cwd=WT, env=None, collect=True):
     if command in SELF_TESTS:
         env = tests_env(cwd, env)
-    # Under harness/limited: in the slice of the builds and tests, with a memory limit of its own.
-    done = subprocess.run(["harness/limited", "bash", "-c", command], cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-    result = command, done.returncode, done.stdout
+    args = ["harness/limited", "bash", "-c", command]
+    script = None
+    if collect and EARLY is not None:
+        from early_check import python_file
+        script = python_file(command)
+    if collect and EARLY is not None and (script or command == SUITES):
+        result = live_test(command, args, cwd, env, script)
+    else:
+        done = subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, errors="replace")
+        result = command, done.returncode, done.stdout
     if collect and EARLY is not None:
         observe(result)
     return result

@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 import os
+import runpy
+import subprocess
+import time
 from pathlib import Path
 import sys
 from types import SimpleNamespace
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import early_check
+import check_events
 import preland_tests
 import land_trial
 from hang_limit import HANG_LIMIT
@@ -99,6 +103,69 @@ class EarlyCheckTests(unittest.TestCase):
         with patch.object(land_trial.subprocess, "run", return_value=SimpleNamespace(stdout="tip\n")):
             self.assertEqual(land_trial.watched(argv, self.tree, self.tree, "main", fault=self.signal),
                              (None, {"fault": True}, None))
+
+    def test_unittest_reports_failure_before_a_later_case_can_finish(self):
+        script = self.tree / "test_demo.py"
+        script.write_text(
+            "import sys, time, unittest\n"
+            "class Demo(unittest.TestCase):\n"
+            "    def test_failure(self): self.fail('first test fails')\n"
+            "    def test_still_running(self): time.sleep(float(sys.argv.pop()))\n"
+            "unittest.main(argv=sys.argv[:1])\n"
+        )
+        with tempfile.NamedTemporaryFile(dir=self.tree) as events, tempfile.TemporaryFile() as output:
+            env = dict(os.environ, **{check_events.CHANNEL: events.name, check_events.TREE: str(self.tree)})
+            process = subprocess.Popen([sys.executable, "-B", check_events.__file__, str(script),
+                                        str(HANG_LIMIT)], cwd=self.tree, env=env, stdout=output, stderr=output)
+            try:
+                deadline = time.monotonic() + HANG_LIMIT
+                records = []
+                while time.monotonic() < deadline:
+                    records = list(check_events.records(events))
+                    if records or process.poll() is not None:
+                        break
+                    time.sleep(land_trial.POLL_S)
+                self.assertEqual(records, [dict(version=1, kind="python", case=CASE, diagnostic="")])
+                self.assertIsNone(process.poll(), "the test command must still be running")
+                check = early_check.Check(self.tree, [early_check.python_file(PYTHON)], [PYTHON],
+                                          set(), set(), self.signal)
+                with patch.object(early_check, "HoldoutNames") as held:
+                    held.return_value.named.return_value = False
+                    held.return_value.safe.side_effect = lambda value: value
+                    check.report((PYTHON, 1, "FAIL: " + records[0]["case"]), set, partial=True)
+                self.assertEqual(early_check.read_notice(self.signal)["pending"], [PYTHON])
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                process.wait(timeout=HANG_LIMIT)
+
+    def test_xctest_stream_reports_the_failed_case_and_preserves_the_transcript(self):
+        root = Path(__file__).resolve().parents[2]
+        run_stream = runpy.run_path(str(root / "tools/build"))["run_case_stream"]
+        diagnostic = f"{SOURCE}:10: error: {SWIFT} : assertion failed"
+        lines = [f"Test Case '{SWIFT}' started at now\n".encode(),
+                 (diagnostic + "\n").encode(), f"Test Case '{SWIFT}' failed (0.0 seconds)\n".encode()]
+        with tempfile.NamedTemporaryFile(dir=self.tree) as events:
+            env = dict(os.environ, **{check_events.CHANNEL: events.name, check_events.TREE: str(root)})
+            child = MagicMock(returncode=1)
+
+            def output():
+                yield from lines
+                self.assertEqual(list(check_events.records(events)), [
+                    dict(version=1, kind="swift", case=SWIFT, diagnostic=diagnostic)])
+                yield b"the next case finished\n"
+
+            child.stdout = output()
+            child.__enter__.return_value = child
+            with patch.dict(os.environ, env), patch.object(subprocess, "Popen", return_value=child):
+                self.assertEqual(run_stream(["runner"], env), (b"".join(lines) + b"the next case finished\n", 1))
+
+    def test_wrong_checkout_cannot_report_to_the_channel(self):
+        with tempfile.NamedTemporaryFile(dir=self.tree) as events:
+            env = {check_events.CHANNEL: events.name, check_events.TREE: str(self.tree)}
+            with patch.dict(os.environ, env):
+                check_events.send("python", CASE, tree=self.tree / "other")
+            self.assertEqual(list(check_events.records(events, complete=True)), [])
 
     def test_branch_without_tests_schedules_nothing_extra(self):
         self.assertEqual(preland_tests.candidates(self.tree, [SOURCE], [PYTHON], [], set()), ([], []))

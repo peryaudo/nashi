@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Version 1 live case records (land-result.md, "Checks ended for an item fault")."""
+import json
+import os
+import runpy
+import stat
+import sys
+import unittest
+
+CHANNEL = "NASHI_CHECK_CASE_EVENTS"
+TREE = "NASHI_CHECK_CASE_TREE"
+RECORD_LIMIT = 8192
+
+
+def send(kind, case, diagnostic="", *, tree):
+    if os.environ.get(TREE) != os.path.realpath(tree) or not (path := os.environ.get(CHANNEL)):
+        return
+    record = (json.dumps(dict(version=1, kind=kind, case=case, diagnostic=diagnostic)) + "\n").encode()
+    if len(record) > RECORD_LIMIT:
+        raise ValueError("live check case record exceeds its size limit")
+    with open(path, "ab", buffering=0,
+              opener=lambda name, flags: os.open(name, (flags & ~os.O_CREAT) | os.O_NOFOLLOW | os.O_NONBLOCK)) as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise ValueError("live check case channel is not a regular file")
+        if stream.write(record) != len(record):
+            raise OSError("short write to the live check case channel")
+
+
+def unique(pairs):
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError("duplicate live check case record field")
+    return value
+
+
+def records(stream, complete=False):
+    while True:
+        position = stream.tell()
+        line = stream.readline(RECORD_LIMIT + 1)
+        if not line:
+            return
+        if len(line) > RECORD_LIMIT:
+            raise ValueError("live check case record exceeds its size limit")
+        if not line.endswith(b"\n"):
+            if complete:
+                raise ValueError("incomplete live check case record")
+            stream.seek(position)
+            return
+        row = json.loads(line, object_pairs_hook=unique)
+        if (not isinstance(row, dict) or set(row) != {"version", "kind", "case", "diagnostic"}
+                or type(row["version"]) is not int or row["version"] != 1
+                or row["kind"] not in ("python", "build-python", "swift")
+                or any(not isinstance(row[key], str) or "\n" in row[key] or "\r" in row[key]
+                       or "\0" in row[key] for key in ("case", "diagnostic"))):
+            raise ValueError("invalid live check case record")
+        yield row
+
+
+def run_script(argv):
+    """Run a standalone unittest script under its original main name and report definitive failures."""
+    tree = os.getcwd()
+
+    def report_after(method):
+        def report(result, test, *args):
+            method(result, test, *args)
+            if isinstance(test, unittest.TestCase) and type(test).__module__ != "unittest.loader":
+                send("python", str(test), tree=tree)
+        return report
+
+    for name in ("addError", "addFailure", "addUnexpectedSuccess"):
+        setattr(unittest.TestResult, name, report_after(getattr(unittest.TestResult, name)))
+    add_subtest = unittest.TestResult.addSubTest
+
+    def subtest(result, test, subtest, error):
+        add_subtest(result, test, subtest, error)
+        if error is not None:
+            send("python", str(test), tree=tree)
+
+    unittest.TestResult.addSubTest = subtest
+    # Preserve Python's script invocation convention for local imports.
+    sys.argv = argv
+    sys.path[0] = os.path.dirname(os.path.abspath(argv[0]))
+    runpy.run_path(argv[0], run_name="__main__")
+
+
+if __name__ == "__main__":
+    run_script(sys.argv[1:])
