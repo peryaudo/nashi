@@ -39,6 +39,10 @@ image and reported orientation, and the thumbnail itself is listed under Not pro
 - `primary_second_image` records the two images in file order and primary index 1.
   The primary marker occurs only on the second image. UIImage loads the first image.
 
+The later `embedded_srgb_profile` golden records an unnamed space for the
+generated sRGB ICC profile, with the same profile label and drawn samples as its
+NCLX control. See [EmbeddedProfiles](../CoreGraphics/EmbeddedProfiles.md).
+
 ## Probes
 
 Eleven public probes in `conformance/probes/ImageIO/HEIC/`: ten of the HEIC item and one of

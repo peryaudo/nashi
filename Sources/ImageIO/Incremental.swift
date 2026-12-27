@@ -88,6 +88,7 @@ private func partialPixels(_ data: Data, type: CFString) -> (width: Int, height:
     switch type {
     case "public.png" where isOpaqueRGBPNG(data):
         var decoded = NashiSourcePixels()
+        defer { nashi_source_free(decoded.icc) }
         let success = data.withUnsafeBytes {
             nashi_source_png($0.bindMemory(to: UInt8.self).baseAddress, $0.count, &decoded, 0, 1)
         }

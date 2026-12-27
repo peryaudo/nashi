@@ -15,7 +15,8 @@
 #include "../../CoreGraphics/Pixman/ICCMatrix.h"
 
 typedef struct {
-    unsigned char *pixels;
+    unsigned char *pixels, *icc;
+    size_t icc_size;
     size_t width, height, stride;
     unsigned depth, channels, gray, bitmap;
     unsigned cmyk, palette_count, unsupported_profile, display_p3;
@@ -65,6 +66,10 @@ static inline void nashi_png_info(png_structp png, png_infop info) {
         if (matrix == NashiICCMatrixUnknown) png_error(png, "unsupported ICC profile");
         out->display_p3 = matrix == NashiICCMatrixDisplayP3;
         out->unsupported_profile = 0;
+        out->icc = malloc(length);
+        if (!out->icc) png_error(png, "ICC profile allocation failed");
+        memcpy(out->icc, profile, length);
+        out->icc_size = length;
     }
     png_set_crc_action(png, PNG_CRC_QUIET_USE, PNG_CRC_QUIET_USE);
     out->width = png_get_image_width(png, info);
@@ -419,7 +424,12 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
             if (jpeg_read_icc_profile(jpeg, &profile, &length) && !out->gray && !out->cmyk) {
                 NashiICCMatrix matrix = nashi_icc_matrix(profile, length);
                 out->display_p3 = matrix == NashiICCMatrixDisplayP3;
-                if (matrix != NashiICCMatrixUnknown) out->unsupported_profile = 0;
+                if (matrix != NashiICCMatrixUnknown) {
+                    out->unsupported_profile = 0;
+                    out->icc = profile;
+                    out->icc_size = length;
+                    profile = NULL;
+                }
             }
             free(profile);
             if (out->unsupported_profile) nashi_jpeg_error((j_common_ptr)jpeg);

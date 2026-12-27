@@ -20,15 +20,20 @@ The colorants use Bradford adaptation of the
 
 The direct initializer retains the input profile as an unnamed RGB space, with
 profile-based equality, output support and a wide-gamut flag only for Display
-P3. ImageIO uses the corresponding named space and canonical profile label for
-an identified profile. Drawing uses the existing RGB conversion for those
-primaries and curves, including when a CGImage is constructed with the unnamed
-space directly.
+P3. ImageIO also retains the embedded profile in the image's unnamed space.
+ImageIO reports the canonical label for recognized colorimetry. Drawing uses
+the existing RGB conversion for those primaries and curves.
 
 ## Probes
 
-Six public probes; their oracle goldens are still to be recorded, so nothing above about the
-direct initializer's metadata or the file metadata is verified yet. There is no holdout probe.
+The three initializer goldens record an unnamed RGB space, unequal to the
+corresponding named space, with output support in all cases. Only the generated
+Display P3 space reports wide gamut.
+
+The three ImageIO goldens record successful decoding. Each embedded profile
+produces an unnamed space and each tagged control has the sRGB name. Both
+files in each pair have the label `sRGB IEC61966-2.1` and identical recorded
+samples after drawing into sRGB.
 
 | Probe | What it records |
 |---|---|

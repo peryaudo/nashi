@@ -52,7 +52,7 @@ final class HEICImage {
         if let profile = read.icc,
            let space = CGColorSpace(iccData: Data(bytes: profile, count: read.icc_size)),
            space.model == .rgb {
-            return space.embeddedMatrixSpaceName.flatMap(CGColorSpace.init(name:)) ?? space
+            return space
         }
         let name: CFString
         // NCLX values are H.273 color primaries and transfer characteristics.
@@ -83,7 +83,8 @@ final class HEICImage {
         if read.depth > 0 { values[kCGImagePropertyDepth] = Int(read.depth) }
         if read.alpha != 0 { values[kCGImagePropertyHasAlpha] = true }
         if index == read.primary { values[kCGImagePropertyPrimaryImage] = 1 }
-        switch colorSpace?.name {
+        let space = colorSpace
+        switch space?.embeddedMatrixSpaceName ?? space?.name {
         case CGColorSpace.sRGB: values[kCGImagePropertyProfileName] = "sRGB IEC61966-2.1"
         case CGColorSpace.displayP3: values[kCGImagePropertyProfileName] = "Display P3"
         default: break

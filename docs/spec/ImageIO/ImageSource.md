@@ -618,22 +618,15 @@ dictionaries, layouts and sample values.
 - Primary index for a source with no recognized type (empty or unknown data). U8 and the
   separate-default APNG observations record zero for recognized formats, and [primary]
   specifies zero for non-HEIF formats. The target reports unimplemented for an unrecognized type.
-- ICC profiles other than sRGB, and the color conversion they need. A profile file with a free license
-  and samples from a drawn image would settle the arithmetic. Embed sRGB and Display P3 profiles
-  in otherwise identical PNG and JPEG inputs and record the decoded color space, provider samples
-  and drawn sRGB samples. The target's sRGB and Display P3 matrix profile rule is in
-  [EmbeddedProfiles](../CoreGraphics/EmbeddedProfiles.md).
-  The same holds for a WebP's `ICCP` chunk and a GIF's `ICCRGBG1012`
-  application extension; a GIF and a WebP with a Display P3 profile, with
-  color space, provider and drawn samples, would settle whether each is
-  applied.
+- Drawing PNG and JPEG with embedded profiles other than the generated sRGB matrix
+  profile recorded in [EmbeddedProfiles](../CoreGraphics/EmbeddedProfiles.md).
+  A PNG and a JPEG with a Display P3 profile would establish their space names,
+  profile labels and conversion. A GIF and a WebP with a Display P3 profile would
+  settle whether those formats apply the profile.
 - JPEG with 12 bits or arithmetic coding, lossless JPEG.
 - Exif and TIFF tags beyond those of U53, GPS, IPTC records of the file, maker notes, XMP and
   JPEG comments; the target leaves them out. A JPEG with one tag or segment each, its dictionary
   recorded whole, would settle them.
-- ProfileName with an embedded ICC profile (JPEG APP2, PNG `iCCP`) or a PNG `cICP` chunk.
-  An sRGB and a Display P3 profile in a JPEG and a PNG would settle the embedded profile case.
-  The target uses the label of the recognized colorimetry.
 - ProfileName of a PNG with another gamma than 0.45455, of a gray PNG with `sRGB` or `gAMA`, of
   `gAMA` with other chromaticities, and of a palette with `gAMA` or `cHRM` alone: the target leaves
   it out in the first three and names sRGB only where U54 does. One PNG each would settle them.

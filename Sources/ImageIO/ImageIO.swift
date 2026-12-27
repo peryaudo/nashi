@@ -329,6 +329,7 @@ public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: In
 
 func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightAlpha: Bool = false, allowTruncatedJPEG: Bool = false) -> CGImage? {
     var decoded = NashiSourcePixels()
+    defer { nashi_source_free(decoded.icc) }
     let success = data.withUnsafeBytes { bytes in
         switch type {
         case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0, 0)
@@ -346,17 +347,23 @@ func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightA
     let width = Int(decoded.width), height = Int(decoded.height)
     let stride = Int(decoded.stride), depth = Int(decoded.depth)
     let data = Data(bytes: pixels, count: stride * height)
+    let baseSpace: CGColorSpace?
+    if let icc = decoded.icc {
+        baseSpace = CGColorSpace(iccData: Data(bytes: icc, count: decoded.icc_size))
+    } else {
+        baseSpace = CGColorSpace(name: decoded.gray != 0 ? CGColorSpace.genericGrayGamma2_2 :
+                                  decoded.cmyk != 0 ? CGColorSpace.genericCMYK :
+                                  decoded.display_p3 != 0 ? CGColorSpace.displayP3 : CGColorSpace.sRGB)
+    }
+    guard let baseSpace else { return nil }
     let space: CGColorSpace?
     if decoded.palette_count != 0 {
-        let base = CGColorSpace(name: decoded.display_p3 != 0 ? CGColorSpace.displayP3 : CGColorSpace.sRGB)!
         space = withUnsafeBytes(of: &decoded.palette) { bytes in
-            CGColorSpace(indexedBaseSpace: base, last: Int(decoded.palette_count) - 1,
+            CGColorSpace(indexedBaseSpace: baseSpace, last: Int(decoded.palette_count) - 1,
                          colorTable: bytes.bindMemory(to: UInt8.self).baseAddress!)
         }
     } else {
-        space = CGColorSpace(name: decoded.gray != 0 ? CGColorSpace.genericGrayGamma2_2 :
-                              decoded.cmyk != 0 ? CGColorSpace.genericCMYK :
-                              decoded.display_p3 != 0 ? CGColorSpace.displayP3 : CGColorSpace.sRGB)
+        space = baseSpace
     }
     guard let provider = CGDataProvider(bytes: data), let space else { return nil }
     // U24: CMYK JPEG samples have reversed decode intervals with or without an Adobe marker.
