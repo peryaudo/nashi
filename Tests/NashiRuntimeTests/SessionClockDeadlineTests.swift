@@ -4,6 +4,19 @@ import XCTest
 @testable import NashiRuntime
 
 final class SessionClockDeadlineTests: XCTestCase {
+    func testTimerBecomingDueDuringDeadlineSelectionPreventsAdvance() {
+        let clock = SessionClock(drivenByLoops: true)
+        let start = clock.now().uptime
+        let timer = start + 1_000
+        clock.addSource(next: { [unowned clock] in
+            _ = clock.now()
+            return timer
+        }, wake: {})
+
+        XCTAssertTrue(clock.move(toward: start + 1_000_000_000))
+        XCTAssertEqual(clock.now().uptime, timer + 1_000)
+    }
+
     func testDueBlockPreventsMovingPastNextDeadline() {
         let clock = SessionClock(drivenByLoops: true)
         let start = clock.now().uptime

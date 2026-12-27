@@ -335,16 +335,16 @@ public final class SessionClock: @unchecked Sendable {
     /// Moves the clock to the first deadline ahead: a queued block's, a source's, or `limit`.
     /// Nothing runs: the owners are woken, and what is due is taken by them and by `runDue`,
     /// so that a timer of a run loop fires before a block of a queue. Returns true when the
-    /// clock moved or a block is already due, so the caller can service it without waiting.
+    /// clock moved or a deadline is already due, so the caller can service it without waiting.
     public func move(toward limit: Int64?) -> Bool {
         enum Progress { case due, moved, idle }
         let watchers = locked { sources }
-        let waiting = watchers.compactMap { $0.next() }
+        let waiting = watchers.compactMap { $0.next() }.min()
         let progress = locked { () -> Progress in
-            let first = items.first?.deadline
-            if let first, first <= uptime { return .due }
-            let ahead = (waiting + [limit, first].compactMap { $0 }).filter { $0 > uptime }
-            guard let next = ahead.min() else { return .idle }
+            guard let next = [waiting, items.first?.deadline, limit].compactMap({ $0 }).min() else {
+                return .idle
+            }
+            guard next > uptime else { return .due }
             uptime = next
             return .moved
         }

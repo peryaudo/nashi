@@ -69,7 +69,9 @@ instead.
 No command is served and no input comes, so no driver runs and there is no mode: the main run loop moves the clock
 where it would wait. It first serves what is queued and due, then waits in real time until no other thread of the
 process runs or waits for a CPU, serves what those queued, and goes to the first of the next timer of a running loop,
-the next block the clock holds and the limit of its run. So `ProbeRunLoop.run(for:)` and `run(until:timeout:)` end after
+the next block the clock holds and the limit of its run. A deadline that becomes due during this selection gets
+another turn before the clock moves. Overdue deadlines on other run-loop threads are left to their owners, so those
+deadlines do not hide future ones. So `ProbeRunLoop.run(for:)` and `run(until:timeout:)` end after
 exactly their virtual time whatever the machine's load, and a run with nothing to wait for is at its limit at once. A
 run that has reached its limit still serves what is due at that time. `turn` moves nothing.
 

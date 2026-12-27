@@ -376,19 +376,29 @@ open class RunLoop: NSObject {
     nonisolated(unsafe) private static var running: [RunLoop] = []
 
     private static let clockSource: Void = {
-        SessionClock.shared?.addSource(next: { RunLoop.nextVirtualDeadline() }, wake: { RunLoop.wakeRunning() })
+        if let clock = SessionClock.shared {
+            let drivenByLoops = clock.drivenByLoops
+            clock.addSource(next: { RunLoop.nextVirtualDeadline(drivenByLoops: drivenByLoops) },
+                            wake: { RunLoop.wakeRunning() })
+        }
     }()
 
     /// The earliest uptime a running loop waits for: a timer of its mode, or the limit of its run.
-    private static func nextVirtualDeadline() -> Int64? {
+    private static func nextVirtualDeadline(drivenByLoops: Bool) -> Int64? {
         RunLoopLock.lock()
         defer { RunLoopLock.unlock() }
         let now = RunLoopClock.now()
         return running.flatMap { loop -> [Int64] in
             var deadlines: [Int64] = []
-            if let mode = loop.currentModeName, let next = loop.nextFire(in: mode) { deadlines.append(next) }
-            if loop.passLimit - now.seconds < RunLoopClock.intervalLimit {
-                deadlines.append(RunLoopClock.nanoseconds(loop.passLimit - now.seconds, after: now))
+            // The main loop cannot service another thread's overdue work.
+            let futureOnly = drivenByLoops && !loop.isMain
+            if let mode = loop.currentModeName,
+               let next = loop.nextFire(in: mode, after: futureOnly ? now.nanoseconds : nil) {
+                deadlines.append(next)
+            }
+            let remaining = loop.passLimit - now.seconds
+            if remaining < RunLoopClock.intervalLimit, !futureOnly || remaining > 0 {
+                deadlines.append(RunLoopClock.nanoseconds(remaining, after: now))
             }
             return deadlines
         }.min()
@@ -498,8 +508,10 @@ open class RunLoop: NSObject {
     }
 
     /// When the first timer of the mode that is not firing is due.
-    private func nextFire(in name: String) -> Int64? {
-        modes[name]?.timers.first { !$0.firing }?.fireNanoseconds
+    private func nextFire(in name: String, after cutoff: Int64? = nil) -> Int64? {
+        modes[name]?.timers.first { timer in
+            !timer.firing && (cutoff.map { timer.fireNanoseconds > $0 } ?? true)
+        }?.fireNanoseconds
     }
 
     private func fireTimers(in name: String) {
