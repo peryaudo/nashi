@@ -34,11 +34,11 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
   independently would distinguish when the accessory anchor moves and which metric the stems use.
 - `editing_views_of_secure_field_through_done` and `editing_views_of_secure_field_in_list_row`
   record a 16-point empty caret and a 21-point typed caret at y 1. The typed caret starts at
-  x 48½ after five characters and x 59 after six. The target uses an 18⅔-point line at y 0 and the
-  masked run it draws, placing the caret at x 41½ and x 50 respectively.
+  x 48½ after five characters and x 59 after six. The target uses an 18⅔-point line at y 0
+  and positions the caret using the pixel-rounded secure-dot advance.
 - `editing_views_of_secure_field_with_selection` records stems 20⅓ points high at y 1⅔ and
-  a leading stem at x 10⅓ after one character. The target uses the same 18⅔-point line at y 0
-  and places that stem at x 8⅔ using the masked run's advance.
+  a leading stem at x 10⅓ after one character. After six characters it records a 21-point
+  caret at (59, 1). The target gives an 18⅔-point caret at (61, 0) using the secure-dot advance.
   For all three secure probes, recordings of empty and typed fields and both selection boundaries
   with multiple fonts and sizes, including the system font, could settle the caret and handle metrics.
 
