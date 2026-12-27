@@ -2,7 +2,9 @@
 """Landing telemetry fixtures for landing-rows.md, version 1."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+import fcntl
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -128,16 +130,65 @@ class LandingRows(unittest.TestCase):
     def test_recovery_keeps_a_result_checkpointed_before_failed_publication(self):
         landing = rows.begin(self.root, "Demo/Shapes")
         with patch.object(rows, "save_rows", side_effect=OSError):
-            self.assertIsNone(rows.best_effort(self.finish, landing))
+            self.assertEqual(self.finish(landing), landing.row["id"])
         rows.maintain(self.state)
         saved = rows.load_rows(self.file)[landing.row["id"]]
         self.assertEqual((saved["status"], saved["cause"], saved["recovered"]), ("merged", "merged", True))
         self.assertEqual(list((self.state / "landings-pending").iterdir()), [])
 
+    def test_a_leftover_temporary_file_and_a_bad_entry_leave_other_rows_usable(self):
+        landing = rows.begin(self.root, "Demo/Shapes")
+        pending = self.state / "landings-pending"
+        (pending / "tmp12345678").write_text('{"partial":')
+        (pending / ".tmp-interrupted").write_text("")
+        (pending / ("a" * 32 + ".json")).write_text('{"partial":')
+        with patch("sys.stderr", new_callable=io.StringIO) as diagnostics:
+            with landing.checking("check") as check:
+                pass
+            key = self.finish(landing)
+        self.assertIn("skipped invalid staging entry", diagnostics.getvalue())
+        saved = rows.load_rows(self.file)
+        self.assertEqual(set(saved), {key})
+        self.assertEqual(check["start_sample"]["other_checks"], 0)
+        self.assertEqual(saved[key]["status"], "merged")
+
+    def test_a_held_lock_preserves_check_end_result_and_verdict(self):
+        first = rows.begin(self.root, "Demo/First")
+        second = rows.begin(self.root, "Demo/Second")
+        judge = self.root / "judge.out"
+        judge.write_text("")
+        signature = [("tools/test", "PublicCase")]
+        failures = [{"command": "tools/test", "unit": "PublicCase", "holdout": False, "verdict": None}]
+        with (self.state / "landings.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with patch.object(rows, "LOCK_WAIT_S", 0):  # limit: force immediate contention on the held lock
+                with first.checking("check") as check:
+                    pass
+                with second.checking("check") as peer:
+                    self.assertEqual(peer["start_sample"]["other_checks"], 0)
+                with patch.object(rows, "report_failures", return_value=failures):
+                    failed = first.finish({"status": "check-failed", "output": str(judge),
+                                           "check_wait_s": 1.25}, self.root)
+                merged = self.finish(second)
+                with patch.object(rows, "area_map", return_value=Redactor()):
+                    rows.record_origin(self.state, failed, self.root, judge, signature, {"item": signature})
+                self.assertFalse(self.file.exists())
+                self.assertIsNotNone(check["end"])
+        rows.maintain(self.state)
+        saved = rows.load_rows(self.file)
+        self.assertEqual(set(saved), {failed, merged})
+        self.assertEqual(saved[failed]["status"], "check-failed")
+        self.assertEqual(saved[failed]["waits"], {"check_wait_s": 1.25})
+        self.assertEqual(saved[failed]["checks"][0]["end"], check["end"])
+        self.assertEqual(saved[failed]["failures"], [dict(failures[0], verdict="item")])
+        self.assertEqual(saved[merged]["status"], "merged")
+        self.assertEqual(list((self.state / "landings-verdicts").iterdir()), [])
+
     def test_unwritable_ledger_does_not_replace_it(self):
         self.state.mkdir()
         self.file.symlink_to(self.root / "missing")
-        self.assertIsNone(rows.best_effort(rows.begin, self.root, "Demo/Shapes"))
+        landing = rows.begin(self.root, "Demo/Shapes")
+        self.assertEqual(self.finish(landing), landing.row["id"])
         self.assertTrue(self.file.is_symlink())
         self.assertFalse((self.root / "missing").exists())
 

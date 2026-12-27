@@ -59,7 +59,7 @@ def directory(path):
 
 
 def atomic(path, contents):
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".tmp-", delete=False) as stream:
         temporary = Path(stream.name)
         try:
             stream.write(contents)
@@ -100,13 +100,18 @@ def save_rows(path, rows):
     atomic(path, "".join(encoded(row) for row in sorted(rows.values(), key=lambda row: (recorded_end(row), row["id"]))))
 
 
-@contextmanager
-def store(state):
+def staging(state, name):
     state.mkdir(parents=True, exist_ok=True)
     directory(state)
-    pending = state / "landings-pending"
-    pending.mkdir(exist_ok=True)
-    directory(pending)
+    path = state / name
+    path.mkdir(exist_ok=True)
+    directory(path)
+    return path
+
+
+@contextmanager
+def store(state):
+    pending = staging(state, "landings-pending")
     with regular_file(state / "landings.lock", "a") as lock:
         deadline = time.monotonic() + LOCK_WAIT_S
         while True:
@@ -176,18 +181,45 @@ def apply_answer(row, answer):
         row["command_exit"] = answer["command"]["exit"]
 
 
+def read_pending(path):
+    row = decode(read(path))
+    if (not isinstance(row, dict) or row.get("version") != 1 or row.get("id") != path.stem
+            or type(row.get("pid")) is not int or row["pid"] <= 0
+            or not isinstance(row.get("process"), list) or "start" not in row
+            or "end" not in row or not isinstance(row.get("checks"), list)
+            or any(not isinstance(check, dict) or "end" not in check for check in row["checks"])):
+        raise ValueError("invalid pending landing")
+    timestamp(row["start"])
+    if row["end"] is not None:
+        timestamp(row["end"])
+        if not isinstance(row.get("status"), str):
+            raise ValueError("missing completed landing status")
+    return row
+
+
+def staged_entry(path, reader):
+    try:
+        if path.suffix != ".json" or not valid_key(path.stem):
+            raise ValueError("invalid staging filename")
+        return reader(path)
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, LineError, OverflowError, RecursionError) as error:
+        print(f"landing rows: skipped invalid staging entry ({type(error).__name__})", file=sys.stderr)
+        return None
+
+
+def staged_entries(folder, reader):
+    for path in folder.iterdir():
+        # Older versions used tempfile's default prefix.
+        if path.name.startswith(".") or re.fullmatch(r"tmp[a-z0-9_]{8}", path.name):
+            continue
+        if (value := staged_entry(path, reader)) is not None:
+            yield path, value
+
+
 def pending_rows(pending):
-    for path in pending.iterdir():
-        if path.name.startswith("."):
-            continue
-        try:
-            row = decode(read(path))
-        except FileNotFoundError:
-            continue
-        if (not isinstance(row, dict) or not valid_key(path.stem) or path.suffix != ".json"
-                or row.get("id") != path.stem or type(row.get("pid")) is not int or row["pid"] <= 0):
-            raise ValueError(f"{path}: invalid pending landing")
-        yield path, row
+    return staged_entries(pending, read_pending)
 
 
 def active(pending, excluding):
@@ -199,25 +231,47 @@ def active(pending, excluding):
     return count
 
 
-def maintain(state):
+def read_verdict(path):
+    update = decode(read(path))
+    if (not isinstance(update, dict) or not isinstance(update.get("failures"), list)
+            or "written" not in update):
+        raise ValueError("invalid staged verdict")
+    timestamp(update["written"])
+    return update
+
+
+def maintain(state, completing=None):
     with store(state) as (path, rows, pending):
         now = time.time()
         removed = []
         for entry, row in pending_rows(pending):
             key = row["id"]
             if key not in rows:
-                identity, status = process(row["pid"])
-                same_process = identity == row["process"]
                 if row["end"] is None:
+                    identity, status = process(row["pid"])
+                    same_process = identity == row["process"]
                     if same_process and status not in ("T", "t", "Z", "X"):
                         continue
-                    cause = "stopped" if same_process and status in ("T", "t") else "process-gone"
-                    row.update(observed_end=now, status="interrupted", cause=cause)
+                    # A process may have written its final checkpoint and exited since the scan.
+                    if (row := staged_entry(entry, read_pending)) is None:
+                        continue
+                    if row["end"] is None:
+                        cause = "stopped" if same_process and status in ("T", "t") else "process-gone"
+                        row.update(observed_end=now, status="interrupted", cause=cause)
                 row.pop("pid")
                 row.pop("process")
-                row["recovered"] = True
+                row["recovered"] = key != completing
                 rows[key] = row
             removed.append(entry)
+        verdicts = staging(state, "landings-verdicts")
+        for entry, update in staged_entries(verdicts, read_verdict):
+            row = rows.get(entry.stem)
+            if row is not None:
+                if row["status"] == "check-failed":
+                    row["failures"] = update["failures"]
+                removed.append(entry)
+            elif update["written"] < now - RETENTION:
+                removed.append(entry)
         kept = {key: row for key, row in rows.items() if recorded_end(row) >= now - RETENTION}
         if removed or kept.keys() != rows.keys():
             save_rows(path, kept)
@@ -243,18 +297,23 @@ class Landing:
         self.row = base(uuid.uuid4().hex, item, run, time.time())
         self.row.update(pid=os.getpid(), process=process(os.getpid())[0], early=False)
 
+    def sample(self, pending):
+        return dict(cpu_busy_15_min=cpu(self.root), other_checks=active(pending, self.row["id"]))
+
+    def checkpoint(self, pending):
+        atomic(pending / (self.row["id"] + ".json"), encoded(self.row))
+
     def flush(self, edge=None, check=None):
-        now = time.time()
-        usage = cpu(self.root) if edge else None
-        with store(self.state) as (_, rows, pending):
-            if self.row["id"] in rows:
-                return
-            if edge:
-                sample = dict(cpu_busy_15_min=usage, other_checks=active(pending, self.row["id"]))
-                (check if check is not None else self.row)[edge + "_sample"] = sample
-            if check is not None:
-                check[edge] = now
-            atomic(pending / (self.row["id"] + ".json"), encoded(self.row))
+        pending = staging(self.state, "landings-pending")
+        if check is not None and edge == "end":
+            # End the active interval before sampling CPU or reading peer records.
+            check["end"] = time.time()
+            self.checkpoint(pending)
+        if edge:
+            (check if check is not None else self.row)[edge + "_sample"] = self.sample(pending)
+        if check is not None and edge == "start":
+            check["start"] = time.time()
+        self.checkpoint(pending)
 
     @contextmanager
     def checking(self, target):
@@ -274,19 +333,12 @@ class Landing:
         self.row["phases"]["landing_s"] = round(time.monotonic() - self.clock, 3)
         if answer["status"] == "check-failed" and answer.get("output"):
             self.row["failures"] = best_effort(report_failures, self.root, wt, answer["output"]) or []
-        usage = cpu(self.root)
-        with store(self.state) as (path, rows, pending):
-            key = self.row["id"]
-            if key in rows:  # A stopped process can be resumed after recovery.
-                return key
-            row = {key: value for key, value in self.row.items() if key not in ("pid", "process")}
-            row.update(end=end, end_sample=dict(cpu_busy_15_min=usage, other_checks=active(pending, key)))
-            entry = pending / (key + ".json")
-            atomic(entry, encoded(dict(row, pid=self.row["pid"], process=self.row["process"])))
-            rows[key] = row
-            save_rows(path, rows)
-            entry.unlink(missing_ok=True)
-            return key
+        pending = staging(self.state, "landings-pending")
+        self.row.update(end=end, end_sample=self.sample(pending))
+        self.checkpoint(pending)
+        key = self.row["id"]
+        best_effort(maintain, self.state, key)
+        return key
 
 
 def begin(root, item):
@@ -367,10 +419,9 @@ def record_origin(state, key, wt, report, signature, answer):
     if not valid_key(key):
         return
     units = failures(signature, area_map(wt), report_areas(report), answer)
-    with store(state) as (path, rows, _):
-        if key in rows and rows[key]["status"] == "check-failed":
-            rows[key]["failures"] = units
-            save_rows(path, rows)
+    staged = staging(state, "landings-verdicts")
+    atomic(staged / (key + ".json"), encoded(dict(failures=units, written=time.time())))
+    best_effort(maintain, state)
 
 
 def optional(path):

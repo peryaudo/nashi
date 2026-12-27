@@ -43,8 +43,10 @@ failure-origin answers when available. Run-history rotation is independent
 of the ledger. Maintenance removes rows 60 days after their end or recorded
 observation. Pending records distinguish live calls from stopped or gone
 processes by boot and process identity. A recovered call keeps its ID if it
-resumes. The same lock protects recovery, verdict updates, retention and
-publication. Completed rows are replaced atomically under that lock.
+resumes. Check boundaries, final results, and verdict updates are staged atomically
+before taking the shared lock. Maintenance publishes these checkpoints and
+applies retention under that lock. Abandoned temporary files are ignored,
+and invalid staging entries are diagnosed individually.
 
 Run `python3 -B harness/landing_rows.py 2026-12-20 2026-12-27` to print a
 JSON report for UTC dates, including the first date and excluding the last.
