@@ -23,3 +23,4 @@ Behavior: [the virtual clock](../../spec/NashiHost/VirtualClock.md).
   main queue, waits until a command moves the clock; a program without one (`nashi run --wait`) then hangs.
 - The clock runs on the main queue: a program whose main thread blocks or never serves it gets no timer fired by time.
 - Dates of files and other values the system stamps are the machine's.
+- Review finding open, not verified against the oracle: `Sources/NashiRuntime/SessionClock.swift`:754: Repeated `wait(timeout:)` calls on a dispatch semaphore, group or work item with one shared `DispatchTime` or `DispatchWallTime` deadline, in a session or the probe host: each call waits the whole distance from the session's now again, so a later call does not time out at once after the deadline has been used up.
