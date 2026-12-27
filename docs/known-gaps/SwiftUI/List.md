@@ -429,6 +429,16 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
   produce the iOS thumb together. It records a 105-point thumb at a different top inset and does not reproduce
   the walkthrough discrepancy.
 
+- Disputed probe finding a9bb8b53a64b4a0e. Open, not verified against the oracle for the effective track of a
+  mixed-height `List` in a `TabView` with scroll-content margins and a 114-point adjusted top inset. At the
+  recorded upright walkthrough steps the oracle thumb is 112⅔ points high and the target thumb is 112 points.
+  The 93-row public golden instead records a 105-point first upright thumb with a 170-point adjusted top inset.
+  A recording with the 114-point inset and a thumb near 112 points would settle the difference by sampling
+  the first portrait thumb installation after the turn and the resting state. At the top and bottom offsets,
+  record the scroll bounds, offset, content size, adjusted content inset, explicit vertical indicator insets
+  and thumb frame together to distinguish a difference in track length from a difference in the content extent
+  used at installation.
+
 ### Geometry observations in variable rows
 
 `indicator_turn_back_row_heights`, `indicator_turn_back_row_heights_margin` and
