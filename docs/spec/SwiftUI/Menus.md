@@ -13,6 +13,10 @@ plausible (ADR-0301): a soft shadow where iOS has one, and no glass material. A 
 them, at its place. Single pixels follow PROMPT.md §7.6, "Single pixels in a line of an app". At most 50 public probes; those that show a rule with a
 second input of its own are counted apart (the item's goal).
 
+Three further probes, `tree_label_menu`, `tree_text_menu` and `tree_image_menu`, record the views of public classes in the window tree of a
+closed `Menu` whose label is a `Label`, a `Text` and an `Image`: order, depth, frame, alpha and hidden flag. No golden is recorded yet, and
+the holdout set has no probe of this kind.
+
 ## Sources
 
 Fetched 2026-12-25, one page a second, as JSON under `https://developer.apple.com/tutorials/data/documentation/swiftui/`. S stands for

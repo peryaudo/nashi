@@ -48,3 +48,4 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
   in an app's window tree"); no probe records it. Probes would record the public classes, frames, alpha, background, tint and order,
   upright and in landscape, with one to five `Tab`s, short and long titles, asset and symbol images, a title only, an image only, a
   badge, and each selection, over a `List`, a `ScrollView` and plain content.
+- Open, not verified against the oracle: the window tree of the bar. The `tree_*` probes have no golden yet, and `tree_compact_height` does not build on the target until `UITraitOverrides.verticalSizeClass` is declared. No holdout probe records the tree.

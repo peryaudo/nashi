@@ -87,3 +87,4 @@ app; a source in a scroll view above or below the middle, and a screen of anothe
 - Open, not verified against the oracle (seen by an app scenario recording, no probe records it): a `Menu` whose label is a `Label` holds a
   hidden `UIImageView` of no size in the window tree, which the target does not make. A probe would record the window tree of a `Menu` with
   a `Label` label, a `Text` label and an `Image` label, at two sizes: any hidden image view and its frame.
+- Open, not verified against the oracle: the views of a closed menu's label in the window tree. `tree_label_menu`, `tree_text_menu` and `tree_image_menu` have no golden yet, and no holdout probe records the tree.

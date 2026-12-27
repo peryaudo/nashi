@@ -7,8 +7,8 @@ The parts left out are in [the gaps file](../../known-gaps/SwiftUI/TabView.md). 
 ## Scope
 
 What must match: which tab content is built and shown, the `body` counts, `onAppear` and `onDisappear` around a change of the selection, the binding writes, the frames of the content and of the bar,
-what a tap on an item does, and the bar's entries for accessibility. The bar only has to look plausible (ADR-0301). At most 60 public probes, and 8 more for
-the colors under a tint ([Under a tint](#under-a-tint)).
+what a tap on an item does, and the bar's entries for accessibility. The bar only has to look plausible (ADR-0301). At most 60 public probes, 8 more for
+the colors under a tint ([Under a tint](#under-a-tint)) and 9 for the window tree ([The bar in an app's window tree](#the-bar-in-an-apps-window-tree)).
 
 ## Sources
 
@@ -208,6 +208,23 @@ and in landscape. No probe records it. Only views of public classes are compared
 Not verified, and the target's choice: a title without an image and a badge in a compact height; the black of the plain images in
 the dark style (white there); a bar over content that is no `List`; `TabView` inside a tab's `ScrollView`.
 
+### The window tree probes
+
+The nine `tree_*` probes record, of the views of public UIKit classes in the window, the order and depth, the frame, alpha, hidden flag,
+corner radius (`"NaN"` where it is no number), background, tint and a label's text. A view of another class is left out, and its public
+descendants count as its ancestor's; a view whose class name ends in `Cell` is left out with all it holds. No golden is recorded yet.
+
+| Probe | Input |
+|---|---|
+| `tree_one_and_two_tabs` | one and two tabs with symbols and short titles |
+| `tree_three_tabs_tinted` | three tabs, one title long, under a tint |
+| `tree_five_symbol_tabs` | five tabs with symbols |
+| `tree_drawn_images_dark` | drawn template and original images, under a tint, dark |
+| `tree_title_or_image_badges` | a title alone, an image alone and both, each with a badge |
+| `tree_selection_change` | the second of three tabs selected, with a badge; before and after selecting the first |
+| `tree_list_under_bar`, `tree_scroll_view_under_bar` | a `List` and a `ScrollView` that reach under the bar |
+| `tree_compact_height` | the window's vertical size class overridden to compact; both, title alone, image alone, a badge |
+
 ## Not probed
 
 Each takes the behavior that assumes the least.
@@ -227,8 +244,8 @@ Each takes the behavior that assumes the least.
 
 ## Probe coverage
 
-The public probes are under `conformance/probes/SwiftUI/TabView/` (68). The holdout set covers the same behaviors with other inputs, except those of
-`tint_*`, which it does not cover.
+The public probes are under `conformance/probes/SwiftUI/TabView/` (77). The holdout set covers the same behaviors with other inputs, except those of
+`tint_*` and `tree_*`, which it does not cover.
 
 | Points | Public probes |
 |---|---|
@@ -244,6 +261,7 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (68). The hold
 | A1, A2 | none (see below) |
 | T1, drawing | `unbound_selection_type`, `title_colors_*` |
 | U1–U5 | `tint_*` |
+| The window tree | `tree_*` |
 
 How the probes observe, within what "How to observe" allows:
 
@@ -253,4 +271,4 @@ How the probes observe, within what "How to observe" allows:
 - The places of items beside a long title follow that title's width in the system font. `elements_*` record titles, rows, image sizes and whether each gap between images is wider than usual, and no horizontal place.
 - `bar_symbol_sizes` records the image view's size for 24 common symbol names, outlined and filled. It does not cover every symbol name: sizes of symbol images at large belong to the area of those images.
 - What a touch writes (on an item, on the selected item, between items) has no probe. It needs a real touch or a recording of an app under an accessibility client, and neither is a probe request.
-- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; no tree snapshot is taken, and only the `tint_*` probes sample pixels of the bar.
+- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; only the `tree_*` probes walk the window tree, and only the `tint_*` probes sample pixels of the bar.
