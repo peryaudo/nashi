@@ -15,6 +15,7 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -317,16 +318,34 @@ def clipped(text):
     limit = MAX_ERROR - len(head)
     if len(text) <= limit:
         return head + text
-    named = "\n".join(line[:500] for line in lines if "error: " in line)[:MAX_ERROR_LINES]
+    if text.startswith("the oracle daemon refused "):
+        message = text.split("\n", 1)[0][:1000]
+        head += message + "\n"
+        text = text[len(message):].removeprefix("\n")
+        limit = MAX_ERROR - len(head)
+    named = "\n".join(line[:500] for line in text.split("\n") if "error: " in line)[:MAX_ERROR_LINES]
     parts = (["Lines that name an error:\n" + named] if named else [])
     cut = "\n[... cut ...]\n"
     room = limit - sum(map(len, parts)) - MAX_ERROR_TAIL - 2 * len(cut)
     return head + cut.join([*parts, text[:room], text[-MAX_ERROR_TAIL:]])
 
 
-def count_refusal(item):
-    """The item's refusals including this one, kept across its runs."""
+def refusal_paths(item):
+    """The count and error sidecar in harness/app-recordings.md."""
     path = Path(state_directory(), "app-recording-refusals", item.replace("/", "_"))
+    directory = mode(path.parent)
+    if directory is not None and not stat.S_ISDIR(directory):
+        raise Failed(f"invalid refusal directory: {path.parent}")
+    saved = path.with_name(path.name + ".error.txt")
+    found = mode(saved)
+    if found is not None and not stat.S_ISREG(found):
+        raise Failed(f"invalid refusal error: {saved}")
+    return path, saved
+
+
+def count_refusal(item, error):
+    """The item's refusals including this one, kept across its runs."""
+    path, saved = refusal_paths(item)
     path.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     found = mode(path)
@@ -335,6 +354,10 @@ def count_refusal(item):
         if not re.fullmatch(r"[0-9]{1,6}\n", text):
             raise Failed(f"invalid refusal count: {path}")
         count = int(text)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     prefix=".refusal-", delete=False) as stream:
+        stream.write(error)
+    os.replace(stream.name, saved)
     path.write_text(f"{count + 1}\n")
     return count + 1
 
@@ -519,8 +542,12 @@ def main(argv):
             report = record(*argv)
         except Invalid as error:
             text = recording_pixels.redact(clipped(str(error)))
-            count = count_refusal(argv[1])
+            count = count_refusal(argv[1], text)
             report = dict(status="refused", error=text, final=count > REFUSAL_LIMIT)
+        else:
+            if report["status"] in ("recorded", "current"):
+                _, saved = refusal_paths(argv[1])
+                saved.unlink(missing_ok=True)
     except (Failed, OSError, UnicodeError) as error:
         print(f"app-recording: {error}", file=sys.stderr)
         return 1

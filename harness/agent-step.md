@@ -77,6 +77,14 @@ task is refused before launching a session. Exit 65 (`EX_DATAERR`) carries
 one stderr line `agent-run: <role> item <item> task length <length> bytes exceeds limit <limit> bytes`.
 The driver ends the step with that reason without retrying the task.
 
+The flow budgets the continued task and the fresh task separately. Long
+diagnostics and history entries are kept as read-only UTF-8 files in
+`harness/state/task-inputs`. Their task references say what they contain.
+When a history has too many entries to fit, a file holds the oldest entries
+in order and the newest entries stay in the task. The review task retains its
+oldest-review omission rule. Sealed text uses the holdout read boundary
+inside the task-inputs directory.
+
 For a missing or invalid answer the driver retries that step,
 adding a sentence identifying the failure just before the
 final `ITEM:` line.

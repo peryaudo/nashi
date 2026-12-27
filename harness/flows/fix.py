@@ -8,7 +8,7 @@ from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHO
                          WORK_BUILD, area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
-                         with_history, work_answer_text, work_error)
+                         task_prefix, with_history, work_answer_text, work_error)
 
 # Standalone fixes start at Work on any doubt. An area handoff uses the
 # area's selected phase. See harness/item-result.md. Land is always required.
@@ -190,11 +190,12 @@ class Item(ItemStart):
                current=None, review_holdouts=False):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
+        task = self.steps.task_input(task, "probe author instructions", sealed=True)
         if oracle_repair:
             task += "\n" + QUARANTINED
 
         if allowance := self.allowance_words():
-            task += "\n" + allowance
+            task += "\n" + self.steps.task_input(allowance, "probe allowance guidance")
         available = frozenset(self.probe_answers.keys() - self.disputed()) if current else frozenset()
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
 
@@ -215,7 +216,7 @@ class Item(ItemStart):
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HOLDOUT_AUTHOR_WORK if sealed else AUTHOR_WORK, validate=validate,
-                                  fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
+                                  fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL, sealed=True),
                                   sealed="review" if review_holdouts else sealed)
         if unmet := answer.get("unmet"):
             if current is not None:
@@ -639,7 +640,7 @@ class Item(ItemStart):
         before_review = self.steps.review_state(self.wt) if review_holdouts else None
         if review_holdouts:
             prompt += "\nDescribe your answer by area. The flow withholds any answer that names a holdout probe."
-        authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
+        authored = self.author(self.steps.task_history(prompt, "Earlier landing repairs:", earlier),
                                shared_answer=given is not None, sealed=bool(holdouts),
                                coverage_error=coverage_error, current=current, review_holdouts=bool(review_holdouts))
         texts = dict.fromkeys(current, (self.handed_goal, self.handed_adrs))
@@ -723,7 +724,7 @@ class Item(ItemStart):
         # A mixed review needs one implementation after probe repairs.
         task = (task + "\n" if task else "") + (
             "Implement the behavior required by the item goal, bring the memo in line, and commit.")
-        return with_history(task, "Earlier landing repairs:", self.landing_summaries) if landing else task
+        return self.steps.task_history(task, "Earlier landing repairs:", self.landing_summaries) if landing else task
 
     def start(self):
         match = re.search(r"`([^`]+)`", self.goal)
@@ -980,7 +981,7 @@ class Item(ItemStart):
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
-        task = with_history(task, "Earlier landing repairs:", self.landing_summaries)
+        task = self.steps.task_history(task, "Earlier landing repairs:", self.landing_summaries)
         rules = ("\nWhen a Goal unmet: finding from the preceding review still applies, reuse its exact "
                  "problem text so the flow can recognize the repeated goal point.")
         if self.open_points:
@@ -1005,9 +1006,13 @@ class Item(ItemStart):
             omitted = len(self.review_history) - len(history)
             heading = "Earlier reviews and owner answers" + (f" (the oldest {omitted} left out)" if omitted else "") + ":"
             whole = with_history(task, heading, history) + rules
-            if not history or len(whole.encode("utf-8")) <= TASK_LIMIT_BYTES:
+            if len(history) <= 1 or len(whole.encode("utf-8")) <= TASK_LIMIT_BYTES:
                 break
             del history[0]
+        if history:
+            bounded = [self.steps.task_input(entry, "earlier review and owner answers", sealed=True)
+                       for entry in history]
+            whole = with_history(task, heading, bounded) + rules
         held = set()
 
         def validate(answer):
@@ -1412,7 +1417,7 @@ class Item(ItemStart):
                 task = (task + "\n" if task else "") + (
                     f"Make the target follow what the new public probes of {', '.join(overfit)} record, "
                     "bring the memo in line, and commit.")
-                task = with_history(task, "Earlier landing repairs:", earlier)
+                task = self.steps.task_history(task, "Earlier landing repairs:", earlier)
         if preland_task is None:
             self.answered_checks.update(map(tuple, ordinary))
         for _, probes in holdouts.values():
@@ -1756,6 +1761,9 @@ class Item(ItemStart):
         if code == 1 and status == "refused" and error and type(final) is bool:
             if final:
                 self.stuck("the app recording was refused a third time: " + error)
+            head, separator, message = error.partition("\n\n") if error.startswith("Failed step: ") else ("", "", error)
+            preview = head + separator + task_prefix(message, 1024).split("\n", 1)[0]
+            error = self.steps.task_input(error, "app recording refusal", preview=preview)
             if private:
                 return (f"The flow could not record the item's private scenario:\n{error}\n"
                         "Repair the scenario or its fixtures in the item worktree.")

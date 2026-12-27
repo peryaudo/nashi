@@ -524,6 +524,14 @@ def declined_error(answer, current):
         return f"duplicate finding number in {DECLINED_FOR_COUNT}"
 
 
+def task_bytes(text):
+    return len(text.encode("utf-8", "backslashreplace"))
+
+
+def task_prefix(text, limit):
+    return text.encode("utf-8", "backslashreplace")[:limit].decode("utf-8", "ignore")
+
+
 def with_history(task, heading, entries):
     history = "\n\n".join(entries)
     return f"{task}\n\n{heading}\n{history}" if history else task
@@ -681,14 +689,15 @@ class ItemStart:
         return (f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}"
                 f"\n{guidance}\nITEM: {self.item}")
 
-    def worker_handoff(self, task, exchanges, guidance):
-        task = with_history(task, "Probe findings and answers:", exchanges)
-        task = with_history(task, "Last review:", [self.last_review] if self.last_review else [])
-        task = with_history(task, "Last judge output:", [self.last_judge] if self.last_judge else [])
+    def worker_handoff(self, task, exchanges, guidance, *, sealed=False):
+        task = self.steps.task_history(task, "Probe findings and answers:", exchanges, sealed=sealed)
+        for label, message in (("Last review", self.last_review), ("Last judge output", self.last_judge)):
+            if message:
+                task = with_history(task, label + ":", [self.steps.task_input(message, label.lower())])
         return self.prompt(self.with_open_points(task), guidance)
 
     def with_open_points(self, task):
-        return with_history(task, "Open goal points reported by workers:", self.open_points)
+        return self.steps.task_history(task, "Open goal points reported by workers:", self.open_points)
 
     def probe_count_words(self):
         """The counts a closed set's author and reviewer compare with the goal's count."""
@@ -847,6 +856,7 @@ class ItemStart:
                      for number, exchange in self.probe_answers.items() if number in given}
         if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
             self.stuck("an open goal point names a holdout probe")
+        task = self.steps.task_input(task, "implementer instructions", limit=20000)
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         elif phase == "Work":
@@ -863,7 +873,7 @@ class ItemStart:
         task += "\n" + OBSERVATION_GUIDANCE
         numbers = finding_number_task(RAISED_AGAIN, given)
         task += "\n" + numbers
-        delta = with_history(task, "New probe findings and answers:",
+        delta = self.steps.task_history(task, "New probe findings and answers:",
                              [exchange for number, exchange in exchanges.items() if number not in self.sent_exchanges])
         label = f"implementer: {self.item}"
         before = self.steps.branch_tip(self.wt) if given else None
@@ -897,6 +907,8 @@ class ItemStart:
             self.open_points.extend(open_points("implementer", done))
             given = still_answered()
             retry_numbers = finding_number_task(RAISED_AGAIN, given)
+            question = self.steps.task_input(question, "implementer follow-up")
+            history = self.steps.task_input(history, "prior implementer answer")
             retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{retry_numbers}"
             retry_task = f"{task.removesuffix(numbers)}{retry_numbers}\n{history}{question}"
             before = self.steps.branch_tip(self.wt) if given else None

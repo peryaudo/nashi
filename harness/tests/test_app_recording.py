@@ -229,6 +229,18 @@ print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True,
         self.assertEqual(self.git(self.wt, "rev-parse", "HEAD"), head)
         self.assertEqual(self.git(self.wt, "status", "--porcelain"), "")
 
+    def test_a_new_run_can_read_the_last_refusal_until_recording_succeeds(self):
+        self.answer(4)
+        refused = self.record(1)
+        state = Path(self.env["NASHI_STATE_DIR"]) / "app-recording-refusals"
+        saved = state / "UIKit_Demo.error.txt"
+        self.assertEqual(saved.read_text(encoding="utf-8"), refused["error"])
+        self.assertEqual((state / "UIKit_Demo").read_text(), "1\n")
+
+        self.answer(0)
+        self.assertEqual(self.record()["status"], "recorded")
+        self.assertFalse(saved.exists())
+
     def test_a_long_error_keeps_its_cause_its_beginning_and_its_end(self):
         self.answer(4)
         filler = "".join(f"  <private> frame=[{number}]\n" for number in range(3000))

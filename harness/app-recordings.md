@@ -160,7 +160,10 @@ For an app marked private the daemon answers with no text of the app: the
 error names only `apps/<name>/private/oracle-error.txt`, the ignored file that
 holds the head and the rest. The worker is handed at most two refusals per item; the
 third is `final`. The count is kept across runs in
-`harness/state/app-recording-refusals/<slug>`.
+`harness/state/app-recording-refusals/<slug>`. Beside it, `<slug>.error.txt`
+holds the UTF-8 error from the latest refusal report. The first implementer
+task of the next run names that file. A successful recording step clears the
+error file. A step still waiting or with no recording request leaves it in place.
 
 ## Private scenarios, version 1
 

@@ -107,6 +107,7 @@ class Driver:
         self.journal = None
         self.previous_failure = ""
         self.previous_given = None
+        self.told_recording_refusal = False
         self.failed_check_outputs = []
         self.old_checkpoint = None
         self.start_repaired = False
@@ -232,19 +233,92 @@ class Driver:
         beyond = self.probes_beyond_main(directory)
         return len(beyond), len(set(beyond) - set(record["probes"]))
 
-    def long_input(self, text, prefix):
-        """A long list as a file of its own, so that the task stays within its budget."""
-        if len(text.encode("utf-8", "backslashreplace")) <= 4096:
+    def save_task_input(self, text, prefix, *, sealed=False):
+        parts = ("task-inputs",)
+        if sealed:
+            # Use the existing holdout read boundary for text only its recipient may see.
+            parts += ("conformance", "holdout")
+        directory = self.state_dir
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+            for part in parts:
+                directory /= part
+                try:
+                    directory.mkdir()
+                except FileExistsError:
+                    pass
+                if not stat.S_ISDIR(directory.lstat().st_mode):
+                    raise HarnessDefect("invalid task-inputs directory")
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", errors="backslashreplace",
+                                             dir=directory, prefix=prefix, suffix=".txt", delete=False) as stream:
+                stream.write(text)
+            Path(stream.name).chmod(0o400)
+        except OSError as error:
+            raise HarnessDefect(f"could not save task input: {error}") from error
+        return stream.name
+
+    def task_input(self, text, label, *, preview=None, sealed=False, limit=4096, prefix="input-"):
+        if self.common.task_bytes(text) <= limit:
             return text
-        directory = (self.state_dir / "task-inputs").absolute()
-        directory.mkdir(parents=True, exist_ok=True)
-        if directory.is_symlink() or not directory.is_dir():
-            raise HarnessDefect("invalid task-inputs directory")
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", errors="backslashreplace", dir=directory,
-                                         prefix=prefix, suffix=".txt", delete=False) as stream:
-            stream.write(text + "\n")
-        Path(stream.name).chmod(0o400)
-        return f"{text.partition(chr(10))[0]}\nRead the whole list at {stream.name} using cat or sed -n."
+        path = self.save_task_input(text, prefix, sealed=sealed)
+        if preview is None:
+            preview = self.common.task_prefix(text, 512).rstrip()
+        return f"{preview}\nRead the complete {label} at {path} using cat or sed -n."
+
+    def long_input(self, text, prefix):
+        return self.task_input(text, "list", prefix=prefix)
+
+    def task_history(self, task, heading, entries, *, sealed=False, limit=8192):
+        entries = list(entries)
+        if not entries:
+            return task
+        label = heading.rstrip(":").lower()
+        if self.common.task_bytes("\n\n".join(entries)) <= limit:
+            return self.common.with_history(task, heading, (
+                self.task_input(entry, label, sealed=sealed) for entry in entries))
+
+        # Bound the number of links as well as the length of each entry.
+        recent = []
+        remaining = limit
+        for entry in reversed(entries):
+            size = min(self.common.task_bytes(entry), 1024) + 2
+            if recent and size > remaining:
+                break
+            recent.append(entry)
+            remaining -= size
+        older = entries[:len(entries) - len(recent)]
+        bounded = []
+        if older:
+            path = self.save_task_input("\n\n".join(older), "history-", sealed=sealed)
+            bounded.append(f"Read the oldest {len(older)} entries of {label} at {path} using cat or sed -n.")
+        bounded.extend(self.task_input(entry, label, sealed=sealed, limit=1024) for entry in reversed(recent))
+        return self.common.with_history(task, heading, bounded)
+
+    def fit_task(self, prompt, *, sealed=False, inputs=None):
+        if self.common.task_bytes(prompt) <= self.common.TASK_LIMIT_BYTES:
+            return prompt
+        body, newline, item = prompt.rpartition("\n")
+        if not item.startswith("ITEM: "):
+            body, newline, item = prompt, "", ""
+        message, goal_marker, goal = body.rpartition("\nGoal of the item: ")
+        if not goal_marker:
+            message = body
+        # Retain both the start of the message and the end, where the latest
+        # directions and retry notices appear. The file preserves their context.
+        path = self.save_task_input(message, "message-", sealed=sealed)
+        if inputs is not None:
+            inputs.append(path)
+        reference = f"\nRead the complete task message at {path} using cat or sed -n.\n"
+        ending = goal_marker + goal + newline + item
+        room = self.common.TASK_LIMIT_BYTES - self.common.task_bytes(reference + ending)
+        if room < 0:
+            raise HarnessDefect("the inline item goal and rules exceed the task budget")
+        head_size = room // 2
+        tail_size = room - head_size
+        encoded = message.encode("utf-8", "backslashreplace")
+        preview = encoded[:head_size].decode("utf-8", "ignore")
+        tail = encoded[len(encoded) - tail_size:].decode("utf-8", "ignore")
+        return preview + reference + tail + ending
 
     def clashes_path(self, item):
         return self.state_dir / "clashes" / (item.replace("/", "_") + ".txt")
@@ -655,6 +729,25 @@ class Driver:
                 body, newline, item_line = fresh_task.rpartition("\n")
                 fresh_task = f"{body}{newline}{failure}\n{item_line}"
             self.previous_failure = ""
+        if role == "implementer" and owned is None and not self.told_recording_refusal and self.name != "nightly":
+            self.told_recording_refusal = True
+            saved = self.state_dir / "app-recording-refusals" / (self.slug + ".error.txt")
+            if saved.parent.is_symlink() or (saved.parent.exists() and not saved.parent.is_dir()):
+                raise HarnessDefect(f"invalid refusal directory: {saved.parent}")
+            if saved.exists() or saved.is_symlink():
+                if not regular(saved):
+                    raise HarnessDefect(f"invalid refusal error: {saved}")
+                refusal_note = f"Read the last app recording refusal from an earlier run at {saved} using cat or sed -n."
+
+                def mention(prompt):
+                    body, newline, item_line = prompt.rpartition("\n")
+                    if item_line.startswith("ITEM: "):
+                        return f"{body}{newline}{refusal_note}\n{item_line}"
+                    return f"{prompt}\n{refusal_note}"
+
+                task = mention(task)
+                if fresh_task is not None:
+                    fresh_task = mention(fresh_task)
         notice = self.kept_clashes() if role == "implementer" and self.name != "nightly" else ""
         if notice:
             def told(prompt):
@@ -672,7 +765,6 @@ class Driver:
             env["NASHI_WORK_STEP_ID"] = self.worker_step_id
         if owned is not None:
             env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
-            env["NASHI_REBASE_INPUTS"] = self.common.compact(list(rebase_inputs))
             fresh_task = task
         elif role in self.owner_only_sessions and fresh_task is not None:
             task = fresh_task
@@ -692,7 +784,17 @@ class Driver:
             self.count_round("agent starts")
             start = time.monotonic()
             self.log(f"agent {role} start")
-            payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
+            inputs = list(rebase_inputs)
+            protect_task = role in ("probe-author", "reviewer")
+            prompt = self.fit_task(task, sealed=protect_task, inputs=inputs)
+            if fresh_task is None:
+                payload = prompt
+            else:
+                fresh = (prompt if fresh_task == task else
+                         self.fit_task(fresh_task, sealed=protect_task, inputs=inputs))
+                payload = self.common.compact([prompt, fresh])
+            if owned is not None:
+                env["NASHI_REBASE_INPUTS"] = self.common.compact(inputs)
             code, out, err = self.session(argv, payload, env)
             refusal = None
             if code:
@@ -1205,8 +1307,8 @@ class Driver:
         ordinary = [point for point in points if not point.startswith(self.author_only_prefix)]
         private = [point for point in points if point.startswith(self.author_only_prefix)]
         def add(text):
-            text = self.common.with_history(text, "Withheld open goal points reported by authors:", ordinary)
-            return self.common.with_history(text, "Withheld worker text for the probe author:", private)
+            text = self.task_history(text, "Withheld open goal points reported by authors:", ordinary, sealed=True)
+            return self.task_history(text, "Withheld worker text for the probe author:", private, sealed=True)
 
         if last.startswith("ITEM: "):
             return add(body) + newline + last

@@ -2,6 +2,7 @@
 """Drive the real Python flows with deterministic agent and command responses."""
 import runpy
 import sys
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -18,6 +19,19 @@ class Steps:
         self.implementers = 0
         self.rounds = {}
         self.kept_records = {}
+        self._scratch = None
+
+    import flow_common as common
+
+    _driver = runpy.run_path(str(Path(__file__).resolve().parents[1] / "run-flow"))["Driver"]
+    task_input = _driver.task_input
+    task_history = _driver.task_history
+
+    def save_task_input(self, *args, **kwargs):
+        if self._scratch is None:
+            self._scratch = tempfile.TemporaryDirectory()
+            self.state_dir = Path(self._scratch.name)
+        return self._driver.save_task_input(self, *args, **kwargs)
 
     def run(self, args):
         self.sessions.clear()
