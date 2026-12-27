@@ -472,8 +472,9 @@ What they record, for `List`, `Form` and `ScrollView` alike:
 
 - The indicator is 3 wide and ends 3 from the window's edge, also in landscape (x 868 of 874).
 - Its track is the view's height less 6 and less a clearance at each end. At the top that is the adjusted inset with a large title collapsed
-  (116, also while the title is expanded and the inset is 168); at the bottom the adjusted inset. A view under the screen's corners keeps at
-  least 62 at either end, in either orientation.
+  (116, also while the title is expanded and the inset is 168); at the bottom the adjusted inset. The target
+  measures the 62-point upper corner clearance from the top of the window and subtracts the distance to the
+  scroll viewport. A sheet that starts below this region keeps its own adjusted top inset.
 - Its length is that track times the view's height over the content plus the adjusted insets, at least 36 (the UIScrollView memo, S23), and
   its place is the offset's share of the scrollable extent. A list that has not scrolled keeps 7 points at the track's end.
 - A list takes the frame when the offset or an inset changes, with the content as it stands then. After a turn that widens the list that is

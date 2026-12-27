@@ -153,7 +153,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var insets = UIEdgeInsets.zero
     /// The safe area at the sides, which the rows keep clear of and no content inset covers.
     var sideInsets = UIEdgeInsets.zero
-    var meetsScreenTop = false
+    var screenTopClearance: CGFloat = 0
     weak var engine: ViewEngine?
     var hasLaidOut = false
     var installedUnderExpandedTitle = false
@@ -162,7 +162,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var usesScreenIndicatorClearance = false
     /// The part of the top inset that is a large title, which the indicator's track does not leave free.
     var collapsibleTitle: CGFloat = 0
-    private var indicatorLayout: (top: CGFloat, bottom: CGFloat, height: CGFloat, overflows: Bool)?
+    private var indicatorLayout: (top: CGFloat, bottom: CGFloat, clearance: CGFloat, height: CGFloat, overflows: Bool)?
     var indicatorMargins = UIEdgeInsets.zero
     var preferenceOrder: [ObjectIdentifier] = []
     var mountedRowOrder: [ObjectIdentifier] = []
@@ -263,7 +263,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     /// A list under the screen's upper corners keeps the same clearance there, in either orientation.
     var indicatorTopExclusion: CGFloat {
         let inset = adjustedContentInset.top + indicatorMargins.top
-        return meetsScreenTop && usesScreenIndicatorClearance ? max(inset, 62) : inset
+        return usesScreenIndicatorClearance ? max(inset, screenTopClearance) : inset
     }
 
     private var contentOverflows: Bool { contentSize.height + insets.top + insets.bottom > bounds.height }
@@ -288,10 +288,12 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     /// A turn has already `taken` its frame, from the content as it stood then.
     func reviseIndicator(taken: Bool = false) {
         let now = (top: insets.top + indicatorMargins.top - collapsibleTitle, bottom: indicatorBottomExclusion,
+                   clearance: usesScreenIndicatorClearance ? screenTopClearance : 0,
                    height: bounds.height, overflows: contentOverflows)
         let last = indicatorLayout
         indicatorLayout = now
-        if !taken, let last, last.top != now.top || last.bottom != now.bottom || last.height != now.height
+        if !taken, let last, last.top != now.top || last.bottom != now.bottom || last.clearance != now.clearance
+            || last.height != now.height
             || last.overflows && !now.overflows {
             updateIndicator(for: contentOffset)
         }
@@ -496,7 +498,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             scroll.presentsSearch = presentsSearch
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
             scroll.sideInsets = sides
-            scroll.meetsScreenTop = viewport.minY <= 0
+            scroll.screenTopClearance = scrollIndicatorTopClearance(for: viewport, in: host.window)
             // Before the offset is held to the content, it moves with the inset.
             if scroll.hasLaidOut { scroll.takeUpInsets() }
             if followsTop { scroll.contentOffset = CGPoint(x: 0, y: -top) }

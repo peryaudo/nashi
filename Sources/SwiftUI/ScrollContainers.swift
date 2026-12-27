@@ -277,6 +277,14 @@ private final class ScrollContentView: UIView {
 }
 private final class ScrollIndicatorFrame: UIView {}
 
+/// The portion of the screen's upper corner clearance that overlaps the viewport.
+@MainActor
+internal func scrollIndicatorTopClearance(for viewport: CGRect, in window: UIWindow?) -> CGFloat {
+    guard let window else { return 0 }
+    return max(0, 62 - max(0, viewport.minY - window.bounds.minY))
+}
+
+
 @MainActor internal final class ScrollViewContainer: UIScrollView {
     var insets = UIEdgeInsets.zero
     /// The insets before a collapsed large title took its 52 points off the top one.
@@ -698,7 +706,7 @@ extension ScrollView: LayoutView {
                 card.right = max(0, SectionCardCorner.radius - (row.maxX - viewport.maxX))
             }
             let topClearance = safe.top + safe.bottom > 0
-                ? max(0, 62 - max(0, viewport.minY - area.frame.minY)) : 0
+                ? scrollIndicatorTopClearance(for: viewport, in: host.window) : 0
             scroll.addIndicators(topClearance: topClearance,
                                  screenBottom: viewport.maxY >= area.frame.maxY && safe.bottom > 0,
                                  largeTitle: vertical && engine.navigationRegion?.hasLargeTitle == true,

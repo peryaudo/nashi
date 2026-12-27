@@ -373,6 +373,13 @@ length 146.667. The recording does not establish how that clearance changes with
 inside the cover. Measurements at multiple vertical positions, with content that fits before the turn and content
 that already overflows, would distinguish screen clearance from a track carried over from the portrait layout.
 
+The same session drives the Form and ScrollView tabs. At `form-turn` the target reports a thumb 59.333 points
+long, against 58 on iOS, with the same window position (868, 81) and width of 3. The Form uses the shared
+track formula, but the recorded length uses a newly measured content height of 1615 points. Row frames and
+content size immediately after the turn, before and after offscreen rows are measured, would distinguish the
+measurement order. The target agrees at `form`, `form-back`, `scroll` and `scroll-turn`. The session checks
+the Form's track placement in landscape and leaves that length open.
+
 Not verified against the oracle: a turn made while a list is scrolled, landscape left, a horizontal or two-axis `ScrollView` in landscape
 (its sides are as before), and a launch in landscape.
 
