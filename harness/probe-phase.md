@@ -117,3 +117,24 @@ For ImageIO, `tools/conform --filter ImageIO --no-write --json` printed
 identical reports for 1,140 public verdicts with and without
 `NASHI_CONFORM_SERIAL`. Both runs exited 1. Each had one target part and one
 toolchain part containing only runner self-checks.
+
+QuartzCore also printed identical reports for 923 public verdicts, with exit
+status 1 in both modes and the same division into two parts. Its concurrent
+target part omitted the same 12 probes in one build. The serial target part
+needed a failed build and a retry to find them.
+
+CoreGraphics had 20 target parts and one toolchain part. The 5,130 public
+verdicts and the separate regression verdicts matched, with exit status 1 in
+both modes. Its serial target run took 1,621 seconds and used 21 builds. The
+concurrent target run used 20 builds and carried forward the same two target
+compile exclusions. These runs checked verdicts and build counts. The
+before-and-after timing measurements are the paired runs above.
+
+CoreText matched all 852 public verdicts and exited 1 in both modes, with one
+target part and one toolchain self-check part. Three public diagnostic details
+differed between the reports. The concurrent run was retried on its own after
+the combined command reached the harness's one-hour limit.
+
+The public runs reported that the shared-record lock could not be opened.
+They exercised the worktree's compile exclusions. The focused tests cover
+subdivision using earlier phase timing and preflight on stale exclusions.
