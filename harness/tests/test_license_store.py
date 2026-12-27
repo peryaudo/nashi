@@ -74,7 +74,7 @@ def damage(directory):
             check_sum, blob, digest, rest = lines[index].split(b" ", 3)
             lines[index] = b" ".join((check_sum, blob, (b"0" if digest[:1] != b"0" else b"1") + digest[1:], rest))
         with open(path, "wb") as f:
-            f.write(b"\n".join(lines[:-2] + [lines[-2][:len(lines[-2]) // 2]]))
+            f.write(b"\n".join(lines[:-2] + [lines[-2][:len(lines[-2]) // 2]]))  # limit: byte slicing for a truncated entry
 
 
 class Counted:
