@@ -466,8 +466,13 @@ def compiler_imports(swiftc):
 
 
 def declaration_store(root):
-    """Compiler facts for public files only. The oracle's table generator is standalone."""
-    import lint_store
+    """Compiler facts for public files only. Oracle tooling can ship the registry alone."""
+    try:
+        import lint_store
+    except ModuleNotFoundError as error:
+        if error.name != "lint_store":
+            raise
+        return None
 
     directory = lint_store.store_directory("gen-registry")
     if directory is None:
