@@ -9286,10 +9286,12 @@ class DispatcherWatchTest(Scratch):
             plain = any("[" not in path for path in owned)
             self.assertEqual(programs, {"grep", "rg", "sed"} | (
                 {"cat", "head", "tail", "nl", "wc", "stat", "cmp", "diff", "git"} if plain else set()))
+            shown = owners.rebase_read_help(owned, codex_worktree=worktree)
+            codex_commands = [line[2:] for line in shown.splitlines() if line.startswith("  ")]
+            self.assertEqual(codex_commands, [codex_cd(command, worktree) for command in commands])
             for role in owners.ROLES:
-                for hook in ("pretool.py", "codex.py"):
-                    shown = owners.rebase_read_help(owned, codex_worktree=worktree)
-                    for command in (line[2:] for line in shown.splitlines() if line.startswith("  ")):
+                for hook, examples in (("pretool.py", commands), ("codex.py", codex_commands)):
+                    for command in examples:
                         with self.subTest(role=role, hook=hook, command=command):
                             result = self.worker_hook(command, hook=hook, role=role, cwd=worktree,
                                                       NASHI_REBASE_PATHS=json.dumps(owned))
