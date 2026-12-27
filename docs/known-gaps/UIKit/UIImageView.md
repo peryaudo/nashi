@@ -33,8 +33,9 @@ The nonpassing probes follow, grouped by cause. Oracle answers are cited from th
 
 ### Symbol and range declarations
 
-The following compile probes record successful compilation on the oracle; the target lacks
-Symbols:
+The following compile probes record successful compilation on the oracle. The declarations they
+name are in `Symbols` and in `UIImageView+SymbolEffects.swift`, and the methods trap; this file
+records no passing run of these probes on the target:
 
 - `compile_UIImageView_addSymbolEffect_discrete`
 - `compile_UIImageView_addSymbolEffect_discrete_indefinite`
