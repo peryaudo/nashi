@@ -41,14 +41,65 @@ was still empty.
   most about 8 processors were at work whatever was left to do. On the quiet
   machine of the earlier figure (1,040 s, 17 to 19 % of 32 processors) that is
   the wait. It is what ADR-0372 removes.
-- What remains is a long part: `SwiftUI/SymbolImages` outlasts the other 45
-  parts of its module. It is one area and one launch sequence; no single probe
-  of it was found to be the cause. Dividing it would put its probes into hosts
-  other than today's, which this change does not do.
+- A long part, `SwiftUI/SymbolImages`, outlasted the other 45 parts of its
+  module. ADR-0400 divides its probes among hosts.
+- In a landing's check of 2026-12-26, 33 parts made 51 builds in 1,545 s. A
+  part of the target is built as one whole module, so its failed job names no
+  primary source and no type-check followed it: each probe the list kept out
+  that was tried again cost a failed build and a second build. ADR-0400 puts a
+  type-check of those probes in place of the failed one.
+
+## A type-check before a part's first build, 2026-12-26
+
+One part of the target, the 520 public probes of `SwiftUI/SymbolImages` that
+compile, in a full build, with three probes added that do not, on 32 CPUs.
+Each pair was run in turn. Processor seconds are those of the children of the
+runner.
+
+| Run | Load | Failed build | | Type-check of the three | |
+|---|---|---|---|---|---|
+| | | Clock | Processor | Clock | Processor |
+| 1 | 50 | 21.6 s | 19.3 s | 1.3 s | 1.7 s |
+| 2 | 54 | 33.5 s | 24.2 s | 1.9 s | 1.9 s |
+
+The build that follows is the same in both ways (71.9 and 66.4 s of clock, 84
+and 78 s of processor at loads of 62 and 50). Both named the three probes.
+
+## A part divided among hosts, 2026-12-26
+
+The first 150 of those probes on one build, in one host and in three, in turn.
+All 150 were `ok` in each of the four runs.
+
+| Run | Load | One host | | Three hosts | |
+|---|---|---|---|---|---|
+| | | Clock | Processor | Clock | Processor |
+| 1 | 31 to 38 | 137 s | 116 s | 65 s | 141 s |
+| 2 | 56 to 64 | 184 s | 137 s | 76 s | 147 s |
+
+The clock time falls to 0.47 and 0.41; the processor time rises by 22 and 7 %.
+
+## The builds of a check
+
+Each build prints a line `conform: part-build:` with its part, why it was made,
+how many probes it left out, and its seconds, after the line of its part: the
+output of a check is the table of its builds.
+
+## What is not divided
+
+- The build of a part: one compiler makes the stage as one module. Parts are
+  not made smaller.
+- The build of the worktree that a run at once makes first.
+- A probe's own time. A part is cut into four pieces a host, so its slowest
+  piece bounds what hosts gain.
+- A part of the toolchain's build keeps the failed build before its
+  type-check, and so does a serial run or a run of one part.
 
 ## Not measured
 
-- A quiet machine, before or after.
+- The whole probe phase before and after ADR-0400, and the table of the builds
+  of a whole check. An attempt of the public probes of `SwiftUI` at a load of
+  300 was still in the build of the worktree after 30 minutes and was stopped.
+- A quiet machine.
 - A run with the holdout.
 - `tools/conform --same-as-serial` of the repository's probes, which runs the
   holdout. The stand-in comparisons of `test_at_once.py` pass.
