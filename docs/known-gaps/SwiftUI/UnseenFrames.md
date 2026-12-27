@@ -33,3 +33,15 @@ record a draw.
 - `SwiftUI/Canvas/stroke_under_scale`
 - `SwiftUI/Canvas/style_shading_unit_rectangle`
 - `SwiftUI/Canvas/text_at_anchor_points`
+
+## A schedule date together with an animation step
+
+`SwiftUI/TimelineView/animation_step_with_schedule_date` asks what one run of a
+`Canvas` gets when a 1/30 s `animation` schedule runs beside a 1 s linear
+`withAnimation` of the app's own `Animatable` view. It has no golden yet, so what
+iOS does here is not verified against the oracle.
+
+On the target (`make conform FILTER=SwiftUI/TimelineView`) `animatableData` is
+never written: the first run of the renderer after the change draws the end value,
+with the date of the run before it, and each later run brings a new date only. The
+probe records no run with the value on its way there.
