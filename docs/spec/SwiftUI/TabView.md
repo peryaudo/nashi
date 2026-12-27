@@ -192,27 +192,29 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 ## The bar in an app's window tree
 
 From app scenario recordings of the simulator, of one `TabView` with two tabs of asset images and titles under a tint, upright
-and in landscape. No probe records it. Only views of public classes are compared.
+and in landscape, and from the nine public tree probes below. The probes record views of selected public classes.
 
-- The bar holds, in this order: one `UIImageView` for each item, its `tintColor` the tint; one `UIView` at the selected item with two
-  `UIView`s of its size in it, the second with a corner radius that is no number; one `UIImageView` for each item, its `tintColor`
-  black. It holds no `UILabel`.
-- Upright, the view at the selected item is the item grown by 4 points at each side and inset by 4 at top and bottom.
-- In a compact height the bar is 44 points high and rests on the bottom safe-area inset. An item is 36 points high, 4 points from
-  the next and from the bar's ends: 6 points, the image, 8 points, the title in 12-point medium, 12 points. The view at the selected
-  item is the item.
-- A `List` that reaches under the bar holds, before its indicator, a `UIView`, a second one that is black with alpha 0, and a
-  `UIImageView` of alpha 0.01. The first two begin 64.8 points above the bar and end with the screen; the image begins 4.8 points
-  lower, is 240 points wider than the screen and centred on its bottom.
-
-Not verified, and the target's choice: a title without an image and a badge in a compact height; the black of the plain images in
-the dark style (white there); a bar over content that is no `List`; `TabView` inside a tab's `ScrollView`.
+- In portrait the `UITabBar` spans the window and extends from the content's bottom to the window's bottom (83 points at
+  402 by 874). It holds a tinted image group, the selected item's view with two children, then the plain image group
+  (`tree_one_and_two_tabs`, `tree_three_tabs_tinted`, `tree_five_symbol_tabs`). The second child of the selected view has a NaN
+  corner radius. The plain images have black tint in light style and white tint in dark style (`tree_drawn_images_dark`).
+- The selected view moves to the selected item. Its frame is the item expanded by 4 points horizontally and inset by 4 vertically
+  in the upright app recording. Badge labels appear after their corresponding images in both groups and have clear backgrounds.
+  An item with only a title can have a 1 by 2/3 point image view (`tree_title_or_image_badges`, `tree_selection_change`).
+- The landscape app recording shows a 44-point plate resting on the bottom safe area. Its 36-point items have 4-point gaps and
+  end margins, and lay out 6 points, the image, 8 points, the title in 12-point medium, 12 points. The selected view takes the
+  item's frame. Setting only the window's vertical size class to compact in portrait leaves the bar 83 points high, with upright
+  item geometry (`tree_compact_height`).
+- A `List` or `ScrollView` reaching under the bar has three edge-effect views before its indicator. The first two match the
+  scroll container's width, start 64.8 points above the bar and end with the screen. The second is black with alpha 0. The
+  image starts 4.8 points lower, is 240 points wider than the container, and is centered vertically on the screen's bottom
+  with alpha 0.01 (`tree_list_under_bar`, `tree_scroll_view_under_bar`). List indicator geometry belongs to SwiftUI/ListIndicator.
 
 ### The window tree probes
 
 The nine `tree_*` probes record, of the views of public UIKit classes in the window, the order and depth, the frame, alpha, hidden flag,
 corner radius (`"NaN"` where it is no number), background, tint and a label's text. A view of another class is left out, and its public
-descendants count as its ancestor's; a view whose class name ends in `Cell` is left out with all it holds. No golden is recorded yet.
+descendants count as its ancestor's; a view whose class name ends in `Cell` is left out with all it holds.
 
 | Probe | Input |
 |---|---|
@@ -236,6 +238,8 @@ Each takes the behavior that assumes the least.
 - An item's rectangle is its share of the bar's width. Settled by touches beside and between items.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
 - A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.
+- The landscape layout for a title-only item and a badge. The target uses equal margins for the title and aligns the badge
+  to the image or item center. A landscape recording with both would settle the geometry.
 - The colors and shapes of the bar (ADR-0301).
 - The selected item of a bar with no tint in the dark style: the target shifts the system's blue there as it shifts a tint. A dark
   sample of it would settle it.

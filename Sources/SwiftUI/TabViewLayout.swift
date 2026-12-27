@@ -415,7 +415,8 @@ extension TabView: LayoutView {
                 engine.tabBarTop = oldBarTop
             }
             if toolbars.hidesTabBar { mount.bar.remove() } else if !HiddenLayout.active {
-                let frames = mount.bar.show(items, selected: selected, top: barTop, compact: compact,
+                let frames = mount.bar.show(items, selected: selected, top: barTop,
+                                            bottom: reachesBottom ? hostFrame.maxY : rect.maxY, compact: compact,
                                             in: rect, engine: engine,
                                             environment: environment, actions: actions)
                 if environment.isEnabled {

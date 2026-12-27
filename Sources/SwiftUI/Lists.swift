@@ -145,6 +145,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 }
 
 @MainActor private final class ListDecoration: UIView {}
+@MainActor private final class ListRowCell: UIView {}
 
 @MainActor internal class ListScrollContainer: UIScrollView {
     static let scrollingTitleHeight: CGFloat = 52
@@ -358,6 +359,20 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     image.alpha = includesImage ? 0.01 : 0
     image.isHidden = !includesImage
     region.addSubview(image)
+}
+
+// The tab bar's bottom edge effect follows the width of the scroll container.
+@MainActor internal func addTabBarEdgeEffect(to scroll: UIScrollView, viewport: CGRect, barTop: CGFloat) {
+    guard let window = scroll.window, viewport.maxY > barTop else { return }
+    let top = barTop - 64.8
+    let region = CGRect(x: viewport.minX, y: top, width: viewport.width, height: window.bounds.maxY - top)
+    let local = scroll.convert(region, from: window)
+    let material = ListDecoration(frame: scroll.bounds)
+    material.isUserInteractionEnabled = false
+    scroll.addSubview(material)
+    addNavigationMaterial(to: material, height: region.height, atBottom: true, includesImage: true,
+                          top: local.minY - scroll.bounds.minY,
+                          sides: (local.minX - scroll.bounds.minX, region.width), alpha: 1)
 }
 
 @MainActor internal final class ListDeferredRow {
@@ -621,7 +636,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             var textLeadingForSeparator: [CGFloat: CGFloat] = [:]
             var carried: UIView?
             @MainActor func render(_ cell: ListCell, header: Bool) {
-                let container = decoration(cell.frame, on: scroll)
+                let container: UIView = header ? ListDecoration(frame: cell.frame) : ListRowCell(frame: cell.frame)
+                scroll.addSubview(container)
                 // A removed row keeps its cell, hidden (search_transition_binding_update).
                 container.isHidden = cell.retired
                 let traits = cell.layout.listTraits
@@ -814,19 +830,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 scroll.refreshPresentation.view.removeFromSuperview()
                 scroll.refreshControl = nil
             }
-            if let barTop = engine.tabBarTop, let window = host.window {
-                // The effect under a tab bar begins 64.8 points above the bar and ends with the screen.
-                let region = CGRect(x: 0, y: barTop - 64.8, width: window.bounds.width,
-                                    height: window.bounds.height - barTop + 64.8)
-                let local = scroll.convert(region, from: window)
-                if viewport.maxY > barTop {
-                    let material = ListDecoration(frame: scroll.bounds)
-                    material.isUserInteractionEnabled = false
-                    scroll.addSubview(material)
-                    addNavigationMaterial(to: material, height: region.height, atBottom: true, includesImage: true,
-                                          top: local.minY - scroll.bounds.minY,
-                                          sides: (local.minX - scroll.bounds.minX, region.width), alpha: 1)
-                }
+            if let barTop = engine.tabBarTop {
+                addTabBarEdgeEffect(to: scroll, viewport: viewport, barTop: barTop)
             }
             scroll.collapsibleTitle = !presentsSearch && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0
             scroll.reviseIndicator(taken: turned)

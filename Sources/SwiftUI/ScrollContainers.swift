@@ -706,6 +706,9 @@ extension ScrollView: LayoutView {
                 card.left = max(0, SectionCardCorner.radius - (viewport.minX - row.minX))
                 card.right = max(0, SectionCardCorner.radius - (row.maxX - viewport.maxX))
             }
+            if vertical, let barTop = engine.tabBarTop {
+                addTabBarEdgeEffect(to: scroll, viewport: viewport, barTop: barTop)
+            }
             let topClearance = safe.top + safe.bottom > 0
                 ? scrollIndicatorTopClearance(for: viewport, in: host.window) : 0
             scroll.addIndicators(topClearance: topClearance,

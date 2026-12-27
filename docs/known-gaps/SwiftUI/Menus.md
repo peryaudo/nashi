@@ -84,7 +84,6 @@ app; a source in a scroll view above or below the middle, and a screen of anothe
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ToolbarLayout.swift`:89: The shape around a lone navigation bar Button whose Text label has a fixed width, such as Text("A").frame(width: 80): the points between the label and each end of the shape. The target gives 16.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:260: A touch of half a second or more on a Button with contextMenu(menuItems:) whose closure currently gives no item, or on a Menu with a primaryAction and no items, then lifted: whether the button's or the primary action runs. The target runs neither.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:626: A Menu with more items than fit, opened upward from a source at or below the middle of the screen: which items are visible when it opens. The target shows the top of the reversed list, so the first declared items are scrolled out of sight.
-- Open, not verified against the oracle (seen by an app scenario recording, no probe records it): a `Menu` whose label is a `Label` holds a
-  hidden `UIImageView` of no size in the window tree, which the target does not make. A probe would record the window tree of a `Menu` with
-  a `Label` label, a `Text` label and an `Image` label, at two sizes: any hidden image view and its frame.
-- Open, not verified against the oracle: the views of a closed menu's label in the window tree. `tree_label_menu`, `tree_text_menu` and `tree_image_menu` have no golden yet, and no holdout probe records the tree.
+- The app scenario's hidden zero-size `UIImageView` in a `Menu` labeled with `Label` is absent on the target. The
+  `tree_label_menu`, `tree_text_menu`, and `tree_image_menu` goldens contain empty trees. An app recording with the three labels
+  in their actual container would show whether the container or the label form determines when the image view appears.
