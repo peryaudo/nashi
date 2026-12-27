@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
+import io
 import os
 import runpy
 import signal
@@ -20,7 +21,7 @@ import check_events
 import preland_tests
 import land_trial
 from case_said import CASE_LINES
-from check_details import CASE_SAID, details
+from check_details import CASE_SAID, PYTHON_ACCOUNT, UNITTEST_BAR, details
 from checkout_env import checkout_env, tests_env
 from hang_limit import HANG_LIMIT
 
@@ -247,6 +248,57 @@ class EarlyCheckTests(unittest.TestCase):
             with patch.dict(os.environ, env):
                 check_events.send("python", CASE, tree=self.tree / "other")
             self.assertEqual(list(check_events.records(events, complete=True)), [])
+
+    def test_live_build_python_fault_keeps_first_lines_and_long_final_assertion(self):
+        root = Path(__file__).resolve().parents[2]
+        runner = runpy.run_path(str(root / "Tests/NashiBuildTests/run_tests.py"))
+
+        class Fixture(unittest.TestCase):
+            def test_failure(self):
+                pass
+
+            def id(self):
+                return "test_example.Fixture.test_failure"
+
+            def __str__(self):
+                return "test_failure (test_example.Fixture.test_failure)"
+
+        test = Fixture("test_failure")
+        case = str(test)
+        first = "Traceback (most recent call last):"
+        last = "AssertionError: 'needle' absent from '" + "重 " * check_events.RECORD_LIMIT + "end of output'"
+        trace = "\n".join([first, "first frame", *(["middle frame"] * CASE_LINES), last, ""])
+        check = self.check_program()
+        command = check["SUITES"]
+        fault = early_check.Check(str(self.tree), ["Tests/NashiBuildTests/test_example.py"], [command],
+                                  set(), set(), self.signal)
+        check.update(observe=lambda result, **kwargs: fault.report(result, set, **kwargs))
+
+        def publish(*args, env, **kwargs):
+            result = runner["Result"](io.StringIO(), lambda **entry: None)
+            result.failures.append((test, trace))
+            with patch.dict(os.environ, dict(env, **{check_events.TREE: str(root)})):
+                result.drain()
+            child = MagicMock(returncode=1)
+            child.__enter__.return_value = child
+            child.poll.return_value = 1
+            return child
+
+        with patch.object(subprocess, "Popen", side_effect=publish), patch.object(early_check, "HoldoutNames") as held:
+            held.return_value.named.return_value = False
+            held.return_value.safe.side_effect = lambda value: value
+            check["live_test"](command, ["runner"], self.tree, None, None)
+        notice = early_check.read_notice(self.signal)
+        self.assertEqual(notice["reason"], "changed Python test")
+        self.assertEqual(notice["pending"], [command])
+        account, name, *messages = notice["body"].splitlines()
+        self.assertEqual((account, name), (PYTHON_ACCOUNT, f"check-suites: failed test case {case}"))
+        self.assertEqual(details(command, notice["body"].splitlines(), False), {case})
+        self.assertEqual(len(messages), CASE_LINES)
+        self.assertEqual(messages[:4], [CASE_SAID + line for line in
+                                       [f"FAIL: {case}", UNITTEST_BAR, first, "first frame"]])
+        self.assertTrue(messages[-1].startswith(CASE_SAID + "AssertionError: 'needle' absent from '"))
+        self.assertTrue(messages[-1].endswith("end of output'"))
 
     def check_program(self):
         root = Path(__file__).resolve().parents[2]

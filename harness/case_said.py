@@ -72,6 +72,16 @@ def printable(line):
     return line
 
 
+def marked(lines):
+    return [CASE_SAID + printable(line) for line in lines]
+
+
+def python_case_said(header, trace):
+    """Format one live Python failure with the same limits as the completed report."""
+    lines = ESCAPES.sub("", "\n".join([header, UNITTEST_BAR, trace])).split("\n")
+    return marked(shortened(without_blank_end(lines), CASE_LINES))
+
+
 def case_said(log, cases):
     """The marked lines that say what these failed cases said: at most CASE_LINES a case and
     ALL_LINES in all, with the first and the last line of a case kept."""
@@ -97,4 +107,4 @@ def case_said(log, cases):
             said.append(f"... the messages of {len(blocks) - index} more cases omitted ...")
             break
         said += short
-    return [CASE_SAID + printable(line) for line in said]
+    return marked(said)

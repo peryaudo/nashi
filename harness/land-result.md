@@ -539,8 +539,10 @@ Standalone Python tests report failures from the outer unittest result as
 they arrive. When a file runs via `in_parts`, each part reports through
 the same case channel. The build reports XCTest case endings from the runner's output
 and the Python build test runner reports its own named failures. Python
-records include the failure kind and traceback. The runners escape NUL bytes
-and omit Python diagnostic lines as needed to fit the 8192-byte record limit.
+records include the failure kind and traceback. The runners escape NUL bytes.
+Standalone Python records omit diagnostic lines as needed to fit the 8192-byte
+record limit. Build Python records carry the marked runner failure block
+under the case limits in check-signature.md and a 1 MiB record limit.
 Swift diagnostics start with the last assertion line for suite attribution
 (empty when there is no assertion), followed by the marked assertion messages,
 including continuation lines, under the case limits in check-signature.md
