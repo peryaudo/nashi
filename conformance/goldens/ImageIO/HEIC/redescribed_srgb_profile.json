@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/HEIC/redescribed_srgb_profile",
+  "records": [
+    {
+      "key": "profile_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "profile_space",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "profile_profileName",
+      "kind": "value",
+      "value": "Nashi generated sample"
+    },
+    {
+      "key": "profile_samples",
+      "kind": "sample",
+      "value": [
+        [0.788235, 0.156863, 0.156863, 1.0],
+        [0.156863, 0.631373, 0.235294, 1.0],
+        [0.192157, 0.278431, 0.784314, 1.0],
+        [0.866667, 0.784314, 0.117647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee5e936d83ed917b647006c40c3ed8648d80eb510ec8c609f69e9b6c77f4ab0"
+}
