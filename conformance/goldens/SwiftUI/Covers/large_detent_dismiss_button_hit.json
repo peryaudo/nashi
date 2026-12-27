@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Covers/large_detent_dismiss_button_hit",
+  "records": [
+    {
+      "key": "buttonFrame",
+      "kind": "geometry",
+      "value": [384.666667, 62.0, 17.333333, 15.333333]
+    },
+    {
+      "key": "hitFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hitInsideSheet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionsBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "presentedBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionsAfter",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "presentedAfter",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3e8eba1ef83b0689a77e71f668f85354262d4244110a4e6bd366284916abc6d"
+}
