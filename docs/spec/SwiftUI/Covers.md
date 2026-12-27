@@ -185,6 +185,8 @@ interactive dismissal disabled.
 
 `large_detent_labeled_image_button` walks the accessibility hierarchy through `NSObject` on iOS and through views on Linux, whose `NSObject` has no accessibility members. It has no holdout counterpart. The oracle records the overlay geometry and a presented controller. Neither walk finds the labeled button, so the probe records no hit test or activation and the sheet stays presented.
 
+In `large_detent_dismiss_button_hit`, the window hit test at the geometry marker's center returns a descendant of the sheet's view. Calling the button action from code increments its counter once, writes `false` twice through the presentation binding, and leaves no presented controller. The probe records no touch delivery or accessibility label.
+
 ## Oracle answers
 
 Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public probes of this area.

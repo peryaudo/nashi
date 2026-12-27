@@ -230,7 +230,7 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 (see the accessibility answers), so only a recording of a test app under a session can give the traits, label and
 value. None was made, and nothing above states a rule for them.
 
-`keyboard_inset_field_enables_button` (beyond the area's bound, under the allowance of `HumanApp/Conversations`, ADR-0376) puts a field and a button that is disabled while the field is empty in a bottom `safeAreaInset`. At rest, with the field focused and after typing into it, it records the button's frame and `isEnabled`, the field's responder state and the hit test at the button's middle. No public call delivers a touch and the probe host is no accessibility client, so it observes no tap and no label.
+`keyboard_inset_field_enables_button` (beyond the area's bound, under the allowance of `HumanApp/Conversations`, ADR-0376) puts a field and a button that is disabled while the field is empty in a bottom `safeAreaInset`. At rest, with the field focused and after typing into it, it records the button's frame and `isEnabled`, the field's responder state and the hit test at the button's middle. No public call delivers a touch and the probe host is no accessibility client, so it observes no tap and no label. The oracle records a 301-point upward shift of the button when the field becomes first responder. Inserting text enables the button while preserving its frame and the field's focus. At all three readings the button-center hit test returns a view other than the field.
 
 ## Declarations
 
