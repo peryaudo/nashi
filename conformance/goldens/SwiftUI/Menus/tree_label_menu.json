@@ -25,9 +25,55 @@
       "key": "treeHidden",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "toolbarNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIImageView"]
+    },
+    {
+      "key": "toolbarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0],
+        [352.0, 72.0, 24.0, 24.0]
+      ]
+    },
+    {
+      "key": "toolbarAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "toolbarHidden",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "rowNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView"]
+    },
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 52.0],
+        [396.0, 802.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rowAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "rowHidden",
+      "kind": "value",
+      "value": [false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2772fbaf53cc5356a14703b24d5f204024afad7a1196145896a5eef7c68fedb2"
+  "source_sha256": "83992522e78fa7145a912fe1a3db790932764622a30233a8805ed1736817ae26"
 }
