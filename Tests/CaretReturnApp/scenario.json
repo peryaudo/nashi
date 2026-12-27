@@ -2,6 +2,7 @@
   "version": 1,
   "project": "MinimalApp.xcodeproj",
   "target": "MinimalApp",
+  "logPrefix": "CaretReturn ",
   "fixtures": [],
   "steps": [
     {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
@@ -10,6 +11,11 @@
     {"id": "type", "action": "type", "point": [0.5, 0.0938], "text": "map",
       "wait": {"snapshot": {"fixtures": [], "changed": false}}},
     {"id": "done", "action": "tap", "point": [0.91, 0.915],
+      "wait": {"type": "staticText", "label": "Submitted: map"}},
+    {"id": "restart", "action": "relaunch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "focus-before-combined-input", "action": "tap", "point": [0.5, 0.0938],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "type-and-return", "action": "type", "point": [0.5, 0.0938], "text": "map\n",
       "wait": {"type": "staticText", "label": "Submitted: map"}}
   ]
 }

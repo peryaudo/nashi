@@ -143,4 +143,10 @@ precedes layout remains open. The public editing probes call the delegate
 directly. `submit_newline_text` records that `insertText("go\n")` leaves
 the text `go ` and focus in the field without running `onSubmit`.
 
+The follow-up `CaretReturnApp` scenario sends text and Return in one typing
+action after relaunch. It logs field-relative public view frames, text and
+focus from the binding setter and the submit callback. Comparing those logs
+with the empty focused snapshot and the settled Done path can show whether
+the accessory is still at its earlier position when submission runs.
+
 - Review finding open, not verified against the oracle: `Sources/UIKit/UITextField+Drawing.swift`:202: Visible caret height of a focused rounded TextField with the system font at sizes other than 19, 20 and 21, including the default 17: the target takes the field's height less 8 points whatever the font.
