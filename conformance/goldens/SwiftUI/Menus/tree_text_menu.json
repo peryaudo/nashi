@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Menus/tree_text_menu",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "treeNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "treeFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "treeAlphas",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "treeHidden",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f14680bfae7db98bae6e66df0fe1daac9cd6508ce20e531cd5dcccf1e8a192e2"
+}
