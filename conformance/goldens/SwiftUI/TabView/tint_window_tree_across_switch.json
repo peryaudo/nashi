@@ -1,0 +1,153 @@
+{
+  "probe": "SwiftUI/TabView/tint_window_tree_across_switch",
+  "records": [
+    {
+      "key": "windowSize",
+      "kind": "geometry",
+      "value": [402.0, 874.0]
+    },
+    {
+      "key": "windowInsets",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeBarCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 791.0, 402.0, 83.0]
+    },
+    {
+      "key": "beforeBarHidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeBarAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "beforeBarOpacity",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "beforeBarTint",
+      "kind": "color",
+      "value": [0.55, 0.3, 0.05, 1.0]
+    },
+    {
+      "key": "beforeBarBackgroundColor",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeBarBackgrounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeElementSelected",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeElementButton",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondMatches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secondActivated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterBarCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 791.0, 402.0, 83.0]
+    },
+    {
+      "key": "afterBarHidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterBarAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "afterBarOpacity",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "afterBarTint",
+      "kind": "color",
+      "value": [0.55, 0.3, 0.05, 1.0]
+    },
+    {
+      "key": "afterBarBackgroundColor",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterBarBackgrounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterElementSelected",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterElementButton",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b74368156f3ed102607537b1650cb75b2bef32d36cda4019b4d4a0501c6e4200"
+}
