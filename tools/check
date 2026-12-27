@@ -330,8 +330,9 @@ def live_test(command, args, cwd, env, script):
                             observe((command, 1, f"{PYTHON_ACCOUNT}\ncheck-suites: failed test case {case}\n{row['diagnostic']}"),
                                     partial=True)
                         elif kind == "swift" and re.fullmatch(r"(?:\w+\.)+test\w*", case):
-                            observe((command, 1, f"{row['diagnostic']}\ncheck-suites: failed test case {case}\n"),
-                                    partial=True)
+                            location, _, message = row["diagnostic"].partition("\n")
+                            name = f"check-suites: failed test case {case}\n"
+                            observe((command, 1, name + message), partial=True, suite_output=name + location)
                 if complete:
                     break
                 time.sleep(0.1)
@@ -358,8 +359,8 @@ def step(command, cwd=WT, env=None, collect=True):
     return result
 
 
-def observe(result, partial=False):
-    EARLY.report(result, new_flaky_entries, partial)
+def observe(result, partial=False, suite_output=None):
+    EARLY.report(result, new_flaky_entries, partial, suite_output)
     if EARLY.ended.is_set():
         # Landing owns process-tree cleanup. Do not start more work or print a
         # second result while the watcher picks up the terminal handoff.

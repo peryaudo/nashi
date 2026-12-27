@@ -1000,24 +1000,29 @@ def test_runners():
 
 
 def run_case_stream(command, env):
+    from case_said import case_said
     from check_details import XCTEST, PYTHON_SWIFT_CASE
     from check_events import send
 
-    diagnostics, output = {}, bytearray()
+    errors, output = {}, bytearray()
     # XCTest can buffer its stdout when writing to a pipe.
     prefix = ["stdbuf", "-oL"] if shutil.which("stdbuf") else []
     with subprocess.Popen([LIMITED, *prefix, *command], cwd=WT, stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env) as process:
         for raw in process.stdout:
+            start = len(output)
             output.extend(raw)
             line = raw.decode("utf-8", "replace").rstrip("\r\n")
             if match := XCTEST[1].match(line):
-                diagnostics[match[1]] = line[:1000]
+                case = match[1]
+                errors[case] = (errors.get(case, (start, ""))[0], line)
             if match := XCTEST[0].match(line):
                 case = match[1]
+                start, location = errors.pop(case, (len(output), ""))
                 # run_tests.py reports its individual Python cases on the same channel.
                 if case != PYTHON_SWIFT_CASE and not case.endswith("." + PYTHON_SWIFT_CASE):
-                    send("swift", case, diagnostics.get(case, ""), tree=WT)
+                    lines = output[start:].decode("utf-8", "replace").split("\n")
+                    send("swift", case, "\n".join([location[:1000], *case_said(lines, [case])]), tree=WT)
     return bytes(output), process.returncode
 
 

@@ -220,9 +220,10 @@ class Check:
         self.lock = Lock()
         self.ended = Event()
 
-    def report(self, result, latest, partial=False):
+    def report(self, result, latest, partial=False, suite_output=None):
         command, status, output = result
-        suites = swift_suites(self.tree, self.changed, output) if status == 1 and CHECK_SUITES.fullmatch(command) else set()
+        suites = (swift_suites(self.tree, self.changed, output if suite_output is None else suite_output)
+                  if status == 1 and CHECK_SUITES.fullmatch(command) else set())
         with self.lock:
             if not partial:
                 self.pending.discard(command)

@@ -19,6 +19,8 @@ import early_check
 import check_events
 import preland_tests
 import land_trial
+from case_said import CASE_LINES
+from check_details import CASE_SAID, details
 from checkout_env import checkout_env, tests_env
 from hang_limit import HANG_LIMIT
 
@@ -185,26 +187,59 @@ class EarlyCheckTests(unittest.TestCase):
                     os.killpg(process.pid, signal.SIGKILL)
                 process.wait(timeout=HANG_LIMIT)
 
-    def test_xctest_stream_reports_the_failed_case_and_preserves_the_transcript(self):
+    def test_live_xctest_fault_keeps_the_bounded_messages_after_the_case_name(self):
         root = Path(__file__).resolve().parents[2]
         run_stream = runpy.run_path(str(root / "tools/build"))["run_case_stream"]
-        diagnostic = f"{SOURCE}:10: error: {SWIFT} : assertion failed"
-        lines = [f"Test Case '{SWIFT}' started at now\n".encode(),
-                 (diagnostic + "\n").encode(), f"Test Case '{SWIFT}' failed (0.0 seconds)\n".encode()]
+        path = "Sources/Demo/Tests/NamesCanDiffer.swift"
+        source = self.tree / path
+        source.parent.mkdir(parents=True)
+        source.touch()
+        first = f"{path}:10: error: {SWIFT} : first assertion"
+        last = f"{path}:20: error: {SWIFT} : second assertion"
+        lines = [f"Test Case '{SWIFT}' started at now", first, "first continuation",
+                 *([("重" * 300)] * CASE_LINES), last, "last continuation",
+                 f"Test Case '{SWIFT}' failed (0.0 seconds)"]
+        transcript = ("\n".join(lines) + "\n").encode()
         with tempfile.NamedTemporaryFile(dir=self.tree) as events:
             env = dict(os.environ, **{check_events.CHANNEL: events.name, check_events.TREE: str(root)})
             child = MagicMock(returncode=1)
 
             def output():
-                yield from lines
-                self.assertEqual(list(check_events.records(events)), [
-                    dict(version=1, kind="swift", case=SWIFT, diagnostic=diagnostic)])
+                yield from transcript.splitlines(keepends=True)
+                row, = check_events.records(events)
+                self.assertEqual((row["kind"], row["case"]), ("swift", SWIFT))
+                self.assertGreater(Path(events.name).stat().st_size, check_events.RECORD_LIMIT)
                 yield b"the next case finished\n"
 
             child.stdout = output()
             child.__enter__.return_value = child
             with patch.dict(os.environ, env), patch.object(subprocess, "Popen", return_value=child):
-                self.assertEqual(run_stream(["runner"], env), (b"".join(lines) + b"the next case finished\n", 1))
+                self.assertEqual(run_stream(["runner"], env), (transcript + b"the next case finished\n", 1))
+            payload = Path(events.name).read_bytes()
+
+        check = self.check_program()
+        command = check["SUITES"]
+        fault = early_check.Check(str(self.tree), [path], [command], set(), set(), self.signal)
+        check.update(observe=lambda result, **kwargs: fault.report(result, set, **kwargs))
+
+        def publish(*args, env, **kwargs):
+            Path(env[check_events.CHANNEL]).write_bytes(payload)
+            child.poll.return_value = 1
+            return child
+
+        with patch.object(subprocess, "Popen", side_effect=publish), patch.object(early_check, "HoldoutNames") as held:
+            held.return_value.named.return_value = False
+            held.return_value.safe.side_effect = lambda value: value
+            check["live_test"](command, ["runner"], self.tree, None, None)
+        notice = early_check.read_notice(self.signal)
+        self.assertEqual(notice["reason"], "changed XCTest suite")
+        self.assertEqual(notice["pending"], [command])
+        name, *messages = notice["body"].splitlines()
+        self.assertEqual(name, f"check-suites: failed test case {SWIFT}")
+        self.assertEqual(details(command, notice["body"].splitlines(), False), {SWIFT})
+        self.assertEqual(len(messages), CASE_LINES)
+        self.assertEqual(messages[:2], [CASE_SAID + first, CASE_SAID + "first continuation"])
+        self.assertEqual(messages[-2:], [CASE_SAID + last, CASE_SAID + "last continuation"])
 
     def test_wrong_checkout_cannot_report_to_the_channel(self):
         with tempfile.NamedTemporaryFile(dir=self.tree) as events:

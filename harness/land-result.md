@@ -540,7 +540,12 @@ they arrive. When a file runs via `in_parts`, each part reports through
 the same case channel. The build reports XCTest case endings from the runner's output
 and the Python build test runner reports its own named failures. Python
 records include the failure kind and traceback. The runners escape NUL bytes
-and omit diagnostic lines as needed to fit the 8192-byte record limit. They append
+and omit Python diagnostic lines as needed to fit the 8192-byte record limit.
+Swift diagnostics start with the last assertion line for suite attribution
+(empty when there is no assertion), followed by the marked assertion messages,
+including continuation lines, under the case limits in check-signature.md
+and a 1 MiB record limit.
+The runners append
 version 1 JSON lines with `kind`, `case`, and `diagnostic` strings to a
 private channel scoped to the check command. The check can decide on those
 cases before the command returns. It lists a command interrupted this way

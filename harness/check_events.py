@@ -11,6 +11,7 @@ import unittest
 CHANNEL = "NASHI_CHECK_CASE_EVENTS"
 TREE = "NASHI_CHECK_CASE_TREE"
 RECORD_LIMIT = 8192
+SWIFT_RECORD_LIMIT = 1024 * 1024
 WRAPPED_SCRIPT = None
 
 
@@ -18,11 +19,15 @@ def send(kind, case, diagnostic="", *, tree):
     if os.environ.get(TREE) != os.path.realpath(tree) or not (path := os.environ.get(CHANNEL)):
         return
     def encode(text):
-        return (json.dumps(dict(version=1, kind=kind, case=case, diagnostic=text)) + "\n").encode()
+        return (json.dumps(dict(version=1, kind=kind, case=case, diagnostic=text),
+                           ensure_ascii=kind != "swift") + "\n").encode()
 
+    limit = SWIFT_RECORD_LIMIT if kind == "swift" else RECORD_LIMIT
     diagnostic = diagnostic.replace("\0", r"\0")
     record = encode(diagnostic)
-    if len(record) > RECORD_LIMIT:
+    if len(record) > limit:
+        if kind == "swift":
+            raise ValueError("live Swift case record exceeds its size limit")
         # Preserve the failure header and as much of the diagnostic tail as
         # fits. Keep whole lines so downstream redaction can see full names.
         header, _, tail = diagnostic.partition("\n")
@@ -61,10 +66,10 @@ def unique(pairs):
 def records(stream, complete=False):
     while True:
         position = stream.tell()
-        line = stream.readline(RECORD_LIMIT + 1)
+        line = stream.readline(SWIFT_RECORD_LIMIT + 1)
         if not line:
             return
-        if len(line) > RECORD_LIMIT:
+        if len(line) > SWIFT_RECORD_LIMIT:
             raise ValueError("live check case record exceeds its size limit")
         if not line.endswith(b"\n"):
             if complete:
@@ -75,6 +80,7 @@ def records(stream, complete=False):
         if (not isinstance(row, dict) or set(row) != {"version", "kind", "case", "diagnostic"}
                 or type(row["version"]) is not int or row["version"] != 1
                 or row["kind"] not in ("python", "build-python", "swift")
+                or row["kind"] != "swift" and len(line) > RECORD_LIMIT
                 or any(not isinstance(row[key], str) or "\0" in row[key] for key in ("case", "diagnostic"))
                 or len(row["case"].splitlines()) != 1):
             raise ValueError("invalid live check case record")
