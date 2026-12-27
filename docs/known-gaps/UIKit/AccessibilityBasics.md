@@ -38,11 +38,9 @@ inventory, so the target cannot compile the setup until the owning areas declare
 | `control_state` | false, nil strings, zero traits and frame throughout | `UIControl.isSelected` absent |
 | `segmented_selection` | false, nil strings, zero traits and frame before and after selection | `UISegmentedControl.init(items:)` absent |
 | `switch_state` | false, nil strings, zero traits and frame both off and on | `UISwitch.setOn(_:animated:)` absent |
-| `hosting_navigation_inline` | one inactive title label, nil label and zero traits at layout and next turn | `View.navigationBarTitleDisplayMode(_:)` absent |
-| `hosting_navigation_large` | two inactive title labels, nil labels and zero traits at layout and next turn | `View.navigationBarTitleDisplayMode(_:)` absent |
 
-`make conform FILTER=UIKit/AccessibilityBasics` on the Nashi target recorded 52 of 59 public probes passing,
-with the seven listed build errors and no traps. Both UIKit navigation probes passed.
+`make conform FILTER=UIKit/AccessibilityBasics` on the Nashi target recorded 54 of 59 public probes passing,
+with the five listed build errors and no traps. The UIKit and hosted SwiftUI navigation probes passed.
 
 ## Recorded tree nodes and what stays open
 
@@ -107,7 +105,7 @@ rows stay open: they have no public view type to derive their properties from, a
 
 - The rest of the `UIAccessibility` namespace ([ObjectAccessibility](ObjectAccessibility.md) names it).
 - Custom actions and rotors (`accessibilityCustomActions`, `UIAccessibilityCustomAction`, the action methods of
-  `UIAccessibilityAction` such as increment, decrement, activate, escape, scroll, zoom).
+  `UIAccessibilityAction` such as increment, decrement, escape, scroll, zoom).
 - Containers: what `accessibilityElementCount()` and `accessibilityElement(at:)` answer for anything but a new view, their relatives, `accessibilityContainer`,
   `accessibilityContainerType`, `UIAccessibilityElement`, `accessibilityFrameInContainerSpace`, and the
   `accessibilityElements` member of a tree node, which only the segmented control of a SwiftUI `Picker` has on the target.
