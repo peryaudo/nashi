@@ -35,6 +35,8 @@ FLOWS = ROOT / "harness/flows"
 AGENT_RUN = os.environ.get("NASHI_AGENT_RUN") or ROOT / "harness/agent-run"
 NAMES = ("area", "fix", "nightly")
 COMMAND_CAP = 8 * 3600
+# Seconds after which a git command hangs: on full processors a rebase can take minutes.
+GIT_LIMIT = 900
 ROUND_LIMITS = {
     "Review": ("NASHI_FLOW_REVIEW_LIMIT", 25),
     "Spec and probes": ("NASHI_FLOW_SPEC_AND_PROBES_LIMIT", 50),
@@ -152,7 +154,7 @@ class Driver:
         raw = binary or private
         try:
             done = subprocess.run(["git", *args], cwd=ROOT / directory, capture_output=True,
-                                  input=data, text=not raw, errors=None if raw else "replace", timeout=10)
+                                  input=data, text=not raw, errors=None if raw else "replace", timeout=GIT_LIMIT)
         except (OSError, subprocess.TimeoutExpired) as error:
             if private:
                 raise HarnessDefect(f"could not run git {command} in the item worktree") from None
@@ -609,7 +611,7 @@ class Driver:
         command = ["git", "diff", "--quiet", "--no-ext-diff", "main...HEAD", "--", *paths]
         try:
             done = subprocess.run(command, cwd=ROOT / directory, capture_output=True,
-                                  text=True, errors="replace", timeout=10)
+                                  text=True, errors="replace", timeout=GIT_LIMIT)
         except (OSError, subprocess.TimeoutExpired) as error:
             raise Stuck(f"could not compare the item branch with main: {error}") from error
         if done.returncode not in (0, 1):
@@ -1392,7 +1394,7 @@ class Driver:
         with (ROOT / ".git/nashi-main.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_SH)
             revision = subprocess.run(["git", "rev-parse", "--verify", "refs/heads/main"],
-                                      cwd=ROOT, capture_output=True, text=True, timeout=10)
+                                      cwd=ROOT, capture_output=True, text=True, timeout=GIT_LIMIT)
             if revision.returncode:
                 raise Stuck(f"could not resolve main: {revision.stderr.strip()}")
             self.flow_commit = revision.stdout.strip()

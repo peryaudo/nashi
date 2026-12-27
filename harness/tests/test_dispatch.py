@@ -3597,6 +3597,18 @@ class FlowCommandTest(Scratch):
         self.assertEqual(driver.children, {})
         self.assertEqual(result, {"exit": -1, "json": "", "tail": "", "output": ""})
 
+    def test_a_git_command_that_takes_over_ten_seconds_is_waited_for(self):
+        with (patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]),
+              patch.object(sys, "dont_write_bytecode", True),
+              patch.dict(sys.modules),
+              patch.dict(os.environ, scratch_env(), clear=True)):
+            driver = self.load_script("harness/run-flow").Driver("fix", ITEM)
+        slow = Path(self.root, "slow/git")
+        write(slow, "#!/bin/sh\nsleep 11\necho rebased\n")  # limit: longer than the ten seconds git once had
+        slow.chmod(0o755)
+        with patch.dict(os.environ, PATH=f"{slow.parent}:{os.environ['PATH']}"):
+            self.assertEqual(driver.start_git(self.root, "rebase", "main", private=True).stdout, "rebased\n")
+
     def test_slow_first_build_finishes_before_implementation(self):
         run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
         write(Path(self.root, "Makefile"), 'build:\n\t@sleep 1.5\n\t@echo done > "$$NASHI_RUN_DIR/built"\ncheck:\n\t@true\n')
