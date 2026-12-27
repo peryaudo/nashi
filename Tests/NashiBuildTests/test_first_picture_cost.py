@@ -18,6 +18,12 @@ REPOSITORY = HERE.parent.parent
 
 class FirstPictureCostTests(unittest.TestCase):
     def test_first_picture_work(self):
+        self.check_picture(moving=False)
+
+    def test_first_picture_with_a_moving_canvas(self):
+        self.check_picture(moving=True)
+
+    def check_picture(self, *, moving):
         with tempfile.TemporaryDirectory(prefix="nashi-first-picture-") as scratch:
             project = Path(scratch)
             sources = project / "Sources"
@@ -26,8 +32,10 @@ class FirstPictureCostTests(unittest.TestCase):
             (project / "project.yml").write_text(DESCRIPTION)
             catalog = sources / "Art.xcassets"
             info = {"author": "xcode", "version": 1}
-            entries = [("poster", 1600, 1800)]
-            entries.extend((f"tile-{i}", 768 + i, 640) for i in range(12))
+            poster_width, poster_height = (3600, 4200) if moving else (1600, 1800)
+            tile_width, tile_height = (1600, 1200) if moving else (768, 640)
+            entries = [("poster", poster_width, poster_height)]
+            entries.extend((f"tile-{i}", tile_width + i, tile_height) for i in range(12))
             for name, width, height in entries:
                 asset = catalog / f"{name}.imageset"
                 asset.mkdir(parents=True)
@@ -50,7 +58,8 @@ class FirstPictureCostTests(unittest.TestCase):
                 return json.loads(result.stdout)
 
             command("build")
-            session = project / ".nashi/sessions" / command("run")["session"]
+            arguments = ("--arg=--moving-title",) if moving else ()
+            session = project / ".nashi/sessions" / command("run", *arguments)["session"]
             pid = int((session / "pid").read_text())
             try:
                 frame = project / "first.png"
@@ -64,6 +73,8 @@ class FirstPictureCostTests(unittest.TestCase):
                     pass
 
             callbacks = [line for line in output if line.startswith("FirstPicture ")]
+            self.assertEqual(callbacks.count("FirstPicture canvas"), 150 if moving else 0)
+            callbacks = [line for line in callbacks if line != "FirstPicture canvas"]
             counts = [tuple(map(int, match.groups())) for line in output if (
                 match := re.fullmatch(r"nashi: painted shapes=(\d+) texts=(\d+) shadows=(\d+) images=(\d+)", line))]
             self.assertEqual(callbacks, ["FirstPicture init", "FirstPicture body", "FirstPicture appear"])

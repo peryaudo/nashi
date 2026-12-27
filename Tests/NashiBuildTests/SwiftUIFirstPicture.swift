@@ -23,6 +23,9 @@ private struct TitleScreen: View {
         let _ = mark("body")
         ZStack {
             Color.black.ignoresSafeArea()
+            if CommandLine.arguments.contains("--moving-title") {
+                MovingLights().frame(width: 390, height: 700)
+            }
             VStack(spacing: 16) {
                 Text("Night Market").font(.largeTitle)
                 Image("poster").resizable().frame(width: 320, height: 360)
@@ -42,5 +45,33 @@ private struct TitleScreen: View {
             .foregroundStyle(.white)
         }
         .onAppear { mark("appear") }
+    }
+}
+
+
+private struct MovingLights: View {
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
+            Canvas { canvas, size in
+                mark("canvas")
+                let time = timeline.date.timeIntervalSinceReferenceDate
+                let band = Path(CGRect(origin: .zero, size: size))
+                let colors = [Color.clear, .purple.opacity(0.24), .blue.opacity(0.18), .clear]
+                let end = CGPoint(x: size.width * (0.5 + 0.2 * sin(time)), y: size.height)
+                canvas.fill(band, with: .linearGradient(Gradient(colors: colors), startPoint: .zero, endPoint: end))
+                for index in 0..<96 {
+                    let phase = time + Double(index)
+                    let x = CGFloat(index) * size.width / 96 + 8 * sin(phase)
+                    let y = size.height * (0.5 + 0.4 * cos(phase))
+                    let center = CGPoint(x: x, y: y)
+                    let radius: CGFloat = 46
+                    let colors: [Color] = [index.isMultiple(of: 2) ? .yellow.opacity(0.65) : .orange.opacity(0.65),
+                                           .clear]
+                    canvas.fill(Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: 2 * radius, height: 2 * radius)),
+                                with: .radialGradient(Gradient(colors: colors), center: center,
+                                                      startRadius: 0, endRadius: radius))
+                }
+            }
+        }
     }
 }

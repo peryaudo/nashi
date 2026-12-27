@@ -191,7 +191,7 @@ painting. Times within layout or painting are included in those totals.
 | Status bar and home indicator | 263 | 1 |
 | PNG encoding | 306 | 2 |
 
-The fixture runs no animation or Canvas before the first request. Font loading and text and shape
+The still fixture runs zero animation and Canvas frames before the first request. Font loading and text and shape
 painting were not timed separately. Paint counters reported two text rasters, one shadow blur,
 two Core Graphics image samples, and zero SwiftUI shape rasters.
 
@@ -220,7 +220,139 @@ excluding PNG. Layer painting is the largest phase identified in the baseline, a
 It includes 0.103 s of image scaling, leaving about 0.948 s of other layer work. The measured
 changes recover only a small part of that cost.
 
-The generated screen is less costly than the private title screen. A fresh profile of the
-private title screen could not run in this item worktree. The app build stopped on a
-`_FoundationCShims/NashiFormatterTypes.h` lookup, and this worktree began before the HEIC reader
-for the supplied art reached main. The console's 9.54 s remains the available full-build total.
+### Inside the fixture’s first picture
+
+A further full-build run of the generated screen with the original first-picture
+changes used 1.930 processor seconds at a load of 48.7. Timers around the public
+layer render and the drawing routines recorded the following inclusive times.
+
+| Part | Processor milliseconds | Calls |
+|---|---:|---:|
+| Layer tree painting | 1052.538 | 1 |
+| Gaussian convolution of the shadow’s alpha plane | 654.635 | 1 |
+| Glyph outlines painted, including the clock | 87.718 | 3 |
+| Calls to `CGContext.fillPath(using:)` across module boundaries | 12.480 | 5 |
+| Font file mappings | 0.021 | 2 |
+| PNG encoding | 328.380 | 2 |
+
+The clock and status shapes are outside the layer tree. Glyph and path
+measurements cover drawing calls. Font mappings measure the mapping operation.
+
+### Faster filtering of the shadow’s alpha plane
+
+The horizontal pass accumulates eight adjacent interior samples together.
+At the two ends of a row it uses the scalar pass and its existing edge rule.
+The vertical pass reads eight neighboring columns into a strip before writing
+them back. Each lane adds the same taps in the same order as the scalar
+filter. The comparison covered 1,056,783 floating-point samples, including
+rows with scalar tails, single-pixel axes, and clamped edge taps. Every
+sample had identical bits.
+
+The old and new full Core Graphics libraries ran against the same generated
+screen in turn. Both use the earlier image and coverage changes. The load
+is the one-minute average at the first request on 32 processors.
+
+| Run | Load before | Without PNG before | Alpha blur before | Load after | Without PNG after | Alpha blur after |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 77.2 | 1.658 s | 0.689 s | 74.6 | 1.070 s | 0.108 s |
+| 2 | 72.8 | 1.638 s | 0.679 s | 69.5 | 1.063 s | 0.109 s |
+| 3 | 67.3 | 1.615 s | 0.672 s | 70.4 | 1.029 s | 0.097 s |
+
+The best first picture excluding PNG fell from 1.615 to 1.029 processor
+seconds, a saving of 36%. The launch callbacks, paint counts and PNG bytes
+agreed in all six runs. The 0.535 s bound is still out of reach. The fastest
+new picture spent 0.467 s painting the layer tree, including 0.097 s in the
+alpha filter, and 0.562 s elsewhere.
+
+### Generated animated title screen
+
+The moving version of the fixture uses a larger generated art catalog and
+a backdrop of gradients and moving light drawn with `TimelineView` and
+`Canvas`. The work-count test holds the initializer, body and appearance
+callback sequence, 150 Canvas draws, and the same first-picture paint
+counts as the still screen. In the alternating full-library trials, the
+before renderer was the item’s original Core Graphics source. The after
+renderer had the coverage, image and alpha-filter changes. The private
+title screen draws 151 Canvas frames and costs more overall.
+
+| Run | Load before | CPU before | Without PNG | Load after | CPU after | Without PNG |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 66.1 | 6.840 s | 6.020 s | 69.4 | 6.280 s | 5.460 s |
+| 2 | 103.2 | 6.850 s | 6.059 s | 92.4 | 6.090 s | 5.276 s |
+| 3 | 82.1 | 6.580 s | 5.760 s | 77.0 | 5.940 s | 5.151 s |
+
+All six pictures were byte-for-byte identical. With PNG excluded, the
+best run saved 0.609 s against the original. Reaching one third would
+require 1.920 s. The fastest after run alone spent 1.700 s in layer tree
+painting and 3.451 s outside it and PNG. The unchanged frame count leaves
+most of the animated startup cost in place.
+
+A separately instrumented after run at load 21.5 used 4.000 s of processor
+time. It recorded 150 evaluations and layouts (1.717 s inclusive), 150
+Canvas renderer calls (0.319 s), 13 image decodes (0.758 s) and 13 scalings
+(0.169 s). Two font face initializations used 0.186 ms. Two text rasters
+used 54.5 ms. The layer tree took 1.332 s, including 69.7 ms for the shadow
+filter, and system chrome took 146.1 ms. PNG encoding took 611.7 ms in two
+calls. The fixture’s Canvas records drawings for the layer tree to paint
+when it reads the picture, so these renderer calls are a different share
+of startup from those on the private title screen.
+
+### Private title screen on the rebased build
+
+These are fresh launches with the original art, using the full build rebased onto
+`97c3eeefcc`. An explicit Clang include path for the staged Foundation headers
+let the app build. The same app executable and all other libraries were used
+in both columns. The before library has main’s Core Graphics source. The
+after library has both first-picture changes.
+
+| Run | Load before | CPU before | PNG before | Load after | CPU after | PNG after |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 61.0 | 11.12 s | 1.172 s | 65.1 | 10.79 s | 1.194 s |
+| 2 | 68.0 | 11.07 s | 1.213 s | 65.1 | 10.71 s | 1.215 s |
+| 3 | 59.9 | 11.29 s | 1.195 s | 57.6 | 8.99 s | 1.207 s |
+
+Each of the three paired screenshots agreed byte for byte, and each pair
+wrote the same startup log. The first picture used two shape rasters, two
+text rasters, five shadow blurs, and three Core Graphics image samplings
+in each run. The five alpha blurs took 441 to 469 ms before and 50 to 72 ms
+after. The first two pairs saved 0.33 to 0.36 s in total. The best after
+run saved 2.08 s against the best before run. That run also had a lower
+load and spent about 0.60 s less in layer painting beyond the timed
+alpha filters than the other after runs.
+
+A separate run with timers in the rebased SwiftUI, UIKit and font libraries
+used 11.38 processor seconds at a one-minute load of 59.6. It used the
+scalar alpha filter. These times are inclusive. A frame can evaluate and
+lay out views, draw a Canvas, or both, and image scaling and rasterization
+can occur during layer tree painting.
+
+| Part | Processor milliseconds | Calls |
+|---|---:|---:|
+| Process start through entry to `main`, including framework loading | 41.8 | 1 |
+| Font face initialization | 0.4 | 3 |
+| Evaluation and layout | 6880.4 | 452 |
+| Animation driver drawing | 1921.3 | 300 |
+| Canvas drawing | 3797.1 | 151 |
+| Image file read through `UIImage(contentsOfFile:)` | 0.4 | 1 |
+| UIImage decoding | 176.4 | 3 |
+| HEIC pixel decode, within decoding | 109.7 | 1 |
+| SwiftUI image scaling | 1449.8 | 3 |
+| Alpha filters | 451.9 | 5 |
+| SwiftUI shape rasterization | 71.4 | 2 |
+| SwiftUI text rasterization | 21.9 | 2 |
+| Layer tree painting | 2360.8 | 1 |
+| Status bar and home indicator | 268.5 | 1 |
+| PNG encoding | 1210.5 | 2 |
+
+Evaluation and layout were the largest measured phase. Canvas draws
+accounted for 3.80 s before the first screenshot answered. Together with
+the animation driver counts these timings explain why a faster shadow
+filter leaves several seconds of startup work. `SwiftUI/FrameCostRest`
+covers the cost of a moving Canvas frame and PNG encoding.
+
+A profiling run with the vector filter and a group timer took 8.42
+processor seconds at load 32.4. It ended eight transparency groups in
+10.7 ms. The 151 Canvas draws took 2.90 s within 5.19 s of
+evaluation and layout. Image scaling took 0.999 s, layer tree painting
+took 1.435 s, and the two PNG writes took 1.142 s. The five alpha filters
+took 53.3 ms within layer painting.
