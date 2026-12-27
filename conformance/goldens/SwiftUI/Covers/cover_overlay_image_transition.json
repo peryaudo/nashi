@@ -1,0 +1,268 @@
+{
+  "probe": "SwiftUI/Covers/cover_overlay_image_transition",
+  "records": [
+    {
+      "key": "plainPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainBeforeFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainBeforeHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainBeforeImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainBeforeAppeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainBeforeDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainInsertingFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainInsertingHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainInsertingImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainInsertingAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainInsertingDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainInsertedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainInsertedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainInsertedImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainInsertedAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainInsertedDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainRemovingFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainRemovingHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainRemovingImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainRemovingAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainRemovingDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainRemovedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainRemovedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainRemovedImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainRemovedAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainRemovedDisappeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "opacityPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "opacityBeforeFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityBeforeHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityBeforeImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityBeforeAppeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opacityBeforeDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opacityInsertingFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityInsertingHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityInsertingImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityInsertingAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "opacityInsertingDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opacityInsertedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityInsertedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityInsertedImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityInsertedAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "opacityInsertedDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opacityRemovingFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityRemovingHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityRemovingImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityRemovingAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "opacityRemovingDisappeared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opacityRemovedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityRemovedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityRemovedImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "opacityRemovedAppeared",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "opacityRemovedDisappeared",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3ec369660c24e75db8e243593c4a9cac9f2242542edcb536c533704ceef2a5d"
+}
