@@ -144,13 +144,17 @@ with the rounded field's minimum occupied height.
 Done hides the caret and accessory without moving them after typing has
 settled. The caret and accessory frames in field coordinates are
 (44.5, 4, 2, 26) and (45.5, 33, 0, 0) in both the `type` and `done` steps.
-The `done` step also records the submission label. Placement when Return
-precedes layout remains open. The public editing probes call the delegate
+The `done` step also records the submission label. The public editing probes call the delegate
 directly. `submit_newline_text` records that `insertText("go\n")` leaves
 the text `go ` and focus in the field without running `onSubmit`.
 
-The follow-up `CaretReturnApp` scenario sends text and Return in one typing
-action after relaunch. It logs field-relative public view frames, text and
-focus from the binding setter and the submit callback. Comparing those logs
-with the empty focused snapshot and the settled Done path can show whether
-the accessory is still at its earlier position when submission runs.
+The `type-and-return` step confirms a separate caret and accessory update.
+The simulator's submit callback and final tree both retain the final caret
+at (44.5, 4, 2, 26), but keep both accessories at (23.5, 33, 0, 0), their
+position in the earlier edit log at text `ma`. The target lays out the
+caret and accessory together before submitting and places the accessory at
+the final caret's horizontal center. The trace establishes the stale
+accessory in this sequence. It does not establish which earlier layout the
+accessory retains for a different burst of input. A comparison of bursts
+with different character counts and explicit layout pauses could distinguish
+the update rules.

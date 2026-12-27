@@ -18,7 +18,8 @@ The overlay keeps its steady visibility while the field is focused and does not
 intercept touches or supply accessibility elements.
 
 Step 3 of the start scenario submits immediately after typing. The hidden
-editing overlay retains the caret position after the newly typed text.
+editing overlay retains the caret position after the newly typed text, with
+the accessory to its left.
 
 In `Tests/CaretReturnApp/recorded-trees.json`, typing settles before a tap on
 the software keyboard's Done key. The `type` and `done` steps retain the
@@ -26,6 +27,15 @@ same 26-point caret frame and the same accessory frame, centered under the
 caret. In `done`, both views are hidden through their ancestors and the app
 shows the submitted text. This is the same frame retention used by the
 target when a field resigns focus.
+
+In `type-and-return` of the same recording, one action types the text and
+submits. The submit callback sees the field unfocused, with the final caret
+at (44.5, 4, 2, 26) and both accessories at (23.5, 33, 0, 0). The final
+tree retains these frames. That accessory frame first appears in the edit
+log for the second character and persists when the caret moves to the end
+of the document. This separates accessory placement from caret placement
+in that sequence. The logs do not establish which pending layouts determine
+the retained accessory frame for other sequences.
 
 ## Public probe recordings
 
