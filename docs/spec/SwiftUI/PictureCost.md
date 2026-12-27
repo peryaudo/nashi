@@ -129,6 +129,25 @@ second, with every sample the same. A chat takes 1.8 to 1.9 s and 1.3 to 1.4 s a
 each is the PNG. These human-app totals also precede the final changes. The console measures the human's app on
 the finished branch.
 
+### The human's app on main
+
+Measured by the console, one run each, full builds, the app with its art, processor seconds of the app process around each
+request (PNG included). "Before" is `bbcb78a64d` (2026-12-26, load 60 to 170), "after" is `50e4ad21df` (2026-12-27, load 39 to
+92), which holds this item and `SwiftUI/TapUntilRest`.
+
+| Step | Before | After |
+|---|---:|---:|
+| List behind a tab, first picture | 17.66 | 2.48 |
+| The same, unchanged second picture | 15.98 | 1.00 |
+| Conversation, first picture | 4.30 | 1.52 |
+| The same, unchanged second picture | 3.49 | 0.80 |
+| Tap in the full-screen reader until rest (four taps) | 17.90 to 18.32 | 1.68 to 3.36 |
+| Picture after an image of the reader changed | 20.30 | 2.42 |
+
+The pictures of the list and of the four reader steps are the same bit for bit as those of `5c7b137d8a`, the main between the
+two items. A cold start with its first picture still takes 9.54 s on the title screen, against 1.4 to 2.4 s on the screens
+behind it.
+
 ## What is left
 
 A second picture spends time putting layers together, laying shadows under groups, filling layer backgrounds and writing the
