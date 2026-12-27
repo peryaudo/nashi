@@ -1,11 +1,12 @@
 {"version": 1, "project": "project.yml", "target": "ListCells", "logPrefix": "Cells: ", "fixtures": [],
  "steps": [
   {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "nudge", "action": "tap", "element": {"type": "button", "label": "Nudge"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "down-1", "action": "tap", "element": {"type": "button", "label": "Down"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "down-2", "action": "tap", "element": {"type": "button", "label": "Down"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "end", "action": "tap", "element": {"type": "button", "label": "Down"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "up-1", "action": "tap", "element": {"type": "button", "label": "Up"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "up-2", "action": "tap", "element": {"type": "button", "label": "Up"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "top", "action": "tap", "element": {"type": "button", "label": "Up"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}},
-  {"id": "again", "action": "tap", "element": {"type": "button", "label": "Nudge"}, "wait": {"snapshot": {"fixtures": [], "changed": false}}}]}
+  {"id": "nudge-up", "action": "swipe", "point": [0.5, 0.6], "by": [0, -100], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "up-1", "action": "swipe", "point": [0.5, 0.9], "by": [0, -700], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "up-2", "action": "swipe", "point": [0.5, 0.9], "by": [0, -700], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "end", "action": "swipe", "point": [0.5, 0.9], "by": [0, -700], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "nudge-down", "action": "swipe", "point": [0.5, 0.4], "by": [0, 100], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "down-1", "action": "swipe", "point": [0.5, 0.15], "by": [0, 700], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "down-2", "action": "swipe", "point": [0.5, 0.15], "by": [0, 700], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "top", "action": "swipe", "point": [0.5, 0.15], "by": [0, 700], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "again", "action": "swipe", "point": [0.5, 0.6], "by": [0, -100], "wait": {"snapshot": {"fixtures": [], "changed": false}}}]}

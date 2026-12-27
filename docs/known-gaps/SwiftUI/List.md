@@ -106,39 +106,19 @@ keeps" as far as it speaks of the launch.
   in a `TabView` would settle it.
 - `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows` and `scroll_static_rows` stay failing: which cell is kept
   or used again after a scroll, and in which order (the table above).
-- At the launch of `Tests/SwipeApp/recorded-trees.json` the cells agree, and the form's hidden scroll indicator, 3 by 7
-  points at x 396, is at y 808 on the simulator and at y 830 on the target. `cells_form_sheet` records 830 for a form
-  under views 44 and 100 points high; what moves it under a text and two horizontal scroll views is not recorded.
+- In `Tests/SwipeApp/recorded-trees.json` the form's cells, hidden and shown, agree at every step but `up`. The form's
+  hidden scroll indicator, 3 by 7 points at x 396, is at y 808 on the simulator and at y 830 on the target at launch.
+  `cells_form_sheet` records 830 for a form under views 44 and 100 points high; what moves it under a text and two
+  horizontal scroll views is not recorded.
+- Cells made ahead of a drag: at step `up` of that recording the simulator has hidden cells for rows 16 and 17, below the
+  bounds, that the target makes only when they come into sight. How far ahead it goes does not follow from one drag of a
+  form that ends two rows later. The offsets there, 286.33 and 300, differ by `UIKit/DragDistances`.
+- The order of the cells among the list's views differs after a drag: at `end` the simulator lists the hidden rows 6 down
+  to 0 and the slider after row 17. No rule for it follows.
 - Open, not verified against the oracle: the cells after rows are inserted or removed in a list or a form that does not fill
   the window (in a stack, a sheet, a pushed page or a tab), and several rows changed at once or moved above the viewport.
-- Cells made ahead of a drag: at step `up` of the same recording the simulator has hidden cells for rows 16 and 17, below
-  the bounds, that the target makes only when they come into sight. How far ahead it goes does not follow from one drag of a
-  form that ends two rows later.
-- The order of the hidden cells among the list's views: at `end` the simulator lists rows 6 down to 0 and the slider after
-  row 17, and after `back` rows 13 to 17 after the slider. No rule for it follows.
-- Cells of a long list, from `Tests/ListCellsApp/recorded-trees.json`, 48 rows of 52 points scrolled by animated
-  `setContentOffset` from buttons. The rows in the bounds agree at every step. The hidden cells differ: the simulator makes
-  cells ahead and holds 29 at most after the first scroll, and the target makes one when a row comes into sight and keeps it.
-
-  | Step (offset) | Simulator's hidden rows | Target's hidden rows |
-  |---|---|---|
-  | `nudge` (100) | 0, 17–27 | 0 |
-  | `down-1` (834) | 1, 4, 11–14, 31–37 | 0–14 |
-  | `down-2` (1568) | 14, 17, 19, 22–28, 45–47 | 0–28 |
-  | `end` (1817) | 14, 17, 19, 22–33 | 0–33 |
-  | `up-1` (1083) | 14, 16–19 (17 and 19 twice), 22–24, 35–38 | 0–19, 35–47 |
-  | `up-2` (349) | 1–5, 14, 17, 19, 21–24 (22 twice), 35 | 0–5, 21–47 |
-  | `top` (0) | 14–24 (17, 19 and 22 twice) | 15–47 |
-  | `again` (100) | 0, 14, 17–27 | 0, 17–47 |
-
-- In the same recording, the order of the log lines within a step differs: the simulator passes the offsets of its
-  animation, so that a row appears before the one above it leaves, while the target's animated `setContentOffset` jumps and
-  says all appearances first. Each step's lines are the same ones. That is the animation of a scroll view, not of a list.
-- Open, not examined: a replay of that app finds no element for a tap by the label of one of its buttons above the list
-  (`nudge: no matching input target`); a tap at the button's place works.
-- The item's goal asks for drags in that app, and it has none: it scrolls from buttons, since the scenario runner of the
-  item's branch, which the recording runs, has no `swipe` action. What a finger's drags do to the cells of a list that long
-  is not recorded; the same app recorded with `swipe` steps would settle it.
+- Open, not verified against the oracle: which cells of a list longer than the pool of cells a finger's drags keep, drop
+  and use again. `Tests/ListCellsApp` asks this of 48 rows.
 
 ## Collection links in an app root (M14)
 
@@ -357,6 +337,4 @@ there until a touch.
 
 ## The cells an app's form keeps
 
-`SwiftUI/ListCells`. In `Tests/SwipeApp/recorded-trees.json` the simulator and the target keep different row cells off the screen.
-At launch the target has eight cells, at y 898.33 to 1262.33, that the simulator has not; after the drags back, each has cells
-the other lacks, and the accessibility elements of the rows off the screen differ with them.
+`SwiftUI/ListCells`. What is left of the difference is under [Cells beyond the screen](#cells-beyond-the-screen-m14).
