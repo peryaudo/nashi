@@ -52,39 +52,40 @@
       "value": []
     },
     {
-      "key": "beforeElementLabels",
+      "key": "beforeTitles",
       "kind": "value",
-      "value": []
+      "value": ["First", "Second"]
     },
     {
-      "key": "beforeElementSelected",
+      "key": "beforePictureCount",
       "kind": "value",
-      "value": []
+      "value": 2
     },
     {
-      "key": "beforeElementButton",
-      "kind": "value",
-      "value": []
+      "key": "beforeTitleInks",
+      "kind": "sample",
+      "value": [
+        [0.509804, 0.258824, 0.011765, 1.0],
+        [0.098039, 0.098039, 0.098039, 1.0]
+      ]
     },
     {
-      "key": "beforeElementFrames",
-      "kind": "value",
-      "value": []
+      "key": "beforePictureInks",
+      "kind": "sample",
+      "value": [
+        [0.509804, 0.258824, 0.011765, 1.0],
+        [0.098039, 0.098039, 0.098039, 1.0]
+      ]
     },
     {
-      "key": "secondMatches",
+      "key": "beforeSelection",
       "kind": "value",
-      "value": 0
+      "value": 1
     },
     {
-      "key": "secondActivated",
+      "key": "beforeAppeared",
       "kind": "value",
-      "value": null
-    },
-    {
-      "key": "writes",
-      "kind": "value",
-      "value": []
+      "value": ["First"]
     },
     {
       "key": "afterBarCount",
@@ -127,27 +128,43 @@
       "value": []
     },
     {
-      "key": "afterElementLabels",
+      "key": "afterTitles",
       "kind": "value",
-      "value": []
+      "value": ["First", "Second"]
     },
     {
-      "key": "afterElementSelected",
+      "key": "afterPictureCount",
       "kind": "value",
-      "value": []
+      "value": 2
     },
     {
-      "key": "afterElementButton",
-      "kind": "value",
-      "value": []
+      "key": "afterTitleInks",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.098039, 0.098039, 1.0],
+        [0.509804, 0.258824, 0.011765, 1.0]
+      ]
     },
     {
-      "key": "afterElementFrames",
+      "key": "afterPictureInks",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.098039, 0.098039, 1.0],
+        [0.509804, 0.258824, 0.011765, 1.0]
+      ]
+    },
+    {
+      "key": "afterSelection",
       "kind": "value",
-      "value": []
+      "value": 2
+    },
+    {
+      "key": "afterAppeared",
+      "kind": "value",
+      "value": ["First", "Second"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b74368156f3ed102607537b1650cb75b2bef32d36cda4019b4d4a0501c6e4200"
+  "source_sha256": "6b4866adafd2cf4c825f90bfe3d24cb5575324cf57595dbe220b1f3d396b9a7d"
 }
