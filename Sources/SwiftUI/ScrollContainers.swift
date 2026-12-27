@@ -691,6 +691,7 @@ extension ScrollView: LayoutView {
             scroll.alignmentExtension = extensionHeight
             scroll.frame.size.height = viewport.height + extensionHeight
             scroll.insets.top = adjusted.top + extensionHeight
+            scroll.adoptAdjustedContentInset()
             scroll.contentOffset = placedOffset
             if !state.installed { state.firstRender = engine.renderCount }
             state.installed = true
