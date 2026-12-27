@@ -290,7 +290,8 @@ class Client:
 
 def capture(command, wait, previous, client=None):
     """Reads until the wait has held for four readings. Without a client the readings are plain
-    `nashi tree`, under its own rule."""
+    `nashi tree`, under its own rule. On a full machine a reading can take many seconds, so 30 seconds
+    end the step only at a reading that differs from the one before or at which the wait does not hold."""
     def holds(tree):
         current = structure(tree)
         if "snapshot" in wait:
@@ -311,10 +312,11 @@ def capture(command, wait, previous, client=None):
         current = structure(tree)
         # A reading the client came with shows the screen before it, so the count starts after it.
         consecutive = (consecutive + 1 if current == candidate else 1) if ready and not brought else 0
+        resting = ready and candidate in (None, current)
         candidate = current
         if consecutive >= 4:
             return tree, True
-        if time.monotonic() >= deadline:
+        if time.monotonic() >= deadline and not resting:
             return tree, False
         time.sleep(0.5)
 

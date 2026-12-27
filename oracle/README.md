@@ -840,7 +840,10 @@ public view classes and accessibility labels. Where no view matches, it takes th
 first element with that label and the trait of its type that a visible view lists
 (`accessibilityElements` of the snapshot), as SwiftUI publishes a control without
 a public view of its own. Geometry is the fallback.
-Snapshot waits use the same four stable captures and structure conditions;
+Snapshot waits use the same four stable captures and structure conditions. A
+step that has not had them after 30 seconds fails at the first capture that
+differs from the one before or does not meet the wait, so slow captures of a
+screen at rest do not fail it;
 fixture request completion is not yet observable through the Linux CLI.
 Each captured tree is compared by the shared snapshot comparator in
 `tools/comparator/compare.py` at the default three-times screen scale. Every

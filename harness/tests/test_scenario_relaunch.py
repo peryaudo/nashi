@@ -87,6 +87,37 @@ class ElementTests(unittest.TestCase):
                 self.assertIsNone(self.find(tree, type="button", label="Close"))
 
 
+class CaptureTests(unittest.TestCase):
+    """When the replay stops reading, with each reading taking 20 seconds."""
+
+    def capture(self, *widths, wait=None, client=None):
+        replay = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        clock, left = [0], iter(widths)
+
+        def command(*_):
+            clock[0] += 20
+            box = [0, 0, next(left), 800]
+            return json.dumps({"class": "UIWindow", "frame": box, "bounds": box, "rootFrame": box, "isHidden": False,
+                               "alpha": 1, "backgroundColor": None, "tintColor": None, "children": [],
+                               "layer": {"position": [0, 0], "bounds": box, "transform": [1, 0, 0, 0] * 4,
+                                         "cornerRadius": 0, "opacity": 1}})
+
+        with patch.object(replay["time"], "monotonic", lambda: clock[0]), patch.object(replay["time"], "sleep"):
+            tree, settled = replay["capture"](command, wait or WAIT, None, client and replay["Client"](False))
+        return tree["rootFrame"][2], settled, clock[0] // 20
+
+    def test_a_screen_at_rest_gets_its_readings_after_the_limit(self):
+        self.assertEqual(self.capture(400, 400, 400, 400, 1), (400, True, 4))
+        self.assertEqual(self.capture(*[400] * 5, 1, client=True), (400, True, 5))
+
+    def test_the_first_change_after_the_limit_fails_the_step(self):
+        self.assertEqual(self.capture(400, 401, 401, 401, 401, 401), (401, False, 2))
+        self.assertEqual(self.capture(400, 400, 400, 401, 401, 401, 401), (401, False, 4))
+
+    def test_a_wait_that_does_not_hold_after_the_limit_fails_the_step(self):
+        self.assertEqual(self.capture(*[400] * 9, wait={"type": "button", "label": "Add"}), (400, False, 2))
+
+
 class CheckTests(unittest.TestCase):
     def manifest(self, *steps):
         with tempfile.TemporaryDirectory() as directory:
