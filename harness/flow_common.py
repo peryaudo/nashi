@@ -524,8 +524,9 @@ def probe_sentences(section):
 
 
 class NarrowerFinding(str):
-    def __new__(cls, finding, number, explanation=None):
-        result = super().__new__(cls, finding)
+    @classmethod
+    def from_repeat(cls, finding, number, explanation=None):
+        result = cls(finding)
         result.number, result.explanation = number, explanation
         return result
 
@@ -610,6 +611,8 @@ class ItemStart:
         self.phase = "Oracle" if args.get("started") else None
         self.planner = {}
         self.probe_answers = {}
+        self.probe_recordings = {}
+        self.narrower_used = set()
         # Refusals for want of an allowance by finding number, and the texts the probe author was last given.
         self.declined = {}
         self.handed_goal = self.goal

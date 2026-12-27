@@ -233,11 +233,6 @@ class History:
 
 
 class Item(ItemStart):
-    def __init__(self, args, steps):
-        super().__init__(args, steps)
-        self.probe_recordings = {}
-        self.narrower_used = set()
-
     def finish(self, status, reason, **kwargs):
         if status == "landed":
             self.steps.keep_probe_recordings(self.item, self.goal, [])
@@ -255,7 +250,7 @@ class Item(ItemStart):
                 and not self.steps.names_holdout(self.wt, f"{finding}\n{explanation}")
                 and (recording["recorded"] or
                      self.steps.new_probe_goldens(self.wt, recording["tip"], recording["areas"]))):
-            return NarrowerFinding(finding, number, explanation)
+            return NarrowerFinding.from_repeat(finding, number, explanation)
         return None
 
     def remember_probe_recordings(self):
