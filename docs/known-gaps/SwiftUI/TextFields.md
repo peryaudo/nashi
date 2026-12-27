@@ -120,3 +120,10 @@ records a caret 22 points high, versus 20.667 on the target. The recordings
 do not distinguish the font's line metrics from rounding applied to the caret.
 Field and caret measurements across fonts and adjacent point sizes could
 distinguish those rules.
+
+In step 3 of the start scenario the target matches the caret's horizontal
+position and the inactive handle tint. The recording has a 26-point caret
+and the target has a 24-point caret. The zero-size accessory is 23 points
+farther to the right on the target. The recording captures the field after
+submission and does not establish what positioned the accessory before focus
+was lost.
