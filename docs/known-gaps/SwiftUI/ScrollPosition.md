@@ -100,3 +100,4 @@ start. On a loaded machine an animated scroll's `idle` can come after a probe ha
 `phase_of_animated_binding_write` and `phase_of_animated_position_write` have shown.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollPosition.swift`:937: `ScrollPosition.scrollTo(y:)` on content shorter than the scroll view, and on a scroll view that scrolls horizontally only: the offset and the reported position are not recorded.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollPosition.swift`:598: The phases onScrollPhaseChange reports when a finger comes down on a resting ScrollView and either rests before it drags or lifts without dragging; the target reports no tracking phase.
