@@ -476,7 +476,21 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let sides = engine.sideSafeArea(of: rect, host: host)
             let viewport = CGRect(x: rect.minX - sides.left, y: rect.minY - top,
                                   width: rect.width + sides.left + sides.right, height: rect.height + top + bottom)
-            let rowTapBounds = engine.navigationRegion.map { rect.intersection($0.frame.inset(by: $0.insets)) } ?? rect
+            // Device safe-area bands can show rows. Only clip out space occupied by other content.
+            let keyboard = engine.keyboardOverlap(viewport)
+            var rowTapBounds = CGRect(x: viewport.minX, y: viewport.minY,
+                                      width: viewport.width, height: viewport.height - keyboard)
+            if let region = engine.navigationRegion {
+                rowTapBounds = rowTapBounds.intersection(region.frame.inset(by: region.insets))
+            }
+            if engine.addedArea != nil {
+                let left = area.added.left > 0 ? max(viewport.minX, bounds.minX + area.container.left) : viewport.minX
+                let right = area.added.right > 0 ? min(viewport.maxX, bounds.maxX - area.container.right) : viewport.maxX
+                let top = area.added.top > 0 ? max(viewport.minY, bounds.minY + area.container.top) : viewport.minY
+                let bottom = area.added.bottom > 0 ? min(viewport.maxY, bounds.maxY - area.container.bottom) : viewport.maxY
+                let insetBounds = CGRect(x: left, y: top, width: max(0, right - left), height: max(0, bottom - top))
+                rowTapBounds = rowTapBounds.intersection(insetBounds)
+            }
             let scroll = node.listScroll as? ListEditingScrollContainer ?? ListEditingScrollContainer.forList()
             node.listScroll = scroll
             scroll.engine = engine

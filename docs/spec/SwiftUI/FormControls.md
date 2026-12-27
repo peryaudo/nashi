@@ -455,8 +455,8 @@ middle and from 15 points beside it, by 20 to 140 points to both sides.
 ## A button's row
 
 A tap in a form row beside the short label of its `Button` runs the action (`DragDistancesApp`, step `tap-row`). The target
-gives a `Button` of the automatic style that is itself a list's or form's row the part of the cell within the list's layout
-bounds and, under navigation, within the navigation content area. The recording shows the beside-label tap on a visible
+gives a `Button` of the automatic style that is itself a list's or form's row the part of the cell within the visible list
+viewport. Keyboard coverage, navigation regions and inset bars constrain that viewport for taps. The recording shows the beside-label tap on a visible
 row. Partially visible rows, buttons inside a stack in a row, and buttons with an explicit style were not recorded.
 
 ## Control sizes
