@@ -520,7 +520,9 @@ check's processes with the same shared-oracle exception as a rebase stop.
 The output has `make check: ended early for an item fault` and
 `make check: no answer` lines, followed by the ordinary failed command record.
 The result is `check-failed`, with `phases.ended_early_s` measuring the check
-through cleanup. The flow routes the report through failure-origin. It assigns
+through cleanup. The companion [pre-landing lint report](preland-lints.md#extra-tests-from-the-item-and-its-last-failed-landing)
+records processor seconds spent on extra tests and names deferred tests.
+The flow routes the check report through failure-origin. It assigns
 a command's reported cases directly to the item when they all come from its
 changed Python test files. An early-ended check is never kept. Only a full
 passing check can authorize landing.
