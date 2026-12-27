@@ -1,0 +1,58 @@
+{
+  "probe": "ImageIO/ImageSource/jpeg_generated_srgb_profile",
+  "records": [
+    {
+      "key": "profile_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "profile_space",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "profile_profileName",
+      "kind": "value",
+      "value": "sRGB IEC61966-2.1"
+    },
+    {
+      "key": "profile_samples",
+      "kind": "sample",
+      "value": [
+        [0.784314, 0.156863, 0.156863, 1.0],
+        [0.156863, 0.627451, 0.235294, 1.0],
+        [0.196078, 0.278431, 0.784314, 1.0],
+        [0.866667, 0.784314, 0.121569, 1.0]
+      ]
+    },
+    {
+      "key": "tagged_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tagged_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "tagged_profileName",
+      "kind": "value",
+      "value": "sRGB IEC61966-2.1"
+    },
+    {
+      "key": "tagged_samples",
+      "kind": "sample",
+      "value": [
+        [0.784314, 0.156863, 0.156863, 1.0],
+        [0.156863, 0.627451, 0.235294, 1.0],
+        [0.196078, 0.278431, 0.784314, 1.0],
+        [0.866667, 0.784314, 0.121569, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a8ee3a24d5297af6916e0e31f4cd2b35c2667c3e8cc2de4aecf1968083902fc"
+}
