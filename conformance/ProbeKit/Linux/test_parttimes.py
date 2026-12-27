@@ -117,6 +117,22 @@ class OfARun(unittest.TestCase):
         for word in (at_once.stand.SECRET, "fine", "held"):
             self.assertNotIn(word, "\n".join(printed))
 
+    def test_each_build_counts_only_its_own_public_probes_left_out(self):
+        made = at_once.tree(self, part_probes=4)
+        for module in ("Alpha", "Beta"):
+            made.probe(module + "/One/fine")
+            made.probe(module + "/One/broken", extra="// DOES_NOT_COMPILE")
+            made.probe(module + "/One/held_broken", held=True, extra="// DOES_NOT_COMPILE")
+        errors = io.StringIO()
+        with unittest.mock.patch("sys.stderr", errors):
+            at_once.new_runner(made, True).run(kinds=("public", "holdout")).close()
+        builds = [line for line in errors.getvalue().splitlines() if line.startswith("conform: part-build:")]
+        for module in ("Alpha", "Beta"):
+            part = [line for line in builds if "(%s)" % module in line]
+            self.assertEqual(len(part), 2, part)
+            self.assertIn("without 0 probes, failed", part[0])
+            self.assertIn("without 1 probes, built", part[1])
+
     def test_no_more_parts_compile_at_once_than_the_pool_has_builders(self):
         made = at_once.tree(self)
         for module in ("Alpha", "Beta", "Gamma", "Delta"):

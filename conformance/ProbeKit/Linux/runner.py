@@ -182,7 +182,7 @@ STAGE_KEPT = (".gitignore", "Stage.swift")
 # share (README.md, "Shared with other worktrees"): its format, where it lies below the main
 # checkout, git's common directory's parent, and how long git may take to say where that is.
 SHARED_FORMAT = 1
-TIMES_FORMAT = 2
+TIMES_FORMAT = 3
 # A part whose time by an earlier run is more than this share of that run's phase runs its probes in
 # several hosts at once, each given this many pieces of them, one after another.
 LONG_PART = 1 / 3
@@ -325,6 +325,10 @@ def module_of(probe_id):
 # filter, and what stands between the findings of several builds.
 UNDER = " under "
 OR = " | "
+
+
+def whole_finding(among, identifier):
+    return sha256(("%s\n%s" % (among, identifier)).encode())
 
 
 def found_under(alone, scope):
@@ -1386,7 +1390,7 @@ class Runner:
                     pending.add(identifier)
             elif identifier in rest:
                 # Of a probe this run does not build, only what its own source and the package say can be told.
-                live = found_live(found, keys(rest[identifier])[0], None, unchanged)
+                live = found_live(found, *keys(rest[identifier]), unchanged)
                 if live:
                     carried[identifier] = (detail, OR.join(live))
                 else:
@@ -1630,7 +1634,7 @@ class Runner:
             cpus = answer.get("cpus")
             self.slot_cpus = cpus if type(cpus) is int and cpus > 0 else None
         if self.record is not None:
-            self.record.build(time.monotonic() - began, cpu, self.why, self.left_out[0], answer["build_ok"])
+            self.record.build(time.monotonic() - began, cpu, self.why, self.public_left_out, answer["build_ok"])
         if answer["build_ok"]:
             return None, None
         # What harness/limited says of the scope, and what the compiler says of a command
@@ -1838,6 +1842,8 @@ class Runner:
         a type-check of every source of the stage (type_check), and the probes it names are
         named as well."""
         token, table, rows = self.write_stage(sorted(staged, key=lambda probe: probe.id))
+        if self.record is not None:
+            self.public_left_out = len(self.part_public_ids.difference(probe.id for probe in staged))
         answer = self.request_build()
         blamed, stray = self.blame(answer, staged, table, rows) if answer is not None else ({}, [])
         if answer is not None:
@@ -2145,6 +2151,7 @@ class Runner:
         Returns the stage's token and what the compiler said about each probe left out.
         `others` are the probes of the tree that this run does not build, and `scope` is the
         filter the probes built are the ones under (None: the build is of every probe)."""
+        self.part_public_ids = {probe.id for probe in probes if not probe.holdout}
         own = list(own.values())
         package, reached = self.package_signatures(own)
         among = self.with_sources(package, probes)
@@ -2165,7 +2172,7 @@ class Runner:
             """The signatures of what a probe may be found not to compile on: its source and
             what it can reach of the package, for an error in the probe; the whole build, for
             an error elsewhere."""
-            return self.with_sources(reached(probe), [probe]), sha256(("%s\n%s" % (among, probe.id)).encode())
+            return self.with_sources(reached(probe), [probe]), whole_finding(among, probe.id)
 
         kept, unchanged, pending, carried, elsewhere, doubted, same_probes = self.earlier_run(tree, sources, keys, probes, others, scope)
         # An entry that is kept was found on a source and on a part of the package that are as
@@ -2229,6 +2236,13 @@ class Runner:
             sys.stderr.write("conform: %d probes that a run of this or another worktree found not to compile with the source they have now "
                              "are tried as the probes an earlier run left out are\n" % len(hinted))
         pending |= hinted
+        if self.checks_first and self.slot is not None and self.kind == "target":
+            # A whole-build finding still holds when this part's sources and package
+            # match. Changes elsewhere do not make it a question for the frontend.
+            for probe in probes:
+                entry = trusted.get(probe.id)
+                if entry is not None and keys(probe)[1] in entry[1].split(OR):
+                    excluded[probe.id] = trusted.pop(probe.id)
         ahead = [probe for probe in probes if probe.id in pending]
         moved = self.first_from < len(ahead) < len(probes) - len(excluded)
         for probe in probes:
@@ -2766,15 +2780,25 @@ class Runner:
         part.package_signatures = lambda own: signatures
         return part
 
-    def normalized(self, probes, signatures):
+    def normalized(self, probes, signatures, parts):
         """What a run of parts one after another holds in excluded.json, for the probes of every
         part but the first, when the first part begins its builds: the list as it was, read as
         a build of none of them reads it (README.md, "At once")."""
         package, reached = signatures
         everyone = sorted(probes, key=lambda probe: probe.id)
         tree, sources = self.with_sources(package, everyone), self.with_sources("", everyone)
+        part_signatures = {}
+        for _, part in parts:
+            among = self.with_sources(package, part)
+            part_signatures.update((probe.id, among) for probe in part)
+
+        def keys(probe):
+            among = part_signatures.get(probe.id)
+            whole = None if among is None else whole_finding(among, probe.id)
+            return self.with_sources(reached(probe), [probe]), whole
+
         _, unchanged, _, carried, elsewhere, doubted, same_probes = self.earlier_run(
-            tree, sources, lambda probe: (self.with_sources(reached(probe), [probe]), None), [], everyone)
+            tree, sources, keys, [], everyone)
         unsettled = set(carried) if not (unchanged or same_probes) else set(carried) & doubted
         return {"cache": CACHE_VERSION, "signature": tree, "sources": sources, "probes": {identifier: detail for identifier, (detail, _) in carried.items()},
                 "found": {identifier: found for identifier, (_, found) in carried.items()}, "earlier": sorted(elsewhere), "carried": sorted(unsettled)}
@@ -2832,7 +2856,7 @@ class Runner:
             self.signatures = self.package_signatures(list(own.values()))
             owners = {probe.id: index for index, (_, part) in enumerate(parts) for probe in part}
             self.owners, self.lists = owners, {}
-            self.normal = self.normalized(probes, self.signatures)
+            self.normal = self.normalized(probes, self.signatures, parts)
             first = None
             if os.path.lexists(self.list_path()):
                 try:
@@ -2991,6 +3015,7 @@ class Runner:
         self.parts_probes, self.parts_left_out = len(built), 0
         excluded = {}
         began = time.monotonic()
+        self.whole_phase = False
         records, order_of = [], {id(part): number for number, (_, part) in enumerate(parts)}
         whole = []
 
@@ -3046,8 +3071,13 @@ class Runner:
             done = self.at_once_parts(parts, own, probes, part_of)
             shared = None if self.requested_areas else self.shared_record()
             if shared is not None:
-                shared.keep_times({record.scope: record.build_seconds + record.host_seconds for record in whole if record.scope},
-                                  time.monotonic() - origin if len(whole) == len(records) else None)
+                complete = prefix is None and modules is None and {PUBLIC, HOLDOUT} <= set(kinds)
+                self.whole_phase = complete and len(whole) == len(records)
+                shared.keep_times(
+                    {record.scope: record.build_seconds + record.host_seconds for record in whole if record.scope}
+                    if prefix is None else {},
+                    time.monotonic() - origin if self.whole_phase and getattr(self, "other", None) is None else None,
+                )
         else:
             done = [part_of(self, area, part, own) for area, part in parts]
         for left, more, _ in done:

@@ -1084,6 +1084,12 @@ def run_areas_at_once(toolchain, on_target, prefix, options):
                 outcome[name].close()
         real = [stop for stop in stops if stop is not None and not isinstance(stop, runner.Cancelled)]
         raise (real or [stop for stop in stops if stop is not None])[0]
+    if all(getattr(one, "whole_phase", False) for one in (toolchain, on_target)):
+        elapsed = time.monotonic() - pool.origin
+        for one in (toolchain, on_target):
+            shared = one.shared_record()
+            if shared is not None:
+                shared.keep_times({}, elapsed)
     return Sessions([outcome["toolchain"], outcome["target"]], None, on_target.wrote)
 
 

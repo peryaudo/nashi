@@ -580,8 +580,9 @@ at most `SLOTS` and one a probe. The probes, in id order, are cut into four piec
 and each host takes a piece at a time and launches it as a part is launched, so every probe runs
 once, in a host that has run no more probes before it than in one launch of the part, under the
 same limits. No more hosts than `SLOTS` run at once in all the parts together, as before. A run
-records the times only of parts it ran whole, and the run's length only when it ran every part
-whole. A part of one build still has one build: the build is not divided.
+records part times only for whole parts of unfiltered runs. The phase length is recorded only
+when both sets run in full, without a filter, a module selection or requested areas. When both
+builds share the pool, both timing records use the length through the last build's run. A part of one build still has one build: the build is not divided.
 
 So every probe's result document, both lists, `STATUS.json`, the probes left out and the number of
 builds but for that type-check are those of the serial run of the same tree; `test_at_once.py` holds each run at once of
@@ -610,7 +611,8 @@ A run through tools/build, or at once, prints on standard error a line for each 
 and number of public probes, when it began and ended after the run began, how many builds and
 launches it made, the seconds of each and how many processors each kept busy, and the seconds of
 the rest, in which a part at once waits for a place to build in. After a part's line, one line a
-build (`conform: part-build:`) gives why it was made, how many probes were left out of it and how
+build (`conform: part-build:`) gives why it was made, how many of its part's public probes were
+left out of it and how
 long it took: together the table of the builds of a check. A line at the end gives how many processors the parts kept busy over the whole run. The
 processor seconds of a build are those tools/build gives (`cpu_seconds` of its answer); those of
 a host are sampled while it runs, so a launch shorter than one sample counts none. A line holds

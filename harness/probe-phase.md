@@ -81,7 +81,7 @@ The clock time falls to 0.47 and 0.41; the processor time rises by 22 and 7 %.
 ## The builds of a check
 
 Each build prints a line `conform: part-build:` with its part, why it was made,
-how many probes it left out, and its seconds, after the line of its part: the
+how many of its part's public probes it left out, and its seconds, after the line of its part: the
 output of a check is the table of its builds.
 
 ## What is not divided
@@ -102,4 +102,5 @@ output of a check is the table of its builds.
 - A quiet machine.
 - A run with the holdout.
 - `tools/conform --same-as-serial` of the repository's probes, which runs the
-  holdout. The stand-in comparisons of `test_at_once.py` pass.
+  holdout. The stand-in comparisons include a timed part that runs first in one host and
+  then in several hosts in `test_checks_first.py`.

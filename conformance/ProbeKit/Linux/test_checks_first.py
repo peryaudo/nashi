@@ -52,12 +52,12 @@ class Case(unittest.TestCase):
         self.made.write("frontend", settles.FRONTEND)
         os.chmod(self.made.path("frontend"), 0o755)
 
-    def run_target(self, **options):
+    def run_target(self, run_options=None, **options):
         one = at_once.new_runner(self.made, True, checks_first=True, **options)
         one.kind = "target"
         errors = io.StringIO()
         with unittest.mock.patch("sys.stderr", errors):
-            one.run().close()
+            one.run(**(run_options or {})).close()
         return errors.getvalue()
 
     def builds(self):
@@ -125,6 +125,24 @@ class ChecksFirst(Case):
         self.assertEqual(self.builds(), before + 2)
         self.assertEqual(self.statuses("Alpha/One/broken"), ["build_error"])
 
+    def test_a_whole_build_finding_survives_a_change_in_another_part(self):
+        self.made.part_probes = 4
+        for module in ("Alpha", "Beta"):
+            self.made.probe(module + "/One/fine")
+            self.made.probe(module + "/One/broken", extra="// UNPLACED Stage")
+            self.made.probe(module + "/One/other")
+        self.run_target()
+        before = self.builds()
+        self.made.probe("Alpha/One/other", extra="// changed")
+        printed = self.run_target()
+        beta_builds = [line for line in printed.splitlines()
+                       if line.startswith("conform: part-build: target part 2 (Beta):")]
+        self.assertEqual(len(beta_builds), 1)
+        self.assertIn("without 1 probes, built", beta_builds[0])
+        self.assertGreater(self.builds(), before)
+        self.assertEqual(self.statuses("Beta/One/broken", "Beta/One/other"), ["build_error", "ok"])
+        self.assertNotIn("probe_Beta_One_broken.swift", self.checked())
+
     def test_without_a_job_the_builds_find_it_as_before(self):
         self.probes()
         self.run_target()
@@ -182,6 +200,20 @@ class Divided(Case):
         self.assertNotIn("Beta in", printed)
         self.assertEqual(self.statuses(*self.NAMES), ["ok"] * 12)
 
+    def test_divided_hosts_write_the_serial_results(self):
+        self.probes()
+        names = self.NAMES + ["Beta/One/fine"]
+        serial = at_once.new_runner(self.made, False)
+        serial.kind = "target"
+        with unittest.mock.patch("sys.stderr", io.StringIO()):
+            serial.run().close()
+        self.assertEqual(self.launched(), [self.NAMES])
+        expected = [self.made.document(name) for name in names]
+        printed = self.run_target(shared=self.shared({"Alpha": 80.0}, 100.0))
+        self.assertIn("Alpha in 3", printed)
+        self.assertGreater(len(self.launched()), 1)
+        self.assertEqual([self.made.document(name) for name in names], expected)
+
     def test_a_part_of_no_more_than_a_third_runs_in_one_launch(self):
         self.probes()
         printed = self.run_target(shared=self.shared({"Alpha": 33.0}, 100.0))
@@ -197,9 +229,21 @@ class Divided(Case):
     def test_the_times_of_a_whole_run_are_kept_with_its_length(self):
         self.probes()
         shared = self.shared({}, None)
-        self.run_target(shared=shared)
+        self.run_target(shared=shared, run_options={"kinds": (runner.PUBLIC, runner.HOLDOUT)})
         self.assertEqual(sorted(shared.times()), ["Alpha", "Beta"])
         self.assertGreater(shared.phase(), 0)
+
+    def test_a_filtered_run_leaves_the_phase_for_the_next_full_run(self):
+        self.probes()
+        shared = self.shared({"Alpha": 33.0}, 100.0)
+        both = (runner.PUBLIC, runner.HOLDOUT)
+        self.run_target(shared=shared, run_options={"prefix": "Alpha", "kinds": both})
+        self.launched()
+        self.assertEqual(shared.phase(), 100.0)
+        self.assertEqual(shared.times(), {"Alpha": 33.0})
+        self.run_target(shared=shared, run_options={"kinds": both})
+        self.assertEqual(self.launched(), [self.NAMES])
+        self.assertNotEqual(shared.phase(), 100.0)
 
 
 if __name__ == "__main__":
