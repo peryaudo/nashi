@@ -87,3 +87,4 @@ app; a source in a scroll view above or below the middle, and a screen of anothe
 - The app scenario's hidden zero-size `UIImageView` in a `Menu` labeled with `Label` is absent on the target.
   The oracle recordings of `tree_label_menu`, `tree_text_menu` and `tree_image_menu` show no such view in the root, the trailing
   navigation bar item, or the list row. The app scenario's condition for creating the hidden view remains unidentified.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Menus.swift`:131: The window tree of a `Menu` in a navigation bar whose label is a `Label(_:systemImage:)`, or a `Label` with a modifier such as `labelStyle(_:)`: whether it holds an image view, and its frame.
