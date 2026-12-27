@@ -4,12 +4,14 @@ import contextlib
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import plistlib
 from pathlib import Path
 import runpy
 import shutil
 import signal
+import statistics
 import struct
 import subprocess
 import sys
@@ -5089,9 +5091,41 @@ precondition(germanSize.width > englishSize.width)
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            # Every picture is painted 15 times, so a full machine takes minutes without hanging.
-            run = subprocess.run([executable], capture_output=True, text=True, timeout=4 * HANG_LIMIT)
-            self.assertEqual(run.returncode, 0, run.stderr)
+            self.check_swiftui_stroke_program(executable)
+
+    def check_swiftui_stroke_program(self, executable):
+        cases = {(shape, width, height, line)
+                 for shape in ("RoundedRectangle", "Capsule")
+                 for width, height in ((80, 80), (360, 200))
+                 for line in (1, 4, 24)}
+        ratios = {case: [] for case in cases}
+        # A fresh process measures the circular raster before the coverage cache is warm.
+        # Take the median of the paired ratios so that contention in one paint cannot decide a case.
+        for _ in range(5):
+            sample = subprocess.run([executable, "--measure-cold"], capture_output=True, text=True,
+                                    timeout=HANG_LIMIT)
+            self.assertEqual(sample.returncode, 0, sample.stderr)
+            seen = set()
+            for row in sample.stdout.splitlines():
+                fields = row.split()
+                self.assertEqual(len(fields), 9, row)
+                shape, width, height, line_width, circular, color, outline, _, _ = fields
+                case = (shape, float(width), float(height), float(line_width))
+                self.assertIn(case, cases)
+                self.assertNotIn(case, seen)
+                seen.add(case)
+                circular, color, outline = map(float, (circular, color, outline))
+                self.assertTrue(all(math.isfinite(cost) and cost > 0 for cost in (circular, color, outline)), row)
+                ratios[case].append((color / circular, outline / circular))
+            self.assertEqual(seen, cases)
+        # See docs/harness/stroke-cost.md for the pre-FrameCost budget.
+        for case, paired in sorted(ratios.items()):
+            for form, costs in zip(("stroke(_:style:)", "stroke(style:)"), zip(*paired)):
+                with self.subTest(case=case, form=form):
+                    self.assertLessEqual(statistics.median(costs), 1.4, f"continuous / circular samples: {costs}")
+        # Every picture is painted 15 times, so a full machine takes minutes without hanging.
+        run = subprocess.run([executable], capture_output=True, text=True, timeout=4 * HANG_LIMIT)
+        self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_image_follows_the_content_scheme(self):
         with tempfile.TemporaryDirectory(prefix="nashi-image-scheme-") as scratch:

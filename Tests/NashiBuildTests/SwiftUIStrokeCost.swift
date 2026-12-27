@@ -3,8 +3,8 @@ import SwiftUI
 import UIKit
 import Glibc
 
-// A stroked continuous corner costs at most three times what the circular outline of the same size and line
-// does, and a picture asked for again is not worked out anew. Costs are processor time of this process.
+// Measure the cost of stroked corners and check that a picture asked for again is kept.
+// Costs are processor time of this process.
 @main @MainActor struct StrokeCost {
     static func processorTime() -> Double {
         var time = timespec()
@@ -25,7 +25,7 @@ import Glibc
     }
 
     /// The smallest cost of each view over runs that take the views in turn: of painting it in a new
-    /// host, and of being asked for it again in a host that has drawn it. A busy machine only adds to a run.
+    /// host, and of being asked for it again in a host that has drawn it.
     /// `painted` says that every run had a picture to read both times.
     static func costs(_ views: [AnyView], repetitions: Int = 15) -> [(first: Double, again: Double, painted: Bool)] {
         var least = views.map { _ in (first: Double.infinity, again: Double.infinity, painted: true) }
@@ -72,11 +72,8 @@ import Glibc
         return Int(bytes[height / 2 * context.bytesPerRow + width / 2 * 4])
     }
 
-    static func main() {
-        let mode = CommandLine.arguments.dropFirst().first
-        let measuring = mode == "--measure" || mode == "--measure-cold"
+    static func measureStrokes(repetitions: Int) {
         _ = costs([AnyView(Color.red)])
-        var failures: [String] = []
         for (width, height) in [(80.0, 80.0), (360.0, 200.0)] {
             for line in [1.0, 4.0, 24.0] {
                 let style = StrokeStyle(lineWidth: line)
@@ -88,32 +85,22 @@ import Glibc
                 }
                 func compare<S: Shape>(_ name: String, circular: S, continuous: S) {
                     let measured = costs([outlined(circular), painted(continuous), outlined(continuous)],
-                                         repetitions: mode == "--measure-cold" ? 1 : 15)
-                    if measuring {
-                        precondition(measured.allSatisfy(\.painted), "\(name) \(width)x\(height) line \(line): no picture")
-                        let circularCost = measured[0].first
-                        print(name, width, height, line, circularCost, measured[1].first, measured[2].first,
-                              measured[1].first / circularCost, measured[2].first / circularCost)
-                        return
-                    }
-                    let limit = 3 * measured[0].first
-                    if !measured[0].painted { failures.append("\(name) circular \(width)x\(height) line \(line): no picture") }
-                    for (form, run) in zip(["stroke(_:style:)", "stroke(style:)"], measured.dropFirst()) {
-                        let cost = run.first
-                        if !run.painted { failures.append("\(name) \(form) \(width)x\(height) line \(line): no picture") }
-                        if !(cost <= limit) {
-                            failures.append("\(name) \(form) \(width)x\(height) line \(line): \(cost) ms, limit \(limit) ms")
-                        }
-                    }
-                    // Outlines over the limit are slow enough that measuring the rest would outlast the test.
-                    precondition(failures.isEmpty, failures.joined(separator: "\n"))
+                                         repetitions: repetitions)
+                    precondition(measured.allSatisfy(\.painted), "\(name) \(width)x\(height) line \(line): no picture")
+                    let circularCost = measured[0].first
+                    print(name, width, height, line, circularCost, measured[1].first, measured[2].first,
+                          measured[1].first / circularCost, measured[2].first / circularCost)
                 }
                 compare("RoundedRectangle", circular: RoundedRectangle(cornerRadius: 24, style: .circular),
                         continuous: RoundedRectangle(cornerRadius: 24, style: .continuous))
                 compare("Capsule", circular: Capsule(style: .circular), continuous: Capsule(style: .continuous))
             }
         }
-        if measuring { return }
+    }
+
+    static func checkPictures() {
+        _ = costs([AnyView(Color.red)])
+        var failures: [String] = []
         // A wide circular stroke is slow to rasterize and a large gradient slow to color, so that
         // working either out anew shows.
         let gradient = LinearGradient(colors: [.red, .blue], startPoint: .top, endPoint: .bottom)
@@ -142,5 +129,14 @@ import Glibc
             if shown != gray { failures.append("a gradient of \(gray) shows \(shown)") }
         }
         precondition(failures.isEmpty, failures.joined(separator: "\n"))
+    }
+
+    static func main() {
+        switch CommandLine.arguments.dropFirst().first {
+        case "--measure": measureStrokes(repetitions: 15)
+        case "--measure-cold": measureStrokes(repetitions: 1)
+        case nil: checkPictures()
+        default: preconditionFailure("expected --measure or --measure-cold")
+        }
     }
 }
