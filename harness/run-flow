@@ -1370,6 +1370,13 @@ class Driver:
         """The log says which condition of a script's answer the flow refused it for."""
         self.log(f"{script} answer refused: {condition}")
 
+    def keep_landing_origin(self, key, judge, signature, answer):
+        import landing_rows
+
+        report = self.step_output(judge).with_suffix(".judge.out")
+        landing_rows.best_effort(landing_rows.record_origin, self.state_dir, key,
+                                 ROOT / ".worktrees" / self.slug, report, signature, answer)
+
     def keep_origin(self, step, answer):
         target = self.step_output(step).with_suffix(".origin.json")
         pending = target.with_suffix(".tmp")

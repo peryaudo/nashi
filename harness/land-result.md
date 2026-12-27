@@ -4,7 +4,9 @@
 `harness/land <id>` writes one JSON object on one line. It contains the
 `item` ID, `status`, `commit` (short hash on success, otherwise null) and
 `phases` (timings when available, including `app-scenario_s` when the live scenario runs). Only `merged` exits 0. A reported
-failure exits 1. A command failure without a result stops the flow.
+failure exits 1. A command failure without a result stops the flow. The optional
+`landing_row` identifies the call in [landing rows](landing-rows.md), where
+the flow attaches any subsequent failure-origin verdict.
 
 For app and fuzz items the flow supplies `--command <shell-command>`.
 After the ordinary check passes, landing runs that command in the item

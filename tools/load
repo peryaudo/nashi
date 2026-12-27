@@ -17,6 +17,7 @@ samples; `cpu_busy_15_min` is that average, and null where the samples do not co
 This holds with --first-app too.
 
   tools/load                              room for one more item
+  tools/load --landing-cpu-15-min        whole-machine busy percentage over the last 15 minutes
   tools/load --beside-first-app           the same for an item that is not of the first rank while the
                                           first app has lines: FIRST_APP_PLACES of each number of
                                           places stay free
@@ -131,6 +132,11 @@ def waiting():
             found.add(place)
     return found
 
+
+if sys.argv[1:] == ["--landing-cpu-15-min"]:
+    value = calm_busy(None)
+    print(json.dumps(None if value is None else round(value, 1)))
+    sys.exit(0)
 
 if sys.argv[1:] == ["--landing-check-room"]:
     cpu = calm_busy(None, 5 * 60)

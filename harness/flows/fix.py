@@ -1806,6 +1806,8 @@ class Item(ItemStart):
                 origin = self.failure_origin(land["output"], signature)
                 if not origin:
                     self.defect("harness/failure-origin gave no valid result for the failed landing")
+                if key := land.get("landing_row"):
+                    self.steps.keep_landing_origin(key, judge, signature, origin)
                 main, varying = origin["main"], origin["varying"]
                 repaired = origin.get("repaired", [])
                 self.holdout_returned([key for key in returned if list(key) not in repaired])

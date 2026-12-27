@@ -26,7 +26,7 @@ from checkout_env import without_landing
 from hang_limit import HANG_LIMIT
 
 BUILD = "tools/build --build-tests"
-COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/commit-main", "harness/env.sh",
+COPIED = ["harness/landing_rows.py", ".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/commit-main", "harness/env.sh",
           "harness/checkout_env.py", "harness/check-signature", "harness/check_details.py", "harness/holdout_names.py",
           "harness/landing_clashes.py", "harness/landing_line.py", "harness/landing_group.py",
           "tools/next-work",
@@ -248,6 +248,14 @@ class LandBuildsTests(LineCase):
         self.assertEqual(self.builds(), ["Demo_Second"])
         self.assertGreater(report["built_s"], 0)
         self.assertLessEqual({"Sources/first.swift", "Sources/second.swift"}, set(self.on_main()))
+        ledger = self.root / "harness/state/landings.jsonl"
+        saved = {row["item"]: row for row in map(json.loads, ledger.read_text().splitlines())}
+        self.assertEqual(set(saved), {"Demo/First", "Demo/Second"})
+        self.assertEqual(saved["Demo/Second"]["id"], report["landing_row"])
+        first_check, = saved["Demo/First"]["checks"]
+        self.assertEqual(first_check["start_sample"]["other_checks"], 1)
+        self.assertEqual(first_check["end_sample"]["other_checks"], 1)
+        self.assertEqual(saved["Demo/Second"]["phases"]["built_s"], report["built_s"])
 
     def test_an_interface_that_differs_is_in_the_answer_of_a_merged_landing(self):
         line = "tools/build: interface differs: %s was made again from the same inputs with another interface"

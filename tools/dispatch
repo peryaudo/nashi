@@ -102,6 +102,7 @@ from dispatch_journal import append_event
 from flaky_observations import record_areas
 from flow_common import TASK_LIMIT_BYTES
 from landing_line import idle_landings
+import landing_rows
 from origin_worktrees import cleanup as cleanup_origins
 from phase_resume import PHASES, goal_hash, read_record, record_path
 from work_build import WorkBuild
@@ -1237,6 +1238,8 @@ class Loop:
         event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), starved=starved)
 
     def tick(self):
+        landing_rows.best_effort(landing_rows.maintain, Path(STATE))
+        landing_rows.best_effort(landing_rows.backfill, ROOT, Path(STATE))
         self.nightly_due_check = "unchecked"
         os.makedirs(RUNS, exist_ok=True)
         control = read_json(path("control.json"), {})

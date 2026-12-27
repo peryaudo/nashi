@@ -43,6 +43,7 @@ import shlex
 import stat
 import subprocess
 import sys
+import threading
 import time
 import tempfile
 
@@ -404,6 +405,10 @@ def first_cases(command, env):
         observe(result, partial=True)
 
 
+# Landing can end a check before the final report. Publish completed phases at each boundary.
+PHASE_RECORD_LOCK = threading.Lock()
+
+
 def phase(name, commands, phases, environments=None):
     """Runs the commands at once; returns the results and records the phase's seconds and CPU utilization."""
     began, (total, idle) = time.monotonic(), cpu()
@@ -414,8 +419,14 @@ def phase(name, commands, phases, environments=None):
         list(pool.map(lambda command: first_cases(command, environments.get(command) if environments else None), early))
         results = list(pool.map(invoke, commands))
     total2, idle2 = cpu()
-    phases[name + "_s"] = round(time.monotonic() - began, 1)
-    phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)
+    with PHASE_RECORD_LOCK:
+        phases[name + "_s"] = round(time.monotonic() - began, 1)
+        phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)
+        if os.environ.get("NASHI_LANDING_HOLDOUT_REPORT"):
+            try:
+                write_phases(phases)
+            except OSError:
+                print("make check: could not checkpoint phase timings", file=sys.stderr)
     return results
 
 
@@ -581,8 +592,15 @@ def resolved_only(changed, full):
 
 def write_phases(phases):
     os.makedirs(os.path.join(WT, ".build"), exist_ok=True)
-    with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:
-        json.dump(phases, f)
+    path = Path(WT, ".build", "check-phases.json")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            json.dump(phases, stream)
+            stream.flush()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def syntax_checks():

@@ -49,6 +49,7 @@ from checkout_env import checkout_env
 import landing_clashes
 import landing_group
 import landing_line
+import landing_rows
 import listed_check
 from record_files import is_record, keeps_after_conflict
 import root_index
@@ -600,7 +601,7 @@ def listed_repairs(root):
     return {row[2] for row in rows}
 
 
-def main():
+def land_main(telemetry):
     # What this run writes or judges rests on the full build (harness/build-kinds.md).
     os.environ["NASHI_BUILD_KIND"] = "full"
     arguments = sys.argv[1:]
@@ -652,8 +653,22 @@ def main():
                 root_wait_path(root, item).unlink(missing_ok=True)
             except OSError as error:
                 answer["root_wait_record"] = f"could not remove the root wait record: {error}"
+        if telemetry is not None:
+            row = landing_rows.best_effort(telemetry.finish, answer, wt)
+            if row is not None:
+                answer["landing_row"] = row
         print(json.dumps(answer))
         return 0 if status == "merged" else 1
+
+    def elapsed(key, began):
+        answer[key] = round(answer.get(key, 0.0) + time.monotonic() - began, 3)
+
+    def rebase_item():
+        began = time.monotonic()
+        try:
+            return rebase(root, wt, item)
+        finally:
+            elapsed("rebase_s", began)
 
     def changed_paths(*args):
         paths = git(wt, "diff", "--no-renames", "--name-only", "-z", *args).stdout
@@ -726,7 +741,7 @@ def main():
             with open(output, "w", encoding="utf-8") as out:
                 out.write(f"$ {BUILD}\n{body}\nmake check: FAILED (status {exited}): {BUILD}\n"
                           f"make check: FAILED: {BUILD}\n")
-            return "check-failed", dict(output=output)
+            return "check-failed", dict(output=output, cause="rebuild-failure")
         return moved(where, tip, "the build")
 
     def keep_build(where, since):
@@ -789,7 +804,9 @@ def main():
 
     def lock_main(lock, retry):
         if not retry:
+            began = time.monotonic()
             fcntl.flock(lock, fcntl.LOCK_EX)
+            elapsed("main_lock_wait_s", began)
             return True
         # A writer may still be committing. Don't block past the deadline or rebase on every poll.
         try:
@@ -861,7 +878,7 @@ def main():
                 if lock_main(lock, retry=waiting["began"] is not None):
                     now = git(root, "rev-parse", "refs/heads/main").stdout.strip()
                     if now != judged_main:
-                        if stopped := rebase(root, wt, item):
+                        if stopped := rebase_item():
                             status, fields = stopped
                             return end(status, **fields)
                         if build_reads(base, "refs/heads/main"):
@@ -900,6 +917,7 @@ def main():
         # What this landing brought is on main, so a landing that waits for it goes on.
         landing.release()
         # The fast-forward is final. Report cleanup and push failures independently.
+        began = time.monotonic()
         try:
             cleanup = subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root,
                                      capture_output=True, text=True, errors="replace")
@@ -908,6 +926,8 @@ def main():
                 answer["warning"] = f"harness/item abandon exited {cleanup.returncode}: {detail}".rstrip(": ")
         except OSError as error:
             answer["warning"] = f"harness/item abandon failed: {error}"
+        elapsed("cleanup_s", began)
+        began = time.monotonic()
         try:
             pushed = subprocess.run([os.path.join(root, "harness", "push-main")], cwd=root,
                                     capture_output=True, text=True, errors="replace")
@@ -916,6 +936,7 @@ def main():
                 answer["push"] = "failed: " + (detail or f"exit {pushed.returncode}")
         except OSError as error:
             answer["push"] = f"failed: {error}"
+        elapsed("push_s", began)
         landing_group.forget(root, item)
         return end("merged")
 
@@ -925,7 +946,7 @@ def main():
                       group=record["items"], built_s=record["built_s"])
         # The holder records the built top and keeps its build; this does what a killed one left.
         with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
+            lock_main(lock, retry=False)
             try:
                 done = record["top"] in (built_main.read(root) or [])
             except (OSError, ValueError):
@@ -964,7 +985,7 @@ def main():
         listed_path(wt).unlink(missing_ok=True)
     elif waited is None:
         if why := continue_listed(root, wt, output):
-            return end("anew", reason=why)
+            return end("anew", cause="listed-check-unavailable", reason=why)
         continued = True
     place = None
     built = None
@@ -980,7 +1001,7 @@ def main():
     def refresh(*, after_early=False):
         nonlocal built, changed, kinds
         onto = git(root, "rev-parse", "refs/heads/main").stdout.strip() if after_early else None
-        if stopped := rebase(root, wt, item):
+        if stopped := rebase_item():
             status, fields = stopped
             if status == "conflict" and after_early:
                 fields["early"] = stopped_at(onto, fields)
@@ -1001,7 +1022,7 @@ def main():
                 try:
                     place, seconds = landing_line.enter_check(root, item, landing_clashes.log)
                 except (landing_line.LineError, OSError) as error:
-                    return end("error", reason=f"could not wait for a place to check: {error}")
+                    return end("error", cause="check-admission", reason=f"could not wait for a place to check: {error}")
                 answer["check_wait_s"] = round(answer.get("check_wait_s", 0.0) + seconds, 1)
             if not refreshed and (result := refresh()) is not None:
                 leave_check_line()
@@ -1012,7 +1033,8 @@ def main():
                     head_of(wt), built, lambda paths: redacted(root, item, paths), leave_check_line)
             except (landing_clashes.ClashError, OSError) as error:
                 leave_check_line()
-                return end("error", reason=f"could not compare the declarations of landing items: {error}")
+                return end("error", cause="clash-comparison",
+                           reason=f"could not compare the declarations of landing items: {error}")
             if landing.unread:
                 answer["clash_unread"] = landing.unread
             if landing.rank_unread:
@@ -1038,6 +1060,23 @@ def main():
     ended_for_fault = False
 
     def judge(target, conflicts=()):
+        if telemetry is None:
+            return run_judge(target, conflicts)
+        with telemetry.checking(target) as check:
+            status = run_judge(target, conflicts)
+            check["early"] = bool(early or ended_for_fault)
+            telemetry.row["early"] |= check["early"]
+            check["phases"] = landing_rows.numbers(answer["phases"])
+            if check["early"]:
+                try:
+                    with phases.open() as stream:
+                        check["phases"].update(landing_rows.numbers(json.load(stream)))
+                except (OSError, ValueError, TypeError, AttributeError):
+                    pass
+            telemetry.row["waits"].update({k: v for k, v in landing_rows.numbers(answer).items() if "wait" in k})
+            return status
+
+    def run_judge(target, conflicts=()):
         nonlocal early, ended_for_fault
         phases.unlink(missing_ok=True)
         if target == "check":
@@ -1173,7 +1212,8 @@ def main():
                         more["continuable"] = True
                 except (OSError, ValueError) as error:
                     more["listed_record"] = f"could not keep the failed check: {error}"
-            return end("check-failed", output=output, **more)
+            return end("check-failed", cause="early-check-failure" if ended_for_fault else "check-failure",
+                       output=output, **more)
         tip = head_of(wt)
         write_passed(wt, dict(tip=tip, built=built, head=tip, stopped=False, elsewhere=False, pending=False,
                               broken=False, waiting=False, listed=False, conflicts=[]))
@@ -1194,13 +1234,13 @@ def main():
                 try:
                     line, others, unread, ticket = landing_line.enter(root, item, offer)
                 except (landing_line.LineError, landing_group.GroupError, OSError) as error:
-                    return end("error", reason=f"could not wait in the line of landings: {error}")
+                    return end("error", cause="landing-line", reason=f"could not wait in the line of landings: {error}")
                 answer.update(waited_s=round(time.monotonic() - began, 1), others_waiting=others, built_s=0.0)
                 if unread:
                     answer["rank_unread"] = unread
                 if record := landing_group.merged(root, item, head_of(wt)):
                     return landed_with_a_group(record, line)
-            if stopped := rebase(root, wt, item):
+            if stopped := rebase_item():
                 status, fields = stopped
                 return end(status, **fields)
             built = main_of_tip()
@@ -1225,11 +1265,13 @@ def main():
         if command is not None:
             tip = git(wt, "rev-parse", "HEAD").stdout.strip()
             if tip != command_tip:
+                began = time.monotonic()
                 with tempfile.TemporaryFile() as log:
                     done = subprocess.run(["bash", "-c", command], cwd=wt, env=checkout_env(wt),
                                           stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
                     log.seek(max(0, log.tell() - 8192))
                     result = log.read().decode("utf-8", errors="replace").strip()[-1500:]
+                elapsed("command_s", began)
                 failed = left_behind(tip, "the item command")
                 if failed is not None:
                     return failed
@@ -1237,7 +1279,7 @@ def main():
                 command_tip = tip
         with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
             if lock_main(lock, retry=waiting["began"] is not None):
-                if stopped := rebase(root, wt, item):
+                if stopped := rebase_item():
                     status, fields = stopped
                     return end(status, **fields)
                 if item_builds and build_reads(built, "refs/heads/main"):
@@ -1290,6 +1332,21 @@ def main():
     if line is not None:
         landing_group.withdraw(root, ticket)
     return settle_after_merge()
+
+
+def main():
+    root = Path(__file__).absolute().parent.parent
+    item = sys.argv[1] if len(sys.argv) > 1 and landing_line.ITEM_ID.fullmatch(sys.argv[1]) else None
+    telemetry = landing_rows.best_effort(landing_rows.begin, root, item)
+    try:
+        return land_main(telemetry)
+    except KeyboardInterrupt:
+        if telemetry is not None:
+            landing_rows.best_effort(telemetry.finish, dict(status="interrupted", cause="keyboard-interrupt"), root)
+        raise
+    finally:
+        if telemetry is not None and telemetry.row["status"] is None:
+            landing_rows.best_effort(telemetry.finish, dict(status="error", cause="no-result"), root)
 
 
 if __name__ == "__main__":
