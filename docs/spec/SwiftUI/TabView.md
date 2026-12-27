@@ -8,7 +8,8 @@ The parts left out are in [the gaps file](../../known-gaps/SwiftUI/TabView.md). 
 
 What must match: which tab content is built and shown, the `body` counts, `onAppear` and `onDisappear` around a change of the selection, the binding writes, the frames of the content and of the bar,
 what a tap on an item does, and the bar's entries for accessibility. The bar only has to look plausible (ADR-0301). At most 60 public probes, 8 more for
-the colors under a tint ([Under a tint](#under-a-tint)) and 9 for the window tree ([The bar in an app's window tree](#the-bar-in-an-apps-window-tree)).
+the colors under a tint ([Under a tint](#under-a-tint)), 9 for the window tree ([The bar in an app's window tree](#the-bar-in-an-apps-window-tree)),
+and 1 for the tinted bar across a change of tab.
 
 ## Sources
 
@@ -263,7 +264,7 @@ Each takes the behavior that assumes the least.
 
 ## Probe coverage
 
-The public probes are under `conformance/probes/SwiftUI/TabView/` (77). The holdout set covers the same behaviors with other inputs, except those of
+The public probes are under `conformance/probes/SwiftUI/TabView/` (78). The holdout set covers the same behaviors with other inputs, except those of
 `tint_*` and `tree_*`, which it does not cover.
 
 | Points | Public probes |
@@ -281,6 +282,7 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (77). The hold
 | T1, drawing | `unbound_selection_type`, `title_colors_*` |
 | U1–U5 | `tint_*` |
 | The window tree | `tree_*` |
+| A tinted bar across a change of tab: bar and full-width views inside it, opacity, tint, window insets, accessibility elements | `tint_window_tree_across_switch` |
 
 How the probes observe, within what "How to observe" allows:
 
@@ -290,4 +292,5 @@ How the probes observe, within what "How to observe" allows:
 - The places of items beside a long title follow that title's width in the system font. `elements_*` record titles, rows, image sizes and whether each gap between images is wider than usual, and no horizontal place.
 - `bar_symbol_sizes` records the image view's size for 24 common symbol names, outlined and filled. It does not cover every symbol name: sizes of symbol images at large belong to the area of those images.
 - What a touch writes (on an item, on the selected item, between items) has no probe. It needs a real touch or a recording of an app under an accessibility client, and neither is a probe request.
-- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; only the `tree_*` probes walk the window tree, and only the `tint_*` probes sample pixels of the bar.
+- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views. The `tree_*` probes record a window-wide tree snapshot. The `tint_*` probes other than `tint_window_tree_across_switch` sample pixels of the bar.
+- `tint_window_tree_across_switch` finds the bar by the class name `UITabBar` and records, before and after `accessibilityActivate()` on the second item's element, the bar's frame, alpha, layer opacity and tint and the distinct frames of the views inside it that are as wide as it. It takes no snapshot of the whole window.

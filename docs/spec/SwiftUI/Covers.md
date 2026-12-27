@@ -147,7 +147,7 @@ A recording of a test app under XCUITest that drags, logging the writes and call
 
 ## Probe coverage
 
-There are 60 public probes, one of them the compile probe. Each behavioral probe mounts in a visible light window with animations off. After the mount and after each settled step it records the journal
+There are 61 public probes, one of them the compile probe. Each behavioral probe mounts in a visible light window with animations off. After the mount and after each settled step it records the journal
 since the step before (lifecycle calls, `onDismiss` and binding writes), the values of the states, the presented controller (presence, style, frame) and the last global frame and safe area insets of each
 measured view. Steps that call `dismiss`, write the binding or change an item or a selection also record the journal before settling.
 
@@ -165,6 +165,7 @@ measured view. Steps that call `dismiss`, write the binding or change an item or
 | `dimming_by_detent` | T12 |
 | `drawn_partial_edges`, `drawn_partial_surroundings` | W1 |
 | `indicator_*` | W2 |
+| `large_detent_labeled_image_button` | an image-only button with an accessibility label in a top-trailing overlay of a `.large` sheet: its frame, the elements and views carrying the label, a hit test at its middle and its activation |
 | `disabled_*` | N1, N2 |
 
 The drawing probes read `drawHierarchy(in:afterScreenUpdates:)` at three pixels per point: where the sheet's color starts from each side, the cuts on the diagonal of two left corners, presenter samples
@@ -180,6 +181,8 @@ where its sample points lie.
 The holdout coverage in SwiftUI/Covers (under `conformance/holdout/`) repeats, with other sizes, heights, identifiers and colors: a cover with a Boolean and its environment and preference, items with both
 presentations (including a change of `id` and of another property, and `dismiss`), single detents, a selection changed from code, custom detents, detent equality, the indicator with the dimming, and
 interactive dismissal disabled.
+
+`large_detent_labeled_image_button` walks the accessibility hierarchy through `NSObject` on iOS and through views on Linux, whose `NSObject` has no accessibility members. It has no holdout counterpart.
 
 ## Oracle answers
 
