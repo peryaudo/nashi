@@ -26,6 +26,7 @@ let package = Package(
 # Its MP3 frames hold one spectral line (MPEG-1 layer III, the fixed-length quadruple table), 1152
 # samples each at 44100 Hz; its WAV files are 16-bit mono at 8000 Hz.
 PLAYING_APP = r"""import AVFoundation
+import Glibc
 import UIKit
 
 func wav(_ seconds: Int) -> Data {
@@ -70,7 +71,9 @@ class Delegate: UIResponder, UIApplicationDelegate {
     var players: [String: AVAudioPlayer] = [:]
 
     func after(_ seconds: Double, _ body: @escaping @MainActor () -> Void) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { MainActor.assumeIsolated(body) }
+        let deadline = DispatchTime.now() + seconds
+        usleep(50_000)
+        DispatchQueue.main.asyncAfter(deadline: deadline) { MainActor.assumeIsolated(body) }
     }
 
     func application(_ application: UIApplication,

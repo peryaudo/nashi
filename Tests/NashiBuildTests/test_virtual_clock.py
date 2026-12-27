@@ -188,7 +188,9 @@ class ClockDelegate: UIResponder, UIApplicationDelegate {
         window.makeKeyAndVisible()
         note("launched \\(elapsed())")
         if CommandLine.arguments.contains("paused") { runPaused() }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { note("launch-after \\(elapsed())") }
+        let launchDeadline = DispatchTime.now() + 0.5
+        usleep(50_000)
+        DispatchQueue.main.asyncAfter(deadline: launchDeadline) { note("launch-after \\(elapsed())") }
         Timer.scheduledTimer(withTimeInterval: 30, repeats: false) { _ in note("thirty \\(elapsed())") }
         return true
     }
