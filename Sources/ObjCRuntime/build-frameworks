@@ -1169,8 +1169,10 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         aac = aac_library.discover()
         if aac.rejection:
             print("build-frameworks: AAC decoder disabled: " + aac.rejection, file=sys.stderr)
-    else:
+    elif "aac" in reuse:
         aac = aac_library.Decoder(**reuse["aac"])
+    else:
+        aac = aac_library.Decoder({"prefix": ""}, [])
     audio = os.path.join(HERE, "AudioBackend")
     audio_flags = ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl", *aac.flags]
     if aac.flags:
