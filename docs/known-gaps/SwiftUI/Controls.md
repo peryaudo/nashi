@@ -19,8 +19,8 @@ The memo's section "Not probed: actions under a tap" says what is documented of 
 ## Tiled images without cap insets (open, not verified against the oracle)
 
 `Image(uiImage:).resizable(resizingMode: .tile)` with zero cap insets: the target stretches the image over its frame instead of
-repeating it. The documentation says that this mode repeats the image to fill the space
-(https://developer.apple.com/documentation/swiftui/image/resizingmode/tile, the memo's D15 source). No golden records pixels:
+repeating it. The documentation says that `tile` repeats the image instead of stretching it
+([SymbolImages memo](../../spec/SwiftUI/SymbolImages.md), D6 and its source). No golden records pixels:
 `image_resizing_insets` and `image_tiled_ideal` record sizes and structure only. What could settle it is a probe that draws a
 40 by 40 point image of four colors, tiled, in a frame of 160 by 120 points and records color samples at the middle of a
 quarter of the first copy, at the same place one image width and one image height further on, and near the far corner:
