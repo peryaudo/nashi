@@ -519,6 +519,13 @@ the same resting indicator for both measured content margins and row counts.
 an 83-point thumb turned, and a 515-point thumb after returning to portrait.
 The target matches those indicators. The measured content heights after the
 turn differ and are tracked in the known gaps.
+Three probes record which row heights are there around such a turn: `indicator_turn_back_row_heights` (17 rows,
+top margin 16, inset 52), `indicator_turn_back_row_heights_margin` (23, 37, 52) and
+`indicator_turn_back_row_heights_long` (41, 16, 100). They sample before the turn, turned, at the first pass of the
+run loop that finds the indicator placed for the upright screen (without asking for a layout) and at rest. Each
+sample holds the content size, adjusted insets, indicator, visible cell frames, and the rows whose bodies were
+evaluated or whose content was laid out since the sample before, with the content heights. A last pass scrolls
+through the list and records every row's content height and the content size. Their goldens are not recorded yet.
 Not probed: a landscape left, a bottom inset together with these, and a turn made while a list is scrolled.
 
 ## The window tree under a cover and turns (M14)

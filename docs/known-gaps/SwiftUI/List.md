@@ -422,6 +422,9 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
   isolate cell rounding from which offscreen rows are measured. A recording of each row's proposed, measured
   and installed height before and after turning would distinguish the two. The full-screen cover's case is what
   `indicator_turning_cover` records, with rows of one height only.
+  The probes `indicator_turn_back_row_heights`, `indicator_turn_back_row_heights_margin` and
+  `indicator_turn_back_row_heights_long` ask for the laid-out row heights at each sample of a turn and back; they
+  await their oracle recording.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:877: A `List` first shown in landscape and then scrolled, or given a new content height: whether the vertical indicator stays inside the trailing safe-area inset or moves to the window's edge.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:791: A long `List` moved far down with `ScrollViewProxy.scrollTo` and then turned to landscape: which of the unmeasured rows above the viewport are measured in the turn, and whether the visible rows keep their place.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:566: A `List` turned to landscape and then, without a scroll, given enough new rows above the rows shown before the turn to push them out of sight: whether and when their `onDisappear` is called.
