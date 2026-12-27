@@ -241,10 +241,6 @@ def tool_tests(changed, full):
 
 
 def preland_extra(check, changed, existing, filter_flaky):
-    record = os.environ.get("NASHI_LANDING_CHECK_STATE")
-    if not ((record and os.path.lexists(record)) or
-            any(path.startswith(("harness/tests/", "tools/api-usage/Tests/")) for path in changed)):
-        return []
     from preland_tests import extra
     return extra(check, changed, existing, filter_flaky)
 

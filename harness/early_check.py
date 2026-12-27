@@ -24,7 +24,7 @@ PYTHON_FILE = re.compile(r"(?:[A-Za-z0-9_-]+/)+test_\w+\.py")
 # mention unrelated paths as context for an error.
 PATH_RULES = {"tools/lint-integrity", "tools/license-check", "tools/claudemd-check",
               "tools/readme-check", "harness/adr-purpose", "tools/api-docs-check --check"}
-PYTHON_PATH_RULES = {"harness/tests/test_hang_limits.py"}
+PYTHON_PATH_RULES = {"harness/tests/test_hang_limits.py", "harness/tests/test_record_files.py"}
 ENDED = "make check: ended early for an item fault"
 
 

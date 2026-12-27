@@ -508,7 +508,8 @@ check completes and reports every failure. Standalone checks have no run record.
 Standalone Python tests report failures from the outer unittest result as
 they arrive. The build reports XCTest case endings from the runner's output
 and the Python build test runner reports its own named failures. Python
-records include the failure kind and traceback. The runners append
+records include the failure kind and traceback. The runners escape NUL bytes
+and omit diagnostic lines as needed to fit the 8192-byte record limit. They append
 version 1 JSON lines with `kind`, `case`, and `diagnostic` strings to a
 private channel scoped to the check command. The check can decide on those
 cases before the command returns. It lists a command interrupted this way

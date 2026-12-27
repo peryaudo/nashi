@@ -28,7 +28,8 @@ class ListTests(unittest.TestCase):
             self.assertFalse(record_files.is_record(path), path)
 
     def test_nothing_built_or_judged_in_this_tree_reads_one(self):
-        self.assertEqual(record_files.readers(str(ROOT)), [])
+        readers = record_files.readers(str(ROOT))
+        self.assertEqual(readers, [], "\n".join(readers))
 
 
 class ReaderTests(unittest.TestCase):

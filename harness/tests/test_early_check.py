@@ -240,11 +240,29 @@ class EarlyCheckTests(unittest.TestCase):
         self.assertIsNone(self.check(PYTHON, error, changed=[early_check.python_file(PYTHON)]))
 
     def test_unchanged_python_rule_ends_for_a_changed_path(self):
-        command = "python3 -B harness/tests/test_hang_limits.py"
-        diagnostic = f"FAIL: {CASE}\nTraceback (most recent call last):\nAssertionError: ['{SOURCE}:7: timeout=']"
-        notice = self.check(command, diagnostic, changed=[SOURCE])
-        self.assertEqual(notice["reason"], "tree rule names a changed path")
-        self.assertIn(f"{SOURCE}:7:", notice["body"])
+        for path, message in (("test_hang_limits.py", "timeout="),
+                              ("test_record_files.py", "names docs/known-gaps/Demo.md")):
+            with self.subTest(rule=path):
+                self.signal.unlink(missing_ok=True)
+                command = "python3 -B harness/tests/" + path
+                diagnostic = f"FAIL: {CASE}\nTraceback (most recent call last):\nAssertionError: ['{SOURCE}:7: {message}']"
+                notice = self.check(command, diagnostic, changed=[SOURCE])
+                self.assertEqual(notice["reason"], "tree rule names a changed path")
+                self.assertIn(f"{SOURCE}:7:", notice["body"])
+
+    def test_live_case_escapes_nul_and_keeps_the_failure_after_truncation(self):
+        with tempfile.NamedTemporaryFile(dir=self.tree) as events:
+            env = {check_events.CHANNEL: events.name, check_events.TREE: str(self.tree)}
+            diagnostic = f"ERROR: {CASE}\n" + '重"\\' * check_events.RECORD_LIMIT + "\nAssertionError: path\0status"
+            with patch.dict(os.environ, env):
+                check_events.send("python", CASE, diagnostic, tree=self.tree)
+            self.assertLessEqual(Path(events.name).stat().st_size, check_events.RECORD_LIMIT)
+            row, = check_events.records(events, complete=True)
+            self.assertEqual(row["case"], CASE)
+            self.assertTrue(row["diagnostic"].startswith(f"ERROR: {CASE}\n"))
+            self.assertIn("[earlier diagnostic omitted]", row["diagnostic"])
+            self.assertIn(r"AssertionError: path\0status", row["diagnostic"])
+            self.assertNotIn("\0", row["diagnostic"])
 
     def test_checkout_and_self_test_environments_drop_the_landing_handoff(self):
         with patch.dict(os.environ, {early_check.STATE: "outside.json", early_check.SIGNAL: "outside-signal.json"}):
@@ -269,10 +287,15 @@ class Unrelated(unittest.TestCase):
             test = self.tree / path
             test.parent.mkdir(parents=True, exist_ok=True)
             test.touch()
-        commands = ["python3 " + path for path in paths]
-        selected, deferred = preland_tests.candidates(self.tree, paths, commands, [], set())
-        self.assertEqual({label for label, _ in selected}, set(commands))
-        self.assertEqual(deferred, [])
+        check = dict(self.check_program(), WT=str(self.tree))
+        with patch.object(preland_tests, "state", return_value=(None, 0, set())), \
+                patch.object(preland_tests, "bounded", return_value=(0, "OK", 1.0)):
+            rows = check["preland_extra"](check, paths, [], MagicMock())
+        self.assertEqual({command: (status, body) for command, status, body in rows}, {
+            "python3 toolchain/tests/test_fetch.py": (0, "OK"),
+            "python3 oracle/OracleHost/pytests/test_run.py": (0, "OK"),
+            "tools/check --preland-budget": (0, "preland-lints: extra test processor seconds: 2.00\n"),
+        })
 
     def test_branch_without_tests_schedules_nothing_extra(self):
         self.assertEqual(preland_tests.candidates(self.tree, [SOURCE], [PYTHON], [], set()), ([], []))

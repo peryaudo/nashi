@@ -16,10 +16,32 @@ RECORD_LIMIT = 8192
 def send(kind, case, diagnostic="", *, tree):
     if os.environ.get(TREE) != os.path.realpath(tree) or not (path := os.environ.get(CHANNEL)):
         return
-    record = (json.dumps(dict(version=1, kind=kind, case=case, diagnostic=diagnostic)) + "\n").encode()
+    def encode(text):
+        return (json.dumps(dict(version=1, kind=kind, case=case, diagnostic=text)) + "\n").encode()
+
+    diagnostic = diagnostic.replace("\0", r"\0")
+    record = encode(diagnostic)
     if len(record) > RECORD_LIMIT:
-        # Leave large diagnostics to the complete command report.
-        return
+        # Preserve the failure header and as much of the diagnostic tail as
+        # fits. Keep whole lines so downstream redaction can see full names.
+        header, _, tail = diagnostic.partition("\n")
+        prefix = header + "\n[earlier diagnostic omitted]\n"
+        remaining = RECORD_LIMIT - len(encode(prefix))
+        if remaining < 0:
+            prefix = "[diagnostic omitted]\n"
+            remaining = RECORD_LIMIT - len(encode(prefix))
+        if remaining < 0:
+            raise ValueError("live check case identifier exceeds its size limit")
+        kept = []
+        for line in reversed(tail.splitlines(keepends=True)):
+            size = len(json.dumps(line)) - 2
+            if size > remaining:
+                if kept:
+                    break
+                continue
+            kept.append(line)
+            remaining -= size
+        record = encode(prefix + "".join(reversed(kept)))
     with open(path, "ab", buffering=0,
               opener=lambda name, flags: os.open(name, (flags & ~os.O_CREAT) | os.O_NOFOLLOW | os.O_NONBLOCK)) as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
