@@ -17,6 +17,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 - The full `UITextInput` conformance, marked text, and touch selection. The field exposes the range and
   position operations used by [FieldEditingViews](../spec/UIKit/FieldEditingViews.md).
+- A touch on secure text does not choose an insertion position from the dots. The drawing and programmatic
+  selection use the same pixel-rounded dot spacing.
 
 ## Keyboards
 
