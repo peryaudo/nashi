@@ -68,6 +68,11 @@ private func select(_ r: Recorder, _ key: String, _ field: UITextField, _ start:
     }
     field.selectedTextRange = field.textRange(from: first, to: last)
     r.record(key + ".emptyRange", field.selectedTextRange?.isEmpty ?? true)
+    if let range = field.selectedTextRange {
+        let start: UITextPosition = range.start
+        let end: UITextPosition = range.end
+        r.record(key + ".emptyBetweenEnds", field.textRange(from: start, to: end)?.isEmpty ?? true)
+    }
 }
 
 private final class Resigner: NSObject, UITextFieldDelegate {

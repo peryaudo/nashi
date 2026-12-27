@@ -69,9 +69,11 @@ insertion or deletion to distinguish those cases.
 
 ## API inventory coverage
 
-The selection probes exercise the field's position and range methods and read
-`UITextRange.isEmpty`. They do not read `UITextRange.start` or `end`. The
-`UIKit/UITextField` target-area lint requires compile coverage for both
-endpoints. It also requires a complete `UITextField` member inventory.
-`api-docs/UIKit.json` still marks that inventory incomplete. The selection
-recordings cover only a subset of the type's members.
+`api-docs/UIKit.json` lists the members and conformances that the documentation
+page of `UITextField` names, with those of `UITextField.ViewMode`
+([UITextField](https://developer.apple.com/documentation/uikit/uitextfield)).
+`compile_UITextField_inventory_members` and
+`compile_UITextField_inventory_conformances` give compile coverage for the
+current ones, and `editing_views_with_selection` reads `UITextRange.start` and
+`end`. The three editing message structures are listed as types; their own
+members are not transcribed.

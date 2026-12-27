@@ -17566,7 +17566,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uitextfield",
       "area": "UIKit/UITextField",
       "compileProbe": "UIKit/TouchEvents/compile_type_UITextField",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "UITextField:UIKeyInput",
@@ -37036,7 +37036,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextrange/start",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
     },
     {
       "name": "UITextRange.end",
@@ -37050,7 +37051,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextrange/end",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
     },
     {
       "name": "UITextRange.isEmpty",
@@ -66185,6 +66187,1220 @@
       "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/autocapitalizationtype",
       "area": "UIKit/UITextField",
       "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "UITextField.attributedText",
+      "kind": "property",
+      "declaration": "@NSCopying var attributedText: NSAttributedString? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/attributedtext",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.attributedPlaceholder",
+      "kind": "property",
+      "declaration": "@NSCopying var attributedPlaceholder: NSAttributedString? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/attributedplaceholder",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.defaultTextAttributes",
+      "kind": "property",
+      "declaration": "var defaultTextAttributes: [NSAttributedString.Key : Any] { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/defaulttextattributes",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.typingAttributes",
+      "kind": "property",
+      "declaration": "var typingAttributes: [NSAttributedString.Key : Any]? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/typingattributes",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.adjustsFontSizeToFitWidth",
+      "kind": "property",
+      "declaration": "var adjustsFontSizeToFitWidth: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/adjustsfontsizetofitwidth",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.minimumFontSize",
+      "kind": "property",
+      "declaration": "var minimumFontSize: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/minimumfontsize",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.sizingRule",
+      "kind": "property",
+      "declaration": "var sizingRule: UILetterformAwareSizingRule { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiletterformawareadjusting/sizingrule",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.isEditing",
+      "kind": "property",
+      "declaration": "var isEditing: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/isediting",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.clearsOnBeginEditing",
+      "kind": "property",
+      "declaration": "var clearsOnBeginEditing: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/clearsonbeginediting",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.clearsOnInsertion",
+      "kind": "property",
+      "declaration": "var clearsOnInsertion: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/clearsoninsertion",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.allowsEditingTextAttributes",
+      "kind": "property",
+      "declaration": "var allowsEditingTextAttributes: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/allowseditingtextattributes",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.didEndEditingReasonUserInfoKey",
+      "kind": "property",
+      "declaration": "nonisolated class let didEndEditingReasonUserInfoKey: String",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreasonuserinfokey",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.textDidBeginEditingNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let textDidBeginEditingNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/textdidbegineditingnotification",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.textDidChangeNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let textDidChangeNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/textdidchangenotification",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.textDidEndEditingNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let textDidEndEditingNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/textdidendeditingnotification",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.background",
+      "kind": "property",
+      "declaration": "var background: UIImage? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/background",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.disabledBackground",
+      "kind": "property",
+      "declaration": "var disabledBackground: UIImage? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/disabledbackground",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.clearButtonMode",
+      "kind": "property",
+      "declaration": "var clearButtonMode: UITextField.ViewMode { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/clearbuttonmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.leftView",
+      "kind": "property",
+      "declaration": "var leftView: UIView? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/leftview",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.leftViewMode",
+      "kind": "property",
+      "declaration": "var leftViewMode: UITextField.ViewMode { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/leftviewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.rightView",
+      "kind": "property",
+      "declaration": "var rightView: UIView? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/rightview",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.rightViewMode",
+      "kind": "property",
+      "declaration": "var rightViewMode: UITextField.ViewMode { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/rightviewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode",
+      "kind": "enum",
+      "declaration": "enum ViewMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextField.ViewMode.never",
+      "kind": "case",
+      "declaration": "case never",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode/never",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode.whileEditing",
+      "kind": "case",
+      "declaration": "case whileEditing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode/whileediting",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode.unlessEditing",
+      "kind": "case",
+      "declaration": "case unlessEditing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode/unlessediting",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode.always",
+      "kind": "case",
+      "declaration": "case always",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode/always",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode/init(rawvalue:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.drawPlaceholder(in:)",
+      "kind": "method",
+      "declaration": "func drawPlaceholder(in rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/drawplaceholder(in:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.borderRect(forBounds:)",
+      "kind": "method",
+      "declaration": "func borderRect(forBounds bounds: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/borderrect(forbounds:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.editingRect(forBounds:)",
+      "kind": "method",
+      "declaration": "func editingRect(forBounds bounds: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/editingrect(forbounds:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.clearButtonRect(forBounds:)",
+      "kind": "method",
+      "declaration": "func clearButtonRect(forBounds bounds: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/clearbuttonrect(forbounds:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.leftViewRect(forBounds:)",
+      "kind": "method",
+      "declaration": "func leftViewRect(forBounds bounds: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/leftviewrect(forbounds:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.rightViewRect(forBounds:)",
+      "kind": "method",
+      "declaration": "func rightViewRect(forBounds bounds: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/rightviewrect(forbounds:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.drawText(in:)",
+      "kind": "method",
+      "declaration": "func drawText(in rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/drawtext(in:)",
+      "area": "UIKit/UITextField"
+    },
+    {
+      "name": "UITextField.inputView",
+      "kind": "property",
+      "declaration": "var inputView: UIView? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/inputview",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.inputAccessoryView",
+      "kind": "property",
+      "declaration": "var inputAccessoryView: UIView? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/inputaccessoryview",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.interactionState",
+      "kind": "property",
+      "declaration": "var interactionState: Any { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/interactionstate",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.TextDidBeginEditingMessage",
+      "kind": "struct",
+      "declaration": "struct TextDidBeginEditingMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/textdidbegineditingmessage",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITextField.TextDidChangeMessage",
+      "kind": "struct",
+      "declaration": "struct TextDidChangeMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/textdidchangemessage",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITextField.TextDidEndEditingMessage",
+      "kind": "struct",
+      "declaration": "struct TextDidEndEditingMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/textdidendeditingmessage",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITextField.ViewMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.ViewMode : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.ViewMode : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.ViewMode : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.ViewMode : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.ViewMode : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField.ViewMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextField.ViewMode : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/viewmode",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_members"
+    },
+    {
+      "name": "UITextField:CALayerDelegate",
+      "kind": "conformance",
+      "declaration": "extension UITextField : CALayerDelegate",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:CLBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : CLBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField"
+    },
+    {
+      "name": "UITextField:CMBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : CMBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField"
+    },
+    {
+      "name": "UITextField:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UITextField : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:Copyable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : Copyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UITextField : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UITextField : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:Escapable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : Escapable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UITextField : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UITextField : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:NSTouchBarProvider",
+      "kind": "conformance",
+      "declaration": "extension UITextField : NSTouchBarProvider",
+      "availability": {
+        "iOS": null,
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField"
+    },
+    {
+      "name": "UITextField:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextField : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIAccessibilityIdentification",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIActivityItemsConfigurationProviding",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIActivityItemsConfigurationProviding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIAppearance",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIAppearance",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIAppearanceContainer",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIAppearanceContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIContentSizeCategoryAdjusting",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIContentSizeCategoryAdjusting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIContextMenuInteractionDelegate",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIContextMenuInteractionDelegate",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UICoordinateSpace",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UICoordinateSpace",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIDynamicItem",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIDynamicItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIFocusEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIFocusEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIFocusItem",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIFocusItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIFocusItemContainer",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIFocusItemContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UILargeContentViewerItem",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UILargeContentViewerItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UILetterformAwareAdjusting",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UILetterformAwareAdjusting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIPasteConfigurationSupporting",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIPasteConfigurationSupporting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIPopoverPresentationControllerSourceItem",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIPopoverPresentationControllerSourceItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIResponderStandardEditActions",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIResponderStandardEditActions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UITextDraggable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UITextDraggable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UITextDroppable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UITextDroppable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UITextInput",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UITextInput",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UITextPasteConfigurationSupporting",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UITextPasteConfigurationSupporting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UITraitChangeObservable",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UITraitChangeObservable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UITraitEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UITraitEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
+    },
+    {
+      "name": "UITextField:UIUserActivityRestoring",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIUserActivityRestoring",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_inventory_conformances"
     },
     {
       "name": "UIScene.didEnterBackgroundNotification",
