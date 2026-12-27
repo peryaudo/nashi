@@ -35,9 +35,33 @@ The scroll view's clip is a rectangle and has no time of its own; it is what mad
 coverage of glyph outlines takes about 800 ms and that of the twelve outlines of the rows 285 ms; the fills of the rows and
 circles take next to nothing.
 
-In the human's app, with the first change below already made, the screen behind a tab spent most of a second picture's time
-on shadows that were blurred again (10 planes, 360 ms of processor time), then on images put on layers, 6 of the screen's
-width and 56 small ones (some 250 ms).
+### The screen behind a tab of the human's app
+
+The same profile of the screen behind one tab of the human's app, on the code before any change here, and after all of
+them, at loads of 40 to 200. "Put on" is an image laid on at its size; a large source has over 500,000 pixels.
+
+| Part | First before | Second before | First after | Second after |
+|---|---|---|---|---|
+| Ending a group (a layer with a shadow) on the screen's bitmap | 5707, 14 | 5702, 14 | 38, 14 | 41, 14 |
+| PNG | 924, 1 | 901, 1 | 929, 1 | 925, 1 |
+| Shadows: the blur | 384, 10 | 375, 10 | 266, 10 | none |
+| Fills and outlines of shapes, those of layers' backgrounds among them | 355, 102 | 84, 16 | 353, 102 | 86, 16 |
+| Images put on, small | 225, 68 | 129, 44 | 241, 68 | 73, 44 |
+| Texts painted | 210, 62 | 8, 2 | 204, 62 | 7, 2 |
+| Images put on, large | 171, 6 | 112, 4 | 186, 6 | 75, 4 |
+| Other pictures painted when read | 84, 37 | none | 87, 37 | none |
+| Shadows: reading the alpha and laying it under | 77, 14 | 72, 14 | 63, 14 | 62, 14 |
+| Images scaled or tiled | 58, 20 | 52, 20 | 69, 20 | 22, 20 |
+| The rest of putting layers together | 27 | 25 | 26 | 23 |
+| Clips and masks | 22, 4 | 22, 4 | 22, 4 | 22, 4 |
+| Beginning a group | 20, 14 | 11, 14 | 20, 14 | 12, 14 |
+| Tinting images | 9, 4 | 10, 4 | 9, 4 | 9, 4 |
+| Status bar and home indicator | 3 | 1 | 2 | 1 |
+| Groups for opacity | none | none | none | none |
+
+Images put on at their size include those placed a fraction of a pixel off, which are sampled, and so kept, like scaled ones.
+The only part above a tenth of the first picture before the changes, the PNG aside, was the ending of groups: 5.7 of 7.2 s. The
+next, the blur of shadows, was a twentieth.
 
 ## What was made cheaper
 
@@ -49,6 +73,7 @@ The only part above a tenth of the first picture was the ending of groups.
 - **Finding what casts a shadow.** A clear row of the group is told by one comparison.
 - **Keeping shadows.** The last 8 blurred planes were kept, fewer than a screen of decorated rows has, so each picture
   blurred all of them anew.
+- **Keeping samples.** An image that is scaled, turned, tiled or placed between pixels was sampled at every picture.
 
 ## What is kept
 
@@ -58,34 +83,45 @@ The only part above a tenth of the first picture was the ending of groups.
 | The picture of a shape | its path, fill or stroke, color or gradient, region and scale | one for each view that draws a shape, of at most the region the window can show |
 | The picture of a text | its text, font, layout, color, lines and scale | 64 MiB for plain texts and as much for gradient ones, then the store starts over |
 | The coverage of a curved fill or stroke | its path, rule and bitmap size | 16 MiB and 64 entries |
+| The samples of an image that a draw scales, turns, tiles, maps or places between pixels | the image's format and bytes, the rectangle, transform, alpha and quality, the clip over the draw's box, and for a mapped image all its map follows from | 64 MiB and 512 entries, the longest unused dropped first |
 
 Everything is found by the inputs that make it, never by what drew it, so a changed color, image, size, appearance or scale
 finds nothing kept for its old value. The layers are put together anew for every picture.
 
 With `NASHI_PAINT_COUNTS` in its environment an app writes, after each picture of the screen, how many pictures of shapes and
-texts it has painted and shadows it has blurred since it started:
-`nashi: painted shapes=N texts=N shadows=N`. `Tests/NashiBuildTests/test_unchanged_picture.py` holds these counts for an
-unchanged screen (nothing), after one row has changed color (one shape) and after a scroll by one row (no shape, the four
-texts of what comes into view, and the shadows of what was clipped away before), and compares the picture after each change
-with that of a process that has kept nothing.
+texts it has painted, shadows it has blurred and image draws it has sampled since it started:
+`nashi: painted shapes=N texts=N shadows=N images=N`. `Tests/NashiBuildTests/test_unchanged_picture.py` holds these counts for an unchanged screen (nothing), after one row has
+changed color (one shape) and after a scroll by one row (no shape, the four texts of what comes into view, the shadows of
+what was clipped away before, and the 24 text pictures that lie between pixels, sampled at their new places), and compares
+the picture after each change with that of a process that has kept nothing.
+
+Samples are kept for draws of the normal mode on 8-bit RGBA bitmaps, which the screen and its groups are. Other draws sample
+at each picture.
 
 ## Reached
 
-The first and second screenshot of the screen measured, in processor seconds, `full` builds without the timers, at loads of
-33 to 77:
+The first and second screenshot of the screen measured, in processor seconds, `full` builds without the timers, the code
+before at loads of 34 to 54 and the code now at about 160:
 
 | | Before | Now | Now against before, PNG (0.43 s) left out of both |
 |---|---|---|---|
-| First picture | 14.9 | 3.0 | 0.18 |
-| Second, nothing changed | 13.4 | 1.2 | 0.06 |
+| First picture | 16.2 | 3.5 | 0.20 |
+| Second, nothing changed | 16.2 | 1.0 | 0.04 |
 
 Every sample of the first, the second, the picture with a row changed and the scrolled one is the same as before.
 
-In the human's app the screen behind a tab went from 7.1 to 2.2 s for the first picture and from 7.1 to 1.5 s for the second,
-a chat from 2.0 to 1.8 s and from 1.4 to 1.3 s.
+In the human's app the screen behind a tab went from 7.1 s to between 2.2 and 2.6 s for the first picture and from 7.1 to 1.4 s for the
+second, with every sample the same. A chat takes 1.8 to 1.9 s and 1.3 to 1.4 s against 2.0 and 1.4 s before; more than half of
+each is the PNG.
 
 ## What is left
 
-A second picture spends its time putting layers together (the pictures of shapes and texts, the tiled image, which is
-sampled at each picture), laying shadows under 64 groups of the screen's size, and writing the PNG. A frame of a moving canvas
-and the PNG are the item `SwiftUI/FrameCostRest`.
+A second picture spends its time putting layers together (the pictures of shapes and texts and the kept samples), laying
+shadows under groups of the screen's size, filling the rounded backgrounds of layers (86 ms in the human's app: the coverage of
+one as large as the screen is above what is kept), tinting images anew (9 ms there) and writing the PNG. A frame of a moving
+canvas and the PNG are the item `SwiftUI/FrameCostRest`.
+
+## Seen on the way
+
+`Image(uiImage:).resizable(resizingMode: .tile)` without cap insets is drawn stretched over its frame, not tiled, so the
+tiled image of the screen measured is one scaled image. No recording here says what iOS shows.
