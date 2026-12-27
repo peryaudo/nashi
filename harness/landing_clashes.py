@@ -12,11 +12,15 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
 import sys
 import tempfile
 import time
 
+from land_trial import Budget, BudgetExceeded, bounded_command, tried
+
+COMPARISON_WALL_S = 595
+GIT_CPU_S = 30
+DECLARATIONS_CPU_S = 60
 WAIT_S = 2 * 3600
 WAIT_VARIABLE = "NASHI_LANDING_CLASH_WAIT_S"
 # api-docs kind -> tools/swift-decls kind; the other kinds are spelled alike.
@@ -32,11 +36,21 @@ class Unparsed(ClashError):
     """A file that `make check` judges does not parse: a source or an api-docs document."""
 
 
-def git(repo, *args):
+class ComparisonTimeout(ClashError):
+    """A command in the declaration comparison exhausted its budget."""
+
+
+def command(argv, cpu, label, **options):
     try:
-        done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, timeout=30)
-    except (OSError, subprocess.TimeoutExpired) as error:
-        raise ClashError(f"git {args[0]} could not run: {error}") from error
+        return bounded_command(argv, budget=Budget(COMPARISON_WALL_S, cpu), **options)
+    except BudgetExceeded as error:
+        raise ComparisonTimeout(f"{label} {error}") from error
+    except OSError as error:
+        raise ClashError(f"{label} could not run: {error}") from error
+
+
+def git(repo, *args):
+    done = command(["git", "-C", str(repo), *args], GIT_CPU_S, f"git {args[0]}")
     if done.returncode:
         raise ClashError(f"git {args[0]} failed (exit {done.returncode}): "
                          + done.stderr.decode(errors="replace").strip()[-500:])
@@ -107,11 +121,8 @@ def declarations(repo, tool, revision, paths):
                 written.append(name)
         if not written:
             return counts, files
-        try:
-            done = subprocess.run([str(tool), *written], cwd=temp, capture_output=True, text=True,
-                                  errors="replace", timeout=60)
-        except (OSError, subprocess.TimeoutExpired) as error:
-            raise ClashError(f"tools/swift-decls could not run: {error}") from error
+        done = command([str(tool), *written], DECLARATIONS_CPU_S, "tools/swift-decls",
+                       cwd=temp, text=True, errors="replace")
         if done.returncode:
             said = done.stderr.strip()[-500:]
             kind = Unparsed if "the parser reports syntax errors" in said else ClashError
@@ -246,7 +257,7 @@ def held(stream):
 class Landing:
     """One landing's record, held until the merge or process exit."""
 
-    def __init__(self, root, wt, item):
+    def __init__(self, root, wt, item, trial_counts):
         self.root, self.wt, self.item = root, wt, item
         self.directory = Path(root, ".git", "nashi-landing")
         self.lock = Path(root, ".git", "nashi-landing.lock")
@@ -256,6 +267,7 @@ class Landing:
         self.trials_failed = []
         self.compared_waits = set()
         self.wait_seconds = 0.0
+        self.trial_counts = trial_counts
 
     def register(self, tip, mine):
         """Writes this landing's record and returns the earlier live ones, each as (its open record,
@@ -310,24 +322,30 @@ class Landing:
             self.record.flush()
         return earlier
 
-    def wait(self, redact, before_wait=lambda: None):
+    def wait(self, tip, base, redact, before_wait=lambda: None):
         """Compares and waits. Returns (clashes, seconds waited); no clashes means no wait.
 
         `redact` makes the conflicting paths of a trial fit to be told. `before_wait`
         gives up check admission before waiting on any peer."""
-        import land_trial
         import landing_line
         value = os.environ.get(WAIT_VARIABLE, str(WAIT_S))
         if not (value.isascii() and value.isdigit() and 0 < int(value) <= WAIT_S):
             raise ClashError(f"{WAIT_VARIABLE} must be an integer from 1 to {WAIT_S}")
-        try:
-            mine = of_branch(self.wt, lambda: reader(self.wt, self.root), "HEAD", Names(self.wt))
-        except Unparsed as error:
-            # make check judges such a tip; there are no declarations to compare.
-            self.unread, mine = str(error), []
-            log(f"declarations not compared: {error}")
-        tip = git(self.wt, "rev-parse", "HEAD").decode().strip()
-        base = git(self.wt, "merge-base", "refs/heads/main", tip).decode().strip()
+        mine = []
+        for attempt in range(2):
+            try:
+                mine = of_branch(self.wt, lambda: reader(self.wt, self.root), tip, Names(self.wt))
+                break
+            except ComparisonTimeout as error:
+                if attempt == 0:
+                    log(f"retrying the declaration comparison: {error}")
+                    continue
+                self.unread = f"the second declaration comparison timed out: {error}"
+            except Unparsed as error:
+                # make check judges such a tip.
+                self.unread = str(error)
+            log(f"declarations not compared: {self.unread}")
+            break
         earlier = self.register(tip, mine)
         if earlier:
             rank, self.rank_unread = landing_line.first_rank(self.root)
@@ -344,10 +362,10 @@ class Landing:
                 continue
             stops = None
             if theirs is not None:
-                stops, failed = land_trial.tried(self.wt, tip, base, theirs)
+                stops, failed = tried(self.wt, tip, base, theirs, self.trial_counts)
                 if failed:
                     self.trials_failed.append(f"{clash['item']}: {failed}")
-                    log(f"the rebase onto the landing of {clash['item']} was not tried")
+                    log(f"the rebase trial onto {clash['item']} gave no answer after two attempts; going on")
             if stops:
                 clash["files"] = redact(stops)
             if clash["declarations"] or stops:

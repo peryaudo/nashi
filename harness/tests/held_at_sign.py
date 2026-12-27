@@ -85,14 +85,17 @@ def trial_limits(sign):
         return (REAL() if began is None else began) - stood
 
     class Popen(subprocess.Popen):
-        def __init__(self, *args, **options):
+        def __init__(self, argv, **options):
             nonlocal began
-            if options.get("start_new_session") and began is None and held():
+            # The declaration comparison also starts commands in new sessions.
+            self.is_trial = Path(sys.argv[0]).name == "land_trial.py" or (
+                len(argv) > 2 and Path(argv[2]).name == "land_trial.py")
+            if self.is_trial and options.get("start_new_session") and began is None and held():
                 began = REAL()
-            super().__init__(*args, **options)
+            super().__init__(argv, **options)
 
         def communicate(self, input=None, timeout=None):
-            while timeout is not None and held():
+            while self.is_trial and timeout is not None and held():
                 try:
                     return super().communicate(input, timeout=POLL)
                 except subprocess.TimeoutExpired:

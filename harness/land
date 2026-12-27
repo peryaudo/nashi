@@ -919,7 +919,8 @@ def main():
     if status:
         paths, protected = dirty_paths(root, item, status)
         return end("dirty", paths=paths, protected=protected)
-    landing = landing_clashes.Landing(root, wt, item)
+    trial_counts = answer["trials"] = dict(made=0, repeated=0, given_up=0)
+    landing = landing_clashes.Landing(root, wt, item, trial_counts)
     # A landing that was killed after its group brought main to its commit has nothing left to judge.
     if record := landing_group.merged(root, item, head_of(wt)):
         return landed_with_a_group(record)
@@ -978,7 +979,8 @@ def main():
                 return result
             refreshed = False
             try:
-                clashes, seconds = landing.wait(lambda paths: redacted(root, item, paths), leave_check_line)
+                clashes, seconds = landing.wait(
+                    head_of(wt), built, lambda paths: redacted(root, item, paths), leave_check_line)
             except (landing_clashes.ClashError, OSError) as error:
                 leave_check_line()
                 return end("error", reason=f"could not compare the declarations of landing items: {error}")
@@ -1015,7 +1017,8 @@ def main():
                            env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1", NASHI_KEPT_BUILD=wt))
             if target == "check":
                 try:
-                    status, early, failed = land_trial.watched(["make", target], root, wt, built, **options)
+                    status, early, failed = land_trial.watched(
+                        ["make", target], root, wt, built, trial_counts, **options)
                 finally:
                     leave_check_line()
                 if failed:

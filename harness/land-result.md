@@ -128,9 +128,10 @@ Before `make check`, a landing waits for an earlier live landing that brings a
 public declaration it brings too, or with whose tip on main its own would not
 replay, and rebases again, as [landing-clashes.md](landing-clashes.md)
 states. Its report has `clash_wait_s` and `clashes`. `clash_unread` says that
-a source file or an `api-docs` document did not parse and no declarations were
-compared, and `clash_trial_failed` why a rebase onto an earlier landing was
-not tried. A comparison that cannot be made is `error`.
+the declaration comparison was omitted after a second timeout or because a
+source file or an `api-docs` document did not parse. `clash_trial_failed` says
+why two trials onto an earlier landing yielded no answer. Other errors in the
+comparison still end the landing.
 
 ## Groups
 
@@ -195,9 +196,11 @@ replayed on. The drivers find there the state of a rebase they read,
 (the new main). It works in a bare repository that borrows the objects of
 the item's, in a directory `nashi-trial-*` of the worktree's git
 directory: it writes no ref, no worktree and no object of the repository.
-It takes neither a build slot nor the lock of main. It ends within 30
-seconds or is given up, removes its directory, and ends at once when the
-landing does; the next trial removes what a killed one left. A merge
+It takes neither a build slot nor the lock of main. A trial budgets 30
+seconds of processor time across the trial, Git and Git's children. It has
+595 seconds of elapsed time plus time to terminate and reap processes,
+bounded to ten minutes in total. It removes its directory and ends when
+the landing does. The next trial removes what a killed one left. A merge
 driver must be named by a path that does not depend on the directory it
 runs in, as `tools/setup` registers Nashi's.
 
@@ -216,8 +219,16 @@ its stop, redacted as `paths` of a dirty report are. The report has no
 or replay is made of it. If that rebase does not stop after all, the
 check starts again on the new tip.
 
-When the trial cannot be made, or passes its 30 seconds, the check runs
-on and `trial_failed` says why. `make check-records` is not watched.
+When a trial gives no answer, the check runs on and `trial_failed` gives the
+most recent trial diagnostic. The landing tries the same main again after one
+minute, doubling the delay after each unanswered attempt up to ten minutes.
+A new main replaces the pending retry and starts with the one-minute delay.
+At most one trial runs at a time. `make check-records` is not watched.
+
+The report's `trials` object counts `made`, `repeated` and `given_up`
+across the pre-check and in-check trials. Repeats count toward `made`.
+`given_up` counts comparisons abandoned after the pre-check retry or
+abandoned during the check because main moved or the check ended.
 
 ## A passed check kept through a conflict in record files
 

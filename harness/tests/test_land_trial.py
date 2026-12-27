@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 import unittest
+from unittest import mock
 
 sys.path.append(str(Path(__file__).resolve().parent))
 import held_at_sign
@@ -38,6 +39,47 @@ def alive(pid):
     except (FileNotFoundError, ProcessLookupError):
         return False
     return state != "Z"
+
+
+class TrialScheduleTests(unittest.TestCase):
+    def test_backoff_grows_and_resets_for_a_new_main(self):
+        now = 0
+        check = mock.Mock(returncode=None, pid=1)
+        starts = []
+        counts = dict(made=0, repeated=0, given_up=0)
+
+        def tick(**_):
+            nonlocal now
+            now += 1
+            if now >= 400:
+                return 0
+            raise subprocess.TimeoutExpired("check", land_trial.POLL_S)
+
+        def read(argv, **_):
+            if argv[-1] == "HEAD":
+                return subprocess.CompletedProcess(argv, 0, "tip\n", "")
+            main = "first" if now < 210 else "second"
+            return subprocess.CompletedProcess(argv, 0, main + "\n", "")
+
+        def start(wt, tip, main):
+            starts.append((now, main))
+            return mock.Mock(returncode=0, **{"poll.return_value": 0})
+
+        check.wait.side_effect = tick
+        with mock.patch.multiple(land_trial, enable_subreaper=mock.DEFAULT, wait_for_orphans=mock.DEFAULT,
+                                 stop_check=mock.DEFAULT, start=start) as calls, \
+                mock.patch.object(land_trial.time, "monotonic", side_effect=lambda: now), \
+                mock.patch.object(land_trial.subprocess, "run", side_effect=read), \
+                mock.patch.object(land_trial.subprocess, "Popen", return_value=check), \
+                mock.patch.object(land_trial, "answer_of", side_effect=[
+                    (None, "first failure"), (None, "second failure"), ([], None),
+                    (None, "failure on new main"), (["source"], None)]):
+            result = land_trial.watched(["check"], "root", "wt", "original", counts)
+        self.assertEqual(starts, [(20, "first"), (81, "first"), (202, "first"),
+                                  (222, "second"), (283, "second")])
+        self.assertEqual(result, (None, dict(main="second", paths=["source"]), "failure on new main"))
+        self.assertEqual(counts, dict(made=5, repeated=3, given_up=0))
+        calls["stop_check"].assert_called_once_with(check)
 
 
 class LandTrialTests(unittest.TestCase):
@@ -147,7 +189,9 @@ class LandTrialTests(unittest.TestCase):
         self.assertNotIn("early", report)
 
     def test_the_times_are_those_of_the_rule(self):
-        self.assertEqual((land_trial.LOOK_S, land_trial.TRIAL_S), (20, 30))
+        self.assertEqual((land_trial.LOOK_S, land_trial.TRIAL_CPU_S, land_trial.RETRY_S), (20, 30, 60))
+        self.assertEqual(land_trial.TRIAL_S + 2 * land_trial.END_S, 599)
+        self.assertGreater(land_trial.MAX_RETRY_S, land_trial.RETRY_S)
 
     def test_a_conflict_ends_the_check_and_only_what_the_landing_started(self):
         self.item(self.ours())
@@ -205,6 +249,54 @@ class LandTrialTests(unittest.TestCase):
         first = (self.root / ".git/first-main").read_text().strip()
         self.assertEqual(self.trials(), [first, self.git("rev-parse", "main").strip()])
         self.assert_nothing_left()
+
+    def test_the_same_main_is_retried_and_the_second_trial_finds_the_conflict(self):
+        self.patch("\nRETRY_S = 60\n", f"\nRETRY_S = {LOOK} * 2\n")
+        self.git("commit", "-qm", "shorten the trial retry delay", "--", "harness/land_trial.py")
+        self.item(self.ours(path="lib/hooked.txt"))
+        self.write(".git/driver-does",
+                   f'if [ ! -f "{self.root}/.git/first-attempt" ]; then '
+                   f'touch "{self.root}/.git/first-attempt"; exit 129; fi\nexit 1\n')
+        self.check_does(self.theirs("lib/hooked.txt"), f"sleep {SLEEP}")
+        report = self.land()
+        self.assert_ended(report, ("lib/hooked.txt",))
+        self.assertEqual(self.trials(), [self.git("rev-parse", "main").strip()] * 2)
+        self.assertEqual(report["trials"], dict(made=2, repeated=1, given_up=0))
+        self.assert_nothing_left()
+
+    def test_the_new_main_takes_the_place_of_an_unanswered_trial(self):
+        self.item(self.ours(path="lib/hooked.txt"))
+        fd = self.root / ".git"
+        wait_for_move = self.wait_until(f'[ -f "{fd}/moved" ]')
+        self.write(".git/driver-does",
+                   f'if [ ! -f "{fd}/moved" ]; then touch "{fd}/first-attempt"; '
+                   f'{wait_for_move}; exit 129; fi\nexit 1\n')
+        self.check_does(self.theirs("lib/hooked.txt"),
+                        self.wait_until("[ -f .git/first-attempt ]"),
+                        "git rev-parse main > .git/first-main", self.writes("lib/new.txt", "new\n"),
+                        "touch .git/moved", f"sleep {SLEEP}")
+        report = self.land()
+        self.assert_ended(report, ("lib/hooked.txt",))
+        self.assertEqual(self.trials(), [(fd / "first-main").read_text().strip(),
+                                         self.git("rev-parse", "main").strip()])
+        self.assertEqual(report["trials"], dict(made=2, repeated=0, given_up=1))
+        self.assert_nothing_left()
+
+    def test_waiting_for_git_does_not_spend_the_cpu_budget(self):
+        real_git = shutil.which("git")
+        self.assertIsNotNone(real_git)
+        wrapper = self.root / "fake-bin/git"
+        wrapper.parent.mkdir()
+        wrapper.write_text(f'#!/bin/sh\nsleep 0.5\nexec "{real_git}" "$@"\n')
+        wrapper.chmod(0o755)
+        allowed_cpu = 0.2
+        budget = land_trial.Budget(HANG_LIMIT, allowed_cpu)
+        repo = land_trial.Repository(budget, dict(os.environ, PATH=f"{wrapper.parent}:{os.environ['PATH']}"))
+        began = time.monotonic()
+        status, output = repo.git("--version")
+        self.assertEqual(status, 0)
+        self.assertTrue(output.startswith(b"git version "))
+        self.assertGreaterEqual(time.monotonic() - began, allowed_cpu)
 
     def test_a_conflict_in_a_record_file_alone_lets_the_check_run_on(self):
         self.item(self.ours(path="DECISIONS.md"))
@@ -300,7 +392,7 @@ class LandTrialTests(unittest.TestCase):
         self.assert_no_trial_directory_in_root()
 
     def test_a_trial_that_takes_too_long_is_given_up(self):
-        self.patch("TRIAL_S = 30", "TRIAL_S = 1")
+        self.patch("TRIAL_S = 595", "TRIAL_S = 1")
         # Both limits of the trial, in its process and in the landing, start at the driver's pid.
         self.patch("from run_reaper import shared_oracle\n", "from run_reaper import shared_oracle\n"
                    f"sys.path.append({str(held_at_sign.HERE)!r})\nimport held_at_sign\n"
@@ -339,8 +431,8 @@ class LandTrialTests(unittest.TestCase):
         self.assertEqual(len(self.left()), 1)
         os.killpg(process.pid, signal.SIGKILL)
         process.communicate(timeout=HANG_LIMIT)
-        # Well before the trial's own 30 seconds.
-        deadline = time.monotonic() + 10  # limit: below TRIAL_S, so that only the end of the landing explains it
+        # Well before the trial's elapsed-time backstop.
+        deadline = time.monotonic() + 10  # limit: below the elapsed backstop, so only the landing's end explains it
         while (self.left() or alive(int(driver.read_text()))) and time.monotonic() < deadline:
             time.sleep(0.05)
         self.assertFalse(alive(int(driver.read_text())))

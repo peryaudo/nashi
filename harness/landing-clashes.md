@@ -47,11 +47,12 @@ For each earlier live record with a `tip`, the landing tries by
 one is on main: the earlier tip is replayed onto the main under the landing's
 own tip, then the landing's tip onto the result, both as
 [land-result.md](land-result.md), "A conflict found while the check runs",
-states, with its limit of 30 seconds. A stop that needs a worker by the rule
-there is a conflict. A stop in record files or judged files alone is none.
-A trial that cannot be made or passes its limit, also because the earlier tip
-does not itself replay onto that main, makes nobody wait; the result says why
-in `clash_trial_failed`.
+states, within the same processor and elapsed-time budgets. A stop that needs
+a worker by the rule there is a conflict. A stop in record files or judged
+files alone is none. If a trial gives no answer, the landing tries it once
+more. With no answer after both attempts, the trial supplies no reason to
+wait and the report gives its diagnostic in `clash_trial_failed`. A shared
+public declaration still makes the landing wait.
 
 ## The wait
 
@@ -68,11 +69,14 @@ Then it seeks admission again, rebases, and compares against earlier
 landings whose tips it has not already waited for. A conflict of that
 rebase is reported before the check. It runs no build and no test while
 it waits. It writes what it waits for to the run's `log` and to
-standard error. A record that cannot be read, a missing reader or a failed
-command ends the landing with `error`. A source file or an `api-docs`
-document of the branch or of `main` that does not parse leaves the comparison
-of declarations out, since `make check` judges that tip; the result says so in
-`clash_unread`.
+standard error. Git gets 30 seconds of processor time per command and
+`tools/swift-decls` gets 60. Both count their descendants and have a
+595-second elapsed-time backstop. A timeout retries the declaration comparison
+once from the start. The landing omits the comparison after a second timeout
+and reports why in `clash_unread`. A source file or an `api-docs` document
+that does not parse also omits the comparison, since `make check` judges
+the tip. A malformed landing record, missing reader or other command failure
+ends the landing with `error`.
 
 The reader is `.build/debug/swift-decls` of the item's worktree, else of the
 root checkout. It is needed only where a Swift file under `Sources/`
@@ -94,3 +98,25 @@ The first Work task of a run lists what every other item branch checked out
 under `.worktrees/` brings, as information. A branch whose declarations
 cannot be read is named with the reason. A list above 4096 bytes is a file
 in `harness/state/task-inputs/`.
+
+## Load measurements
+
+Three samples per condition. Values below are the smallest elapsed and CPU
+times in seconds, measured separately. The loaded commands shared processors
+0–3 of 32 with 40 busy loops under ADR-0382 decision (7). The baseline used
+all 32 available processors with no added loops.
+
+| Workload | Baseline elapsed / CPU | With loops elapsed / CPU |
+| --- | ---: | ---: |
+| Git source diff with no changed sources | 0.0078 / 0.0036 | 0.0340 / 0.0032 |
+| Git recursive Sources tree listing | 0.0078 / 0.0059 | 0.0658 / 0.0047 |
+| Built Swift declaration reader over the top-level UIKit Swift sources | 1.7172 / 1.6879 | 19.8450 / 1.9133 |
+| Original trial replaying two commits, the second conflicting | 0.5640 / 0.1262 | 0.7181 / 0.1231 |
+| Trial with processor budgets, same replay | 0.7709 / 0.1416 | 0.8029 / 0.1278 |
+
+The one-minute host load was 17.7–18.2 during the Git and Swift measurements
+and 165.4–167.6 during the alternating original and updated replay runs. The
+Swift reader took the longest and showed the largest absolute increase in
+elapsed time. Git also spent several times longer waiting for CPU in the
+confined runs. These samples did not reproduce the recorded 30-second trial
+timeouts.

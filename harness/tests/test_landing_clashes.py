@@ -17,11 +17,13 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "harness"))
 sys.path.append(str(ROOT / "harness/tests"))
 import landing_clashes
+import land_trial
 from hang_limit import HANG_LIMIT
 import test_land_builds
 
@@ -41,6 +43,19 @@ def git(where, *args):
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
+
+
+class ComparisonBudgetTests(unittest.TestCase):
+    def test_elapsed_and_processor_limits_have_distinct_diagnostics(self):
+        argv = [sys.executable, "-c", f"import time; time.sleep({HANG_LIMIT})"]
+        with mock.patch.object(land_trial.time, "monotonic", side_effect=[0, HANG_LIMIT + 1]):
+            with self.assertRaisesRegex(landing_clashes.ComparisonTimeout, "git exceeded .* elapsed time"):
+                landing_clashes.command(argv, HANG_LIMIT, "git")
+        worker = "import time\nwhile time.process_time() < 2: pass"
+        argv = ["sh", "-c", '"$@" & wait', "reader", sys.executable, "-c", worker]
+        with self.assertRaisesRegex(landing_clashes.ComparisonTimeout,
+                                    "tools/swift-decls exceeded .* processor time"):
+            landing_clashes.command(argv, 0.25, "tools/swift-decls")
 
 
 class DeclarationTests(unittest.TestCase):
@@ -354,6 +369,26 @@ class LandingTests(LandingCase):
         self.assertNotIn("clashes", answers[winner])
         self.assertEqual([c["item"] for c in answers[waiter]["clashes"]], ["Demo/" + winner])
 
+    def test_a_declaration_timeout_is_retried_then_reported_without_ending_landing(self):
+        self.item("First", "Sources/first.swift", SHARED)
+        source = self.root / "harness/landing_clashes.py"
+        original = source.read_text()
+        needle = '        done = command([str(tool), *written], DECLARATIONS_CPU_S, "tools/swift-decls",'
+        self.assertEqual(original.count(needle), 1)
+        source.write_text(original.replace(needle,
+            f'        with open({str(self.root / ".git/comparisons")!r}, "a") as log_file:\n'
+            '            log_file.write("swift-decls\\n")\n'
+            '        raise ComparisonTimeout("tools/swift-decls exceeded its processor time")\n' + needle))
+        self.git("add", "--", "harness/landing_clashes.py")
+        self.git("commit", "-qm", "comparison stand-in", "--", "harness/landing_clashes.py")
+        self.write(".git/during-check-Demo_First", "touch .git/checking-First\n")
+        answer = self.finish(self.start("First"))
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertTrue((self.root / ".git/checking-First").exists())
+        self.assertEqual((self.root / ".git/comparisons").read_text().splitlines(), ["swift-decls"] * 2)
+        self.assertEqual(answer["clash_unread"],
+                         "the second declaration comparison timed out: tools/swift-decls exceeded its processor time")
+
     def test_a_declaration_both_only_use_makes_no_wait(self):
         use = "public func %s() { _ = Thing() }\n"
         self.item("First", "Sources/first.swift", use % "uses")
@@ -513,18 +548,41 @@ class ConflictTests(LandingCase):
         first, second = self.first_then_second_of_the_items()
         self.assert_waits_for_first(second)
 
+    def test_a_repeated_precheck_trial_finds_the_conflict(self):
+        source = self.root / "harness/land_trial.py"
+        original = source.read_text()
+        needle = "        stops = trial(wt, tip, onto, earlier)\n"
+        self.assertEqual(original.count(needle), 1)
+        source.write_text(original.replace(needle,
+            f'        marker = Path({str(self.root / ".git/first-attempt")!r})\n'
+            '        if earlier is not None and not marker.exists():\n'
+            '            marker.touch()\n'
+            '            sys.exit("first attempt could not answer")\n' + needle))
+        self.git("add", "--", "harness/land_trial.py")
+        self.git("commit", "-qm", "trial stand-in", "--", "harness/land_trial.py")
+        self.conflicting()
+        first, second = self.first_then_second_of_the_items()
+        self.assert_waits_for_first(second)
+        self.go("First")
+        self.assertEqual(self.finish(first)["status"], "merged")
+        answer = self.finish(second)
+        self.assertEqual(answer["status"], "conflict", answer)
+        self.assert_conflict_clash(answer)
+        self.assertEqual(answer["trials"], dict(made=2, repeated=1, given_up=0))
+
     def assert_nobody_waits(self, first, second, why):
         answer = self.finish(second)
         self.assertEqual(answer["status"], "merged", answer)
         self.assertNotIn("clashes", answer)
         self.assertIn("Demo/First: ", answer["clash_trial_failed"])
         self.assertIn(why, answer["clash_trial_failed"])
+        self.assertEqual(answer["trials"], dict(made=2, repeated=1, given_up=1))
         self.assertIsNone(first.poll())
 
     def test_a_trial_past_its_limit_makes_nobody_wait(self):
         source = self.root / "harness/land_trial.py"
-        self.assertEqual(source.read_text().count("TRIAL_S = 30\n"), 1)
-        source.write_text(source.read_text().replace("TRIAL_S = 30\n", "TRIAL_S = 0\n"))
+        self.assertEqual(source.read_text().count("TRIAL_S = 595\n"), 1)
+        source.write_text(source.read_text().replace("TRIAL_S = 595\n", "TRIAL_S = 0\n"))
         self.git("add", "--", "harness/land_trial.py")
         self.git("commit", "-qm", "a trial without time")
         self.conflicting()
