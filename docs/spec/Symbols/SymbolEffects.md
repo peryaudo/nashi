@@ -110,7 +110,8 @@ the only public way to tell values apart.
 - U5. Equal effects, options and configurations have equal hashes (`equal_effects_hash_alike`).
 - U6. Configurations are equal for equal effects and differ when the types or the choices differ, between
   `.bounce` and `.bounce.up` too (`configurations_compared`).
-- U7. The static `ReplaceSymbolEffect.downUp`, `offUp` and `upUp` equal `.replace`'s. `magic(fallback:)`
+- U7. The static `ReplaceSymbolEffect.downUp`, `offUp` and `upUp` each equal the corresponding
+  instance modifier on `.replace`, and each differs from bare `.replace`. `magic(fallback:)`
   is told apart by the fallback alone: the receiver's direction and layer choice do not count, and it
   differs from `.replace` in its configuration (`replace_directions`, `magic_replace_fallbacks`).
 - U8. `default` equals `speed(1)` and `repeat(nil)`, not `repeating` or `nonRepeating`. Each static member
