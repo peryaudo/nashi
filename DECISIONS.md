@@ -4,6 +4,16 @@ Format: number, date, purpose, situation, decision, rationale, rejected alternat
 
 Numbers are not reused. This file holds the decisions in force that nothing else states. The planner's daily review deletes an ADR that is no longer needed (PROMPT.md §4.6, ADR-0147): one that nothing outside this file cites, one whose rule is a tool with tests, one that records a single incident or a settled rule; an ADR that sources, the harness, `PROMPT.md` or `CLAUDE.md` cite by number goes only after the citation is rewritten, and an ADR that stays is reworded to read without the deleted one. The text of a deleted ADR is in git's history (those deleted on 2026-12-07 with the machinery the overhaul of ADR-0064 removed, cycles, shards, the merge queue, the build daemon and usage records, are on `backup/main-before-rewrite`). The order of the backlog and the reason an item waits are written in its line and its commit message, and an incident in the commit that answers it, not in an ADR. Where a kept ADR names a cycle, a shard or the queue, that is how the decision was reached then; the rules themselves are in `PROMPT.md` and the role prompts now, where an agent definition under `.claude/agents/` states each rule an ADR cites as R<n>.
 
+## ADR-0401 — The implementer runs on GPT-6.2-Sol in Codex again, at the model's default effort
+
+- Purpose: move the implementer to the model the human asked for on 2026-12-26 ("Can you switch the implementer to GPT 6.2 Sol? Use default reasoning effort level"). Source: that instruction to the console; PROMPT.md §4.4 (each role's model is written in its definition, and only the table's models are used).
+- Decision: `.claude/agents/nashi-implementer.md` names `model: gpt-6.2-sol` and `harness: codex`, as before ADR-0277, and no `effort:`, so Codex takes the model's own default (`low` in the model list that Codex CLI 0.177.1 keeps). `tools/lint-integrity` requires exactly this. Every other role stays as ADR-0277 and its amendments left it. This amends ADR-0277 for the implementer only.
+- Codex's own sandbox stays on; `.claude/hooks/codex.py` applies the hook's rules to every command and patch.
+- A Claude session cannot be continued in Codex. A step under way ends in its Claude session, and the next implementer step of that item begins a fresh Codex session with the whole task (`harness/agent-step.md`). No running item is cancelled for the switch.
+- A usage limit of Codex makes implementer steps wait for its reset (PROMPT.md §3); it last held five items for a day (ADR-0277).
+- Rejected: moving the probe author too, which ran on the same model before ADR-0277 (the human named the implementer only); naming an effort in the definition.
+- Not verified: how the model compares with Sonnet 5.6 on this project. The landings, the repeated Work steps and the stuck ends before and after the switch will show it.
+
 ## ADR-0395 — Target probes run on the virtual clock
 
 - Purpose: a probe that counts what happens in a span of time does not fail because the machine is busy (source: the console's request of 2026-12-26, 12:35; PROMPT.md §7.1, "Time is advanced by a virtual clock or by explicitly driving the RunLoop").
