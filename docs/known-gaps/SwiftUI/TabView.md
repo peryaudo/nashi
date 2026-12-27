@@ -49,6 +49,12 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 ## Window-tree probes with frame differences
 
+- `Tests/TabBarTreeApp/recorded-trees.json`, steps `turn`, `lines` and `longer`, record compact item widths of 78.33, 80,
+  173.33 and 66 points. The target sizes items with its substitute font and approximates compact symbol bounds by scaling
+  the upright bounds. The target uses one trailing-edge badge rule, while the recording puts the numeric badge at different
+  horizontal origins in the two image groups (382.67 and 381.33 for the label). Recordings with more compact symbols,
+  title lengths and badge widths would distinguish symbol alignment, font measurement and badge anchoring.
+
 - `tree_five_symbol_tabs` and `tree_selection_change` differ in horizontal symbol placement. The first and third image origins in
   the five-item tree are 47 and 186.5 on iOS and 46.33 and 187 on the target. The first and third in the selection tree are
   98 and 273 on iOS and 98.67 and 272.33 on the target. The target aligns the image to the screen's pixel grid around each

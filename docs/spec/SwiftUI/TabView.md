@@ -205,6 +205,13 @@ and in landscape, and from the nine public tree probes below. The probes record 
   end margins, and lay out 6 points, the image, 8 points, the title in 12-point medium, 12 points. The selected view takes the
   item's frame. Setting only the window's vertical size class to compact in portrait leaves the bar 83 points high, with upright
   item geometry (`tree_compact_height`).
+- In `Tests/TabBarTreeApp/recorded-trees.json`, `turn`, `lines` and `longer` show the same plate at (228, 338), 417.67 by 44,
+  in an 874 by 402 window. The selected view follows the first, second and third item with the same 36-point height and width
+  as the item. It holds a public view with two same-sized public descendants, the last with a NaN corner radius.
+  Both image groups show the star at 22.33 by 20.67 and the drawn images at their original 24 by 20. The image-only item places
+  its image 24 points from the leading edge and 18 from the trailing edge. Both groups of the title-only item have a 1-by-1
+  image at (5, 18) and begin the title at (14, 11), relative to the item. The badge starts at the item's top, near its trailing
+  edge, with 12-point text. The `turn-back` step restores the 402 by 874 window and the upright geometry.
 - A `List` or `ScrollView` reaching under the bar has three edge-effect views before its indicator. The first two match the
   scroll container's width, start 64.8 points above the bar and end with the screen. The second is black with alpha 0. The
   image starts 4.8 points lower, is 240 points wider than the container, and is centered vertically on the screen's bottom

@@ -29,6 +29,16 @@ internal import NashiRuntime
 
     var hasImage: Bool { picture != nil || symbol != nil }
     var imageSize: CGSize { symbol.map { SymbolBox($0).size } ?? picture?.size ?? .zero }
+
+    func imageSize(compact: Bool, scale: CGFloat) -> CGSize {
+        let size = imageSize
+        guard compact, symbol != nil else { return size }
+        // Compact items use a smaller symbol while retaining the symbol's proportions.
+        func reduced(_ dimension: CGFloat) -> CGFloat {
+            (dimension * (22.0 / 30) * scale).rounded() / scale
+        }
+        return CGSize(width: reduced(size.width), height: reduced(size.height))
+    }
 }
 
 // Internal Swift ABI entry point defined in UIKit/UILabel.swift.
@@ -186,20 +196,21 @@ private final class TabBarImageView: UIImageView {}
         func badgePlate(_ index: Int, tint: UIColor, foreground: Bool) -> UIView? {
             let item = items[index]
             guard let text = item.badge else { return nil }
-            let badge = foreground ? label(text, font: .systemFont(ofSize: 13), color: .white) : nashiMakeDrawnLabel(.zero)
+            let font = UIFont.systemFont(ofSize: compact ? 12 : 13)
+            let badge = foreground ? label(text, font: font, color: .white) : nashiMakeDrawnLabel(.zero)
             badge.text = text
-            badge.font = .systemFont(ofSize: 13)
+            badge.font = font
             badge.textColor = foreground ? .white : .clear
             badge.backgroundColor = .clear
             badge.tintColor = tint
             let written = (textWidth(badge) * scale).rounded(.up) / scale
             let badgeWidth = max(55.0 / 3, written + 8)
             // A badge overlaps its image's trailing edge; over a title alone it starts 4 points before the middle.
-            let middle = compact && item.hasImage ? frames[index].minX + 6 + item.imageSize.width / 2 : frames[index].midX
             let lead = item.hasImage ? item.imageSize.width / 2 - 14.0 / 3 : -4
-            let scaled = (middle + lead) * scale
+            let leftEdge = compact ? frames[index].maxX + 4 - badgeWidth : frames[index].midX + lead
+            let scaled = leftEdge * scale
             let left = (scaled + 0.001).rounded(.down) / scale
-            let pill = plate(CGRect(x: left - bar.minX, y: compact ? 2 : 6, width: badgeWidth, height: 55.0 / 3),
+            let pill = plate(CGRect(x: left - bar.minX, y: compact ? 4 : 6, width: badgeWidth, height: 55.0 / 3),
                              color: foreground ? .systemRed : .clear)
             let padding: CGFloat = foreground ? 0 : 1.5
             let verticalInset: CGFloat = foreground ? 0 : 2
@@ -299,12 +310,14 @@ private final class TabBarImageView: UIImageView {}
         return (frames, CGRect(x: barLeft, y: top, width: barRight - barLeft, height: Self.height))
     }
 
-    // 6 points, the image, 8 points, the title and 12 points; a title alone has 12 on both sides.
+    // An image without a title has wider insets than an image followed by a title.
     private func compactWidth(_ item: TabBarItem) -> CGFloat {
         let scale = UIScreen.main.scale
         let title = item.title.map { (textWidth(label($0, font: Self.compactTitleFont, color: .label)) * scale).rounded() / scale }
         guard item.hasImage else { return 24 + (title ?? 0) }
-        return 6 + item.imageSize.width + (title.map { 8 + $0 } ?? 0) + 12
+        let image = item.imageSize(compact: true, scale: scale)
+        guard let title else { return 24 + image.width + 18 }
+        return 6 + image.width + 8 + title + 12
     }
 
     /// The tint, or the accent color, as the bar shows it: darker in the light style and lighter in
@@ -351,6 +364,8 @@ private final class TabBarImageView: UIImageView {}
         let center = itemSize.width / 2
         let traits = environment.colorTraits
         let resolved = color.resolvedColor(with: traits)
+        let imageSize = item.imageSize(compact: compact, scale: scale)
+        let compactImageX: CGFloat = item.title == nil ? 24 : 6
         func show(_ image: UIImage, at frame: CGRect) {
             let view = shownOnly ? TabBarImageView(image: image) : UIImageView(image: image)
             view.tintColor = imageTint
@@ -362,26 +377,29 @@ private final class TabBarImageView: UIImageView {}
             // The bar takes the filled form where the set has one (memo D8). Where the symbol has no
             // recorded box, the icon takes a square of 22 points, a choice of the target's look.
             func drawn(_ name: String) -> UIImage? {
-                let ink = CGRect(x: (box.size.width - 22) / 2, y: (box.size.height - 22) / 2, width: 22, height: 22)
-                return SystemIcon.mark(named: name, pointSize: 17, weight: .regular, scale: .medium, size: box.size,
+                let inkSize: CGFloat = compact ? 16 : 22
+                let ink = CGRect(x: (imageSize.width - inkSize) / 2, y: (imageSize.height - inkSize) / 2,
+                                 width: inkSize, height: inkSize)
+                return SystemIcon.mark(named: name, pointSize: compact ? 12 : 17, weight: .regular, scale: .medium, size: imageSize,
                                        color: resolved.cgColor, screenScale: scale)
-                    ?? SystemIcon.image(named: name, weight: .regular, size: box.size, fitting: ink,
+                    ?? SystemIcon.image(named: name, weight: .regular, size: imageSize, fitting: ink,
                                         color: resolved.cgColor, scale: scale)
             }
             guard let image = drawn(name + ".fill") ?? drawn(name) else {
                 nashiUnimplemented("Tab.init(_:systemImage:content:)")
             }
-            let x = compact ? 6 : pixel(origin + center - box.size.width / 2) - origin
-            let y = compact ? pixel((itemSize.height - box.size.height) / 2) : item.title == nil ? box.top + 7 : box.top
-            show(image, at: CGRect(origin: CGPoint(x: x, y: y), size: box.size))
+            let x = compact ? compactImageX : pixel(origin + center - imageSize.width / 2) - origin
+            let y = compact ? pixel((itemSize.height - imageSize.height) / 2) : item.title == nil ? box.top + 7 : box.top
+            show(image, at: CGRect(origin: CGPoint(x: x, y: y), size: imageSize))
         } else if let picture = item.picture {
             let size = picture.size
-            let x = compact ? 6 : (origin + center - size.width / 2).rounded(.down) - origin
+            let x = compact ? compactImageX : (origin + center - size.width / 2).rounded(.down) - origin
             let y = compact ? pixel((itemSize.height - size.height) / 2) : (item.title == nil ? 31 : 24) - size.height / 2
             show(tinted(picture, resolved), at: CGRect(origin: CGPoint(x: x, y: y), size: size))
-        } else if !compact && !shownOnly && item.title != nil {
-            let empty = UIImageView(frame: CGRect(x: (origin + center).rounded() - origin,
-                                                  y: 71.0 / 3, width: 1, height: 2.0 / 3))
+        } else if !shownOnly && item.title != nil {
+            let frame = compact ? CGRect(x: 5, y: itemSize.height / 2, width: 1, height: 1)
+                : CGRect(x: (origin + center).rounded() - origin, y: 71.0 / 3, width: 1, height: 2.0 / 3)
+            let empty = UIImageView(frame: frame)
             empty.tintColor = imageTint
             parent.addSubview(empty)
         }
@@ -389,7 +407,7 @@ private final class TabBarImageView: UIImageView {}
         let text = label(title, font: compact ? Self.compactTitleFont : Self.titleFont, color: resolved)
         let width = (textWidth(text) * scale).rounded(.up) / scale
         if compact {
-            text.frame = CGRect(x: item.hasImage ? 14 + item.imageSize.width : 12, y: 11, width: width, height: 43.0 / 3)
+            text.frame = CGRect(x: 14 + imageSize.width, y: 11, width: width, height: 43.0 / 3)
         } else {
             text.frame = CGRect(x: pixel(origin + center - width / 2) - origin, y: 39, width: width, height: 12)
         }
