@@ -1,0 +1,247 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/column_brackets",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "library.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "library.w300.size",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "library.w300.lines",
+      "kind": "value",
+      "value": ["蝙蝠男爵秘蔵「琥珀迷宮図」(虫喰三百頁)露", "台北隅【封蝋厳守】銀梟二羽交代見張番翌朝", "霧中忽然消失"]
+    },
+    {
+      "key": "library.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 41],
+        [41, 47]
+      ]
+    },
+    {
+      "key": "library.w300.advances",
+      "kind": "geometry",
+      "value": [300.0, 300.0, 90.0]
+    },
+    {
+      "key": "library.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "library.w310.size",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "library.w310.lines",
+      "kind": "value",
+      "value": ["蝙蝠男爵秘蔵「琥珀迷宮図」(虫喰三百頁)露", "台北隅【封蝋厳守】銀梟二羽交代見張番翌朝", "霧中忽然消失"]
+    },
+    {
+      "key": "library.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 41],
+        [41, 47]
+      ]
+    },
+    {
+      "key": "library.w310.advances",
+      "kind": "geometry",
+      "value": [300.0, 300.0, 90.0]
+    },
+    {
+      "key": "library.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "library.w320.size",
+      "kind": "geometry",
+      "value": [315.0, 45.0]
+    },
+    {
+      "key": "library.w320.lines",
+      "kind": "value",
+      "value": ["蝙蝠男爵秘蔵「琥珀迷宮図」(虫喰三百頁)露台", "北隅【封蝋厳守】銀梟二羽交代見張番翌朝霧中", "忽然消失"]
+    },
+    {
+      "key": "library.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 22],
+        [22, 43],
+        [43, 47]
+      ]
+    },
+    {
+      "key": "library.w320.advances",
+      "kind": "geometry",
+      "value": [315.0, 315.0, 60.0]
+    },
+    {
+      "key": "exhibit.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "exhibit.w300.size",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "exhibit.w300.lines",
+      "kind": "value",
+      "value": ["蛸の博士は『深海の建築術』を（上巻と下巻", "で）別々の貝殻にしまい鯨の司書へ順番に預", "けたという"]
+    },
+    {
+      "key": "exhibit.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 40],
+        [40, 45]
+      ]
+    },
+    {
+      "key": "exhibit.w300.advances",
+      "kind": "geometry",
+      "value": [300.0, 300.0, 75.0]
+    },
+    {
+      "key": "exhibit.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "exhibit.w310.size",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "exhibit.w310.lines",
+      "kind": "value",
+      "value": ["蛸の博士は『深海の建築術』を（上巻と下巻", "で）別々の貝殻にしまい鯨の司書へ順番に預", "けたという"]
+    },
+    {
+      "key": "exhibit.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 40],
+        [40, 45]
+      ]
+    },
+    {
+      "key": "exhibit.w310.advances",
+      "kind": "geometry",
+      "value": [300.0, 300.0, 75.0]
+    },
+    {
+      "key": "exhibit.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "exhibit.w320.size",
+      "kind": "geometry",
+      "value": [315.0, 45.0]
+    },
+    {
+      "key": "exhibit.w320.lines",
+      "kind": "value",
+      "value": ["蛸の博士は『深海の建築術』を（上巻と下巻", "で）別々の貝殻にしまい鯨の司書へ順番に預け", "たという"]
+    },
+    {
+      "key": "exhibit.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 41],
+        [41, 45]
+      ]
+    },
+    {
+      "key": "exhibit.w320.advances",
+      "kind": "geometry",
+      "value": [300.0, 315.0, 60.0]
+    },
+    {
+      "key": "library.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "library.w300.scrollContent",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "library.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "library.w310.scrollContent",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "library.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [315.0, 40.0]
+    },
+    {
+      "key": "library.w320.scrollContent",
+      "kind": "geometry",
+      "value": [315.0, 45.0]
+    },
+    {
+      "key": "exhibit.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "exhibit.w300.scrollContent",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "exhibit.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "exhibit.w310.scrollContent",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "exhibit.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [315.0, 40.0]
+    },
+    {
+      "key": "exhibit.w320.scrollContent",
+      "kind": "geometry",
+      "value": [315.0, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e4a51251366d790eb1c9d9f1fcaebfd3e9cf61572813b75bda8666b9bf3d6d"
+}

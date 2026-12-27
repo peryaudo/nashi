@@ -1,0 +1,97 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/lone_word_after_space",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seat.above.offered",
+      "kind": "geometry",
+      "value": 271.0
+    },
+    {
+      "key": "seat.above.size",
+      "kind": "geometry",
+      "value": [250.0, 40.0]
+    },
+    {
+      "key": "seat.above.lines",
+      "kind": "value",
+      "value": ["雨の夜は 図書館の静かな席", "で 読書"]
+    },
+    {
+      "key": "seat.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 13],
+        [13, 17]
+      ]
+    },
+    {
+      "key": "seat.above.advances",
+      "kind": "geometry",
+      "value": [250.0, 70.0]
+    },
+    {
+      "key": "harbor.above.offered",
+      "kind": "geometry",
+      "value": 241.0
+    },
+    {
+      "key": "harbor.above.size",
+      "kind": "geometry",
+      "value": [210.0, 40.0]
+    },
+    {
+      "key": "harbor.above.lines",
+      "kind": "value",
+      "value": ["朝は 港の小さな食堂ま", "で 散歩"]
+    },
+    {
+      "key": "harbor.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 11],
+        [11, 15]
+      ]
+    },
+    {
+      "key": "harbor.above.advances",
+      "kind": "geometry",
+      "value": [210.0, 70.0]
+    },
+    {
+      "key": "noParticle.above.offered",
+      "kind": "geometry",
+      "value": 251.0
+    },
+    {
+      "key": "noParticle.above.size",
+      "kind": "geometry",
+      "value": [230.0, 40.0]
+    },
+    {
+      "key": "noParticle.above.lines",
+      "kind": "value",
+      "value": ["夏の午後 川辺の涼しい木", "陰 昼寝"]
+    },
+    {
+      "key": "noParticle.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 12],
+        [12, 16]
+      ]
+    },
+    {
+      "key": "noParticle.above.advances",
+      "kind": "geometry",
+      "value": [230.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82c4eb1c08ba8d15627bfd7c8f48d099683a9292a10b5472e532527117d22a57"
+}

@@ -1,0 +1,244 @@
+{
+  "probe": "SwiftUI/TextLineBreaks/column_latin_units",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "walk.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "walk.w300.size",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "walk.w300.lines",
+      "kind": "value",
+      "value": ["火星探査車Rover7号は秒速約4cmで赤い砂丘", "を登り気温-63℃の谷底でBasaltの破片を90g", "ほど拾った"]
+    },
+    {
+      "key": "walk.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 24],
+        [24, 50],
+        [50, 55]
+      ]
+    },
+    {
+      "key": "walk.w300.advances",
+      "kind": "geometry",
+      "value": [292.666667, 300.0, 75.0]
+    },
+    {
+      "key": "walk.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "walk.w310.size",
+      "kind": "geometry",
+      "value": [307.666667, 45.0]
+    },
+    {
+      "key": "walk.w310.lines",
+      "kind": "value",
+      "value": ["火星探査車Rover7号は秒速約4cmで赤い砂丘を", "登り気温-63℃の谷底でBasaltの破片を90gほ", "ど拾った"]
+    },
+    {
+      "key": "walk.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 25],
+        [25, 51],
+        [51, 55]
+      ]
+    },
+    {
+      "key": "walk.w310.advances",
+      "kind": "geometry",
+      "value": [307.666667, 300.0, 60.0]
+    },
+    {
+      "key": "walk.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "walk.w320.size",
+      "kind": "geometry",
+      "value": [315.0, 45.0]
+    },
+    {
+      "key": "walk.w320.lines",
+      "kind": "value",
+      "value": ["火星探査車Rover7号は秒速約4cmで赤い砂丘を", "登り気温-63℃の谷底でBasaltの破片を90gほど", "拾った"]
+    },
+    {
+      "key": "walk.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 25],
+        [25, 52],
+        [52, 55]
+      ]
+    },
+    {
+      "key": "walk.w320.advances",
+      "kind": "geometry",
+      "value": [307.666667, 315.0, 45.0]
+    },
+    {
+      "key": "notebook.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "notebook.w300.size",
+      "kind": "geometry",
+      "value": [300.0, 30.0]
+    },
+    {
+      "key": "notebook.w300.lines",
+      "kind": "value",
+      "value": ["雪男足跡Yeti測量隊報告全長42cm歩幅約1.9m", "氷壁高度5300m地点毛束7g採取吹雪猛烈撤退"]
+    },
+    {
+      "key": "notebook.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 26],
+        [26, 49]
+      ]
+    },
+    {
+      "key": "notebook.w300.advances",
+      "kind": "geometry",
+      "value": [300.0, 292.666667]
+    },
+    {
+      "key": "notebook.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "notebook.w310.size",
+      "kind": "geometry",
+      "value": [300.0, 30.0]
+    },
+    {
+      "key": "notebook.w310.lines",
+      "kind": "value",
+      "value": ["雪男足跡Yeti測量隊報告全長42cm歩幅約1.9m", "氷壁高度5300m地点毛束7g採取吹雪猛烈撤退"]
+    },
+    {
+      "key": "notebook.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 26],
+        [26, 49]
+      ]
+    },
+    {
+      "key": "notebook.w310.advances",
+      "kind": "geometry",
+      "value": [300.0, 292.666667]
+    },
+    {
+      "key": "notebook.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "notebook.w320.size",
+      "kind": "geometry",
+      "value": [315.0, 30.0]
+    },
+    {
+      "key": "notebook.w320.lines",
+      "kind": "value",
+      "value": ["雪男足跡Yeti測量隊報告全長42cm歩幅約1.9m氷", "壁高度5300m地点毛束7g採取吹雪猛烈撤退"]
+    },
+    {
+      "key": "notebook.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 27],
+        [27, 49]
+      ]
+    },
+    {
+      "key": "notebook.w320.advances",
+      "kind": "geometry",
+      "value": [315.0, 277.666667]
+    },
+    {
+      "key": "walk.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "walk.w300.scrollContent",
+      "kind": "geometry",
+      "value": [300.0, 45.0]
+    },
+    {
+      "key": "walk.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [307.666667, 40.0]
+    },
+    {
+      "key": "walk.w310.scrollContent",
+      "kind": "geometry",
+      "value": [307.666667, 45.0]
+    },
+    {
+      "key": "walk.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [315.0, 40.0]
+    },
+    {
+      "key": "walk.w320.scrollContent",
+      "kind": "geometry",
+      "value": [315.0, 45.0]
+    },
+    {
+      "key": "notebook.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "notebook.w300.scrollContent",
+      "kind": "geometry",
+      "value": [300.0, 30.0]
+    },
+    {
+      "key": "notebook.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "notebook.w310.scrollContent",
+      "kind": "geometry",
+      "value": [300.0, 30.0]
+    },
+    {
+      "key": "notebook.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [315.0, 40.0]
+    },
+    {
+      "key": "notebook.w320.scrollContent",
+      "kind": "geometry",
+      "value": [315.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9624eff355d8fc3d2114ce0c4811f4beedaf70244944a9216b987460aa3c32d"
+}
