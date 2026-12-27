@@ -11,15 +11,18 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import signal
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "harness"))
+from checkout_env import without_landing
 from hang_limit import HANG_LIMIT
 
 BUILD = "tools/build --build-tests"
@@ -31,7 +34,8 @@ COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/c
           "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py",
           "harness/record_files.py", "harness/land_trial.py", "harness/listed_check.py", "harness/run_reaper.py", "harness/long_run_worker.py",
           "tools/check", "toolchain/SWIFT_VERSION", "harness/rebase_forms.py",
-          "harness/build_kind.py", "harness/work_differences.py", "harness/root_index.py"]
+          "harness/build_kind.py", "harness/work_differences.py", "harness/root_index.py",
+          "harness/early_check.py", "harness/work_cpu.py"]
 HOOK = '''root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
 slug=$(basename "$(git rev-parse --show-toplevel)")
 hook="$root/.git/during-%s-$slug"
@@ -83,7 +87,7 @@ class LandBuilds(unittest.TestCase):
             self.write(path, text)
             if text.startswith("#!"):
                 (self.root / path).chmod(0o755)
-        self.env = {key: value for key, value in os.environ.items()
+        self.env = {key: value for key, value in without_landing(os.environ).items()
                     if not key.startswith(("NASHI_RUN", "NASHI_ITEM", "NASHI_STATE_DIR"))}
         self.env.pop("NASHI_FULL_CPU_CHECKS", None)
         # A machine without a user's systemd manager, so that the builds here run as they are started
@@ -552,6 +556,80 @@ class LineBuildPriorityTests(LineCase):
 
 ERROR = "Sources/second.swift:1:6: error: invalid redeclaration of 'greet()'"
 LINT = "tools/claudemd-check"
+
+
+class EarlyLandingTests(LandBuilds):
+    def test_enclosing_landing_variables_do_not_reach_the_scratch_land(self):
+        enclosing = self.root / ".git/enclosing.json"
+        enclosing.write_text("outer run")
+        with patch.dict(os.environ, NASHI_LANDING_CHECK_STATE=str(enclosing),
+                        NASHI_LANDING_CHECK_SIGNAL=str(enclosing)):
+            fixture = LandBuilds()
+            fixture.setUp()
+            self.addCleanup(fixture.doCleanups)
+            fixture.item("First", "Sources/first.swift", "func first() {}\n")
+            self.assertEqual(fixture.land("First")["status"], "merged")
+        self.assertEqual(enclosing.read_text(), "outer run")
+
+    def test_early_failure_in_a_changed_swift_test_does_not_replay(self):
+        path = "Sources/Demo/Tests/Example.swift"
+        command = "conformance/ProbeKit/check-suites Demo"
+        case = "Example.testFailure"
+        self.item("First", path, "import XCTest\nfinal class Example: XCTestCase {}\n")
+        report = ".worktrees/Demo_First/.build/check.out"
+        self.write(report, f"make check: ended early for an item fault: changed XCTest suite: {case}\n"
+                   f"make check: no answer: {command}\n"
+                   f"$ {command}\n{path}:3: error: {case} : fixture diagnostic\n"
+                   f"check-suites: failed test case {case}\n"
+                   f"make check: FAILED (status 1): {command}\nmake check: FAILED: {command}\n")
+        answer = self.origin("First")
+        self.assertEqual(answer["item"], [[command, case]], answer)
+        self.assertNotIn("unavailable", answer)
+        self.assertEqual(self.builds(), [])
+
+    def test_third_landing_completes_the_failed_check_and_first_two_do_not_replay(self):
+        path = "harness/tests/test_example.py"
+        command = f"python3 -B {path}"
+        case = "test_failure (__main__.Example.test_failure)"
+        self.item("First", path, "# changed test\n")
+        state = self.root / ".git/early.json"
+        self.env["NASHI_LANDING_CHECK_STATE"] = str(state)
+        state.with_name(state.name + ".preland.json").write_text("1.25")
+        for attempt in range(3):
+            program = (
+                "import os, pathlib, sys\n"
+                "sys.path.insert(0, 'harness')\n"
+                "import early_check\n"
+                f"command, case = {command!r}, {case!r}\n"
+                "body = 'FAIL: ' + case + '\\nAssertionError: fixture diagnostic'\n"
+                "if signal := os.environ.get(early_check.SIGNAL):\n"
+                "    from threading import Event\n"
+                f"    check = early_check.Check(os.getcwd(), [{path!r}], [command, 'tools/build --build-tests'], "
+                "set(), early_check.state()[2], pathlib.Path(signal))\n"
+                "    check.report((command, 1, body), set)\n"
+                "    Event().wait()\n"
+                "print(f'$ {command}\\n{body}\\nmake check: FAILED (status 1): {command}\\nmake check: FAILED: {command}')\n"
+                "sys.exit(1)\n"
+            )
+            self.during("check", "First", "python3 -B -c " + shlex.quote(program) + "\n")
+            answer = self.land("First")
+            self.assertEqual(answer["status"], "check-failed", answer)
+            self.assertEqual(answer["phases"]["preland_extra_cpu_s"], 1.25)
+            report = Path(answer["output"]).read_text()
+            self.assertIn("AssertionError: fixture diagnostic", report)
+            self.assertFalse((self.root / ".git/kept").exists())
+            if attempt < 2:
+                self.assertIn("ended_early_s", answer["phases"])
+                self.assertIn("make check: no answer: tools/build --build-tests", report)
+                origin = self.origin("First")
+                self.assertEqual(origin["item"], [[command, case]], origin)
+                self.assertNotIn("unavailable", origin)
+                self.assertEqual(self.builds(), [])
+            else:
+                self.assertNotIn("ended_early_s", answer["phases"])
+                self.assertNotIn("make check: no answer:", report)
+        self.assertEqual(json.loads(state.read_text())["ends"], 2)
+        self.assertNotIn(path, self.on_main())
 
 
 class OriginWithoutReplayTests(LandBuilds):

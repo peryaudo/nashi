@@ -322,10 +322,10 @@ def live_test(command, args, cwd, env, script):
                 for row in records(events, complete):
                     kind, case = row["kind"], row["case"]
                     if script and kind == "python" and UNITTEST.fullmatch("FAIL: " + case):
-                        observe((command, 1, "FAIL: " + case + "\n"), partial=True)
+                        observe((command, 1, row["diagnostic"]), partial=True)
                     elif command == SUITES:
                         if kind == "build-python" and PYTHON_ID.fullmatch(case):
-                            observe((command, 1, f"{PYTHON_ACCOUNT}\ncheck-suites: failed test case {case}\n"),
+                            observe((command, 1, f"{PYTHON_ACCOUNT}\ncheck-suites: failed test case {case}\n{row['diagnostic']}"),
                                     partial=True)
                         elif kind == "swift" and re.fullmatch(r"(?:\w+\.)+test\w*", case):
                             observe((command, 1, f"{row['diagnostic']}\ncheck-suites: failed test case {case}\n"),
@@ -366,18 +366,27 @@ def observe(result, partial=False):
 
 
 def first_cases(command, env):
-    from early_check import python_file, unittest_selector
+    from early_check import python_file, unittest_selector, unresolved_selector
 
     names = sorted(unit[1] for unit in PREVIOUS if len(unit) == 2 and unit[0] == command)
     if not names:
         return
     result = None
     if command == SUITES:
-        from replay_cases import is_case, replay
+        from replay_cases import is_case, read_log, replay
         selected = [name for name in names if is_case(name)]
         if selected:
-            result = replay(command, selected, Path(WT), os.environ if env is None else env,
-                            lambda *args: step(*args, collect=False))
+            transcript = []
+
+            def run_selected(*args):
+                ran = step(*args, collect=False)
+                transcript.extend(read_log(Path(WT), ran[2]) or [])
+                return ran
+
+            result = replay(command, selected, Path(WT), os.environ if env is None else env, run_selected)
+            if result[1] == 1:
+                label, status, summary = result
+                result = label, status, summary + "\n".join(transcript)
     elif path := python_file(command):
         selected = [name for case in names if (name := unittest_selector(case))]
         if selected:
@@ -386,7 +395,8 @@ def first_cases(command, env):
             # canonical command's test environment and failure identity.
             args = shlex.join([*argv[:argv.index(path) + 1], *selected])
             _, status, said = step(args, env=tests_env(WT, env), collect=False)
-            result = command, status, said
+            if not unresolved_selector(said):
+                result = command, status, said
     if EARLY is not None and result is not None:
         observe(result, partial=True)
 
@@ -395,15 +405,11 @@ def phase(name, commands, phases, environments=None):
     """Runs the commands at once; returns the results and records the phase's seconds and CPU utilization."""
     began, (total, idle) = time.monotonic(), cpu()
     early = [command for command in commands if command in PRIORITY]
-    remaining = [command for command in commands if command not in PRIORITY]
     def invoke(command):
         return step(command, env=environments.get(command)) if environments else step(command)
-    results = []
-    for command in early:
-        first_cases(command, environments.get(command) if environments else None)
-        results.append(invoke(command))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(remaining))) as pool:
-        results += list(pool.map(invoke, remaining))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(commands))) as pool:
+        list(pool.map(lambda command: first_cases(command, environments.get(command) if environments else None), early))
+        results = list(pool.map(invoke, commands))
     total2, idle2 = cpu()
     phases[name + "_s"] = round(time.monotonic() - began, 1)
     phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)

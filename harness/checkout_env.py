@@ -7,11 +7,17 @@ import sys
 # tools that take a lock `make check` holds while those tests run refuse such a root, since a test
 # that started one could only wait for it (ADR-0345).
 TESTS_OF = "NASHI_TESTS_OF"
+LANDING_STATE = "NASHI_LANDING_CHECK_STATE"
+LANDING_SIGNAL = "NASHI_LANDING_CHECK_SIGNAL"
+
+
+def without_landing(environ):
+    return {key: value for key, value in environ.items() if key not in (LANDING_STATE, LANDING_SIGNAL)}
 
 
 def tests_env(checkout, environ=None):
     """The environment for the tests of the checkout, beside the marks already there."""
-    env = dict(os.environ if environ is None else environ)
+    env = without_landing(os.environ if environ is None else environ)
     roots = [root for root in env.get(TESTS_OF, "").split("\n") if root]
     env[TESTS_OF] = "\n".join(dict.fromkeys([*roots, os.path.realpath(checkout)]))
     return env
@@ -48,7 +54,7 @@ def module_cache(checkout):
 
 
 def checkout_env(checkout, environ=None):
-    return dict(os.environ if environ is None else environ,
+    return dict(without_landing(os.environ if environ is None else environ),
                 CLANG_MODULE_CACHE_PATH=module_cache(checkout))
 
 

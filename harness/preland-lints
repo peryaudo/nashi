@@ -60,7 +60,22 @@ def main(item, mode):
     if build.is_symlink() or not build.is_dir():
         raise ValueError(f"invalid build directory: {build}")
     regular("tools/check")
+    timing = None
+    if os.environ.get("NASHI_LANDING_CHECK_STATE"):
+        from early_check import preland_cpu_path, write
+
+        timing = preland_cpu_path()
+        timing.unlink(missing_ok=True)
     status, results = worker(wt, "preland-quick")
+    if timing is not None and status == "results":
+        seconds = 0.0
+        for command, _, body in results:
+            if command == "tools/check --preland-budget":
+                match = re.match(r"preland-lints: extra test processor seconds: (\d+\.\d+)\n", body)
+                if match is None:
+                    raise ValueError("invalid pre-landing processor seconds")
+                seconds = float(match[1])
+        write(timing, seconds)
     held = HoldoutNames(wt)
     if status == "error":
         return report(2, "error", reason=public_output("tools/check", results, held, preland=True).strip()

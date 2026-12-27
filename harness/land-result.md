@@ -494,8 +494,9 @@ A flow gives each run a private version 1 landing check record
 `{"version":1,"ends":N,"units":[[command,unit], ...]}`. A command-wide unit
 has only the command field. The state begins empty. Failure-origin records
 the units it assigned to the item at the most recent failed landing.
-A retry runs their commands first in their phase and tries individually
-selectable Python and XCTest cases before running the full command.
+A retry tries individually selectable Python and XCTest cases first in their
+phase. A selector that no longer resolves gives no verdict. The full commands
+then run concurrently as usual.
 
 On the first two early ends in a run, a check command can report a
 fault in a changed Python test file, a case in a changed XCTest suite, a tree
@@ -504,9 +505,10 @@ preceding failed landing. The check consults the flaky list in the worktree and
 main's latest additions before it ends on any case. After two early ends the
 check completes and reports every failure. Standalone checks have no run record.
 
-Standalone Python tests report unittest failures as their results arrive.
-The build reports XCTest case endings from the runner's output and the
-Python build test runner reports its own named failures. They append
+Standalone Python tests report failures from the outer unittest result as
+they arrive. The build reports XCTest case endings from the runner's output
+and the Python build test runner reports its own named failures. Python
+records include the failure kind and traceback. The runners append
 version 1 JSON lines with `kind`, `case`, and `diagnostic` strings to a
 private channel scoped to the check command. The check can decide on those
 cases before the command returns. It lists a command interrupted this way
@@ -521,8 +523,9 @@ The output has `make check: ended early for an item fault` and
 `make check: no answer` lines, followed by the ordinary failed command record.
 The result is `check-failed`, with `phases.ended_early_s` measuring the check
 through cleanup. The companion [pre-landing lint report](preland-lints.md#extra-tests-from-the-item-and-its-last-failed-landing)
-records processor seconds spent on extra tests and names deferred tests.
+names deferred tests. The landing result includes those tests' processor
+seconds as `phases.preland_extra_cpu_s` when the pre-landing worker ran.
 The flow routes the check report through failure-origin. It assigns
 a command's reported cases directly to the item when they all come from its
-changed Python test files. An early-ended check is never kept. Only a full
+changed Python or Swift test files. An early-ended check is never kept. Only a full
 passing check can authorize landing.

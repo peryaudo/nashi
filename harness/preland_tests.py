@@ -9,7 +9,7 @@ import tempfile
 import time
 
 from checkout_env import tests_env
-from early_check import python_file, state, unittest_selector
+from early_check import python_file, state, unittest_selector, unresolved_selector
 from land_trial import POLL_S, enable_subreaper, stop_check
 from work_cpu import tree_seconds
 
@@ -22,22 +22,50 @@ LONG_FILES = {"harness/tests/test_dispatch.py", "harness/tests/test_flaky_loop.p
 
 
 def classes(source):
-    return {node.name: ast.dump(node) for node in ast.parse(source).body if isinstance(node, ast.ClassDef)}
+    return {node.name: node for node in ast.parse(source).body if isinstance(node, ast.ClassDef)}
+
+
+def local_bases(node, declarations):
+    for base in node.bases:
+        if isinstance(base, ast.Name) and base.id in declarations:
+            yield base.id
+        elif (isinstance(base, ast.Attribute) and base.attr == "__base__"
+              and isinstance(base.value, ast.Name) and base.value.id in declarations):
+            yield from local_bases(declarations[base.value.id], declarations)
+
+
+def changed_test_classes(old, new):
+    previous = classes(old)
+    current = classes(new)
+
+    def lineage(name):
+        yield name
+        for parent in local_bases(current[name], current):
+            yield from lineage(parent)
+
+    changed = {name for name, node in current.items()
+               if name not in previous or ast.dump(previous[name]) != ast.dump(node)}
+    selected = []
+    for name in current:
+        ancestors = set(lineage(name))
+        if ancestors & changed and any(
+                isinstance(member, (ast.FunctionDef, ast.AsyncFunctionDef)) and member.name.startswith("test")
+                for ancestor in ancestors for member in current[ancestor].body):
+            selected.append(name)
+    return sorted(selected)
 
 
 def changed_classes(path, tree, base):
     listing = subprocess.check_output(["git", "ls-tree", "-z", base, "--", path], cwd=tree)
     old = subprocess.check_output(["git", "show", f"{base}:{path}", "--", path], cwd=tree) if listing else b""
-    previous = classes(old)
-    return sorted(name for name, body in classes((tree / path).read_bytes()).items()
-                  if previous.get(name) != body)
+    return changed_test_classes(old, (tree / path).read_bytes())
 
 
 def candidates(tree, changed, commands, existing, previous):
     known = {}
     for command in commands:
         path = python_file(command)
-        if path and path.startswith(("harness/tests/", "tools/api-usage/Tests/")) and path not in BUILD_TESTS:
+        if path and path not in BUILD_TESTS:
             known.setdefault(path, []).append(command)
     ordinary = set(existing)
     labels = {tuple(shlex.split(command)) for command in ordinary}
@@ -109,9 +137,7 @@ def bounded(argv, tree, budget):
 def extra(check, changed, existing, filter_flaky):
     tree = Path(check["WT"])
     _, _, previous = state()
-    if not previous and not any(path.startswith(("harness/tests/", "tools/api-usage/Tests/")) for path in changed):
-        return []
-    commands = {*check["TOOL_TESTS"], *check["RECORD_TESTS"]}
+    commands = {*check["TOOL_TESTS"], *check["RECORD_TESTS"], *check["TOOLCHAIN_TESTS"]}
     selected, deferred = candidates(tree, changed, sorted(commands), existing, previous)
     remaining = TOTAL_CPU
     rows = []
@@ -124,6 +150,8 @@ def extra(check, changed, existing, filter_flaky):
         remaining -= cpu
         if status is None:
             deferred.append(label + " (processor or elapsed time budget)")
+        elif unresolved_selector(body):
+            deferred.append(label + " (selector no longer resolves)")
         else:
             row, *extra_rows = filter_flaky([(canonical, status, body)], [canonical], check) if status else [(canonical, status, body)]
             rows.append((label, row[1], row[2]))

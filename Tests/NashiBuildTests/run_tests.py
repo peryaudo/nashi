@@ -125,7 +125,7 @@ class Result(unittest.TextTestResult):
                 self.tell(failed=[kind, name, self.getDescription(test), trace])
                 if name and os.environ.get("NASHI_CHECK_CASE_EVENTS"):
                     from check_events import send
-                    send("build-python", name, tree=HERE.parents[1])
+                    send("build-python", name, f"{kind}: {self.getDescription(test)}\n{trace}", tree=HERE.parents[1])
             self.told[kind] = len(entries)
 
     def stopTest(self, test):

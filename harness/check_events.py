@@ -5,6 +5,7 @@ import os
 import runpy
 import stat
 import sys
+import traceback
 import unittest
 
 CHANNEL = "NASHI_CHECK_CASE_EVENTS"
@@ -17,7 +18,8 @@ def send(kind, case, diagnostic="", *, tree):
         return
     record = (json.dumps(dict(version=1, kind=kind, case=case, diagnostic=diagnostic)) + "\n").encode()
     if len(record) > RECORD_LIMIT:
-        raise ValueError("live check case record exceeds its size limit")
+        # Leave large diagnostics to the complete command report.
+        return
     with open(path, "ab", buffering=0,
               opener=lambda name, flags: os.open(name, (flags & ~os.O_CREAT) | os.O_NOFOLLOW | os.O_NONBLOCK)) as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
@@ -50,8 +52,8 @@ def records(stream, complete=False):
         if (not isinstance(row, dict) or set(row) != {"version", "kind", "case", "diagnostic"}
                 or type(row["version"]) is not int or row["version"] != 1
                 or row["kind"] not in ("python", "build-python", "swift")
-                or any(not isinstance(row[key], str) or "\n" in row[key] or "\r" in row[key]
-                       or "\0" in row[key] for key in ("case", "diagnostic"))):
+                or any(not isinstance(row[key], str) or "\0" in row[key] for key in ("case", "diagnostic"))
+                or len(row["case"].splitlines()) != 1):
             raise ValueError("invalid live check case record")
         yield row
 
@@ -60,21 +62,41 @@ def run_script(argv):
     """Run a standalone unittest script under its original main name and report definitive failures."""
     tree = os.getcwd()
 
-    def report_after(method):
-        def report(result, test, *args):
-            method(result, test, *args)
-            if isinstance(test, unittest.TestCase) and type(test).__module__ != "unittest.loader":
-                send("python", str(test), tree=tree)
-        return report
+    active = None
+    run_suite = unittest.TestSuite.run
 
-    for name in ("addError", "addFailure", "addUnexpectedSuccess"):
-        setattr(unittest.TestResult, name, report_after(getattr(unittest.TestResult, name)))
+    def run(suite, result, *args, **kwargs):
+        nonlocal active
+        outer = active is None
+        if outer:
+            active = result
+        try:
+            return run_suite(suite, result, *args, **kwargs)
+        finally:
+            if outer:
+                active = None
+
+    def report(result, test, kind, error=None):
+        if result is active and isinstance(test, unittest.TestCase) and type(test).__module__ != "unittest.loader":
+            trace = "".join(traceback.format_exception(*error)) if error else ""
+            send("python", str(test), f"{kind}: {test}\n{trace}", tree=tree)
+
+    def report_after(method, kind):
+        def wrapped(result, test, *args):
+            method(result, test, *args)
+            report(result, test, kind, *args)
+        return wrapped
+
+    unittest.TestSuite.run = run
+    for name, kind in (("addError", "ERROR"), ("addFailure", "FAIL"),
+                       ("addUnexpectedSuccess", "UNEXPECTED SUCCESS")):
+        setattr(unittest.TestResult, name, report_after(getattr(unittest.TestResult, name), kind))
     add_subtest = unittest.TestResult.addSubTest
 
     def subtest(result, test, subtest, error):
         add_subtest(result, test, subtest, error)
         if error is not None:
-            send("python", str(test), tree=tree)
+            report(result, test, "FAIL" if issubclass(error[0], test.failureException) else "ERROR", error)
 
     unittest.TestResult.addSubTest = subtest
     # Preserve Python's script invocation convention for local imports.

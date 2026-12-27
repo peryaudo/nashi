@@ -315,7 +315,9 @@ def write(path, text, mode=None):
 
 def scratch_env():
     """Keep the enclosing flow's output and executable overrides out of the scratch repository."""
-    env = os.environ.copy()
+    from checkout_env import without_landing
+
+    env = without_landing(os.environ)
     for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM",
                 "NASHI_ROLE", "NASHI_AGENT_SESSION", "NASHI_DISPATCH_RUN_ID", "NASHI_WORK_STEP_ID",
                 "NASHI_FLOW_REVIEW_LIMIT", "NASHI_FLOW_SPEC_AND_PROBES_LIMIT", "NASHI_FLOW_AGENT_LIMIT",

@@ -614,6 +614,14 @@ def main():
 
     def end(status, **more):
         answer.update(status=status, **more)
+        if os.environ.get("NASHI_LANDING_CHECK_STATE"):
+            from early_check import preland_cpu
+
+            try:
+                if (seconds := preland_cpu()) is not None:
+                    answer["phases"]["preland_extra_cpu_s"] = seconds
+            except (OSError, ValueError) as error:
+                answer["timing_error"] = diagnostic(str(error).encode())
         if waiting["began"] is not None:
             answer["root_wait_s"] = round(time.monotonic() - waiting["began"], 1)
         if status != "root-dirty":
@@ -1023,8 +1031,10 @@ def main():
         with open(output, "w") as out:
             options = dict(cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                            env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1", NASHI_KEPT_BUILD=wt))
-            if target == "check" and os.environ.get("NASHI_LANDING_CHECK_STATE"):
+            if target == "check" and (state_path := os.environ.get("NASHI_LANDING_CHECK_STATE")):
                 import early_check
+
+                options["env"][early_check.STATE] = state_path
                 try:
                     _, ends, previous = early_check.state()
                     with tempfile.TemporaryDirectory(prefix="nashi-check-") as directory:

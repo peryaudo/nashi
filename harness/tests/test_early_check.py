@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 import tempfile
+from threading import Barrier
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -17,6 +18,7 @@ import early_check
 import check_events
 import preland_tests
 import land_trial
+from checkout_env import checkout_env, tests_env
 from hang_limit import HANG_LIMIT
 
 PYTHON = "python3 -B harness/tests/test_demo.py"
@@ -109,7 +111,11 @@ class EarlyCheckTests(unittest.TestCase):
         script.write_text(
             "import sys, time, unittest\n"
             "class Demo(unittest.TestCase):\n"
-            "    def test_failure(self): self.fail('first test fails')\n"
+            "    def test_failure(self):\n"
+            "        class Inner(unittest.TestCase):\n"
+            "            def test_example(self): self.fail('expected inner failure')\n"
+            "        unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Inner))\n"
+            "        self.fail('first test fails')\n"
             "    def test_still_running(self): time.sleep(float(sys.argv.pop()))\n"
             "unittest.main(argv=sys.argv[:1])\n"
         )
@@ -125,15 +131,19 @@ class EarlyCheckTests(unittest.TestCase):
                     if records or process.poll() is not None:
                         break
                     time.sleep(land_trial.POLL_S)
-                self.assertEqual(records, [dict(version=1, kind="python", case=CASE, diagnostic="")])
+                self.assertEqual([(row["kind"], row["case"]) for row in records], [("python", CASE)])
+                self.assertIn("AssertionError: first test fails", records[0]["diagnostic"])
+                self.assertNotIn("expected inner failure", records[0]["diagnostic"])
                 self.assertIsNone(process.poll(), "the test command must still be running")
                 check = early_check.Check(self.tree, [early_check.python_file(PYTHON)], [PYTHON],
                                           set(), set(), self.signal)
                 with patch.object(early_check, "HoldoutNames") as held:
                     held.return_value.named.return_value = False
                     held.return_value.safe.side_effect = lambda value: value
-                    check.report((PYTHON, 1, "FAIL: " + records[0]["case"]), set, partial=True)
-                self.assertEqual(early_check.read_notice(self.signal)["pending"], [PYTHON])
+                    check.report((PYTHON, 1, records[0]["diagnostic"]), set, partial=True)
+                notice = early_check.read_notice(self.signal)
+                self.assertEqual(notice["pending"], [PYTHON])
+                self.assertIn("AssertionError: first test fails", notice["body"])
             finally:
                 if process.poll() is None:
                     process.terminate()
@@ -166,6 +176,103 @@ class EarlyCheckTests(unittest.TestCase):
             with patch.dict(os.environ, env):
                 check_events.send("python", CASE, tree=self.tree / "other")
             self.assertEqual(list(check_events.records(events, complete=True)), [])
+
+    def check_program(self):
+        root = Path(__file__).resolve().parents[2]
+        return runpy.run_path(str(root / "tools/check"))["phase"].__globals__
+
+    def test_phase_runs_only_the_previous_cases_before_concurrent_full_commands(self):
+        check = self.check_program()
+        other = "tools/license-check"
+        barrier = Barrier(2)
+        shortlist = []
+
+        def step(command, **kwargs):
+            if command not in (PYTHON, other):
+                shortlist.append(command)
+                return command, 0, "OK"
+            self.assertEqual(shortlist, [PYTHON + " Demo.test_failure"])
+            barrier.wait(timeout=HANG_LIMIT)
+            return command, 0, ""
+
+        check.update(PRIORITY={PYTHON}, PREVIOUS={(PYTHON, CASE)}, step=step)
+        self.assertEqual(check["phase"]("lint", [other, PYTHON], {}), [(other, 0, ""), (PYTHON, 0, "")])
+
+    def test_live_step_writes_the_pending_signal_with_the_python_error(self):
+        entry = self.tree / early_check.python_file(PYTHON)
+        entry.parent.mkdir(parents=True)
+        entry.write_text(
+            "import unittest\n"
+            "class Demo(unittest.TestCase):\n"
+            "    def test_failure(self): raise RuntimeError('fixture error')\n"
+            "unittest.main()\n"
+        )
+        harness = self.tree / "harness"
+        (harness / "check_events.py").symlink_to(Path(check_events.__file__).resolve())
+        limited = harness / "limited"
+        limited.write_text('#!/bin/sh\nexec "$@"\n')
+        limited.chmod(0o755)
+        check = self.check_program()
+        fault = early_check.Check(str(self.tree), [early_check.python_file(PYTHON)], [PYTHON],
+                                  set(), set(), self.signal)
+        # The landing watcher normally terminates the check after the handoff.
+        check.update(EARLY=fault, observe=lambda result, partial=False: fault.report(result, set, partial))
+        with patch.object(early_check, "HoldoutNames") as held:
+            held.return_value.named.return_value = False
+            held.return_value.safe.side_effect = lambda value: value
+            _, status, _ = check["step"](PYTHON, cwd=self.tree)
+        self.assertEqual(status, 1)
+        notice = early_check.read_notice(self.signal)
+        self.assertEqual(notice["pending"], [PYTHON])
+        self.assertIn(f"ERROR: {CASE}", notice["body"])
+        self.assertIn("RuntimeError: fixture error", notice["body"])
+
+    def test_shortlist_ignores_a_unittest_loader_error(self):
+        check = self.check_program()
+        check.update(PREVIOUS={(PYTHON, CASE)}, EARLY=object(), observe=MagicMock(),
+                     step=MagicMock(return_value=(PYTHON, 1, "ERROR: Demo (unittest.loader._FailedTest.Demo)")))
+        check["first_cases"](PYTHON, None)
+        check["step"].assert_called_once()
+        check["observe"].assert_not_called()
+
+    def test_loader_error_for_a_removed_case_cannot_end_check(self):
+        error = "ERROR: Removed (unittest.loader._FailedTest.Removed)"
+        self.assertIsNone(self.check(PYTHON, error, changed=[early_check.python_file(PYTHON)]))
+
+    def test_unchanged_python_rule_ends_for_a_changed_path(self):
+        command = "python3 -B harness/tests/test_hang_limits.py"
+        diagnostic = f"FAIL: {CASE}\nTraceback (most recent call last):\nAssertionError: ['{SOURCE}:7: timeout=']"
+        notice = self.check(command, diagnostic, changed=[SOURCE])
+        self.assertEqual(notice["reason"], "tree rule names a changed path")
+        self.assertIn(f"{SOURCE}:7:", notice["body"])
+
+    def test_checkout_and_self_test_environments_drop_the_landing_handoff(self):
+        with patch.dict(os.environ, {early_check.STATE: "outside.json", early_check.SIGNAL: "outside-signal.json"}):
+            for environment in (checkout_env(self.tree), tests_env(self.tree)):
+                self.assertNotIn(early_check.STATE, environment)
+                self.assertNotIn(early_check.SIGNAL, environment)
+
+    def test_changed_helper_schedules_its_test_subclass(self):
+        before = """class Helper(unittest.TestCase):
+    def setUp(self): self.value = 1
+class Case(Helper):
+    def test_value(self): self.assertTrue(self.value)
+class Unrelated(unittest.TestCase):
+    def test_other(self): pass
+"""
+        after = before.replace("value = 1", "value = 2")
+        self.assertEqual(preland_tests.changed_test_classes(before, after), ["Case"])
+
+    def test_changed_standalone_toolchain_and_oracle_tests_are_selected(self):
+        paths = ["toolchain/tests/test_fetch.py", "oracle/OracleHost/pytests/test_run.py"]
+        for path in paths:
+            test = self.tree / path
+            test.parent.mkdir(parents=True, exist_ok=True)
+            test.touch()
+        commands = ["python3 " + path for path in paths]
+        selected, deferred = preland_tests.candidates(self.tree, paths, commands, [], set())
+        self.assertEqual({label for label, _ in selected}, set(commands))
+        self.assertEqual(deferred, [])
 
     def test_branch_without_tests_schedules_nothing_extra(self):
         self.assertEqual(preland_tests.candidates(self.tree, [SOURCE], [PYTHON], [], set()), ([], []))

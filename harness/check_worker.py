@@ -333,7 +333,7 @@ def read_answer(answer, mode, commands):
 
 
 def worker(tree, mode, commands=None):
-    from checkout_env import checkout_env
+    from checkout_env import LANDING_STATE, checkout_env
 
     script = regular(tree / "harness/check_worker.py")
     env = checkout_env(tree)
@@ -341,6 +341,8 @@ def worker(tree, mode, commands=None):
     env.pop("PYTHONHOME", None)
     argv = [sys.executable, "-I", "-S", "-B", script, mode]
     if mode == "preland-quick":
+        if LANDING_STATE in os.environ:
+            env[LANDING_STATE] = os.environ[LANDING_STATE]
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         argv = ["bash", "-c", '. "$1" && shift && exec "$@"', "preland-quick",
                 regular(tree / "harness/env.sh"), *argv]

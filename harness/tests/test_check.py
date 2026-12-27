@@ -165,6 +165,7 @@ class CheckOwners(unittest.TestCase):
             return [(command, 0, "")]
 
         check = dict(CHECK, LINT=[], LAND_ONLY_LINTS=[], changed_paths=lambda: changed,
+                     TOOL_TESTS=[command], RECORD_TESTS=[], TOOLCHAIN_TESTS=[],
                      preland_tests=lambda _: [command], phase=phase)
         self.assertEqual(preland(check, quick=True), [(command, 0, "")])
         source, = paths

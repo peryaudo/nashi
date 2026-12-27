@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Landing-only failed-check handoff. See land-result.md, "Checks ended for an item fault"."""
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -23,6 +24,7 @@ PYTHON_FILE = re.compile(r"(?:[A-Za-z0-9_-]+/)+test_\w+\.py")
 # mention unrelated paths as context for an error.
 PATH_RULES = {"tools/lint-integrity", "tools/license-check", "tools/claudemd-check",
               "tools/readme-check", "harness/adr-purpose", "tools/api-docs-check --check"}
+PYTHON_PATH_RULES = {"harness/tests/test_hang_limits.py"}
 ENDED = "make check: ended early for an item fault"
 
 
@@ -74,6 +76,25 @@ def state():
     return path, value["ends"], units
 
 
+def preland_cpu_path():
+    if path := os.environ.get(STATE):
+        return Path(path).with_name(Path(path).name + ".preland.json")
+    return None
+
+
+def preland_cpu():
+    path = preland_cpu_path()
+    if path is None:
+        return None
+    try:
+        value = read(path)
+    except FileNotFoundError:
+        return None
+    if type(value) is not float or not math.isfinite(value) or value < 0:
+        raise ValueError(f"{path}: invalid pre-landing processor seconds")
+    return value
+
+
 def can_end(ends):
     return ends < MAX_ENDS
 
@@ -119,9 +140,18 @@ def swift_suites(tree, changed, output):
                     if any(base.split(".")[-1] == "XCTestCase" for base in entry["inherits"])}
 
 
+def missing_unittest(case):
+    return "(unittest.loader._FailedTest." in case
+
+
+def unresolved_selector(output):
+    return any(missing_unittest(match[1]) for line in output.splitlines() if (match := UNITTEST.fullmatch(line)))
+
+
 def own_test(command, case, changed):
     if path := python_file(command):
-        return path in changed and bool(UNITTEST.fullmatch("FAIL: " + case))
+        return (path in changed and not missing_unittest(case)
+                and bool(UNITTEST.fullmatch("FAIL: " + case)))
     if not CHECK_SUITES.fullmatch(command):
         return False
     if match := PYTHON_ID.fullmatch(case):
@@ -135,7 +165,9 @@ def unittest_selector(case):
     return match[1] if match else None
 
 
-def reason(command, case, changed, suites, previous, tree):
+def reason(command, case, changed, suites, previous, tree, output):
+    if missing_unittest(case):
+        return None
     if own_test(command, case, changed):
         return "changed Python test"
     if CHECK_SUITES.fullmatch(command) and re.fullmatch(r"(?:\w+\.)+test\w*", case):
@@ -146,6 +178,11 @@ def reason(command, case, changed, suites, previous, tree):
         paths = (form for path in changed for form in (path, "./" + path, os.path.join(tree, path)))
         if any(re.search(r"(?<![\w./-])" + re.escape(path) + r"(?![\w./-])", case) for path in paths):
             return "tree rule names a changed path"
+    if python_file(command) in PYTHON_PATH_RULES:
+        for path in changed:
+            forms = (path, "./" + path, os.path.join(tree, path))
+            if any(re.search(r"(?<![\w./-])" + re.escape(form) + r":\d+:", output) for form in forms):
+                return "tree rule names a changed path"
     if (command, case) in previous:
         return "failure-origin assigned this unit to the item at its last failed landing"
     return None
@@ -178,7 +215,7 @@ class Check:
                     names = {steady(line)}
                 elif (command,) in self.previous:
                     names = {None}
-            candidates = [(case, reason(command, case, self.changed, suites, self.previous, self.tree)
+            candidates = [(case, reason(command, case, self.changed, suites, self.previous, self.tree, output)
                            if case is not None
                            else "failure-origin assigned this command to the item at its last failed landing")
                           for case in sorted(names)]
