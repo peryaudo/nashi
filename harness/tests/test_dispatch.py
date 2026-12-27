@@ -12996,7 +12996,7 @@ if turn == 0:
 
     def test_a_record_that_a_process_began_after_or_that_names_no_starters_ends_nothing(self):
         self.make_rebase(0, conflict=False)
-        # Only the runner ends fresh. The other commands wait for its exit before finishing.
+        # The other commands wait for fresh to exit. If fresh reaches its fallback, it marks that exit.
         command = f"""import os, select, signal, time
 from pathlib import Path
 session = Path(os.environ["NASHI_SESSION_DIRECTORY"])
@@ -13004,6 +13004,11 @@ session = Path(os.environ["NASHI_SESSION_DIRECTORY"])
 if session.name == "stale":
     os.utime(session / "pid", (time.time() - 3600,) * 2)
 if session.name == "fresh":
+    def finish_on_alarm(signum, frame):
+        (session / "finished").touch()
+        raise SystemExit(0)
+
+    signal.signal(signal.SIGALRM, finish_on_alarm)
     signal.alarm({HANG_LIMIT})
     (session / "ready").touch()
     signal.pause()

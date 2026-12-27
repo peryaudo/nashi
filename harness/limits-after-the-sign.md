@@ -27,6 +27,12 @@ announces readiness. Suppressing the readiness signal and substituting a
 two-second patience period for that check failed in 2.20 seconds with
 `no ready sign from fresh`.
 
+For the fallback check, the alarm was shortened to five seconds and the fake
+Claude answer waited for `fresh/finished` before returning. The original
+assertion failed with `fresh: True`. With its normal alarm and the runner
+ending it, the test passed on its own and in ten more rounds on 32 busy
+processors.
+
 ## Prelanding cost
 
 Processor time is the sum of user and system time from `/usr/bin/time`.
