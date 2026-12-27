@@ -6,21 +6,22 @@ The step of harness/flows/fix.py before it hands review findings to the implemen
 the flow's driver may read the holdout, the implementer may not. The findings are those the reviewer wrote
 to the findings file of the current directory's worktree; <digest> is the digest of the findings
 the caller holds, 16 lowercase hex digits, and the script answers only when it is the digest of the
-findings it read, as harness/review-findings.md (version 3), the contract this script and fix.py
+findings it read, as harness/review-findings.md (version 5), the contract this script and fix.py
 share, states.
 
 A finding names a holdout probe when one of its strings does, by the definition of
 harness/holdout_names.py.
 Prints one JSON line, {"count": <findings>, "holdout": [<index of each finding that names one>],
-"digest": <digest of the findings read>}, which names no probe, and exits 0. Exits REFUSED, printing
+"digest": <digest of the findings read>}, which names no probe, and exits 0. Exits 3, printing
 the kind of the fault to stderr and nothing of the file, on a findings file refused for its content:
 larger than MAX_BYTES, nested too deeply to read, not UTF-8, not JSON, with a key twice in one
 object, or not an array of objects. Exits 2, printing why
-to stderr, on a command line other than one digest, a findings file that is missing or not a regular
-file (it is opened without following a symlink), findings whose
-digest is not <digest>, a missing holdout or public probe directory, or an entry of either
+to stderr, on a command line other than one digest, a findings file that is not a regular
+file (it is opened without following a symlink), a missing holdout or public probe directory,
+or an entry of either
 with the .swift suffix that is not a regular file (a symlink, directory, FIFO) or whose name is
-hidden.
+hidden. Exits 4 on a digest mismatch, with individual finding fingerprints as JSON on
+stdout, and 5 on a missing findings file. Both print a diagnostic without finding text.
 
 With --record-gaps, the step of a review of an item whose probe set is closed (PROMPT.md §7.6,
 "Bound of the review"): after the same checks, it appends the `gap` statement of each finding with a
@@ -39,7 +40,8 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from flow_common import AREA, FINDINGS_REFUSED as REFUSED, DuplicateKey, canonical, digest, parse_json
+from flow_common import (AREA, FINDINGS_REFUSED, FINDINGS_DIFFER, FINDINGS_MISSING,
+                         DuplicateKey, canonical, digest, finding_fingerprint, parse_json)
 from holdout_names import HOLDOUT, HoldoutNames, fail
 
 FINDINGS = os.path.join(HOLDOUT, ".review-findings.json")
@@ -48,10 +50,10 @@ GAPS_FILE = re.compile(r"docs/known-gaps/(" + AREA + r")\.md")
 OPEN = "open, not verified against the oracle"
 
 
-def refuse(kind):
-    """A fault of the content of the findings file. `kind` quotes nothing of it."""
+def refuse(kind, status=FINDINGS_REFUSED):
+    """Report a findings file failure without quoting any of its contents."""
     sys.stderr.write("%s: %s\n" % (os.path.basename(sys.argv[0]), kind))
-    sys.exit(REFUSED)
+    sys.exit(status)
 
 
 def read_findings(top):
@@ -62,6 +64,8 @@ def read_findings(top):
     except OSError as error:
         if error.errno == errno.ELOOP:
             fail("%s is not a regular file" % FINDINGS)
+        if error.errno == errno.ENOENT:
+            refuse("cannot read %s: %s" % (FINDINGS, error.strerror), FINDINGS_MISSING)
         fail("cannot read %s: %s" % (FINDINGS, error.strerror))
     try:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
@@ -206,7 +210,10 @@ def main(argv):
         findings = read_findings(top)
         read = digest(canonical(findings))
         if read != argv[0]:
-            fail("the digest of the findings read is not the one given: the file is not the caller's findings")
+            fingerprints = sorted({finding_fingerprint(finding) for finding in findings})
+            print(json.dumps({"fingerprints": fingerprints}), flush=True)
+            refuse("the digest of the findings read is not the one given: the file is not the caller's findings",
+                   FINDINGS_DIFFER)
         if len(argv) == 3:
             print(json.dumps({"digest": read, "paths": record_gaps(top, names, findings, argv[2])}))
             return

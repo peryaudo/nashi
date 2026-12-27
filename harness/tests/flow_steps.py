@@ -135,6 +135,8 @@ class Steps:
 
     def agent(self, role, prompt, phase, label, schema=None, *, validate=None, fresh_task=None, sealed=False):
         mode = "fresh"
+        if role == "nashi-reviewer":
+            self.sessions.discard(role)
         if fresh_task is not None:
             if role in self.sessions:
                 mode = "continued"
@@ -165,6 +167,8 @@ class Steps:
         return self.command(directory, command)
 
     def command(self, directory, command):
+        if command == "../../harness/findings-holdout 09612b07b5ecb5a5":
+            return dict(exit=0, json='{"count":0,"digest":"09612b07b5ecb5a5","holdout":[]}', tail="")
         if command.startswith("harness/preland-lints "):
             reply = '{"status":"passed","output":"lints.out"}'
             return dict(exit=0, json=reply, output=reply, tail=reply)

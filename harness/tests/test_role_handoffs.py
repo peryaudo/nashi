@@ -944,8 +944,8 @@ class RoleHandoffs(unittest.TestCase):
         self.assertIn(REVIEW["problem"], review_repair)
         self.assertNotIn(REVIEW["problem"], implementer)
         reviewers = [event for event in self.events if event["type"] == "nashi-reviewer"]
-        self.assertEqual([(event["mode"], event["handoff"]) for event in reviewers],
-                         [("fresh", None), ("fresh", None)])
+        self.assertEqual([event["mode"] for event in reviewers], ["fresh", "fresh"])
+        self.assertEqual([event["handoff"] for event in reviewers], [event["prompt"] for event in reviewers])
 
     def assert_answered_stop(self, finding, explanation=""):
         self.assertEqual(self.result["status"], "stuck")

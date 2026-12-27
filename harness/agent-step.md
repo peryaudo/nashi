@@ -89,7 +89,9 @@ that can reach them.
 
 For a missing or invalid answer the driver retries that step,
 adding a sentence identifying the failure just before the
-final `ITEM:` line.
+final `ITEM:` line. A missing or mismatched review findings file has a
+separate retry budget and continues within the reviewer's session. See
+[the review findings contract](review-findings.md#rewriting-a-review).
 
 Workers can opt into cross-process continuation with `--session-file <path>`
 (ADR-0153 and ADR-0154). Relative paths are resolved inside

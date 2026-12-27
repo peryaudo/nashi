@@ -66,7 +66,7 @@ class ReviewSteps(Steps):
     def command(self, directory, command):
         scenario = self.scenario
         if "harness/findings-holdout" in command:
-            if "forged" in scenario:
+            if "forged" in scenario and self.reviews == 1:
                 return dict(exit=0, json=json.dumps(scenario["forged"]), tail="")
             if "runner" in scenario:
                 return scenario["runner"]
@@ -77,10 +77,10 @@ class ReviewSteps(Steps):
             argv = [CARRIER]
         else:
             return super().command(directory, command)
-        ran = subprocess.run(argv, cwd=os.path.join(scenario["root"], directory),
-                             capture_output=True, text=True, timeout=HANG_LIMIT)
-        lines = (ran.stdout + ran.stderr).strip().split("\n")
-        reply = next((line for line in reversed(ran.stdout.strip().split("\n")) if line.startswith("{")), "")
+        ran = subprocess.run(argv, cwd=os.path.join(scenario["root"], directory), stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, timeout=HANG_LIMIT)
+        lines = ran.stdout.strip().split("\n")
+        reply = next((line for line in reversed(lines) if line.startswith("{")), "")
         return dict(exit=ran.returncode, json=reply, tail="\n".join(lines[-20:]))
 
     def answer(self, role, prompt):
@@ -96,6 +96,9 @@ class ReviewSteps(Steps):
         writes = scenario.get("writes", [])
         given = self.reviews <= len(writes) + 1 if writes else self.reviews == 1
         findings = scenario["findings"] if given or scenario.get("repeat") else []
+        answers = scenario.get("answers", [])
+        answer = answers[self.reviews - 1] if self.reviews <= len(answers) else dict(findings=findings)
+        findings = answer["findings"]
         match = re.search(r"write the findings of your answer to (\S+), below the repository root, with the Write tool", prompt)
         if not match:
             raise AssertionError("the reviewer prompt names no findings file to write with the Write tool")
@@ -103,7 +106,7 @@ class ReviewSteps(Steps):
         text = scenario.get("written", json.dumps(findings)) if self.reviews == 1 else json.dumps(findings)
         if self.reviews <= len(writes):
             text = writes[self.reviews - 1]
-        if self.reviews > 1 and not writes:
+        if self.reviews > 1 and not writes and os.path.exists(target):
             # Record the file before the next review replaces it.
             with open(target) as f:
                 self.events.append(dict(type="previous-review", findings=json.load(f)))
@@ -111,8 +114,8 @@ class ReviewSteps(Steps):
             os.unlink(target)
         except FileNotFoundError:
             pass
-        if self.reviews == 1 and scenario["unwritten"]:
-            return dict(findings=findings)
+        if scenario["unwritten"] or text is None:
+            return answer
         event = dict(tool_name="Write", tool_input=dict(file_path=target, content=text), cwd=scenario["root"],
                      hook_event_name="PreToolUse", agent_id="r1", agent_type=role)
         hook = subprocess.run(["python3", HOOK], input=json.dumps(event), text=True, capture_output=True,
@@ -126,7 +129,7 @@ class ReviewSteps(Steps):
                 f.write(text)
         except OSError:
             self.events.append(dict(type="unwritten", file=match[1]))
-        return dict(findings=findings)
+        return answer
 
 
 FINDINGS = [
@@ -294,8 +297,9 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 handed = json.loads(authors[0].split("\n")[1])
                 self.assertEqual(handed, [FINDINGS[0], FINDINGS[2], FINDINGS[3], FINDINGS[4]])
                 checks = [e for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
-                self.assertEqual([e["dir"] for e in checks], [".worktrees/Foundation_NSSet"])
-                self.assertEqual(checks[0]["command"], "../../harness/findings-holdout " + digest_of(FINDINGS))
+                self.assertEqual([e["dir"] for e in checks], [".worktrees/Foundation_NSSet"] * 2)
+                self.assertEqual([e["command"] for e in checks],
+                                 ["../../harness/findings-holdout " + digest_of(f) for f in (FINDINGS, [])])
 
     def test_findings_without_a_holdout_name_reach_the_implementer(self):
         clean = [FINDINGS[1], FINDINGS[4]]
@@ -808,7 +812,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                     authors[0], [f for i, f in enumerate(findings) if i in held or f["where"] == "probe"],
                     "current probe findings", sealed=True)
                 checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
-                self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of(findings)])
+                self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of(f) for f in (findings, [])])
                 self.assertEqual(len(checks[0]), len("../../harness/findings-holdout ") + 16)
                 self.assertEqual([e["findings"] for e in out["events"] if e["type"] == "previous-review"], [findings])
                 with open(os.path.join(self.wt, FINDINGS_FILE)) as f:
@@ -835,8 +839,12 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         for path, args in self.cases():
             for name, written in variants.items():
                 with self.subTest(workflow=os.path.basename(path), written=name):
-                    out = self.run_workflow(path, args, FINDINGS, written=written)
+                    steps = ReviewSteps(path, dict(root=self.root, findings=FINDINGS, unwritten=False,
+                                                   writes=[written] * 3))
+                    out = self.run_with_holdout_check(steps, args)
                     self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                    self.assertIn("the digest of the findings read is not the one given", out["result"]["reason"])
+                    self.assertEqual(len(prompts(out, "nashi-reviewer")), 3)
                     self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
                     self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
 
@@ -873,8 +881,10 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertNotEqual(mutated, source)
         copy = os.path.join(self.root, "fix.py")
         write(copy, mutated)
-        out = self.run_workflow(copy, FIX_ARGS, FINDINGS)
+        steps = ReviewSteps(copy, dict(root=self.root, findings=FINDINGS, unwritten=False, repeat=True))
+        out = self.run_with_holdout_check(steps, FIX_ARGS)
         self.assertEqual(out["result"]["status"], "stuck", out["result"])
+        self.assertIn("the digest of the findings read is not the one given", out["result"]["reason"])
 
     def test_the_workflow_digest_agrees_with_the_contract_example(self):
         findings, _, expected = contract_example()
@@ -882,7 +892,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         out = self.run_workflow(os.path.join(WORKFLOWS, "fix.py"), FIX_ARGS, findings)
         self.assertEqual(out["result"]["status"], "landed", out["result"])
         checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
-        self.assertEqual(checks, ["../../harness/findings-holdout " + expected])
+        self.assertEqual(checks, ["../../harness/findings-holdout " + d for d in (expected, digest_of([]))])
         self.assertEqual(len([p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]), 1)
 
     def test_hard_characters_and_keys_get_one_digest_in_the_workflow_and_the_script(self):
@@ -895,15 +905,15 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 out = self.run_workflow(path, args, [hard])
                 self.assertEqual(out["result"]["status"], "landed", out["result"])
                 checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
-                self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of([hard])])
+                self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of(f) for f in ([hard], [])])
                 review = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
                 self.assertEqual(len(review), 1)
                 self.assertEqual(json.loads(review[0].split("\n")[1]), [hard])
 
     def test_a_stuck_check_says_which_cause_ended_it(self):
         causes = {
-            "missing file": (dict(unwritten=True), "exit 2: findings-holdout: cannot read %s" % FINDINGS_FILE),
-            "digest": (dict(written=json.dumps(FINDINGS[1:])), "exit 2: findings-holdout: the digest of the findings read is not the one given"),
+            "missing file": (dict(unwritten=True), "exit 5: findings-holdout: cannot read %s" % FINDINGS_FILE),
+            "digest": (dict(writes=[json.dumps(FINDINGS[1:])] * 3), "exit 4: findings-holdout: the digest of the findings read is not the one given"),
             "runner failed": (dict(runner={"exit": 126, "json": "", "tail": "bash: line 1: ../../harness/findings-holdout: Permission denied"}),
                               "exit 126: bash: line 1: ../../harness/findings-holdout: Permission denied"),
             "no answer": (dict(runner=None), "the runner gave no answer"),
@@ -912,8 +922,14 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
             reasons = set()
             for name, (scenario, words) in causes.items():
                 with self.subTest(workflow=os.path.basename(path), cause=name):
-                    out = self.run_workflow(path, args, FINDINGS, **scenario)
+                    steps = ReviewSteps(path, dict(dict(root=self.root, findings=FINDINGS, unwritten=False),
+                                                   **scenario))
+                    out = self.run_with_holdout_check(steps, args)
                     self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                    reviews = [e for e in out["events"] if e["type"] == "nashi-reviewer"]
+                    self.assertEqual([e["mode"] for e in reviews],
+                                     ["fresh", "continued", "continued"] if name in ("missing file", "digest")
+                                     else ["fresh"])
                     reason = out["result"]["reason"]
                     self.assertTrue(reason.startswith("the check of the review findings for holdout probe names gave no valid answer: "), reason)
                     self.assertIn(words, reason)
@@ -933,6 +949,61 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
     def drive_writes(self, path, args, **scenario):
         steps = ReviewSteps(path, dict(root=self.root, findings=[FINDINGS[1]], unwritten=False, **scenario))
         return self.run_with_holdout_check(steps, args)
+
+    def test_reconciled_review_routes_only_the_replacement_findings(self):
+        public = FINDINGS[1]
+        hidden = FINDINGS[0]
+        withdrawn = dict(public, problem="Withdraw this earlier claim.")
+        for path, args in self.cases():
+            with self.subTest(workflow=os.path.basename(path)):
+                out = self.drive_writes(
+                    path, args, writes=[json.dumps([public])],
+                    answers=[dict(findings=[withdrawn]),
+                             dict(findings=[public, hidden], withdrawals=[
+                                 dict(finding=withdrawn, reason="The existing count handles this case.")
+                             ])])
+                self.assertEqual(out["result"]["status"], "landed", out["result"])
+                retries = [e for e in out["events"] if e["type"] == "nashi-reviewer"
+                           and "Reconcile the findings file" in e["prompt"]]
+                retry, = retries
+                self.assertEqual(retry["mode"], "continued")
+                self.assertIn("the digest of the findings read is not the one given", retry["prompt"])
+                tasks = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                self.assertEqual([json.loads(p.splitlines()[1]) for p in tasks], [[public]])
+                author, = [p for p in prompts(out, "nashi-probe-author") if "Answer these findings" in p]
+                self.assertIn(SECRET, author)
+                self.assert_no_leak(out)
+                self.assertNotIn(SECRET, retry["prompt"] + out["log"])
+                self.assertNotIn(withdrawn["problem"], json.dumps(out))
+
+    def test_a_missing_file_can_be_written_in_the_same_session(self):
+        for path, args in self.cases():
+            with self.subTest(workflow=os.path.basename(path)):
+                out = self.drive_writes(path, args, writes=[None])
+                self.assertEqual(out["result"]["status"], "landed", out["result"])
+                first, retry, final_review = [e for e in out["events"] if e["type"] == "nashi-reviewer"]
+                self.assertEqual([e["mode"] for e in (first, retry, final_review)],
+                                 ["fresh", "continued", "fresh"])
+                self.assertIn("cannot read %s" % FINDINGS_FILE, retry["prompt"])
+                tasks = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                self.assertEqual([json.loads(p.splitlines()[1]) for p in tasks], [[FINDINGS[1]]])
+
+    def test_omitting_a_file_only_finding_uses_a_retry(self):
+        public = FINDINGS[1]
+        file_only = dict(public, problem="Written only in the first file.")
+        for path, args in self.cases():
+            with self.subTest(workflow=os.path.basename(path)):
+                out = self.drive_writes(
+                    path, args, writes=[json.dumps([public, file_only])],
+                    answers=[dict(findings=[])] + [dict(findings=[public])] * 2)
+                self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                self.assertIn("an earlier finding was omitted without an explained withdrawal",
+                              out["result"]["reason"])
+                reviews = [e for e in out["events"] if e["type"] == "nashi-reviewer"]
+                self.assertEqual([e["mode"] for e in reviews], ["fresh", "continued", "continued"])
+                self.assertIn("without an explained withdrawal", reviews[-1]["prompt"])
+                self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
+                self.assertNotIn(file_only["problem"], json.dumps(out))
 
     def test_a_refused_findings_file_gets_the_reviewer_one_retry(self):
         for path, args in self.cases():
@@ -965,8 +1036,6 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
 
     def test_the_other_failures_of_the_check_get_no_retry(self):
         causes = {
-            "changed under its digest": (dict(written="[]"), "the digest of the findings read is not the one given"),
-            "missing file": (dict(unwritten=True), "cannot read %s" % FINDINGS_FILE),
             "git": (dict(runner=dict(exit=2, json="", tail="findings-holdout: git add failed (exit 128): locked")),
                     "exit 2: findings-holdout: git add failed"),
             "crash": (dict(runner=dict(exit=1, json="", tail="Traceback")), "exit 1: Traceback"),
@@ -1313,6 +1382,15 @@ class FindingsHoldoutScriptTest(Scratch):
             with self.subTest(argv=argv):
                 self.refused(self.check_text(json.dumps(FINDINGS), argv=argv), "usage")
 
+    def assert_mismatch(self, ran):
+        self.assertEqual(ran.returncode, 4, ran.stderr)
+        self.assertIn("the digest of the findings read is not the one given", ran.stderr)
+        self.assertNotIn(SECRET, ran.stdout + ran.stderr)
+        fingerprints = json.loads(ran.stdout)["fingerprints"]
+        self.assertTrue(fingerprints)
+        for value in fingerprints:
+            self.assertRegex(value, r"^[0-9a-f]{64}$")
+
     def test_a_wrong_or_missing_digest_is_refused(self):
         good = digest_of(FINDINGS)
         text = json.dumps(FINDINGS)
@@ -1322,9 +1400,9 @@ class FindingsHoldoutScriptTest(Scratch):
         for wrong in ("%016x" % (int(good, 16) ^ 1), "%016x" % (int(good, 16) ^ (1 << 63)), digest_of(FINDINGS[:-1]),
                       digest_of(FINDINGS[::-1]), digest_of([]), "0" * 16):
             with self.subTest(digest=wrong):
-                self.refused(self.check_text(text, argv=[wrong]), "the digest of the findings read is not the one given")
+                self.assert_mismatch(self.check_text(text, argv=[wrong]))
         self.refused(self.check_text(text, argv=[]), "usage")
-        self.refused(self.check_text(json.dumps(FINDINGS[1:]), argv=[good]), "the digest of the findings read is not the one given")
+        self.assert_mismatch(self.check_text(json.dumps(FINDINGS[1:]), argv=[good]))
 
     def test_malformed_findings_are_refused(self):
         for text, words in (("[", "not JSON"), ("{}", "array of objects"), ('["a"]', "array of objects"),
@@ -1347,7 +1425,7 @@ class FindingsHoldoutScriptTest(Scratch):
 
     def test_a_missing_or_odd_findings_file_is_refused(self):
         target = os.path.join(self.wt, FINDINGS_FILE)
-        self.refused(self.check_text(None), "cannot read %s" % FINDINGS_FILE)
+        self.refused(self.check_text(None), "cannot read %s" % FINDINGS_FILE, status=5)
         elsewhere = os.path.join(self.root, "elsewhere.json")
         write(elsewhere, json.dumps(FINDINGS))
         makers = {
@@ -1790,7 +1868,7 @@ class BoundOfTheReviewTest(Scratch):
                     self.assertEqual(f.read(), "kept\n")
         shutil.rmtree(os.path.join(self.wt, "docs"), ignore_errors=True)
         ran = self.record([NEW_PROBE], digest="0" * 16)
-        self.assertEqual(ran.returncode, 2, ran.stderr)
+        self.assertEqual(ran.returncode, 4, ran.stderr)
         self.assertFalse(os.path.exists(os.path.join(self.wt, GAPS)))
 
     def test_the_driver_counts_review_rounds_across_runs(self):

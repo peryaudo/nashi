@@ -59,7 +59,7 @@ def regular(path):
     return path.is_file() and not path.is_symlink()
 
 
-SESSION_ROLES = ("implementer", "probe-author", "spec-author")
+SESSION_ROLES = ("implementer", "probe-author", "spec-author", "reviewer")
 
 
 def elapsed(start):
@@ -787,12 +787,15 @@ class Driver:
         if fresh_task is not None:
             if role not in SESSION_ROLES:
                 raise Stuck(f"no worker session for {role}")
+            if role == "reviewer":
+                (self.run_dir / "reviewer.session").unlink(missing_ok=True)
             argv.extend(["--session-file", f"{role}.session", "--task-pair"])
 
         directory = ".worktrees/" + self.slug
         held = self.read_holdout_names(directory) if sealed or private_task else None
         first_failure = None
         holdout_refused = False
+        findings_retries = 0
         hook_message = None
         while True:
             guarded = role == "implementer" and self.name != "nightly" and owned is None
@@ -813,6 +816,7 @@ class Driver:
                 env["NASHI_REBASE_INPUTS"] = self.common.compact(inputs)
             code, out, err = self.session(argv, payload, env)
             refusal = None
+            findings_retry = None
             if code:
                 # The dispatcher retires the run directory. Keep references valid after the move.
                 records = self.state_dir / "worker-exits"
@@ -843,6 +847,9 @@ class Driver:
             else:
                 answer, reason, answer_mode = read_answer(out, validate, self.common.parse_json,
                                                          worker=fresh_task is not None)
+                if isinstance(reason, self.common.FindingsRetry):
+                    findings_retry = reason
+                    reason = findings_retry.diagnostic
                 if isinstance(reason, self.common.HoldoutAnswer):
                     refusal = reason
                     reason = refusal.instruction
@@ -904,6 +911,19 @@ class Driver:
                 if notice:
                     self.drop_clashes(self.item)
                 return answer
+            if findings_retry is not None:
+                if findings_retries == 2:
+                    raise HarnessDefect(findings_retry.stop_reason)
+                findings_retries += 1
+                correction = (
+                    f"The previous session gave no valid answer ({reason}). "
+                    "Reconcile the findings file and your answer. Preserve every finding from both "
+                    "versions and earlier attempts, or return its exact object and a sentence explaining "
+                    "its withdrawal in withdrawals. Write the findings file anew, then answer from it."
+                )
+                body, _, item_line = fresh_task.rpartition("\n")
+                task = fresh_task = f"{body}\n{correction}\n{item_line}"
+                continue
             if refusal is not None:
                 if holdout_refused:
                     raise Stuck(refusal.stop_reason)

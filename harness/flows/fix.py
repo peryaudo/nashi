@@ -4,9 +4,9 @@ import re
 
 from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, AUTHOR_WORK, DECLINED_FOR_COUNT, HANDOFF_WORK,
                          HoldoutAnswer, Refusal, ReopenedFinding, declined_error,
-                         QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, FINDINGS_REFUSED, Finished, ItemStart, ProbeExchange, WithheldFinding,
+                         QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, FINDINGS_REFUSED, FINDINGS_DIFFER, FINDINGS_MISSING, FindingsRetry, Finished, ItemStart, ProbeExchange, WithheldFinding,
                          WORK_BUILD, area_error,
-                         author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
+                         author_error, canonical, check_owner, compact, digest, finding_fingerprint, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          task_prefix, unmet_note_path, with_history, work_answer_text, work_error)
 
@@ -33,6 +33,7 @@ HOLDOUT_AUTHOR_WORK = {
 }
 
 FINDING_LOCATIONS = ['code', 'probe', 'other']
+FINDINGS_CHECK_FAILURE = "the check of the review findings for holdout probe names gave no valid answer: "
 REVIEW = {
     'type': 'object',
     'properties': { 'findings': { 'type': 'array', 'items': { 'type': 'object', 'properties': {
@@ -42,6 +43,10 @@ REVIEW = {
         'repeated': { 'type': 'boolean', 'description': 'raised and answered before, with no new golden, test result or changed line that bears on it' },
         'declined': { 'type': 'integer', 'description': 'the number of the probe finding, declined for want of an allowance and listed in the task, that this finding raises again' },
     }, 'required': ['file', 'problem', 'mustFix', 'where'] } },
+        'withdrawals': {'type': 'array', 'items': {'type': 'object', 'properties': {
+            'finding': {'type': 'object', 'description': 'the exact earlier finding being withdrawn'},
+            'reason': {'type': 'string', 'description': 'one sentence explaining the withdrawal'},
+        }, 'required': ['finding', 'reason']}},
         'unmetVerdicts': {'type': 'array', 'items': {'type': 'object', 'properties': {
             'number': {'type': 'integer'},
             'verdict': {'type': 'string', 'enum': ['holds', 'open']},
@@ -957,32 +962,45 @@ class Item(ItemStart):
         warning = f"\n{REPEAT}" if state == "warn" else ""
         return self.fuzz_repair_task(module, f"{command} failed:\n{failure}{warning}")
 
-    def review_check(self, command, prefix, *, refusable=False):
-        """The answer of the command. With `refusable`, the diagnostic line of a findings file
-        refused for its content is returned as a string."""
+    def review_check(self, command, prefix, *, recovery=None):
+        """Read the checker result, collecting fingerprints from a recoverable mismatch."""
         ran = self.run(self.wt, command)
         if not ran:
             self.defect(prefix + "the runner gave no answer")
-        if refusable and ran["exit"] == FINDINGS_REFUSED:
-            return ran["tail"].rstrip().rsplit("\n", 1)[-1]
+        status = ran["exit"]
+        if recovery is not None and status in (FINDINGS_REFUSED, FINDINGS_DIFFER, FINDINGS_MISSING):
+            diagnostic = ran["tail"].rstrip().rsplit("\n", 1)[-1]
+            if not diagnostic.startswith("findings-holdout: "):
+                self.defect(prefix + "missing findings file diagnostic")
+            if status == FINDINGS_REFUSED:
+                return diagnostic
+            if status == FINDINGS_DIFFER:
+                fingerprints = (parsed(ran) or {}).get("fingerprints")
+                if not isinstance(fingerprints, list) or not all(
+                        isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
+                        for value in fingerprints) or fingerprints != sorted(set(fingerprints)):
+                    self.defect(prefix + "invalid fingerprints from the mismatched findings file")
+                recovery.update(fingerprints)
+            return FindingsRetry(diagnostic, prefix + f"exit {status}: {diagnostic}")
         if ran["exit"] != 0:
             self.defect(prefix + f"exit {ran['exit']}: {utf16_tail(ran['tail'])}")
         return parsed(ran) or {}
 
-    def naming_holdout(self, findings):
+    def naming_holdout(self, findings, recovery):
         """The indexes of the findings that name a holdout probe, or why the findings file is refused."""
-        # harness/review-findings.md, version 4. Only the digest goes on the command line.
+        # harness/review-findings.md, version 5. Only the digest goes on the command line.
         expected = digest(canonical(findings))
-        prefix = "the check of the review findings for holdout probe names gave no valid answer: "
-        answer = self.review_check(f"../../harness/findings-holdout {expected}", prefix, refusable=True)
-        if isinstance(answer, str):
+        answer = self.review_check(f"../../harness/findings-holdout {expected}", FINDINGS_CHECK_FAILURE,
+                                   recovery=recovery)
+        if isinstance(answer, (str, FindingsRetry)):
             return answer
         held = answer.get("holdout")
         if (type(answer.get("count")) is int and answer["count"] == len(findings)
                 and answer.get("digest") == expected and isinstance(held, list)
                 and all(type(i) is int and 0 <= i < len(findings) for i in held)):
             return set(held)
-        self.defect(prefix + "exit 0 with an answer whose count, indexes or digest are not those of the findings given")
+        self.defect(FINDINGS_CHECK_FAILURE +
+                    "exit 0 with an answer whose count, indexes or digest are not those of the findings given")
 
     def carrier_findings(self, probes, held):
         """ADR-0055 (b) 2. Report unlisted areas to the planner, redacting held findings."""
@@ -1073,6 +1091,7 @@ class Item(ItemStart):
                        for entry in history]
             whole = with_history(task, heading, bounded) + rules
         held = set()
+        pending = set()
 
         def validate(answer):
             # A findings file refused for its content is an invalid answer (harness/agent-step.md).
@@ -1088,13 +1107,36 @@ class Item(ItemStart):
                                               or "gaps" in finding):
                     return (f"findings[{index}].declined must be one of {compact(sorted(reopenable))}, on a mustFix "
                             "finding without gaps")
-            checked = self.naming_holdout(answer["findings"]) if answer["findings"] else set()
-            if isinstance(checked, str):
+            current = {finding_fingerprint(finding) for finding in answer["findings"]}
+            checked = self.naming_holdout(answer["findings"], pending)
+            if isinstance(checked, FindingsRetry):
+                pending.update(current)
                 return checked
+            if isinstance(checked, str):
+                if pending:
+                    pending.update(current)
+                return checked
+            if pending:
+                withdrawals = answer.get("withdrawals", [])
+                withdrawn = set()
+                if isinstance(withdrawals, list):
+                    for withdrawal in withdrawals:
+                        if not isinstance(withdrawal, dict):
+                            continue
+                        finding = withdrawal.get("finding")
+                        reason = withdrawal.get("reason")
+                        if (isinstance(finding, dict) and isinstance(reason, str)
+                                and reason.strip() and len(reason.splitlines()) == 1):
+                            withdrawn.add(finding_fingerprint(finding))
+                if pending - current - withdrawn:
+                    pending.update(current)
+                    diagnostic = "an earlier finding was omitted without an explained withdrawal"
+                    return FindingsRetry(diagnostic, FINDINGS_CHECK_FAILURE + diagnostic)
             held = checked
 
         review = self.steps.agent("nashi-reviewer", whole,
-                                  self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=validate)
+                                  self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=validate,
+                                  fresh_task=whole)
         findings = review["findings"]
         self.review_pending = False
         self.review_holdouts = ()

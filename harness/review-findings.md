@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# The review findings file, version 4
+# The review findings file, version 5
 
 The contract (`.claude/agents/nashi-implementer.md` R51) between `harness/flows/fix.py`, the
 `nashi-reviewer` it starts, and `harness/findings-holdout`, which the flow runs before any
 must-fix finding is handed on (PROMPT.md §7.4). `harness/tests/test_findings_holdout.py` holds both sides
 to the example below. The version rises with every incompatible change of this file, in the same
-unit of work as the code that follows it. Version 4 gives a file refused for its content the exit
+unit of work as the code that follows it. Version 5 separates a mismatch and a missing file
+into exit statuses 4 and 5. Version 4 gives a file refused for its content the exit
 status 3. Version 3 orders keys by UTF-16 code units (version 2
 left the order of keys unstated, and the two sides differed for keys above U+FFFF).
 
@@ -27,7 +28,9 @@ order, with the same keys and values.
 
 The separate `unmetVerdicts` field of a review answer is specified in
 [item result](item-result.md#unmet-work-and-open-goal-points-adr-0151-adr-0167-and-adr-0404).
-Only the ordinary `findings` array goes in this file.
+Only the ordinary `findings` array goes in this file. A corrected answer can also carry a
+`withdrawals` array. Each entry holds the exact earlier `finding` object and a one-line
+`reason` explaining its withdrawal. The flow consumes withdrawals during validation.
 
 A finding may hold `gaps`, a string `docs/known-gaps/<Module>/<Area>.md`: the reviewer's mark, in a
 closed probe set (PROMPT.md §7.6, "Bound of the review"), of a finding that would need a new probe or
@@ -55,7 +58,7 @@ the oracle`, without its file and line and with no word that it names one, and a
 names one is left out. A line already there is not added again. A new file starts with the SPDX
 comment and `# <Module>/<Area>`.
 It commits those files, prints `{"digest": "<16 hex>", "paths": [...]}` and exits 0, or exits 2 with
-a diagnostic (3 for a file refused for its content, as below).
+a diagnostic. File failures use the statuses below.
 
 ## The command
 
@@ -67,20 +70,26 @@ digits, so the command has the same short length whatever the findings hold.
 
 The script prints one JSON line `{"count": <n>, "holdout": [<i>, ...], "digest": "<16 hex>"}`:
 the number of findings in the file, the index in the file of each that names a holdout probe, and
-the digest of the findings it read. Otherwise it prints nothing on stdout. It exits 3 on a file
-it refuses for its content: more than 8 MiB, not UTF-8, not JSON, a key twice in one object, not
-an array of objects, or nested too deeply to read. Its stderr is then one line that names the kind
-of the fault and quotes nothing of the file, which may name holdout probes. It exits 2 on every
-other failure: a command line other than one such digest, a file that is missing or not a regular
-file (a symlink is not followed), and a digest of the findings it read that is not the one given,
-so no caller gets an answer for findings whose digest it did not give.
+the digest of the findings it read. It exits 3 on a file it refuses for its content, including
+files over 8 MiB, invalid UTF-8 or JSON, duplicate keys, a shape other than an array of objects,
+and excessive nesting. It exits 4 when the digest differs. In that case stdout contains only a
+JSON object with a `fingerprints` array, the sorted distinct SHA-256 hashes of the canonical
+JSON for each finding object encoded in UTF-8 (using surrogatepass for lone surrogates).
+It exits 5 when the findings file is missing. All other failures exit 2, including invalid
+arguments and nonregular files. The script does not follow a symlink. Failure diagnostics for
+the findings file quote no contents.
 
-## A refused file
+## Rewriting a review
 
-`fix.py` runs this command while it validates the reviewer's answer. Exit 3 makes that answer
-invalid: the reviewer gets the one retry of every invalid answer, with the line of stderr as its
-cause (`harness/agent-step.md`), and a second failure of the step ends the item. Every other
-failure ends the item at once. An answer without findings is not checked.
+The flow validates every ordinary review, including an empty findings array. Exit 3 makes
+the answer invalid and uses the ordinary invalid-answer retry (see `harness/agent-step.md`).
+Exit 4 or 5 gives the same reviewer session up to two chances to rewrite the findings file
+and answer from it. The correction prompt gives the diagnostic without quoting findings.
+A corrected answer must carry forward every finding from the earlier files and answers
+or explain each withdrawal. Omitting an earlier finding without an explanation uses one
+of the same retries. Only the final accepted findings are passed to the workers, gaps
+recorder, or review history. A third reconciliation failure ends the item in Review.
+Failures of the checking machinery end the step immediately.
 
 ## The digest
 
@@ -92,9 +101,8 @@ taken whole, written as 16 lowercase hex digits.
 
 `fix.py` gives the script the digest of the reviewer's answer and takes its answer only when it
 exits 0, `count` is the number of findings of that answer, every index is one of them, and
-`digest` is the one it gave; any other outcome, a stale or rewritten file among them, ends the run
-stuck, with a reason that carries the end of the script's stderr (which holds no finding text), so
-a missing file, a digest that differs and a failure of the step read differently. The indexes
+`digest` is the one it gave. A malformed success report ends the run with a checker diagnostic.
+The indexes
 then mean the same findings on both sides, and the must-fix findings routed are among those checked.
 
 ## Example

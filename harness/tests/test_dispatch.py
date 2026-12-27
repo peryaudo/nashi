@@ -48,7 +48,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/replay_cases.py", "harness/run
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/landing_line.py", "harness/landing_group.py", "harness/adr-purpose",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py", "harness/listed_check.py",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
-          "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
+          "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/findings-holdout", "harness/long_run_client.py",
           "harness/private_text.py", "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", "harness/work_build.py", "harness/work_cpu.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py",
           "harness/root_index.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
@@ -239,8 +239,20 @@ if role == "spec-author" and (path := how.get("align")):
     with open(os.path.join(wt, path), "wb") as f:
         f.write(contents)
     subprocess.run(["git", "-C", wt, "commit", "-qm", "align with main", "--", path], check=True)
+def write_review(findings):
+    with open(os.path.join(wt, "conformance/holdout/.review-findings.json"), "w") as f:
+        json.dump(findings, f)
+
 if "output" in how:
     raw = how["output"]
+    if role == "reviewer":
+        try:
+            review = json.loads(raw)
+        except ValueError:
+            pass
+        else:
+            if isinstance(review, dict) and isinstance(review.get("findings"), list):
+                write_review(review["findings"])
     if session_path is not None and raw.strip() and "\n" not in raw.removesuffix("\n"):
         print('{"answer":' + raw.rstrip("\n") + ',"session_mode":' + json.dumps(mode) + '}')
     else:
@@ -254,10 +266,9 @@ elif role == "reviewer":
         with open(os.path.join(root, ".git", "reviewed"), "a") as f:
             subprocess.run(["git", "-C", wt, "rev-parse", "HEAD"], stdout=f, check=True)
     findings = how.get("findings", [])
-    if findings:
-        with open(os.path.join(wt, "conformance/holdout/.review-findings.json"), "w") as f:
-            json.dump(findings, f)
-    print(json.dumps({"findings": findings}))
+    if session_path is not None:
+        write_review(how.get("writtenFindings", findings))
+    emit({"findings": findings})
 elif role == "spec-author" and "--schema" in sys.argv:
     emit({"summary": how.get("summary", "s")})
 elif role == "probe-author" and "--schema" in sys.argv:
@@ -1536,9 +1547,6 @@ echo '{"id":"job"}'
         self.assertIn("Probe finding 1:\nMissing coverage", repeat["handoff"])
 
     def test_worker_sessions_are_scoped_to_a_run_and_recover_with_the_handoff(self):
-        shutil.copy2(Path(HARNESS, "findings-holdout"), Path(self.root, "harness"))
-        git(self.root, "add", "--", "harness/findings-holdout")
-        git(self.root, "commit", "-qm", "install review checker")
         review = dict(file="Sources/demo.txt", line=1, problem="Repair the state transition",
                       mustFix=True, where="code")
         self.scenario({
@@ -3298,6 +3306,20 @@ class PhaseResumeTest(Scratch):
 
     def test_fix_work_checkpoint_resumes_at_review(self):
         self.work_checkpoint("fix")
+
+    def test_findings_mismatch_exhaustion_resumes_at_review(self):
+        finding = dict(file="Sources/demo.txt", problem="The count is incorrect.", mustFix=True, where="code")
+        self.scenario({"reviewer": {"findings": [finding], "writtenFindings": []}})
+        status, roles, _, _ = self.run_item("fix")
+        self.assertEqual((status, roles), ("stuck", ["implementer"] + ["reviewer"] * 3))
+        self.assertEqual([c["mode"] for c in self.calls() if c["role"] == "reviewer"],
+                         ["fresh", "continued", "continued"])
+        record = self.read_record()
+        self.assertEqual(record["completed"]["phase"], "Work")
+        self.assertEqual(record["end"]["kind"], "outside")
+        self.scenario({})
+        self.item("park")
+        self.assert_lands("fix", "Review", ["reviewer"])
 
     def test_changed_goal_restarts_area(self):
         self.prior_review("area")
@@ -5788,7 +5810,8 @@ class FixConflictTest(Scratch):
     work = ["Work", "implementer"]
     review = ["Review", "reviewer"]
     land = ["Land", "preland-lints", "land"]
-    clean = work + review + land
+    clean_review = review + ["findings-holdout"]
+    clean = work + clean_review + land
 
     def setUp(self):
         super().setUp()
@@ -5797,7 +5820,6 @@ class FixConflictTest(Scratch):
         (root / "BACKLOG.md").write_text("# Backlog\n\n" + self.line + "\n")
         write(root / ".git/info/exclude", "/failed-check.out\n/conformance/holdout/.holdout-names-landing-*.txt\n"
               "/conformance/holdout/.holdout-names-change.txt\n")
-        shutil.copy2(Path(HARNESS, "findings-holdout"), root / "harness")
         write(root / "harness/carrier-areas", f"""#!/bin/sh
 echo '{{"sources":true,"listed":["{ITEM}"]}}'
 """, 0o755)
@@ -6036,7 +6058,7 @@ else:
         self.assertIn("`cat`, `sed -n`, `grep` or `rg` on its path, each as a plain command", retry["task"])
         self.assertIn("Never work around a rule about the holdout or PROMPT.md §2.", retry["task"])
         self.assertNotIn(self.unmet_question, retry["task"])
-        self.assert_route(self.work + ["implementer"] + (self.review + self.land if landed else []))
+        self.assert_route(self.work + ["implementer"] + (self.clean_review + self.land if landed else []))
         if landed:
             self.assertEqual(result["status"], "landed", result)
         else:
@@ -6079,7 +6101,7 @@ else:
         journal = Path(self.root, "harness/state/dispatch/events.jsonl")
         record = json.loads(journal.read_text())
         self.assertEqual(record["step_id"], "earlier-work-step")
-        self.assert_route(self.work + ["implementer"] + self.review + self.work)
+        self.assert_route(self.work + ["implementer"] + self.clean_review + self.work)
         for call in self.calls():
             self.assertNotIn(self.refusal_question, call["task"])
 
@@ -6535,7 +6557,7 @@ sys.exit(0 if result == "PASS" else 1)
         result = self.run_item([self.holdout_failure(name)])
         self.assertEqual(result["status"], "landed", result)
         self.assert_route(self.clean + ["Spec and probes", "probe-author", "Oracle"]
-                          + self.work + self.review + self.clean)
+                          + self.work + self.clean_review + self.clean)
         retry, _ = self.calls()[-2:]
         self.assertIn('"observed fixture mismatch"', retry["task"])
         self.assertIn(f'"id": "{ITEM}/p"', retry["task"])
@@ -6547,7 +6569,7 @@ sys.exit(0 if result == "PASS" else 1)
         self.arrange_holdout_author(dict(areas=[ITEM], addPublic="public_observation"))
         result = self.run_item([self.holdout_failure(name)])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean + self.repair + self.work + self.review + self.clean)
+        self.assert_route(self.clean + self.repair + self.work + self.clean_review + self.clean)
         retry, _ = self.calls()[-2:]
         self.assertIn(f'"id": "{ITEM}/public_observation"', retry["task"])
         self.assertIn('"observed fixture mismatch"', retry["task"])
@@ -6557,7 +6579,7 @@ sys.exit(0 if result == "PASS" else 1)
         self.scenario({"implementer": {"turns": [{}, {"contents": "x\n", "allowEmpty": True}, {}]}})
         result = self.run_item([self.check])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean + self.work + self.review + self.clean)
+        self.assert_route(self.clean + self.work + self.clean_review + self.clean)
         retry, _ = self.calls()[-2:]
         signature, = self.run_dir.glob("*.judge.units.json")
         saved = signature.with_name(signature.name.removesuffix(".units.json") + ".out")
@@ -6687,7 +6709,7 @@ sys.exit(0 if result == "PASS" else 1)
     def test_conflict_returns_to_the_owner_and_rechecks_before_land(self):
         result = self.run_item([self.conflict])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean + self.owner_step + self.review + self.land)
+        self.assert_route(self.clean + self.owner_step + self.clean_review + self.land)
         initial, repair = [call["task"] for call in self.calls() if call["role"] == "implementer"]
         self.assertNotIn("Your paths are", initial)
         self.assertIn('Your paths are ["Sources/owned.txt"]', repair)
@@ -6951,7 +6973,7 @@ fi
     def test_check_failure_returns_to_review_then_conflict_uses_owner_and_lands(self):
         result = self.run_item([self.check, self.conflict])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean * 2 + self.owner_step + self.review + self.land)
+        self.assert_route(self.clean * 2 + self.owner_step + self.clean_review + self.land)
         _, repair, resolve = [call["task"] for call in self.calls() if call["role"] == "implementer"]
         self.assertIn("Its output is failed-check.out;", repair)
         self.assertIn('Your paths are ["Sources/owned.txt"]', resolve)
@@ -6961,7 +6983,7 @@ fi
     def test_fourth_conflict_parks_and_requeues_without_counting_a_missing_result(self):
         result = self.run_item([self.conflict] * 4)
         self.assertEqual(result["status"], "conflict-limit", result)
-        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 3)
+        self.assert_route(self.clean + (self.owner_step + self.clean_review + self.land) * 3)
         tasks = [call["task"] for call in self.calls() if call["role"] == "implementer"]
         self.assertEqual([task.count("Run no git rebase command yourself.") for task in tasks], [0, 1, 1, 1])
         d = self.dispatcher
@@ -7102,7 +7124,7 @@ exit 2
     def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
         result = self.run_item([self.check] + [self.conflict] * 3 + [self.check])
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
-        self.assert_route(self.clean * 2 + (self.owner_step + self.review + self.land) * 3)
+        self.assert_route(self.clean * 2 + (self.owner_step + self.clean_review + self.land) * 3)
 
     def test_spec_conflict_routes_by_flow_after_implementer_resolutions(self):
         protected = {"moveMain": ["api-docs/Demo.json"]}
@@ -7110,8 +7132,8 @@ exit 2
         result = self.run_item([self.conflict] * count + [protected])
         self.assertEqual(result["status"], "landed", result)
         role = "implementer" if self.kind == "fix" else "spec-author"
-        route = (self.clean + (self.owner_step + self.review + self.land) * count
-                 + [role, "continue-rebase"] + self.review + self.land)
+        route = (self.clean + (self.owner_step + self.clean_review + self.land) * count
+                 + [role, "continue-rebase"] + self.clean_review + self.land)
         owner = self.calls()[-2]
         self.assertEqual(owner["role"], role)
         self.assertIn('Your paths are ["api-docs/Demo.json"]', owner["task"])
@@ -7122,7 +7144,7 @@ exit 2
         result = self.run_item([self.conflict] * 3 + [protected])
         self.assertEqual((result["status"], result["reason"]),
                          ("conflict-limit", "four rebase conflicts in one run"))
-        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 3)
+        self.assert_route(self.clean + (self.owner_step + self.clean_review + self.land) * 3)
 
     record = {"moveMain": ["docs/record.md"]}
 
@@ -7141,7 +7163,7 @@ exit 2
         result = self.run_item([self.record] * 10)
         self.assertEqual((result["status"], result["reason"]),
                          ("conflict-limit", "ten rebase conflicts in record files alone in one run"))
-        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 9)
+        self.assert_route(self.clean + (self.owner_step + self.clean_review + self.land) * 9)
 
     early = {"moveMain": ["Sources/owned.txt"], "early": True}
 
@@ -7153,7 +7175,7 @@ exit 2
         result = self.run_item([self.early] * 10)
         self.assertEqual((result["status"], result["reason"]),
                          ("conflict-limit", "ten rebase conflicts found during the check in one run"))
-        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 9)
+        self.assert_route(self.clean + (self.owner_step + self.clean_review + self.land) * 9)
 
     # harness/land-result.md, version 1. Both item kinds run the real dirty check.
     def test_dirty_work_is_committed_and_reviewed_before_landing(self):
@@ -7508,7 +7530,7 @@ set -eu
 cd ../..
 cat > harness/flows/fix.py <<'PY_SOURCE'
 {fix}PY_SOURCE
-echo '# REMOVED is no longer defined' > harness/flow_common.py
+echo 'del ItemStart' >> harness/flow_common.py
 harness/commit-main harness/flows/fix.py harness/flow_common.py -m 'replace live flow modules' \
     > "$NASHI_RUN_DIR/replacement"
 echo '{{"id":"job"}}'
@@ -7524,7 +7546,7 @@ echo '{{"id":"job"}}'
                 self.assertNotEqual(changed, original[:len(changed)])
                 self.assertEqual(git(self.root, "show", f"{changed}:harness/flows/fix.py"), fix)
                 self.assertEqual(git(self.root, "show", f"{changed}:harness/flow_common.py"),
-                                 "# REMOVED is no longer defined\n")
+                                 git(self.root, "show", f"{original}:harness/flow_common.py") + "del ItemStart\n")
                 self.assertEqual([call["role"] for call in self.calls()[calls:]],
                                  ["spec-author", "probe-author", "implementer", "reviewer"])
                 self.assertEqual(json.loads((self.run_dir / "meta.json").read_text())["flowCommit"], original)
@@ -7640,7 +7662,7 @@ echo '{{"id":"job"}}'
                          ("stuck", "implementer probe findings repeated three times in a row"))
         self.assert_owners()
         self.assert_route(self.review + ["findings-holdout"] + self.work
-                          + (self.repair + self.review + self.land + self.work) * 2)
+                          + (self.repair + self.clean_review + self.land + self.work) * 2)
         initial, first_call, second_call = [c for c in self.calls() if c["role"] == "probe-author"]
         self.assertEqual([c["mode"] for c in (initial, first_call, second_call)],
                          ["fresh", "continued", "continued"])
@@ -7674,7 +7696,7 @@ fi
         self.assertEqual(result["status"], "landed", result)
         self.assert_owners([call for call in self.calls() if not call["task"].startswith("Resolve this rebase stop")])
         self.assert_route(self.review + ["findings-holdout"] + self.clean[:-1] + self.clean * 2
-                          + ["spec-author", "continue-rebase"] + self.review + self.land)
+                          + ["spec-author", "continue-rebase"] + self.clean_review + self.land)
         tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
         review, lint, check = tasks
         self.assertEqual(json.loads(review.splitlines()[1]), [finding])

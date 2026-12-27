@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Shared flow decisions and helpers for the review findings check."""
+import hashlib
 import json
 import re
 
@@ -338,7 +339,7 @@ def oracle_record_args(oracle):
     return ""
 
 
-# harness/review-findings.md, version 4.
+# harness/review-findings.md, version 5.
 def utf16_order(value):
     """value with the keys of every object in the order of their UTF-16 code units, as fix.py sorts them."""
     if isinstance(value, list):
@@ -348,9 +349,21 @@ def utf16_order(value):
     return value
 
 
-# The exit status of harness/findings-holdout for a findings file refused for its content
-# (harness/review-findings.md).
+# Recoverable findings file statuses from harness/review-findings.md, version 5.
 FINDINGS_REFUSED = 3
+FINDINGS_DIFFER = 4
+FINDINGS_MISSING = 5
+
+
+class FindingsRetry:
+    """A rejected review reconciliation, with diagnostics safe to log."""
+    def __init__(self, diagnostic, stop_reason):
+        self.diagnostic = diagnostic
+        self.stop_reason = stop_reason
+
+
+def finding_fingerprint(finding):
+    return hashlib.sha256(canonical(finding).encode("utf-8", "surrogatepass")).hexdigest()
 
 
 def canonical(findings):

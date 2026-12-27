@@ -178,7 +178,7 @@ class TaskInputs(unittest.TestCase):
         item.declined = {1: None}
         item.changed_texts = lambda number: "the goal changed"
         item.probe_answers[1] = flow_common.ProbeExchange(dispute, "Declined", "Declined")
-        item.naming_holdout = lambda findings: set()
+        item.naming_holdout = lambda findings, recovery: set()
         steps.answer = lambda role, prompt: {"findings": []}
         self.assertEqual(item.review(), (None, []))
         review = steps.events[-1]["prompt"]

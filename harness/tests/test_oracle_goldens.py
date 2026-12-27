@@ -172,7 +172,9 @@ class OracleSteps(Steps):
         if command == SOURCES:
             return scenario["sourceReply"] if "sourceReply" in scenario else self.repair_sources()
         if command.startswith("../../harness/findings-holdout "):
-            return dict(exit=0, json=json.dumps(dict(count=1, digest=command.split()[1], holdout=[])))
+            expected = command.split()[1]
+            return dict(exit=0, json=json.dumps(dict(count=int(expected != "09612b07b5ecb5a5"),
+                                                     digest=expected, holdout=[])))
         if command == "../../harness/carrier-areas":
             return dict(exit=0, json='{"sources":false,"listed":[]}')
         return super().command(directory, command)
@@ -306,7 +308,8 @@ class MissingGoldensTest(unittest.TestCase):
     area = ARGS["id"]
     author = "nashi-probe-author"
     work = "nashi-implementer"
-    finish = [work, "nashi-reviewer", "harness/preland-lints " + area, "harness/land " + area]
+    finish = [work, "nashi-reviewer", "../../harness/findings-holdout 09612b07b5ecb5a5",
+              "harness/preland-lints " + area, "harness/land " + area]
     request = [ORACLE + area, COMMIT + "4 " + area, CHECK]
     warning = ("The previous repair changed nothing of this failure. Each named probe must be changed, "
                "discarded with `tools/conform --discard` when allowed below, or answered with the reason it cannot be.")
@@ -633,9 +636,9 @@ class MissingGoldensTest(unittest.TestCase):
                 result, steps, prompts = self.run_item(kind, missing, parked=parked, cleanWork=False, review=True)
                 start = [CHECK] if parked else batch
                 reviews = [s for s in steps if s.startswith("../../harness/findings-holdout ")]
-                self.assertEqual(len(reviews), 1, result)
+                self.assertEqual(len(reviews), 2, result)
                 self.assertRegex(reviews[0], r"^\.\./\.\./harness/findings-holdout [0-9a-f]{16}$")
-                routing = reviews + (["../../harness/carrier-areas"] if parked else [])
+                routing = reviews[:1] + (["../../harness/carrier-areas"] if parked else [])
                 self.assertEqual(steps, start + repair * 2 + [self.work] + batch + repair +
                                  [self.work, "nashi-reviewer"] + routing + batch + repair +
                                  self.finish)
