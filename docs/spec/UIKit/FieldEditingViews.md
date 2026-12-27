@@ -71,7 +71,11 @@ insertion or deletion to distinguish those cases.
 
 The refreshed selection probe reads both endpoints of `UITextRange` as well
 as `isEmpty`. The two inventory compile probes record successful compilation
-on the oracle. They record no layout, editing or notification behavior.
+on the oracle. In the refreshed member probe, uncalled typed closures check
+`didEndEditingReasonUserInfoKey` and the names `textDidBeginEditingNotification`,
+`textDidChangeNotification` and `textDidEndEditingNotification`. Its golden
+records only `compiled: true` and supplies no runtime values for those
+properties.
 
 The field declares the member signatures whose types are available and the
 public names of the three editing message structs. The compile recordings do
