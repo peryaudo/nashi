@@ -93,8 +93,8 @@ output. The check test exercises both successful and failed runs with a
 - The build of the worktree that a run at once makes first.
 - A probe's own time. A part is cut into four pieces a host, so its slowest
   piece bounds what hosts gain.
-- A part of the toolchain's build keeps the failed build before its
-  type-check, and so does a serial run or a run of one part.
+- The worktree build that prepares the modules before the first serial
+  preflight when no earlier part has built them.
 
 ## Not measured
 
@@ -153,3 +153,5 @@ the same 136 exclusions.
 The public runs reported that the shared-record lock could not be opened.
 They exercised the worktree's compile exclusions. The focused tests cover
 subdivision using earlier phase timing and preflight on stale exclusions.
+ADR-0405 extends that preflight to toolchain slots, serial parts, and
+one-part runs without a slot.

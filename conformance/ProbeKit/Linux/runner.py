@@ -1547,9 +1547,8 @@ class Runner:
         most ENDED_RETRIES times, and a build that is ended every time ends the run with the
         status LIMITED (README.md, "Builds that are ended").
 
-        Not `counted` is the build of the worktree that a run at once makes before its builds of
-        stages (Pool.base): no build of a probe, and none of the budget, which it neither counts
-        toward nor is stopped by."""
+        The uncounted worktree build prepares an empty stage for the later builds of probes.
+        It is outside the parts' build budget."""
         if self.pool is not None:
             self.pool.check()
         began = time.monotonic()
@@ -1633,7 +1632,7 @@ class Runner:
                 raise Stop(FAILED, "tools/build answered for another stage than that of slot %d for the %s" % (self.slot, self.kind))
             cpus = answer.get("cpus")
             self.slot_cpus = cpus if type(cpus) is int and cpus > 0 else None
-        if self.record is not None:
+        if counted and self.record is not None:
             self.record.build(time.monotonic() - began, cpu, self.why, self.public_left_out, answer["build_ok"])
         if answer["build_ok"]:
             return None, None
@@ -1915,12 +1914,14 @@ class Runner:
     def typecheck_job(self):
         """The command line of a frontend job of the stage as it is (tools/build --typecheck-job),
         or None when it gives none."""
-        arguments = ["--json", "--slot", "%d" % self.slot, "--stage", self.kind, "--typecheck-job"]
+        arguments = ["--json", "--stage", self.kind, "--typecheck-job"]
+        if self.slot is not None:
+            arguments += ["--slot", str(self.slot)]
         status, out, err = self.tool(self.gateway + arguments, 4000, cwd=self.root)
         try:
             answer = strict_json(out, "the answer of tools/build")
             job = answer.get("job") if isinstance(answer, dict) else False
-            if status != 0 or not isinstance(answer, dict) or answer.get("slot") != self.slot or answer.get("build") != self.kind \
+            if status != 0 or not isinstance(answer, dict) or "slot" not in answer or answer["slot"] != self.slot or answer.get("build") != self.kind \
                     or "job" not in answer or not (job is None or isinstance(job, list) and len(job) > 2 and all(isinstance(word, str) for word in job)):
                 raise ValueError("tools/build did not answer with the job of the stage")
         except ValueError as error:
@@ -1932,15 +1933,19 @@ class Runner:
         every source of the stage, as the failed build that would name them did: returns the
         diagnostics by probe and whether the type-check settles all of `suspects`. None when
         tools/build gives no job to check them with."""
+        if self.slot is None and not self.base_ready:
+            self.unstage()
+            self.base_build()
+            self.base_ready = True
         probes = sorted(staged + own, key=lambda probe: probe.id)
         _, table, rows = self.write_stage(probes)
-        job = self.typecheck_job()
-        if job is None:
-            return None
         began = time.monotonic()
         primaries = sorted(os.path.join(self.stage, *probe.staged_parts()) for probe in staged if probe.id in suspects)
-        sources = sorted(set(os.path.normpath(word) for word in job if word.endswith(".swift") and self.in_stage(word)))
         with self.permit():
+            job = self.typecheck_job()
+            if job is None:
+                return None
+            sources = sorted(set(os.path.normpath(word) for word in job if word.endswith(".swift") and self.in_stage(word)))
             result = self.frontends_check(job, sources, primaries, probes, table, rows)
         with self.budget.lock:
             self.timing["builds"] += time.monotonic() - began
@@ -2236,7 +2241,7 @@ class Runner:
             sys.stderr.write("conform: %d probes that a run of this or another worktree found not to compile with the source they have now "
                              "are tried as the probes an earlier run left out are\n" % len(hinted))
         pending |= hinted
-        if self.checks_first and self.slot is not None and self.kind == "target":
+        if self.checks_first:
             # A whole-build finding still holds when this part's sources and package
             # match. Changes elsewhere do not make it a question for the frontend.
             for probe in probes:
@@ -2256,7 +2261,7 @@ class Runner:
         checked = False
         self.why = "the part's first build"
         suspects = set(trusted) | (pending - set(excluded))
-        if suspects and self.checks_first and self.slot is not None and self.kind == "target":
+        if suspects and self.checks_first:
             # One type-check of the probes in question decides what a failed build would name.
             staged = [probe for probe in probes if probe.id not in excluded]
             self.left_out = counts()
@@ -2281,6 +2286,7 @@ class Runner:
             token, answer, blamed, stray, ran = self.attempt(staged + own, check=not checked)
             checked = checked or ran
             if answer is None:
+                self.base_ready = True
                 break
             if not staged or any(probe.id in blamed for probe in own):
                 raise self.outside(own, answer, blamed, stray)
@@ -2754,11 +2760,8 @@ class Runner:
         return home + SLOT_STAGE[self.kind], os.path.join(self.root, *(home + SLOT_HOST[self.kind]))
 
     def base_build(self):
-        """The build of the worktree that a run at once makes first, with the worktree's stages
-        empty: the package and the steps for the Nashi target, which the builds of stages go by
-        and do not make again. When it fails the build fails without a probe of the tree, and
-        the run ends as a run of parts one after another does when the build of its own probes
-        alone fails (README.md, "At once")."""
+        """Prepare the worktree's package and Nashi target with its stages empty.
+        If this build fails, the failure is outside the probes (README.md, "At once")."""
         answer = self.request_build(counted=False)
         if answer is not None:
             blamed, stray = self.blame(answer, [], None, [])
@@ -2856,7 +2859,7 @@ class Runner:
             self.signatures = self.package_signatures(list(own.values()))
             owners = {probe.id: index for index, (_, part) in enumerate(parts) for probe in part}
             self.owners, self.lists = owners, {}
-            self.normal = self.normalized(probes, self.signatures, parts if self.checks_first and self.kind == "target" else ())
+            self.normal = self.normalized(probes, self.signatures, parts if self.checks_first else ())
             first = None
             if os.path.lexists(self.list_path()):
                 try:
@@ -3013,6 +3016,7 @@ class Runner:
         chosen = {probe.id for probe in selected}
         parts = self.parts(built, scope)
         self.parts_probes, self.parts_left_out = len(built), 0
+        self.base_ready = False
         excluded = {}
         began = time.monotonic()
         self.whole_phase = False
@@ -3087,7 +3091,7 @@ class Runner:
         if at_once or self.real_build:
             sys.stderr.write("conform: %d part%s built and run %s in %d seconds: %d builds of %d seconds%s, self-checks and launches of %d seconds%s\n"
                          % (len(parts), "" if len(parts) == 1 else "s", "at most %d at once" % self.pool.size if at_once else "one after another",
-                            time.monotonic() - began, self.builds, self.timing["builds"], "" if not at_once else
+                            time.monotonic() - began, self.builds, self.timing["builds"], "" if not (at_once or self.timing["base"]) else
                             " after the build of the worktree of %d seconds" % self.timing["base"], self.timing["runs"],
                             ", summed over the parts" if at_once else ""))
             if records:

@@ -22,19 +22,27 @@ class TypecheckJob(unittest.TestCase):
     def setUp(self):
         self.build = load_build()
 
-    def job(self, printed, status=0, staged=True):
+    def job(self, printed, status=0, staged=True, build="target"):
         answer = subprocess.CompletedProcess([], status, printed, "the driver's words")
         with unittest.mock.patch.object(self.build.os.path, "lexists", return_value=staged), \
                 unittest.mock.patch.object(self.build, "read_flags", return_value=FLAGS), \
                 unittest.mock.patch.object(self.build, "swift_sources", return_value=["/stage/a.swift"]), \
-                unittest.mock.patch.object(self.build, "ENV", {}, create=True), \
+                unittest.mock.patch.object(self.build, "ENV", {"SWIFT_EXEC": "/toolchain/swiftc"}), \
+                unittest.mock.patch.object(self.build, "ask", return_value=b"/build/debug\n") as ask, \
                 unittest.mock.patch.object(self.build.subprocess, "run", return_value=answer) as run:
-            made = self.build.typecheck_job("/stage")
+            made = self.build.typecheck_job("/stage", build)
         if staged:
             command = run.call_args[0][0]
             self.assertIn("-driver-print-jobs", command)
             self.assertIn("-show-diagnostics-after-fatal", command)
             self.assertNotIn("-whole-module-optimization", command)
+            if build == "toolchain":
+                ask.assert_called_once_with(["swift", "build", "--show-bin-path"])
+                self.assertEqual(command[:12], [
+                    "/toolchain/swiftc", "-swift-version", "6", "-module-name", "ProbeStage", "-parse-as-library",
+                    "-Onone", "-D", "SWIFT_PACKAGE", "-D", "DEBUG", "-I",
+                ])
+                self.assertEqual(command[12], "/build/debug")
         return made
 
     def test_the_job_of_a_frontend_with_a_primary_file_is_the_answer(self):
@@ -47,6 +55,10 @@ class TypecheckJob(unittest.TestCase):
 
     def test_no_stage_gives_no_job(self):
         self.assertIsNone(self.job("", staged=False))
+
+    def test_toolchain_job_reads_modules_of_the_worktree(self):
+        job = ["/fe", "-frontend", "-c", "-primary-file", "/stage/a.swift"]
+        self.assertEqual(self.job(" ".join(job), build="toolchain"), job)
 
     def test_a_driver_that_fails_or_prints_no_job_fails(self):
         for printed, status in (("", 0), ("/fe -frontend -emit-module /stage/a.swift\n", 0), ("/fe -frontend -c -primary-file /stage/a.swift\n", 1)):

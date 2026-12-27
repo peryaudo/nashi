@@ -559,18 +559,21 @@ serially unless it is asked for this (`at_once`). In a run at once:
 
 ### The type-check before a part's first build
 
-A part of the target's build that has probes the list keeps out whose status is in question (one to
+A part that has probes the list keeps out whose status is in question (one to
 be tried again, or one to be staged once after a change of another probe) is type-checked before
-its first build. The stage is written with all of them, `tools/build --slot <n> --stage target
---typecheck-job` gives the command line of a frontend job of the stage, building nothing, and the
+its first build. The stage is written with all of them. `tools/build --stage <kind> --typecheck-job
+--json` gives the command line of a frontend job of the worktree stage, or of a slot stage with
+`--slot <n>`. The request builds nothing. The toolchain job uses the debug ProbeStage settings of
+`Package.swift` and the worktree modules located through `swift build --show-bin-path`. The target
+job uses the target's ProbeKit flags. A run without slots prepares those modules with an empty
+stage if no earlier part has built them in this run. The
 runner type-checks those probes, and no other, as primary sources among every source of the stage
 ("The type-check after a failed build"). The probes it names are left out as a failed build would
 leave them out, with the same diagnostics, and the list and the shared record keep them; the rest
 are built with the others, so the part has one build unless an error is one only a build finds,
 which that build names. A type-check that is not conclusive (a frontend that was ended, an error
 placed in no probe) leaves the list's entries to the builds as before, and so does a
-`tools/build` that gives no job. A part of the toolchain's build, a serial run and a run of one
-part have no such type-check: the toolchain's frontend command is known only from a failed build.
+`tools/build` that gives no job.
 
 ### Divided parts
 

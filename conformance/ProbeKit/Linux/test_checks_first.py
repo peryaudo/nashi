@@ -22,21 +22,28 @@ import test_at_once as at_once  # noqa: E402
 import test_runner as stand  # noqa: E402
 import test_settles as settles  # noqa: E402
 
-# Answers --typecheck-job as tools/build does: a frontend job of the sources of the slot's stage.
+# Answers --typecheck-job as tools/build does: a frontend job of the stage's sources.
 # `job.mode` `none` gives no job, `garbage` no answer.
 JOB = r'''
 if "--typecheck-job" in sys.argv:
-    slot = int(sys.argv[sys.argv.index("--slot") + 1])
+    slot = int(sys.argv[sys.argv.index("--slot") + 1]) if "--slot" in sys.argv else None
+    kind = sys.argv[sys.argv.index("--stage") + 1]
     mode = open(os.path.join(root, "job.mode")).read().strip() if os.path.exists(os.path.join(root, "job.mode")) else ""
-    base = os.path.join(root, ".build", "stages", "%d" % slot, "target", "stage")
+    package_stage = ("conformance", "ProbeKit", "Linux", "Stage")
+    if slot is None:
+        parts = package_stage if kind == "toolchain" else (".build", "nashi-target", "stage")
+    else:
+        home = (".build", "stages", str(slot))
+        parts = home + (("package",) + package_stage if kind == "toolchain" else ("target", "stage"))
+    base = os.path.join(root, *parts)
     swift = sorted(os.path.join(at, name) for at, _, names in os.walk(base) for name in names if name.endswith(".swift"))
     with open(os.path.join(root, "job.calls"), "a") as f:
-        f.write("%d\n" % slot)
+        f.write(json.dumps([kind, slot]) + "\n")
     if mode == "garbage":
         print("not json")
         sys.exit(0)
     job = None if mode == "none" else [os.path.join(root, "frontend"), "-frontend", "-c", "-primary-file", swift[0]] + swift[1:]
-    print(json.dumps({"slot": slot, "build": "target", "job": job}))
+    print(json.dumps({"slot": slot, "build": kind, "job": job}))
     sys.exit(0)
 '''
 
@@ -97,6 +104,42 @@ class ChecksFirst(Case):
         self.assertEqual(self.statuses("Alpha/One/fine", "Alpha/One/broken", "Alpha/One/later"), ["ok", "build_error", "ok"])
         self.assertIn("names 1", printed)
         self.assertIn("conform: part-build: target part 1 (all): build 1, the part's first build, without 1 probes, built", printed)
+
+    def test_preflight_in_toolchain_slots_and_runs_without_a_slot(self):
+        self.probes()
+        for kind, at_once_mode, pooled, slot in (
+            ("toolchain", True, True, 1),
+            ("toolchain", False, False, None),
+            ("target", False, False, None),
+            ("target", True, False, None),
+        ):
+            with self.subTest(kind=kind, at_once=at_once_mode, pooled=pooled):
+                def run():
+                    one = at_once.command().AreaRunner(
+                        self.made.root, {"Alpha/One"} if kind == "target" else set(), kind == "target",
+                        gateway=[self.made.path("gateway")], registry=self.made.runner.registry,
+                        limiter=[], at_once=at_once_mode,
+                        pool=runner.Pool(self.made.root, 3) if pooled else None,
+                    )
+                    one.checks_first = True
+                    with unittest.mock.patch("sys.stderr", io.StringIO()):
+                        one.run(prefix="Alpha/One").close()
+                    return one
+
+                self.made.probe("Alpha/One/broken", extra="DOES_NOT_COMPILE // " + str((kind, at_once_mode, pooled)))
+                run()
+                self.assertEqual(self.statuses("Alpha/One/broken"), ["build_error"])
+                self.checked()
+                jobs = len(at_once.lines(self.made, "job.calls"))
+                bases = len(at_once.lines(self.made, "base.calls"))
+                self.made.probe("Alpha/One/later", extra="// changed " + str((kind, at_once_mode, pooled)))
+                repaired = run()
+                self.assertEqual(repaired.builds, 1)
+                self.assertEqual(self.checked(), ["probe_Alpha_One_broken.swift"])
+                self.assertEqual(at_once.lines(self.made, "job.calls")[jobs:], [[kind, slot]])
+                self.assertEqual(len(at_once.lines(self.made, "base.calls")), bases + 1)
+                self.assertEqual(self.statuses("Alpha/One/fine", "Alpha/One/broken", "Alpha/One/later"),
+                                 ["ok", "build_error", "ok"])
 
     def test_nothing_changed_costs_no_type_check_and_one_build(self):
         self.probes()

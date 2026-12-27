@@ -2462,3 +2462,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Rejected: trusting the record when only other probes changed (a probe may compile beside another's declaration, and `test_pending.py` holds that); the same type-check for the toolchain's build (SwiftPM gives its frontend command only for a failed job, and reading its build manifest would depend on a private format).
 - Consequence: a serial run and a run of one part keep the failed build. The record of times gets the run's length (format 2).
 - Reversal: set `checks_first` to false, or `LONG_PART` above 1, in `conformance/ProbeKit/Linux/runner.py`.
+
+## ADR-0405 — Preflight every part with stale compile exclusions
+
+- Date: 2026-12-26.
+- Purpose: extend ADR-0400's compile preflight to toolchain parts and parts run without slots.
+- Decision: use the Swift driver's printed frontend job for either stage kind. For the toolchain stage, use the debug ProbeStage settings of `Package.swift` and the modules from the worktree's SwiftPM binary directory. A serial or one-part run prepares the worktree once with an empty stage when it reaches preflight before any successful part build.
+- Consequence: stale exclusions are checked before the stage's first build in both modes. The existing fallback covers errors that only a build can find. The toolchain settings used for preflight follow the ProbeStage settings in `Package.swift`.
