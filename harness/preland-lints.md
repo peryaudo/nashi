@@ -205,9 +205,10 @@ depend on all Swift files in the module, so the report key covers the
 ordered paths and their blobs. The store version covers the declaration
 tool's sources, SwiftPM manifest, selected compiler, host SwiftSyntax and
 SwiftParser libraries, and loader settings. These inputs identify the tool
-across independently built checkouts. If any Swift input is ineligible, the module runs through
-SwiftSyntax. Memo findings depend on the memo's text. The check still
-validates the tree and recomputes naming, inheritance and policy decisions.
+across independently built checkouts. If any Swift input is ineligible, the
+module runs through SwiftSyntax. Memo findings depend on the memo's text.
+The check still validates the tree and recomputes naming, inheritance and
+policy decisions.
 
 Registry checking lists and reads every probe and validates size and UTF-8
 on every run. It keeps successful public parses by blob and compiler
@@ -295,5 +296,27 @@ tests, registry self-test and nightly regression tests also exited 0.
 Those timings compare runs within one checkout. The entry-point tests
 exercise reuse across two worktrees, including the same diagnostics with
 an empty, warm, damaged or different-version store and with the store
-bypassed. The separate cross-checkout timing remains unverified because
-the command hook refused the benchmark launch.
+bypassed.
+
+### Integrity reuse in a second checkout
+
+Both checkouts used the sources at `41d2ebd1b5` and the reviewed lint code
+at `41adf58dd6`. The eligibility reference was main at `a327158aae`.
+The SwiftUI sources that had diverged from that reference still required
+fresh analysis. SwiftPM built the helper independently in each checkout,
+and the binaries had different SHA-256 digests.
+
+The first checkout filled an empty store in 45.45 CPU seconds. The second
+checkout alternated `tools/lint-integrity --no-store` with
+`tools/lint-integrity`, using the store filled by the first checkout.
+Loads are the Linux one-minute averages at each command's start.
+
+| Pair | Uncached CPU s | Warm CPU s | Uncached load | Warm load |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 48.99 | 22.22 | 233.66 | 173.26 |
+| 2 | 43.00 | 21.91 | 234.16 | 145.30 |
+| 3 | 42.53 | 20.87 | 133.20 | 123.32 |
+
+The lowest warm time was 49.1% of the lowest uncached time. All commands
+exited 0. The cache directory still contained exactly the single entry file
+written by the first checkout, and its checksum was unchanged.
