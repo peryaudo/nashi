@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Tests/TurnedWindows/Delay",
+  "source": "Tests/TurnedWindows/PortraitAgain",
   "recordings": [
     {
       "kind": "app-scenario"
