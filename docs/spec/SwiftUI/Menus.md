@@ -16,8 +16,11 @@ second input of its own are counted apart (the item's goal).
 Three further probes, `tree_label_menu`, `tree_text_menu` and `tree_image_menu`, record the views of public classes in the window tree of a
 closed `Menu` whose label is a `Label`, a `Text` and an `Image`: order, depth, frame, alpha and hidden flag. Each records the menu in three
 containers: alone as the root view (`tree`), as a trailing navigation bar item (`toolbar`) and as a `List` row (`row`, cells included).
-With the menu alone, the oracle's trees hold none of the public classes these probes select. The `toolbar` and `row` records await an
-oracle run.
+With the menu alone, the oracle's trees hold none of the public classes these probes select. In the trailing toolbar, all three
+record a visible `UIView` spanning the bar. Only the `Label` case also records a visible `UIImageView`, at the size of its
+24-point asset. In the list, all three record a visible row backing view followed by the scroll indicator's visible child.
+The row is 52 points high for the recorded `Label` and `Text` and 54 for the recorded `Image`. None of the three containers
+shows the hidden zero-size `UIImageView` seen in the earlier app scenario.
 
 ## Sources
 

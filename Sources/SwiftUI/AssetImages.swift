@@ -209,7 +209,8 @@ extension Image {
                                  interpolation: level, drawn: drawn)
             node.imageRaster = raster
         }
-        engine.drawPicture(in: CGRect(x: left / scale, y: top / scale, width: width / scale, height: height / scale)) {
+        engine.drawPicture(in: CGRect(x: left / scale, y: top / scale, width: width / scale, height: height / scale),
+                           exposesImageView: engine.exposesNavigationMenuImage) {
             raster.drawn.picture()
         }
     }

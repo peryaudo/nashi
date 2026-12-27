@@ -108,6 +108,9 @@ public extension View {
     }
 }
 
+private protocol MenuIconLabel {}
+extension Label: MenuIconLabel {}
+
 private nonisolated struct MenuLayoutView<Label: View, Content: View>: View, LayoutView {
     let menu: Menu<Label, Content>
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
@@ -124,6 +127,11 @@ private nonisolated struct MenuLayoutView<Label: View, Content: View>: View, Lay
                                   node: node.child(0), environment: environment, revision: revision)
         var result = button
         result.draw = { rect, proposal in
+            let previous = engine.exposesNavigationMenuImage
+            engine.exposesNavigationMenuImage = menu.label is any MenuIconLabel
+                && engine.drawingView is NavigationToolbarHostingView
+                && engine.drawingView?.superview is NavigationHostingBar
+            defer { engine.exposesNavigationMenuImage = previous }
             let preferences = button.draw(rect, proposal)
             guard !HiddenLayout.active else { return preferences }
             source.anchor = rect

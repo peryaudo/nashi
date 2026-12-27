@@ -78,6 +78,8 @@ internal struct SafeArea {
     var isMeasuringListRow = false
     var recordRowTextFrame: ((CGRect) -> Void)?
     var drawingView: UIView?
+    var exposesNavigationMenuImage = false
+    private var navigationMenuImages: [UIImageView] = []
     struct HitMask {
         let rect: CGRect
         let path: Path
@@ -372,6 +374,8 @@ internal struct SafeArea {
                 currentView = host?.root ?? currentView
             }
             textEntry.beginPass()
+            for image in navigationMenuImages { image.removeFromSuperview() }
+            navigationMenuImages.removeAll()
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
             // A layer that stays between passes would otherwise gather blurs.
@@ -778,30 +782,35 @@ internal struct SafeArea {
         guard !HiddenLayout.active, let host else { return }
         // A SwiftUI template takes the foreground style, which this view does not carry.
         guard !image.nashiIsTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
-        // Only the layer is kept: the view is gone before the layer joins the hierarchy.
-        let layer = {
-            let view = UIImageView(image: image)
-            // Outside the hierarchy the view has to be told the scheme of the content.
-            if let scheme { view.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light }
-            return view.layer
-        }()
         let destination = drawingView ?? host
-        layer.frame = destination.convert(rect, from: host.window)
-        destination.layer.addSublayer(layer)
-        colorLayers.append(layer)
+        let view = UIImageView(image: image)
+        if let scheme { view.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light }
+        view.layer.frame = destination.convert(rect, from: host.window)
+        installImageDrawing(view, in: destination, exposesView: exposesNavigationMenuImage)
+    }
+
+    private func installImageDrawing(_ view: UIImageView, in destination: UIView, exposesView: Bool) {
+        if exposesView {
+            view.isUserInteractionEnabled = false
+            destination.addSubview(view)
+            navigationMenuImages.append(view)
+        } else {
+            destination.layer.addSublayer(view.layer)
+        }
+        colorLayers.append(view.layer)
     }
 
     /// As `drawImage`, for a picture at the screen's scale that is painted when its layer is first read.
-    func drawPicture(in rect: CGRect, madeBy paint: @escaping @MainActor () -> UIImage?) {
+    func drawPicture(in rect: CGRect, exposesImageView: Bool = false, madeBy paint: @escaping @MainActor () -> UIImage?) {
         guard !HiddenLayout.active, let host else { return }
-        let layer = { UIImageView(image: nil).layer }()
+        let view = UIImageView(image: nil)
+        let layer = view.layer
         layer.isOpaque = false
         layer.contentsScale = UIScreen.main.scale
         paintWhenRead(layer) { paint()?.cgImage }
         let destination = drawingView ?? host
         layer.frame = destination.convert(rect, from: host.window)
-        destination.layer.addSublayer(layer)
-        colorLayers.append(layer)
+        installImageDrawing(view, in: destination, exposesView: exposesImageView)
     }
 
     /// The set's chevron at the trailing edge of a linked list row, pointing away from the leading edge
