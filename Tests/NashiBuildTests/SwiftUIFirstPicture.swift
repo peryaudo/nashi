@@ -59,6 +59,17 @@ private struct MovingLights: View {
                 let colors = [Color.clear, .purple.opacity(0.24), .blue.opacity(0.18), .clear]
                 let end = CGPoint(x: size.width * (0.5 + 0.2 * sin(time)), y: size.height)
                 canvas.fill(band, with: .linearGradient(Gradient(colors: colors), startPoint: .zero, endPoint: end))
+                for index in 0..<768 {
+                    let phase = time * 0.4 + Double(index)
+                    let x = CGFloat(index * 37 % 769) * size.width / 768 + 4 * sin(phase)
+                    let y = size.height * (0.5 + 0.48 * cos(phase))
+                    let center = CGPoint(x: x, y: y)
+                    let radius = CGFloat(4 + index % 7)
+                    let colors = [Color.blue.opacity(0.28), .clear]
+                    canvas.fill(Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: 2 * radius, height: 2 * radius)),
+                                with: .radialGradient(Gradient(colors: colors), center: center,
+                                                      startRadius: 0, endRadius: radius))
+                }
                 for index in 0..<96 {
                     let phase = time + Double(index)
                     let x = CGFloat(index) * size.width / 96 + 8 * sin(phase)

@@ -266,36 +266,46 @@ alpha filter, and 0.562 s elsewhere.
 
 ### Generated animated title screen
 
-The moving version of the fixture uses a larger generated art catalog and
-a backdrop of gradients and moving light drawn with `TimelineView` and
-`Canvas`. The work-count test holds the initializer, body and appearance
-callback sequence, 150 Canvas draws, and the same first-picture paint
-counts as the still screen. In the alternating full-library trials, the
-before renderer was the item’s original Core Graphics source. The after
-renderer had the coverage, image and alpha-filter changes. The private
-title screen draws 151 Canvas frames and costs more overall.
+The moving fixture uses a larger generated art catalog and a backdrop
+with two independently moving fields of light drawn with `TimelineView`
+and `Canvas`. The work-count test holds the initializer, body and
+appearance callback sequence, 150 Canvas draws, and the same
+first-picture paint counts as the still screen. The private title screen
+draws 151 Canvas frames.
+
+The alternating trials switch between the original and optimized full
+Core Graphics libraries, with the same app source, build options and
+other libraries in each pair. Load is the one-minute average at the
+screenshot request.
 
 | Run | Load before | CPU before | Without PNG | Load after | CPU after | Without PNG |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 66.1 | 6.840 s | 6.020 s | 69.4 | 6.280 s | 5.460 s |
-| 2 | 103.2 | 6.850 s | 6.059 s | 92.4 | 6.090 s | 5.276 s |
-| 3 | 82.1 | 6.580 s | 5.760 s | 77.0 | 5.940 s | 5.151 s |
+| 1 | 58.0 | 10.010 s | 9.152 s | 60.6 | 9.150 s | 8.289 s |
+| 2 | 58.5 | 8.370 s | 7.667 s | 50.9 | 7.040 s | 6.378 s |
+| 3 | 45.2 | 6.910 s | 6.257 s | 39.9 | 10.240 s | 9.325 s |
+| 4 | 41.5 | 8.100 s | 7.408 s | 41.0 | 7.890 s | 7.168 s |
+| 5 | 38.0 | 8.630 s | 7.920 s | 34.6 | 9.860 s | 8.942 s |
+| 6 | 37.5 | 11.450 s | 10.469 s | 42.5 | 10.940 s | 9.992 s |
 
-All six pictures were byte-for-byte identical. With PNG excluded, the
-best run saved 0.609 s against the original. Reaching one third would
-require 1.920 s. The fastest after run alone spent 1.700 s in layer tree
-painting and 3.451 s outside it and PNG. The unchanged frame count leaves
-most of the animated startup cost in place.
+All twelve pictures were byte-for-byte identical. Pairs 4–6 were run
+with no other test from this item active. Their best totals without PNG
+were 7.408 s before and 7.168 s after. Across both sets the best totals
+without PNG were 6.257 s before and 6.378 s after. One third of the
+baseline is 2.086 s. In every pair the shadow’s alpha filter took less
+time, at 350–708 ms before and 67–107 ms after. The elapsed processor
+time outside layer painting varied enough to obscure that gain in the
+overall minimum.
 
-A separately instrumented after run at load 21.5 used 4.000 s of processor
-time. It recorded 150 evaluations and layouts (1.717 s inclusive), 150
-Canvas renderer calls (0.319 s), 13 image decodes (0.758 s) and 13 scalings
-(0.169 s). Two font face initializations used 0.186 ms. Two text rasters
-used 54.5 ms. The layer tree took 1.332 s, including 69.7 ms for the shadow
-filter, and system chrome took 146.1 ms. PNG encoding took 611.7 ms in two
-calls. The fixture’s Canvas records drawings for the layer tree to paint
-when it reads the picture, so these renderer calls are a different share
-of startup from those on the private title screen.
+In a separately instrumented after run at load 49.4, the fixture took
+10.180 processor seconds. It performed 150 evaluations and layouts
+(6.767 s inclusive), 150 Canvas draws (4.641 s), 13 image decodes
+(0.972 s) and 13 scalings (0.311 s). Two font face initializations took
+0.262 ms. Two text rasters took 81.2 ms. Layer tree painting took 1.890 s,
+including 101 ms of shadow filtering and 3.9 ms for ending a transparency
+group. System chrome took 264.6 ms and two PNG writes took 922.3 ms.
+Compared with the private title screen’s detailed run, evaluation and
+layout cost 6.767 versus 6.880 s. The fixture spends more time on Canvas
+and less on image scaling.
 
 ### Private title screen on the rebased build
 
