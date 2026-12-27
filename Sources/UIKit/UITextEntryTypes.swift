@@ -389,6 +389,15 @@ open class UITextField: UIControl, UIKeyInput {
         }
         hosting?.gainedFocus()
     }
+
+    internal func moveSecureInsertionPoint(to point: CGPoint) {
+        guard isSecureTextEntry, isFirstResponder, isEnabled, !isContentHosted,
+              let offset = secureInsertionOffset(at: point, count: storedText.count,
+                                                 selectionEnd: selectionEnd ?? cursor) else { return }
+        cursor = offset
+        selectionEnd = nil
+        setNeedsLayout()
+    }
     open var beginningOfDocument: UITextPosition { FieldTextPosition(field: self, offset: 0) }
 
     open func position(from position: UITextPosition, offset: Int) -> UITextPosition? {

@@ -2021,8 +2021,13 @@ open class UIWindow: UIView {
         }
         hit?.touchesEnded([touch], with: delivery)
         // TextInput D12: a tap focuses a field.
-        if let field = hit as? UITextField, field.bounds.contains(touch.location(in: field)) {
-            _ = field.becomeFirstResponder()
+        if let field = hit as? UITextField {
+            let point = touch.location(in: field)
+            if field.bounds.contains(point) {
+                let wasFocused = field.isFirstResponder
+                _ = field.becomeFirstResponder()
+                if wasFocused { field.moveSecureInsertionPoint(to: point) }
+            }
         }
     }
     open func makeKeyAndVisible() {

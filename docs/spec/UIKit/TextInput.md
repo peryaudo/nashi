@@ -404,6 +404,7 @@ The gaps file names O1 and O2 under "Not verified against the oracle".
 
 - Touch placement of the insertion point in a focused secure field. Tap on both sides of a dot in a six-character
   field, then repeat with the leading dots clipped. Record the offset of `selectedTextRange.start` after each tap.
+  The target uses each rendered dot center as the boundary between the insertion positions before and after it.
 - A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder
   reentrantly: record the call log, the answers and both responders' `isFirstResponder`.
 - Typing through the system or a hardware keyboard into a focused field (only via the XCUITest route of

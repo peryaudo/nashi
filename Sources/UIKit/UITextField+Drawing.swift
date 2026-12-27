@@ -22,6 +22,45 @@ internal struct UITextFieldPicture {
 }
 
 extension UITextField {
+    internal func secureInsertionOffset(at point: CGPoint, count: Int, selectionEnd: Int) -> Int? {
+        guard count > 0, let font, font.pointSize.isFinite, font.pointSize > 0 else { return nil }
+        let rect = textRect(forBounds: bounds)
+        let scale = window?.screen.scale ?? UIScreen.main.scale
+        let pitch = secureDotPitch * font.pointSize
+        let left = rect.minX - bounds.minX
+        let right = left + rect.width
+        let hit = point.x - bounds.minX
+        guard rect.contains(point), left.isFinite, right.isFinite, hit.isFinite,
+              scale.isFinite, scale > 0, (CGFloat(count) * pitch * scale).isFinite else { return nil }
+        let advance = secureDotOffset(selectionEnd, pitch: pitch, scale: scale)
+        let origin = lineOrigin(left: left, width: rect.width, advance: CGFloat(count) * pitch, prefix: advance)
+        var lower = 0
+        var upper = count
+        while lower < upper {
+            let middle = lower + (upper - lower) / 2
+            let center = origin + secureDotOffset(middle, pitch: pitch, scale: scale) + pitch / 2
+            if hit < center { upper = middle }
+            else { lower = middle + 1 }
+        }
+        return lower
+    }
+
+    private func lineOrigin(left: CGFloat, width: CGFloat, advance: CGFloat, prefix: CGFloat?) -> CGFloat {
+        let spare = max(0, width - advance)
+        let x: CGFloat
+        switch textAlignment {
+        case .center: x = left + spare / 2
+        case .right: x = left + spare
+        default: x = left
+        }
+        // Keep the insertion point inside the text rectangle.
+        return prefix.map { min(x, left + width - insertionPointWidth - $0) } ?? x
+    }
+
+    private func secureDotOffset(_ index: Int, pitch: CGFloat, scale: CGFloat) -> CGFloat {
+        (CGFloat(index) * pitch * scale).rounded(.down) / scale
+    }
+
     internal func contentImage(selection: Range<Int>?, editingViews: FieldEditingViews?) -> UITextFieldPicture? {
         let size = bounds.size, text = text ?? "", placeholder = placeholder ?? ""
         let showsPlaceholder = text.isEmpty && !placeholder.isEmpty
@@ -65,22 +104,14 @@ extension UITextField {
                 let area = flipped(rect)
                 let pitch = secureDotPitch * font.pointSize
                 // Where the pitch of a dot begins: whole pixels on from the first, rounded down.
-                func dotPlace(_ index: Int) -> CGFloat { (CGFloat(index) * pitch * scale).rounded(.down) / scale }
+                func dotPlace(_ index: Int) -> CGFloat { secureDotOffset(index, pitch: pitch, scale: scale) }
                 func advance(to offset: Int) -> CGFloat {
                     if let dotCount { return dotPlace(min(offset, dotCount)) }
                     return drawnWidth(String(line.prefix(offset)), font: font)
                 }
                 let width = dotCount.map { CGFloat($0) * pitch } ?? drawnWidth(line, font: font)
-                let spare = max(0, area.width - width)
-                var x = area.minX
-                switch textAlignment {
-                case .center: x += spare / 2
-                case .right: x += spare
-                default: break
-                }
                 let prefix = selected.map { advance(to: $0.upperBound) }
-                // The line shifts left as far as needed to keep the insertion point in view.
-                if let prefix { x = min(x, area.maxX - insertionPointWidth - prefix) }
+                let x = lineOrigin(left: area.minX, width: area.width, advance: width, prefix: prefix)
                 let baseline = area.midY - (font.ascender + font.descender) / 2
                 context.saveGState()
                 context.clip(to: area)
