@@ -182,7 +182,7 @@ The holdout coverage in SwiftUI/Covers (under `conformance/holdout/`) repeats, w
 presentations (including a change of `id` and of another property, and `dismiss`), single detents, a selection changed from code, custom detents, detent equality, the indicator with the dimming, and
 interactive dismissal disabled.
 
-`large_detent_labeled_image_button` walks the accessibility hierarchy through `NSObject` on iOS and through views on Linux, whose `NSObject` has no accessibility members. It has no holdout counterpart.
+`large_detent_labeled_image_button` walks the accessibility hierarchy through `NSObject` on iOS and through views on Linux, whose `NSObject` has no accessibility members. It has no holdout counterpart. The oracle records the overlay geometry and a presented controller. Neither walk finds the labeled button, so the probe records no hit test or activation and the sheet stays presented.
 
 ## Oracle answers
 
