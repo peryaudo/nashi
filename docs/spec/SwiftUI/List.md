@@ -567,5 +567,8 @@ the extra measurements in these configurations but do not determine the exact pr
 
 `indicator_grown_under_cover` compares a `List` in a `TabView` that has 5 rows at launch and gets 30 while a cover is over it
 with one that has 30 from launch. The screen is turned to landscape under the cover, the cover dismissed and portrait
-restored; each step reads the scroll view's content size, bounds, adjusted insets, offset and indicator frame. It has no
-recording yet.
+restored; each step reads the scroll view's content size, bounds, adjusted insets, offset and indicator frame.
+The list that starts with five rows grows from 455 to 1895 points in content height under the cover. Its
+indicator stays seven points high on the portrait track. From that checkpoint onward its recorded values
+agree with the list that started with 30 rows. Both turn to landscape with a content height of 2007 points
+and a 55⅓-point indicator, then return to portrait with a 359-point indicator and the same content height.

@@ -277,4 +277,12 @@ both cases. This overlay and opacity transition therefore do not reproduce the R
 
 `cover_tree_landscape_menu`, `cover_tree_landscape_list` and `cover_tree_landscape_status_bar` show a cover, turn the screen
 to landscape, and read the window's public views and image views before, while and after one thing is toggled in the cover's
-content: a `Menu` with a symbol `Label`, a `List` of 30 rows, or `statusBarHidden(_:)`. They have no recording yet.
+content: a `Menu` with a symbol `Label`, a `List` of 30 rows, or `statusBarHidden(_:)`. All three recordings report
+landscape right, a presented cover and a hidden status bar at every checkpoint. The menu and status-bar cases
+record no descendants of the classes they track. With the list shown, the recording has four row backings,
+each 718 by 80 points, and a 3 by 7 point vertical indicator. It records none of these after removing the list.
+The three recordings contain no public `UIImageView`.
+
+The indicator in the newly mounted list starts at x 806, inside the trailing safe-area edge at x 812.
+This is the initial track. The List rotation recordings instead place the indicator six points from the
+window edge when a list already mounted in portrait turns to landscape.

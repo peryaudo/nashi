@@ -382,8 +382,9 @@ height would help distinguish the exact prefetch extent and clarify the remainin
 Comparing an orientation request in `onAppear` with one from a button, in covers and sheets with and without
 animation, could explain the separate orientation gap.
 
-`indicator_grown_under_cover` asks whether the indicator keeps the track of a list that fitted before the cover came up; it
-is not yet verified against the oracle.
+`indicator_grown_under_cover` passes. Starting with a fitting list and adding rows under the cover leaves the
+same post-turn indicator as starting with overflowing content. This case does not reproduce the Reader's
+remaining indicator height difference.
 
 The app's delayed request does turn the cover, and the target session matches the indicator of the List behind it
 and after dismissal. The cover's own ScrollView thumb is at window y 70.667 and is 143.667 points long in

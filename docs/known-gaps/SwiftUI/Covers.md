@@ -19,8 +19,8 @@ Pages under https://developer.apple.com/documentation/swiftui.
 - The frames during the animations of presentation, dismissal and resizing.
 - The behavior of a drag (thresholds, the order of calls, resistance when disabled): no probe can deliver a touch, so the target's choice stands (memo, "Not reachable by a probe").
 - The Reader walkthrough has a hidden zero-size `UIImageView` in its covered window. The target has no such
-  node there. The checked plain-image, symbol-button and animated-overlay configurations agree with their
-  goldens and do not produce that node. The recording does not identify which other content or presentation
+  node there. The oracle recordings of plain images, symbol buttons, animated overlays, and covers in landscape
+  with a menu, list or status-bar modifier contain no such node. The walkthrough does not identify which content or presentation
   state creates it.
 
 ## Probes left failing

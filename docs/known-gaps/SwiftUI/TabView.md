@@ -62,13 +62,14 @@ the SwiftUI view that creates it. The matching covered step has no such child. `
 `cover_tree_symbol_button` ask whether a cover or an image in its content makes it: their recordings hold no public image
 view, directly or in a cover.
 `cover_overlay_image_transition` also records no public image view before, during, or after the transition.
-`cover_tree_landscape_menu`, `cover_tree_landscape_list` and `cover_tree_landscape_status_bar` ask whether a menu, a list or
-a hidden status bar in a cover in landscape makes it; they are not yet verified against the oracle.
+`cover_tree_landscape_menu`, `cover_tree_landscape_list` and `cover_tree_landscape_status_bar` likewise record no public
+image view. In the status-bar case the scene reports the bar hidden for every checkpoint.
 
 Steps 8 and 9 first differ in the height of the List's vertical indicator after dismissal and return to portrait,
 by two device pixels. The offscreen-row prefetch in [List](List.md#the-indicator-in-bars-and-after-turns-m14)
-matches the four rotation probes described there. The walkthrough still has the same indicator height difference
-after that change.
+matches the four rotation probes described there. `indicator_grown_under_cover` also records identical post-turn
+measurements whether the list initially fits or overflows. The walkthrough still has the same indicator height
+difference.
 
 The scenario exercises zero scrolls and zero swipes on the start screen and zero scrolls and zero swipes in the
 reader. Those interactions belong to `HumanApp/PagesBelow`.

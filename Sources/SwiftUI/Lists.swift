@@ -880,7 +880,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             // (SwiftUI/FormParts/indicator_rest_*). A scrolled track keeps the screen's clearance there too.
             let exclusion = viewport.minY <= 0 ? scroll.indicatorBottomExclusion
                 : scroll.insets.bottom + scroll.indicatorMargins.bottom
-            let initialIndicator = CGRect(x: viewport.width - 6,
+            let initialIndicator = CGRect(x: viewport.width - sides.right - 6,
                 y: viewport.height - exclusion - 3 - initialLength, width: 3, height: initialLength)
             let indicatorFrame = (scroll.indicatorFrame ?? initialIndicator).offsetBy(dx: 0, dy: scroll.contentOffset.y)
             let indicator = decoration(indicatorFrame, on: scroll)
