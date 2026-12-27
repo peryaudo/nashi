@@ -1421,6 +1421,7 @@ def same_as_serial(args, root):
     each would write, and the probes the builds left out. Prints public ids, and of the holdout
     areas and counts (.claude/agents/nashi-reviewer.md R56). Exits 0 when they are the same, 1 when
     not."""
+    judge.check_layout(root)
     listed = read_target_areas(root)
     held_passing = judge.held_passing_ids(root)
     runs = []
@@ -1521,6 +1522,7 @@ def record_times(root, report, session, timeout):
 def alone(args, root):
     """--alone: each probe the file lists, public and holdout, built and run by itself. It judges
     nothing but the record of its run."""
+    judge.check_layout(root)
     with open(args.alone, encoding="utf-8") as f:
         probes = f.read().split()
     if not probes or not all(judge.FILTER.match(probe) and probe.count("/") == 2 for probe in probes):
@@ -1581,6 +1583,7 @@ def changed(args, root):
     results: no listed probe under it may have stopped passing, and --area, when it is under it,
     may not fail the overfit rule (judge.overfit). Then the regression
     cases of the modules named. A landing also gets a sealed report of the failed holdout IDs."""
+    judge.check_layout(root)
     prefixes = sorted(module_names(args.changed)) if args.changed else []
     modules = list(prefixes)
     if args.smoke is not None:
@@ -1872,7 +1875,14 @@ def main(argv=None):
             args.timeout = runner.DEFAULT_TIMEOUT
         if refused_command(os.path.dirname(HERE)):
             return 2
-        return same_as_serial(args, os.path.dirname(HERE))
+        try:
+            return same_as_serial(args, os.path.dirname(HERE))
+        except judge.ConformError as error:
+            print("conform: %s" % one_line(error), file=sys.stderr)
+            return 2
+        except OSError as error:
+            print("conform: the conformance tree cannot be read or written: %s" % error.strerror, file=sys.stderr)
+            return 2
     if args.target_areas:
         others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json", "regressions")

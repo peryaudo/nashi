@@ -5,6 +5,8 @@ that are not regular files" and "A tree that cannot be judged").
 
 Every run goes through the tools/conform command line with a time limit, so an entry that is
 opened and waited for (a FIFO) fails its test instead of hanging the run."""
+from contextlib import redirect_stderr
+import io
 import json
 import os
 import socket
@@ -684,6 +686,23 @@ class ListsAndStatus(Entries):
                     remove(path)
             os.rename(kept, path)
         self.usable()
+
+    def test_special_run_modes_validate_layout_before_reading_the_tree(self):
+        from test_retract import load_conform
+
+        command = load_conform()
+        with tempfile.TemporaryDirectory() as root:
+            conformance = os.path.join(root, "conformance")
+            os.symlink(os.path.join(root, "missing"), conformance)
+            modes = (["--alone", os.path.join(conformance, "alone.txt")],
+                     ["--changed", "M", "--smoke", os.path.join(conformance, "smoke.txt")],
+                     ["--same-as-serial"])
+            for args in modes:
+                with self.subTest(args=args), redirect_stderr(io.StringIO()) as errors, \
+                        patch.object(command, "HERE", os.path.join(root, "tools")), \
+                        patch.object(command, "read_target_areas", side_effect=AssertionError("read before layout check")):
+                    self.assertEqual(command.main(args), 2)
+                self.assertIn("conformance is a symbolic link", errors.getvalue())
 
     def test_a_dangling_link_for_the_conformance_directory(self):
         with tempfile.TemporaryDirectory() as root:
