@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """harness/app-recording <milestone> <item-id>
 
-The flow's app-recording step (harness/app-recordings.md, version 1). Run at the root of an item
+The flow's app-recording step (harness/app-recordings.md). Run at the root of an item
 worktree: ask the oracle for the recordings the item's request file names, with the worktree's
 harness/oracle-request, and commit each response as the daemon returned it. Then ask for the private
 scenarios the item's goal names, whose recordings stay in the app's ignored directory. Prints one
@@ -44,6 +44,10 @@ class Failed(Exception):
     """The machinery failed."""
 
 
+class WindowDidNotTurn(Invalid):
+    """A scenario's explicit window turn check failed without spending a refusal."""
+
+
 def git(*args, data=None):
     done = subprocess.run(["git", *args], input=data, capture_output=True)
     if done.returncode:
@@ -73,11 +77,11 @@ def request_file(slug):
 
 
 def read_request(path):
-    """[(recording entry, oracle-request arguments, output path)] and the source; None without a request."""
+    """Validated sources and their recording commands, in request order."""
     real_directories(os.path.dirname(path))
     found = mode(path)
     if found is None:
-        return None
+        return []
     if not stat.S_ISREG(found):
         raise Invalid(f"{path} must be a regular file")
     with open(path, "rb") as stream:
@@ -88,9 +92,29 @@ def read_request(path):
         document = parse_json(data.decode("utf-8"))
     except (ValueError, RecursionError) as error:
         raise Invalid(f"{path} is not valid JSON: {error}") from error
-    if (not isinstance(document, dict) or set(document) != {"version", "source", "recordings"}
-            or type(document["version"]) is not int or document["version"] != VERSION):
-        raise Invalid(f"{path} must hold version {VERSION}, source and recordings, and nothing else")
+    if not isinstance(document, dict) or type(document.get("version")) is not int:
+        raise Invalid(f"{path} must hold an app recording request")
+    if document["version"] == VERSION and document.keys() == {"version", "source", "recordings"}:
+        return [read_source(path, {key: document[key] for key in ("source", "recordings")})]
+    if document["version"] != 2 or document.keys() != {"version", "apps"}:
+        raise Invalid(f"{path} must hold version 1 with source and recordings, or version 2 with apps")
+    apps = document["apps"]
+    if not isinstance(apps, list) or not 1 <= len(apps) <= 8:
+        raise Invalid(f"{path}: apps must hold one to eight sources")
+    requests = [read_source(path, app) for app in apps]
+    sources = [source for source, _ in requests]
+    for index, source in enumerate(sources):
+        if any(source == other or source.startswith(other + "/") or other.startswith(source + "/")
+               for other in sources[:index]):
+            raise Invalid(f"{path}: overlapping app sources: {source}")
+    if sum(len(wanted) for _, wanted in requests) > 8:
+        raise Invalid(f"{path}: at most eight recordings")
+    return requests
+
+
+def read_source(path, document):
+    if not isinstance(document, dict) or document.keys() != {"source", "recordings"}:
+        raise Invalid(f"{path}: each app needs source and recordings")
     source = document["source"]
     if (not isinstance(source, str) or not SOURCE.fullmatch(source)
             or source.split("/")[1] == "app-recordings"):
@@ -200,7 +224,9 @@ def ask(arguments, kind):
         # Exit 3 says that the pin and the Mac disagree, which no worker can repair.
         if done.returncode in (2, 4) and result.get("ok") is False and isinstance(error, str) and error:
             head, separator, rest = error.partition("\n\n") if error.startswith(HEAD) else ("", "", error)
-            raise Invalid(f"{head}{separator}the oracle daemon refused the {kind} request "
+            failure = (WindowDidNotTurn if kind == "app-scenario" and done.returncode == 4
+                       and result.get("failure") == "windowDidNotTurn" else Invalid)
+            raise failure(f"{head}{separator}the oracle daemon refused the {kind} request "
                           f"(exit {done.returncode}): {rest}")
     raise Failed(f"harness/oracle-request --kind {kind} gave no usable answer (exit {done.returncode}): "
                  + (done.stderr or done.stdout).decode(errors="replace").strip()[-2000:])
@@ -343,8 +369,8 @@ def refusal_paths(item):
     return path, saved
 
 
-def count_refusal(item, error):
-    """The item's refusals including this one, kept across its runs."""
+def save_refusal(item, error, counted):
+    """Save the latest error and return whether the counted refusal limit was exceeded."""
     path, saved = refusal_paths(item)
     path.parent.mkdir(parents=True, exist_ok=True)
     count = 0
@@ -358,8 +384,9 @@ def count_refusal(item, error):
                                      prefix=".refusal-", delete=False) as stream:
         stream.write(error)
     os.replace(stream.name, saved)
-    path.write_text(f"{count + 1}\n")
-    return count + 1
+    if counted:
+        path.write_text(f"{count + 1}\n")
+    return counted and count + 1 > REFUSAL_LIMIT
 
 
 def state_directory():
@@ -437,7 +464,9 @@ def ask_private(app, name, directory, checkout, assets=None):
         error = result.get("error")
         if done.returncode in (2, 4) and result.get("ok") is False:
             own = f"the scenario of a private app failed; why is in {directory}/oracle-error.txt"
-            raise Invalid(f"the oracle daemon refused the app-scenario request of {directory} "
+            failure = (WindowDidNotTurn if done.returncode == 4
+                       and result.get("failure") == "windowDidNotTurn" and error == own else Invalid)
+            raise failure(f"the oracle daemon refused the app-scenario request of {directory} "
                           f"(exit {done.returncode})" + (f": {own}" if error == own else ""))
     raise Failed(f"harness/oracle-request for {directory} gave no usable answer (exit {done.returncode})")
 
@@ -483,10 +512,20 @@ def record(milestone, item):
     if not branch.startswith("item/"):
         raise Failed(f"{top} is on {branch}, not an item branch")
     path = request_file(item.replace("/", "_"))
-    request = read_request(path)
+    requests = read_request(path)
     checkout = ["--checkout-daemon"] if changes_daemon() else []
-    report = record_tests(milestone, item, path, request, checkout)
-    if report["status"] == "waiting" or not named_scenarios(item):
+    report = dict(status="none", paths=[])
+    for request in requests:
+        answer = record_tests(milestone, item, path, request, checkout)
+        report["paths"].extend(answer["paths"])
+        if answer["status"] == "waiting":
+            report["status"] = "waiting"
+            return report
+        if report["status"] != "recorded":
+            report["status"] = answer["status"]
+    if not requests:
+        report = dict(status="none")
+    if not named_scenarios(item):
         return report
     paths, answers, waiting = record_private(item, checkout)
     status = ("waiting" if waiting else "recorded" if answers or report["status"] == "recorded"
@@ -498,8 +537,6 @@ def record(milestone, item):
 
 def record_tests(milestone, item, path, request, checkout):
     """The recordings of the item's test app."""
-    if request is None:
-        return dict(status="none")
     source, wanted = request
     outputs = {f"{source}/recorded-trees.json", f"{source}/recorded-launch.json", pixels_file(source)}
     status = git("status", "--porcelain", "--no-renames", "-z", "--untracked-files=all", "--", path, source)
@@ -542,8 +579,8 @@ def main(argv):
             report = record(*argv)
         except Invalid as error:
             text = recording_pixels.redact(clipped(str(error)))
-            count = count_refusal(argv[1], text)
-            report = dict(status="refused", error=text, final=count > REFUSAL_LIMIT)
+            final = save_refusal(argv[1], text, counted=not isinstance(error, WindowDidNotTurn))
+            report = dict(status="refused", error=text, final=final)
         else:
             if report["status"] in ("recorded", "current"):
                 _, saved = refusal_paths(argv[1])

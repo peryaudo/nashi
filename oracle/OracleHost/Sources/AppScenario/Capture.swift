@@ -28,6 +28,18 @@ private func captureRequests(_ directory: URL, next: Int) {
     let windows = sceneWindows + UIApplication.shared.windows.filter { window in
         !sceneWindows.contains { $0 === window }
     }
+    let rotation = directory.appendingPathComponent("rotation-request.txt")
+    if let id = try? String(contentsOf: rotation, encoding: .utf8),
+       let window = windows.first(where: \.isKeyWindow) ?? windows.first {
+        let size = window.bounds.size
+        let sample = directory.appendingPathComponent("rotation-size-\(id).json")
+        do {
+            let reading = [ProcessInfo.processInfo.systemUptime, Double(size.width), Double(size.height)]
+            try JSONEncoder().encode(reading).write(to: sample, options: .atomic)
+        } catch {
+            fatalError("Scenario window size capture failed: \(error)")
+        }
+    }
     var index = next
     if FileManager.default.fileExists(atPath: request.path) {
         do {

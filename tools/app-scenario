@@ -88,6 +88,8 @@ def recording(path, manifest, data, pin_data, count, assets=None):
         validate_tree(step.get("tree"))
         if not run.scenario_first_reading_valid(step, expected["action"]):
             raise ValueError(f"{path}: step {step['id']}: missing or invalid waitHeldAtFirstReading")
+        if not run.scenario_rotation_valid(step, expected):
+            raise ValueError(f"{path}: invalid rotation observation for step {step['id']}")
         if not run.scenario_logs_valid(step, manifest.get("logPrefix")):
             raise ValueError(f"{path}: invalid logs for step {step['id']}")
     return steps[:count]

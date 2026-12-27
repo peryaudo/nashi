@@ -221,6 +221,35 @@ def scenario_first_reading_valid(step, action):
     return "waitHeldAtFirstReading" not in step
 
 
+def scenario_rotation_valid(step, planned, *, required=False):
+    """The rotate observation in oracle/README.md, including compatibility with old recordings."""
+    if "rotation" not in step:
+        return planned["action"] != "rotate" or not (required or planned.get("windowMustFollow"))
+    value = step["rotation"]
+    if (planned["action"] != "rotate" or not isinstance(value, dict)
+            or value.keys() != {"deviceOrientation", "windowBefore", "windowAfter", "changedAfterSeconds"}
+            or value["deviceOrientation"] not in ("unknown", "portrait", "portraitUpsideDown",
+                                                 "landscapeLeft", "landscapeRight", "faceUp", "faceDown")):
+        return False
+
+    def size(dimensions):
+        return dimensions is None or (isinstance(dimensions, list) and len(dimensions) == 2
+                and all(type(n) in (int, float) and 0 < n <= sys.float_info.max for n in dimensions))
+
+    before, after, changed = value["windowBefore"], value["windowAfter"], value["changedAfterSeconds"]
+    if not size(before) or not size(after):
+        return False
+    if changed is not None and (type(changed) not in (int, float) or not 0 <= changed <= 5
+                                or before is None or after is None):
+        return False
+    if planned.get("windowMustFollow"):
+        if after is None:
+            return False
+        width, height = after
+        return width > height if planned["orientation"] == "landscape" else height > width
+    return True
+
+
 # Standalone launch inputs and report (oracle/README.md, version 1).
 
 def launch_source_path(value):

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "project.yml",
+  "target": "TurnedWindows",
+  "fixtures": [],
+  "steps": [
+    {
+      "id": "launch",
+      "action": "launch",
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": false
+        }
+      }
+    },
+    {
+      "id": "turn",
+      "action": "rotate",
+      "orientation": "landscape",
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": false
+        }
+      }
+    }
+  ]
+}

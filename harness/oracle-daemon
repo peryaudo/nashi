@@ -1280,13 +1280,17 @@ def job_app_scenario(job):
     except Unreachable:
         raise
     except Exception as error:
+        report = {}
         status, detail = EXIT_FAILED, "%s: %s" % (type(error).__name__, error)
     try:
         write_private(directory, PRIVATE_DIAGNOSTIC, detail + "\n")
         said = "why is in %s%s" % (where, PRIVATE_DIAGNOSTIC)
     except (OSError, UnicodeError) as error:
         said = "its diagnostic cannot be written (%s)" % type(error).__name__
-    return {"result": 1, "ok": False, "exit": status, "error": "the scenario of a private app failed; " + said}
+    answer = {"result": 1, "ok": False, "exit": status, "error": "the scenario of a private app failed; " + said}
+    if status == EXIT_FAILED and report.get("failure") == "windowDidNotTurn":
+        answer["failure"] = report["failure"]
+    return answer
 
 
 def scenario_directory_of(directory, name, scenario):
@@ -1516,6 +1520,8 @@ def run_app_scenario(job, private=False):
                 for planned, step in zip(selected, report["steps"]):
                     if not run.scenario_first_reading_valid(step, planned["action"]):
                         raise ValueError("invalid waitHeldAtFirstReading for step " + step["id"])
+                    if not run.scenario_rotation_valid(step, planned):
+                        raise ValueError("invalid rotation observation for step " + step["id"])
                     check_app_node(step.get("tree"), "step " + step["id"] + ".tree")
                     if not run.scenario_logs_valid(step, manifest.get("logPrefix")):
                         raise ValueError("invalid logs for step " + step["id"])

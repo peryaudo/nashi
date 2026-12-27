@@ -596,7 +596,13 @@ launch arguments, and two arrays:
 - `rotate` and `permission` may stand at any step after the launch and take
   no `element`, `coordinate` or `point`. `rotate` has `orientation`,
   `portrait` or `landscape` (the interface orientation landscape right, the
-  device turned to the left). `permission` has `service`, which is
+  device turned to the left). The optional boolean `windowMustFollow` makes the runner stop
+  before the step's normal wait if the app's window does not reach the requested portrait or
+  landscape shape within five seconds of setting the device orientation. False or absent keeps
+  the normal wait. An app that needs a reliable turn can expose a button that sets the orientations
+  the app answers and calls [`requestGeometryUpdate`](https://developer.apple.com/documentation/uikit/uiwindowscene/requestgeometryupdate(_:errorhandler:))
+  on its window's scene. Tap the button and use a snapshot wait that matches a `UIWindow` with
+  the turned width and height. `permission` has `service`, which is
   `notifications`, and `answer`, `grant` or `deny`: the step waits for the
   system's alert and taps its button once, so the app must have asked by then,
   and uninstalling the app before each run forgets the answer. The alert is in
@@ -610,8 +616,8 @@ launch arguments, and two arrays:
   the device upright before the launch and after the scenario. The replay
   runs `nashi set orientation <orientation>` and
   `nashi permission <service> <answer>` (PROMPT.md §8.1); where `nashi` lacks
-  the command, the step and the replay fail. Neither action records anything
-  beside what every step records, so a private app's goes where the rest goes.
+  the command, the step and the replay fail. Rotation observations for private apps
+  stay with the rest of the private recording.
 - `relaunch` ends the app and launches it again with the data it has kept, so that a later step shows what
   the app remembers:
 
@@ -717,6 +723,19 @@ the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
 `steps: [{"id": "...", "tree": {...}}, ...]`, in scenario order, and
 `unmatched_requests`, an array of objects with `method` and `url`. For a scenario
 with `logPrefix`, each step also contains a `logs` array of strings.
+
+New recordings include a `rotation` object on every `rotate` step. `deviceOrientation` is
+the value read back from the device immediately after setting it (`portrait`, `portraitUpsideDown`,
+`landscapeLeft`, `landscapeRight`, `faceUp`, `faceDown`, or `unknown`). `windowBefore` and
+`windowAfter` are the sampled app window's bounds as `[width, height]` in points, or null if
+unavailable. `changedAfterSeconds` is the time of the first observed size change, measured
+from setting the device, or null if none was observed in five seconds. The Linux replay accepts
+older recordings without this object for steps that do not require the window to follow. It
+continues to set the requested orientation and compare the snapshot as before.
+
+If the required window turn fails, the result has `failure: "windowDidNotTurn"` and the
+same `rotation` object. The diagnostic names the window size and the app-button alternative.
+For a private app, the public failure only gives the category and the path to its diagnostic.
 
 The launch step and each relaunch step, and no other, also holds the boolean `waitHeldAtFirstReading`:
 whether its wait condition held at the runner's first reading, taken once

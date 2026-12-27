@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# A small app of the item harness/scenario-rotation: its interface follows the device, and it asks
+# for permission to notify.
+name: TurnDemo
+options:
+  bundleIdPrefix: org.nashi
+targets:
+  TurnDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}

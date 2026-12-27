@@ -1,4 +1,4 @@
-# Recordings of an item's test app, version 1
+# Recordings of an item's test app
 
 A `fix` or `area` item gets the oracle's recordings of a test app of its own
 without a worker making an oracle request. The implementer writes and commits
@@ -22,6 +22,18 @@ An `app-scenario` entry may also name `measurements` ("Measurements" below).
 No other field is allowed, and no kind may be named twice. `source` is a
 directory below `Tests/` whose components hold ASCII letters, digits, `_` and
 `-`. Its files and the request file are committed before the flow asks.
+
+A version 2 request groups multiple test-app sources. Each `apps` entry has the same
+`source` and `recordings` fields as version 1. Sources must be distinct and may not
+contain one another. The flow runs up to eight recordings in request order and reuses
+current results when an interrupted batch resumes.
+
+```json
+{"version": 2, "apps": [
+  {"source": "Tests/FirstApp", "recordings": [{"kind": "app-scenario"}]},
+  {"source": "Tests/SecondApp", "recordings": [{"kind": "app-scenario"}]}
+]}
+```
 
 | `kind` | Request | Response committed at |
 |---|---|---|
@@ -48,10 +60,15 @@ points and rests before it lifts (oracle/README.md):
  "wait": {"snapshot": {"fixtures": [], "changed": false}}}
 ```
 
-A `rotate` step does not turn the simulator's window for most apps
-(`docs/known-gaps/NashiHost/Orientation.md`). An app that must be recorded turned has a button that
-sets the orientations it answers and calls `requestGeometryUpdate` on its window's scene; the scenario
-taps it and waits for a `UIWindow` of the turned size.
+A `rotate` step can leave the simulator's window unchanged
+(`docs/known-gaps/NashiHost/Orientation.md`). The recording reports the device readback,
+the before and after window sizes, and the first observed change within five seconds
+(oracle/README.md, “App scenario”). Set `"windowMustFollow": true` on a rotate step to
+fail before its normal wait if the window does not take the requested shape.
+The failure names the size and does not increment the item's refusal count.
+An app that must be recorded turned can provide a button that sets the orientations
+it answers and calls `requestGeometryUpdate` on its window's scene. Tap that button and
+use a snapshot wait that matches a `UIWindow` of the turned size.
 
 A `relaunch` step ends the app and launches it again with the data it has kept. It has a `wait` like that of
 the launch and no other field, is never the first step, and a scenario holds at most three (oracle/README.md):
@@ -136,7 +153,8 @@ The command prints one JSON line.
 | 1 or 2 | no report, a diagnostic on stderr | End `stuck`, a harness failure. |
 
 A refusal is the daemon's answer with exit 2 or 4, or a request file or tree
-the step cannot use.
+the step cannot use. An explicit `windowDidNotTurn` failure is reported with
+`final: false` and leaves the count unchanged.
 
 The error of a scenario whose test failed begins with its head, which
 `oracle/OracleHost/app_scenario.py` writes and the report keeps in front:

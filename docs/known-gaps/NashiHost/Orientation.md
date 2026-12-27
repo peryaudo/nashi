@@ -81,3 +81,10 @@ since the app's source changed.
 of the difference is not known. `Tests/RelaunchApp` now answers portrait alone, so its recording holds no turned
 interface and no relaunch of an app that had turned. A recording of `Tests/XcodeGenRecordingApp` without its
 permission step, and one of a turned app that is then launched again, would settle it.
+
+
+The harness/turned-windows request in `Tests/app-recordings/harness_turned-windows.json` schedules seven
+trials of the device setter. They compare a UIKit delegate baseline with its permission alert answered
+through SpringBoard, delayed readiness, portrait set again before turning, a repeated landscape
+request, and a SwiftUI `App`. A copy of `XcodeGenRecordingApp` also runs without the permission step.
+Each rotate wait accepts either window shape. The trial results are pending the flow's oracle run.

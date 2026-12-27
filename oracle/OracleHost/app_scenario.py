@@ -128,6 +128,9 @@ def manifest(directory):
             require(step.get(field) in values, action + " " + field)
         require(action != "permission" or not sideways, SIDEWAYS_PERMISSION)
         if action == "rotate":
+            if "windowMustFollow" in step:
+                fields.add("windowMustFollow")
+                require(type(step["windowMustFollow"]) is bool, "rotate windowMustFollow")
             sideways = step["orientation"] == "landscape"
         if action in ("tap", "press", "swipe", "type"):
             require("element" in step or "coordinate" in step or "point" in step, "action target")
@@ -481,6 +484,41 @@ def take_screenshots(exchange, udid, done):
         index += 1
 
 
+class WindowDidNotTurn(run.Stop):
+    """The runner stopped at an explicit windowMustFollow check."""
+
+    def __init__(self, message, observation):
+        super().__init__(run.EXIT_FAILED, message)
+        self.observation = observation
+
+
+def rotation_observation(exchange, step):
+    name = "rotation-" + step["id"] + ".json"
+    data = run.strict_json(run.read_regular(str(exchange / name), "rotation observation"), "rotation observation")
+    if not run.scenario_rotation_valid({"rotation": data}, step, required=True):
+        raise ValueError("invalid rotation observation for " + step["id"])
+    return data
+
+
+def window_failure(exchange, steps):
+    marker = exchange / "window-did-not-turn.txt"
+    if not os.path.lexists(marker):
+        return None
+    name = diagnostic_file(marker)
+    step = next((step for step in steps if step["id"] == name and step.get("windowMustFollow")), None)
+    if step is None:
+        raise ValueError("invalid window turn diagnostic")
+    observation = rotation_observation(exchange, dict(step, windowMustFollow=False))
+    if run.scenario_rotation_valid({"rotation": observation}, step, required=True):
+        raise ValueError("window turn diagnostic contradicts the observation")
+    size = observation["windowAfter"] or observation["windowBefore"]
+    dimensions = "%g by %g points" % tuple(size) if size else "unavailable"
+    message = (f"{name}: The simulator's window did not turn to {step['orientation']}. "
+               f"Window size: {dimensions}. Tap an app button that sets the supported orientations "
+               "and calls requestGeometryUpdate on its window scene, then wait for a UIWindow of the turned size.")
+    return WindowDidNotTurn(failure_header(exchange) + message, observation)
+
+
 def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None, screenshots=False,
             private=False, project_directory="", scenario=None):
     app = root / run.scenario_directory(app_name, fixture, source_directory)
@@ -551,6 +589,8 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
                 if held not in (b"true", b"false"):
                     raise ValueError("invalid first reading for " + step["id"])
                 record["waitHeldAtFirstReading"] = held == b"true"
+            if step["action"] == "rotate":
+                record["rotation"] = rotation_observation(exchange, step)
             if "logPrefix" in doc:
                 record["logs"] = log_lines(exchange / ("log-%d.txt" % index), doc["logPrefix"])
             if screenshots:
@@ -558,6 +598,10 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
             snapshots.append(record)
         return snapshots, run.sha256(data), unmatched_requests(exchange)
     except (run.Stop, ValueError) as error:
+        if isinstance(error, run.Stop) and error.status == run.EXIT_FAILED:
+            refusal = window_failure(exchange, doc["steps"])
+            if refusal is not None:
+                raise refusal from error
         served = [fixture["url"] for index, fixture in enumerate(doc["fixtures"])
                   if served_mark(exchange, index).is_file()]
         message = error.message if isinstance(error, run.Stop) else str(error)
@@ -610,6 +654,9 @@ def main(argv):
                                                     project_directory=args.project_directory, scenario=args.scenario)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
+    except WindowDidNotTurn as error:
+        result.update(exit=error.status, error=error.message, failure="windowDidNotTurn",
+                      rotation=error.observation)
     except run.Stop as error:
         result.update(exit=error.status, error=error.message)
     except Exception as error:

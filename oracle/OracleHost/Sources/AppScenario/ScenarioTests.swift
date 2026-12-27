@@ -15,6 +15,7 @@ final class ScenarioTests: XCTestCase {
         let point: [Double]?
         let text: String?
         let orientation: String?
+        let windowMustFollow: Bool?
         let service: String?
         let answer: String?
         let duration: Double?
@@ -40,6 +41,80 @@ final class ScenarioTests: XCTestCase {
         let steps: [Step]
         let logPrefix: String?
         let arguments: [String]?
+    }
+
+    @MainActor
+    private func rotate(_ step: Step, in directory: URL) throws -> Bool {
+        let request = directory.appendingPathComponent("rotation-request.txt")
+        let size = directory.appendingPathComponent("rotation-size-\(step.id).json")
+        try Data(step.id.utf8).write(to: request, options: .atomic)
+        func readSize() throws -> (time: Double, dimensions: [Double])? {
+            guard FileManager.default.fileExists(atPath: size.path) else { return nil }
+            let sample = try JSONDecoder().decode([Double].self, from: Data(contentsOf: size))
+            guard sample.count == 3, sample.allSatisfy(\.isFinite), sample[1] > 0, sample[2] > 0 else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            return (sample[0], Array(sample.dropFirst()))
+        }
+
+        let clock = ProcessInfo.processInfo
+        let readyBy = clock.systemUptime + 2
+        var before = try readSize()?.dimensions
+        while before == nil, clock.systemUptime < readyBy {
+            Thread.sleep(forTimeInterval: 0.05)
+            before = try readSize()?.dimensions
+        }
+        let landscape = step.orientation == "landscape"
+        // Device left gives interface right (Apple's UIInterfaceOrientation documentation).
+        let device = XCUIDevice.shared
+        let start = clock.systemUptime
+        device.orientation = landscape ? .landscapeLeft : .portrait
+        let orientation: String
+        switch device.orientation {
+        case .portrait: orientation = "portrait"
+        case .portraitUpsideDown: orientation = "portraitUpsideDown"
+        case .landscapeLeft: orientation = "landscapeLeft"
+        case .landscapeRight: orientation = "landscapeRight"
+        case .faceUp: orientation = "faceUp"
+        case .faceDown: orientation = "faceDown"
+        default: orientation = "unknown"
+        }
+
+        let deadline = start + 5
+        var changed: Double?
+        var after: [Double]?
+        var followed = false
+        repeat {
+            if let sample = try readSize(), (start...deadline).contains(sample.time) {
+                after = sample.dimensions
+                if changed == nil, let before, before != sample.dimensions {
+                    changed = sample.time - start
+                }
+                let width = sample.dimensions[0]
+                let height = sample.dimensions[1]
+                followed = landscape ? width > height : height > width
+                if followed && changed != nil { break }
+            }
+            if clock.systemUptime >= deadline { break }
+            Thread.sleep(forTimeInterval: 0.05)
+        } while true
+
+        try FileManager.default.removeItem(at: request)
+        let observation: [String: Any] = [
+            "deviceOrientation": orientation,
+            "windowBefore": before.map { $0 as Any } ?? NSNull(),
+            "windowAfter": after.map { $0 as Any } ?? NSNull(),
+            "changedAfterSeconds": changed.map { $0 as Any } ?? NSNull()
+        ]
+        try JSONSerialization.data(withJSONObject: observation).write(
+            to: directory.appendingPathComponent("rotation-\(step.id).json"), options: .atomic)
+        if step.windowMustFollow == true && !followed {
+            try Data(step.id.utf8).write(to: directory.appendingPathComponent("window-did-not-turn.txt"),
+                                         options: .atomic)
+            XCTFail("\(step.id): The simulator's window did not turn")
+            return false
+        }
+        return true
     }
 
     @MainActor
@@ -267,10 +342,7 @@ final class ScenarioTests: XCTestCase {
                     return
                 }
             case "rotate":
-                // A device turned to the left gives the interface orientation landscape right, which
-                // `nashi set orientation landscape` gives too
-                // (https://developer.apple.com/documentation/uikit/uiinterfaceorientation).
-                XCUIDevice.shared.orientation = step.orientation == "landscape" ? .landscapeLeft : .portrait
+                guard try rotate(step, in: directory) else { return }
             case "permission":
                 let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
                 // Permission alerts belong to SpringBoard, not to the app

@@ -41,6 +41,8 @@ for path in sorted((root / "oracle/queue").glob("*.json")):
     said = stub / "error"
     refusal = said.read_text() if said.exists() else "the app did not build"
     result["lines" if status == 0 else "error"] = ["a \u00e9"] if status == 0 else refusal
+    if status == 4 and job["kind"] == "app-scenario" and (stub / "window-failure").exists():
+        result["failure"] = "windowDidNotTurn"
     if status == 0 and job.get("screenshots"):
         # As the daemon: the picture goes into the bucket and the step names it.
         frame = [0, 0, 874, 402] if (stub / "sideways").exists() else [0, 0, 402, 874]
@@ -228,6 +230,42 @@ print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True,
         self.assertEqual(len(self.jobs()), 3)
         self.assertEqual(self.git(self.wt, "rev-parse", "HEAD"), head)
         self.assertEqual(self.git(self.wt, "status", "--porcelain"), "")
+
+    def test_a_required_window_turn_failure_keeps_the_count(self):
+        self.answer(4)
+        state = Path(self.env["NASHI_STATE_DIR"]) / "app-recording-refusals"
+        self.assertFalse(self.record(1)["final"])
+        counter = state / "UIKit_Demo"
+        marker = self.stub / "window-failure"
+        marker.touch()
+        message = ("turn: The simulator's window did not turn to landscape. Window size: 402 by 874 points. "
+                   "Tap an app button that sets the supported orientations and calls requestGeometryUpdate "
+                   "on its window scene, then wait for a UIWindow of the turned size.")
+        (self.stub / "error").write_text(message)
+        report = self.record(1)
+        self.assertEqual(report, {"status": "refused", "final": False, "error":
+                         "the oracle daemon refused the app-scenario request (exit 4): " + message})
+        self.assertEqual(counter.read_text(), "1\n")
+        marker.unlink()
+        self.assertFalse(self.record(1)["final"])
+        self.assertTrue(self.record(1)["final"])
+        marker.touch()
+        self.assertFalse(self.record(1)["final"])
+        self.assertEqual(counter.read_text(), "3\n")
+
+    def test_a_batch_records_each_source_in_order_and_reuses_committed_results(self):
+        self.answer(0)
+        self.write("Tests/OtherApp/src/main.swift", "// other app\n")
+        self.write("Tests/OtherApp/scenario.json", "{}\n")
+        sources = ["Tests/DemoApp", "Tests/OtherApp"]
+        apps = [{"source": source, "recordings": [{"kind": "app-scenario"}]} for source in sources]
+        self.write(REQUEST, json.dumps({"version": 2, "apps": apps}))
+        self.commit()
+        paths = [source + "/recorded-trees.json" for source in sources]
+        self.assertEqual(self.record(), {"status": "recorded", "paths": paths})
+        self.assertEqual([job["source_directory"] for job in self.jobs()], sources)
+        self.assertEqual(self.record(), {"status": "current", "paths": paths})
+        self.assertEqual(len(self.jobs()), len(sources))
 
     def test_a_new_run_can_read_the_last_refusal_until_recording_succeeds(self):
         self.answer(4)

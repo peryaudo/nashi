@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+name: TurnedWindows
+options:
+  bundleIdPrefix: org.nashi
+targets:
+  TurnedWindows:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeRight
