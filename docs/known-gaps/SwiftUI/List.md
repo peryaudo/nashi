@@ -382,6 +382,9 @@ height would help distinguish the exact prefetch extent and clarify the remainin
 Comparing an orientation request in `onAppear` with one from a button, in covers and sheets with and without
 animation, could explain the separate orientation gap.
 
+`indicator_grown_under_cover` asks whether the indicator keeps the track of a list that fitted before the cover came up; it
+is not yet verified against the oracle.
+
 The app's delayed request does turn the cover, and the target session matches the indicator of the List behind it
 and after dismissal. The cover's own ScrollView thumb is at window y 70.667 and is 143.667 points long in
 `Tests/ListIndicatorApp/recorded-trees.json` (step `cover`). The target leaves the scroll offset unchanged and
