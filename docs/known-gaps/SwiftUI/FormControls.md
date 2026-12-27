@@ -153,3 +153,4 @@ Seen in `Tests/SwipeApp/recorded-trees.json`. These are no part of `harness/scen
 - `SwiftUI/ControlsInRows`: the simulator has the `UISlider` and its parts inside the row's cell; the target has them beside
   the list, and has none while the row is scrolled off. The form's indicator differs too: at (396, 808), 3 by 7, against
   y 802 at launch; after `back`, 3 by 270 at y 313.33 against 3 by 285.33 at y 285.33.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIControl.swift`:50: A UISlider inside a UIScrollView that takes the finger from it (touchesShouldCancel(in:) returning true, or a delayed touchesBegan): whether the slider's value still changes while the content scrolls (on the target it does).

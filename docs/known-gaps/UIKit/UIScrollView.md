@@ -115,3 +115,6 @@ sliders ([FormControls](../SwiftUI/FormControls.md#a-dragged-slider-and-the-cont
 on iOS only; the order of `scrollViewWillBeginDragging`, `scrollViewDidScroll`, `scrollViewWillEndDragging` and
 `scrollViewDidEndDragging` is in its recording. A swipe action and a move of a list's row
 ([ListStyling](../../spec/SwiftUI/ListStyling.md)) still begin 10 points away in a straight line; no drag of one is recorded.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:1876: A diagonal drag whose finger is 10 points or more from its start in a straight line but under 10 along each axis: whether a scroll view begins to drag (the target does not).
+- Review finding open, not verified against the oracle: `docs/spec/NashiHost/SessionRequests.md`:317: `nashi swipe` without `--duration` moves in ten steps, so content and a slider's thumb lose the whole first step that reaches 10 points (30 of a 300-point swipe); how far iOS carries a drag of that speed.
