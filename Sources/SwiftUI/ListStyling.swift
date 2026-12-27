@@ -668,6 +668,11 @@ extension ListEditingScrollContainer {
         var editable: [ListRowEditor.Row] = []
         let offset = scroll.hasLaidOut ? scroll.contentOffset.y : -top
         let viewportEnd = offset + viewport.height
+        // A finger's drag has cells made ahead of it, three quarters of the list's height far (List memo, "Cells").
+        let ahead = viewport.height * 0.75
+        let cellsStart = scroll.fingerTravel < 0 ? offset - ahead : offset
+        let cellsEnd = scroll.fingerTravel > 0 ? viewportEnd + ahead : viewportEnd
+        scroll.fingerTravel = 0
         var y: CGFloat = margins.top ?? 0
         var headerGrowth: CGFloat = 0
         var sectionHeaderGrowth: CGFloat = 0
@@ -805,16 +810,20 @@ extension ListEditingScrollContainer {
                 if let id = entry.rowIdentity { placed.dataFrames[id] = frame }
                 let traits = row.listTraits
                 if let id = entry.rowIdentity { editable.append(ListRowEditor.Row(id: id, frame: frame, traits: traits)) }
+                let reached = y < cellsEnd && y + height > cellsStart
                 if row.deferredRow == nil {
                     entry.deferredRow?.node.listMeasuredFrame = frame
-                    // A row built with the list has no cell until it has been in sight, and keeps it then
-                    // (List memo, "Cells").
-                    if entry.deferredRow != nil || y < viewportEnd && y + height > offset
+                    // A row built with the list has no cell until it has been in sight or ahead of a finger, and
+                    // keeps it then (List memo, "Cells").
+                    if entry.deferredRow != nil || reached
                         || entry.rowIdentity.map({ scroll.backingFrames[$0] != nil }) == true {
                         placed.rows.append(ListCell(layout: row, frame: frame, content: box.content(size, in: frame, rightToLeft: rtl), corners: corners))
                     }
-                } else if let cached = row.deferredRow?.node.listMeasuredFrame {
-                    placed.rows.append(ListCell(layout: row, frame: cached, content: .zero, corners: corners))
+                } else if let node = row.deferredRow?.node {
+                    if reached && node.listMeasuredFrame == nil { node.listMeasuredFrame = frame }
+                    if let cached = node.listMeasuredFrame {
+                        placed.rows.append(ListCell(layout: row, frame: cached, content: .zero, corners: corners))
+                    }
                 }
                 if let line = last.map({ separators.between($0, traits, endingAt: alignPixel(y)) })
                     ?? separators.above(traits, at: alignPixel(y)) { placed.lines.append(line) }

@@ -118,6 +118,8 @@ open class UIScrollView: UIView {
     package var fingerChanged: ((NashiScrollFinger) -> Void)?
     /// The hosting framework's record of the scroll's phases.
     package var scrollPhases: AnyObject?
+    /// The way down the content that a finger's drag has last moved it, 1 or -1, and 0 once a list has drawn it.
+    package var fingerTravel: CGFloat = 0
     /// How far a finger comes, in points, before it scrolls. Nashi's own: no page or recording gives it.
     internal static let draggingDistance: CGFloat = 10
     /// The axes along which a finger moves the content; a program's offset is not held to them.
@@ -140,6 +142,7 @@ open class UIScrollView: UIView {
         if !fingerAxes.horizontal { requested.x = contentOffset.x }
         if !fingerAxes.vertical { requested.y = contentOffset.y }
         guard requested.x.isFinite && requested.y.isFinite else { return }
+        if requested.y != contentOffset.y { fingerTravel = requested.y > contentOffset.y ? 1 : -1 }
         contentOffset = requested
         // A collapsing title moves the offset by more than the pixel it is rounded to.
         touch.scrollOffset = CGPoint(x: abs(contentOffset.x - requested.x) > 1 ? contentOffset.x : requested.x,

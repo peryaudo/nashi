@@ -436,4 +436,10 @@ in a tab (`cells_pushed_page`, `cells_tab_page`), and across insertions and remo
 - The rows of a list under other views in a stack are built as they come into sight, as those of a list alone are. A
   recording of `Tests/ListCellsApp` as it stood when it scrolled such a list by buttons had `onAppear` for rows 0 to 14 of
   48 at launch.
-- `Tests/ListCellsApp` drags a list of 48 rows that fills the window: a little, three screens to the end, and back.
+- `Tests/ListCellsApp/recorded-trees.json` drags a list of 48 rows that fills the window, 874 points high. After every drag
+  the cells are one run of rows without a gap, hidden where out of the bounds.
+- A finger's drag has cells made ahead of it, three quarters of the list's height beyond the bounds: rows 17 to 29 after
+  the first drag (`nudge-up`), 13 rows beyond the last visible one going on (`up-1`) and 13 before the first going back
+  (`down-1`). `SwipeApp`'s form of 591.67 points agrees (`up`). After a jump by `setContentOffset` there are none
+  (`scroll_rows`, `step0Tree`).
+- From `up-1` on the recording has 35 cells: the rows farthest behind are no longer cells of their own.

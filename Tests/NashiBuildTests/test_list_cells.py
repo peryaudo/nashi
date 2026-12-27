@@ -70,8 +70,9 @@ class ListCellTests(unittest.TestCase):
                 client.touch(Client.ENDED, 0, 201, 200)
                 client.settle()
                 dragged = sorted(cells(json.loads(command("tree", "--session", session.name))))
-                self.assertGreater(len(dragged), 15)
-                self.assertLess(len(dragged), 40)
+                # The finger carried the form to 338, where it shows up to 1212. Cells are made ahead of it for
+                # three quarters of its 874 points, so for the rows that begin above 1867.5: 36 of the forty.
+                self.assertEqual([top for top, _ in dragged], [97 - 400 + 52 * row for row in range(36)])
                 for top, hidden in dragged:
                     self.assertEqual(hidden, not (top < WINDOW and top + 52 > 0), (top, dragged))
                 self.assertTrue(any(hidden for _, hidden in dragged), dragged)

@@ -106,15 +106,29 @@ keeps" as far as it speaks of the launch.
   in a `TabView` would settle it.
 - `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows` and `scroll_static_rows` stay failing: which cell is kept
   or used again after a scroll, and in which order (the table above).
-- In `Tests/SwipeApp/recorded-trees.json` the form's cells, hidden and shown, agree at every step but `up`. The form's
-  hidden scroll indicator, 3 by 7 points at x 396, is at y 808 on the simulator and at y 830 on the target at launch.
+- In `Tests/SwipeApp/recorded-trees.json` the form's cells, hidden and shown, agree at every step. The form's hidden
+  scroll indicator, 3 by 7 points at x 396, is at y 808 on the simulator and at y 830 on the target at launch.
   `cells_form_sheet` records 830 for a form under views 44 and 100 points high; what moves it under a text and two
   horizontal scroll views is not recorded.
-- Cells made ahead of a drag: at step `up` of that recording the simulator has hidden cells for rows 16 and 17, below the
-  bounds, that the target makes only when they come into sight. How far ahead it goes does not follow from one drag of a
-  form that ends two rows later. The offsets there, 286.33 and 300, differ by `UIKit/DragDistances`.
-- The order of the cells among the list's views differs after a drag: at `end` the simulator lists the hidden rows 6 down
-  to 0 and the slider after row 17. No rule for it follows.
+- The order of the cells among the list's views differs after a drag: in that recording from `end` on, where the simulator
+  lists the hidden rows 6 down to 0 and the slider after row 17. No rule for it follows.
+- How many cells a long list holds. In `Tests/ListCellsApp/recorded-trees.json`, 48 rows of 52 points in a window 874
+  high, the simulator has 35 cells from `up-1` on and the target keeps every row it has made one for. One recording of one
+  height gives the number, so no rule for it follows; drags of lists of two other heights and row heights would settle it.
+
+  | Step | Offsets, simulator and target | Cells | Rows the target has beside the simulator's |
+  |---|---|---|---|
+  | `up-1` | 707.33, 738 | 35, 43 | 0–7 (the simulator lacks row 30 the other way, by the offsets) |
+  | `up-2` | 1388.67, 1438 | 35, 48 | 0–12 |
+  | `end`, `nudge-down` | 1711, 1711 and 1622.33, 1611 | 35, 48 | 0–12 |
+  | `down-1` | 941.33, 911 | 35, 48 | 0–3 and 39–47, with row 34 by the offsets |
+  | `down-2` | 260.33, 211 | 35, 48 | 35–47, with row 21 by the offsets |
+  | `top`, `again` | −62, −62 and 26.67, 38 | 35, 48 | 35–47 |
+
+  Up to there (`launch`, `nudge-up`) the cells and their order agree.
+- In the same recording the log lines differ after `launch` for reasons of the scroll view: the offsets differ by
+  `UIKit/DragDistances`, the simulator bounces past the end and the top, where rows 32 to 34 and 12 to 14 disappear and
+  appear again, and it says each row as the finger passes it, while the target draws less often and says several at once.
 - Open, not verified against the oracle: the cells after rows are inserted or removed in a list or a form that does not fill
   the window (in a stack, a sheet, a pushed page or a tab), and several rows changed at once or moved above the viewport.
 - Open, not verified against the oracle: which cells of a list longer than the pool of cells a finger's drags keep, drop
