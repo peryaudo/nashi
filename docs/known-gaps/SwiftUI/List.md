@@ -380,6 +380,10 @@ failing. Their resting indicators agree except where said.
 | `indicator_landscape` | The same difference: 2007 against 1895 for 30 rows alone. The offsets the probe sets from the content size, and so the middle and end indicators, differ with it. Under a navigation and a tab bar with 30 rows iOS's resting indicator is 48.67 long, taken from the content after the turn, and the target's length still depends on its smaller measured content; without the tab bar iOS takes the content before the turn (`indicator_turn_back`). |
 | `indicator_turning_cover` | The simulator did not turn for the request from the cover's `onAppear`, and the target turns, so what is recorded while covered and after differs. |
 
+`offscreen_rows_measured_in_turn` notes which rows have their body evaluated or appear at each step. It does not see the
+size proposals themselves: that needs `Layout` or `UIViewRepresentable`, which the target does not declare. Not verified
+against the oracle.
+
 No rule found says which rows iOS measures after a turn. The three new recordings in the
 [List memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14) show content height increasing
 on rotation with and without a cover, although the reported row frames keep their vertical positions and heights.

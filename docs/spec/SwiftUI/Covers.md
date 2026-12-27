@@ -266,3 +266,9 @@ right for the landscape group.
 
 Not probed: which content configuration produces the hidden image view seen in the Reader recording. Neither
 probe varies image layout or rendering modifiers, or presents several image-bearing views together.
+
+`cover_overlay_image_transition` toggles a resizable `Image(uiImage:)` in an overlay of a view in a
+`fullScreenCover(isPresented:onDismiss:content:)` with a linear animation, with no transition set and with
+`.transition(.opacity)`. Before the toggle, during the insertion and the removal and after each it reads the window's
+`UIImageView` descendants of that class in order, with their frames in the window, hidden flags and whether they have no
+image, and how often the image appeared and disappeared. It has no recording yet.

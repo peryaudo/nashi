@@ -551,3 +551,8 @@ regular height. It continues to use the existing measurements for the content si
 
 Not probed: the same three sequences with the list already scrolled, or with the taller rows moved to different
 positions offscreen while keeping the initial visible rows identical.
+
+`offscreen_rows_measured_in_turn` shows a `List` in a `TabView` whose first 18 rows are 50 points and whose last 12 differ:
+rising heights, the same falling, and all 140 points. Through a cover, a turn to landscape under it, the dismissal and the
+turn back it reads, at each step, which rows had their body evaluated and which appeared since the step before, with the
+content size, offset, bounds and indicator frame. It has no recording yet.
