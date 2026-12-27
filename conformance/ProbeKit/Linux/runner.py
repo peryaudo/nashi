@@ -31,6 +31,7 @@ import traceback
 
 sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
 from hang_limit import HANG_LIMIT
+import optional_libraries
 import parttimes
 
 PLAN_VERSION = 2
@@ -830,12 +831,14 @@ class Session:
     """A finished run. The lock is held until `close`, so that the results are judged as this
     run left them."""
 
-    def __init__(self, results, lock, left_out=frozenset(), repetitions=(), times=None):
+    def __init__(self, results, lock, left_out=frozenset(), repetitions=(), times=None, unavailable=None, optional_record=None):
         self.results = results
         # The counted milliseconds, or None, of each probe this session ran, by (holdout, id).
         # They may name holdout probes: nothing prints them.
         self.times = dict(times or {})
         self.repetitions = repetitions
+        self.unavailable = dict(unavailable or {})
+        self.optional_record = optional_record
         # The ids of the probes of the build that do not compile, of both sets when both were
         # built. They may name holdout probes: nothing prints them.
         self.left_out = frozenset(left_out)
@@ -922,6 +925,9 @@ class Runner:
         self.why = None
         # Whether a part at once type-checks the probes an earlier run left out before its first build.
         self.checks_first = self.real_build
+        self.optional_areas = {}
+        self.optional_record = None
+        self.unavailable = {}
         # The clock when the first build of the part being built was asked for, the builds asked
         # for of that part, and, from the first failed build of the run on, what the seconds
         # of the budget are counted from: the first build of the part that build was of.
@@ -2665,7 +2671,8 @@ class Runner:
             try:
                 self.forget_cpus()
                 results, left_out = self.settle(prefix, kinds, timeout, modules)
-                return Session(results, lock, left_out, self.repeated_results(), self.times)
+                return Session(results, lock, left_out, self.repeated_results(), self.times,
+                               self.unavailable, self.optional_record)
             finally:
                 self.unstage()
                 if self.cpus is not None:
@@ -2688,7 +2695,8 @@ class Runner:
             raise Stop(FAILED, str(error))
         parts = (self.with_sources(self.package_signature(list(own.values())), probes), mine, ",".join(sorted(kinds)), repr(float(timeout)), timezone,
                  "%s=%s" % (DETERMINISTIC_HASHING, "1" if self.pinned_hashing else "unset"),
-                 "NASHI_BUILD_KIND=%s" % os.environ.get("NASHI_BUILD_KIND", "")) + tuple(classes)
+                 "NASHI_BUILD_KIND=%s" % os.environ.get("NASHI_BUILD_KIND", ""),
+                 json.dumps(self.unavailable, sort_keys=True)) + tuple(classes)
         return sha256("\0".join(parts).encode("utf-8", "surrogateescape"))
 
     def session_file(self):
@@ -2964,6 +2972,30 @@ class Runner:
         self.replace(marker, self.build_kind.encode())
         return True
 
+    def unavailable_areas(self, prefix, modules):
+        self.optional_record = None
+        if not any((not self.requested_areas or area in self.requested_areas)
+                   and (modules is not None or matches(area, prefix) or matches(prefix or area, area))
+                   for area in self.optional_areas):
+            return {}
+        # Determine availability before staging any probe. Parallel stages all use this base.
+        self.unstage()
+        if self.at_once and self.pool is None:
+            self.pool = Pool(self.root)
+        if self.pool is None:
+            self.base_build()
+        else:
+            self.pool.base(self)
+        self.optional_record = self.read_optional_record()
+        return {area: library for area, library in self.optional_areas.items() if not self.optional_record[library]}
+
+    def read_optional_record(self):
+        path = os.path.join(self.root, ".build", "nashi-target", "frameworks", optional_libraries.RECORD)
+        try:
+            return optional_libraries.read(path)
+        except ValueError as error:
+            raise Stop(FAILED, str(error)) from error
+
     def settle(self, prefix, kinds, timeout, modules=None):
         """The run itself, under the lock. Returns the directory of the results to judge and
         the ids of the probes the build left out."""
@@ -2988,12 +3020,17 @@ class Runner:
         timezone = self.pin()
         classes = self.public_classes()
         probes = self.discover()
+        self.unavailable = self.unavailable_areas(prefix, modules)
         own = self.own_probes()
         selected = [probe for probe in probes if self.requested(probe) and matches(probe.id, prefix) and (HOLDOUT if probe.holdout else PUBLIC) in kinds
                     and (modules is None or module_of(probe.id) in modules)]
+
+        def available(probe):
+            return probe.id.rsplit("/", 1)[0] not in self.unavailable
+
         if session is not None:
             key = self.session_key(probes, own, kinds, timeout, timezone, classes)
-            left_out = self.earlier_session(session, key, prefix, modules, selected)
+            left_out = self.earlier_session(session, key, prefix, modules, [probe for probe in selected if available(probe)])
             if left_out is not None:
                 sys.stderr.write("conform: this session has run these probes on this very tree (%s); its results are judged again, and nothing is built or run\n"
                                  % os.path.relpath(self.session_file(), self.root))
@@ -3008,15 +3045,16 @@ class Runner:
                 path = self.result_path(base, probe, create=False)
                 if path is not None:
                     os.unlink(path)
+        selected = [probe for probe in selected if available(probe)]
         # A run that judges no holdout probe hands none to the build, and a run under a filter
         # hands it the probes under the filter: a probe is one file that needs no other probe.
         # With modules the build is of every probe (README.md, "Modules").
         scope = prefix if modules is None else None
-        built = [probe for probe in probes if self.requested(probe) and (not probe.holdout or HOLDOUT in kinds) and matches(probe.id, scope)]
+        built = [probe for probe in probes if available(probe) and self.requested(probe) and (not probe.holdout or HOLDOUT in kinds) and matches(probe.id, scope)]
         chosen = {probe.id for probe in selected}
         parts = self.parts(built, scope)
         self.parts_probes, self.parts_left_out = len(built), 0
-        self.base_ready = False
+        self.base_ready = self.optional_record is not None
         excluded = {}
         began = time.monotonic()
         self.whole_phase = False
@@ -3032,6 +3070,8 @@ class Runner:
             records.append(runner.record)
             runner.begin_part()
             token, left = runner.build(part, own, [probe for probe in probes if probe.id not in taken], area)
+            if self.optional_record is not None and self.read_optional_record() != self.optional_record:
+                raise Stop(FAILED, "optional library availability changed between builds")
             with self.budget.lock:
                 self.parts_left_out += len(left)
             ran = time.monotonic()
@@ -3075,7 +3115,7 @@ class Runner:
             done = self.at_once_parts(parts, own, probes, part_of)
             shared = None if self.requested_areas else self.shared_record()
             if shared is not None:
-                complete = prefix is None and modules is None and {PUBLIC, HOLDOUT} <= set(kinds)
+                complete = prefix is None and modules is None and not self.unavailable and {PUBLIC, HOLDOUT} <= set(kinds)
                 self.whole_phase = complete and len(whole) == len(records)
                 shared.keep_times(
                     {record.scope: record.build_seconds + record.host_seconds for record in whole if record.scope}

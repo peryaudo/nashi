@@ -25,6 +25,7 @@ from hang_limit import HANG_LIMIT
 
 COPIED = ("Makefile", "tools/build", "harness/env.sh", "harness/limited", "harness/checkout_env.py",
           "harness/aac_library.py", "harness/check_details.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
+          "harness/optional_libraries.py",
           "harness/first_build.py", "harness/relocation.py", "harness/hang_limit.py", "toolchain/SWIFT_VERSION",
           "Tests/NashiBuildTests/run_tests.py")
 

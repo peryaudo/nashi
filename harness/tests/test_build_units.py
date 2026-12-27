@@ -25,7 +25,8 @@ from hang_limit import HANG_LIMIT
 
 sys.dont_write_bytecode = True
 
-COPIED = ("tools/build", "harness/aac_library.py", "harness/env.sh", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py", "harness/build_kind.py",
+COPIED = ("tools/build", "harness/aac_library.py", "harness/env.sh", "harness/checkout_env.py", "harness/target_modules.py",
+          "harness/build_units.py", "harness/build_kind.py", "harness/optional_libraries.py",
           "harness/relocation.py", "harness/first_build.py", "harness/compiler_threads.py", "Sources/UIKit/build-module", "toolchain/SWIFT_VERSION")
 
 FRAMEWORKS = '''#!/usr/bin/env python3
@@ -122,6 +123,11 @@ def main():
     flags = {"version": 1, "triple": triple, "swiftc": kept_swiftc(), "clang": clang,
              "swiftc_flags": ["-I", include, "-module-cache-path", os.path.join(out, "module-cache")], "clang_flags": [],
              "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
+    with open(os.path.join(out, "optional-libraries.json"), "w") as f:
+        found = subprocess.run(["pkg-config", "--exists", "libheif"])
+        if found.returncode not in (0, 1):
+            sys.exit(found.returncode)
+        json.dump({"version": 1, "libraries": {"libheif": found.returncode == 0}}, f)
     with open(os.path.join(out, "flags.json"), "w") as f:
         json.dump(flags, f)
 

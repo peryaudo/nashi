@@ -22,6 +22,7 @@ import time
 import compare
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "harness"))
+import optional_libraries
 from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_EXECUTABLES
 
 PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP = "PASS", "FAIL", "NO_GOLDEN", "QUARANTINED", "TRAP"
@@ -805,6 +806,8 @@ class Report:
         self.baseline = False        # the gate of a baseline area (PROMPT.md §7.6)
         self.moves = set()
         self.pending_moves = set()
+        self.optional_skips = {}
+        self.unavailable = {}
 
     def ok(self):
         # A baseline gate lets FAIL and TRAP through; what it does not let through is in `gate`.
@@ -854,7 +857,7 @@ def unchanged_holdout_source(root, probe_id):
 
 
 def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False, target_areas=(),
-        require_observed=False):
+        require_observed=False, unavailable=None):
     """Judge the probes under `prefix`. mode is "plain", "ratchet" (only the listed probes, all of
     them) or "gate" (PROMPT.md §4.2, §7.4; with `baseline`, the gate of §7.6 for an area
     whose module has no target in Package.swift or the Nashi target inventory). Only a plain run writes STATUS.json and the
@@ -878,6 +881,8 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         raise ConformError("the ratchet is checked over every listed probe; it takes no filter")
     if baseline:
         check_baseline(root, prefix)
+    if unavailable is None:
+        unavailable = result_availability(root, results_dir)
     check_layout(root)
     if results_dir is not None and not os.path.isdir(results_dir):
         raise ConformError("the results directory %s does not exist" % results_dir)
@@ -893,8 +898,18 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     sets = [PUBLIC, HOLDOUT] if holdout or mode == "ratchet" else [PUBLIC]
     report = Report()
     report.baseline = baseline
+    report.unavailable = unavailable
+    skipped = {area: library for area, library in unavailable.items()
+               if matches(area, prefix) or matches(prefix or area, area)}
+    # Report only the public count, including when an area has no public probes yet.
+    report.optional_skips = {
+        area: {"library": library, "public": sum(
+            area_of(probe_id) == area and in_scope(probe_id, prefix) and probe_id not in listed[HOLDOUT]
+            for probe_id in probes[PUBLIC])}
+        for area, library in skipped.items()
+    }
     report.pending_moves = listed[HOLDOUT] & set(probes[PUBLIC])
-    report.listed = sum(len(listed[kind]) for kind in sets)
+    report.listed = sum(area_of(probe_id) not in unavailable for kind in sets for probe_id in listed[kind])
     verdicts = {}
     check = observed_probe if require_observed else judge_probe
 
@@ -911,14 +926,14 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     if mode != "ratchet":
         for kind in sets:
             for probe_id in probes[kind]:
-                if in_scope(probe_id, prefix):
+                if in_scope(probe_id, prefix) and area_of(probe_id) not in unavailable:
                     result, details = verdict(kind, probe_id)
                     report.entries.append({"id": probe_id, "set": kind, "result": result, "details": details})
-        if not report.entries and prefix is not None:
+        if not report.entries and prefix is not None and not skipped:
             report.problems.append("no probes match the filter %s" % prefix)
         for entry in report.entries:
             report.areas.setdefault(area_of(entry["id"]), {})
-        if mode == "gate":
+        if mode == "gate" and prefix not in unavailable:
             report.areas.setdefault(prefix, {})
         for area in report.areas:
             for kind in sets:
@@ -936,7 +951,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     # The ratchet (§2.3.4): a listed probe must still exist and pass, unless it is quarantined.
     everywhere = mode in ("ratchet", "gate")
     for probe_id in sorted(report.pending_moves):
-        if probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
+        if area_of(probe_id) in unavailable or probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
             continue
         if verdict(PUBLIC, probe_id)[0] == PASS and unchanged_holdout_source(root, probe_id):
             report.moves.add(probe_id)
@@ -945,7 +960,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     for kind in sets:
         existing = set(probes[kind])
         for probe_id in sorted(listed[kind]):
-            if probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
+            if area_of(probe_id) in unavailable or probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
                 continue
             if probe_id not in existing:
                 if kind == HOLDOUT and probe_id in report.moves:
@@ -956,7 +971,9 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
             if result != PASS:
                 report.ratchet.append({"id": probe_id, "set": kind, "result": result, "details": details})
 
-    if mode == "gate":
+    if mode == "gate" and prefix in unavailable:
+        report.gate.append("%s: no probes were judged because %s is absent" % (prefix, unavailable[prefix]))
+    elif mode == "gate":
         # Item 14: a probe in each set, every non-quarantined probe passing, the rates within 10
         # points, and the ratchet. A set whose probes are all quarantined verifies nothing and
         # has no rate to compare, so it closes the gate like a set without probes.
@@ -988,6 +1005,52 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     if mode == "plain" and write:
         record(root, report, prefix, sets, quarantine, probes, target_areas)
     return report
+
+
+def optional_areas(root, required=False):
+    """Read the area requirements defined in docs/spec/toolchain/optional-codecs.md."""
+    path = optional_libraries.AREAS
+    label = "/".join(path)
+    try:
+        if other_spelling(root, path):
+            raise ValueError("a case-only spelling of the file exists")
+        contents = read_text(root, path)
+        if contents is None:
+            if required:
+                raise ValueError("missing file")
+            return {}
+        areas, seen = {}, set()
+        for number, line in enumerate(contents.splitlines(), 1):
+            fields = line.split()
+            if len(fields) != 2 or not AREA.fullmatch(fields[0]):
+                raise ValueError("line %d must name an area and a library" % number)
+            area, library = fields
+            if area.casefold() in seen:
+                raise ValueError("line %d lists an area twice: %s" % (number, area))
+            if library not in optional_libraries.PACKAGES:
+                raise ValueError("line %d names an unknown optional library: %s" % (number, library))
+            seen.add(area.casefold())
+            areas[area] = library
+        return areas
+    except (OSError, ValueError) as error:
+        raise ConformError("%s: %s" % (label, error)) from error
+
+
+def result_availability(root, results):
+    """Omissions justified by the build record copied alongside a Linux result set."""
+    optional = optional_areas(root)
+    base = results or os.path.join(root, *DEFAULT_RESULTS)
+    label = (optional_libraries.RECORD,)
+    try:
+        if other_spelling(base, label):
+            raise ValueError("a case-only spelling of the build record exists")
+        path = os.path.join(base, *label)
+        if not os.path.lexists(path):
+            return {}
+        present = optional_libraries.read(path)
+    except (OSError, ValueError) as error:
+        raise ConformError(str(error)) from error
+    return {area: library for area, library in optional.items() if not present[library]}
 
 
 def without_golden(root):
@@ -1053,8 +1116,12 @@ def rebaseline(root, listed, launch, requested=()):
     def observe(kind, probe_id, result):
         outcomes.setdefault((kind, probe_id), []).append(result)
 
-    def first(results, prefix, target_areas):
-        judged = run(root, prefix=prefix, holdout=True, results_dir=results, write=False, require_observed=True)
+    def first(session, prefix):
+        target_areas = getattr(session, "target_areas", ())
+        judged = run(root, prefix=prefix, holdout=True, results_dir=session.results, write=False,
+                     require_observed=True, unavailable=getattr(session, "unavailable", {}))
+        report.optional_skips.update(judged.optional_skips)
+        report.unavailable.update(judged.unavailable)
         report.entries.extend(judged.entries)
         report.areas.update(judged.areas)
         report.ratchet.extend(judged.ratchet)
@@ -1067,7 +1134,11 @@ def rebaseline(root, listed, launch, requested=()):
         for entry in judged.entries:
             observe(entry["set"], entry["id"], entry["result"])
 
-    def more(results, areas):
+    def more(session, areas, results=None):
+        unavailable = getattr(session, "unavailable", {})
+        if areas & unavailable.keys():
+            raise ConformError("optional library availability changed during the nightly run")
+        results = session.results if results is None else results
         for kind in sets:
             for probe_id in probes[kind]:
                 if area_of(probe_id) in areas:
@@ -1085,15 +1156,15 @@ def rebaseline(root, listed, launch, requested=()):
             if len(session.repetitions) != 4:
                 raise ConformError("confirmation did not produce five observations")
             for area in requested:
-                first(session.results, area, getattr(session, "target_areas", ()))
+                first(session, area)
             for results in session.repetitions:
-                more(results, requested)
+                more(session, set(requested) - report.optional_skips.keys(), results)
         finally:
             session.close()
     else:
         session = launch()
         try:
-            first(session.results, None, getattr(session, "target_areas", ()))
+            first(session, None)
         finally:
             session.close()
         unlisted = set(report.areas) - listed
@@ -1101,19 +1172,19 @@ def rebaseline(root, listed, launch, requested=()):
             for _ in range(2):
                 session = launch(toolchain_only=True)
                 try:
-                    more(session.results, unlisted)
+                    more(session, unlisted)
                 finally:
                     session.close()
         retry = {area_of(v["id"]) for v in report.ratchet}
         retry.update(area_of(i) for ids in previous.values() for i in ids)
-        for area in sorted(retry & listed & known_areas):
+        for area in sorted((retry & listed & known_areas) - report.optional_skips.keys()):
             session = launch(prefix=area)
             try:
-                more(session.results, {area})
+                more(session, {area})
             finally:
                 session.close()
 
-    excused = {i for i in quarantine if not requested or area_of(i) in requested}
+    excused = {i for i in quarantine if (not requested or area_of(i) in requested) and area_of(i) not in report.unavailable}
     passing = {kind: before[kind] - excused for kind in sets}
     varying = {kind: previous[kind].copy() for kind in sets}
     varied = set()
@@ -1170,6 +1241,9 @@ def record(root, report, prefix, sets, quarantine, probes, target_areas=frozense
             if current_varying != previous:
                 raise ConformError("the lists of varying probes changed during the nightly run")
         current = passing_lists(root, areas)
+        protected = set(report.unavailable)
+        if rebaseline is None:
+            protected.update(area for area in optional_areas(root) if area not in report.areas)
         moves = report.moves & current[HOLDOUT]
         if rebaseline is None:
             moves -= current_varying[PUBLIC].keys()
@@ -1184,6 +1258,9 @@ def record(root, report, prefix, sets, quarantine, probes, target_areas=frozense
                 after = (before | earned) - quarantine - current_varying[kind].keys()
                 if kind == HOLDOUT:
                     after -= moves
+                if protected:
+                    after = {i for i in after if area_of(i) not in protected}
+                    after.update(i for i in before if area_of(i) in protected)
             else:
                 after = passing[kind]
                 write_atomically(os.path.join(root, *VARYING_FILES[kind]), "".join(varying[kind][i] + "\n" for i in sorted(varying[kind])))
@@ -1271,7 +1348,7 @@ def update_status(areas, report, prefix, sets, probes, target_areas=frozenset())
     that run was on the other build, either of which makes that record wrong. An area the run
     did not judge in full keeps its counts and its mark."""
     for area in set(areas) | set(report.areas):
-        if not matches(area, prefix):
+        if area in report.optional_skips or not matches(area, prefix):
             continue
         by_set = areas.setdefault(area, {})
         build = TARGET_BUILD if area in target_areas else None

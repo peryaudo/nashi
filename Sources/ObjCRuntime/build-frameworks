@@ -145,11 +145,13 @@ sys.path.insert(0, os.path.join(ROOT, "harness"))
 import aac_library
 import build_kind
 import compiler_threads
+import optional_libraries
 import relocation
 # The tree that toolchain/ really lies in: ThirdParty/ holds the sources of its pins.
 PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
 FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
-MADE = ("include", "lib", "obj", "toolchain", "flags.json", "aac-input", "host-plugins", "swift-plugin-server")
+MADE = (optional_libraries.RECORD, "include", "lib", "obj", "toolchain", "flags.json",
+        "aac-input", "host-plugins", "swift-plugin-server")
 MARKER = ".nashi-frameworks"
 # The name the assembly of each architecture of the target carries (<what>-<name>.S).
 ASSEMBLY_NAMES = {"aarch64": "arm64", "x86_64": "x86_64"}
@@ -358,15 +360,11 @@ def pkg_config_flags(option, package, timeout):
 
 def optional_pkg_config_flags(package, timeout):
     """The compile and link flags of an optional library, or None where pkg-config does not find it."""
-    command = ["pkg-config", "--exists", package]
     try:
-        status = subprocess.run(command, timeout=timeout).returncode
-    except (OSError, subprocess.TimeoutExpired) as error:
-        raise Failed("%s: %s" % (" ".join(command), error))
-    if status == 1:
-        return None
-    if status != 0:
-        raise Failed("%s exited with status %d" % (" ".join(command), status))
+        if not optional_libraries.available(package, timeout):
+            return None
+    except ValueError as error:
+        raise Failed(str(error)) from error
     return pkg_config_flags("--cflags", package, timeout), pkg_config_flags("--libs", package, timeout)
 
 
@@ -1054,7 +1052,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                        for flag in pkg_config_flags("--libs", package, timeout)]
     if gif.returncode == 1:
         codec_libraries.append("-lgif")
-    heif = optional_pkg_config_flags("libheif", timeout)
+    optional = {package: optional_pkg_config_flags(package, timeout) for package in optional_libraries.PACKAGES}
+    heif = optional["libheif"]
     if heif is not None:
         codec_cflags += ["-DNASHI_HAVE_LIBHEIF", *heif[0]]
         codec_libraries += heif[1]
@@ -1277,9 +1276,11 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     def image_and_check(trace):
         built_image(trace)
         run(codec_check, timeout)
+        with open(os.path.join(out, optional_libraries.RECORD), "w") as file:
+            file.write(optional_libraries.encode({name: flags is not None for name, flags in optional.items()}))
 
     image.build, image.command = image_and_check, image.command + [codec_check]
-    image.outputs += (os.path.join("obj", "image-codecs-test"),)
+    image.outputs += (os.path.join("obj", "image-codecs-test"), optional_libraries.RECORD)
     units.append(image)
     core_foundation_directory = os.path.join(modules, "CoreFoundation")
     core_foundation_sources = [os.path.join(core_foundation_directory, name) for name in tree_files(core_foundation_directory, ".swift")]

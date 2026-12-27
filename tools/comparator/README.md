@@ -758,13 +758,24 @@ toolchain's 38 parts 346 seconds at once, the target's 4 parts 92), and then `to
 probes listed, while other shards' builds ran at every sample taken every 30 seconds.
 The Python suites of the Makefile at once are another unit's (`M4/python-suites-at-once`).
 
+## Optional libraries
+
+Each area listed in `conformance/OPTIONAL_LIBRARIES.txt` requires the named library for
+both sets of probes. The build record determines availability before any probe is
+staged. When the library is present, normal verdicts and the ratchet apply, including
+failures and traps. When it is absent, neither set of the area is built or run.
+The report gives the area's name, the library and the public count in `optional_skips`.
+Omitted probes have no verdict or pass rate, do not participate in the ratchet or
+overfit rule, and retain their previous status and list entries during recording,
+including nightly recording. An omitted area supplies no evidence to open a merge
+gate. Offline judging only excuses an area when the supplied results carry the
+build record described in [Optional codecs](../../docs/spec/toolchain/optional-codecs.md).
+
 ## Not here yet
 
 - The comparator reads Linux results; it does not build or run probes. The Linux probe runner must
   write fresh results before a verdict means anything, and a probe without a result is `FAIL`.
 - `conformance/regressions/` (§7.7) is not judged; its format arrives with the fuzzers.
 - There is no per-directory tolerance override; loosening one needs an ADR (§7.3) and a change here.
-- No probe is skipped for a missing optional library (PROMPT.md §2.3a): no path for such
-  probes is defined yet, so every probe is judged.
 - The judge cannot tell a tree whose `STATUS.json` and lists of passing probes were all removed from
   one that was never judged; the hooks keep tool calls from those files (PROMPT.md §2.3a).

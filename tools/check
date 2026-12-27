@@ -74,7 +74,8 @@ BASH_CHECK = "bash -n "
 # Keep the original selection for root checkouts using the legacy preland worker mode.
 INTEGRITY, LICENSE, SIMILARITY = PRELAND_LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tools/hook-test", "tools/gen-registry --check",
-        "tools/conform --target-areas", "tools/api-docs-check --check", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
+        "tools/conform --target-areas", "tools/conform --optional-libraries", "tools/api-docs-check --check",
+        "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
         "harness/holdout-names-check", "harness/record_files.py --check", SIMILARITY]
 # Preland runs all of LINT except these entries. Wall seconds measured one at a
 # time through phase(): adr-purpose 0.1, claudemd-check <0.1,
@@ -182,7 +183,7 @@ FUZZ_TESTS = FUZZ_SELFTEST
 # `tools/conform --selftest` takes the worktree's locks itself and marks the tests it starts.
 SELF_TESTS = frozenset([*TOOL_TESTS, *RECORD_TESTS, *TOOLCHAIN_TESTS, FUZZ_TESTS, "tools/hook-test"]) - {CONFORM_SELFTEST}
 # A change below these runs the smoke list: probes sampled across all modules.
-FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$|harness/build_units\.py$|harness/build_kind\.py$|harness/relocation\.py$)")
+FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$|harness/build_units\.py$|harness/build_kind\.py$|harness/relocation\.py$|harness/optional_libraries\.py$)")
 MODULE = re.compile(r"(?:Sources|conformance/probes|conformance/holdout|conformance/goldens(?:/_holdout)?|conformance/regressions)/([A-Za-z][A-Za-z0-9_]*)/")
 
 

@@ -110,16 +110,19 @@ def shown(kind, probe_id, held_passing):
     return probe_id if judge.reporting_kind(kind, probe_id, held_passing) == judge.PUBLIC else "a holdout probe of %s" % judge.area_of(probe_id)
 
 
-def judged(root, results, prefix):
+def judged(root, results, prefix, unavailable):
     """{(set, id): result} of both sets under `prefix`, judged on `results`, and the report."""
-    report = judge.run(root, prefix=prefix, holdout=True, results_dir=results, mode="plain", write=False)
+    report = judge.run(root, prefix=prefix, holdout=True, results_dir=results, mode="plain", write=False, unavailable=unavailable)
     return {(entry["set"], entry["id"]): entry["result"] for entry in report.entries}, report
 
 
 def run_and_judge(run, root, prefix, pinned):
     session = run(prefix, pinned)
     try:
-        return judged(root, session.results, prefix)
+        unavailable = getattr(session, "unavailable", {})
+        if prefix in unavailable:
+            raise judge.ConformError("%s was left out because %s is absent" % (prefix, unavailable[prefix]))
+        return judged(root, session.results, prefix, unavailable)
     finally:
         session.close()
 
@@ -137,8 +140,10 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
     try:
         session = run(None, True)
         try:
-            ratchet = judge.run(root, holdout=True, results_dir=session.results, mode="ratchet", write=False).ratchet
-            first, _ = judged(root, session.results, None)
+            unavailable = getattr(session, "unavailable", {})
+            ratchet = judge.run(root, holdout=True, results_dir=session.results, mode="ratchet", write=False,
+                                unavailable=unavailable).ratchet
+            first, _ = judged(root, session.results, None, unavailable)
         finally:
             session.close()
         candidates = sorted((v["set"], v["id"]) for v in ratchet)

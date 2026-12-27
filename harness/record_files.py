@@ -29,7 +29,7 @@ READERS = re.compile(
     r"|(?:Package\.(?:swift|resolved)|Makefile|nashi|nashi_notifications\.py|dev"
     r"|tools/(?:build|build-harfbuzz|gen-registry|conform|app-scenario)"
     r"|harness/(?:env\.sh|limited|oracle-request|(?:aac_library|build_kind|build_units|case_said|check_details|check_events|check_worker|checkout_env|compiler_threads|first_build"
-    r"|flaky_observations|flaky_tests|hang_limit|holdout_names|relocation|replay_cases|scenario_assets|target_modules|xcodegen_project)\.py))\Z")
+    r"|flaky_observations|flaky_tests|hang_limit|holdout_names|optional_libraries|relocation|replay_cases|scenario_assets|target_modules|xcodegen_project)\.py))\Z")
 # The named exceptions, each a mention by which no build, test or judgment depends on the file's text.
 ALLOWED = {
     # `tools/conform --retract`, which no check runs, asks DECISIONS.md whether the decision that

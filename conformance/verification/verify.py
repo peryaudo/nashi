@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.join(REPO, "tools", "comparator"))
 sys.path.insert(0, os.path.join(REPO, "conformance", "ProbeKit", "Linux"))
 import compare  # noqa: E402
 import judge  # noqa: E402
+from optional_libraries import RECORD  # noqa: E402
 import runner  # noqa: E402
 
 PUBLIC, HOLDOUT = judge.PUBLIC, judge.HOLDOUT
@@ -230,14 +231,15 @@ class Tree:
     """The probes of a tree, its quarantine list, and the verdict on each probe for one
     directory of results."""
 
-    def __init__(self, root, results):
+    def __init__(self, root, results, unavailable=()):
         if not os.path.isdir(results):
             raise judge.ConformError("the results directory %s does not exist" % results)
         self.root, self.results = root, results
         judge.check_layout(root)
         self.quarantine = judge.read_quarantine(root)
         self.held_passing = judge.held_passing_ids(root)
-        self.probes = [(kind, probe_id) for kind in SETS for probe_id in judge.discover(root, kind)]
+        self.probes = [(kind, probe_id) for kind in SETS for probe_id in judge.discover(root, kind)
+                       if judge.area_of(probe_id) not in unavailable]
         self._clean = None
         self._worked = False
 
@@ -417,6 +419,9 @@ def broken_implementation(tree, command, entry):
     disturbed = [key for key in tree.probes if key not in broken and verdicts[key][0] != clean[key]]
     if disturbed:
         problems.append("%s probes that were not broken changed their verdict: %s" % (sizes(disturbed), named(disturbed, tree.held_passing)))
+    record = read(tree.results, (RECORD,))
+    if record is not None:
+        write(directory, (RECORD,), record)
     status, report = conform(command, ["--root", tree.root, "--results", directory, "--holdout", "--no-write"], "on the results of the break %s" % name)
     if status != 1:
         problems.append("UNDETECTED: tools/conform exits with status %d on the broken results" % status)
@@ -594,7 +599,7 @@ def run(root, results, strict, command=None):
     judge.ConformError for a tree that cannot be judged and VerifyError when the verification
     cannot be carried out."""
     command = COMMAND if command is None else command
-    tree = Tree(root, results)
+    tree = Tree(root, results, judge.result_availability(root, results))
     try:
         return Verification(mac_runs(tree), broken_implementations(tree, command), broken_probes(tree, command), strict)
     except OSError as error:

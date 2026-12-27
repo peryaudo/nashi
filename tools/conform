@@ -262,6 +262,7 @@ import compare  # noqa: E402
 import fuzzlib  # noqa: E402
 import fuzzlinux  # noqa: E402
 import judge  # noqa: E402
+import optional_libraries  # noqa: E402
 import retract  # noqa: E402
 import runner  # noqa: E402
 import target  # noqa: E402
@@ -430,6 +431,7 @@ def as_json(report, mode):
             "holdout_areas": sorted({judge.area_of(v["id"]) for v in report.ratchet if v["set"] == judge.HOLDOUT}),
         },
         "overfit": report.overfit,
+        "optional_skips": getattr(report, "optional_skips", {}),
         "gate": report.gate,
         "baseline": report.baseline,
         "target_areas": sorted(getattr(report, "target_areas", ())),
@@ -464,6 +466,8 @@ def print_report(report, mode, verbose, holdout_report=None, unoptimized=frozens
             continue
         print("%s %s" % (entry["result"], entry["id"]))
         print_details(entry, None if verbose else 5, unoptimized)
+    for area, skipped in sorted(getattr(report, "optional_skips", {}).items()):
+        print("LEFT OUT %s: %d public probes (%s absent from the build)" % (area, skipped["public"], skipped["library"]))
     for area in sorted(report.areas):
         print("%s: %s" % (area, "; ".join("%s %s" % (kind, summary(counts)) for kind, counts in report.areas[area].items())))
     if getattr(report, "target_areas", ()):
@@ -543,21 +547,23 @@ def reached_lists(reached, left_out):
         judge.read_id_list = real
 
 
-def judge_modules(root, modules, holdout, results, write, target_areas=frozenset()):
+def judge_modules(root, modules, holdout, results, write, target_areas=frozenset(), unavailable=None):
     """A plain run over the probes of each module in turn, as one report; None when none of
     the modules has a probe to judge. `target_areas` are the areas whose results the runner of
     the target wrote in this run."""
     present = {probe_id.split("/")[0] for kind in ((judge.PUBLIC, judge.HOLDOUT) if holdout else (judge.PUBLIC,))
                for probe_id in judge.discover(root, kind, required=False)}
+    present.update(area.split("/")[0] for area in unavailable or ())
     merged = None
     for module in sorted(modules):
         if module not in present:
             print("conform: the module %s has no probe; nothing of it was judged" % module, file=sys.stderr)
             continue
-        report = judge.run(root, prefix=module, holdout=holdout, results_dir=results, mode="plain", write=write, target_areas=target_areas)
+        report = judge.run(root, prefix=module, holdout=holdout, results_dir=results, mode="plain", write=write, target_areas=target_areas, unavailable=unavailable)
         if merged is None:
             merged = report
             continue
+        merged.optional_skips.update(report.optional_skips)
         merged.entries += report.entries
         merged.areas.update(report.areas)
         merged.ratchet += report.ratchet
@@ -764,9 +770,8 @@ def lines_of_history(root):
     return None if history is None else history[0]
 
 
-def history_of_list(root):
-    """What the history the tree is based on (the docstring of this file, "The history of the
-    list") says of conformance/TARGET_AREAS.txt: (the areas the file held in any commit, each
+def history_of_list(root, path=TARGET_AREAS, *, optional=False):
+    """What the history the tree is based on says of an area list: (the areas the file held in any commit, each
     with the earliest commit that holds it; the earliest commit that holds the file, or None
     when none does). None when the tree is not the top of a git work tree with a
     commit, which has no history to hold the list to. A tree that holds an entry .git is the
@@ -775,7 +780,7 @@ def history_of_list(root):
     claimed = os.path.lexists(os.path.join(root, ".git"))
 
     def unreadable(why):
-        return judge.ConformError("%s, so the history of %s cannot be read and nothing says that no line of it was removed" % (why, TARGET_AREAS))
+        return judge.ConformError("%s, so the history of %s cannot be read and nothing says that no line of it was removed" % (why, path))
 
     def git(*arguments, ok=(0,)):
         try:
@@ -805,15 +810,17 @@ def history_of_list(root):
         return None
     git("rev-parse", "--verify", "--quiet", "HEAD^{commit}")
     held, holder = {}, None
-    for commit in git("log", "--full-history", "--reverse", "--format=%H", "HEAD", "--", TARGET_AREAS).stdout.decode("ascii").split():
-        if not git("ls-tree", "--name-only", commit, "--", TARGET_AREAS).stdout.strip():
+    for commit in git("log", "--full-history", "--reverse", "--format=%H", "HEAD", "--", path).stdout.decode("ascii").split():
+        if not git("ls-tree", "--name-only", commit, "--", path).stdout.strip():
             continue  # the commit took the file away; what it held before is in an earlier one
         holder = holder or commit
-        text = git("show", "%s:%s" % (commit, TARGET_AREAS)).stdout.decode("utf-8", "replace")
+        text = git("show", "%s:%s" % (commit, path), "--", path).stdout.decode("utf-8", "replace")
         # Whatever a commit held that reads as an area was listed, whatever else was wrong with the file then.
         for line in text.split("\n"):
-            if judge.AREA.match(line):
-                held.setdefault(line, commit)
+            fields = line.split()
+            area = fields[0] if optional and len(fields) == 2 else line
+            if judge.AREA.fullmatch(area):
+                held.setdefault(area, commit)
     return held, holder
 
 
@@ -823,6 +830,25 @@ def removed_lines(held, listed):
     or the tree has no history."""
     return ["%s no longer lists %s, which it held in commit %s; a line is never removed (PROMPT.md §6.3)"
             % (TARGET_AREAS, area, held[area][:12]) for area in sorted(set(held or ()) - listed)]
+
+
+def optional_libraries_check(args):
+    root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
+    path = "/".join(optional_libraries.AREAS)
+    try:
+        areas = judge.optional_areas(root, required=True)
+        history = history_of_list(root, path, optional=True)
+    except (judge.ConformError, OSError) as error:
+        print("conform: %s" % one_line(error), file=sys.stderr)
+        return 2
+    held = history[0] if history else {}
+    removed = sorted(held.keys() - areas.keys())
+    for area in removed:
+        print("%s no longer lists %s, which it held in commit %s" % (path, area, held[area][:12]), file=sys.stderr)
+    if removed:
+        return 1
+    print("conform: %s is valid" % path)
+    return 0
 
 
 def target_areas_check(args):
@@ -964,7 +990,7 @@ class AreaRunner(runner.Runner):
         settled = super().settle(prefix, kinds, timeout, modules)
         # As the runner selects what it runs: every probe of its build under the filter, of the sets and the modules asked for.
         self.wrote = frozenset(judge.area_of(probe.id) for probe in self.found
-                               if self.requested(probe) and runner.matches(probe.id, prefix) and (runner.HOLDOUT if probe.holdout else runner.PUBLIC) in kinds
+                               if judge.area_of(probe.id) not in self.unavailable and self.requested(probe) and runner.matches(probe.id, prefix) and (runner.HOLDOUT if probe.holdout else runner.PUBLIC) in kinds
                                and (modules is None or runner.module_of(probe.id) in modules))
         return settled
 
@@ -978,6 +1004,11 @@ class Sessions:
         self.results = sessions[0].results
         self.repetitions = getattr(sessions[0], "repetitions", ())
         self.target_areas = frozenset(target_areas)
+        records = [session.optional_record for session in sessions if getattr(session, "optional_record", None) is not None]
+        self.optional_record = records[0] if records else None
+        if any(record != self.optional_record for record in records):
+            raise runner.Stop(runner.FAILED, "optional library availability changed between builds")
+        self.unavailable = {area: library for session in sessions for area, library in getattr(session, "unavailable", {}).items()}
         self.left_out = frozenset().union(*(session.left_out for session in sessions))
         self.times = {probe: time for session in sessions for probe, time in getattr(session, "times", {}).items()}
         self._sessions = sessions
@@ -1084,13 +1115,20 @@ def run_areas_at_once(toolchain, on_target, prefix, options):
                 outcome[name].close()
         real = [stop for stop in stops if stop is not None and not isinstance(stop, runner.Cancelled)]
         raise (real or [stop for stop in stops if stop is not None])[0]
-    if all(getattr(one, "whole_phase", False) for one in (toolchain, on_target)):
-        elapsed = time.monotonic() - pool.origin
-        for one in (toolchain, on_target):
-            shared = one.shared_record()
-            if shared is not None:
-                shared.keep_times({}, elapsed)
-    return Sessions([outcome["toolchain"], outcome["target"]], None, on_target.wrote)
+    sessions = [outcome["toolchain"], outcome["target"]]
+    try:
+        combined = Sessions(sessions, None, on_target.wrote)
+        if all(getattr(one, "whole_phase", False) for one in (toolchain, on_target)):
+            elapsed = time.monotonic() - pool.origin
+            for one in (toolchain, on_target):
+                shared = one.shared_record()
+                if shared is not None:
+                    shared.keep_times({}, elapsed)
+        return combined
+    except BaseException:
+        for session in sessions:
+            session.close()
+        raise
 
 
 def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_only=False, areas=(), repetitions=1):
@@ -1110,14 +1148,25 @@ def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_
         # The ratchet runs every probe whatever modules are named: a probe may import any module.
         scoped = {} if modules is None or mode == "ratchet" else {"modules": modules}
         hosts = (AreaRunner(root, listed, False), AreaRunner(root, listed, True)) if listed else (runner.Runner(root),)
+        optional = judge.optional_areas(root, required=os.path.realpath(root) == os.path.realpath(os.path.join(os.path.dirname(__file__), "..")))
         for host in hosts:
+            host.optional_areas = optional
             host.requested_areas = frozenset(areas)
             host.repetitions = repetitions
         options = dict(kinds=kinds, timeout=args.timeout, **scoped)
         prefix = None if everything else prefix
-        if listed:
-            return run_areas(hosts, listed, prefix, options, toolchain_only=toolchain_only), None
-        return hosts[0].run(prefix=prefix, **options), None
+        session = (run_areas(hosts, listed, prefix, options, toolchain_only=toolchain_only)
+                   if listed else hosts[0].run(prefix=prefix, **options))
+        try:
+            present = getattr(session, "optional_record", None)
+            if present is not None:
+                document = optional_libraries.encode(present)
+                for base in (session.results, os.path.join(root, *judge.DEFAULT_RESULTS)):
+                    judge.write_atomically(os.path.join(base, optional_libraries.RECORD), document)
+        except BaseException:
+            session.close()
+            raise
+        return session, None
     except runner.TreeRefused as refusal:
         return None, refusal
     except OSError as error:
@@ -1177,8 +1226,11 @@ def chance_runs(root, listed, timeout):
         options = dict(kinds=(runner.PUBLIC, runner.HOLDOUT), timeout=timeout)
         if listed:
             runners = (AreaRunner(root, listed, False, pinned_hashing=pinned), AreaRunner(root, listed, True, pinned_hashing=pinned))
-            return run_areas(runners, listed, prefix, options)
-        return runner.Runner(root, pinned_hashing=pinned).run(prefix=prefix, **options)
+        else:
+            runners = (runner.Runner(root, pinned_hashing=pinned),)
+        for host in runners:
+            host.optional_areas = judge.optional_areas(root)
+        return run_areas(runners, listed, prefix, options) if listed else runners[0].run(prefix=prefix, **options)
     return run
 
 
@@ -1389,7 +1441,8 @@ def same_as_serial(args, root):
         try:
             seconds = time.monotonic() - began
             areas = frozenset(getattr(session, "target_areas", ()))
-            report = judge.run(root, holdout=True, results_dir=session.results, mode="plain", write=False, target_areas=areas)
+            report = judge.run(root, holdout=True, results_dir=session.results, mode="plain", write=False, target_areas=areas,
+                               unavailable=getattr(session, "unavailable", {}))
             report.target_areas = areas
             verdicts = {(entry["set"], entry["id"]): entry["result"] for entry in report.entries}
             record = would_record(root, report, os.path.join(root, *SAME_PARTS, "serial" if serial else "at-once"))
@@ -1476,7 +1529,8 @@ def alone(args, root):
             raise refused
         try:
             report = judge.run(root, prefix=probe, holdout=True, results_dir=session.results, mode="plain", write=False,
-                               target_areas=getattr(session, "target_areas", frozenset()))
+                               target_areas=getattr(session, "target_areas", frozenset()),
+                               unavailable=getattr(session, "unavailable", {}))
             record_times(root, report, session, args.timeout)
         finally:
             session.close()
@@ -1540,7 +1594,8 @@ def changed(args, root):
             raise refused
         try:
             report = judge.run(root, prefix=prefix, holdout=True, results_dir=session.results, mode="plain", write=False,
-                               target_areas=getattr(session, "target_areas", frozenset()))
+                               target_areas=getattr(session, "target_areas", frozenset()),
+                               unavailable=getattr(session, "unavailable", {}))
             replayed = os.environ.get("NASHI_PROBE_TIMES") == "1"
             # A landing records only what says that a listed probe ran out of its time there.
             if replayed or os.environ.get("NASHI_LANDING_HOLDOUT_REPORT") == "1" and any(
@@ -1719,6 +1774,7 @@ def main(argv=None):
     parser.add_argument("--check", action="store_true", help="with --fuzz: the self-check of the module's fuzzer (fuzz/<Module>/check.py)")
     parser.add_argument("--modules", metavar="MODULE[,MODULE...]", help="run and judge the probes of these modules only: what a change reaches (tools/check-scope)")
     parser.add_argument("--regressions", action="store_true", help="run the regression cases of conformance/regressions alone (PROMPT.md §7.7)")
+    parser.add_argument("--optional-libraries", action="store_true", help="lint conformance/OPTIONAL_LIBRARIES.txt")
     parser.add_argument("--target-areas", action="store_true", help="check conformance/TARGET_AREAS.txt and print the areas it lists (PROMPT.md §6.3)")
     parser.add_argument("--retract-chance-passes", action="store_true", help="take chance passes off the lists of passing probes (ADR-0056); harness/merge-request only")
     parser.add_argument("--adr", type=int, help="with --retract-chance-passes: the number of the decision that allows it")
@@ -1735,6 +1791,11 @@ def main(argv=None):
         os.environ["NASHI_BUILD_KIND"] = "full"
     if __name__ == "__main__":
         os.environ.update(checkout_env(args.root or os.path.dirname(HERE)))
+    if args.optional_libraries:
+        if any(name not in ("root", "optional_libraries") and value != parser.get_default(name)
+               for name, value in vars(args).items()):
+            parser.error("--optional-libraries takes only --root")
+        return optional_libraries_check(args)
     if args.goldens:
         others = [name for name, value in vars(args).items() if name not in ("goldens", "root") and value != parser.get_default(name)]
         if others:
@@ -1915,6 +1976,9 @@ def main(argv=None):
             session, refused = run_probes(root, args, mode, modules, listed)
             results = session and session.results
             on_target = getattr(session, "target_areas", on_target)
+        unavailable = getattr(session, "unavailable", {})
+        if session is None and refused is None:
+            unavailable = judge.result_availability(root, results)
         if mode == "verify":
             # The judges are verified on what the probes recorded; a tree that gave no table ran none.
             if refused is None:
@@ -1926,12 +1990,13 @@ def main(argv=None):
                 write, kept = False, True
             if modules is None or mode == "ratchet":
                 report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write,
-                                   target_areas=on_target)
+                                   target_areas=on_target, unavailable=unavailable)
             elif mode == "plain":
-                report = judge_modules(root, modules, args.holdout, results, write, on_target)
+                report = judge_modules(root, modules, args.holdout, results, write, on_target, unavailable)
             else:
                 with reached_lists(lambda probe_id: probe_id.split("/")[0] in modules, session.left_out if session is not None else frozenset()):
-                    report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=False)
+                    report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=False,
+                                       unavailable=unavailable)
             if report is not None:
                 report.target_areas = sorted(on_target if mode == "ratchet" else on_target & set(report.areas))
                 if mode in ("ratchet", "gate"):

@@ -105,6 +105,17 @@ def overfit(top, area, *, landing=False):
     output = ran.stdout.decode("utf-8", "replace")
     try:
         report = json.loads(output[("\n" + output).rfind("\n{"):])
+        optional = report.get("optional_skips", {})
+        if type(optional) is not dict:
+            raise ValueError
+        if area in optional:
+            skipped = optional[area]
+            if (report["mode"] != "plain" or area in report["areas"] or area in report["overfit"]
+                    or type(skipped) is not dict or set(skipped) != {"library", "public"}
+                    or not isinstance(skipped["library"], str) or not skipped["library"]
+                    or type(skipped["public"]) is not int or skipped["public"] < 0):
+                raise ValueError
+            return None
         sets = report["areas"][area]
         failed = report["overfit"]
         if (report["mode"] != "plain" or not sets["public"]["total"] or not sets["holdout"]["total"]
@@ -127,7 +138,8 @@ def main(argv):
             raise CannotJudge("git found no worktree here")
         top = found.stdout.removesuffix("\n")
         area = argv[0]
-        report = {"judged": True, "overfit": overfit(top, area, landing=landing)} if applies(top, area) else {"judged": False}
+        failed = overfit(top, area, landing=landing) if applies(top, area) else None
+        report = {"judged": False} if failed is None else {"judged": True, "overfit": failed}
     except CannotJudge as error:
         print("overfit-check: %s" % error, file=sys.stderr)
         return 2

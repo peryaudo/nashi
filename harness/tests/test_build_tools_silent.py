@@ -27,7 +27,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.tree = Path(scratch.name)
         subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=HANG_LIMIT)
         for name in ("tools/build", "harness/aac_library.py", "harness/checkout_env.py", "harness/target_modules.py", "harness/build_units.py",
-                     "harness/build_kind.py", "harness/first_build.py", "harness/relocation.py", "harness/compiler_threads.py",
+                     "harness/build_kind.py", "harness/optional_libraries.py", "harness/first_build.py", "harness/relocation.py", "harness/compiler_threads.py",
                      "toolchain/SWIFT_VERSION"):
             destination = self.tree / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -50,6 +50,9 @@ class BuildToolsSilentTests(unittest.TestCase):
                     'touch "$2/lib/libNashiAudio.so"\n'
                     f'python3 -B -c {shlex.quote(stamp)} "$4" > "$2/aac-input"\n'
                     f"""printf '%s\\n' '{json.dumps(flags)}' > "$2/flags.json"\n""")
+        with (self.tree / FRAMEWORKS).open("a") as file:
+            file.write('if pkg-config --exists libheif; then present=true; else [ "$?" = 1 ]; present=false; fi\n'
+                       """printf '{"version":1,"libraries":{"libheif":%s}}\\n' "$present" > "$2/optional-libraries.json"\n""")
         self.script(UIKIT, 'mkdir -p "$4"\n'
                     f"""printf '%s\\n' '{json.dumps(flags)}' > "$4/flags.json"\n""")
         probekit = self.tree / "conformance/ProbeKit/Linux/target.py"
@@ -89,6 +92,28 @@ class BuildToolsSilentTests(unittest.TestCase):
         _, log = self.build(0)
         self.assertNotIn(FRAMEWORKS.encode(), log)
         self.assertNotIn(UIKIT.encode(), log)
+
+    def test_library_availability_invalidates_the_current_target(self):
+        config = self.tree / "optional-config"
+        wrapper = self.tree / "bin/pkg-config"
+        real = shutil.which("pkg-config")
+        self.assertIsNotNone(real)
+        self.script("bin/pkg-config", 'if [ "$*" = "--exists libheif" ]; then\n'
+                    '    [ -f ' + shlex.quote(str(config)) + ' ]; exit $?\n'
+                    'fi\nexec ' + shlex.quote(real) + ' "$@"\n')
+        env = dict(os.environ, PATH=str(wrapper.parent) + os.pathsep + os.environ["PATH"])
+        record = self.tree / ".build/nashi-target/frameworks/optional-libraries.json"
+        for present in (True, False, True):
+            with self.subTest(present=present):
+                if present:
+                    config.touch()
+                else:
+                    config.unlink()
+                _, log = self.build(0, env)
+                self.assertIn(FRAMEWORKS.encode(), log)
+                self.assertEqual(json.loads(record.read_text()), {"version": 1, "libraries": {"libheif": present}})
+                _, log = self.build(0, env)
+                self.assertNotIn(FRAMEWORKS.encode(), log)
 
     def test_png_flags_reach_nashi_host(self):
         _, log = self.build(0)

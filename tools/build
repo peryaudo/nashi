@@ -90,6 +90,7 @@ from checkout_env import checkout_env, refused_under_tests, tests_env
 from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_UIKIT_IMPORTS, TARGET_EXECUTABLES, TARGET_UNITS
 import aac_library
 import build_kind
+import optional_libraries
 import build_units
 import first_build
 import relocation
@@ -370,7 +371,7 @@ def told(name):
 def build_tools(swiftc):
     """What every unit is made with besides its own sources and command."""
     official = shutil.which("swiftc", path=ENV["PATH"])
-    repository = claimed_files(("tools/build", "harness/build_kind.py", "harness/build_units.py", "harness/target_modules.py",
+    repository = claimed_files(("tools/build", "harness/build_kind.py", "harness/build_units.py", "harness/target_modules.py", "harness/optional_libraries.py",
                                 "harness/relocation.py"))
     return {"repository": repository,
             # A toolchain that cannot be told is different every time, so that nothing is kept.
@@ -391,7 +392,7 @@ BUILD_SCRIPTS = ("tools/build", "tools/build-harfbuzz", "harness/limited", "harn
                  "harness/build_units.py", "harness/aac_library.py", "harness/case_said.py",
                  "harness/check_details.py", "harness/check_events.py",
                  "harness/checkout_env.py", "harness/first_build.py", "harness/relocation.py",
-                 "harness/target_modules.py", "harness/compiler_threads.py")
+                 "harness/target_modules.py", "harness/compiler_threads.py", "harness/optional_libraries.py")
 SOURCE_TREES = ("Sources", "ThirdParty", "toolchain")
 # The variables that the build scripts, the compilers and the system's tools read.
 BUILD_VARIABLES = re.compile(r"PATH|CC|CXX|CPP|AR|CFLAGS|CPPFLAGS|CXXFLAGS|LDFLAGS|SDKROOT|SOURCE_DATE_EPOCH|CCC_OVERRIDE_OPTIONS"
@@ -573,6 +574,18 @@ def same_aac(aac):
         return stream.read(len(expected) + 1) == expected
 
 
+def current_optional_configuration():
+    path = os.path.join(TARGET_OUT, "frameworks", optional_libraries.RECORD)
+    try:
+        recorded = optional_libraries.read(path)
+    except ValueError:
+        return False
+    try:
+        return recorded == {name: optional_libraries.available(name, 30, ENV) for name in optional_libraries.PACKAGES}
+    except ValueError as error:
+        raise Failed(str(error)) from error
+
+
 def target_is_whole(every, names):
     """Whether step 2 has nothing to do. Like a rule of make, nothing is made while flags.json is
     newer than every source and what the records name is whole; for the checks, only if no unit of
@@ -582,10 +595,12 @@ def target_is_whole(every, names):
                 and up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
                                os.path.join("harness", "target_modules.py"), os.path.join("harness", "build_units.py"),
                                os.path.join("harness", "build_kind.py"), os.path.join("harness", "aac_library.py"),
+                               os.path.join("harness", "optional_libraries.py"),
                                os.path.join("tools", "build-harfbuzz"), os.path.join("harness", "relocation.py"))
                 and os.path.isfile(read_flags(final)["swiftc"])
                 and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)
-                and build_units.complete(WT, TARGET_OUT, names))
+                and build_units.complete(WT, TARGET_OUT, names)
+                and current_optional_configuration())
 
 
 def take_kept_build(log_path, threads, check_build):

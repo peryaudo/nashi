@@ -53,7 +53,7 @@ def committed_unmet_note(git, path, point):
 # What can change a verdict besides the judged code (harness/item-result.md, earlier verdicts).
 # The judge's directories are taken whole: a list of single tools would miss one.
 JUDGING_PATHS = ("Makefile", "Package.swift", "PROMPT.md", ".claude", "tools", "harness", "conformance/ProbeKit",
-                 "conformance/SMOKE.txt", "conformance/TARGET_AREAS.txt", "conformance/VARYING.txt",
+                 "conformance/SMOKE.txt", "conformance/TARGET_AREAS.txt", "conformance/OPTIONAL_LIBRARIES.txt", "conformance/VARYING.txt",
                  "conformance/quarantine.txt")
 
 

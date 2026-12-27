@@ -50,3 +50,23 @@ With the setting absent it uses the normal pkg-config search. The installed shar
 outside Nashi. The audio backend records their directories in its ELF run path so the programs
 that use it can load them. Nashi's license checks do not grant patent rights. AAC patent licensing
 is the deployer's responsibility (PROMPT.md §2.3a, [FFmpeg licensing](https://ffmpeg.org/legal.html)).
+
+## Adding an optional library
+
+After recording the dependency and its license under PROMPT.md §2.2, register the
+pkg-config package name in `harness/optional_libraries.py` and wire its flags into
+`Sources/ObjCRuntime/build-frameworks`. Use the same detection result to configure
+the unit and write the build record. The record must be an output of the unit
+that uses the library so that reusing the unit also restores its availability.
+
+Add a line to `conformance/OPTIONAL_LIBRARIES.txt` only if every public and holdout
+probe of the area needs the library. Each line contains a case-sensitive
+`Module/Area` and the pkg-config package name, separated by whitespace. An area
+may appear once and may be listed before it has probes. Keep existing areas on
+the list. Run `tools/conform --optional-libraries` to lint it.
+
+Build record version 1 is `optional-libraries.json`. It is a UTF-8 JSON object with
+`"version": 1` and a `"libraries"` object containing exactly one boolean per
+registered package. A true value means the unit was compiled with that library.
+The record lives beside the framework build's `flags.json`. The probe runner
+copies it to the results directory for judging those results later.
